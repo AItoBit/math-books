@@ -1,6 +1,9 @@
 module
 
 public import Std
+public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.Data.Finset.Powerset
 public import Mathlib.MeasureTheory.Measure.Basic
 public import Mathlib.Analysis.Normed.Module.Normalize
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
@@ -9515,7 +9518,7 @@ The logarithm of the rank in the preceding estimate might look like a technical 
 
 ## Equal blocks
 
-Take r at least two and repeat each coordinate row of the r by r identity m times, dividing all entries by √m. The columns are orthonormal and every leverage score is 1/m. The coherence is one. Uniform sampling and leverage sampling agree. Let Nᵢ count the occurrences of block i in s positive draws. Then the sampled Gram matrix is diagonal with entries rNᵢ/s. The lower embedding inequality with ε less than one forces every count to be positive.
+Take r at least two. Make m copies of each coordinate row of the r by r identity, with m positive, and divide every entry by √m. The columns are orthonormal and every leverage score is 1/m. The coherence is one. Uniform sampling and leverage sampling agree. Draw s rows independently and uniformly with replacement, with s positive. Let Nᵢ count occurrences of block i. Multiply the sampled rows by √(rm/s). Their Gram matrix is diagonal with entries rNᵢ/s. The lower embedding inequality with ε less than one forces every count to be positive.
 
 In fact success requires every count to lie between (1−ε)s/r and (1+ε)s/r. Seeing each direction once is weaker. A long sample may see all blocks and still greatly overrepresent one. At the critical sample size s=r, covering every block requires a permutation of the r labels. There are r factorial such words among r raised to r possible words.
 -/
@@ -10656,6 +10659,1106 @@ theorem coverageClock_bounds {μ : Measure Ω} (I : ℕ → Ω → α)
 -/
 
 end
+
+/-!
+
+## Return to a fixed budget
+
+A mean waiting time and a high probability guarantee answer different questions. A purchasing team that must reserve all s row reads before the experiment cannot stop at the random cover time. For that team the relevant question is how often a fixed number of reads misses a direction. We now derive the input to Theorem 21.9 from the lower embedding inequality itself.
+
+Use the same independent uniform sequence as before. Let r be the number of labels. Write Aₐ for the event that the first s draws miss label a. Each such event has an indicator. Their sum W counts missing labels. The mass of a union counts an outcome only once, whereas W can count it repeatedly. We will control that multiplicity by integrating W².
+-/
+
+section
+
+variable {α Ω : Type*} [Fintype α] [DecidableEq α]
+  [MeasurableSpace α] [MeasurableSingletonClass α]
+  [MeasurableSpace Ω] {μ : Measure Ω}
+
+def absent (I : ℕ → Ω → α) (s : ℕ) (a : α) : Set Ω :=
+  {ω | ∀ j ∈ Finset.range s, I j ω ≠ a}
+
+section
+omit [Fintype α] [DecidableEq α]
+
+/-!
+
+**Lemma 21.38 · A missing label is observable.** For a measurable sequence of draws into a space with measurable singletons, the event Aₐ is measurable for every prefix length s.
+
+**Proof.** For a fixed draw j the event that the draw equals a is the inverse image of the singleton containing a. Take the complement and intersect over j less than s. Every event in this finite intersection is measurable. For s equal to zero the intersection is the entire space.
+-/
+
+theorem absent_measurable (I : ℕ → Ω → α) (im : ∀ j, Measurable (I j))
+    (s : ℕ) (a : α) : MeasurableSet (absent I s a) := by
+  have ev : absent I s a = ⋂ j ∈ Finset.range s, ((I j) ⁻¹'
+    ({a} : Set α))ᶜ := by
+    ext ω
+    simp [absent]
+  rw [ev]
+  exact MeasurableSet.iInter fun j =>
+    MeasurableSet.iInter fun _ => ((measurableSet_singleton
+      a).preimage (im j)).compl
+
+end
+
+/-!
+
+**Lemma 21.39 · The chance of missing one specified label.** Under independent uniform draws the probability of Aₐ is p=(1−1/r) raised to s.
+
+**Proof.** Delete a from the alphabet. The remaining set has r−1 labels. Avoidance means that each prescribed draw belongs to this set. Apply the real finite-block formula in Theorem 21.6 to the prefix. The presence of a implies r is positive, so dividing r−1 by r gives 1−1/r. The calculation also covers the empty prefix.
+-/
+
+theorem absent_mass (I : ℕ → Ω → α) (ind : iIndepFun I μ)
+    (law : ∀ j, HasLaw (I j) (uniformOn Set.univ) μ)
+    (s : ℕ) (a : α) :
+    μ.real (absent I s a) = (1 - 1 / (Fintype.card α : ℝ)) ^ s := by
+  let r : ℝ := Fintype.card α
+  let A := (Finset.univ : Finset α).erase a
+  have hr : r ≠ 0 := by
+    let : Nonempty α := ⟨a⟩
+    dsimp [r]
+    exact_mod_cast (Fintype.card_ne_zero (α := α))
+  have ev : absent I s a = {ω | ∀ j ∈ Finset.range s, I j ω ∈ A} := by
+    ext ω
+    simp [absent, A]
+  have count : (A.card : ℝ) = r - 1 := by
+    have size : A.card + 1 = Fintype.card α := by
+      exact (Finset.card_erase_add_one
+        (Finset.mem_univ a)).trans Finset.card_univ
+    have sizeR : (A.card : ℝ) + 1 = r := by
+      dsimp [r]
+      exact_mod_cast size
+    linarith
+  rw [ev, uniformFiniteBlockReal I ind law, Finset.card_range, count]
+  congr 1
+  change (r - 1) / r = 1 - 1 / r
+  rw [sub_div, div_self hr]
+
+/-!
+
+**Lemma 21.40 · The chance of missing a pair.** For different labels a and b the probability of Aₐ intersected with Aᵦ is (1−2/r) raised to s.
+
+**Proof.** After deleting a, the label b remains. Removing it decreases the size by one more. A draw misses both labels just when it lies in the resulting set. The prefix event is therefore a block event with r−2 admissible labels. Apply Theorem 21.6 and simplify its base. When r is two the base vanishes, and the empty prefix still has probability one.
+-/
+
+theorem double_absent_mass (I : ℕ → Ω → α) (ind : iIndepFun I μ)
+    (law : ∀ j, HasLaw (I j) (uniformOn Set.univ) μ)
+    (s : ℕ) (a b : α) (ab : a ≠ b) :
+    μ.real (absent I s a ∩ absent I s b) = (1 - 2 /
+      (Fintype.card α : ℝ)) ^ s := by
+  let r : ℝ := Fintype.card α
+  let A := ((Finset.univ : Finset α).erase a).erase b
+  have hr : r ≠ 0 := by
+    let : Nonempty α := ⟨a⟩
+    dsimp [r]
+    exact_mod_cast (Fintype.card_ne_zero (α := α))
+  have ev : absent I s a ∩ absent I s b = {ω | ∀ j ∈ Finset.range s,
+    I j ω ∈ A} := by
+    ext ω
+    simp only [Set.mem_inter_iff, absent, Set.mem_ofPred_eq, A,
+      Finset.mem_erase, Finset.mem_univ, and_true]
+    exact ⟨fun h j hj => ⟨h.2 j hj, h.1 j hj⟩,
+      fun h => ⟨fun j hj => (h j hj).2,
+      fun j hj => (h j hj).1⟩⟩
+  have hb : b ∈ (Finset.univ : Finset α).erase a := by simp [ab.symm]
+  have count : (A.card : ℝ) = r - 2 := by
+    have size₁ : ((Finset.univ : Finset α).erase a).card + 1 =
+      Fintype.card α :=
+      (Finset.card_erase_add_one (Finset.mem_univ a)).trans
+        Finset.card_univ
+    have size₂ : A.card + 1 = ((Finset.univ : Finset α).erase a).card
+      :=
+      Finset.card_erase_add_one hb
+    have sizeR₁ : (((Finset.univ : Finset α).erase a).card : ℝ) + 1 =
+      r := by
+      dsimp [r]
+      exact_mod_cast size₁
+    have sizeR₂ : (A.card : ℝ) + 1 = (((Finset.univ : Finset α).erase
+      a).card : ℝ) := by
+      exact_mod_cast size₂
+    linarith
+  rw [ev, uniformFiniteBlockReal I ind law, Finset.card_range, count]
+  congr 1
+  change (r - 2) / r = 1 - 2 / r
+  rw [sub_div, div_self hr]
+
+noncomputable def oneOn (E : Set Ω) : Ω → ℝ :=
+  E.indicator (fun _ => 1)
+
+section
+omit [MeasurableSpace Ω]
+
+/-!
+
+**Lemma 21.41 · The lower indicator bound.** The real indicator of any event is nonnegative at every outcome.
+
+**Proof.** At a member of the event its value is one. Elsewhere it is zero. Both values are nonnegative. This pointwise comparison uses no measurability assumption.
+-/
+
+theorem oneOn_nonneg (E : Set Ω) (ω : Ω) : 0 ≤ oneOn E ω := by
+  by_cases h : ω ∈ E <;> simp [oneOn, h]
+
+end
+
+section
+omit [MeasurableSpace Ω]
+
+/-!
+
+**Lemma 21.42 · The upper indicator bound.** The indicator of any event is at most one at every outcome.
+
+**Proof.** Inside the event equality holds. Outside, the required inequality is zero at most one. This is the upper bound that applies to a single missing label, even though several labels may be missing together.
+-/
+
+theorem oneOn_le_one (E : Set Ω) (ω : Ω) : oneOn E ω ≤ 1 := by
+  by_cases h : ω ∈ E <;> simp [oneOn, h]
+
+end
+
+section
+omit [MeasurableSpace Ω]
+
+/-!
+
+**Lemma 21.43 · Where two indicators contribute.** The product of two event indicators equals the indicator of their intersection, including when both events coincide.
+
+**Proof.** When the outcome belongs to both sets the product is one. If it lies only in the first, only in the second or in neither, at least one factor is zero. These three cases are precisely the complement of the intersection.
+-/
+
+theorem oneOn_mul (E F : Set Ω) (ω : Ω) :
+    oneOn E ω * oneOn F ω = oneOn (E ∩ F) ω := by
+  by_cases h : ω ∈ E <;> by_cases k : ω ∈ F <;> simp [oneOn, h, k]
+
+end
+
+/-!
+
+**Lemma 21.44 · Finite mass and summable readings.** The indicator of a measurable set is integrable under any finite measure.
+
+**Proof.** The constant function one has absolute integral equal to the total mass, which is finite. Restrict it to the measurable set and extend it by zero on the complement. This preserves integrability and produces the required indicator.
+-/
+
+theorem oneOn_integrable [IsFiniteMeasure μ] {E : Set Ω}
+    (mE : MeasurableSet E) :
+    Integrable (oneOn E) μ :=
+  (integrable_const (1 : ℝ)).indicator mE
+
+/-!
+
+**Lemma 21.45 · The mass read by an indicator.** The integral of a measurable event indicator under a finite measure is the real mass of that event.
+
+**Proof.** Outside the set the integrand contributes zero. On the set it is the constant one, with integral one times the mass of the set. We use the real-valued integral under a finite measure here. Lean invokes the library formula, whose totalized convention for infinite mass is immaterial for probability measures.
+-/
+
+theorem oneOn_mean {E : Set Ω} (mE : MeasurableSet E) :
+    (∫ ω, oneOn E ω ∂μ) = μ.real E :=
+  integral_indicator_one mE
+
+noncomputable def missingCount (I : ℕ → Ω → α) (s : ℕ) (ω : Ω) : ℝ :=
+  ∑ a : α, oneOn (absent I s a) ω
+
+/-!
+
+**Proposition 21.46 · The first moment counts labels.** With measurable independent uniform draws, the expected missing count is m=rp.
+
+**Proof.** Write W as the finite sum over all labels of their missing-event indicators. Each term is integrable by measurability and finiteness of the probability law. Integrate term by term. Every summand contributes p by the indicator identity and the one-label calculation. There are r terms. Linearity is used on the indicators, which need not be independent.
+-/
+
+theorem missingCount_mean (I : ℕ → Ω → α) (im : ∀ j, Measurable (I j))
+    (ind : iIndepFun I μ) (law : ∀ j, HasLaw (I j)
+      (uniformOn Set.univ) μ) (s : ℕ) :
+    (∫ ω, missingCount I s ω ∂μ) =
+      (Fintype.card α : ℝ) * (1 - 1 / (Fintype.card α : ℝ)) ^ s := by
+  let : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  unfold missingCount
+  rw [integral_finsetSum _ (fun a _ => oneOn_integrable
+    (absent_measurable I im s a))]
+  simp_rw [oneOn_mean (absent_measurable I im s _),
+    absent_mass I ind law s]
+  simp [nsmul_eq_mul]
+
+/-!
+
+**Lemma 21.47 · A negative correlation estimate.** For r at least two and distinct a and b, the probability of missing both is at most p².
+
+**Proof.** The one-draw base 1−2/r is nonnegative. The square of 1−1/r exceeds this base by 1/r². Raise the comparison to the natural power s, which preserves it on nonnegative numbers. The right side becomes the square of p. Use the pair formula for the left side.
+-/
+
+theorem double_absent_bound (I : ℕ → Ω → α) (ind : iIndepFun I μ)
+    (law : ∀ j, HasLaw (I j) (uniformOn Set.univ) μ) (s : ℕ)
+    (hr : 2 ≤ Fintype.card α) (a b : α) (ab : a ≠ b) :
+    μ.real (absent I s a ∩ absent I s b) ≤ ((1 - 1 /
+      (Fintype.card α : ℝ)) ^ s)^2 := by
+  let r : ℝ := Fintype.card α
+  have r2 : 2 ≤ r := by
+    dsimp [r]
+    exact_mod_cast hr
+  have rp : 0 < r := by linarith
+  have hnon : 0 ≤ 1 - 2/r := by
+    rw [sub_nonneg, div_le_iff₀ rp, one_mul]
+    exact r2
+  have hcompare : 1 - 2/r ≤ (1 - 1/r)^2 := by
+    have hsq := sq_nonneg (1/r)
+    rw [div_eq_mul_inv 2, one_div] at *
+    nlinarith only [hsq]
+  rw [double_absent_mass I ind law s a b ab, ← pow_mul,
+    Nat.mul_comm s 2, pow_mul]
+  exact pow_le_pow_left₀ hnon hcompare s
+
+/-!
+
+**Proposition 21.48 · The diagonal costs just one mean.** For r at least two the second moment of W is at most m+m².
+
+**Proof.** Expand W² as a sum over ordered pairs of labels. The product identity converts each summand to a measurable intersection indicator, so both finite sums can be integrated. Fix one label. Its diagonal term has mass p. Each of the r−1 other terms is bounded by p². Adding the row bounds gives rp+r(r−1)p². This falls short of m+m² by rp², a nonnegative quantity. The distinction between r diagonal terms and the other ordered pairs is what preserves the linear contribution m.
+-/
+
+theorem missingCount_second (I : ℕ → Ω → α) (im : ∀ j, Measurable
+    (I j))
+    (ind : iIndepFun I μ) (law : ∀ j, HasLaw (I j)
+      (uniformOn Set.univ) μ)
+    (s : ℕ) (hr : 2 ≤ Fintype.card α) :
+    let m := (Fintype.card α : ℝ) * (1 - 1 / (Fintype.card α : ℝ)) ^ s
+    (∫ ω, (missingCount I s ω)^2 ∂μ) ≤ m + m^2 := by
+  let : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  let p := (1 - 1 / (Fintype.card α : ℝ)) ^ s
+  let r : ℝ := Fintype.card α
+  change (∫ ω, (missingCount I s ω)^2 ∂μ) ≤ r*p + (r*p)^2
+  have product (a b : α) : Integrable (oneOn
+    (absent I s a ∩ absent I s b)) μ :=
+    oneOn_integrable ((absent_measurable I im s a).inter
+      (absent_measurable I im s b))
+  have point (ω : Ω) :
+      (missingCount I s ω)^2 = ∑ a : α, ∑ b : α, oneOn
+        (absent I s a ∩ absent I s b) ω := by
+    simp only [missingCount, pow_two, Finset.sum_mul, Finset.mul_sum,
+      oneOn_mul]
+    exact Finset.sum_comm
+  simp only [point]
+  rw [integral_finsetSum _ (fun a _ =>
+    integrable_finsetSum _ (fun b _ => product a b))]
+  simp_rw [integral_finsetSum _ (fun b _ => product _ b),
+    oneOn_mean ((absent_measurable I im s _).inter
+      (absent_measurable I im s _))]
+  have boundRow (a : α) :
+      (∑ b : α, μ.real (absent I s a ∩ absent I s b)) ≤ p +
+        (r-1)*p^2 := by
+    have eqRow := Finset.sum_erase_add (s := (Finset.univ : Finset α))
+      (f := fun b => μ.real (absent I s a ∩ absent I s b))
+        (Finset.mem_univ a)
+    have eqDiag : μ.real (absent I s a ∩ absent I s a) = p := by
+      rw [Set.inter_self, absent_mass I ind law s a]
+    rw [eqDiag] at eqRow
+    rw [← eqRow, add_comm p]
+    apply add_le_add_left
+    calc
+      _ ≤ ∑ _b ∈ (Finset.univ : Finset α).erase a, p^2 :=
+        Finset.sum_le_sum (fun b hb =>
+          double_absent_bound I ind law s hr a b
+            (Finset.ne_of_mem_erase hb).symm)
+      _ = (r - 1)*p^2 := by
+        have hcard : (((Finset.univ : Finset α).erase a).card : ℝ) +
+          1 = r := by
+          dsimp [r]
+          exact_mod_cast (Finset.card_erase_add_one
+            (Finset.mem_univ a)).trans Finset.card_univ
+        rw [Finset.sum_const, nsmul_eq_mul, show
+          (((Finset.univ : Finset α).erase a).card : ℝ) =
+            r-1 by linarith]
+  calc
+    _ ≤ ∑ _ : α, (p + (r-1)*p^2) := Finset.sum_le_sum
+      (fun a _ => boundRow a)
+    _ = r * (p + (r-1)*p^2) := by simp [r, nsmul_eq_mul, mul_add]
+    _ ≤ _ := by
+      have r0 : 0 ≤ r := Nat.cast_nonneg _
+      nlinarith only [mul_nonneg r0 (sq_nonneg p)]
+
+section
+omit [DecidableEq α]
+
+/-!
+
+**Lemma 21.49 · Justifying the squared comparison.** The square of the missing count is integrable for every finite measure and every measurable sequence on the finite alphabet.
+
+**Proof.** Expand the square pointwise into the same double sum of intersection indicators. Each intersection is measurable and each indicator is integrable. Two applications of closure under finite sums prove the claim. This conclusion needs neither uniformity nor independence.
+-/
+
+theorem missingCount_square_integrable [IsFiniteMeasure μ]
+    (I : ℕ → Ω → α) (im : ∀ j, Measurable (I j)) (s : ℕ) :
+    Integrable (fun ω => (missingCount I s ω)^2) μ := by
+  have point (ω : Ω) :
+      (missingCount I s ω)^2 = ∑ a : α, ∑ b : α, oneOn
+        (absent I s a ∩ absent I s b) ω := by
+    simp only [missingCount, pow_two, Finset.sum_mul, Finset.mul_sum,
+      oneOn_mul]
+    exact Finset.sum_comm
+  simp only [point]
+  exact integrable_finsetSum _ (fun a _ => integrable_finsetSum _
+    (fun b _ =>
+    oneOn_integrable ((absent_measurable I im s a).inter
+      (absent_measurable I im s b))))
+
+end
+
+section
+omit [Fintype α] [DecidableEq α]
+
+/-!
+
+**Theorem 21.50 · Price of a support set.** Let an integrable real W with integrable square vanish off a measurable set E in a finite measure space. Suppose its integral is m≥0 and the integral of W² is at most m+m². Then E has mass at least m/(1+m).
+
+**Proof.** On E, expanding the nonnegative square of W−(1+m) gives 2(1+m)W ≤ W²+(1+m)². Outside E both W and the indicator of E vanish, so one inequality holds everywhere after multiplying the final constant by that indicator. Integrate it. Substituting the two moment bounds gives 2(1+m)m ≤ m+m²+(1+m)²μ(E), writing μ(E) for the mass of E. Subtract m+m² and divide by the positive square of 1+m. This argument also works for m=0 and never divides by m.
+-/
+
+theorem riskFromSquare [IsFiniteMeasure μ] {E : Set Ω}
+    (mE : MeasurableSet E)
+    {W : Ω → ℝ} (hW : Integrable W μ) (h2 : Integrable
+      (fun ω => (W ω)^2) μ)
+    (support : ∀ ω ∉ E, W ω = 0) {m : ℝ} (hm : 0 ≤ m)
+    (mean : (∫ ω, W ω ∂μ) = m) (second : (∫ ω, (W ω)^2 ∂μ) ≤ m + m^2)
+      :
+    m / (1 + m) ≤ μ.real E := by
+  have pos : 0 < 1 + m := by linarith
+  have bound (ω : Ω) :
+      (2*(1+m))*W ω ≤ (W ω)^2 + (1+m)^2 * oneOn E ω := by
+    by_cases h : ω ∈ E
+    · have he : oneOn E ω = 1 := by simp [oneOn, h]
+      rw [he]
+      nlinarith only [sq_nonneg (W ω - (1+m))]
+    · simp [oneOn, h, support ω h]
+  have ie := (oneOn_integrable (μ := μ) mE).const_mul ((1+m)^2)
+  have hi := integral_mono (hW.const_mul (2*(1+m))) (h2.add ie) bound
+  change (∫ ω, (2*(1+m))*W ω ∂μ) ≤ ∫ ω, (W ω)^2 +
+    (1+m)^2 * oneOn E ω ∂μ at hi
+  rw [integral_const_mul, mean, integral_add h2 ie,
+    integral_const_mul, oneOn_mean mE] at hi
+  apply (div_le_iff₀ pos).2
+  apply le_of_mul_le_mul_left _ pos
+  nlinarith only [hi, second]
+
+end
+
+/-!
+
+**Corollary 21.51 · Turn a failure allowance into a mean allowance.** Let r≥2. Suppose the draws are measurable, independent and uniform. Outside a measurable exception set E of probability at most δ<1, every label occurs in the first s draws. Then the expected number of missing labels, r times (1−1/r) raised to s, is at most δ/(1−δ).
+
+**Proof.** Fix an outcome outside E. Each label occurs at some index of the prefix. Every indicator in W is therefore zero. The first and second moments just computed meet the hypotheses of the support bound. Hence m/(1+m) ≤ δ. Multiplying by 1+m gives m ≤ δ+δm. Move the term δm to the left and divide by the positive number 1−δ. This produces the expected-miss premise without assuming that coverage is sufficient for an embedding.
+-/
+
+theorem missBudgetFromFailure (I : ℕ → Ω → α) (im : ∀ j, Measurable
+    (I j))
+    (ind : iIndepFun I μ) (law : ∀ j, HasLaw (I j)
+      (uniformOn Set.univ) μ)
+    (s : ℕ) (hr : 2 ≤ Fintype.card α) {E : Set Ω}
+      (mE : MeasurableSet E)
+    (hit : ∀ ω ∉ E, ∀ a, ∃ j ∈ Finset.range s, I j ω = a)
+    {δ : ℝ} (hd : δ < 1) (risk : μ.real E ≤ δ) :
+    (Fintype.card α : ℝ) * (1 - 1 / (Fintype.card α : ℝ)) ^ s ≤ δ /
+      (1-δ) := by
+  let : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  let r : ℝ := Fintype.card α
+  let m := r * (1-1/r)^s
+  have r2 : 2 ≤ r := by
+    dsimp [r]
+    exact_mod_cast hr
+  have rp : 0 < r := by linarith
+  have hm : 0 ≤ m := mul_nonneg rp.le (pow_nonneg
+    (sub_nonneg.mpr ((div_le_iff₀ rp).2 (by linarith))) s)
+  have integ : Integrable (missingCount I s) μ :=
+    integrable_finsetSum _ (fun a _ => oneOn_integrable
+      (absent_measurable I im s a))
+  have vanish (ω : Ω) (hω : ω ∉ E) : missingCount I s ω = 0 := by
+    refine Finset.sum_eq_zero fun a _ => ?_
+    obtain ⟨j,hj,h⟩ := hit ω hω a
+    have hn : ω ∉ absent I s a := fun e => e j hj h
+    simp [oneOn, hn]
+  have lower := riskFromSquare mE integ
+    (missingCount_square_integrable I im s)
+    vanish hm (missingCount_mean I im ind law s)
+      (missingCount_second I im ind law s hr)
+  have upper := (div_le_iff₀ (show 0 < 1 + m by linarith)).1
+    (lower.trans risk)
+  change m ≤ δ / (1-δ)
+  apply (le_div_iff₀ (sub_pos.mpr hd)).2
+  nlinarith only [upper]
+
+/-!
+
+**Theorem 21.52 · A necessary budget for the balanced block embedding.** Suppose r≥2 and the block labels are independent, uniform and measurable. On the complement of a measurable event of probability at most δ, assume that for every vector x the rescaled sampled energy r/s times the sum of its sampled coordinate squares is at least (1−ε) times its squared norm. For s positive, ε<1 and 0<δ<1, both lower bounds of Theorem 21.9 follow.
+
+**Proof.** Fix a successful outcome and any label a. Test the lower inequality at the vector that equals one at a and zero elsewhere. Its squared norm is one. If a had been missed, every sampled square would be zero. The lower inequality would give 1−ε ≤ 0, contradicting ε<1. Thus every label occurs at every successful outcome. Apply the preceding corollary, then Theorem 21.9. Explicitly, s is at least log(r(1−δ)/δ) divided by log(r/(r−1)), and also at least (r−1)log(r(1−δ)/δ). The upper embedding inequality has played no part. The formal implication remains true with totalized division at s=0 because the stated success premise is then impossible.
+-/
+
+theorem blockSampleNecessary (I : ℕ → Ω → α) (im : ∀ j, Measurable
+    (I j))
+    (ind : iIndepFun I μ) (law : ∀ j, HasLaw (I j)
+      (uniformOn Set.univ) μ)
+    (s : ℕ) (hr : 2 ≤ Fintype.card α) {E : Set Ω}
+      (mE : MeasurableSet E)
+    {ε δ : ℝ} (he : ε < 1) (hd : 0 < δ) (hd1 : δ < 1) (risk : μ.real E
+      ≤ δ)
+    (good : ∀ ω ∉ E, ∀ x : α → ℝ,
+      (1-ε) * (∑ a, (x a)^2) ≤ (Fintype.card α : ℝ)/(s:ℝ) *
+         ∑ j ∈ Finset.range s, (x (I j ω))^2) :
+    let r : ℝ := Fintype.card α
+    Real.log (r*(1-δ)/δ) / Real.log (r/(r-1)) ≤ (s:ℝ) ∧
+      (r-1)*Real.log (r*(1-δ)/δ) ≤ (s:ℝ) := by
+  have hit (ω : Ω) (hω : ω ∉ E) (a : α) : ∃ j ∈ Finset.range s,
+    I j ω = a := by
+    by_contra hn
+    have miss (j : ℕ) (hj : j ∈ Finset.range s) : I j ω ≠ a :=
+      fun h => hn ⟨j,hj,h⟩
+    let x (b : α) : ℝ := if b = a then 1 else 0
+    have zero : (∑ j ∈ Finset.range s, (x (I j ω))^2) = 0 :=
+      Finset.sum_eq_zero fun j hj => by simp [x, miss j hj]
+    have unit : (∑ b, (x b)^2) = 1 := by simp [x, ite_pow]
+    have g := good ω hω x
+    rw [zero, unit, mul_zero, mul_one] at g
+    exact (sub_pos.mpr he).not_ge g
+  have two : (2:ℝ) ≤ (Fintype.card α : ℝ) := by exact_mod_cast hr
+  exact necessaryLogarithmicRows _ δ s (by linarith) hd hd1
+    (missBudgetFromFailure I im ind law s hr mE hit hd1 risk)
+
+end
+
+section
+
+variable {α : Type*} [Fintype α] [DecidableEq α]
+
+noncomputable def repeatedAxis {m : ℕ} (u : α × Fin m)
+    (a : α) : ℝ :=
+  if u.1 = a then 1 / Real.sqrt m else 0
+
+/-!
+
+## Returning from counts to rows
+
+The preceding bound concerns a sequence of labels. We now check why those labels suffice for the repeated identity matrix. Write a row as a pair consisting of a label and a copy number. For a fixed label a, its column has the value 1/√m at every copy of a and zero elsewhere.
+
+**Lemma 21.53 · Column inner products.** With m positive copies per label, the inner product of columns a and b is one if the labels agree and zero otherwise.
+
+**Proof.** Sum first over labels and then over copy numbers. Only the label a can contribute. If b differs from a, the second factor vanishes there. If b equals a, each of the m surviving terms is the square of 1/√m, hence 1/m. The column has squared length one. The calculation uses positivity of m when cancelling the denominator.
+-/
+
+theorem repeatedAxisGram {m : ℕ} (hm : 0 < m) (a b : α) :
+    (∑ u : α × Fin m, repeatedAxis u a * repeatedAxis u b) =
+      if a = b then (1:ℝ) else 0 := by
+  have hp : (0:ℝ) < m := by exact_mod_cast hm
+  have e : (1 / Real.sqrt (m:ℝ))^2 = 1 / (m:ℝ) := by
+    rw [div_pow, Real.sq_sqrt hp.le, one_pow]
+  rw [Fintype.sum_prod_type_right]
+  have per (j : Fin m) :
+      (∑ i : α, repeatedAxis (i,j) a * repeatedAxis (i,j) b) =
+        if a = b then 1 / (m:ℝ) else 0 := by
+    rw [Finset.sum_eq_single a]
+    · by_cases h : a = b
+      · subst b
+        simpa [repeatedAxis, sq] using e
+      · simp [repeatedAxis, h]
+    · intro i _ ha
+      simp [repeatedAxis, ha]
+    · simp
+  simp_rw [per]
+  rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ,
+    Fintype.card_fin]
+  split <;> simp [hp.ne']
+
+/-!
+
+**Lemma 21.54 · The law of one row.** Suppose r and m are positive. Every row has squared length 1/m. Its length squared divided by r equals the uniform row mass 1/(rm). Its length squared multiplied by the number of rows and divided by r equals one.
+
+**Proof.** Only one coordinate of the row is nonzero. Square its entry and use the square root identity. There are rm rows. Substituting 1/m into the two ratios gives the claimed probability and normalized score. Since the latter is one at every row, the maximum defining coherence equals one.
+-/
+
+theorem repeatedAxisWeights {m : ℕ} (hm : 0 < m)
+    (hr : 0 < Fintype.card α) (u : α × Fin m) :
+    let r : ℝ := Fintype.card α
+    let l := ∑ a : α, (repeatedAxis u a)^2
+    l = 1 / (m:ℝ) ∧ l / r = 1 / (r * m) ∧
+      (r * m) * l / r = 1 := by
+  have hp : (0:ℝ) < m := by exact_mod_cast hm
+  have rp : (0:ℝ) < Fintype.card α := by exact_mod_cast hr
+  have val : (∑ a : α, (repeatedAxis u a)^2) = 1 / (m:ℝ) := by
+    rw [Finset.sum_eq_single u.1]
+    · simp [repeatedAxis, Real.sq_sqrt hp.le]
+    · intro i _ hi
+      simp [repeatedAxis, Ne.symm hi]
+    · simp
+  dsimp only
+  rw [val]
+  refine ⟨rfl, ?_, ?_⟩ <;> field_simp
+
+/-!
+
+**Theorem 21.55 · Energy of the actual sample.** For any list of s sampled rows, the squared response energy rescaled by rm/s equals r/s times the sum of the squared coordinates at the chosen labels. The sample may contain repetitions.
+
+**Proof.** In each inner product only the observed label survives. Its squared response is the squared coordinate divided by m. Move that common denominator outside the finite sum. It cancels the multiplicity m in the rescaling factor. The calculation holds separately for each input vector and each sample.
+-/
+
+theorem repeatedAxisEnergy {m s : ℕ} (hm : 0 < m) (hs : 0 < s)
+    (J : Fin s → α × Fin m) (x : α → ℝ) :
+    let r : ℝ := Fintype.card α
+    r * m / s *
+      (∑ j, (∑ a : α, repeatedAxis (J j) a * x a)^2) =
+      r / s * ∑ j, (x (J j).1)^2 := by
+  have hp : (0:ℝ) < m := by exact_mod_cast hm
+  have sp : (0:ℝ) < s := by exact_mod_cast hs
+  have read (j : Fin s) :
+      (∑ a : α, repeatedAxis (J j) a * x a)^2 =
+        (x (J j).1)^2 / (m:ℝ) := by
+    rw [Finset.sum_eq_single (J j).1]
+    · simp [repeatedAxis, mul_pow, Real.sq_sqrt hp.le,
+        div_eq_mul_inv, mul_comm]
+    · intro i _ hi
+      simp [repeatedAxis, Ne.symm hi]
+    · simp
+  simp_rw [read]
+  simp_rw [div_eq_mul_inv]
+  rw [← Finset.sum_mul]
+  simp only [← div_eq_mul_inv]
+  field_simp
+
+end
+
+section
+
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+
+/-!
+
+## The two bounds on one probability space
+
+The square in Theorem 21.50 gives a useful answer without dividing by a moment. For a positive mean a, retaining the exact second moment q improves the lower bound whenever 0 < q < a+a². Proposition 21.69 proves the strict comparison. We first prove the support inequality directly on the space of draws.
+
+**Lemma 21.56 · Cauchy–Schwarz on the support.** In a finite measure space suppose W and its square are integrable. If W vanishes outside a measurable set E, the square of its integral is at most the mass of E times the integral of W².
+
+**Proof.** Write b for the mass of E and m for the integral of W. If b vanishes, W is zero almost everywhere. Now suppose b is positive. Apply the proof of Cauchy–Schwarz by expanding the square of bW minus m times the indicator of E. The cross term uses W times this indicator, which is W even outside E. The indicator squared is itself. Integrating gives 2bm² ≤ b²∫W² + m²b. Subtract m²b and divide by b. No positivity assumption on W is needed.
+-/
+
+theorem supportCauchy [IsFiniteMeasure μ] {E : Set Ω}
+    (mE : MeasurableSet E) {W : Ω → ℝ} (hW : Integrable W μ)
+    (h2 : Integrable (fun ω => (W ω)^2) μ)
+    (hs : ∀ ω ∉ E, W ω = 0) :
+    (∫ ω, W ω ∂μ)^2 ≤ μ.real E * ∫ ω, (W ω)^2 ∂μ := by
+  let b := μ.real E
+  let m := ∫ ω, W ω ∂μ
+  rcases (measureReal_nonneg (μ := μ) (s := E)).eq_or_lt with h | h
+  · have null : μ E = 0 :=
+      (measureReal_eq_zero_iff (measure_ne_top _ _)).mp h.symm
+    have ae : W =ᵐ[μ] fun _ => (0:ℝ) := by
+      apply ae_iff.mpr
+      refine measure_mono_null ?_ null
+      intro ω hn
+      by_contra e
+      exact hn (hs ω e)
+    rw [integral_congr_ae ae, integral_zero, ← h]
+    simp
+  have point (ω : Ω) :
+      2*b*m*W ω ≤ b^2 * (W ω)^2 + m^2 * oneOn E ω := by
+    by_cases hw : ω ∈ E
+    · have he : oneOn E ω = 1 := by simp [oneOn, hw]
+      rw [he]
+      nlinarith only [sq_nonneg (b*W ω - m)]
+    · simp [oneOn, hw, hs ω hw]
+  have hw := h2.const_mul (b^2)
+  have he := (oneOn_integrable (μ := μ) mE).const_mul (m^2)
+  have H := integral_mono (hW.const_mul (2*b*m))
+    (hw.add he) point
+  change (∫ ω, 2*b*m*W ω ∂μ) ≤
+    ∫ ω, b^2 * (W ω)^2 + m^2 * oneOn E ω ∂μ at H
+  rw [integral_const_mul, integral_add hw he, integral_const_mul,
+    integral_const_mul, oneOn_mean mE] at H
+  apply le_of_mul_le_mul_left _ h
+  dsimp only [b, m] at H
+  nlinarith only [H]
+
+/-!
+
+**Theorem 21.57 · The chance of a missing direction.** Take s independent uniform draws on r≥2 labels. Write a for r times (1−1/r) raised to s. The probability of missing at least one label lies between a/(1+a) and a.
+
+**Proof.** Let E be the union of the individual miss events. Each has probability (1−1/r) raised to s. The union bound therefore gives a. For the other direction the missing count is zero off E and has mean a. Its second moment is at most a+a². The preceding lemma gives a² ≤ Pr(E)·(a+a²). Since r≥2 and s is finite, a is positive, so cancelling a gives a ≤ Pr(E)·(1+a). Divide by 1+a.
+-/
+
+theorem missingSandwich {α : Type*} [Fintype α] [DecidableEq α]
+    [MeasurableSpace α] [MeasurableSingletonClass α]
+    (I : ℕ → Ω → α) (im : ∀ j, Measurable (I j))
+    (ind : iIndepFun I μ)
+    (law : ∀ j, HasLaw (I j) (uniformOn Set.univ) μ)
+    (s : ℕ) (hr : 2 ≤ Fintype.card α) :
+    let r : ℝ := Fintype.card α
+    let a := r * (1-1/r)^s
+    let E := ⋃ i, absent I s i
+    a / (1 + a) ≤ μ.real E ∧ μ.real E ≤ a := by
+  let : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  let r : ℝ := Fintype.card α
+  let a := r * (1-1/r)^s
+  let E := ⋃ i, absent I s i
+  have r2 : 2 ≤ r := by
+    dsimp [r]
+    exact_mod_cast hr
+  have rp : 0 < r := by linarith
+  have ha : 0 < a := mul_pos rp (pow_pos
+    (sub_pos.mpr ((div_lt_iff₀ rp).mpr (by linarith))) s)
+  have mE : MeasurableSet E :=
+    MeasurableSet.iUnion (absent_measurable I im s)
+  have integrable : Integrable (missingCount I s) μ :=
+    integrable_finsetSum _ (fun i _ =>
+      oneOn_integrable (absent_measurable I im s i))
+  have support (ω : Ω) (hω : ω ∉ E) :
+      missingCount I s ω = 0 := by
+    refine Finset.sum_eq_zero fun i _ => ?_
+    have hi : ω ∉ absent I s i :=
+      fun h => hω (Set.mem_iUnion.mpr ⟨i, h⟩)
+    simp [oneOn, hi]
+  have cs := supportCauchy mE integrable
+    (missingCount_square_integrable I im s) support
+  rw [missingCount_mean I im ind law s] at cs
+  have bound : a^2 ≤ μ.real E * (a + a^2) :=
+    cs.trans (mul_le_mul_of_nonneg_left
+      (missingCount_second I im ind law s hr) measureReal_nonneg)
+  change a / (1+a) ≤ μ.real E ∧ μ.real E ≤ a
+  constructor
+  · apply (div_le_iff₀ (show 0 < 1+a by linarith)).mpr
+    apply le_of_mul_le_mul_left _ ha
+    nlinarith only [bound]
+  · have h := measureReal_iUnion_fintype_le
+      (μ := μ) (absent I s)
+    simp_rw [absent_mass I ind law s] at h
+    simpa [a, r] using h
+
+/-!
+
+**Corollary 21.58 · Quantifying agreement at small risk.** If a is nonnegative, the gap between the two bounds is a²/(1+a) and is at most a².
+
+**Proof.** Put the two quantities over the common positive denominator 1+a. The linear terms cancel. Dividing the remaining square by a number at least one can only reduce it.
+-/
+
+theorem missingBoundGap (a : ℝ) (ha : 0 ≤ a) :
+    a - a/(1+a) = a^2/(1+a) ∧ a - a/(1+a) ≤ a^2 := by
+  have hp : 0 < 1 + a := by linarith
+  have e : a - a/(1+a) = a^2/(1+a) := by
+    field_simp
+    ring
+  exact ⟨e, e.le.trans
+    (div_le_self (sq_nonneg _) (by linarith))⟩
+
+end
+
+section
+
+variable {α : Type*} [Fintype α] [DecidableEq α]
+
+/-!
+
+## Recovering the rank from the record of draws
+
+There are two distinct tests here. To be of full column rank the observed rows need only determine the input. To preserve lengths they must also weight the coordinates appropriately. Write a sampled row as its original pair of indices. The positive common normalization leaves the kernel unchanged, as Theorem 21.66 will verify.
+
+**Theorem 21.59 · Rank and coverage.** For a positive copy count, the unscaled rectangular sample has trivial kernel if and only if every label is present. This includes a sample of length zero.
+
+**Proof.** If the label a is absent, use the vector that is one at a and zero elsewhere. Every measured inner product vanishes, yet its value at a is one. Conversely, for any coordinate a, choose a row with label a. Its inner product with x is the value at a divided by the positive square root of the copy count. A zero observation forces that coordinate to vanish. Apply this to every coordinate.
+-/
+
+theorem repeatedAxisRank {m s : ℕ} (hm : 0 < m)
+    (J : Fin s → α × Fin m) :
+    (∀ x : α → ℝ,
+      (∀ j, (∑ a, repeatedAxis (J j) a * x a) = 0) → x = 0) ↔
+      ∀ a : α, ∃ j, (J j).1 = a := by
+  have hp := Real.sqrt_pos.2 (show (0:ℝ) < m by exact_mod_cast hm)
+  constructor
+  · intro test a
+    by_contra miss
+    let x (b : α) : ℝ := if b = a then 1 else 0
+    have hz (j : Fin s) : (∑ b, repeatedAxis (J j) b * x b) = 0 := by
+      have ne : (J j).1 ≠ a := fun e => miss ⟨j,e⟩
+      simp [x, repeatedAxis, ne]
+    have eq := congrFun (test x hz) a
+    simp [x] at eq
+  · intro see x hx
+    funext a
+    obtain ⟨j, hj⟩ := see a
+    have eq := hx j
+    simpa [repeatedAxis, hj, hp.ne'] using eq
+
+/-!
+
+**Proposition 21.60 · The sampled Gram entries.** Suppose the copy count and sample size are both positive. The inner product of two sample columns, multiplied by the number of rows of the original table divided by the sample size, is zero off the diagonal. At a diagonal label a it equals the number of occurrences of a times the rank divided by the sample size.
+
+**Proof.** Two different coordinates cannot be supported on the same observed row. For two copies of the same column a, each row with label a contributes 1/m and all other rows contribute zero. Filter the sample indices by this label and sum the constant 1/m. The rescaling cancels m. Filtering indices counts repeated observations separately.
+-/
+
+theorem repeatedAxisSampleGram {m s : ℕ} (hm : 0 < m) (hs : 0 < s)
+    (J : Fin s → α × Fin m) (a b : α) :
+    let r : ℝ := Fintype.card α
+    let N := (Finset.univ.filter fun j => (J j).1 = a).card
+    r * m / s *
+        (∑ j, repeatedAxis (J j) a * repeatedAxis (J j) b) =
+      if a = b then r * N / s else 0 := by
+  have hp : (0:ℝ) < m := by exact_mod_cast hm
+  have sp : (0:ℝ) < s := by exact_mod_cast hs
+  dsimp only
+  split
+  next h =>
+      subst b
+      have per (j : Fin s) :
+          repeatedAxis (J j) a * repeatedAxis (J j) a =
+            if (J j).1 = a then 1 / (m:ℝ) else 0 := by
+        by_cases ha : (J j).1 = a
+        · rw [← sq]
+          simp [repeatedAxis, ha, Real.sq_sqrt hp.le]
+        · simp [repeatedAxis, ha]
+      simp_rw [per]
+      rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
+      field_simp
+  next h =>
+      have per (j : Fin s) :
+          repeatedAxis (J j) a * repeatedAxis (J j) b = 0 := by
+        by_cases ha : (J j).1 = a
+        · simp [repeatedAxis, ha, h]
+        · simp [repeatedAxis, ha]
+      simp [per]
+
+end
+
+/-!
+
+## What fixed risk means quantitatively
+
+**Corollary 21.61 · An explicit rank threshold.** Suppose 0 < δ < 1 and r is at least two and at least the square of δ/(1−δ). Then the necessary bound from Theorem 21.52 implies a sample size of at least r log r divided by four.
+
+**Proof.** Set q equal to δ/(1−δ). Since q is positive and its square is at most r, the square of r/q is at least r. Taking logarithms yields log(r/q) at least half of log r. Also r−1 is at least r/2. Multiply the two nonnegative lower bounds and apply the necessary bound. The threshold may depend on the risk, but the factor one quarter does not.
+-/
+
+theorem fixedRiskThreshold (r δ : ℝ) (s : ℕ)
+    (hr : 2 ≤ r) (hd : 0 < δ) (hd1 : δ < 1)
+    (size : (δ / (1-δ))^2 ≤ r)
+    (lower : (r-1)*Real.log (r*(1-δ)/δ) ≤ (s:ℝ)) :
+    r * Real.log r / 4 ≤ (s:ℝ) := by
+  have rp : 0 < r := by linarith
+  have dm : 0 < 1-δ := by linarith
+  let q := δ / (1-δ)
+  have qp : 0 < q := div_pos hd dm
+  have bound : r ≤ (r/q)^2 := by
+    rw [div_pow]
+    apply (le_div_iff₀ (pow_pos qp 2)).mpr
+    simpa only [sq] using mul_le_mul_of_nonneg_left size rp.le
+  have log := Real.log_le_log rp bound
+  rw [Real.log_pow, show r/q = r*(1-δ)/δ by
+    dsimp [q]
+    field_simp] at log
+  norm_num at log
+  have u : 0 ≤ Real.log r := Real.log_nonneg (by linarith)
+  calc
+    _ = (r/2)*(Real.log r/2) := by ring
+    _ ≤ (r-1)*Real.log (r*(1-δ)/δ) :=
+      mul_le_mul (by linarith) (by linarith)
+        (by linarith) (by linarith)
+    _ ≤ _ := lower
+
+section
+
+variable {α Ω : Type*} [Fintype α] [DecidableEq α]
+  [MeasurableSpace α] [MeasurableSingletonClass α]
+  [MeasurableSpace Ω] {μ : Measure Ω}
+
+/-!
+
+## Two ways of choosing a sample size
+
+A bound on the time T until coverage can be used to select a sample size in advance. We compare this route with counting missing labels. Both calculations below concern the same event.
+
+**Lemma 21.62 · Locating the deadline.** Almost surely at least one label is absent from the first s draws exactly when the covering time is at least s+1.
+
+**Proof.** Work on the event of eventual coverage, which has probability one. The first covering prefix exists there. If its length is at most s, monotonicity of the seen set puts all labels in the prefix of length s. Conversely, if no label is absent, that prefix itself reaches the threshold, so the first covering prefix cannot have length greater than s. Negate the two statements and use the discreteness of time. The almost sure qualifier handles the zero fallback on paths that never cover the alphabet.
+-/
+
+theorem deadlineEvent (I : ℕ → Ω → α) (ind : iIndepFun I μ)
+    (im : ∀ j, Measurable (I j))
+    (law : ∀ j, HasLaw (I j) (uniformOn Set.univ) μ)
+    (s : ℕ) :
+    (⋃ a, absent I s a) =ᵐ[μ]
+      {ω | s+1 ≤ clockTime I ω (Fintype.card α)} := by
+  filter_upwards [uniformCoverage_eventual I ind im law] with ω h
+  let r := Fintype.card α
+  let T := clockTime I ω r
+  have hit : ClockHit I ω r T := clockTime_hit (covered_hit h le_rfl)
+  change ω ∈ (⋃ a, absent I s a) ↔ s+1 ≤ T
+  constructor
+  · intro hm
+    obtain ⟨a, ha⟩ := Set.mem_iUnion.mp hm
+    by_contra ht
+    have le : T ≤ s := by omega
+    have eq : seenLabels I ω T = Finset.univ :=
+      Finset.eq_univ_of_card _ (le_antisymm (Finset.card_le_univ _)
+        hit.1)
+    have mem : a ∈ seenLabels I ω s :=
+      seenLabels_mono I ω le (by rw [eq]; exact Finset.mem_univ _)
+    obtain ⟨j,hj,hja⟩ := Finset.mem_image.mp mem
+    exact ha j hj hja
+  · intro ht
+    by_contra absentNone
+    have eq : seenLabels I ω s = Finset.univ := by
+      ext a
+      simp only [Finset.mem_univ, iff_true, seenLabels,
+        Finset.mem_image]
+      by_contra no
+      exact absentNone (Set.mem_iUnion.mpr
+        ⟨a, fun j hj e => no ⟨j,hj,e⟩⟩)
+    have small := hit.2 s ht
+    rw [eq, Finset.card_univ] at small
+    exact (lt_irrefl r) small
+
+/-!
+
+**Theorem 21.63 · Using the mean clock.** For a nonempty finite alphabet the probability of missing a label in the first s draws is at most r(1+log r)/(s+1).
+
+**Proof.** The nonnegative clock has finite integral. Indeed its real mean is bounded below by the strictly positive r log(r+1), whereas an infinite extended integral would have real projection zero. On the event in Lemma 21.62 the clock is at least s+1. Markov's inequality bounds the product of s+1 and the probability of this event by the clock mean. Apply Theorem 21.37 and divide by s+1. Thus even when s is zero the formula is defined.
+-/
+
+theorem coverageByMarkov (I : ℕ → Ω → α) (ind : iIndepFun I μ)
+    (im : ∀ j, Measurable (I j))
+    (law : ∀ j, HasLaw (I j) (uniformOn Set.univ) μ)
+    (s : ℕ) (hr : 0 < Fintype.card α) :
+    let r : ℝ := Fintype.card α
+    μ.real (⋃ a, absent I s a) ≤ r*(1+Real.log r)/((s:ℝ)+1) := by
+  let r := Fintype.card α
+  let f (ω : Ω) : ℝ≥0∞ := clockTime I ω r
+  have rp : (0:ℝ) < r := by exact_mod_cast hr
+  have lp : 0 < Real.log ((r+1:ℕ):ℝ) := by
+    apply Real.log_pos
+    push_cast
+    linarith
+  have b := coverageClock_bounds I ind im law
+  have finite : (∫⁻ ω, f ω ∂μ) ≠ ∞ := by
+    have pos : 0 < (∫⁻ ω, f ω ∂μ).toReal :=
+      lt_of_lt_of_le (mul_pos rp lp) b.1
+    intro e
+    rw [e, ENNReal.toReal_top] at pos
+    exact (lt_irrefl _) pos
+  have hf : AEMeasurable f μ :=
+    coverageClock_aemeasurable I ind im law
+  have t := mul_meas_ge_le_lintegral₀ hf ((s+1:ℕ):ℝ≥0∞)
+  have m := (ENNReal.toReal_mono finite t).trans b.2
+  have event : {ω | ((s+1:ℕ):ℝ≥0∞) ≤ f ω} =
+      {ω | s+1 ≤ clockTime I ω r} := by
+    ext ω
+    change ((s+1:ℕ):ℝ≥0∞) ≤ (clockTime I ω r : ℝ≥0∞) ↔
+      s+1 ≤ clockTime I ω r
+    exact Nat.cast_le
+  rw [event, ENNReal.toReal_mul, ENNReal.toReal_natCast] at m
+  rw [measureReal_congr (deadlineEvent I ind im law s)]
+  apply (le_div_iff₀ (by positivity : 0 < (s:ℝ)+1)).mpr
+  rw [mul_comm]
+  simpa only [Measure.real, Nat.cast_add, Nat.cast_one] using m
+
+/-!
+
+**Theorem 21.64 · Two sufficient budgets for coverage.** Take r at least two and 0 < δ < 1. Each of the following conditions suffices to make the probability of at least one missing label at most δ. The clock condition is s+1 ≥ r(1+log r)/δ. The counting condition is s ≥ r log(r/δ).
+
+**Proof.** Under the clock condition multiply by δ and divide by s+1 in Theorem 21.63. For the other condition give each label a miss allowance of δ/r. This lies strictly between zero and one. Corollary 17.17 applied with this allowance puts the miss probability of each label strictly below δ/r. The upper bound from Theorem 21.57 adds the r probabilities. Their sum is less than δ. Neither bound controls the spread of the nonzero Gram entries.
+-/
+
+theorem eitherCoverageBudget (I : ℕ → Ω → α)
+    (ind : iIndepFun I μ) (im : ∀ j, Measurable (I j))
+    (law : ∀ j, HasLaw (I j) (uniformOn Set.univ) μ)
+    (s : ℕ) (hr : 2 ≤ Fintype.card α)
+    {δ : ℝ} (hd : 0 < δ) (hd1 : δ < 1) :
+    let r : ℝ := Fintype.card α
+    r*(1+Real.log r)/δ ≤ (s:ℝ)+1 ∨
+      r*Real.log (r/δ) ≤ (s:ℝ) →
+      μ.real (⋃ a, absent I s a) ≤ δ := by
+  let r : ℝ := Fintype.card α
+  have two : 2 ≤ r := by
+    dsimp [r]
+    exact_mod_cast hr
+  have rp : 0 < r := by linarith
+  dsimp only
+  rintro (clock | count)
+  · apply (coverageByMarkov I ind im law s (by omega)).trans
+    apply (div_le_iff₀ (by positivity : 0 < (s:ℝ)+1)).mpr
+    rw [mul_comm δ]
+    exact (div_le_iff₀ hd).mp clock
+  · have dp := div_pos hd rp
+    have du : δ/r < 1 := (div_lt_iff₀ rp).mpr (by linarith)
+    have h := (rsMissLogBudget r (δ/r) (by linarith) dp du s).2
+    rw [one_div, inv_div] at h
+    have miss : (1-1/r)^s < δ/r := by
+      rw [show 1-1/r = (r-1)/r by field_simp]
+      exact h count
+    apply (missingSandwich I im ind law s hr).2.trans
+    have bound := (lt_div_iff₀ rp).mp miss
+    simpa only [mul_comm] using bound.le
+
+end
+
+section
+
+variable {α Ω : Type*} [Fintype α] [DecidableEq α]
+
+/-!
+
+## Returning to the original sampling space
+
+The experiment on labels discards the copy index of a sampled row. The next steps check that this simplification preserves the hypotheses of the probability calculation.
+
+**Lemma 21.65 · Coherence of the repeated frame.** On a nonempty alphabet with a positive copy count, the supremum of the normalized leverage scores is one.
+
+**Proof.** By Lemma 21.54 the normalized score at every row is one. A row exists since there is both a label and a copy. The supremum of the constant family over these rows is its common value.
+-/
+
+theorem repeatedAxisCoherence {m : ℕ} (hm : 0 < m)
+    (hr : 0 < Fintype.card α) :
+    let r : ℝ := Fintype.card α
+    (⨆ u : α × Fin m, r*m*(∑ a, (repeatedAxis u a)^2)/r) = 1 := by
+  let : Nonempty α := Fintype.card_pos_iff.mp hr
+  let : Nonempty (Fin m) := ⟨⟨0,hm⟩⟩
+  have point (u : α × Fin m) :
+      (Fintype.card α : ℝ)*m*(∑ a, (repeatedAxis u a)^2) /
+        Fintype.card α = 1 :=
+    (repeatedAxisWeights hm hr u).2.2
+  dsimp only
+  simp_rw [point]
+  exact ciSup_const
+
+/-!
+
+**Theorem 21.66 · Rescaling and the kernel.** For any nonzero real multiplier c, the sample with all rows multiplied by c has full column rank if and only if every label is present.
+
+**Proof.** For each input vector, distributivity pulls c out of each observed sum. A product with this multiplier is zero exactly when the other factor is zero. Hence the two kernel tests agree for every input vector. Apply Theorem 21.59.
+-/
+
+theorem scaledAxisRank {m s : ℕ} (hm : 0 < m)
+    (J : Fin s → α × Fin m) {c : ℝ} (hc : c ≠ 0) :
+    (∀ x : α → ℝ,
+      (∀ j, (∑ a, c * repeatedAxis (J j) a * x a) = 0) → x = 0) ↔
+      ∀ a : α, ∃ j, (J j).1 = a := by
+  rw [← repeatedAxisRank hm J]
+  have point (x : α → ℝ) (j : Fin s) :
+      (∑ a, c * repeatedAxis (J j) a * x a) = 0 ↔
+      (∑ a, repeatedAxis (J j) a * x a) = 0 := by
+    simp_rw [mul_assoc c]
+    rw [← Finset.mul_sum]
+    simp [hc]
+  simp_rw [point]
+
+variable [MeasurableSpace α] [MeasurableSingletonClass α]
+omit [DecidableEq α]
+
+/-!
+
+**Lemma 21.67 · A projected uniform row.** A row drawn uniformly among all pairs projects to a uniform label if the label type is nonempty and the copy count is positive.
+
+**Proof.** Compare the measures on singletons. The inverse image of the singleton containing a is the set of all pairs with first coordinate a. There are exactly m of these among rm equiprobable rows, so the inverse image has mass 1/r. This agrees with the uniform measure on the label singleton. Since every set of labels is a finite union of disjoint singletons, the measures agree on all sets.
+-/
+
+theorem uniformRowLabel {m : ℕ} (hm : 0 < m)
+    (hr : 0 < Fintype.card α) :
+    HasLaw (Prod.fst : α × Fin m → α)
+      (uniformOn Set.univ) (uniformOn Set.univ) := by
+  classical
+  let : Nonempty α := Fintype.card_pos_iff.mp hr
+  let : Nonempty (Fin m) := ⟨⟨0,hm⟩⟩
+  have hp : (0:ℝ) < m := by exact_mod_cast hm
+  have rp : (0:ℝ) < Fintype.card α := by exact_mod_cast hr
+  refine ⟨measurable_fst.aemeasurable, ?_⟩
+  apply MeasureTheory.ext_iff_measureReal_singleton.mpr
+  intro a
+  let S : Finset (α × Fin m) :=
+    ({a} : Finset α) ×ˢ (Finset.univ : Finset (Fin m))
+  have fibre : (Prod.fst : α × Fin m → α) ⁻¹' {a} =
+      (S : Set (α × Fin m)) := by
+    ext x
+    simp only [Set.mem_preimage, Set.mem_singleton_iff, S,
+      Finset.mem_coe, Finset.mem_product, Finset.mem_singleton,
+      Finset.mem_univ, and_true]
+  rw [Measure.real, Measure.map_apply measurable_fst
+    (measurableSet_singleton a), fibre, uniformOn_univ,
+    Measure.count_apply_finset, Measure.real, uniformOn_univ,
+    Measure.count_singleton, ENNReal.toReal_div, ENNReal.toReal_div]
+  simp only [S, Finset.card_product, Finset.card_singleton,
+    Finset.card_univ, Fintype.card_fin, Fintype.card_prod,
+    one_mul, ENNReal.toReal_natCast, ENNReal.toReal_one,
+    Nat.cast_mul, ENNReal.toReal_mul]
+  field_simp
+
+/-!
+
+**Theorem 21.68 · The experiment after forgetting the copy.** For independent measurable uniform row draws, the sequence of first coordinates consists of independent measurable uniform labels.
+
+**Proof.** Projection is measurable. Compose each random row with this map. Independence is preserved by applying a measurable function separately to each draw. Composition of the row law with Lemma 21.67 identifies each projected law. There is no conditioning on how often a label appears.
+-/
+
+theorem projectedRows {m : ℕ} (hm : 0 < m)
+    (hr : 0 < Fintype.card α)
+    [MeasurableSpace Ω] {μ : Measure Ω}
+    (J : ℕ → Ω → α × Fin m) (meas : ∀ j, Measurable (J j))
+    (ind : iIndepFun J μ)
+    (law : ∀ j, HasLaw (J j) (uniformOn Set.univ) μ) :
+    let I := fun j ω => (J j ω).1
+    (∀ j, Measurable (I j)) ∧ iIndepFun I μ ∧
+      ∀ j, HasLaw (I j) (uniformOn Set.univ) μ := by
+  refine ⟨fun j => (meas j).fst, ?_, ?_⟩
+  · exact ind.comp (γ := fun _ => α) (fun _ => Prod.fst)
+      (fun _ => measurable_fst)
+  · exact fun j => (uniformRowLabel hm hr).fun_comp (law j)
+
+end
+
+/-!
+
+**Proposition 21.69 · Keeping the second moment.** Suppose the first moment a and second moment q are positive, q is strictly below a+a² and the support inequality a² ≤ bq holds for an event of mass b. Then a/(1+a) is strictly smaller than a²/q, which is at most b.
+
+**Proof.** Multiply the strict moment bound by a. Expanding the right side gives a² times 1+a. Divide by the two positive denominators. For the other comparison divide the support inequality by q. Thus an exact second moment can improve the lower estimate.
+-/
+
+theorem exactSupportImprovement (a q b : ℝ)
+    (ha : 0 < a) (hq : 0 < q) (sharp : q < a+a^2)
+    (support : a^2 ≤ b*q) :
+    a/(1+a) < a^2/q ∧ a^2/q ≤ b := by
+  refine ⟨?_, (div_le_iff₀ hq).mpr support⟩
+  apply (div_lt_div_iff₀ (by linarith : 0 < 1+a) hq).mpr
+  nlinarith only [mul_lt_mul_of_pos_left sharp ha]
+
+/-!
+
+## A lower bound stated for the sampled matrix
+
+**Theorem 21.70 · The logarithm survives perfect balance.** Take r at least two and a positive number m of copies of each scaled coordinate row. Take the first s draws of an independent sequence of uniform rows, with s positive. Each draw uses replacement. Fix 0 < δ < 1 and ε < 1. Outside a measurable exceptional event of probability at most δ, suppose that for every x the observed squared energy multiplied by rm/s is at least (1−ε) times its original squared norm. If r is at least the square of δ/(1−δ), then s is at least r log r divided by four.
+
+**Proof.** Forget the copy index on every draw. By Theorem 21.68 the resulting labels are measurable, independent and uniform. Keep the same exceptional event. Fix one outcome outside it and one vector. Theorem 21.55 writes the normalized energy as r/s times the sum of its squared coordinates at the observed labels. Indexing the s draws by the integers from zero through s−1 gives exactly the lower inequality of Theorem 21.52. Its second conclusion bounds s below by (r−1) log(r(1−δ)/δ). Apply Corollary 21.61. This argument lets the tested vector depend on the outcome precisely because the lower inequality holds simultaneously for all vectors on each good outcome.
+-/
+
+theorem balancedFrameLowerBound {α Ω : Type*}
+    [Fintype α] [DecidableEq α] [MeasurableSpace α]
+    [MeasurableSingletonClass α] [MeasurableSpace Ω]
+    {μ : Measure Ω} {m s : ℕ} (hm : 0 < m) (hs : 0 < s)
+    (hr : 2 ≤ Fintype.card α)
+    (J : ℕ → Ω → α × Fin m) (jm : ∀ j, Measurable (J j))
+    (ind : iIndepFun J μ)
+    (law : ∀ j, HasLaw (J j) (uniformOn Set.univ) μ)
+    {E : Set Ω} (mE : MeasurableSet E)
+    {ε δ : ℝ} (he : ε < 1) (hd : 0 < δ) (hd1 : δ < 1)
+    (risk : μ.real E ≤ δ)
+    (threshold : (δ/(1-δ))^2 ≤ (Fintype.card α : ℝ))
+    (good : ∀ ω ∉ E, ∀ x : α → ℝ,
+      (1-ε) * (∑ a, (x a)^2) ≤ (Fintype.card α : ℝ)*m/s *
+        ∑ j : Fin s, (∑ a, repeatedAxis (J j ω) a * x a)^2) :
+    let r : ℝ := Fintype.card α
+    r * Real.log r / 4 ≤ (s:ℝ) := by
+  let I := fun j ω => (J j ω).1
+  obtain ⟨meas, iid, marginal⟩ :=
+    projectedRows hm (by omega) J jm ind law
+  have transfer (ω : Ω) (hω : ω ∉ E) (x : α → ℝ) :
+      (1-ε)*(∑ a, (x a)^2) ≤ (Fintype.card α : ℝ)/s *
+        ∑ j ∈ Finset.range s, (x (I j ω))^2 := by
+    have e := repeatedAxisEnergy hm hs (fun j => J j ω) x
+    have index := Fin.sum_univ_eq_sum_range
+      (fun j => (x (I j ω))^2) s
+    rw [← index]
+    exact (good ω hω x).trans_eq e
+  have lower := (blockSampleNecessary I meas iid marginal s hr
+    mE he hd hd1 risk transfer).2
+  exact fixedRiskThreshold _ δ s (by exact_mod_cast hr)
+    hd hd1 threshold lower
 
 /-!
 
@@ -12925,7 +14028,7 @@ Var T = 2(‖A‖²F − Σᵢ Aᵢᵢ²).
 
 Here the F suffix indicates the Frobenius norm. The identity makes no positivity assumption. Four-wise independent balanced signs suffice for this calculation because no product involves more than four different coordinates.
 
-The orthogonality can be seen without any independence language for the full sign cube. Flip one coordinate appearing with odd multiplicity. This pairs each term with another of equal magnitude and opposite sign. For the general finite averaging argument consult the accompanying Lean library.
+The orthogonality can be seen without any independence language for the full sign cube. Flip one coordinate appearing with odd multiplicity. This pairs each term with another of equal magnitude and opposite sign. Sections 47.8–47.16 give the full proof on the cube. Sections 47.17–47.23 show exactly where the joint laws of four coordinates enter.
 -/
 
 def trErr3 (a b c x y : Int) := 2*(a*x + b*y + c*x*y)
@@ -12945,7 +14048,7 @@ theorem trThree (a b c : Int) :
 /-!
 ## Pairwise independence is insufficient
 
-Take independent signs x,y,z and append xyz. Every pair among the four coordinates is independent. For example, fixing x leaves yz uniform. But the product of all four is one. If the only nonzero upper entries of A are A₁₂ and A₃₄, both equal to one, the two supposedly separate characters are now identical. The trace estimate remains unbiased. Its variance doubles.
+Take independent signs x,y,z and append xyz. Even the law of every triple is uniform, as we check in Counterexample 47.23. In particular every pair is independent. But the product of all four is one. If the only nonzero upper entries of A are A₁₂ and A₃₄, both equal to one, the two supposedly separate characters are now identical. The trace estimate remains unbiased. Its variance doubles.
 
 **Exercise 47.2 · The cost of a missing fourth moment.** Compute the variance for this matrix under fully independent signs and under the constrained signs.
 
@@ -12960,9 +14063,9 @@ theorem trFourth :
 /-!
 ## What changes with Gaussians?
 
-For a standard normal vector, orthogonal invariance allows us to work in an eigenbasis. The measurement is a sum of independent squared standard normals weighted by the eigenvalues. A squared standard normal has mean one and variance two by its fourth moment three. Thus Gaussian variance is twice the squared Frobenius norm. Signs can improve on this in a coordinate-dependent way.
+For a standard normal vector, orthogonal invariance allows us to work in an eigenbasis. The measurement is a sum of independent squared standard normals weighted by the eigenvalues. A squared standard normal has mean one and variance two by its fourth moment three. Thus Gaussian variance is twice the squared Frobenius norm. Sections 47.24–47.31 establish the moment and matrix formulas. Corollary 47.32 identifies exactly how much the sign probe saves in the chosen coordinates.
 
-For a nonzero positive semidefinite matrix, the sum of squared eigenvalues is at most the square of their sum. The difference consists of twice the sum of products of different eigenvalues. Nonnegativity is doing real work. The ratio of the trace squared to the squared Frobenius norm measures how many eigenvalues effectively contribute to the average.
+For a nonzero positive semidefinite matrix, the sum of squared eigenvalues is at most the square of their sum. The difference consists of twice the sum of products of different eigenvalues. Nonnegativity is doing real work. The ratio of the trace squared to the squared Frobenius norm is an effective count of the eigenvalues contributing to the trace. Sections 47.33–47.35 prove the bounds on this count and relate it to the relative variance of a Gaussian reading.
 -/
 
 def trMass : List Nat → Nat
@@ -13056,16 +14159,959 @@ theorem trZeroRelative (k x y ε : ℝ)
   rcases hx with rfl | rfl <;> rcases hy with rfl | rfl <;>
     norm_num [abs_nonpos_iff] <;> ring_nf <;> simp
 
+section
+
+variable {ι : Type} [LinearOrder ι]
+
+noncomputable def trCoordinate (z : ι → Bool) (i : ι) : ℝ :=
+  if z i then -1 else 1
+
+noncomputable def trCharacter (z : ι → Bool) (p : ι × ι) : ℝ :=
+  trCoordinate z p.1 * trCoordinate z p.2
+
+def trToggle (k : ι) (z : ι → Bool) (i : ι) : Bool :=
+  if i = k then !(z i) else z i
+
+/-!
+
+## Orthogonality in arbitrary finite dimension
+
+The checks above explain the discrepancy in a four-coordinate example. Here is the full calculation with real entries. We encode a positive sign by false. For an ordered pair p we call the product of its two signs the character at p. We use only pairs with strictly increasing endpoints when indexing the off-diagonal entries.
+
+**Lemma 47.8 · A single coordinate flip.** Toggling a bit is an involution. It changes the sign at that coordinate to its negative and fixes the signs at all other coordinates. The square of a pair character is one.
+
+**Proof.** At the toggled coordinate each Boolean value becomes the other and then returns to its original state. All other bits remain unchanged. The two possible real signs are opposites and each squares to one. The square of their product is therefore one, even when the indices coincide.
+-/
+
+theorem trToggleRules (k : ι) (z : ι → Bool) :
+    trToggle k (trToggle k z) = z ∧
+    trCoordinate (trToggle k z) k = -trCoordinate z k ∧
+    (∀ i, i ≠ k →
+      trCoordinate (trToggle k z) i = trCoordinate z i) ∧
+    ∀ p : ι × ι, (trCharacter z p)^2 = 1 := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · funext i
+    by_cases h : i = k <;> simp [trToggle, h]
+  · cases h : z k <;> simp [trCoordinate, trToggle, h]
+  · intro i hi
+    simp [trToggle, trCoordinate, hi]
+  · have unit (i : ι) : (trCoordinate z i)^2 = 1 := by
+      cases h : z i <;> simp [trCoordinate, h]
+    intro p
+    rw [trCharacter, mul_pow, unit, unit, one_mul]
+
+/-!
+
+**Lemma 47.9 · Choosing the unpaired endpoint.** Given two distinct increasing pairs, there is a coordinate whose flip negates their character product at every vertex.
+
+**Proof.** Compare their smaller endpoints. If these differ, the smaller of the two belongs to just one pair, since the other pair starts strictly later. If they agree, choose the larger endpoint of the first pair. It differs from both endpoints of the second. In every case exactly one of the four factors changes sign by Lemma 47.8.
+-/
+
+theorem trOddEndpoint (p q : ι × ι) (hp : p.1 < p.2)
+    (hq : q.1 < q.2) (hne : p ≠ q) :
+    ∃ k, ∀ z : ι → Bool,
+      trCharacter (trToggle k z) p *
+        trCharacter (trToggle k z) q =
+      -(trCharacter z p * trCharacter z q) := by
+  rcases lt_trichotomy p.1 q.1 with h | h | h
+  · refine ⟨p.1, fun z => ?_⟩
+    obtain ⟨_, a, b, _⟩ := trToggleRules p.1 z
+    simp only [trCharacter, a, b _ hp.ne', b _ h.ne',
+      b _ (h.trans hq).ne', neg_mul]
+  · have d : q.2 ≠ p.2 := fun e => hne (Prod.ext h e.symm)
+    have l : q.1 < p.2 := h ▸ hp
+    refine ⟨p.2, fun z => ?_⟩
+    obtain ⟨_, a, b, _⟩ := trToggleRules p.2 z
+    simp only [trCharacter, a, b _ hp.ne, b _ l.ne, b _ d,
+      mul_neg, neg_mul]
+  · refine ⟨q.1, fun z => ?_⟩
+    obtain ⟨_, a, b, _⟩ := trToggleRules q.1 z
+    simp only [trCharacter, a, b _ hq.ne', b _ h.ne',
+      b _ (h.trans hp).ne', neg_mul, mul_neg]
+
+variable [Fintype ι]
+
+/-!
+
+**Lemma 47.10 · Cancellation on the cube.** If flipping a fixed coordinate changes the sign of a real function at every vertex of the sign cube, its sum over the cube is zero.
+
+**Proof.** The flip is a permutation, since by Lemma 47.8 it is its own inverse. Reindexing leaves the sum unchanged. The sign change also makes the reindexed sum the negative of the original. A real number equal to its negative is zero.
+-/
+
+theorem trCancelFlip (k : ι) (f : (ι → Bool) → ℝ)
+    (odd : ∀ z, f (trToggle k z) = -f z) :
+    ∑ z, f z = 0 := by
+  have inv : Function.Involutive (trToggle k) :=
+    fun z => (trToggleRules k z).1
+  let e : (ι → Bool) ≃ (ι → Bool) :=
+    ⟨trToggle k, trToggle k, inv, inv⟩
+  have h : (∑ z, f (trToggle k z)) = ∑ z, f z :=
+    Equiv.sum_comp e f
+  simp only [odd, Finset.sum_neg_distrib] at h
+  linarith
+
+/-!
+
+**Theorem 47.11 · Orthogonality with a common scale.** Each increasing pair has character sum zero. The sum of the product of the characters of two increasing pairs is zero for distinct pairs and is the size of the cube for equal pairs.
+
+**Proof.** Flip the smaller endpoint to negate a single character. For two different pairs use Lemma 47.9 to choose the flip. In both cases Lemma 47.10 gives zero. For equal pairs use the square identity of Lemma 47.8 and sum one over the vertices. Keeping the common factor avoids any division until the last step of the variance calculation.
+-/
+
+theorem trCubeOrthogonal (p q : ι × ι) (hp : p.1 < p.2)
+    (hq : q.1 < q.2) :
+    (∑ z : ι → Bool, trCharacter z p) = 0 ∧
+    (∑ z : ι → Bool, trCharacter z p * trCharacter z q) =
+      if p = q then (Fintype.card (ι → Bool) : ℝ) else 0 := by
+  constructor
+  · apply trCancelFlip p.1
+    intro z
+    obtain ⟨_, a, b, _⟩ := trToggleRules p.1 z
+    simp only [trCharacter, a, b _ hp.ne', neg_mul]
+  · by_cases h : p = q
+    · subst q
+      rw [ite_eq_left rfl]
+      have one (z : ι → Bool) :
+          trCharacter z p * trCharacter z p = 1 := by
+        rw [← sq]
+        exact (trToggleRules p.1 z).2.2.2 p
+      simp only [one, Finset.sum_const, Finset.card_univ,
+        nsmul_eq_mul, mul_one]
+    · rw [ite_eq_right h]
+      obtain ⟨k, hk⟩ := trOddEndpoint p q hp hq h
+      exact trCancelFlip k _ hk
+
+end
+
+section
+
+variable {ι : Type} [LinearOrder ι] [Fintype ι]
+
+/-!
+
+## A weighted sum of characters
+
+Let S be any finite set of increasing pairs and let a attach a real weight to each pair. A set of pairs counts each position only once. A missing position has no effect, just as if its coefficient were zero.
+
+**Proposition 47.12 · No drift from the off-diagonal.** The sum over the sign cube of the weighted character sum is zero.
+
+**Proof.** Swap the finite sums. For each pair pull its fixed weight outside the sum over vertices. The remaining character sum vanishes by Theorem 47.11. This also handles an empty set of pairs.
+-/
+
+theorem trNoDrift (S : Finset (ι × ι)) (a : ι × ι → ℝ)
+    (ord : ∀ p ∈ S, p.1 < p.2) :
+    (∑ z : ι → Bool, ∑ p ∈ S, a p * trCharacter z p) = 0 := by
+  rw [Finset.sum_comm]
+  refine Finset.sum_eq_zero fun p hp => ?_
+  have h := (trCubeOrthogonal p p (ord p hp) (ord p hp)).1
+  rw [← Finset.mul_sum, h, mul_zero]
+
+/-!
+
+**Theorem 47.13 · Summing the cross terms.** For the same weights and pairs, the sum of the squares of the weighted character sum over all vertices is the size of the cube times the sum of the squared weights.
+
+**Proof.** Write the square as a product of two identical sums and distribute. Fix p from the first sum and q from the second. The two weights are constant in the sum over vertices. After taking them out, Theorem 47.11 leaves zero unless q equals p. In the equal case we get the size of the cube multiplied by the square of the weight at p. Sum these surviving terms over p. No step requires the weights to be nonnegative.
+-/
+
+theorem trCubeEnergy (S : Finset (ι × ι)) (a : ι × ι → ℝ)
+    (ord : ∀ p ∈ S, p.1 < p.2) :
+    (∑ z : ι → Bool, (∑ p ∈ S, a p * trCharacter z p)^2) =
+      (Fintype.card (ι → Bool) : ℝ) * ∑ p ∈ S, (a p)^2 := by
+  let N : ℝ := Fintype.card (ι → Bool)
+  let f := fun (z : ι → Bool) p => a p * trCharacter z p
+  have pair (p : ι × ι) (hp : p ∈ S) (q : ι × ι) (hq : q ∈ S) :
+      (∑ z, f z p * f z q) =
+      if p = q then N * (a p)^2 else 0 := by
+    change (∑ z, a p * trCharacter z p *
+      (a q * trCharacter z q)) = _
+    simp_rw [mul_mul_mul_comm (a p) _ (a q)]
+    rw [← Finset.mul_sum, (trCubeOrthogonal p q
+      (ord p hp) (ord q hq)).2]
+    by_cases h : p = q
+    · subst q
+      rw [ite_eq_left rfl, ite_eq_left rfl, sq, mul_comm]
+    · rw [ite_eq_right h, ite_eq_right h, mul_zero]
+  have row (p : ι × ι) (hp : p ∈ S) :
+      (∑ z, f z p * ∑ q ∈ S, f z q) = N * (a p)^2 := by
+    simp_rw [Finset.mul_sum]
+    rw [Finset.sum_comm]
+    calc
+      _ = ∑ q ∈ S, if p = q then N * (a p)^2 else 0 :=
+        Finset.sum_congr rfl (pair p hp)
+      _ = _ := by simp [hp]
+  change (∑ z, (∑ p ∈ S, f z p)^2) = N * _
+  simp_rw [sq, Finset.sum_mul]
+  rw [Finset.sum_comm, Finset.mul_sum]
+  exact Finset.sum_congr rfl fun p hp => by
+    simpa only [sq] using row p hp
+
+end
+
+section
+
+def trUpper (ι : Type) [LinearOrder ι] [Fintype ι] :
+    Finset (ι × ι) :=
+  Finset.univ.filter fun p => p.1 < p.2
+
+variable {ι : Type} [LinearOrder ι] [Fintype ι]
+
+/-!
+
+## Returning to the entries of the matrix
+
+**Lemma 47.14 · Summing a symmetric table.** The sum of all entries of a real symmetric table equals its diagonal sum plus twice the sum over the strictly upper triangle.
+
+**Proof.** Split each summand into three terms according to whether its row index equals, precedes or follows its column index. Only a single term contributes. The equality part counts each diagonal entry once. Exchanging the order of the two finite sums and using symmetry turns the last part into another copy of the strictly upper triangle.
+-/
+
+theorem trSplitTable (A : ι → ι → ℝ)
+    (sym : ∀ i j, A i j = A j i) :
+    (∑ i, ∑ j, A i j) = (∑ i, A i i) +
+      2 * ∑ p ∈ trUpper ι, A p.1 p.2 := by
+  let t (i j : ι) := if i < j then A i j else 0
+  have split (i j : ι) :
+      A i j = (if i = j then A i i else 0) +
+        t i j + t j i := by
+    rcases lt_trichotomy i j with h | h | h
+    · simp [t, h, h.ne, h.not_gt]
+    · subst j
+      simp [t]
+    · simp [t, h, h.ne', h.not_gt, sym i j]
+  have upper : (∑ p ∈ trUpper ι, A p.1 p.2) =
+      ∑ i, ∑ j, t i j := by
+    rw [trUpper, Finset.sum_filter, Fintype.sum_prod_type]
+  have rev : (∑ i, ∑ j, t j i) = ∑ i, ∑ j, t i j :=
+    Finset.sum_comm
+  calc
+    _ = ∑ i, ∑ j, ((if i = j then A i i else 0) +
+        t i j + t j i) :=
+      Finset.sum_congr rfl fun i _ =>
+        Finset.sum_congr rfl fun j _ => split i j
+    _ = _ := by
+      simp only [Finset.sum_add_distrib, Finset.sum_ite_eq,
+        Finset.mem_univ, ite_true, rev, upper]
+      ring
+
+noncomputable def trRealProbe (A : ι → ι → ℝ) (z : ι → Bool) :=
+  ∑ i, ∑ j, A i j * trCharacter z (i,j)
+
+/-!
+
+**Theorem 47.15 · The centered quadratic reading.** Subtract the trace from the quadratic reading of a sign vector on a real symmetric matrix. The result is twice the weighted character sum on the strictly upper triangle, with weights given by the corresponding matrix entries.
+
+**Proof.** Apply Lemma 47.14 to the table obtained by multiplying each entry by the two signs at its indices. The table stays symmetric because exchanging the factors in the sign product leaves it unchanged. Each diagonal entry is multiplied by the square of a sign and is therefore unchanged. Subtract that diagonal sum.
+-/
+
+theorem trRealDeviation (A : ι → ι → ℝ)
+    (sym : ∀ i j, A i j = A j i) (z : ι → Bool) :
+    trRealProbe A z - (∑ i, A i i) =
+      2 * ∑ p ∈ trUpper ι, A p.1 p.2 * trCharacter z p := by
+  let B i j := A i j * trCharacter z (i,j)
+  have s (i j) : B i j = B j i := by
+    change A i j * (trCoordinate z i * trCoordinate z j) =
+      A j i * (trCoordinate z j * trCoordinate z i)
+    rw [sym i j, mul_comm (trCoordinate z i)]
+  have d (i : ι) : B i i = A i i := by
+    cases h : z i <;> simp [B, trCharacter, trCoordinate, h]
+  change (∑ i, ∑ j, B i j) - _ = _
+  rw [trSplitTable B s]
+  simp only [d, add_sub_cancel_left]
+  rfl
+
+/-!
+
+**Theorem 47.16 · The sign variance formula.** For a real symmetric matrix the average reading over the full sign cube equals the trace. The average squared error equals twice the difference between the sum of all squared entries and the sum of the squared diagonal entries.
+
+**Proof.** Sum Theorem 47.15 over the cube. Proposition 47.12 makes the error sum zero. Since the cube contains at least the all-positive vertex, division by its size recovers the trace as the average. For the second assertion square Theorem 47.15 before summing. Theorem 47.13 gives four times the cube size times the upper sum of squared entries. Apply Lemma 47.14 to the entrywise squares. Twice their upper sum equals the sum of all squares less the diagonal squares. Dividing by the cube size finishes the calculation. This argument also applies in dimension zero.
+-/
+
+theorem trRealSignVariance (A : ι → ι → ℝ)
+    (sym : ∀ i j, A i j = A j i) :
+    let N : ℝ := Fintype.card (ι → Bool)
+    let T := ∑ i, A i i
+    (∑ z, trRealProbe A z) / N = T ∧
+    (∑ z, (trRealProbe A z - T)^2) / N =
+      2 * ((∑ i, ∑ j, (A i j)^2) - ∑ i, (A i i)^2) := by
+  intro N T
+  have pos : 0 < N := by
+    unfold N
+    exact_mod_cast Fintype.card_pos
+  let S := trUpper ι
+  let a := fun p : ι × ι => A p.1 p.2
+  have ord (p) (hp : p ∈ S) : p.1 < p.2 :=
+    (Finset.mem_filter.mp hp).2
+  have shift (z : ι → Bool) :
+      trRealProbe A z - T =
+        2 * ∑ p ∈ S, a p * trCharacter z p :=
+    trRealDeviation A sym z
+  constructor
+  · have h : (∑ z, (trRealProbe A z - T)) =
+        ∑ z, 2 * ∑ p ∈ S, a p * trCharacter z p :=
+      Finset.sum_congr rfl fun z _ => shift z
+    rw [Finset.sum_sub_distrib, Finset.sum_const,
+      Finset.card_univ, nsmul_eq_mul, ← Finset.mul_sum,
+      trNoDrift S a ord, mul_zero] at h
+    apply (div_eq_iff pos.ne').mpr
+    rw [mul_comm]
+    exact sub_eq_zero.mp h
+  · have upper :
+        (∑ i, ∑ j, (A i j)^2) = (∑ i, (A i i)^2) +
+          2 * ∑ p ∈ S, (a p)^2 :=
+      trSplitTable (fun i j => (A i j)^2)
+        (fun i j => congrArg (fun x : ℝ => x^2) (sym i j))
+    apply (div_eq_iff pos.ne').mpr
+    simp_rw [shift, mul_pow]
+    rw [← Finset.mul_sum, trCubeEnergy S a ord, upper]
+    unfold N
+    ring
+
+end
+
+section
+
+/-!
+
+## How much randomness does the calculation use?
+
+The last proof averages over every sign vector. Suppose instead that a generator draws a seed and returns a vector. Several seeds may give the same answer. To compare the two experiments, we group seeds by what is visible at a small set of coordinates.
+
+**Lemma 47.17 · Grouping by an observation.** Let each outcome of a finite experiment have weight w. Observe a finite label b and score the observation by f. The weighted sum of scores equals the sum over labels of their total weights times their scores.
+
+**Proof.** Split the term for each outcome across all labels. Give it weight zero in every column except its own and its original weight there. The row sum is thus the original contribution. Exchange the sums. Each column has one common score, which factors out. An impossible label has a column of zeros.
+-/
+
+theorem trByLabel {Ω B : Type} [Fintype Ω] [Fintype B]
+    [DecidableEq B] (w : Ω → ℝ) (v : Ω → B) (f : B → ℝ) :
+    (∑ o, w o * f (v o)) =
+      ∑ b, (∑ o, if v o = b then w o else 0) * f b := by
+  simp_rw [Finset.sum_mul]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro o _
+  simp [ite_mul]
+
+variable {ι Ω : Type} [LinearOrder ι] [Fintype ι] [Fintype Ω]
+
+def trLook (S : Finset ι) (z : ι → Bool) : S → Bool :=
+  fun i => z i
+
+def trFourFair (w : Ω → ℝ) (x : Ω → ι → Bool) : Prop :=
+  ∀ S : Finset ι, S.card ≤ 4 → ∀ u : S → Bool,
+    (∑ o, if trLook S (x o) = u then w o else 0) =
+      (∑ z, if trLook S z = u then (1 : ℝ) else 0) /
+        (Fintype.card (ι → Bool) : ℝ)
+
+def trAgrees (w : Ω → ℝ) (x : Ω → ι → Bool)
+    (f : (ι → Bool) → ℝ) : Prop :=
+  (∑ o, w o * f (x o)) =
+    (∑ z, f z) / (Fintype.card (ι → Bool) : ℝ)
+
+/-!
+
+The observation at a coordinate set S is the restriction of a bit vector to S. In the probability interpretation the seed weights are nonnegative and total one. Call a generator *four-wise fair* when each pattern on any set of at most four coordinates has the same mass as under the uniform cube. This is the joint-law definition of balanced four-wise independence. We allow repeated output vectors.
+
+**Proposition 47.18 · Transfer of a local score.** Suppose a generator is four-wise fair. If the score f of a vector is unchanged whenever two vectors agree on a fixed set S of at most four coordinates, its weighted sum agrees with its uniform mean on the cube.
+
+**Proof.** Extend each pattern on S by setting the unseen bits to false. Score the extension. Every original vector has the score of the extension of its restriction because the two agree on S. Apply Lemma 47.17 first to seeds with their weights and then to cube vertices with unit weights. After division by the cube size the second sum has the same coefficient for each pattern as the first, by the hypothesis. This argument needs only the pattern equations, so the algebra works even for signed weights satisfying them.
+-/
+
+theorem trLocalScore (w : Ω → ℝ) (x : Ω → ι → Bool)
+    (fair : trFourFair w x) (S : Finset ι) (size : S.card ≤ 4)
+    (f : (ι → Bool) → ℝ)
+    (locality : ∀ u v : ι → Bool,
+      (∀ i ∈ S, u i = v i) → f u = f v) :
+    trAgrees w x f := by
+  let extend (b : S → Bool) (i : ι) :=
+    if h : i ∈ S then b ⟨i, h⟩ else false
+  let g (b : S → Bool) := f (extend b)
+  have agree (z : ι → Bool) : f z = g (trLook S z) := by
+    apply locality
+    intro i hi
+    simp [extend, hi, trLook]
+  let N : ℝ := Fintype.card (ι → Bool)
+  unfold trAgrees
+  calc
+    _ = ∑ o, w o * g (trLook S (x o)) := by
+      exact Finset.sum_congr rfl fun o _ =>
+        congrArg (w o * ·) (agree (x o))
+    _ = (∑ z, (1 : ℝ) * g (trLook S z)) / N := by
+      rw [trByLabel w (fun o => trLook S (x o)) g,
+        trByLabel (fun _ => 1) (trLook S) g, Finset.sum_div]
+      apply Finset.sum_congr rfl
+      intro b _
+      rw [fair S size b, div_mul_eq_mul_div]
+    _ = _ := by
+      simp only [N, one_mul, ← agree]
+
+end
+
+section
+
+variable {ι Ω : Type} [LinearOrder ι] [Fintype ι] [Fintype Ω]
+
+/-!
+
+**Lemma 47.19 · Adding scores.** If the seed experiment and the uniform cube agree on the mean of each score in a finite list indexed by a finite set K, they agree on the mean of the sum.
+
+**Proof.** Distribute each seed weight over the scores. Interchange the outcome and score sums. Replace the weighted sum at each score by its mean on the cube, move the common denominator outside the sum and interchange sums again. The set K may be empty.
+-/
+
+theorem trAddScores {κ : Type} (w : Ω → ℝ)
+    (x : Ω → ι → Bool) (K : Finset κ)
+    (g : κ → (ι → Bool) → ℝ)
+    (ok : ∀ k ∈ K, trAgrees w x (g k)) :
+    trAgrees w x (fun z => ∑ k ∈ K, g k z) := by
+  unfold trAgrees at *
+  simp_rw [Finset.mul_sum]
+  rw [Finset.sum_comm, Finset.sum_comm (s := Finset.univ)
+    (t := K), Finset.sum_div]
+  exact Finset.sum_congr rfl ok
+
+/-!
+
+**Theorem 47.20 · Why two moments ask for four bits.** Give each pair in a finite set of ordered pairs a score depending only on the two indicated bits. For a four-wise fair generator the mean of the sum of scores, and the mean of its square, equal the respective means on the cube. An index may be repeated in a pair or shared between pairs.
+
+**Proof.** For the mean, the two endpoints form a set of size at most two, so apply Proposition 47.18 term by term and use Lemma 47.19. For the second moment expand the square as a double sum. A product of the scores at p and q is determined by their four endpoints. Repetition only reduces the number of bits required. Transfer that product, then apply the addition lemma to each row and to the outer sum. There is no assumption of independence between scores.
+-/
+
+theorem trTwoScores (w : Ω → ℝ) (x : Ω → ι → Bool)
+    (fair : trFourFair w x) (K : Finset (ι × ι))
+    (g : ι × ι → (ι → Bool) → ℝ)
+    (loc : ∀ (p : ι × ι) (u v : ι → Bool),
+      u p.1 = v p.1 → u p.2 = v p.2 →
+      g p u = g p v) :
+    trAgrees w x (fun z => ∑ p ∈ K, g p z) ∧
+    trAgrees w x (fun z => (∑ p ∈ K, g p z)^2) := by
+  have two (i j : ι) : ({i,j} : Finset ι).card ≤ 2 :=
+    (Finset.card_insert_le i {j}).trans (by simp)
+  have four (i j k l : ι) :
+      ({i,j,k,l} : Finset ι).card ≤ 4 :=
+    (Finset.card_insert_le i {j,k,l}).trans
+      (Nat.add_le_add_right ((Finset.card_insert_le j {k,l}).trans
+        (Nat.add_le_add_right (two k l) 1)) 1)
+  constructor
+  · apply trAddScores w x K g
+    intro p _
+    apply trLocalScore w x fair _ ((two p.1 p.2).trans (by decide))
+    intro u v h
+    exact loc p u v (h _ (by simp)) (h _ (by simp))
+  · simp_rw [sq, Finset.sum_mul_sum]
+    apply trAddScores w x K
+      (fun p z => ∑ q ∈ K, g p z * g q z)
+    intro p _
+    apply trAddScores w x K (fun q z => g p z * g q z)
+    intro q _
+    apply trLocalScore w x fair _ (four p.1 p.2 q.1 q.2)
+    intro u v h
+    rw [loc p u v (h _ (by simp)) (h _ (by simp)),
+      loc q u v (h _ (by simp)) (h _ (by simp))]
+
+end
+
+section
+
+variable {ι Ω : Type} [LinearOrder ι] [Fintype ι] [Fintype Ω]
+
+/-!
+
+**Theorem 47.21 · Trace estimation with four-wise signs.** For every real symmetric matrix a four-wise fair generator has weighted mean reading equal to the trace and weighted mean squared error equal to twice the sum of squares of the entries outside the diagonal.
+
+**Proof.** For the mean, score every ordered pair by its matrix entry times its two signs. This includes the diagonal. Their total is the reading, and each summand sees only the two indicated bits. For the squared error, restrict to increasing pairs and double each score. Their total is the error by Theorem 47.15. Theorem 47.20 transfers the first moment of the first sum and the second moment of the second sum to the uniform cube. Apply Theorem 47.16 to both. The diagonal must be removed before squaring the error because its contribution is deterministic.
+-/
+
+theorem trFourVariance (w : Ω → ℝ) (x : Ω → ι → Bool)
+    (fair : trFourFair w x) (A : ι → ι → ℝ)
+    (sym : ∀ i j, A i j = A j i) :
+    let T := ∑ i, A i i
+    (∑ o, w o * trRealProbe A (x o)) = T ∧
+    (∑ o, w o * (trRealProbe A (x o) - T)^2) =
+      2 * ((∑ i, ∑ j, (A i j)^2) - ∑ i, (A i i)^2) := by
+  intro T
+  let g (p : ι × ι) (z : ι → Bool) :=
+    A p.1 p.2 * trCharacter z p
+  have loc (p : ι × ι) (u v : ι → Bool)
+      (a : u p.1 = v p.1) (b : u p.2 = v p.2) :
+      g p u = g p v := by
+    simp only [g, trCharacter, trCoordinate, a, b]
+  obtain ⟨m, s⟩ := trRealSignVariance A sym
+  constructor
+  · have mean := (trTwoScores w x fair Finset.univ g loc).1
+    have e (z : ι → Bool) : (∑ p, g p z) = trRealProbe A z :=
+      Fintype.sum_prod_type _
+    simp only [trAgrees, e] at mean
+    exact mean.trans m
+  · have sqr := (trTwoScores w x fair (trUpper ι)
+        (fun p z => 2 * g p z)
+        (fun p u v a b => congrArg (2 * ·) (loc p u v a b))).2
+    have e (z : ι → Bool) :
+        (∑ p ∈ trUpper ι, 2 * g p z) = trRealProbe A z - T := by
+      rw [← Finset.mul_sum]
+      exact (trRealDeviation A sym z).symm
+    simp only [trAgrees, e] at sqr
+    exact sqr.trans s
+
+end
+
+section
+
+/-!
+
+**Corollary 47.22 · The empty observation.** The pattern equations already force the weights to sum to one, even in dimension zero.
+
+**Proof.** Score every vertex by one. This requires no coordinates. Proposition 47.18 equates the sum of seed weights with the number of cube vertices divided by itself. The all-false assignment exists for every index type, including the empty type, so the divisor is positive.
+-/
+
+theorem trWeightsTotal {ι Ω : Type} [LinearOrder ι]
+    [Fintype ι] [Fintype Ω] (w : Ω → ℝ) (x : Ω → ι → Bool)
+    (fair : trFourFair w x) : ∑ o, w o = 1 := by
+  have h := trLocalScore w x fair ∅ (by simp)
+    (fun _ => 1) (fun _ _ _ => rfl)
+  have pos : 0 < (Fintype.card (ι → Bool) : ℝ) := by
+    exact_mod_cast Fintype.card_pos
+  simpa only [trAgrees, mul_one, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul, div_self pos.ne'] using h
+
+/-!
+
+**Counterexample 47.23 · Even three bits can mislead.** For the three-bit generator of Proposition 47.6, every choice of three distinct output coordinates is uniform on the eight triples. Yet the four outputs are dependent.
+
+**Proof.** Write the free input bits as a, b and c. The fourth is their exclusive or. Prescribing the first three bits specifies the seed immediately. If the fourth bit is given and one free bit is hidden, the hidden bit is the exclusive or of the three prescribed values. In either case each triple has exactly one preimage. The exclusive or of all four outputs is always false, so no odd pattern occurs. The four independent signs would assign positive probability to such patterns. The two variances computed in Proposition 47.6 therefore separate the two laws even though they agree on every triple.
+-/
+
+theorem trTripleFaces :
+    let seeds := (Finset.univ : Finset (Bool × Bool × Bool))
+    let d := fun z : Bool × Bool × Bool =>
+      z.1 ^^ z.2.1 ^^ z.2.2
+    (∀ p : Bool × Bool × Bool,
+      (seeds.filter fun z => z = p).card = 1 ∧
+      (seeds.filter fun z => (z.1,z.2.1,d z) = p).card = 1 ∧
+      (seeds.filter fun z => (z.1,z.2.2,d z) = p).card = 1 ∧
+      (seeds.filter fun z => (z.2.1,z.2.2,d z) = p).card = 1) ∧
+    ∀ z ∈ seeds, (z.1 ^^ z.2.1 ^^ z.2.2 ^^ d z) = false := by
+  decide
+
+end
+
+section
+
+/-!
+
+## The diagonal cost of a Gaussian probe
+
+A sign square is constant. A Gaussian square fluctuates, so even a diagonal matrix can give a noisy reading. We first compute the fluctuation in a single coordinate.
+
+**Lemma 47.24 · Differentiating the normal transform.** Let M(t) be the exponential of half the square of t. Its second derivative at zero is one and its fourth derivative at zero is three.
+
+**Proof.** By the chain rule the first derivative is t times M(t). Applying the product rule successively gives the factors 1 + t² and 3t + t³ multiplying M(t) in the second and third derivatives. At zero the last polynomial vanishes, its derivative is three and M(0) is one. Thus the fourth derivative there is three. The second derivative follows by evaluating the first polynomial at zero.
+-/
+
+theorem trNormalDerivatives :
+    let M := fun t : ℝ => Real.exp (t^2/2)
+    iteratedDeriv 2 M 0 = 1 ∧ iteratedDeriv 4 M 0 = 3 := by
+  intro M
+  have d (t : ℝ) : HasDerivAt M (t * M t) t := by
+    have h := (((hasDerivAt_id' t).pow 2).div_const 2).exp
+    convert h using 1
+    dsimp [M]
+    ring
+  have a : deriv M = fun t => t * M t := by
+    exact funext fun t => (d t).deriv
+  have b : iteratedDeriv 2 M = fun t => (1+t^2)*M t := by
+    rw [iteratedDeriv_succ, iteratedDeriv_one, a]
+    funext t
+    refine ((hasDerivAt_id' t).mul (d t)).deriv.trans ?_
+    ring
+  have c : iteratedDeriv 3 M = fun t => (3*t+t^3)*M t := by
+    rw [iteratedDeriv_succ, b]
+    funext t
+    have h := ((hasDerivAt_id' t).pow 2).const_add (1 : ℝ)
+    refine (h.mul (d t)).deriv.trans ?_
+    norm_num [Pi.pow_apply]
+    ring
+  constructor
+  · rw [b]
+    simp [M]
+  · rw [iteratedDeriv_succ, c]
+    have h := ((hasDerivAt_id' (0 : ℝ)).const_mul 3).add
+      ((hasDerivAt_id' (0 : ℝ)).pow 3)
+    refine (h.mul (d 0)).deriv.trans ?_
+    norm_num [Pi.pow_apply, Pi.add_apply, M]
+
+/-!
+
+**Theorem 47.25 · Two moments of one standard normal.** Under the real normal law of mean zero and variance one, the second moment is one and the fourth is three.
+
+**Proof.** Complete the square in the density multiplied by exp(tx). The exponent tx − x²/2 is t²/2 − (x−t)²/2. The translated normal density integrates to one. Thus the moment generating function is M from Lemma 47.24 and is finite on the entire real line. The differentiation theorem for moment generating functions applies at zero, an interior point of this domain. Each derivative there of order k integrates the kth power. Insert the second and fourth derivatives from the lemma.
+-/
+
+theorem trNormalMoments :
+    (∫ x, x^2 ∂gaussianReal 0 1) = 1 ∧
+    (∫ x, x^4 ∂gaussianReal 0 1) = 3 := by
+  let μ := gaussianReal 0 1
+  let M := fun t : ℝ => Real.exp (t^2/2)
+  have h : (0 : ℝ) ∈ interior
+      (integrableExpSet (fun x : ℝ => x) μ) := by
+    simp [μ]
+  have mg : mgf (fun x : ℝ => x) μ = M := by
+    rw [mgf_fun_id_gaussianReal]
+    simp [M]
+  have d (n : ℕ) :
+      iteratedDeriv n M 0 = ∫ x, x^n ∂μ := by
+    rw [← mg]
+    exact iteratedDeriv_mgf_zero h n
+  exact ⟨(d 2).symm.trans trNormalDerivatives.1,
+    (d 4).symm.trans trNormalDerivatives.2⟩
+
+/-!
+
+**Corollary 47.26 · The variance of a squared normal.** The square of a standard normal is square integrable and has variance two.
+
+**Proof.** Finiteness of the transform around zero gives integrability of the fourth power. That power is the square of the squared coordinate. Its mean is three, and the mean of the squared coordinate is one. Subtract the square of the latter from the former.
+-/
+
+theorem trNormalSquare :
+    MemLp (fun x : ℝ => x^2) 2 (gaussianReal 0 1) ∧
+    variance (fun x : ℝ => x^2) (gaussianReal 0 1) = 2 := by
+  let μ := gaussianReal 0 1
+  have h : (0 : ℝ) ∈ interior
+      (integrableExpSet (fun x : ℝ => x) μ) := by
+    simp [μ]
+  have reduce (x : ℝ) : (x^2)^2 = x^4 := by ring
+  have sq : MemLp (fun x : ℝ => x^2) 2 μ := by
+    apply (memLp_two_iff_integrable_sq
+      (by fun_prop : Measurable (fun x : ℝ => x^2)
+      ).aestronglyMeasurable).mpr
+    simp_rw [reduce]
+    exact integrable_pow_of_mem_interior_integrableExpSet h 4
+  refine ⟨sq, ?_⟩
+  rw [variance_eq_sub sq]
+  change (∫ x, (x^2)^2 ∂gaussianReal 0 1) -
+      (∫ x, x^2 ∂gaussianReal 0 1)^2 = 2
+  simp_rw [reduce]
+  rw [trNormalMoments.1, trNormalMoments.2]
+  norm_num
+
+end
+
+section
+
+variable {ι : Type} [Fintype ι]
+
+/-!
+
+**Theorem 47.27 · Gaussian readings in diagonal coordinates.** Take independent standard normal variables indexed by a finite set. Multiply their squares by arbitrary fixed real numbers and add. The resulting reading has mean the sum of the weights and variance twice the sum of their squares.
+
+**Proof.** Each summand is square integrable by Corollary 47.26. Its mean is the weight by Theorem 47.25. Its variance is two times the square of that weight because centering commutes with fixed scaling. Each summand is a measurable function of one coordinate. The distinct coordinates of the product law are independent. Their transformed values are therefore independent too, so every mixed covariance vanishes. Sum the individual means and variances. Zero or negative weights are allowed.
+-/
+
+theorem trGaussianSpectrum (a : ι → ℝ) :
+    let μ := Measure.pi (fun _ : ι => gaussianReal 0 1)
+    let T := fun x : ι → ℝ => ∑ i, a i * (x i)^2
+    (∫ x, T x ∂μ) = ∑ i, a i ∧
+    variance T μ = 2 * ∑ i, (a i)^2 := by
+  intro μ T
+  let law := fun _ : ι => gaussianReal 0 1
+  let f := fun (i : ι) (x : ℝ) => a i * x^2
+  have sq (i : ι) : MemLp (f i) 2 (law i) :=
+    trNormalSquare.1.const_mul (a i)
+  have each (i : ι) : Integrable
+      (fun x : ι → ℝ => f i (x i)) μ :=
+    ((sq i).comp_measurePreserving
+      (measurePreserving_eval law i)).integrable (by norm_num)
+  constructor
+  · change (∫ x, ∑ i, f i (x i) ∂μ) = _
+    rw [integral_finsetSum _ (fun i _ => each i)]
+    apply Finset.sum_congr rfl
+    intro i _
+    have ev := measurePreserving_eval law i
+    have pull := integral_map ev.aemeasurable (f := f i)
+      (by rw [ev.map_eq]; exact (sq i).aestronglyMeasurable)
+    rw [ev.map_eq] at pull
+    refine pull.symm.trans ?_
+    change (∫ y, a i * y^2 ∂gaussianReal 0 1) = _
+    rw [integral_const_mul, trNormalMoments.1, mul_one]
+  · have eq : T = ∑ i, fun x : ι → ℝ => f i (x i) := by
+      funext x
+      rw [Finset.sum_apply]
+    rw [eq, variance_sum_pi sq, Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    change variance (fun y : ℝ => a i * y^2)
+      (gaussianReal 0 1) = _
+    rw [variance_const_mul, trNormalSquare.2, mul_comm]
+
+/-!
+
+**Theorem 47.28 · Moving back to the original space.** Suppose a measurable real reading has the diagonal form of Theorem 47.27 in an orthonormal basis of a finite dimensional real inner product space. Its mean and variance under the standard Gaussian law are the same spectral sums.
+
+**Proof.** Draw independent standard normal coordinates and form their linear combination of the basis vectors. This vector has standard Gaussian law. Indeed each linear functional on it is a sum of independent centered normals, with variance the sum of the squares of its values on the basis. By Parseval this is the squared norm of the functional. This is the basis invariance property of the standard Gaussian. Pull back the integral and the variance along this map. The given expression for the reading in the chosen basis is precisely the weighted sum of squares in Theorem 47.27.
+-/
+
+theorem trGaussianBasis {E : Type} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E]
+    (b : OrthonormalBasis ι ℝ E) (a : ι → ℝ)
+    (Q : E → ℝ) (meas : Measurable Q)
+    (diag : ∀ x : ι → ℝ, Q (∑ i, x i • b i) =
+      ∑ i, a i * (x i)^2) :
+    (∫ y, Q y ∂stdGaussian E) = ∑ i, a i ∧
+    variance Q (stdGaussian E) = 2 * ∑ i, (a i)^2 := by
+  let U := fun x : ι → ℝ => ∑ i, x i • b i
+  have hm : Measurable U :=
+    Finset.measurable_sum _ (fun _ _ => by fun_prop)
+  have eq : Q ∘ U = fun x => ∑ i, a i * (x i)^2 :=
+    funext diag
+  have h := trGaussianSpectrum a
+  rw [stdGaussian_eq_map_pi_orthonormalBasis b]
+  constructor
+  · rw [integral_map hm.aemeasurable
+      meas.aestronglyMeasurable]
+    change (∫ x, (Q ∘ U) x ∂Measure.pi
+      (fun _ : ι => gaussianReal 0 1)) = _
+    rw [eq]
+    exact h.1
+  · rw [variance_map meas.aemeasurable hm.aemeasurable, eq]
+    exact h.2
+
+end
+
+section
+
+open Matrix Unitary
+open scoped InnerProductSpace Matrix
+
+variable {ι : Type} [Fintype ι] [DecidableEq ι]
+
+/-!
+
+## Returning from the spectrum to a matrix
+
+**Lemma 47.29 · The quadratic reading in eigenvector coordinates.** Let A be real symmetric. Write a vector as a linear combination of the vectors in an orthonormal eigenbasis of A. Its quadratic reading is the sum of the eigenvalues times the squares of the corresponding coefficients.
+
+**Proof.** Denote the basis vectors by bᵢ and the coefficients by xᵢ. By the spectral theorem we can take the bᵢ orthonormal and A bᵢ equal to λᵢ bᵢ. Linearity sends the combination to one with coefficients λᵢ xᵢ. Express both vectors in the orthonormal basis. Their inner product is unchanged and becomes the sum of the products xᵢ times λᵢ xᵢ. This calculation also works with repeated eigenvalues.
+-/
+
+theorem trEigenReading (A : Matrix ι ι ℝ) (h : A.IsHermitian)
+    (x : ι → ℝ) :
+    let b := h.eigenvectorBasis
+    let z := ∑ i, x i • b i
+    ⟪z, A.toEuclideanLin z⟫_ℝ = ∑ i, h.eigenvalues i * (x i)^2 := by
+  intro b z
+  let T := A.toEuclideanLin
+  have act (i : ι) : T (b i) = h.eigenvalues i • b i := by
+    ext j
+    exact congrFun (h.mulVec_eigenvectorBasis i) j
+  have coord (y : ι → ℝ) :
+      b.repr (∑ i, y i • b i) = WithLp.toLp 2 y := by
+    rw [b.sum_repr_symm (WithLp.toLp 2 y)]
+    exact b.repr.apply_symm_apply _
+  have image : T z = ∑ i, (x i * h.eigenvalues i) • b i := by
+    unfold z
+    rw [map_sum]
+    exact Finset.sum_congr rfl fun i _ => by
+      rw [map_smul, act, mul_smul]
+  change ⟪z, T z⟫_ℝ = _
+  rw [← b.repr.inner_map_map, image, coord, coord,
+    PiLp.inner_apply]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Real.inner_apply]
+  change x i * (x i * h.eigenvalues i) = _
+  ring
+
+/-!
+
+**Lemma 47.30 · Counting the squares in two ways.** The sum of the squared entries of a real symmetric matrix is the sum of the squares of its eigenvalues.
+
+**Proof.** Compute the trace of the matrix square. Its ith diagonal entry is the sum of the products of the ith row with the ith column. Symmetry turns each product into a square. In an orthonormal eigenbasis, squaring instead squares the diagonal eigenvalue matrix. Conjugation commutes with multiplication. Cycle the factors of the trace to cancel the change of basis and read off the sum of squared eigenvalues.
+-/
+
+theorem trEigenMass (A : Matrix ι ι ℝ) (h : A.IsHermitian) :
+    (∑ i, ∑ j, (A i j)^2) = ∑ i, (h.eigenvalues i)^2 := by
+  let F := conjStarAlgAut ℝ (Matrix ι ι ℝ) h.eigenvectorUnitary
+  have spec : F (diagonal h.eigenvalues) = A := by
+    simpa only [F, Function.comp_def, RCLike.ofReal_real_eq_id,
+      id_eq] using h.spectral_theorem.symm
+  have entries (i j : ι) : A j i = A i j := by
+    simpa only [conjTranspose_apply, star_trivial]
+      using congrArg (fun M => M i j) h.eq
+  calc
+    _ = (A * A).trace := by
+      apply Finset.sum_congr rfl
+      intro i _
+      change (∑ j, (A i j)^2) = (A * A) i i
+      rw [Matrix.mul_apply]
+      exact Finset.sum_congr rfl fun j _ => by
+        rw [entries i j, sq]
+    _ = (F (diagonal h.eigenvalues *
+        diagonal h.eigenvalues)).trace := by
+      rw [map_mul, spec]
+    _ = _ := by
+      unfold F
+      rw [diagonal_mul_diagonal, conjStarAlgAut_apply,
+        trace_mul_cycle, coe_star_mul_self, one_mul, trace_diagonal]
+      simp only [sq]
+
+/-!
+
+**Theorem 47.31 · The Gaussian trace law.** Let A be a real symmetric matrix. Its quadratic reading on a standard Gaussian vector has mean the trace and variance twice the sum of the squares of all entries.
+
+**Proof.** The reading is continuous, being the inner product of the input with its image under a finite-dimensional linear map. Use the spectral theorem to choose an orthonormal eigenbasis. Lemma 47.29 gives the diagonal expression required in Theorem 47.28. Hence the mean is the sum of eigenvalues, which is the trace by invariance under conjugation. The variance is twice the sum of their squares, so Lemma 47.30 gives the claimed entry formula. The diagonal contributes to this variance even when every off-diagonal entry vanishes.
+-/
+
+theorem trGaussianMatrix (A : Matrix ι ι ℝ) (h : A.IsHermitian) :
+    let μ := stdGaussian (EuclideanSpace ℝ ι)
+    let T := fun z => ⟪z, A.toEuclideanLin z⟫_ℝ
+    (∫ z, T z ∂μ) = A.trace ∧
+    variance T μ = 2 * ∑ i, ∑ j, (A i j)^2 := by
+  intro μ T
+  have cont : Continuous T :=
+    continuous_id.inner A.toEuclideanLin.continuous_of_finiteDimensional
+  have r := trGaussianBasis h.eigenvectorBasis h.eigenvalues
+    T cont.measurable (trEigenReading A h)
+  rw [trEigenMass A h, h.trace_eq_sum_eigenvalues]
+  simpa only [RCLike.ofReal_real_eq_id, id_eq] using r
+
+end
+
+section
+
+open Matrix
+open scoped InnerProductSpace
+
+variable {ι : Type} [LinearOrder ι] [Fintype ι]
+
+/-!
+
+## The effect of the diagonal
+
+**Corollary 47.32 · What is saved by measuring signs?** For a real symmetric matrix the variance of a Gaussian reading minus the variance of a uniform sign reading is twice the sum of the squares of the diagonal entries. The saving is zero precisely when the whole diagonal is zero.
+
+**Proof.** By Theorem 47.16 the sign mean is the trace, so the mean square of its error is its variance. Subtract the expression there from Theorem 47.31. The two sums of squares over the whole matrix cancel. Since every remaining term is nonnegative, their sum vanishes if and only if each entry on the diagonal vanishes.
+-/
+
+theorem trDiagonalSaving (A : Matrix ι ι ℝ)
+    (h : A.IsHermitian) :
+    let Q := fun z => ⟪z, A.toEuclideanLin z⟫_ℝ
+    let V := variance Q (stdGaussian (EuclideanSpace ℝ ι))
+    let S := (∑ z, (trRealProbe A z - A.trace)^2) /
+      (Fintype.card (ι → Bool) : ℝ)
+    V - S = 2 * ∑ i, (A i i)^2 ∧
+    (V = S ↔ ∀ i, A i i = 0) := by
+  intro Q V S
+  have sym (i j : ι) : A i j = A j i := by
+    simpa using congrArg (fun M => M j i) h.eq
+  have gap : V - S = 2 * ∑ i, (A i i)^2 := by
+    change variance (fun z => ⟪z, A.toEuclideanLin z⟫_ℝ)
+      (stdGaussian (EuclideanSpace ℝ ι)) -
+        ((∑ z, (trRealProbe A z - ∑ i, A i i)^2) /
+          (Fintype.card (ι → Bool) : ℝ)) = _
+    rw [(trGaussianMatrix A h).2, (trRealSignVariance A sym).2]
+    ring
+  refine ⟨gap, ?_⟩
+  rw [← sub_eq_zero, gap, mul_eq_zero]
+  simp [Finset.sum_eq_zero_iff_of_nonneg
+    (fun i _ => sq_nonneg (A i i))]
+
+/-!
+
+**Theorem 47.33 · The spectral budget in real units.** For a positive semidefinite real matrix, the square of the trace is the sum of the squares of all entries plus twice the sum of the products of eigenvalues at strictly increasing index pairs. In particular it bounds the sum of the squared entries from above.
+
+**Proof.** Write the trace as the sum of the eigenvalues. Its square sums every entry of the symmetric table whose entry at i and j is the product of those two eigenvalues. Apply Lemma 47.14 to this table. Its diagonal sum is the sum of squared eigenvalues, equal by Lemma 47.30 to the sum of the squared matrix entries. All eigenvalues are nonnegative by positive semidefiniteness. Each remaining product is therefore nonnegative.
+-/
+
+theorem trRealBudget (A : Matrix ι ι ℝ) (h : A.PosSemidef) :
+    let a := h.isHermitian.eigenvalues
+    let B := ∑ i, ∑ j, (A i j)^2
+    A.trace^2 = B + 2 * ∑ p ∈ trUpper ι, a p.1 * a p.2 ∧
+    B ≤ A.trace^2 := by
+  intro a B
+  have tr : A.trace = ∑ i, a i := by
+    simpa [a] using h.isHermitian.trace_eq_sum_eigenvalues
+  have mass : B = ∑ i, (a i)^2 := trEigenMass A h.isHermitian
+  have split := trSplitTable (fun i j => a i * a j)
+    (fun i j => mul_comm (a i) (a j))
+  have eq : A.trace^2 =
+      B + 2 * ∑ p ∈ trUpper ι, a p.1 * a p.2 := by
+    rw [tr, mass, sq, Finset.sum_mul_sum]
+    simpa only [sq] using split
+  refine ⟨eq, ?_⟩
+  rw [eq]
+  exact le_add_of_nonneg_right (mul_nonneg (by norm_num)
+    (Finset.sum_nonneg fun p _ =>
+      mul_nonneg (h.eigenvalues_nonneg p.1)
+        (h.eigenvalues_nonneg p.2)))
+
+/-!
+
+**Lemma 47.34 · When is the energy positive?** A real matrix has positive sum of squared entries if and only if it is nonzero.
+
+**Proof.** If the matrix is zero then every term vanishes. Conversely the sum is nonnegative. Failure of strict positivity therefore gives zero. Apply the zero-sum test for nonnegative terms first to the row totals and then to the entries of each row. Every squared entry vanishes, so every entry vanishes.
+-/
+
+omit [LinearOrder ι] in
+theorem trEnergyPos (A : Matrix ι ι ℝ) :
+    0 < (∑ i, ∑ j, (A i j)^2) ↔ A ≠ 0 := by
+  constructor
+  · intro h e
+    simp [e] at h
+  · intro hn
+    have row (i : ι) : 0 ≤ ∑ j, (A i j)^2 :=
+      Finset.sum_nonneg fun _ _ => sq_nonneg _
+    apply lt_of_le_of_ne (Finset.sum_nonneg fun i _ => row i)
+    intro e
+    apply hn
+    ext i j
+    have r := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun i _ => row i)).mp e.symm i (Finset.mem_univ _)
+    have z := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun _ _ => sq_nonneg _)).mp r j (Finset.mem_univ _)
+    exact (pow_eq_zero_iff (by decide : 2 ≠ 0)).mp z
+
+/-!
+
+**Theorem 47.35 · An effective number of eigenvalues.** For a nonzero positive semidefinite real matrix let d be the square of its trace divided by the sum of its squared entries. Then d lies between one and the dimension. The variance of the Gaussian reading divided by the square of its mean is exactly two divided by d.
+
+**Proof.** The denominator is positive by Lemma 47.34. Theorem 47.33 gives the lower bound and also shows that the squared trace is positive. For the upper bound apply Cauchy–Schwarz to the list of eigenvalues and the all-ones list. Their dot product is the trace. Their squared lengths are the sum of the squared entries and the dimension. Divide the inequality by the positive energy. Finally Theorem 47.31 gives the variance as twice the energy and the mean as the trace. Rearrangement gives the ratio.
+-/
+
+theorem trEffectiveCount (A : Matrix ι ι ℝ)
+    (h : A.PosSemidef) (ne : A ≠ 0) :
+    let B := ∑ i, ∑ j, (A i j)^2
+    let d := A.trace^2 / B
+    let Q := fun z => ⟪z, A.toEuclideanLin z⟫_ℝ
+    let μ := stdGaussian (EuclideanSpace ℝ ι)
+    1 ≤ d ∧ d ≤ Fintype.card ι ∧
+      variance Q μ / (∫ z, Q z ∂μ)^2 = 2 / d := by
+  intro B d Q μ
+  have pos : 0 < B := (trEnergyPos A).mpr ne
+  have le : B ≤ A.trace^2 := (trRealBudget A h).2
+  have bound : A.trace^2 ≤ Fintype.card ι * B := by
+    unfold B
+    rw [trEigenMass A h.isHermitian,
+      h.isHermitian.trace_eq_sum_eigenvalues]
+    simpa using Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
+      (fun _ : ι => (1 : ℝ)) h.isHermitian.eigenvalues
+  refine ⟨(one_le_div pos).mpr le, (div_le_iff₀ pos).mpr bound, ?_⟩
+  have mean : (∫ z, Q z ∂μ) = A.trace :=
+    (trGaussianMatrix A h.isHermitian).1
+  have var : variance Q μ = 2 * B :=
+    (trGaussianMatrix A h.isHermitian).2
+  rw [mean, var]
+  unfold d
+  rw [div_div_eq_mul_div]
+
+end
+
 /-!
 # 48. Confidence is a separate resource
 
-The mean of m independent trace probes has the same expectation as one probe. Its variance is divided by m because the centered cross terms have expectation zero. For positive semidefinite A of trace τ greater than zero, Chapter 47 and Chebyshev give a probability at most 2 divided by mε² of exceeding absolute error ετ. What happens when the requested failure probability is a millionth?
+Choose a positive integer m. Average m independent copies of one trace probe, either a uniform sign probe or a standard Gaussian probe. The average has the same expectation as a single reading. Its variance is divided by m because the centered cross terms have expectation zero. For a real positive semidefinite matrix A of trace τ greater than zero and a positive tolerance ε, Chapter 47 and Chebyshev give a probability at most 2 divided by mε² of exceeding absolute error ετ. What happens when the requested failure probability is a millionth?
 
 ## Group the probes
 
-Taking m proportional to the reciprocal failure probability is a valid but costly solution. Instead take an odd number g of independent groups. Within each group use the mean of at least 16 divided by ε² probes. Its failure probability is at most one eighth. Return the median of the group means. If this median lies outside the target interval, at least half of the groups are bad. For any fixed collection of h groups the probability all are bad is at most one eighth raised to h. Taking a union over at most two raised to g subsets and using h at least half of g bounds the total by two raised to minus g over two.
+For fixed ε this bound asks for m proportional to the reciprocal failure probability. Sections 48.6–48.8 give the detailed calculation. Instead take an odd number g of independent groups. Within each group use the mean of at least 16 divided by ε² probes. Its failure probability is at most one eighth. Return the median of the group means. If this median lies outside the target interval, at least half of the groups are bad. For any fixed collection of h groups the probability all are bad is at most one eighth raised to h. For g = 2k+1, take h = k+1. A union bound over at most 2ᵍ subsets gives a failure probability of at most 2ᵍ/8ʰ = 1/(4·2ᵏ).
 
-The proof uses independence of whole groups. It permits the internal calculation within a group to be replaced by a different procedure with the same failure guarantee. Each group must target the same interval. If every group uses the same inaccurate random preconditioner, conditioning on that preconditioner may change the guarantee.
+The proof in Sections 48.9–48.14 uses mutual independence of the group failure events. Lemma 48.15 derives that hypothesis from independent measurable outputs. Proposition 48.16 compares the two budgets. Only the error guarantee enters the median argument. A group can use any procedure that meets it. Sections 48.17–48.18 verify the input hypotheses for Gaussian vectors. Each group must target the same interval. Reusing the same random response across groups defeats the argument, as Exercise 48.4 and Lemma 48.5 show. A common inaccurate preconditioner can make even the conditional error guarantee fail. Counterexample 48.19 gives an eight-seed calculation.
 -/
 
 def trGroups (k : Nat) := 2*k+1
@@ -13120,18 +15166,553 @@ theorem trMedian (l u x y z : Int) (a : x ≤ y) (b : y ≤ z)
 
 theorem trRepeat : 8^5 = 64 * 2^trGroups 4 ∧ 8 < 64 := by
   decide
+def trIsMedian (k : ℕ) (x : Fin (2*k+1) → ℝ) (y : ℝ) : Prop :=
+  ∃ σ : Equiv.Perm (Fin (2*k+1)), Monotone (x ∘ σ) ∧
+    x (σ ⟨k,by omega⟩) = y
+
+/-!
+
+**Lemma 48.5 · One draw copied many times.** Let X be a real response and let A be its acceptance set. For any natural k, the median of 2k+1 copies of X is X on every outcome. The median fails on exactly the original failure event. In particular its failure probability remains one eighth when the initial risk is one eighth.
+
+**Proof.** Index the positions from zero. The middle index is k because exactly k positions lie to either side. A candidate median must occur there after some permutation putting the readings in increasing order with ties allowed. Every permutation leaves a constant list unchanged, so any such candidate must equal the common reading. Conversely, the identity permutation puts it in the required order. On any outcome there is therefore a median outside A precisely when the original reading lies outside A. Equality of these two sets preserves their mass under any assignment of masses, with no need for independence or even additivity.
+-/
+
+theorem trSharedMedian {Ω : Type*} (k : ℕ)
+    (X : Ω → ℝ) (A : Set ℝ) (P : Set Ω → ℝ)
+    (h : P {ω | X ω ∉ A} = 1/8) :
+    (∀ ω y, trIsMedian k (fun _ => X ω) y ↔ X ω = y) ∧
+    P {ω | ∃ y, trIsMedian k (fun _ => X ω) y ∧ y ∉ A} = 1/8 := by
+  have median (ω : Ω) (y : ℝ) :
+      trIsMedian k (fun _ => X ω) y ↔ X ω = y := by
+    constructor
+    · rintro ⟨_,_,hy⟩
+      exact hy
+    · intro hy
+      exact ⟨Equiv.refl _,fun _ _ _ => le_rfl,hy⟩
+  refine ⟨median, ?_⟩
+  have same : {ω | ∃ y, trIsMedian k (fun _ => X ω) y ∧ y ∉ A} =
+      {ω | X ω ∉ A} := by
+    ext ω
+    simp [median]
+  rw [same, h]
+
+section
+
+variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω}
+  [IsProbabilityMeasure μ] {m : ℕ}
+
+noncomputable def trBatch (X : Fin m → Ω → ℝ) (ω : Ω) : ℝ :=
+  (m : ℝ)⁻¹ * ∑ i, X i ω
+
+/-!
+
+## What one group buys
+
+**Theorem 48.6 · Averaging with only pairwise independence.** Take a positive number m of square integrable real readings of common mean t and common variance v. If every two distinct readings are independent, their average is square integrable, has mean t and has variance v divided by m.
+
+**Proof.** Square integrability is preserved by finite sums and scaling. The unscaled sum has mean mt by linearity. In the variance of that sum the contribution from every pair of distinct indices is zero. Indeed their product has expectation equal to the product of their expectations by independence. Only m copies of v remain. Scaling by the reciprocal of m scales the mean by that reciprocal and the variance by its square. Cancel the nonzero factor m.
+-/
+
+theorem trBatchLaw (X : Fin m → Ω → ℝ) (hm : 0 < m)
+    (sq : ∀ i, MemLp (X i) 2 μ)
+    (ind : Pairwise fun i j => IndepFun (X i) (X j) μ)
+    {t v : ℝ} (mean : ∀ i, (∫ ω, X i ω ∂μ) = t)
+    (var : ∀ i, variance (X i) μ = v) :
+    MemLp (trBatch X) 2 μ ∧ (∫ ω, trBatch X ω ∂μ) = t ∧
+    variance (trBatch X) μ = v / m := by
+  have pos : 0 < (m : ℝ) := by exact_mod_cast hm
+  have L (i : Fin m) : Integrable (X i) μ :=
+    (sq i).integrable (by norm_num)
+  refine ⟨(memLp_finsetSum Finset.univ
+    (fun i _ => sq i)).const_mul _, ?_, ?_⟩
+  · unfold trBatch
+    rw [integral_const_mul, integral_finsetSum _ (fun i _ => L i)]
+    simp only [mean, Finset.sum_const, Finset.card_univ,
+      Fintype.card_fin, nsmul_eq_mul]
+    exact inv_mul_cancel_left₀ pos.ne' t
+  · have total : variance (∑ i, X i) μ = (m : ℝ) * v := by
+      rw [IndepFun.variance_sum (fun i _ => sq i)
+        (fun i _ j _ h => ind h)]
+      simp only [var, Finset.sum_const, Finset.card_univ,
+        Fintype.card_fin, nsmul_eq_mul]
+    have eq : trBatch X =
+        fun ω => (m : ℝ)⁻¹ * (∑ i, X i) ω := by
+      funext ω
+      rw [Finset.sum_apply]
+      rfl
+    rw [eq, variance_const_mul, total]
+    field_simp
+
+/-!
+
+**Theorem 48.7 · The price of a relative tolerance.** Suppose the readings in Theorem 48.6 have positive mean t and variance at most twice t squared. For any positive ε the probability of an error of the average of at least εt is at most two divided by mε².
+
+**Proof.** Use Chebyshev at the positive threshold εt. The variance of the average is v divided by m. Dividing this by the squared threshold and using v at most 2t² leaves the asserted bound. This cancellation is the precise place where a zero trace would invalidate the relative estimate.
+-/
+
+theorem trBatchRisk (X : Fin m → Ω → ℝ) (hm : 0 < m)
+    (sq : ∀ i, MemLp (X i) 2 μ)
+    (ind : Pairwise fun i j => IndepFun (X i) (X j) μ)
+    {t v ε : ℝ} (mean : ∀ i, (∫ ω, X i ω ∂μ) = t)
+    (var : ∀ i, variance (X i) μ = v)
+    (ht : 0 < t) (he : 0 < ε) (cap : v ≤ 2 * t^2) :
+    μ.real {ω | ε*t ≤ |trBatch X ω - t|} ≤
+      2 / ((m : ℝ)*ε^2) := by
+  have pos : 0 < (m : ℝ) := by exact_mod_cast hm
+  obtain ⟨ok, e, r⟩ := trBatchLaw X hm sq ind mean var
+  have h := meas_ge_le_variance_div_sq ok (mul_pos he ht)
+  rw [e, r] at h
+  have bound : v / m / (ε*t)^2 ≤ 2 / ((m : ℝ)*ε^2) := by
+    calc
+      _ ≤ (2*t^2) / m / (ε*t)^2 :=
+        div_le_div_of_nonneg_right
+          (div_le_div_of_nonneg_right cap pos.le) (sq_nonneg (ε*t))
+      _ = _ := by field_simp
+  have tail := h.trans (ENNReal.ofReal_le_ofReal bound)
+  exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top tail).trans
+    (le_of_eq (ENNReal.toReal_ofReal (by positivity)))
+
+/-!
+
+**Corollary 48.8 · Failure probability at most one eighth.** Under the hypotheses of Theorem 48.7 take mε² at least sixteen. The chance of landing outside the closed interval from t minus εt to t plus εt is at most one eighth.
+
+**Proof.** Outside this interval the absolute error is strictly greater than εt. Such outcomes are included in the event of Theorem 48.7, which also counts equality. The denominator in its estimate is at least sixteen. Consequently the probability is at most two sixteenths.
+-/
+
+theorem trBatchEighth (X : Fin m → Ω → ℝ) (hm : 0 < m)
+    (sq : ∀ i, MemLp (X i) 2 μ)
+    (ind : Pairwise fun i j => IndepFun (X i) (X j) μ)
+    {t v ε : ℝ} (mean : ∀ i, (∫ ω, X i ω ∂μ) = t)
+    (var : ∀ i, variance (X i) μ = v)
+    (ht : 0 < t) (he : 0 < ε) (cap : v ≤ 2 * t^2)
+    (size : 16 ≤ (m : ℝ)*ε^2) :
+    μ.real {ω | trBatch X ω ∉ Set.Icc (t-ε*t) (t+ε*t)} ≤
+      1/8 := by
+  have bad : {ω | trBatch X ω ∉ Set.Icc (t-ε*t) (t+ε*t)} ⊆
+      {ω | ε*t ≤ |trBatch X ω - t|} := by
+    intro ω h
+    change ε*t ≤ |trBatch X ω - t|
+    apply le_of_not_gt
+    intro small
+    obtain ⟨lo, hi⟩ := abs_lt.mp small
+    exact h ⟨by linarith, by linarith⟩
+  apply (measureReal_mono (μ := μ) bad).trans
+  apply (trBatchRisk X hm sq ind mean var ht he cap).trans
+  exact (div_le_iff₀ (by linarith : 0 < (m : ℝ)*ε^2)).mpr
+    (by linarith)
+
+end
+
+section
+variable {k : ℕ}
+
+/-!
+
+## Witnesses to failure
+
+**Lemma 48.9 · Ties do not create different answers.** Every list of 2k+1 real readings has exactly one median in the sense of Section 48.5. Indices remain distinct even if several readings are equal.
+
+**Proof.** Sort the entries by a permutation and choose the entry at position k, numbering from zero. To see uniqueness, compare two sorted orders at any position j. If the first value there were smaller, its first j+1 indices would all have to appear strictly before j in the other order. Only j such places exist. Interchanging the roles rules out a larger value. Thus the sorted value at each position is unique, including at the middle.
+-/
+
+theorem trOneMedian (x : Fin (2*k+1) → ℝ) :
+    ∃! y, trIsMedian k x y := by
+  let c : Fin (2*k+1) := ⟨k, by omega⟩
+  refine ⟨x (Tuple.sort x c),
+    ⟨Tuple.sort x, Tuple.monotone_sort x, rfl⟩, ?_⟩
+  rintro y ⟨σ, sorted, rfl⟩
+  exact congrFun (Tuple.comp_sort_eq_comp_iff_monotone.mpr sorted) c
+
+/-!
+
+**Lemma 48.10 · A failing median identifies k+1 bad indices.** If the median is outside a closed interval, there exists a set of exactly k+1 distinct original indices whose readings all lie outside that interval.
+
+**Proof.** Work in an order witnessing the median. If it is below the lower endpoint take positions zero through k. Each value there is at most the median. If the upper endpoint is exceeded take positions k through 2k. Each value there is at least the median. In the first case use the position j for each j from zero to k, and in the second case use k+j. Both maps are injective. The sorting permutation carries these positions back to distinct original indices. This last step matters when the values at several positions coincide.
+-/
+
+theorem trBadIndices (x : Fin (2*k+1) → ℝ) {y l u : ℝ}
+    (med : trIsMedian k x y) (bad : y ∉ Set.Icc l u) :
+    ∃ s : Finset (Fin (2*k+1)), s.card = k+1 ∧
+      ∀ i ∈ s, x i ∉ Set.Icc l u := by
+  obtain ⟨σ, order, rfl⟩ := med
+  let c : Fin (2*k+1) := ⟨k, by omega⟩
+  have takeBlock (f : Fin (k+1) → Fin (2*k+1))
+      (inj : Function.Injective f)
+      (miss : ∀ i, x (σ (f i)) ∉ Set.Icc l u) :
+      ∃ s : Finset (Fin (2*k+1)), s.card = k+1 ∧
+        ∀ i ∈ s, x i ∉ Set.Icc l u := by
+    refine ⟨Finset.univ.image (σ ∘ f), ?_, ?_⟩
+    · rw [Finset.card_image_of_injective _
+        (σ.injective.comp inj), Finset.card_univ, Fintype.card_fin]
+    · intro i hi
+      obtain ⟨j, _, rfl⟩ := Finset.mem_image.mp hi
+      exact miss j
+  by_cases low : x (σ c) < l
+  · let f := fun j : Fin (k+1) =>
+      (⟨j.val, by omega⟩ : Fin (2*k+1))
+    apply takeBlock f
+    · intro i j e
+      exact Fin.ext (congrArg (fun z : Fin (2*k+1) => z.val) e)
+    · intro i h
+      have le : f i ≤ c := by
+        change i.val ≤ k
+        omega
+      exact low.not_ge (h.1.trans (order le))
+  · have high : u < x (σ c) :=
+      lt_of_not_ge (fun h => bad ⟨le_of_not_gt low, h⟩)
+    let f := fun j : Fin (k+1) =>
+      (⟨k+j.val, by omega⟩ : Fin (2*k+1))
+    apply takeBlock f
+    · intro i j e
+      exact Fin.ext (Nat.add_left_cancel
+        (show k+i.val = k+j.val from congrArg Fin.val e))
+    · intro i h
+      have le : c ≤ f i := Nat.le_add_right k i.val
+      exact high.not_ge ((order le).trans h.2)
+
+end
+
+section
+variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω}
+  [IsProbabilityMeasure μ] {k : ℕ}
+
+/-!
+
+**Lemma 48.11 · The cost of a specified witness.** For mutually independent failure events of probability at most one eighth, the probability of simultaneous failure at every index of a given finite set s is at most one eighth raised to the size of s.
+
+**Proof.** Independence expresses the probability of the intersection as the product of the individual probabilities. Each factor is nonnegative, so replacing it by its upper bound can only increase the product. For an empty witness the empty intersection has probability one, as required.
+-/
+
+omit [IsProbabilityMeasure μ] in
+theorem trWitnessRisk {ι : Type} (B : ι → Set Ω)
+    (ind : iIndepSet B μ) (cap : ∀ i, μ.real (B i) ≤ 1/8)
+    (s : Finset ι) :
+    μ.real (⋂ i ∈ s, B i) ≤ (1/8 : ℝ)^s.card := by
+  have eq : μ.real (⋂ i ∈ s, B i) = ∏ i ∈ s, μ.real (B i) := by
+    simp only [measureReal_def, ind.meas_biInter, ENNReal.toReal_prod]
+  rw [eq, ← Finset.prod_const]
+  exact Finset.prod_le_prod₀ (fun _ _ => measureReal_nonneg)
+    (fun i _ => cap i)
+
+/-!
+
+**Theorem 48.12 · A bound for the returned reading.** Let 2k+1 real group responses target the same closed interval. Suppose their failure events are mutually independent and each has probability at most one eighth. The probability that the median misses the interval is at most 1/(4·2ᵏ).
+
+**Proof.** By Lemma 48.10 every failure belongs to the intersection of failures at some k+1 indices. Take the union of these intersections over all sets of that size. The intersections can overlap. The union bound therefore gives an upper bound by the sum of their probabilities, each at most one eighth to the power k+1 by Lemma 48.11. There are at most two to the power 2k+1 such sets because this counts all subsets. Multiply the two estimates and use Theorem 48.1 to cancel powers of two. This is where we use joint independence across groups. Within a group Theorem 48.6 required only pairwise independence.
+-/
+
+theorem trMedianRisk (Y : Fin (2*k+1) → Ω → ℝ) (l u : ℝ)
+    (ind : iIndepSet (fun i => {ω | Y i ω ∉ Set.Icc l u}) μ)
+    (cap : ∀ i, μ.real {ω | Y i ω ∉ Set.Icc l u} ≤ 1/8) :
+    μ.real {ω | ∃ y, trIsMedian k (fun i => Y i ω) y ∧
+      y ∉ Set.Icc l u} ≤ 1 / (4 * 2^k) := by
+  let B := fun i => {ω | Y i ω ∉ Set.Icc l u}
+  let U := (Finset.univ : Finset (Fin (2*k+1)))
+  let C := U.powersetCard (k+1)
+  let hit := fun s : Finset (Fin (2*k+1)) => ⋂ i ∈ s, B i
+  have sub : {ω | ∃ y, trIsMedian k (fun i => Y i ω) y ∧
+      y ∉ Set.Icc l u} ⊆ ⋃ s ∈ C, hit s := by
+    rintro ω ⟨y, med, bad⟩
+    obtain ⟨s, size, fail⟩ := trBadIndices _ med bad
+    exact Set.mem_iUnion₂.mpr ⟨s, Finset.mem_powersetCard.mpr
+      ⟨Finset.subset_univ _, size⟩, Set.mem_iInter₂.mpr fail⟩
+  have card : C.card ≤ 2^(2*k+1) := by
+    have le : C ⊆ U.powerset := fun _ h =>
+      Finset.mem_powerset.mpr (Finset.mem_powersetCard.mp h).1
+    simpa only [Finset.card_powerset, U, Finset.card_univ,
+      Fintype.card_fin] using Finset.card_le_card le
+  have cast : (C.card : ℝ) ≤ 2^(2*k+1) := by exact_mod_cast card
+  apply (measureReal_mono (μ := μ) sub (measure_ne_top μ _)).trans
+  apply (measureReal_biUnion_finset_le (μ := μ) C hit).trans
+  calc
+    _ ≤ ∑ _s ∈ C, (1/8 : ℝ)^(k+1) := by
+      apply Finset.sum_le_sum
+      intro s hs
+      have h := trWitnessRisk B ind cap s
+      rw [(Finset.mem_powersetCard.mp hs).2] at h
+      exact h
+    _ ≤ (2 : ℝ)^(2*k+1) * (1/8)^(k+1) := by
+      rw [Finset.sum_const, nsmul_eq_mul]
+      exact mul_le_mul_of_nonneg_right cast (by positivity)
+    _ = _ := by
+      have h : (4 : ℝ) * (2^k * 2^(2*k+1)) = 8^(k+1) := by
+        exact_mod_cast trAmplify k
+      rw [div_pow, one_pow, ← h]
+      field_simp
+
+end
+
+section
+variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω}
+  [IsProbabilityMeasure μ] {m k : ℕ}
+
+/-!
+
+## Returning a single answer
+
+**Theorem 48.13 · Median of group averages.** Within each of 2k+1 groups take m pairwise independent readings. Assume all readings are square integrable with the same positive mean t and the same variance at most 2t². Choose a positive tolerance ε with mε² at least sixteen. Assume the events that the individual averages miss the target interval are mutually independent. Then on each outcome the median is unique. The probability of a relative error strictly above ε is at most 1/(4·2ᵏ).
+
+**Proof.** There is at least one reading per group because mε² is positive. Corollary 48.8 therefore supplies the risk bound for each average. Apply Lemma 48.9 pointwise and Theorem 48.12 to the group failures. For a real number y the inequality |y−t| ≤ εt says exactly that y is in the closed interval from t−εt to t+εt. Thus the failure event in Theorem 48.12 is the event in the conclusion.
+-/
+
+theorem trMedianOfBatches
+    (X : Fin (2*k+1) → Fin m → Ω → ℝ)
+    (sq : ∀ i j, MemLp (X i j) 2 μ)
+    (ind : ∀ i, Pairwise fun j r => IndepFun (X i j) (X i r) μ)
+    {t v ε : ℝ} (mean : ∀ i j, (∫ ω, X i j ω ∂μ) = t)
+    (var : ∀ i j, variance (X i j) μ = v)
+    (ht : 0 < t) (he : 0 < ε) (cap : v ≤ 2 * t^2)
+    (size : 16 ≤ (m : ℝ)*ε^2)
+    (groups : iIndepSet (fun i =>
+      {ω | trBatch (X i) ω ∉ Set.Icc (t-ε*t) (t+ε*t)}) μ) :
+    let Y := fun ω i => trBatch (X i) ω
+    (∀ ω, ∃! y, trIsMedian k (Y ω) y) ∧
+    μ.real {ω | ∃ y, trIsMedian k (Y ω) y ∧
+      ε*t < |y-t|} ≤ 1 / (4 * 2^k) := by
+  intro Y
+  have hm : 0 < m := by
+    by_contra! h
+    have e : m = 0 := by omega
+    norm_num [e] at size
+  have one := fun i => trBatchEighth (X i) hm (sq i)
+    (ind i) (mean i) (var i) ht he cap size
+  refine ⟨fun ω => trOneMedian (Y ω), ?_⟩
+  have event (y : ℝ) :
+      ε*t < |y-t| ↔ y ∉ Set.Icc (t-ε*t) (t+ε*t) := by
+    rw [← not_le, abs_le, Set.mem_Icc]
+    exact not_congr (and_congr (by constructor <;> intro <;> linarith)
+      (by constructor <;> intro <;> linarith))
+  simp_rw [event]
+  exact trMedianRisk (fun i => trBatch (X i))
+    (t-ε*t) (t+ε*t) groups one
+
+/-!
+
+**Corollary 48.14 · Spending the budget from Exercise 48.2.** Take 41 groups of 256 readings at relative tolerance one quarter. Under the moment and independence hypotheses of Theorem 48.13 the probability of exceeding that tolerance is strictly below one millionth.
+
+**Proof.** Multiplication of the group size by the squared tolerance gives sixteen. With k equal to twenty the bound is one divided by 4,194,304, strictly below one millionth. The 10,496 readings count all groups, including the twenty groups on either side of the median.
+-/
+
+theorem trMillionth (X : Fin 41 → Fin 256 → Ω → ℝ)
+    (sq : ∀ i j, MemLp (X i j) 2 μ)
+    (ind : ∀ i, Pairwise fun j r => IndepFun (X i j) (X i r) μ)
+    {t v : ℝ} (mean : ∀ i j, (∫ ω, X i j ω ∂μ) = t)
+    (var : ∀ i j, variance (X i j) μ = v)
+    (ht : 0 < t) (cap : v ≤ 2 * t^2)
+    (groups : iIndepSet (fun i =>
+      {ω | trBatch (X i) ω ∉
+        Set.Icc (t-(1/4)*t) (t+(1/4)*t)}) μ) :
+    μ.real {ω | ∃ y, trIsMedian 20
+      (fun i => trBatch (X i) ω) y ∧
+      (1/4)*t < |y-t|} < 1 / 1000000 := by
+  have h := trMedianOfBatches (k := 20) (ε := 1/4)
+    X sq ind mean var ht (by norm_num) cap (by norm_num) groups
+  exact lt_of_le_of_lt h.2 (by norm_num)
+
+end
+
+section
+
+/-!
+
+## Reading the assumptions in a sampling plan
+
+**Lemma 48.15 · From independent outputs to independent failures.** Suppose the real outputs of the groups are measurable and mutually independent. Fix one closed target interval. The events that the individual outputs miss this interval are mutually independent.
+
+**Proof.** Each failure event is the inverse image of the complement of the interval under the corresponding output. The complement is open and hence measurable. Given any finite set of indices, apply mutual independence to this same measurable set at every chosen index. This expresses the probability of their simultaneous failure as the product of their individual failure probabilities, which is the independence test for the events.
+-/
+
+theorem trIndependentMisses {ι Ω : Type} [MeasurableSpace Ω]
+    {μ : Measure Ω} (Y : ι → Ω → ℝ)
+    (meas : ∀ i, Measurable (Y i)) (ind : iIndepFun Y μ)
+    (l u : ℝ) :
+    iIndepSet (fun i => {ω | Y i ω ∉ Set.Icc l u}) μ := by
+  let B : Set ℝ := (Set.Icc l u)ᶜ
+  have hb : MeasurableSet B := measurableSet_Icc.compl
+  change iIndepSet (fun i => Y i ⁻¹' B) μ
+  apply (iIndepSet_iff_meas_biInter (f := fun i => Y i ⁻¹' B)
+    (fun i => (meas i) hb)).mpr
+  intro s
+  exact ind.measure_inter_preimage_eq_mul s
+    (sets := fun _ => B) (fun _ _ => hb)
+
+/-!
+
+**Proposition 48.16 · The price of a single certificate.** At tolerance one quarter the upper bound of Theorem 48.7 for a single average is at most one millionth exactly when the positive integer number of readings is at least 32,000,000. The 10,496 readings in Corollary 48.14 are fewer than one three-thousandth of that budget.
+
+**Proof.** Squaring one quarter gives one sixteenth. The upper bound becomes thirty-two divided by the reading count. Multiply the desired inequality by the positive count and by one million to get the threshold. In the other direction the same multiplications are reversible. The grouped count times three thousand is 31,488,000, strictly below the threshold.
+
+This calculation compares two sufficient certificates. A distribution with smaller tails may meet the target at a much smaller cost even for a single average.
+-/
+
+theorem trSingleBudget (m : ℕ) (hm : 0 < m) :
+    (2 / ((m : ℝ)*(1/4)^2) ≤ 1/1000000 ↔
+      32000000 ≤ m) ∧
+    3000 * (16 * 4^2 * trGroups 20) < 32000000 := by
+  constructor
+  · have pos : 0 < (m : ℝ) := by exact_mod_cast hm
+    have threshold : 32000000 ≤ m ↔
+        (32000000 : ℝ) ≤ m := by norm_cast
+    rw [threshold, div_le_div_iff₀ (by positivity) (by norm_num)]
+    constructor <;> intro h <;> linarith
+  · rw [trBudget.1]
+    decide
+
+end
+
+section
+open Matrix
+open scoped InnerProductSpace
+
+variable {ι : Type} [LinearOrder ι] [Fintype ι]
+
+/-!
+
+## A trace estimate from actual Gaussian vectors
+
+**Lemma 48.17 · Checking the one-probe hypotheses.** Let A be a nonzero real positive semidefinite matrix. Its trace is positive. Its quadratic reading on a standard Gaussian vector is square integrable, has mean the trace and has variance at most twice the squared trace.
+
+**Proof.** By Lemma 47.34 the sum of the squared entries is positive. It is at most the squared trace by Theorem 47.33. Positive semidefiniteness makes the trace nonnegative, so the trace is strictly positive. By Theorem 47.31 the mean is the trace and the variance is exactly twice that sum of squares. This proves the upper bound.
+
+For the integrability check recall how the real-valued variance in Lean handles an infinite second moment. The conversion from the extended nonnegative reals assigns zero to infinity. For a measurable reading a strictly positive real variance thus rules out an infinite second moment on a probability space. Our reading is continuous and its computed variance is positive, so this test applies.
+-/
+
+theorem trGaussianInputs (A : Matrix ι ι ℝ)
+    (h : A.PosSemidef) (ne : A ≠ 0) :
+    let Q := fun z => ⟪z, A.toEuclideanLin z⟫_ℝ
+    let ν := stdGaussian (EuclideanSpace ℝ ι)
+    0 < A.trace ∧ MemLp Q 2 ν ∧
+    (∫ z, Q z ∂ν) = A.trace ∧ variance Q ν ≤ 2*A.trace^2 := by
+  intro Q ν
+  let B := ∑ i, ∑ j, (A i j)^2
+  have pos : 0 < B := (trEnergyPos A).mpr ne
+  have bound : B ≤ A.trace^2 := (trRealBudget A h).2
+  have ht : 0 < A.trace := by
+    refine lt_of_le_of_ne h.trace_nonneg ?_
+    intro z
+    have e : 0 < A.trace^2 := pos.trans_le bound
+    rw [← z] at e
+    norm_num at e
+  have cont : Continuous Q :=
+    continuous_id.inner
+      A.toEuclideanLin.continuous_of_finiteDimensional
+  have mean : (∫ z, Q z ∂ν) = A.trace :=
+    (trGaussianMatrix A h.isHermitian).1
+  have var : variance Q ν = 2*B :=
+    (trGaussianMatrix A h.isHermitian).2
+  refine ⟨ht, ?_, mean, ?_⟩
+  · apply memLp_two_of_variance_ne_zero
+      cont.measurable.aestronglyMeasurable
+    rw [var]
+    exact (mul_pos (by norm_num) pos).ne'
+  · rw [var]
+    exact mul_le_mul_of_nonneg_left bound (by norm_num)
+
+/-!
+
+**Theorem 48.18 · One Gaussian group from start to finish.** For the same matrix, take m pairwise independent standard Gaussian vectors on any common probability space. If ε is positive and mε² is at least sixteen, the probability that the average quadratic reading misses the closed relative tolerance interval is at most one eighth.
+
+**Proof.** Evaluate the continuous quadratic function on each vector. The standard Gaussian law transfers square integrability, the mean and the variance from Lemma 48.17 to each reading. Applying separate measurable functions to two independent inputs preserves their independence, so the readings are pairwise independent. The group has positive size by the assumed inequality. Corollary 48.8 now applies with the trace for t and the variance from Lemma 48.17 for v. The displayed probability bound needs no additional tail estimate for this matrix.
+-/
+
+theorem trGaussianEighth {Ω : Type} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {m : ℕ}
+    (A : Matrix ι ι ℝ) (h : A.PosSemidef) (ne : A ≠ 0)
+    (Z : Fin m → Ω → EuclideanSpace ℝ ι)
+    (law : ∀ i, MeasurePreserving (Z i) μ
+      (stdGaussian (EuclideanSpace ℝ ι)))
+    (ind : Pairwise fun i j => IndepFun (Z i) (Z j) μ)
+    {ε : ℝ} (he : 0 < ε) (size : 16 ≤ (m : ℝ)*ε^2) :
+    let Q := fun z => ⟪z, A.toEuclideanLin z⟫_ℝ
+    let X := fun i => Q ∘ Z i
+    μ.real {ω | trBatch X ω ∉
+      Set.Icc (A.trace-ε*A.trace) (A.trace+ε*A.trace)} ≤
+      1/8 := by
+  intro Q X
+  let ν := stdGaussian (EuclideanSpace ℝ ι)
+  have cont : Continuous Q :=
+    continuous_id.inner
+      A.toEuclideanLin.continuous_of_finiteDimensional
+  have hm : 0 < m := by
+    by_contra! h0
+    have e : m = 0 := by omega
+    norm_num [e] at size
+  obtain ⟨ht, sq, mean, cap⟩ := trGaussianInputs A h ne
+  have each (i : Fin m) : MemLp (X i) 2 μ :=
+    sq.comp_measurePreserving (law i)
+  have pair : Pairwise fun i j => IndepFun (X i) (X j) μ :=
+    fun _ _ e => (ind e).comp cont.measurable cont.measurable
+  have e (i : Fin m) : (∫ ω, X i ω ∂μ) = A.trace := by
+    change (∫ ω, Q (Z i ω) ∂μ) = _
+    rw [← integral_map (law i).aemeasurable
+      cont.measurable.aestronglyMeasurable, (law i).map_eq]
+    exact mean
+  have v (i : Fin m) : variance (X i) μ = variance Q ν :=
+    (law i).variance_fun_comp cont.measurable.aemeasurable
+  exact trBatchEighth X hm each pair e v ht he cap size
+
+end
+
+section
+open scoped Classical
+
+/-!
+
+## What a shared preconditioner can hide
+
+**Counterexample 48.19 · Conditioning can destroy the guarantee.** Estimate the trace of the inverse of the one by one identity. Choose a uniform seed from zero through seven to set a scalar approximate inverse. Seed zero gives the multiplier two and the other seeds give one. Every group applies this same approximate inverse to a unit input and reports its output. Use the acceptance interval from three quarters to five quarters. For any odd number of groups the median has failure probability one eighth. Conditional on the exceptional seed, failure has probability one.
+
+**Proof.** The exact inverse sends the unit input to itself, so the target is one. Multiplying by two instead puts the output above five quarters. Every other seed gives the exact answer. Each group's failure set is thus the singleton containing zero. Lemma 48.5 says that the median has precisely that same failure set. It has one outcome among eight. Its intersection with the exceptional singleton is again that singleton. Dividing by the probability of the conditioning event gives one.
+
+The difficulty is visible with nine groups. Each marginal risk meets the one-eighth requirement. The independent estimate from Exercise 48.4 would give at most one sixty-fourth, strictly below the actual one eighth.
+-/
+
+theorem trSharedSeed (k : ℕ) :
+    let X := fun s : Fin 8 => (if s = 0 then (2 : ℝ) else 1)*1
+    let A := Set.Icc (3/4 : ℝ) (5/4)
+    let P := fun E : Set (Fin 8) =>
+      (E.toFinset.card : ℝ) / 8
+    let B := {s | ∃ y, trIsMedian k (fun _ => X s) y ∧ y ∉ A}
+    P {s | X s ∉ A} = 1/8 ∧ B = {0} ∧ P B = 1/8 ∧
+      P (B ∩ {0}) / P {0} = 1 ∧ 1/64 < P B := by
+  intro X A P B
+  have event : {s | X s ∉ A} = ({0} : Set (Fin 8)) := by
+    ext s
+    by_cases h : s = 0 <;> norm_num [X, A, h, Set.mem_Icc]
+  have mass : P {0} = 1/8 := by
+    unfold P
+    apply congrArg (fun z : ℝ => z / 8)
+    rw [Nat.cast_eq_one]
+    apply Finset.card_eq_one.mpr
+    refine ⟨0, ?_⟩
+    ext s
+    simp
+  have risk : P {s | X s ∉ A} = 1/8 := by rw [event, mass]
+  have med := trSharedMedian k X A P risk
+  have same : B = {0} := by
+    rw [← event]
+    ext s
+    simp [B, med.1]
+  refine ⟨risk, same, med.2, ?_, ?_⟩
+  · rw [same, Set.inter_self, mass]
+    norm_num
+  · rw [same, mass]
+    norm_num
+
+end
+
 /-!
 # 49. Pay exactly for a subspace
 
-Let Q have orthonormal columns and put P equal to QQᵀ. We may have found these columns by sketching A or by a previous run of a solver. Write D for I−P. The trace separates into the trace of the small compression QᵀAQ and the trace of DAD. To see this, insert P+D on each side of A. The mixed blocks have zero trace because the two projectors annihilate one another and the trace is cyclic.
+Fix a real square matrix A. Let Q have orthonormal columns and put P equal to QQᵀ. We may have found these columns by sketching A or by a previous run of a solver. Write D for I−P. The trace separates into the trace of the small compression QᵀAQ and the trace of DAD. To see this, insert P+D on each side of A. The mixed blocks have zero trace because the two projectors annihilate one another and the trace is cyclic.
 
 **Figure 49 · A trace split.** One term is evaluated on a basis of the chosen subspace. The remaining term uses probes projected into the complement.
 
 ## What has to be computed?
 
-Evaluate A on each column of Q and add its inner product with that column. This is the exact contribution. For a fresh isotropic z compute u = z−Q(Qᵀz). Return the exact contribution plus uᵀAu. Conditional on Q this is unbiased. Projection is needed on the probe, but a second projection of Au is unnecessary because u already lies in the complementary space. One new matrix product suffices.
+Evaluate A on each column of Q and add its inner product with that column. This is the exact contribution. For a fresh z whose conditional second-moment matrix given Q is the identity, compute u = z−Q(Qᵀz). Return the exact contribution plus uᵀAu. Conditional on Q this is unbiased. Projection is needed on the probe, but a second projection of Au is unnecessary because u already lies in the complementary space. One new matrix product suffices.
 
-For independent sign probes the conditional variance of the mean of s corrections is at most twice the squared Frobenius norm of DAD divided by s. Right multiplication by an orthogonal projector cannot increase that norm. In a basis adapted to the projector it drops whole columns. Thus the one-sided residual DA from range finding already gives a valid upper bound.
+For real symmetric A, use a positive number s of independent uniform sign probes with Q fixed. The conditional variance of the mean of s corrections is at most twice the squared Frobenius norm of DAD divided by s. Right multiplication by an orthogonal projector cannot increase that norm. Theorem 49.13 measures the exact loss of squared norm. Thus the one-sided residual DA from range finding already gives a valid upper bound. Theorem 49.22 proves this for the actual measurements.
 -/
 
 def trCompression (a b d : Int) := a+2*b+d
@@ -13168,7 +15749,7 @@ theorem trMoreNoise :
 /-!
 ## Why the pilot need not succeed with high probability
 
-The conditional mean of the complete estimator equals the same number τ for every pilot outcome. Consequently its mean squared error is the expectation of its conditional variance. A poor pilot can inflate the conditional variance. It cannot introduce a between-pilot variance term because the conditional means are identical. If a pilot fails numerically, one valid fallback is the empty subspace and independent isotropic probes. An undocumented decision to drop failed runs could select a different distribution.
+Assume the overall estimate is square integrable and fresh probes are used on each branch. Its conditional mean given the pilot equals the same number τ almost surely. Consequently its mean squared error is the expectation of its conditional variance. Proposition 49.23 gives the calculation for finite pilot laws, and Theorem 49.25 treats arbitrary pilot information. A poor pilot can inflate the conditional variance. It cannot introduce a between-pilot variance term because the conditional means are identical. If a pilot fails numerically, one valid fallback is the empty subspace and independent isotropic probes. Discarding failed runs can hide the entire error, as Exercise 49.27 shows.
 
 **Lemma 49.3 · Mixture with constant mean.** Two experiments have group totals mτ and nτ and are combined without rescaling their observations. The resulting total is exactly (m+n)τ.
 
@@ -13189,6 +15770,754 @@ theorem trMix (m n t a b : Int) (ha : a = m*t) (hb : b = n*t) :
 theorem trCost (h r s : Nat) (hr : r ≤ h) :
     h+r+s ≤ 2*h+s := by
   omega
+
+noncomputable def trMean4 (f : ℝ → ℝ → ℝ) : ℝ :=
+  (f 1 1 + f 1 (-1) + f (-1) 1 + f (-1) (-1))/4
+
+noncomputable def trPlane (x y : ℝ) := 1 + (x-y)^2/2
+
+noncomputable def trFrob2 (a b c d : ℝ) : ℝ :=
+  a^2+b^2+c^2+d^2
+
+/-!
+
+**Example 49.5 · Losing the diagonal advantage.** In the plane identity example, diagonal-line deflation gives the values one and three with probability one half each, mean two and variance one. The original variance is zero. The squared Frobenius norm drops from two to one.
+
+**Proof.** The two unit directions are the sum and the difference of the axes divided by the square root of two. Compression to the sum contributes one. The second direction contributes half the square of the difference of the two signs. On the four equally weighted sign pairs, the differences are zero, two, minus two and zero. Exactly two pairs produce each total. Their deviations from two all have square one, while the full measurement is always two. The identity has two unit entries and two zeros. All four entries of the complementary projection have absolute value one half, so their squared sum is one. The calculation uses squared norms throughout to keep the comparison exact.
+-/
+
+theorem trPlaneLaw :
+    trMean4 (fun x y => if trPlane x y = 1 then 1 else 0) = 1/2 ∧
+    trMean4 (fun x y => if trPlane x y = 3 then 1 else 0) = 1/2 ∧
+    trMean4 trPlane = 2 ∧
+    trMean4 (fun x y => (trPlane x y - 2)^2) = 1 ∧
+    trMean4 (fun x y => (x^2 + y^2 - 2)^2) = 0 ∧
+    trFrob2 1 0 0 1 = 2 ∧
+    trFrob2 (1/2) (-1/2) (-1/2) (1/2) = 1 := by
+  norm_num [trPlane, trMean4, trFrob2]
+
+def trRequest {V : Type*} (A : V → V) {ι : Type*}
+    (xs : ι → V) (i : ι) := A (xs i)
+
+/-!
+
+**Proposition 49.6 · The second request contains both contributions.** Suppose h pilot requests determine r basis columns with r at most h. There are s correction probes. If h and s are positive, the procedure can use two nonempty batches with a total of h+r+s requests, at most 2h+s. Both scalar contributions are recoverable from the second response.
+
+**Proof.** Send the pilot and choose the basis from the returned values. At this point the probe vectors and all the data needed to project them are known. Label the second batch by a disjoint sum. Its left labels name the r basis columns and its right labels name the s projected probes. Evaluating the oracle on this family gives exactly the desired responses at the corresponding labels. Pair the left responses with their inputs and sum. Do the same on the right, dividing by s before adding the two contributions. This computation uses no response obtained from another member of the same batch. The disjoint sum has size r+s, even if some input vectors agree. Adding h and using r at most h gives the cost bound. This is a feasible schedule for the stated procedure, without any optimality claim over different algorithms.
+-/
+
+theorem trBatched {V : Type*} (A : V → V) (pair : V → V → ℝ)
+    (h r s : ℕ) (pilot : Fin h → V)
+    (basis : (Fin h → V) → Fin r → V)
+    (project : (Fin r → V) → V → V) (z : Fin s → V)
+    (hr : r ≤ h) (hh : 0 < h) (hs : 0 < s) :
+    let q := basis (trRequest A pilot)
+    let w := fun i => project q (z i)
+    let batch : Fin r ⊕ Fin s → V := Sum.elim q w
+    let y := trRequest A batch
+    0 < Fintype.card (Fin h) ∧ 0 < Fintype.card (Fin r ⊕ Fin s) ∧
+    Fintype.card (Fin h) + Fintype.card (Fin r ⊕ Fin s) ≤ 2*h+s ∧
+    (∑ i, pair (q i) (y (.inl i))) +
+      (∑ i, pair (w i) (y (.inr i)))/(s:ℝ) =
+    (∑ i, pair (q i) (A (q i))) +
+      (∑ i, pair (w i) (A (w i)))/(s:ℝ) := by
+  refine ⟨by simpa using hh, ?_, ?_, rfl⟩
+  · simp only [Fintype.card_sum, Fintype.card_fin]
+    omega
+  · simp only [Fintype.card_sum, Fintype.card_fin]
+    omega
+
+section
+
+open Matrix
+
+variable {ι κ : Type} [Fintype ι] [Fintype κ]
+    [DecidableEq ι] [DecidableEq κ]
+
+/-!
+
+## Why a rectangular basis gives a square trace identity
+
+The diagonal example used one column. We now allow a basis with any number of columns, including zero. The row labels are indexed by ι and the column labels by κ. The condition QᵀQ = I means that the inner products of like columns are one and those of distinct columns are zero. The identity here acts on the column labels. The identity in D = I−QQᵀ acts on the row labels. Confusing the two identities would make every residual disappear.
+
+**Lemma 49.7 · The two projectors.** Suppose Q is real and QᵀQ = I. Put P = QQᵀ and D = I−P. Each matrix is symmetric and idempotent. Their products in either order vanish, and their sum is the identity.
+
+**Proof.** Transposing the product QQᵀ reverses the order and transposes both factors, leaving the product unchanged. Transposing the difference gives the same conclusion for D. In the square of P the middle product QᵀQ cancels. Thus PD = P−P² = 0 and DP = P−P² = 0. Finally D² = D−DP = D, and adding P to its complement recovers I.
+-/
+
+theorem trProjectors (Q : Matrix ι κ ℝ) (h : Qᵀ * Q = 1) :
+    let P := Q * Qᵀ
+    let D := 1 - P
+    Pᵀ = P ∧ Dᵀ = D ∧ P * P = P ∧ D * D = D ∧
+      P * D = 0 ∧ D * P = 0 ∧ P + D = 1 := by
+  intro P D
+  have pt : Pᵀ = P := by
+    unfold P
+    rw [transpose_mul, transpose_transpose]
+  have dt : Dᵀ = D := by
+    unfold D
+    rw [transpose_sub, transpose_one, pt]
+  have pp : P * P = P := by
+    unfold P
+    rw [← Matrix.mul_assoc, Matrix.mul_assoc Q Qᵀ Q,
+      h, Matrix.mul_one]
+  have pd : P * D = 0 := by
+    rw [show D = 1 - P from rfl, Matrix.mul_sub,
+      Matrix.mul_one, pp, sub_self]
+  have dp : D * P = 0 := by
+    rw [show D = 1 - P from rfl, Matrix.sub_mul,
+      Matrix.one_mul, pp, sub_self]
+  refine ⟨pt, dt, pp, ?_, pd, dp, ?_⟩
+  · change D * (1 - P) = D
+    rw [Matrix.mul_sub, Matrix.mul_one, dp, sub_zero]
+  · change P + (1 - P) = 1
+    rw [add_comm, sub_add_cancel]
+
+/-!
+
+**Theorem 49.8 · Splitting the trace.** For any real square A on the row labels and Q as above, the two mixed blocks PAD and DAP have trace zero. The trace of A equals the trace of QᵀAQ plus the trace of DAD.
+
+**Proof.** For rectangular matrices B and C whose two products are square, the trace of BC sums BᵢⱼCⱼᵢ over all pairs of indices. Exchanging the sums and commuting the scalars gives the trace of CB. We can therefore move the last factor of a product to the front. This places DP or PD at the front of each mixed trace, so both vanish. The same move reduces the trace of PAP to that of PA, since P² = P. Moving the final Q in QᵀAQ to the front also gives PA. Expanding (P+D)A(P+D) and adding the four traces proves the claim. No symmetry of A was used.
+-/
+
+theorem trTraceSplit (A : Matrix ι ι ℝ) (Q : Matrix ι κ ℝ)
+    (h : Qᵀ * Q = 1) :
+    let P := Q * Qᵀ
+    let D := 1 - P
+    (P * A * D).trace = 0 ∧ (D * A * P).trace = 0 ∧
+    A.trace = (Qᵀ * A * Q).trace + (D * A * D).trace := by
+  intro P D
+  obtain ⟨_, _, pp, _, pd, dp, whole⟩ := trProjectors Q h
+  have x : (P * A * D).trace = 0 := by
+    rw [trace_mul_cycle, dp, Matrix.zero_mul, trace_zero]
+  have y : (D * A * P).trace = 0 := by
+    rw [trace_mul_cycle, pd, Matrix.zero_mul, trace_zero]
+  have left : (P * A * P).trace = (Qᵀ * A * Q).trace := by
+    rw [trace_mul_cycle P A P, pp, trace_mul_cycle Qᵀ A Q]
+  refine ⟨x, y, ?_⟩
+  calc
+    _ = ((P+D) * A * (P+D)).trace := by
+      rw [whole, Matrix.one_mul, Matrix.mul_one]
+    _ = _ := by
+      rw [Matrix.add_mul, Matrix.add_mul, Matrix.mul_add,
+        Matrix.mul_add, trace_add, trace_add, trace_add,
+        x, y, left, add_zero, zero_add]
+
+/-!
+
+**Proposition 49.9 · Paying for the columns.** For any real Q, the trace of the compression is the sum over its columns of their inner products with their images under A.
+
+**Proof.** Associate the matrix product as Qᵀ(AQ). Column j of AQ has entries obtained by applying each row of A to column j of Q. Row j of Qᵀ contains precisely that input column. Their dot product is diagonal entry j of the compression. Sum these entries. This calculation still makes sense when the columns are dependent.
+-/
+
+omit [DecidableEq ι] [DecidableEq κ] in
+theorem trPayColumns (A : Matrix ι ι ℝ) (Q : Matrix ι κ ℝ) :
+    (Qᵀ * A * Q).trace =
+      ∑ j, dotProduct (fun i => Q i j) (A *ᵥ (fun i => Q i j)) := by
+  rw [Matrix.mul_assoc]
+  rfl
+
+/-!
+
+**Proposition 49.10 · One product for a correction.** For Q as in Lemma 49.7 and any real vector z, the residual u = Dz equals z−Q(Qᵀz), and Du = u. The quadratic reading of DAD at z is the dot product of u with Au.
+
+**Proof.** Distribute D = I−QQᵀ over the vector and associate the product from the right. Applying D again does nothing by idempotence. In the scalar reading move the leftmost D across the dot product. This transposes D, which is symmetric. Both occurrences of Dz are now the same vector u. Only Au requires a call to the matrix.
+-/
+
+theorem trOneRead (A : Matrix ι ι ℝ) (Q : Matrix ι κ ℝ)
+    (h : Qᵀ * Q = 1) (z : ι → ℝ) :
+    let D := 1 - Q * Qᵀ
+    let u := D *ᵥ z
+    u = z - Q *ᵥ (Qᵀ *ᵥ z) ∧ D *ᵥ u = u ∧
+      dotProduct z ((D * A * D) *ᵥ z) = dotProduct u (A *ᵥ u) := by
+  intro D u
+  obtain ⟨_, dt, _, dd, _, _, _⟩ := trProjectors Q h
+  refine ⟨?_, ?_, ?_⟩
+  · unfold u D
+    rw [sub_mulVec, one_mulVec, mulVec_mulVec]
+  · unfold u
+    rw [mulVec_mulVec, dd]
+  · have move : z ᵥ* D = D *ᵥ z := by
+      calc
+        _ = z ᵥ* Dᵀ := congrArg (fun M => z ᵥ* M)
+          (show Dᵀ = D from dt).symm
+        _ = _ := vecMul_transpose D z
+    rw [← mulVec_mulVec, ← mulVec_mulVec, dotProduct_mulVec, move]
+
+end
+
+section
+
+open Matrix
+
+variable {ι κ : Type} [Fintype ι] [Fintype κ]
+
+noncomputable def trEnergy (M : Matrix ι κ ℝ) :=
+  ∑ i, ∑ j, (M i j)^2
+
+/-!
+
+## Credit for a one-sided residual
+
+Range finding controls DA. A probe sees DAD. The second D on the right looks like an extra burden on the estimate. To compare the two, write E(M) for the sum of the squares of the entries of M, the squared Frobenius norm. We will account for every lost square without choosing a new basis.
+
+**Lemma 49.11 · Row lengths as a trace.** For any real rectangular matrix M, E(M) is the trace of MMᵀ.
+
+**Proof.** Entry i on the diagonal of MMᵀ is obtained by pairing row i of M with itself. Summing the resulting squared lengths counts every entry once.
+-/
+
+theorem trEnergyTrace (M : Matrix ι κ ℝ) :
+    trEnergy M = (M * Mᵀ).trace := by
+  unfold trEnergy
+  apply Finset.sum_congr rfl
+  intro i _
+  change (∑ j, (M i j)^2) = (M * Mᵀ) i i
+  rw [Matrix.mul_apply]
+  exact Finset.sum_congr rfl fun j _ => sq (M i j)
+
+/-!
+
+**Lemma 49.12 · A projected row length.** Let B be a symmetric idempotent on the column labels of M. The energy of MB is the trace of MBMᵀ.
+
+**Proof.** Apply Lemma 49.11 to MB. Its transpose is BᵀMᵀ. The two middle factors multiply to BBᵀ, which is B by symmetry and idempotence.
+-/
+
+theorem trProjectedEnergy (M : Matrix ι κ ℝ)
+    (B : Matrix κ κ ℝ) (sym : Bᵀ = B) (idem : B * B = B) :
+    trEnergy (M * B) = (M * B * Mᵀ).trace := by
+  rw [trEnergyTrace, transpose_mul, sym, ← Matrix.mul_assoc,
+    Matrix.mul_assoc M B B, idem]
+
+variable [DecidableEq ι] [DecidableEq κ]
+
+/-!
+
+**Theorem 49.13 · The exact cost of the second projection.** With Q, P and D as in Lemma 49.7, the difference between E(DA) and E(DAD) is E(DAP). In particular E(DAD) is at most E(DA). Equality holds precisely when DAP vanishes.
+
+**Proof.** Set M = DA. Lemma 49.12 evaluates E(MD) and E(MP). Add their traces and collect the factors M on the left and Mᵀ on the right. The middle sum D+P is the identity, leaving the trace of MMᵀ. This is E(M). The energy E(MP) is nonnegative, and is zero exactly when every entry of MP is zero. This last assertion follows by applying the zero-sum test to the sums of squares in the rows. Equality therefore means that A takes the chosen subspace back into it, even when A is not symmetric.
+-/
+
+theorem trComplementLoss (A : Matrix ι ι ℝ)
+    (Q : Matrix ι κ ℝ) (h : Qᵀ * Q = 1) :
+    let P := Q * Qᵀ
+    let D := 1 - P
+    let M := D * A
+    trEnergy M - trEnergy (M * D) = trEnergy (M * P) ∧
+    trEnergy (M * D) ≤ trEnergy M ∧
+    (trEnergy (M * D) = trEnergy M ↔ M * P = 0) := by
+  intro P D M
+  obtain ⟨pt, dt, pp, dd, _, _, whole⟩ := trProjectors Q h
+  have split : trEnergy (M * P) + trEnergy (M * D) =
+      trEnergy M := by
+    rw [trProjectedEnergy M P pt pp, trProjectedEnergy M D dt dd,
+      ← trace_add, ← Matrix.add_mul, ← Matrix.mul_add, whole,
+      Matrix.mul_one, ← trEnergyTrace]
+  have nn : 0 ≤ trEnergy (M * P) :=
+    Finset.sum_nonneg fun i _ =>
+      Finset.sum_nonneg fun j _ => sq_nonneg _
+  refine ⟨by linarith, by linarith, ?_⟩
+  have test : 0 < trEnergy (M * P) ↔ M * P ≠ 0 :=
+    trEnergyPos (M * P)
+  constructor
+  · intro eq
+    by_contra ne
+    have := test.mpr ne
+    linarith
+  · intro zero
+    have z : trEnergy (M * P) = 0 := by simp [zero, trEnergy]
+    linarith
+
+/-!
+
+**Corollary 49.14 · Testing invariance with vectors.** The obstruction DAP vanishes if and only if D annihilates A applied to every vector of the form Px. In this case P fixes each such output.
+
+**Proof.** Multiplication by DAP computes D applied to A(Px). If DAP is zero, every output is zero. Conversely test the formula on each coordinate vector. The resulting outputs are exactly the columns of DAP, so all entries vanish. Finally Dy = y−Py, hence Dy vanishes exactly when Py = y.
+-/
+
+theorem trInvariant (A P : Matrix ι ι ℝ) :
+    (1 - P) * A * P = 0 ↔
+      ∀ x : ι → ℝ, P *ᵥ (A *ᵥ (P *ᵥ x)) =
+        A *ᵥ (P *ᵥ x) := by
+  have test (x : ι → ℝ) :
+      ((1 - P) * A * P) *ᵥ x = 0 ↔
+        P *ᵥ (A *ᵥ (P *ᵥ x)) = A *ᵥ (P *ᵥ x) := by
+    rw [← mulVec_mulVec, ← mulVec_mulVec, sub_mulVec,
+      one_mulVec, sub_eq_zero, eq_comm]
+  constructor
+  · intro h x
+    apply (test x).mp
+    rw [h, zero_mulVec]
+  · intro h
+    ext i j
+    have v := congrFun ((test (Pi.single j 1)).mpr
+      (h (Pi.single j 1))) i
+    rw [mulVec_single_one] at v
+    exact v
+
+end
+
+section
+
+open Matrix
+
+variable {ι : Type} [Fintype ι]
+
+/-!
+
+## A condition on second moments
+
+We say that a real probe z is isotropic when its coordinate products are integrable, each coordinate has second moment one and distinct coordinates have product of mean zero. We do not require the separate means to vanish. Example 49.18 will illustrate this distinction with a coordinate probe.
+
+**Lemma 49.15 · Reading a matrix entry by entry.** For any real square B and vector x, the dot product of x with Bx is the sum of Bᵢⱼ xᵢ xⱼ over all ordered pairs. For a sign vector the formula agrees with the reading used in Chapter 47.
+
+**Proof.** Expand the matrix product row by row. Distribute the factor xᵢ over the sum in row i and rearrange the three real factors. For a sign vector the last two factors multiply to the character of the ordered pair.
+-/
+
+theorem trExpandReading (B : Matrix ι ι ℝ) :
+    (∀ x : ι → ℝ, dotProduct x (B *ᵥ x) =
+      ∑ i, ∑ j, B i j * (x i * x j)) ∧
+    (∀ z : ι → Bool, dotProduct (trCoordinate z) (B *ᵥ trCoordinate z) =
+      trRealProbe B z) := by
+  have expand (x : ι → ℝ) :
+      dotProduct x (B *ᵥ x) = ∑ i, ∑ j, B i j * (x i * x j) := by
+    rw [dot_mulVec_eq_sum_sum, Finset.sum_comm]
+    refine Finset.sum_congr rfl fun i _ =>
+      Finset.sum_congr rfl fun j _ => ?_
+    ring
+  exact ⟨expand, fun z => expand (trCoordinate z)⟩
+
+variable [LinearOrder ι]
+variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω}
+
+/-!
+
+**Theorem 49.16 · A trace without symmetry.** For any fixed real square B and isotropic Z the reading ZᵀBZ is integrable and its expectation is the trace of B.
+
+**Proof.** In the formula of Lemma 49.15 each term is an integrable coordinate product multiplied by a fixed scalar. There are finitely many terms. Integrate each row separately. The diagonal product contributes Bᵢᵢ, since its expectation before multiplication is one. Every other contribution is zero. Summing the row integrals gives the trace.
+-/
+
+theorem trIsotropicMean (B : Matrix ι ι ℝ) (Z : Ω → ι → ℝ)
+    (prod : ∀ i j, Integrable (fun ω => Z ω i * Z ω j) μ)
+    (iso : ∀ i j, (∫ ω, Z ω i * Z ω j ∂μ) =
+      if i = j then 1 else 0) :
+    let T := fun ω => dotProduct (Z ω) (B *ᵥ Z ω)
+    Integrable T μ ∧ (∫ ω, T ω ∂μ) = B.trace := by
+  intro T
+  have each (i j) : Integrable
+      (fun ω => B i j * (Z ω i * Z ω j)) μ :=
+    (prod i j).const_mul _
+  have row (i) : Integrable
+      (fun ω => ∑ j, B i j * (Z ω i * Z ω j)) μ :=
+    integrable_finsetSum _ fun j _ => each i j
+  unfold T
+  simp only [(trExpandReading B).1]
+  refine ⟨integrable_finsetSum _ fun i _ => row i, ?_⟩
+  rw [integral_finsetSum _ (fun i _ => row i)]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [integral_finsetSum _ (fun j _ => each i j)]
+  change (∑ j, ∫ ω, B i j * (Z ω i * Z ω j) ∂μ) = B i i
+  simp_rw [integral_const_mul, iso]
+  simp
+
+variable [IsProbabilityMeasure μ] {κ : Type} [Fintype κ]
+    [DecidableEq κ]
+
+/-!
+
+**Theorem 49.17 · An unbiased correction for every fixed pilot.** Let Q have orthonormal columns and let Z have the stated isotropic law with Q fixed. Add the trace of the compression to the dot product of DZ with its image under A. This estimate is integrable and has mean equal to the trace of A.
+
+**Proof.** Lemma 49.7 supplies a complementary projector. Proposition 49.10 identifies the second term with a quadratic reading of DAD at Z. By Theorem 49.16 this term has mean the trace of DAD. The first term is constant on this probability space, so integrating it preserves its value. Theorem 49.8 adds the two traces. If the pilot is random, these hypotheses must hold under the probe law for the realized pilot. Isotropy of the marginal probe alone is insufficient.
+-/
+
+theorem trFixedPilot (A : Matrix ι ι ℝ) (Q : Matrix ι κ ℝ)
+    (h : Qᵀ * Q = 1) (Z : Ω → ι → ℝ)
+    (prod : ∀ i j, Integrable (fun ω => Z ω i * Z ω j) μ)
+    (iso : ∀ i j, (∫ ω, Z ω i * Z ω j ∂μ) =
+      if i = j then 1 else 0) :
+    let D := 1 - Q * Qᵀ
+    let u := fun ω => D *ᵥ Z ω
+    let T := fun ω => (Qᵀ * A * Q).trace +
+      dotProduct (u ω) (A *ᵥ u ω)
+    Integrable T μ ∧ (∫ ω, T ω ∂μ) = A.trace := by
+  intro D u T
+  let c := (Qᵀ * A * Q).trace
+  let B := D * A * D
+  let Y := fun ω => dotProduct (Z ω) (B *ᵥ Z ω)
+  have both : Integrable Y μ ∧ (∫ ω, Y ω ∂μ) = B.trace :=
+    trIsotropicMean B Z prod iso
+  have eq : T = fun ω => c + Y ω := by
+    funext ω
+    exact congrArg (c + ·) (trOneRead A Q h (Z ω)).2.2.symm
+  rw [eq]
+  refine ⟨(integrable_const c).add both.1, ?_⟩
+  rw [integral_add (integrable_const c) both.1, both.2]
+  rw [integral_const, probReal_univ, one_smul]
+  exact (trTraceSplit A Q h).2.2.symm
+
+end
+
+section
+
+open Matrix
+
+variable {n : ℕ}
+
+noncomputable def trSpike (j i : Fin n) : ℝ :=
+  if j = i then Real.sqrt (n : ℝ) else 0
+
+/-!
+
+## A probe that chooses its own pilot
+
+**Example 49.18 · Isotropic with a nonzero mean.** In n positive dimensions choose j uniformly and use the jth coordinate vector scaled by the square root of n. Every coordinate has positive mean. The matrix of second moments is the identity.
+
+**Proof.** Fix i. In the sum of the ith coordinate over j only j = i contributes, giving the square root of n. Divide by n to get a positive mean. For the product of coordinates i and k, only j = i can again contribute. Its contribution is zero when i and k differ, and n otherwise. Dividing by n gives the claimed entries. All these finite sums have finite absolute moments.
+-/
+
+theorem trSpikeLaw (hn : 0 < n) :
+    (∀ i : Fin n, 0 < (∑ j, trSpike j i) / (n : ℝ)) ∧
+    (∀ i k : Fin n, (∑ j, trSpike j i * trSpike j k) /
+      (n : ℝ) = if i = k then 1 else 0) := by
+  have pos : 0 < (n : ℝ) := by exact_mod_cast hn
+  constructor
+  · intro i
+    have e : (∑ j, trSpike j i) = Real.sqrt (n : ℝ) := by
+      simp [trSpike]
+    rw [e]
+    exact div_pos (Real.sqrt_pos.mpr pos) pos
+  · intro i k
+    rw [Finset.sum_eq_single i]
+    · by_cases eq : i = k
+      · subst k
+        simp only [trSpike, ite_true, ← sq, Real.sq_sqrt pos.le,
+          div_self pos.ne']
+      · simp [trSpike, eq]
+    · intro j _ hj
+      simp [trSpike, hj]
+    · simp
+
+noncomputable def trPilotColumn (j : Fin n) :
+    Matrix (Fin n) (Fin 1) ℝ :=
+  Matrix.of fun i _ => if j = i then 1 else 0
+
+/-!
+
+**Counterexample 49.19 · An isotropic probe with zero residual.** Estimate the trace of the identity in dimension n greater than one. Use the same j to choose both the coordinate probe of Example 49.18 and the single unscaled basis column. The algorithm returns one for every j. The trace is n.
+
+**Proof.** The chosen column has squared length one, so the compression of the identity is the one by one identity. The probe is a multiple of that column. Its coefficient in the basis is the square root of n. Reconstructing the probe from this coefficient leaves the zero residual. Hence the correction is zero. Summing the diagonal of the identity gives n, strictly larger than one. Even averaging over every pilot outcome cannot repair the discrepancy. The marginal second moments in Example 49.18 survive, but conditioning on the basis reveals j.
+-/
+
+theorem trSpikeBias (hn : 1 < n) (j : Fin n) :
+    let Q := trPilotColumn j
+    let A : Matrix (Fin n) (Fin n) ℝ := 1
+    let u := (1 - Q * Qᵀ) *ᵥ trSpike j
+    Qᵀ * Q = 1 ∧ u = 0 ∧
+    (Qᵀ * A * Q).trace + dotProduct u (A *ᵥ u) = 1 ∧
+    A.trace = (n : ℝ) ∧ 1 < A.trace := by
+  intro Q A u
+  have gram : Qᵀ * Q = 1 := by
+    ext a b
+    have e : a = b := Subsingleton.elim _ _
+    subst b
+    simp [Q, trPilotColumn, Matrix.mul_apply]
+  have coeff (k : Fin 1) :
+      (Qᵀ *ᵥ trSpike j) k = Real.sqrt (n : ℝ) := by
+    simp [Q, trPilotColumn, mulVec, dotProduct, trSpike]
+  have zero : u = 0 := by
+    unfold u
+    rw [sub_mulVec, one_mulVec, ← mulVec_mulVec, sub_eq_zero]
+    funext i
+    change trSpike j i =
+      ∑ k, Q i k * (Qᵀ *ᵥ trSpike j) k
+    simp_rw [coeff]
+    simp [Q, trPilotColumn, trSpike]
+  have t : A.trace = (n : ℝ) := by
+    simp [A, Matrix.trace]
+  refine ⟨gram, zero, ?_, t, ?_⟩
+  · rw [zero, show A = 1 from rfl, Matrix.mul_one, gram]
+    simp [Matrix.trace]
+  · rw [t]
+    exact_mod_cast hn
+
+end
+
+section
+
+open Matrix
+
+variable {ι : Type} [Fintype ι]
+variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω}
+
+/-!
+
+## A variance bound for the actual correction
+
+**Lemma 49.20 · Integrating any reading of the signs.** If Z has the uniform law on the full sign cube, the expectation of any real function of Z is its sum over the cube divided by the number of vertices.
+
+**Proof.** Each singleton of the cube is measurable, so a real function on this finite space is measurable. Pass to the distribution of Z. On every subset its probability is the counting measure of the subset divided by the number of vertices. Pulling that constant out of the integral leaves the ordinary sum. The cube has one vertex even when the index set is empty.
+-/
+
+theorem trUniformCube [DecidableEq ι] (Z : Ω → ι → Bool)
+    (law : HasLaw Z (uniformOn Set.univ) μ)
+    (f : (ι → Bool) → ℝ) :
+    (∫ ω, f (Z ω) ∂μ) =
+      (∑ z, f z) / (Fintype.card (ι → Bool) : ℝ) := by
+  have fm : Measurable f := measurable_of_countable _
+  have unif : uniformOn (Set.univ : Set (ι → Bool)) =
+      (Fintype.card (ι → Bool) : ENNReal)⁻¹ • Measure.count := by
+    ext s hs
+    rw [uniformOn_univ, smul_apply, smul_eq_mul]
+    exact (div_eq_mul_inv _ _).trans (mul_comm _ _)
+  rw [← integral_map law.aemeasurable fm.aestronglyMeasurable,
+    law.map_eq, unif, integral_smul_measure, integral_count,
+    ENNReal.toReal_inv, ENNReal.toReal_natCast, smul_eq_mul,
+    div_eq_mul_inv, mul_comm]
+
+variable [LinearOrder ι] [IsProbabilityMeasure μ]
+
+/-!
+
+**Proposition 49.21 · Transporting the census.** For a fixed real symmetric matrix B, the quadratic reading of a uniform sign probe on any probability space is square integrable with mean the trace. Its variance is twice E(B) less twice the sum of its squared diagonal entries.
+
+**Proof.** The function on the cube is bounded, because it takes finitely many values. Its composition with the random signs is measurable up to a null set. The bound and the finite mass give square integrability. Apply Lemma 49.20 first to the quadratic reading and then to its squared difference from the trace. Theorem 47.16 evaluates both finite averages. The second average is the variance because the first one was the trace.
+-/
+
+theorem trSignsOnSpace (B : Matrix ι ι ℝ) (sym : Bᵀ = B)
+    (Z : Ω → ι → Bool) (law : HasLaw Z (uniformOn Set.univ) μ) :
+    let T := fun ω => trRealProbe B (Z ω)
+    MemLp T 2 μ ∧ (∫ ω, T ω ∂μ) = B.trace ∧
+    variance T μ = 2 * (trEnergy B - ∑ i, (B i i)^2) := by
+  intro T
+  have bm : Measurable (trRealProbe B) := measurable_of_countable _
+  have tm : AEMeasurable T μ := bm.comp_aemeasurable law.aemeasurable
+  obtain ⟨C, hC⟩ :=
+    (Set.finite_range (fun z => ‖trRealProbe B z‖)).bddAbove
+  have square : MemLp T 2 μ := by
+    apply MemLp.of_bound tm.aestronglyMeasurable C
+    exact Filter.Eventually.of_forall fun ω => hC ⟨Z ω, rfl⟩
+  have entry (i j) : B i j = B j i :=
+    congrArg (fun M => M j i) sym
+  have mean : (∫ ω, T ω ∂μ) = B.trace :=
+    (trUniformCube Z law (trRealProbe B)).trans
+      (trRealSignVariance B entry).1
+  refine ⟨square, mean, ?_⟩
+  rw [variance_eq_integral tm, mean]
+  exact (trUniformCube Z law
+    (fun z => (trRealProbe B z - B.trace)^2)).trans
+    (trRealSignVariance B entry).2
+
+variable {κ : Type} [Fintype κ] [DecidableEq κ]
+
+/-!
+
+**Theorem 49.22 · The conditional error of s corrections.** Fix real symmetric A and a basis Q with orthonormal columns. Take s positive, with pairwise independent uniform sign probes. Add the exact trace contribution to the average of the s complementary readings. This estimator is square integrable, its mean is the trace of A and its variance is at most twice E(DA) divided by s.
+
+**Proof.** Put B = DAD. Transposing reverses the order of the three symmetric factors and gives back B. By Lemma 49.15 and Proposition 49.10 the reading on a projected probe is the sign reading for B. Applying this same measurable function separately to independent pairs preserves their independence. Proposition 49.21 gives the common law of the first two moments. Theorem 48.6 therefore divides the variance by s and keeps the mean. The constant contribution completes the trace by Theorem 49.8 and leaves the variance unchanged. Discarding the subtracted diagonal squares and applying Theorem 49.13 gives the claimed upper bound.
+-/
+
+theorem trSignCorrections {s : ℕ} (hs : 0 < s)
+    (A : Matrix ι ι ℝ) (sym : Aᵀ = A)
+    (Q : Matrix ι κ ℝ) (h : Qᵀ * Q = 1)
+    (Z : Fin s → Ω → ι → Bool)
+    (law : ∀ i, HasLaw (Z i) (uniformOn Set.univ) μ)
+    (ind : Pairwise fun i j => IndepFun (Z i) (Z j) μ) :
+    let D := 1 - Q * Qᵀ
+    let u := fun i ω => D *ᵥ trCoordinate (Z i ω)
+    let X := fun i ω => dotProduct (u i ω) (A *ᵥ u i ω)
+    let T := fun ω => (Qᵀ * A * Q).trace + trBatch X ω
+    MemLp T 2 μ ∧ (∫ ω, T ω ∂μ) = A.trace ∧
+      variance T μ ≤ 2 * trEnergy (D * A) / s := by
+  intro D u X T
+  let c := (Qᵀ * A * Q).trace
+  let B := D * A * D
+  have dt : Dᵀ = D := (trProjectors Q h).2.1
+  have bt : Bᵀ = B := by
+    unfold B
+    rw [transpose_mul, transpose_mul, sym, dt, Matrix.mul_assoc]
+  have eq (i : Fin s) : X i = trRealProbe B ∘ Z i := by
+    funext ω
+    exact (trOneRead A Q h (trCoordinate (Z i ω))).2.2.symm.trans
+      ((trExpandReading B).2 (Z i ω))
+  have fm : Measurable (trRealProbe B) := measurable_of_countable _
+  have pair : Pairwise fun i j => IndepFun (X i) (X j) μ := by
+    intro i j ne
+    rw [eq i, eq j]
+    exact (ind ne).comp fm fm
+  let v := 2 * (trEnergy B - ∑ i, (B i i)^2)
+  have moments (i : Fin s) :
+      MemLp (X i) 2 μ ∧ (∫ ω, X i ω ∂μ) = B.trace ∧
+      variance (X i) μ = v := by
+    rw [eq i]
+    exact trSignsOnSpace B bt (Z i) (law i)
+  obtain ⟨sq, e, var⟩ := trBatchLaw X hs
+    (fun i => (moments i).1) pair (fun i => (moments i).2.1)
+    (fun i => (moments i).2.2)
+  refine ⟨(memLp_const c).add sq, ?_, ?_⟩
+  · unfold T
+    rw [integral_add (integrable_const c)
+      (sq.integrable (by norm_num)), e, integral_const,
+      probReal_univ, one_smul]
+    exact (trTraceSplit A Q h).2.2.symm
+  · unfold T
+    rw [variance_const_add sq.aestronglyMeasurable c, var]
+    apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg s)
+    apply mul_le_mul_of_nonneg_left _ (by norm_num : (0 : ℝ) ≤ 2)
+    exact (sub_le_self _ (Finset.sum_nonneg fun _ _ =>
+      sq_nonneg _)).trans (trComplementLoss A Q h).2.1
+
+end
+
+section
+
+variable {J : Type} [Fintype J]
+
+/-!
+
+## Returning the pilot to the experiment
+
+**Proposition 49.23 · Finite pilot laws.** Suppose a pilot has finitely many possible outputs with nonnegative probabilities adding to one. For each output take a square-integrable estimate with mean t on its own probe space. The weighted mean of the estimates is t and the mean squared error of the two-stage procedure is the weighted sum of the probe variances.
+
+**Proof.** On each branch, integrating the estimate gives t. Multiply by the probability of that branch and add. Pulling t out of the sum leaves total mass one. On the same branch, subtracting t centers the estimate exactly. Its square is integrable by square integrability of the estimate and of constants on a probability space. Thus the integrated squared error equals the branch variance. Average this second identity using the same weights. There is no contribution from changes in the conditional mean, even when the number of probes varies by branch.
+-/
+
+theorem trPilotRisk (w : J → ℝ) (mass : ∑ j, w j = 1)
+    {Ω : J → Type} [∀ j, MeasurableSpace (Ω j)]
+    (μ : ∀ j, Measure (Ω j)) [∀ j, IsProbabilityMeasure (μ j)]
+    (T : ∀ j, Ω j → ℝ) (sq : ∀ j, MemLp (T j) 2 (μ j))
+    (t : ℝ) (mean : ∀ j, (∫ x, T j x ∂μ j) = t) :
+    (∑ j, w j * ∫ x, T j x ∂μ j) = t ∧
+    (∀ j, Integrable (fun x => (T j x - t)^2) (μ j)) ∧
+    (∑ j, w j * ∫ x, (T j x - t)^2 ∂μ j) =
+      ∑ j, w j * variance (T j) (μ j) := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp_rw [mean]
+    rw [← Finset.sum_mul, mass, one_mul]
+  · intro j
+    have e : MemLp (fun x => T j x - t) 2 (μ j) :=
+      (sq j).sub (memLp_const t)
+    exact (memLp_two_iff_integrable_sq
+      e.aestronglyMeasurable).mp e
+  · refine Finset.sum_congr rfl fun j _ => ?_
+    rw [variance_eq_integral (sq j).aemeasurable, mean]
+
+/-!
+
+**Corollary 49.24 · Budget the average residual.** Suppose the hypotheses of Proposition 49.23 hold and the jth variance is at most twice a nonnegative amount eⱼ divided by a fixed positive probe count s. If the weighted average of these amounts is at most L then the unconditional mean squared error is at most 2L/s.
+
+**Proof.** Use Proposition 49.23. Multiplication by nonnegative branch probabilities preserves each variance bound. Add the inequalities and pull the factor 2/s in front of the sum. This factor is nonnegative, so the bound by L applies. With the measurements of Theorem 49.22, eⱼ can be taken as E(DⱼA). Thus a bound on the average residual suffices. The exact variance can be smaller because the diagonal was discarded.
+-/
+
+theorem trAverageResidual (w : J → ℝ) (nn : ∀ j, 0 ≤ w j)
+    (mass : ∑ j, w j = 1)
+    {Ω : J → Type} [∀ j, MeasurableSpace (Ω j)]
+    (μ : ∀ j, Measure (Ω j)) [∀ j, IsProbabilityMeasure (μ j)]
+    (T : ∀ j, Ω j → ℝ) (sq : ∀ j, MemLp (T j) 2 (μ j))
+    (t : ℝ) (mean : ∀ j, (∫ x, T j x ∂μ j) = t)
+    (s : ℕ) (hs : 0 < s) (e : J → ℝ) (L : ℝ)
+    (cap : ∀ j, variance (T j) (μ j) ≤ 2 * e j / s)
+    (budget : ∑ j, w j * e j ≤ L) :
+    (∑ j, w j * ∫ x, (T j x - t)^2 ∂μ j) ≤ 2 * L / s := by
+  rw [(trPilotRisk w mass μ T sq t mean).2.2]
+  have pos : 0 < (s : ℝ) := by exact_mod_cast hs
+  calc
+    _ ≤ ∑ j, w j * (2 * e j / s) :=
+      Finset.sum_le_sum fun j _ =>
+        mul_le_mul_of_nonneg_left (cap j) (nn j)
+    _ = 2 * (∑ j, w j * e j) / s := by
+      rw [Finset.mul_sum, Finset.sum_div]
+      exact Finset.sum_congr rfl fun j _ => by ring
+    _ ≤ _ := div_le_div_of_nonneg_right
+      (mul_le_mul_of_nonneg_left budget (by norm_num)) pos.le
+
+end
+
+section
+
+open scoped MeasureTheory
+
+/-!
+
+## What changes with a continuous pilot?
+
+A list of branch probabilities does not describe a random basis that takes uncountably many values. We can work directly on the joint probability space. Write G for the information revealed by the pilot, meaning the σ-algebra of events observable at that stage. Conditional expectation given G assigns to an integrable reading a G-measurable function whose integral on every event of G agrees with the integral of the reading there. All identities between such functions are understood up to null sets. The conditional variance of T is the conditional expectation of the squared difference between T and its conditional mean.
+
+**Theorem 49.25 · No between-pilot term.** Let T be a square-integrable estimate on a probability space. If its conditional mean given G equals a constant t almost surely, its mean is t and its variance equals the integral of its conditional variance. This is also its mean squared error about t.
+
+**Proof.** The whole space is an event of G. Integrating the conditional mean on this event gives both the original mean and t. The conditional centering agrees almost surely with subtraction of t, so the two squared differences also agree almost surely. They are integrable since T and the constant are square integrable. Integrate the conditional expectation of the squared difference over the whole space. The defining property removes the conditioning, and the almost sure equality gives the ordinary squared error about t. Since t equals the mean, this is the variance.
+-/
+
+theorem trJointPilot {Ω : Type} [m : MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ]
+    {G : MeasurableSpace Ω} (le : G ≤ m)
+    (T : Ω → ℝ) (sq : MemLp T 2 μ) (t : ℝ)
+    (fixed : μ[T | G] =ᵐ[μ] fun _ => t) :
+    let E := fun ω => (T ω - (μ[T | G]) ω)^2
+    let V := μ[E | G]
+    (∫ ω, T ω ∂μ) = t ∧ Integrable E μ ∧ Integrable V μ ∧
+      (∫ ω, V ω ∂μ) = (∫ ω, (T ω - t)^2 ∂μ) ∧
+      variance T μ = ∫ ω, V ω ∂μ := by
+  intro E V
+  have mean : (∫ ω, T ω ∂μ) = t := by
+    rw [← integral_condExp (f := T) le, integral_congr_ae fixed]
+    simp
+  have agree : E =ᵐ[μ] fun ω => (T ω - t)^2 := by
+    filter_upwards [fixed] with ω eq
+    change (T ω - (μ[T | G]) ω)^2 = _
+    rw [eq]
+  have centered : MemLp (fun ω => T ω - t) 2 μ :=
+    sq.sub (memLp_const t)
+  have int : Integrable E μ :=
+    ((memLp_two_iff_integrable_sq
+      centered.aestronglyMeasurable).mp centered).congr agree.symm
+  have total : (∫ ω, V ω ∂μ) = ∫ ω, (T ω - t)^2 ∂μ :=
+    (integral_condExp (μ := μ) (f := E) le).trans
+      (integral_congr_ae agree)
+  refine ⟨mean, int, integrable_condExp, total, ?_⟩
+  rw [variance_eq_integral sq.aemeasurable, mean, total]
+
+end
+
+section
+
+open Matrix
+
+/-!
+
+**Example 49.26 · A pilot returning no columns.** If the pilot fails, use the empty basis. The compression has trace zero and the complementary probe is the original probe. In particular no division by the number of columns is required.
+
+**Proof.** Take the column labels to be the empty type. The Gram matrix agrees with the identity since there are no entries to compare. The product in the other order sums over no columns, so each entry is zero. Consequently D is the identity. The trace of the compression is a sum over no diagonal entries. Theorem 49.17 now applies to a fresh probe on this branch just as on any other branch.
+-/
+
+theorem trNoColumns {ι : Type} [Fintype ι] [DecidableEq ι]
+    (A : Matrix ι ι ℝ) (z : ι → ℝ) :
+    let Q : Matrix ι (Fin 0) ℝ := 0
+    Qᵀ * Q = 1 ∧ Q * Qᵀ = 0 ∧ (Qᵀ * A * Q).trace = 0 ∧
+      (1 - Q * Qᵀ) *ᵥ z = z := by
+  intro Q
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · ext i
+    exact Fin.elim0 i
+  · simp [Q]
+  · simp [Q]
+  · simp [Q]
+
+/-!
+
+**Exercise 49.27 · What disappears with the failures?** A pilot returns the full basis or no basis with equal probabilities. The matrix has both diagonal entries zero and both off-diagonal entries one. Use one fresh uniform sign pair on the empty branch. What mean squared error does one obtain if only full-basis runs are reported? Compare it with the error of the procedure on all runs. Hint. Compute the correction before averaging over the pilot.
+
+**Solution.** The trace is zero. The full basis captures the whole matrix, giving zero error. With no columns the reading is twice the product of the signs. The four values are two, minus two, minus two and two. The mean is still zero and the squared error is always four. The average over both branches is two. Reporting only the full-basis runs would therefore give zero and miss the entire error of the original procedure.
+-/
+
+theorem trDroppedRuns :
+    let T := fun x y : ℝ => 2 * x * y
+    let R := trMean4 (fun x y => (T x y)^2)
+    trMean4 T = 0 ∧ R = 4 ∧
+      (1/2 : ℝ) * 0 + (1/2 : ℝ) * R = 2 ∧
+      (0 : ℝ) < (1/2 : ℝ) * R := by
+  norm_num [trMean4]
+
+end
 
 /-!
 # 50. An inverse accuracy law for positive matrices
@@ -13332,6 +16661,549 @@ theorem trOptimalSplit (k s u : ℕ) (hu : 0 < u)
     · rintro ⟨rfl, rfl⟩
       ring
 
+section
+
+open Matrix
+
+/-!
+
+## The two ends of the spectrum
+
+Knowing the trace does not tell us where the eigenvalues are concentrated. Put a mark after the first k of them, starting the numbering at zero. Every value to the right of the mark has a certificate. There are at least k+1 values, including the value itself, that are as large.
+
+**Lemma 50.7 · The price of a place in line.** Let a be a decreasing list of n nonnegative real numbers, allowing ties, with sum t. At every index j at least k, the quantity (k+1)aⱼ is at most t. Hence k+1 times the sum of squares from index k onward is at most t².
+
+**Proof.** The prefix ending at j has j+1 entries, each at least aⱼ. Its sum is at most the sum of the entire list by nonnegativity. Replace j+1 by the smaller k+1. For the second assertion multiply the resulting bound by aⱼ and sum on the tail. The sum of that tail is at most t. When k reaches or exceeds n the tail is empty, so neither part requires a fictitious last eigenvalue.
+-/
+
+theorem trSortedCap {n : ℕ} (a : Fin n → ℝ)
+    (nn : ∀ i, 0 ≤ a i) (ord : Antitone a) (k : ℕ) :
+    let t := ∑ i, a i
+    (∀ j : Fin n, k ≤ j.val → ((k : ℝ)+1) * a j ≤ t) ∧
+    ((k : ℝ)+1) * (∑ j : Fin n with k ≤ j.val, (a j)^2) ≤ t^2 := by
+  intro t
+  have sub (S : Finset (Fin n)) : ∑ i ∈ S, a i ≤ t :=
+    Finset.sum_le_sum_of_subset_of_nonneg
+      (Finset.subset_univ S) (fun i _ _ => nn i)
+  have cap (j : Fin n) (hj : k ≤ j.val) :
+      ((k : ℝ)+1) * a j ≤ t := by
+    calc
+      _ ≤ ((j.val : ℝ)+1) * a j :=
+        mul_le_mul_of_nonneg_right
+          (by exact_mod_cast Nat.add_le_add_right hj 1) (nn j)
+      _ = ∑ _i ∈ Finset.Iic j, a j := by
+        rw [Finset.sum_const, nsmul_eq_mul, Fin.card_Iic]
+        simp only [Nat.cast_add, Nat.cast_one]
+      _ ≤ ∑ i ∈ Finset.Iic j, a i :=
+        Finset.sum_le_sum fun i hi => ord (Finset.mem_Iic.mp hi)
+      _ ≤ t := sub _
+  refine ⟨cap, ?_⟩
+  let S := Finset.univ.filter (fun j : Fin n => k ≤ j.val)
+  calc
+    _ ≤ t * ∑ j ∈ S, a j := by
+      rw [Finset.mul_sum, Finset.mul_sum]
+      apply Finset.sum_le_sum
+      intro j hj
+      rw [sq, ← mul_assoc]
+      exact mul_le_mul_of_nonneg_right
+        (cap j (Finset.mem_filter.mp hj).2) (nn j)
+    _ ≤ t^2 := by
+      rw [sq]
+      exact mul_le_mul_of_nonneg_left (sub S)
+        (Finset.sum_nonneg fun i _ => nn i)
+
+variable {ι : Type} [Fintype ι]
+
+/-!
+
+**Theorem 50.8 · A tail bound in trace units.** For a real positive semidefinite matrix let a be the list of its eigenvalues in decreasing order, with multiplicity. The squared tail after k entries is at most the squared trace divided by k+1.
+
+**Proof.** Positive semidefiniteness makes each eigenvalue nonnegative. The spectral theorem gives the trace as their sum. Changing from the original index labels to consecutive ranks only permutes this sum. Apply Lemma 50.7 to that ordered list and divide by k+1.
+-/
+
+theorem trSpectralRemainder [DecidableEq ι] (A : Matrix ι ι ℝ)
+    (h : A.PosSemidef) (k : ℕ) :
+    let a := h.isHermitian.eigenvalues₀
+    (∑ j : Fin (Fintype.card ι) with k ≤ j.val, (a j)^2) ≤
+      A.trace^2 / ((k : ℝ)+1) := by
+  intro a
+  let e : Fin (Fintype.card ι) ≃ ι :=
+    Fintype.equivOfCardEq (Fintype.card_fin _)
+  have same (i : ι) : h.isHermitian.eigenvalues i =
+      a (e.symm i) := rfl
+  have nn (j) : 0 ≤ a j := by
+    have le := h.eigenvalues_nonneg (e j)
+    rwa [same, e.symm_apply_apply] at le
+  have tot : A.trace = ∑ j, a j := by
+    calc
+      _ = ∑ i, h.isHermitian.eigenvalues i := by
+        simpa using h.isHermitian.trace_eq_sum_eigenvalues
+      _ = ∑ j, a j := e.symm.sum_comp a
+  rw [le_div_iff₀ (by positivity : 0 < (k : ℝ)+1),
+    mul_comm, tot]
+  exact (trSortedCap a nn h.isHermitian.eigenvalues₀_antitone k).2
+
+/-!
+
+**Corollary 50.9 · No relative scale.** A positive semidefinite real matrix has trace zero if and only if the matrix vanishes.
+
+**Proof.** By Theorem 47.33 a zero trace forces the sum of the squares of the entries to be at most zero. If any entry were nonzero that sum would be positive by Lemma 47.34. Conversely the zero matrix has zero on its diagonal. This settles the case in which a relative error calculation would divide by zero.
+-/
+
+theorem trNoScale [LinearOrder ι] (A : Matrix ι ι ℝ) (h : A.PosSemidef) :
+    A.trace = 0 ↔ A = 0 := by
+  constructor
+  · intro eq
+    by_contra ne
+    have cap := (trRealBudget A h).2
+    rw [eq, zero_pow (by decide : 2 ≠ 0)] at cap
+    exact (not_lt_of_ge cap) ((trEnergyPos A).mpr ne)
+  · rintro rfl
+    simp
+
+/-!
+
+**Proposition 50.10 · A dimension cap.** For any square matrix A the trace is the sum of the dot products of coordinate vectors with their images under A. In dimension at most 30u+2 this computation uses at most the stated budget of products even if positivity is unavailable.
+
+**Proof.** The coordinate vectors are the columns of the identity. Apply Proposition 49.9 to this basis. Compression by the identity leaves A unchanged. There is one product for each column, hence exactly as many as there are coordinate labels. An empty index set gives an empty sum.
+-/
+
+theorem trCoordinatesExact [DecidableEq ι] (A : Matrix ι ι ℝ)
+    (u : ℕ) (small : Fintype.card ι ≤ 30*u+2) :
+    let Q : Matrix ι ι ℝ := 1
+    A.trace = ∑ j, dotProduct (fun i => Q i j)
+      (A *ᵥ (fun i => Q i j)) ∧
+    (Finset.univ : Finset ι).card ≤ 30*u+2 := by
+  intro Q
+  constructor
+  · simpa only [Q, transpose_one, Matrix.one_mul,
+      Matrix.mul_one] using trPayColumns A (1 : Matrix ι ι ℝ)
+  · rwa [Finset.card_univ]
+
+end
+
+section
+
+open scoped MeasureTheory
+
+variable {Ω : Type} [m : MeasurableSpace Ω] {μ : Measure Ω}
+  [IsProbabilityMeasure μ]
+
+/-!
+
+## From an average residual to a tail probability
+
+A pilot can occasionally choose a poor subspace. How do we account for these outcomes without throwing them away? Let F be the squared Frobenius norm of the one-sided residual. First keep its expectation as a parameter. This separates the guarantee required of the pilot from the work done by the fresh probes.
+
+**Theorem 50.11 · Paying for the residual once.** Let T be a square integrable output whose conditional mean given the pilot information G is t. Suppose that its conditional variance is at most 2F/s almost surely, where s is positive and F is integrable. The unconditional mean is t. Both the variance and the mean squared error about t are at most twice the expected F divided by s.
+
+**Proof.** By Theorem 49.25 the conditional variance is integrable and its integral equals both quantities of interest. Integrate the assumed inequality and move the constants outside the integral. The upper bound from Theorem 49.22 is of exactly the required form on a fixed branch. Here the hypotheses refer to the joint law, so the conclusion requires a conditional variance estimate on that law.
+-/
+
+theorem trOneResidual {G : MeasurableSpace Ω} (le : G ≤ m)
+    (T F : Ω → ℝ) (sq : MemLp T 2 μ) (ok : Integrable F μ)
+    (t s : ℝ) (pos : 0 < s)
+    (center : μ[T | G] =ᵐ[μ] fun _ => t)
+    (risk : μ[fun ω => (T ω - (μ[T | G]) ω)^2 | G] ≤ᵐ[μ]
+      fun ω => 2 * F ω / s) :
+    (∫ ω, T ω ∂μ) = t ∧
+    variance T μ = (∫ ω, (T ω - t)^2 ∂μ) ∧
+    s * variance T μ ≤ 2 * ∫ ω, F ω ∂μ := by
+  obtain ⟨mean, _, int, err, var⟩ :=
+    trJointPilot (m := m) (μ := μ) le T sq t center
+  have bound := integral_mono_ae int
+    ((ok.const_mul (2 : ℝ)).div_const s) risk
+  rw [integral_div, integral_const_mul] at bound
+  refine ⟨mean, var.trans err, ?_⟩
+  rw [var, mul_comm]
+  exact (le_div_iff₀ pos).mp bound
+
+/-!
+
+**Corollary 50.12 · Two factors in the denominator.** Under the preceding hypotheses with expected F at most 2t²/(k+1), the mean squared error is at most 4t² divided by s(k+1), for any natural k.
+
+**Proof.** Multiply the conclusion of Theorem 50.11 by the positive number k+1. Replace the expected energy by its bound and cancel the matching factor. Divide by the positive product s(k+1). The two factors have different origins. Only s was used in the conditional calculation.
+-/
+
+theorem trTwoFactors {G : MeasurableSpace Ω} (le : G ≤ m)
+    (T F : Ω → ℝ) (sq : MemLp T 2 μ) (ok : Integrable F μ)
+    (t s : ℝ) (pos : 0 < s) (k : ℕ)
+    (center : μ[T | G] =ᵐ[μ] fun _ => t)
+    (risk : μ[fun ω => (T ω - (μ[T | G]) ω)^2 | G] ≤ᵐ[μ]
+      fun ω => 2 * F ω / s)
+    (pilot : (∫ ω, F ω ∂μ) ≤ 2*t^2 / ((k : ℝ)+1)) :
+    (∫ ω, T ω ∂μ) = t ∧
+    variance T μ = (∫ ω, (T ω - t)^2 ∂μ) ∧
+    variance T μ ≤ 4*t^2 / (s*((k : ℝ)+1)) := by
+  obtain ⟨mean, eq, cap⟩ :=
+    trOneResidual (m := m) (μ := μ) le T F sq ok t s pos center risk
+  have hk : 0 < (k : ℝ)+1 := by positivity
+  have pay := (le_div_iff₀ hk).mp pilot
+  refine ⟨mean, eq, (le_div_iff₀ (mul_pos pos hk)).mpr ?_⟩
+  calc
+    _ = s * variance T μ * ((k : ℝ)+1) := by ring
+    _ ≤ 2 * (∫ ω, F ω ∂μ) * ((k : ℝ)+1) :=
+      mul_le_mul_of_nonneg_right cap hk.le
+    _ ≤ 4*t^2 := by linarith
+
+/-!
+
+**Lemma 50.13 · Choosing a reciprocal.** Given positive real accuracy ε, take the least natural u at least 1/ε. Then u is positive, uε is at least one, and the budget 30u+2 is strictly less than 30/ε+32.
+
+**Proof.** The ceiling of a positive number is at least one. Its lower bound gives uε at least one after multiplication by ε. Its strict upper bound is 1/ε+1. Substitute this into the budget, keeping the strict inequality even for an integral reciprocal.
+-/
+
+theorem trReciprocal (ε : ℝ) (he : 0 < ε) :
+    let u := ⌈1/ε⌉₊
+    0 < u ∧ 1 ≤ (u : ℝ)*ε ∧
+      30*(u : ℝ)+2 < 30/ε+32 := by
+  intro u
+  have p : 0 < 1/ε := by positivity
+  have lo : 1/ε ≤ (u : ℝ) := Nat.le_ceil _
+  have hi : (u : ℝ) < 1/ε+1 := Nat.ceil_lt_add_one p.le
+  refine ⟨by exact_mod_cast p.trans_le lo, (div_le_iff₀ he).mp lo, ?_⟩
+  rw [show (30 : ℝ)/ε = 30*(1/ε) by ring]
+  linarith
+
+/-!
+
+**Theorem 50.14 · One run at prescribed accuracy.** Suppose a square integrable estimate has mean t positive. Take u positive with uε at least one and ε positive. If its variance satisfies the bound of Corollary 50.12 with k and s both 6u, the probability of absolute error at least εt is at most one ninth.
+
+**Proof.** Chebyshev divides the variance by (εt)². Since uε is at least one, the product 6u(6u+1)ε² is at least 36. Multiply both sides of the proposed bound by the positive denominators. The remaining comparison is 36t² at most 6u(6u+1)ε²t². This last step explains why the trace disappeared from the product count.
+-/
+
+theorem trOneNinth (T : Ω → ℝ) (sq : MemLp T 2 μ)
+    {t ε : ℝ} (ht : 0 < t) (he : 0 < ε)
+    (mean : (∫ ω, T ω ∂μ) = t) (u : ℕ) (hu : 0 < u)
+    (rounds : 1 ≤ (u : ℝ)*ε)
+    (cap : variance T μ ≤
+      4*t^2 / (6*(u : ℝ)*(6*(u : ℝ)+1))) :
+    μ.real {ω | ε*t ≤ |T ω - t|} ≤ 1/9 := by
+  let d := 6*(u : ℝ)*(6*(u : ℝ)+1)
+  have pd : 0 < d := by unfold d; positivity
+  have den : 36 ≤ d*ε^2 := by
+    have q := mul_self_le_mul_self (by norm_num : (0 : ℝ) ≤ 1)
+      rounds
+    unfold d
+    nlinarith only [q, show 0 ≤ (u : ℝ)*ε^2 by positivity]
+  have budget : variance T μ / (ε*t)^2 ≤ 1/9 := by
+    calc
+      _ ≤ (4*t^2/d) / (ε*t)^2 :=
+        div_le_div_of_nonneg_right cap (sq_nonneg _)
+      _ ≤ 1/9 := by
+        rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+        rw [div_mul_eq_mul_div, div_le_iff₀ pd]
+        linarith only [mul_le_mul_of_nonneg_right den (sq_nonneg t)]
+  have prob := meas_ge_le_variance_div_sq sq (mul_pos he ht)
+  rw [mean] at prob
+  have fin := prob.trans (ENNReal.ofReal_le_ofReal budget)
+  exact (ENNReal.toReal_mono ENNReal.ofReal_ne_top fin).trans
+    (le_of_eq (ENNReal.toReal_ofReal (by norm_num)))
+
+end
+
+section
+
+variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω}
+  [IsProbabilityMeasure μ]
+
+/-!
+
+## A confidence parameter is a second decision
+
+**Theorem 50.15 · Independent repetitions.** Take 2r+1 mutually independent measurable outputs with the same positive mean t. Make each run with the value of u in Theorem 50.14, requiring its second moment and variance hypotheses for each output. The median is unique at each outcome. Its probability of error greater than εt is at most 1/(4·2ʳ).
+
+**Proof.** The complement of the closed acceptance interval is exactly the event of error strictly greater than εt. It lies inside the event with weak inequality in Theorem 50.14. Thus its probability is at most one ninth, hence at most one eighth. Lemma 48.15 gives independence of the failure events. Theorem 48.12 bounds the probability that a median fails. Lemma 48.9 supplies uniqueness even with ties. The independence assumption is on the complete outputs. Generating new corrections while reusing the same pilot need not give this assumption.
+-/
+
+theorem trIndependentPilots {r : ℕ}
+    (Y : Fin (2*r+1) → Ω → ℝ)
+    (meas : ∀ i, Measurable (Y i)) (ind : iIndepFun Y μ)
+    (sq : ∀ i, MemLp (Y i) 2 μ)
+    {t ε : ℝ} (ht : 0 < t) (he : 0 < ε)
+    (mean : ∀ i, (∫ ω, Y i ω ∂μ) = t) (u : ℕ) (hu : 0 < u)
+    (rounds : 1 ≤ (u : ℝ)*ε)
+    (cap : ∀ i, variance (Y i) μ ≤
+      4*t^2 / (6*(u : ℝ)*(6*(u : ℝ)+1))) :
+    (∀ ω, ∃! y, trIsMedian r (fun i => Y i ω) y) ∧
+    μ.real {ω | ∃ y, trIsMedian r (fun i => Y i ω) y ∧
+      ε*t < |y-t|} ≤ 1 / (4 * 2^r) := by
+  have event (y : ℝ) :
+      ε*t < |y-t| ↔ y ∉ Set.Icc (t-ε*t) (t+ε*t) := by
+    rw [← not_le, abs_le, Set.mem_Icc]
+    exact not_congr (and_congr (by constructor <;> intro <;> linarith)
+      (by constructor <;> intro <;> linarith))
+  refine ⟨fun ω => trOneMedian (fun i => Y i ω), ?_⟩
+  simp_rw [event]
+  apply trMedianRisk Y _ _ (trIndependentMisses Y meas ind _ _)
+  intro i
+  have tail := trOneNinth (Y i) (sq i) ht he (mean i)
+    u hu rounds (cap i)
+  have incl : {ω | Y i ω ∉ Set.Icc (t-ε*t) (t+ε*t)} ⊆
+      {ω | ε*t ≤ |Y i ω - t|} :=
+    fun ω bad => ((event (Y i ω)).mpr bad).le
+  exact (measureReal_mono (μ := μ) incl).trans
+    (tail.trans (by norm_num))
+
+/-!
+
+**Exercise 50.16 · A nonintegral reciprocal.** A matrix of dimension 80,000 is tested at relative accuracy 3/40. You want the confidence estimate of Theorem 50.15 to give failure probability at most one thousandth. Find the smallest r justified by the displayed bound and count the maximum products using that r. Would a single exact sweep be cheaper?
+
+**First hint.** Round the reciprocal before multiplying by six. **Second hint.** For minimality compare the denominator at r with its value one step earlier.
+
+**Solution.** The reciprocal is 40/3. Its ceiling is 14, so k and s are both 84. Each pilot uses 169 products, and at most 169 more are needed for its compression. The 84 fresh probes bring the total to 422. At r equal to seven the denominator is 512. At eight it is 1024. Since the denominator is increasing, the first acceptable choice is eight. Seventeen runs cost at most 7,174 products, fewer than the 80,000 products of a coordinate sweep. This is a comparison of query counts only.
+-/
+
+theorem trRoundedExample :
+    ⌈1/((3:ℝ)/40)⌉₊ = 14 ∧
+    2*(6*14)+1 = (169 : ℕ) ∧
+    169+169+84 = (422 : ℕ) ∧
+    (∀ r : ℕ, 1 / (4 * (2:ℝ)^r) ≤ 1/1000 ↔ 8 ≤ r) ∧
+    (2*8+1)*422 = (7174 : ℕ) ∧ (7174 : ℕ) < 80000 := by
+  refine ⟨?_, by decide, by decide, ?_, by decide, by decide⟩
+  · rw [Nat.ceil_eq_iff (by decide : (14 : ℕ) ≠ 0)]
+    norm_num
+  · intro r
+    rw [div_le_div_iff₀ (by positivity) (by norm_num)]
+    constructor
+    · intro bound
+      by_contra! h
+      have small := pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2)
+        (show r ≤ 7 by omega)
+      linarith
+    · intro large
+      have big := pow_le_pow_right₀ (by norm_num : (1:ℝ) ≤ 2) large
+      linarith
+
+end
+
+section
+
+open scoped InnerProductSpace
+
+/-!
+
+## What can a single new column accomplish?
+
+The tail estimate of Chapter 33 says more than the trace application requires. For the latter we can work with the residual energy alone. The following argument explains which properties of a fresh column suffice. Its hypotheses are moment inequalities. Checking them for a given sampling law is a separate task.
+
+Fix all columns seen up to the present. In an orthonormal eigenbasis write xᵢ for the part of the image of vector i still outside the sampled range, bᵢ for its length and f for the sum of bᵢ². Each bᵢ is at most the corresponding eigenvalue because projection onto the orthogonal complement is a contraction. Thus the sum of the lengths is at most the trace t. We will compare the next projection with a trial correction that depends on a single fresh column.
+
+**Lemma 50.17 · The cubic sum pays for the square.** If nonnegative lengths bᵢ sum to at most t and the sum of their squares is f, then f² is at most t times the sum of their cubes.
+
+**Proof.** Write s for the sum of the lengths and c for the sum of their cubes. Cauchy–Schwarz applied to the square roots and the lengths times their square roots gives f² at most sc. The desired bound follows from s at most t and the nonnegativity of c. There is no division by f, so this also covers a range already captured.
+-/
+
+theorem trCubicGain {ι : Type} [Fintype ι] (b : ι → ℝ)
+    (nn : ∀ i, 0 ≤ b i) {t : ℝ} (mass : ∑ i, b i ≤ t) :
+    (∑ i, (b i)^2)^2 ≤ t * ∑ i, (b i)^3 := by
+  let x := fun i => Real.sqrt (b i)
+  have a (i) : x i ^ 2 = b i := Real.sq_sqrt (nn i)
+  have p (i) : x i * (x i * b i) = b i ^ 2 := by
+    rw [← mul_assoc, ← sq, a, sq]
+  have q (i) : (x i * b i)^2 = b i ^ 3 := by
+    rw [mul_pow, a]
+    ring
+  have cs := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
+    x (fun i => x i * b i)
+  simp_rw [p, q, a] at cs
+  exact cs.trans (mul_le_mul_of_nonneg_right mass
+    (Finset.sum_nonneg fun i _ => pow_nonneg (nn i) _))
+
+variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-!
+
+**Lemma 50.18 · A comparison that tolerates a zero column.** Let R be a linear contraction annihilating the new residual column w. For any vector x, scalar c and observed coordinate z, the squared length of Rx is at most
+
+‖x‖² − 2c z⟪x,w⟫ + c² z²‖w‖².
+
+**Proof.** Apply R to x−czw. The result is Rx because Rw vanishes. By contraction, the squared length of Rx does not exceed that of the trial vector. Expand the latter squared length using the real inner product. In particular, when w is zero no normalization of w is needed. The trial coefficient is used for analysis only.
+-/
+
+theorem trPilotTrial (R : E →ₗ[ℝ] E)
+    (contract : ∀ y, ‖R y‖ ≤ ‖y‖)
+    (x w : E) (kill : R w = 0) (c z : ℝ) :
+    ‖R x‖^2 ≤ ‖x‖^2 - (2*c)*(z*⟪x,w⟫_ℝ) +
+      c^2*(z^2*‖w‖^2) := by
+  have le := contract (x - (c*z) • w)
+  rw [map_sub, map_smul, kill, smul_zero, sub_zero] at le
+  have h := pow_le_pow_left₀ (norm_nonneg _) le 2
+  rw [norm_sub_sq_real, real_inner_smul_right, norm_smul,
+    Real.norm_eq_abs, mul_pow, sq_abs] at h
+  exact h.trans_eq (by ring)
+
+variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω}
+  [IsProbabilityMeasure μ]
+
+/-!
+
+**Proposition 50.19 · An expected gain from two moments.** Let the old vector x have length b. Write w for a random new column and z for one random real coordinate. Suppose R is a random linear contraction annihilating w. Assume the output squared length is integrable. The two products z⟪x,w⟫ and z²‖w‖² must also be integrable, with first mean b² and second mean at most 3f. For t positive, three times t² times the expected squared length of Rx is at most 3t²b²−2tb³+fb².
+
+**Proof.** In Lemma 50.18 take c equal to b/(3t). Integrate the inequality. The linear term contributes −2cb². The final coefficient c² is nonnegative, so the quadratic term contributes at most 3fc². Multiply by 3t² and cancel the positive denominator. Independence between z and w has not been used. In the intended application the sampled column actually depends on z.
+-/
+
+theorem trColumnGain (x : E) (w : Ω → E) (z : Ω → ℝ)
+    (R : Ω → E →ₗ[ℝ] E) (contract : ∀ ω y, ‖R ω y‖ ≤ ‖y‖)
+    (kill : ∀ ω, R ω (w ω) = 0)
+    (ok : Integrable (fun ω => ‖R ω x‖^2) μ)
+    {t f : ℝ} (ht : 0 < t)
+    (ok1 : Integrable (fun ω => z ω * ⟪x,w ω⟫_ℝ) μ)
+    (ok2 : Integrable (fun ω => (z ω)^2 * ‖w ω‖^2) μ)
+    (first : (∫ ω, z ω * ⟪x,w ω⟫_ℝ ∂μ) = ‖x‖^2)
+    (second : (∫ ω, (z ω)^2 * ‖w ω‖^2 ∂μ) ≤ 3*f) :
+    3*t^2 * (∫ ω, ‖R ω x‖^2 ∂μ) ≤
+      3*t^2*‖x‖^2 - 2*t*‖x‖^3 + f*‖x‖^2 := by
+  let c := ‖x‖ / (3*t)
+  have e := (integrable_const (μ := μ) (‖x‖^2)).sub
+    (ok1.const_mul (2*c))
+  have b := ok2.const_mul (c^2)
+  have le := integral_mono ok (e.add b) (fun ω =>
+    trPilotTrial (R ω) (contract ω) x (w ω) (kill ω) c (z ω))
+  rw [integral_add' e b, integral_sub' (integrable_const _)
+    (ok1.const_mul (2*c)), integral_const,
+    probReal_univ, one_smul, integral_const_mul,
+    integral_const_mul, first] at le
+  have ub := le.trans (add_le_add le_rfl
+    (mul_le_mul_of_nonneg_left second (sq_nonneg c)))
+  refine (mul_le_mul_of_nonneg_left ub
+    (by positivity : 0 ≤ 3*t^2)).trans_eq ?_
+  unfold c
+  field_simp
+
+end
+
+section
+
+open scoped MeasureTheory
+
+/-!
+
+## How the gain accumulates
+
+**Theorem 50.20 · A step for the whole energy.** Suppose the lengths bᵢ are nonnegative and sum to at most t. Let f be the sum of their squares. If each expected new squared length yᵢ satisfies the conclusion of Proposition 50.19, then 3t² times the sum of the yᵢ is at most 3t²f−f².
+
+**Proof.** Sum the bounds. Their first terms add to 3t²f. Their last terms add to f². The middle terms subtract twice t times the sum of the cubes. By Lemma 50.17 this subtracts at least 2f². The net decrease on this scale is at least f². There is no assumption of independence between the new lengths.
+-/
+
+theorem trWholeGain {ι : Type} [Fintype ι] (b y : ι → ℝ)
+    {t : ℝ} (nn : ∀ i, 0 ≤ b i)
+    (mass : ∑ i, b i ≤ t)
+    (each : ∀ i, 3*t^2*y i ≤
+      3*t^2*(b i)^2 - 2*t*(b i)^3 +
+        (∑ j, (b j)^2)*(b i)^2) :
+    let f := ∑ i, (b i)^2
+    3*t^2*(∑ i, y i) ≤ 3*t^2*f - f^2 := by
+  intro f
+  have total := Finset.sum_le_sum
+    (s := Finset.univ) (fun i _ => each i)
+  rw [Finset.sum_add_distrib, Finset.sum_sub_distrib,
+    ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum,
+    ← Finset.mul_sum] at total
+  unfold f
+  linarith only [total, trCubicGain b nn mass]
+
+/-!
+
+**Lemma 50.21 · A stable reciprocal estimate.** Suppose a is positive, r is at least two, rx is at most a and ay is at most ax−x². Then (r+1)y is at most a.
+
+**Proof.** Multiply the recurrence by r². The square (rx−a)² is nonnegative, so r²(ax−x²) is at most a(r−2)rx+a². Only now use rx at most a. Its coefficient is nonnegative and the bound becomes (r−1)a². Multiply by r+1. The factor (r+1)(r−1) is at most r². Cancel the positive factor r²a. This proof works even when x vanishes, and does not assume that the quadratic expression is increasing on the whole real line.
+-/
+
+theorem trGainStep {a r x y : ℝ} (ha : 0 < a) (hr : 2 ≤ r)
+    (now : r*x ≤ a) (step : a*y ≤ a*x-x^2) :
+    (r+1)*y ≤ a := by
+  have rp : 0 < r := by linarith
+  have bound : r^2*(a*y) ≤ (r-1)*a^2 := by
+    calc
+      _ ≤ r^2*(a*x-x^2) :=
+        mul_le_mul_of_nonneg_left step (sq_nonneg _)
+      _ ≤ a*(r-2)*(r*x) + a^2 := by
+        linarith only [sq_nonneg (r*x-a)]
+      _ ≤ a*(r-2)*a + a^2 :=
+        add_le_add (mul_le_mul_of_nonneg_left now
+          (mul_nonneg ha.le (sub_nonneg.mpr hr))) le_rfl
+      _ = (r-1)*a^2 := by ring
+  apply le_of_mul_le_mul_left _ (by positivity : 0 < r^2*a)
+  linarith only [mul_le_mul_of_nonneg_left bound
+    (by positivity : 0 ≤ r+1), sq_nonneg a]
+
+variable {Ω : Type} [m : MeasurableSpace Ω] {μ : Measure Ω}
+  [IsProbabilityMeasure μ]
+
+/-!
+
+**Lemma 50.22 · Averaging a conditional step.** Let X be a square integrable current energy and Y an integrable next energy. Suppose that a times the conditional mean of Y given the information G is at most aX−X² almost surely. Then the ordinary means obey the recurrence in Lemma 50.21.
+
+**Proof.** Integrate the conditional inequality. On the left, integrating over the whole space removes the conditioning. On the right, the mean of the square of X is at least the square of its mean by nonnegativity of variance. It is the minus sign on the square that allows the recurrence to pass to ordinary means.
+-/
+
+theorem trGainAverage {G : MeasurableSpace Ω} (le : G ≤ m)
+    (X Y : Ω → ℝ) (sq : MemLp X 2 μ) (_int : Integrable Y μ)
+    (a : ℝ)
+    (step : ∀ᵐ ω ∂μ, a * (μ[Y | G]) ω ≤ a * X ω - (X ω)^2) :
+    a * (∫ ω, Y ω ∂μ) ≤
+      a * (∫ ω, X ω ∂μ) - (∫ ω, X ω ∂μ)^2 := by
+  have left : Integrable (μ[Y | G]) μ := integrable_condExp
+  have lin := (sq.integrable (by norm_num)).const_mul a
+  have quad := (memLp_two_iff_integrable_sq
+    sq.aestronglyMeasurable).mp sq
+  have h := integral_mono_ae (left.const_mul a)
+    (lin.sub quad) step
+  rw [integral_const_mul, integral_condExp le,
+    integral_sub' lin quad, integral_const_mul] at h
+  have nonneg := variance_nonneg X μ
+  rw [variance_eq_sub sq] at nonneg
+  exact h.trans (sub_le_sub_left (sub_nonneg.mp nonneg) _)
+
+/-!
+
+**Theorem 50.23 · A trace budget without a rank test.** Suppose the energies Xⱼ are square integrable, their initial mean is at most t² with t positive, and each conditional update obeys the bound of Theorem 50.20 with current energy Xⱼ. Then the expected energy after j columns is at most 3t²/(j+3). At j equal to 2k+1 this implies the pilot hypothesis of Corollary 50.12.
+
+**Proof.** Set a equal to 3t². At zero columns the claim is the initial bound. Apply Lemma 50.22 and use Lemma 50.21 with r equal to j+3. This gives the next step of induction. For the stated width it remains to compare 3/(2k+4) with 2/(k+1). The difference after clearing denominators has numerator k+5 and is positive. This argument gives a trace bound. It does not imply the sharper tail-dependent estimate of Chapter 33.
+-/
+
+theorem trPilotSchedule (G : ℕ → MeasurableSpace Ω)
+    (le : ∀ j, G j ≤ m) (X : ℕ → Ω → ℝ)
+    (sq : ∀ j, MemLp (X j) 2 μ) {t : ℝ} (ht : 0 < t)
+    (init : (∫ ω, X 0 ω ∂μ) ≤ t^2)
+    (step : ∀ j, ∀ᵐ ω ∂μ,
+      3*t^2 * (μ[X (j+1) | G j]) ω ≤
+        3*t^2 * X j ω - (X j ω)^2) :
+    (∀ j, (∫ ω, X j ω ∂μ) ≤ 3*t^2 / ((j : ℝ)+3)) ∧
+    (∀ k : ℕ, (∫ ω, X (2*k+1) ω ∂μ) ≤
+      2*t^2 / ((k : ℝ)+1)) := by
+  have all (j : ℕ) :
+      ((j : ℝ)+3) * (∫ ω, X j ω ∂μ) ≤ 3*t^2 := by
+    induction j with
+    | zero =>
+      rw [Nat.cast_zero, zero_add]
+      exact mul_le_mul_of_nonneg_left init (by norm_num)
+    | succ j ih =>
+      have gain := trGainAverage (le j) _ _ (sq j)
+        ((sq (j+1)).integrable (by norm_num)) _ (step j)
+      have bound := trGainStep (by positivity : 0 < 3*t^2)
+        (by linarith [Nat.cast_nonneg (α := ℝ) j] :
+          2 ≤ (j : ℝ)+3) ih gain
+      rw [Nat.cast_succ, add_right_comm (j : ℝ) 1 3]
+      exact bound
+  constructor
+  · intro j
+    rw [le_div_iff₀ (by positivity), mul_comm]
+    exact all j
+  · intro k
+    have h := all (2*k+1)
+    push_cast at h
+    have pos : 0 < 2*(k : ℝ)+1+3 := by positivity
+    rw [le_div_iff₀ (by positivity)]
+    apply le_of_mul_le_mul_left _ pos
+    linarith only [mul_le_mul_of_nonneg_right h
+      (by positivity : 0 ≤ (k : ℝ)+1),
+      mul_nonneg (Nat.cast_nonneg (α := ℝ) k) (sq_nonneg t),
+      sq_nonneg t]
+
+end
+
 /-!
 # 51. Exchange the pilot and the test
 
@@ -13414,6 +17286,49 @@ theorem trRankLoss :
     let det := fun a b c d : Int => a*d-b*c
     det 1 1 0 0 = 0 ∧ det 1 0 0 1 = 1 := by
   decide
+noncomputable def trRankAfter (C : Fin 3 → ℝ × ℝ) (i : Fin 3) : ℕ :=
+  Module.finrank ℝ (Submodule.span ℝ (C '' {j | j ≠ i}))
+
+/-!
+
+**Example 51.5 · Rank after each deletion.** Number the columns of the plane matrix from zero. If columns zero and one are the first unit vector and column two is the second unit vector, deleting zero, one or two gives ranks two, two and one respectively.
+
+**Proof.** For a deletion at index i, define rank as the dimension of the span of the images of all indices different from i. Deleting either copy of the first unit vector leaves the other copy and the second unit vector. Any pair of real coordinates is the sum of those two vectors scaled by the corresponding coordinates. The span is the whole plane, which has dimension two. Deleting index two leaves a singleton image. Its one nonzero vector spans a line. Recording the two equal columns by their indices is essential here. Removing the vector from an unindexed set would remove both copies at once.
+-/
+
+theorem trDeletedRanks :
+    let C : Fin 3 → ℝ × ℝ := fun i => if i = 2 then (0,1) else (1,0)
+    trRankAfter C 0 = 2 ∧ trRankAfter C 1 = 2 ∧ trRankAfter C 2 =
+      1 := by
+  intro C
+  have full (i : Fin 3) (h : i ≠ 2) : trRankAfter C i = 2 := by
+    let S := Submodule.span ℝ (C '' {j | j ≠ i})
+    have a : ((1,0) : ℝ × ℝ) ∈ S := by
+      apply Submodule.subset_span
+      by_cases hi : i = 0
+      · exact ⟨1,by simp [hi],by simp [C]⟩
+      · exact ⟨0,fun e => hi e.symm,by simp [C]⟩
+    have b : ((0,1) : ℝ × ℝ) ∈ S :=
+      Submodule.subset_span ⟨2,h.symm,by simp [C]⟩
+    have top : S = ⊤ := by
+      apply top_unique
+      rintro ⟨x,y⟩ _
+      simpa using S.add_mem (S.smul_mem x a) (S.smul_mem y b)
+    change Module.finrank ℝ S = 2
+    rw [top, finrank_top, Module.finrank_prod]
+    simp
+  refine ⟨full 0 (by decide), full 1 (by decide), ?_⟩
+  have image : C '' {j | j ≠ 2} = {((1,0) : ℝ × ℝ)} := by
+    ext z
+    constructor
+    · rintro ⟨i,hi,rfl⟩
+      exact show C i = (1,0) from ite_eq_right hi
+    · rintro (rfl : z = (1,0))
+      exact ⟨0,by decide,by simp [C]⟩
+  unfold trRankAfter
+  rw [image]
+  exact finrank_span_singleton (by simp)
+
 /-!
 # 52. All questions in one batch
 
@@ -13564,7 +17479,7 @@ theorem trEqualMass (a x y : Int) :
 
 **Exercise 53.2 · Normalization bias.** In a plane choose the first axis with probability one quarter and the second with probability three quarters. Give the chosen vector squared length four or four thirds respectively, with a balanced sign. Check isotropy and evaluate the expected normalized Rayleigh quotient on the projector onto the first axis.
 
-**Solution.** Each diagonal second moment is one. The mixed moment vanishes. After normalization the Rayleigh quotient is one for the first axis and zero for the second. Its expectation is one quarter while the empirical spectral integral is one half. The cleared checks use twelve equiprobable tickets and lengths squared in thirds.
+**Solution.** Each diagonal second moment is one. The mixed moment vanishes. After normalization the Rayleigh quotient is one for the first axis and zero for the second. Its expectation is one quarter while the empirical spectral integral is one half. The cleared checks use twelve equally likely axis tickets and lengths squared in thirds. A separate fair sign is chosen after each ticket. Section 53.6 gives a smaller equivalent experiment that records the signs explicitly.
 -/
 
 theorem trBiased :
@@ -13602,6 +17517,90 @@ theorem trMomentTrap :
     (-1 : Int)+1 = -3+3 ∧
     (-1 : Int)^2+1^2 ≠ (-3 : Int)^2+3^2 := by
   decide
+
+noncomputable def trDiagonalAction (a b : ℝ) (u : ℝ × ℝ) :=
+  (a*u.1, b*u.2)
+
+/-!
+
+**Lemma 53.5 · A repeated eigenvalue erases the coordinate split.** For the diagonal plane operator with real diagonal entries a and b, the quadratic form at (x,y) is ax²+by². For a=b it depends only on x²+y². Two vectors of equal squared length therefore have the same first moment in this case.
+
+**Proof.** The operator sends (x,y) to (ax,by). Taking the inner product with (x,y) gives x(ax)+y(by). Commute the real factors and collect the two squares. With a repeated eigenvalue, factor out a. Now multiply the equality of the two squared lengths by a and expand each side to recover the corresponding quadratic form. The assertion includes the zero vector because it concerns the unnormalized moment.
+-/
+
+theorem trMomentReal (a b x y : ℝ) :
+    let dot := fun u v : ℝ × ℝ => u.1*v.1 + u.2*v.2
+    let u := (x,y)
+    dot u (trDiagonalAction a b u) = a*x^2+b*y^2 ∧
+    dot u (trDiagonalAction a a u) = a*dot u u ∧
+    ∀ z w : ℝ, x^2+y^2 = z^2+w^2 →
+      dot u (trDiagonalAction a a u) =
+      dot (z,w) (trDiagonalAction a a (z,w)) := by
+  dsimp [trDiagonalAction]
+  refine ⟨by ring, by ring, ?_⟩
+  intro z w h
+  have wgt := congrArg (fun t : ℝ => a*t) h
+  nlinarith only [wgt]
+
+noncomputable def trSignedAxis (t : Fin 4) (s : Bool) : ℝ × ℝ :=
+  let v : ℝ := if s then -1 else 1
+  if t = 0 then (v*2,0) else (0,v*Real.sqrt (4/3))
+
+noncomputable def trAxisAverage (f : ℝ → ℝ → ℝ) : ℝ :=
+  let g := fun t s => f (trSignedAxis t s).1 (trSignedAxis t s).2
+  ((g 0 true + g 0 false) + (g 1 true + g 1 false) +
+   (g 2 true + g 2 false) + (g 3 true + g 3 false))/8
+
+/-!
+
+**Counterexample 53.6 · Isotropy before normalization.** Use four equally likely axis tickets, one for the first axis and three for the second. Flip an independent fair sign. Use length two on the first axis and the square root of four thirds on the second. The resulting vector is centered with identity second moment, but its normalized first-axis reading has mean one quarter.
+
+**Proof.** Keep the sign separate from the axis ticket. This gives eight equally likely outcomes. Each ticket produces opposite vectors with equal weights, so the coordinate means vanish. The first coordinate contributes two squares of four and the second contributes six squares of four thirds. Both sums equal eight. The mixed product is always zero. The squared lengths are positive, so dividing the squared first coordinate by the squared length gives one on exactly the two first-axis outcomes. Its mean is two eighths, whereas the two eigenvalues of the projector have average one half. The twelve-ticket arithmetic in the exercise accounts for axis weights only. A ticket carrying its own fixed sign could not split the three first-axis tickets equally. Adding a separate fair sign removes that obstruction.
+-/
+
+theorem trAxisIsotropy :
+    (∀ i, trSignedAxis i true = -trSignedAxis i false) ∧
+    trAxisAverage (fun x _ => x) = 0 ∧ trAxisAverage (fun _ y => y) =
+      0 ∧
+    trAxisAverage (fun x _ => x^2) = 1 ∧ trAxisAverage
+      (fun _ y => y^2) = 1 ∧
+    trAxisAverage (fun x y => x*y) = 0 ∧
+    trAxisAverage (fun x y => x^2/(x^2+y^2)) = 1/4 ∧
+    (1+0:ℝ)/2 ≠ trAxisAverage (fun x y => x^2/(x^2+y^2)) := by
+  have h : Real.sqrt (4/3)^2 = 4/3 := Real.sq_sqrt (by norm_num)
+  constructor
+  · intro i
+    by_cases hi : i = 0 <;> simp [trSignedAxis, hi]
+  · rw [Real.sqrt_div (by norm_num)] at h
+    norm_num [trAxisAverage, trSignedAxis, h, neg_sq]
+
+noncomputable def trSymmetricMean (a : ℝ) (f : ℝ → ℝ) :=
+  (f (-a) + f a)/2
+
+/-!
+
+**Counterexample 53.7 · Two measures that agree on all affine tests.** Put equal masses at minus t and t. Evaluation at zero equals integration for every affine function. For t equal to one and three the two second moments are one and nine. No single evaluation rule at a common node integrates every quadratic on both pairs.
+
+**Proof.** For a test ax+b the contributions at the two points add to 2b. Their mean b is the value at zero. For the square function the two readings are both t². Substitution gives one and nine on the respective pairs. A proposed common evaluation node y exact through degree two must in particular integrate the square function, forcing y² to have both values. This contradiction already uses a single test function. It rules out a degree-two guarantee based only on the common mass and first moment.
+-/
+
+theorem trOneNodeObstruction :
+    (∀ a b t : ℝ, trSymmetricMean t (fun x => a*x+b) = a*0+b) ∧
+    trSymmetricMean 1 (fun x => x^2) = 1 ∧
+    trSymmetricMean 3 (fun x => x^2) = 9 ∧
+    ¬ ∃ y : ℝ, ∀ t ∈ ({1,3} : Set ℝ),
+      ∀ a b c : ℝ, trSymmetricMean t (fun x => a*x^2+b*x+c) =
+        a*y^2+b*y+c := by
+  refine ⟨?_, by norm_num [trSymmetricMean], by norm_num
+    [trSymmetricMean], ?_⟩
+  · intro a b t
+    unfold trSymmetricMean
+    ring
+  · rintro ⟨y,h⟩
+    have h1 := h 1 (by simp) 1 0 0
+    have h3 := h 3 (by simp) 1 0 0
+    norm_num [trSymmetricMean] at h1 h3
+    linarith
 
 /-!
 # 54. Why k steps buy nearly twice as many moments
@@ -13932,6 +17931,37 @@ theorem trSummaries :
     4*6 = 24 ∧ 2*6 = 12 := by
   decide
 
+noncomputable def trMulPlane (A B : (ℝ × ℝ) × (ℝ × ℝ)) :=
+  ((A.1.1*B.1.1 + A.1.2*B.2.1, A.1.1*B.1.2 + A.1.2*B.2.2),
+   (A.2.1*B.1.1 + A.2.2*B.2.1, A.2.1*B.1.2 + A.2.2*B.2.2))
+
+noncomputable def trShiftDet (A : (ℝ × ℝ) × (ℝ × ℝ)) :=
+  (1 + A.1.1)*(1 + A.2.2) - A.1.2*A.2.1
+
+/-!
+
+**Example 56.5 · Inspecting the preconditioned residual.** For A with rows (2,1) and (1,1) and B with rows (1,0) and (0,0), AB and BA differ. The ratio of shifted determinants is five halves. With C diagonal of entries √(1/2) and one, the matrix E=C(A−B)C has rank one, trace three halves and shifted determinant five halves.
+
+**Proof.** Multiplication on the right by B retains only the first column. Multiplication on the left retains only the first row. The products have rows (2,0),(1,0) and (2,1),(0,0) respectively. The shifted determinants are 3·2−1 and 2·1. Write u for √(1/2). Since 2u²=1, C(I+B)C is the identity. All entries of A−B are one, so E has rows (u²,u) and (u,1). Its second row is nonzero and the first equals u times the second. Thus the row space is a line. The trace is u²+1. The determinant of I+E is twice 1+u² minus u², which reproduces the ratio.
+-/
+
+theorem trFullCongruence :
+    let A : (ℝ × ℝ) × (ℝ × ℝ) := ((2,1),(1,1))
+    let B : (ℝ × ℝ) × (ℝ × ℝ) := ((1,0),(0,0))
+    let u := Real.sqrt (1/2)
+    let C := ((u,0),(0,1))
+    let E := trMulPlane (trMulPlane C (A-B)) C
+    trMulPlane A B = ((2,0),(1,0)) ∧ trMulPlane B A = ((2,1),(0,0)) ∧
+    trShiftDet A / trShiftDet B = 5/2 ∧
+    trMulPlane (trMulPlane C ((2,0),(0,1))) C = ((1,0),(0,1)) ∧
+    E.1 = u • E.2 ∧ E.2 ≠ 0 ∧
+    E.1.1 + E.2.2 = 3/2 ∧ trShiftDet E = 5/2 := by
+  have h : Real.sqrt (1/2)^2 = 1/2 := Real.sq_sqrt (by norm_num)
+  rw [one_div, Real.sqrt_inv] at h
+  norm_num [trMulPlane, trShiftDet, Prod.ext_iff]
+  repeat' constructor
+  all_goals nlinarith only [h]
+
 /-!
 # 57. When one probe can be justified
 
@@ -14075,6 +18105,56 @@ theorem trDiagonalCheck :
 The accompanying experiment program constructs each matrix through a multiplication rule and enumerates the sign tuples in lexicographic order. It reports the multiplicity of each exact value, the population mean and the population variance. Do not divide by fifteen in the first census. The sixteen observations constitute the complete probability space, not a sample from a larger list. The program also enumerates all sixteen pairs of plane probes for the leave-one-out calculation of Chapter 51.
 -/
 
+noncomputable def trDeflatedAxis (b c : ℝ) :=
+  10 + (b^2+c^2+1) + (2*b+c)^2
+
+/-!
+
+**Example 58.5 · Deflation leaves one random product.** After removing the first coordinate in the four-dimensional experiment, the total estimate is 18+4bc for the second and third signs b and c. The values fourteen and twenty-two have equal probability. The variance is sixteen and the original variance divided by this one is 49/4.
+
+**Proof.** The removed diagonal contributes ten. The remaining identity block contributes b²+c²+1, since the fourth sign also has square one. The remaining rank-one term contributes (2b+c)². Expand and use the two unit squares to obtain 18+4bc. Of the four possible ordered pairs, two have equal signs. Hence each output has mass one half. The centered error is always four in magnitude. For the original reading, flipping all the signs if needed fixes the first one at plus one and retains a uniform pair of relative signs. The fourth sign is absent from the inner product. The four readings are therefore given by 4+(3+2b+c)². Their squared deviations average 196. Division by sixteen gives the claimed factor.
+-/
+
+theorem trAxisLaw :
+    (∀ b c : ℝ, b^2 = 1 → c^2 = 1 →
+      trDeflatedAxis b c = 18 + 4*(b*c)) ∧
+    trMean4 (fun b c => if trDeflatedAxis b c = 14 then 1 else 0) =
+      1/2 ∧
+    trMean4 (fun b c => if trDeflatedAxis b c = 22 then 1 else 0) =
+      1/2 ∧
+    trMean4 trDeflatedAxis = 18 ∧
+    trMean4 (fun b c => (trDeflatedAxis b c - 18)^2) = 16 ∧
+    trMean4 (fun b c => (4+(3+2*b+c)^2-18)^2) /
+      trMean4 (fun b c => (trDeflatedAxis b c - 18)^2) = 49/4 := by
+  constructor
+  · intro b c hb hc
+    unfold trDeflatedAxis
+    nlinarith only [hb,hc]
+  · norm_num [trDeflatedAxis, trMean4]
+
+noncomputable def trCoordinateMean (f : ℝ → ℝ) :=
+  (f (4*(1+1)) + f (4*1) + f (4*1) + f (4*1))/4
+
+/-!
+
+**Example 58.6 · The two samplers exchange roles.** With the first unit vector replacing u, every sign measurement is five. The uniform coordinate sampler reads eight with probability one quarter and four with probability three quarters. It has mean five and variance three.
+
+**Proof.** The quadratic form adds the square of the first sign to the four unit squares from the identity. The result is independent of every sign. The diagonal is now (2,1,1,1). A coordinate is sampled with probability one quarter, so its contribution is four times its diagonal entry. Of the four equally likely readings one is eight and the rest are four. Their average is five. Their deviations are three, minus one, minus one and minus one. Averaging the squares gives three.
+-/
+
+theorem trDiagonalLaw :
+    (∀ a b c d : ℝ, a^2 = 1 → b^2 = 1 → c^2 = 1 → d^2 = 1 →
+      (a^2+b^2+c^2+d^2)+a^2 = 5) ∧
+    trCoordinateMean id = 5 ∧
+    trCoordinateMean (fun t => (t-5)^2) = 3 ∧
+    trCoordinateMean (fun t => if t = 8 then 1 else 0) = 1/4 ∧
+    trCoordinateMean (fun t => if t = 4 then 1 else 0) = 3/4 := by
+  constructor
+  · intro a b c d ha hb hc hd
+    rw [ha,hb,hc,hd]
+    norm_num
+  · norm_num [trCoordinateMean]
+
 /-!
 # 59. A control variate can beat deflation
 
@@ -14155,6 +18235,61 @@ theorem trComplete (v c a : Int) :
 theorem trConstant (x w a : Int) :
     x-a*(w-w) = x ∧ trScore 0 0 a = 0 := by
   simp [trScore]
+
+noncomputable def trCorrected (w α : ℝ) := 10 - α*w
+
+/-!
+
+**Counterexample 59.5 · A correct expectation can depend on who fits the coefficient.** For a balanced sign W, the correction 10−αW has mean nine when α=W. For a separately drawn independent fair sign α the values nine and eleven each have probability one half, with mean ten.
+
+**Proof.** When the same observation chooses the coefficient, the product subtracted from ten is W², equal to one on both outcomes. With independent signs there are four equally weighted pairs. The product is one on the two equal pairs and minus one on the other two. Thus the average of the corrected readings is ten. A more revealing way to average is to hold the coefficient fixed and balance the two signs of W first. The terms involving the coefficient then cancel for every real coefficient. The fitted rule cannot use this step because the two observations carry different coefficients.
+-/
+
+theorem trFitLaw :
+    (∀ w : ℝ, w^2 = 1 → trCorrected w w = 9) ∧
+    (trCorrected 1 1 + trCorrected (-1) (-1))/2 = 9 ∧
+    trMean4 (fun w a => if trCorrected w a = 9 then 1 else 0) = 1/2 ∧
+    trMean4 (fun w a => if trCorrected w a = 11 then 1 else 0) = 1/2 ∧
+    trMean4 trCorrected = 10 ∧
+    (∀ a : ℝ, (trCorrected 1 a + trCorrected (-1) a)/2 = 10) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro w hw
+    unfold trCorrected
+    rw [← sq,hw]
+    norm_num
+  all_goals norm_num [trMean4, trCorrected]
+
+/-!
+
+**Proposition 59.6 · An almost surely constant control.** Let T be square-integrable under a probability measure. If W=w almost surely, then both readings are integrable, every real coefficient leaves the corrected response equal to T almost surely, and both the covariance of T with W and the variance of W are zero.
+
+**Proof.** On a probability space a square-integrable function is integrable. The constant w is integrable, hence so is W by almost-everywhere equality. Its mean is w. Off a null set the centered control vanishes, and multiplying it by any finite coefficient leaves zero. The centered product with T vanishes on the same set. Its integral is zero by invariance of the integral under changes on a null set. Replacing W by the constant in its variance leaves the integral of the square of zero. These two zeros explain why division by the control variance does not select a distinguished coefficient.
+-/
+
+theorem trConstantControl {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsProbabilityMeasure μ] {T W : Ω → ℝ}
+    (ht : MemLp T 2 μ) (w : ℝ) (hw : W =ᵐ[μ] fun _ => w) :
+    Integrable T μ ∧ Integrable W μ ∧
+    (∀ a : ℝ, (fun ω => T ω - a*(W ω-w)) =ᵐ[μ] T) ∧
+    covariance T W μ = 0 ∧ variance W μ = 0 := by
+  have mean : (∫ ω, W ω ∂μ) = w := by
+    rw [integral_congr_ae hw]
+    simp
+  refine ⟨ht.integrable (by norm_num),
+    (integrable_const w).congr hw.symm, ?_, ?_, ?_⟩
+  · intro a
+    filter_upwards [hw] with ω h
+    simp [h]
+  · unfold covariance
+    rw [mean]
+    calc
+      _ = ∫ _ : Ω, (0:ℝ) ∂μ := by
+        apply integral_congr_ae
+        filter_upwards [hw] with ω h
+        simp [h]
+      _ = 0 := by simp
+  · rw [variance_congr hw, variance_eq_integral aemeasurable_const]
+    simp
 
 /-!
 # 60. A decision under a product budget

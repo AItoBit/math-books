@@ -5,8 +5,15 @@
     "Numerical Linear Algebra",
     "Sketches, spectral estimates and independent checks"
   ],
-  "type": [15.1, 18.32, 11.1, 14.26],
-  "page_height": 1097.9085,
+  "type": [15.1, 18.14, 11.15, 13.06],
+  "code_background_offset": 3.55,
+  "page_width": 778.138,
+  "page_height": 1100.5095,
+  "paragraph_width": 680,
+  "body_inset": 49.069,
+  "listing_inset": 84,
+  "listing_width": 596.138,
+  "figure_inset": 167.069,
   "drawing": {
     "paths": [
       [

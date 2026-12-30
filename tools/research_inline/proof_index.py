@@ -18,12 +18,24 @@ def index(src, audit, chapters):
             exercises += int(exercise)
             label, statement = t[2:].split("**",1)
             assert label.split()[1].startswith(str(i)+".")
-            assert blocks[j+1][1].startswith("**Solution.**" if exercise else "**Proof.**")
-            after=j+2
+            after=j+1
+            while blocks[after][0]=="text" and not blocks[after][1].startswith("**"):
+                statement += "\n\n"+blocks[after][1]
+                after+=1
+            if exercise and blocks[after][1].startswith("**First hint.**"):
+                assert blocks[after][0]=="text" and "**Second hint.**" in blocks[after][1]
+                after+=1
+            assert blocks[after][0]=="text"
+            assert blocks[after][1].startswith("**Solution.**" if exercise else "**Proof.**")
+            after+=1
             while blocks[after][0]=="text" and not blocks[after][1].startswith("**"):
                 after+=1
-            k,proof = blocks[after]
+            k,listing = blocks[after]
+            # An omit command can restrict just this theorem. Keep it in the
+            # printed signature. Compute line offsets from the theorem itself.
+            proof = re.sub(r"^omit(?: \[[^\]\n]+\])+ in\n", "", listing, count=1)
             assert k=="code" and proof.startswith("theorem ")
+            assert len(re.findall(r"^theorem ",proof,re.M))==1
             name = proof.split()[1]
             qualified = code+"."+name
             found.append(qualified)
@@ -32,7 +44,7 @@ def index(src, audit, chapters):
             line = src[:start].count("\n")+1
             where = [p+1 for p,s in enumerate(pages) if declaration.search(s)]
             assert len(where)==1, name
-            sig = proof.split(" := by",1)[0].rstrip()
+            sig = listing.split(" := by",1)[0].rstrip()
             lines += [f"## {label}", "", statement.strip(), "",
                 f"Checked inline · {chapter} · PDF code p. {where[0]} · EPUB c{i}.xhtml · [{qualified}]({code}.lean#L{line})", "",
                 "```lean", sig, "```", ""]

@@ -12,6 +12,9 @@ def check(src):
     imports = ["Std"]
     if book == "C26":
         imports += [
+            "Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic",
+            "Mathlib.Data.Fin.Tuple.Sort",
+            "Mathlib.Data.Finset.Powerset",
             "Mathlib.MeasureTheory.Measure.Basic",
             "Mathlib.Analysis.Normed.Module.Normalize",
             "Mathlib.Probability.Distributions.Gaussian.Multivariate",

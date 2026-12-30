@@ -2,7 +2,7 @@
 
 For each entry, open the numbered argument in [the book](../C26.lean). The second column names the inline theorem. In the third column, `Fit.plane` means `C26.Fit.plane` in [Fit.lean](C26Lab/Fit.lean). Names follow the same convention in every companion module.
 
-These 501 entries record an initial comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. Several entries explicitly record partial correspondence, and unnumbered obligations still require a complete inventory. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
+These 626 draft entries connect mathematical claims with the inline statements checked by Lean 4.36.0. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. The scope column records inputs and limitations. The links do not certify all surrounding prose. Unnumbered arguments require separate review. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
 
 The scalar results use Lean's standard algebraic interfaces. For instance a statement quantified over an ordered field applies to real arithmetic given those instances. This project does not construct the real numbers. Running [verify.py](verify.py) checks both sets of names, the order of statements and arguments, and axiom dependencies. Mathematical correspondence requires reading the hypotheses and the conclusion.
 
@@ -338,6 +338,39 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 21.35 | `coverageClock_aemeasurable` | Inline only | Under the stated measurable independent uniform draws, the first covering time is almost everywhere measurable as a nonnegative extended variable. |
 | 21.36 | `coverageClock_mean` | Inline only | For independent uniform draws from a finite alphabet with r labels, the expected first covering time is r times the rth harmonic number. |
 | 21.37 | `coverageClock_bounds` | Inline only | The mean time to cover r labels is at least r log(r+1) and at most r(1+log r). |
+| 21.38 | `absent_measurable` | Inline only | For a measurable sequence of draws into a space with measurable singletons, the event Aₐ is measurable for every prefix length s. |
+| 21.39 | `absent_mass` | Inline only | Under independent uniform draws the probability of Aₐ is p=(1−1/r) raised to s. |
+| 21.40 | `double_absent_mass` | Inline only | For different labels a and b the probability of Aₐ intersected with Aᵦ is (1−2/r) raised to s. |
+| 21.41 | `oneOn_nonneg` | Inline only | The real indicator of any event is nonnegative at every outcome. |
+| 21.42 | `oneOn_le_one` | Inline only | The indicator of any event is at most one at every outcome. |
+| 21.43 | `oneOn_mul` | Inline only | The product of two event indicators equals the indicator of their intersection, including when both events coincide. |
+| 21.44 | `oneOn_integrable` | Inline only | The indicator of a measurable set is integrable under any finite measure. |
+| 21.45 | `oneOn_mean` | Inline only | The integral of a measurable event indicator under a finite measure is the real mass of that event. |
+| 21.46 | `missingCount_mean` | Inline only | With measurable independent uniform draws, the expected missing count is m=rp. |
+| 21.47 | `double_absent_bound` | Inline only | For r at least two and distinct a and b, the probability of missing both is at most p². |
+| 21.48 | `missingCount_second` | Inline only | For r at least two the second moment of W is at most m+m². |
+| 21.49 | `missingCount_square_integrable` | Inline only | The square of the missing count is integrable for every finite measure and every measurable sequence on the finite alphabet. |
+| 21.50 | `riskFromSquare` | Inline only | Let an integrable real W with integrable square vanish off a measurable set E in a finite measure space. Suppose its integral is m≥0 and the integral of W² is at most m+m². Then E has mass at least m/(1+m). |
+| 21.51 | `missBudgetFromFailure` | Inline only | Let r≥2. Suppose the draws are measurable, independent and uniform. Outside a measurable exception set E of probability at most δ<1, every label occurs in the first s draws. Then the expected number of missing labels, r times (1−1/r) raised to s, is at most δ/(1−δ). |
+| 21.52 | `blockSampleNecessary` | Inline only | Suppose r≥2 and the block labels are independent, uniform and measurable. On the complement of a measurable event of probability at most δ, assume that for every vector x the rescaled sampled energy r/s times the sum of its sampled coordinate squares is at least (1−ε) times its squared norm. For s positive, ε<1 and 0<δ<1, both lower bounds of Theorem 21.9 follow. |
+| 21.53 | `repeatedAxisGram` | Inline only | Inner products of all column pairs for any positive copy count. |
+| 21.54 | `repeatedAxisWeights` | Inline only | Pointwise squared row length, sampling weight and normalized coherence score for a nonempty alphabet. |
+| 21.55 | `repeatedAxisEnergy` | Inline only | Quadratic form for a positive sample size with arbitrary repeated row indices. |
+| 21.56 | `supportCauchy` | Inline only | The support bound via the expanded Cauchy–Schwarz square, including a null support. |
+| 21.57 | `missingSandwich` | Inline only | A finite horizon with at least two labels. Both bounds concern the same union of miss events. |
+| 21.58 | `missingBoundGap` | Inline only | The exact width of the probability interval and its quadratic upper bound for nonnegative means. |
+| 21.59 | `repeatedAxisRank` | Inline only | Full column rank expressed by the kernel test on the unscaled rectangular sample. Zero observations are allowed. |
+| 21.60 | `repeatedAxisSampleGram` | Inline only | Entries of the rescaled sample Gram matrix for any positive sample size and copy count. |
+| 21.61 | `fixedRiskThreshold` | Inline only | Explicit rank threshold at fixed risk, conditional on the necessary inequality of 21.52. |
+| 21.62 | `deadlineEvent` | Inline only | The missing-label event agrees almost everywhere with the discrete clock tail, including an empty prefix. |
+| 21.63 | `coverageByMarkov` | Inline only | Markov on the covering time. A nonempty alphabet makes the lower bound on its real mean positive. |
+| 21.64 | `eitherCoverageBudget` | Inline only | Sufficient budgets for the coverage event alone. Neither controls the spread of nonzero sample energies. |
+| 21.65 | `repeatedAxisCoherence` | Inline only | Supremum of the normalized leverage scores with positive rank and positive multiplicity. |
+| 21.66 | `scaledAxisRank` | Inline only | A common nonzero factor preserves the sampled kernel and its coverage criterion. |
+| 21.67 | `uniformRowLabel` | Inline only | A uniform row has the uniform label law by counting its fibre. |
+| 21.68 | `projectedRows` | Inline only | Measurability and independence of projected labels follow from those of the original draws. |
+| 21.69 | `exactSupportImprovement` | Inline only | Comparison between the lower risk bounds when the exact second moment is positive and strictly smaller. |
+| 21.70 | `balancedFrameLowerBound` | Inline only | Necessary logarithmic budget directly from the rescaled row energy. The good event works simultaneously for every vector. |
 | 22.1 | `rsTwoMaps` | `Leverage.columnBounds`, `Leverage.rowBounds`, `Leverage.safeWeight` | Use the given factorization, orthonormal basis, onto change of coordinates, pilot embedding and isometric transformed columns. Right compression has its own row event. |
 | 22.2 | `rsNormalize` | `Leverage.weightTotal`, `Leverage.zeroBudget`, `Leverage.probabilityLaw`, `Leverage.ratioBounds`, `Leverage.sampling` | Positive total score makes normalization legal. Zero weights cannot hide a positive score. The bound holds on the support. |
 | 22.3 | `rsNullRow` | `Dimension.kernel`, `Dimension.hiddenRow`, `Dimension.perpendicular`, `Dimension.adaptiveFailure`, `Dimension.noUniformSketch` | For fewer outputs than inputs elimination produces a nonzero kernel vector. Its positive energy contradicts a uniform relative error below one. The two-coordinate case has a direct witness. |
@@ -446,34 +479,121 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 47.5 | `trReduction` | Inline only | Two preimages per output, with all three pair products checked. |
 | 47.6 | `trPairVariance` | Inline only | The original fair cubes give zero first sums and second sums equal to eight and sixteen times their respective sizes. |
 | 47.7 | `trZeroRelative` | Inline only | Arbitrary real k, both sign cases, trace and the exact zero exception. |
+| 47.8 | `trToggleRules` | Inline only | Boolean flip, involution, real sign changes and unit squared character. No finiteness needed here. |
+| 47.9 | `trOddEndpoint` | Inline only | A coordinate changing the sign of a product of distinct increasing pairs is chosen by comparing endpoints. |
+| 47.10 | `trCancelFlip` | Inline only | The finite cube is permuted by one fixed flip and the real sum equals its negative. |
+| 47.11 | `trCubeOrthogonal` | Inline only | Both first and mixed sums over the cube, including the equal-pair factor equal to the cube size. |
+| 47.12 | `trNoDrift` | Inline only | Unnormalized sum over the cube of any real weighted combination of increasing-pair characters. |
+| 47.13 | `trCubeEnergy` | Inline only | An arbitrary finite set of increasing pairs and real weights. A double sum retains exactly the matching terms. |
+| 47.14 | `trSplitTable` | Inline only | Finite real symmetric table, diagonal and twice the strictly upper sum by transposition. |
+| 47.15 | `trRealDeviation` | Inline only | Subtraction of the diagonal leaves the exact signed upper-triangle expression at each vertex. |
+| 47.16 | `trRealSignVariance` | Inline only | Uniform mean and mean squared error for a symmetric real table in any finite dimension, including zero. |
+| 47.17 | `trByLabel` | Inline only | Weighted summation by finite labels. This identity does not require positive weights. |
+| 47.18 | `trLocalScore` | Inline only | Finite seed weights with the stated restriction equations for all sets of at most four indices. Scores factor through a fixed such set. |
+| 47.19 | `trAddScores` | Inline only | Linearity of the marginal comparison with a common denominator for all terms. |
+| 47.20 | `trTwoScores` | Inline only | Finite two-coordinate scores with first and second moments transferred separately. Shared indices are allowed. |
+| 47.21 | `trFourVariance` | Inline only | One and two moment calculations for symmetric real tables from uniform laws on at most four bits. Probabilities use nonnegative weights. |
+| 47.22 | `trWeightsTotal` | Inline only | Normalization follows from the empty restriction. The cube has positive cardinality even in dimension zero. |
+| 47.23 | `trTripleFaces` | Inline only | Every three-coordinate output has exactly one seed and all outputs have even parity. Compare the explicit squared sums in 47.6. |
+| 47.24 | `trNormalDerivatives` | Inline only | Real differentiation of the exponential of half the square through order four at zero. |
+| 47.25 | `trNormalMoments` | Inline only | Standard Gaussian on the real line. Use its transform on the entire real line and identify its moments by differentiation at zero. |
+| 47.26 | `trNormalSquare` | Inline only | L2 integrability and variance of the squared real coordinate under the standard Gaussian law. |
+| 47.27 | `trGaussianSpectrum` | Inline only | Weighted sum of independent squares under a finite product of standard normal measures. No positivity restriction on the coefficients. |
+| 47.28 | `trGaussianBasis` | Inline only | Measurable reading with a given orthonormal diagonal representation. Existence of an eigenbasis is a separate obligation. |
+| 47.29 | `trEigenReading` | Inline only | Real symmetric matrix on a finite index type. The coefficients are coordinates in its orthonormal eigenbasis. |
+| 47.30 | `trEigenMass` | Inline only | The entrywise square sum equals the spectral square sum by the trace of the matrix square. Symmetry is essential. |
+| 47.31 | `trGaussianMatrix` | Inline only | One standard Gaussian probe in finite-dimensional real Euclidean space. The mean is the trace and the variance includes the whole diagonal. |
+| 47.32 | `trDiagonalSaving` | Inline only | Compares the Gaussian variance with the uniform sign mean squared error in the original coordinates. Equality holds precisely for a zero diagonal. |
+| 47.33 | `trRealBudget` | Inline only | Positive semidefinite real matrix. The cross terms use each unordered pair of eigenvalue indices exactly once. |
+| 47.34 | `trEnergyPos` | Inline only | For any real matrix with the same finite row and column index type, positive squared Frobenius norm is equivalent to being nonzero. |
+| 47.35 | `trEffectiveCount` | Inline only | For a nonzero positive semidefinite real matrix the trace ratio lies in the dimension interval. The variance comparison is for one Gaussian probe. |
 | 48.1 | `trAmplify` | Inline only | Exact for the integer identity behind the fourfold slack. The probabilistic result still needs the majoritarian subset bound under independence and group failure probabilities. Median.reciprocal gives the same denominator factorization. |
 | 48.2 | `trBudget` | Inline only | Exact for the stated natural-number budget and reciprocal comparison. The group-level probability depends on the separate amplification argument and on the preceding sign variance estimate. |
 | 48.3 | `trMedian` | Inline only | Exact for the three-point integer interval lemma. Its disjunction encodes the endpoint constraints for each possible good pair. Median.robustness supplies a general deterministic proof for a sorted split at the middle element. |
-| 48.4 | `trRepeat` | Inline only | Partial. It proves the integer comparison for nine independent groups. Prove equality of the median and one shared response for every odd count, and equality of the corresponding events. |
-| 49.1 | `trRotated` | Inline only | Exact for the cleared two-plane trace identity. The proof uses the two integer numerators; a general real projector trace identity is an additional obligation before the proposition. |
-| 49.2 | `trMoreNoise` | Inline only | Partial. Both representatives for each probe are checked. The code does not establish equal probabilities, the centered real variance, or the two Frobenius norms. Probes.complement is a useful algebraic coefficient identity. |
-| 49.3 | `trMix` | Inline only | Exact for adding the two integer group totals. This does not prove the surrounding law of total variance when conditional means agree. State the measurable joint model and integrability explicitly. |
-| 49.4 | `trCost` | Inline only | Partial. The code proves the numerical upper bound once the cost h+r+s is supplied. It does not describe which queries can be chosen together or why their results yield both terms of the estimator. |
-| 50.1 | `trTailBound` | Inline only | Exact for natural-valued units. The induction first bounds the weighted square sum by the trace budget times the sum of tail values, then invokes the sum bound. The ordered real eigenvalue estimate above the lemma is distinct. |
-| 50.2 | `trHutch` | Inline only | Exact for the denominator comparison and integer product count. It does not establish the analytic residual estimate or the Chebyshev bound used to derive the budget. |
+| 48.4 | `trRepeat` | Inline only | See 48.5. All odd sizes and equality of failure events. The last implication works for any real set function. |
+| 48.5 | `trSharedMedian` | Inline only | All odd sizes and equality of failure events. The last implication works for any real set function. |
+| 48.6 | `trBatchLaw` | Inline only | Positive sample count, square integrability and pairwise independence. Common means and variances are explicit. |
+| 48.7 | `trBatchRisk` | Inline only | Chebyshev for the actual average at a positive relative threshold. The single-reading variance cap is an input. |
+| 48.8 | `trBatchEighth` | Inline only | An open failure event outside a closed interval is included in the weak tail used by Chebyshev. |
+| 48.9 | `trOneMedian` | Inline only | Existence and uniqueness for every real tuple of odd length. Ties are allowed. |
+| 48.10 | `trBadIndices` | Inline only | Follows the sorting permutation back to a set of exactly k+1 original indices. No distributional assumptions. |
+| 48.11 | `trWitnessRisk` | Inline only | Joint independence of events and an individual risk bound give a product estimate for any specified finite intersection. |
+| 48.12 | `trMedianRisk` | Inline only | Probability of existence of a failing median, using an upper bound on the number of possible witness sets. |
+| 48.13 | `trMedianOfBatches` | Inline only | Pairwise independence inside groups. Requires joint independence of their failure events. Common variance bound given. |
+| 48.14 | `trMillionth` | Inline only | Applies the median bound to 41 groups of 256 readings. The tolerance comparison is strict. |
+| 48.15 | `trIndependentMisses` | Inline only | Mutual independence of measurable group outputs implies the event hypothesis of Theorem 48.12. |
+| 48.16 | `trSingleBudget` | Inline only | Exact sample threshold for the stated Chebyshev bound at tolerance one quarter. This is a comparison of certificates, with no assertion of a necessary sample size for an estimator. |
+| 48.17 | `trGaussianInputs` | Inline only | Nonzero real positive semidefinite matrix. Derives the mean, square integrability, positive trace and relative variance cap from the one-probe formula. |
+| 48.18 | `trGaussianEighth` | Inline only | An end-to-end application to a batch of pairwise independent Gaussian vectors. The condition on size is m times the squared tolerance at least sixteen. |
+| 48.19 | `trSharedSeed` | Inline only | One shared approximate inverse, eight equiprobable seeds and any odd number of identical outputs. Conditional failure is the finite ratio on a non-null singleton. |
+| 49.1 | `trRotated` | Inline only | Exact for the cleared two-plane trace identity. The proof uses the two integer numerators. See 49.7–49.10 for the general real identity. |
+| 49.2 | `trMoreNoise` | Inline only | See 49.5. Uniform sign average, two masses, centered moments and both sums of squared entries. |
+| 49.3 | `trMix` | Inline only | Exact for adding the two integer group totals. See 49.23 for the mixed error on a finite family of probability spaces with branchwise square integrability. |
+| 49.4 | `trCost` | Inline only | See 49.6. Constructive two-batch schedule with labelled outputs. See 49.10 for the projected reading and 49.17 and 49.22 for the probability statements. |
+| 49.5 | `trPlaneLaw` | Inline only | Uniform sign average, two masses, centered moments and both sums of squared entries. |
+| 49.6 | `trBatched` | Inline only | Constructive two-batch schedule with labelled outputs. See 49.10 for the projected reading and 49.17 and 49.22 for the probability statements. |
+| 49.7 | `trProjectors` | Inline only | Two finite real coordinate spaces with QᵀQ equal to the identity on the column labels. Empty spaces are allowed. |
+| 49.8 | `trTraceSplit` | Inline only | Both mixed traces vanish. Rectangular cyclicity identifies the compression term for any square real A. |
+| 49.9 | `trPayColumns` | Inline only | The sum of the actual column pairings gives the trace of the compression even without orthonormality. |
+| 49.10 | `trOneRead` | Inline only | The input projection and single-product correction are equal to the corresponding matrix operations. |
+| 49.11 | `trEnergyTrace` | Inline only | Energy denotes the squared Frobenius norm. The trace is taken on row labels for a rectangular real matrix. |
+| 49.12 | `trProjectedEnergy` | Inline only | Symmetry and idempotence are sufficient. These are discharged for both pilot projectors in 49.7. |
+| 49.13 | `trComplementLoss` | Inline only | The exact squared energy lost is that of DAP. Vanishing of this block is the equality condition. |
+| 49.14 | `trInvariant` | Inline only | Tests the block on every vector and derives the converse with coordinate vectors. |
+| 49.15 | `trExpandReading` | Inline only | Entry formula for any real square matrix, including the actual signed coordinate function in Chapter 47. |
+| 49.16 | `trIsotropicMean` | Inline only | Assumes integrable pair products with identity second moments. No centering of each coordinate is required. |
+| 49.17 | `trFixedPilot` | Inline only | Hold Q fixed and impose isotropy on that probability space. No claim follows from marginal isotropy alone. |
+| 49.18 | `trSpikeLaw` | Inline only | Normalized counting averages for the n possible spike labels with n positive. |
+| 49.19 | `trSpikeBias` | Inline only | The same label chooses the probe and column. The output is one for each label while the trace exceeds one. |
+| 49.20 | `trUniformCube` | Inline only | Transport any reading of the full sign cube under its uniform law. The empty index type gives one vertex. |
+| 49.21 | `trSignsOnSpace` | Inline only | Single-probe square integrability and variance computed from the actual sign law and 47.16. |
+| 49.22 | `trSignCorrections` | Inline only | Symmetric A and pairwise independent uniform probes on the fixed pilot law. Includes the constant contribution, positive sample count and one-sided energy bound. |
+| 49.23 | `trPilotRisk` | Inline only | Finite weighted sum over pilot branches with branch-specific probability spaces. The identity also holds for signed weights of total one. |
+| 49.24 | `trAverageResidual` | Inline only | Nonnegative probabilities and a fixed positive number of probes. This bound uses a supplied average residual estimate. |
+| 49.25 | `trJointPilot` | Inline only | Arbitrary pilot information in a joint probability space. Square integrability and a constant conditional expectation give the variance identity without assuming countably many outputs. |
+| 49.26 | `trNoColumns` | Inline only | The empty matrix has a vacuous column Gram identity and contributes no trace. Its complementary action is the identity. |
+| 49.27 | `trDroppedRuns` | Inline only | A finite sign calculation contrasts the all-runs error with the full-basis branch. Only the empty branch has a random correction. |
+| 50.1 | `trTailBound` | Inline only | Exact for natural-valued units. The induction first bounds the weighted square sum by the trace budget times the sum of tail values, then invokes the sum bound. See 50.7 and 50.8 for the ordered real eigenvalue estimate. |
+| 50.2 | `trHutch` | Inline only | Exact for the denominator comparison and integer product count. See 50.11–50.15 for the risk transfer with explicit moment and pilot hypotheses. The conditional pilot step in 50.23 still has to be realized for the stated joint Gaussian law. |
 | 50.3 | `trBreakEven` | Inline only | Completed by 50.5. Positive integer equivalence and both boundary comparisons. |
 | 50.4 | `trBalance` | Inline only | Completed by 50.6. Signed square gap, feasibility, positivity, maximum and uniqueness over counts. |
 | 50.5 | `trCrossover` | Inline only | Positive integer equivalence and both boundary comparisons. |
 | 50.6 | `trOptimalSplit` | Inline only | Signed square gap, feasibility, positivity, maximum and uniqueness over counts. |
+| 50.7 | `trSortedCap` | Inline only | Tail indices are zero based. Includes k at or beyond the dimension and repeated or zero values. |
+| 50.8 | `trSpectralRemainder` | Inline only | Real eigenvalues in decreasing order, with the original trace recovered by reindexing. No full rank assumption. |
+| 50.9 | `trNoScale` | Inline only | The zero trace equivalence uses positive semidefiniteness. Nonzero indefinite matrices can have trace zero. |
+| 50.10 | `trCoordinatesExact` | Inline only | Identity compression gives the sum of pairings. Counts the column labels in the oracle model of 49.9. |
+| 50.11 | `trOneResidual` | Inline only | The conditional variance bound is a hypothesis on a joint probability space. 49.22 concerns a fixed basis. |
+| 50.12 | `trTwoFactors` | Inline only | Transfers the expected pilot energy bound to a variance bound assuming the conditional hypotheses of 50.11. |
+| 50.13 | `trReciprocal` | Inline only | Rounding a positive accuracy to a reciprocal. Both a non-strict lower bound and strict upper bound are retained. |
+| 50.14 | `trOneNinth` | Inline only | Chebyshev for the weak failure event. The variance hypothesis is explicit and the mean must be positive. |
+| 50.15 | `trIndependentPilots` | Inline only | Independent measurable real outputs imply independent failures. Unlike 50.14 the median event has strict inequality. |
+| 50.16 | `trRoundedExample` | Inline only | Exact ceiling and budget for 3/40. Minimal r for this upper bound only. No optimality claim over all algorithms. |
+| 50.17 | `trCubicGain` | Inline only | Finite nonnegative lengths. Cauchy–Schwarz in square-root weights includes zero residual without a division. |
+| 50.18 | `trPilotTrial` | Inline only | Real inner product geometry for any contractive linear map annihilating the proposed column. |
+| 50.19 | `trColumnGain` | Inline only | Two specified integrable mixed products. Identifying their means under Gaussian sampling remains a separate obligation. |
+| 50.20 | `trWholeGain` | Inline only | Sums branchwise bounds on the expected squared lengths. No independence of different columns in the response is used. |
+| 50.21 | `trGainStep` | Inline only | The reciprocal comparison uses the tangent bound and r at least two. No inversion of the running energy. |
+| 50.22 | `trGainAverage` | Inline only | Uses a conditional inequality, square integrability and nonnegative variance to remove the conditioning. |
+| 50.23 | `trPilotSchedule` | Inline only | Conditional recurrence implies a trace-based estimate at the chosen width. The measurable energy process for the actual Gaussian pilot and the sharper estimate in 33 are separate. |
 | 51.1 | `trSymmetry` | Inline only | Exact for the pair and cleared denominators. The full finite/probability symmetrization needs the general variance identity and measurable leave-one-out construction. |
 | 51.2 | `trPaired` | Inline only | Exact for the two values encoded by trLeave. The preceding geometric argument still needs to connect the parallel/perpendicular sign probes to those values and check their equal probabilities. |
 | 51.3 | `trShare` | Inline only | Exact for the accounting inequality conditional on r ≤ m. The claims about reconstructing a leave-one-out projector and the corresponding readings from stored products are separate. |
-| 51.4 | `trRankLoss` | Inline only | Partial. The displayed determinants are correct. Identify the actual three indexed columns and check all three deletion ranks, including the two symmetric cases, against a precise finite-matrix rank definition. |
+| 51.4 | `trRankLoss` | Inline only | See 51.5. Dimension of the actual image span for each indexed deletion in the real plane. |
+| 51.5 | `trDeletedRanks` | Inline only | Dimension of the actual image span for each indexed deletion in the real plane. |
 | 52.1 | `trOuterEntry` | Inline only | Completed by 52.5. Full outer product at arbitrary indices with division restricted to nonzero core. |
 | 52.2 | `trCoreFailure` | Inline only | Completed by 52.6. Exact product-space probability and entrywise zero approximation with scalar pseudoinverse. |
 | 52.3 | `trRegimes` | Inline only | Exact for nonnegative integer u and v. The exposition's asymptotic scaling with real parameters is a separate comparison. |
 | 52.4 | `trQueryScales` | Inline only | Exact for the integer arithmetic. The qualitative statement about run time is an interpretation of the asymptotic estimate, with no runtime comparison claimed. |
 | 52.5 | `trCrossedMatrix` | Inline only | Full outer product at arbitrary indices with division restricted to nonzero core. |
 | 52.6 | `trCoreLaw` | Inline only | Exact product-space probability and entrywise zero approximation with scalar pseudoinverse. |
-| 53.1 | `trEqualMass` | Inline only | Partial. Proves the repeated-eigenvalue identity for integer inputs. trMoment encodes the general expression. Provide a statement identifying it with the diagonal quadratic form, plus an invariant repeated-eigenspace version for the surrounding argument. |
-| 53.2 | `trBiased` | Inline only | Partial. The three exact arithmetic checks do not formalize the measure, the balanced signed vectors, isotropy, or the normalized expected value. Construct the promised twelve-ticket law with real vectors. |
+| 53.1 | `trEqualMass` | Inline only | See 53.5. Real diagonal action, inner product and invariance under equal squared length on the repeated eigenspace. |
+| 53.2 | `trBiased` | Inline only | See 53.6. Explicit eight-outcome law with the same axis weights as the earlier twelve axis tickets, paired signs, both coordinate means, all second moments and normalized reading. |
 | 53.3 | `trTwoNodes` | Inline only | Exact over the integer domain. Uses the total to factor the first-moment difference, and the nonzero node difference forces equality of the weights. |
-| 53.4 | `trMomentTrap` | Inline only | Partial. The common first sum and unequal squared sums are correct. Express the two probability measures or the normalized means and prove the asserted one-node quadrature obstruction. |
+| 53.4 | `trMomentTrap` | Inline only | See 53.7. Normalized two-point functionals for arbitrary real t, affine exactness and a quantified impossibility for quadratic exactness. |
+| 53.5 | `trMomentReal` | Inline only | Real diagonal action, inner product and invariance under equal squared length on the repeated eigenspace. |
+| 53.6 | `trAxisIsotropy` | Inline only | Explicit eight-outcome law with the same axis weights as the earlier twelve axis tickets, paired signs, both coordinate means, all second moments and normalized reading. |
+| 53.7 | `trOneNodeObstruction` | Inline only | Normalized two-point functionals for arbitrary real t, affine exactness and a quantified impossibility for quadratic exactness. |
 | 54.1 | `trSplitIndex` | Inline only | Exact. The degree and upper bounds are natural numbers, and the stated split is verified. The vector recurrence and the last odd degree of Lanczos exactness are separate. |
 | 54.2 | `trTwoErrors` | Inline only | Exact in the cleared integer model. The prose allows general real approximations. State the ordered-real triangle comparison where it is used for the two probability integrals. |
 | 54.3 | `trOneStep` | Inline only | Completed by 54.5. Real spectral mean, square, one-node value, variance, and residual norm squared. |
@@ -488,21 +608,26 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 55.6 | `trEightAllowance` | Inline only | Real scalar tail and two-sided dimension factor. |
 | 55.7 | `trSignedLog` | Inline only | Logarithm of the reciprocal, both squared weights, quotient and strict sign of the estimate. |
 | 56.1 | `trCongruence` | Inline only | Exact in the integer case, with an elementary commutative-ring generalization needed for the real matrix statement as read in context. It does not establish the preceding arbitrary-dimensional scalar log-det identity. |
-| 56.2 | `trNoCommute` | Inline only | Partial. Checks one separating entry, both determinants and a cleared numerical relation. Provide both entire products, the ratio, and the rank-one and trace claims about the preconditioned residual. |
+| 56.2 | `trNoCommute` | Inline only | See 56.5. Both products, determinant ratio, whitener, nonzero row and proportionality certificate, trace and shifted determinant. |
 | 56.3 | `trMixedNorm` | Inline only | Exact over the finite list of nonnegative integer units. The surrounding eigenvalue application uses a corresponding real-valued inequality and real spectral/trace bounds. |
 | 56.4 | `trSummaries` | Inline only | Exact for the two lists, their common bound and the sharp comparison for the second list. |
+| 56.5 | `trFullCongruence` | Inline only | Both products, determinant ratio, whitener, nonzero row and proportionality certificate, trace and shifted determinant. |
 | 57.1 | `trMore` | Inline only | Exact for monotonicity of the integer certificate. The probabilistic connection is still a separate obligation, requiring independent mean estimates on the fixed-pilot law. |
 | 57.2 | `trOneOrTwo` | Inline only | The three integer checks at forty and forty-one are correct. To certify the largest integer V and the minimum probe count, make monotonicity in V and the positive probe requirement explicit. |
 | 57.3 | `trBuy` | Inline only | Exact for the stated natural-number count and the enlarged/saved allocation. |
 | 57.4 | `trTwoPilots` | Inline only | Exact for integer extra overhead units. The two budget totals and tie threshold are the underlying arithmetic. |
 | 58.1 | `trCensus` | Inline only | Correct cleared mean and variance calculations. The fourfold multiplicities, actual matrix entries, and equation with the off-diagonal formula still need a common model and the general variance result. |
 | 58.2 | `trPointwise` | Inline only | Exact for the cleared integer identity conditional on the squared inner product s. Prove that the leading-direction deflation produces the second displayed reading in the actual matrix model. |
-| 58.3 | `trAxis` | Inline only | Partial. Proves both arithmetic comparisons given the readings. Derive the two readings from coordinate deflation and the product of independent fair signs, then prove the normalized variance and variance ratio. |
-| 58.4 | `trDiagonalCheck` | Inline only | Partial. Checks the coordinate measurement totals and moments. The sign measurement's constant value and the coordinate law are prose only in this item. Formalize them with the same definition of A. |
+| 58.3 | `trAxis` | Inline only | See 58.5. Explicit quadratic contributions and uniform pair averages for both variance calculations. |
+| 58.4 | `trDiagonalCheck` | Inline only | See 58.6. Every real sign vector, both coordinate masses and normalized centered second moment. |
+| 58.5 | `trAxisLaw` | Inline only | Explicit quadratic contributions and uniform pair averages for both variance calculations. |
+| 58.6 | `trDiagonalLaw` | Inline only | Every real sign vector, both coordinate masses and normalized centered second moment. |
 | 59.1 | `trCorrect` | Inline only | Exact cleared pointwise identity for integers, including exact cancellation at one. The prose states a real-control interpretation. Port the algebra over the ordered-real model and show that the control is the squared projection with expectation fourteen. |
-| 59.2 | `trFitted` | Inline only | Partial. The two selected and four independent outputs have the required sums. Construct the two finite laws and prove the exact expected values, including the unbiased independent case. |
+| 59.2 | `trFitted` | Inline only | See 59.5. Fitted and independent probability spaces, exact masses and both expected values, including conditional cancellation for any fixed coefficient. |
 | 59.3 | `trComplete` | Inline only | Exact for the cleared integer binomial identity. To support the minimization above it, prove the real identity, positivity of the scaling factor, and attainment at c/v after establishing the variance expansion. |
-| 59.4 | `trConstant` | Inline only | Partial. The pointwise correction and the zero-parameter score are correct. Prove zero covariance from almost sure constancy and integrability. The current score simply supplies both zero arguments. |
+| 59.4 | `trConstant` | Inline only | See 59.6. Almost-everywhere invariance, integrability, covariance and variance in one probability space. |
+| 59.5 | `trFitLaw` | Inline only | Fitted and independent probability spaces, exact masses and both expected values, including conditional cancellation for any fixed coefficient. |
+| 59.6 | `trConstantControl` | Inline only | Almost-everywhere invariance, integrability, covariance and variance in one probability space. |
 | 60.1 | `trOrdering` | Inline only | Exact for the available integer menu and its cleared risk inequalities. The law of the sample-mean variance and the translation to the real risks are separate dependencies. |
 | 60.2 | `trLate` | Inline only | Exact for the cleared predicate, including both availability constraints. A real risk statement follows once division by the positive sample counts is connected to the predicate. |
 | 60.3 | `trAllocation` | Inline only | Completed by 60.5. Fixed expected cost, real risk gap, unique optimum and values at the two feasible allocations. |

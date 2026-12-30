@@ -27,6 +27,8 @@ def check(src):
             "Mathlib.Tactic.FunProp",
             "Mathlib.Analysis.SpecialFunctions.Trigonometric.Series",
             "Mathlib.Probability.Distributions.Bernoulli",
+            "Mathlib.Analysis.CStarAlgebra.Matrix",
+            "Mathlib.Probability.Moments.Variance",
         ]
     assert re.findall(r"^(?:public )?import (.*)$", code, re.M) == imports
     stack, names = [], []

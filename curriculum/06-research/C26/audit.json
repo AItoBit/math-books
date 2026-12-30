@@ -1,7 +1,7 @@
 {
-  "source_sha256": "a84a18246ded8a7fbf462982e43fdfb63f02cd0133c7f602f6e0c7377dc7b858",
+  "source_sha256": "9f2b53bfe68c71a7241fe2d220057e54ef3ce9c5ff4742f98ed08e6ac6916843",
   "lean": "4.36.0",
-  "theorems": 371,
+  "theorems": 398,
   "dependencies": {
     "C26.cfLossPair": [
       "Classical.choice",
@@ -952,7 +952,87 @@
       "Quot.sound",
       "propext"
     ],
+    "C26.categorical_singleton": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.uniform_region_label": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.half_region_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.stale_uniform_scaling_bias": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.weighted_row_for_zero_probability": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.draws_in_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.sampling_matrix_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.sampling_matrix_gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.feasible_at_label": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.categorical_mix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.rsTwoVariance": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.categorical_sample_average_variance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.categorical_centered_square": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.mean_gram_entry_eq_scaled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.actual_gram_eq_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.gram_second_frob": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.expected_gram_frobenius_error": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -960,7 +1040,62 @@
       "Quot.sound",
       "propext"
     ],
+    "C26.moment_excess": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.moment_minimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.leverage_moment_attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.frame_score_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.gram_frobenius_loss_minimum_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.leverage_gram_moments": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rank_one_leverage_gram_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rank_two_gram_positive_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.rsNoVariance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.matrix_operator_le_frobenius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.matrix_operator_markov": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.leverage_gram_operator_risk": [
       "Classical.choice",
       "Quot.sound",
       "propext"

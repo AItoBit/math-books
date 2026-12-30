@@ -16,6 +16,8 @@ public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Tactic.FunProp
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 public import Mathlib.Probability.Distributions.Bernoulli
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Probability.Moments.Variance
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -6019,7 +6021,7 @@ end
 
 # 18. Which sampling law buys the smallest bound?
 
-In the two-region table of Chapter 16, a uniform draw gives a solitary row the same chance as one ordinary row. A draw that first chooses either region with probability one half gives the solitary row half the total chance. If we change the sampling law, we must also change the weights used to compute column inner products.
+In the two-region table of Chapter 16, a uniform draw gives a solitary row the same chance as one ordinary row. A draw that first chooses either region with probability one half gives the solitary row half the total chance. Changing the sampling law can bias the Gram estimate if we keep the old weights.
 
 ## A law on a finite table
 
@@ -6600,21 +6602,250 @@ end
 
 /-!
 
+## From weights to observed matrices
+
+Here are the probability and matrix identities behind the chapter's examples. The draw lives on its original probability space. Its law on labels tells us how to transfer an integral or an event to the finite table.
+
+-/
+
+section
+open scoped ENNReal
+
+/-!
+
+**Theorem 18.22 · The weight of a single label.** The categorical measure of a singleton is the nonnegative part of the weight at its label.
+
+**Proof.** Evaluate the weighted sum of point masses on that singleton. Every point mass at a different label contributes zero, and the one at the named label contributes its weight.
+
+-/
+
+theorem categorical_singleton {n : ℕ} (p : Fin n → ℝ) (i : Fin n) :
+    rsCategorical p {i} = ENNReal.ofReal (p i) := by
+  classical
+  rw [rsCategorical, FunLike.coe_sum, Finset.sum_apply]
+  simp only [smul_apply, smul_eq_mul, Measure.dirac_apply' _
+    (measurableSet_singleton i)]
+  simp [Pi.single_apply, mul_ite]
+
+/-!
+
+**Theorem 18.23 · Uniform treatment of labels.** Uniform weights assign equal singleton masses to any two labels in a table with m+1 rows.
+
+**Proof.** The singleton identity gives the same weight 1/(m+1) at each label.
+
+-/
+
+theorem uniform_region_label {m : ℕ} (i j : Fin (m+1)) :
+    let p : Fin (m+1) → ℝ := fun _ => 1/(m+1:ℝ)
+    rsCategorical p {i} = rsCategorical p {j} := by
+  dsimp
+  rw [categorical_singleton, categorical_singleton]
+
+/-!
+
+In a two-region table with one solitary label and m ordinary ones, the following weights split the mass equally between the regions and share the ordinary mass equally.
+
+-/
+
+noncomputable def halfRegionWeights (m : ℕ) (i : Fin (m + 1)) : ℝ :=
+  if i = 0 then 1/2 else 1/(2*(m:ℝ))
+
+/-!
+
+**Theorem 18.24 · Equal treatment of the two regions.** For m>0, the half-region weights give a probability law that puts mass one half on the solitary label.
+
+**Proof.** The individual weights are nonnegative. The m ordinary labels contribute m copies of 1/(2m), whose sum is one half. Add the solitary half to get one. The singleton formula gives the stated mass.
+
+-/
+
+theorem half_region_law {m : ℕ} (hm : 0 < m) :
+    let p := halfRegionWeights m
+    IsProbabilityMeasure (rsCategorical p) ∧ rsCategorical p {0} = 1/2
+      := by
+  dsimp
+  have mpos : (0:ℝ) < m := Nat.cast_pos.mpr hm
+  refine ⟨rsCategoricalProbability _ ?_ ?_, ?_⟩
+  · intro i
+    unfold halfRegionWeights
+    split <;> positivity
+  · rw [Fin.sum_univ_succ]
+    simp [halfRegionWeights, Finset.sum_const, nsmul_eq_mul]
+    field_simp
+    ring
+  · rw [categorical_singleton]
+    simp only [halfRegionWeights, ite_true]
+    rw [ENNReal.ofReal_div_of_pos (by norm_num : (0:ℝ) < 2)]
+    norm_num
+
+/-!
+
+**Counterexample 18.25 · Changing the law can change the Gram mean.** Take the one-column frame (1,0). Use a single draw concentrated on the first row and keep the scale from the uniform two-row law. The original Gram entry is one and the expected sampled entry is two.
+
+**Proof.** Squaring the nonzero frame entry gives one. The new law always selects that row. Dividing by the square root of its old probability, one half, multiplies the squared entry by two. The categorical expectation therefore equals two.
+
+-/
+
+theorem stale_uniform_scaling_bias :
+    let W : Fin 2 → Fin 1 → ℝ := fun i _ => if i = 0 then 1 else 0
+    let p : Fin 2 → ℝ := fun i => if i = 0 then 1 else 0
+    let u : Fin 2 → ℝ := fun _ => 1/2
+    (∑ i, (W i 0)^2) = 1 ∧
+      (∫ i, (rsWeightedRow 1 W u i 0)^2 ∂rsCategorical p) = 2 := by
+  dsimp
+  constructor
+  · norm_num [Fin.sum_univ_two]
+  · rw [rsCategoricalAverage _ _ (by intro i; split <;> norm_num)]
+    norm_num [Fin.sum_univ_two, rsWeightedRow, mul_pow, inv_pow,
+      Real.sq_sqrt]
+
+/-!
+
+**Theorem 18.26 · The algebraic zero convention.** A zero probability gives a zero scaled row in the formula for every draw count and coordinate.
+
+**Proof.** The square root of s times zero is zero. Lean uses the total inverse, whose value at zero is zero. Multiplying by the row entry leaves zero.
+
+-/
+
+theorem weighted_row_for_zero_probability {n r s : ℕ} (p : Fin n → ℝ)
+    (W : Fin n → Fin r → ℝ) (i : Fin n) (a : Fin r) (h : p i = 0) :
+    rsWeightedRow s W p i a = 0 := by
+  simp [rsWeightedRow, h]
+
+/-!
+
+**Theorem 18.27 · Realized labels have positive weights almost surely.** For a finite tuple of reads with the given categorical marginal, almost surely every observed label has positive weight.
+
+**Proof.** The set of nonpositive weights has categorical mass zero. A point mass at a label outside that set contributes zero, and a label in the set has zero measure multiplier. Transfer this event through each marginal law, then intersect the finitely many probability-one events. Independence is unnecessary.
+
+-/
+
+theorem draws_in_support {n s : ℕ} (p : Fin n → ℝ)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (law : ∀ k, HasLaw (I k) (rsCategorical p)
+      μ) :
+    ∀ᵐ ω ∂μ, ∀ k, 0 < p (I k ω) := by
+  rw [ae_all_iff]
+  intro k
+  rw [← ae_map_iff (p := fun i => 0 < p i) (law k).aemeasurable (by
+    exact MeasurableSet.of_discrete), (law k).map_eq]
+  rw [ae_iff, rsCategorical, FunLike.coe_sum, Finset.sum_apply]
+  apply Finset.sum_eq_zero
+  intro i _
+  rw [smul_apply, smul_eq_mul, Measure.dirac_apply' _
+    MeasurableSet.of_discrete]
+  by_cases hi : 0 < p i
+  · simp [hi]
+  · simp [ENNReal.ofReal_eq_zero.mpr (le_of_not_gt hi)]
+
+/-!
+
+For a fixed label sequence I, define S by setting entry k,i to the reciprocal square-root weight when i=I(k), and to zero at every other label.
+
+-/
+
+noncomputable def samplingMatrix {n s : ℕ} (p : Fin n → ℝ)
+    (I : Fin s → Fin n) : Matrix (Fin s) (Fin n) ℝ :=
+  fun k i => if i = I k then (Real.sqrt ((s:ℝ)*p i))⁻¹ else 0
+
+/-!
+
+**Theorem 18.28 · The sample matrix implements the read.** Row k of SW has precisely the scaled entries at label I(k).
+
+**Proof.** In the finite matrix product all terms except the selected label vanish. Its multiplier is the reciprocal square root in the definition of the weighted row.
+
+-/
+
+theorem sampling_matrix_apply {n r s : ℕ} (W : Matrix (Fin n) (Fin r)
+  ℝ)
+    (p : Fin n → ℝ) (I : Fin s → Fin n) (k : Fin s) (a : Fin r) :
+    (samplingMatrix p I * W) k a = rsWeightedRow s W p (I k) a := by
+  rw [Matrix.mul_apply]
+  unfold samplingMatrix rsWeightedRow
+  simp
+
+/-!
+
+**Theorem 18.29 · The sample matrix gives the claimed Gram.** Every entry of (SW)ᵀ(SW) is the sum of the products of the two corresponding returned entries.
+
+**Proof.** Use the matrix product formula, then the transpose entry formula. Substitute the preceding identity for each factor in every summand.
+
+-/
+
+theorem sampling_matrix_gram {n r s : ℕ} (W : Matrix (Fin n) (Fin r) ℝ)
+    (p : Fin n → ℝ) (I : Fin s → Fin n) (a b : Fin r) :
+    let A := samplingMatrix p I * W
+    (A.transpose * A) a b =
+      ∑ k, rsWeightedRow s W p (I k) a * rsWeightedRow s W p (I k) b :=
+        by
+  dsimp
+  rw [Matrix.mul_apply]
+  simp only [Matrix.transpose_apply, sampling_matrix_apply]
+
+/-!
+
+**Theorem 18.30 · The budget constraint covers both cases.** For a nonnegative score and weight, the constraint ℓ≤Bp is equivalent to either p=0 with ℓ=0, or p>0 with ℓ/p≤B.
+
+**Proof.** At p=0 the right side of the original inequality is zero, so nonnegativity forces ℓ=0. At p>0 division by p preserves the relation. Each argument is reversible.
+
+-/
+
+theorem feasible_at_label {l p B : ℝ} (hl : 0 ≤ l) (hp : 0 ≤ p) :
+    l ≤ B*p ↔ (p = 0 ∧ l = 0) ∨ (0 < p ∧ l/p ≤ B) := by
+  rcases hp.eq_or_lt with e | pos
+  · subst p
+    simp [le_antisymm_iff, hl]
+  · simp [pos, pos.ne', div_le_iff₀]
+
+/-!
+
+**Theorem 18.31 · Mixing proposals mixes their laws.** For nonnegative weights and 0≤γ≤1, the categorical measure of the mixed weights is the corresponding mixture of the original and uniform measures.
+
+**Proof.** The two terms in each mixed weight are nonnegative. Split the point-mass contribution using addition of scalars, then distribute the sum over labels. Pull the constant factors out of the two sums. This gives the stated identity. For n>0 and an original probability proposal both component measures are probabilities.
+
+-/
+
+theorem categorical_mix {n : ℕ} (p : Fin n → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (γ : ℝ) (hg : 0 ≤ γ) (hg1 : γ ≤ 1) :
+    rsCategorical (fun i => (1-γ)*p i + γ/n) =
+      ENNReal.ofReal (1-γ) • rsCategorical p +
+      ENNReal.ofReal γ • rsCategorical (fun _ => 1/(n:ℝ)) := by
+  have hc : 0 ≤ 1-γ := sub_nonneg.mpr hg1
+  have hn' : 0 ≤ (n:ℝ) := Nat.cast_nonneg n
+  simp only [rsCategorical, Finset.smul_sum]
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [ENNReal.ofReal_add (mul_nonneg hc (hp i)) (div_nonneg hg hn'),
+    div_eq_mul_inv, ENNReal.ofReal_mul hc, ENNReal.ofReal_mul hg,
+    add_smul, smul_smul, smul_smul, one_div]
+
+/-!
+
+-/
+
+end
+
+/-!
+
 # 19. The variance of a sampled Gram matrix
 
-Two sampling rules can agree on the expectation of every Gram entry and differ substantially in accuracy. Let us compute one measure of that spread exactly. This will give a short elementary guarantee and also isolate the loss from using the Frobenius norm for a spectral question.
+Two sampling rules can have the same Gram mean and very different errors. We will calculate the expected squared Frobenius error, optimize it over proposals, and turn it into a bound on spectral error. The independent draws in this chapter all have the categorical law of Chapter 18.
 
-## First center the random matrix
+## Center the readings
 
-Let Z denote the rank one matrix uᵢuᵢᵀ divided by pᵢ from a single draw. We still assume that every positive-score row can be selected. Write G = UᵀSᵀSU for the average of s independent copies of Z. The Frobenius inner product of matrices is the sum of entrywise products. Squaring the norm of G−I gives s diagonal terms and s(s−1) ordered cross terms, with the common divisor s². Independence makes the expectation of each cross term the inner product of two zero matrices. The diagonal terms all have the same expectation. Consequently
+The population reading is any real function f on the row labels. Its first and second moments are the sums of pᵢ f(i) and pᵢ f(i)². The sample average divides the sum of the readings by the positive draw count s.
 
-E ‖G−I‖² over the Frobenius norm = (E ‖Z‖² over the Frobenius norm − r) / s.
+-/
 
-To obtain the subtraction, expand the norm of Z−I and use E Z = I and ‖I‖² = r. A rank one outer product uuᵀ has squared Frobenius norm equal to the fourth power of ‖u‖. The second moment of Z is therefore the sum of ℓᵢ²/pᵢ over positive probabilities.
+section
+open scoped ProbabilityTheory
 
-**Lemma 19.1 · Center after averaging.** For a scalar entry with possible values a and b of equal probability, four times the centered second moment equals the squared difference of the values.
+/-!
 
-**Proof.** The mean is half the sum. Multiply the second moment by four and subtract the square of the sum. Expanding gives the claimed difference square. This identity holds entrywise, so adding over entries gives the two-outcome matrix version.
+**Lemma 19.1 · Center two equally likely values.** Four times the centered second moment of an equally likely pair a,b equals (a−b)².
+
+**Proof.** The mean is (a+b)/2 and the second moment is (a²+b²)/2. Subtract the squared mean and multiply by four. Expansion leaves (a−b)². The displayed code checks the cleared identity for integer inputs.
+
 -/
 
 theorem rsTwoVariance (a b : Int) :
@@ -6623,13 +6854,265 @@ theorem rsTwoVariance (a b : Int) :
   omega
 
 /-!
-## A second optimization with the same answer
 
-By Cauchy–Schwarz the sum of ℓᵢ²/pᵢ is at least the square of the sum of ℓᵢ, which is r². Use factors ℓᵢ/√pᵢ and √pᵢ on the positive probabilities. Equality holds precisely at the leverage distribution. Indeed the excess second moment equals the sum of (ℓᵢ−rpᵢ)²/pᵢ. Thus leverage minimizes both the worst summand of Chapter 18 and this expected squared error, with minimum r(r−1)/s.
+**Theorem 19.2 · Mean and variance of an independent sample average.** With identical categorical marginals and independent draws, the sample average has the population mean. Its variance is the population second moment minus the squared mean, divided by s.
 
-**Proposition 19.2 · Cost of an imbalance.** For two blocks of scores a,b sampled with relative probabilities p,q, the excess of the second moment above (a+b)², multiplied by pq, is (aq−bp)².
+**Proof.** The finite law makes each reading and its square integrable. Transport their integrals through the marginal maps and use the categorical averaging formula. The variance of each reading is its second moment minus the square of its mean. The readings are independent because they are measurable functions of independent draws. The variance of their sum is the sum of their variances: the centered mixed products have zero expectation by independence. Multiplication by 1/s multiplies variance by 1/s². The s equal terms give the stated result.
 
-**Proof.** The probabilities are p/(p+q) and q/(p+q), with both positive. Multiply out the denominators and expand. The cross terms leave the square. The integral identity below has no division, including when the input ratios have been cleared.
+-/
+
+theorem categorical_sample_average_variance {n s : ℕ} (hs : 0 < s)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (p f : Fin n → ℝ) (np : ∀ i, 0 ≤ p i)
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (rsCategorical p) μ) :
+    let first := ∑ i, p i*f i
+    let second := ∑ i, p i*(f i)^2
+    let average := fun ω => (s:ℝ)⁻¹ * ∑ k, f (I k ω)
+    (∫ ω, average ω ∂μ) = first ∧
+      Var[average; μ] = (second-first^2)/(s:ℝ) := by
+  have probability : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  let first := ∑ i, p i*f i
+  let second := ∑ i, p i*(f i)^2
+  let reads (k : Fin s) (ω : Ω) := f (I k ω)
+  have m : Measurable f := measurable_of_countable _
+  have msq : Measurable (fun i => (f i)^2) := m.pow_const _
+  have eachMean (k : Fin s) : (∫ ω, reads k ω ∂μ) = first := by
+    change (∫ ω, (f ∘ I k) ω ∂μ) = _
+    rw [(law k).integral_comp m.aestronglyMeasurable,
+      rsCategoricalAverage p f np]
+  have eachSecond (k : Fin s) : (∫ ω, (reads k ω)^2 ∂μ) = second := by
+    change (∫ ω, ((fun i => (f i)^2) ∘ I k) ω ∂μ) = _
+    rw [(law k).integral_comp msq.aestronglyMeasurable,
+      rsCategoricalAverage p (fun i => (f i)^2) np]
+  have eachInt (k : Fin s) : Integrable (reads k) μ :=
+    (law k).integrable_comp (rsCategoricalIntegrable p f)
+  have eachLp (k : Fin s) : MemLp (reads k) 2 μ := by
+    rw [memLp_two_iff_integrable_sq (eachInt k).aestronglyMeasurable]
+    exact (law k).integrable_comp (rsCategoricalIntegrable p fun i =>
+      (f i)^2)
+  have independentReads : iIndepFun reads μ := ind.comp (fun _ => f)
+    (fun _ => m)
+  have eachVar (k : Fin s) : Var[reads k; μ] = second-first^2 := by
+    rw [variance_eq_sub (eachLp k)]
+    change (∫ ω, (reads k ω)^2 ∂μ) - (∫ ω, reads k ω ∂μ)^2 = _
+    rw [eachMean, eachSecond]
+  have s0 : (s:ℝ) ≠ 0 := ne_of_gt (Nat.cast_pos.mpr hs)
+  constructor
+  · change (∫ ω, (s:ℝ)⁻¹ * ∑ k, reads k ω ∂μ) = first
+    rw [integral_const_mul, integral_finsetSum _ (fun k _ => eachInt
+      k)]
+    simp only [eachMean, Finset.sum_const, Finset.card_univ,
+      Fintype.card_fin, nsmul_eq_mul]
+    rw [← mul_assoc, inv_mul_cancel₀ s0, one_mul]
+  · have swap : (fun ω => ∑ k, reads k ω) = ∑ k, reads k := by
+      funext ω
+      simp [Finset.sum_apply]
+    change Var[fun ω => (s:ℝ)⁻¹ * ∑ k, reads k ω; μ] = _
+    rw [variance_const_mul, swap, IndepFun.variance_sum (fun k _ =>
+      eachLp k)
+      (fun a _ b _ h => independentReads.indepFun h)]
+    simp only [eachVar, Finset.sum_const, Finset.card_univ,
+      Fintype.card_fin, nsmul_eq_mul]
+    field_simp
+    rfl
+
+/-!
+
+**Theorem 19.3 · The centered loss is integrable.** If u is the population mean, the squared difference between the sample average and u is integrable. Its integral equals the variance from the preceding theorem.
+
+**Proof.** The readings are square integrable. A finite sum, multiplication by a scalar and subtraction of a constant preserve square integrability on the probability space. Thus the square of the difference is integrable. Its integral is the variance because the mean of the sample average is u.
+
+-/
+
+theorem categorical_centered_square {n s : ℕ} (hs : 0 < s)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (p f : Fin n → ℝ) (np : ∀ i, 0 ≤ p i)
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (rsCategorical p) μ) (u : ℝ)
+    (first : ∑ i, p i*f i = u) :
+    let err := fun ω => ((s:ℝ)⁻¹ * (∑ k, f (I k ω)) - u)^2
+    Integrable err μ ∧ (∫ ω, err ω ∂μ) =
+      ((∑ i, p i*(f i)^2)-u^2)/(s:ℝ) := by
+  let prob : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  let read (k : Fin s) (ω : Ω) := f (I k ω)
+  let avg (ω : Ω) := (s:ℝ)⁻¹ * ∑ k, read k ω
+  have each (k) : MemLp (read k) 2 μ := by
+    have h : Integrable (read k) μ := (law k).integrable_comp
+      (rsCategoricalIntegrable p f)
+    rw [memLp_two_iff_integrable_sq h.aestronglyMeasurable]
+    exact (law k).integrable_comp (rsCategoricalIntegrable p fun i =>
+      (f i)^2)
+  have hsum : MemLp (fun ω => ∑ k, read k ω) 2 μ :=
+    memLp_finsetSum Finset.univ (fun k _ => each k)
+  have havg : MemLp avg 2 μ := hsum.const_mul _
+  have hdiff : MemLp (fun ω => avg ω-u) 2 μ := havg.sub (memLp_const u)
+  have hz := (memLp_two_iff_integrable_sq
+    hdiff.aestronglyMeasurable).mp hdiff
+  have res := categorical_sample_average_variance hs p f np I ind law
+  change (∫ ω, avg ω ∂μ) = _ ∧ Var[avg;μ] = _ at res
+  rw [first] at res
+  refine ⟨hz, ?_⟩
+  change (∫ ω, (avg ω-u)^2 ∂μ) = _
+  rw [← res.1, ← variance_eq_integral havg.aemeasurable, res.2, res.1]
+
+/-!
+
+## Compute the expected matrix loss
+
+Write W for the orthonormal-column frame. For row i and coordinates a,b, define the single reading as WᵢₐWᵢᵦ/pᵢ, with the total inverse at zero as in Chapter 18. The matrix G takes the sample average entry by entry. The squared Frobenius norm of a matrix is the sum of the squares of its entries.
+
+-/
+
+noncomputable def gramRead {n r : ℕ} (W : Fin n → Fin r → ℝ) (p : Fin n
+  → ℝ)
+    (a b : Fin r) (i : Fin n) : ℝ :=
+  W i a * W i b / p i
+
+noncomputable def meanGram {n r s : ℕ} (W : Fin n → Fin r → ℝ) (p : Fin
+  n → ℝ)
+    {Ω : Type*} (I : Fin s → Ω → Fin n) (ω : Ω) : Matrix (Fin r) (Fin
+      r) ℝ :=
+  fun a b => (s:ℝ)⁻¹ * ∑ k, gramRead W p a b (I k ω)
+
+/-!
+
+**Theorem 19.4 · The mean of the reads is the weighted Gram entry.** For nonnegative proposal weights, every entry of G is the sum of the corresponding weighted products of Chapter 18.
+
+**Proof.** Distribute 1/s over the finite sum in the entry. The factor 1/s times 1/pᵢ equals 1/(spᵢ), also for zero denominators in the total-inverse convention. The weighted-entry identity of Chapter 18 gives each product.
+
+-/
+
+theorem mean_gram_entry_eq_scaled {n r s : ℕ}
+    (W : Fin n → Fin r → ℝ) (p : Fin n → ℝ) (np : ∀ i, 0 ≤ p i)
+    {Ω : Type*} (I : Fin s → Ω → Fin n) (ω : Ω) (a b : Fin r) :
+    meanGram W p I ω a b =
+      ∑ k, rsWeightedRow s W p (I k ω) a * rsWeightedRow s W p (I k ω)
+        b := by
+  unfold meanGram
+  rw [Finset.mul_sum]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [rsWeightedEntry s W p np]
+  unfold gramRead
+  rw [div_eq_mul_inv, div_eq_mul_inv, mul_inv_rev]
+  ring
+
+/-!
+
+**Theorem 19.5 · Identify the actual sampled Gram matrix.** For S built from the realized labels at ω, G is exactly (SW)ᵀ(SW).
+
+**Proof.** Fix two entry indices. The sample matrix identity from Chapter 18 makes the Gram entry the sum of weighted products. The preceding lemma gives the same sum for the entry of G. All matrix entries therefore agree.
+
+-/
+
+theorem actual_gram_eq_mean {n r s : ℕ}
+    (W : Matrix (Fin n) (Fin r) ℝ) (p : Fin n → ℝ)
+    (np : ∀ i, 0 ≤ p i) {Ω : Type*} (I : Fin s → Ω → Fin n)
+    (ω : Ω) :
+    let A := samplingMatrix p (fun k => I k ω) * W
+    A.transpose * A = meanGram W p I ω := by
+  dsimp
+  ext a b
+  rw [sampling_matrix_gram, mean_gram_entry_eq_scaled W p np I ω]
+
+/-!
+
+**Theorem 19.6 · The total second moment is a score sum.** Summing the second moments of all single readings gives ∑ᵢℓᵢ²/pᵢ.
+
+**Proof.** Interchange the finite sums so that the label is fixed first. For positive pᵢ the factor pᵢ cancels one factor of pᵢ in the squared denominator, and both sides are zero when pᵢ=0. The sum of Wᵢₐ²Wᵢᵦ² over both coordinates is the product of two copies of the squared row length, giving ℓᵢ².
+
+-/
+
+theorem gram_second_frob {n r : ℕ} (W : Fin n → Fin r → ℝ) (p : Fin n →
+  ℝ) :
+    (∑ a, ∑ b, ∑ i, p i*(gramRead W p a b i)^2) =
+      ∑ i, (rsScore W i)^2/(p i) := by
+  have flip :
+      (∑ a, ∑ b, ∑ i, p i*(gramRead W p a b i)^2) =
+        ∑ i, ∑ a, ∑ b, p i*(gramRead W p a b i)^2 := by
+    calc
+      _ = ∑ a, ∑ i, ∑ b, p i*(gramRead W p a b i)^2 :=
+        Finset.sum_congr rfl fun _ _ => Finset.sum_comm
+      _ = _ := Finset.sum_comm
+  rw [flip]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have scalar (a b : Fin r) : p i*(gramRead W p a b i)^2 = (W i a*W i
+    b)^2/p i := by
+    unfold gramRead
+    by_cases h : p i = 0
+    · simp [h]
+    · field_simp
+  simp_rw [scalar, ← Finset.sum_div]
+  congr 1
+  simp_rw [mul_pow, ← Finset.mul_sum, ← Finset.sum_mul, ← pow_two,
+    rsScore]
+
+/-!
+
+**Theorem 19.7 · Exact expected squared Frobenius loss.** Assume s>0, the columns of W are orthonormal, and positive-score rows have positive weight. With independent draws of the categorical law and nonnegative weights, the loss ‖G−I‖² in Frobenius norm is integrable and has expectation (∑ᵢℓᵢ²/pᵢ−r)/s.
+
+**Proof.** The first moment of each single reading is the identity entry. Indeed positive weights cancel and zero weights have zero rows by the support condition; the remaining column product is the orthonormality identity. Apply the centered-square result at every entry and add the integrals. The second moments sum to the score expression of the preceding theorem. The squares of the identity entries sum to r, one for each diagonal coordinate. Subtract this value and divide by the common s.
+
+-/
+
+theorem expected_gram_frobenius_error {n r s : ℕ} (hs : 0 < s)
+    (W : Fin n → Fin r → ℝ) (p : Fin n → ℝ) (np : ∀ i, 0 ≤ p i)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    (support : ∀ i, 0 < rsScore W i → 0 < p i)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (rsCategorical p) μ) :
+    let loss := fun ω => ∑ a : Fin r, ∑ b : Fin r,
+      (meanGram W p I ω a b - (if a = b then 1 else 0))^2
+    Integrable loss μ ∧ (∫ ω, loss ω ∂μ) =
+      ((∑ i, (rsScore W i)^2/p i) - (r:ℝ))/(s:ℝ) := by
+  classical
+  let δ (a b : Fin r) : ℝ := if a = b then 1 else 0
+  let Z (a b : Fin r) := gramRead W p a b
+  let L (a b : Fin r) (ω : Ω) := (meanGram W p I ω a b - δ a b)^2
+  have first (a b : Fin r) : ∑ i, p i*Z a b i = δ a b := by
+    rw [show δ a b = ∑ i, W i a * W i b from (orth a b).symm]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    unfold Z gramRead
+    by_cases zero : p i = 0
+    · have score : rsScore W i = 0 := by
+        apply le_antisymm _ (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+        by_contra! h
+        exact (ne_of_gt (support i h)) zero
+      simp [zero, rsZeroScoreRow W i score a]
+    · field_simp
+  have centered (a b : Fin r) : Integrable (L a b) μ ∧
+      (∫ ω, L a b ω ∂μ) = ((∑ i, p i*(Z a b i)^2) - (δ a b)^2)/(s:ℝ) :=
+        by
+    exact categorical_centered_square hs p (Z a b) np I ind law (δ a b)
+      (first a b)
+  have innerInt (a : Fin r) : Integrable (fun ω => ∑ b, L a b ω) μ :=
+    integrable_finsetSum _ fun b _ => (centered a b).1
+  change Integrable (fun ω => ∑ a, ∑ b, L a b ω) μ ∧
+    (∫ ω, ∑ a, ∑ b, L a b ω ∂μ) = _
+  refine ⟨integrable_finsetSum _ fun a _ => innerInt a, ?_⟩
+  rw [integral_finsetSum _ (fun a _ => innerInt a)]
+  have integrated (a : Fin r) : (∫ ω, ∑ b, L a b ω ∂μ) =
+      ∑ b, ((∑ i, p i*(Z a b i)^2) - (δ a b)^2)/(s:ℝ) := by
+    rw [integral_finsetSum _ (fun b _ => (centered a b).1)]
+    exact Finset.sum_congr rfl fun b _ => (centered a b).2
+  simp_rw [integrated, ← Finset.sum_div, Finset.sum_sub_distrib]
+  dsimp [Z]
+  rw [gram_second_frob]
+  have count : (∑ a : Fin r, ∑ b : Fin r, (δ a b)^2) = (r:ℝ) := by
+    simp [δ, ite_pow]
+  rw [count]
+
+/-!
+
+## Which proposal minimizes the loss?
+
+The quantity to minimize is ∑ᵢℓᵢ²/pᵢ. The same identity works for any finite list of scores, so we first prove the optimization without assuming an orthonormal frame.
+
+**Proposition 19.8 · Two blocks.** For positive relative weights p,q on two blocks with scores a,b, the excess second moment multiplied by pq equals (aq−bp)².
+
+**Proof.** Use the probabilities p/(p+q) and q/(p+q), then multiply through by pq. Expansion of the two squared expressions leaves the displayed difference square. The code checks the cleared identity over integers.
+
 -/
 
 theorem rsImbalance (a b p q : Int) :
@@ -6646,9 +7129,281 @@ theorem rsImbalance (a b p q : Int) :
 
 /-!
 
-**Exercise 19.3 · Exactness without concentration.** For rank one, describe the sampled Gram matrix under leverage sampling. For rank two, can its Frobenius error have zero expectation at any finite positive s?
+**Theorem 19.9 · The excess is a sum of squared slacks.** Let L be the score sum. For normalized weights and zero scores at zero weights, the difference ∑ᵢℓᵢ²/pᵢ−L² equals ∑ᵢ(ℓᵢ−Lpᵢ)²/pᵢ.
 
-**Solution.** For rank one the scalar contribution ℓᵢ/pᵢ is one on every sampled row. Its average is deterministic. For rank two the squared error expectation is 2/s, strictly positive. Thus even the best independent sampling law in this model need not recover a two-dimensional Gram matrix exactly.
+**Proof.** At a nonzero weight expand the difference square and divide through. At a zero weight the score vanishes, so the same identity holds by the total inverse. Summing gives the original second moment minus 2L times the score sum plus L² times the weight sum. Substitute L and one.
+
+-/
+
+theorem moment_excess {n : ℕ} (l p : Fin n → ℝ)
+    (one : ∑ i, p i = 1) (support : ∀ i, p i = 0 → l i = 0) :
+    let L := ∑ i, l i
+    (∑ i, (l i)^2/(p i)) - L^2 = ∑ i, (l i - L*p i)^2/(p i) := by
+  let L := ∑ i, l i
+  have expand (i : Fin n) :
+      (l i - L*p i)^2/(p i) = (l i)^2/(p i)-2*L*l i+L^2*p i := by
+    by_cases h : p i = 0
+    · simp [h,support i h]
+    · field_simp
+      ring
+  change _ - L^2 = ∑ i, (l i - L*p i)^2/(p i)
+  simp_rw [expand, Finset.sum_add_distrib, Finset.sum_sub_distrib, ←
+    Finset.mul_sum, one]
+  change _ - L^2 = _ - 2*L*L + L^2*1
+  ring
+
+/-!
+
+**Theorem 19.10 · The lowest second moment and equality.** Under the preceding support and normalization conditions, nonnegative weights give second moment at least L². Equality holds exactly when every score equals L times its weight.
+
+**Proof.** Each squared slack divided by its weight is nonnegative. Hence their sum is nonnegative. If it is zero, each term is zero. At positive weights multiply by the denominator and take the zero square; at zero weights use the support premise. Conversely the claimed equalities make every slack zero.
+
+-/
+
+theorem moment_minimum {n : ℕ} (l p : Fin n → ℝ)
+    (nonneg : ∀ i, 0 ≤ p i) (one : ∑ i, p i = 1)
+    (support : ∀ i, p i = 0 → l i = 0) :
+    let L := ∑ i, l i
+    L^2 ≤ ∑ i, (l i)^2/(p i) ∧
+      ((∑ i, (l i)^2/(p i)) = L^2 ↔ ∀ i, l i = L*p i) := by
+  let L := ∑ i, l i
+  have id : (∑ i, (l i)^2/(p i)) - L^2 = ∑ i, (l i-L*p i)^2/(p i) :=
+    moment_excess l p one support
+  have each (i : Fin n) : 0 ≤ (l i-L*p i)^2/(p i) :=
+    div_nonneg (sq_nonneg _) (nonneg i)
+  constructor
+  · exact sub_nonneg.mp (id.symm ▸ (Finset.sum_nonneg fun i _ => each
+    i))
+  · constructor
+    · intro h i
+      have s0 : ∑ i, (l i-L*p i)^2/(p i) = 0 := id.symm.trans (by rw
+        [h, sub_self])
+      by_cases z : p i = 0
+      · simp only [z, mul_zero, support i z]
+      · have sel := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => each
+        j)).mp
+          s0 i (Finset.mem_univ i)
+        have zz := (div_eq_zero_iff.mp sel).resolve_right z
+        exact sub_eq_zero.mp ((pow_eq_zero_iff (by decide : 2 ≠ 0)).mp
+          zz)
+    · intro h
+      have zero (i : Fin n) : (l i-L*p i)^2/(p i) = 0 := by
+        rw [h i, sub_self]
+        simp
+      apply sub_eq_zero.mp
+      simpa [zero] using id
+
+/-!
+
+**Theorem 19.11 · Normalized scores attain the minimum.** If scores are nonnegative and L>0, weights ℓᵢ/L are nonnegative, sum to one, satisfy the support condition and give second moment L².
+
+**Proof.** Divide the nonnegative scores by L. Their sum is L/L=1, and a zero quotient forces the score to vanish. Every score equals L times its assigned weight, so the equality characterization proves attainment.
+
+-/
+
+theorem leverage_moment_attained {n : ℕ} (l : Fin n → ℝ)
+    (nonneg : ∀ i, 0 ≤ l i) (pos : 0 < ∑ i, l i) :
+    let L := ∑ i, l i
+    let p (i : Fin n) := l i/L
+    (∀ i, 0 ≤ p i) ∧ (∑ i, p i) = 1 ∧
+      (∀ i, p i = 0 → l i = 0) ∧ (∑ i, (l i)^2/p i) = L^2 := by
+  let L := ∑ i, l i
+  let p (i : Fin n) := l i/L
+  have pn i : 0 ≤ p i := div_nonneg (nonneg i) pos.le
+  have p1 : ∑ i, p i = 1 := by
+    dsimp only [p]
+    rw [← Finset.sum_div, div_self (ne_of_gt pos)]
+  have ps i (h : p i = 0) : l i = 0 :=
+    (div_eq_zero_iff.mp h).resolve_right (ne_of_gt pos)
+  refine ⟨pn, p1, ps, (moment_minimum l p pn p1 ps).2.mpr ?_⟩
+  intro i
+  change l i = L * (l i/L)
+  rw [mul_comm L, div_mul_cancel₀ _ (ne_of_gt pos)]
+
+/-!
+
+**Theorem 19.12 · The sum of the frame scores is the rank.** For an orthonormal-column frame with r columns the score sum is r.
+
+**Proof.** Interchange the row and column sums of squared entries. Each column has squared length one. Adding the r contributions gives r.
+
+-/
+
+theorem frame_score_total {n r : ℕ} (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a = b then 1 else 0) :
+    ∑ i, rsScore W i = (r:ℝ) := by
+  unfold rsScore
+  rw [Finset.sum_comm]
+  calc
+    _ = ∑ _a : Fin r, (1:ℝ) := Finset.sum_congr rfl fun a _ => by
+      simpa [pow_two] using orth a a
+    _ = _ := by simp
+
+/-!
+
+For a matrix A, write frobSquare A for its squared Frobenius norm. The Euclidean operator associated with A simply multiplies vectors by A.
+
+-/
+
+noncomputable def matrixOp {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) :
+    EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin m) :=
+  A.toEuclideanLin.toContinuousLinearMap
+
+def frobSquare {m n : ℕ} (A : Matrix (Fin m) (Fin n) ℝ) : ℝ :=
+  ∑ i, ∑ j, (A i j)^2
+
+/-!
+
+**Theorem 19.13 · A lower bound for every supported law.** For the independent draws of the exact loss theorem, assume also normalized proposal weights. Then the expected squared Frobenius loss is at least r(r−1)/s.
+
+**Proof.** At a zero weight the support condition and nonnegativity force its score to vanish. The minimum second moment theorem then gives at least r², since the frame score sum is r. Subtract r and divide by the positive sample count in the exact loss identity.
+
+-/
+
+theorem gram_frobenius_loss_minimum_bound {n r s : ℕ} (hs : 0 < s)
+    (W : Fin n → Fin r → ℝ) (p : Fin n → ℝ) (np : ∀ i, 0 ≤ p i)
+    (one : ∑ i, p i = 1)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    (support : ∀ i, 0 < rsScore W i → 0 < p i)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (rsCategorical p) μ) :
+    (r:ℝ)*((r:ℝ)-1)/(s:ℝ) ≤
+      ∫ ω, frobSquare (meanGram W p I ω - 1) ∂μ := by
+  classical
+  have zero (i) (z : p i = 0) : rsScore W i = 0 := by
+    apply le_antisymm _ (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+    by_contra! h
+    exact (ne_of_gt (support i h)) z
+  have low := (moment_minimum (rsScore W) p np one zero).1
+  rw [frame_score_total W orth] at low
+  have eq := (expected_gram_frobenius_error hs W p np orth support I
+    ind law).2
+  have same (ω) :
+      frobSquare (meanGram W p I ω - 1) = ∑ a, ∑ b,
+        (meanGram W p I ω a b - (if a = b then 1 else 0))^2 := by
+    simp [frobSquare, Matrix.one_apply]
+  simp_rw [same]
+  rw [eq]
+  apply div_le_div_of_nonneg_right _ (Nat.cast_nonneg _)
+  nlinarith
+
+/-!
+
+**Theorem 19.14 · The exact loss at leverage sampling.** When r,s are positive and the proposal uses normalized leverage, the squared Frobenius loss is integrable and has expectation r(r−1)/s.
+
+**Proof.** The frame score sum is r, so the leverage weights are nonnegative and positive on all positive scores. They attain second moment r² by the normalization theorem. Insert that value in the exact loss identity and factor the numerator.
+
+-/
+
+theorem leverage_gram_moments {n r s : ℕ} (hr : 0 < r) (hs : 0 < s)
+    (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (rsCategorical (fun i => rsScore W
+      i/(r:ℝ))) μ) :
+    let p := fun i => rsScore W i/(r:ℝ)
+    let E := fun ω => meanGram W p I ω - 1
+    Integrable (fun ω => frobSquare (E ω)) μ ∧
+      (∫ ω, frobSquare (E ω) ∂μ) = (r:ℝ)*((r:ℝ)-1)/(s:ℝ) := by
+  classical
+  let p := fun i => rsScore W i/(r:ℝ)
+  have r0 : 0 < (r:ℝ) := Nat.cast_pos.mpr hr
+  have nscore (i) : 0 ≤ rsScore W i :=
+    Finset.sum_nonneg fun _ _ => sq_nonneg _
+  have np (i) : 0 ≤ p i := div_nonneg (nscore i) r0.le
+  have support (i) (h : 0 < rsScore W i) : 0 < p i := div_pos h r0
+  have total := frame_score_total W orth
+  have pos : 0 < ∑ i, rsScore W i := total ▸ r0
+  have opt := (leverage_moment_attained (rsScore W) nscore pos).2.2.2
+  rw [total] at opt
+  change (∑ i, (rsScore W i)^2/p i) = (r:ℝ)^2 at opt
+  have same (ω) :
+      frobSquare (meanGram W p I ω - 1) = ∑ a, ∑ b,
+        (meanGram W p I ω a b - (if a = b then 1 else 0))^2 := by
+    simp [frobSquare, Matrix.one_apply]
+  have eq := expected_gram_frobenius_error hs W p np orth support I ind
+    law
+  change Integrable (fun ω => frobSquare (meanGram W p I ω - 1)) μ ∧
+    (∫ ω, frobSquare (meanGram W p I ω - 1) ∂μ) = (r:ℝ)*((r:ℝ)-1)/(s:ℝ)
+  simp_rw [same]
+  refine ⟨eq.1, ?_⟩
+  rw [eq.2, opt]
+  congr 1
+  ring
+
+/-!
+
+**Theorem 19.15 · Rank one is exact almost surely.** For independent leverage samples of a one-column frame and s>0, the sampled Gram equals the identity almost surely.
+
+**Proof.** The exact leverage loss formula gives integral zero at r=1. A nonnegative integrable function with zero integral vanishes almost surely. At each such outcome the finite sum of squared entry errors is zero, so every entry error is zero.
+
+-/
+
+theorem rank_one_leverage_gram_exact {n s : ℕ} (hs : 0 < s)
+    (W : Fin n → Fin 1 → ℝ)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (rsCategorical (fun i => rsScore W i)) μ)
+      :
+    (fun ω => meanGram W (rsScore W) I ω) =ᵐ[μ] (fun _ => 1) := by
+  let E (ω : Ω) := meanGram W (rsScore W) I ω - 1
+  have law' : ∀ k, HasLaw (I k) (rsCategorical (fun i => rsScore W
+    i/(1:ℝ))) μ := by
+    simpa [div_one] using law
+  have moments := leverage_gram_moments (r:=1) (by decide) hs W orth I
+    ind
+    (by simpa using law')
+  have intAndZero : Integrable (fun ω => frobSquare (E ω)) μ ∧
+      (∫ ω, frobSquare (E ω) ∂μ) = 0 := by
+    simpa [E, div_one] using moments
+  have nonneg : 0 ≤ (fun ω => frobSquare (E ω)) :=
+    fun _ => Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ =>
+      sq_nonneg _
+  have ae0 := (integral_eq_zero_iff_of_nonneg nonneg intAndZero.1).mp
+    intAndZero.2
+  filter_upwards [ae0] with ω h
+  change frobSquare (E ω) = 0 at h
+  have E0 : E ω = 0 := by
+    ext a b
+    have hrow := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _)).mp h a
+        (Finset.mem_univ a)
+    have hab := (Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => sq_nonneg
+      _)).mp
+      hrow b (Finset.mem_univ b)
+    exact (pow_eq_zero_iff (by decide : 2 ≠ 0)).mp hab
+  exact sub_eq_zero.mp E0
+
+/-!
+
+**Theorem 19.16 · Rank two has positive expected error.** For an orthonormal two-column frame and any supported normalized proposal, finitely many positive independent draws have strictly positive expected squared Frobenius loss.
+
+**Proof.** The lower bound for every supported law gives 2/s, which is strictly positive. Thus exactness almost surely is impossible under these hypotheses.
+
+-/
+
+theorem rank_two_gram_positive_loss {n s : ℕ} (hs : 0 < s)
+    (W : Fin n → Fin 2 → ℝ) (p : Fin n → ℝ) (np : ∀ i, 0 ≤ p i)
+    (one : ∑ i, p i = 1)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    (support : ∀ i, 0 < rsScore W i → 0 < p i)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (rsCategorical p) μ) :
+    0 < ∫ ω, frobSquare (meanGram W p I ω - 1) ∂μ := by
+  have bound := gram_frobenius_loss_minimum_bound hs W p np one orth
+    support I ind law
+  exact (show (0:ℝ) < (↑(2:ℕ):ℝ)*((↑(2:ℕ):ℝ)-1)/(s:ℝ) by
+    positivity).trans_le bound
+
+/-!
+
+**Exercise 19.17 · When the positive-rank bound vanishes.** For a positive natural rank, the numerator r(r−1) is zero precisely when r=1.
+
+**Solution.** A product of two natural numbers vanishes only if one factor vanishes. The rank is positive, so the predecessor vanishes. Conversely at rank one the predecessor is zero.
+
 -/
 
 theorem rsNoVariance (r : Nat) (h : 0 < r) :
@@ -6657,13 +7412,107 @@ theorem rsNoVariance (r : Nat) (h : 0 < r) :
   omega
 
 /-!
-## Markov and the dimension price
 
-The operator norm is bounded by the Frobenius norm. Markov's inequality therefore bounds the probability of operator error greater than ε by r(r−1)/(sε²) at the minimum-variance law. This estimate is valid for every dimension, yet may force many more samples than we have rows. The next chapter will replace the trace of squared errors by a matrix tail bound.
+## From matrix loss to a failure probability
 
-**Exercise 19.4 · The elementary bill.** For r equal to 100, ε equal to one quarter and risk at most one hundredth, find the smallest integer sample count certified by this Markov estimate.
+When a sketch will be used in a least-squares problem, operator error is the relevant condition because it controls every coefficient direction at once. The Frobenius loss is easier to average and gives an elementary bound.
 
-**Solution.** Multiply the numerator 9900 by sixteen for the squared tolerance and by one hundred for the reciprocal risk. The resulting 15840000 is a sufficient count from a particular proof. A smaller count need not fail on the data.
+**Theorem 19.18 · Operator norm is bounded by Frobenius norm.** For a real matrix the norm of its Euclidean operator is at most the square root of its squared Frobenius norm.
+
+**Proof.** For any vector x, the square of each output coordinate is at most the squared length of the corresponding row times ‖x‖² by Cauchy–Schwarz. Sum over rows and take the nonnegative square roots. The resulting bound on every vector implies the operator norm bound.
+
+-/
+
+theorem matrix_operator_le_frobenius {m n : ℕ} (A : Matrix (Fin m) (Fin
+  n) ℝ) :
+    ‖matrixOp A‖ ≤ Real.sqrt (frobSquare A) := by
+  have f0 : 0 ≤ frobSquare A :=
+    Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg
+      _
+  apply ContinuousLinearMap.opNorm_le_bound _ (Real.sqrt_nonneg _)
+  intro x
+  apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg (Real.sqrt_nonneg _)
+    (norm_nonneg _))).mp
+  rw [mul_pow, Real.sq_sqrt f0, PiLp.norm_sq_eq_of_L2,
+    PiLp.norm_sq_eq_of_L2]
+  simp only [Real.norm_eq_abs, sq_abs, frobSquare, Finset.sum_mul]
+  refine Finset.sum_le_sum fun i _ => ?_
+  simp only [matrixOp, LinearMap.coe_toContinuousLinearMap',
+    Matrix.ofLp_toLpLin,
+    Matrix.toLin'_apply, Matrix.mulVec, dotProduct]
+  rw [← Finset.sum_mul]
+  exact Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (A i) x
+
+/-!
+
+**Theorem 19.19 · Markov control of operator error.** On a finite measure space with integrable squared Frobenius loss, the measure of operator error greater than ε>0 is at most the integral of that loss divided by ε².
+
+**Proof.** An operator norm above ε forces the squared Frobenius norm to be at least ε² by the preceding comparison and nonnegativity. The operator event is contained in the resulting loss event. Apply Markov’s inequality to the nonnegative integrable loss and divide by the positive ε².
+
+-/
+
+theorem matrix_operator_markov {m n : ℕ} {Ω : Type*} [MeasurableSpace
+  Ω]
+    {μ : Measure Ω} [IsFiniteMeasure μ] (A : Ω → Matrix (Fin m) (Fin n)
+      ℝ)
+    (int : Integrable (fun ω => frobSquare (A ω)) μ) (ε : ℝ) (he : 0 <
+      ε) :
+    μ.real {ω | ε < ‖matrixOp (A ω)‖} ≤
+      (∫ ω, frobSquare (A ω) ∂μ)/ε^2 := by
+  have nonneg (ω : Ω) : 0 ≤ frobSquare (A ω) :=
+    Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg
+      _
+  have incl : {ω | ε < ‖matrixOp (A ω)‖} ⊆ {ω | ε^2 ≤ frobSquare (A ω)}
+    := by
+    intro ω h
+    have up : ε ≤ Real.sqrt (frobSquare (A ω)) :=
+      (show ε < ‖matrixOp (A ω)‖ from h).le.trans
+        (matrix_operator_le_frobenius (A ω))
+    have squared := (sq_le_sq₀ he.le (Real.sqrt_nonneg _)).mpr up
+    change ε^2 ≤ frobSquare (A ω)
+    simpa only [Real.sq_sqrt (nonneg ω)] using squared
+  have m := mul_meas_ge_le_integral_of_nonneg (ae_of_all μ nonneg) int
+    (ε^2)
+  have eps2 : 0 < ε^2 := sq_pos_of_pos he
+  rw [mul_comm] at m
+  exact (measureReal_mono incl).trans ((le_div_iff₀ eps2).mpr m)
+
+/-!
+
+**Theorem 19.20 · Failure probability at the optimal proposal.** With positive rank and draw count and independent leverage sampling, the probability of operator error greater than ε>0 is at most r(r−1)/(sε²).
+
+**Proof.** Use Markov control with the actual Gram error matrix G−I. It applies because the exact leverage theorem also proves integrability. Substitute its expectation and combine the two positive denominators.
+
+-/
+
+theorem leverage_gram_operator_risk {n r s : ℕ} (hr : 0 < r) (hs : 0 <
+  s)
+    (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (rsCategorical (fun i => rsScore W
+      i/(r:ℝ))) μ)
+    (ε : ℝ) (he : 0 < ε) :
+    let p := fun i => rsScore W i/(r:ℝ)
+    μ.real {ω | ε < ‖matrixOp (meanGram W p I ω - 1)‖} ≤
+      (r:ℝ)*((r:ℝ)-1)/((s:ℝ)*ε^2) := by
+  let probability : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  let p := fun i => rsScore W i/(r:ℝ)
+  let E (ω : Ω) := meanGram W p I ω - 1
+  have moments := leverage_gram_moments hr hs W orth I ind law
+  change Integrable (fun ω => frobSquare (E ω)) μ ∧ _ = _ at moments
+  change μ.real {ω | ε < ‖matrixOp (E ω)‖} ≤ _
+  have bound := matrix_operator_markov E moments.1 ε he
+  rw [moments.2, div_div] at bound
+  exact bound
+
+/-!
+
+**Exercise 19.21 · The elementary bill.** For r=100, ε=1/4 and risk tolerance 1/100, find the least integer sample count certified by this estimate.
+
+**Solution.** The numerator is 9900. Requiring it divided by s/16 to be at most 1/100 means s≥9900·16·100. Multiplication gives 15,840,000. This count is necessary and sufficient for the bound to meet the tolerance. It is a certificate, and the actual risk may be smaller.
+
 -/
 
 theorem rsMarkov (s : Nat) :
@@ -6671,6 +7520,13 @@ theorem rsMarkov (s : Nat) :
   omega
 
 /-!
+
+-/
+
+end
+
+/-!
+
 # 20. A simultaneous bound from matrix Chernoff
 
 A direction chosen after the sample may align with the largest error. For an embedding we need every direction at once. The expected Gram matrix is already isotropic. Its summands are positive semidefinite, a hypothesis that gives a particularly effective concentration theorem.

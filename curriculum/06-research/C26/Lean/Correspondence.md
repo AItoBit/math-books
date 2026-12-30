@@ -2,7 +2,7 @@
 
 For each entry, open the numbered argument in [the book](../C26.lean). The second column names the inline theorem. In the third column, `Fit.plane` means `C26.Fit.plane` in [Fit.lean](C26Lab/Fit.lean). Names follow the same convention in every companion module.
 
-These 371 entries record an initial comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. Several entries explicitly record partial correspondence, and unnumbered obligations still require a complete inventory. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
+These 398 entries record an initial comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. Several entries explicitly record partial correspondence, and unnumbered obligations still require a complete inventory. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
 
 The scalar results use Lean's standard algebraic interfaces. For instance a statement quantified over an ordered field applies to real arithmetic given those instances. This project does not construct the real numbers. Running [verify.py](verify.py) checks both sets of names, the order of statements and arguments, and axiom dependencies. Mathematical correspondence requires reading the hypotheses and the conclusion.
 
@@ -210,10 +210,37 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 18.19 | `rsTwoMassesReal` | `Sensitivity.two_regions` | Computes both real ratios in each proposal and gives a cutoff for every real budget. |
 | 18.20 | `rsUniformSafeguard` | `Sensitivity.mass`, `Sensitivity.floor`, `Sensitivity.insured` | The transferred bound requires an old budget. The independent bound uses only the score cap and the uniform floor. |
 | 18.21 | `rsMixQuarter` | `Sensitivity.quarter`, `Sensitivity.quarter_law` | Instantiates both real budget bounds under the same normalized mixed proposal. |
-| 19.1 | `rsTwoVariance` | `Sampling.equally_likely`, `Sampling.center`, `Sampling.independent`, `Sampling.variance`, `Sampling.gram_mean`, `Sampling.outer`, `Sampling.gram_loss` | The two-point identity and product-law calculation use supported rows with unit total mass. The Gram version takes a matrix of column inner products and sums over every ordered entry. Its loss is before division by the squared number of draws. |
-| 19.2 | `rsImbalance` | `Sampling.imbalance`, `Sampling.excess_sum`, `Sampling.exact_law`, `Sampling.optimal` | Use the actual normalized probabilities for two blocks. For an arbitrary finite support a sum of squares gives both optimality and the equality condition. |
-| 19.3 | `rsNoVariance` | `Sampling.rank_one`, `Sampling.rank_two`, `Sampling.norm_positive` | A rank-one contribution is one on every supported row. The rank-two formula assumes the target Gram energy and total score equal two. A nonnegative norm with the supplied square identity also has positive expectation. |
-| 19.4 | `rsMarkov` | `Sampling.markov`, `Sampling.markov_budget` | The event must incur at least the squared tolerance in the supplied nonnegative loss. The operator-to-Frobenius comparison is separate. The scalar budget is necessary and sufficient for this estimate. |
+| 18.22 | `categorical_singleton` | Inline only | The categorical measure of a singleton is the nonnegative part of the weight at its label. |
+| 18.23 | `uniform_region_label` | Inline only | Uniform weights assign equal singleton masses to any two labels in a table with m+1 rows. |
+| 18.24 | `half_region_law` | Inline only | For m>0, the half-region weights give a probability law that puts mass one half on the solitary label. |
+| 18.25 | `stale_uniform_scaling_bias` | Inline only | Take the one-column frame (1,0). Use a single draw concentrated on the first row and keep the scale from the uniform two-row law. The original Gram entry is one and the expected sampled entry is two. |
+| 18.26 | `weighted_row_for_zero_probability` | Inline only | A zero probability gives a zero scaled row in the formula for every draw count and coordinate. |
+| 18.27 | `draws_in_support` | Inline only | For a finite tuple of reads with the given categorical marginal, almost surely every observed label has positive weight. |
+| 18.28 | `sampling_matrix_apply` | Inline only | Row k of SW has precisely the scaled entries at label I(k). |
+| 18.29 | `sampling_matrix_gram` | Inline only | Every entry of (SW)ᵀ(SW) is the sum of the products of the two corresponding returned entries. |
+| 18.30 | `feasible_at_label` | Inline only | For a nonnegative score and weight, the constraint ℓ≤Bp is equivalent to either p=0 with ℓ=0, or p>0 with ℓ/p≤B. |
+| 18.31 | `categorical_mix` | Inline only | For nonnegative weights and 0≤γ≤1, the categorical measure of the mixed weights is the corresponding mixture of the original and uniform measures. |
+| 19.1 | `rsTwoVariance` | `Sampling.equally_likely`, `Sampling.center` | The cleared two-point identity is checked for integer inputs. The real variance formula is established in 19.2. |
+| 19.2 | `categorical_sample_average_variance` | Inline only | With identical categorical marginals and independent draws, the sample average has the population mean. Its variance is the population second moment minus the squared mean, divided by s. |
+| 19.3 | `categorical_centered_square` | Inline only | If u is the population mean, the squared difference between the sample average and u is integrable. Its integral equals the variance from the preceding theorem. |
+| 19.4 | `mean_gram_entry_eq_scaled` | Inline only | For nonnegative proposal weights, every entry of G is the sum of the corresponding weighted products of Chapter 18. |
+| 19.5 | `actual_gram_eq_mean` | Inline only | For S built from the realized labels at ω, G is exactly (SW)ᵀ(SW). |
+| 19.6 | `gram_second_frob` | Inline only | Summing the second moments of all single readings gives ∑ᵢℓᵢ²/pᵢ. |
+| 19.7 | `expected_gram_frobenius_error` | Inline only | Assume s>0, the columns of W are orthonormal, and positive-score rows have positive weight. With independent draws of the categorical law and nonnegative weights, the loss ‖G−I‖² in Frobenius norm is integrable and has expectation (∑ᵢℓᵢ²/pᵢ−r)/s. |
+| 19.8 | `rsImbalance` | `Sampling.imbalance`, `Sampling.excess_sum` | The cleared two-block identity is over integers. The real score excess is established in 19.9. |
+| 19.9 | `moment_excess` | Inline only | Let L be the score sum. For normalized weights and zero scores at zero weights, the difference ∑ᵢℓᵢ²/pᵢ−L² equals ∑ᵢ(ℓᵢ−Lpᵢ)²/pᵢ. |
+| 19.10 | `moment_minimum` | Inline only | Under the preceding support and normalization conditions, nonnegative weights give second moment at least L². Equality holds exactly when every score equals L times its weight. |
+| 19.11 | `leverage_moment_attained` | Inline only | If scores are nonnegative and L>0, weights ℓᵢ/L are nonnegative, sum to one, satisfy the support condition and give second moment L². |
+| 19.12 | `frame_score_total` | Inline only | For an orthonormal-column frame with r columns the score sum is r. |
+| 19.13 | `gram_frobenius_loss_minimum_bound` | Inline only | For the independent draws of the exact loss theorem, assume also normalized proposal weights. Then the expected squared Frobenius loss is at least r(r−1)/s. |
+| 19.14 | `leverage_gram_moments` | Inline only | When r,s are positive and the proposal uses normalized leverage, the squared Frobenius loss is integrable and has expectation r(r−1)/s. |
+| 19.15 | `rank_one_leverage_gram_exact` | Inline only | For independent leverage samples of a one-column frame and s>0, the sampled Gram equals the identity almost surely. |
+| 19.16 | `rank_two_gram_positive_loss` | Inline only | For an orthonormal two-column frame and any supported normalized proposal, finitely many positive independent draws have strictly positive expected squared Frobenius loss. |
+| 19.17 | `rsNoVariance` | `Sampling.rank_one`, `Sampling.rank_two` | For a positive natural rank, the numerator r(r−1) is zero precisely when r=1. |
+| 19.18 | `matrix_operator_le_frobenius` | Inline only | For a real matrix the norm of its Euclidean operator is at most the square root of its squared Frobenius norm. |
+| 19.19 | `matrix_operator_markov` | Inline only | On a finite measure space with integrable squared Frobenius loss, the measure of operator error greater than ε>0 is at most the integral of that loss divided by ε². |
+| 19.20 | `leverage_gram_operator_risk` | Inline only | With positive rank and draw count and independent leverage sampling, the probability of operator error greater than ε>0 is at most r(r−1)/(sε²). |
+| 19.21 | `rsMarkov` | `Sampling.markov`, `Sampling.markov_budget` | For r=100, ε=1/4 and risk tolerance 1/100, find the least integer sample count certified by this estimate. |
 | 20.1 | `rsDerivative` | `Sampling.derivative`, `Sampling.slope` | Check the rational derivative difference with positive denominator and the slope bound on the unit interval. Differentiation of the logarithm and integration remain external. |
 | 20.2 | `rsDominance` | `Sampling.leverage_rule`, `Sampling.uniform_rule`, `Sampling.coverage_rule` | Compute the ratio for a positive leverage score. For uniform draws the supplied maximum defines coherence. Under a positive coverage factor the per-row bound holds on the positive support. |
 | 20.3 | `rsChernoffCount` | `Sampling.both_tails`, `Sampling.exponential`, `Sampling.ten`, `Sampling.leverage_budget` | The matrix tail estimates and exponent comparisons are inputs. One hundred tangent steps yield the bound on the exponential at one. The supplied exponential laws then certify 48000 draws and the factor of 330. |

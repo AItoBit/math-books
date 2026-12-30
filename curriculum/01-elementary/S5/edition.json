@@ -1,0 +1,42 @@
+{
+  "publisher": "school-v1",
+  "code": "S5",
+  "title": "Fractions",
+  "status": "draft",
+  "language": "en",
+  "prerequisites": [
+    "S4"
+  ],
+  "target_pdf_pages": 220,
+  "pdf_pages": 220,
+  "chapters": 20,
+  "exercises": 80,
+  "solutions": 80,
+  "arguments": 172,
+  "figures": 20,
+  "checked_declarations": 201,
+  "references": 0,
+  "epub_mathml": 237,
+  "epub_links": 461,
+  "sha256": {
+    "S5.lean": "b1fea13a857c27cd8be1c7eca784a4337fa0a1883d3c9f342e7da7be43071609",
+    "S5.pdf": "7318744f955cbc493584227f89567c8f55b42aedf50b47bfab8ab479fd7e34d6",
+    "S5.epub": "052aa678fd2a800275523173786d4fe8684690b8b4ee4b6e884b364da702a4ac",
+    "S5.html": "ac2a1a880aa6916df13a4b60a38b4876427efd375206a098ed96af18176e0260",
+    "proofs.md": "8f1a8c3d0390f1e9a0a278c35a79a49b3702d83dace3cd033ea38b1a02fc7afc",
+    "axioms.txt": "687ad27f76f902e3cb10503aad2adc25a6bc6000868bd8c325a75bfdf73497b1",
+    "coverage.md": "695835346d794f123ac60267016487994433c74d34d2631dc14d5fa80fada207",
+    "audit.py": "e075c317a9f69d2c9519416c84a344b185d218ed24d338c91e3593a690bcc603",
+    "layout.tex": "6a9c487329a6cb8784c6d21115fe3a00fba8d300eed09a2539e9a7ce84c701a1",
+    "figures.py": "7eda6c67ad17b6e24b2baa9758f7a10ea9b7f6b5b67a2782b64ad0605081443f",
+    "artA.py": "1412a1ebc75e928be09a2a4719d71fd5b2884690e0587afc41693fb92aba9245",
+    "artB.py": "f3cff42d5a1f6d80153a7225b4f3af5425439a86304d870a941cc5ca94411db0",
+    "artC.py": "cecfb24d014f509160b068ce8b35b0e971260db2e23fe0d4365579e30c79c86f",
+    "artD.py": "b975662eabfb3c54de9f517d6f67390a45b6b918fa935938a4c8d186cc7523c6",
+    "reader.css": "eeceeb67a54fd3bbf7b137a1fdfe306192ed435b6ecbca118dd40213b620897e",
+    "reading.py": "74034237dc996a31e0980c23c62579f2b9b2e8161b69a10b4574ca85cd07f806",
+    "grid.html": "0f35f8788b80fd8378f1e8e8f28d20a3156b5dba1c1e31383812083118df0b77",
+    "publish.py": "a0603c4c0930127234abfb4a78e43d08cc3a61b8774afad258401bb79f82e70c",
+    "jacket.py": "75c1406e28e9977c6c62feca270d7eb59ee49331d30f190cefb073c343752b88"
+  }
+}

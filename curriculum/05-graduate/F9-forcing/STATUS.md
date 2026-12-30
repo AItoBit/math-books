@@ -2,7 +2,7 @@
 
 ## Baseline and scope
 
-The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 8.19. Questions of relative consistency remain open in the manuscript. The separate F8 study edition is unchanged.
+The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 8.42. Questions of relative consistency remain open in the manuscript. The separate F8 study edition is unchanged.
 
 ## Proposed allocation
 
@@ -11,14 +11,14 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 | Part | Prerequisites | Outcome | Target pages |
 | --- | --- | --- | ---: |
 | Front matter | F2, G1 | Notation and reading routes | 8 |
-| 1. Finite information | Front matter | Identify exactly which bits are decided | 18 |
-| 2. Meeting countably many requests | 1 | Construct a branch and its filter | 22 |
-| 3. Recovering a branch from a filter | 1–2 | Prove representation and dualize the order | 22 |
+| 1. Finite information | Front matter | Identify exactly which bits are decided | 14 |
+| 2. Meeting countably many requests | 1 | Construct a branch and its filter | 18 |
+| 3. Recovering a branch from a filter | 1–2 | Prove representation and dualize the order | 19 |
 | 4. External enumerations | 3 | Separate the ambient count from the model's count | 24 |
-| 5. Local density and dense embeddings | 3–4 | Transport filters along dense maps | 26 |
+| 5. Local density and dense embeddings | 3–4 | Transport filters and interpret bounded searches | 29 |
 | 6. Names and well-founded recursion | 4–5 | Build the hierarchy and evaluate names | 34 |
-| 7. Check names and the generic object | 6 | Recover the old universe and the generic filter | 24 |
-| 8. Atomic forcing | 5–7 | Organize the simultaneous induction | 34 |
+| 7. Check names and the generic object | 6 | Recover check values and the tagged generic filter | 24 |
+| 8. Atomic forcing | 5–7 | Prove atomic truth and the fixed-condition criteria | 42 |
 | 9. Formulas and the forcing theorem | 8 | Relate truth and forcing with precise hypotheses | 42 |
 | 10. Preservation of axioms | 9 | Verify the extension axiom by axiom | 42 |
 | 11. Cohen forcing | 5, 9–10 | Connect strings, finite maps and new reals | 28 |
@@ -29,6 +29,21 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 | 16. Relative consistency | 10–15 | State the metatheory and prove scoped applications | 30 |
 | Appendices and indexes | All | Audit, references and dependency maps | 32 |
 | **Total** | | | **510** |
+
+## Actual print allocation
+
+This draft has 163 rendered pages. Pages 1–6 give the opening guide and contents, pages 7–162 contain the following sections, and page 163 gives conventions and sources. Chapters 5 and 8 now need 29 and 42 pages, respectively. Their increased budgets come from Chapters 1–3. This leaves the overall target unchanged.
+
+| Chapter | Printed pages | Sections | Exercises |
+| --- | ---: | ---: | ---: |
+| 1 | 7–15 | 9 | 2 |
+| 2 | 16–25 | 10 | 3 |
+| 3 | 26–35 | 10 | 2 |
+| 4 | 36–48 | 13 | 3 |
+| 5 | 49–77 | 29 | 6 |
+| 6 | 78–105 | 28 | 5 |
+| 7 | 106–120 | 15 | 4 |
+| 8 | 121–162 | 42 | 13 |
 
 ## Current proof map
 
@@ -69,14 +84,21 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 | 8.5–8.9 | Define both atomic predicates at once, prove symmetry and persistence | atomic, mem_clause, eq_clause, forced_symm, mem_persistent, eq_persistent |
 | 8.10–8.15 | Prove closure, reflexivity, emptiness and cancellation for active gates | mem_dense_iff, eq_closure, forced_refl, forced_empty_iff, active_gates_iff |
 | 8.16–8.19 | Exhibit a failure for an arbitrary filter and locate the dense test for a slot | gate_self_iff, insufficient_filter, match_dense, match_open, realize_match |
+| 8.20–8.24 | Obtain a persistent obstruction and build the two families of tests | persistent_failure, counter_excludes, equality_test_dense, AtomicTests, selected_match |
+| 8.25–8.31 | Prove both directions of membership and equality truth for a fixed generic filter | membership_sound, membership_truth, equality_sound, exclude_counter, equality_truth, truth_step, atomic_truth |
+| 8.32–8.36 | Index the requests and characterize forcing at a fixed condition | roster_tests, encoded_filters, semantic_density, mem_semantics, eq_semantics |
+| 8.37–8.39 | Apply the criteria to substitution and transitivity, and rule out short cycles | forced_trans, replace_member, replace_container, no_self_forcing, no_cycle |
+| 8.40–8.42 | Locate the exact failed request for the filter at zero | two_closed, reach_semantics, missed_request |
 
-The thirty-one exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15 and 8.17 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 278 tasks in the current text. The 317 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
+The thirty-eight exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39 and 8.42 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 320 tasks in the current text. The 353 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
 
 Chapter 5 uses explicit order arguments. Sections 5.1–5.8 only require a preorder. The counterexamples use the natural numbers with both order conventions. The existence result in 5.18 assumes an encoding for target conditions. It gives no enumeration of the power set of the preorder.
 
 ## Scope and next result
 
-The value in 6.22 is the equivalence class of the display in 6.4. The trees have small slot types. The equations for these external sets leave the internal hierarchy of names open. Section 7.15 concerns an external list. Section 8.19 requires one dense escape test and obtains a slot with an equality forced in the filter. To obtain equality of values next, use pair induction over a collection closed under children and hypotheses on the corresponding family of tests. Prove the reverse truth implication separately.
+The value in 6.22 is the equivalence class of the display in 6.4. The trees have small slot types. The equations for these external sets leave the internal hierarchy of names open. Section 7.15 concerns an external list. Section 8.31 proves both directions of atomic truth in a fixed generic filter. Sections 8.35–8.38 use the additional hypothesis of enough filters through every condition. In 8.33 an externally indexed range of names and external encodings of the indices and conditions suffice. These hypotheses do not imply that the entire universe of names admits such an encoding.
+
+Next define formula syntax and semantics for a specified domain of names. Begin with conjunction and negation. Prove persistence and the dense decision lemma before attempting quantifiers. State all additional genericity requirements and keep the distinction between an external domain and a model of set theory.
 
 ## Sources
 

@@ -277,3 +277,45 @@ section	kind	statement	declarations
 8.18	equivalence	Forced membership is equivalent to local density of the match set.	match_dense
 8.18	lemma	Match sets are closed under strengthening.	match_open
 8.19	proposition	A filter through the base meeting the dense escape test supplies an active slot and a forced equality inside the filter.	realize_match
+8.20	definition	Closure requires all direct children of each name to remain in the collection.	ClosedNames
+8.20	definition	Membership truth compares a forcing witness inside the filter with membership of values.	MemTruth
+8.20	definition	Equality truth compares an internal forcing witness with equality of values.	EqTruth
+8.20	definition	The simultaneous induction assertion includes both equivalences.	BothTruth
+8.21	lemma	Failure to force membership admits a strengthening below which no condition forces membership.	persistent_failure
+8.22	exercise	A counterexample slot has a label bound and a persistent failure of membership.	CounterSlot
+8.22	solution	A counterexample slot excludes equality at every strengthening.	counter_excludes
+8.23	definition	The equality test admits equality witnesses or a counterexample slot on either side.	EqualityTest
+8.23	lemma	Absence of left counterexamples below the base gives the left equality clause.	absence_of_counter
+8.23	theorem	Every pair has a dense equality test.	equality_test_dense
+8.24	definition	The atomic family consists of equality tests and all localized match requests for pairs in a collection.	AtomicTests
+8.24	lemma	Relative genericity supplies an active match from a forcing witness in the filter.	selected_match
+8.25	proposition	Equality soundness on smaller pairs gives membership soundness with a selected slot.	membership_sound
+8.26	exercise	Find a forcing witness from membership of values without another dense request.	membership_truth
+8.26	solution	Refine the accepted slot label with the supplied equality witness and apply the slot rule.	membership_truth
+8.27	lemma	Forced equality gives one inclusion of values by a common refinement inside the filter.	inclusion_sound
+8.27	proposition	Both inclusions give equality of values by extensionality.	equality_sound
+8.28	lemma	Equality of values and truth for smaller membership statements exclude a counterexample slot.	exclude_counter
+8.29	exercise	Recover a condition in the generic filter forcing equality of two names with equal values.	equality_truth
+8.29	solution	A hit on the equality test must be a forcing witness after excluding the two counterexample cases.	equality_truth
+8.30	proposition	Three families of smaller equivalences imply the two equivalences at the current pair.	truth_step
+8.31	theorem	Both atomic truth equivalences hold for a closed collection and a filter generic for its atomic tests.	atomic_truth
+8.32	construction	Use two name indices and an optional base to encode the two kinds of atomic request.	atomicRoster
+8.32	theorem	This roster lists precisely the tests for the range of the supplied names.	roster_tests
+8.33	definition	Enough filters means availability of a relative generic filter through each condition.	EnoughFilters
+8.33	existence	External encodings of the names by indices and of the conditions give enough filters.	encoded_filters
+8.34	exercise	Derive local density of a persistent property from witnesses in every relative generic filter through the base.	semantic_density
+8.34	solution	Choose a filter through the requested strengthening and refine it with a witness inside this filter.	semantic_density
+8.35	theorem	Forced membership at a fixed base is equivalent to membership in every relevant evaluation through that base.	mem_semantics
+8.36	exercise	Characterize forced equality at a fixed base using all atomic generic filters through it.	eq_semantics
+8.36	solution	Persistence yields local density from varying witnesses and equality closure gives the assertion at the base.	eq_semantics
+8.37	theorem	Forced equality is transitive in a closed collection with enough filters.	forced_trans
+8.38	substitution	An equal name may replace the proposed member under the same semantic hypotheses.	replace_member
+8.38	substitution	An equal name may also replace the containing set at the same condition.	replace_container
+8.39	exercise	Exclude membership cycles of lengths one and two in a closed collection with enough filters.	no_self_forcing no_cycle
+8.39	solution	A forced self-member would yield a set belonging to itself.	no_self_forcing
+8.39	solution	Two opposite memberships forced at the same condition contradict asymmetry in a single filter.	no_cycle
+8.40	example	List a leaf and a gate over that leaf by two Boolean indices.	twoNames
+8.40	lemma	The range of this two-entry family is closed under children.	two_closed
+8.41	corollary	For encodable conditions reachability is acceptance in every relative generic filter for the two names through the base.	reach_semantics
+8.42	exercise	Locate a dense request missed by the filter at zero in the earlier counterexample.	missed_request
+8.42	solution	The match escape test at zero occurs in the two-name family and is dense, but a hit would activate the rejected guard one.	missed_request

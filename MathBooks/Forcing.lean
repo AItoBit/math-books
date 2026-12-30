@@ -5113,4 +5113,863 @@ theorem realize_match {A : P → Prop} (ha : ForcingFilter A)
     (no_escape ha hp _).mp (hit ((escape_test _ _).mpr d))
   exact ⟨i, ha.2.1 _ r hr hi, r, hr, he⟩
 
+/-!
+### 8.20  Two directions of truth
+
+Which names will we compare? Fix a collection T *closed under
+children*. For every name in T, all its children must also be
+in T. This allows us to specify a family of tests for the names
+we actually need.
+
+For an interpreting predicate A and two names s and t, call the
+following equivalence *membership truth*. Some condition in A
+forces s into t exactly when the value of s belongs to the
+value of t. Define *equality truth* with the corresponding two
+equalities. Our goal is to prove both equivalences together.
+
+Each equivalence has a soundness direction, from a condition in
+the filter to the assertion about values, and a converse, which
+finds a condition in the filter. Keep track of which direction
+is available on each smaller pair. A witness for the converse
+need not be a condition specified in advance.
+-/
+
+def ClosedNames (T : Set (NameTree P)) : Prop :=
+  ∀ s ∈ T, ∀ i : slots s, childAt s i ∈ T
+
+def MemTruth (A : P → Prop) (s t : NameTree P) : Prop :=
+  (∃ p, A p ∧ ForcedMem p s t) ↔ value A s ∈ value A t
+
+def EqTruth (A : P → Prop) (s t : NameTree P) : Prop :=
+  (∃ p, A p ∧ ForcedEq p s t) ↔ value A s = value A t
+
+def BothTruth (A : P → Prop) (s t : NameTree P) : Prop :=
+  MemTruth A s t ∧ EqTruth A s t
+
+/-!
+### 8.21  Turning failure into persistent failure
+
+If membership is not forced at p, a stronger condition r
+exists below which no condition forces it. This is more
+information than the initial failure at p.
+
+Argue by contradiction. Suppose no such r exists. We claim
+that conditions forcing membership are dense below p. Given
+r below p, suppose there were no witness u below r forcing
+membership. Then every u below r would fail to force it,
+making r exactly the condition whose existence we denied.
+Thus there is a forcing condition below r.
+
+We have obtained local density. Membership closure from
+Section 8.10 now forces membership at p, the final
+contradiction. The two contradictions play distinct roles.
+The inner one produces a local witness. The outer one turns
+the impossibility of density into a region free of witnesses.
+-/
+
+theorem persistent_failure {p : P} {s t : NameTree P}
+    (h : ¬ ForcedMem p s t) :
+    ∃ r, r ≤ p ∧ ∀ u, u ≤ r → ¬ ForcedMem u s t := by
+  by_contra no
+  apply h
+  apply mem_closure
+  intro r hr
+  by_contra miss
+  apply no
+  refine ⟨r, hr, ?_⟩
+  intro u hu yes
+  exact miss ⟨u, yes, hu⟩
+
+/-!
+### 8.22  Exercise. An obstruction to equality
+
+**Problem.** Call a slot of s a *counterexample slot* at p
+against t if p is below its label and no strengthening of p
+forces the child into t. Prove that no strengthening of p
+can force equality of s and t.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Compare the quantifier over strengthenings
+with the first half of the equality equation.
+
+**Strategy.** Fix the alleged equality condition q. In its
+equality equation choose the indicated slot and q itself.
+
+**Solution.** Suppose q below p forces equality. The slot is
+available at q since q lies below p and p lies below its label.
+Use reflexivity for the other bound required at q. The first
+half of Section 8.8 forces membership of the child in t at q.
+The counterexample slot excludes membership throughout this
+region, in particular at q. This is the desired contradiction.
+-/
+
+def CounterSlot (p : P) (s t : NameTree P) : Prop :=
+  ∃ i : slots s, p ≤ labelAt s i ∧
+    ∀ q, q ≤ p → ¬ ForcedMem q (childAt s i) t
+
+theorem counter_excludes {p : P} {s t : NameTree P}
+    (bad : CounterSlot p s t) (q : P) (hq : q ≤ p) :
+    ¬ ForcedEq q s t := by
+  obtain ⟨i, hi, refuse⟩ := bad
+  intro he
+  have h := (eq_clause q s t).mp he
+  exact refuse q hq (h.1 i q le_rfl (le_trans hq hi))
+
+/-!
+### 8.23  A dense test for equality
+
+The *equality test* contains conditions forcing equality,
+conditions with a counterexample slot on the left and those
+with one on the right. It is dense for every pair of names.
+
+First suppose no strengthening of p has a counterexample
+slot on the left. Choose a left slot and q below p and its
+label. If q failed to force membership of that child in the
+right tree, Section 8.21 would give a strengthening r with
+persistent failure. Since r retains both bounds, this would
+be a counterexample slot at r. Thus the left half of the
+equality equation holds.
+
+Now suppose the entire test has no witness below p. The
+argument just given supplies the left half, and applying it
+with the names exchanged supplies the right half. So p forces
+equality. This places p itself in the test, contradicting
+the supposed absence of a witness below p.
+-/
+
+def EqualityTest (s t : NameTree P) : Set P :=
+  {p | ForcedEq p s t ∨ CounterSlot p s t ∨ CounterSlot p t s}
+
+theorem absence_of_counter {s t : NameTree P} {p : P}
+    (no : ∀ r, r ≤ p → ¬ CounterSlot r s t)
+    (i : slots s) (q : P) (hq : q ≤ p) (hi : q ≤ labelAt s i) :
+    ForcedMem q (childAt s i) t := by
+  by_contra h
+  obtain ⟨r, hr, bad⟩ := persistent_failure h
+  exact no r (le_trans hr hq) ⟨i, le_trans hr hi, bad⟩
+
+theorem equality_test_dense (s t : NameTree P) :
+    DenseBelow (EqualityTest s t) := by
+  intro p
+  by_contra miss
+  have he : ForcedEq p s t := by
+    refine (eq_clause p s t).mpr ⟨absence_of_counter ?_,
+      absence_of_counter ?_⟩
+    · exact fun r hr h => miss ⟨r, Or.inr (Or.inl h), hr⟩
+    · exact fun r hr h => miss ⟨r, Or.inr (Or.inr h), hr⟩
+  exact miss ⟨p, Or.inl he, le_rfl⟩
+
+/-!
+### 8.24  Exactly which requests are used
+
+For every ordered pair from T place its equality test in a
+family of *atomic tests*. Also include, for every base p,
+the escape test for p and the match set of that pair. The
+family can contain entries that fail to be dense. Relative
+genericity only asks a filter to meet the dense entries.
+
+Suppose A is generic for this family, s and t lie in T, and
+a condition p in A forces s into t. Section 8.19 already
+gives the argument up to one input. We must show that A
+meets the escape test if that test is dense. Supply the two
+names and p as witnesses that it belongs to our family.
+The defining property of relative genericity provides the hit.
+
+The result is an accepted slot label of t and a condition
+in A forcing equality of s with the child in that slot.
+-/
+
+def AtomicTests (T : Set (NameTree P)) : Set (Set P) :=
+  {U | ∃ s ∈ T, ∃ t ∈ T,
+    U = EqualityTest s t ∨
+    ∃ p, U = EscapeSet p (MatchSet s t)}
+
+variable {T : Set (NameTree P)} {A : P → Prop}
+variable {s t : NameTree P}
+
+theorem selected_match (gen : RelativeGeneric A (AtomicTests T))
+    (hs : s ∈ T) (ht : t ∈ T) {p : P} (hp : A p)
+    (h : ForcedMem p s t) :
+    ∃ i : slots t, A (labelAt t i) ∧
+      ∃ r, A r ∧ ForcedEq r s (childAt t i) := by
+  apply realize_match gen.1 hp h
+  exact gen.2 _ ⟨s, hs, t, ht, Or.inr ⟨p, rfl⟩⟩
+
+/-!
+### 8.25  Membership from a forcing witness
+
+Assume equality truth for s compared with every child of t.
+Take a forcing witness p in the filter for membership of s
+in t. The hypotheses on the collection and the filter are
+those of Section 8.24.
+
+Apply that section to obtain an active slot i of t and an
+equality witness in the filter for s and its child. Use the
+soundness direction of equality truth for this smaller pair.
+We obtain equality from the value of s to the value of the
+child. The membership rule in Section 6.22 expects the
+opposite orientation. Reverse the equality and pair it with
+the accepted label at i. This places the value of s in the
+value of t.
+
+All uses of genericity in this step occur when obtaining the
+active slot. The induction hypothesis is used only after we
+know which child to compare.
+-/
+
+theorem membership_sound (gen : RelativeGeneric A (AtomicTests T))
+    (hs : s ∈ T) (ht : t ∈ T)
+    (smaller : ∀ i : slots t, EqTruth A s (childAt t i))
+    (forced : ∃ p, A p ∧ ForcedMem p s t) :
+    value A s ∈ value A t := by
+  obtain ⟨p, hp, h⟩ := forced
+  obtain ⟨i, hi, he⟩ := selected_match gen hs ht hp h
+  have e := (smaller i).mp he
+  exact (value_mem A t _).mpr ⟨i, hi, e.symm⟩
+
+/-!
+### 8.26  Exercise. Recover a membership witness
+
+**Problem.** Assume equality truth for s and each child of t.
+Suppose the value of s belongs to the value of t. Find a
+condition in the filter forcing membership. Use only the filter
+laws in addition to the stated induction hypothesis.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** The active label and the equality witness
+need not be the same condition.
+
+**Strategy.** Unpack value membership, use the reverse direction
+of equality truth and take a common strengthening in the filter.
+
+**Solution.** Choose the slot from Section 6.22. Reverse its
+child value equality and use equality truth to obtain a condition
+q in A forcing s equal to the child. Directedness gives a member
+r of A below both the slot label and q. Persist forced equality
+from q to r. This equality and the bound on the label give
+forced membership at r by Section 8.12. Return r with its
+filter membership as the requested witness.
+-/
+
+theorem membership_truth (ha : ForcingFilter A)
+    (smaller : ∀ i : slots t, EqTruth A s (childAt t i))
+    (h : value A s ∈ value A t) :
+    ∃ p, A p ∧ ForcedMem p s t := by
+  obtain ⟨i, hi, e⟩ := (value_mem A t _).mp h
+  obtain ⟨q, hq, he⟩ := (smaller i).mpr e.symm
+  obtain ⟨r, hr, ri, rq⟩ := ha.2.2 _ _ hi hq
+  exact ⟨r, hr, slot_witness i ri (eq_persistent he rq)⟩
+
+/-!
+### 8.27  Equality from a forcing witness
+
+Suppose p in the filter forces equality of s and t. Assume
+membership truth for every child of s compared with t, and
+for every child of t compared with s. We first prove that
+every member of the value of s belongs to the value of t.
+
+Let z belong to the value of s. It is the value of a child
+at an accepted slot. Refine p and the slot label together
+inside the filter to q. The first half of the equality
+equation forces membership of that child in t at q. Use
+membership soundness for this smaller pair with witness q.
+The resulting membership is exactly what we require for z.
+
+Repeat the inclusion argument after exchanging the two trees.
+Forced symmetry gives the necessary equality at the same p.
+Extensionality of sets combines the two inclusions.
+-/
+
+theorem inclusion_sound (ha : ForcingFilter A)
+    (smaller : ∀ i : slots s, MemTruth A (childAt s i) t)
+    {p : P} (hp : A p) (e : ForcedEq p s t) :
+    value A s ⊆ value A t := by
+  intro z hz
+  obtain ⟨i, hi, rfl⟩ := (value_mem A s z).mp hz
+  obtain ⟨q, hq, qp, qi⟩ := ha.2.2 _ _ hp hi
+  have h := ((eq_clause p s t).mp e).1 i q qp qi
+  exact (smaller i).mp ⟨q, hq, h⟩
+
+theorem equality_sound (ha : ForcingFilter A)
+    (left : ∀ i : slots s, MemTruth A (childAt s i) t)
+    (right : ∀ i : slots t, MemTruth A (childAt t i) s)
+    (forced : ∃ p, A p ∧ ForcedEq p s t) :
+    value A s = value A t := by
+  obtain ⟨p, hp, he⟩ := forced
+  have h := inclusion_sound ha left hp he
+  have k := inclusion_sound ha right hp (forced_symm he)
+  exact ZFSet.ext (fun _ => ⟨fun hz => h hz, fun hz => k hz⟩)
+
+/-!
+### 8.28  Why a counterexample slot cannot occur
+
+Assume the values of s and t agree. Suppose p in the filter
+has a counterexample slot i on the left. The filter accepts
+the slot label by weakening. With this active slot and the
+reflexive equality of the child value, Section 6.22 puts that
+value into the value of s. Substitute the assumed equality
+to obtain membership in the value of t.
+
+By the converse of membership truth for this child and t,
+some q in the filter forces the corresponding membership.
+Take a common strengthening r of p and q inside the filter.
+The membership forced at q persists to r. But r is also
+below p, where the counterexample slot forbids any such
+forcing witness. This contradiction excludes the slot.
+
+The persistent failure in Section 8.22 is essential here.
+The argument gives a contradiction at r, which was chosen
+only after obtaining q.
+-/
+
+theorem exclude_counter (ha : ForcingFilter A)
+    (smaller : ∀ i : slots s, MemTruth A (childAt s i) t)
+    (e : value A s = value A t)
+    {p : P} (hp : A p) : ¬ CounterSlot p s t := by
+  rintro ⟨i, hi, refuse⟩
+  have active := ha.2.1 _ p hp hi
+  have hm : value A (childAt s i) ∈ value A s :=
+    (value_mem A s _).mpr ⟨i, active, rfl⟩
+  rw [e] at hm
+  obtain ⟨q, hq, h⟩ := (smaller i).mpr hm
+  obtain ⟨r, _, rp, rq⟩ := ha.2.2 _ _ hp hq
+  exact refuse r rp (mem_persistent h rq)
+
+/-!
+### 8.29  Exercise. Find an equality witness
+
+**Problem.** Suppose two names in T have equal values. Assume
+the smaller membership equivalences for children on both sides.
+In a filter generic for the atomic tests, find a condition
+forcing equality of the names.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** The filter may have no single lower bound
+for an infinite list of pairwise comparisons.
+
+**Strategy.** Ask for a hit on one equality test. Eliminate
+two of the three possible kinds of hit.
+
+**Solution.** The test for s and t belongs to the atomic tests
+by the first alternative in Section 8.24. It is dense by
+Section 8.23, so the filter meets it at some p. If p forces
+equality, return p. A left counterexample slot contradicts
+Section 8.28 with the given equality. A right counterexample
+slot contradicts the same result with the opposite equality
+and the right induction hypothesis. Only the first case
+can occur.
+-/
+
+theorem equality_truth (gen : RelativeGeneric A (AtomicTests T))
+    (hs : s ∈ T) (ht : t ∈ T)
+    (left : ∀ i : slots s, MemTruth A (childAt s i) t)
+    (right : ∀ i : slots t, MemTruth A (childAt t i) s)
+    (e : value A s = value A t) :
+    ∃ p, A p ∧ ForcedEq p s t := by
+  obtain ⟨p, hp, he⟩ := gen.2 (EqualityTest s t)
+    ⟨s, hs, t, ht, Or.inl rfl⟩ (equality_test_dense s t)
+  rcases he with yes | bad | bad
+  · exact ⟨p, hp, yes⟩
+  · exact False.elim (exclude_counter gen.1 left e hp bad)
+  · exact False.elim (exclude_counter gen.1 right e.symm hp bad)
+
+/-!
+### 8.30  The induction step
+
+We can now assemble both equivalences for a pair. It helps
+to list precisely the smaller assertions consumed by this
+step. For each child of t we need equality truth between s
+and that child. For each child of s we need membership truth
+from that child to t. For each child of t we also need
+membership truth from that child to s.
+
+Use the first group in Section 8.25 for soundness of
+membership and in Section 8.26 to recover a membership
+witness. Use the last two groups to prove soundness of
+equality by Section 8.27 and to recover a forcing witness
+by Section 8.29. The two pairs of implications give precisely
+the assertion called BothTruth.
+
+The step has no hypothesis about the current pair. The next
+proof will supply all three groups by well-founded induction.
+-/
+
+theorem truth_step (gen : RelativeGeneric A (AtomicTests T))
+    (hs : s ∈ T) (ht : t ∈ T)
+    (eqs : ∀ i : slots t, EqTruth A s (childAt t i))
+    (left : ∀ i : slots s, MemTruth A (childAt s i) t)
+    (right : ∀ i : slots t, MemTruth A (childAt t i) s) :
+    BothTruth A s t := by
+  constructor
+  · exact ⟨membership_sound gen hs ht eqs,
+      membership_truth gen.1 eqs⟩
+  · exact ⟨equality_sound gen.1 left right,
+      equality_truth gen hs ht left right⟩
+
+/-!
+### 8.31  The atomic truth lemma
+
+**Theorem.** For a collection closed under children and a
+filter generic for its atomic tests, membership truth and
+equality truth hold for every pair of names in the collection.
+
+**Proof.** Induct on the ordered pair using Section 8.3.
+Keep membership of each coordinate in T as a premise of the
+induction statement. At the current pair a and b apply
+Section 8.30. A right step gives the pair consisting of a
+and a child of b. Closure puts that child in T. Take the
+equality component of the induction hypothesis there.
+
+A left step gives a child of a compared with b. Use closure
+on a and take the membership component. Finally exchange the
+result of a right step. This compares a child of b with a,
+so apply closure on b and take the membership component again.
+All requests of the induction step are discharged. Apply the
+result to the given pair.
+-/
+
+theorem atomic_truth (closed : ClosedNames T)
+    (gen : RelativeGeneric A (AtomicTests T))
+    (hs : s ∈ T) (ht : t ∈ T) : BothTruth A s t := by
+  have aux : ∀ w : NamePair P, w.1 ∈ T → w.2 ∈ T →
+      BothTruth A w.1 w.2 := by
+    intro w
+    induction w using (pair_wf P).induction with
+    | h w ih =>
+      obtain ⟨a, b⟩ := w
+      intro ha hb
+      apply truth_step gen ha hb
+      · intro i
+        exact (ih _ (child_right a b i) ha (closed b hb i)).2
+      · intro i
+        exact (ih _ (child_left a b i) (closed a ha i) hb).1
+      · intro i
+        have h := descends_swap (child_right a b i)
+        exact (ih _ h (closed b hb i) ha).1
+  exact aux (s, t) hs ht
+
+/-!
+### 8.32  Listing the tests without listing subsets
+
+Suppose the collection of names is the range of a map L
+from an index type I. Use two indices and an optional base
+condition to specify a request. With no base take the
+equality test. With a base take the corresponding escape
+test for the match set.
+
+This roster describes exactly the required family. In one
+direction take an entry, give the two displayed names with
+their range witnesses and inspect the optional base. Its
+two cases supply the respective alternatives in the family
+definition.
+
+Conversely, an atomic test comes with names in the range.
+Choose their two indices. An equality test is the entry at
+these indices with no base. For an escape test take the
+supplied base as the third coordinate. Both constructions
+recover the requested set exactly.
+-/
+
+def atomicRoster (L : I → NameTree P) :
+    I × I × Option P → Set P
+  | (i, j, none) => EqualityTest (L i) (L j)
+  | (i, j, some p) => EscapeSet p (MatchSet (L i) (L j))
+
+theorem roster_tests (L : I → NameTree P) :
+    holdings (atomicRoster L) = AtomicTests (Set.range L) := by
+  apply Set.ext
+  intro U
+  constructor
+  · rintro ⟨⟨i, j, o⟩, rfl⟩
+    refine ⟨L i, ⟨i, rfl⟩, L j, ⟨j, rfl⟩, ?_⟩
+    cases o with
+    | none => exact Or.inl rfl
+    | some p => exact Or.inr ⟨p, rfl⟩
+  · rintro ⟨_, ⟨i, rfl⟩, _, ⟨j, rfl⟩, h⟩
+    rcases h with rfl | ⟨p, rfl⟩
+    · exact ⟨(i, j, none), rfl⟩
+    · exact ⟨(i, j, some p), rfl⟩
+
+/-!
+### 8.33  Filters through every condition
+
+Call a collection of names *sufficiently supplied with filters*
+if through every condition there is a filter generic for its
+atomic tests. Write EnoughFilters for this hypothesis. We
+will use it to test what one fixed condition forces.
+
+Suppose L indexes the names and both the index type and the
+condition type have external encodings by natural numbers.
+Then the range of L has enough filters. The product and
+optional entries of Section 8.32 inherit encodings. Given p,
+apply the screened construction of Chapter 4 to that roster
+through p. Keep the resulting filter and its witness at p.
+
+For any dense atomic test, the roster identity gives an
+index for the test. Apply the dense-entry guarantee at this
+index. This establishes genericity. The construction itself
+does not require closure of the range under children.
+-/
+
+def EnoughFilters (T : Set (NameTree P)) : Prop :=
+  ∀ p : P, ∃ A, RelativeGeneric A (AtomicTests T) ∧ A p
+
+theorem encoded_filters [Encodable I] [Encodable P]
+    (L : I → NameTree P) : EnoughFilters (Set.range L) := by
+  intro p
+  obtain ⟨A, ha, hp, hits⟩ := generic_for_codes (atomicRoster L) p
+  refine ⟨A, ⟨ha, ?_⟩, hp⟩
+  intro U hU d
+  rw [← roster_tests] at hU
+  obtain ⟨i, rfl⟩ := hU
+  exact hits i d
+
+/-!
+### 8.34  Exercise. From many filters to local density
+
+**Problem.** Assume enough filters for T. Let a predicate F
+persist under strengthening. Suppose every filter generic for
+the atomic tests through p contains some condition satisfying
+F. Show that F holds densely below p.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** A filter through p may have no connection
+to a particular q below p.
+
+**Strategy.** Start by fixing q. Choose the filter through q.
+Inside this filter combine q with the witness to F.
+
+**Solution.** Choose q below p and obtain a generic filter B
+containing q by the assumption of enough filters. By weakening
+it contains p. The stated hypothesis supplies r in B satisfying
+F. By directedness there is u in B below both q and r.
+Persistence gives F at u using the bound by r. The bound by
+q makes u the requested witness to local density.
+-/
+
+theorem semantic_density (enough : EnoughFilters T) (p : P)
+    (F : P → Prop)
+    (stable : ∀ a b, F a → b ≤ a → F b)
+    (witness : ∀ B, RelativeGeneric B (AtomicTests T) →
+      B p → ∃ r, B r ∧ F r) : LocalDense p {q | F q} := by
+  intro q hq
+  obtain ⟨B, gen, bq⟩ := enough q
+  have bp := gen.1.2.1 p q bq hq
+  obtain ⟨r, br, fr⟩ := witness B gen bp
+  obtain ⟨u, _, uq, ur⟩ := gen.1.2.2 q r bq br
+  exact ⟨u, stable r u fr ur, uq⟩
+
+/-!
+### 8.35  What a fixed condition forces
+
+Assume closure of T under children, enough filters for T
+and two names s and t in T. A condition p forces membership
+of s in t exactly when the value membership holds in every
+filter through p generic for these tests.
+
+For the forward implication take such a filter. The condition
+p itself witnesses the existential side of membership truth
+in Section 8.31. Thus the values satisfy membership.
+
+Conversely, suppose the assertion about values holds in
+each such filter. By the reverse direction of Section 8.31
+each filter contains some condition forcing membership.
+The condition can vary with the filter. Apply Section 8.34
+with the persistent predicate of forcing this membership.
+We obtain a locally dense set below p. Section 8.10 converts
+that density into forced membership at p itself.
+-/
+
+theorem mem_semantics (closed : ClosedNames T)
+    (enough : EnoughFilters T) (hs : s ∈ T) (ht : t ∈ T)
+    (p : P) :
+    ForcedMem p s t ↔
+      ∀ B, RelativeGeneric B (AtomicTests T) → B p →
+        value B s ∈ value B t := by
+  constructor
+  · intro h B gen hp
+    exact (atomic_truth closed gen hs ht).1.mp ⟨p, hp, h⟩
+  · intro h
+    apply mem_closure
+    apply semantic_density enough p (fun q => ForcedMem q s t)
+    · exact fun _ _ f e => mem_persistent f e
+    · intro B gen hp
+      exact (atomic_truth closed gen hs ht).1.mpr (h B gen hp)
+
+/-!
+### 8.36  Exercise. Equality at the base
+
+**Problem.** Under the same hypotheses as Section 8.35,
+prove the corresponding criterion for forced equality of
+the two names at p.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Section 8.31 gives an existential witness
+in a filter. The goal concerns a particular condition.
+
+**Strategy.** Use equality persistence and then equality
+closure. Check where each is needed.
+
+**Solution.** If p forces equality, use p as the witness
+in each generic filter through p. Equality truth identifies
+the two values. In reverse, equality of values in every
+such filter supplies a forcing witness in each by Section 8.31.
+Apply Section 8.34 with equality forcing as the predicate.
+It persists by Section 8.9, giving local density. Equality
+closure in Section 8.11 now gives equality forced at p.
+-/
+
+theorem eq_semantics (closed : ClosedNames T)
+    (enough : EnoughFilters T) (hs : s ∈ T) (ht : t ∈ T)
+    (p : P) :
+    ForcedEq p s t ↔
+      ∀ B, RelativeGeneric B (AtomicTests T) → B p →
+        value B s = value B t := by
+  constructor
+  · intro h B gen hp
+    exact (atomic_truth closed gen hs ht).2.mp ⟨p, hp, h⟩
+  · intro h
+    apply eq_closure
+    apply semantic_density enough p (fun q => ForcedEq q s t)
+    · exact fun _ _ f e => eq_persistent f e
+    · intro B gen hp
+      exact (atomic_truth closed gen hs ht).2.mpr (h B gen hp)
+
+/-!
+### 8.37  Transitivity with a common family
+
+Fix a closed collection T with enough filters. Suppose s, t
+and u all belong to T. If p forces s equal to t and t equal
+to u, then p forces s equal to u.
+
+Use Section 8.36 for the outer pair. This leaves an arbitrary
+generic filter B for the atomic tests of T with p in B. Apply
+the forward implication of the same criterion to the first
+equality and then to the second, always with this one B.
+We obtain two equalities of ordinary sets. Their middle term
+is exactly the value of t under B. Transitivity composes the
+equalities, as required.
+
+The shared collection in the statement is doing real work
+in this proof. It makes both applications use the same test
+family. The theorem here states the result under that
+sufficient hypothesis.
+-/
+
+variable {u : NameTree P} {p : P}
+
+theorem forced_trans (closed : ClosedNames T)
+    (enough : EnoughFilters T)
+    (hs : s ∈ T) (ht : t ∈ T) (hu : u ∈ T)
+    (e : ForcedEq p s t) (f : ForcedEq p t u) : ForcedEq p s u := by
+  apply (eq_semantics closed enough hs hu p).mpr
+  intro B gen hp
+  have a := (eq_semantics closed enough hs ht p).mp e B gen hp
+  have b := (eq_semantics closed enough ht hu p).mp f B gen hp
+  exact a.trans b
+
+/-!
+### 8.38  Substitution in either place
+
+Keep the hypotheses on T from Section 8.37. First assume
+that p forces equality of s with t and membership of s in u.
+To force membership of t in u, test an arbitrary generic
+filter through p. Use the value equality from Section 8.36
+backwards to replace the proposed member by the value of s.
+Section 8.35 gives the original membership. The reverse
+implication of that criterion finishes.
+
+Next suppose p forces equality of t with u and membership
+of s in t. Again use the criterion for the proposed result
+and fix the interpreting filter. This time rewrite the
+container, replacing the value of u by that of t. The
+known membership supplies the goal.
+
+The two calculations differ in which side of the membership
+symbol changes. Both keep the condition fixed throughout.
+-/
+
+theorem replace_member (closed : ClosedNames T)
+    (enough : EnoughFilters T)
+    (hs : s ∈ T) (ht : t ∈ T) (hu : u ∈ T)
+    (e : ForcedEq p s t) (m : ForcedMem p s u) :
+    ForcedMem p t u := by
+  apply (mem_semantics closed enough ht hu p).mpr
+  intro B gen hp
+  rw [← (eq_semantics closed enough hs ht p).mp e B gen hp]
+  exact (mem_semantics closed enough hs hu p).mp m B gen hp
+
+theorem replace_container (closed : ClosedNames T)
+    (enough : EnoughFilters T)
+    (hs : s ∈ T) (ht : t ∈ T) (hu : u ∈ T)
+    (e : ForcedEq p t u) (m : ForcedMem p s t) :
+    ForcedMem p s u := by
+  apply (mem_semantics closed enough hs hu p).mpr
+  intro B gen hp
+  rw [← (eq_semantics closed enough ht hu p).mp e B gen hp]
+  exact (mem_semantics closed enough hs ht p).mp m B gen hp
+
+/-!
+### 8.39  Exercise. Rule out short membership cycles
+
+**Problem.** Suppose T is closed under children and has enough
+filters. Rule out forced self-membership of a name in T. Then
+exclude forced membership in both directions between two
+names in T at the same condition.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** To get a contradiction it is sufficient
+to find one filter through the proposed condition.
+
+**Strategy.** Use membership soundness and the corresponding
+two facts about ZFSet membership.
+
+**Solution.** If p forces s into itself, choose a generic filter
+through p. By Section 8.31 the value of s belongs to itself,
+contradicting irreflexivity. For the second claim put the two
+alleged witnesses into the same calculation. Choose one filter
+containing p and apply membership soundness in both directions.
+Each of the two values belongs to the other, contradicting
+asymmetry of membership.
+-/
+
+theorem no_self_forcing (closed : ClosedNames T)
+    (enough : EnoughFilters T) (hs : s ∈ T) (p : P) :
+    ¬ ForcedMem p s s := by
+  intro f
+  obtain ⟨B, gen, hp⟩ := enough p
+  have h := (atomic_truth closed gen hs hs).1.mp ⟨p, hp, f⟩
+  exact ZFSet.mem_irrefl _ h
+
+theorem no_cycle (closed : ClosedNames T)
+    (enough : EnoughFilters T) (hs : s ∈ T) (ht : t ∈ T)
+    (m : ForcedMem p s t) : ¬ ForcedMem p t s := by
+  intro n
+  obtain ⟨B, gen, hp⟩ := enough p
+  have h := (atomic_truth closed gen hs ht).1.mp ⟨p, hp, m⟩
+  have k := (atomic_truth closed gen ht hs).1.mp ⟨p, hp, n⟩
+  exact ZFSet.mem_asymm h k
+
+/-!
+### 8.40  A closed collection of two names
+
+Let a be a guard. Use the two Boolean indices to list the
+leaf and the gate with label a and child the leaf. The range
+of this list is closed under children. Indeed, take any entry
+in the range, expose its Boolean index, and ask for an
+arbitrary child.
+
+At false we have the leaf. A child would supply an index
+in the empty type, so this case disappears. At true we have
+the gate. Its unique child is the leaf, which is the entry at
+false. Return that index as a witness to membership of the
+child in the range.
+
+This small collection lets us read the abstract semantic
+criterion in terms of just a base condition and a guard.
+It will also let us locate the failed request for the
+filter in Section 8.17.
+-/
+
+def twoNames (a : X) : Bool → NameTree X
+  | false => leaf X
+  | true => gate a (leaf X)
+
+theorem two_closed (a : X) :
+    ClosedNames (Set.range (twoNames a)) := by
+  rintro _ ⟨b, rfl⟩ i
+  cases b with
+  | false => exact Empty.elim i
+  | true => exact ⟨false, rfl⟩
+
+/-!
+### 8.41  Reading reachability from filters
+
+Suppose the condition type is externally encodable. The guard
+a is reachable below p precisely when every filter through p
+generic for the atomic tests of Section 8.40 accepts a.
+
+Use the leaf as the name t in Section 8.16. Reachability is
+equivalent to forcing t into its gate. Both names belong to
+our collection by their Boolean indices. Closure follows from
+Section 8.40 and enough filters from Section 8.33, since the
+Boolean indices themselves have an encoding. We may therefore
+apply Section 8.35.
+
+We are left to compare membership of the evaluated leaf in
+the evaluated gate with acceptance of a. A membership witness
+supplies acceptance by Section 6.24. Conversely, combine
+acceptance with reflexivity of the leaf value to obtain that
+membership. Apply the two conversions inside each filter
+to conclude.
+-/
+
+theorem reach_semantics [Encodable P] (p a : P) :
+    ReachableBelow p a ↔
+      ∀ B, RelativeGeneric B (AtomicTests (Set.range (twoNames a))) →
+        B p → B a := by
+  have left : leaf P ∈ Set.range (twoNames a) := ⟨false, rfl⟩
+  have right : gate a (leaf P) ∈ Set.range (twoNames a) :=
+    ⟨true, rfl⟩
+  rw [← gate_self_iff p a (leaf P)]
+  rw [mem_semantics (two_closed a) (encoded_filters _) left right]
+  constructor
+  · intro h B gen hp
+    exact ((gate_mem B a _ _).mp (h B gen hp)).1
+  · intro h B gen hp
+    exact (gate_mem B a _ _).mpr ⟨h B gen hp, rfl⟩
+
+/-!
+### 8.42  Exercise. Exhibit the missing request
+
+**Problem.** In Section 8.17 take the leaf and its gate with
+label one. Exhibit a dense member of the atomic tests for
+these two names that the zero filter misses.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** Locate the use of genericity in the
+soundness direction for membership.
+
+**Strategy.** Take the escape test for the match set at zero.
+Verify that it belongs to the family and is dense before
+proving the failure of a hit.
+
+**Solution.** The two names are indexed by false and true.
+Take the second alternative of Section 8.24 with base zero.
+The guard is reachable there by Section 8.17. Hence the
+membership assertion is forced by Section 8.16, so its
+match set is locally dense. Section 5.2 makes the escape
+test dense. If the zero filter met it, Section 8.19 would
+give an accepted gate label. That label is one, which the
+zero filter rejects.
+-/
+
+theorem missed_request :
+    let a := OrderDual.toDual (1 : Nat)
+    let p := OrderDual.toDual (0 : Nat)
+    let s := leaf (OrderDual Nat)
+    let t := gate a s
+    let U := EscapeSet p (MatchSet s t)
+    U ∈ AtomicTests (Set.range (twoNames a)) ∧
+      DenseBelow U ∧ ¬ Meets atZero U := by
+  intro a p s t U
+  have f : ForcedMem p s t :=
+    (gate_self_iff p a s).mpr delayed_guard.1
+  have d := (escape_test p (MatchSet s t)).mpr
+    ((match_dense p s t).mp f)
+  refine ⟨⟨s, ⟨false, rfl⟩, t, ⟨true, rfl⟩,
+    Or.inr ⟨p, rfl⟩⟩, d, ?_⟩
+  intro hit
+  have hp : atZero p := rfl
+  obtain ⟨i, hi, _⟩ :=
+    realize_match zero_generic.1 hp f (fun _ => hit)
+  exact Nat.succ_ne_zero 0 hi
+
 end MathBooks.Forcing

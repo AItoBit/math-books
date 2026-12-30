@@ -1,6 +1,6 @@
-# Forcing · Review through Section 8.19
+# Forcing · Review through Section 8.42
 
-This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 139 pages against a 510-page target. Its 133 sections run from pages 6 to 138. Page 1 introduces the problem and its diagram, pages 2–5 give the contents and page 139 supplies conventions, reading routes and references.
+This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 163 pages against a 510-page target. Its 156 sections run from pages 7 to 162. Page 1 introduces the problem and its diagram, pages 2–6 give the contents and page 163 supplies conventions, reading routes and references.
 
 ## What the counts mean
 
@@ -15,10 +15,10 @@ The [ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) 
 | 5. Local density and dense embeddings | 49 | 49 | 62 | 6 |
 | 6. Names and well-founded recursion | 51 | 51 | 54 | 5 |
 | 7. Check names and the generic object | 42 | 42 | 37 | 4 |
-| 8. Atomic forcing | 44 | 44 | 40 | 6 |
-| Total | 278 | 278 | 317 | 31 |
+| 8. Atomic forcing | 86 | 86 | 76 | 13 |
+| Total | 320 | 320 | 353 | 38 |
 
-The mapping covers 278/278 (100%) of the tasks currently identified. This measures traceability only. The draft has 207 theorem declarations and 110 definitions or abbreviations. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a transitive model, the forcing theorem or the preservation of any set-theoretic axiom.
+The mapping covers 320/320 (100%) of the tasks currently identified. This measures traceability only. The draft has 233 theorem declarations and 120 definitions or abbreviations. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a transitive model, the forcing theorem or the preservation of any set-theoretic axiom.
 
 ## Twelve review passes
 
@@ -28,7 +28,7 @@ The mapping covers 278/278 (100%) of the tasks currently identified. This measur
 | Logical architecture | The proof of the coordinate test uses a completion on either tail, before splitting is introduced. Genericity in 2.10 uses 2.6. Reconstruction uses the length hypotheses only from 3.2 onward. The [dependency plan](STATUS.md) identifies later prerequisites. |
 | Pedagogy | The opening two-bit window recurs in 1.4 and 2.2. The diagonal example in 4.12 separates allowed sequences from outside sequences. Further exercises on this distinction are needed before the treatment of models. |
 | Proof quality | Section 2.5 checks both possible temporal orders. Section 3.10 transfers an imported ideal theorem. Section 4.8 also gives a direct indexed transfer under the stronger all-dense hypothesis. The two routes have different hypotheses. |
-| Exercises | Thirty-one questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to four stars. The high-difficulty end of the planned scale remains open. |
+| Exercises | Thirty-eight questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
 | Solutions | The comparability problem can be solved by comparing lengths. In 2.2 distinct prefixes give the two hits. In 4.9 use the reversed order, where a successor is stronger. Section 4.10 supplies the final obstruction. Solutions are inline, with explicit links from each problem in the reader, PDF and EPUB. An independent solve-through is outstanding. |
 | Lean | The driver queries dependencies for every recorded declaration. An unused preorder assumption in the roster proof was removed by giving the interpretation its own unconstrained type. Verify the pinned imports and each dependency list with the commands below. The source follows the repository’s literate file convention, which can produce a module-system advisory for the Mathlib import. |
 | Counterexamples | Section 2.3 exhibits loss of a hit after padding. Section 3.4 deletes the empty list but retains both unboundedness and directedness. Section 3.5 retains weakening but loses unboundedness. Sections 4.9–4.10 show why coverage alone fails for the reverse implication. |
@@ -58,7 +58,10 @@ Sections 6.18–6.20 isolate the extra premise needed for membership to persist 
 - Section 6.22 takes the class of the existing display, so there is only one recursive evaluator. The witness is oriented by symmetry before passage to quotient equality. Section 6.26 applies the earlier selector transport to a lifted filter. The exercise at 6.28 strengthens the example in 6.20 by requiring genuine filters.
 - Sections 7.1–7.9 distinguish activation of the guard from injectivity of tags. The alternative in 7.5 uses nonemptiness alone. In 7.10–7.15 nested singletons serve as distinct codes. The observation includes position n. The decoder only needs to be a left inverse, even for an arbitrary list of sets.
 - Sections 8.1–8.6 require a child replacement before any exchange. Exchange alone gives a cycle at two leaves. The two projections unfold to different equations, with a universal quantifier over stronger conditions before the existential slot in the membership clause.
-- In 8.10–8.15 density closure precedes gate cancellation. The proof of reflexivity uses structural induction and persistence. In 8.17 the chosen filter is directed and contains the forcing condition, yet fails a membership assertion on evaluation. Section 8.19 recovers a forced equality inside the filter. Equality after evaluation still requires the induction for soundness.
+- In 8.10–8.15 density closure precedes gate cancellation. The proof of reflexivity uses structural induction and persistence. In 8.17 the chosen filter is directed and contains the forcing condition, yet fails a membership assertion on evaluation. Section 8.19 recovers a forced equality inside the filter. Section 8.31 supplies the simultaneous induction needed for equality after evaluation.
+- In 8.20–8.24 the counterexample slot includes refusal at every strengthening. A single failure at the base would leave the argument at 8.28 without the needed contradiction. The test for equality is always dense. The localized match test only has to be met when it is dense.
+- In 8.25–8.31 membership soundness and the equality converse use genericity. Membership recovery and equality soundness only use the filter laws and smaller equivalences. The three recursive applications use a right step, a left step and an exchanged right step, respectively.
+- In 8.32–8.39 the extra supply of generic filters is used through each stronger condition. The proofs of substitution and transitivity use one common collection. The final example in 8.42 gives an explicit failure of the relative genericity assumption in 8.17.
 
 ## Provisional editorial assessment for Chapters 1–8
 
@@ -93,4 +96,4 @@ python3 tools/test_school_editions.py
 python3 tools/build.py
 ```
 
-Continue with soundness of both atomic predicates for a family closed under subnames, starting from the slot witness in Section 8.19. The converse and the interpretation of arbitrary formulas are separate obligations.
+Continue with the connective clauses in Chapter 9. Ensure that decisions for negation have their own dense requests before applying an induction hypothesis to an evaluated formula.

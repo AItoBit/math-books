@@ -2,7 +2,7 @@
 
 [Working edition](../../../../../curriculum/05-graduate/F9-forcing/) · [Literate manuscript](../../../../../MathBooks/Forcing.lean) · [Axiom checks](proofs/Audit.lean)
 
-The authoritative English chapters and Lean proofs are together in the literate module. Edit that file once. The declaration map in the edition records the exact section, page and axiom dependencies for each entry. The current eight chapters include thirty-one problems with hints and complete solutions.
+The authoritative English chapters and Lean proofs are together in the literate module. Edit that file once. The declaration map in the edition records the exact section, page and axiom dependencies for each entry. The current eight chapters include thirty-eight problems with hints and complete solutions.
 
 ## Reproduce the draft
 
@@ -20,6 +20,8 @@ Keep [the obligation ledger](obligations.tsv) in sync with each section, includi
 
 ## Continue here
 
-Chapters 1–8 span 139 pages with 278 inventoried tasks, 207 theorems and 110 other declarations. The last result is the slot witness in 8.19. Use the induction of 8.3 to prove atomic soundness for names in a collection closed under children. Specify the dense tests the filter must meet. Prove the reverse truth implication separately. Chapter 5 works under explicit hypotheses and does not establish that a transitive model exists.
+Chapters 1–8 span 163 pages with 320 inventoried tasks, 233 theorem declarations and 120 other declarations. Section 8.31 establishes atomic truth, 8.35–8.36 characterize what a fixed condition forces under an additional supply hypothesis, and 8.42 exhibits the failed test in the earlier counterexample.
+
+Continue with Chapter 9. Give formulas a fixed domain of names, define their evaluation and forcing clauses, and derive the decision request for negation. Keep the treatment of quantifiers and internal models separate until their domain and closure hypotheses have been verified.
 
 See the [dependency map](../../../../../curriculum/05-graduate/F9-forcing/STATUS.md) and [author review](../../../../../curriculum/05-graduate/F9-forcing/REVIEW.md). Keep the edition in draft until its full mathematics, external review, formats and site are ready.

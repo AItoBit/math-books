@@ -19,7 +19,7 @@ MODULE = ROOT / "MathBooks/Forcing.lean"
 SOURCE = MODULE.read_text(encoding="utf-8")
 AUDIT = DRAFT / "proofs/Audit.lean"
 BOOK = "Forcing"
-SUBTITLE = "From finite observations to names"
+SUBTITLE = "From finite observations to atomic truth"
 PATTERN = r"^(?:noncomputable )?(abbrev|def|structure|theorem) (\w+)"
 
 
@@ -187,7 +187,7 @@ def typeset(items):
 \usepackage[paperwidth=204mm,paperheight=269mm,inner=19mm,outer=17mm,top=15mm,bottom=14mm]{geometry}
 \usepackage{fontspec,xcolor,fancyvrb}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={Forcing — From finite observations to names},pdfauthor={AItoBit}}
+\hypersetup{pdftitle={Forcing — From finite observations to atomic truth},pdfauthor={AItoBit}}
 \setmainfont{DejaVu Serif}
 \setsansfont{DejaVu Sans}
 \setmonofont[Ligatures=NoCommon]{DejaVu Sans Mono}
@@ -208,7 +208,7 @@ Working draft\quad / \quad Graduate foundations\hfill\thepage}\clearpage}
 \topline{GRADUATE FOUNDATIONS}
 \vspace{7mm}
 {\fontsize{44}{52}\selectfont\bfseries Forcing\par}
-{\Large\color{sea} From finite observations to names\par}
+{\Large\color{sea} From finite observations to atomic truth\par}
 {\sffamily Chapters 1–8 \quad / \quad Working draft \quad / \quad English and Lean 4\par}
 \vspace{4mm}
 {\Large\bfseries How much can a finite record tell us?\par}
@@ -227,7 +227,7 @@ The first two bits of a sequence are 0 and 1. The next bit can still go either w
 Sections 1.2 and 1.7 verify the example and the general splitting rule.}
 \end{center}
 {\large\bfseries Reading paths\par}
-This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves tests between orders. Chapters 6 and 7 evaluate names. Chapter 8 defines atomic forcing.\par
+This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves tests between orders. Chapters 6 and 7 evaluate names. Chapter 8 proves the atomic truth lemma.\par
 For each exercise, pause at the question before trying the hints. Compare your proof with the solution and then trace how the Lean proof uses each hypothesis. The stars indicate increasing difficulty on a six-point scale.\par
 {\large\bfseries Replaying the proofs\par}
 Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import Std}, \texttt{import Mathlib.Order.Ideal}, \texttt{import Mathlib.Data.W.Basic}, \texttt{import Mathlib.SetTheory.ZFC.PSet} and \texttt{import Mathlib.SetTheory.ZFC.Basic}, then open \texttt{namespace MathBooks.Forcing}. Read the code blocks in order and close with \texttt{end MathBooks.Forcing}.
@@ -239,7 +239,7 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
 """
     index, pages = [], []
     prev = ""
-    breaks = {"4.1", "5.19", "7.1"}
+    breaks = {"4.1", "5.19", "7.1", "8.12"}
     first = 3 + sum(d["number"] in breaks for d in items)
     for n, d in enumerate(items, first):
         if d["number"] in breaks:
@@ -295,7 +295,7 @@ The order points toward weaker information. In \texttt{Extends q p}, the stronge
 \textbf{Reconstruction.} Sections 3.1–3.4 use directedness, unbounded lengths and weakening separately. The stopped filter in 3.5 tests the length hypothesis. Sections 3.8–3.10 translate the order convention to Mathlib.\par
 \textbf{External lists.} Sections 4.2–4.5 distinguish coverage and accuracy. Section 4.8 encodes the requests and Section 4.13 combines existence with avoidance. For the limits of the model analogy, compare the diagonal argument in 4.11 with the two-branch example in 4.12.\par
 \textbf{Local tests.} Use 5.2 to lift a local request, 5.6 for predensity and 5.11 for changing the order. The bounded quantifiers of 5.25–5.29 need separate interpretation.\par
-\textbf{Names.} Follow the display in 6.4 to its quotient in 6.22. Read the branch in 7.13. Compare 8.17 with 8.19 to see why the filter needs to meet an extra test.\par
+\textbf{Names.} Follow the display in 6.4 to its quotient in 6.22. Read the branch in 7.13. Use 8.31 for truth in a fixed filter and 8.35–8.36 to test a fixed condition.\par
 {\large\bfseries Further reading\par}
 \href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/W/Basic.lean}{\textbf{Mathlib, W types.}} The tree eliminator used in Section 6.4 recurses on children. \href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/PSet.lean}{\textbf{Mathlib, pre-sets.}} Compare the equivalence test with membership and extensionality in Sections 6.2 and 6.6.\par
 \href{https://karagila.org/files/Forcing-2023.pdf}{\textbf{Asaf Karagila, \emph{Lecture Notes: Forcing \& Symmetric Extensions}.}} Sections 2.1–2.2 address names and generic models. Section 3.1 places Cohen forcing in that setting. Our coordinate test does not yet interpret arbitrary formulas.\par

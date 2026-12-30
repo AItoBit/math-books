@@ -19,7 +19,7 @@ MODULE = ROOT / "MathBooks/Forcing.lean"
 SOURCE = MODULE.read_text(encoding="utf-8")
 AUDIT = DRAFT / "proofs/Audit.lean"
 BOOK = "Forcing"
-SUBTITLE = "Cohen reals and the countable chain condition"
+SUBTITLE = "Cohen reals, chain conditions and closure"
 PATTERN = r"^(?:noncomputable )?(abbrev|def|inductive|theorem) (\w+)"
 
 
@@ -90,7 +90,7 @@ for names and generic models, and 3.1 for Cohen forcing.</p>
 Mathlib.Order.Ideal</a>. Compare the cofinal ideal construction with the duality argument in 3.10.</p>
 <p><a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/Basic.lean">Mathlib, Mathlib.SetTheory.ZFC.Basic</a>. See the quotient and membership lemmas used in 6.22 and 7.1.</p>"""
     opening = ("<h1>Forcing</h1><p>" + SUBTITLE + "</p>"
-               "<p>F9 · Graduate foundations · Chapters 1 to 12 · Working draft</p>"
+               "<p>F9 · Graduate foundations · Chapters 1 to 13 · Working draft</p>"
                "<p>Background includes logic and elementary topology. Read the English proof first. "
                "The Lean 4 listings form a single module in reading order. "
                "Begin with <code>import Std</code>, <code>import Mathlib.Order.Ideal</code>, <code>import Mathlib.Data.W.Basic</code>, <code>import Mathlib.SetTheory.ZFC.PSet</code>, <code>import Mathlib.SetTheory.ZFC.Basic</code> and <code>namespace MathBooks.Forcing</code>, "
@@ -187,7 +187,7 @@ def typeset(items):
 \usepackage[paperwidth=204mm,paperheight=269mm,inner=19mm,outer=17mm,top=15mm,bottom=14mm]{geometry}
 \usepackage{fontspec,xcolor,fancyvrb}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={Forcing — Cohen reals and the countable chain condition},pdfauthor={AItoBit}}
+\hypersetup{pdftitle={Forcing — Cohen reals, chain conditions and closure},pdfauthor={AItoBit}}
 \setmainfont{DejaVu Serif}
 \setsansfont{DejaVu Sans}
 \setmonofont[Ligatures=NoCommon]{DejaVu Sans Mono}
@@ -208,8 +208,8 @@ Working draft\quad / \quad Graduate foundations\hfill\thepage}\clearpage}
 \topline{GRADUATE FOUNDATIONS}
 \vspace{7mm}
 {\fontsize{44}{52}\selectfont\bfseries Forcing\par}
-{\Large\color{sea} Cohen reals and the countable chain condition\par}
-{\sffamily Chapters 1–12 \quad / \quad Working draft \quad / \quad English and Lean 4\par}
+{\Large\color{sea} Cohen reals, chain conditions and closure\par}
+{\sffamily Chapters 1–13 \quad / \quad Working draft \quad / \quad English and Lean 4\par}
 \vspace{4mm}
 {\Large\bfseries How much can a finite record tell us?\par}
 The first two bits of a sequence are 0 and 1. The next bit can still go either way. By keeping track of which decisions survive further observations, we can build a single infinite object that answers an entire list of requests.
@@ -227,7 +227,7 @@ The first two bits of a sequence are 0 and 1. The next bit can still go either w
 Sections 1.2 and 1.7 verify the example and the general splitting rule.}
 \end{center}
 {\large\bfseries Reading paths\par}
-This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves tests between orders. Chapters 6 and 7 evaluate names. Chapter 8 proves atomic truth. Chapter 9 proves the forcing theorem. Chapter 10 tests axioms. Chapter 11 constructs a Cohen real. Chapter 12 counts possible values.\par
+This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves tests between orders. Chapters 6 and 7 evaluate names. Chapter 8 proves atomic truth. Chapter 9 proves the forcing theorem. Chapter 10 tests axioms. Chapters 11–13 study Cohen reals, antichains and closure.\par
 For each exercise, pause at the question before trying the hints. Compare your proof with the solution and then trace how the Lean proof uses each hypothesis. The stars indicate increasing difficulty on a six-point scale.\par
 {\large\bfseries Replaying the proofs\par}
 Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import Std}, \texttt{import Mathlib.Order.Ideal}, \texttt{import Mathlib.Data.W.Basic}, \texttt{import Mathlib.SetTheory.ZFC.PSet} and \texttt{import Mathlib.SetTheory.ZFC.Basic}, then open \texttt{namespace MathBooks.Forcing}. Read the code blocks in order and close with \texttt{end MathBooks.Forcing}.
@@ -239,7 +239,7 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
 """
     index, pages = [], []
     prev = ""
-    breaks = {"4.1", "5.19", "7.1", "8.12", "9.1", "9.25", "10.1", "10.23", "10.44", "10.70", "10.90", "11.1", "12.1"}
+    breaks = {"4.1", "5.19", "7.1", "8.12", "9.1", "9.25", "10.1", "10.23", "10.44", "10.70", "10.90", "11.1", "12.1", "13.1"}
     first = 3 + sum(d["number"] in breaks for d in items)
     for n, d in enumerate(items, first):
         if d["number"] in breaks:

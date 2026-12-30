@@ -15322,4 +15322,992 @@ theorem uniform_cofinal_gap {b : P} (top : ∀ q, q ≤ b) (ccc : HasCCC P)
   exact ⟨z, hz, fun B gen i h =>
     gap _ ⟨cover B gen i (admitZ _ h), h⟩⟩
 
+/-!
+## 13. Closed forcing
+
+### 13.1  Can all the decisions fit into one condition?
+
+A filter can visit a different condition at each stage.
+Sometimes the argument needs a single condition below all
+of them. Think of one condition deciding the first bit of
+a name, a stronger one deciding the next bit, and so on.
+If a lower bound exists, can it speak for the entire sequence?
+
+A sequence c in a preorder P is *descending* when each term
+strengthens its predecessor. Repetitions are allowed. We call
+P *countably closed* if every such sequence has a lower
+bound in P. We ask for a bound, with no universal property
+among the bounds. A set U of conditions is *open* in the
+forcing sense if every strengthening of a member stays in U.
+
+**Lemma 13.1.** If c descends and i is at most j, then
+the term at j strengthens the term at i.
+
+**Proof.** Induct on the evidence for the comparison.
+Equality gives reflexivity. For a successor step, the
+new term strengthens its predecessor by descent, and the
+predecessor strengthens the term at i by induction.
+Transitivity joins the two comparisons. □
+
+We will use the filter convention from Section 3.10,
+the atomic truth lemma in Section 8.31 and the antichain
+argument from Chapter 12. Remember that smaller is stronger.
+-/
+
+def Falling (c : Nat → P) : Prop := ∀ n, c (n+1) ≤ c n
+
+def OmegaClosed (P : Type) [Preorder P] : Prop :=
+  ∀ c : Nat → P, Falling c → ∃ q, ∀ n, q ≤ c n
+
+def Downward (U : Set P) : Prop :=
+  ∀ p ∈ U, ∀ q, q ≤ p → q ∈ U
+
+theorem falling_later {c : Nat → P} (d : Falling c) {i j : Nat}
+    (h : i ≤ j) : c j ≤ c i := by
+  induction h with
+  | refl => exact le_rfl
+  | @step k _ ih => exact le_trans (d k) ih
+
+/-!
+### 13.2  Two orders on a familiar set
+
+**Example 13.2.** A least condition supplies a lower bound
+for every descending sequence. The same condition works
+regardless of which terms appear. In particular zero works
+for the natural numbers in their ordinary order.
+
+Reverse that order. The sequence starting with zero and
+continuing through the successive natural numbers now
+descends. A proposed lower bound q would have to be at
+least every term in the ordinary order. Take the term
+whose index is the successor of q. We obtain the impossible
+inequality that the successor of q is at most q. Thus
+countable closure fails.
+
+In Lean the map into the dual order and the map back
+keep the underlying number. Their types tell the elaborator
+which comparison to use. In the last line the bound is
+instantiated at a particular index before it is read as
+an inequality in the ordinary order.
+-/
+
+theorem bottom_closed (b : P) (least : ∀ p, b ≤ p) : OmegaClosed P :=
+  fun _ _ => ⟨b, fun _ => least _⟩
+
+theorem nat_order_contrast :
+    OmegaClosed Nat ∧ ¬ OmegaClosed (OrderDual Nat) := by
+  refine ⟨bottom_closed 0 Nat.zero_le, ?_⟩
+  intro closed
+  let c := fun n : Nat => OrderDual.toDual n
+  have fall : Falling c := fun n => Nat.le_succ n
+  obtain ⟨q, hq⟩ := closed c fall
+  exact Nat.not_succ_le_self (OrderDual.ofDual q)
+    (hq (OrderDual.ofDual q + 1))
+
+/-!
+### 13.3  Exercise. A sequence of shrinking tails
+
+**Problem.** In the reverse order of Section 13.2 let
+the nth request consist of the numbers at least n in the
+usual order. Show that each request is open and dense.
+Determine the intersection.
+
+**Difficulty.** ★★
+
+**Conceptual hint.** Larger numbers give stronger
+conditions. A fixed request only puts a lower limit on size.
+
+**Strategy.** To respond above two numerical thresholds,
+take their maximum. To defeat a proposed common point,
+choose the threshold after seeing the point.
+
+**Solution.** If p is at least n and q strengthens p,
+then q is at least p and hence at least n. For density,
+the maximum of n and p belongs to the nth tail and
+strengthens p. Finally, p misses the tail starting at
+its successor. This excludes every point from the
+intersection. □
+-/
+
+def tailRequest (n : Nat) : Set (OrderDual Nat) :=
+  {p | n ≤ OrderDual.ofDual p}
+
+theorem tail_properties (n : Nat) :
+    Downward (tailRequest n) ∧ DenseBelow (tailRequest n) := by
+  constructor
+  · intro p hp q hq
+    exact Nat.le_trans hp hq
+  · intro p
+    exact ⟨OrderDual.toDual (max n (OrderDual.ofDual p)),
+      Nat.le_max_left n _, Nat.le_max_right n (OrderDual.ofDual p)⟩
+
+theorem tail_empty : ¬ ∃ p, ∀ n, p ∈ tailRequest n := by
+  rintro ⟨p, h⟩
+  exact Nat.not_succ_le_self (OrderDual.ofDual p)
+    (h (OrderDual.ofDual p + 1))
+
+/-!
+### 13.4  Two distinct obstructions
+
+**Example 13.4.** By Section 3.10, starting at zero we
+obtain a filter meeting every tail from Section 13.3.
+No member meets all of them at once, since their
+intersection is empty.
+
+Can closure alone fix the problem? Give the two Boolean
+values the preorder obtained by sending both to zero and
+comparing the images. Every point lies below every point.
+Thus false is a least element and the order is countably
+closed. Each singleton is dense, since its member refines
+any starting point. A point common to both singletons
+would be equal to false and to true, a contradiction.
+
+The first example has open requests. The second keeps
+closure and drops the open-set hypothesis. We work with
+preorders, so different points can refine one another.
+-/
+
+theorem filter_without_common :
+    ∃ B, ForcingFilter B ∧ (∀ n, Meets B (tailRequest n)) ∧
+      ¬ ∃ q, B q ∧ ∀ n, q ∈ tailRequest n := by
+  obtain ⟨B, filter, _, hits⟩ :=
+    rasiowa_sikorski (OrderDual.toDual 0) tailRequest
+      (fun n => (tail_properties n).2)
+  exact ⟨B, filter, hits, fun ⟨q, _, h⟩ => tail_empty ⟨q, h⟩⟩
+
+theorem plateau :
+    let _ : Preorder Bool := Preorder.lift (fun _ : Bool => (0 : Nat))
+    OmegaClosed Bool ∧ (∀ b : Bool, DenseBelow {b}) ∧
+      ¬ ∃ p : Bool, ∀ b : Bool, p ∈ ({b} : Set Bool) := by
+  let ord : Preorder Bool := Preorder.lift (fun _ : Bool => (0 : Nat))
+  change @OmegaClosed Bool ord ∧ _
+  refine ⟨bottom_closed false (fun _ => Nat.le_refl 0),
+    fun b _ => ⟨b, rfl, Nat.le_refl 0⟩, ?_⟩
+  rintro ⟨p, h⟩
+  have e : p = false := h false
+  have f : p = true := h true
+  exact Bool.false_ne_true (e.symm.trans f)
+
+/-!
+### 13.5  Constructing the responses
+
+Fix a starting point p and a sequence of dense sets U.
+We want to make the lower-bound hypothesis useful. To do
+so we must arrange the responses in the right order.
+
+**Construction 13.5.** Put p at stage zero. Given a term
+at stage n, apply density of the nth request there and
+choose a witness as the term at the next stage. The
+choice depends on the entire current condition through
+the density proof. We use classical choice, so this is
+an existence construction.
+
+**Verification.** Unfold the successor clause once.
+The specification of the chosen witness is a conjunction.
+Its first component places the next term in the nth
+request. Its second says that the next term strengthens
+the present one. This proves descent while preserving
+a record of exactly when each request was met. □
+
+The offset matters. The starting condition was given to
+us before we considered even the first request.
+-/
+
+noncomputable def descendTo {U : Nat → Set P}
+    (dense : ∀ n, DenseBelow (U n)) (p : P) : Nat → P
+  | 0 => p
+  | n+1 => Classical.choose (dense n (descendTo dense p n))
+
+theorem descend_step {U : Nat → Set P}
+    (dense : ∀ n, DenseBelow (U n)) (p : P) (n : Nat) :
+    descendTo dense p (n+1) ∈ U n ∧
+      descendTo dense p (n+1) ≤ descendTo dense p n := by
+  rw [descendTo]
+  exact Classical.choose_spec (dense n _)
+
+/-!
+### 13.6  The dense intersection theorem
+
+**Theorem 13.6.** In a countably closed preorder, below
+any p there is a simultaneous refinement of members of
+all the prescribed dense sets. If each set is open,
+their intersection is dense.
+
+**Proof.** Run Section 13.5 from p. Its step inequality
+allows us to take a lower bound q. The comparison at
+zero puts q below p. For request n use the term at
+stage n plus one. It is a member of that request above
+q. Thus q belongs to the set of refinements defined in
+Section 5.6 for every request.
+
+If the requests are open, fix n and unpack the witness
+just obtained. Openness propagates membership from
+that witness down to q. The same q now belongs to every
+request. Since we began at an arbitrary p, this proves
+density of the intersection. □
+-/
+
+theorem meet_below (closed : OmegaClosed P) {U : Nat → Set P}
+    (dense : ∀ n, DenseBelow (U n)) (p : P) :
+    ∃ q, q ≤ p ∧ ∀ n, q ∈ Refinements (U n) := by
+  have fall : Falling (descendTo dense p) :=
+    fun n => (descend_step dense p n).2
+  obtain ⟨q, hq⟩ := closed _ fall
+  have qp := hq 0
+  rw [descendTo] at qp
+  exact ⟨q, qp, fun n =>
+    ⟨_, (descend_step dense p n).1, hq (n+1)⟩⟩
+
+theorem meet_open (closed : OmegaClosed P) {U : Nat → Set P}
+    (dense : ∀ n, DenseBelow (U n)) (down : ∀ n, Downward (U n)) :
+    DenseBelow {q | ∀ n, q ∈ U n} := by
+  intro p
+  obtain ⟨q, qp, h⟩ := meet_below closed dense p
+  refine ⟨q, ?_, qp⟩
+  intro n
+  obtain ⟨r, hr, qr⟩ := h n
+  exact down n r hr q qr
+
+/-!
+### 13.7  A filter generated by one condition
+
+For a condition a, call the set of all conditions weaker
+than or equal to a the *principal filter generated by a*.
+
+**Proposition 13.7.** It is a forcing filter. In a
+countably closed preorder one can choose its generator
+below any given p so that the filter meets a prescribed
+sequence of dense sets. The requests may be arbitrary
+dense sets.
+
+**Proof.** Reflexivity puts a in the set. Transitivity
+gives closure under weakening. For any two members the
+generator itself is a common strengthening in the set.
+
+Now take a to be the bound in the first assertion of
+Section 13.6. The comparison with p puts p in our
+filter. For each request, unpack the refinement
+witness. It is a member of the request and is weaker
+than or equal to a, hence belongs to the filter. □
+
+Notice how the witness may vary with the request even
+though the generator stays fixed.
+-/
+
+def fixedAbove (a : P) (r : P) : Prop := a ≤ r
+
+theorem principal_filter (a : P) : ForcingFilter (fixedAbove a) := by
+  refine ⟨⟨a, le_rfl⟩, ?_, ?_⟩
+  · exact fun _ _ h e => le_trans h e
+  · exact fun _ _ h k => ⟨a, le_rfl, h, k⟩
+
+theorem principal_schedule (closed : OmegaClosed P)
+    {U : Nat → Set P} (d : ∀ i, DenseBelow (U i)) (p : P) :
+    ∃ a, ForcingFilter (fixedAbove a) ∧ fixedAbove a p ∧
+      ∀ i, Meets (fixedAbove a) (U i) := by
+  obtain ⟨a, ap, cover⟩ := meet_below closed d p
+  refine ⟨a, principal_filter a, ap, ?_⟩
+  intro i
+  obtain ⟨q, hq, aq⟩ := cover i
+  exact ⟨q, aq, hq⟩
+
+/-!
+### 13.8  Exercise. Where the chain condition falls short
+
+**Problem.** Prove that the reversed natural numbers
+satisfy the countable chain condition but no principal
+filter can meet every tail. Compare Section 13.4.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** A countable order already puts
+a bound on the sizes of antichains.
+
+**Strategy.** If a filter has a generator, move the
+test from each witness to that generator using openness.
+
+**Solution.** Countability of the underlying type
+survives reversal. Apply the countable-order result of
+Section 12.13. Suppose a generator a works. For each
+n we get a point q of the nth tail above a in the
+forcing order. Since this tail is open, a belongs to
+it as well. This puts a in the empty intersection
+from Section 13.3. The filter supplied in Section 13.4
+therefore cannot be principal. □
+
+A size restriction on incompatible families and a
+bound for a descending sequence answer different questions.
+-/
+
+theorem principal_impossible :
+    ¬ ∃ a, ∀ n, Meets (fixedAbove a) (tailRequest n) := by
+  rintro ⟨a, h⟩
+  apply tail_empty
+  refine ⟨a, fun n => ?_⟩
+  obtain ⟨q, aq, hq⟩ := h n
+  exact (tail_properties n).1 q hq a aq
+
+theorem reverse_ccc : HasCCC (OrderDual Nat) := by
+  let : Countable (OrderDual Nat) := inferInstanceAs (Countable Nat)
+  exact ccc_countable
+
+/-!
+### 13.9  Exercise. A whole sequence of yes or no answers
+
+**Problem.** A test on conditions is *stable* if a
+positive answer persists under strengthening. In a
+countably closed preorder prove that conditions deciding
+every test in a given sequence of stable tests are dense.
+Use refutation in the sense of Section 9.6.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Distinguish an answer of no from
+the absence of a positive answer at the current stage.
+
+**Strategy.** Section 9.8 gives density for each decision.
+Show openness separately for the two possible outcomes.
+
+**Solution.** Suppose q strengthens p. A positive test at
+p remains positive at q by stability. If p refutes the
+test, every r below q lies below p by transitivity.
+Consequently such an r fails the test, so q refutes it.
+The decision sets are open. Apply Section 13.6 to their
+sequence to obtain a common decision below any base. □
+-/
+
+def StableTest (F : P → Prop) : Prop :=
+  ∀ p q, F p → q ≤ p → F q
+
+theorem decision_down {F : P → Prop} (stable : StableTest F) :
+    Downward (decideTest F) := by
+  rintro p (pos | neg) q qp
+  · exact Or.inl (stable p q pos qp)
+  · exact Or.inr (fun r rq => neg r (le_trans rq qp))
+
+theorem simultaneous (closed : OmegaClosed P)
+    {F : Nat → P → Prop} (stable : ∀ i, StableTest (F i)) :
+    DenseBelow {q | ∀ i, F i q ∨ Refutes q (F i)} :=
+  meet_open closed (U := fun i => decideTest (F i))
+    (fun _ => decide_dense _) (fun i => decision_down (stable i))
+
+/-!
+### 13.10  The digits of a name
+
+In Section 7.14 the decoder asked which finite ordinals
+belong to a set. We can pose the corresponding questions
+about a name t before choosing a filter.
+
+Fix a condition b. At position n take the test that q
+forces the check name of the nth finite ordinal, guarded
+by b, to belong to t. Say that q *settles* t at b when
+it decides every one of these membership tests. The
+word concerns just the indicated digits. We are not
+asking for equality of the whole name with a check name.
+
+**Proposition 13.10.** In a countably closed preorder
+the conditions settling t at b form a dense set.
+
+**Proof.** Each test is stable by persistence of forced
+membership. Apply Section 13.9 to the resulting sequence.
+The simultaneous decision set is exactly the set in
+the statement. □
+
+So far b could be arbitrary. To turn the check names
+into their intended values we will take b greatest.
+-/
+
+def bitQuery (b : P) (t : NameTree P) (n : Nat) (q : P) : Prop :=
+  ForcedMem q (checkName b (numeral n)) t
+
+def Settled (b : P) (t : NameTree P) : Set P :=
+  {q | ∀ i, bitQuery b t i q ∨ Refutes q (bitQuery b t i)}
+
+theorem settle_dense (closed : OmegaClosed P) (b : P) (t : NameTree P) :
+    DenseBelow (Settled b t) :=
+  simultaneous closed (F := bitQuery b t)
+    (fun _ _ _ h e => mem_persistent h e)
+
+/-!
+### 13.11  Reading one answer in a filter
+
+Let b be greatest. Take a collection T closed under
+children, containing t and the check name for position
+i. Let A be generic for the atomic tests of T and
+accept q.
+
+**Lemma 13.11.** If the test at i holds at q, ordinal
+i belongs to the value of t. If q refutes the test,
+the ordinal is absent.
+
+**Proof.** The filter accepts b by weakening. Thus the
+check name evaluates to the ordinal. In the positive
+case q is the forcing witness needed by Section 8.31.
+
+In the negative case suppose the ordinal belongs to
+the value. Replace it by the equal check value. The
+reverse implication in Section 8.31 supplies an accepted
+r forcing the membership. Take a joint strengthening
+of q and r by directedness. Membership persists from r
+to this point, contradicting refutation at q. □
+-/
+
+theorem bit_positive {b q : P} (top : ∀ p, p ≤ b)
+    (closed : ClosedNames T) (gen : RelativeGeneric A (AtomicTests T))
+    (ht : t ∈ T) {i : Nat} (tag : checkName b (numeral i) ∈ T)
+    (hq : A q) (yes : bitQuery b t i q) :
+    numeral i ∈ value A t := by
+  have mem := (atomic_truth closed gen tag ht).1.mp ⟨q, hq, yes⟩
+  rwa [check_eval (greatest_active gen.1 top)] at mem
+
+theorem bit_negative {b q : P} (top : ∀ p, p ≤ b)
+    (closed : ClosedNames T) (gen : RelativeGeneric A (AtomicTests T))
+    (ht : t ∈ T) {i : Nat} (tag : checkName b (numeral i) ∈ T)
+    (hq : A q) (no : Refutes q (bitQuery b t i)) :
+    numeral i ∉ value A t := by
+  intro mem
+  rw [← check_eval (greatest_active gen.1 top) (numeral i)] at mem
+  obtain ⟨r, hr, yes⟩ := (atomic_truth closed gen tag ht).1.mpr mem
+  obtain ⟨s, sq, sr⟩ := filter_joint gen.1 hq hr
+  exact no s sq (mem_persistent yes sr)
+
+/-!
+### 13.12  Exercise. Reading an entire sequence
+
+**Problem.** Assume the hypotheses of Section 13.11
+for every i with the same b, t, T, A and q. If q
+settles t, identify the decoded sequence with the bits
+obtained by testing forced membership at q.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** No recursion over names is needed
+after the atomic truth lemma.
+
+**Strategy.** Use function extensionality, then split
+the decision at just one coordinate.
+
+**Solution.** Define the answer at each i by the
+classical Boolean decision of its positive test at q.
+For a positive test the ordinal belongs to the value,
+by Section 13.11, so both Booleans are true. For a
+refutation it is absent. Also q itself fails the test,
+by reflexivity in the refutation. Both Booleans are
+false. The coordinate equalities give the result. □
+-/
+
+noncomputable def answerBits (b : P) (t : NameTree P) (q : P) :
+    Branch := by
+  classical
+  exact fun n => decide (bitQuery b t n q)
+
+theorem read_settled {b q : P} (top : ∀ p, p ≤ b)
+    (closed : ClosedNames T) (gen : RelativeGeneric A (AtomicTests T))
+    (ht : t ∈ T) (tags : ∀ i, checkName b (numeral i) ∈ T)
+    (hq : A q) (all : q ∈ Settled b t) :
+    decodeBits (value A t) = answerBits b t q := by
+  funext i
+  rcases all i with yes | no
+  · have mem := bit_positive top closed gen ht (tags i) hq yes
+    simp [decodeBits, answerBits, mem, yes]
+  · have miss := bit_negative top closed gen ht (tags i) hq no
+    have deny := no q le_rfl
+    simp [decodeBits, answerBits, miss, deny]
+
+/-!
+### 13.13  One sequence before any filter is chosen
+
+**Theorem 13.13.** Let b be greatest in a countably
+closed preorder. Suppose T is closed under children
+and contains t and the check names of all finite
+ordinals guarded by b. Below every p there is a q and
+a single sequence x such that every filter generic
+for the atomic tests of T and accepting q decodes the
+value of t as x.
+
+**Proof.** Choose q settling t below p by Section 13.10.
+Define x from the tests at q as in Section 13.12.
+This choice uses no filter. Now take any eligible
+filter that accepts q and apply Section 13.12. Its
+reading equals the previously fixed x. □
+
+Read the order of the quantifiers. The admissible
+filters may vary after q and x have been fixed. This
+conditional conclusion alone supplies neither a filter
+through q nor a proof that x is an element of some
+specified ground model. Both questions concern existence
+outside the implication just proved.
+-/
+
+theorem uniform_bits_below {b : P} (top : ∀ p, p ≤ b)
+    (fall : OmegaClosed P) (closed : ClosedNames T)
+    (ht : t ∈ T) (tags : ∀ i, checkName b (numeral i) ∈ T)
+    (p : P) :
+    ∃ q, q ≤ p ∧ ∃ x : Branch, ∀ B,
+      RelativeGeneric B (AtomicTests T) → B q →
+        decodeBits (value B t) = x := by
+  obtain ⟨q, all, qp⟩ := settle_dense fall b t p
+  exact ⟨q, qp, answerBits b t q,
+    fun _ gen hq => read_settled top closed gen ht tags hq all⟩
+
+/-!
+### 13.14  Exercise. The filter has already been chosen
+
+**Problem.** Keep the assumptions on the order, b, T
+and t from Section 13.13. Suppose A is generic for a
+collection containing the atomic tests of T and the
+set of conditions settling t. Find a q in A whose
+answers equal the decoded sequence.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Finding an extension of a member
+of A gives no reason for A to accept that extension.
+
+**Strategy.** Use the extra catalogue entry to find a
+witness in the filter. Then restrict the catalogue.
+
+**Solution.** The settling set is dense by Section 13.10.
+Genericity supplies an accepted q in that set. Restrict
+genericity to the atomic tests by Section 4.1.
+Section 13.12 now applies to the actual q in A and
+identifies the reading with the answers at q. □
+
+In the rest of the chapter we add a chain condition.
+The resulting structure will allow one choice of q
+to work for all the names in T.
+-/
+
+theorem listed_decisions {b : P} (top : ∀ p, p ≤ b)
+    (fall : OmegaClosed P) (closed : ClosedNames T)
+    (ht : t ∈ T) (tags : ∀ i, checkName b (numeral i) ∈ T)
+    {S : Set (Set P)} (sub : AtomicTests T ⊆ S)
+    (entry : Settled b t ∈ S) (gen : RelativeGeneric A S) :
+    ∃ q, A q ∧ decodeBits (value A t) = answerBits b t q := by
+  obtain ⟨q, hq, all⟩ := gen.2 _ entry (settle_dense fall b t)
+  have basic := shrink_family gen sub
+  exact ⟨q, hq, read_settled top closed basic ht tags hq all⟩
+
+/-!
+### 13.15  An atom decides every membership test
+
+Call a condition a a *forcing atom* if any two conditions
+below a have a joint strengthening. This definition
+allows still stronger conditions below the atom.
+
+**Lemma 13.15.** Every strengthening of an atom is an
+atom. If a strengthening q of an atom forces membership,
+the atom itself forces that membership. Consequently an
+atom settles every name at any guard.
+
+**Proof.** Two extensions of q extend a by transitivity,
+so they are compatible. For the second claim take any
+r below a. Combine r with q and use persistence to force
+membership at the common extension. Membership holds
+densely below a. Section 8.10 brings it back to a.
+
+At each digit either the positive test holds at a or it
+fails there. In the latter case no extension can pass it,
+by the second claim. This is precisely refutation. □
+-/
+
+def IsForcingAtom (a : P) : Prop :=
+  ∀ q, q ≤ a → ∀ r, r ≤ a → Joint q r
+
+theorem atom_below {a q : P} (atom : IsForcingAtom a) (qa : q ≤ a) :
+    IsForcingAtom q :=
+  fun _ h _ k => atom _ (le_trans h qa) _ (le_trans k qa)
+
+theorem atom_mem {a q : P} (atom : IsForcingAtom a) (qa : q ≤ a)
+    (h : ForcedMem q s t) : ForcedMem a s t := by
+  apply (mem_dense_iff a s t).mp
+  intro r ra
+  obtain ⟨u, uq, ur⟩ := atom q qa r ra
+  exact ⟨u, mem_persistent h uq, ur⟩
+
+theorem atom_settles {a : P} (atom : IsForcingAtom a) (b : P)
+    (t : NameTree P) : a ∈ Settled b t := by
+  intro i
+  by_cases h : bitQuery b t i a
+  · exact Or.inl h
+  · exact Or.inr (fun q qa yes => h (atom_mem atom qa yes))
+
+/-!
+### 13.16  The absence of atoms produces a fork
+
+Fix p. The *cone below p* consists of conditions
+strengthening p, including p itself. A splitting rule
+assigns to each point of this cone two incompatible
+strengthenings in the cone, one for each Boolean value.
+
+**Lemma 13.16.** If the cone contains no atoms,
+each point has such a pair.
+
+**Proof.** At a in the cone, failure to find incompatible
+extensions would make every pair of extensions compatible
+by classical contradiction. Then a would be an atom.
+Choose an incompatible pair and attach to each member
+its comparison with p by transitivity through a. Use
+false for the first member and true for the second.
+Checking each input gives the required comparisons. □
+-/
+
+abbrev ConeBelow (p : P) := {q : P // q ≤ p}
+
+def SplitFrom (p : P) (next : ConeBelow p → Bool → ConeBelow p) : Prop :=
+  (∀ a b, (next a b).val ≤ a.val) ∧
+  ∀ a, ¬ Joint (next a false).val (next a true).val
+
+theorem fork_exists (p : P) (noneBelow : ∀ q, q ≤ p → ¬ IsForcingAtom q)
+    (a : ConeBelow p) :
+    ∃ f : Bool → ConeBelow p, (∀ b, (f b).val ≤ a.val) ∧
+      ¬ Joint (f false).val (f true).val := by
+  have split : ∃ q, q ≤ a.val ∧ ∃ r, r ≤ a.val ∧ ¬ Joint q r := by
+    by_contra miss
+    apply noneBelow a.val a.property
+    intro q h r k
+    exact Classical.byContradiction fun bad => miss ⟨q, h, r, k, bad⟩
+  obtain ⟨q, h, r, k, bad⟩ := split
+  let f : Bool → ConeBelow p
+    | false => ⟨q, le_trans h a.property⟩
+    | true => ⟨r, le_trans k a.property⟩
+  refine ⟨f, ?_, bad⟩
+  intro b
+  cases b
+  · exact h
+  · exact k
+
+/-!
+### 13.17  Following the successive bits
+
+**Construction 13.17.** Suppose there is no atom below p.
+For each point of its cone choose a pair from Section 13.16.
+The two clauses in the specification of the choice give
+a splitting rule. We choose it once and use it for all
+binary sequences.
+
+For a sequence x begin at p. At stage n, take the child
+of the current node indexed by the bit at n. The state
+at depth n is therefore the state *before* using bit n.
+Keeping this convention prevents a shift in the recovery
+argument below.
+
+**Lemma.** Each resulting path descends.
+
+**Proof.** Unfold the state at the successor stage.
+The first clause of the splitting rule says that the
+selected child strengthens the previous state. This is
+the required comparison at stage n. □
+
+The choice of the splitting rule and the later choice of
+bounds play different roles. Neither defines the input
+sequence. We must allow every possible input.
+-/
+
+theorem split_exists (p : P) (noneBelow : ∀ q, q ≤ p → ¬ IsForcingAtom q) :
+    ∃ next, SplitFrom p next := by
+  let pair := fork_exists p noneBelow
+  exact ⟨fun a => Classical.choose (pair a),
+    fun a => (Classical.choose_spec (pair a)).1,
+    fun a => (Classical.choose_spec (pair a)).2⟩
+
+def splitPath (next : ConeBelow p → Bool → ConeBelow p)
+    (x : Branch) : Nat → ConeBelow p
+  | 0 => ⟨p, le_rfl⟩
+  | n+1 => next (splitPath next x n) (x n)
+
+theorem path_falls {next : ConeBelow p → Bool → ConeBelow p}
+    (fork : SplitFrom p next) (x : Branch) :
+    Falling (fun n => (splitPath next x n).val) := by
+  intro n
+  exact fork.1 (splitPath next x n) (x n)
+
+/-!
+### 13.18  Exercise. Recover one bit
+
+**Problem.** At the same node choose two children,
+possibly with repetition. Suppose that they are compatible.
+Prove that the two input bits are equal.
+
+**Difficulty.** ★★
+
+**Conceptual hint.** Only the two mixed cases use
+the incompatibility requirement.
+
+**Strategy.** Consider both bits in turn. Keep track
+of the order in which the joint witness lists its
+two comparisons.
+
+**Solution.** If both are false, or both are true,
+reflexivity proves equality. If the first is false and
+the second is true, the joint witness violates the
+second clause of the splitting rule at this node.
+In the remaining case we have a point below the true
+child and the false child, in that order. Keep the
+point and interchange the two comparisons. This
+contradicts the very same clause. □
+
+The hypothesis about the parent node will come from an
+induction. A splitting rule separates siblings at one
+node. It gives no direct comparison of children chosen
+from two arbitrary nodes.
+-/
+
+theorem fork_recovers {next : ConeBelow p → Bool → ConeBelow p}
+    (fork : SplitFrom p next) (a : ConeBelow p) (b c : Bool)
+    (h : Joint (next a b).val (next a c).val) : b = c := by
+  cases b <;> cases c
+  · rfl
+  · exact False.elim (fork.2 a h)
+  · obtain ⟨r, u, v⟩ := h
+    exact False.elim (fork.2 a ⟨r, v, u⟩)
+  · rfl
+
+/-!
+### 13.19  Recovering a path from any lower bound
+
+**Proposition 13.19.** For a fixed splitting rule, if a
+single q lies below every state of two paths, their input
+sequences coincide.
+
+**Proof.** Suppose the two states at depth n agree.
+Their successors have a common strengthening q. Rewrite
+the first parent as the second. Section 13.18 now gives
+equality of the bits at n.
+
+To justify the supposition at every n, induct on the
+depth. At zero both states are p. Given equal states,
+the preceding argument gives equal bits, so applying
+the same rule to the same parent and bit produces the
+same successor. Finally use the first argument with
+this induction result at each position. Function
+extensionality gives equality of the sequences. □
+
+No least or greatest bound was selected. Even a further
+strengthening of two proposed bounds will suffice.
+-/
+
+theorem shared_path {next : ConeBelow p → Bool → ConeBelow p}
+    (fork : SplitFrom p next) {x y : Branch} {q : P}
+    (left : ∀ n, q ≤ (splitPath next x n).val)
+    (right : ∀ n, q ≤ (splitPath next y n).val) : x = y := by
+  have step (n : Nat) (e : splitPath next x n = splitPath next y n) :
+      x n = y n := by
+    have a := left (n+1)
+    have b := right (n+1)
+    rw [splitPath, e] at a
+    rw [splitPath] at b
+    exact fork_recovers fork _ _ _ ⟨q, a, b⟩
+  have states (n : Nat) : splitPath next x n = splitPath next y n := by
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      rw [splitPath, splitPath, step n ih, ih]
+  exact funext fun n => step n (states n)
+
+/-!
+### 13.20  Exercise. Counting distinct bounds
+
+**Problem.** Suppose a function assigns each sequence
+a lower bound of its path. Prove that its range is an
+antichain and that the function is injective.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** The range could be small if the
+assignment identified many sequences. Establish a
+stronger form of recovery first.
+
+**Strategy.** Start with compatibility of two assigned
+bounds. Pass a common refinement down both paths.
+
+**Solution.** A common refinement lies below every state
+of both paths by transitivity. Section 13.19 identifies
+the sequences. Thus compatible elements of the range,
+written as outputs, are equal. For injectivity, equal
+outputs have a common refinement given by their own
+value. Apply recovery to obtain equal inputs. □
+-/
+
+theorem path_antichain {next : ConeBelow p → Bool → ConeBelow p}
+    (fork : SplitFrom p next) (limit : Branch → P)
+    (low : ∀ x n, limit x ≤ (splitPath next x n).val) :
+    ApartFamily (Set.range limit) ∧ Function.Injective limit := by
+  have recover (x y : Branch) (joint : Joint (limit x) (limit y)) :
+      x = y := by
+    obtain ⟨r, rx, ry⟩ := joint
+    exact shared_path fork (q := r) (fun n => le_trans rx (low x n))
+      (fun n => le_trans ry (low y n))
+  constructor
+  · rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ joint
+    exact congrArg limit (recover x y joint)
+  · intro x y e
+    apply recover
+    rw [e]
+    exact ⟨_, le_rfl, le_rfl⟩
+
+/-!
+### 13.21  A binary tree defeats the chain condition
+
+**Theorem 13.21.** If a countably closed preorder
+supports a splitting rule throughout the cone of
+some p, it fails the countable chain condition.
+
+**Proof.** Each input gives a descending path by
+Section 13.17. Apply countable closure to that path.
+Choose one bound for each input, with no coherence
+requirement among the choices. By Section 13.20 their
+range is an antichain, and the assignment is injective.
+
+If the order satisfied the countable chain condition,
+the subtype of points in this range would be countable.
+Send each input to its assigned bound equipped with
+its witness of range membership. Equality in the
+subtype gives equality of the underlying bounds,
+hence equality of inputs. This injection would make
+binary sequences countable, contradicting Section 12.19. □
+
+The argument counts a family of distinct conditions
+inside the original preorder. It never needs a filter
+to pass through a chosen path.
+-/
+
+theorem split_breaks_ccc {next : ConeBelow p → Bool → ConeBelow p}
+    (fork : SplitFrom p next) (closed : OmegaClosed P) : ¬ HasCCC P := by
+  intro ccc
+  have existsLow (x : Branch) := closed _ (path_falls fork x)
+  let bound := fun x => Classical.choose (existsLow x)
+  have low (x : Branch) (n : Nat) : bound x ≤ (splitPath next x n).val :=
+    Classical.choose_spec (existsLow x) n
+  obtain ⟨apart, inj⟩ := path_antichain fork bound low
+  have small := ccc _ apart
+  let send : Branch → Set.range bound := fun x => ⟨_, x, rfl⟩
+  have one : Function.Injective send := by
+    intro x y e
+    exact inj (show bound x = bound y from congrArg Subtype.val e)
+  exact branches_not_countable one.countable
+
+/-!
+### 13.22  Exercise. Finding enough atoms
+
+**Problem.** Show that in a countably closed preorder
+with the countable chain condition the atoms are dense.
+Extract a countable maximal antichain of atoms.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** The negation of density concerns
+one cone and everything below its base.
+
+**Strategy.** First rule out a cone without atoms.
+Then apply the thinning result in Section 12.13.
+
+**Solution.** Fix p and suppose there were no atomic
+extension. Every q below p would fail the atom test.
+By Section 13.17 we could split throughout this cone.
+Section 13.21 contradicts the chain condition. We have
+an atom below each p. Thin the resulting dense family
+to a maximal antichain using Section 12.13. Its members
+remain atoms, and the chain condition makes the
+antichain countable. □
+-/
+
+theorem atoms_dense (closed : OmegaClosed P) (ccc : HasCCC P) :
+    DenseBelow {a : P | IsForcingAtom a} := by
+  intro p
+  by_contra miss
+  have noneBelow : ∀ q, q ≤ p → ¬ IsForcingAtom q :=
+    fun q qp atom => miss ⟨q, atom, qp⟩
+  obtain ⟨next, fork⟩ := split_exists p noneBelow
+  exact split_breaks_ccc fork closed ccc
+
+theorem countable_atoms (closed : OmegaClosed P) (ccc : HasCCC P) :
+    ∃ W : Set P, (∀ a ∈ W, IsForcingAtom a) ∧
+      MaximalApart W ∧ Countable W := by
+  obtain ⟨W, sub, maxi, small⟩ := ccc_thin ccc (atoms_dense closed ccc)
+  exact ⟨W, fun _ ha => sub ha, maxi, small⟩
+
+/-!
+### 13.23  Exercise. A filter meeting every dense set
+
+**Problem.** For an atom a, accept precisely the conditions
+compatible with a. Prove that this is a filter containing
+a and generic for any prescribed family of requests.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Each accepted condition has a
+representative below a. That representative can itself
+be accepted.
+
+**Strategy.** Combine two representatives by atomicity.
+To meet a dense set, apply density at a itself.
+
+**Solution.** Reflexivity gives acceptance of a. A joint
+witness remains a witness after weakening either argument.
+For accepted p and q, choose representatives r and s below
+a refining p and q respectively. The atom supplies a common
+strengthening u of r and s. It lies below a, so u itself
+witnesses its compatibility with a. It also refines p
+and q. Finally, a member of a dense request below a
+witnesses its own acceptance. This works for each dense
+request regardless of the size of the family. □
+-/
+
+theorem atom_generic {a : P} (atom : IsForcingAtom a) (S : Set (Set P)) :
+    RelativeGeneric (Joint a) S ∧ Joint a a := by
+  have self : Joint a a := ⟨a, le_rfl, le_rfl⟩
+  refine ⟨⟨⟨⟨a, self⟩, ?_, ?_⟩, ?_⟩, self⟩
+  · rintro p q ⟨r, ra, rq⟩ qp
+    exact ⟨r, ra, le_trans rq qp⟩
+  · rintro p q ⟨r, ra, rp⟩ ⟨s, sa, sq⟩
+    obtain ⟨u, ur, us⟩ := atom r ra s sa
+    exact ⟨u, ⟨u, le_trans ur ra, le_rfl⟩, le_trans ur rp, le_trans us sq⟩
+  · intro U _ dense
+    obtain ⟨r, hr, ra⟩ := dense a
+    exact ⟨r, ⟨r, ra, le_rfl⟩, hr⟩
+
+/-!
+### 13.24  One countable family of readings
+
+**Theorem 13.24.** Assume both order hypotheses of
+Section 13.22 and the guard and name hypotheses of
+Section 13.13 for the whole collection T. There is a
+countable maximal antichain W giving a table of answers,
+one row per atom in W and one column per name in T.
+Each row is realized by a filter generic for the atomic
+tests. Every filter generic for a family containing those
+tests and the refinements of W reads a single row across
+all columns.
+
+**Proof.** Take W from Section 13.22. Each member settles
+every column by Section 13.15. Its filter in Section 13.23
+accepts it, so Section 13.12 realizes each entry. Conversely
+Section 12.4 selects an accepted member of W. Restrict
+genericity to the atomic tests. Apply Section 13.12 to
+that same member for each t. The columns need no
+enumeration. □
+-/
+
+theorem countable_readings {b : P} (top : ∀ p, p ≤ b)
+    (fall : OmegaClosed P) (ccc : HasCCC P)
+    (closed : ClosedNames T) (tags : ∀ i, checkName b (numeral i) ∈ T) :
+    ∃ W : Set P, Countable W ∧ MaximalApart W ∧ (∀ a ∈ W, IsForcingAtom a) ∧
+      (∀ a ∈ W, RelativeGeneric (Joint a) (AtomicTests T) ∧
+        ∀ t ∈ T, decodeBits (value (Joint a) t) = answerBits b t a) ∧
+      ∀ S : Set (Set P), AtomicTests T ⊆ S → Refinements W ∈ S →
+        ∀ B, RelativeGeneric B S → ∃ a ∈ W, B a ∧
+          ∀ t ∈ T, decodeBits (value B t) = answerBits b t a := by
+  obtain ⟨W, atoms, maxi, small⟩ := countable_atoms fall ccc
+  refine ⟨W, small, maxi, atoms, ?_, ?_⟩
+  · intro a ha
+    obtain ⟨gen, self⟩ := atom_generic (atoms a ha) (AtomicTests T)
+    exact ⟨gen, fun t ht => read_settled top closed gen ht tags self
+      (atom_settles (atoms a ha) b t)⟩
+  · intro S sub entry B gen
+    obtain ⟨a, ⟨ha, hit⟩, _⟩ := maximal_hit maxi entry gen
+    exact ⟨a, ha, hit, fun t ht =>
+      read_settled top closed (shrink_family gen sub) ht tags hit
+        (atom_settles (atoms a ha) b t)⟩
+
 end MathBooks.Forcing

@@ -832,3 +832,66 @@ section	kind	statement	declarations
 12.29	solution	A point outside the countable cover is missed simultaneously in every filter.	no_cover_of_uncountable
 12.30	definition	Every countable subset misses a point in the stated relation test for cofinality.	NoSmallCofinal
 12.30	theorem	Intersecting the uniform cover with the target gives one cofinality obstruction valid for all filters.	uniform_cofinal_gap
+13.1	definition	A falling sequence strengthens its previous term at each step.	Falling
+13.1	definition	Countable closure requires a single lower bound for each descending sequence.	OmegaClosed
+13.1	definition	Openness in the forcing order means downward closure.	Downward
+13.1	lemma	Later states of a descending sequence strengthen earlier ones.	falling_later
+13.2	lemma	A least condition bounds all descending sequences.	bottom_closed
+13.2	example	The ordinary natural order is countably closed by its least element.	nat_order_contrast
+13.2	counterexample	The identity sequence has no lower bound in the dual natural order.	nat_order_contrast
+13.3	exercise	Determine openness, density and the intersection of the reverse-order tails.	tail_properties tail_empty
+13.3	definition	The nth reverse-order tail starts at the ordinary threshold n.	tailRequest
+13.3	solution	Each numerical tail is downward closed and dense in the reversed order.	tail_properties
+13.3	solution	The successor threshold excludes a proposed common member.	tail_empty
+13.4	example	A filter on the dual natural order can meet every tail without accepting a common point.	filter_without_common
+13.4	counterexample	The constant comparison on two Boolean values is countably closed but its dense singletons have empty intersection.	plateau
+13.5	construction	Choose successive refinements in the prescribed dense requests starting at a fixed base.	descendTo
+13.5	lemma	The successor response hits the current request and strengthens its predecessor.	descend_step
+13.6	theorem	Under countable closure a simultaneous refinement of representatives from all requests exists below any base.	meet_below
+13.6	theorem	Countably many dense open sets have dense intersection in a countably closed order.	meet_open
+13.7	definition	The principal family consists of conditions weaker than or equal to the generator.	fixedAbove
+13.7	proposition	The upper cone of a condition is a forcing filter.	principal_filter
+13.7	proposition	Countable closure supplies a principal filter through a base meeting the dense schedule.	principal_schedule
+13.8	exercise	Test whether the chain condition ensures a principal solution of the tail schedule.	principal_impossible reverse_ccc
+13.8	solution	A generator hitting all the tails would itself be in their intersection.	principal_impossible
+13.8	solution	Reversal leaves the natural order countable and therefore ccc.	reverse_ccc
+13.9	exercise	Decide a sequence of persistent tests at a common refinement.	decision_down simultaneous
+13.9	definition	A stable test stays true at every stronger condition.	StableTest
+13.9	lemma	The decision set of a stable test is downward closed on both sides.	decision_down
+13.9	solution	Simultaneous decisions are dense by the countable intersection theorem.	simultaneous
+13.10	definition	A digit test asks for forced membership of a guarded finite ordinal in a name.	bitQuery
+13.10	definition	A settled name has a decision at every finite ordinal position.	Settled
+13.10	proposition	The digit tests persist and their simultaneous decision set is dense under countable closure.	settle_dense
+13.11	lemma	A positive digit at an accepted condition gives membership in the evaluated name.	bit_positive
+13.11	lemma	A refuted digit at an accepted condition precludes membership by directedness and atomic truth.	bit_negative
+13.12	exercise	Decode a settled name through an accepted condition under the specified atomic tests.	read_settled
+13.12	definition	The classical answer sequence records positive forced membership at the selected condition.	answerBits
+13.12	solution	Both Boolean cases identify the decoded digits with the answer sequence at a settled condition.	read_settled
+13.13	theorem	One refinement and one sequence work for all eligible filters accepting the refinement.	uniform_bits_below
+13.14	exercise	Find a common digit witness in a previously specified generic filter.	listed_decisions
+13.14	solution	Listing the settling set provides an accepted condition realizing the reading.	listed_decisions
+13.15	definition	A forcing atom has pairwise compatible extensions.	IsForcingAtom
+13.15	lemma	Atomicity passes to every stronger condition.	atom_below
+13.15	lemma	Forced membership at an extension of an atom lifts to the atom by the dense criterion.	atom_mem
+13.15	corollary	An atom settles all digit tests at any guard and name.	atom_settles
+13.16	definition	The cone of extensions records the comparison with its base.	ConeBelow
+13.16	definition	A splitting rule assigns two incompatible children below each node in the cone.	SplitFrom
+13.16	lemma	A cone with no atoms has a pair of incompatible children at every node.	fork_exists
+13.17	construction	Choose one binary splitting rule throughout the atomless cone.	split_exists
+13.17	definition	The recursive path follows the bit at the current depth from the fixed base.	splitPath
+13.17	lemma	Every path in a splitting rule is descending.	path_falls
+13.18	exercise	Recover a Boolean input from compatibility of two siblings.	fork_recovers
+13.18	solution	Each mixed bit pair violates the sibling incompatibility test, with comparisons reversed in one case.	fork_recovers
+13.19	proposition	A common lower bound for two paths recovers agreement of all states and all input bits.	shared_path
+13.20	exercise	Determine the range and injectivity properties of an assignment of path bounds.	path_antichain
+13.20	lemma	Compatibility of two assigned bounds recovers equality of the original sequences.	path_antichain
+13.20	solution	The range of chosen bounds is an antichain and the assignment is injective.	path_antichain
+13.21	theorem	A countably closed order with a splitting rule on a cone violates the countable chain condition.	split_breaks_ccc
+13.22	exercise	Find a countable maximal antichain of atoms from closure and the chain condition.	atoms_dense countable_atoms
+13.22	solution	An atomless cone would contradict the countable chain condition under closure.	atoms_dense
+13.22	corollary	Thinning the dense family of atoms gives a countable maximal antichain of atoms.	countable_atoms
+13.23	exercise	Construct a filter at an atom meeting every prescribed dense request without a size restriction.	atom_generic
+13.23	solution	The compatibility family of an atom is a directed filter containing it and meets every dense set.	atom_generic
+13.24	theorem	One countable maximal antichain of atoms indexes simultaneous readings of all admitted names.	countable_readings
+13.24	proposition	The canonical compatibility filter realizes every column of its own row.	countable_readings
+13.24	proposition	A generic filter for the enlarged catalogue realizes one accepted row uniformly across the entire name domain.	countable_readings

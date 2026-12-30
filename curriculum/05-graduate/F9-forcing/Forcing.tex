@@ -2,7 +2,7 @@
 \usepackage[paperwidth=204mm,paperheight=269mm,inner=19mm,outer=17mm,top=15mm,bottom=14mm]{geometry}
 \usepackage{fontspec,xcolor,fancyvrb}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={Forcing — Cohen reals and the countable chain condition},pdfauthor={AItoBit}}
+\hypersetup{pdftitle={Forcing — Cohen reals, chain conditions and closure},pdfauthor={AItoBit}}
 \setmainfont{DejaVu Serif}
 \setsansfont{DejaVu Sans}
 \setmonofont[Ligatures=NoCommon]{DejaVu Sans Mono}
@@ -23,8 +23,8 @@ Working draft\quad / \quad Graduate foundations\hfill\thepage}\clearpage}
 \topline{GRADUATE FOUNDATIONS}
 \vspace{7mm}
 {\fontsize{44}{52}\selectfont\bfseries Forcing\par}
-{\Large\color{sea} Cohen reals and the countable chain condition\par}
-{\sffamily Chapters 1–12 \quad / \quad Working draft \quad / \quad English and Lean 4\par}
+{\Large\color{sea} Cohen reals, chain conditions and closure\par}
+{\sffamily Chapters 1–13 \quad / \quad Working draft \quad / \quad English and Lean 4\par}
 \vspace{4mm}
 {\Large\bfseries How much can a finite record tell us?\par}
 The first two bits of a sequence are 0 and 1. The next bit can still go either way. By keeping track of which decisions survive further observations, we can build a single infinite object that answers an entire list of requests.
@@ -42,7 +42,7 @@ The first two bits of a sequence are 0 and 1. The next bit can still go either w
 Sections 1.2 and 1.7 verify the example and the general splitting rule.}
 \end{center}
 {\large\bfseries Reading paths\par}
-This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves tests between orders. Chapters 6 and 7 evaluate names. Chapter 8 proves atomic truth. Chapter 9 proves the forcing theorem. Chapter 10 tests axioms. Chapter 11 constructs a Cohen real. Chapter 12 counts possible values.\par
+This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves tests between orders. Chapters 6 and 7 evaluate names. Chapter 8 proves atomic truth. Chapter 9 proves the forcing theorem. Chapter 10 tests axioms. Chapters 11–13 study Cohen reals, antichains and closure.\par
 For each exercise, pause at the question before trying the hints. Compare your proof with the solution and then trace how the Lean proof uses each hypothesis. The stars indicate increasing difficulty on a six-point scale.\par
 {\large\bfseries Replaying the proofs\par}
 Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import Std}, \texttt{import Mathlib.Order.Ideal}, \texttt{import Mathlib.Data.W.Basic}, \texttt{import Mathlib.SetTheory.ZFC.PSet} and \texttt{import Mathlib.SetTheory.ZFC.Basic}, then open \texttt{namespace MathBooks.Forcing}. Read the code blocks in order and close with \texttt{end MathBooks.Forcing}.
@@ -53,404 +53,430 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
 \begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
 
 \vspace{5pt}{\sffamily\bfseries\color{sea}1. Finite information}\par\vspace{3pt}
-\hyperlink{sec1.1}{\makebox[37pt][l]{1.1}What a finite observation decides\hfill 16}\par
-\hyperlink{sec1.2}{\makebox[37pt][l]{1.2}Two futures for one observation\hfill 17}\par
-\hyperlink{sec1.3}{\makebox[37pt][l]{1.3}Why the order points backwards\hfill 18}\par
-\hyperlink{sec1.4}{\makebox[37pt][l]{1.4}Reading the order on cylinders\hfill 19}\par
-\hyperlink{sec1.5}{\makebox[37pt][l]{1.5}A branch through every condition\hfill 20}\par
-\hyperlink{sec1.6}{\makebox[37pt][l]{1.6}The exact test for an atomic decision\hfill 21}\par
-\hyperlink{sec1.7}{\makebox[37pt][l]{1.7}Splitting a condition\hfill 22}\par
-\hyperlink{sec1.8}{\makebox[37pt][l]{1.8}Exercise. When do cylinders intersect?\hfill 23}\par
-\hyperlink{sec1.9}{\makebox[37pt][l]{1.9}Exercise. Does failure force the opposite?\hfill 24}\par
+\hyperlink{sec1.1}{\makebox[37pt][l]{1.1}What a finite observation decides\hfill 17}\par
+\hyperlink{sec1.2}{\makebox[37pt][l]{1.2}Two futures for one observation\hfill 18}\par
+\hyperlink{sec1.3}{\makebox[37pt][l]{1.3}Why the order points backwards\hfill 19}\par
+\hyperlink{sec1.4}{\makebox[37pt][l]{1.4}Reading the order on cylinders\hfill 20}\par
+\hyperlink{sec1.5}{\makebox[37pt][l]{1.5}A branch through every condition\hfill 21}\par
+\hyperlink{sec1.6}{\makebox[37pt][l]{1.6}The exact test for an atomic decision\hfill 22}\par
+\hyperlink{sec1.7}{\makebox[37pt][l]{1.7}Splitting a condition\hfill 23}\par
+\hyperlink{sec1.8}{\makebox[37pt][l]{1.8}Exercise. When do cylinders intersect?\hfill 24}\par
+\hyperlink{sec1.9}{\makebox[37pt][l]{1.9}Exercise. Does failure force the opposite?\hfill 25}\par
 \vspace{5pt}{\sffamily\bfseries\color{sea}2. Meeting countably many requests}\par\vspace{3pt}
-\hyperlink{sec2.1}{\makebox[37pt][l]{2.1}A finite response to any one request\hfill 25}\par
-\hyperlink{sec2.2}{\makebox[37pt][l]{2.2}Exercise. Two dense sets with empty intersection\hfill 26}\par
-\hyperlink{sec2.3}{\makebox[37pt][l]{2.3}A schedule that cannot stall\hfill 27}\par
-\hyperlink{sec2.4}{\makebox[37pt][l]{2.4}The invariant across two stages\hfill 28}\par
-\hyperlink{sec2.5}{\makebox[37pt][l]{2.5}Reading the infinite branch\hfill 29}\par
-\hyperlink{sec2.6}{\makebox[37pt][l]{2.6}The countable dense set lemma\hfill 30}\par
-\hyperlink{sec2.7}{\makebox[37pt][l]{2.7}Avoiding a prescribed branch\hfill 31}\par
-\hyperlink{sec2.8}{\makebox[37pt][l]{2.8}Exercise. Escaping an entire catalogue\hfill 32}\par
-\hyperlink{sec2.9}{\makebox[37pt][l]{2.9}A filter of observations\hfill 33}\par
-\hyperlink{sec2.10}{\makebox[37pt][l]{2.10}Exercise. A generic filter for a given list\hfill 34}\par
+\hyperlink{sec2.1}{\makebox[37pt][l]{2.1}A finite response to any one request\hfill 26}\par
+\hyperlink{sec2.2}{\makebox[37pt][l]{2.2}Exercise. Two dense sets with empty intersection\hfill 27}\par
+\hyperlink{sec2.3}{\makebox[37pt][l]{2.3}A schedule that cannot stall\hfill 28}\par
+\hyperlink{sec2.4}{\makebox[37pt][l]{2.4}The invariant across two stages\hfill 29}\par
+\hyperlink{sec2.5}{\makebox[37pt][l]{2.5}Reading the infinite branch\hfill 30}\par
+\hyperlink{sec2.6}{\makebox[37pt][l]{2.6}The countable dense set lemma\hfill 31}\par
+\hyperlink{sec2.7}{\makebox[37pt][l]{2.7}Avoiding a prescribed branch\hfill 32}\par
+\hyperlink{sec2.8}{\makebox[37pt][l]{2.8}Exercise. Escaping an entire catalogue\hfill 33}\par
+\hyperlink{sec2.9}{\makebox[37pt][l]{2.9}A filter of observations\hfill 34}\par
+\hyperlink{sec2.10}{\makebox[37pt][l]{2.10}Exercise. A generic filter for a given list\hfill 35}\par
 \vspace{5pt}{\sffamily\bfseries\color{sea}3. Recovering a branch from a filter}\par\vspace{3pt}
-\hyperlink{sec3.1}{\makebox[37pt][l]{3.1}Agreement before existence\hfill 35}\par
-\hyperlink{sec3.2}{\makebox[37pt][l]{3.2}Enough information for every bit\hfill 36}\par
-\hyperlink{sec3.3}{\makebox[37pt][l]{3.3}Reading with arbitrary witnesses\hfill 37}\par
-\hyperlink{sec3.4}{\makebox[37pt][l]{3.4}The missing inclusion\hfill 38}\par
-\hyperlink{sec3.5}{\makebox[37pt][l]{3.5}Exercise. A filter that stops\hfill 39}\par
-\hyperlink{sec3.6}{\makebox[37pt][l]{3.6}Uniqueness without synchronized choices\hfill 40}\par
-\hyperlink{sec3.7}{\makebox[37pt][l]{3.7}Exercise. What counts as a generic branch?\hfill 41}\par
-\hyperlink{sec3.8}{\makebox[37pt][l]{3.8}Reversing the convention in Mathlib\hfill 42}\par
-\hyperlink{sec3.9}{\makebox[37pt][l]{3.9}From ideals to filters\hfill 43}\par
-\hyperlink{sec3.10}{\makebox[37pt][l]{3.10}The Rasiowa–Sikorski lemma\hfill 44}\par
+\hyperlink{sec3.1}{\makebox[37pt][l]{3.1}Agreement before existence\hfill 36}\par
+\hyperlink{sec3.2}{\makebox[37pt][l]{3.2}Enough information for every bit\hfill 37}\par
+\hyperlink{sec3.3}{\makebox[37pt][l]{3.3}Reading with arbitrary witnesses\hfill 38}\par
+\hyperlink{sec3.4}{\makebox[37pt][l]{3.4}The missing inclusion\hfill 39}\par
+\hyperlink{sec3.5}{\makebox[37pt][l]{3.5}Exercise. A filter that stops\hfill 40}\par
+\hyperlink{sec3.6}{\makebox[37pt][l]{3.6}Uniqueness without synchronized choices\hfill 41}\par
+\hyperlink{sec3.7}{\makebox[37pt][l]{3.7}Exercise. What counts as a generic branch?\hfill 42}\par
+\hyperlink{sec3.8}{\makebox[37pt][l]{3.8}Reversing the convention in Mathlib\hfill 43}\par
+\hyperlink{sec3.9}{\makebox[37pt][l]{3.9}From ideals to filters\hfill 44}\par
+\hyperlink{sec3.10}{\makebox[37pt][l]{3.10}The Rasiowa–Sikorski lemma\hfill 45}\par
 \endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
 \vspace{5pt}{\sffamily\bfseries\color{sea}4. External enumerations}\par\vspace{3pt}
-\hyperlink{sec4.1}{\makebox[37pt][l]{4.1}Who gets to write the list?\hfill 45}\par
-\hyperlink{sec4.2}{\makebox[37pt][l]{4.2}What a blank entry requests\hfill 46}\par
-\hyperlink{sec4.3}{\makebox[37pt][l]{4.3}Screening preserves the construction\hfill 47}\par
-\hyperlink{sec4.4}{\makebox[37pt][l]{4.4}From a covering list to the family\hfill 48}\par
-\hyperlink{sec4.5}{\makebox[37pt][l]{4.5}Exercise. When does the converse hold?\hfill 49}\par
-\hyperlink{sec4.6}{\makebox[37pt][l]{4.6}Empty and repeated entries\hfill 50}\par
-\hyperlink{sec4.7}{\makebox[37pt][l]{4.7}Countable codes need no first element\hfill 51}\par
-\hyperlink{sec4.8}{\makebox[37pt][l]{4.8}Genericity over interpreted codes\hfill 52}\par
-\hyperlink{sec4.9}{\makebox[37pt][l]{4.9}Exercise. The cost of an extra entry\hfill 53}\par
-\hyperlink{sec4.10}{\makebox[37pt][l]{4.10}A witness against the converse\hfill 54}\par
-\hyperlink{sec4.11}{\makebox[37pt][l]{4.11}A diagonal test for internal lists\hfill 55}\par
-\hyperlink{sec4.12}{\makebox[37pt][l]{4.12}Exercise. A collection with an outside list\hfill 56}\par
-\hyperlink{sec4.13}{\makebox[37pt][l]{4.13}A generic branch escapes the old collection\hfill 57}\par
+\hyperlink{sec4.1}{\makebox[37pt][l]{4.1}Who gets to write the list?\hfill 46}\par
+\hyperlink{sec4.2}{\makebox[37pt][l]{4.2}What a blank entry requests\hfill 47}\par
+\hyperlink{sec4.3}{\makebox[37pt][l]{4.3}Screening preserves the construction\hfill 48}\par
+\hyperlink{sec4.4}{\makebox[37pt][l]{4.4}From a covering list to the family\hfill 49}\par
+\hyperlink{sec4.5}{\makebox[37pt][l]{4.5}Exercise. When does the converse hold?\hfill 50}\par
+\hyperlink{sec4.6}{\makebox[37pt][l]{4.6}Empty and repeated entries\hfill 51}\par
+\hyperlink{sec4.7}{\makebox[37pt][l]{4.7}Countable codes need no first element\hfill 52}\par
+\hyperlink{sec4.8}{\makebox[37pt][l]{4.8}Genericity over interpreted codes\hfill 53}\par
+\hyperlink{sec4.9}{\makebox[37pt][l]{4.9}Exercise. The cost of an extra entry\hfill 54}\par
+\hyperlink{sec4.10}{\makebox[37pt][l]{4.10}A witness against the converse\hfill 55}\par
+\hyperlink{sec4.11}{\makebox[37pt][l]{4.11}A diagonal test for internal lists\hfill 56}\par
+\hyperlink{sec4.12}{\makebox[37pt][l]{4.12}Exercise. A collection with an outside list\hfill 57}\par
+\hyperlink{sec4.13}{\makebox[37pt][l]{4.13}A generic branch escapes the old collection\hfill 58}\par
 \vspace{5pt}{\sffamily\bfseries\color{sea}5. Local density and dense embeddings}\par\vspace{3pt}
-\hyperlink{sec5.1}{\makebox[37pt][l]{5.1}A promise made below one condition\hfill 58}\par
-\hyperlink{sec5.2}{\makebox[37pt][l]{5.2}Making a local requirement global\hfill 59}\par
-\hyperlink{sec5.3}{\makebox[37pt][l]{5.3}Why a filter cannot escape\hfill 60}\par
-\hyperlink{sec5.4}{\makebox[37pt][l]{5.4}Local Rasiowa–Sikorski\hfill 61}\par
-\hyperlink{sec5.5}{\makebox[37pt][l]{5.5}Exercise. Outside is too large\hfill 62}\par
-\hyperlink{sec5.6}{\makebox[37pt][l]{5.6}Predensity\hfill 63}\par
-\hyperlink{sec5.7}{\makebox[37pt][l]{5.7}Countably many predense families\hfill 64}\par
-\hyperlink{sec5.8}{\makebox[37pt][l]{5.8}Exercise. The difference between the two tests\hfill 65}\par
-\hyperlink{sec5.9}{\makebox[37pt][l]{5.9}Changing the presentation\hfill 66}\par
-\hyperlink{sec5.10}{\makebox[37pt][l]{5.10}Directedness survives lifting\hfill 67}\par
-\hyperlink{sec5.11}{\makebox[37pt][l]{5.11}Moving a dense test\hfill 68}\par
-\hyperlink{sec5.12}{\makebox[37pt][l]{5.12}One filter for all the translated tests\hfill 69}\par
-\hyperlink{sec5.13}{\makebox[37pt][l]{5.13}Exercise. Failure of the direct inverse image\hfill 70}\par
-\hyperlink{sec5.14}{\makebox[37pt][l]{5.14}A condition inside the filter\hfill 71}\par
-\hyperlink{sec5.15}{\makebox[37pt][l]{5.15}Directedness of the trace\hfill 72}\par
-\hyperlink{sec5.16}{\makebox[37pt][l]{5.16}Exercise. A dense image can miss the filter\hfill 73}\par
-\hyperlink{sec5.17}{\makebox[37pt][l]{5.17}A sufficient list of tests\hfill 74}\par
-\hyperlink{sec5.18}{\makebox[37pt][l]{5.18}Recovering a filter on a countable target\hfill 75}\par
+\hyperlink{sec5.1}{\makebox[37pt][l]{5.1}A promise made below one condition\hfill 59}\par
+\hyperlink{sec5.2}{\makebox[37pt][l]{5.2}Making a local requirement global\hfill 60}\par
+\hyperlink{sec5.3}{\makebox[37pt][l]{5.3}Why a filter cannot escape\hfill 61}\par
+\hyperlink{sec5.4}{\makebox[37pt][l]{5.4}Local Rasiowa–Sikorski\hfill 62}\par
+\hyperlink{sec5.5}{\makebox[37pt][l]{5.5}Exercise. Outside is too large\hfill 63}\par
+\hyperlink{sec5.6}{\makebox[37pt][l]{5.6}Predensity\hfill 64}\par
+\hyperlink{sec5.7}{\makebox[37pt][l]{5.7}Countably many predense families\hfill 65}\par
+\hyperlink{sec5.8}{\makebox[37pt][l]{5.8}Exercise. The difference between the two tests\hfill 66}\par
+\hyperlink{sec5.9}{\makebox[37pt][l]{5.9}Changing the presentation\hfill 67}\par
+\hyperlink{sec5.10}{\makebox[37pt][l]{5.10}Directedness survives lifting\hfill 68}\par
+\hyperlink{sec5.11}{\makebox[37pt][l]{5.11}Moving a dense test\hfill 69}\par
+\hyperlink{sec5.12}{\makebox[37pt][l]{5.12}One filter for all the translated tests\hfill 70}\par
+\hyperlink{sec5.13}{\makebox[37pt][l]{5.13}Exercise. Failure of the direct inverse image\hfill 71}\par
+\hyperlink{sec5.14}{\makebox[37pt][l]{5.14}A condition inside the filter\hfill 72}\par
+\hyperlink{sec5.15}{\makebox[37pt][l]{5.15}Directedness of the trace\hfill 73}\par
+\hyperlink{sec5.16}{\makebox[37pt][l]{5.16}Exercise. A dense image can miss the filter\hfill 74}\par
+\hyperlink{sec5.17}{\makebox[37pt][l]{5.17}A sufficient list of tests\hfill 75}\par
+\hyperlink{sec5.18}{\makebox[37pt][l]{5.18}Recovering a filter on a countable target\hfill 76}\par
 \endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
-\hyperlink{sec5.19}{\makebox[37pt][l]{5.19}What does a code describe?\hfill 76}\par
-\hyperlink{sec5.20}{\makebox[37pt][l]{5.20}From an internal witness to an external one\hfill 77}\par
-\hyperlink{sec5.21}{\makebox[37pt][l]{5.21}Which witnesses can be brought back?\hfill 78}\par
-\hyperlink{sec5.22}{\makebox[37pt][l]{5.22}A two-way density test\hfill 79}\par
-\hyperlink{sec5.23}{\makebox[37pt][l]{5.23}Exercise. How much exactness is enough?\hfill 80}\par
-\hyperlink{sec5.24}{\makebox[37pt][l]{5.24}A generic filter for the decoded requests\hfill 81}\par
-\hyperlink{sec5.25}{\makebox[37pt][l]{5.25}Where the quantifiers range\hfill 82}\par
-\hyperlink{sec5.26}{\makebox[37pt][l]{5.26}Reading a bounded search\hfill 83}\par
-\hyperlink{sec5.27}{\makebox[37pt][l]{5.27}Bringing the witness inside\hfill 84}\par
-\hyperlink{sec5.28}{\makebox[37pt][l]{5.28}Exercise. A missing starting point\hfill 85}\par
-\hyperlink{sec5.29}{\makebox[37pt][l]{5.29}One filter for all the available parameters\hfill 86}\par
+\hyperlink{sec5.19}{\makebox[37pt][l]{5.19}What does a code describe?\hfill 77}\par
+\hyperlink{sec5.20}{\makebox[37pt][l]{5.20}From an internal witness to an external one\hfill 78}\par
+\hyperlink{sec5.21}{\makebox[37pt][l]{5.21}Which witnesses can be brought back?\hfill 79}\par
+\hyperlink{sec5.22}{\makebox[37pt][l]{5.22}A two-way density test\hfill 80}\par
+\hyperlink{sec5.23}{\makebox[37pt][l]{5.23}Exercise. How much exactness is enough?\hfill 81}\par
+\hyperlink{sec5.24}{\makebox[37pt][l]{5.24}A generic filter for the decoded requests\hfill 82}\par
+\hyperlink{sec5.25}{\makebox[37pt][l]{5.25}Where the quantifiers range\hfill 83}\par
+\hyperlink{sec5.26}{\makebox[37pt][l]{5.26}Reading a bounded search\hfill 84}\par
+\hyperlink{sec5.27}{\makebox[37pt][l]{5.27}Bringing the witness inside\hfill 85}\par
+\hyperlink{sec5.28}{\makebox[37pt][l]{5.28}Exercise. A missing starting point\hfill 86}\par
+\hyperlink{sec5.29}{\makebox[37pt][l]{5.29}One filter for all the available parameters\hfill 87}\par
 \vspace{5pt}{\sffamily\bfseries\color{sea}6. Names and well-founded recursion}\par\vspace{3pt}
-\hyperlink{sec6.1}{\makebox[37pt][l]{6.1}A label on a door\hfill 87}\par
-\hyperlink{sec6.2}{\makebox[37pt][l]{6.2}Two labels may show the same member\hfill 88}\par
-\hyperlink{sec6.3}{\makebox[37pt][l]{6.3}A condition on each edge\hfill 89}\par
-\hyperlink{sec6.4}{\makebox[37pt][l]{6.4}Evaluating a name\hfill 90}\par
-\hyperlink{sec6.5}{\makebox[37pt][l]{6.5}Reading a membership claim in both directions\hfill 91}\par
-\hyperlink{sec6.6}{\makebox[37pt][l]{6.6}When does a box stay empty?\hfill 92}\par
-\hyperlink{sec6.7}{\makebox[37pt][l]{6.7}Returning to the single door\hfill 93}\par
-\hyperlink{sec6.8}{\makebox[37pt][l]{6.8}Exercise. Reconstruct the predicate\hfill 94}\par
-\hyperlink{sec6.9}{\makebox[37pt][l]{6.9}Exercise. A disjunction with two edges\hfill 95}\par
-\hyperlink{sec6.10}{\makebox[37pt][l]{6.10}What can be proved by induction on a name?\hfill 96}\par
-\hyperlink{sec6.11}{\makebox[37pt][l]{6.11}How many tests matter?\hfill 97}\par
-\hyperlink{sec6.12}{\makebox[37pt][l]{6.12}Locality of evaluation\hfill 98}\par
-\hyperlink{sec6.13}{\makebox[37pt][l]{6.13}Exercise. A hidden difference\hfill 99}\par
-\hyperlink{sec6.14}{\makebox[37pt][l]{6.14}Changing the guard language\hfill 100}\par
-\hyperlink{sec6.15}{\makebox[37pt][l]{6.15}Pulling the selector back\hfill 101}\par
-\hyperlink{sec6.16}{\makebox[37pt][l]{6.16}One translation or two?\hfill 102}\par
-\hyperlink{sec6.17}{\makebox[37pt][l]{6.17}Transport with a local hypothesis\hfill 103}\par
-\hyperlink{sec6.18}{\makebox[37pt][l]{6.18}Adding a selected edge\hfill 104}\par
-\hyperlink{sec6.19}{\makebox[37pt][l]{6.19}A family with only leaves\hfill 105}\par
-\hyperlink{sec6.20}{\makebox[37pt][l]{6.20}Exercise. Can a member disappear?\hfill 106}\par
-\hyperlink{sec6.21}{\makebox[37pt][l]{6.21}Direct subnames and accessibility\hfill 107}\par
-\hyperlink{sec6.22}{\makebox[37pt][l]{6.22}The set represented by a display\hfill 108}\par
-\hyperlink{sec6.23}{\makebox[37pt][l]{6.23}Uniqueness from membership alone\hfill 109}\par
-\hyperlink{sec6.24}{\makebox[37pt][l]{6.24}The leaf and the gate\hfill 110}\par
-\hyperlink{sec6.25}{\makebox[37pt][l]{6.25}Opening a gate\hfill 111}\par
-\hyperlink{sec6.26}{\makebox[37pt][l]{6.26}A commuting square for dense maps\hfill 112}\par
-\hyperlink{sec6.27}{\makebox[37pt][l]{6.27}A member disappears\hfill 113}\par
-\hyperlink{sec6.28}{\makebox[37pt][l]{6.28}Exercise. Enlarging the filter\hfill 114}\par
+\hyperlink{sec6.1}{\makebox[37pt][l]{6.1}A label on a door\hfill 88}\par
+\hyperlink{sec6.2}{\makebox[37pt][l]{6.2}Two labels may show the same member\hfill 89}\par
+\hyperlink{sec6.3}{\makebox[37pt][l]{6.3}A condition on each edge\hfill 90}\par
+\hyperlink{sec6.4}{\makebox[37pt][l]{6.4}Evaluating a name\hfill 91}\par
+\hyperlink{sec6.5}{\makebox[37pt][l]{6.5}Reading a membership claim in both directions\hfill 92}\par
+\hyperlink{sec6.6}{\makebox[37pt][l]{6.6}When does a box stay empty?\hfill 93}\par
+\hyperlink{sec6.7}{\makebox[37pt][l]{6.7}Returning to the single door\hfill 94}\par
+\hyperlink{sec6.8}{\makebox[37pt][l]{6.8}Exercise. Reconstruct the predicate\hfill 95}\par
+\hyperlink{sec6.9}{\makebox[37pt][l]{6.9}Exercise. A disjunction with two edges\hfill 96}\par
+\hyperlink{sec6.10}{\makebox[37pt][l]{6.10}What can be proved by induction on a name?\hfill 97}\par
+\hyperlink{sec6.11}{\makebox[37pt][l]{6.11}How many tests matter?\hfill 98}\par
+\hyperlink{sec6.12}{\makebox[37pt][l]{6.12}Locality of evaluation\hfill 99}\par
+\hyperlink{sec6.13}{\makebox[37pt][l]{6.13}Exercise. A hidden difference\hfill 100}\par
+\hyperlink{sec6.14}{\makebox[37pt][l]{6.14}Changing the guard language\hfill 101}\par
+\hyperlink{sec6.15}{\makebox[37pt][l]{6.15}Pulling the selector back\hfill 102}\par
+\hyperlink{sec6.16}{\makebox[37pt][l]{6.16}One translation or two?\hfill 103}\par
+\hyperlink{sec6.17}{\makebox[37pt][l]{6.17}Transport with a local hypothesis\hfill 104}\par
+\hyperlink{sec6.18}{\makebox[37pt][l]{6.18}Adding a selected edge\hfill 105}\par
+\hyperlink{sec6.19}{\makebox[37pt][l]{6.19}A family with only leaves\hfill 106}\par
+\hyperlink{sec6.20}{\makebox[37pt][l]{6.20}Exercise. Can a member disappear?\hfill 107}\par
+\hyperlink{sec6.21}{\makebox[37pt][l]{6.21}Direct subnames and accessibility\hfill 108}\par
+\hyperlink{sec6.22}{\makebox[37pt][l]{6.22}The set represented by a display\hfill 109}\par
+\hyperlink{sec6.23}{\makebox[37pt][l]{6.23}Uniqueness from membership alone\hfill 110}\par
+\hyperlink{sec6.24}{\makebox[37pt][l]{6.24}The leaf and the gate\hfill 111}\par
+\hyperlink{sec6.25}{\makebox[37pt][l]{6.25}Opening a gate\hfill 112}\par
+\hyperlink{sec6.26}{\makebox[37pt][l]{6.26}A commuting square for dense maps\hfill 113}\par
+\hyperlink{sec6.27}{\makebox[37pt][l]{6.27}A member disappears\hfill 114}\par
+\hyperlink{sec6.28}{\makebox[37pt][l]{6.28}Exercise. Enlarging the filter\hfill 115}\par
 \endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
 \vspace{5pt}{\sffamily\bfseries\color{sea}7. Check names and the generic object}\par\vspace{3pt}
-\hyperlink{sec7.1}{\makebox[37pt][l]{7.1}Seeing the members of an old set\hfill 115}\par
-\hyperlink{sec7.2}{\makebox[37pt][l]{7.2}One label throughout the tree\hfill 116}\par
-\hyperlink{sec7.3}{\makebox[37pt][l]{7.3}The check name\hfill 117}\par
-\hyperlink{sec7.4}{\makebox[37pt][l]{7.4}Exercise. A missing guard\hfill 118}\par
-\hyperlink{sec7.5}{\makebox[37pt][l]{7.5}An alternative without a greatest condition\hfill 119}\par
-\hyperlink{sec7.6}{\makebox[37pt][l]{7.6}A set selected by conditions\hfill 120}\par
-\hyperlink{sec7.7}{\makebox[37pt][l]{7.7}The canonical name for a family\hfill 121}\par
-\hyperlink{sec7.8}{\makebox[37pt][l]{7.8}Exercise. Losing the identity of a condition\hfill 122}\par
-\hyperlink{sec7.9}{\makebox[37pt][l]{7.9}Realizing the generic name\hfill 123}\par
-\hyperlink{sec7.10}{\makebox[37pt][l]{7.10}Building a supply of distinct tags\hfill 124}\par
-\hyperlink{sec7.11}{\makebox[37pt][l]{7.11}From encodings to sets\hfill 125}\par
-\hyperlink{sec7.12}{\makebox[37pt][l]{7.12}A name for the positions that are on\hfill 126}\par
-\hyperlink{sec7.13}{\makebox[37pt][l]{7.13}Reading a single bit\hfill 127}\par
-\hyperlink{sec7.14}{\makebox[37pt][l]{7.14}Exercise. A left inverse\hfill 128}\par
-\hyperlink{sec7.15}{\makebox[37pt][l]{7.15}Exercise. Avoiding an arbitrary list of sets\hfill 129}\par
+\hyperlink{sec7.1}{\makebox[37pt][l]{7.1}Seeing the members of an old set\hfill 116}\par
+\hyperlink{sec7.2}{\makebox[37pt][l]{7.2}One label throughout the tree\hfill 117}\par
+\hyperlink{sec7.3}{\makebox[37pt][l]{7.3}The check name\hfill 118}\par
+\hyperlink{sec7.4}{\makebox[37pt][l]{7.4}Exercise. A missing guard\hfill 119}\par
+\hyperlink{sec7.5}{\makebox[37pt][l]{7.5}An alternative without a greatest condition\hfill 120}\par
+\hyperlink{sec7.6}{\makebox[37pt][l]{7.6}A set selected by conditions\hfill 121}\par
+\hyperlink{sec7.7}{\makebox[37pt][l]{7.7}The canonical name for a family\hfill 122}\par
+\hyperlink{sec7.8}{\makebox[37pt][l]{7.8}Exercise. Losing the identity of a condition\hfill 123}\par
+\hyperlink{sec7.9}{\makebox[37pt][l]{7.9}Realizing the generic name\hfill 124}\par
+\hyperlink{sec7.10}{\makebox[37pt][l]{7.10}Building a supply of distinct tags\hfill 125}\par
+\hyperlink{sec7.11}{\makebox[37pt][l]{7.11}From encodings to sets\hfill 126}\par
+\hyperlink{sec7.12}{\makebox[37pt][l]{7.12}A name for the positions that are on\hfill 127}\par
+\hyperlink{sec7.13}{\makebox[37pt][l]{7.13}Reading a single bit\hfill 128}\par
+\hyperlink{sec7.14}{\makebox[37pt][l]{7.14}Exercise. A left inverse\hfill 129}\par
+\hyperlink{sec7.15}{\makebox[37pt][l]{7.15}Exercise. Avoiding an arbitrary list of sets\hfill 130}\par
 \vspace{5pt}{\sffamily\bfseries\color{sea}8. Atomic forcing}\par\vspace{3pt}
-\hyperlink{sec8.1}{\makebox[37pt][l]{8.1}What does a condition guarantee?\hfill 130}\par
-\hyperlink{sec8.2}{\makebox[37pt][l]{8.2}The induction hypothesis must face both ways\hfill 131}\par
-\hyperlink{sec8.3}{\makebox[37pt][l]{8.3}Two nested inductions\hfill 132}\par
-\hyperlink{sec8.4}{\makebox[37pt][l]{8.4}Exercise. What must decrease?\hfill 133}\par
-\hyperlink{sec8.5}{\makebox[37pt][l]{8.5}Membership needs a dense supply of witnesses\hfill 134}\par
-\hyperlink{sec8.6}{\makebox[37pt][l]{8.6}Equality compares potential members\hfill 135}\par
-\hyperlink{sec8.7}{\makebox[37pt][l]{8.7}Recovering the membership equation\hfill 136}\par
-\hyperlink{sec8.8}{\makebox[37pt][l]{8.8}Exercise. Symmetry before reflexivity\hfill 137}\par
-\hyperlink{sec8.9}{\makebox[37pt][l]{8.9}Information persists\hfill 138}\par
-\hyperlink{sec8.10}{\makebox[37pt][l]{8.10}Exercise. Is dense membership enough?\hfill 139}\par
-\hyperlink{sec8.11}{\makebox[37pt][l]{8.11}Dense equality suffices too\hfill 140}\par
+\hyperlink{sec8.1}{\makebox[37pt][l]{8.1}What does a condition guarantee?\hfill 131}\par
+\hyperlink{sec8.2}{\makebox[37pt][l]{8.2}The induction hypothesis must face both ways\hfill 132}\par
+\hyperlink{sec8.3}{\makebox[37pt][l]{8.3}Two nested inductions\hfill 133}\par
+\hyperlink{sec8.4}{\makebox[37pt][l]{8.4}Exercise. What must decrease?\hfill 134}\par
+\hyperlink{sec8.5}{\makebox[37pt][l]{8.5}Membership needs a dense supply of witnesses\hfill 135}\par
+\hyperlink{sec8.6}{\makebox[37pt][l]{8.6}Equality compares potential members\hfill 136}\par
+\hyperlink{sec8.7}{\makebox[37pt][l]{8.7}Recovering the membership equation\hfill 137}\par
+\hyperlink{sec8.8}{\makebox[37pt][l]{8.8}Exercise. Symmetry before reflexivity\hfill 138}\par
+\hyperlink{sec8.9}{\makebox[37pt][l]{8.9}Information persists\hfill 139}\par
+\hyperlink{sec8.10}{\makebox[37pt][l]{8.10}Exercise. Is dense membership enough?\hfill 140}\par
+\hyperlink{sec8.11}{\makebox[37pt][l]{8.11}Dense equality suffices too\hfill 141}\par
 \endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
-\hyperlink{sec8.12}{\makebox[37pt][l]{8.12}Reflexivity and the child rule\hfill 141}\par
-\hyperlink{sec8.13}{\makebox[37pt][l]{8.13}Exercise. When is a name forced empty?\hfill 142}\par
-\hyperlink{sec8.14}{\makebox[37pt][l]{8.14}A gate under an active label\hfill 143}\par
-\hyperlink{sec8.15}{\makebox[37pt][l]{8.15}Exercise. Cancel two active gates\hfill 144}\par
-\hyperlink{sec8.16}{\makebox[37pt][l]{8.16}A reachable guard\hfill 145}\par
-\hyperlink{sec8.17}{\makebox[37pt][l]{8.17}Exercise. A filter that reads the wrong answer\hfill 146}\par
-\hyperlink{sec8.18}{\makebox[37pt][l]{8.18}The test a filter needs\hfill 147}\par
-\hyperlink{sec8.19}{\makebox[37pt][l]{8.19}Recovering a slot inside the filter\hfill 148}\par
-\hyperlink{sec8.20}{\makebox[37pt][l]{8.20}Two directions of truth\hfill 149}\par
-\hyperlink{sec8.21}{\makebox[37pt][l]{8.21}Turning failure into persistent failure\hfill 150}\par
-\hyperlink{sec8.22}{\makebox[37pt][l]{8.22}Exercise. An obstruction to equality\hfill 151}\par
-\hyperlink{sec8.23}{\makebox[37pt][l]{8.23}A dense test for equality\hfill 152}\par
-\hyperlink{sec8.24}{\makebox[37pt][l]{8.24}Exactly which requests are used\hfill 153}\par
-\hyperlink{sec8.25}{\makebox[37pt][l]{8.25}Membership from a forcing witness\hfill 154}\par
-\hyperlink{sec8.26}{\makebox[37pt][l]{8.26}Exercise. Recover a membership witness\hfill 155}\par
-\hyperlink{sec8.27}{\makebox[37pt][l]{8.27}Equality from a forcing witness\hfill 156}\par
-\hyperlink{sec8.28}{\makebox[37pt][l]{8.28}Why a counterexample slot cannot occur\hfill 157}\par
-\hyperlink{sec8.29}{\makebox[37pt][l]{8.29}Exercise. Find an equality witness\hfill 158}\par
-\hyperlink{sec8.30}{\makebox[37pt][l]{8.30}The induction step\hfill 159}\par
-\hyperlink{sec8.31}{\makebox[37pt][l]{8.31}The atomic truth lemma\hfill 160}\par
-\hyperlink{sec8.32}{\makebox[37pt][l]{8.32}Listing the tests without listing subsets\hfill 161}\par
-\hyperlink{sec8.33}{\makebox[37pt][l]{8.33}Filters through every condition\hfill 162}\par
-\hyperlink{sec8.34}{\makebox[37pt][l]{8.34}Exercise. From many filters to local density\hfill 163}\par
-\hyperlink{sec8.35}{\makebox[37pt][l]{8.35}What a fixed condition forces\hfill 164}\par
-\hyperlink{sec8.36}{\makebox[37pt][l]{8.36}Exercise. Equality at the base\hfill 165}\par
-\hyperlink{sec8.37}{\makebox[37pt][l]{8.37}Transitivity with a common family\hfill 166}\par
-\hyperlink{sec8.38}{\makebox[37pt][l]{8.38}Substitution in either place\hfill 167}\par
-\hyperlink{sec8.39}{\makebox[37pt][l]{8.39}Exercise. Rule out short membership cycles\hfill 168}\par
-\hyperlink{sec8.40}{\makebox[37pt][l]{8.40}A closed collection of two names\hfill 169}\par
-\hyperlink{sec8.41}{\makebox[37pt][l]{8.41}Reading reachability from filters\hfill 170}\par
-\hyperlink{sec8.42}{\makebox[37pt][l]{8.42}Exercise. Exhibit the missing request\hfill 171}\par
+\hyperlink{sec8.12}{\makebox[37pt][l]{8.12}Reflexivity and the child rule\hfill 142}\par
+\hyperlink{sec8.13}{\makebox[37pt][l]{8.13}Exercise. When is a name forced empty?\hfill 143}\par
+\hyperlink{sec8.14}{\makebox[37pt][l]{8.14}A gate under an active label\hfill 144}\par
+\hyperlink{sec8.15}{\makebox[37pt][l]{8.15}Exercise. Cancel two active gates\hfill 145}\par
+\hyperlink{sec8.16}{\makebox[37pt][l]{8.16}A reachable guard\hfill 146}\par
+\hyperlink{sec8.17}{\makebox[37pt][l]{8.17}Exercise. A filter that reads the wrong answer\hfill 147}\par
+\hyperlink{sec8.18}{\makebox[37pt][l]{8.18}The test a filter needs\hfill 148}\par
+\hyperlink{sec8.19}{\makebox[37pt][l]{8.19}Recovering a slot inside the filter\hfill 149}\par
+\hyperlink{sec8.20}{\makebox[37pt][l]{8.20}Two directions of truth\hfill 150}\par
+\hyperlink{sec8.21}{\makebox[37pt][l]{8.21}Turning failure into persistent failure\hfill 151}\par
+\hyperlink{sec8.22}{\makebox[37pt][l]{8.22}Exercise. An obstruction to equality\hfill 152}\par
+\hyperlink{sec8.23}{\makebox[37pt][l]{8.23}A dense test for equality\hfill 153}\par
+\hyperlink{sec8.24}{\makebox[37pt][l]{8.24}Exactly which requests are used\hfill 154}\par
+\hyperlink{sec8.25}{\makebox[37pt][l]{8.25}Membership from a forcing witness\hfill 155}\par
+\hyperlink{sec8.26}{\makebox[37pt][l]{8.26}Exercise. Recover a membership witness\hfill 156}\par
+\hyperlink{sec8.27}{\makebox[37pt][l]{8.27}Equality from a forcing witness\hfill 157}\par
+\hyperlink{sec8.28}{\makebox[37pt][l]{8.28}Why a counterexample slot cannot occur\hfill 158}\par
+\hyperlink{sec8.29}{\makebox[37pt][l]{8.29}Exercise. Find an equality witness\hfill 159}\par
+\hyperlink{sec8.30}{\makebox[37pt][l]{8.30}The induction step\hfill 160}\par
+\hyperlink{sec8.31}{\makebox[37pt][l]{8.31}The atomic truth lemma\hfill 161}\par
+\hyperlink{sec8.32}{\makebox[37pt][l]{8.32}Listing the tests without listing subsets\hfill 162}\par
+\hyperlink{sec8.33}{\makebox[37pt][l]{8.33}Filters through every condition\hfill 163}\par
+\hyperlink{sec8.34}{\makebox[37pt][l]{8.34}Exercise. From many filters to local density\hfill 164}\par
+\hyperlink{sec8.35}{\makebox[37pt][l]{8.35}What a fixed condition forces\hfill 165}\par
+\hyperlink{sec8.36}{\makebox[37pt][l]{8.36}Exercise. Equality at the base\hfill 166}\par
+\hyperlink{sec8.37}{\makebox[37pt][l]{8.37}Transitivity with a common family\hfill 167}\par
+\hyperlink{sec8.38}{\makebox[37pt][l]{8.38}Substitution in either place\hfill 168}\par
+\hyperlink{sec8.39}{\makebox[37pt][l]{8.39}Exercise. Rule out short membership cycles\hfill 169}\par
+\hyperlink{sec8.40}{\makebox[37pt][l]{8.40}A closed collection of two names\hfill 170}\par
+\hyperlink{sec8.41}{\makebox[37pt][l]{8.41}Reading reachability from filters\hfill 171}\par
+\hyperlink{sec8.42}{\makebox[37pt][l]{8.42}Exercise. Exhibit the missing request\hfill 172}\par
 \endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
 \vspace{5pt}{\sffamily\bfseries\color{sea}9. Formulas and the forcing theorem}\par\vspace{3pt}
-\hyperlink{sec9.1}{\makebox[37pt][l]{9.1}A language for asking questions\hfill 172}\par
-\hyperlink{sec9.2}{\makebox[37pt][l]{9.2}Reassigning one variable\hfill 173}\par
-\hyperlink{sec9.3}{\makebox[37pt][l]{9.3}Exercise. Read the bound variable\hfill 174}\par
-\hyperlink{sec9.4}{\makebox[37pt][l]{9.4}From name assignments to set assignments\hfill 175}\par
-\hyperlink{sec9.5}{\makebox[37pt][l]{9.5}Exercise. Pull a witness back to a name\hfill 176}\par
-\hyperlink{sec9.6}{\makebox[37pt][l]{9.6}The recursive forcing clauses\hfill 177}\par
-\hyperlink{sec9.7}{\makebox[37pt][l]{9.7}Persistence by induction on formulas\hfill 178}\par
-\hyperlink{sec9.8}{\makebox[37pt][l]{9.8}Exercise. A dense decision\hfill 179}\par
-\hyperlink{sec9.9}{\makebox[37pt][l]{9.9}Which extra tests are needed?\hfill 180}\par
-\hyperlink{sec9.10}{\makebox[37pt][l]{9.10}One condition for a conjunction\hfill 181}\par
-\hyperlink{sec9.11}{\makebox[37pt][l]{9.11}Exercise. Where negation uses a hit\hfill 182}\par
-\hyperlink{sec9.12}{\makebox[37pt][l]{9.12}Existential soundness\hfill 183}\par
-\hyperlink{sec9.13}{\makebox[37pt][l]{9.13}Recovering an existential witness\hfill 184}\par
-\hyperlink{sec9.14}{\makebox[37pt][l]{9.14}Truth for a prepared formula\hfill 185}\par
-\hyperlink{sec9.15}{\makebox[37pt][l]{9.15}How to schedule additional requests\hfill 186}\par
-\hyperlink{sec9.16}{\makebox[37pt][l]{9.16}One schedule per formula\hfill 187}\par
-\hyperlink{sec9.17}{\makebox[37pt][l]{9.17}Exercise. Unpack a binder schedule\hfill 188}\par
-\hyperlink{sec9.18}{\makebox[37pt][l]{9.18}Visits give preparation\hfill 189}\par
-\hyperlink{sec9.19}{\makebox[37pt][l]{9.19}Existence through every base\hfill 190}\par
-\hyperlink{sec9.20}{\makebox[37pt][l]{9.20}Exercise. Two calculations with local density\hfill 191}\par
-\hyperlink{sec9.21}{\makebox[37pt][l]{9.21}Closure under dense forcing\hfill 192}\par
-\hyperlink{sec9.22}{\makebox[37pt][l]{9.22}A semantic criterion for formulas\hfill 193}\par
-\hyperlink{sec9.23}{\makebox[37pt][l]{9.23}Which variables can be read?\hfill 194}\par
-\hyperlink{sec9.24}{\makebox[37pt][l]{9.24}Exercise. Agreement below a binder\hfill 195}\par
+\hyperlink{sec9.1}{\makebox[37pt][l]{9.1}A language for asking questions\hfill 173}\par
+\hyperlink{sec9.2}{\makebox[37pt][l]{9.2}Reassigning one variable\hfill 174}\par
+\hyperlink{sec9.3}{\makebox[37pt][l]{9.3}Exercise. Read the bound variable\hfill 175}\par
+\hyperlink{sec9.4}{\makebox[37pt][l]{9.4}From name assignments to set assignments\hfill 176}\par
+\hyperlink{sec9.5}{\makebox[37pt][l]{9.5}Exercise. Pull a witness back to a name\hfill 177}\par
+\hyperlink{sec9.6}{\makebox[37pt][l]{9.6}The recursive forcing clauses\hfill 178}\par
+\hyperlink{sec9.7}{\makebox[37pt][l]{9.7}Persistence by induction on formulas\hfill 179}\par
+\hyperlink{sec9.8}{\makebox[37pt][l]{9.8}Exercise. A dense decision\hfill 180}\par
+\hyperlink{sec9.9}{\makebox[37pt][l]{9.9}Which extra tests are needed?\hfill 181}\par
+\hyperlink{sec9.10}{\makebox[37pt][l]{9.10}One condition for a conjunction\hfill 182}\par
+\hyperlink{sec9.11}{\makebox[37pt][l]{9.11}Exercise. Where negation uses a hit\hfill 183}\par
+\hyperlink{sec9.12}{\makebox[37pt][l]{9.12}Existential soundness\hfill 184}\par
+\hyperlink{sec9.13}{\makebox[37pt][l]{9.13}Recovering an existential witness\hfill 185}\par
+\hyperlink{sec9.14}{\makebox[37pt][l]{9.14}Truth for a prepared formula\hfill 186}\par
+\hyperlink{sec9.15}{\makebox[37pt][l]{9.15}How to schedule additional requests\hfill 187}\par
+\hyperlink{sec9.16}{\makebox[37pt][l]{9.16}One schedule per formula\hfill 188}\par
+\hyperlink{sec9.17}{\makebox[37pt][l]{9.17}Exercise. Unpack a binder schedule\hfill 189}\par
+\hyperlink{sec9.18}{\makebox[37pt][l]{9.18}Visits give preparation\hfill 190}\par
+\hyperlink{sec9.19}{\makebox[37pt][l]{9.19}Existence through every base\hfill 191}\par
+\hyperlink{sec9.20}{\makebox[37pt][l]{9.20}Exercise. Two calculations with local density\hfill 192}\par
+\hyperlink{sec9.21}{\makebox[37pt][l]{9.21}Closure under dense forcing\hfill 193}\par
+\hyperlink{sec9.22}{\makebox[37pt][l]{9.22}A semantic criterion for formulas\hfill 194}\par
+\hyperlink{sec9.23}{\makebox[37pt][l]{9.23}Which variables can be read?\hfill 195}\par
+\hyperlink{sec9.24}{\makebox[37pt][l]{9.24}Exercise. Agreement below a binder\hfill 196}\par
 \endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
-\hyperlink{sec9.25}{\makebox[37pt][l]{9.25}Locality of evaluation\hfill 196}\par
-\hyperlink{sec9.26}{\makebox[37pt][l]{9.26}Locality of forcing\hfill 197}\par
-\hyperlink{sec9.27}{\makebox[37pt][l]{9.27}Transporting a truth equivalence\hfill 198}\par
-\hyperlink{sec9.28}{\makebox[37pt][l]{9.28}Exercise. An invisible and a visible change\hfill 199}\par
-\hyperlink{sec9.29}{\makebox[37pt][l]{9.29}A finite bound on the indices\hfill 200}\par
-\hyperlink{sec9.30}{\makebox[37pt][l]{9.30}Recording a finite part of an assignment\hfill 201}\par
-\hyperlink{sec9.31}{\makebox[37pt][l]{9.31}Exercise. A finite representative\hfill 202}\par
-\hyperlink{sec9.32}{\makebox[37pt][l]{9.32}A list of instructions for a formula\hfill 203}\par
-\hyperlink{sec9.33}{\makebox[37pt][l]{9.33}Why the decoder works\hfill 204}\par
-\hyperlink{sec9.34}{\makebox[37pt][l]{9.34}Exercise. Two ways to read the same result\hfill 205}\par
-\hyperlink{sec9.35}{\makebox[37pt][l]{9.35}Scheduling every finite question\hfill 206}\par
-\hyperlink{sec9.36}{\makebox[37pt][l]{9.36}One filter, all assignments\hfill 207}\par
-\hyperlink{sec9.37}{\makebox[37pt][l]{9.37}A simultaneous existence theorem\hfill 208}\par
-\hyperlink{sec9.38}{\makebox[37pt][l]{9.38}Exercise. Keeping the class of filters fixed\hfill 209}\par
-\hyperlink{sec9.39}{\makebox[37pt][l]{9.39}Disjunction as an abbreviation\hfill 210}\par
-\hyperlink{sec9.40}{\makebox[37pt][l]{9.40}Exercise. Reading implication and universality\hfill 211}\par
-\hyperlink{sec9.41}{\makebox[37pt][l]{9.41}Double negation at a condition\hfill 212}\par
-\hyperlink{sec9.42}{\makebox[37pt][l]{9.42}The scope of implication\hfill 213}\par
-\hyperlink{sec9.43}{\makebox[37pt][l]{9.43}Universal forcing and individual names\hfill 214}\par
-\hyperlink{sec9.44}{\makebox[37pt][l]{9.44}Exercise. What a forced alternative supplies\hfill 215}\par
-\hyperlink{sec9.45}{\makebox[37pt][l]{9.45}A split below the base\hfill 216}\par
-\hyperlink{sec9.46}{\makebox[37pt][l]{9.46}Exercise. Three conditions suffice\hfill 217}\par
+\hyperlink{sec9.25}{\makebox[37pt][l]{9.25}Locality of evaluation\hfill 197}\par
+\hyperlink{sec9.26}{\makebox[37pt][l]{9.26}Locality of forcing\hfill 198}\par
+\hyperlink{sec9.27}{\makebox[37pt][l]{9.27}Transporting a truth equivalence\hfill 199}\par
+\hyperlink{sec9.28}{\makebox[37pt][l]{9.28}Exercise. An invisible and a visible change\hfill 200}\par
+\hyperlink{sec9.29}{\makebox[37pt][l]{9.29}A finite bound on the indices\hfill 201}\par
+\hyperlink{sec9.30}{\makebox[37pt][l]{9.30}Recording a finite part of an assignment\hfill 202}\par
+\hyperlink{sec9.31}{\makebox[37pt][l]{9.31}Exercise. A finite representative\hfill 203}\par
+\hyperlink{sec9.32}{\makebox[37pt][l]{9.32}A list of instructions for a formula\hfill 204}\par
+\hyperlink{sec9.33}{\makebox[37pt][l]{9.33}Why the decoder works\hfill 205}\par
+\hyperlink{sec9.34}{\makebox[37pt][l]{9.34}Exercise. Two ways to read the same result\hfill 206}\par
+\hyperlink{sec9.35}{\makebox[37pt][l]{9.35}Scheduling every finite question\hfill 207}\par
+\hyperlink{sec9.36}{\makebox[37pt][l]{9.36}One filter, all assignments\hfill 208}\par
+\hyperlink{sec9.37}{\makebox[37pt][l]{9.37}A simultaneous existence theorem\hfill 209}\par
+\hyperlink{sec9.38}{\makebox[37pt][l]{9.38}Exercise. Keeping the class of filters fixed\hfill 210}\par
+\hyperlink{sec9.39}{\makebox[37pt][l]{9.39}Disjunction as an abbreviation\hfill 211}\par
+\hyperlink{sec9.40}{\makebox[37pt][l]{9.40}Exercise. Reading implication and universality\hfill 212}\par
+\hyperlink{sec9.41}{\makebox[37pt][l]{9.41}Double negation at a condition\hfill 213}\par
+\hyperlink{sec9.42}{\makebox[37pt][l]{9.42}The scope of implication\hfill 214}\par
+\hyperlink{sec9.43}{\makebox[37pt][l]{9.43}Universal forcing and individual names\hfill 215}\par
+\hyperlink{sec9.44}{\makebox[37pt][l]{9.44}Exercise. What a forced alternative supplies\hfill 216}\par
+\hyperlink{sec9.45}{\makebox[37pt][l]{9.45}A split below the base\hfill 217}\par
+\hyperlink{sec9.46}{\makebox[37pt][l]{9.46}Exercise. Three conditions suffice\hfill 218}\par
 \endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
 \vspace{5pt}{\sffamily\bfseries\color{sea}10. Preservation of axioms}\par\vspace{3pt}
-\hyperlink{sec10.1}{\makebox[37pt][l]{10.1}What a value domain inherits\hfill 218}\par
-\hyperlink{sec10.2}{\makebox[37pt][l]{10.2}Extensionality with restricted tests\hfill 219}\par
-\hyperlink{sec10.3}{\makebox[37pt][l]{10.3}Exercise. A missing test object\hfill 220}\par
-\hyperlink{sec10.4}{\makebox[37pt][l]{10.4}Writing the comparison in the object language\hfill 221}\par
-\hyperlink{sec10.5}{\makebox[37pt][l]{10.5}The extensionality sentence\hfill 222}\par
-\hyperlink{sec10.6}{\makebox[37pt][l]{10.6}From evaluation back to forcing\hfill 223}\par
-\hyperlink{sec10.7}{\makebox[37pt][l]{10.7}Finding the empty set without naming it\hfill 224}\par
-\hyperlink{sec10.8}{\makebox[37pt][l]{10.8}An existential sentence\hfill 225}\par
-\hyperlink{sec10.9}{\makebox[37pt][l]{10.9}Exercise. Where is the starting object?\hfill 226}\par
-\hyperlink{sec10.10}{\makebox[37pt][l]{10.10}A minimal member\hfill 227}\par
-\hyperlink{sec10.11}{\makebox[37pt][l]{10.11}The premise and witness of foundation\hfill 228}\par
-\hyperlink{sec10.12}{\makebox[37pt][l]{10.12}Exercise. Force the foundation sentence\hfill 229}\par
-\hyperlink{sec10.13}{\makebox[37pt][l]{10.13}Why transitivity does not give pairs\hfill 230}\par
-\hyperlink{sec10.14}{\makebox[37pt][l]{10.14}Building a pair under a guard\hfill 231}\par
-\hyperlink{sec10.15}{\makebox[37pt][l]{10.15}Exercise. How much selection is needed?\hfill 232}\par
-\hyperlink{sec10.16}{\makebox[37pt][l]{10.16}Quantifier order for pairing\hfill 233}\par
-\hyperlink{sec10.17}{\makebox[37pt][l]{10.17}Transfer of pairing\hfill 234}\par
-\hyperlink{sec10.18}{\makebox[37pt][l]{10.18}Flattening two edges\hfill 235}\par
-\hyperlink{sec10.19}{\makebox[37pt][l]{10.19}Recovering a flattened slot\hfill 236}\par
-\hyperlink{sec10.20}{\makebox[37pt][l]{10.20}Restricting the union witness\hfill 237}\par
-\hyperlink{sec10.21}{\makebox[37pt][l]{10.21}Exercise. Keep the two witnesses separate\hfill 238}\par
-\hyperlink{sec10.22}{\makebox[37pt][l]{10.22}Forcing the union sentence\hfill 239}\par
+\hyperlink{sec10.1}{\makebox[37pt][l]{10.1}What a value domain inherits\hfill 219}\par
+\hyperlink{sec10.2}{\makebox[37pt][l]{10.2}Extensionality with restricted tests\hfill 220}\par
+\hyperlink{sec10.3}{\makebox[37pt][l]{10.3}Exercise. A missing test object\hfill 221}\par
+\hyperlink{sec10.4}{\makebox[37pt][l]{10.4}Writing the comparison in the object language\hfill 222}\par
+\hyperlink{sec10.5}{\makebox[37pt][l]{10.5}The extensionality sentence\hfill 223}\par
+\hyperlink{sec10.6}{\makebox[37pt][l]{10.6}From evaluation back to forcing\hfill 224}\par
+\hyperlink{sec10.7}{\makebox[37pt][l]{10.7}Finding the empty set without naming it\hfill 225}\par
+\hyperlink{sec10.8}{\makebox[37pt][l]{10.8}An existential sentence\hfill 226}\par
+\hyperlink{sec10.9}{\makebox[37pt][l]{10.9}Exercise. Where is the starting object?\hfill 227}\par
+\hyperlink{sec10.10}{\makebox[37pt][l]{10.10}A minimal member\hfill 228}\par
+\hyperlink{sec10.11}{\makebox[37pt][l]{10.11}The premise and witness of foundation\hfill 229}\par
+\hyperlink{sec10.12}{\makebox[37pt][l]{10.12}Exercise. Force the foundation sentence\hfill 230}\par
+\hyperlink{sec10.13}{\makebox[37pt][l]{10.13}Why transitivity does not give pairs\hfill 231}\par
+\hyperlink{sec10.14}{\makebox[37pt][l]{10.14}Building a pair under a guard\hfill 232}\par
+\hyperlink{sec10.15}{\makebox[37pt][l]{10.15}Exercise. How much selection is needed?\hfill 233}\par
+\hyperlink{sec10.16}{\makebox[37pt][l]{10.16}Quantifier order for pairing\hfill 234}\par
+\hyperlink{sec10.17}{\makebox[37pt][l]{10.17}Transfer of pairing\hfill 235}\par
+\hyperlink{sec10.18}{\makebox[37pt][l]{10.18}Flattening two edges\hfill 236}\par
+\hyperlink{sec10.19}{\makebox[37pt][l]{10.19}Recovering a flattened slot\hfill 237}\par
+\hyperlink{sec10.20}{\makebox[37pt][l]{10.20}Restricting the union witness\hfill 238}\par
+\hyperlink{sec10.21}{\makebox[37pt][l]{10.21}Exercise. Keep the two witnesses separate\hfill 239}\par
+\hyperlink{sec10.22}{\makebox[37pt][l]{10.22}Forcing the union sentence\hfill 240}\par
 \endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
-\hyperlink{sec10.23}{\makebox[37pt][l]{10.23}Exercise. When the inner gate closes\hfill 240}\par
-\hyperlink{sec10.23a}{\makebox[37pt][l]{10.23a}Exercise. Is upward closure enough?\hfill 241}\par
-\hyperlink{sec10.23b}{\makebox[37pt][l]{10.23b}A two-level test of the construction\hfill 242}\par
-\hyperlink{sec10.23c}{\makebox[37pt][l]{10.23c}Computing the other side\hfill 243}\par
-\hyperlink{sec10.23d}{\makebox[37pt][l]{10.23d}Exercise. A failed union equation\hfill 244}\par
-\hyperlink{sec10.23e}{\makebox[37pt][l]{10.23e}A characterization of filters\hfill 245}\par
-\hyperlink{sec10.23f}{\makebox[37pt][l]{10.23f}What the gate test cannot detect\hfill 246}\par
-\hyperlink{sec10.24}{\makebox[37pt][l]{10.24}Keeping the members satisfying a formula\hfill 247}\par
-\hyperlink{sec10.25}{\makebox[37pt][l]{10.25}Why every retained member passes\hfill 248}\par
-\hyperlink{sec10.26}{\makebox[37pt][l]{10.26}Why every passing member is retained\hfill 249}\par
-\hyperlink{sec10.27}{\makebox[37pt][l]{10.27}The exact value of a cut\hfill 250}\par
-\hyperlink{sec10.28}{\makebox[37pt][l]{10.28}Exercise. An instance of separation\hfill 251}\par
-\hyperlink{sec10.29}{\makebox[37pt][l]{10.29}Representing a sequence of parameters\hfill 252}\par
-\hyperlink{sec10.30}{\makebox[37pt][l]{10.30}Separation with parameters\hfill 253}\par
-\hyperlink{sec10.31}{\makebox[37pt][l]{10.31}Exercise. Reserve two indices\hfill 254}\par
-\hyperlink{sec10.32}{\makebox[37pt][l]{10.32}Which updates can the test see?\hfill 255}\par
-\hyperlink{sec10.33}{\makebox[37pt][l]{10.33}The membership comparison for a cut\hfill 256}\par
-\hyperlink{sec10.34}{\makebox[37pt][l]{10.34}Exercise. Read the full instance\hfill 257}\par
-\hyperlink{sec10.35}{\makebox[37pt][l]{10.35}Forcing every separation instance\hfill 258}\par
-\hyperlink{sec10.36}{\makebox[37pt][l]{10.36}Exercise. Capture changes the answer\hfill 259}\par
-\hyperlink{sec10.37}{\makebox[37pt][l]{10.37}Testing inclusion inside the domain\hfill 260}\par
-\hyperlink{sec10.38}{\makebox[37pt][l]{10.38}Exercise. Trim a candidate\hfill 261}\par
-\hyperlink{sec10.39}{\makebox[37pt][l]{10.39}Collecting the trimmed names\hfill 262}\par
-\hyperlink{sec10.40}{\makebox[37pt][l]{10.40}Which subsets are recovered?\hfill 263}\par
-\hyperlink{sec10.41}{\makebox[37pt][l]{10.41}Exercise. Put the witness in the domain\hfill 264}\par
-\hyperlink{sec10.42}{\makebox[37pt][l]{10.42}The inner power set test\hfill 265}\par
-\hyperlink{sec10.43}{\makebox[37pt][l]{10.43}From the witness to forcing\hfill 266}\par
+\hyperlink{sec10.23}{\makebox[37pt][l]{10.23}Exercise. When the inner gate closes\hfill 241}\par
+\hyperlink{sec10.23a}{\makebox[37pt][l]{10.23a}Exercise. Is upward closure enough?\hfill 242}\par
+\hyperlink{sec10.23b}{\makebox[37pt][l]{10.23b}A two-level test of the construction\hfill 243}\par
+\hyperlink{sec10.23c}{\makebox[37pt][l]{10.23c}Computing the other side\hfill 244}\par
+\hyperlink{sec10.23d}{\makebox[37pt][l]{10.23d}Exercise. A failed union equation\hfill 245}\par
+\hyperlink{sec10.23e}{\makebox[37pt][l]{10.23e}A characterization of filters\hfill 246}\par
+\hyperlink{sec10.23f}{\makebox[37pt][l]{10.23f}What the gate test cannot detect\hfill 247}\par
+\hyperlink{sec10.24}{\makebox[37pt][l]{10.24}Keeping the members satisfying a formula\hfill 248}\par
+\hyperlink{sec10.25}{\makebox[37pt][l]{10.25}Why every retained member passes\hfill 249}\par
+\hyperlink{sec10.26}{\makebox[37pt][l]{10.26}Why every passing member is retained\hfill 250}\par
+\hyperlink{sec10.27}{\makebox[37pt][l]{10.27}The exact value of a cut\hfill 251}\par
+\hyperlink{sec10.28}{\makebox[37pt][l]{10.28}Exercise. An instance of separation\hfill 252}\par
+\hyperlink{sec10.29}{\makebox[37pt][l]{10.29}Representing a sequence of parameters\hfill 253}\par
+\hyperlink{sec10.30}{\makebox[37pt][l]{10.30}Separation with parameters\hfill 254}\par
+\hyperlink{sec10.31}{\makebox[37pt][l]{10.31}Exercise. Reserve two indices\hfill 255}\par
+\hyperlink{sec10.32}{\makebox[37pt][l]{10.32}Which updates can the test see?\hfill 256}\par
+\hyperlink{sec10.33}{\makebox[37pt][l]{10.33}The membership comparison for a cut\hfill 257}\par
+\hyperlink{sec10.34}{\makebox[37pt][l]{10.34}Exercise. Read the full instance\hfill 258}\par
+\hyperlink{sec10.35}{\makebox[37pt][l]{10.35}Forcing every separation instance\hfill 259}\par
+\hyperlink{sec10.36}{\makebox[37pt][l]{10.36}Exercise. Capture changes the answer\hfill 260}\par
+\hyperlink{sec10.37}{\makebox[37pt][l]{10.37}Testing inclusion inside the domain\hfill 261}\par
+\hyperlink{sec10.38}{\makebox[37pt][l]{10.38}Exercise. Trim a candidate\hfill 262}\par
+\hyperlink{sec10.39}{\makebox[37pt][l]{10.39}Collecting the trimmed names\hfill 263}\par
+\hyperlink{sec10.40}{\makebox[37pt][l]{10.40}Which subsets are recovered?\hfill 264}\par
+\hyperlink{sec10.41}{\makebox[37pt][l]{10.41}Exercise. Put the witness in the domain\hfill 265}\par
+\hyperlink{sec10.42}{\makebox[37pt][l]{10.42}The inner power set test\hfill 266}\par
+\hyperlink{sec10.43}{\makebox[37pt][l]{10.43}From the witness to forcing\hfill 267}\par
 \endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
-\hyperlink{sec10.44}{\makebox[37pt][l]{10.44}A name for each number\hfill 267}\par
-\hyperlink{sec10.45}{\makebox[37pt][l]{10.45}The contents of a finite stage\hfill 268}\par
-\hyperlink{sec10.46}{\makebox[37pt][l]{10.46}Exercise. Recover the order\hfill 269}\par
-\hyperlink{sec10.47}{\makebox[37pt][l]{10.47}A transitive domain made of numbers\hfill 270}\par
-\hyperlink{sec10.48}{\makebox[37pt][l]{10.48}Exercise. Every stage and no witness\hfill 271}\par
-\hyperlink{sec10.49}{\makebox[37pt][l]{10.49}One root for all stages\hfill 272}\par
-\hyperlink{sec10.50}{\makebox[37pt][l]{10.50}The least inductive object\hfill 273}\par
-\hyperlink{sec10.51}{\makebox[37pt][l]{10.51}Exercise. The common label fails\hfill 274}\par
-\hyperlink{sec10.52}{\makebox[37pt][l]{10.52}Recognizing a successor from inside\hfill 275}\par
-\hyperlink{sec10.53}{\makebox[37pt][l]{10.53}Recognizing the starting point\hfill 276}\par
-\hyperlink{sec10.54}{\makebox[37pt][l]{10.54}Exercise. Where is the successor?\hfill 277}\par
-\hyperlink{sec10.55}{\makebox[37pt][l]{10.55}A register for each role\hfill 278}\par
-\hyperlink{sec10.56}{\makebox[37pt][l]{10.56}Binding the collection\hfill 279}\par
-\hyperlink{sec10.57}{\makebox[37pt][l]{10.57}Exercise. Refute the sentence itself\hfill 280}\par
-\hyperlink{sec10.58}{\makebox[37pt][l]{10.58}Two ways to force infinity\hfill 281}\par
-\hyperlink{sec10.59}{\makebox[37pt][l]{10.59}From a predicate to its image\hfill 282}\par
-\hyperlink{sec10.60}{\makebox[37pt][l]{10.60}Exercise. Two elementary checks on an image\hfill 283}\par
-\hyperlink{sec10.61}{\makebox[37pt][l]{10.61}The identity relation as a test\hfill 284}\par
-\hyperlink{sec10.62}{\makebox[37pt][l]{10.62}Bounding the search by positions\hfill 285}\par
-\hyperlink{sec10.63}{\makebox[37pt][l]{10.63}Reading a chosen output\hfill 286}\par
-\hyperlink{sec10.64}{\makebox[37pt][l]{10.64}Exercise. Exclude unwanted outputs\hfill 287}\par
-\hyperlink{sec10.65}{\makebox[37pt][l]{10.65}Turning a true instance into a position\hfill 288}\par
-\hyperlink{sec10.66}{\makebox[37pt][l]{10.66}Exercise. The choice need not be your witness\hfill 289}\par
-\hyperlink{sec10.67}{\makebox[37pt][l]{10.67}Exactness for a partial function\hfill 290}\par
-\hyperlink{sec10.68}{\makebox[37pt][l]{10.68}What remains for Replacement\hfill 291}\par
-\hyperlink{sec10.69}{\makebox[37pt][l]{10.69}Exercise. The identity after arbitrary choices\hfill 292}\par
+\hyperlink{sec10.44}{\makebox[37pt][l]{10.44}A name for each number\hfill 268}\par
+\hyperlink{sec10.45}{\makebox[37pt][l]{10.45}The contents of a finite stage\hfill 269}\par
+\hyperlink{sec10.46}{\makebox[37pt][l]{10.46}Exercise. Recover the order\hfill 270}\par
+\hyperlink{sec10.47}{\makebox[37pt][l]{10.47}A transitive domain made of numbers\hfill 271}\par
+\hyperlink{sec10.48}{\makebox[37pt][l]{10.48}Exercise. Every stage and no witness\hfill 272}\par
+\hyperlink{sec10.49}{\makebox[37pt][l]{10.49}One root for all stages\hfill 273}\par
+\hyperlink{sec10.50}{\makebox[37pt][l]{10.50}The least inductive object\hfill 274}\par
+\hyperlink{sec10.51}{\makebox[37pt][l]{10.51}Exercise. The common label fails\hfill 275}\par
+\hyperlink{sec10.52}{\makebox[37pt][l]{10.52}Recognizing a successor from inside\hfill 276}\par
+\hyperlink{sec10.53}{\makebox[37pt][l]{10.53}Recognizing the starting point\hfill 277}\par
+\hyperlink{sec10.54}{\makebox[37pt][l]{10.54}Exercise. Where is the successor?\hfill 278}\par
+\hyperlink{sec10.55}{\makebox[37pt][l]{10.55}A register for each role\hfill 279}\par
+\hyperlink{sec10.56}{\makebox[37pt][l]{10.56}Binding the collection\hfill 280}\par
+\hyperlink{sec10.57}{\makebox[37pt][l]{10.57}Exercise. Refute the sentence itself\hfill 281}\par
+\hyperlink{sec10.58}{\makebox[37pt][l]{10.58}Two ways to force infinity\hfill 282}\par
+\hyperlink{sec10.59}{\makebox[37pt][l]{10.59}From a predicate to its image\hfill 283}\par
+\hyperlink{sec10.60}{\makebox[37pt][l]{10.60}Exercise. Two elementary checks on an image\hfill 284}\par
+\hyperlink{sec10.61}{\makebox[37pt][l]{10.61}The identity relation as a test\hfill 285}\par
+\hyperlink{sec10.62}{\makebox[37pt][l]{10.62}Bounding the search by positions\hfill 286}\par
+\hyperlink{sec10.63}{\makebox[37pt][l]{10.63}Reading a chosen output\hfill 287}\par
+\hyperlink{sec10.64}{\makebox[37pt][l]{10.64}Exercise. Exclude unwanted outputs\hfill 288}\par
+\hyperlink{sec10.65}{\makebox[37pt][l]{10.65}Turning a true instance into a position\hfill 289}\par
+\hyperlink{sec10.66}{\makebox[37pt][l]{10.66}Exercise. The choice need not be your witness\hfill 290}\par
+\hyperlink{sec10.67}{\makebox[37pt][l]{10.67}Exactness for a partial function\hfill 291}\par
+\hyperlink{sec10.68}{\makebox[37pt][l]{10.68}What remains for Replacement\hfill 292}\par
+\hyperlink{sec10.69}{\makebox[37pt][l]{10.69}Exercise. The identity after arbitrary choices\hfill 293}\par
 \endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
-\hyperlink{sec10.70}{\makebox[37pt][l]{10.70}How much can one witness tell us?\hfill 293}\par
-\hyperlink{sec10.71}{\makebox[37pt][l]{10.71}Reading the output tree again\hfill 294}\par
-\hyperlink{sec10.72}{\makebox[37pt][l]{10.72}Exercise. An alternative proof of exactness\hfill 295}\par
-\hyperlink{sec10.73}{\makebox[37pt][l]{10.73}One input with many outputs\hfill 296}\par
-\hyperlink{sec10.74}{\makebox[37pt][l]{10.74}Exercise. A collection without an image\hfill 297}\par
-\hyperlink{sec10.75}{\makebox[37pt][l]{10.75}Transferring collection\hfill 298}\par
-\hyperlink{sec10.76}{\makebox[37pt][l]{10.76}Two rules for moving assignments\hfill 299}\par
-\hyperlink{sec10.77}{\makebox[37pt][l]{10.77}Exercise. Reserve two registers\hfill 300}\par
-\hyperlink{sec10.78}{\makebox[37pt][l]{10.78}Compare a second output\hfill 301}\par
-\hyperlink{sec10.79}{\makebox[37pt][l]{10.79}Exercise. Save by quantifying\hfill 302}\par
-\hyperlink{sec10.80}{\makebox[37pt][l]{10.80}At most one successful candidate\hfill 303}\par
-\hyperlink{sec10.81}{\makebox[37pt][l]{10.81}Restrict the input to the source\hfill 304}\par
-\hyperlink{sec10.82}{\makebox[37pt][l]{10.82}From visible inputs to all inputs\hfill 305}\par
-\hyperlink{sec10.83}{\makebox[37pt][l]{10.83}Reverse the order of the arguments\hfill 306}\par
-\hyperlink{sec10.84}{\makebox[37pt][l]{10.84}Exercise. Recover a preimage\hfill 307}\par
-\hyperlink{sec10.85}{\makebox[37pt][l]{10.85}Read the image comparison\hfill 308}\par
-\hyperlink{sec10.86}{\makebox[37pt][l]{10.86}Exercise. Rule out invisible members\hfill 309}\par
-\hyperlink{sec10.87}{\makebox[37pt][l]{10.87}A single instance of Replacement\hfill 310}\par
-\hyperlink{sec10.88}{\makebox[37pt][l]{10.88}Forcing the instance\hfill 311}\par
-\hyperlink{sec10.89}{\makebox[37pt][l]{10.89}Exercise. Remove the supply hypothesis\hfill 312}\par
+\hyperlink{sec10.70}{\makebox[37pt][l]{10.70}How much can one witness tell us?\hfill 294}\par
+\hyperlink{sec10.71}{\makebox[37pt][l]{10.71}Reading the output tree again\hfill 295}\par
+\hyperlink{sec10.72}{\makebox[37pt][l]{10.72}Exercise. An alternative proof of exactness\hfill 296}\par
+\hyperlink{sec10.73}{\makebox[37pt][l]{10.73}One input with many outputs\hfill 297}\par
+\hyperlink{sec10.74}{\makebox[37pt][l]{10.74}Exercise. A collection without an image\hfill 298}\par
+\hyperlink{sec10.75}{\makebox[37pt][l]{10.75}Transferring collection\hfill 299}\par
+\hyperlink{sec10.76}{\makebox[37pt][l]{10.76}Two rules for moving assignments\hfill 300}\par
+\hyperlink{sec10.77}{\makebox[37pt][l]{10.77}Exercise. Reserve two registers\hfill 301}\par
+\hyperlink{sec10.78}{\makebox[37pt][l]{10.78}Compare a second output\hfill 302}\par
+\hyperlink{sec10.79}{\makebox[37pt][l]{10.79}Exercise. Save by quantifying\hfill 303}\par
+\hyperlink{sec10.80}{\makebox[37pt][l]{10.80}At most one successful candidate\hfill 304}\par
+\hyperlink{sec10.81}{\makebox[37pt][l]{10.81}Restrict the input to the source\hfill 305}\par
+\hyperlink{sec10.82}{\makebox[37pt][l]{10.82}From visible inputs to all inputs\hfill 306}\par
+\hyperlink{sec10.83}{\makebox[37pt][l]{10.83}Reverse the order of the arguments\hfill 307}\par
+\hyperlink{sec10.84}{\makebox[37pt][l]{10.84}Exercise. Recover a preimage\hfill 308}\par
+\hyperlink{sec10.85}{\makebox[37pt][l]{10.85}Read the image comparison\hfill 309}\par
+\hyperlink{sec10.86}{\makebox[37pt][l]{10.86}Exercise. Rule out invisible members\hfill 310}\par
+\hyperlink{sec10.87}{\makebox[37pt][l]{10.87}A single instance of Replacement\hfill 311}\par
+\hyperlink{sec10.88}{\makebox[37pt][l]{10.88}Forcing the instance\hfill 312}\par
+\hyperlink{sec10.89}{\makebox[37pt][l]{10.89}Exercise. Remove the supply hypothesis\hfill 313}\par
 \endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
-\hyperlink{sec10.90}{\makebox[37pt][l]{10.90}A choice set for a disjoint family\hfill 313}\par
-\hyperlink{sec10.91}{\makebox[37pt][l]{10.91}Exercise. Two ways to see an empty set\hfill 314}\par
-\hyperlink{sec10.92}{\makebox[37pt][l]{10.92}A family of three blocks\hfill 315}\par
-\hyperlink{sec10.93}{\makebox[37pt][l]{10.93}Exercise. Why disjointness matters\hfill 316}\par
-\hyperlink{sec10.94}{\makebox[37pt][l]{10.94}A least successful index\hfill 317}\par
-\hyperlink{sec10.95}{\makebox[37pt][l]{10.95}From first indices to a transversal\hfill 318}\par
-\hyperlink{sec10.96}{\makebox[37pt][l]{10.96}Exercise. Every entry is the same\hfill 319}\par
-\hyperlink{sec10.97}{\makebox[37pt][l]{10.97}Encoding the earlier failures\hfill 320}\par
-\hyperlink{sec10.98}{\makebox[37pt][l]{10.98}Exercise. Reading a search query\hfill 321}\par
-\hyperlink{sec10.99}{\makebox[37pt][l]{10.99}A name for the selected entries\hfill 322}\par
-\hyperlink{sec10.100}{\makebox[37pt][l]{10.100}Recovering every first hit\hfill 323}\par
-\hyperlink{sec10.101}{\makebox[37pt][l]{10.101}Exercise. Two uses of transitivity\hfill 324}\par
-\hyperlink{sec10.102}{\makebox[37pt][l]{10.102}Where closure enters Choice\hfill 325}\par
-\hyperlink{sec10.103}{\makebox[37pt][l]{10.103}Exercise. Search over a leaf\hfill 326}\par
-\hyperlink{sec10.104}{\makebox[37pt][l]{10.104}Expressing inhabitedness\hfill 327}\par
-\hyperlink{sec10.105}{\makebox[37pt][l]{10.105}Translating disjointness\hfill 328}\par
-\hyperlink{sec10.106}{\makebox[37pt][l]{10.106}Exercise. One witness and all competitors\hfill 329}\par
-\hyperlink{sec10.107}{\makebox[37pt][l]{10.107}One transversal for all the blocks\hfill 330}\par
-\hyperlink{sec10.108}{\makebox[37pt][l]{10.108}The Choice sentence\hfill 331}\par
-\hyperlink{sec10.109}{\makebox[37pt][l]{10.109}Forcing the Choice sentence\hfill 332}\par
-\hyperlink{sec10.110}{\makebox[37pt][l]{10.110}Exercise. A domain too small for pairs\hfill 333}\par
+\hyperlink{sec10.90}{\makebox[37pt][l]{10.90}A choice set for a disjoint family\hfill 314}\par
+\hyperlink{sec10.91}{\makebox[37pt][l]{10.91}Exercise. Two ways to see an empty set\hfill 315}\par
+\hyperlink{sec10.92}{\makebox[37pt][l]{10.92}A family of three blocks\hfill 316}\par
+\hyperlink{sec10.93}{\makebox[37pt][l]{10.93}Exercise. Why disjointness matters\hfill 317}\par
+\hyperlink{sec10.94}{\makebox[37pt][l]{10.94}A least successful index\hfill 318}\par
+\hyperlink{sec10.95}{\makebox[37pt][l]{10.95}From first indices to a transversal\hfill 319}\par
+\hyperlink{sec10.96}{\makebox[37pt][l]{10.96}Exercise. Every entry is the same\hfill 320}\par
+\hyperlink{sec10.97}{\makebox[37pt][l]{10.97}Encoding the earlier failures\hfill 321}\par
+\hyperlink{sec10.98}{\makebox[37pt][l]{10.98}Exercise. Reading a search query\hfill 322}\par
+\hyperlink{sec10.99}{\makebox[37pt][l]{10.99}A name for the selected entries\hfill 323}\par
+\hyperlink{sec10.100}{\makebox[37pt][l]{10.100}Recovering every first hit\hfill 324}\par
+\hyperlink{sec10.101}{\makebox[37pt][l]{10.101}Exercise. Two uses of transitivity\hfill 325}\par
+\hyperlink{sec10.102}{\makebox[37pt][l]{10.102}Where closure enters Choice\hfill 326}\par
+\hyperlink{sec10.103}{\makebox[37pt][l]{10.103}Exercise. Search over a leaf\hfill 327}\par
+\hyperlink{sec10.104}{\makebox[37pt][l]{10.104}Expressing inhabitedness\hfill 328}\par
+\hyperlink{sec10.105}{\makebox[37pt][l]{10.105}Translating disjointness\hfill 329}\par
+\hyperlink{sec10.106}{\makebox[37pt][l]{10.106}Exercise. One witness and all competitors\hfill 330}\par
+\hyperlink{sec10.107}{\makebox[37pt][l]{10.107}One transversal for all the blocks\hfill 331}\par
+\hyperlink{sec10.108}{\makebox[37pt][l]{10.108}The Choice sentence\hfill 332}\par
+\hyperlink{sec10.109}{\makebox[37pt][l]{10.109}Forcing the Choice sentence\hfill 333}\par
+\hyperlink{sec10.110}{\makebox[37pt][l]{10.110}Exercise. A domain too small for pairs\hfill 334}\par
 \endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
 \vspace{5pt}{\sffamily\bfseries\color{sea}11. Cohen forcing}\par\vspace{3pt}
-\hyperlink{sec11.1}{\makebox[37pt][l]{11.1}Conditions with gaps\hfill 334}\par
-\hyperlink{sec11.2}{\makebox[37pt][l]{11.2}Exercise. Order and completion\hfill 335}\par
-\hyperlink{sec11.3}{\makebox[37pt][l]{11.3}Recovering the order from cylinders\hfill 336}\par
-\hyperlink{sec11.4}{\makebox[37pt][l]{11.4}Turning lists into partial functions\hfill 337}\par
-\hyperlink{sec11.5}{\makebox[37pt][l]{11.5}Exercise. Reflecting the order\hfill 338}\par
-\hyperlink{sec11.6}{\makebox[37pt][l]{11.6}A record outside the image\hfill 339}\par
-\hyperlink{sec11.7}{\makebox[37pt][l]{11.7}Refinement along a prescribed branch\hfill 340}\par
-\hyperlink{sec11.8}{\makebox[37pt][l]{11.8}Two records and one branch\hfill 341}\par
-\hyperlink{sec11.9}{\makebox[37pt][l]{11.9}Merging without filling the gaps\hfill 342}\par
-\hyperlink{sec11.10}{\makebox[37pt][l]{11.10}Exercise. A local compatibility test\hfill 343}\par
-\hyperlink{sec11.11}{\makebox[37pt][l]{11.11}Exercise. Does priority matter?\hfill 344}\par
-\hyperlink{sec11.12}{\makebox[37pt][l]{11.12}Pulling a requirement back to lists\hfill 345}\par
-\hyperlink{sec11.13}{\makebox[37pt][l]{11.13}Countably many requirements revisited\hfill 346}\par
-\hyperlink{sec11.14}{\makebox[37pt][l]{11.14}Exercise. The wrong translation\hfill 347}\par
-\hyperlink{sec11.15}{\makebox[37pt][l]{11.15}Filters on partial records\hfill 348}\par
-\hyperlink{sec11.16}{\makebox[37pt][l]{11.16}The filter of a branch\hfill 349}\par
-\hyperlink{sec11.17}{\makebox[37pt][l]{11.17}Deciding individual coordinates\hfill 350}\par
-\hyperlink{sec11.18}{\makebox[37pt][l]{11.18}Extracting a common reading\hfill 351}\par
-\hyperlink{sec11.19}{\makebox[37pt][l]{11.19}Exercise. A finite collection of answers\hfill 352}\par
-\hyperlink{sec11.20}{\makebox[37pt][l]{11.20}The reverse inclusion\hfill 353}\par
-\hyperlink{sec11.21}{\makebox[37pt][l]{11.21}Exercise. Unique representation\hfill 354}\par
-\hyperlink{sec11.22}{\makebox[37pt][l]{11.22}A name using only singleton records\hfill 355}\par
-\hyperlink{sec11.23}{\makebox[37pt][l]{11.23}Exercise. Equality of the two real names\hfill 356}\par
-\hyperlink{sec11.24}{\makebox[37pt][l]{11.24}Separating two branches\hfill 357}\par
-\hyperlink{sec11.25}{\makebox[37pt][l]{11.25}Meeting and then excluding\hfill 358}\par
-\hyperlink{sec11.26}{\makebox[37pt][l]{11.26}A real outside a prescribed list\hfill 359}\par
+\hyperlink{sec11.1}{\makebox[37pt][l]{11.1}Conditions with gaps\hfill 335}\par
+\hyperlink{sec11.2}{\makebox[37pt][l]{11.2}Exercise. Order and completion\hfill 336}\par
+\hyperlink{sec11.3}{\makebox[37pt][l]{11.3}Recovering the order from cylinders\hfill 337}\par
+\hyperlink{sec11.4}{\makebox[37pt][l]{11.4}Turning lists into partial functions\hfill 338}\par
+\hyperlink{sec11.5}{\makebox[37pt][l]{11.5}Exercise. Reflecting the order\hfill 339}\par
+\hyperlink{sec11.6}{\makebox[37pt][l]{11.6}A record outside the image\hfill 340}\par
+\hyperlink{sec11.7}{\makebox[37pt][l]{11.7}Refinement along a prescribed branch\hfill 341}\par
+\hyperlink{sec11.8}{\makebox[37pt][l]{11.8}Two records and one branch\hfill 342}\par
+\hyperlink{sec11.9}{\makebox[37pt][l]{11.9}Merging without filling the gaps\hfill 343}\par
+\hyperlink{sec11.10}{\makebox[37pt][l]{11.10}Exercise. A local compatibility test\hfill 344}\par
+\hyperlink{sec11.11}{\makebox[37pt][l]{11.11}Exercise. Does priority matter?\hfill 345}\par
+\hyperlink{sec11.12}{\makebox[37pt][l]{11.12}Pulling a requirement back to lists\hfill 346}\par
+\hyperlink{sec11.13}{\makebox[37pt][l]{11.13}Countably many requirements revisited\hfill 347}\par
+\hyperlink{sec11.14}{\makebox[37pt][l]{11.14}Exercise. The wrong translation\hfill 348}\par
+\hyperlink{sec11.15}{\makebox[37pt][l]{11.15}Filters on partial records\hfill 349}\par
+\hyperlink{sec11.16}{\makebox[37pt][l]{11.16}The filter of a branch\hfill 350}\par
+\hyperlink{sec11.17}{\makebox[37pt][l]{11.17}Deciding individual coordinates\hfill 351}\par
+\hyperlink{sec11.18}{\makebox[37pt][l]{11.18}Extracting a common reading\hfill 352}\par
+\hyperlink{sec11.19}{\makebox[37pt][l]{11.19}Exercise. A finite collection of answers\hfill 353}\par
+\hyperlink{sec11.20}{\makebox[37pt][l]{11.20}The reverse inclusion\hfill 354}\par
+\hyperlink{sec11.21}{\makebox[37pt][l]{11.21}Exercise. Unique representation\hfill 355}\par
+\hyperlink{sec11.22}{\makebox[37pt][l]{11.22}A name using only singleton records\hfill 356}\par
+\hyperlink{sec11.23}{\makebox[37pt][l]{11.23}Exercise. Equality of the two real names\hfill 357}\par
+\hyperlink{sec11.24}{\makebox[37pt][l]{11.24}Separating two branches\hfill 358}\par
+\hyperlink{sec11.25}{\makebox[37pt][l]{11.25}Meeting and then excluding\hfill 359}\par
+\hyperlink{sec11.26}{\makebox[37pt][l]{11.26}A real outside a prescribed list\hfill 360}\par
 \endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
 \vspace{5pt}{\sffamily\bfseries\color{sea}12. Chain conditions}\par\vspace{3pt}
-\hyperlink{sec12.1}{\makebox[37pt][l]{12.1}What does maximal mean?\hfill 360}\par
-\hyperlink{sec12.2}{\makebox[37pt][l]{12.2}Exercise. Inserting a missed condition\hfill 361}\par
-\hyperlink{sec12.3}{\makebox[37pt][l]{12.3}Predensity and the downward closure\hfill 362}\par
-\hyperlink{sec12.4}{\makebox[37pt][l]{12.4}How a filter picks an alternative\hfill 363}\par
-\hyperlink{sec12.5}{\makebox[37pt][l]{12.5}Exercise. Missing a maximal antichain\hfill 364}\par
-\hyperlink{sec12.6}{\makebox[37pt][l]{12.6}Two maximal antichains in one order\hfill 365}\par
-\hyperlink{sec12.7}{\makebox[37pt][l]{12.7}Exercise. Maximality and size\hfill 366}\par
-\hyperlink{sec12.8}{\makebox[37pt][l]{12.8}Chains of antichains\hfill 367}\par
-\hyperlink{sec12.9}{\makebox[37pt][l]{12.9}Extending a prescribed selection\hfill 368}\par
-\hyperlink{sec12.10}{\makebox[37pt][l]{12.10}Exercise. Thinning a dense family\hfill 369}\par
-\hyperlink{sec12.11}{\makebox[37pt][l]{12.11}Localizing the construction\hfill 370}\par
-\hyperlink{sec12.12}{\makebox[37pt][l]{12.12}Exercise. One alternative below a base\hfill 371}\par
-\hyperlink{sec12.13}{\makebox[37pt][l]{12.13}The countable chain condition\hfill 372}\par
-\hyperlink{sec12.14}{\makebox[37pt][l]{12.14}A countable dense range suffices\hfill 373}\par
-\hyperlink{sec12.15}{\makebox[37pt][l]{12.15}Transporting compatibility\hfill 374}\par
-\hyperlink{sec12.16}{\makebox[37pt][l]{12.16}Exercise. Countability back to the source\hfill 375}\par
-\hyperlink{sec12.17}{\makebox[37pt][l]{12.17}Countability forward to the target\hfill 376}\par
-\hyperlink{sec12.18}{\makebox[37pt][l]{12.18}Exercise. Countable alternatives for Cohen forcing\hfill 377}\par
-\hyperlink{sec12.19}{\makebox[37pt][l]{12.19}An order with too many alternatives\hfill 378}\par
-\hyperlink{sec12.20}{\makebox[37pt][l]{12.20}Exercise. No countable dense list\hfill 379}\par
-\hyperlink{sec12.21}{\makebox[37pt][l]{12.21}Counting possible answers\hfill 380}\par
-\hyperlink{sec12.22}{\makebox[37pt][l]{12.22}Exercise. Start with the conditions instead\hfill 381}\par
-\hyperlink{sec12.23}{\makebox[37pt][l]{12.23}When a name is decided as a check value\hfill 382}\par
-\hyperlink{sec12.24}{\makebox[37pt][l]{12.24}Exercise. Which values are being counted?\hfill 383}\par
-\hyperlink{sec12.25}{\makebox[37pt][l]{12.25}Countably many admitted check values\hfill 384}\par
-\hyperlink{sec12.26}{\makebox[37pt][l]{12.26}Encoding a countable family of countable types\hfill 385}\par
-\hyperlink{sec12.27}{\makebox[37pt][l]{12.27}Exercise. Forgetting the index\hfill 386}\par
-\hyperlink{sec12.28}{\makebox[37pt][l]{12.28}One cover before the filter is chosen\hfill 387}\par
-\hyperlink{sec12.29}{\makebox[37pt][l]{12.29}Exercise. A point missed in every filter\hfill 388}\par
-\hyperlink{sec12.30}{\makebox[37pt][l]{12.30}A uniform obstruction to cofinality\hfill 389}\par
+\hyperlink{sec12.1}{\makebox[37pt][l]{12.1}What does maximal mean?\hfill 361}\par
+\hyperlink{sec12.2}{\makebox[37pt][l]{12.2}Exercise. Inserting a missed condition\hfill 362}\par
+\hyperlink{sec12.3}{\makebox[37pt][l]{12.3}Predensity and the downward closure\hfill 363}\par
+\hyperlink{sec12.4}{\makebox[37pt][l]{12.4}How a filter picks an alternative\hfill 364}\par
+\hyperlink{sec12.5}{\makebox[37pt][l]{12.5}Exercise. Missing a maximal antichain\hfill 365}\par
+\hyperlink{sec12.6}{\makebox[37pt][l]{12.6}Two maximal antichains in one order\hfill 366}\par
+\hyperlink{sec12.7}{\makebox[37pt][l]{12.7}Exercise. Maximality and size\hfill 367}\par
+\hyperlink{sec12.8}{\makebox[37pt][l]{12.8}Chains of antichains\hfill 368}\par
+\hyperlink{sec12.9}{\makebox[37pt][l]{12.9}Extending a prescribed selection\hfill 369}\par
+\hyperlink{sec12.10}{\makebox[37pt][l]{12.10}Exercise. Thinning a dense family\hfill 370}\par
+\hyperlink{sec12.11}{\makebox[37pt][l]{12.11}Localizing the construction\hfill 371}\par
+\hyperlink{sec12.12}{\makebox[37pt][l]{12.12}Exercise. One alternative below a base\hfill 372}\par
+\hyperlink{sec12.13}{\makebox[37pt][l]{12.13}The countable chain condition\hfill 373}\par
+\hyperlink{sec12.14}{\makebox[37pt][l]{12.14}A countable dense range suffices\hfill 374}\par
+\hyperlink{sec12.15}{\makebox[37pt][l]{12.15}Transporting compatibility\hfill 375}\par
+\hyperlink{sec12.16}{\makebox[37pt][l]{12.16}Exercise. Countability back to the source\hfill 376}\par
+\hyperlink{sec12.17}{\makebox[37pt][l]{12.17}Countability forward to the target\hfill 377}\par
+\hyperlink{sec12.18}{\makebox[37pt][l]{12.18}Exercise. Countable alternatives for Cohen forcing\hfill 378}\par
+\hyperlink{sec12.19}{\makebox[37pt][l]{12.19}An order with too many alternatives\hfill 379}\par
+\hyperlink{sec12.20}{\makebox[37pt][l]{12.20}Exercise. No countable dense list\hfill 380}\par
+\hyperlink{sec12.21}{\makebox[37pt][l]{12.21}Counting possible answers\hfill 381}\par
+\hyperlink{sec12.22}{\makebox[37pt][l]{12.22}Exercise. Start with the conditions instead\hfill 382}\par
+\hyperlink{sec12.23}{\makebox[37pt][l]{12.23}When a name is decided as a check value\hfill 383}\par
+\hyperlink{sec12.24}{\makebox[37pt][l]{12.24}Exercise. Which values are being counted?\hfill 384}\par
+\hyperlink{sec12.25}{\makebox[37pt][l]{12.25}Countably many admitted check values\hfill 385}\par
+\hyperlink{sec12.26}{\makebox[37pt][l]{12.26}Encoding a countable family of countable types\hfill 386}\par
+\hyperlink{sec12.27}{\makebox[37pt][l]{12.27}Exercise. Forgetting the index\hfill 387}\par
+\hyperlink{sec12.28}{\makebox[37pt][l]{12.28}One cover before the filter is chosen\hfill 388}\par
+\hyperlink{sec12.29}{\makebox[37pt][l]{12.29}Exercise. A point missed in every filter\hfill 389}\par
+\hyperlink{sec12.30}{\makebox[37pt][l]{12.30}A uniform obstruction to cofinality\hfill 390}\par
+\endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
+\vspace{5pt}{\sffamily\bfseries\color{sea}13. Closed forcing}\par\vspace{3pt}
+\hyperlink{sec13.1}{\makebox[37pt][l]{13.1}Can all the decisions fit into one condition?\hfill 391}\par
+\hyperlink{sec13.2}{\makebox[37pt][l]{13.2}Two orders on a familiar set\hfill 392}\par
+\hyperlink{sec13.3}{\makebox[37pt][l]{13.3}Exercise. A sequence of shrinking tails\hfill 393}\par
+\hyperlink{sec13.4}{\makebox[37pt][l]{13.4}Two distinct obstructions\hfill 394}\par
+\hyperlink{sec13.5}{\makebox[37pt][l]{13.5}Constructing the responses\hfill 395}\par
+\hyperlink{sec13.6}{\makebox[37pt][l]{13.6}The dense intersection theorem\hfill 396}\par
+\hyperlink{sec13.7}{\makebox[37pt][l]{13.7}A filter generated by one condition\hfill 397}\par
+\hyperlink{sec13.8}{\makebox[37pt][l]{13.8}Exercise. Where the chain condition falls short\hfill 398}\par
+\hyperlink{sec13.9}{\makebox[37pt][l]{13.9}Exercise. A whole sequence of yes or no answers\hfill 399}\par
+\hyperlink{sec13.10}{\makebox[37pt][l]{13.10}The digits of a name\hfill 400}\par
+\hyperlink{sec13.11}{\makebox[37pt][l]{13.11}Reading one answer in a filter\hfill 401}\par
+\hyperlink{sec13.12}{\makebox[37pt][l]{13.12}Exercise. Reading an entire sequence\hfill 402}\par
+\hyperlink{sec13.13}{\makebox[37pt][l]{13.13}One sequence before any filter is chosen\hfill 403}\par
+\hyperlink{sec13.14}{\makebox[37pt][l]{13.14}Exercise. The filter has already been chosen\hfill 404}\par
+\hyperlink{sec13.15}{\makebox[37pt][l]{13.15}An atom decides every membership test\hfill 405}\par
+\hyperlink{sec13.16}{\makebox[37pt][l]{13.16}The absence of atoms produces a fork\hfill 406}\par
+\hyperlink{sec13.17}{\makebox[37pt][l]{13.17}Following the successive bits\hfill 407}\par
+\hyperlink{sec13.18}{\makebox[37pt][l]{13.18}Exercise. Recover one bit\hfill 408}\par
+\hyperlink{sec13.19}{\makebox[37pt][l]{13.19}Recovering a path from any lower bound\hfill 409}\par
+\hyperlink{sec13.20}{\makebox[37pt][l]{13.20}Exercise. Counting distinct bounds\hfill 410}\par
+\hyperlink{sec13.21}{\makebox[37pt][l]{13.21}A binary tree defeats the chain condition\hfill 411}\par
+\hyperlink{sec13.22}{\makebox[37pt][l]{13.22}Exercise. Finding enough atoms\hfill 412}\par
+\hyperlink{sec13.23}{\makebox[37pt][l]{13.23}Exercise. A filter meeting every dense set\hfill 413}\par
+\hyperlink{sec13.24}{\makebox[37pt][l]{13.24}One countable family of readings\hfill 414}\par
 \endgroup\bottomline
 \hypertarget{sec1.1}{}\pdfbookmark[1]{1.1 What a finite observation decides}{s1.1}
 \topline{1. Finite information}
@@ -10439,6 +10465,639 @@ theorem uniform_cofinal_gap {b : P} (top : ∀ q, q ≤ b) (ccc : HasCCC P)
   obtain ⟨z, hz, gap⟩ := large (C ∩ Z) inj.countable (fun _ h => h.2)
   exact ⟨z, hz, fun B gen i h =>
     gap _ ⟨cover B gen i (admitZ _ h), h⟩⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.1}{}\pdfbookmark[1]{13.1 Can all the decisions fit into one condition?}{s13.1}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.1}\quad Can all the decisions fit into one condition?\par}
+A filter can visit a different condition at each stage. Sometimes the argument needs a single condition below all of them. Think of one condition deciding the first bit of a name, a stronger one deciding the next bit, and so on. If a lower bound exists, can it speak for the entire sequence?\par
+A sequence c in a preorder P is \emph{descending} when each term strengthens its predecessor. Repetitions are allowed. We call P \emph{countably closed} if every such sequence has a lower bound in P. We ask for a bound, with no universal property among the bounds. A set U of conditions is \emph{open} in the forcing sense if every strengthening of a member stays in U.\par
+\textbf{Lemma 13.1.} If c descends and i is at most j, then the term at j strengthens the term at i.\par
+\textbf{Proof.} Induct on the evidence for the comparison. Equality gives reflexivity. For a successor step, the new term strengthens its predecessor by descent, and the predecessor strengthens the term at i by induction. Transitivity joins the two comparisons. □\par
+We will use the filter convention from \hyperlink{sec3.10}{Section 3.10}, the atomic truth lemma in \hyperlink{sec8.31}{Section 8.31} and the antichain argument from Chapter 12. Remember that smaller is stronger.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def Falling (c : Nat → P) : Prop := ∀ n, c (n+1) ≤ c n
+
+def OmegaClosed (P : Type) [Preorder P] : Prop :=
+  ∀ c : Nat → P, Falling c → ∃ q, ∀ n, q ≤ c n
+
+def Downward (U : Set P) : Prop :=
+  ∀ p ∈ U, ∀ q, q ≤ p → q ∈ U
+
+theorem falling_later {c : Nat → P} (d : Falling c) {i j : Nat}
+    (h : i ≤ j) : c j ≤ c i := by
+  induction h with
+  | refl => exact le_rfl
+  | @step k _ ih => exact le_trans (d k) ih
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.2}{}\pdfbookmark[1]{13.2 Two orders on a familiar set}{s13.2}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.2}\quad Two orders on a familiar set\par}
+\textbf{Example 13.2.} A least condition supplies a lower bound for every descending sequence. The same condition works regardless of which terms appear. In particular zero works for the natural numbers in their ordinary order.\par
+Reverse that order. The sequence starting with zero and continuing through the successive natural numbers now descends. A proposed lower bound q would have to be at least every term in the ordinary order. Take the term whose index is the successor of q. We obtain the impossible inequality that the successor of q is at most q. Thus countable closure fails.\par
+In Lean the map into the dual order and the map back keep the underlying number. Their types tell the elaborator which comparison to use. In the last line the bound is instantiated at a particular index before it is read as an inequality in the ordinary order.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem bottom_closed (b : P) (least : ∀ p, b ≤ p) : OmegaClosed P :=
+  fun _ _ => ⟨b, fun _ => least _⟩
+
+theorem nat_order_contrast :
+    OmegaClosed Nat ∧ ¬ OmegaClosed (OrderDual Nat) := by
+  refine ⟨bottom_closed 0 Nat.zero_le, ?_⟩
+  intro closed
+  let c := fun n : Nat => OrderDual.toDual n
+  have fall : Falling c := fun n => Nat.le_succ n
+  obtain ⟨q, hq⟩ := closed c fall
+  exact Nat.not_succ_le_self (OrderDual.ofDual q)
+    (hq (OrderDual.ofDual q + 1))
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.3}{}\pdfbookmark[1]{13.3 Exercise. A sequence of shrinking tails}{s13.3}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.3}\quad Exercise. A sequence of shrinking tails\par}
+\textbf{Problem.} In the reverse order of \hyperlink{sec13.2}{Section 13.2} let the nth request consist of the numbers at least n in the usual order. Show that each request is open and dense. Determine the intersection. {\small\color{sea}\hyperlink{sol13.3}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} Larger numbers give stronger conditions. A fixed request only puts a lower limit on size.\par
+\textbf{Strategy.} To respond above two numerical thresholds, take their maximum. To defeat a proposed common point, choose the threshold after seeing the point.\par
+\hypertarget{sol13.3}{}\textbf{Solution.} If p is at least n and q strengthens p, then q is at least p and hence at least n. For density, the maximum of n and p belongs to the nth tail and strengthens p. Finally, p misses the tail starting at its successor. This excludes every point from the intersection. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def tailRequest (n : Nat) : Set (OrderDual Nat) :=
+  {p | n ≤ OrderDual.ofDual p}
+
+theorem tail_properties (n : Nat) :
+    Downward (tailRequest n) ∧ DenseBelow (tailRequest n) := by
+  constructor
+  · intro p hp q hq
+    exact Nat.le_trans hp hq
+  · intro p
+    exact ⟨OrderDual.toDual (max n (OrderDual.ofDual p)),
+      Nat.le_max_left n _, Nat.le_max_right n (OrderDual.ofDual p)⟩
+
+theorem tail_empty : ¬ ∃ p, ∀ n, p ∈ tailRequest n := by
+  rintro ⟨p, h⟩
+  exact Nat.not_succ_le_self (OrderDual.ofDual p)
+    (h (OrderDual.ofDual p + 1))
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.4}{}\pdfbookmark[1]{13.4 Two distinct obstructions}{s13.4}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.4}\quad Two distinct obstructions\par}
+\textbf{Example 13.4.} By \hyperlink{sec3.10}{Section 3.10}, starting at zero we obtain a filter meeting every tail from \hyperlink{sec13.3}{Section 13.3}. No member meets all of them at once, since their intersection is empty.\par
+Can closure alone fix the problem? Give the two Boolean values the preorder obtained by sending both to zero and comparing the images. Every point lies below every point. Thus false is a least element and the order is countably closed. Each singleton is dense, since its member refines any starting point. A point common to both singletons would be equal to false and to true, a contradiction.\par
+The first example has open requests. The second keeps closure and drops the open-set hypothesis. We work with preorders, so different points can refine one another.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem filter_without_common :
+    ∃ B, ForcingFilter B ∧ (∀ n, Meets B (tailRequest n)) ∧
+      ¬ ∃ q, B q ∧ ∀ n, q ∈ tailRequest n := by
+  obtain ⟨B, filter, _, hits⟩ :=
+    rasiowa_sikorski (OrderDual.toDual 0) tailRequest
+      (fun n => (tail_properties n).2)
+  exact ⟨B, filter, hits, fun ⟨q, _, h⟩ => tail_empty ⟨q, h⟩⟩
+
+theorem plateau :
+    let _ : Preorder Bool := Preorder.lift (fun _ : Bool => (0 : Nat))
+    OmegaClosed Bool ∧ (∀ b : Bool, DenseBelow {b}) ∧
+      ¬ ∃ p : Bool, ∀ b : Bool, p ∈ ({b} : Set Bool) := by
+  let ord : Preorder Bool := Preorder.lift (fun _ : Bool => (0 : Nat))
+  change @OmegaClosed Bool ord ∧ _
+  refine ⟨bottom_closed false (fun _ => Nat.le_refl 0),
+    fun b _ => ⟨b, rfl, Nat.le_refl 0⟩, ?_⟩
+  rintro ⟨p, h⟩
+  have e : p = false := h false
+  have f : p = true := h true
+  exact Bool.false_ne_true (e.symm.trans f)
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.5}{}\pdfbookmark[1]{13.5 Constructing the responses}{s13.5}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.5}\quad Constructing the responses\par}
+Fix a starting point p and a sequence of dense sets U. We want to make the lower-bound hypothesis useful. To do so we must arrange the responses in the right order.\par
+\textbf{Construction 13.5.} Put p at stage zero. Given a term at stage n, apply density of the nth request there and choose a witness as the term at the next stage. The choice depends on the entire current condition through the density proof. We use classical choice, so this is an existence construction.\par
+\textbf{Verification.} Unfold the successor clause once. The specification of the chosen witness is a conjunction. Its first component places the next term in the nth request. Its second says that the next term strengthens the present one. This proves descent while preserving a record of exactly when each request was met. □\par
+The offset matters. The starting condition was given to us before we considered even the first request.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+noncomputable def descendTo {U : Nat → Set P}
+    (dense : ∀ n, DenseBelow (U n)) (p : P) : Nat → P
+  | 0 => p
+  | n+1 => Classical.choose (dense n (descendTo dense p n))
+
+theorem descend_step {U : Nat → Set P}
+    (dense : ∀ n, DenseBelow (U n)) (p : P) (n : Nat) :
+    descendTo dense p (n+1) ∈ U n ∧
+      descendTo dense p (n+1) ≤ descendTo dense p n := by
+  rw [descendTo]
+  exact Classical.choose_spec (dense n _)
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.6}{}\pdfbookmark[1]{13.6 The dense intersection theorem}{s13.6}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.6}\quad The dense intersection theorem\par}
+\textbf{Theorem 13.6.} In a countably closed preorder, below any p there is a simultaneous refinement of members of all the prescribed dense sets. If each set is open, their intersection is dense.\par
+\textbf{Proof.} Run \hyperlink{sec13.5}{Section 13.5} from p. Its step inequality allows us to take a lower bound q. The comparison at zero puts q below p. For request n use the term at stage n plus one. It is a member of that request above q. Thus q belongs to the set of refinements defined in \hyperlink{sec5.6}{Section 5.6} for every request.\par
+If the requests are open, fix n and unpack the witness just obtained. Openness propagates membership from that witness down to q. The same q now belongs to every request. Since we began at an arbitrary p, this proves density of the intersection. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem meet_below (closed : OmegaClosed P) {U : Nat → Set P}
+    (dense : ∀ n, DenseBelow (U n)) (p : P) :
+    ∃ q, q ≤ p ∧ ∀ n, q ∈ Refinements (U n) := by
+  have fall : Falling (descendTo dense p) :=
+    fun n => (descend_step dense p n).2
+  obtain ⟨q, hq⟩ := closed _ fall
+  have qp := hq 0
+  rw [descendTo] at qp
+  exact ⟨q, qp, fun n =>
+    ⟨_, (descend_step dense p n).1, hq (n+1)⟩⟩
+
+theorem meet_open (closed : OmegaClosed P) {U : Nat → Set P}
+    (dense : ∀ n, DenseBelow (U n)) (down : ∀ n, Downward (U n)) :
+    DenseBelow {q | ∀ n, q ∈ U n} := by
+  intro p
+  obtain ⟨q, qp, h⟩ := meet_below closed dense p
+  refine ⟨q, ?_, qp⟩
+  intro n
+  obtain ⟨r, hr, qr⟩ := h n
+  exact down n r hr q qr
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.7}{}\pdfbookmark[1]{13.7 A filter generated by one condition}{s13.7}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.7}\quad A filter generated by one condition\par}
+For a condition a, call the set of all conditions weaker than or equal to a the \emph{principal filter generated by a}.\par
+\textbf{Proposition 13.7.} It is a forcing filter. In a countably closed preorder one can choose its generator below any given p so that the filter meets a prescribed sequence of dense sets. The requests may be arbitrary dense sets.\par
+\textbf{Proof.} Reflexivity puts a in the set. Transitivity gives closure under weakening. For any two members the generator itself is a common strengthening in the set.\par
+Now take a to be the bound in the first assertion of \hyperlink{sec13.6}{Section 13.6}. The comparison with p puts p in our filter. For each request, unpack the refinement witness. It is a member of the request and is weaker than or equal to a, hence belongs to the filter. □\par
+Notice how the witness may vary with the request even though the generator stays fixed.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def fixedAbove (a : P) (r : P) : Prop := a ≤ r
+
+theorem principal_filter (a : P) : ForcingFilter (fixedAbove a) := by
+  refine ⟨⟨a, le_rfl⟩, ?_, ?_⟩
+  · exact fun _ _ h e => le_trans h e
+  · exact fun _ _ h k => ⟨a, le_rfl, h, k⟩
+
+theorem principal_schedule (closed : OmegaClosed P)
+    {U : Nat → Set P} (d : ∀ i, DenseBelow (U i)) (p : P) :
+    ∃ a, ForcingFilter (fixedAbove a) ∧ fixedAbove a p ∧
+      ∀ i, Meets (fixedAbove a) (U i) := by
+  obtain ⟨a, ap, cover⟩ := meet_below closed d p
+  refine ⟨a, principal_filter a, ap, ?_⟩
+  intro i
+  obtain ⟨q, hq, aq⟩ := cover i
+  exact ⟨q, aq, hq⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.8}{}\pdfbookmark[1]{13.8 Exercise. Where the chain condition falls short}{s13.8}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.8}\quad Exercise. Where the chain condition falls short\par}
+\textbf{Problem.} Prove that the reversed natural numbers satisfy the countable chain condition but no principal filter can meet every tail. Compare \hyperlink{sec13.4}{Section 13.4}. {\small\color{sea}\hyperlink{sol13.8}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} A countable order already puts a bound on the sizes of antichains.\par
+\textbf{Strategy.} If a filter has a generator, move the test from each witness to that generator using openness.\par
+\hypertarget{sol13.8}{}\textbf{Solution.} Countability of the underlying type survives reversal. Apply the countable-order result of \hyperlink{sec12.13}{Section 12.13}. Suppose a generator a works. For each n we get a point q of the nth tail above a in the forcing order. Since this tail is open, a belongs to it as well. This puts a in the empty intersection from \hyperlink{sec13.3}{Section 13.3}. The filter supplied in \hyperlink{sec13.4}{Section 13.4} therefore cannot be principal. □\par
+A size restriction on incompatible families and a bound for a descending sequence answer different questions.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem principal_impossible :
+    ¬ ∃ a, ∀ n, Meets (fixedAbove a) (tailRequest n) := by
+  rintro ⟨a, h⟩
+  apply tail_empty
+  refine ⟨a, fun n => ?_⟩
+  obtain ⟨q, aq, hq⟩ := h n
+  exact (tail_properties n).1 q hq a aq
+
+theorem reverse_ccc : HasCCC (OrderDual Nat) := by
+  let : Countable (OrderDual Nat) := inferInstanceAs (Countable Nat)
+  exact ccc_countable
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.9}{}\pdfbookmark[1]{13.9 Exercise. A whole sequence of yes or no answers}{s13.9}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.9}\quad Exercise. A whole sequence of yes or no answers\par}
+\textbf{Problem.} A test on conditions is \emph{stable} if a positive answer persists under strengthening. In a countably closed preorder prove that conditions deciding every test in a given sequence of stable tests are dense. Use refutation in the sense of \hyperlink{sec9.6}{Section 9.6}. {\small\color{sea}\hyperlink{sol13.9}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} Distinguish an answer of no from the absence of a positive answer at the current stage.\par
+\textbf{Strategy.} \hyperlink{sec9.8}{Section 9.8} gives density for each decision. Show openness separately for the two possible outcomes.\par
+\hypertarget{sol13.9}{}\textbf{Solution.} Suppose q strengthens p. A positive test at p remains positive at q by stability. If p refutes the test, every r below q lies below p by transitivity. Consequently such an r fails the test, so q refutes it. The decision sets are open. Apply \hyperlink{sec13.6}{Section 13.6} to their sequence to obtain a common decision below any base. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def StableTest (F : P → Prop) : Prop :=
+  ∀ p q, F p → q ≤ p → F q
+
+theorem decision_down {F : P → Prop} (stable : StableTest F) :
+    Downward (decideTest F) := by
+  rintro p (pos | neg) q qp
+  · exact Or.inl (stable p q pos qp)
+  · exact Or.inr (fun r rq => neg r (le_trans rq qp))
+
+theorem simultaneous (closed : OmegaClosed P)
+    {F : Nat → P → Prop} (stable : ∀ i, StableTest (F i)) :
+    DenseBelow {q | ∀ i, F i q ∨ Refutes q (F i)} :=
+  meet_open closed (U := fun i => decideTest (F i))
+    (fun _ => decide_dense _) (fun i => decision_down (stable i))
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.10}{}\pdfbookmark[1]{13.10 The digits of a name}{s13.10}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.10}\quad The digits of a name\par}
+In \hyperlink{sec7.14}{Section 7.14} the decoder asked which finite ordinals belong to a set. We can pose the corresponding questions about a name t before choosing a filter.\par
+Fix a condition b. At position n take the test that q forces the check name of the nth finite ordinal, guarded by b, to belong to t. Say that q \emph{settles} t at b when it decides every one of these membership tests. The word concerns just the indicated digits. We are not asking for equality of the whole name with a check name.\par
+\textbf{Proposition 13.10.} In a countably closed preorder the conditions settling t at b form a dense set.\par
+\textbf{Proof.} Each test is stable by persistence of forced membership. Apply \hyperlink{sec13.9}{Section 13.9} to the resulting sequence. The simultaneous decision set is exactly the set in the statement. □\par
+So far b could be arbitrary. To turn the check names into their intended values we will take b greatest.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def bitQuery (b : P) (t : NameTree P) (n : Nat) (q : P) : Prop :=
+  ForcedMem q (checkName b (numeral n)) t
+
+def Settled (b : P) (t : NameTree P) : Set P :=
+  {q | ∀ i, bitQuery b t i q ∨ Refutes q (bitQuery b t i)}
+
+theorem settle_dense (closed : OmegaClosed P) (b : P) (t : NameTree P) :
+    DenseBelow (Settled b t) :=
+  simultaneous closed (F := bitQuery b t)
+    (fun _ _ _ h e => mem_persistent h e)
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.11}{}\pdfbookmark[1]{13.11 Reading one answer in a filter}{s13.11}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.11}\quad Reading one answer in a filter\par}
+Let b be greatest. Take a collection T closed under children, containing t and the check name for position i. Let A be generic for the atomic tests of T and accept q.\par
+\textbf{Lemma 13.11.} If the test at i holds at q, ordinal i belongs to the value of t. If q refutes the test, the ordinal is absent.\par
+\textbf{Proof.} The filter accepts b by weakening. Thus the check name evaluates to the ordinal. In the positive case q is the forcing witness needed by \hyperlink{sec8.31}{Section 8.31}.\par
+In the negative case suppose the ordinal belongs to the value. Replace it by the equal check value. The reverse implication in \hyperlink{sec8.31}{Section 8.31} supplies an accepted r forcing the membership. Take a joint strengthening of q and r by directedness. Membership persists from r to this point, contradicting refutation at q. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem bit_positive {b q : P} (top : ∀ p, p ≤ b)
+    (closed : ClosedNames T) (gen : RelativeGeneric A (AtomicTests T))
+    (ht : t ∈ T) {i : Nat} (tag : checkName b (numeral i) ∈ T)
+    (hq : A q) (yes : bitQuery b t i q) :
+    numeral i ∈ value A t := by
+  have mem := (atomic_truth closed gen tag ht).1.mp ⟨q, hq, yes⟩
+  rwa [check_eval (greatest_active gen.1 top)] at mem
+
+theorem bit_negative {b q : P} (top : ∀ p, p ≤ b)
+    (closed : ClosedNames T) (gen : RelativeGeneric A (AtomicTests T))
+    (ht : t ∈ T) {i : Nat} (tag : checkName b (numeral i) ∈ T)
+    (hq : A q) (no : Refutes q (bitQuery b t i)) :
+    numeral i ∉ value A t := by
+  intro mem
+  rw [← check_eval (greatest_active gen.1 top) (numeral i)] at mem
+  obtain ⟨r, hr, yes⟩ := (atomic_truth closed gen tag ht).1.mpr mem
+  obtain ⟨s, sq, sr⟩ := filter_joint gen.1 hq hr
+  exact no s sq (mem_persistent yes sr)
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.12}{}\pdfbookmark[1]{13.12 Exercise. Reading an entire sequence}{s13.12}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.12}\quad Exercise. Reading an entire sequence\par}
+\textbf{Problem.} Assume the hypotheses of \hyperlink{sec13.11}{Section 13.11} for every i with the same b, t, T, A and q. If q settles t, identify the decoded sequence with the bits obtained by testing forced membership at q. {\small\color{sea}\hyperlink{sol13.12}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} No recursion over names is needed after the atomic truth lemma.\par
+\textbf{Strategy.} Use function extensionality, then split the decision at just one coordinate.\par
+\hypertarget{sol13.12}{}\textbf{Solution.} Define the answer at each i by the classical Boolean decision of its positive test at q. For a positive test the ordinal belongs to the value, by \hyperlink{sec13.11}{Section 13.11}, so both Booleans are true. For a refutation it is absent. Also q itself fails the test, by reflexivity in the refutation. Both Booleans are false. The coordinate equalities give the result. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+noncomputable def answerBits (b : P) (t : NameTree P) (q : P) :
+    Branch := by
+  classical
+  exact fun n => decide (bitQuery b t n q)
+
+theorem read_settled {b q : P} (top : ∀ p, p ≤ b)
+    (closed : ClosedNames T) (gen : RelativeGeneric A (AtomicTests T))
+    (ht : t ∈ T) (tags : ∀ i, checkName b (numeral i) ∈ T)
+    (hq : A q) (all : q ∈ Settled b t) :
+    decodeBits (value A t) = answerBits b t q := by
+  funext i
+  rcases all i with yes | no
+  · have mem := bit_positive top closed gen ht (tags i) hq yes
+    simp [decodeBits, answerBits, mem, yes]
+  · have miss := bit_negative top closed gen ht (tags i) hq no
+    have deny := no q le_rfl
+    simp [decodeBits, answerBits, miss, deny]
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.13}{}\pdfbookmark[1]{13.13 One sequence before any filter is chosen}{s13.13}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.13}\quad One sequence before any filter is chosen\par}
+\textbf{Theorem 13.13.} Let b be greatest in a countably closed preorder. Suppose T is closed under children and contains t and the check names of all finite ordinals guarded by b. Below every p there is a q and a single sequence x such that every filter generic for the atomic tests of T and accepting q decodes the value of t as x.\par
+\textbf{Proof.} Choose q settling t below p by \hyperlink{sec13.10}{Section 13.10}. Define x from the tests at q as in \hyperlink{sec13.12}{Section 13.12}. This choice uses no filter. Now take any eligible filter that accepts q and apply \hyperlink{sec13.12}{Section 13.12}. Its reading equals the previously fixed x. □\par
+Read the order of the quantifiers. The admissible filters may vary after q and x have been fixed. This conditional conclusion alone supplies neither a filter through q nor a proof that x is an element of some specified ground model. Both questions concern existence outside the implication just proved.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem uniform_bits_below {b : P} (top : ∀ p, p ≤ b)
+    (fall : OmegaClosed P) (closed : ClosedNames T)
+    (ht : t ∈ T) (tags : ∀ i, checkName b (numeral i) ∈ T)
+    (p : P) :
+    ∃ q, q ≤ p ∧ ∃ x : Branch, ∀ B,
+      RelativeGeneric B (AtomicTests T) → B q →
+        decodeBits (value B t) = x := by
+  obtain ⟨q, all, qp⟩ := settle_dense fall b t p
+  exact ⟨q, qp, answerBits b t q,
+    fun _ gen hq => read_settled top closed gen ht tags hq all⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.14}{}\pdfbookmark[1]{13.14 Exercise. The filter has already been chosen}{s13.14}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.14}\quad Exercise. The filter has already been chosen\par}
+\textbf{Problem.} Keep the assumptions on the order, b, T and t from \hyperlink{sec13.13}{Section 13.13}. Suppose A is generic for a collection containing the atomic tests of T and the set of conditions settling t. Find a q in A whose answers equal the decoded sequence. {\small\color{sea}\hyperlink{sol13.14}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} Finding an extension of a member of A gives no reason for A to accept that extension.\par
+\textbf{Strategy.} Use the extra catalogue entry to find a witness in the filter. Then restrict the catalogue.\par
+\hypertarget{sol13.14}{}\textbf{Solution.} The settling set is dense by \hyperlink{sec13.10}{Section 13.10}. Genericity supplies an accepted q in that set. Restrict genericity to the atomic tests by \hyperlink{sec4.1}{Section 4.1}. \hyperlink{sec13.12}{Section 13.12} now applies to the actual q in A and identifies the reading with the answers at q. □\par
+In the rest of the chapter we add a chain condition. The resulting structure will allow one choice of q to work for all the names in T.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem listed_decisions {b : P} (top : ∀ p, p ≤ b)
+    (fall : OmegaClosed P) (closed : ClosedNames T)
+    (ht : t ∈ T) (tags : ∀ i, checkName b (numeral i) ∈ T)
+    {S : Set (Set P)} (sub : AtomicTests T ⊆ S)
+    (entry : Settled b t ∈ S) (gen : RelativeGeneric A S) :
+    ∃ q, A q ∧ decodeBits (value A t) = answerBits b t q := by
+  obtain ⟨q, hq, all⟩ := gen.2 _ entry (settle_dense fall b t)
+  have basic := shrink_family gen sub
+  exact ⟨q, hq, read_settled top closed basic ht tags hq all⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.15}{}\pdfbookmark[1]{13.15 An atom decides every membership test}{s13.15}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.15}\quad An atom decides every membership test\par}
+Call a condition a a \emph{forcing atom} if any two conditions below a have a joint strengthening. This definition allows still stronger conditions below the atom.\par
+\textbf{Lemma 13.15.} Every strengthening of an atom is an atom. If a strengthening q of an atom forces membership, the atom itself forces that membership. Consequently an atom settles every name at any guard.\par
+\textbf{Proof.} Two extensions of q extend a by transitivity, so they are compatible. For the second claim take any r below a. Combine r with q and use persistence to force membership at the common extension. Membership holds densely below a. \hyperlink{sec8.10}{Section 8.10} brings it back to a.\par
+At each digit either the positive test holds at a or it fails there. In the latter case no extension can pass it, by the second claim. This is precisely refutation. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def IsForcingAtom (a : P) : Prop :=
+  ∀ q, q ≤ a → ∀ r, r ≤ a → Joint q r
+
+theorem atom_below {a q : P} (atom : IsForcingAtom a) (qa : q ≤ a) :
+    IsForcingAtom q :=
+  fun _ h _ k => atom _ (le_trans h qa) _ (le_trans k qa)
+
+theorem atom_mem {a q : P} (atom : IsForcingAtom a) (qa : q ≤ a)
+    (h : ForcedMem q s t) : ForcedMem a s t := by
+  apply (mem_dense_iff a s t).mp
+  intro r ra
+  obtain ⟨u, uq, ur⟩ := atom q qa r ra
+  exact ⟨u, mem_persistent h uq, ur⟩
+
+theorem atom_settles {a : P} (atom : IsForcingAtom a) (b : P)
+    (t : NameTree P) : a ∈ Settled b t := by
+  intro i
+  by_cases h : bitQuery b t i a
+  · exact Or.inl h
+  · exact Or.inr (fun q qa yes => h (atom_mem atom qa yes))
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.16}{}\pdfbookmark[1]{13.16 The absence of atoms produces a fork}{s13.16}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.16}\quad The absence of atoms produces a fork\par}
+Fix p. The \emph{cone below p} consists of conditions strengthening p, including p itself. A splitting rule assigns to each point of this cone two incompatible strengthenings in the cone, one for each Boolean value.\par
+\textbf{Lemma 13.16.} If the cone contains no atoms, each point has such a pair.\par
+\textbf{Proof.} At a in the cone, failure to find incompatible extensions would make every pair of extensions compatible by classical contradiction. Then a would be an atom. Choose an incompatible pair and attach to each member its comparison with p by transitivity through a. Use false for the first member and true for the second. Checking each input gives the required comparisons. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+abbrev ConeBelow (p : P) := {q : P // q ≤ p}
+
+def SplitFrom (p : P) (next : ConeBelow p → Bool → ConeBelow p) : Prop :=
+  (∀ a b, (next a b).val ≤ a.val) ∧
+  ∀ a, ¬ Joint (next a false).val (next a true).val
+
+theorem fork_exists (p : P) (noneBelow : ∀ q, q ≤ p → ¬ IsForcingAtom q)
+    (a : ConeBelow p) :
+    ∃ f : Bool → ConeBelow p, (∀ b, (f b).val ≤ a.val) ∧
+      ¬ Joint (f false).val (f true).val := by
+  have split : ∃ q, q ≤ a.val ∧ ∃ r, r ≤ a.val ∧ ¬ Joint q r := by
+    by_contra miss
+    apply noneBelow a.val a.property
+    intro q h r k
+    exact Classical.byContradiction fun bad => miss ⟨q, h, r, k, bad⟩
+  obtain ⟨q, h, r, k, bad⟩ := split
+  let f : Bool → ConeBelow p
+    | false => ⟨q, le_trans h a.property⟩
+    | true => ⟨r, le_trans k a.property⟩
+  refine ⟨f, ?_, bad⟩
+  intro b
+  cases b
+  · exact h
+  · exact k
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.17}{}\pdfbookmark[1]{13.17 Following the successive bits}{s13.17}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.17}\quad Following the successive bits\par}
+\textbf{Construction 13.17.} Suppose there is no atom below p. For each point of its cone choose a pair from \hyperlink{sec13.16}{Section 13.16}. The two clauses in the specification of the choice give a splitting rule. We choose it once and use it for all binary sequences.\par
+For a sequence x begin at p. At stage n, take the child of the current node indexed by the bit at n. The state at depth n is therefore the state \emph{before} using bit n. Keeping this convention prevents a shift in the recovery argument below.\par
+\textbf{Lemma.} Each resulting path descends.\par
+\textbf{Proof.} Unfold the state at the successor stage. The first clause of the splitting rule says that the selected child strengthens the previous state. This is the required comparison at stage n. □\par
+The choice of the splitting rule and the later choice of bounds play different roles. Neither defines the input sequence. We must allow every possible input.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem split_exists (p : P) (noneBelow : ∀ q, q ≤ p → ¬ IsForcingAtom q) :
+    ∃ next, SplitFrom p next := by
+  let pair := fork_exists p noneBelow
+  exact ⟨fun a => Classical.choose (pair a),
+    fun a => (Classical.choose_spec (pair a)).1,
+    fun a => (Classical.choose_spec (pair a)).2⟩
+
+def splitPath (next : ConeBelow p → Bool → ConeBelow p)
+    (x : Branch) : Nat → ConeBelow p
+  | 0 => ⟨p, le_rfl⟩
+  | n+1 => next (splitPath next x n) (x n)
+
+theorem path_falls {next : ConeBelow p → Bool → ConeBelow p}
+    (fork : SplitFrom p next) (x : Branch) :
+    Falling (fun n => (splitPath next x n).val) := by
+  intro n
+  exact fork.1 (splitPath next x n) (x n)
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.18}{}\pdfbookmark[1]{13.18 Exercise. Recover one bit}{s13.18}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.18}\quad Exercise. Recover one bit\par}
+\textbf{Problem.} At the same node choose two children, possibly with repetition. Suppose that they are compatible. Prove that the two input bits are equal. {\small\color{sea}\hyperlink{sol13.18}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} Only the two mixed cases use the incompatibility requirement.\par
+\textbf{Strategy.} Consider both bits in turn. Keep track of the order in which the joint witness lists its two comparisons.\par
+\hypertarget{sol13.18}{}\textbf{Solution.} If both are false, or both are true, reflexivity proves equality. If the first is false and the second is true, the joint witness violates the second clause of the splitting rule at this node. In the remaining case we have a point below the true child and the false child, in that order. Keep the point and interchange the two comparisons. This contradicts the very same clause. □\par
+The hypothesis about the parent node will come from an induction. A splitting rule separates siblings at one node. It gives no direct comparison of children chosen from two arbitrary nodes.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem fork_recovers {next : ConeBelow p → Bool → ConeBelow p}
+    (fork : SplitFrom p next) (a : ConeBelow p) (b c : Bool)
+    (h : Joint (next a b).val (next a c).val) : b = c := by
+  cases b <;> cases c
+  · rfl
+  · exact False.elim (fork.2 a h)
+  · obtain ⟨r, u, v⟩ := h
+    exact False.elim (fork.2 a ⟨r, v, u⟩)
+  · rfl
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.19}{}\pdfbookmark[1]{13.19 Recovering a path from any lower bound}{s13.19}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.19}\quad Recovering a path from any lower bound\par}
+\textbf{Proposition 13.19.} For a fixed splitting rule, if a single q lies below every state of two paths, their input sequences coincide.\par
+\textbf{Proof.} Suppose the two states at depth n agree. Their successors have a common strengthening q. Rewrite the first parent as the second. \hyperlink{sec13.18}{Section 13.18} now gives equality of the bits at n.\par
+To justify the supposition at every n, induct on the depth. At zero both states are p. Given equal states, the preceding argument gives equal bits, so applying the same rule to the same parent and bit produces the same successor. Finally use the first argument with this induction result at each position. Function extensionality gives equality of the sequences. □\par
+No least or greatest bound was selected. Even a further strengthening of two proposed bounds will suffice.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem shared_path {next : ConeBelow p → Bool → ConeBelow p}
+    (fork : SplitFrom p next) {x y : Branch} {q : P}
+    (left : ∀ n, q ≤ (splitPath next x n).val)
+    (right : ∀ n, q ≤ (splitPath next y n).val) : x = y := by
+  have step (n : Nat) (e : splitPath next x n = splitPath next y n) :
+      x n = y n := by
+    have a := left (n+1)
+    have b := right (n+1)
+    rw [splitPath, e] at a
+    rw [splitPath] at b
+    exact fork_recovers fork _ _ _ ⟨q, a, b⟩
+  have states (n : Nat) : splitPath next x n = splitPath next y n := by
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      rw [splitPath, splitPath, step n ih, ih]
+  exact funext fun n => step n (states n)
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.20}{}\pdfbookmark[1]{13.20 Exercise. Counting distinct bounds}{s13.20}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.20}\quad Exercise. Counting distinct bounds\par}
+\textbf{Problem.} Suppose a function assigns each sequence a lower bound of its path. Prove that its range is an antichain and that the function is injective. {\small\color{sea}\hyperlink{sol13.20}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} The range could be small if the assignment identified many sequences. Establish a stronger form of recovery first.\par
+\textbf{Strategy.} Start with compatibility of two assigned bounds. Pass a common refinement down both paths.\par
+\hypertarget{sol13.20}{}\textbf{Solution.} A common refinement lies below every state of both paths by transitivity. \hyperlink{sec13.19}{Section 13.19} identifies the sequences. Thus compatible elements of the range, written as outputs, are equal. For injectivity, equal outputs have a common refinement given by their own value. Apply recovery to obtain equal inputs. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem path_antichain {next : ConeBelow p → Bool → ConeBelow p}
+    (fork : SplitFrom p next) (limit : Branch → P)
+    (low : ∀ x n, limit x ≤ (splitPath next x n).val) :
+    ApartFamily (Set.range limit) ∧ Function.Injective limit := by
+  have recover (x y : Branch) (joint : Joint (limit x) (limit y)) :
+      x = y := by
+    obtain ⟨r, rx, ry⟩ := joint
+    exact shared_path fork (q := r) (fun n => le_trans rx (low x n))
+      (fun n => le_trans ry (low y n))
+  constructor
+  · rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ joint
+    exact congrArg limit (recover x y joint)
+  · intro x y e
+    apply recover
+    rw [e]
+    exact ⟨_, le_rfl, le_rfl⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.21}{}\pdfbookmark[1]{13.21 A binary tree defeats the chain condition}{s13.21}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.21}\quad A binary tree defeats the chain condition\par}
+\textbf{Theorem 13.21.} If a countably closed preorder supports a splitting rule throughout the cone of some p, it fails the countable chain condition.\par
+\textbf{Proof.} Each input gives a descending path by \hyperlink{sec13.17}{Section 13.17}. Apply countable closure to that path. Choose one bound for each input, with no coherence requirement among the choices. By \hyperlink{sec13.20}{Section 13.20} their range is an antichain, and the assignment is injective.\par
+If the order satisfied the countable chain condition, the subtype of points in this range would be countable. Send each input to its assigned bound equipped with its witness of range membership. Equality in the subtype gives equality of the underlying bounds, hence equality of inputs. This injection would make binary sequences countable, contradicting \hyperlink{sec12.19}{Section 12.19}. □\par
+The argument counts a family of distinct conditions inside the original preorder. It never needs a filter to pass through a chosen path.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem split_breaks_ccc {next : ConeBelow p → Bool → ConeBelow p}
+    (fork : SplitFrom p next) (closed : OmegaClosed P) : ¬ HasCCC P := by
+  intro ccc
+  have existsLow (x : Branch) := closed _ (path_falls fork x)
+  let bound := fun x => Classical.choose (existsLow x)
+  have low (x : Branch) (n : Nat) : bound x ≤ (splitPath next x n).val :=
+    Classical.choose_spec (existsLow x) n
+  obtain ⟨apart, inj⟩ := path_antichain fork bound low
+  have small := ccc _ apart
+  let send : Branch → Set.range bound := fun x => ⟨_, x, rfl⟩
+  have one : Function.Injective send := by
+    intro x y e
+    exact inj (show bound x = bound y from congrArg Subtype.val e)
+  exact branches_not_countable one.countable
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.22}{}\pdfbookmark[1]{13.22 Exercise. Finding enough atoms}{s13.22}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.22}\quad Exercise. Finding enough atoms\par}
+\textbf{Problem.} Show that in a countably closed preorder with the countable chain condition the atoms are dense. Extract a countable maximal antichain of atoms. {\small\color{sea}\hyperlink{sol13.22}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} The negation of density concerns one cone and everything below its base.\par
+\textbf{Strategy.} First rule out a cone without atoms. Then apply the thinning result in \hyperlink{sec12.13}{Section 12.13}.\par
+\hypertarget{sol13.22}{}\textbf{Solution.} Fix p and suppose there were no atomic extension. Every q below p would fail the atom test. By \hyperlink{sec13.17}{Section 13.17} we could split throughout this cone. \hyperlink{sec13.21}{Section 13.21} contradicts the chain condition. We have an atom below each p. Thin the resulting dense family to a maximal antichain using \hyperlink{sec12.13}{Section 12.13}. Its members remain atoms, and the chain condition makes the antichain countable. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem atoms_dense (closed : OmegaClosed P) (ccc : HasCCC P) :
+    DenseBelow {a : P | IsForcingAtom a} := by
+  intro p
+  by_contra miss
+  have noneBelow : ∀ q, q ≤ p → ¬ IsForcingAtom q :=
+    fun q qp atom => miss ⟨q, atom, qp⟩
+  obtain ⟨next, fork⟩ := split_exists p noneBelow
+  exact split_breaks_ccc fork closed ccc
+
+theorem countable_atoms (closed : OmegaClosed P) (ccc : HasCCC P) :
+    ∃ W : Set P, (∀ a ∈ W, IsForcingAtom a) ∧
+      MaximalApart W ∧ Countable W := by
+  obtain ⟨W, sub, maxi, small⟩ := ccc_thin ccc (atoms_dense closed ccc)
+  exact ⟨W, fun _ ha => sub ha, maxi, small⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.23}{}\pdfbookmark[1]{13.23 Exercise. A filter meeting every dense set}{s13.23}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.23}\quad Exercise. A filter meeting every dense set\par}
+\textbf{Problem.} For an atom a, accept precisely the conditions compatible with a. Prove that this is a filter containing a and generic for any prescribed family of requests. {\small\color{sea}\hyperlink{sol13.23}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} Each accepted condition has a representative below a. That representative can itself be accepted.\par
+\textbf{Strategy.} Combine two representatives by atomicity. To meet a dense set, apply density at a itself.\par
+\hypertarget{sol13.23}{}\textbf{Solution.} Reflexivity gives acceptance of a. A joint witness remains a witness after weakening either argument. For accepted p and q, choose representatives r and s below a refining p and q respectively. The atom supplies a common strengthening u of r and s. It lies below a, so u itself witnesses its compatibility with a. It also refines p and q. Finally, a member of a dense request below a witnesses its own acceptance. This works for each dense request regardless of the size of the family. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem atom_generic {a : P} (atom : IsForcingAtom a) (S : Set (Set P)) :
+    RelativeGeneric (Joint a) S ∧ Joint a a := by
+  have self : Joint a a := ⟨a, le_rfl, le_rfl⟩
+  refine ⟨⟨⟨⟨a, self⟩, ?_, ?_⟩, ?_⟩, self⟩
+  · rintro p q ⟨r, ra, rq⟩ qp
+    exact ⟨r, ra, le_trans rq qp⟩
+  · rintro p q ⟨r, ra, rp⟩ ⟨s, sa, sq⟩
+    obtain ⟨u, ur, us⟩ := atom r ra s sa
+    exact ⟨u, ⟨u, le_trans ur ra, le_rfl⟩, le_trans ur rp, le_trans us sq⟩
+  · intro U _ dense
+    obtain ⟨r, hr, ra⟩ := dense a
+    exact ⟨r, ⟨r, ra, le_rfl⟩, hr⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec13.24}{}\pdfbookmark[1]{13.24 One countable family of readings}{s13.24}
+\topline{13. Closed forcing}
+{\Large\bfseries{\sffamily\color{sea} 13.24}\quad One countable family of readings\par}
+\textbf{Theorem 13.24.} Assume both order hypotheses of \hyperlink{sec13.22}{Section 13.22} and the guard and name hypotheses of \hyperlink{sec13.13}{Section 13.13} for the whole collection T. There is a countable maximal antichain W giving a table of answers, one row per atom in W and one column per name in T. Each row is realized by a filter generic for the atomic tests. Every filter generic for a family containing those tests and the refinements of W reads a single row across all columns.\par
+\textbf{Proof.} Take W from \hyperlink{sec13.22}{Section 13.22}. Each member settles every column by \hyperlink{sec13.15}{Section 13.15}. Its filter in \hyperlink{sec13.23}{Section 13.23} accepts it, so \hyperlink{sec13.12}{Section 13.12} realizes each entry. Conversely \hyperlink{sec12.4}{Section 12.4} selects an accepted member of W. Restrict genericity to the atomic tests. Apply \hyperlink{sec13.12}{Section 13.12} to that same member for each t. The columns need no enumeration. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem countable_readings {b : P} (top : ∀ p, p ≤ b)
+    (fall : OmegaClosed P) (ccc : HasCCC P)
+    (closed : ClosedNames T) (tags : ∀ i, checkName b (numeral i) ∈ T) :
+    ∃ W : Set P, Countable W ∧ MaximalApart W ∧ (∀ a ∈ W, IsForcingAtom a) ∧
+      (∀ a ∈ W, RelativeGeneric (Joint a) (AtomicTests T) ∧
+        ∀ t ∈ T, decodeBits (value (Joint a) t) = answerBits b t a) ∧
+      ∀ S : Set (Set P), AtomicTests T ⊆ S → Refinements W ∈ S →
+        ∀ B, RelativeGeneric B S → ∃ a ∈ W, B a ∧
+          ∀ t ∈ T, decodeBits (value B t) = answerBits b t a := by
+  obtain ⟨W, atoms, maxi, small⟩ := countable_atoms fall ccc
+  refine ⟨W, small, maxi, atoms, ?_, ?_⟩
+  · intro a ha
+    obtain ⟨gen, self⟩ := atom_generic (atoms a ha) (AtomicTests T)
+    exact ⟨gen, fun t ht => read_settled top closed gen ht tags self
+      (atom_settles (atoms a ha) b t)⟩
+  · intro S sub entry B gen
+    obtain ⟨a, ⟨ha, hit⟩, _⟩ := maximal_hit maxi entry gen
+    exact ⟨a, ha, hit, fun t ht =>
+      read_settled top closed (shrink_family gen sub) ht tags hit
+        (atom_settles (atoms a ha) b t)⟩
 \end{Verbatim}
 \bottomline
 \topline{REFERENCES AND NOTATION}

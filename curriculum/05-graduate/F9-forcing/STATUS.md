@@ -2,7 +2,7 @@
 
 ## Baseline and scope
 
-The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 12.30. Questions of relative consistency remain open in the manuscript. The separate F8 study edition is unchanged.
+The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 13.24. Questions of relative consistency remain open in the manuscript. The separate F8 study edition is unchanged.
 
 ## Proposed allocation
 
@@ -10,7 +10,7 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 
 | Part | Prerequisites | Outcome | Target pages |
 | --- | --- | --- | ---: |
-| Front matter | F2, G1 | Notation and reading routes | 15 |
+| Front matter | F2, G1 | Notation and reading routes | 16 |
 | 1. Finite information | Front matter | Identify exactly which bits are decided | 9 |
 | 2. Meeting countably many requests | 1 | Construct a branch and its filter | 10 |
 | 3. Recovering a branch from a filter | 1–2 | Prove representation and dualize the order | 10 |
@@ -23,31 +23,32 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 | 10. Preservation of axioms | 9 | Verify the extension axiom by axiom | 116 |
 | 11. Cohen forcing | 5, 9–10 | Connect strings, finite maps and new reals | 26 |
 | 12. Chain conditions | 9–11 | Bound antichains and prove preservation | 30 |
-| 13. Closed forcing | 9–10 | Build lower bounds and control sequences | 24 |
+| 13. Closed forcing | 8–9, 12 | Build lower bounds and control sequences | 24 |
 | 14. Products and iterations | 9–13 | Factor a generic extension | 30 |
 | 15. Boolean completions | 5, 8–9 | Compare Boolean values and conditions | 26 |
 | 16. Relative consistency | 10–15 | State the metatheory and prove scoped applications | 27 |
-| Appendices and indexes | All | Audit, references and dependency maps | 14 |
+| Appendices and indexes | All | Audit, references and dependency maps | 13 |
 | **Total** | | | **510** |
 
 ## Actual print allocation
 
-This draft has 390 rendered pages. Pages 1–15 give the opening guide and contents, pages 16–389 contain the following sections, and page 390 gives conventions and sources. Chapters 9–12 currently use 46, 116, 26 and 30 pages. The plan reserves 121 pages for Chapters 13–16 and the back matter, including the current page of references.
+This draft has 415 rendered pages. Pages 1–16 give the opening guide and contents, pages 17–414 contain the following sections, and page 415 gives conventions and sources. Chapters 9–13 currently use 46, 116, 26, 30 and 24 pages. The plan reserves 96 pages for Chapters 14–16 and the back matter, including the current page of references.
 
 | Chapter | Printed pages | Sections | Exercises |
 | --- | ---: | ---: | ---: |
-| 1 | 16–24 | 9 | 2 |
-| 2 | 25–34 | 10 | 3 |
-| 3 | 35–44 | 10 | 2 |
-| 4 | 45–57 | 13 | 3 |
-| 5 | 58–86 | 29 | 6 |
-| 6 | 87–114 | 28 | 5 |
-| 7 | 115–129 | 15 | 4 |
-| 8 | 130–171 | 42 | 13 |
-| 9 | 172–217 | 46 | 14 |
-| 10 | 218–333 | 116 | 38 |
-| 11 | 334–359 | 26 | 8 |
-| 12 | 360–389 | 30 | 12 |
+| 1 | 17–25 | 9 | 2 |
+| 2 | 26–35 | 10 | 3 |
+| 3 | 36–45 | 10 | 2 |
+| 4 | 46–58 | 13 | 3 |
+| 5 | 59–87 | 29 | 6 |
+| 6 | 88–115 | 28 | 5 |
+| 7 | 116–130 | 15 | 4 |
+| 8 | 131–172 | 42 | 13 |
+| 9 | 173–218 | 46 | 14 |
+| 10 | 219–334 | 116 | 38 |
+| 11 | 335–360 | 26 | 8 |
+| 12 | 361–390 | 30 | 12 |
+| 13 | 391–414 | 24 | 9 |
 
 ## Current proof map
 
@@ -137,8 +138,12 @@ This draft has 390 rendered pages. Pages 1–15 give the opening guide and conte
 | 12.13–12.20 | Prove ccc transfer, count incompatible partial maps and exhibit an uncountable antichain | HasCCC, ccc_countable, ccc_thin, ccc_dense_range, map_joint_iff, map_apart, ccc_source, ccc_target, ccc_change, joint_separated, BranchCell, branchPoint, branch_points, branches_not_countable, branch_cells_fail_ccc, no_dense_list |
 | 12.21–12.25 | Count consistent labels in two ways and compare forced check values with realizations | ConsistentLabels, Offers, count_offers, thin_offers, checkDecision, check_labels, offered_iff_value, CandidateValues, count_candidates |
 | 12.26–12.30 | Pair codes to get a uniform cover and extract a common obstruction | count_dependent_pairs, AllCandidates, count_all_candidates, candidate_cover, no_cover_of_uncountable, NoSmallCofinal, uniform_cofinal_gap |
+| 13.1–13.8 | Distinguish lower bounds, visits and intersections in both orders on the natural numbers and the two-point preorder | Falling, OmegaClosed, Downward, falling_later, bottom_closed, nat_order_contrast, tailRequest, tail_properties, tail_empty, filter_without_common, plateau, descendTo, descend_step, meet_below, meet_open, fixedAbove, principal_filter, principal_schedule, principal_impossible, reverse_ccc |
+| 13.9–13.14 | Decide a sequence and identify its value under the atomic tests | StableTest, decision_down, simultaneous, bitQuery, Settled, settle_dense, bit_positive, bit_negative, answerBits, read_settled, uniform_bits_below, listed_decisions |
+| 13.15–13.21 | Lift membership to atoms, split below any cone with no atoms and inject paths into an antichain of bounds | IsForcingAtom, atom_below, atom_mem, atom_settles, ConeBelow, SplitFrom, fork_exists, split_exists, splitPath, path_falls, fork_recovers, shared_path, path_antichain, split_breaks_ccc |
+| 13.22–13.24 | Obtain a countable maximal antichain of atoms and realize one row uniformly over all names | atoms_dense, countable_atoms, atom_generic, countable_readings |
 
-The 110 exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.23a, 10.23d, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66, 10.69, 10.72, 10.74, 10.77, 10.79, 10.84, 10.86, 10.89, 10.91, 10.93, 10.96, 10.98, 10.101, 10.103, 10.106, 10.110, 11.2, 11.5, 11.10, 11.11, 11.14, 11.19, 11.21, 11.23, 12.2, 12.5, 12.7, 12.10, 12.12, 12.16, 12.18, 12.20, 12.22, 12.24, 12.27 and 12.29 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 833 tasks in the current text. The 812 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
+The 119 exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.23a, 10.23d, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66, 10.69, 10.72, 10.74, 10.77, 10.79, 10.84, 10.86, 10.89, 10.91, 10.93, 10.96, 10.98, 10.101, 10.103, 10.106, 10.110, 11.2, 11.5, 11.10, 11.11, 11.14, 11.19, 11.21, 11.23, 12.2, 12.5, 12.7, 12.10, 12.12, 12.16, 12.18, 12.20, 12.22, 12.24, 12.27, 12.29, 13.3, 13.8, 13.9, 13.12, 13.14, 13.18, 13.20, 13.22 and 13.23 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 896 tasks in the current text. The 862 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
 
 Chapter 5 uses explicit order arguments. Sections 5.1–5.8 only require a preorder. The counterexamples use the natural numbers with both order conventions. The existence result in 5.18 assumes an encoding for target conditions. It gives no enumeration of the power set of the preorder.
 
@@ -164,9 +169,13 @@ Section 11.7 gives density along a prescribed branch. Section 11.14 explains why
 
 Sections 12.1–12.12 use compatibility in a preorder, not just order comparability. Section 12.17 allows a dense map between preorders without assuming injectivity. Sections 12.21–12.30 count only possible values whose check names are admitted. The closure and filter supply assumptions in 12.23–12.30 are explicit. The sequence of names, uncountability and cofinality tests are external. They are insufficient for an unrestricted preservation theorem about internal cardinals.
 
-Next analyze countably closed orders. Construct a descending sequence meeting prescribed dense sets, use a lower bound to preserve open requirements and test what happens without openness or closure.
+Sections 13.1–13.14 separate openness of the requests from existence of bounds in the ambient order. Statements about digit sequences do not establish that a given ground model contains the sequence. Sections 13.15–13.24 use both closure and the chain condition to produce the family of readings without assuming T countable. For the converse direction the catalogue includes refinements of the chosen maximal antichain.
+
+Next factor a product filter through its projections, derive the necessary section tests for genericity, and show why separate genericity by itself can miss a dense request. Relate the product argument to two-step iteration.
 
 ## Sources
+
+- [Mathlib, orders](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/Basic.lean) provides the preorder pulled back by a function. Section 13.4 applies it to the constant map on two points. The filtering, splitting and decoding arguments use earlier results in the text.
 
 - [Mathlib, Zorn’s lemma](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/Zorn.lean) supplies the inclusion version with a prescribed seed in Section 12.9. The union of a chain and the argument for extending an antichain are proved here.
 - [Mathlib, countability](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Basic/Countable/Defs.lean) gives countability by injection, the enumeration of an inhabited countable type and the transfer along injective and surjective functions. Section 12.26 constructs the paired code explicitly.

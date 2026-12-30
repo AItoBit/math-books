@@ -21,17 +21,20 @@ W=566.93
 H=profile.get("page_height", 748.35)
 # Compact profiles use the same geometry for print links and text checks.
 compact = bool(profile) or code == "F25"
-long_book = compact or code == "F24"
+long_book = compact or code in {"F23", "F24"}
 scale = .765 if compact else 1
 contents_size = profile.get("contents", 19 if compact else 20)
 if profile:
     import profile_figures as diagrams
+elif code == "F23":
+    import f23_figures as diagrams
 elif compact:
     import tensor_figures as diagrams
 else:
     import diagrams
 
 body, lead, mono, code_lead = profile.get("type", {
+    "F23": (14.4, 21, 9.5, 14.0),
     "F24": (14.4, 21, 9.5, 14.0),
     "F25": (16.4, 24.95, 11.1, 17.5),
 }.get(code, (12.45, 18.5, 8.7, 12.5)))
@@ -135,7 +138,17 @@ def pages(title,blocks):
             for line in styled(t):
                 rows.append(('text',line,lead))
             for url in re.findall(r'\]\((https?://.*?)\)',t):
-                rows.append(('url',url,17))
+                # Keep a long reference legible and link every row to the full URL.
+                label = url
+                while width(label,'Sans',10) > 444:
+                    end = len(label)-1
+                    while width(label[:end],'Sans',10) > 444:
+                        end -= 1
+                    sep = max(label.rfind('/',0,end),label.rfind('-',0,end))
+                    end = sep+1 if sep > end//2 else end
+                    rows.append(('url',(url,label[:end]),17))
+                    label = label[end:]
+                rows.append(('url',(url,label),17))
         rows.append(('gap','',9 if kind!='head' else 5))
     # Aim for similar depths. Prefer breaks that keep a short theorem intact.
     capacity=620+(H-748.35)
@@ -330,8 +343,9 @@ def render(chapters):
                 elif kind=='text':
                     for x,w,ft,sz,col in t:printtext(60+x,y-5,w,ft,sz,col)
                 elif kind=='url':
+                    url,t = t
                     printtext(60,y-3,t,'Sans',10,teal)
-                    C.linkURL(t,(60,y-7,60+width(t,'Sans',10),y+8),relative=int(compact),thickness=0)
+                    C.linkURL(url,(60,y-7,60+width(t,'Sans',10),y+8),relative=int(compact),thickness=0)
                 elif kind=='code':
                     C.setFillColor(HexColor(light));pad=39 if long_book else 52
                     C.rect(pad,y-h+5,W-2*pad,h+.2,fill=1,stroke=0)

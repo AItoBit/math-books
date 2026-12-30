@@ -1,0 +1,8 @@
+landing_page = "MathBooks.Research.X13"
+docstrings_as_text = true
+show_imports = false
+hide_commands = ["namespace", "end", "open"]
+[metadata]
+title = "X13 · Mathematics and Machine Learning"
+[modules."MathBooks.Research.X13"]
+title = "Mathematics and Machine Learning"

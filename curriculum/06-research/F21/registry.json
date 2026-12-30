@@ -1,0 +1,4094 @@
+{
+  "results": [
+    {
+      "declaration": "F21.six_histories",
+      "chapter": 1,
+      "line": 130,
+      "pdf_page": 11,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.capacity",
+      "chapter": 1,
+      "line": 146,
+      "pdf_page": 12,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.bill_append",
+      "chapter": 1,
+      "line": 203,
+      "pdf_page": 14,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.bill_shift",
+      "chapter": 1,
+      "line": 209,
+      "pdf_page": 14,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.accounting",
+      "chapter": 1,
+      "line": 215,
+      "pdf_page": 14,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "bill_append",
+        "bill_shift"
+      ]
+    },
+    {
+      "declaration": "F21.finite_kraft",
+      "chapter": 1,
+      "line": 228,
+      "pdf_page": 15,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "capacity",
+        "accounting"
+      ]
+    },
+    {
+      "declaration": "F21.full_example",
+      "chapter": 1,
+      "line": 250,
+      "pdf_page": 16,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.early_bill",
+      "chapter": 1,
+      "line": 253,
+      "pdf_page": 16,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.unused_capacity",
+      "chapter": 1,
+      "line": 279,
+      "pdf_page": 17,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "accounting"
+      ]
+    },
+    {
+      "declaration": "F21.unresolved_fork",
+      "chapter": 1,
+      "line": 284,
+      "pdf_page": 17,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.first_step",
+      "chapter": 2,
+      "line": 408,
+      "pdf_page": 24,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.correct_bits",
+      "chapter": 2,
+      "line": 413,
+      "pdf_page": 24,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "first_step"
+      ]
+    },
+    {
+      "declaration": "F21.prediction_count",
+      "chapter": 2,
+      "line": 444,
+      "pdf_page": 25,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.prediction_budget",
+      "chapter": 2,
+      "line": 452,
+      "pdf_page": 25,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "prediction_count"
+      ]
+    },
+    {
+      "declaration": "F21.caught_iff",
+      "chapter": 2,
+      "line": 456,
+      "pdf_page": 26,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "correct_bits"
+      ]
+    },
+    {
+      "declaration": "F21.retrospective",
+      "chapter": 2,
+      "line": 493,
+      "pdf_page": 27,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "caught_iff"
+      ]
+    },
+    {
+      "declaration": "F21.clashing_forecasts",
+      "chapter": 2,
+      "line": 519,
+      "pdf_page": 28,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "correct_bits"
+      ]
+    },
+    {
+      "declaration": "F21.maximal_bound",
+      "chapter": 3,
+      "line": 681,
+      "pdf_page": 36,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.opening",
+      "chapter": 3,
+      "line": 732,
+      "pdf_page": 38,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.stake_fair",
+      "chapter": 3,
+      "line": 735,
+      "pdf_page": 38,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "opening"
+      ]
+    },
+    {
+      "declaration": "F21.sharp_eight",
+      "chapter": 3,
+      "line": 742,
+      "pdf_page": 38,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.unreachable_target",
+      "chapter": 3,
+      "line": 771,
+      "pdf_page": 39,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "maximal_bound"
+      ]
+    },
+    {
+      "declaration": "F21.same_count",
+      "chapter": 4,
+      "line": 883,
+      "pdf_page": 45,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.crossing_budget",
+      "chapter": 4,
+      "line": 908,
+      "pdf_page": 46,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "maximal_bound",
+        "same_count"
+      ]
+    },
+    {
+      "declaration": "F21.crossing_bill",
+      "chapter": 4,
+      "line": 916,
+      "pdf_page": 46,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "accounting",
+        "crossing_budget"
+      ]
+    },
+    {
+      "declaration": "F21.price",
+      "chapter": 4,
+      "line": 967,
+      "pdf_page": 48,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.fair_price",
+      "chapter": 4,
+      "line": 971,
+      "pdf_page": 48,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "price"
+      ]
+    },
+    {
+      "declaration": "F21.payoff",
+      "chapter": 4,
+      "line": 983,
+      "pdf_page": 49,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.add_payouts",
+      "chapter": 4,
+      "line": 1033,
+      "pdf_page": 51,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "payoff"
+      ]
+    },
+    {
+      "declaration": "F21.rings_join",
+      "chapter": 5,
+      "line": 1160,
+      "pdf_page": 57,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.hits_join",
+      "chapter": 5,
+      "line": 1169,
+      "pdf_page": 58,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.rings_flip",
+      "chapter": 5,
+      "line": 1208,
+      "pdf_page": 59,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.complement_count",
+      "chapter": 5,
+      "line": 1216,
+      "pdf_page": 59,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.delayed_decision",
+      "chapter": 5,
+      "line": 1250,
+      "pdf_page": 61,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.meet_criterion",
+      "chapter": 5,
+      "line": 1283,
+      "pdf_page": 62,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "rings_join",
+        "rings_flip"
+      ]
+    },
+    {
+      "declaration": "F21.seen_later",
+      "chapter": 6,
+      "line": 1436,
+      "pdf_page": 70,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.seen_rings",
+      "chapter": 6,
+      "line": 1455,
+      "pdf_page": 70,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.rings_seen",
+      "chapter": 6,
+      "line": 1470,
+      "pdf_page": 71,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "seen_later"
+      ]
+    },
+    {
+      "declaration": "F21.finite_witness",
+      "chapter": 6,
+      "line": 1484,
+      "pdf_page": 71,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "seen_rings",
+        "rings_seen"
+      ]
+    },
+    {
+      "declaration": "F21.arbitrarily_late",
+      "chapter": 6,
+      "line": 1511,
+      "pdf_page": 72,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.common_time",
+      "chapter": 6,
+      "line": 1537,
+      "pdf_page": 73,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "seen_later"
+      ]
+    },
+    {
+      "declaration": "F21.double_hits",
+      "chapter": 7,
+      "line": 1681,
+      "pdf_page": 81,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.refine_hits",
+      "chapter": 7,
+      "line": 1693,
+      "pdf_page": 82,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "double_hits"
+      ]
+    },
+    {
+      "declaration": "F21.one_budget_check",
+      "chapter": 7,
+      "line": 1704,
+      "pdf_page": 82,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "refine_hits"
+      ]
+    },
+    {
+      "declaration": "F21.separated_digits",
+      "chapter": 7,
+      "line": 1740,
+      "pdf_page": 84,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.horizon_price",
+      "chapter": 7,
+      "line": 1765,
+      "pdf_page": 85,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "refine_hits"
+      ]
+    },
+    {
+      "declaration": "F21.screen_safe",
+      "chapter": 8,
+      "line": 1885,
+      "pdf_page": 91,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "one_budget_check"
+      ]
+    },
+    {
+      "declaration": "F21.screen_pass",
+      "chapter": 8,
+      "line": 1893,
+      "pdf_page": 91,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "one_budget_check"
+      ]
+    },
+    {
+      "declaration": "F21.filtered_safe",
+      "chapter": 8,
+      "line": 1903,
+      "pdf_page": 91,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "screen_safe"
+      ]
+    },
+    {
+      "declaration": "F21.remaining_slot",
+      "chapter": 8,
+      "line": 1943,
+      "pdf_page": 93,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.route",
+      "chapter": 8,
+      "line": 1960,
+      "pdf_page": 93,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.universal_criterion",
+      "chapter": 8,
+      "line": 1964,
+      "pdf_page": 94,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "route"
+      ]
+    },
+    {
+      "declaration": "F21.nested_smaller",
+      "chapter": 8,
+      "line": 2008,
+      "pdf_page": 95,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.nested_capture",
+      "chapter": 8,
+      "line": 2012,
+      "pdf_page": 96,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.permanent_escape",
+      "chapter": 8,
+      "line": 2037,
+      "pdf_page": 97,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.incidence",
+      "chapter": 9,
+      "line": 2179,
+      "pdf_page": 104,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.incidence_budget",
+      "chapter": 9,
+      "line": 2190,
+      "pdf_page": 104,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "incidence"
+      ]
+    },
+    {
+      "declaration": "F21.warnings_example",
+      "chapter": 9,
+      "line": 2219,
+      "pdf_page": 105,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.small_crowd",
+      "chapter": 9,
+      "line": 2241,
+      "pdf_page": 106,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "incidence"
+      ]
+    },
+    {
+      "declaration": "F21.second_pair",
+      "chapter": 10,
+      "line": 2369,
+      "pdf_page": 113,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.fourth_pair",
+      "chapter": 10,
+      "line": 2373,
+      "pdf_page": 113,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.fourth_formula",
+      "chapter": 10,
+      "line": 2381,
+      "pdf_page": 113,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.alternating_walk",
+      "chapter": 10,
+      "line": 2434,
+      "pdf_page": 116,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.alternating_fails",
+      "chapter": 10,
+      "line": 2456,
+      "pdf_page": 116,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "caught_iff"
+      ]
+    },
+    {
+      "declaration": "F21.fourth_ceiling",
+      "chapter": 10,
+      "line": 2481,
+      "pdf_page": 118,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "fourth_formula"
+      ]
+    },
+    {
+      "declaration": "F21.avoids_image",
+      "chapter": 11,
+      "line": 2632,
+      "pdf_page": 125,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.pull_composition",
+      "chapter": 11,
+      "line": 2644,
+      "pdf_page": 126,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.free_positions",
+      "chapter": 11,
+      "line": 2647,
+      "pdf_page": 126,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.repeat_caught",
+      "chapter": 11,
+      "line": 2674,
+      "pdf_page": 127,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "correct_bits",
+        "rings_join"
+      ]
+    },
+    {
+      "declaration": "F21.constants_price",
+      "chapter": 11,
+      "line": 2680,
+      "pdf_page": 127,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "prediction_count",
+        "hits_join"
+      ]
+    },
+    {
+      "declaration": "F21.select_twice",
+      "chapter": 11,
+      "line": 2708,
+      "pdf_page": 128,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.synchronized_gain",
+      "chapter": 12,
+      "line": 2866,
+      "pdf_page": 136,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.rising_capital",
+      "chapter": 12,
+      "line": 2883,
+      "pdf_page": 137,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "synchronized_gain"
+      ]
+    },
+    {
+      "declaration": "F21.fleeting",
+      "chapter": 12,
+      "line": 2909,
+      "pdf_page": 138,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.bounded_accounts",
+      "chapter": 12,
+      "line": 2935,
+      "pdf_page": 139,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "rising_capital"
+      ]
+    },
+    {
+      "declaration": "F21.too_fine",
+      "chapter": 13,
+      "line": 3104,
+      "pdf_page": 147,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.eligible_slot",
+      "chapter": 13,
+      "line": 3112,
+      "pdf_page": 147,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "too_fine"
+      ]
+    },
+    {
+      "declaration": "F21.split_price",
+      "chapter": 13,
+      "line": 3117,
+      "pdf_page": 147,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "remaining_slot"
+      ]
+    },
+    {
+      "declaration": "F21.wrong_choice",
+      "chapter": 13,
+      "line": 3139,
+      "pdf_page": 148,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.all_fine",
+      "chapter": 13,
+      "line": 3163,
+      "pdf_page": 149,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.combine_costs",
+      "chapter": 14,
+      "line": 3322,
+      "pdf_page": 157,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.lower_transfer",
+      "chapter": 14,
+      "line": 3330,
+      "pdf_page": 157,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.invariant",
+      "chapter": 14,
+      "line": 3340,
+      "pdf_page": 157,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "lower_transfer"
+      ]
+    },
+    {
+      "declaration": "F21.short_inputs",
+      "chapter": 14,
+      "line": 3387,
+      "pdf_page": 159,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "remaining_slot"
+      ]
+    },
+    {
+      "declaration": "F21.no_global_header",
+      "chapter": 14,
+      "line": 3391,
+      "pdf_page": 160,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.common_overhead",
+      "chapter": 14,
+      "line": 3416,
+      "pdf_page": 161,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.shorts_exact",
+      "chapter": 15,
+      "line": 3594,
+      "pdf_page": 169,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.savings_break_bound",
+      "chapter": 15,
+      "line": 3613,
+      "pdf_page": 170,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.coding_criterion",
+      "chapter": 15,
+      "line": 3621,
+      "pdf_page": 170,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "shorts_exact",
+        "savings_break_bound"
+      ]
+    },
+    {
+      "declaration": "F21.saving_margin",
+      "chapter": 15,
+      "line": 3653,
+      "pdf_page": 171,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.saturated_subtraction",
+      "chapter": 15,
+      "line": 3657,
+      "pdf_page": 171,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.translate_deficit",
+      "chapter": 15,
+      "line": 3681,
+      "pdf_page": 172,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.ladder_cost",
+      "chapter": 16,
+      "line": 3844,
+      "pdf_page": 181,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.price_below_mass",
+      "chapter": 16,
+      "line": 3851,
+      "pdf_page": 181,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "ladder_cost"
+      ]
+    },
+    {
+      "declaration": "F21.eighth_example",
+      "chapter": 16,
+      "line": 3876,
+      "pdf_page": 182,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.two_ladders",
+      "chapter": 16,
+      "line": 3898,
+      "pdf_page": 183,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "ladder_cost"
+      ]
+    },
+    {
+      "declaration": "F21.no_unseen",
+      "chapter": 17,
+      "line": 4037,
+      "pdf_page": 190,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.no_short_unseen",
+      "chapter": 17,
+      "line": 4042,
+      "pdf_page": 190,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "no_unseen"
+      ]
+    },
+    {
+      "declaration": "F21.missing_output_transfer",
+      "chapter": 17,
+      "line": 4075,
+      "pdf_page": 191,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.inclusive_endpoint",
+      "chapter": 17,
+      "line": 4099,
+      "pdf_page": 192,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.two_unseen",
+      "chapter": 17,
+      "line": 4123,
+      "pdf_page": 193,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "no_unseen"
+      ]
+    },
+    {
+      "declaration": "F21.tail_chain",
+      "chapter": 18,
+      "line": 4298,
+      "pdf_page": 202,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.included_tail",
+      "chapter": 18,
+      "line": 4307,
+      "pdf_page": 202,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.unmatched_tails",
+      "chapter": 18,
+      "line": 4332,
+      "pdf_page": 203,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.retime",
+      "chapter": 18,
+      "line": 4357,
+      "pdf_page": 204,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.tail_precision",
+      "chapter": 19,
+      "line": 4508,
+      "pdf_page": 211,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.price_window",
+      "chapter": 19,
+      "line": 4512,
+      "pdf_page": 212,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.empty_level",
+      "chapter": 19,
+      "line": 4539,
+      "pdf_page": 213,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.shared_error",
+      "chapter": 19,
+      "line": 4563,
+      "pdf_page": 214,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.simulate_chain",
+      "chapter": 20,
+      "line": 4694,
+      "pdf_page": 221,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.simulate_avoids",
+      "chapter": 20,
+      "line": 4701,
+      "pdf_page": 221,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.oracle_predicts",
+      "chapter": 20,
+      "line": 4712,
+      "pdf_page": 221,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "caught_iff"
+      ]
+    },
+    {
+      "declaration": "F21.double_flip",
+      "chapter": 20,
+      "line": 4745,
+      "pdf_page": 223,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.cancel_mask",
+      "chapter": 20,
+      "line": 4769,
+      "pdf_page": 224,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "double_flip"
+      ]
+    },
+    {
+      "declaration": "F21.extract_pair",
+      "chapter": 21,
+      "line": 4884,
+      "pdf_page": 230,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.reassemble",
+      "chapter": 21,
+      "line": 4896,
+      "pdf_page": 230,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.section_capture",
+      "chapter": 21,
+      "line": 4968,
+      "pdf_page": 233,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.section_tail",
+      "chapter": 21,
+      "line": 4973,
+      "pdf_page": 233,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.diagonal_catches",
+      "chapter": 21,
+      "line": 4999,
+      "pdf_page": 234,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "extract_pair"
+      ]
+    },
+    {
+      "declaration": "F21.diagonal_price",
+      "chapter": 21,
+      "line": 5003,
+      "pdf_page": 234,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.weave_equal",
+      "chapter": 21,
+      "line": 5029,
+      "pdf_page": 235,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "extract_pair"
+      ]
+    },
+    {
+      "declaration": "F21.change_origin",
+      "chapter": 22,
+      "line": 5157,
+      "pdf_page": 242,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.parse_failures",
+      "chapter": 22,
+      "line": 5194,
+      "pdf_page": 244,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "change_origin"
+      ]
+    },
+    {
+      "declaration": "F21.visits_late",
+      "chapter": 22,
+      "line": 5229,
+      "pdf_page": 245,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "change_origin"
+      ]
+    },
+    {
+      "declaration": "F21.late_only",
+      "chapter": 22,
+      "line": 5236,
+      "pdf_page": 245,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.shorten_parse",
+      "chapter": 22,
+      "line": 5259,
+      "pdf_page": 246,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.fiber_criterion",
+      "chapter": 23,
+      "line": 5374,
+      "pdf_page": 252,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.pull_exclusion",
+      "chapter": 23,
+      "line": 5413,
+      "pdf_page": 254,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "fiber_criterion"
+      ]
+    },
+    {
+      "declaration": "F21.random_lift",
+      "chapter": 23,
+      "line": 5417,
+      "pdf_page": 254,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.right_inverse",
+      "chapter": 23,
+      "line": 5453,
+      "pdf_page": 255,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.unique_seed",
+      "chapter": 23,
+      "line": 5459,
+      "pdf_page": 256,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.seed_criterion",
+      "chapter": 23,
+      "line": 5488,
+      "pdf_page": 257,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "unique_seed"
+      ]
+    },
+    {
+      "declaration": "F21.retained_bits",
+      "chapter": 24,
+      "line": 5625,
+      "pdf_page": 264,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.dilution_bounds",
+      "chapter": 24,
+      "line": 5656,
+      "pdf_page": 265,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.block_endpoint",
+      "chapter": 24,
+      "line": 5683,
+      "pdf_page": 266,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.bounded_deletion",
+      "chapter": 24,
+      "line": 5710,
+      "pdf_page": 267,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "retained_bits"
+      ]
+    },
+    {
+      "declaration": "F21.split_weight",
+      "chapter": 25,
+      "line": 5830,
+      "pdf_page": 274,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.surviving_terms",
+      "chapter": 25,
+      "line": 5870,
+      "pdf_page": 275,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.likelihood_example",
+      "chapter": 25,
+      "line": 5898,
+      "pdf_page": 277,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.rescale_price",
+      "chapter": 25,
+      "line": 5927,
+      "pdf_page": 278,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.atom_escapes",
+      "chapter": 25,
+      "line": 5934,
+      "pdf_page": 278,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.weight_append",
+      "chapter": 25,
+      "line": 5959,
+      "pdf_page": 279,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.weight_rotate",
+      "chapter": 25,
+      "line": 5966,
+      "pdf_page": 279,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": [
+        "weight_append"
+      ]
+    },
+    {
+      "declaration": "F21.trivial_transfer",
+      "chapter": 26,
+      "line": 6072,
+      "pdf_page": 286,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.economical_output",
+      "chapter": 26,
+      "line": 6105,
+      "pdf_page": 287,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.incompatible_extremes",
+      "chapter": 26,
+      "line": 6109,
+      "pdf_page": 287,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.same_randoms",
+      "chapter": 26,
+      "line": 6143,
+      "pdf_page": 288,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.self_observation",
+      "chapter": 26,
+      "line": 6184,
+      "pdf_page": 290,
+      "lean_source": "F21.lean",
+      "axioms": "does not depend on any axioms",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    },
+    {
+      "declaration": "F21.recode_trivial",
+      "chapter": 26,
+      "line": 6213,
+      "pdf_page": 291,
+      "lean_source": "F21.lean",
+      "axioms": "depends on axioms: [propext, Quot.sound]",
+      "status": "compiled",
+      "semantic_review": "pending",
+      "local_refs": []
+    }
+  ],
+  "exercises": [
+    {
+      "id": "1.3",
+      "title": "Saturation and a trap",
+      "level": 2,
+      "line": 234,
+      "solution_line": 242,
+      "related_declaration": "F21.full_example",
+      "scope": "The budget sums for a full list and an early horizon. The prefix interpretation uses the given tree.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "1.4",
+      "title": "Reading the unused capacity",
+      "level": 2,
+      "line": 258,
+      "solution_line": 269,
+      "related_declaration": "F21.unused_capacity",
+      "scope": "The unused capacity equation and a one-fork counterexample. Minimality follows from inspecting the two terminal constructors.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "2.3",
+      "title": "Why computation matters",
+      "level": 2,
+      "line": 466,
+      "solution_line": 474,
+      "related_declaration": "F21.retrospective",
+      "scope": "Every path can be hit with a forecast chosen from it. The computability restriction is an additional condition on tests.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "2.4",
+      "title": "Two forecasts disagree",
+      "level": 2,
+      "line": 498,
+      "solution_line": 508,
+      "related_declaration": "F21.clashing_forecasts",
+      "scope": "The contradiction from a disputed coordinate before the deadline. The equality-at-deadline example is explained in words.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "3.2",
+      "title": "Can the constant be improved?",
+      "level": 3,
+      "line": 708,
+      "solution_line": 716,
+      "related_declaration": "F21.sharp_eight",
+      "scope": "Fairness of the staking strategy and a sharp eight-unit example. The reading of integer counts as probabilities uses the fair law.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "3.3",
+      "title": "When no branch can win",
+      "level": 2,
+      "line": 748,
+      "solution_line": 759,
+      "related_declaration": "F21.unreachable_target",
+      "scope": "The vanishing crossing count under a strict bound. See also the equality example in 3.2.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "4.3",
+      "title": "Reverse the construction",
+      "level": 4,
+      "line": 923,
+      "solution_line": 935,
+      "related_declaration": "F21.payoff",
+      "scope": "The buyer’s initial capital, fairness and pathwise payoff. Use all three lemmas together.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "4.4",
+      "title": "Two contracts on the same event",
+      "level": 2,
+      "line": 1015,
+      "solution_line": 1026,
+      "related_declaration": "F21.add_payouts",
+      "scope": "Additivity of the pathwise payouts. The contrasting pair of opposite bets is illustrative.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "5.4",
+      "title": "A perfect decision that takes time",
+      "level": 2,
+      "line": 1233,
+      "solution_line": 1241,
+      "related_declaration": "F21.delayed_decision",
+      "scope": "The delayed all-accepting tree and its complement at horizon zero.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "5.5",
+      "title": "Recovering intersection from two operations",
+      "level": 2,
+      "line": 1262,
+      "solution_line": 1272,
+      "related_declaration": "F21.meet_criterion",
+      "scope": "The pointwise intersection identity. Detection times are discussed using the earlier delayed tree.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "6.4",
+      "title": "No common deadline",
+      "level": 3,
+      "line": 1490,
+      "solution_line": 1500,
+      "related_declaration": "F21.arbitrarily_late",
+      "scope": "Arbitrarily late first ones. The claim about the open union and its measure requires the infinite-space argument.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "6.5",
+      "title": "Synchronizing two finite witnesses",
+      "level": 2,
+      "line": 1518,
+      "solution_line": 1528,
+      "related_declaration": "F21.common_time",
+      "scope": "A common finite witness for two devices. The discussion of the countable extension is in prose.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "7.4",
+      "title": "An event whose measure cannot be computed",
+      "level": 4,
+      "line": 1718,
+      "solution_line": 1729,
+      "related_declaration": "F21.separated_digits",
+      "scope": "The gap separating the two possible digit ranges. The reduction to an undecidable set is informal.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "7.5",
+      "title": "An exact comparison across horizons",
+      "level": 3,
+      "line": 1746,
+      "solution_line": 1757,
+      "related_declaration": "F21.horizon_price",
+      "scope": "The cross-product identity for a fixed resolved tree. The warning about future enumeration concerns a changing tree.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "8.4",
+      "title": "A nested universal test",
+      "level": 3,
+      "line": 1985,
+      "solution_line": 1995,
+      "related_declaration": "F21.nested_capture",
+      "scope": "Nesting and equivalence of capture. Closure of uniformly effective events under finite intersections is used separately.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "8.5",
+      "title": "No return after the first escape",
+      "level": 2,
+      "line": 2019,
+      "solution_line": 2029,
+      "related_declaration": "F21.permanent_escape",
+      "scope": "Monotone escape for a nested family. The ordinary test with one empty level is a written example.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "9.4",
+      "title": "Four warnings at one location",
+      "level": 2,
+      "line": 2200,
+      "solution_line": 2210,
+      "related_declaration": "F21.warnings_example",
+      "scope": "Visit counts on the specified finite sample.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "9.5",
+      "title": "Excluding a crowd",
+      "level": 2,
+      "line": 2224,
+      "solution_line": 2233,
+      "related_declaration": "F21.small_crowd",
+      "scope": "The contradiction with total expenditure for any list and natural threshold, including zero.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "10.4",
+      "title": "The balanced but predictable walk",
+      "level": 2,
+      "line": 2410,
+      "solution_line": 2419,
+      "related_declaration": "F21.alternating_fails",
+      "scope": "The exact signed walk and capture by the matching predictor. Computability of that predictor follows by construction.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "10.5",
+      "title": "A fourth-moment threshold",
+      "level": 2,
+      "line": 2461,
+      "solution_line": 2472,
+      "related_declaration": "F21.fourth_ceiling",
+      "scope": "The fourth-moment inequality with its equality criterion. The one-step value follows by specialization.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "11.3",
+      "title": "A repeated coordinate",
+      "level": 3,
+      "line": 2652,
+      "solution_line": 2661,
+      "related_declaration": "F21.repeat_caught",
+      "scope": "Capture of the repeated coordinate and the finite price bound. Their interpretation as a uniform test uses computability.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "11.4",
+      "title": "Selecting twice",
+      "level": 2,
+      "line": 2688,
+      "solution_line": 2699,
+      "related_declaration": "F21.select_twice",
+      "scope": "The selector identity and injectivity. The numerical example checks the order of composition.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "12.5",
+      "title": "Fleeting gains",
+      "level": 3,
+      "line": 2892,
+      "solution_line": 2901,
+      "related_declaration": "F21.fleeting",
+      "scope": "A family with one payment per account and no joint payment for two specified accounts. Persistence in the construction is explained separately.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "12.6",
+      "title": "A ceiling somewhere in the accounts",
+      "level": 3,
+      "line": 2917,
+      "solution_line": 2927,
+      "related_declaration": "F21.bounded_accounts",
+      "scope": "Incompatibility of the global ceiling with permanence and the displayed credit hypothesis.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "13.4",
+      "title": "Why take the longest eligible word?",
+      "level": 3,
+      "line": 3122,
+      "solution_line": 3131,
+      "related_declaration": "F21.wrong_choice",
+      "scope": "The two bills and available lengths. Actual assignment of the three words is a worked trace.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "13.5",
+      "title": "Filling every fine slot",
+      "level": 2,
+      "line": 3145,
+      "solution_line": 3155,
+      "related_declaration": "F21.all_fine",
+      "scope": "The all-occupied recurrence and exact shortfall at every finite depth.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "14.5",
+      "title": "A machine chosen after the data",
+      "level": 2,
+      "line": 3367,
+      "solution_line": 3378,
+      "related_declaration": "F21.no_global_header",
+      "scope": "The finite count and the impossibility of a uniform numerical allowance. The parameterized machines are constructed in prose.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "14.6",
+      "title": "One bound for two translators",
+      "level": 2,
+      "line": 3398,
+      "solution_line": 3408,
+      "related_declaration": "F21.common_overhead",
+      "scope": "One maximum of two overheads suffices in both directions for the two profiles.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "15.3",
+      "title": "Recovering the lost bits",
+      "level": 4,
+      "line": 3635,
+      "solution_line": 3645,
+      "related_declaration": "F21.saving_margin",
+      "scope": "The arithmetic of the saving, including the obstruction caused by truncated subtraction.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "15.4",
+      "title": "Translating a bad prefix",
+      "level": 3,
+      "line": 3661,
+      "solution_line": 3672,
+      "related_declaration": "F21.translate_deficit",
+      "scope": "Transfer with a strict witness. The equality-only profile illustrates why the comparison must be strict.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "16.4",
+      "title": "An exact threshold",
+      "level": 3,
+      "line": 3857,
+      "solution_line": 3867,
+      "related_declaration": "F21.eighth_example",
+      "scope": "The first strict threshold, scaled finite charges and the next unit. The infinite geometric sum is calculated in the text.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "16.5",
+      "title": "Adding two truncated ladders",
+      "level": 2,
+      "line": 3881,
+      "solution_line": 3890,
+      "related_declaration": "F21.two_ladders",
+      "scope": "The exact decomposition of a finite ladder into two scaled pieces.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "17.4",
+      "title": "The endpoint error",
+      "level": 3,
+      "line": 4083,
+      "solution_line": 4092,
+      "related_declaration": "F21.inclusive_endpoint",
+      "scope": "The inclusive endpoint counterexample in integer units.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "17.5",
+      "title": "Two items in an uncertainty interval",
+      "level": 3,
+      "line": 4103,
+      "solution_line": 4115,
+      "related_declaration": "F21.two_unseen",
+      "scope": "Exclusion of the sum of two large unseen items. Their disjointness is a premise of the mass calculation.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "18.4",
+      "title": "Why a shared middle tail matters",
+      "level": 3,
+      "line": 4315,
+      "solution_line": 4324,
+      "related_declaration": "F21.unmatched_tails",
+      "scope": "A counterexample to combining incompatible numerical bounds. The sufficient synchronization condition is in the earlier chain lemma.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "18.5",
+      "title": "Changing the clock",
+      "level": 2,
+      "line": 4337,
+      "solution_line": 4348,
+      "related_declaration": "F21.retime",
+      "scope": "The same-clock substitution for arbitrary functions. A cofinal sequence is a separate requirement for convergence.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "19.4",
+      "title": "Cheap levels without uniform prices",
+      "level": 4,
+      "line": 4519,
+      "solution_line": 4529,
+      "related_declaration": "F21.empty_level",
+      "scope": "An empty level precludes capture. Uniform price noncomputability requires the undecidability argument.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "19.5",
+      "title": "A two-sided price trap",
+      "level": 3,
+      "line": 4544,
+      "solution_line": 4555,
+      "related_declaration": "F21.shared_error",
+      "scope": "Simultaneous upper bounds and incompatibility of both maximal positive errors.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "20.3",
+      "title": "Finite advice",
+      "level": 3,
+      "line": 4721,
+      "solution_line": 4731,
+      "related_declaration": "F21.double_flip",
+      "scope": "Masking twice restores the stream. Computability of a fixed finite modification and transport of tests use the text.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "20.4",
+      "title": "Undoing a mask",
+      "level": 2,
+      "line": 4751,
+      "solution_line": 4761,
+      "related_declaration": "F21.cancel_mask",
+      "scope": "Cancellation under the same mask. Different masks and computability are discussed after the algebraic argument.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "21.4",
+      "title": "A diagonal of random marginals",
+      "level": 3,
+      "line": 4979,
+      "solution_line": 4988,
+      "related_declaration": "F21.diagonal_catches",
+      "scope": "Diagonal capture and the power-of-two count. A relative test and existence of a random marginal are additional inputs.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "21.5",
+      "title": "Uniqueness of a pairing",
+      "level": 2,
+      "line": 5008,
+      "solution_line": 5017,
+      "related_declaration": "F21.weave_equal",
+      "scope": "Equality of joins is equivalent to equality of coordinates. The uneven cylinder partition is a finite illustration.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "22.3",
+      "title": "An earlier visit can be lost",
+      "level": 2,
+      "line": 5213,
+      "solution_line": 5223,
+      "related_declaration": "F21.visits_late",
+      "scope": "Extraction of a later visit and an explicit stream beginning with a failed visit.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "22.4",
+      "title": "Dropping the last certificate",
+      "level": 3,
+      "line": 5241,
+      "solution_line": 5251,
+      "related_declaration": "F21.shorten_parse",
+      "scope": "Removing the last witness under the recursive definition. No hypothesis on the lengths is used.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "23.3",
+      "title": "Overlapping differences",
+      "level": 3,
+      "line": 5425,
+      "solution_line": 5434,
+      "related_declaration": "F21.right_inverse",
+      "scope": "Reconstruction in both directions for a supplied seed. Measure preservation follows from the finite fiber count in the text.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "23.4",
+      "title": "Inverting the difference map with one bit",
+      "level": 3,
+      "line": 5470,
+      "solution_line": 5478,
+      "related_declaration": "F21.seed_criterion",
+      "scope": "The equivalence under a common difference stream. The two distinct constant inputs give the converse warning.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "24.4",
+      "title": "Two limits as far apart as possible",
+      "level": 3,
+      "line": 5664,
+      "solution_line": 5672,
+      "related_declaration": "F21.block_endpoint",
+      "scope": "The endpoint proportion bound after multiplying out the denominator. Density and both limiting arguments remain informal.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "24.5",
+      "title": "A bounded number of deleted bits",
+      "level": 3,
+      "line": 5690,
+      "solution_line": 5701,
+      "related_declaration": "F21.bounded_deletion",
+      "scope": "Transfer of bounded deficiency through a decoding comparison and a uniform deletion bound.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "25.4",
+      "title": "A uniformly bounded change of measure",
+      "level": 3,
+      "line": 5904,
+      "solution_line": 5913,
+      "related_declaration": "F21.rescale_price",
+      "scope": "Scaling the price allowance and escape at one small level. Extension to open sets and the mixture law are treated in prose.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "25.5",
+      "title": "Reordering biased observations",
+      "level": 3,
+      "line": 5939,
+      "solution_line": 5949,
+      "related_declaration": "F21.weight_rotate",
+      "scope": "The product identity and invariance under exchanging blocks. The stopping-time distinction is illustrated using one bit.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "26.4",
+      "title": "An oracle that reveals itself",
+      "level": 4,
+      "line": 6157,
+      "solution_line": 6168,
+      "related_declaration": "F21.self_observation",
+      "scope": "A relative observer capturing the target contradicts lowness. The actual oracle test is explained in the text and uses Chapter 20.",
+      "match": "related lemma, full correspondence requires review"
+    },
+    {
+      "id": "26.5",
+      "title": "Triviality under a fixed recoding",
+      "level": 3,
+      "line": 6192,
+      "solution_line": 6203,
+      "related_declaration": "F21.recode_trivial",
+      "scope": "Addition of the two uniform costs. The complement map is an example of a translator supplying the recoding premise.",
+      "match": "related lemma, full correspondence requires review"
+    }
+  ],
+  "numbered_text_items": [
+    {
+      "id": "1.1",
+      "title": "The capacity bound",
+      "category": "Proposition",
+      "guide": {
+        "method": "Induction over the alarm",
+        "related": [
+          "capacity"
+        ],
+        "scope": "A fork uses two disjoint halves of the next horizon. The zero-horizon branch can inspect neither child. This is an integer inequality for every finite tree."
+      },
+      "line": 133
+    },
+    {
+      "id": "1.2",
+      "title": "The finite Kraft inequality",
+      "category": "Theorem",
+      "guide": {
+        "method": "Charge each leaf once",
+        "related": [
+          "bill_append",
+          "bill_shift",
+          "accounting",
+          "finite_kraft"
+        ],
+        "scope": "The height hypothesis prevents subtraction from saturating. After the accounting identity, capacity proves the bound. A passage to an infinite set of codewords requires a supremum of finite sums."
+      },
+      "line": 160
+    },
+    {
+      "id": "2.1",
+      "title": "Who is caught?",
+      "category": "Lemma",
+      "guide": {
+        "method": "Peel off the first coordinate",
+        "related": [
+          "first_step",
+          "correct_bits"
+        ],
+        "scope": "On an empty word agreement is vacuous. Otherwise the head comparison consumes exactly one coordinate, and the induction hypothesis handles the tail."
+      },
+      "line": 395
+    },
+    {
+      "id": "2.2",
+      "title": "Exact cost and the unique exception",
+      "category": "Theorem",
+      "guide": {
+        "method": "Count suffixes and use extensionality",
+        "related": [
+          "prediction_count",
+          "prediction_budget",
+          "caught_iff"
+        ],
+        "scope": "A prediction fixes the constrained coordinates. The formal equality of the captured stream and its forecast says nothing about the computability of the forecast."
+      },
+      "line": 428
+    },
+    {
+      "id": "3.1",
+      "title": "A finite maximal inequality",
+      "category": "Theorem",
+      "guide": {
+        "method": "Stop at the first crossing",
+        "related": [
+          "maximal_bound"
+        ],
+        "scope": "The induction tests the current capital before descending. The sum of child capitals is twice the capital at their parent. The result concerns integer capital and a finite game."
+      },
+      "line": 659
+    },
+    {
+      "id": "4.1",
+      "title": "First crossings form a prefix-free code",
+      "category": "Proposition",
+      "guide": {
+        "method": "Translate the decision tree",
+        "related": [
+          "crossings",
+          "same_count"
+        ],
+        "scope": "Once a crossing occurs, the new tree stops. This preserves each horizon count. The tree constructors exclude a stopping ancestor with a stopping descendant."
+      },
+      "line": 864
+    },
+    {
+      "id": "4.2",
+      "title": "A test budget from a fair game",
+      "category": "Corollary",
+      "guide": {
+        "method": "Substitute a power of two",
+        "related": [
+          "crossing_budget",
+          "crossing_bill"
+        ],
+        "scope": "Unit capital sets the normalization. The count inequality holds at every horizon. Converting it to a bill also requires sufficient depth."
+      },
+      "line": 893
+    },
+    {
+      "id": "5.1",
+      "title": "Joining two alarms",
+      "category": "Definition",
+      "guide": {
+        "method": "Merge by first bit",
+        "related": [
+          "joinAlarm"
+        ],
+        "scope": "A stop takes priority and a quiet branch contributes no reports. The representation may retain a test of a bit whose two answers have the same effect."
+      },
+      "line": 1121
+    },
+    {
+      "id": "5.2",
+      "title": "Exact union and subadditivity",
+      "category": "Theorem",
+      "guide": {
+        "method": "Simultaneous descent",
+        "related": [
+          "rings_join",
+          "hits_join"
+        ],
+        "scope": "Membership is a disjunction and the upper bound is a sum. The first statement alone would not justify a finite-horizon count for trees with delays."
+      },
+      "line": 1143
+    },
+    {
+      "id": "5.3",
+      "title": "Flipping the leaves",
+      "category": "Proposition",
+      "guide": {
+        "method": "Exchange terminal labels",
+        "related": [
+          "rings_flip",
+          "complement_count"
+        ],
+        "scope": "Complementation applies pointwise to infinite inputs. At finite resolution, the two counts partition the histories once all necessary bits can be inspected."
+      },
+      "line": 1188
+    },
+    {
+      "id": "6.1",
+      "title": "Cantor space",
+      "category": "Definition",
+      "guide": {
+        "method": "Cylinder basis",
+        "related": [
+          "Stream"
+        ],
+        "scope": "Streams are functions on the natural numbers. The topology, compactness and Borel probability on this function space are introduced in the text."
+      },
+      "line": 1381
+    },
+    {
+      "id": "6.2",
+      "title": "A finite subcover",
+      "category": "Theorem",
+      "guide": {
+        "method": "Build an escaping branch",
+        "related": [],
+        "scope": "If both children of a bad cylinder had finite subcovers, so would their parent. Choosing a bad child repeatedly proves existence of a path. The choice need not be computable."
+      },
+      "line": 1399
+    },
+    {
+      "id": "6.3",
+      "title": "Extending a deadline",
+      "category": "Lemma",
+      "guide": {
+        "method": "Persistence of affirmative evidence",
+        "related": [
+          "seen_later",
+          "seen_rings",
+          "rings_seen",
+          "finite_witness"
+        ],
+        "scope": "The induction gives a finite witness on each accepted stream and stability at later deadlines. It concerns a single finite device."
+      },
+      "line": 1421
+    },
+    {
+      "id": "7.1",
+      "title": "Approximation from below",
+      "category": "Definition",
+      "guide": {
+        "method": "Separate lower and upper information",
+        "related": [],
+        "scope": "Rational lower estimates can be made monotone by taking running maxima. A computable error bound would add information that an enumeration need not supply."
+      },
+      "line": 1631
+    },
+    {
+      "id": "7.2",
+      "title": "Measuring from the inside",
+      "category": "Theorem",
+      "guide": {
+        "method": "Continuity from below",
+        "related": [],
+        "scope": "Normalize the finite union at each stage. The successive differences are disjoint and sum to the limiting price. The equality uses countable additivity on paper."
+      },
+      "line": 1648
+    },
+    {
+      "id": "7.3",
+      "title": "Refinement does not alter a settled price",
+      "category": "Proposition",
+      "guide": {
+        "method": "Clear dyadic denominators",
+        "related": [
+          "double_hits",
+          "refine_hits",
+          "one_budget_check"
+        ],
+        "scope": "A longer horizon multiplies the numerator and denominator by the same power of two. One finite computation can therefore certify the whole family of comparisons."
+      },
+      "line": 1671
+    },
+    {
+      "id": "8.1",
+      "title": "A filter for invalid proposals",
+      "category": "Lemma",
+      "guide": {
+        "method": "Check before accepting",
+        "related": [
+          "screen_safe",
+          "screen_pass",
+          "filtered_safe"
+        ],
+        "scope": "The invariant survives an arbitrary finite sequence of proposed additions. The proof that a valid program passes at every stage also uses monotonicity of cylinder measure."
+      },
+      "line": 1858
+    },
+    {
+      "id": "8.2",
+      "title": "Universality",
+      "category": "Theorem",
+      "guide": {
+        "method": "Reserve a geometric share for each program",
+        "related": [
+          "remaining_slot",
+          "route",
+          "universal_criterion"
+        ],
+        "scope": "The routing proof sends a captured sequence to the universal row. The reverse direction assumes that row is present. Dovetailing and countable subadditivity establish its validity in the text."
+      },
+      "line": 1910
+    },
+    {
+      "id": "8.3",
+      "title": "Existence and a closed class of randoms",
+      "category": "Corollary",
+      "guide": {
+        "method": "Take a closed complement",
+        "related": [],
+        "scope": "Excluding one small universal level leaves a closed class of positive measure. This invokes the actual universal test and its proven budget."
+      },
+      "line": 1976
+    },
+    {
+      "id": "9.1",
+      "title": "Solovay tests",
+      "category": "Definition",
+      "guide": {
+        "method": "Sum the prices with multiplicity",
+        "related": [],
+        "scope": "Each listed event counts as a new charge. A finite upper bound on the sum need not come with a tail estimate."
+      },
+      "line": 2129
+    },
+    {
+      "id": "9.2",
+      "title": "The Solovay criterion",
+      "category": "Theorem",
+      "guide": {
+        "method": "Count many visits as one event",
+        "related": [
+          "incidence_budget"
+        ],
+        "scope": "A finite threshold estimate underlies the passage to an open set of streams with many visits. The construction of the infinite test and the converse are informal."
+      },
+      "line": 2137
+    },
+    {
+      "id": "9.3",
+      "title": "A finite incidence calculation",
+      "category": "Lemma",
+      "guide": {
+        "method": "Double counting",
+        "related": [
+          "crowded",
+          "incidence",
+          "incidence_budget"
+        ],
+        "scope": "The induction separates entries meeting the threshold from all others. Dividing out the positive factor is essential in the budget calculation."
+      },
+      "line": 2164
+    },
+    {
+      "id": "10.1",
+      "title": "A signed walk",
+      "category": "Definition",
+      "guide": {
+        "method": "Encode a bit by its sign",
+        "related": [
+          "walk"
+        ],
+        "scope": "The formal walk takes integer values. Its stochastic interpretation uses the independent fair coordinates of the probability space."
+      },
+      "line": 2336
+    },
+    {
+      "id": "10.2",
+      "title": "The fourth moment",
+      "category": "Lemma",
+      "guide": {
+        "method": "Cancel the odd powers",
+        "related": [
+          "second_pair",
+          "fourth_pair",
+          "fourth_formula"
+        ],
+        "scope": "The two polynomial identities and the moment recurrence are checked. Averaging over all histories is the mathematical justification for that recurrence."
+      },
+      "line": 2350
+    },
+    {
+      "id": "10.3",
+      "title": "The effective strong law",
+      "category": "Theorem",
+      "guide": {
+        "method": "Summable deviations",
+        "related": [
+          "fourth_ceiling"
+        ],
+        "scope": "A fourth moment gives a quadratic denominator in the deviation probability. The transfer from a series bound to convergence along each random path is in the text."
+      },
+      "line": 2390
+    },
+    {
+      "id": "11.1",
+      "title": "Normality in base two",
+      "category": "Theorem",
+      "guide": {
+        "method": "Separate overlapping windows by offset",
+        "related": [],
+        "scope": "Within one residue class the complete windows depend on disjoint coordinates. There are only finitely many classes for a fixed word. Convergence is proved for each word in turn."
+      },
+      "line": 2573
+    },
+    {
+      "id": "11.2",
+      "title": "Computable changes of coordinates",
+      "category": "Proposition",
+      "guide": {
+        "method": "Pull back tests",
+        "related": [
+          "avoids_image",
+          "pull_composition",
+          "free_positions",
+          "select_twice"
+        ],
+        "scope": "The formal hypothesis requires a row representing each pullback. For computable injections, finite enumeration and a free-bit count establish the hypothesis on paper."
+      },
+      "line": 2604
+    },
+    {
+      "id": "12.1",
+      "title": "Supermartingales",
+      "category": "Definition",
+      "guide": {
+        "method": "Average the children",
+        "related": [],
+        "scope": "The distinction between equality and an upper bound on the average allows capital to be discarded. The effective versions also constrain how node values can be obtained."
+      },
+      "line": 2797
+    },
+    {
+      "id": "12.2",
+      "title": "An infinite maximal inequality",
+      "category": "Lemma",
+      "guide": {
+        "method": "Exhaust first crossings by finite depths",
+        "related": [
+          "maximal_bound"
+        ],
+        "scope": "The finite game gives the counting model. The argument for arbitrary nonnegative real capital and unbounded horizons uses an increasing union."
+      },
+      "line": 2808
+    },
+    {
+      "id": "12.3",
+      "title": "The betting characterization",
+      "category": "Theorem",
+      "guide": {
+        "method": "Turn open levels into savings accounts",
+        "related": [
+          "rising_capital"
+        ],
+        "scope": "The sum of accounts and the calculation of their conditional prices use measure theory. The formal implication handles guaranteed contributions from completed accounts."
+      },
+      "line": 2822
+    },
+    {
+      "id": "12.4",
+      "title": "Synchronizing permanent gains",
+      "category": "Lemma",
+      "guide": {
+        "method": "Take a finite maximum",
+        "related": [
+          "synchronized_gain",
+          "rising_capital"
+        ],
+        "scope": "Each account eventually pays permanently. The induction first synchronizes a fixed finite number of accounts. The time may depend on that number."
+      },
+      "line": 2853
+    },
+    {
+      "id": "13.1",
+      "title": "A coding request",
+      "category": "Definition",
+      "guide": {
+        "method": "Encode a cost by a length",
+        "related": [],
+        "scope": "A request specifies the output and the desired input length. Repeated outputs may require separate codewords."
+      },
+      "line": 3028
+    },
+    {
+      "id": "13.2",
+      "title": "The Kraft–Chaitin construction",
+      "category": "Theorem",
+      "guide": {
+        "method": "Maintain a prefix-free list of unused slots",
+        "related": [
+          "eligible_slot",
+          "split_price"
+        ],
+        "scope": "The arithmetic ensures that an admissible slot must exist. The construction and effective enumeration of the machine graph are given in prose."
+      },
+      "line": 3042
+    },
+    {
+      "id": "13.3",
+      "title": "The last unit of free space",
+      "category": "Lemma",
+      "guide": {
+        "method": "Bound a finite binary sum",
+        "related": [
+          "fineSpace",
+          "too_fine",
+          "eligible_slot",
+          "all_fine"
+        ],
+        "scope": "At most one slot of each smaller size leaves a shortfall of at least one unit. Filling every smaller size attains the bound."
+      },
+      "line": 3082
+    },
+    {
+      "id": "14.1",
+      "title": "Two kinds of complexity",
+      "category": "Definition",
+      "guide": {
+        "method": "Distinguish plain from self-delimiting programs",
+        "related": [],
+        "scope": "The text defines partial machines and prefix-free domains. The formal profile used later abstracts away from machine indices and minimizes no program lengths itself."
+      },
+      "line": 3259
+    },
+    {
+      "id": "14.2",
+      "title": "Invariance",
+      "category": "Theorem",
+      "guide": {
+        "method": "Prefix an interpreter index",
+        "related": [
+          "combine_costs"
+        ],
+        "scope": "The compiler header depends on the simulated machine. The formal arithmetic adds overheads. The existence of a universal enumerator is established informally."
+      },
+      "line": 3275
+    },
+    {
+      "id": "14.3",
+      "title": "Bounded changes of complexity",
+      "category": "Proposition",
+      "guide": {
+        "method": "Transfer a uniform bound",
+        "related": [
+          "Overhead",
+          "lower_transfer",
+          "invariant",
+          "common_overhead"
+        ],
+        "scope": "The direction of the comparison matters. A lower bound on a cost pushes back through an upper bound on that same cost."
+      },
+      "line": 3303
+    },
+    {
+      "id": "14.4",
+      "title": "Why shortest descriptions cannot be computed",
+      "category": "Theorem",
+      "guide": {
+        "method": "Choose the first expensive word",
+        "related": [
+          "short_inputs"
+        ],
+        "scope": "The code counts the available short descriptions. The contradiction uses a hypothetical algorithm for finding a word certified to exceed a specified complexity."
+      },
+      "line": 3346
+    },
+    {
+      "id": "15.1",
+      "title": "Levin–Schnorr",
+      "category": "Theorem",
+      "guide": {
+        "method": "Exchange tests for short descriptions",
+        "related": [
+          "shorts_exact",
+          "savings_break_bound",
+          "coding_criterion"
+        ],
+        "scope": "The equivalence is formal under explicit test and coding hypotheses. The construction of these witnesses for actual machines is part of the written proof."
+      },
+      "line": 3511
+    },
+    {
+      "id": "15.2",
+      "title": "An interface between the two arguments",
+      "category": "Proposition",
+      "guide": {
+        "method": "Expose the two necessary implications",
+        "related": [
+          "shorts",
+          "Savings",
+          "coding_criterion"
+        ],
+        "scope": "Failure of bounded deficiency is represented by strict additions. The criterion requires the particular short-description row and an unbounded-saving implication for each row."
+      },
+      "line": 3571
+    },
+    {
+      "id": "16.1",
+      "title": "Discrete semimeasures",
+      "category": "Definition",
+      "guide": {
+        "method": "Weigh all successful programs",
+        "related": [],
+        "scope": "A discrete semimeasure can lose mass to divergence. Lower approximations add each newly discovered program once."
+      },
+      "line": 3776
+    },
+    {
+      "id": "16.2",
+      "title": "Turning mass into descriptions",
+      "category": "Lemma",
+      "guide": {
+        "method": "Charge at dyadic thresholds",
+        "related": [
+          "ladder_cost",
+          "price_below_mass"
+        ],
+        "scope": "The finite geometric sum models the charge for one output. The enumeration of requests for all outputs uses the previous online allocation theorem."
+      },
+      "line": 3791
+    },
+    {
+      "id": "16.3",
+      "title": "The coding theorem",
+      "category": "Theorem",
+      "guide": {
+        "method": "Compare a shortest program with total mass",
+        "related": [],
+        "scope": "One direction uses a single summand. In the other direction an enumerated request has length within a constant of the negative logarithm. The real logarithmic comparison is informal."
+      },
+      "line": 3813
+    },
+    {
+      "id": "17.1",
+      "title": "The halting probability",
+      "category": "Definition",
+      "guide": {
+        "method": "Use the domain as an open event",
+        "related": [],
+        "scope": "Prefix-freeness makes the sum over halting programs a disjoint cylinder sum. Universality is used later to rule out computability."
+      },
+      "line": 3988
+    },
+    {
+      "id": "17.2",
+      "title": "The remaining mass test",
+      "category": "Lemma",
+      "guide": {
+        "method": "Exclude a contribution wider than the remainder",
+        "related": [
+          "no_unseen",
+          "no_short_unseen",
+          "two_unseen"
+        ],
+        "scope": "The comparison is checked after clearing denominators. To use it one needs a genuine upper endpoint and knowledge that the omitted contributions are disjoint."
+      },
+      "line": 4005
+    },
+    {
+      "id": "17.3",
+      "title": "Randomness of Ω",
+      "category": "Theorem",
+      "guide": {
+        "method": "Find a missing short output",
+        "related": [
+          "missing_output_transfer"
+        ],
+        "scope": "The arithmetic transfers a lower bound from the missing output. The procedure recovering short halting information from a prefix of Ω is given in the text."
+      },
+      "line": 4052
+    },
+    {
+      "id": "18.1",
+      "title": "Solovay reducibility",
+      "category": "Definition",
+      "guide": {
+        "method": "Compare errors at matched stages",
+        "related": [
+          "TailControl"
+        ],
+        "scope": "The formal relation compares nonnegative integer sequences. An approximation to a real additionally carries computability, monotonicity and convergence."
+      },
+      "line": 4219
+    },
+    {
+      "id": "18.2",
+      "title": "Synchronization",
+      "category": "Lemma",
+      "guide": {
+        "method": "Reindex the first approximation",
+        "related": [
+          "tail_chain",
+          "retime"
+        ],
+        "scope": "The composed inequality assumes a chosen clock satisfying a pointwise middle comparison. The search for a clock and the rational endpoint issue are discussed separately."
+      },
+      "line": 4232
+    },
+    {
+      "id": "18.3",
+      "title": "A maximal source of approximation error",
+      "category": "Theorem",
+      "guide": {
+        "method": "Reserve part of a universal domain",
+        "related": [
+          "included_tail"
+        ],
+        "scope": "A prefix reserved for a simulated machine scales all its costs by a constant. The proof on paper constructs the appropriate machine from an increasing approximation."
+      },
+      "line": 4268
+    },
+    {
+      "id": "19.1",
+      "title": "Two intermediate requirements",
+      "category": "Definition",
+      "guide": {
+        "method": "Require an effective price",
+        "related": [],
+        "scope": "The two intermediate definitions differ in their permitted witnesses of failure. The word computable applies to the whole sequence of test prices uniformly."
+      },
+      "line": 4450
+    },
+    {
+      "id": "19.2",
+      "title": "Computing a section of a known price",
+      "category": "Lemma",
+      "guide": {
+        "method": "Trap a section between two estimates",
+        "related": [
+          "price_window",
+          "shared_error"
+        ],
+        "scope": "The inequalities show how simultaneous lower approximations and a known total bound a section. Producing the estimates and proving convergence require the measure argument."
+      },
+      "line": 4464
+    },
+    {
+      "id": "19.3",
+      "title": "The implication chain",
+      "category": "Theorem",
+      "guide": {
+        "method": "Use a computable sum of accounts",
+        "related": [
+          "tail_precision"
+        ],
+        "scope": "The power identity pays for scaling a tail bound to a specified node. The construction of the computable martingale uses effective approximation of each section."
+      },
+      "line": 4478
+    },
+    {
+      "id": "20.1",
+      "title": "Relative tests",
+      "category": "Definition",
+      "guide": {
+        "method": "Permit queries to a fixed stream",
+        "related": [
+          "guessTest"
+        ],
+        "scope": "A formal test is a predicate on levels and streams. The text imposes the oracle enumeration and probability requirements."
+      },
+      "line": 4655
+    },
+    {
+      "id": "20.2",
+      "title": "More information, fewer randoms",
+      "category": "Proposition",
+      "guide": {
+        "method": "Simulate the weaker observer",
+        "related": [
+          "simulate_chain",
+          "simulate_avoids",
+          "oracle_predicts"
+        ],
+        "scope": "A family containing all weaker rows can only reduce the set of escaping paths. The oracle computing a target supplies an explicit prediction test."
+      },
+      "line": 4669
+    },
+    {
+      "id": "21.1",
+      "title": "Joining two streams",
+      "category": "Definition",
+      "guide": {
+        "method": "Separate even and odd coordinates",
+        "related": [
+          "weave",
+          "extract_pair",
+          "reassemble"
+        ],
+        "scope": "The two inverse identities are exact for infinite streams. Product measure is identified with fair measure by the cylinder calculation."
+      },
+      "line": 4861
+    },
+    {
+      "id": "21.2",
+      "title": "Expensive sections are rare",
+      "category": "Lemma",
+      "guide": {
+        "method": "Average section sizes at a finite stage",
+        "related": [],
+        "scope": "A section exceeding a strict threshold is witnessed by finitely many rectangles. The averaging inequality survives passage to the union."
+      },
+      "line": 4904
+    },
+    {
+      "id": "21.3",
+      "title": "Van Lambalgen's theorem",
+      "category": "Theorem",
+      "guide": {
+        "method": "Clip relative enumerations uniformly",
+        "related": [
+          "section_capture",
+          "section_tail"
+        ],
+        "scope": "Selecting levels beyond a fixed cutoff preserves capture. The effective section estimate and uniform clipping on every oracle are mathematical arguments outside this implication."
+      },
+      "line": 4922
+    },
+    {
+      "id": "22.1",
+      "title": "Words that certify a missed visit",
+      "category": "Lemma",
+      "guide": {
+        "method": "Multiply the costs of concatenated words",
+        "related": [
+          "change_origin"
+        ],
+        "scope": "The checked identity adds successive deletion lengths. Prefix-freeness supplies unique parsing and disjointness of cylinders on paper."
+      },
+      "line": 5127
+    },
+    {
+      "id": "22.2",
+      "title": "Kučera recurrence",
+      "category": "Theorem",
+      "guide": {
+        "method": "Parse every missed visit",
+        "related": [
+          "parse_failures"
+        ],
+        "scope": "The inductive parsing proof assumes the witness relation. The geometric estimate depends on a strict rational majorant of the missing mass."
+      },
+      "line": 5163
+    },
+    {
+      "id": "23.1",
+      "title": "Testing whether a fiber has disappeared",
+      "category": "Lemma",
+      "guide": {
+        "method": "Search for a finite cover",
+        "related": [
+          "fiber_criterion"
+        ],
+        "scope": "The logical exclusion statement is formalized. The ability to enumerate all complementary cylinders depends on compactness and finite oracle use."
+      },
+      "line": 5347
+    },
+    {
+      "id": "23.2",
+      "title": "Conservation and lifting",
+      "category": "Theorem",
+      "guide": {
+        "method": "Pull back a failure and lift an escape",
+        "related": [
+          "pull_exclusion",
+          "random_lift"
+        ],
+        "scope": "The logical implications separate membership in a fiber from the two measure bounds. Uniform effectiveness of the image complement is needed for the reverse direction."
+      },
+      "line": 5383
+    },
+    {
+      "id": "24.1",
+      "title": "Two effective dimensions",
+      "category": "Definition",
+      "guide": {
+        "method": "Compare lower and upper limiting rates",
+        "related": [],
+        "scope": "The text adopts complexity definitions. The equivalence with definitions via gales is a bibliographic connection beyond the development."
+      },
+      "line": 5582
+    },
+    {
+      "id": "24.2",
+      "title": "Dimension one permits infinitely many bets",
+      "category": "Theorem",
+      "guide": {
+        "method": "Insert zeros at a sparse computable set",
+        "related": [
+          "retained_bits"
+        ],
+        "scope": "The extraction inequality propagates a fixed decoding overhead. The asymptotic density of the squares and the exact Schnorr test are treated in prose."
+      },
+      "line": 5600
+    },
+    {
+      "id": "24.3",
+      "title": "A formula for computable dilution",
+      "category": "Proposition",
+      "guide": {
+        "method": "Separate the data from the address",
+        "related": [
+          "dilution_bounds"
+        ],
+        "scope": "The formal lemma scales an existing pair of inequalities. Constructing the prefix-free printer and taking both limiting ratios require the written argument."
+      },
+      "line": 5638
+    },
+    {
+      "id": "25.1",
+      "title": "Tests for a computable law",
+      "category": "Definition",
+      "guide": {
+        "method": "Assign integer weights to rational biases",
+        "related": [
+          "weight",
+          "split_weight"
+        ],
+        "scope": "A common denominator turns consistency of cylinder probabilities into distributivity. The computable real version requires approximations to products."
+      },
+      "line": 5808
+    },
+    {
+      "id": "25.2",
+      "title": "Randomness identifies a Bernoulli parameter",
+      "category": "Theorem",
+      "guide": {
+        "method": "Eliminate singleton indices",
+        "related": [
+          "surviving_terms"
+        ],
+        "scope": "The bound counts fourth-power terms. Centering, cancellation by independence and the Solovay argument are established informally."
+      },
+      "line": 5836
+    },
+    {
+      "id": "25.3",
+      "title": "A likelihood ratio as a betting strategy",
+      "category": "Proposition",
+      "guide": {
+        "method": "Divide cylinder probabilities",
+        "related": [
+          "likelihood_example"
+        ],
+        "scope": "The particular weights are exact. Computability of reciprocals and the conditional expectation calculation are in the general proof."
+      },
+      "line": 5876
+    },
+    {
+      "id": "26.1",
+      "title": "K-triviality",
+      "category": "Definition",
+      "guide": {
+        "method": "Change the machine and integer notation",
+        "related": [
+          "TrivialAt",
+          "trivial_transfer"
+        ],
+        "scope": "Both translation costs enlarge one global allowance. The assumptions on the two kinds of description are deliberately distinct."
+      },
+      "line": 6053
+    },
+    {
+      "id": "26.2",
+      "title": "Two extremes",
+      "category": "Proposition",
+      "guide": {
+        "method": "Exploit unbounded savings on integers",
+        "related": [
+          "economical_output",
+          "incompatible_extremes"
+        ],
+        "scope": "The formal argument assumes the cost inequalities. Ordinary simulation and integer coding supply them for K in the text."
+      },
+      "line": 6084
+    },
+    {
+      "id": "26.3",
+      "title": "Lowness for randomness",
+      "category": "Definition",
+      "guide": {
+        "method": "Compare the permitted test families",
+        "related": [
+          "same_randoms"
+        ],
+        "scope": "Two simulations suffice for equality of random classes. The much deeper equivalence with K-triviality is cited, with no formal proof claimed."
+      },
+      "line": 6120
+    }
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Paying for an alarm",
+      "headings": [
+        "A tree that records the first alarm",
+        "Proposition 1.1. The capacity bound",
+        "Theorem 1.2. The finite Kraft inequality",
+        "Exercise 1.3. Saturation and a trap",
+        "Exercise 1.4. Reading the unused capacity",
+        "Reading the proof / What the recursive argument generalizes",
+        "Case study / A codebook with a missing quarter",
+        "Reading a common denominator off the tree",
+        "A second arrangement with the same lengths",
+        "Testing the accounting identity"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Predictions chosen in advance",
+      "headings": [
+        "Lemma 2.1. Who is caught?",
+        "Theorem 2.2. Exact cost and the unique exception",
+        "Exercise 2.3. Why computation matters",
+        "Exercise 2.4. Two forecasts disagree",
+        "Reading the proof / Order of play in a universal statement",
+        "Case study / The cost of choosing among forecasters",
+        "The submitted list",
+        "A family that grows with the horizon",
+        "When the event changes after the tosses"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "A gambler who can stop",
+      "headings": [
+        "A finite fair game",
+        "Theorem 3.1. A finite maximal inequality",
+        "Exercise 3.2. Can the constant be improved?",
+        "Exercise 3.3. When no branch can win",
+        "Reading the proof / Why the induction tests the parent first",
+        "Case study / All the way to three dollars",
+        "Looking at the first two tosses",
+        "Solving before taking a limit",
+        "A separate audit by expected capital"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Two descriptions of the same rare event",
+      "headings": [
+        "Proposition 4.1. First crossings form a prefix-free code",
+        "Corollary 4.2. A test budget from a fair game",
+        "Workshop 4.3. Reverse the construction",
+        "What remains at infinity",
+        "Exercise 4.4. Two contracts on the same event",
+        "Reading the proof / Read the two translations in opposite directions",
+        "Case study / Pricing a pattern before the deadline",
+        "Reducing the event to first reports",
+        "Trading backwards",
+        "Why this particular claim is unambiguous"
+      ]
+    },
+    {
+      "number": 5,
+      "title": "Combining evidence without paying twice",
+      "headings": [
+        "Definition 5.1. Joining two alarms",
+        "Theorem 5.2. Exact union and subadditivity",
+        "Proposition 5.3. Flipping the leaves",
+        "Exercise 5.4. A perfect decision that takes time",
+        "Exercise 5.5. Recovering intersection from two operations",
+        "Reading the proof / Meaning and time of a decision",
+        "Case study / A detector that corrects its earlier report",
+        "Two legitimate records of the same event",
+        "What each observer may infer",
+        "A check by changing the order"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Open events and a finite witness",
+      "headings": [
+        "Definition 6.1. Cantor space",
+        "Theorem 6.2. A finite subcover",
+        "Lemma 6.3. Extending a deadline",
+        "Exercise 6.4. No common deadline",
+        "Exercise 6.5. Synchronizing two finite witnesses",
+        "Reading the proof / The algorithm hidden in compactness",
+        "Case study / Waiting for the first one",
+        "A price approaching one",
+        "Adding one report restores compactness",
+        "The waiting time of a typical path"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Measuring an enumeration",
+      "headings": [
+        "Definition 7.1. Approximation from below",
+        "Theorem 7.2. Measuring from the inside",
+        "Proposition 7.3. Refinement does not alter a settled price",
+        "Exercise 7.4. An event whose measure cannot be computed",
+        "Exercise 7.5. An exact comparison across horizons",
+        "Reading the proof / How much precision a stage buys",
+        "Case study / A price that remembers a computation",
+        "A base-four ledger",
+        "What the argument says about a given precision",
+        "A warning about speed"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "One test for all programs",
+      "headings": [
+        "Lemma 8.1. A filter for invalid proposals",
+        "Theorem 8.2. Universality",
+        "Corollary 8.3. Existence and a closed class of randoms",
+        "Exercise 8.4. A nested universal test",
+        "Exercise 8.5. No return after the first escape",
+        "Reading the proof / Who certifies the universal observer?",
+        "Case study / A trial run of a universal filter",
+        "Five proposals at the first row",
+        "How a legitimate row survives",
+        "Checking the global arithmetic"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Finitely many mistakes",
+      "headings": [
+        "Definition 9.1. Solovay tests",
+        "Theorem 9.2. The Solovay criterion",
+        "Lemma 9.3. A finite incidence calculation",
+        "Exercise 9.4. Four warnings at one location",
+        "Exercise 9.5. Excluding a crowd",
+        "Reading the proof / What the integer B knows",
+        "Case study / An infinite list in which order hides the tail",
+        "First an example where cutoffs work",
+        "Then a computable list with an inaccessible cutoff",
+        "The visit test uses no future information"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "A law for an individual sequence",
+      "headings": [
+        "Definition 10.1. A signed walk",
+        "Lemma 10.2. The fourth moment",
+        "Theorem 10.3. The effective strong law",
+        "Exercise 10.4. The balanced but predictable walk",
+        "Exercise 10.5. A fourth-moment threshold",
+        "Reading the proof / Which equalities are probabilistic?",
+        "Case study / A second route through square times",
+        "The estimate at a sparse set of times",
+        "Filling the gaps without probability",
+        "Why powers of two would be a poor substitute"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Which observations may we keep?",
+      "headings": [
+        "Theorem 11.1. Normality in base two",
+        "Proposition 11.2. Computable changes of coordinates",
+        "Exercise 11.3. A repeated coordinate",
+        "Exercise 11.4. Selecting twice",
+        "Reading the proof / The danger of picking winners",
+        "Case study / A sequence that passes one frequency test too easily",
+        "Triples and a boundary correction",
+        "A test that needs no limiting argument",
+        "Predetermined reading can expose the pattern"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Capital that can be approximated",
+      "headings": [
+        "Definition 12.1. Supermartingales",
+        "Lemma 12.2. An infinite maximal inequality",
+        "Theorem 12.3. The betting characterization",
+        "Lemma 12.4. Synchronizing permanent gains",
+        "Exercise 12.5. Fleeting gains",
+        "Exercise 12.6. A ceiling somewhere in the accounts",
+        "Reading the proof / The cost of replacing a maximum by a sum",
+        "Case study / The account that buys every leading zero",
+        "Before a one has appeared",
+        "After the first one",
+        "Pricing the first crossing"
+      ]
+    },
+    {
+      "number": 13,
+      "title": "Allocating descriptions online",
+      "headings": [
+        "Definition 13.1. A coding request",
+        "Theorem 13.2. The Kraft–Chaitin construction",
+        "Lemma 13.3. The last unit of free space",
+        "Exercise 13.4. Why take the longest eligible word?",
+        "Exercise 13.5. Filling every fine slot",
+        "Reading the proof / The resource that cannot be moved",
+        "Case study / Six requests and an irrevocable choice",
+        "The inventory after each allocation",
+        "Changing one decision",
+        "Turning records into programs"
+      ]
+    },
+    {
+      "number": 14,
+      "title": "The cost of naming an output",
+      "headings": [
+        "Definition 14.1. Two kinds of complexity",
+        "Theorem 14.2. Invariance",
+        "Proposition 14.3. Bounded changes of complexity",
+        "Theorem 14.4. Why shortest descriptions cannot be computed",
+        "Exercise 14.5. A machine chosen after the data",
+        "Exercise 14.6. One bound for two translators",
+        "Reading the proof / Uniformity of a compiler header",
+        "Case study / Which programs are allowed to end here?",
+        "A plain decoder",
+        "A length that announces itself",
+        "Compilers and finite measurements"
+      ]
+    },
+    {
+      "number": 15,
+      "title": "Randomness and incompressible prefixes",
+      "headings": [
+        "Theorem 15.1. Levin–Schnorr",
+        "The disjoint enumeration problem",
+        "Proof of the reverse implication",
+        "Proposition 15.2. An interface between the two arguments",
+        "Exercise 15.3. Recovering the lost bits",
+        "Exercise 15.4. Translating a bad prefix",
+        "Reading the proof / Keeping three constants apart",
+        "Case study / Building the short descriptions in reverse",
+        "One level on a common grid",
+        "A second level and a common machine",
+        "Where a small sample can mislead"
+      ]
+    },
+    {
+      "number": 16,
+      "title": "When many programs say the same thing",
+      "headings": [
+        "Definition 16.1. Discrete semimeasures",
+        "Lemma 16.2. Turning mass into descriptions",
+        "Theorem 16.3. The coding theorem",
+        "A finite calculation with the same charges",
+        "Exercise 16.4. An exact threshold",
+        "Exercise 16.5. Adding two truncated ladders",
+        "Reading the proof / Why one threshold is insufficient",
+        "Case study / Twelve programs for one output",
+        "Constructing an actual domain",
+        "Changing the available description lengths",
+        "The role of universality"
+      ]
+    },
+    {
+      "number": 17,
+      "title": "A random number defined by a program",
+      "headings": [
+        "Definition 17.1. The halting probability",
+        "Lemma 17.2. The remaining mass test",
+        "Theorem 17.3. Randomness of Ω",
+        "Exercise 17.4. The endpoint error",
+        "Exercise 17.5. Two items in an uncertainty interval",
+        "Reading the proof / Who supplies the upper endpoint?",
+        "Case study / Four digits and a halting ledger",
+        "Reading lower approximations",
+        "Naming an omitted word",
+        "Why the information cannot be extracted by inspection"
+      ]
+    },
+    {
+      "number": 18,
+      "title": "Comparing two left-c.e. approximations",
+      "headings": [
+        "Definition 18.1. Solovay reducibility",
+        "Lemma 18.2. Synchronization",
+        "The rational endpoint convention",
+        "Theorem 18.3. A maximal source of approximation error",
+        "Exercise 18.4. Why a shared middle tail matters",
+        "Exercise 18.5. Changing the clock",
+        "Reading the proof / A comparison of tails is a comparison of schedules",
+        "Case study / Two clocks and an exact exchange rate",
+        "Matching the displayed stages",
+        "An exchange rate from a reserved prefix",
+        "What synchronization asks of a program"
+      ]
+    },
+    {
+      "number": 19,
+      "title": "When a probability must be computable",
+      "headings": [
+        "Definition 19.1. Two intermediate requirements",
+        "Lemma 19.2. Computing a section of a known price",
+        "Theorem 19.3. The implication chain",
+        "Exercise 19.4. Cheap levels without uniform prices",
+        "Exercise 19.5. A two-sided price trap",
+        "Reading the proof / Actual prices versus allowances",
+        "Case study / When can the cashier close the books?",
+        "Accounting in two columns",
+        "Replacing an exact total by an algorithm",
+        "Separating two kinds of effective convergence"
+      ]
+    },
+    {
+      "number": 20,
+      "title": "What an oracle can reveal",
+      "headings": [
+        "Definition 20.1. Relative tests",
+        "Proposition 20.2. More information, fewer randoms",
+        "Exercise 20.3. Finite advice",
+        "Exercise 20.4. Undoing a mask",
+        "Reading the proof / Finite use and a finite oracle",
+        "Case study / An oracle that answers only when asked",
+        "From adaptive queries to an open set",
+        "An unbounded use with a partial answer",
+        "Why totality can give more"
+      ]
+    },
+    {
+      "number": 21,
+      "title": "Random pairs and sections",
+      "headings": [
+        "Definition 21.1. Joining two streams",
+        "Lemma 21.2. Expensive sections are rare",
+        "Theorem 21.3. Van Lambalgen's theorem",
+        "Exercise 21.4. A diagonal of random marginals",
+        "Exercise 21.5. Uniqueness of a pairing",
+        "Reading the proof / Two directions, two obstacles",
+        "Case study / A table of expensive sections",
+        "Reading the table by columns",
+        "A finite version of clipping",
+        "Moving beyond a fixed table"
+      ]
+    },
+    {
+      "number": 22,
+      "title": "Finding a good tail",
+      "headings": [
+        "Lemma 22.1. Words that certify a missed visit",
+        "Theorem 22.2. Kučera recurrence",
+        "Exercise 22.3. An earlier visit can be lost",
+        "Exercise 22.4. Dropping the last certificate",
+        "Reading the proof / A return time need not be computable",
+        "Case study / Visits to a class with two bad words",
+        "Parsing a sample stream",
+        "The price after two failed attempts",
+        "Why variable lengths cause no collision"
+      ]
+    },
+    {
+      "number": 23,
+      "title": "Can randomness come from nowhere?",
+      "headings": [
+        "Lemma 23.1. Testing whether a fiber has disappeared",
+        "Theorem 23.2. Conservation and lifting",
+        "Exercise 23.3. Overlapping differences",
+        "Exercise 23.4. Inverting the difference map with one bit",
+        "Reading the proof / Where compactness enters the inverse problem",
+        "Case study / Throwing away the seed",
+        "A pair of reconstructions",
+        "A statement about complexity",
+        "A comparison with projection"
+      ]
+    },
+    {
+      "number": 24,
+      "title": "Information per bit",
+      "headings": [
+        "Definition 24.1. Two effective dimensions",
+        "Theorem 24.2. Dimension one permits infinitely many bets",
+        "Proposition 24.3. A formula for computable dilution",
+        "Exercise 24.4. Two limits as far apart as possible",
+        "Exercise 24.5. A bounded number of deleted bits",
+        "Reading the proof / The direction of extraction",
+        "Case study / Two retained bits in every five",
+        "Exact finite lengths",
+        "A frequency statistic sees something else",
+        "Testing the distinction under the biased law"
+      ]
+    },
+    {
+      "number": 25,
+      "title": "Choosing the law",
+      "headings": [
+        "Definition 25.1. Tests for a computable law",
+        "Theorem 25.2. Randomness identifies a Bernoulli parameter",
+        "Proposition 25.3. A likelihood ratio as a betting strategy",
+        "Exercise 25.4. A uniformly bounded change of measure",
+        "Exercise 25.5. Reordering biased observations",
+        "Reading the proof / Exact arithmetic and an irrational bias",
+        "Case study / Betting at the wrong odds",
+        "Inspecting the route and the destination",
+        "A deterministic long-run calculation",
+        "Looking at the second observer"
+      ]
+    },
+    {
+      "number": 26,
+      "title": "How little can a prefix say?",
+      "headings": [
+        "Definition 26.1. K-triviality",
+        "Proposition 26.2. Two extremes",
+        "Definition 26.3. Lowness for randomness",
+        "Exercise 26.4. An oracle that reveals itself",
+        "Exercise 26.5. Triviality under a fixed recoding",
+        "Reading the proof / Two ways of being uninformative",
+        "Case study / The price of a very simple prefix",
+        "Two fixed translators",
+        "Special lengths can still be cheap",
+        "What changes for a noncomputable set?",
+        "Annotated reading"
+      ]
+    }
+  ],
+  "case_studies": {
+    "1": "A codebook with a missing quarter",
+    "2": "The cost of choosing among forecasters",
+    "3": "All the way to three dollars",
+    "4": "Pricing a pattern before the deadline",
+    "5": "A detector that corrects its earlier report",
+    "6": "Waiting for the first one",
+    "7": "A price that remembers a computation",
+    "8": "A trial run of a universal filter",
+    "9": "An infinite list in which order hides the tail",
+    "10": "A second route through square times",
+    "11": "A sequence that passes one frequency test too easily",
+    "12": "The account that buys every leading zero",
+    "13": "Six requests and an irrevocable choice",
+    "14": "Which programs are allowed to end here?",
+    "15": "Building the short descriptions in reverse",
+    "16": "Twelve programs for one output",
+    "17": "Four digits and a halting ledger",
+    "18": "Two clocks and an exact exchange rate",
+    "19": "When can the cashier close the books?",
+    "20": "An oracle that answers only when asked",
+    "21": "A table of expensive sections",
+    "22": "Visits to a class with two bad words",
+    "23": "Throwing away the seed",
+    "24": "Two retained bits in every five",
+    "25": "Betting at the wrong odds",
+    "26": "The price of a very simple prefix"
+  },
+  "glossary": [
+    [
+      "Additive overhead",
+      "14",
+      "A fixed increase in description length that can depend on a translator but is independent of the object described."
+    ],
+    [
+      "Alarm",
+      "1",
+      "A decision tree whose leaves either stop with a positive report or stay quiet. A fork consumes one more bit."
+    ],
+    [
+      "Almost surely",
+      "10",
+      "On a set of probability one. To obtain a conclusion for each Martin-Löf random sequence, the exceptional set also needs an appropriate effective cover."
+    ],
+    [
+      "A priori probability",
+      "16",
+      "The total weight of all prefix-free programs that produce a specified output on the fixed universal machine."
+    ],
+    [
+      "Atom",
+      "25",
+      "A single sequence of strictly positive measure. Any level of price below that mass must miss the sequence."
+    ],
+    [
+      "Avoidance",
+      "8",
+      "For each admissible test there exists a level the stream escapes. The escaped level can depend on the test."
+    ],
+    [
+      "Bernoulli measure",
+      "25",
+      "A product law in which the coordinates are independent and the probability of a one is a fixed parameter."
+    ],
+    [
+      "Binary expansion",
+      "17",
+      "A representation of a real by its fractional bits. At a dyadic endpoint a convention is required. A noncomputable real cannot be such an endpoint."
+    ],
+    [
+      "Block frequency",
+      "11",
+      "Number of occurrences of a word divided by the number of inspected starting positions. Overlaps are included unless specified otherwise."
+    ],
+    [
+      "Cantor space",
+      "6",
+      "The space of all infinite binary sequences with the topology generated by cylinders."
+    ],
+    [
+      "Capture",
+      "8",
+      "Membership in every level of a single test. Replacing every by infinitely many changes the immediate definition."
+    ],
+    [
+      "Clipping",
+      "21",
+      "Refusing proposed contributions to a section of an open set when their union with earlier contributions would exceed a fixed bound."
+    ],
+    [
+      "Clopen",
+      "6",
+      "Both closed and open. In Cantor space precisely the finite unions of cylinders, by compactness."
+    ],
+    [
+      "Compiler",
+      "14",
+      "A fixed procedure translating descriptions between two machines. A universal machine can reserve a separate prefix for each simulated machine."
+    ],
+    [
+      "Computable injection",
+      "11",
+      "An algorithm mapping natural numbers to distinct natural numbers. It can reorder or omit coordinates."
+    ],
+    [
+      "Computable martingale",
+      "19",
+      "A martingale with uniformly computable real values on finite words. The algorithm accepts a word and a desired accuracy."
+    ],
+    [
+      "Computable measure",
+      "25",
+      "A law with a uniform procedure for approximating every cylinder probability to arbitrary prescribed accuracy."
+    ],
+    [
+      "Computable randomness",
+      "19",
+      "Resistance to unbounded success by computable nonnegative martingales under the specified law."
+    ],
+    [
+      "Computably enumerable",
+      "7",
+      "Admitting an algorithmic listing. Every member appears at a finite stage, although we may have no procedure confirming absence."
+    ],
+    [
+      "Conditional price",
+      "12",
+      "The mass of an event inside a cylinder divided by the positive mass of that cylinder."
+    ],
+    [
+      "Cylinder",
+      "1",
+      "All streams beginning with a given finite word. Under fair measure its mass is two to the power minus the length."
+    ],
+    [
+      "Deficiency",
+      "15",
+      "For a prefix of length n, the difference between n and its prefix-free complexity. It can be negative."
+    ],
+    [
+      "Density",
+      "24",
+      "The limiting fraction of positions retained in initial segments, when the limit exists. Lower and upper densities use the two extremal subsequential limits."
+    ],
+    [
+      "Discrete semimeasure",
+      "16",
+      "A nonnegative function on finite objects with total sum at most one."
+    ],
+    [
+      "Disjoint enumeration",
+      "7",
+      "A listing whose cylinder events are pairwise disjoint. One obtains it by listing just the previously uncovered pieces."
+    ],
+    [
+      "Dovetailing",
+      "8",
+      "Scheduling countably many simulations so that each receives arbitrarily many steps. No single nonterminating computation holds up the others."
+    ],
+    [
+      "Dyadic rational",
+      "7",
+      "A rational with denominator a power of two after reduction. A union of cells at a fixed finite depth has dyadic fair measure."
+    ],
+    [
+      "Effective dimension",
+      "24",
+      "Lower limiting rate of prefix-free complexity per symbol in the binary case."
+    ],
+    [
+      "Effectively closed",
+      "8",
+      "Complement of an effectively open set. A positive effectively closed class can lack computable members."
+    ],
+    [
+      "Effectively open",
+      "6",
+      "A union of cylinders generated by a computably enumerable list of words. Acceptance has a finite certificate."
+    ],
+    [
+      "Fair game",
+      "3",
+      "A binary capital tree in which child capitals average to the parent value. A bank keeps its value thereafter."
+    ],
+    [
+      "Fiber",
+      "23",
+      "The set of inputs whose image under a function equals one specified output."
+    ],
+    [
+      "First crossing",
+      "4",
+      "The shortest prefix along a path at which a specified capital threshold is reached. Distinct first crossings form a prefix-free family."
+    ],
+    [
+      "Fourth moment",
+      "10",
+      "The expectation of the fourth power of a variable. For a centered fair signed walk it grows quadratically in the number of steps."
+    ],
+    [
+      "Halting probability",
+      "17",
+      "The fair mass of all input streams having a prefix in the domain of a given prefix-free machine. Ω refers to the fixed universal one."
+    ],
+    [
+      "Horizon",
+      "1",
+      "The number of bits that may be observed before scoring an alarm or a finite bet."
+    ],
+    [
+      "Incompressibility",
+      "15",
+      "A common bound on the deficiency of every prefix of a stream. For a single finite word the deficiency allowance must be specified."
+    ],
+    [
+      "Join of streams",
+      "21",
+      "The interleaving with first component at even indices and second at odd indices. The join of two alarms in Chapter 5 instead represents union."
+    ],
+    [
+      "K-triviality",
+      "26",
+      "Having prefixes which cost at most a fixed constant more to describe than their lengths."
+    ],
+    [
+      "Kraft sum",
+      "1",
+      "Sum of the fair masses associated to codeword lengths, counting multiplicity. Prefix-freeness forces a sum at most one."
+    ],
+    [
+      "Left-c.e. real",
+      "7",
+      "A limit of a computable nondecreasing sequence of rational numbers. No computable rate of convergence is assumed."
+    ],
+    [
+      "Level",
+      "8",
+      "One uniformly enumerated open set of a randomness test. In the dyadic convention level n has price at most two to the power minus n."
+    ],
+    [
+      "Likelihood ratio",
+      "25",
+      "The probability of an observed prefix under a comparison law divided by its probability under the baseline law."
+    ],
+    [
+      "Lower semicomputable",
+      "12",
+      "Approximable from below by increasing rational values, uniformly in the finite input."
+    ],
+    [
+      "Low for randomness",
+      "26",
+      "An oracle relative to which every ordinary Martin-Löf random remains Martin-Löf random."
+    ],
+    [
+      "Martingale",
+      "12",
+      "A capital assignment satisfying the fair averaging identity at each node. Its initial capital is the value on the empty word."
+    ],
+    [
+      "Martin-Löf test",
+      "8",
+      "A uniformly effectively open sequence with prescribed geometric probability bounds. Failure means belonging to every level."
+    ],
+    [
+      "Measure preservation",
+      "23",
+      "Equality of the input probability of an inverse image and the output probability of the event."
+    ],
+    [
+      "Nested test",
+      "8",
+      "A test with each later level contained in the preceding level. Finite intersections can enforce this without losing any captured path."
+    ],
+    [
+      "Normality",
+      "11",
+      "For every finite binary block, convergence of its observed frequency to its fair probability."
+    ],
+    [
+      "Open event",
+      "6",
+      "A property witnessed by some finite initial segment of each stream satisfying it. Effective openness additionally specifies how witnesses are listed."
+    ],
+    [
+      "Oracle",
+      "20",
+      "A fixed set or sequence whose individual membership questions an algorithm may ask during its computation."
+    ],
+    [
+      "Plain complexity",
+      "14",
+      "Shortest input length for a fixed optimal unrestricted partial computable machine, denoted C."
+    ],
+    [
+      "Prefix",
+      "1",
+      "A word obtained by deleting a possibly empty suffix. A proper prefix is strictly shorter."
+    ],
+    [
+      "Prefix-free",
+      "1",
+      "No word of the set properly extends another. This permits instantaneous recognition once the codeword is known to have ended."
+    ],
+    [
+      "Prefix-free complexity",
+      "14",
+      "Shortest description length on the fixed optimal prefix-free machine, denoted K."
+    ],
+    [
+      "Pullback",
+      "11",
+      "The event on input streams defined by requiring their images to lie in a given output event."
+    ],
+    [
+      "Relative randomness",
+      "20",
+      "Randomness with respect to all tests enumerable using a specified oracle. The probability bounds stay unchanged."
+    ],
+    [
+      "Request",
+      "13",
+      "A pair prescribing a description length and a desired output for a new codeword in an allocation problem."
+    ],
+    [
+      "Schnorr test",
+      "19",
+      "A Martin-Löf test for which the sequence of actual level measures is uniformly computable."
+    ],
+    [
+      "Section",
+      "21",
+      "After one coordinate is fixed in a product event, the set of possible second coordinates."
+    ],
+    [
+      "Solovay reducibility",
+      "18",
+      "Comparison of remaining errors of synchronized computable increasing rational approximations, up to a fixed multiplicative constant."
+    ],
+    [
+      "Solovay test",
+      "9",
+      "A uniformly effective list of events with finite sum of measures. A sequence fails by belonging to infinitely many listed events."
+    ],
+    [
+      "Strong dimension",
+      "24",
+      "Upper limiting ratio of prefix-free complexity to length. It measures the most information-rich subsequential rates."
+    ],
+    [
+      "Success",
+      "12",
+      "Capital unbounded along the path. A strategy whose capital tends to infinity satisfies a stronger success requirement."
+    ],
+    [
+      "Supermartingale",
+      "12",
+      "A nonnegative capital assignment whose conditional expected next value is at most its current value."
+    ],
+    [
+      "Tail",
+      "22",
+      "The sequence obtained by removing a finite initial segment. In a series a tail instead means the remaining sum."
+    ],
+    [
+      "Uniformity",
+      "8",
+      "One algorithm works from an index or a precision parameter, with no fresh noncomputable advice chosen for each input."
+    ],
+    [
+      "Universal test",
+      "8",
+      "An admissible test capturing exactly the sequences that fail some admissible test."
+    ],
+    [
+      "Use",
+      "20",
+      "A bound beyond all coordinates queried in a finite oracle computation. The bound can depend on the actual oracle answers."
+    ],
+    [
+      "Witness",
+      "6",
+      "Finite data establishing an existential assertion. A witness need not allow us to decide whether a different assertion has one."
+    ]
+  ],
+  "figures": {
+    "1": [
+      "One redundant cylinder",
+      "At depth three, 00 accounts for two outcomes already covered by 0. The bottom row counts each accepted outcome just once."
+    ],
+    "2": [
+      "A forecast of 1010",
+      "Each correct prediction halves the surviving set of possible histories. Among sixteen histories only one survives all four comparisons."
+    ],
+    "3": [
+      "Betting the entire fortune",
+      "Of eight three-bit histories one reaches eight units of capital. The others have already lost the stake or lose on the final bet."
+    ],
+    "5": [
+      "One union at four stages",
+      "The first two words are 010 and 01. Repeating 010 adds nothing. Adjoining 1 extends the union to six of the eight cells."
+    ],
+    "7": [
+      "A lower approximation",
+      "The listing 00, 001, 111, 01, 110 has a flat step. After five reports the accepted mass is three quarters. Silence alone cannot certify a final value."
+    ],
+    "8": [
+      "Subdividing one test level",
+      "Program e receives fraction 1 divided by 2^(e+1) of the available mass. After four reservations one sixteenth remains for the other programs."
+    ],
+    "9": [
+      "Counting incidences",
+      "Four visits to the first cylinder and two to the second give six hits in total. The shaded threshold counts each position with at least two hits just once."
+    ],
+    "10": [
+      "The signed walk after ten steps",
+      "Probabilities are binomial masses at even displacements. The highlighted columns show the event that the absolute sum is at least six."
+    ],
+    "11": [
+      "The three starting offsets",
+      "For blocks of length three the rows use disjoint windows within each row. Reading the rows together recovers every complete window."
+    ],
+    "13": [
+      "A request of length three",
+      "Splitting down the zero branch reserves 000. The free siblings 001, 01 and 1 have pairwise different lengths."
+    ],
+    "15": [
+      "Reading deficiency",
+      "For this illustrative profile, a point strictly above the horizontal line witnesses failure at allowance three. Equality is harmless. These are schematic values, not computed universal complexities."
+    ],
+    "16": [
+      "Strict thresholds for one output",
+      "For mass 5/16, the largest crossed dyadic threshold is 1/4. Every smaller threshold is crossed too. Together they sum to 1/2."
+    ],
+    "17": [
+      "The uncertainty in four bits",
+      "The prefix 1011 localizes a real to a half-open interval of length 1/16. An approximation inside this interval leaves less than 1/16 to enumerate."
+    ],
+    "21": [
+      "A finite product event",
+      "Five of sixteen equal rectangles are marked. Two first-coordinate words have sections of relative size at least one half."
+    ],
+    "22": [
+      "Three attempts at a visit",
+      "For the class beginning with 1, a failure consumes one zero. Missing three times in succession costs one eighth of the total mass."
+    ],
+    "23": [
+      "A two-to-one transformation",
+      "On length-three inputs the map to two adjacent differences pairs complementary words. Each output receives the same number of inputs."
+    ],
+    "24": [
+      "The cost of the square positions",
+      "At length n the missing fraction is the integer part of the square root of n divided by n. Every square creates a jump. The upper envelope tends to zero."
+    ],
+    "25": [
+      "Two incompatible laws",
+      "For twelve tosses the expected counts of ones under the fair and three-quarter laws are six and nine. The two distributions still overlap at every count."
+    ],
+    "26": [
+      "A code for the length",
+      "The steps give twice the binary length of n+1 plus one. The straight line gives n. The increasing gap defeats any fixed additive allowance."
+    ]
+  },
+  "limitations": "local_refs are syntactic references. See STATUS.md for additional informal obligations. Neither a complete obligation count nor semantic equivalence is asserted."
+}

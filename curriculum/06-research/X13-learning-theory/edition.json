@@ -1,0 +1,37 @@
+{
+  "code": "X13",
+  "title": "Mathematics and Machine Learning",
+  "status": "draft",
+  "language": "en",
+  "prerequisites": [
+    "F24",
+    "C12",
+    "D7"
+  ],
+  "target_pdf_pages": 400,
+  "pdf_pages": 400,
+  "chapters": 38,
+  "exercises": 90,
+  "solutions": 90,
+  "arguments": 211,
+  "figures": 25,
+  "checked_declarations": 481,
+  "references": 41,
+  "epub_mathml": 1326,
+  "epub_links": 383,
+  "sha256": {
+    "X13.lean": "4096fe49551326df509fdd44b6b8a65d56f81a410d7ea96634327f60843a7326",
+    "X13.pdf": "8589596db5160161b76f3e13038dfe6754b8cff121a4278395751f9968bb3810",
+    "X13.epub": "868050a5fb8b4d5826a93b7762d5e58260163ad79a54a69ce1f0230c7615636e",
+    "X13.html": "e9cf32a08f2f8c800afa1a8be407f4f9b6606196c18ad1db9c614037e6621ba6",
+    "proofs.md": "4ecb5bb2ba943eafbd0548b351b121d2029faafe75ae51106bc48cd6f3ce33da",
+    "axioms.txt": "befac991eaa345478e18fd7327cbd23d00a091f158cb7aaf3a6053f0cd4348bb",
+    "coverage.md": "98b7107e72288adad823e9ab3f6247a19aa720825f553801d75241054cac4d8f",
+    "audit.py": "7b597ffce49dfe410f347a730fa86eb1b21ffd5c5585860d3191d975a698432e",
+    "layout.tex": "06107c309252053b24bd66dc69f1af5a4b8f2d0595d88a39793bb4cff9aab52e",
+    "figures.py": "e508dc11347ec2ffaee269e0494e2adee26f81a9d8b9a7464e0e5353d0b0c174",
+    "reader.css": "06590ff89311ab479b96f898c733c10ffc4ef84d608f693e71a7a60f54fcf9d6",
+    "publish.py": "df4341e9f7e5af39cf1c8d24af65a2740a4c1fb7a424e6b60fde90cdd2d4b5f7",
+    "jacket.py": "fbdc99b0b0025990f471183d2729ab69a4e199888abd1fd12e21df66891b7271"
+  }
+}

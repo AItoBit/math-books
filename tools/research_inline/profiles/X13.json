@@ -1,0 +1,872 @@
+{
+  "area": "INTERDISCIPLINARY",
+  "cover": [
+    "Mathematics and",
+    "Machine Learning",
+    "Learning guarantees in finite experiments"
+  ],
+  "type": [17.3, 27.25, 11.3, 18.6],
+  "drawing": {
+    "paths": [
+      [
+        "muted",
+        0.75,
+        [
+          [130, 168],
+          [130, 429]
+        ]
+      ],
+      [
+        "muted",
+        0.75,
+        [
+          [181, 168],
+          [181, 429]
+        ]
+      ],
+      [
+        "muted",
+        0.75,
+        [
+          [232, 168],
+          [232, 429]
+        ]
+      ],
+      [
+        "muted",
+        0.75,
+        [
+          [283, 168],
+          [283, 429]
+        ]
+      ],
+      [
+        "muted",
+        0.75,
+        [
+          [334, 168],
+          [334, 429]
+        ]
+      ],
+      [
+        "muted",
+        0.75,
+        [
+          [385, 168],
+          [385, 429]
+        ]
+      ],
+      [
+        "muted",
+        0.75,
+        [
+          [436, 168],
+          [436, 429]
+        ]
+      ],
+      [
+        "muted",
+        0.95,
+        [
+          [70, 168],
+          [496, 168]
+        ]
+      ],
+      [
+        "muted",
+        0.95,
+        [
+          [70, 218],
+          [496, 218]
+        ]
+      ],
+      [
+        "muted",
+        0.95,
+        [
+          [70, 268],
+          [496, 268]
+        ]
+      ],
+      [
+        "muted",
+        0.95,
+        [
+          [70, 318],
+          [496, 318]
+        ]
+      ],
+      [
+        "muted",
+        0.95,
+        [
+          [70, 368],
+          [496, 368]
+        ]
+      ],
+      [
+        "muted",
+        0.95,
+        [
+          [70, 418],
+          [496, 418]
+        ]
+      ],
+      [
+        "pale",
+        1.65,
+        [
+          [79, 168],
+          [130, 249],
+          [181, 168]
+        ]
+      ],
+      [
+        "pale",
+        1.65,
+        [
+          [130, 168],
+          [181, 208],
+          [232, 168]
+        ]
+      ],
+      [
+        "pale",
+        1.65,
+        [
+          [181, 168],
+          [232, 370],
+          [283, 168]
+        ]
+      ],
+      [
+        "pale",
+        1.65,
+        [
+          [232, 168],
+          [283, 253],
+          [334, 168]
+        ]
+      ],
+      [
+        "pale",
+        1.65,
+        [
+          [283, 168],
+          [334, 418],
+          [385, 168]
+        ]
+      ],
+      [
+        "pale",
+        1.65,
+        [
+          [334, 168],
+          [385, 327],
+          [436, 168]
+        ]
+      ],
+      [
+        "pale",
+        1.65,
+        [
+          [385, 168],
+          [436, 211],
+          [487, 168]
+        ]
+      ],
+      [
+        "gold",
+        3.1,
+        [
+          [79, 168],
+          [130, 249],
+          [181, 208],
+          [232, 370],
+          [283, 253],
+          [334, 418],
+          [385, 327],
+          [436, 211],
+          [487, 168]
+        ]
+      ]
+    ],
+    "points": [
+      [130, 249, "gold", 4.7],
+      [181, 208, "gold", 4.7],
+      [232, 370, "gold", 4.7],
+      [283, 253, "gold", 4.7],
+      [334, 418, "gold", 4.7],
+      [385, 327, "gold", 4.7],
+      [436, 211, "gold", 4.7]
+    ],
+    "caption": "Seven local rectifier responses and their sum"
+  },
+  "figures": {
+    "1": {
+      "caption": "**Figure 1 · Tickets and values.** The draw is over five positions. Two pairs of positions repeat their values, so treating the three values as equally likely would change the experiment.",
+      "labels": [
+        [62, 39, "1"],
+        [142, 39, "2"],
+        [222, 39, "3"],
+        [302, 39, "4"],
+        [382, 39, "5"],
+        [102, 117, "A"],
+        [222, 117, "B"],
+        [342, 117, "C"]
+      ],
+      "paths": [
+        [
+          [42, 20],
+          [82, 20],
+          [82, 58],
+          [42, 58],
+          [42, 20]
+        ],
+        [
+          [122, 20],
+          [162, 20],
+          [162, 58],
+          [122, 58],
+          [122, 20]
+        ],
+        [
+          [202, 20],
+          [242, 20],
+          [242, 58],
+          [202, 58],
+          [202, 20]
+        ],
+        [
+          [282, 20],
+          [322, 20],
+          [322, 58],
+          [282, 58],
+          [282, 20]
+        ],
+        [
+          [362, 20],
+          [402, 20],
+          [402, 58],
+          [362, 58],
+          [362, 20]
+        ]
+      ],
+      "arrows": [
+        [62, 62, 102, 100],
+        [142, 62, 102, 100],
+        [222, 62, 222, 100],
+        [302, 62, 342, 100],
+        [382, 62, 342, 100]
+      ]
+    },
+    "3": {
+      "caption": "**Figure 3 · Coarsening the observation.** Each row has a different majority. In the pooled row the two labels are tied.",
+      "labels": [
+        [73, 35, "first"],
+        [73, 96, "second"],
+        [157, 36, "1"],
+        [157, 96, "0"],
+        [201, 36, "1"],
+        [201, 96, "0"],
+        [245, 36, "1"],
+        [245, 96, "0"],
+        [289, 36, "0"],
+        [289, 96, "1"]
+      ],
+      "paths": [
+        [
+          [135, 15],
+          [179, 15],
+          [179, 57],
+          [135, 57],
+          [135, 15]
+        ],
+        [
+          [135, 75],
+          [179, 75],
+          [179, 117],
+          [135, 117],
+          [135, 75]
+        ],
+        [
+          [179, 15],
+          [223, 15],
+          [223, 57],
+          [179, 57],
+          [179, 15]
+        ],
+        [
+          [179, 75],
+          [223, 75],
+          [223, 117],
+          [179, 117],
+          [179, 75]
+        ],
+        [
+          [223, 15],
+          [267, 15],
+          [267, 57],
+          [223, 57],
+          [223, 15]
+        ],
+        [
+          [223, 75],
+          [267, 75],
+          [267, 117],
+          [223, 117],
+          [223, 75]
+        ],
+        [
+          [267, 15],
+          [311, 15],
+          [311, 57],
+          [267, 57],
+          [267, 15]
+        ],
+        [
+          [267, 75],
+          [311, 75],
+          [311, 117],
+          [267, 117],
+          [267, 75]
+        ]
+      ]
+    },
+    "6": {
+      "caption": "**Figure 6 · Two score tables.** A bound that holds on both the chosen row and its competitor permits two changes of table in the risk comparison.",
+      "labels": [
+        [52, 78, "population"],
+        [222, 78, "sample"],
+        [392, 78, "population"],
+        [137, 48, "selected rule"],
+        [307, 48, "competitor"]
+      ],
+      "arrows": [
+        [106, 78, 166, 78],
+        [278, 78, 337, 78]
+      ]
+    },
+    "8": {
+      "caption": "**Figure 8 · A sample tree.** With two choices at each of two draws, four ordered leaves are possible. The repeated observations are legitimate histories.",
+      "labels": [
+        [222, 15, "start"],
+        [120, 67, "A"],
+        [324, 67, "B"],
+        [72, 124, "AA"],
+        [172, 124, "AB"],
+        [272, 124, "BA"],
+        [372, 124, "BB"]
+      ],
+      "arrows": [
+        [200, 23, 132, 54],
+        [244, 23, 311, 54],
+        [120, 81, 72, 109],
+        [120, 81, 172, 109],
+        [324, 81, 272, 109],
+        [324, 81, 372, 109]
+      ]
+    },
+    "11": {
+      "caption": "**Figure 11 · Separate roles.** Freeze the archive before a validation draw. A message can choose one entry in the catalogue generated by the archive.",
+      "labels": [
+        [60, 109, "catalogue"],
+        [222, 26, "experiment"],
+        [384, 109, "validation"],
+        [107, 43, "archive"],
+        [337, 43, "fresh draw"]
+      ],
+      "arrows": [
+        [171, 42, 90, 89],
+        [273, 42, 354, 89]
+      ]
+    },
+    "14": {
+      "caption": "**Figure 14 · Pricing a deviation.** A lower charge on every exceptional history converts an upper bound on the total squared deviation into a count.",
+      "labels": [
+        [52, 78, "histories"],
+        [222, 78, "energy"],
+        [392, 78, "count"],
+        [137, 48, "square"],
+        [307, 48, "compare"]
+      ],
+      "arrows": [
+        [106, 78, 166, 78],
+        [278, 78, 337, 78]
+      ]
+    },
+    "16": {
+      "caption": "**Figure 16 · Information before action.** The prediction may see the preceding log and current features. The label enters the log only after the decision.",
+      "labels": [
+        [52, 78, "past"],
+        [222, 78, "decision"],
+        [392, 78, "new log"],
+        [137, 48, "observe input"],
+        [307, 48, "reveal label"]
+      ],
+      "arrows": [
+        [106, 78, 166, 78],
+        [278, 78, 337, 78]
+      ]
+    },
+    "20": {
+      "caption": "**Figure 20 · The price of three mistakes.** Three halvings can reduce a panel of eight to a single survivor. Equal splits illustrate the boundary.",
+      "labels": [
+        [63, 119, "8"],
+        [169, 119, "4"],
+        [275, 119, "2"],
+        [381, 119, "1"]
+      ],
+      "paths": [
+        [
+          [27, 99],
+          [418, 99]
+        ],
+        [
+          [38, 19],
+          [88, 19],
+          [88, 99],
+          [38, 99],
+          [38, 19]
+        ],
+        [
+          [144, 59],
+          [194, 59],
+          [194, 99],
+          [144, 99],
+          [144, 59]
+        ],
+        [
+          [250, 79],
+          [300, 79],
+          [300, 99],
+          [250, 99],
+          [250, 79]
+        ],
+        [
+          [356, 89],
+          [406, 89],
+          [406, 99],
+          [356, 99],
+          [356, 89]
+        ]
+      ]
+    },
+    "21": {
+      "caption": "**Figure 21 · A depth-two witness.** At the first node query the first bit. In either branch query the second. Each leaf retains one possible assignment.",
+      "labels": [
+        [222, 16, "first"],
+        [120, 69, "second"],
+        [324, 69, "second"],
+        [72, 123, "00"],
+        [172, 123, "01"],
+        [272, 123, "10"],
+        [372, 123, "11"]
+      ],
+      "arrows": [
+        [201, 24, 136, 53],
+        [243, 24, 306, 53],
+        [120, 83, 72, 108],
+        [120, 83, 172, 108],
+        [324, 83, 272, 108],
+        [324, 83, 372, 108]
+      ]
+    },
+    "23": {
+      "caption": "**Figure 23 · Two weights after a round.** A correct vote doubles its integer weight. An incorrect vote keeps its weight. Compare their relative influence at the next prediction.",
+      "labels": [
+        [60, 109, "twice w"],
+        [222, 26, "weight w"],
+        [384, 109, "w"],
+        [107, 43, "correct"],
+        [337, 43, "incorrect"]
+      ],
+      "arrows": [
+        [171, 42, 90, 89],
+        [273, 42, 354, 89]
+      ]
+    },
+    "25": {
+      "caption": "**Figure 25 · Clipping a signed proposal.** Both outside proposals return to the nearest endpoint. Values in the central interval stay fixed.",
+      "labels": [
+        [128, 105, "−R"],
+        [316, 105, "R"],
+        [222, 43, "feasible"]
+      ],
+      "paths": [
+        [
+          [35, 71],
+          [409, 71]
+        ],
+        [
+          [128, 58],
+          [128, 84]
+        ],
+        [
+          [316, 58],
+          [316, 84]
+        ]
+      ],
+      "arrows": [
+        [41, 49, 120, 49],
+        [403, 49, 324, 49]
+      ]
+    },
+    "29": {
+      "caption": "**Figure 29 · A signed update.** An example with nonpositive signed score contributes its vector. The zero case is counted as an update.",
+      "labels": [
+        [52, 78, "weights"],
+        [222, 78, "score"],
+        [392, 78, "weights"],
+        [137, 48, "inner product"],
+        [307, 48, "test and add"]
+      ],
+      "arrows": [
+        [106, 78, 166, 78],
+        [278, 78, 337, 78]
+      ]
+    },
+    "32": {
+      "caption": "**Figure 32 · Local responses.** Three translated tents of unit height. Each tent vanishes at the other two integer centers.",
+      "labels": [
+        [132, 121, "−1"],
+        [222, 121, "0"],
+        [312, 121, "1"]
+      ],
+      "paths": [
+        [
+          [31, 98],
+          [413, 98]
+        ],
+        [
+          [42, 98],
+          [132, 18],
+          [222, 98]
+        ],
+        [
+          [132, 98],
+          [222, 18],
+          [312, 98]
+        ],
+        [
+          [222, 98],
+          [312, 18],
+          [402, 98]
+        ]
+      ]
+    },
+    "33": {
+      "caption": "**Figure 33 · Opposite corners.** Equal bits receive one label and unequal bits receive the other. The two diagonals connect the equal-output pairs.",
+      "labels": [
+        [145, 20, "0"],
+        [299, 20, "1"],
+        [145, 122, "1"],
+        [299, 122, "0"]
+      ],
+      "paths": [
+        [
+          [160, 28],
+          [284, 114]
+        ],
+        [
+          [160, 114],
+          [284, 28]
+        ]
+      ]
+    },
+    "37": {
+      "caption": "**Figure 37 · A margin test.** The leading score needs room for two possible movements. A bound on just one logit does not address the runner-up.",
+      "labels": [
+        [52, 78, "scores"],
+        [222, 78, "gap"],
+        [392, 78, "decision"],
+        [137, 48, "compare"],
+        [307, 48, "certify"]
+      ],
+      "arrows": [
+        [106, 78, 166, 78],
+        [278, 78, 337, 78]
+      ]
+    },
+    "40": {
+      "caption": "**Figure 40 · An indicator representation.** Two different lists produce the same multiplicities. The histogram forgets the ordering of the four inputs.",
+      "labels": [
+        [83, 40, "A B B C"],
+        [83, 102, "B C A B"],
+        [334, 71, "1, 2, 1"]
+      ],
+      "arrows": [
+        [140, 40, 281, 65],
+        [140, 102, 281, 77]
+      ]
+    },
+    "42": {
+      "caption": "**Figure 42 · Two sums per query.** One sum uses weighted values and the other sums the weights. Storing both postpones normalization.",
+      "labels": [
+        [60, 109, "numerator"],
+        [222, 26, "token weights"],
+        [384, 109, "mass"],
+        [107, 43, "scale values"],
+        [337, 43, "accumulate"]
+      ],
+      "arrows": [
+        [171, 42, 90, 89],
+        [273, 42, 354, 89]
+      ]
+    },
+    "45": {
+      "caption": "**Figure 45 · A running state.** Fold each new token into the stored moments before evaluating its query. Later tokens cannot affect this output.",
+      "labels": [
+        [52, 78, "old state"],
+        [222, 78, "new state"],
+        [392, 78, "response"],
+        [137, 48, "insert"],
+        [307, 48, "query"]
+      ],
+      "arrows": [
+        [106, 78, 166, 78],
+        [278, 78, 337, 78]
+      ]
+    },
+    "48": {
+      "caption": "**Figure 48 · A tied upper tail.** Five unit tickets occupy three score levels. At budget three only the score nine is rejected. The tied block enters at budget four.",
+      "labels": [
+        [95, 115, "score 1"],
+        [222, 115, "score 4"],
+        [349, 115, "score 9"]
+      ],
+      "paths": [
+        [
+          [44, 91],
+          [400, 91]
+        ],
+        [
+          [75, 65],
+          [115, 65],
+          [115, 83],
+          [75, 83],
+          [75, 65]
+        ],
+        [
+          [202, 65],
+          [242, 65],
+          [242, 83],
+          [202, 83],
+          [202, 65]
+        ],
+        [
+          [202, 40],
+          [242, 40],
+          [242, 58],
+          [202, 58],
+          [202, 40]
+        ],
+        [
+          [202, 15],
+          [242, 15],
+          [242, 33],
+          [202, 33],
+          [202, 15]
+        ],
+        [
+          [329, 65],
+          [369, 65],
+          [369, 83],
+          [329, 83],
+          [329, 65]
+        ]
+      ]
+    },
+    "52": {
+      "caption": "**Figure 52 · Hold out one label.** The candidate and calibration scores determine a query mass. The true label is used later to check coverage.",
+      "labels": [
+        [52, 78, "candidate"],
+        [222, 78, "mass"],
+        [392, 78, "include?"],
+        [137, 48, "rank"],
+        [307, 48, "compare"]
+      ],
+      "arrows": [
+        [106, 78, 166, 78],
+        [278, 78, 337, 78]
+      ]
+    },
+    "53": {
+      "caption": "**Figure 53 · A global rate can hide a group.** Nine tickets from one device are retained. The only ticket from the new device is missed.",
+      "labels": [
+        [193, 109, "routine"],
+        [392, 109, "new"]
+      ],
+      "paths": [
+        [
+          [26, 35],
+          [54, 35],
+          [54, 73],
+          [26, 73],
+          [26, 35]
+        ],
+        [
+          [64, 35],
+          [92, 35],
+          [92, 73],
+          [64, 73],
+          [64, 35]
+        ],
+        [
+          [102, 35],
+          [130, 35],
+          [130, 73],
+          [102, 73],
+          [102, 35]
+        ],
+        [
+          [140, 35],
+          [168, 35],
+          [168, 73],
+          [140, 73],
+          [140, 35]
+        ],
+        [
+          [178, 35],
+          [206, 35],
+          [206, 73],
+          [178, 73],
+          [178, 35]
+        ],
+        [
+          [216, 35],
+          [244, 35],
+          [244, 73],
+          [216, 73],
+          [216, 35]
+        ],
+        [
+          [254, 35],
+          [282, 35],
+          [282, 73],
+          [254, 73],
+          [254, 35]
+        ],
+        [
+          [292, 35],
+          [320, 35],
+          [320, 73],
+          [292, 73],
+          [292, 35]
+        ],
+        [
+          [330, 35],
+          [358, 35],
+          [358, 73],
+          [330, 73],
+          [330, 35]
+        ],
+        [
+          [377, 35],
+          [405, 35],
+          [405, 73],
+          [377, 73],
+          [377, 35]
+        ],
+        [
+          [377, 35],
+          [405, 73]
+        ],
+        [
+          [377, 73],
+          [405, 35]
+        ]
+      ]
+    },
+    "56": {
+      "caption": "**Figure 56 · A sharp transport bound.** A weight excess over the source allocation identifies an event. That event witnesses the exact cost of a uniform correction.",
+      "labels": [
+        [60, 109, "baseline"],
+        [222, 26, "target mass"],
+        [384, 109, "excess"],
+        [107, 43, "covered"],
+        [337, 43, "uncovered"]
+      ],
+      "arrows": [
+        [171, 42, 90, 89],
+        [273, 42, 354, 89]
+      ]
+    },
+    "60": {
+      "caption": "**Figure 60 · The return type matters.** A successful setting carries a cost check. An exhausted search returns no setting and can be handled separately.",
+      "labels": [
+        [52, 78, "grid"],
+        [222, 78, "search"],
+        [392, 78, "option"],
+        [137, 48, "scan"],
+        [307, 48, "return"]
+      ],
+      "arrows": [
+        [106, 78, 166, 78],
+        [278, 78, 337, 78]
+      ]
+    },
+    "64": {
+      "caption": "**Figure 64 · Forced corrections.** For the constant rank three, the state rises twice and falls after a forced miss. The next three rounds repeat the same pattern.",
+      "labels": [
+        [54, 121, "0"],
+        [110, 121, "1"],
+        [166, 121, "2"],
+        [222, 121, "3"],
+        [278, 121, "4"],
+        [334, 121, "5"],
+        [390, 121, "6"],
+        [25, 24, "3"],
+        [25, 91, "1"]
+      ],
+      "paths": [
+        [
+          [54, 91],
+          [390, 91]
+        ],
+        [
+          [54, 24],
+          [390, 24]
+        ],
+        [
+          [54, 91.0],
+          [110, 57.5],
+          [166, 24.0],
+          [222, 91.0],
+          [278, 57.5],
+          [334, 24.0],
+          [390, 91.0]
+        ]
+      ]
+    },
+    "65": {
+      "caption": "**Figure 65 · Selecting the diagonal.** The two selected entries are boxed. Each column costs one with unit weights, but the selected cost is two.",
+      "labels": [
+        [100, 57, "false"],
+        [100, 110, "true"],
+        [210, 16, "zero"],
+        [330, 16, "one"],
+        [210, 57, "1"],
+        [330, 57, "0"],
+        [210, 110, "0"],
+        [330, 110, "1"]
+      ],
+      "paths": [
+        [
+          [180, 36],
+          [240, 36],
+          [240, 78],
+          [180, 78],
+          [180, 36]
+        ],
+        [
+          [300, 89],
+          [360, 89],
+          [360, 131],
+          [300, 131],
+          [300, 89]
+        ]
+      ]
+    }
+  }
+}

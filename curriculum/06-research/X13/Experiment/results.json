@@ -1,0 +1,261 @@
+{
+  "rank_census": {
+    "checks": 32805,
+    "tight": 19041,
+    "zero_total": 81
+  },
+  "transport": {
+    "weight_pairs_and_multipliers": 2916,
+    "events_per_case": 8
+  },
+  "feedback": [
+    {
+      "ranks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "states": [
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        1
+      ],
+      "misses": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ]
+    },
+    {
+      "ranks": [
+        1,
+        0,
+        9,
+        -1,
+        1,
+        1,
+        3,
+        4
+      ],
+      "states": [
+        1,
+        -1,
+        0,
+        1,
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "misses": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "broken_nesting": [
+    {
+      "scale": 0,
+      "budget": 0,
+      "searches": [
+        {
+          "hidden": false,
+          "trials": [
+            {
+              "setting": 0,
+              "cost": 0
+            }
+          ],
+          "returned": 0,
+          "held_out_loss": 1
+        },
+        {
+          "hidden": true,
+          "trials": [
+            {
+              "setting": 0,
+              "cost": 0
+            }
+          ],
+          "returned": 0,
+          "held_out_loss": 0
+        }
+      ],
+      "columns": [
+        0,
+        0
+      ],
+      "selected_cost": 0,
+      "defect_charge": 0
+    },
+    {
+      "scale": 1,
+      "budget": 1,
+      "searches": [
+        {
+          "hidden": false,
+          "trials": [
+            {
+              "setting": 0,
+              "cost": 1
+            }
+          ],
+          "returned": 0,
+          "held_out_loss": 1
+        },
+        {
+          "hidden": true,
+          "trials": [
+            {
+              "setting": 0,
+              "cost": 2
+            },
+            {
+              "setting": 1,
+              "cost": 1
+            }
+          ],
+          "returned": 1,
+          "held_out_loss": 1
+        }
+      ],
+      "columns": [
+        1,
+        1
+      ],
+      "selected_cost": 2,
+      "defect_charge": 1
+    },
+    {
+      "scale": 2,
+      "budget": 2,
+      "searches": [
+        {
+          "hidden": false,
+          "trials": [
+            {
+              "setting": 0,
+              "cost": 2
+            }
+          ],
+          "returned": 0,
+          "held_out_loss": 1
+        },
+        {
+          "hidden": true,
+          "trials": [
+            {
+              "setting": 0,
+              "cost": 4
+            },
+            {
+              "setting": 1,
+              "cost": 2
+            }
+          ],
+          "returned": 1,
+          "held_out_loss": 1
+        }
+      ],
+      "columns": [
+        2,
+        2
+      ],
+      "selected_cost": 4,
+      "defect_charge": 2
+    },
+    {
+      "scale": 17,
+      "budget": 17,
+      "searches": [
+        {
+          "hidden": false,
+          "trials": [
+            {
+              "setting": 0,
+              "cost": 17
+            }
+          ],
+          "returned": 0,
+          "held_out_loss": 1
+        },
+        {
+          "hidden": true,
+          "trials": [
+            {
+              "setting": 0,
+              "cost": 34
+            },
+            {
+              "setting": 1,
+              "cost": 17
+            }
+          ],
+          "returned": 1,
+          "held_out_loss": 1
+        }
+      ],
+      "columns": [
+        17,
+        17
+      ],
+      "selected_cost": 34,
+      "defect_charge": 17
+    },
+    {
+      "scale": 1000001,
+      "budget": 1000001,
+      "searches": [
+        {
+          "hidden": false,
+          "trials": [
+            {
+              "setting": 0,
+              "cost": 1000001
+            }
+          ],
+          "returned": 0,
+          "held_out_loss": 1
+        },
+        {
+          "hidden": true,
+          "trials": [
+            {
+              "setting": 0,
+              "cost": 2000002
+            },
+            {
+              "setting": 1,
+              "cost": 1000001
+            }
+          ],
+          "returned": 1,
+          "held_out_loss": 1
+        }
+      ],
+      "columns": [
+        1000001,
+        1000001
+      ],
+      "selected_cost": 2000002,
+      "defect_charge": 1000001
+    }
+  ]
+}

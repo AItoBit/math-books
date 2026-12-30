@@ -18,12 +18,21 @@ FORMULA = re.compile(r"(\${1,2})\x60([^\x60]+)\x60")
 
 
 
+MATHML_BOOKS = {"X4", "A28", "P15"}
+COMPANIONS = {
+    "C26": ("C26-sketches", "Sketches, solvers and spectral estimates"),
+    "X13": ("X13-learning-theory", "Learning theory and graph expressivity"),
+}
+
 QUESTIONS = {
+    "X4": "What does a change at one point tell us about a whole bundle? Follow a simple pole through the Hecke correspondence to multiplicity one.",
+    "P15": "What happens to a confidence interval when we choose the most extreme result first? Explore sparse estimation, signal detection and valid inference after selection.",
+    "A28": "How many pure products does a tensor need? Compare flattenings, slice rank and polynomial degenerations on finite examples with checked proofs.",
     "F17": "If changing one binary digit must change the color of a sequence, can we choose two Borel color classes?",
     "F18": "Why does a parabola defeat a counting bound? Follow the determinant method from rational gaps to modular lifts.",
     "F19": "How much order can a single formula encode? Test it on a finite sample, then exchange the roles of the variables.",
     "F20": "A machine reads one bit at a time and eventually flashes on every input. Must there be a common deadline?",
-    "F21": "A gambler chooses a strategy before the first toss. How often can the resulting fortune cross a fixed threshold?",
+    "F21": "Can the bits of a halting probability be random? Compare tests, betting and the shortest descriptions of a single sequence.",
     "F22": "An instrument reports a sequence of natural numbers that never increases. When can we safely stop recording?",
     "F23": "If we swap two boxes and carry their labels along, what information must an identification preserve?",
     "F24": "After a definition changes, which proofs can we reuse? Trace the dependencies and test the conditions on a certificate.",
@@ -81,12 +90,13 @@ def catalogue(root):
                     name = f"{code}.{suffix}"
                     if hashlib.sha256((folder / name).read_bytes()).hexdigest() != info["sha256"][name]:
                         raise ValueError(f"Stale research edition: {name}")
-                if code == "F18":
-                    for name in ("reading.md", "studies.md", "guide.tsv", "glossary.tsv",
-                                 "layout.tex", "figures.py", "publish.py", "check.py",
-                                 "examples.py", "registry.json", "axioms.txt"):
+                if code in {"F18", "F21"}:
+                    extra = ("reading.md", "studies.md") if code == "F18" else ("seminar.md", "scope.tsv", "EXERCISES.md")
+                    for name in (*extra, "guide.tsv", "glossary.tsv", "layout.tex",
+                                 "figures.py", "publish.py", "check.py", "examples.py",
+                                 "registry.json", "axioms.txt"):
                         if hashlib.sha256((folder/name).read_bytes()).hexdigest() != info["sha256"][name]:
-                            raise ValueError(f"Stale F18 dependency: {name}")
+                            raise ValueError(f"Stale {code} dependency: {name}")
             headings = CHAPTER.findall(source.decode("utf-8"))
             if not headings or [int(n) for n, _ in headings] != list(range(1, len(headings)+1)):
                 raise ValueError(f"Check the chapter sequence in {code}")
@@ -199,6 +209,22 @@ def paragraphs(source):
     return ["\n".join(part) for part in parts]
 
 
+def mathml_chapters(standalone, manuscript):
+    """Preserve native MathML and embedded figures while splitting a research edition."""
+    html = standalone.read_text(encoding="utf-8")
+    body = html[html.index('<h1 id="preface">'):html.index('</body>')]
+    blocks = [s.strip("\n") for s in re.split(r"/-!.*?-/", manuscript, flags=re.S) if s.strip()]
+    # The standalone book starts after the module import and options.
+    code = iter(blocks[1:])
+    body, count = re.subn(r'<pre class="lean"><code>.*?</code></pre>',
+                          lambda m: _listing(next(code)), body, flags=re.S)
+    if count + 1 != len(blocks):
+        raise ValueError(f"Stale Lean listings in {standalone}")
+    body = re.sub(r'href="#s(\d+)-(\d+)"', r'href="../\1/#s\1-\2"', body)
+    intro, *pages = re.split(r'<h1 id="r\d+">.*?</h1>', body, flags=re.S)
+    return [_listing(blocks[0]) + intro, *pages]
+
+
 def proof_directory(source, book):
     """Show the detailed proof map produced by research_finite on book pages."""
     code = book["module"]
@@ -254,7 +280,12 @@ def stage(root, out, books):
         if standalone.is_file():
             shutil.copyfile(standalone, dest / standalone.name)
             LinkCheck(dest / standalone.name)
-        intro, *chapters = paragraphs((source / (code+".lean")).read_text(encoding="utf-8"))
+        manuscript = (source / (code+".lean")).read_text(encoding="utf-8")
+        intro, *chapters = (mathml_chapters(standalone, manuscript) if code in MATHML_BOOKS
+                            else paragraphs(manuscript))
+        if code in COMPANIONS:
+            directory, subtitle = COMPANIONS[code]
+            intro += f'<p>Companion manuscript: <a href="{SOURCE.replace("/blob/", "/tree/")}{directory}/">{escape(subtitle)}</a></p>'
         names = book["chapters"]
         if len(chapters) != len(names) or not all(chapters):
             raise ValueError(f"Missing chapter body in {code}")
@@ -278,8 +309,11 @@ def stage(root, out, books):
         def formats(prefix, chapter=None):
             targets = editions(book, prefix)
             section = f"#r{chapter}" if chapter else ""
-            study = (f'<a href="{targets["Read"]}F18.html{section}">Illustrated reader</a>'
-                     if code == "F18" and standalone.is_file() else "")
+            study = (f'<a href="{targets["Read"]}{code}.html{section}">Illustrated reader</a>'
+                     if code in {"F18", "F21"} and standalone.is_file() else "")
+            if code == "F22" and standalone.is_file():
+                anchor = f"#ch{chapter}" if chapter else ""
+                study = f'<a href="{targets["Read"]}F22.html{anchor}">Illustrated reader</a>'
             return (f'<a href="{targets["PDF"]}">PDF</a>'
                     f'<a href="{targets["EPUB"]}" download>EPUB</a>'
                     f'<a href="{targets["Verso"]}">Verso</a>'

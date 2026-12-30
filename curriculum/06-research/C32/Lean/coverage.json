@@ -1,0 +1,3799 @@
+{
+  "source_sha256": "4c138a3770a5069d7ee972b634fcc647dbbeb15a70ab464f3875d833aa91a1ac",
+  "lean": "4.36.0",
+  "results": [
+    {
+      "result": "1.1",
+      "kind": "Lemma",
+      "title": "Move a mixture to the other side.",
+      "statement": "For any integers a,b, the pairing of z with Mix(a,b,x,y) equals a times A(z,x) plus b times A(z,y).",
+      "statement_line": 82,
+      "argument_line": 84,
+      "theorem_line": 87,
+      "declaration": "C32.coneRight",
+      "axioms": []
+    },
+    {
+      "result": "1.2",
+      "kind": "Exercise",
+      "title": "The rest position.",
+      "statement": "Show that pairing the zero vector with any vector gives zero in either order.",
+      "statement_line": 95,
+      "argument_line": 97,
+      "theorem_line": 100,
+      "declaration": "C32.coneRest",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "1.3",
+      "kind": "Proposition",
+      "title": "Restrict a quadratic form.",
+      "statement": "The quadratic value on Mix(a,b,x,y) is a²Q(x)+2ab A(x,y)+b²Q(y).",
+      "statement_line": 112,
+      "argument_line": 114,
+      "theorem_line": 117,
+      "declaration": "C32.coneExpand",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "1.4",
+      "kind": "Exercise",
+      "title": "Recover a mixed measurement.",
+      "statement": "Subtract the energies of x and y from the energy of their sum. Prove that the difference is twice their pairing without any sign conditions on the form.",
+      "statement_line": 127,
+      "argument_line": 129,
+      "theorem_line": 132,
+      "declaration": "C32.conePolar",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "2.1",
+      "kind": "Theorem",
+      "title": "Closure under positive combinations.",
+      "statement": "Given two PSD forms and two nonnegative integer multipliers, their combination is PSD.",
+      "statement_line": 161,
+      "argument_line": 163,
+      "theorem_line": 166,
+      "declaration": "C32.coneCombine",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "2.2",
+      "kind": "Exercise",
+      "title": "Clear a scale.",
+      "statement": "For a strictly positive integer k prove that the combination with coefficients k and zero of A with itself is PSD if and only if A is PSD.",
+      "statement_line": 175,
+      "argument_line": 177,
+      "theorem_line": 180,
+      "declaration": "C32.coneScale",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "2.3",
+      "kind": "Proposition",
+      "title": "The order test.",
+      "statement": "For any two forms A,B, the comparison A ≼ B holds if and only if the form B−A is PSD.",
+      "statement_line": 204,
+      "argument_line": 206,
+      "theorem_line": 209,
+      "declaration": "C32.coneCompare",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "2.4",
+      "kind": "Exercise",
+      "title": "Agreement of all entries.",
+      "statement": "If A ≼ B and B ≼ A, prove equality of A(x,y) and B(x,y) for every x,y.",
+      "statement_line": 217,
+      "argument_line": 219,
+      "theorem_line": 222,
+      "declaration": "C32.coneAntisymm",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "3.1",
+      "kind": "Lemma",
+      "title": "One squared response.",
+      "statement": "At every vector the quadratic value of an outer product is the square of the reading there. In particular the outer product is PSD.",
+      "statement_line": 267,
+      "argument_line": 269,
+      "theorem_line": 272,
+      "declaration": "C32.coneSquare",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "3.2",
+      "kind": "Exercise",
+      "title": "Arbitrarily many sensors.",
+      "statement": "Show that the Gram form of every finite list of rows is PSD.",
+      "statement_line": 283,
+      "argument_line": 285,
+      "theorem_line": 288,
+      "declaration": "C32.coneGramPos",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "3.3",
+      "kind": "Theorem",
+      "title": "The silent directions.",
+      "statement": "The quadratic value of a Gram form at x vanishes if and only if every listed row reads zero at x.",
+      "statement_line": 301,
+      "argument_line": 303,
+      "theorem_line": 306,
+      "declaration": "C32.coneSilent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "3.4",
+      "kind": "Exercise",
+      "title": "A repeated channel.",
+      "statement": "Insert k copies of f before any list of rows. At x,y prove that the new pairing equals the old pairing plus k times f(x)f(y).",
+      "statement_line": 330,
+      "argument_line": 332,
+      "theorem_line": 335,
+      "declaration": "C32.coneRepeat",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "4.1",
+      "kind": "Lemma",
+      "title": "Restrict the available motions.",
+      "statement": "For every linear command map the pullback of a PSD form is PSD.",
+      "statement_line": 374,
+      "argument_line": 376,
+      "theorem_line": 379,
+      "declaration": "C32.coneTransport",
+      "axioms": []
+    },
+    {
+      "result": "4.2",
+      "kind": "Exercise",
+      "title": "A multiple of one vector.",
+      "statement": "For any integer k, prove that the energy at the displacement with entries k x(i) equals k² times the energy at x.",
+      "statement_line": 387,
+      "argument_line": 389,
+      "theorem_line": 392,
+      "declaration": "C32.coneHom",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "4.3",
+      "kind": "Theorem",
+      "title": "Reflection under scaled reachability.",
+      "statement": "If for every displacement x some kx is reachable with k a nonzero integer, the pullback is PSD if and only if the original form is PSD.",
+      "statement_line": 404,
+      "argument_line": 406,
+      "theorem_line": 409,
+      "declaration": "C32.coneReflect",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "4.4",
+      "kind": "Exercise",
+      "title": "A new sensor list.",
+      "statement": "Show that the pairing of the Gram form of the transformed list equals the pairing in the pullback of the old Gram form, on any pair of commands.",
+      "statement_line": 442,
+      "argument_line": 444,
+      "theorem_line": 447,
+      "declaration": "C32.conePreGram",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "5.1",
+      "kind": "Theorem",
+      "title": "The kernel test.",
+      "statement": "For a PSD form A and any u, Q(u) is zero if and only if A(u,x) vanishes for every x.",
+      "statement_line": 475,
+      "argument_line": 477,
+      "theorem_line": 480,
+      "declaration": "C32.coneNull",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "5.2",
+      "kind": "Exercise",
+      "title": "Add a silent direction.",
+      "statement": "Let A be PSD with Q(u) = 0. For any x and any integer t, show that adding t times u to x leaves its quadratic value unchanged.",
+      "statement_line": 507,
+      "argument_line": 509,
+      "theorem_line": 512,
+      "declaration": "C32.coneSilentShift",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "5.3",
+      "kind": "Lemma",
+      "title": "The two-direction minor.",
+      "statement": "For a PSD form the square of A(u,x) is at most Q(u)Q(x) for all u,x.",
+      "statement_line": 523,
+      "argument_line": 525,
+      "theorem_line": 528,
+      "declaration": "C32.coneCS",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "5.4",
+      "kind": "Exercise",
+      "title": "When is the minor zero?",
+      "statement": "For positive a and PSD A prove that b² = ac is equivalent to ax−bu belonging to the kernel of A.",
+      "statement_line": 542,
+      "argument_line": 544,
+      "theorem_line": 547,
+      "declaration": "C32.coneEqual",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "6.1",
+      "kind": "Lemma",
+      "title": "Principal data.",
+      "statement": "The PSD condition on the table implies that a and c are nonnegative and b² ≤ ac.",
+      "statement_line": 587,
+      "argument_line": 589,
+      "theorem_line": 592,
+      "declaration": "C32.coneNecessary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "6.2",
+      "kind": "Exercise",
+      "title": "A scaled completion.",
+      "statement": "Multiply the energy by a. Show that the answer is (as+bt)²+(ac−b²)t² for arbitrary table entries and both coordinates of any vector.",
+      "statement_line": 601,
+      "argument_line": 603,
+      "theorem_line": 606,
+      "declaration": "C32.coneCompleteSquare",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "6.3",
+      "kind": "Theorem",
+      "title": "Binary feasibility.",
+      "statement": "The symmetric two-coordinate table is PSD exactly when a ≥ 0, c ≥ 0 and b² ≤ ac.",
+      "statement_line": 617,
+      "argument_line": 619,
+      "theorem_line": 622,
+      "declaration": "C32.coneBinary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "6.4",
+      "kind": "Exercise",
+      "title": "A failed leading test.",
+      "statement": "Let k be any positive integer. Put a = b = 0 and c = −k. Show that the first diagonal and the determinant both meet a nonnegative test but the table fails the PSD test.",
+      "statement_line": 645,
+      "argument_line": 647,
+      "theorem_line": 650,
+      "declaration": "C32.coneLeading",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "7.1",
+      "kind": "Lemma",
+      "title": "Read the new table through the old one.",
+      "statement": "For every x,y, pairing y with the residual of x under A gives R(y,x).",
+      "statement_line": 685,
+      "argument_line": 687,
+      "theorem_line": 690,
+      "declaration": "C32.coneResidualRead",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "7.2",
+      "kind": "Exercise",
+      "title": "Does the pivot survive?",
+      "statement": "Show that u belongs to the kernel of R for every form. Also show that every direction in the kernel of A belongs to the kernel of R.",
+      "statement_line": 700,
+      "argument_line": 702,
+      "theorem_line": 705,
+      "declaration": "C32.coneKilled",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "7.3",
+      "kind": "Proposition",
+      "title": "Forward Schur test.",
+      "statement": "If A is PSD then R is PSD for any u, without a strict inequality on the pivot.",
+      "statement_line": 721,
+      "argument_line": 723,
+      "theorem_line": 726,
+      "declaration": "C32.coneSchurPSD",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "7.4",
+      "kind": "Exercise",
+      "title": "Reverse Schur test.",
+      "statement": "Suppose Q(u) is strictly positive and R is PSD. Prove A is PSD.",
+      "statement_line": 736,
+      "argument_line": 738,
+      "theorem_line": 741,
+      "declaration": "C32.coneSchurBack",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "8.1",
+      "kind": "Lemma",
+      "title": "Test a linear sensor on the coordinate units.",
+      "statement": "Suppose x vanishes outside a finite list of indices, and a linear sensor f reads zero at every unit on the list. Then f reads zero on x.",
+      "statement_line": 772,
+      "argument_line": 774,
+      "theorem_line": 777,
+      "declaration": "C32.coneLocal",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "8.2",
+      "kind": "Exercise",
+      "title": "A complete coordinate inspection.",
+      "statement": "Given a list s containing every index, prove that the list of corresponding unit vectors detects every form on these coordinates.",
+      "statement_line": 805,
+      "argument_line": 807,
+      "theorem_line": 810,
+      "declaration": "C32.coneAllUnits",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "8.3",
+      "kind": "Exercise",
+      "title": "Skip a silent row.",
+      "statement": "Suppose a detecting list starts at u and A is PSD with Q(u) = 0. Show that its tail is still detecting for A.",
+      "statement_line": 826,
+      "argument_line": 828,
+      "theorem_line": 831,
+      "declaration": "C32.coneSkip",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "8.4",
+      "kind": "Theorem",
+      "title": "Detection after a pivot.",
+      "statement": "If a list starting at u detects A, its tail detects the new form R from eliminating u. This implication requires no sign assumptions.",
+      "statement_line": 842,
+      "argument_line": 844,
+      "theorem_line": 847,
+      "declaration": "C32.coneShorten",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "9.1",
+      "kind": "Exercise",
+      "title": "Check a scaled Gram representation.",
+      "statement": "Given a scaled Gram certificate for A, prove A is PSD on its entire input space.",
+      "statement_line": 880,
+      "argument_line": 882,
+      "theorem_line": 885,
+      "declaration": "C32.coneVerify",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "9.2",
+      "kind": "Lemma",
+      "title": "Reinsert a pivot row.",
+      "statement": "Let a = Q(u) be positive. A scaled Gram certificate for the eliminated form gives a scaled Gram certificate for A.",
+      "statement_line": 900,
+      "argument_line": 902,
+      "theorem_line": 905,
+      "declaration": "C32.coneLift",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "9.3",
+      "kind": "Theorem",
+      "title": "Existence from a detecting list.",
+      "statement": "Every PSD form A with a finite detecting list admits a scaled Gram certificate.",
+      "statement_line": 921,
+      "argument_line": 923,
+      "theorem_line": 926,
+      "declaration": "C32.coneConstruct",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "9.4",
+      "kind": "Exercise",
+      "title": "Finite coordinates.",
+      "statement": "Assume equality of indices is decidable and a list s contains every index. Prove that A is PSD exactly when it has a positive integer scale and a finite list of integer rows matching every scaled pairing.",
+      "statement_line": 947,
+      "argument_line": 949,
+      "theorem_line": 952,
+      "declaration": "C32.coneGramIff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "10.1",
+      "kind": "Lemma",
+      "title": "Linearity of the test.",
+      "statement": "For arbitrary integer a,b the test on the combination aA+bB equals a times the test on A plus b times the test on B, on the same list of directions.",
+      "statement_line": 983,
+      "argument_line": 985,
+      "theorem_line": 988,
+      "declaration": "C32.coneExposeLin",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "10.2",
+      "kind": "Theorem",
+      "title": "Exposure.",
+      "statement": "For any PSD form A the test is nonnegative. Its value is zero exactly when A belongs to the kernel face of the given list.",
+      "statement_line": 1002,
+      "argument_line": 1004,
+      "theorem_line": 1007,
+      "declaration": "C32.coneExposed",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "10.3",
+      "kind": "Exercise",
+      "title": "Combine candidates.",
+      "statement": "Prove that for nonnegative integer multipliers the combination of two members of the same kernel face belongs to that face.",
+      "statement_line": 1028,
+      "argument_line": 1030,
+      "theorem_line": 1033,
+      "declaration": "C32.coneFaceJoin",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "10.4",
+      "kind": "Exercise",
+      "title": "Split a member.",
+      "statement": "Suppose A and B are PSD, and their sum belongs to the face. Prove that A and B each belong to it.",
+      "statement_line": 1045,
+      "argument_line": 1047,
+      "theorem_line": 1050,
+      "declaration": "C32.coneFaceSplit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "11.1",
+      "kind": "Lemma",
+      "title": "Sum a relation.",
+      "statement": "Let three integer functions h,f,g satisfy h(i) = a f(i)+b g(i) at every listed index. Then the sum of h is a times the sum of f plus b times the sum of g on this list.",
+      "statement_line": 1079,
+      "argument_line": 1081,
+      "theorem_line": 1084,
+      "declaration": "C32.coneSumLaw",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "11.2",
+      "kind": "Exercise",
+      "title": "Read a coordinate.",
+      "statement": "For a duplicate-free list s and any v,j, the reading of the dot sensor of v at e(j) is v(j) if j is listed and zero if j is absent.",
+      "statement_line": 1110,
+      "argument_line": 1112,
+      "theorem_line": 1115,
+      "declaration": "C32.coneDotUnit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "11.3",
+      "kind": "Theorem",
+      "title": "Coordinate expansion.",
+      "statement": "For any row f, any input x and a duplicate-free enumeration s of all indices, f(x) equals the sum of f(e(i))x(i) on s.",
+      "statement_line": 1135,
+      "argument_line": 1137,
+      "theorem_line": 1140,
+      "declaration": "C32.coneRowExpand",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "11.4",
+      "kind": "Exercise",
+      "title": "Linear accounting in the right table.",
+      "statement": "If each listed entry of H is a times the corresponding entry of B plus b times that of C, prove that pairing A with H gives a times its pairing with B plus b times its pairing with C. The assertion uses the same list on both axes and allows repetitions.",
+      "statement_line": 1176,
+      "argument_line": 1178,
+      "theorem_line": 1181,
+      "declaration": "C32.coneTraceLaw",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "12.1",
+      "kind": "Lemma",
+      "title": "Evaluate an outer product objective.",
+      "statement": "For the complete enumeration s without repetitions, pairing A with the outer product of f equals Q for A at the coefficient vector v of f.",
+      "statement_line": 1212,
+      "argument_line": 1214,
+      "theorem_line": 1217,
+      "declaration": "C32.coneTraceAtom",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "12.2",
+      "kind": "Exercise",
+      "title": "The Gram trace.",
+      "statement": "With a complete duplicate-free enumeration and A PSD, its trace pairing with any Gram form is nonnegative. The pairing vanishes exactly when every listed row has its coefficient vector in the kernel of A.",
+      "statement_line": 1246,
+      "argument_line": 1248,
+      "theorem_line": 1251,
+      "declaration": "C32.coneTraceGram",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "12.3",
+      "kind": "Proposition",
+      "title": "A supplied witness for complementarity.",
+      "statement": "Suppose s is complete without repetitions and A is PSD. Let a positive k and a list of rows represent kB by the full Gram pairing identity. The trace pairing of A and B is nonnegative and is zero precisely when all these coefficient vectors lie in the kernel of A.",
+      "statement_line": 1272,
+      "argument_line": 1274,
+      "theorem_line": 1277,
+      "declaration": "C32.coneComplement",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "12.4",
+      "kind": "Exercise",
+      "title": "Identify the dual class.",
+      "statement": "On a complete duplicate-free enumeration, show that A is PSD if and only if the trace pairing of A with B is nonnegative for every PSD form B.",
+      "statement_line": 1302,
+      "argument_line": 1304,
+      "theorem_line": 1307,
+      "declaration": "C32.coneSelfDual",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "13.1",
+      "kind": "Lemma",
+      "title": "A hidden diagonal cannot repair a zero pivot.",
+      "statement": "The pair (0,b) is visible if and only if b is zero.",
+      "statement_line": 1340,
+      "argument_line": 1342,
+      "theorem_line": 1345,
+      "declaration": "C32.coneVertical",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "13.2",
+      "kind": "Exercise",
+      "title": "A uniform completion formula.",
+      "statement": "For every positive integer a and any b prove that c = b² always gives a valid completion.",
+      "statement_line": 1362,
+      "argument_line": 1364,
+      "theorem_line": 1367,
+      "declaration": "C32.coneFill",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "13.3",
+      "kind": "Theorem",
+      "title": "Eliminate the hidden variable.",
+      "statement": "The pair (a,b) is visible precisely when a is positive or both entries are zero.",
+      "statement_line": 1381,
+      "argument_line": 1383,
+      "theorem_line": 1386,
+      "declaration": "C32.coneProjection",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "13.4",
+      "kind": "Exercise",
+      "title": "Which linear inequalities survive?",
+      "statement": "Show that ua+vb is nonnegative for every visible pair if and only if u ≥ 0 and v = 0.",
+      "statement_line": 1404,
+      "argument_line": 1406,
+      "theorem_line": 1409,
+      "declaration": "C32.coneVisibleDual",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "14.1",
+      "kind": "Proposition",
+      "title": "The target passes all valid homogeneous tests.",
+      "statement": "At every positive integer scale D the pair (0,D) is invisible, meaning that it has no PSD completion. Nevertheless every homogeneous integer linear measurement nonnegative on the whole visible set takes value zero at (0,D).",
+      "statement_line": 1447,
+      "argument_line": 1449,
+      "theorem_line": 1452,
+      "declaration": "C32.coneNoTest",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "14.2",
+      "kind": "Exercise",
+      "title": "Arbitrary precision.",
+      "statement": "Given any positive integer N, find a scale D greater than N and a hidden entry c such that the target (0,D) has no completion while (1,D) has a PSD completion with exactly that c.",
+      "statement_line": 1467,
+      "argument_line": 1469,
+      "theorem_line": 1472,
+      "declaration": "C32.conePrecision",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "14.3",
+      "kind": "Theorem",
+      "title": "A cap on the hidden diagonal.",
+      "statement": "Suppose D is positive and the table with entries a,D,c is PSD. If c ≤ LD for an integer L then D ≤ aL.",
+      "statement_line": 1486,
+      "argument_line": 1488,
+      "theorem_line": 1491,
+      "declaration": "C32.coneEscape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "14.4",
+      "kind": "Exercise",
+      "title": "The exact threshold.",
+      "statement": "For D positive, a completion with entries 1,D,c and c ≤ LD exists if and only if D ≤ L.",
+      "statement_line": 1502,
+      "argument_line": 1504,
+      "theorem_line": 1507,
+      "declaration": "C32.coneThreshold",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "15.1",
+      "kind": "Exercise",
+      "title": "Account for the exponent.",
+      "statement": "For every integer k, prove that T(k,0) equals k and T(k,j+1) equals the square of T(k,j) for every natural j.",
+      "statement_line": 1540,
+      "argument_line": 1542,
+      "theorem_line": 1545,
+      "declaration": "C32.coneTowerStep",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "15.2",
+      "kind": "Theorem",
+      "title": "Propagation of compulsory size.",
+      "statement": "Let a be positive, k nonnegative and x(0) at least ak. If x satisfies a chain of length n, then x(n) is at least a T(k,n).",
+      "statement_line": 1557,
+      "argument_line": 1559,
+      "theorem_line": 1562,
+      "declaration": "C32.coneGrowth",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "15.3",
+      "kind": "Proposition",
+      "title": "A witness meeting every bound.",
+      "statement": "Suppose a and k are nonnegative integers. The sequence x(j) = a T(k,j) starts at ak and satisfies a chain of every prescribed finite length with pivot a.",
+      "statement_line": 1583,
+      "argument_line": 1585,
+      "theorem_line": 1588,
+      "declaration": "C32.coneGrowExact",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "15.4",
+      "kind": "Exercise",
+      "title": "A sharp family with an unattainable target.",
+      "statement": "Fix D positive and a chain of n+1 blocks. Show that no chain with zero pivot can start at D. With pivot one, show that a chain starting at D and ending at most C exists exactly when D raised to the exponent two raised to n+1 is at most C.",
+      "statement_line": 1606,
+      "argument_line": 1608,
+      "theorem_line": 1611,
+      "declaration": "C32.coneChainLimit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "16.1",
+      "kind": "Lemma",
+      "title": "One linear combination.",
+      "statement": "For every integer a and functions f and g on the names, the sum over J of af + g is a times the sum of f plus the sum of g.",
+      "statement_line": 1662,
+      "argument_line": 1664,
+      "theorem_line": 1667,
+      "declaration": "C32.sdCollect",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "16.2",
+      "kind": "Proposition",
+      "title": "Linearity in the measuring matrix.",
+      "statement": "For all A, B and X and any integer a, one has ⟨aA + B,X⟩ = a⟨A,X⟩ + ⟨B,X⟩.",
+      "statement_line": 1680,
+      "argument_line": 1682,
+      "theorem_line": 1685,
+      "declaration": "C32.sdLeft",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "16.3",
+      "kind": "Exercise",
+      "title": "Reversing the roles.",
+      "statement": "Show that ⟨A,X⟩ = ⟨X,A⟩ without a symmetry assumption on either input.",
+      "statement_line": 1695,
+      "argument_line": 1697,
+      "theorem_line": 1700,
+      "declaration": "C32.sdSwap",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "16.4",
+      "kind": "Exercise",
+      "title": "A line of candidates.",
+      "statement": "Given any direction D and starting point X, express ⟨A,tD + X⟩ as t⟨A,D⟩ + ⟨A,X⟩ for every integer t.",
+      "statement_line": 1712,
+      "argument_line": 1714,
+      "theorem_line": 1717,
+      "declaration": "C32.sdRight",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "17.1",
+      "kind": "Lemma",
+      "title": "Extracting a common multiplier.",
+      "statement": "For every integer c and function f, summing c times f over J gives c times the sum of f.",
+      "statement_line": 1753,
+      "argument_line": 1755,
+      "theorem_line": 1758,
+      "declaration": "C32.sdExtract",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "17.2",
+      "kind": "Proposition",
+      "title": "Outer products pass every test.",
+      "statement": "For any vector v the matrix R(v) is PSD.",
+      "statement_line": 1768,
+      "argument_line": 1770,
+      "theorem_line": 1773,
+      "declaration": "C32.sdAtomPSD",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "17.3",
+      "kind": "Exercise",
+      "title": "Motion along a PSD direction.",
+      "statement": "Given PSD matrices D and X and a nonnegative integer t, show that tD + X is PSD.",
+      "statement_line": 1794,
+      "argument_line": 1796,
+      "theorem_line": 1799,
+      "declaration": "C32.sdCone",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "17.4",
+      "kind": "Exercise",
+      "title": "The sign used by duality.",
+      "statement": "If S has a factor certificate and X is PSD, prove ⟨S,X⟩ ≥ 0 for any coordinate list J.",
+      "statement_line": 1812,
+      "argument_line": 1814,
+      "theorem_line": 1817,
+      "declaration": "C32.sdSafe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "18.1",
+      "kind": "Lemma",
+      "title": "The sign of a charge.",
+      "statement": "Given a feasible X and admissible y, every row occurring in L has a nonnegative charge.",
+      "statement_line": 1865,
+      "argument_line": 1867,
+      "theorem_line": 1870,
+      "declaration": "C32.sdRow",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "18.2",
+      "kind": "Lemma",
+      "title": "Zero total.",
+      "statement": "For any integer function f nonnegative on L, the sum over L is nonnegative, and it vanishes exactly when f vanishes at every name in L.",
+      "statement_line": 1885,
+      "argument_line": 1887,
+      "theorem_line": 1890,
+      "declaration": "C32.sdTotal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "18.3",
+      "kind": "Exercise",
+      "title": "Contraction after assembly.",
+      "statement": "Show that ⟨B(y),X⟩ equals the sum of yₖ⟨Aₖ,X⟩ over L for every matrix X.",
+      "statement_line": 1927,
+      "argument_line": 1929,
+      "theorem_line": 1932,
+      "declaration": "C32.sdCombine",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "18.4",
+      "kind": "Exercise",
+      "title": "A price identity.",
+      "statement": "For arbitrary multipliers and candidate, the total charge is the total price minus ⟨B(y),X⟩.",
+      "statement_line": 1945,
+      "argument_line": 1947,
+      "theorem_line": 1950,
+      "declaration": "C32.sdBill",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "19.1",
+      "kind": "Proposition",
+      "title": "The two parts of the gap.",
+      "statement": "For every candidate and multiplier assignment and any integer q, the gap p − qF(X) is the sum of the row charges plus ⟨S,X⟩.",
+      "statement_line": 1990,
+      "argument_line": 1992,
+      "theorem_line": 1995,
+      "declaration": "C32.sdGap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "19.2",
+      "kind": "Theorem",
+      "title": "Weak duality.",
+      "statement": "Given a feasible X and a dual certificate at scale q, one has qF(X) ≤ p.",
+      "statement_line": 2006,
+      "argument_line": 2008,
+      "theorem_line": 2011,
+      "declaration": "C32.sdWeak",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "19.3",
+      "kind": "Exercise",
+      "title": "Complementarity as an equivalence.",
+      "statement": "For feasible X and a dual certificate, show that qF(X) = p exactly when the slack pairing vanishes and every listed charge is zero.",
+      "statement_line": 2021,
+      "argument_line": 2023,
+      "theorem_line": 2026,
+      "declaration": "C32.sdComplement",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "19.4",
+      "kind": "Exercise",
+      "title": "One wasted multiplier.",
+      "statement": "For a feasible pair, suppose a listed row has a nonzero multiplier and its measurement is strictly below its right side. Prove qF(X) < p.",
+      "statement_line": 2042,
+      "argument_line": 2044,
+      "theorem_line": 2047,
+      "declaration": "C32.sdWaste",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "20.1",
+      "kind": "Theorem",
+      "title": "A certified primal optimum.",
+      "statement": "Let X be feasible and suppose a dual certificate has zero slack pairing against X and zero charges on all listed rows. Then X is a primal optimum.",
+      "statement_line": 2079,
+      "argument_line": 2081,
+      "theorem_line": 2084,
+      "declaration": "C32.sdMax",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "20.2",
+      "kind": "Proposition",
+      "title": "A least price across scales.",
+      "statement": "If X is feasible and matches a certificate with qF(X) = p, then for every other certificate with price numerator d and scale r one has rp ≤ qd.",
+      "statement_line": 2097,
+      "argument_line": 2099,
+      "theorem_line": 2102,
+      "declaration": "C32.sdMin",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "20.3",
+      "kind": "Exercise",
+      "title": "Stop before equality.",
+      "statement": "Assume the same feasibility and certificate conditions but replace matching by p < q(F(X) + 1). Prove that X is still a primal optimum in the integer model.",
+      "statement_line": 2115,
+      "argument_line": 2117,
+      "theorem_line": 2120,
+      "declaration": "C32.sdSpacing",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "20.4",
+      "kind": "Exercise",
+      "title": "An active set shared across optima.",
+      "statement": "Given feasible X with a matching dual certificate and any primal optimum Z, show that each listed row carrying a nonzero multiplier is tight at Z.",
+      "statement_line": 2138,
+      "argument_line": 2140,
+      "theorem_line": 2143,
+      "declaration": "C32.sdActive",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "21.1",
+      "kind": "Theorem",
+      "title": "A certificate of contradiction.",
+      "statement": "If y is admissible on L, B(y) has a factor certificate and p is strictly negative, then for any coordinate list J there is no X satisfying the program.",
+      "statement_line": 2167,
+      "argument_line": 2169,
+      "theorem_line": 2172,
+      "declaration": "C32.sdImpossible",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "21.2",
+      "kind": "Proposition",
+      "title": "Every nonnegative integer step works.",
+      "statement": "If X is feasible and D satisfies the homogeneous direction conditions, then tD + X is feasible for every nonnegative integer t.",
+      "statement_line": 2198,
+      "argument_line": 2200,
+      "theorem_line": 2203,
+      "declaration": "C32.sdRay",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "21.3",
+      "kind": "Exercise",
+      "title": "Exceed any target.",
+      "statement": "Suppose X is feasible and a homogeneous direction D satisfies F(D) > 0. For every integer m construct a feasible Z with m < F(Z).",
+      "statement_line": 2223,
+      "argument_line": 2225,
+      "theorem_line": 2228,
+      "declaration": "C32.sdEscape",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "21.4",
+      "kind": "Exercise",
+      "title": "Exclude every quoted price.",
+      "statement": "Under the assumptions of Exercise 21.3, prove that no assignment of multipliers and scale can give a dual certificate for C.",
+      "statement_line": 2244,
+      "argument_line": 2246,
+      "theorem_line": 2249,
+      "declaration": "C32.sdNoQuote",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "22.1",
+      "kind": "Lemma",
+      "title": "Detecting a zero square.",
+      "statement": "For every integer z, its square is nonnegative and vanishes exactly when z vanishes.",
+      "statement_line": 2283,
+      "argument_line": 2285,
+      "theorem_line": 2288,
+      "declaration": "C32.sdSquare",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "22.2",
+      "kind": "Lemma",
+      "title": "Diagonal signs.",
+      "statement": "If P(a,b,c) holds, then a ≥ 0 and c ≥ 0.",
+      "statement_line": 2304,
+      "argument_line": 2306,
+      "theorem_line": 2309,
+      "declaration": "C32.sdAxes",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "22.3",
+      "kind": "Exercise",
+      "title": "Eliminate a row.",
+      "statement": "Prove that P(0,b,c) holds exactly when b = 0 and c ≥ 0.",
+      "statement_line": 2318,
+      "argument_line": 2320,
+      "theorem_line": 2323,
+      "declaration": "C32.sdBlind",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "22.4",
+      "kind": "Exercise",
+      "title": "A positive direction survives.",
+      "statement": "For every c > 0 show that P(0,0,c) holds, strict positivity on the plane fails and the restricted form cv² is strictly positive on every nonzero integer v.",
+      "statement_line": 2347,
+      "argument_line": 2349,
+      "theorem_line": 2352,
+      "declaration": "C32.sdRestricted",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "23.1",
+      "kind": "Proposition",
+      "title": "The complete primal slice.",
+      "statement": "For every N > 0, feasibility is equivalent to a = 0, b = 0 and c = N.",
+      "statement_line": 2380,
+      "argument_line": 2382,
+      "theorem_line": 2385,
+      "declaration": "C32.sdSingleton",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "23.2",
+      "kind": "Theorem",
+      "title": "The slack check for this slice.",
+      "statement": "Given N > 0, a feasible block and a valid quote, one has tN − qc = sa + 2tb + (t − q)c and qc ≤ tN.",
+      "statement_line": 2407,
+      "argument_line": 2409,
+      "theorem_line": 2412,
+      "declaration": "C32.sdSliceGap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "23.3",
+      "kind": "Exercise",
+      "title": "Exclude the candidate price one.",
+      "statement": "Prove that every valid quote satisfies t > q.",
+      "statement_line": 2431,
+      "argument_line": 2433,
+      "theorem_line": 2436,
+      "declaration": "C32.sdAbove",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "23.4",
+      "kind": "Exercise",
+      "title": "Always a cheaper quote.",
+      "statement": "For every positive integer r prove validity of the quote with s = (r + 1)², t = r + 1 and q = r. Also show that any valid quote with entries s,t,q has another valid quote with some entries h,k,l satisfying qk < lt.",
+      "statement_line": 2458,
+      "argument_line": 2460,
+      "theorem_line": 2463,
+      "declaration": "C32.sdCheaper",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "24.1",
+      "kind": "Lemma",
+      "title": "Checking the sign convention.",
+      "statement": "For any feasible block and arbitrary integers s,t,q, the numerator tN + qd of the price difference is sa + 2tb + (t + q)d.",
+      "statement_line": 2508,
+      "argument_line": 2510,
+      "theorem_line": 2513,
+      "declaration": "C32.sdBlockBill",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "24.2",
+      "kind": "Proposition",
+      "title": "All primal solutions.",
+      "statement": "For N > 0 the primal constraints hold exactly when a = b = 0, c ≥ 0 and d = N.",
+      "statement_line": 2524,
+      "argument_line": 2526,
+      "theorem_line": 2529,
+      "declaration": "C32.sdBlockForm",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "24.3",
+      "kind": "Exercise",
+      "title": "All dual solutions.",
+      "statement": "Prove that the dual conditions are equivalent to q > 0, t = 0 and s ≥ 0.",
+      "statement_line": 2544,
+      "argument_line": 2546,
+      "theorem_line": 2549,
+      "declaration": "C32.sdOldForm",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "24.4",
+      "kind": "Exercise",
+      "title": "A unit gap at every scale.",
+      "statement": "For any N,q > 0 show that both systems have feasible points. For every feasible pair prove d = N and t = 0, and show that tN + qd equals the positive product qN. Thus the normalized primal and dual values are constantly −1 and 0 respectively, with both attained.",
+      "statement_line": 2570,
+      "argument_line": 2572,
+      "theorem_line": 2575,
+      "declaration": "C32.sdUnitGap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "25.1",
+      "kind": "Proposition",
+      "title": "The feasible set is unchanged.",
+      "statement": "For every integer N and all candidate entries the augmented constraints hold exactly when the original block constraints do.",
+      "statement_line": 2603,
+      "argument_line": 2605,
+      "theorem_line": 2608,
+      "declaration": "C32.sdSame",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "25.2",
+      "kind": "Theorem",
+      "title": "The adjusted gap.",
+      "statement": "For an augmented feasible point and an augmented quote, tN + qd equals sa + 2(t + r)b + (t + q)d and is nonnegative.",
+      "statement_line": 2631,
+      "argument_line": 2633,
+      "theorem_line": 2636,
+      "declaration": "C32.sdNewBill",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "25.3",
+      "kind": "Exercise",
+      "title": "All admissible prices.",
+      "statement": "For q > 0, show that there exist integers s and r giving an augmented quote with numerator t exactly when −q ≤ t.",
+      "statement_line": 2655,
+      "argument_line": 2657,
+      "theorem_line": 2660,
+      "declaration": "C32.sdPriceRange",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "25.4",
+      "kind": "Exercise",
+      "title": "Close the unit gap.",
+      "statement": "Fix positive N and q. Show that the augmented system has the feasible point (0,0,0,N). Verify the quote s = 0, t = −q, r = q. Show that it matches every augmented feasible point, and that no quote at any positive scale has a smaller normalized price.",
+      "statement_line": 2675,
+      "argument_line": 2677,
+      "theorem_line": 2680,
+      "declaration": "C32.sdRepair",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "26.1",
+      "kind": "Lemma",
+      "title": "Spin encoding.",
+      "statement": "On every edge (i,j), twice the crossing indicator is one minus the product of the two spins.",
+      "statement_line": 2728,
+      "argument_line": 2730,
+      "theorem_line": 2733,
+      "declaration": "C32.sdBits",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "26.2",
+      "kind": "Proposition",
+      "title": "Entry bounds at fixed scale.",
+      "statement": "If X is a correlation matrix at scale D, every entry Xᵢⱼ lies between −D and D inclusive.",
+      "statement_line": 2755,
+      "argument_line": 2757,
+      "theorem_line": 2760,
+      "declaration": "C32.sdRange",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "26.3",
+      "kind": "Exercise",
+      "title": "Feasibility of the lift.",
+      "statement": "For every positive integer D and every cut f prove that its lift is a correlation matrix at scale D.",
+      "statement_line": 2786,
+      "argument_line": 2788,
+      "theorem_line": 2791,
+      "declaration": "C32.sdLifted",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "26.4",
+      "kind": "Exercise",
+      "title": "No change in cut units.",
+      "statement": "For every edge list and every cut, the score of the lift at scale D equals 2D times the cut count.",
+      "statement_line": 2800,
+      "argument_line": 2802,
+      "theorem_line": 2805,
+      "declaration": "C32.sdLiftScore",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "27.1",
+      "kind": "Lemma",
+      "title": "The residual on one edge.",
+      "statement": "For a correlation matrix X the test on edge (i,j) equals twice the difference between the proposed price 2D and the earned amount D − Xᵢⱼ.",
+      "statement_line": 2840,
+      "argument_line": 2842,
+      "theorem_line": 2845,
+      "declaration": "C32.sdLocal",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "27.2",
+      "kind": "Proposition",
+      "title": "Gap decomposition on the network.",
+      "statement": "For every correlation matrix and edge list, twice the quantity 2Dm − G(X) equals the sum of the edge tests.",
+      "statement_line": 2856,
+      "argument_line": 2858,
+      "theorem_line": 2861,
+      "declaration": "C32.sdNetwork",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "27.3",
+      "kind": "Exercise",
+      "title": "Saturating the edge bound.",
+      "statement": "Show G(X) ≤ 2Dm. Prove equality holds exactly when Xᵢⱼ = −D on every listed edge.",
+      "statement_line": 2879,
+      "argument_line": 2881,
+      "theorem_line": 2884,
+      "declaration": "C32.sdCapacity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "27.4",
+      "kind": "Exercise",
+      "title": "Exactness for a crossing partition.",
+      "statement": "Let D > 0 and suppose f gives different labels to the endpoints of each listed edge. Prove its lift is feasible, earns 2Dm and has score at least that of every feasible correlation matrix at scale D.",
+      "statement_line": 2915,
+      "argument_line": 2917,
+      "theorem_line": 2920,
+      "declaration": "C32.sdBipartite",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "28.1",
+      "kind": "Lemma",
+      "title": "Increment of the edge score.",
+      "statement": "Prepending i to J adds Dn − R(i,J) to G(J,X), for any integer matrix X and scale D.",
+      "statement_line": 2962,
+      "argument_line": 2964,
+      "theorem_line": 2967,
+      "declaration": "C32.sdPrepend",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "28.2",
+      "kind": "Lemma",
+      "title": "Increment of the quadratic test.",
+      "statement": "For a correlation matrix X, prepending i changes W by D + 2R(i,J).",
+      "statement_line": 2991,
+      "argument_line": 2993,
+      "theorem_line": 2996,
+      "declaration": "C32.sdGlobalStep",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "28.3",
+      "kind": "Exercise",
+      "title": "Eliminate the row sums.",
+      "statement": "Prove that 2G(J,X) + W(J,X) = Dn² for every vertex list J and correlation matrix X.",
+      "statement_line": 3020,
+      "argument_line": 3022,
+      "theorem_line": 3025,
+      "declaration": "C32.sdBalance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "28.4",
+      "kind": "Exercise",
+      "title": "The complete graph bound.",
+      "statement": "Show that 2G(J,X) ≤ Dn², with equality exactly when the all-ones test on J is zero.",
+      "statement_line": 3045,
+      "argument_line": 3047,
+      "theorem_line": 3050,
+      "declaration": "C32.sdCliqueBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "29.1",
+      "kind": "Proposition",
+      "title": "Imbalance as a quadratic test.",
+      "statement": "For every list J and cut f the value of W on the lift equals D z², where z is the sum of the spins.",
+      "statement_line": 3075,
+      "argument_line": 3077,
+      "theorem_line": 3080,
+      "declaration": "C32.sdLiftTest",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "29.2",
+      "kind": "Theorem",
+      "title": "All the crossing edges from one number.",
+      "statement": "For any list of length n and any cut with spin sum z, one has 4K + z² = n².",
+      "statement_line": 3096,
+      "argument_line": 3098,
+      "theorem_line": 3101,
+      "declaration": "C32.sdCutIdentity",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "29.3",
+      "kind": "Exercise",
+      "title": "A witness for the parity.",
+      "statement": "For every list and assignment exhibit an integer k with z = n − 2k.",
+      "statement_line": 3114,
+      "argument_line": 3116,
+      "theorem_line": 3119,
+      "declaration": "C32.sdParity",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "29.4",
+      "kind": "Exercise",
+      "title": "The closest possible balance.",
+      "statement": "Suppose n = 2r + 1 for some integer r. Show that 4K ≤ n² − 1 and that equality holds exactly when the spin sum is 1 or −1.",
+      "statement_line": 3144,
+      "argument_line": 3146,
+      "theorem_line": 3149,
+      "declaration": "C32.sdOdd",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "30.1",
+      "kind": "Proposition",
+      "title": "A factored triangle.",
+      "statement": "For every positive integer h the proposed matrix T is a correlation matrix at scale 2h. Its entries are 2h on the diagonal and −h everywhere off the diagonal.",
+      "statement_line": 3211,
+      "argument_line": 3213,
+      "theorem_line": 3216,
+      "declaration": "C32.sdTriangleData",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "30.2",
+      "kind": "Theorem",
+      "title": "Value of the matrix program.",
+      "statement": "For every positive h, T is feasible and has score 9h. Every correlation matrix at scale 2h has score at most 9h.",
+      "statement_line": 3236,
+      "argument_line": 3238,
+      "theorem_line": 3241,
+      "declaration": "C32.sdTriangleOpt",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "30.3",
+      "kind": "Exercise",
+      "title": "The best sign lift.",
+      "statement": "Prove that isolating A cuts two edges and gives lift score 8h. For every competing assignment prove that it cuts at most two edges and that its lift score is at most 8h, for every positive h.",
+      "statement_line": 3276,
+      "argument_line": 3278,
+      "theorem_line": 3281,
+      "declaration": "C32.sdTriangleCut",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "30.4",
+      "kind": "Exercise",
+      "title": "The exact threshold.",
+      "statement": "Prove that the constant rule isolating A retains at least eight ninths of every feasible input score. Conversely, for any deterministic rule and positive integers p,q with 8q < 9p, exhibit a feasible input on which the rule fails to retain p/q of the score.",
+      "statement_line": 3307,
+      "argument_line": 3309,
+      "theorem_line": 3312,
+      "declaration": "C32.sdThreshold",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "31.1",
+      "kind": "Lemma",
+      "title": "One variable at a time.",
+      "statement": "For any rational z and natural i and j the power with exponent i+j is the product of the powers with exponents i and j.",
+      "statement_line": 3366,
+      "argument_line": 3368,
+      "theorem_line": 3371,
+      "declaration": "C32.sosPow",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "31.2",
+      "kind": "Theorem",
+      "title": "Multiplication by joining.",
+      "statement": "For every pair of addresses a and b and every point x, evaluation at their join equals the product of the evaluations at a and b.",
+      "statement_line": 3383,
+      "argument_line": 3385,
+      "theorem_line": 3388,
+      "declaration": "C32.sosJoinEval",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "31.3",
+      "kind": "Exercise",
+      "title": "Reversing the factors.",
+      "statement": "Show that joining a with b gives exactly the same address as joining b with a, including when their lengths differ.",
+      "statement_line": 3404,
+      "argument_line": 3406,
+      "theorem_line": 3409,
+      "declaration": "C32.sosJoinSwap",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "31.4",
+      "kind": "Exercise",
+      "title": "Padding at the far end.",
+      "statement": "Show that the empty address and the one-entry address containing zero are unequal yet give equal values at every point.",
+      "statement_line": 3420,
+      "argument_line": 3422,
+      "theorem_line": 3425,
+      "declaration": "C32.sosPadding",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "32.1",
+      "kind": "Exercise",
+      "title": "Vanishing on the list.",
+      "statement": "If f is zero on each entry in a list s, prove that its total is zero. Require no information about its values elsewhere.",
+      "statement_line": 3450,
+      "argument_line": 3452,
+      "theorem_line": 3455,
+      "declaration": "C32.sosNull",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "32.2",
+      "kind": "Lemma",
+      "title": "Separate two charges.",
+      "statement": "The total of a pointwise sum of functions f and g is the sum of their totals on the same list.",
+      "statement_line": 3465,
+      "argument_line": 3467,
+      "theorem_line": 3470,
+      "declaration": "C32.sosAdd",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "32.3",
+      "kind": "Exercise",
+      "title": "An external scalar.",
+      "statement": "Show that a constant rational multiplier on the left or on the right inside a total can be moved outside on the same side.",
+      "statement_line": 3482,
+      "argument_line": 3484,
+      "theorem_line": 3487,
+      "declaration": "C32.sosGain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "32.4",
+      "kind": "Theorem",
+      "title": "Exchange of totals.",
+      "statement": "For any lists r and s and rational table f(i,j), taking the total over s first and then over r equals taking the total over r first and then over s.",
+      "statement_line": 3501,
+      "argument_line": 3503,
+      "theorem_line": 3506,
+      "declaration": "C32.sosExchange",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "33.1",
+      "kind": "Lemma",
+      "title": "Add a block.",
+      "statement": "For every rational charge f the total on two lists concatenated in order equals the sum of their totals.",
+      "statement_line": 3537,
+      "argument_line": 3539,
+      "theorem_line": 3542,
+      "declaration": "C32.sosAppend",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "33.2",
+      "kind": "Exercise",
+      "title": "Transform a list.",
+      "statement": "For any function g and any rational charge f on its output type, show that summing f on the mapped list gives the total of i ↦ f(g(i)) on the original list.",
+      "statement_line": 3551,
+      "argument_line": 3553,
+      "theorem_line": 3556,
+      "declaration": "C32.sosMap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "33.3",
+      "kind": "Exercise",
+      "title": "Produce one row per entry.",
+      "statement": "Suppose g assigns a list to each entry i. Show that the total of f on the concatenation of these lists equals the total over i of the individual row totals.",
+      "statement_line": 3565,
+      "argument_line": 3567,
+      "theorem_line": 3570,
+      "declaration": "C32.sosRows",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "33.4",
+      "kind": "Theorem",
+      "title": "Evaluation of a product.",
+      "statement": "At every rational point, the polynomial file produced from p and q by this routine evaluates to the product of their values.",
+      "statement_line": 3591,
+      "argument_line": 3593,
+      "theorem_line": 3596,
+      "declaration": "C32.sosProductEval",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "34.1",
+      "kind": "Exercise",
+      "title": "Local equality.",
+      "statement": "Prove that equality of two charges f and g on all entries of a list s suffices for equality of the corresponding totals.",
+      "statement_line": 3633,
+      "argument_line": 3635,
+      "theorem_line": 3638,
+      "declaration": "C32.sosOn",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "34.2",
+      "kind": "Lemma",
+      "title": "Charge a term once.",
+      "statement": "If K has no duplicates and contains the address of a term t, then summing hit(t,a) times the monomial at a over K gives exactly the contribution of t to evaluation at x.",
+      "statement_line": 3648,
+      "argument_line": 3650,
+      "theorem_line": 3653,
+      "declaration": "C32.sosOnce",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "34.3",
+      "kind": "Theorem",
+      "title": "Reconstructing a polynomial.",
+      "statement": "Let K be duplicate free and cover the addresses in p. The sum over K of the coefficient at a times its monomial value at x equals evaluation of p at x.",
+      "statement_line": 3683,
+      "argument_line": 3685,
+      "theorem_line": 3688,
+      "declaration": "C32.sosGather",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "34.4",
+      "kind": "Exercise",
+      "title": "Sound comparison.",
+      "statement": "If p and q match on K, prove that their evaluations agree at every rational point.",
+      "statement_line": 3712,
+      "argument_line": 3714,
+      "theorem_line": 3717,
+      "declaration": "C32.sosMatchEval",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "35.1",
+      "kind": "Exercise",
+      "title": "A single square.",
+      "statement": "Prove that the square of any rational u is nonnegative and that it vanishes exactly when u is zero.",
+      "statement_line": 3743,
+      "argument_line": 3745,
+      "theorem_line": 3748,
+      "declaration": "C32.sosSquare",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "35.2",
+      "kind": "Theorem",
+      "title": "Detect every residual.",
+      "statement": "For any list s and function f its energy is nonnegative. This energy equals zero if and only if f vanishes on every member of s.",
+      "statement_line": 3760,
+      "argument_line": 3762,
+      "theorem_line": 3765,
+      "declaration": "C32.sosEnergySpec",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "35.3",
+      "kind": "Exercise",
+      "title": "The value of a square file.",
+      "statement": "Prove that the evaluation of Squares(F) at x is the energy on F of the individual evaluations at x.",
+      "statement_line": 3789,
+      "argument_line": 3791,
+      "theorem_line": 3794,
+      "declaration": "C32.sosFile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "35.4",
+      "kind": "Theorem",
+      "title": "A verified sum of squares.",
+      "statement": "Suppose p matches Squares(F) on K. At each rational point x its value is nonnegative and is zero exactly when every polynomial listed in F vanishes at x.",
+      "statement_line": 3806,
+      "argument_line": 3808,
+      "theorem_line": 3811,
+      "declaration": "C32.sosCertified",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "36.1",
+      "kind": "Lemma",
+      "title": "Outer product.",
+      "statement": "For any row a and input u, the form of the matrix with entries a(i)a(j) on B is the square of L(B,a,u).",
+      "statement_line": 3844,
+      "argument_line": 3846,
+      "theorem_line": 3849,
+      "declaration": "C32.sosOuter",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "36.2",
+      "kind": "Exercise",
+      "title": "Form of a sum.",
+      "statement": "Prove that the form at u of the entrywise sum of matrices P and Q equals the sum of their forms at u. Symmetry of either matrix is unnecessary.",
+      "statement_line": 3864,
+      "argument_line": 3866,
+      "theorem_line": 3869,
+      "declaration": "C32.sosFormAdd",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "36.3",
+      "kind": "Exercise",
+      "title": "Symmetry on all indices.",
+      "statement": "For the given rows show G(i,j) = G(j,i) for arbitrary i and j, including those outside a proposed basis list.",
+      "statement_line": 3886,
+      "argument_line": 3888,
+      "theorem_line": 3891,
+      "declaration": "C32.sosSym",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "36.4",
+      "kind": "Theorem",
+      "title": "A Gram certificate.",
+      "statement": "For every B, R and A the form of G at every u equals the energy on R of the residuals r ↦ L(B,A(r,·),u). The matrix G is PSD on B.",
+      "statement_line": 3897,
+      "argument_line": 3899,
+      "theorem_line": 3902,
+      "declaration": "C32.sosGramProof",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "37.1",
+      "kind": "Lemma",
+      "title": "A coefficient equation.",
+      "statement": "For any address b the coefficient at b of the image equals the double total over B of Q(i,j) when the join is b and zero otherwise.",
+      "statement_line": 3947,
+      "argument_line": 3949,
+      "theorem_line": 3952,
+      "declaration": "C32.sosImageCoeff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "37.2",
+      "kind": "Exercise",
+      "title": "Evaluation of the image.",
+      "statement": "Prove that the value of the image at x equals the form of Q at the monomial vector z, with no positivity or symmetry hypotheses.",
+      "statement_line": 3964,
+      "argument_line": 3966,
+      "theorem_line": 3969,
+      "declaration": "C32.sosImageValue",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "37.3",
+      "kind": "Theorem",
+      "title": "Soundness of the Gram search.",
+      "statement": "For any matrix Q that is PSD on B and any p matching its image on K, the value of p is nonnegative at every rational assignment.",
+      "statement_line": 3978,
+      "argument_line": 3980,
+      "theorem_line": 3983,
+      "declaration": "C32.sosGramSafe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "37.4",
+      "kind": "Exercise",
+      "title": "A zero test from the factor.",
+      "statement": "Let p match the image of the Gram matrix of rows R and A on K. Show that p evaluates to zero at x exactly when each listed row has zero linear value on the monomial vector at x.",
+      "statement_line": 3995,
+      "argument_line": 3997,
+      "theorem_line": 4000,
+      "declaration": "C32.sosGramRoot",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "38.1",
+      "kind": "Exercise",
+      "title": "Count the free entries.",
+      "statement": "Show that the five equations hold exactly when a = f = 1, b = e = 0 and d = 2−2c. Do this for arbitrary rational entries.",
+      "statement_line": 4037,
+      "argument_line": 4039,
+      "theorem_line": 4042,
+      "declaration": "C32.sosFree",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "38.2",
+      "kind": "Lemma",
+      "title": "The monomial curve.",
+      "statement": "For all rational t and x, the form P at the triple 1,x,x² is 1 + 2x² + x⁴.",
+      "statement_line": 4050,
+      "argument_line": 4052,
+      "theorem_line": 4055,
+      "declaration": "C32.sosCurve",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "38.3",
+      "kind": "Exercise",
+      "title": "Expose the endpoints.",
+      "statement": "Establish the identity 2P(t,u,v,w) = (1+t)(u+w)² + (1−t)((u−w)² + 4v²) for every rational parameter and every triple.",
+      "statement_line": 4065,
+      "argument_line": 4067,
+      "theorem_line": 4070,
+      "declaration": "C32.sosEndpoints",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "38.4",
+      "kind": "Theorem",
+      "title": "All feasible parameters.",
+      "statement": "For a rational t the form P is nonnegative at every rational triple if and only if −1 ≤ t ≤ 1.",
+      "statement_line": 4080,
+      "argument_line": 4082,
+      "theorem_line": 4085,
+      "declaration": "C32.sosInterval",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "39.1",
+      "kind": "Exercise",
+      "title": "Check the specification.",
+      "statement": "Show that the target file evaluates to M at the first two coordinates of any point, and that its coefficient at address two, two is −3.",
+      "statement_line": 4140,
+      "argument_line": 4142,
+      "theorem_line": 4145,
+      "declaration": "C32.sosMotzFile",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "39.2",
+      "kind": "Lemma",
+      "title": "A unique ordered pair.",
+      "statement": "For any rational matrix Q on the four names the coefficient of the image at two, two is exactly Q(mixed,mixed).",
+      "statement_line": 4159,
+      "argument_line": 4161,
+      "theorem_line": 4164,
+      "declaration": "C32.sosOnePair",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "39.3",
+      "kind": "Exercise",
+      "title": "A test vector.",
+      "statement": "If Q is PSD on these four positions, prove Q(mixed,mixed) ≥ 0.",
+      "statement_line": 4173,
+      "argument_line": 4175,
+      "theorem_line": 4178,
+      "declaration": "C32.sosPivot",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "39.4",
+      "kind": "Theorem",
+      "title": "Restricted Gram obstruction.",
+      "statement": "For every ledger K and matrix Q that is PSD on the four basis positions, the target fails to match the image of Q on K.",
+      "statement_line": 4188,
+      "argument_line": 4190,
+      "theorem_line": 4193,
+      "declaration": "C32.sosBlocked",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "40.1",
+      "kind": "Exercise",
+      "title": "The exceptional branch.",
+      "statement": "For rational d,a suppose d ≥ 0, da ≥ 0 and d = 0 implies a ≥ 0. Prove a ≥ 0.",
+      "statement_line": 4217,
+      "argument_line": 4219,
+      "theorem_line": 4222,
+      "declaration": "C32.sosCancel",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "40.2",
+      "kind": "Lemma",
+      "title": "The cleared identity.",
+      "statement": "For every rational x and y the product r M(x,y) equals A² + B² + C².",
+      "statement_line": 4251,
+      "argument_line": 4253,
+      "theorem_line": 4256,
+      "declaration": "C32.sosCleared",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "40.3",
+      "kind": "Theorem",
+      "title": "Sign of the original polynomial.",
+      "statement": "For every pair of rational numbers x,y the Motzkin polynomial M(x,y) is nonnegative.",
+      "statement_line": 4266,
+      "argument_line": 4268,
+      "theorem_line": 4271,
+      "declaration": "C32.sosMotzSign",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "40.4",
+      "kind": "Exercise",
+      "title": "Which inputs give zero?",
+      "statement": "Prove that M(x,y) is zero exactly when x² and y² are both one.",
+      "statement_line": 4292,
+      "argument_line": 4294,
+      "theorem_line": 4297,
+      "declaration": "C32.sosMotzRoots",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "41.1",
+      "kind": "Exercise",
+      "title": "Sign of a finite bill.",
+      "statement": "Given a rational charge f that is nonnegative on every member of a list L, show that its total on L is nonnegative.",
+      "statement_line": 4355,
+      "argument_line": 4357,
+      "theorem_line": 4360,
+      "declaration": "C32.sosBill",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "41.2",
+      "kind": "Lemma",
+      "title": "Inequality generators.",
+      "statement": "Suppose x is feasible for G,H and every generator used in L occurs in G. The evaluation of the inequality file Cone(L) at x is nonnegative.",
+      "statement_line": 4371,
+      "argument_line": 4373,
+      "theorem_line": 4376,
+      "declaration": "C32.sosConeSign",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "41.3",
+      "kind": "Exercise",
+      "title": "Equality generators.",
+      "statement": "Assume x is feasible and every generator used in J belongs to H. Prove that the file Ideal(J) evaluates to zero at x.",
+      "statement_line": 4393,
+      "argument_line": 4395,
+      "theorem_line": 4398,
+      "declaration": "C32.sosIdealZero",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "41.4",
+      "kind": "Theorem",
+      "title": "Sign of an authorized body.",
+      "statement": "For every authorized certificate C and every feasible x, the value of its body at x is nonnegative.",
+      "statement_line": 4430,
+      "argument_line": 4432,
+      "theorem_line": 4435,
+      "declaration": "C32.sosBodySafe",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "42.1",
+      "kind": "Exercise",
+      "title": "The shifted objective.",
+      "statement": "For every polynomial file p, rational number c and point x, show that the gap file evaluates to the value of p minus c.",
+      "statement_line": 4466,
+      "argument_line": 4468,
+      "theorem_line": 4471,
+      "declaration": "C32.sosGapEval",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "42.2",
+      "kind": "Theorem",
+      "title": "Verified lower bound.",
+      "statement": "If verification succeeds for G,H,p,c,C,K, then at every feasible point x the value of p is at least c.",
+      "statement_line": 4482,
+      "argument_line": 4484,
+      "theorem_line": 4487,
+      "declaration": "C32.sosLower",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "42.3",
+      "kind": "Theorem",
+      "title": "Exact attainment.",
+      "statement": "Suppose verification succeeds and y is feasible with value c. Then y is a minimum point, and a point x is a minimum point exactly when it is feasible with value c.",
+      "statement_line": 4511,
+      "argument_line": 4513,
+      "theorem_line": 4516,
+      "declaration": "C32.sosAttain",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "42.4",
+      "kind": "Exercise",
+      "title": "Refuting feasibility.",
+      "statement": "Suppose verification succeeds with the empty objective file and lower bound one. Prove there exists no feasible point.",
+      "statement_line": 4544,
+      "argument_line": 4546,
+      "theorem_line": 4549,
+      "declaration": "C32.sosImpossible",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "43.1",
+      "kind": "Exercise",
+      "title": "Audit the encoding.",
+      "statement": "Prove that a point z is feasible for these lists precisely when x = z(0) lies between zero and one inclusive. Also show that the objective file has value x(1−x) at every z.",
+      "statement_line": 4576,
+      "argument_line": 4578,
+      "theorem_line": 4581,
+      "declaration": "C32.sosLineModel",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "43.2",
+      "kind": "Lemma",
+      "title": "Verification on four addresses.",
+      "statement": "The certificate with these two residual blocks verifies the objective file with lower bound zero, generator list G, no equality generators and the displayed four-address ledger.",
+      "statement_line": 4603,
+      "argument_line": 4605,
+      "theorem_line": 4608,
+      "declaration": "C32.sosSharesCheck",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "43.3",
+      "kind": "Theorem",
+      "title": "Sign and its equality cases.",
+      "statement": "At any feasible z the value of the cost file is nonnegative. It is zero if and only if coordinate zero is either zero or one.",
+      "statement_line": 4618,
+      "argument_line": 4620,
+      "theorem_line": 4623,
+      "declaration": "C32.sosPure",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "43.4",
+      "kind": "Exercise",
+      "title": "All optimal designs.",
+      "statement": "For any rational assignment z prove that z is a minimum point for this problem exactly when its first coordinate is zero or one.",
+      "statement_line": 4633,
+      "argument_line": 4635,
+      "theorem_line": 4638,
+      "declaration": "C32.sosDesign",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "44.1",
+      "kind": "Lemma",
+      "title": "A scaled gap identity.",
+      "statement": "If N(a,b) = t² then for every x,y one has 2t(t−L(x,y)) = (tx−a)² + (ty−b)² + t²(1−N(x,y)).",
+      "statement_line": 4673,
+      "argument_line": 4675,
+      "theorem_line": 4678,
+      "declaration": "C32.sosRadial",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "44.2",
+      "kind": "Exercise",
+      "title": "Normalize a direction.",
+      "statement": "For nonzero t satisfying N(a,b) = t², prove N(a/t,b/t) = 1 and L(a/t,b/t) = t.",
+      "statement_line": 4691,
+      "argument_line": 4693,
+      "theorem_line": 4696,
+      "declaration": "C32.sosNormal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "44.3",
+      "kind": "Theorem",
+      "title": "The circle certificate.",
+      "statement": "Suppose t is positive, N(a,b) = t² and N(x,y) = 1. Then L(x,y) ≤ t, with equality if and only if tx = a and ty = b.",
+      "statement_line": 4721,
+      "argument_line": 4723,
+      "theorem_line": 4726,
+      "declaration": "C32.sosCircle",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "44.4",
+      "kind": "Exercise",
+      "title": "Identify the maximizer.",
+      "statement": "For positive t with N(a,b) = t² prove that x,y is feasible and has score at least the score of every feasible pair if and only if x = a/t and y = b/t.",
+      "statement_line": 4754,
+      "argument_line": 4756,
+      "theorem_line": 4759,
+      "declaration": "C32.sosDirection",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "45.1",
+      "kind": "Exercise",
+      "title": "A two-control representation.",
+      "statement": "Prove that the displayed panel with leaves a, a+c, a+b, a+b+c+d has value a + bx + cy + dxy for all rational inputs, even outside the box.",
+      "statement_line": 4811,
+      "argument_line": 4813,
+      "theorem_line": 4816,
+      "declaration": "C32.sosPanelEval",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "45.2",
+      "kind": "Theorem",
+      "title": "A product certificate.",
+      "statement": "At every assignment z the gap tree of T at threshold c evaluates to the cost of T minus c. If z lies in the box and c is at most the price of T, this gap evaluation is nonnegative.",
+      "statement_line": 4846,
+      "argument_line": 4848,
+      "theorem_line": 4851,
+      "declaration": "C32.sosSlackProof",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "45.3",
+      "kind": "Exercise",
+      "title": "Construct a corner.",
+      "statement": "For every finite blend tree T prove that there exists a corner z in the box whose cost equals the price of T.",
+      "statement_line": 4889,
+      "argument_line": 4891,
+      "theorem_line": 4894,
+      "declaration": "C32.sosCheapest",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "45.4",
+      "kind": "Theorem",
+      "title": "Exact threshold test.",
+      "statement": "For any tree T and rational c the inequality c ≤ cost holds on the whole box if and only if c is at most the price of T.",
+      "statement_line": 4929,
+      "argument_line": 4931,
+      "theorem_line": 4934,
+      "declaration": "C32.sosThreshold",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "46.1",
+      "kind": "Lemma",
+      "title": "Partition of an observable.",
+      "statement": "For any index and observable, adding the false gate and the true gate gives the original observable.",
+      "statement_line": 4969,
+      "argument_line": 4971,
+      "theorem_line": 4974,
+      "declaration": "C32.moPartition",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "46.2",
+      "kind": "Lemma",
+      "title": "Squaring a gate.",
+      "statement": "The pointwise square of a gated function equals the gated square. In particular the square of a literal equals that literal.",
+      "statement_line": 4981,
+      "argument_line": 4983,
+      "theorem_line": 4986,
+      "declaration": "C32.moGateSq",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "46.3",
+      "kind": "Exercise",
+      "title": "One literal.",
+      "statement": "Give a level-one construction for the literal at any index and either setting.",
+      "statement_line": 5013,
+      "argument_line": 5015,
+      "theorem_line": 5018,
+      "declaration": "C32.moLiteral",
+      "axioms": []
+    },
+    {
+      "result": "46.4",
+      "kind": "Exercise",
+      "title": "A conflicting pair.",
+      "statement": "Apply the false gate at i to the true literal at the very same index. Prove that this apparently quadratic expression admits a construction at level zero.",
+      "statement_line": 5024,
+      "argument_line": 5026,
+      "theorem_line": 5029,
+      "declaration": "C32.moConflict",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "47.1",
+      "kind": "Lemma",
+      "title": "One level of padding.",
+      "statement": "Every construction at level d also gives a construction at level d+1.",
+      "statement_line": 5044,
+      "argument_line": 5046,
+      "theorem_line": 5049,
+      "declaration": "C32.moRaise",
+      "axioms": []
+    },
+    {
+      "result": "47.2",
+      "kind": "Theorem",
+      "title": "Product budget.",
+      "statement": "The pointwise product of observables with levels d and e admits a construction at level d+e.",
+      "statement_line": 5059,
+      "argument_line": 5061,
+      "theorem_line": 5064,
+      "declaration": "C32.moProduct",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "47.3",
+      "kind": "Exercise",
+      "title": "A sign and its square.",
+      "statement": "Prove that the spin at i has level one and that its square is the constant one on all worlds.",
+      "statement_line": 5098,
+      "argument_line": 5100,
+      "theorem_line": 5103,
+      "declaration": "C32.moSign",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "47.4",
+      "kind": "Exercise",
+      "title": "An edge in sign coordinates.",
+      "statement": "For indices i,j and any world x show that twice the disagreement indicator plus the product of the two spins equals one. Allow i and j to coincide.",
+      "statement_line": 5112,
+      "argument_line": 5114,
+      "theorem_line": 5117,
+      "declaration": "C32.moEdge",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "48.1",
+      "kind": "Lemma",
+      "title": "Constants record the scale.",
+      "statement": "For any integer k the reading of the constant k equals k times the mass.",
+      "statement_line": 5146,
+      "argument_line": 5148,
+      "theorem_line": 5151,
+      "declaration": "C32.moConst",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "48.2",
+      "kind": "Proposition",
+      "title": "Mass and nesting.",
+      "statement": "Every functional positive at level d+1 has nonnegative mass and is positive at level d.",
+      "statement_line": 5157,
+      "argument_line": 5159,
+      "theorem_line": 5162,
+      "declaration": "C32.moNested",
+      "axioms": []
+    },
+    {
+      "result": "48.3",
+      "kind": "Exercise",
+      "title": "Point mass.",
+      "statement": "Show that evaluation at any world has mass one, and that it passes positivity at any specified level.",
+      "statement_line": 5187,
+      "argument_line": 5189,
+      "theorem_line": 5192,
+      "declaration": "C32.moPointPos",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "48.4",
+      "kind": "Exercise",
+      "title": "Combining readings.",
+      "statement": "Prove that summing two level-d positive functionals preserves level-d positivity and adds their masses.",
+      "statement_line": 5203,
+      "argument_line": 5205,
+      "theorem_line": 5208,
+      "declaration": "C32.moSumPos",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "49.1",
+      "kind": "Lemma",
+      "title": "A row against a vector.",
+      "statement": "The row sum for f against the list ys equals the reading of f times the combined observable of ys.",
+      "statement_line": 5244,
+      "argument_line": 5246,
+      "theorem_line": 5249,
+      "declaration": "C32.moRowId",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "49.2",
+      "kind": "Lemma",
+      "title": "The whole matrix.",
+      "statement": "The double sum with row list xs and column list ys equals the reading of the product of their combined observables.",
+      "statement_line": 5266,
+      "argument_line": 5268,
+      "theorem_line": 5271,
+      "declaration": "C32.moMatrixId",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "49.3",
+      "kind": "Exercise",
+      "title": "Combine the degree evidence.",
+      "statement": "When every term has an observable of level d, prove that its combined observable has level d as well.",
+      "statement_line": 5286,
+      "argument_line": 5288,
+      "theorem_line": 5291,
+      "declaration": "C32.moCombinedLow",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "49.4",
+      "kind": "Exercise",
+      "title": "A full family of PSD tests.",
+      "statement": "Prove that level-d positivity is equivalent to nonnegativity of the matrix quadratic sum on every list of weighted level-d observables, using the same list on both sides.",
+      "statement_line": 5303,
+      "argument_line": 5305,
+      "theorem_line": 5308,
+      "declaration": "C32.moAllMatrices",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "50.1",
+      "kind": "Lemma",
+      "title": "Add the branches.",
+      "statement": "On every observable the two branch readings add to the original reading.",
+      "statement_line": 5346,
+      "argument_line": 5348,
+      "theorem_line": 5351,
+      "declaration": "C32.moSplit",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "50.2",
+      "kind": "Theorem",
+      "title": "Spending one level.",
+      "statement": "A functional positive at level d+1 gives two branches each positive at level d.",
+      "statement_line": 5359,
+      "argument_line": 5361,
+      "theorem_line": 5364,
+      "declaration": "C32.moBranchPos",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "50.3",
+      "kind": "Exercise",
+      "title": "A repeated question.",
+      "statement": "Under the branch at i with setting b, show that applying the same gate again leaves the reading unchanged, and the gate for the other setting gives zero.",
+      "statement_line": 5377,
+      "argument_line": 5379,
+      "theorem_line": 5382,
+      "declaration": "C32.moAgain",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "50.4",
+      "kind": "Exercise",
+      "title": "Branch masses.",
+      "statement": "If the parent passes level d+1, prove that each branch mass is nonnegative and their sum is the parent mass.",
+      "statement_line": 5397,
+      "argument_line": 5399,
+      "theorem_line": 5402,
+      "declaration": "C32.moWeights",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "51.1",
+      "kind": "Lemma",
+      "title": "Shrink the list.",
+      "statement": "If f uses the list with head i and tail is, then either substitution at i gives an observable using the tail.",
+      "statement_line": 5431,
+      "argument_line": 5433,
+      "theorem_line": 5436,
+      "declaration": "C32.moShrink",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "51.2",
+      "kind": "Lemma",
+      "title": "Split with substitution.",
+      "statement": "The sum of the false branch applied to the false substitution and the true branch applied to the true substitution equals the parent reading of the original observable.",
+      "statement_line": 5448,
+      "argument_line": 5450,
+      "theorem_line": 5453,
+      "declaration": "C32.moCondition",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "51.3",
+      "kind": "Exercise",
+      "title": "No coordinates left.",
+      "statement": "If f uses the empty list, prove that it is the constant function with value at the all-false world.",
+      "statement_line": 5471,
+      "argument_line": 5473,
+      "theorem_line": 5476,
+      "declaration": "C32.moEmpty",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "51.4",
+      "kind": "Exercise",
+      "title": "Reading a leaf.",
+      "statement": "Under any functional and the empty support condition, evaluate the reading as the value at the all-false world times the mass.",
+      "statement_line": 5483,
+      "argument_line": 5485,
+      "theorem_line": 5488,
+      "declaration": "C32.moLeaf",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "52.1",
+      "kind": "Proposition",
+      "title": "The leaf inequality.",
+      "statement": "For an empty support list, a functional positive at level zero and an upper bound B holding at every world, the reading is at most B times the mass.",
+      "statement_line": 5502,
+      "argument_line": 5504,
+      "theorem_line": 5507,
+      "declaration": "C32.moLeafUpper",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "52.2",
+      "kind": "Theorem",
+      "title": "Exact upper comparison.",
+      "statement": "Take any list of indices with decidable equality and an observable using that list. If L is positive at level equal to the list length and f is at most B everywhere, then L applied to f is at most B times the mass of L.",
+      "statement_line": 5516,
+      "argument_line": 5518,
+      "theorem_line": 5521,
+      "declaration": "C32.moExact",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "52.3",
+      "kind": "Exercise",
+      "title": "A converse.",
+      "statement": "At any fixed level d, suppose every positive-at-d functional of mass one reads f at most B. Prove f is at most B at every world.",
+      "statement_line": 5541,
+      "argument_line": 5543,
+      "theorem_line": 5546,
+      "declaration": "C32.moConverse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "52.4",
+      "kind": "Exercise",
+      "title": "A high ambient dimension.",
+      "statement": "Fix an index i in any type with decidable equality. Suppose the two integer payoffs a and b are at most B. Prove that a level-one positive functional reads the payoff choosing a on true and b on false at most B times mass.",
+      "statement_line": 5554,
+      "argument_line": 5556,
+      "theorem_line": 5559,
+      "declaration": "C32.moOneBit",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "53.1",
+      "kind": "Lemma",
+      "title": "Both candidates are covered.",
+      "statement": "The payoff at the result of the comparison dominates the payoffs at both its inputs.",
+      "statement_line": 5590,
+      "argument_line": 5592,
+      "theorem_line": 5595,
+      "declaration": "C32.moBetterBoth",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "53.2",
+      "kind": "Theorem",
+      "title": "A maximizing assignment.",
+      "statement": "For any valid support list the chosen world attains a value at least that of each given world.",
+      "statement_line": 5602,
+      "argument_line": 5604,
+      "theorem_line": 5607,
+      "declaration": "C32.moPickBest",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "53.3",
+      "kind": "Exercise",
+      "title": "Attainment and domination together.",
+      "statement": "Given a valid support list for f, let y be the chosen world. Show that point evaluation at y passes the list-length level with unit mass, and every functional positive at that level reads f at most f(y) times its own mass.",
+      "statement_line": 5631,
+      "argument_line": 5633,
+      "theorem_line": 5636,
+      "declaration": "C32.moOptimal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "53.4",
+      "kind": "Exercise",
+      "title": "An incomplete support.",
+      "statement": "Give a one-bit example on which an empty support list returns zero while value one is attainable.",
+      "statement_line": 5648,
+      "argument_line": 5650,
+      "theorem_line": 5653,
+      "declaration": "C32.moIncomplete",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "54.1",
+      "kind": "Theorem",
+      "title": "Evaluation of a certificate.",
+      "statement": "If f has a certificate at level d then every level-d positive functional reads f as a nonnegative integer.",
+      "statement_line": 5680,
+      "argument_line": 5682,
+      "theorem_line": 5685,
+      "declaration": "C32.moSound",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "54.2",
+      "kind": "Lemma",
+      "title": "A gated certificate.",
+      "statement": "Applying a gate to a certified observable produces a certificate at the next level.",
+      "statement_line": 5699,
+      "argument_line": 5701,
+      "theorem_line": 5704,
+      "declaration": "C32.moGateCert",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "54.3",
+      "kind": "Exercise",
+      "title": "A constant slack.",
+      "statement": "Prove that any nonnegative integer constant admits a certificate at every level.",
+      "statement_line": 5731,
+      "argument_line": 5733,
+      "theorem_line": 5736,
+      "declaration": "C32.moPositiveConst",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "54.4",
+      "kind": "Exercise",
+      "title": "A negative evaluation rules out every level.",
+      "statement": "If f has a negative value at a given assignment x, show that no level-d certificate can exist, for arbitrary d.",
+      "statement_line": 5744,
+      "argument_line": 5746,
+      "theorem_line": 5749,
+      "declaration": "C32.moNegative",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "55.1",
+      "kind": "Lemma",
+      "title": "Joining two children.",
+      "statement": "Gate each substituted observable by its matching setting. The sum of these two observables equals the original function.",
+      "statement_line": 5766,
+      "argument_line": 5768,
+      "theorem_line": 5771,
+      "declaration": "C32.moJoin",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "55.2",
+      "kind": "Theorem",
+      "title": "Completeness on a support.",
+      "statement": "For indices with decidable equality, every everywhere nonnegative integer observable using a list of length n admits a weighted sum-of-squares certificate at level n.",
+      "statement_line": 5779,
+      "argument_line": 5781,
+      "theorem_line": 5784,
+      "declaration": "C32.moComplete",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "55.3",
+      "kind": "Exercise",
+      "title": "Upper slack.",
+      "statement": "Under a valid support hypothesis, prove that the upper slack has a certificate at the support length if and only if the objective is at most B at every world.",
+      "statement_line": 5811,
+      "argument_line": 5813,
+      "theorem_line": 5816,
+      "declaration": "C32.moSlackIff",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "55.4",
+      "kind": "Exercise",
+      "title": "Zero residual.",
+      "statement": "Given a valid support list for f, take the value at the world returned by the search as B. Prove existence of the upper slack certificate at the support length and show that its value at the returned world is zero.",
+      "statement_line": 5837,
+      "argument_line": 5839,
+      "theorem_line": 5842,
+      "declaration": "C32.moTight",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "56.1",
+      "kind": "Lemma",
+      "title": "Raising a certificate.",
+      "statement": "A certificate at level d can be used at any level e with d at most e.",
+      "statement_line": 5857,
+      "argument_line": 5859,
+      "theorem_line": 5862,
+      "declaration": "C32.moPad",
+      "axioms": []
+    },
+    {
+      "result": "56.2",
+      "kind": "Proposition",
+      "title": "Add two upper certificates.",
+      "statement": "Suppose f and g have certified upper slacks for bounds B and C at a common level. Then the sum of the objectives has a certified upper slack for bound B+C at the same level.",
+      "statement_line": 5876,
+      "argument_line": 5878,
+      "theorem_line": 5881,
+      "declaration": "C32.moAddUpper",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "56.3",
+      "kind": "Exercise",
+      "title": "Read the slack.",
+      "statement": "Show that level-d positivity and a level-d upper certificate imply that the reading of the objective is at most B times the mass.",
+      "statement_line": 5898,
+      "argument_line": 5900,
+      "theorem_line": 5903,
+      "declaration": "C32.moUpper",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "56.4",
+      "kind": "Exercise",
+      "title": "Simultaneous saturation.",
+      "statement": "Suppose the two individual payoffs at a given world are at most their respective bounds. Prove that the total value equals the total bound precisely when both individual equalities hold.",
+      "statement_line": 5914,
+      "argument_line": 5916,
+      "theorem_line": 5919,
+      "declaration": "C32.moSaturate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "57.1",
+      "kind": "Theorem",
+      "title": "One level for the entire list.",
+      "statement": "If every listed cluster passes the three checks at budget d, the sum of the cluster caps is a level-d certified upper bound for the sum of the rewards.",
+      "statement_line": 5949,
+      "argument_line": 5951,
+      "theorem_line": 5954,
+      "declaration": "C32.moSparse",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "57.2",
+      "kind": "Lemma",
+      "title": "A common witness.",
+      "statement": "If one world attains every listed cap, its global reward is the sum of those caps.",
+      "statement_line": 5970,
+      "argument_line": 5972,
+      "theorem_line": 5975,
+      "declaration": "C32.moCommon",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "57.3",
+      "kind": "Exercise",
+      "title": "Each wish can be granted.",
+      "statement": "For either target b, check the block at level one and exhibit a world attaining its cap.",
+      "statement_line": 5995,
+      "argument_line": 5997,
+      "theorem_line": 6000,
+      "declaration": "C32.moGrant",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "57.4",
+      "kind": "Exercise",
+      "title": "One unit of slack everywhere.",
+      "statement": "For the list consisting of the false wish and the true wish, prove that the cap sum is two but the global reward is one at every world.",
+      "statement_line": 6013,
+      "argument_line": 6015,
+      "theorem_line": 6018,
+      "declaration": "C32.moCannot",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "58.1",
+      "kind": "Lemma",
+      "title": "Two patterns on an edge.",
+      "statement": "The disagreement observable for any pair of indices has a level-two construction.",
+      "statement_line": 6042,
+      "argument_line": 6044,
+      "theorem_line": 6047,
+      "declaration": "C32.moDisLow",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "58.2",
+      "kind": "Proposition",
+      "title": "The affine certificate.",
+      "statement": "The imbalance has level one. Its square equals nine minus four times the number of edges cut, as an identity of functions.",
+      "statement_line": 6063,
+      "argument_line": 6065,
+      "theorem_line": 6068,
+      "declaration": "C32.moNine",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "58.3",
+      "kind": "Exercise",
+      "title": "A level-one bound in cut units.",
+      "statement": "For any level-one positive functional show that four times its triangle reading is at most nine times its mass.",
+      "statement_line": 6079,
+      "argument_line": 6081,
+      "theorem_line": 6084,
+      "declaration": "C32.moNineBound",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "58.4",
+      "kind": "Exercise",
+      "title": "Possible discrete values.",
+      "statement": "Prove that every triangle cut on a world has value either zero or two.",
+      "statement_line": 6093,
+      "argument_line": 6095,
+      "theorem_line": 6098,
+      "declaration": "C32.moParity",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "59.1",
+      "kind": "Proposition",
+      "title": "A quadratic root.",
+      "statement": "The slack q is at level two and its square equals two times q pointwise.",
+      "statement_line": 6112,
+      "argument_line": 6114,
+      "theorem_line": 6117,
+      "declaration": "C32.moTwo",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "59.2",
+      "kind": "Theorem",
+      "title": "The strengthened bound.",
+      "statement": "For every functional positive at level two, its triangle reading is at most twice its mass.",
+      "statement_line": 6128,
+      "argument_line": 6130,
+      "theorem_line": 6133,
+      "declaration": "C32.moTwoBound",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "59.3",
+      "kind": "Exercise",
+      "title": "A point witness at every level.",
+      "statement": "Exhibit one world with triangle value two whose point evaluation has unit mass and is positive at every level.",
+      "statement_line": 6160,
+      "argument_line": 6162,
+      "theorem_line": 6165,
+      "declaration": "C32.moTwoPoint",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "59.4",
+      "kind": "Exercise",
+      "title": "Store a scaled certificate.",
+      "statement": "In the weighted sum-of-squares predicate, certify twice the upper slack at bound two and level two for any triple.",
+      "statement_line": 6173,
+      "argument_line": 6175,
+      "theorem_line": 6178,
+      "declaration": "C32.moTwoCert",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "60.1",
+      "kind": "Lemma",
+      "title": "Level zero is constant.",
+      "statement": "If the level of a construction is zero, its observable has the same value at every world, over any index type.",
+      "statement_line": 6200,
+      "argument_line": 6202,
+      "theorem_line": 6205,
+      "declaration": "C32.moZero",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "60.2",
+      "kind": "Exercise",
+      "title": "The six gated constants.",
+      "statement": "On the three-site cube, prove that gating the constant k by any single literal yields an affine observable.",
+      "statement_line": 6220,
+      "argument_line": 6222,
+      "theorem_line": 6225,
+      "declaration": "C32.moGateAffine",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "60.3",
+      "kind": "Theorem",
+      "title": "Affine normal form.",
+      "statement": "Every observable on the three-site cube constructed at a level at most one is affine.",
+      "statement_line": 6252,
+      "argument_line": 6254,
+      "theorem_line": 6257,
+      "declaration": "C32.moAffineLow",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "60.4",
+      "kind": "Exercise",
+      "title": "No loss of affine tests.",
+      "statement": "Prove the converse at level one. Every affine observable on the three-site cube has a construction at that level.",
+      "statement_line": 6280,
+      "argument_line": 6282,
+      "theorem_line": 6285,
+      "declaration": "C32.moLowAffine",
+      "axioms": [
+        "Quot.sound"
+      ]
+    },
+    {
+      "result": "61.1",
+      "kind": "Exercise",
+      "title": "Read the signed table.",
+      "statement": "Compute its mass and its reading of the triangle objective. Compare four times the objective with nine times the mass.",
+      "statement_line": 6324,
+      "argument_line": 6326,
+      "theorem_line": 6329,
+      "declaration": "C32.moReadTable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "61.2",
+      "kind": "Exercise",
+      "title": "Locate one negative entry.",
+      "statement": "Test the indicator that all three coordinates are false. Check its nonnegativity at every world and compute its reading under the signed table.",
+      "statement_line": 6339,
+      "argument_line": 6341,
+      "theorem_line": 6344,
+      "declaration": "C32.moNegativeEntry",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "61.3",
+      "kind": "Lemma",
+      "title": "Four coefficient identity.",
+      "statement": "If f takes the values a+bX+cY+dZ, then the signed reading of its square is four times the square of 2a+b+c+d plus twice the sum of the squares of b−c, c−d and d−b.",
+      "statement_line": 6357,
+      "argument_line": 6359,
+      "theorem_line": 6362,
+      "declaration": "C32.moEnergy",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "61.4",
+      "kind": "Theorem",
+      "title": "Positive on every affine square.",
+      "statement": "The signed functional passes level one positivity.",
+      "statement_line": 6371,
+      "argument_line": 6373,
+      "theorem_line": 6376,
+      "declaration": "C32.moSignedPos",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "62.1",
+      "kind": "Proposition",
+      "title": "Failure at level two.",
+      "statement": "The signed functional does not pass the level-two square tests.",
+      "statement_line": 6391,
+      "argument_line": 6393,
+      "theorem_line": 6396,
+      "declaration": "C32.moFails",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "62.2",
+      "kind": "Theorem",
+      "title": "A uniform obstruction.",
+      "statement": "For every positive integer k, there is no level-one weighted certificate of k times the upper slack at two for the triangle.",
+      "statement_line": 6408,
+      "argument_line": 6410,
+      "theorem_line": 6413,
+      "declaration": "C32.moNoScale",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "62.3",
+      "kind": "Exercise",
+      "title": "Compare to every rival.",
+      "statement": "Prove that for any level-one positive functional L, its triangle reading times the signed mass is at most the signed reading times its mass. This is the cleared comparison with a maximizer when both masses are positive.",
+      "statement_line": 6425,
+      "argument_line": 6427,
+      "theorem_line": 6430,
+      "declaration": "C32.moChampion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "62.4",
+      "kind": "Exercise",
+      "title": "Compare the two witnesses.",
+      "statement": "On the world with only the first bit true, show that eight times the signed reading equals nine times the signed mass times the world value. Also show that the world value times that mass is strictly smaller than the signed reading.",
+      "statement_line": 6439,
+      "argument_line": 6441,
+      "theorem_line": 6444,
+      "declaration": "C32.moRatio",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "63.1",
+      "kind": "Exercise",
+      "title": "Mass and objective in two parameters.",
+      "statement": "Compute the mass as 6u−2v and the triangle reading as 12u.",
+      "statement_line": 6471,
+      "argument_line": 6473,
+      "theorem_line": 6476,
+      "declaration": "C32.moFamilyValues",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "63.2",
+      "kind": "Lemma",
+      "title": "Boundary decomposition.",
+      "statement": "For every observable f the reading in this family is v times the signed reading from Chapter 61 plus u−3v times the sum over the six nonconstant worlds.",
+      "statement_line": 6484,
+      "argument_line": 6486,
+      "theorem_line": 6489,
+      "declaration": "C32.moDecompose",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "63.3",
+      "kind": "Theorem",
+      "title": "Exact first-level boundary.",
+      "statement": "For every integer u and nonnegative integer v the functional passes level one if and only if 3v is at most u.",
+      "statement_line": 6500,
+      "argument_line": 6502,
+      "theorem_line": 6505,
+      "declaration": "C32.moBoundary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "63.4",
+      "kind": "Exercise",
+      "title": "The next slice.",
+      "statement": "For nonnegative u and v prove that level-two positivity holds exactly when v is zero.",
+      "statement_line": 6529,
+      "argument_line": 6531,
+      "theorem_line": 6534,
+      "declaration": "C32.moBoundaryTwo",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "64.1",
+      "kind": "Lemma",
+      "title": "Identifying variables.",
+      "statement": "Substitution by any index map sends a level-d construction to another level-d construction, even if multiple indices acquire the same image.",
+      "statement_line": 6574,
+      "argument_line": 6576,
+      "theorem_line": 6579,
+      "declaration": "C32.moPullLow",
+      "axioms": []
+    },
+    {
+      "result": "64.2",
+      "kind": "Theorem",
+      "title": "A common functional.",
+      "statement": "For every index map, projection preserves mass and transfers positivity at the same level from the original functional to the projected one.",
+      "statement_line": 6589,
+      "argument_line": 6591,
+      "theorem_line": 6594,
+      "declaration": "C32.moProjectPos",
+      "axioms": []
+    },
+    {
+      "result": "64.3",
+      "kind": "Exercise",
+      "title": "A colored triangle.",
+      "statement": "Given the stated color order on one triple, show that its substituted cut observable equals the original three-site objective.",
+      "statement_line": 6622,
+      "argument_line": 6624,
+      "theorem_line": 6627,
+      "declaration": "C32.moColored",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "64.4",
+      "kind": "Exercise",
+      "title": "An entire list.",
+      "statement": "Suppose every triple is ordered by the same coloring. Show that substituting in the total gives the number of records times the three-site objective.",
+      "statement_line": 6635,
+      "argument_line": 6637,
+      "theorem_line": 6640,
+      "declaration": "C32.moManyPull",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "65.1",
+      "kind": "Theorem",
+      "title": "Upper ledger at level one.",
+      "statement": "For every list and every level-one positive functional, four times the total reading is at most m times nine times the mass.",
+      "statement_line": 6666,
+      "argument_line": 6668,
+      "theorem_line": 6671,
+      "declaration": "C32.moManyOne",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "65.2",
+      "kind": "Theorem",
+      "title": "Upper ledger at level two.",
+      "statement": "At the second level the total reading is at most m times twice the mass for every record list.",
+      "statement_line": 6685,
+      "argument_line": 6687,
+      "theorem_line": 6690,
+      "declaration": "C32.moManyTwo",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "65.3",
+      "kind": "Exercise",
+      "title": "A signed extremizer on the whole graph.",
+      "statement": "Given a common coloring in record order, exhibit a level-one positive functional with mass sixteen and total reading 36m.",
+      "statement_line": 6707,
+      "argument_line": 6709,
+      "theorem_line": 6712,
+      "declaration": "C32.moManySigned",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "65.4",
+      "kind": "Exercise",
+      "title": "A maximizing discrete cut.",
+      "statement": "Under the same coloring assumption, exhibit a world with total value 2m whose point functional has unit mass and passes level two. Show that every other world has value at most this one.",
+      "statement_line": 6723,
+      "argument_line": 6725,
+      "theorem_line": 6728,
+      "declaration": "C32.moManyCut",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ]
+}

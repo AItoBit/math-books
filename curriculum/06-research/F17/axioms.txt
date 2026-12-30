@@ -1,7 +1,7 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-F17.lean   SHA256 25966e70b859725c856bda78f066aca6f0fc4a7ed521ce1abcc73efa2a428f7d
+F17.lean   SHA256 f3faeda8a40bd85ac2f72a5a10f70555fe06f5b409aec4ba83f6553246629b47
 Lean documentation mode: Verso
-Checked declarations: 50
+Checked declarations: 58
 Observed dependencies: Classical.choice, Quot.sound, propext
 
 'F17.same' does not depend on any axioms
@@ -54,3 +54,11 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'F17.neither_regular' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F17.parity_agrees' depends on axioms: [propext, Quot.sound]
 'F17.bounded_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.graphColoring_pullback' does not depend on any axioms
+'F17.borelColoring_pullback' does not depend on any axioms
+'F17.borel_preimages_of_open' does not depend on any axioms
+'F17.prefixZero_agrees' depends on axioms: [propext, Quot.sound]
+'F17.prefixZero_open' depends on axioms: [propext, Quot.sound]
+'F17.prefixZero_borel' depends on axioms: [propext, Quot.sound]
+'F17.prefixZero_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F17.positive_moves_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

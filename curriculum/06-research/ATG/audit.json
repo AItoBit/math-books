@@ -1,0 +1,530 @@
+{
+  "source_sha256": "7290ebb94d0554121e7a588c451df0925842d81c780c7627486b8e271de3652d",
+  "lean": "4.36.0",
+  "theorems": 144,
+  "dependencies": {
+    "ATG.idxTwoTests": [],
+    "ATG.idxForget": [],
+    "ATG.idxForkPair": [],
+    "ATG.idxTie": [],
+    "ATG.idxFour": [
+      "propext"
+    ],
+    "ATG.idxMatrixLaws": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxCompose": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxLostBlock": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxMinor": [],
+    "ATG.idxColumns": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxEntries": [
+      "propext"
+    ],
+    "ATG.idxRectangle": [],
+    "ATG.idxTriangleBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxRound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxFeasible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxTwice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxRunFormula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxSplitGap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxAlong": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxGapOrder": [
+      "propext"
+    ],
+    "ATG.idxVariation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxBadOrder": [],
+    "ATG.idxDetour": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxLegs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxFiniteTest": [
+      "propext"
+    ],
+    "ATG.idxSlack": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxNoSeparation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxWeighted": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxEnvelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxOrder": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxExcess": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxThreeCosts": [],
+    "ATG.idxLargeError": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxWindow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxSupport": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.idxDrift": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arRetained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arRound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arOdd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arCollapse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arLeast": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arCharge": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arBlock": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arRisk": [],
+    "ATG.arRotate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arRotGrid": [
+      "propext"
+    ],
+    "ATG.arLive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arHalf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arMixedFactor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arUniform": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arSumFactor": [
+      "propext"
+    ],
+    "ATG.arTax": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arArea": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arImbalance": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arBoundTwo": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arOffDiagonal": [],
+    "ATG.arCollect": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arTransfer": [
+      "propext"
+    ],
+    "ATG.arEasy": [
+      "propext"
+    ],
+    "ATG.arUnitEntry": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arCoarse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arLogCertificate": [],
+    "ATG.arRefine": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arPairs": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arUniformLog": [],
+    "ATG.arFourBits": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.arFourCopies": [
+      "propext"
+    ],
+    "ATG.arWeight": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spCopiesPrice": [
+      "propext"
+    ],
+    "ATG.spRankBounds": [
+      "propext"
+    ],
+    "ATG.spMutual": [],
+    "ATG.spUnitTest": [
+      "propext"
+    ],
+    "ATG.spAlphabetPower": [
+      "propext"
+    ],
+    "ATG.spSandwich": [
+      "propext"
+    ],
+    "ATG.spFreeAlphabet": [
+      "propext"
+    ],
+    "ATG.spOuterScale": [],
+    "ATG.spAbsent": [
+      "propext"
+    ],
+    "ATG.spRecover": [
+      "propext"
+    ],
+    "ATG.spJoinMoves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spStableGap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spMerge": [],
+    "ATG.spCeilingSum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spTwoTiers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spSharp": [
+      "propext"
+    ],
+    "ATG.spTranslate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spSubadditive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spSeparate": [],
+    "ATG.spAnyWitness": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spDecodeHit": [
+      "propext"
+    ],
+    "ATG.spRowHit": [],
+    "ATG.spDisjoint": [
+      "propext"
+    ],
+    "ATG.spTriangleGap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spRearrange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spSupply": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spHalf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spBoundary": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spAggregate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spNoErrorEstimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spTwiceLoss": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spChangingMax": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spAdmissible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spDenominator": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spTriangleThresholds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.spMethodCost": [],
+    "ATG.trcDiagonal": [],
+    "ATG.trcCross": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcSplitWitness": [],
+    "ATG.trcPass": [],
+    "ATG.trcPlaceCount": [],
+    "ATG.trcCommon": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcDenominator": [
+      "propext"
+    ],
+    "ATG.trcBitSum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcQuadPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcNorm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcDualProbe": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcExtraTwo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcShift": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcAtComplex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcSigns": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcBitLoss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcOuter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcPerturb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcTelescoping": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcParameter": [
+      "propext"
+    ],
+    "ATG.trcGrid": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcTail": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcThreeSamples": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcSampleCount": [
+      "propext"
+    ],
+    "ATG.trcBudget": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcNoRoom": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcTriangleCost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcFraction": [
+      "propext"
+    ],
+    "ATG.trcRadius": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcExponent": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcExceptional": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.trcUniform": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.capOne": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.capAll": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.capReject": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.capRate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.capFeasible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.capReplace": [],
+    "ATG.capCompare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ATG.capTwoOptima": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

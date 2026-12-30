@@ -1,0 +1,56 @@
+\RequirePackage{fix-cm}
+\documentclass[11pt,twoside]{article}
+\usepackage[paperwidth=5.04in,paperheight=7.55in,inner=49bp,outer=40bp,top=55bp,bottom=54bp,headheight=15pt,headsep=16bp,footskip=31bp]{geometry}
+\usepackage{fontspec,xcolor,graphicx,fancyhdr,needspace,hyperref}
+\setmainfont{DejaVu Serif}[Ligatures=NoCommon]
+\setsansfont{DejaVu Sans}[Ligatures=NoCommon]
+\setmonofont{DejaVu Sans Mono}[Ligatures=NoCommon]
+\definecolor{ink}{HTML}{162748}
+\definecolor{jade}{HTML}{105C82}
+\definecolor{clay}{HTML}{984819}
+\definecolor{mist}{HTML}{A0E3ED}
+\definecolor{sand}{HTML}{FFCA81}
+\hypersetup{pdftitle={Algorithmic Randomness},pdfauthor={AItoBit},colorlinks=true,linkcolor=jade,urlcolor=jade,bookmarksopen=false}
+\setlength{\parskip}{5.8pt}
+\setlength{\parindent}{0pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE,RO]{\sffamily\bfseries\color{jade}\fontsize{7.6}{9}\selectfont F21\quad / \quad RESEARCH}
+\fancyhead[LO,RE]{\sffamily\color{ink}\fontsize{7.5}{9}\selectfont\nouppercase{\leftmark}}
+\fancyfoot[LE,RO]{\sffamily\bfseries\color{jade}\thepage}
+\fancyfoot[LO,RE]{\sffamily\color{ink}\fontsize{7.5}{9}\selectfont AItoBit \quad / \quad Mathematics with Lean 4 \qquad\textcolor{clay}{Working draft}}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\raggedbottom
+\hyphenpenalty=350 \righthyphenmin=3 \lefthyphenmin=3 \widowpenalty=10000 \clubpenalty=10000 \emergencystretch=3em
+\newcommand{\kicker}[1]{{\sffamily\bfseries\color{jade}\fontsize{9}{12}\selectfont #1\par}\nobreak}
+\newcommand{\bighead}[1]{{\bfseries\fontsize{19.8}{22.8}\selectfont\raggedright #1\par}\nobreak\medskip}
+\newcommand{\topic}[1]{\par\Needspace{84pt}\vspace{6pt}{\sffamily\bfseries\fontsize{12}{15.5}\selectfont\color{jade}\raggedright #1\par}\nobreak}
+\newcommand{\rowref}[2]{\hyperref[#2]{#1\hfill\pageref*{#2}}\par}
+\newcommand{\booktitle}{Algorithmic Randomness}
+\begin{document}
+\thispagestyle{empty}\pagecolor{ink}\color{white}
+{\sffamily\bfseries\fontsize{9.3}{12}\selectfont\color{sand} AItoBit\hfill RESEARCH\quad / \quad F21\par}
+\vspace{28pt}
+{\fontsize{31.8}{37}\selectfont\bfseries Algorithmic\\Randomness\par}
+\vspace{14pt}
+{\sffamily\fontsize{12.2}{16}\selectfont\color{mist} Tests, bets and the information\\ in a single sequence\par}
+\vfill
+\includegraphics[width=\linewidth]{arc.pdf}
+\vfill
+{\sffamily\fontsize{9}{12}\selectfont\color{sand}\bfseries LEAN 4 \quad / \quad VERSO \hfill WORKING DRAFT\par}
+\clearpage\nopagecolor\color{ink}
+\fontsize{11.5}{15.9}\selectfont
+\markboth{Reading guide}{}
+\pdfbookmark[1]{Reading guide}{guide}
+\kicker{F21\quad / \quad ENGLISH RESEARCH EDITION}
+\bighead{How much evidence?}
+A prize for twenty consecutive heads can be settled in twenty tosses. A prize for matching a program’s infinite output has no such deadline. What can a finite observer establish about a sequence that never ends?
+\topic{Reading the proofs}
+For each test, find the algorithm, the price of a level and the reason the sequence fails every level. Which of these three claims does the accompanying Lean statement express?
+\topic{Scope of this edition}
+Lean checks finite results and selected implications. The construction of machines and the measure theory of infinite tests still rely on written arguments. Consult the proof guide for details.
+
+{\small\textbf{AItoBit Mathematics Series.} F21, December 2026. Distributed under GNU GPL version 3. The cover traces one history through a binary tree.}
+\clearpage
+\input{body.tex}
+\end{document}

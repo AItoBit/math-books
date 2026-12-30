@@ -1,0 +1,9 @@
+name = "a12-formalization"
+defaultTargets = ["A12Lab"]
+
+[[lean_lib]]
+name = "A12"
+srcDir = ".."
+
+[[lean_lib]]
+name = "A12Lab"

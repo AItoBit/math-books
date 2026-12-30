@@ -1,0 +1,32 @@
+import C31Lab
+
+#print axioms C31.Formalization.total_add
+#print axioms C31.Formalization.total_scale
+#print axioms C31.Formalization.total_const
+#print axioms C31.Formalization.total_mono
+#print axioms C31.Formalization.total_strict
+#print axioms C31.Formalization.of_mirror
+#print axioms C31.Formalization.projected_step
+#print axioms C31.Formalization.of_projection
+#print axioms C31.Formalization.telescope
+#print axioms C31.Formalization.Valid.mean
+#print axioms C31.Formalization.Valid.mass_pos
+#print axioms C31.Formalization.Valid.threshold
+#print axioms C31.Formalization.Valid.best
+#print axioms C31.Formalization.Valid.last
+#print axioms C31.Formalization.Valid.horizon
+#print axioms C31.Formalization.Valid.proximal
+#print axioms C31.Formalization.toy_valid
+#print axioms C31.Formalization.toy_budget
+#print axioms C31.Formalization.toy_witness
+#print axioms C31.Certificate.identity
+#print axioms C31.Certificate.performance
+#print axioms C31.Certificate.endpoint_identity
+#print axioms C31.Certificate.endpoint
+#print axioms C31.Certificate.diff_cons
+#print axioms C31.Certificate.residual_cons
+#print axioms C31.Certificate.positive
+#print axioms C31.Certificate.finite_bound
+#print axioms C31.Certificate.three_halves
+#print axioms C31.Certificate.huber_witness
+#print axioms C31.Certificate.quadratic_witness

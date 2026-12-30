@@ -1,0 +1,34 @@
+C31 · supplemental public declarations · Lean 4.36.0
+Source SHA256 cc3ea892489d3603a6af3f2f6b9ad9cfb14fd501031a48848a8565eb635a1aa9  Formalization.lean
+Source SHA256 9cca887e78c9f0137e3aa84c6a43f77c7ed88f6ed56d32537b0919c0e65d9021  Certificate.lean
+Public theorems 30
+'C31.Formalization.total_add' depends on axioms: [propext, Quot.sound]
+'C31.Formalization.total_scale' depends on axioms: [propext]
+'C31.Formalization.total_const' depends on axioms: [propext]
+'C31.Formalization.total_mono' depends on axioms: [propext, Quot.sound]
+'C31.Formalization.total_strict' depends on axioms: [propext, Quot.sound]
+'C31.Formalization.of_mirror' depends on axioms: [propext, Quot.sound]
+'C31.Formalization.projected_step' depends on axioms: [propext, Quot.sound]
+'C31.Formalization.of_projection' depends on axioms: [propext, Quot.sound]
+'C31.Formalization.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Formalization.Valid.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Formalization.Valid.mass_pos' depends on axioms: [propext, Quot.sound]
+'C31.Formalization.Valid.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Formalization.Valid.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Formalization.Valid.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Formalization.Valid.horizon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Formalization.Valid.proximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Formalization.toy_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Formalization.toy_budget' does not depend on any axioms
+'C31.Formalization.toy_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Certificate.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Certificate.performance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Certificate.endpoint_identity' depends on axioms: [propext, Quot.sound]
+'C31.Certificate.endpoint' depends on axioms: [propext, Quot.sound]
+'C31.Certificate.diff_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Certificate.residual_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Certificate.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Certificate.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Certificate.three_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Certificate.huber_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.Certificate.quadratic_witness' does not depend on any axioms

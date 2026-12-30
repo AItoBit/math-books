@@ -1,13 +1,27 @@
 {
-  "source_sha256": "ab134d554849d503a0f656be59547ddcca2e6676bf11d07456abe59e73769ffd",
+  "source_sha256": "7b68ef847b16ce28d36b873bfcc184bcc5ebe49811ed5710102a3545f531ad38",
   "lean": "4.36.0",
-  "theorems": 13,
+  "theorems": 271,
   "dependencies": {
     "F22.movable": [
       "Quot.sound",
       "propext"
     ],
     "F22.defeat": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.eventual_aux": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.eventual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.same_log": [
       "Quot.sound",
       "propext"
     ],
@@ -24,11 +38,46 @@
       "Quot.sound",
       "propext"
     ],
+    "F22.accelerated_trace": [],
+    "F22.earliest_remaining": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.first_walk_success": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.walk_mono": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.walk_bounds": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.window_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.zero_duration": [
+      "Quot.sound",
+      "propext"
+    ],
     "F22.safe": [
       "Quot.sound",
       "propext"
     ],
     "F22.tight": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.walk_restart": [],
+    "F22.measured": [],
+    "F22.remaining_credit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.saved_work": [
       "Quot.sound",
       "propext"
     ],
@@ -44,6 +93,26 @@
       "Quot.sound",
       "propext"
     ],
+    "F22.accept_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.direct_safe": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.direct_quotient": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.two_programs": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.no_width": [
+      "Quot.sound",
+      "propext"
+    ],
     "F22.staggered": [
       "Quot.sound",
       "propext"
@@ -55,6 +124,824 @@
     "F22.synchronize": [
       "Quot.sound",
       "propext"
-    ]
+    ],
+    "F22.sum_falls": [],
+    "F22.sum_quiet": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.joint_search": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.compensation": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.submit": [],
+    "F22.no_counter_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.uniform_offset": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.one_response": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.respond": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.constant_test_trap": [],
+    "F22.middle_matters": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.transport": [],
+    "F22.return_failure": [],
+    "F22.cut_solution": [],
+    "F22.two_allowances": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.wrong_back": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.cut_associates": [],
+    "F22.deadline_merge": [
+      "propext"
+    ],
+    "F22.pick_merges": [],
+    "F22.defect_survives": [],
+    "F22.all_questions": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.witness_needed": [
+      "propext"
+    ],
+    "F22.offsets_need_order": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.offsets_merge": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.stable_if_decided": [],
+    "F22.stable_not": [],
+    "F22.stable_all": [],
+    "F22.scan_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.scan_wins": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.mined_disjunction": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.scan_examples": [],
+    "F22.scan_verdict": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.quiet_bit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.last_quiet": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.skipped_address": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.prefix_in": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.prefix_out": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.envelope_major": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.envelope_least": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.walk_major": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.detour_envelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.repaired_bound": [],
+    "F22.fixed_envelope": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.twice_envelope": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.opponent_falls": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.full_stock": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.rest_positive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.stock_at_test": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.worst_case": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.growing_walk": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.final_drop": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.stopped_walk": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.prefix_walk": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.shift_log": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.same_execution": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.starts_later": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.first_inside": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.observed_prefix": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.start_is_short": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.estimator_obstruction": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.start_earlier": [],
+    "F22.chain_from_walk": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.from_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.chain_charge": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.potential_cap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.pad_chain": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.spaced_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.singleton_disaster": [],
+    "F22.local_global": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.paid_falls": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.net_strict": [],
+    "F22.stock_falls": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.price_change": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.excursion_cap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.noise_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.pulse_balance": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.pulse_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.unspent": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.hundredths": [],
+    "F22.unused": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.grid_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.grid_uniform": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.integer_grid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.zero_bin": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.all_lengths": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.finite_form": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.ignore_time": [],
+    "F22.all_delays": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.no_shared_tail": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.trivial_window": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.via_center": [],
+    "F22.restrict_window": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.finish_late": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.after_time": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.meter_warmup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.map_rate": [],
+    "F22.serial": [],
+    "F22.extra_cover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.shorter_bill": [],
+    "F22.fits_outer": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.joint_window": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.pair_rate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.separate_success": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.one_tail": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.price_cauchy": [],
+    "F22.price_limit": [],
+    "F22.only_solution": [],
+    "F22.escape_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.escape_nested": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.escape_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.center_unique": [],
+    "F22.finite_unique": [],
+    "F22.bounded_escape": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.orbit_modulus": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.orbit_fixed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.fixed_unique": [],
+    "F22.fixed_speed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.fixed_point": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.approximate_fixed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.blind_limit": [],
+    "F22.charge_block": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.descent_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.many_hits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.unit_mass": [],
+    "F22.unit_div": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.length_needed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.mass_split": [
+      "propext"
+    ],
+    "F22.shifted_mass": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.fold_small": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.fold_faithful": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.collision": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.mate_spec": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.pair_correct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.injective_prefix": [],
+    "F22.palette_check": [],
+    "F22.close_pair_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.quota_mod": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.radius_loss": [],
+    "F22.quotient_mod": [
+      "Classical.choice"
+    ],
+    "F22.infinite_exact": [],
+    "F22.schedule_step": [
+      "propext"
+    ],
+    "F22.schedule_mono": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.prepare": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.schedule_example": [],
+    "F22.free_schedule": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.bundle_nested": [],
+    "F22.alternate_hits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.fejer_pair": [],
+    "F22.fejer_rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.single_color": [],
+    "F22.fejer_numbers": [],
+    "F22.preserve_ball": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.residual_nested": [],
+    "F22.ultrametric_fejer": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.two_orbit_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.exact_laws": [],
+    "F22.cycle_misses": [
+      "propext"
+    ],
+    "F22.contraction_comparison": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.digits_bounded": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.digits_trans": [],
+    "F22.digits_separate": [
+      "Quot.sound"
+    ],
+    "F22.stream_limit": [
+      "propext"
+    ],
+    "F22.digits_complete": [
+      "propext"
+    ],
+    "F22.prepend_step": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.prepend_fixed": [
+      "Quot.sound"
+    ],
+    "F22.prepend_limit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.next_false": [],
+    "F22.optimal_digits": [
+      "propext"
+    ],
+    "F22.deletion_price": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.label_range": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.last_bit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.label_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.stream_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.stream_search": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.prefix_fejer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.price_one": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.front_pair": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.complement_involution": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.complement_near": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.travel_together": [],
+    "F22.travel_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.linear_fejer": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.nonexpansive_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.persistent_hit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.first_to_late": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.capped_requests": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.balanced_chain": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.depth_spec": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.balanced_fejer": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.logarithmic_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.short_depths": [],
+    "F22.binary_power": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.depth_1024": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.depth_mono": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.log_cap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.total_next": [
+      "propext"
+    ],
+    "F22.total_const": [
+      "propext"
+    ],
+    "F22.total_add": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.interchange": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.total_order": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.few_exceptions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.notebook_totals": [],
+    "F22.no_slack": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.varied_prices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.flag_zero": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.flag_cost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.flag_sum": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.next_multiple": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.risk_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.risk_prices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.unit_walk": [],
+    "F22.realized": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.one_not_enough": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.worst_rows": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.listen_limit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.listen_local": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.substitute_run": [],
+    "F22.loose_tree": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.sharp_tree": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.certificate_local": [],
+    "F22.certificate_grows": [],
+    "F22.uniform_certificate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.dialogue_certificate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.bar_equivalence": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.remote_bar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.assemble_objections": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.bounded_reply_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.reply_price": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.price_cannot_vanish": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.limited_opposition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.two_by_two": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.recover_tail": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.bounded_constants": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.optimal_price": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.constant_price": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.cheap_second": [
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.best_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.minimum_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "F22.wasteful_rate": []
   }
 }

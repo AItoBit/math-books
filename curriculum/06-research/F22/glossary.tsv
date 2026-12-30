@@ -1,0 +1,49 @@
+Approximation rate	EventuallyPass	A deadline after which every observation passes a specified test. Different levels may have different deadlines.
+Bar	Meets	A test met somewhere along every input stream. Uniformity asks whether all inputs can be handled at a common level.
+Block	Block	Every pair from a closed interval satisfies a chosen relation. The interval includes its two endpoints.
+Bounded response	BoundedReply	A witness below a fixed ceiling can answer any one supplied objection function. The ceiling is fixed before the opponent moves.
+Candidate list	Prepared	A sequence of dates arranged so that each later point answers every earlier demand.
+Cap	Cap	An upper bound on the length of a chain of bad intervals. It controls how often the test can fail.
+Cauchy modulus	Modulus	A function of precision alone certifying a whole tail of pairwise comparisons.
+Challenge	NoCounter	A question about a proposed witness. A single opposing strategy can choose a different question for each proposal.
+Codebook	Codebook	Finite labels for points at each precision, with a guarantee that equal labels imply closeness.
+Collision modulus	CollisionMod	A bound on the later index in a pair of nearby samples. A bound of m calls for m+1 positions.
+Contraction of a map	Contracting	Each application gains one accuracy level. Compare with contraction of a logical premise in Chapter 8.
+Contraction of a premise	duplicate	One answer has to protect two uses of a hypothesis. A merger combines their challenges.
+Control	Fejer	The test level requested of a candidate for a chosen precision, starting date and duration.
+Cover radius	ballBook	A bound on distance to a center. Two points with that center are compared by joining two links.
+Dialogue	Dialogue	A finite branching prescription for inspecting an input stream and returning a number.
+Divergence rate	DivergesBy	A length sufficient to accumulate strictly more than a specified charge from a given starting date.
+Duration	postpone	The amount added to the starting index. A zero duration still asks for the observation at that index.
+Endpoint	reach	The absolute date obtained by adding the requested duration to its start.
+Envelope	envelope	The maximum of all values through a specified address. It controls evaluations at unknown smaller addresses.
+Event	Event	An assertion about an interval with two endpoints. A chain links events in their order of occurrence.
+Exceptional count	few_exceptions	The number of unsuccessful histories at one date when charges are zero or one. Strict and weak tolerances differ by a unit.
+Falling record	Falling	A sequence of natural readings that can decrease or stay equal. A late reading is always bounded above by each earlier one.
+Fast completeness	FastComplete	A limit exists for each sequence whose tail from time k passes the comparison at precision k.
+Fluctuation	Excursion	A departure from the starting reading inside a window, even when the signal returns to its previous value.
+Fuel	locate	A bound on recursive advances. It need not equal the largest date queried by the program.
+Grid	Grid	Bounded monotone ranks together with a guarantee for any two observations of equal rank.
+Hitting bound	HitBound	An upper estimate for a successful date at or beyond a requested starting point. One hit suffices.
+Horizon	horizon	The length of a prefix which fixes the result of a dialogue. Unreachable branches may inflate the estimate.
+Local certificate	certified	One witness works on every input sharing a given prefix. Its size and the prefix length are bounded together.
+Majorant	Major	A monotone comparison function that bounds a value even when its input is replaced by a larger one.
+Mate	mate	The earlier position returned by search for a fixed right endpoint. Verify strict order before accepting a match.
+Metastability	Metastable	For each precision and duration rule, some proposed start yields a successful window.
+Nested tests	Nested	Passing a higher test index guarantees every lower requirement on the same point.
+Nonexpansiveness	Nonexpansive	Applying a map to both points preserves a comparison at its present precision.
+Orbit	orbit	A seed followed by successive applications of a fixed map. Time zero denotes the seed itself.
+Permanent date	Permanent	A starting time after which every reading equals the value at the start. Any later date has the same property.
+Potential	potential_cap	A nonnegative quantity whose fall pays for bad intervals. Its behavior in the gaps matters too.
+Precision scale	Scale	A family of comparisons ordered by accuracy, with explicit rules for reversing and joining links.
+Rate of metastability	MetaRate	A numerical bound on a successful start. Its arguments include the entire duration rule.
+Reduction	Reduction	A forward witness map and a backward challenge map, together with their joint correctness proof.
+Reserve	Reserve	A falling allowance that compensates for upward errors in a record. The combined quantity must fall at each step.
+Residual	Residual	A test comparing a point to its image. Its connection to distance from a solution requires a separate argument.
+Schedule	schedule	Iterated ceilings on candidate dates. A single advance prices all previous demands up through the current ceiling.
+Separation	Separates	Two points near at every level must coincide. This is the step that turns arbitrarily accurate comparisons into equality.
+Stable proposition	StableProp	A proposition recoverable from its double negation. This is a logical property independent of stability of a signal.
+Tail	Tail	All comparisons from a date onward, without an upper endpoint. The starting date is included.
+Uniform map	UniformMap	A single input precision suffices for each output precision across the whole domain.
+Uniqueness modulus	UniqueMod	A test level sufficient to make any two passing points near at the requested accuracy.
+Walk	walk	The sequence of candidate dates obtained by making each new start equal to the previous endpoint.

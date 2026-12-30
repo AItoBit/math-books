@@ -1,0 +1,260 @@
+1.1	bpConst	16	Induction on the lottery returns the same rational constant at every fork, including probabilities zero and one.
+1.2	bpNested	16	Evaluating the stated two forks with the identity observation gives exactly 2. The outcomes 3 and −6 occur only after taking the second branch.
+1.3	bpMeanLe	18	The comparison is required at every leaf of the given tree. Both branch weights are nonnegative, so each child inequality survives weighting.
+1.4	bpInvisible	19	The existential witness assigns zero probability to 5 and leaves the other outcome at 0. The mean and the failed universal leaf test are checked together.
+2.1	bpLinear	21	The same tree is used throughout. Distributing the weights proves linearity for arbitrary signed rational coefficients.
+2.2	bpMinus	22	The two observations share the output x on the left. Induction gives the difference of their means under that same lottery.
+2.3	bpAllowance	23	The bound needs only a comparison at leaves. The two weighted copies of any signed allowance c sum to c at each fork.
+2.4	bpUniform	24	A comparison over the whole output type supplies the leaf test for any lottery, after which the local allowance lemma applies.
+3.1	bpMember	26	Every menu is nonempty by construction. Each score comparison returns one of the two recursive winners and preserves membership.
+3.2	bpTie	27	For exactly two tips the non-strict comparison accepts the left action under equality of scores.
+3.3	bpMax	28	The proof follows the supplied membership through the menu. Scores of actions outside the menu are unconstrained.
+3.4	bpCeiling	29	The forward implication uses maximality at each available action. The converse tests the ceiling on the actual winner.
+4.1	bpSure	32	The hypothesis specifies a single leaf, which reduces the mean to its reward plus the continuation at its successor.
+4.2	bpWait	33	With terminal values 12 and 0, the Boolean model checks the sale score 4, waiting score 5 and maximum 5 in one conjunction.
+4.3	bpQBound	34	Both scores use the same joint law of reward and successor. Adding the common reward preserves the allowance at each output.
+4.4	bpQMono	35	The zero-allowance specialization holds for every state and action, even at inputs outside a legal menu.
+5.1	bpRunBound	37	One policy and one model are fixed across both returns. Induction propagates the terminal comparison without multiplying the allowance by the horizon.
+5.2	bpBonus	38	Opposite terminal allowances c and −c yield equality for any rational shift and any horizon, including zero.
+5.3	bpFinal	40	At every horizon j at most n, the largest decision index is strictly below n whenever a decision occurs. The return functions therefore agree.
+5.4	bpSplit	41	Induction on the first contract handles the clock offset explicitly. The second contract supplies a state-dependent terminal value, including when either duration is zero.
+6.1	bpDominates	44	For every deterministic Markov policy the induction compares continuations at all successors, then invokes legality to bound the chosen score.
+6.2	bpAttains	45	The score equality must hold at every state and decision index. It yields equality of whole return functions without fixing a tie rule.
+6.3	bpOptimal	46	A single constructed greedy policy attains the entire table and dominates each deterministic Markov competitor with the same terminal payment.
+6.4	bpUnique	47	The initial bill and Bellman recurrence determine every layer of U by induction. Maximizing actions may still be nonunique.
+7.1	bpRandomCeiling	50	A lottery must place only legal actions at its leaves, including zero-weight leaves. Their shared upper bound controls its mean.
+7.2	bpEmbedded	51	The embedding uses one memory symbol and a single action leaf. Its evaluation agrees with the deterministic return as a function of state.
+7.3	bpHistBound	52	Induction ranges over every possible memory update. The transition law depends only on state and action, and the outer action lottery must be legal.
+7.4	bpLeast	54	The universal ceiling quantifies over all memory types and starting memories. The embedded greedy policy witnesses necessity at the specified state and horizon.
+8.1	bpThreshold	57	The two backup values are calculated for arbitrary Boolean-state continuation values. Equality at the threshold uses the production branch.
+8.2	bpTwoShifts	57	The four values are 4 and 1, then 8 and 5/2. At low speed the certified greedy instruction switches from production to repair as the horizon grows.
+8.3	bpIncentive	60	For every positive horizon the value difference stays in the closed interval from 3 to 8, and the next low-speed backup equals the repair score.
+8.4	bpClock	61	Only the two low-speed instructions must agree. A case split on the last instruction rules out simultaneous attainment at horizons one and two.
+9.1	bpCancel	64	The subtraction is taken under a common transition draw. The immediate reward cancels at each reward–successor pair.
+9.2	bpAccountPos	65	All charges are assumed nonnegative at every index and state. At each induction step the future mean is compared to a constant zero.
+9.3	bpTelescope	67	Matching the terminal bill removes the endpoint term. The identity is for the expected debit account along the evaluated policy.
+9.4	bpPerformance	68	The return table of ρ supplies the reference values. The account follows π and computes the return of ρ minus that of π.
+10.1	bpRead	70	Mapping the outcomes keeps every branch weight fixed. The resulting mean is the original mean of the composite observation.
+10.2	bpShapeQ	71	Subtracting the potential from the continuation cancels its successor term in the new reward. Only the initial potential remains to subtract.
+10.3	bpBoundary	73	The copied policy retains its original legal actions. Both the shifted return function and the equality of differences between two policies are proved.
+10.4	bpOmit	74	The stock example compares sell and wait with a zero terminal bill in both models. Two strict inequalities witness the reversal.
+11.1	bpMenuBound	77	Each member of the first menu must belong to the second and satisfy the score comparison. The first winner supplies a witness for the bound.
+11.2	bpBStep	78	Equal menus and the common model pass one directional allowance through a Bellman backup, even when the allowance is negative.
+11.3	bpEnvelope	79	Two inductions with allowances u and −l preserve both endpoints of the supplied error interval. Neither endpoint needs to be attained.
+11.4	bpWidth	81	The upper error bound at s and lower error bound at t control the change in their value difference by u−l. Interchanging the states reverses the comparison.
+12.1	bpBudgetAdd	83	The budget recursion distributes over pointwise addition of signed rational sequences, including the empty budget.
+12.2	bpAccum	84	The two residual inequalities have opposite orientations. The initial allowance enters once and each error sequence contributes its first n entries.
+12.3	bpCheck	86	The submitted table starts at the correct bill. Comparing in both directions with the exact Bellman table yields separate bounds for the two signs.
+12.4	bpTight	88	Adding a state-independent budget to each optimal layer gives exactly the prescribed signed residual at every index and state.
+13.1	bpNoisy	89	The error bound at the true winner and the reverse bound at the estimated winner protect against different mistakes. Together they cost x+y.
+13.2	bpMargin	91	The score gap must strictly exceed x+y for every distinct available competitor. Under this hypothesis the estimated winner is forced.
+13.3	bpPlanBound	92	The target scores use the optimal continuation at each index. Induction then bounds the return loss of the actual policy by both cumulative error budgets.
+13.4	bpTwice	94	For each nonnegative rational e, the Boolean menu with true scores −e and e and an estimated tie realizes the full loss 2e.
+14.1	bpRunRange	97	The bounds concern mean immediate rewards on available actions. With terminal zero they imply that every deterministic return lies between zero and the horizon length.
+14.2	bpReplay	100	Equality of the two policies’ action functions and the directional model relation allow the same commands to be replayed. Both continuations satisfy the required range bounds.
+14.3	bpModel	101	The two optimal tables inherit the range bounds from greedy policies. Menu inclusion transfers the first maximum into the comparison, even if the winners differ.
+14.4	bpDeploy	103	The two directions serve different purposes. Comparing optima costs e(n), and replaying the simulator’s greedy instructions in the plant costs f(n).
+15.1	bpSharedStep	106	A literal shared subtree carries the allowance c. The other two subtrees have equal mean immediate reward, so their discrepancy is bounded by the remaining horizon.
+15.2	bpSimulation	108	The recursively defined risk satisfies the complete directional relation, including menu transfer. The mean reward assumptions then yield the optimal value bound.
+15.3	bpWitness	110	The two Boolean plants meet the mean reward and common subtree requirements for every permitted rational p, including both endpoints.
+15.4	bpSharp	111	The enabled and disabled idle returns differ by precisely the recursive risk at each horizon. This witnesses sharp value prediction error even with one action.
+16.1	dpPointLaw	115	Evaluation at the given state respects constants, addition, rational scaling and pointwise order directly.
+16.2	dpBlendLaw	116	The mixture weights are 1−t on the left and t on the right. Their bounds guarantee order preservation, and their sum preserves constants.
+16.3	dpDiff	117	The subtraction rule follows from addition and scaling by −1, with both tables read by the same law.
+16.4	dpShift	117	Monotonicity compares the first table with a shifted second table. Additivity and normalization return the same rational allowance after reading.
+17.1	dpSearch	121	The witness belongs to the list or equals the incumbent and dominates both. The incumbent makes the empty-list case meaningful.
+17.2	dpCover	122	An initial state and a covering list give an attained maximum for every rational table. Repetitions do not affect the membership argument.
+17.3	dpPrice	123	After collecting the z terms the proof cancels a strictly positive factor 1−d. Only the strict upper bound on d is needed here.
+17.4	dpMaximum	123	Peak supplies a state maximizing the discrepancy. A common reader at that state and a nonnegative discount reduce the comparison to the scalar price inequality.
+18.1	dpCancel	127	Using the same action in both scores removes the common immediate reward. The remaining difference retains the discount.
+18.2	dpMono	128	Order preservation of the destination reader and nonnegativity of the discount carry a pointwise table inequality to every action score.
+18.3	dpCompare	129	For one fixed policy, the lower and upper update tests imply a discounted discrepancy inequality. The maximum principle applies with zero budget.
+18.4	dpUnique	130	Comparison in both directions identifies any two supplied evaluations of the same policy. Existence of an evaluation is a separate question.
+19.1	dpImprove	132	The candidate policy has an evaluation w and nonnegative advantage everywhere relative to v. The one-step score lies between v and w even for an arbitrary reference table v.
+19.2	dpStrict	133	Strict advantage at u strengthens the conclusion there. The nonnegative advantage condition at all other states is retained.
+19.3	dpSelect	134	Attainment over the action type permits a winner at each state. Classical choice assembles these winners without prescribing a tie-breaking algorithm.
+19.4	dpNonneg	135	Comparing the greedy action with the old policy action suffices for a nonnegative advantage. Equal scores are allowed.
+20.1	dpCeiling	137	An evaluation together with greediness for that same table bounds every action score by the current entry.
+20.2	dpOptimal	137	Under statewise attainment the certified value bounds all stationary deterministic competitors for which an evaluation is supplied.
+20.3	dpConverse	139	The converse assumes maxima on states and actions and solvability for every policy. The proof uses the solver on a greedy replacement.
+20.4	dpTies	140	Taking ceiling actions makes v a second evaluation of q. Uniqueness gives the equivalence, while the certificate explains why the common value is optimal.
+21.1	dpAscent	142	For a record with exact evaluations and greedy updates, the one-step improvement bounds compose over every pair of ordered indices.
+21.2	dpAgain	143	Repeating a policy at a strictly later index forces equal evaluations by uniqueness. Ascent then certifies the earlier policy, even if intermediate instructions differ.
+21.3	dpRepeat	144	The n+1 indexed entries lie in a list of length n. Erasing one occurrence of the first name permits induction when that name never reappears.
+21.4	dpStop	146	A list covering the policies in a legal record guarantees a certificate before the list length. The argument does not require the action sequence to stabilize.
+22.1	dpBudget	148	The order of subtraction matters. An upper bound on the residual of y minus the residual of x controls x from above by y plus the total budget.
+22.2	dpLower	148	The supplied evaluation has zero residual. A lower bound on the submitted residual alone therefore controls how far the submitted table can exceed that evaluation.
+22.3	dpReport	150	The all-action ceiling and the chosen-policy lower test yield separate budgets. The resulting comparison holds against any competitor with a supplied evaluation.
+22.4	dpSharp	151	For arbitrary nonnegative budgets and an admissible discount the one-state model verifies both evaluations, both tests at zero and the exact gap b+c.
+23.1	dpQBound	154	An arbitrary state and action share the same reward and transition reader in both scores. A one-sided continuation bound therefore costs d times the allowance.
+23.2	dpTransfer	155	The two sides of the band control the rival and the chosen action separately. The resulting defect η + 2de holds for every state and rival.
+23.3	dpDrop	156	Testing the incumbent action bounds its old value against the new policy’s score. The lower residual test uses Peak(S) and the explicit budget δ ≤ (1 − d)b.
+23.4	dpStep	158	Any evaluated benchmark may supply the initial lead D. The comparison spends dD on the first action and absorbs δ + db into b.
+24.1	dpSchedule	160	The induction assumes true evaluation witnesses and a defect bound at every update. The resulting budget follows the specified recursion for every finite n.
+24.2	dpFlat	161	A charge of (1 − d)W gives the exact affine iterate W + dⁿ(D − W). The identity allows either sign of D − W.
+24.3	dpForget	162	Both runs use the same future charge function. Subtracting the recursions leaves the initial discrepancy multiplied by dⁿ.
+24.4	dpUniform	164	Each search is approximately greedy for its own estimated table. The squared factor (1 − d)² pays for both policy evaluation and repeated updates.
+25.1	dpExclude	166	A strict reference gap against just one alternative excludes b at the specified state. The alternative need not maximize the reference score.
+25.2	dpRecover	167	Every action distinct from the certified policy’s choice must pass the strict gap test. Pointwise exclusion yields equality of the two policy functions.
+25.3	dpForkGap	169	The Boolean model verifies three claims together. The zero table certifies the false policy, the true action scores −1 and the estimate lies within one.
+25.4	dpForkTie	171	All estimated scores equal −1/2. The always-true policy is greedy for that estimate and evaluates to −2 at both states.
+26.1	dpWeights	174	Nonnegative weights suffice for linearity and monotonicity of the two-point load. Their sum is unrestricted and the two states may coincide.
+26.2	dpMass	175	The flow equation on each constant table determines its unnormalized reading through (1 − d)D(c) = c.
+26.3	dpLoadBound	176	The occupancy is supplied. Pointwise domination by a constant and positivity of 1 − d turn its scalar budget into a bound on D f.
+26.4	dpReturn	177	The value and flow certificates concern the same policy. Canceling their common continuation reading identifies initial value with total immediate reward.
+27.1	dpAccount	179	The test table is arbitrary. Integrating its signed residual against the policy’s own occupancy gives the initial evaluation minus the initial test reading.
+27.2	dpPerformance	181	Only the candidate occupancy enters the identity. The incumbent evaluation hypothesis gives the reference table its policy interpretation.
+27.3	dpCommon	182	Both occupancies must start from the same law and both residuals use the same baseline. The initial reading of that baseline then cancels.
+27.4	dpSigned	183	Pointwise lower bounds may be negative. The guarantee depends on their signed total under the candidate occupancy and the scalar lower bound c.
+28.1	dpLocal	184	Only the candidate needs an evaluation witness. The table identity holds for every reference v by linearity of the candidate transition law.
+28.2	dpCorrect	186	The old occupancy reads both transition terms on the actual value difference. The correction is discounted and uses candidate minus incumbent in that order.
+28.3	dpEnvelope	187	Peak(S) and a two-sided advantage bound yield both signs of the value envelope. The bound requires the explicit slack e ≤ (1 − d)B.
+28.4	dpMargin	188	The transition comparison must hold for every table in the envelope. Applying it to the true change and using the old occupancy bounds overstatement by dT.
+29.1	dpRouteLaw	191	The proof covers all four Boolean state-action pairs and both endpoint probabilities. Only the new route from home uses a mixture.
+29.2	dpIncumbent	193	The old policy evaluates to zero at both depots. Its flow from home is checked on arbitrary tables with weights two and zero.
+29.3	dpCandidate	194	For every admissible t the reader with weights z and tz satisfies the complete occupancy certificate. The proof also gives z > 0 and (1 + t)z = 2.
+29.4	dpDeployed	196	The two evaluation equations hold at the trap and at home for an arbitrary rational charge L. The home formula works even when t is zero.
+30.1	dpAudit	198	The old reading gives two while the candidate reading agrees with the true gain z(1 − tL). Both use the same advantage table.
+30.2	dpRegimes	199	Positivity of z gives all three implications for the sign of the gain, including equality at tL = 1.
+30.3	dpEighth	200	At t = 1/8 and L = 16 the five exact outputs are weights 16/9 and 2/9, surrogate 2, gain −16/9 and difference 34/9.
+30.4	dpShortfall	202	A positive route probability is fixed before choosing the desired shortfall. The proof constructs a nonnegative charge with no imposed ceiling, leaving the surrogate equal to two.
+31.1	tdSplice	206	The induction permits arbitrary prefix and suffix lengths, including zero. Both parts use the same reward discount.
+31.2	tdBoundary	207	On a fixed list the reward terms cancel. The exact coefficient on the difference between continuations is the discount raised to the list length.
+31.3	tdRecover	208	A strictly positive discount ensures a positive power for every list length. Equality of the two returns then forces equality of the attached values.
+31.4	tdDoor	210	The two-row passage gives returns zero and two for terminal estimates zero and eight. The difference equals eight times the square of one half.
+32.1	tdEndAppend	212	A prefix’s endpoint becomes the suffix’s initial prediction. The induction allows that prediction to change after every row.
+32.2	tdTelescope	213	The prediction passed forward is exactly the preceding row’s recorded next prediction. Matching discounts make adjacent prediction terms cancel.
+32.3	tdSplit	215	The suffix starts at the prefix endpoint and is scaled by the error discount raised to the prefix length. The reward discount can differ.
+32.4	tdCancel	216	The recorded rewards and predictions give TD errors one and minus two. At discount one half their weighted sum is exactly zero.
+33.1	tdMass	218	A constant payoff survives the stopping recursion on any finite record. Probability language requires a continuation parameter in the unit interval.
+33.2	tdAffine	219	An affine transformation of any rational payoff passes through the stopping average. Both its constant and slope are arbitrary.
+33.3	tdLambdaErrors	220	The difference between the stopping target and initial prediction equals the TD sum with error discount gℓ. The rewards still use g.
+33.4	tdEndpoints	222	The list is explicitly nonempty. The two extreme continuation parameters give the first target and the endpoint-continued full return.
+34.1	tdIncoming	225	The trace and starting prediction vary freely in the induction. The correction for a nonzero incoming trace is gℓz times the suffix error sum.
+34.2	tdForwardBackward	226	A zero incoming trace cancels the extra term exactly. Both procedures read the same fixed predictions from the recording.
+34.3	tdVisits	227	The formal example gives the entrance target 5/2 and verifies that both feature-weighted totals are −3/2 for the two visits.
+34.4	tdRestart	228	The same recording and initial prediction are reused. Subtracting the totals isolates the difference of the two incoming traces.
+35.1	tdCellMemory	230	The two learners see identical rewards in the same order. Their signed difference retains one factor of 1 − a(1 − g) per row.
+35.2	tdSecondOrder	232	The two-reward comparison gives the exact quadratic term for moving minus frozen updates. The second reward cancels.
+35.3	tdSwap	233	Swapping the two rewards preserves the frozen result. The change in the moving result is exactly a²(g − 1)(r − s).
+35.4	tdUnstable	234	The zero-reward experiment is quantified over every natural length. Starting at one with gain three and discount zero gives the signed power (−2)ⁿ.
+36.1	tdAttribution	236	Each recorded gain and target can be arbitrary. The formula weights every target by its own gain and the retention of all later rows.
+36.2	tdPayments	237	Replacing every target with one makes the total payment equal to one minus the initial retention. This algebraic identity also covers the empty log.
+36.3	tdMeanStep	238	The accounting equation on the gain suffices for the scaled update. An old count of zero is allowed because no division by that count occurs.
+36.4	tdMean	240	The gain test is required at each successive count. The conclusion is the final count times the estimate, so it also covers a zero count on an empty log.
+37.1	tdMoment	242	The recursive average gives equal weight to each successive sign. Fixed amplitudes allow the mixed terms to cancel, leaving squared shift plus energy.
+37.2	tdEqualWeights	243	The constraint nw = 1 excludes an empty sample. The zero-shift square average for n identical weights is exactly w.
+37.3	tdTail	244	The alarm includes equality. The product inequality holds for every rational threshold, while division gives a probability bound only for positive thresholds.
+37.4	tdThreeSigns	246	For three equal weights the inclusive alarms have probabilities 1/4 and one. The former is strictly below the sum of squared weights.
+38.1	tdDominates	248	Both Boolean actions are tested against the selected score. Every common upper bound also bounds that score, including in a tie.
+38.2	tdJensen	250	The calculation compares the maximum of two column means with the mean of two row maxima. The two tickets carry equal weight.
+38.3	tdOptimism	251	Opposite displacements cancel within each column, but the selected mean equals m + h for every nonnegative h, including zero.
+38.4	tdIndependent	252	The action is fixed by arbitrary selecting scores before the two evaluation lookups. Their equal-weight average is m for either choice.
+39.1	tdHighNear	254	Both directions of the interval comparison hold at each state. The two tables may select different maximizing actions.
+39.2	tdTargetNear	256	A nonnegative discount scales the maximum discrepancy. Each valid sample supplies its own residual bound at T, yielding the allowance gE + h.
+39.3	tdFollow	257	For either recorded action, the common reward and nonnegative discount preserve the comparison with the greedy target on the same table.
+39.4	tdMeanOnly	258	The two opposite rewards average to target zero at the reference table. Each row separately fails the tolerance-four validity test.
+40.1	tdBlendNear	260	The two inputs share a center but may have different radii. Gains in the closed unit interval preserve both bounds under the same blend.
+40.2	tdUntouched	261	Only inequality of the cell indices matters. The lookup outside the updated cell is unchanged for any gain.
+40.3	tdKeep	262	Given a valid row and gE + h ≤ E, the sampled cell stays within its original box by blending. Every other cell retains its old score.
+40.4	tdBlendSharp	264	Both input errors attain their upper endpoints. Any radius containing the resulting blend must be at least the blended input radius.
+41.1	tdScanAppend	266	The entire updated table passes from prefix to suffix in order. The identity needs no validity or coverage condition.
+41.2	tdScanBox	267	Starting inside the box, a nonnegative discount and the budget inequality let each sound row preserve it. No cell coverage is needed.
+41.3	tdFull	268	For unit gains each cell inherits the sharper bound if already accurate or written at least once. Applying the visit alternative at each index covers a complete sweep.
+41.4	tdMissing	270	The single-row example checks an incoming maximum of four. The written cell becomes two while the cell supplying the maximum stays at four.
+42.1	tdLeftBounds	272	Only writes to the specified cell contribute retention factors. The gain bounds on a sound list place the product in the closed unit interval.
+42.2	tdLocal	273	The proof carries both a global box and a local initial radius. Only direct retention multiplies the local radius, while the target bound uses the evolving table.
+42.3	tdSweep	276	A common ceiling on every retention and H ≤ E give a single blended radius for the entire output table.
+42.4	tdAlternating	277	Two half-gain writes per action certify coverage at level 3/4 for all four rewards. This test concerns retention alone.
+43.1	tdExcess	279	The substitution isolates the floor B and multiplies only the excess D by the rate. The formula is algebraic for all rational inputs.
+43.2	tdRateBounds	279	Unit-interval gain and discount and nonnegative excess ensure a rate in the unit interval, a nonnegative new excess and a feasible target budget.
+43.3	tdMany	281	The exponent counts the supplied blocks. Each block must meet the common residual and coverage tests, but its length and update order are unrestricted.
+43.4	tdBudget	283	The three exact radii are six, five and 17/4. The last lies strictly below the proposed threshold of 9/2.
+44.1	tdPairValid	285	The two specified writes satisfy the tolerance-one test at the zero table and the half-level coverage test at both indices.
+44.2	tdPairStep	287	For every nonnegative excess the untouched action keeps the old maximum available until the second write. The resulting table is constant.
+44.3	tdPairExact	288	Induction on the number of repeated blocks gives exact equality of tables with common score 2 + (3/4)ⁿD, including zero blocks.
+44.4	tdNecessary	290	The output box is centered on the supplied zero reference. One cell already forces the entire claimed lower bound on its radius.
+45.1	tdOwn	292	The index selected from Q and the Boolean picker used in the maximum give the same score, including when the two scores coincide.
+45.2	tdLoss	293	The guarantee measures the reference score lost by acting on Q. The comparison of maxima and the chosen cell each cost at most E.
+45.3	tdTie	294	For each positive E the one-state construction lies within the prescribed box and its tie rule attains the full reference loss 2E.
+45.4	tdStable	296	A strict local gap above twice the post-block radius fixes the chosen action. Any finite sound continuation preserves it even without subsequent coverage.
+46.1	offEq	299	Equality is required only at indices appearing in the list. Induction counts every repeated occurrence.
+46.2	offLe	299	A weak inequality at each listed index becomes a weak inequality of totals by adding each head to its tail.
+46.3	offDiff	300	Both laws act on the same payoff table, so their signed pointwise difference represents the value difference with the same order of subtraction.
+46.4	offTwice	301	Two copies use the same mass and payoff each time. The formula doubles their product before any change of normalization.
+47.1	offReweight	303	The zero branch discards target mass where behavior mass vanishes. The other branch cancels a nonzero denominator.
+47.2	offObserved	303	Every weighted term contributes its masked target mass times the payoff. The result leaves surviving mass unnormalized.
+47.3	offCover	304	The zero implication runs from behavior to target on the list. Under that hypothesis every rational payoff gives the target reading.
+47.4	offNull	305	The multiplier can be any rational table. Zero behavior mass annihilates it independently of the chosen ratio convention.
+48.1	offStepEq	307	Only the old action factor must be nonzero. Both joint factors contain the same environment multiplier, which may vanish.
+48.2	offConcat	308	The product splits across any prefix and continuation for a common factor function, with one as the empty product.
+48.3	offPath	309	Along a fixed history, every old action factor must be nonzero. The product identity pairs ratios with the matching history records.
+48.4	offFair	310	Replicating the record with old mass one half and target mass one gives a factor of two per decision, including the empty path case.
+49.1	offGap	312	Subtracting the importance reading from the target leaves exactly the contributions on the behavior null set. The algebra permits signed masses.
+49.2	offZero	312	The recursive sum of a zero function vanishes for every list, including a list with repeated atoms.
+49.3	offUnitBound	313	Nonnegative mass is required on listed cells and the payoff lies in the unit interval everywhere. The upper limit is the total of these masses.
+49.4	offFull	314	Filling null cells with one leaves the weighted reading unchanged and realizes the full missing mass. Both equalities use the same completion.
+50.1	offCeiling	316	Assuming nonnegative behavior mass at the chosen cell, the two cap inequalities and the sign of the discarded mass hold for every rational ceiling.
+50.2	offLaw	317	Associativity transfers the weight from payoff to behavior mass. The resulting table can have arbitrary total mass.
+50.3	offClip	317	The loss from clipping compares the original weight with its capped version. Both readings use the same payoff and behavior tables.
+50.4	offClipBound	318	With nonnegative behavior masses and unit payoffs, discarded mass is a valid upper bound for the drop in the population reading.
+51.1	offSplit	320	The identity separates the one-draw squared error into squared bias and a quadratic remainder. A probability interpretation uses p in the unit interval.
+51.2	offUnbiased	320	Strict positivity licenses the reciprocal. Both the mean-one equation and the exact squared-error risk are checked.
+51.3	offBestPay	321	The comparison ranges over all success payments while failure pays zero. At zero success probability it still gives a weak optimum.
+51.4	offThree	322	At success probability one eighth the three risks are evaluated exactly. The last two inequalities rank them strictly.
+52.1	offRow	324	The corrected contribution minus its target factors into weighted behavior mass minus target mass times actual reward minus prediction.
+52.2	offProduct	324	The error factors separately at each cell and the signed products are summed. The target average of the prediction is part of the input calculation.
+52.3	offEither	325	The disjunction is inside the quantifier over listed cells, so the correct component can differ from one cell to another.
+52.4	offRepair	326	The exact ratio fixes the weighted mass off the null set. Correct predictions on every listed null cell suffice for the remaining terms.
+53.1	offPos	327	Self-pairing uses unweighted counting of list occurrences. Squaring each rational entry removes its sign.
+53.2	offSym	328	Both inputs are unrestricted rational tables. This allows a signed residual in the first position when the two factors commute.
+53.3	offExpand	329	Both scales are free rational parameters. The mixed term has coefficient minus twice their product because the second scaled vector is subtracted.
+53.4	offEnergy	330	The choices of second scale one and minus one give opposite bounds for twice the cross reading, even if an energy vanishes.
+54.1	offAnnihilate	331	Zero total energy forces each listed square to vanish. Consequently every cross reading with the first table is zero.
+54.2	offProj	332	Scaling the first table by the cross reading and the second by the first energy isolates the product gap multiplied by that first energy.
+54.3	offCS	333	A vanishing first energy is handled before cancellation. In the positive case the projection identity gives the squared product bound directly.
+54.4	offDRBound	334	The first conclusion bounds squared population error. The second checks equality of the underlying pairing inequality with the residual in both slots.
+55.1	offEnds	336	The box stores the order of the two bounds at every index. Both entire endpoint tables therefore fit at once.
+55.2	offFixed	336	The equal-endpoint hypothesis is local to the chosen cell, where the box squeezes two feasible payoffs to the same value.
+55.3	offFitsMix	337	A single rational fraction between zero and one mixes both admissible worlds. Both endpoint inequalities are preserved coordinate by coordinate.
+55.4	offAffine	338	The interpolation identity holds for signed laws and any rational fraction. Membership of a mixture in the box is a separate assertion.
+56.1	offCorners	340	Both sign-dependent corner functions fit globally, including at zero coefficients where the definitions fix a choice of endpoint.
+56.2	offReverse	341	Multiplying by a nonpositive coefficient reverses both comparisons. The case of a zero multiplier gives equality throughout.
+56.3	offCell	341	The signed contribution of every feasible table lies between the two corner contributions. The proof uses the sign of the coefficient at that cell.
+56.4	offBracket	342	Summing each side of the cell comparison yields simultaneous lower and upper bounds. A repeated index uses the same corner choice each time.
+57.1	offSafe	343	Safety quantifies over every admissible world. The feasible minimizing corner supplies necessity, and the lower bracket supplies sufficiency.
+57.2	offFraction	344	Strict separation of the endpoints gives a positive denominator. The interpolation parameter is legal even when the desired value is an endpoint.
+57.3	offSet	345	Every rational value between the corner readings has a feasible witness. If the interval collapses, the minimizing corner works without division.
+57.4	offCancel	346	Each listed cell can have either zero contrast or a single allowed reward. This is sufficient for agreement of all feasible contrast readings.
+58.1	offRoutes	348	Expanding the three fixed route masses gives both affine values as functions of the same arbitrary rational river return.
+58.2	offMove	349	Changing the shared river return from zero to one adds one half to each policy value separately.
+58.3	offOneWorld	349	A common river return cancels in the gain for every rational value of that return. The remaining improvement is exactly one half.
+58.4	offSeparate	350	The cross-world comparison gives zero. The second conjunct excludes zero gain at every shared river return.
+59.1	offDeploy	351	The statement mixes whole episode laws against one payoff table. Its affine identity extends to all rational coefficients.
+59.2	offOpportunities	352	Both comparator losses use the same mixed value. Subtracting it cancels the common baseline and leaves only the gain and the switch fraction.
+59.3	offTests	353	For an ordered interval and a legal probability, testing one comparator at each endpoint is equivalent to bounding both throughout the interval.
+59.4	offDominant	354	The two implications cover intervals on either side of zero. Each chooses a pure policy with a uniform zero budget.
+60.1	offLegal	356	Nonnegative endpoint magnitudes with positive sum put the balancing fraction in the closed unit interval, allowing one magnitude to vanish.
+60.2	offBalance	357	The downside payment defines the price. The upside payment equals it, and multiplying by the positive spread gives the product of magnitudes.
+60.3	offUpper	358	Legal probability and equal endpoint losses give the all-gain certificate at the stated price on the interval from minus d to u.
+60.4	offAdversary	358	For any coin the unnormalized weighted loss is du. When d and u are positive, the two normalized weights are strictly positive, sum to one and give exactly the game price. Their relative order is also proved.
+61.1	offLower	360	The endpoint lower bound applies to every fraction passing the certificate. Only the nonnegative magnitudes and the positive spread are needed for cancellation.
+61.2	offUnique	361	Both magnitudes must be strictly positive. Cancelling each separately forces any fraction attaining the price to equal the balancing fraction.
+61.3	offGame	363	The equivalence uses the exact set of attainable rational gains. Every interval test can be realized by an admissible return table.
+61.4	offCollapsed	364	At a singleton zero gain, feasibility is equivalent to a nonnegative budget for every fraction. The proof avoids dividing by the zero spread.
+62.1	offPossible	365	The two supplied corner equalities identify the crossing interval. Its feasible balancing price transfers to every actual world in the box.
+62.2	offNecessary	366	A world guarantee implies the full interval guarantee via attainable gains, so every proposed budget dominates the balancing price.
+62.3	offPositiveBudget	367	A legal probability and a single feasible return table suffice. At least one of the two comparator losses is nonnegative in that world.
+62.4	offMinimax	368	All branches of the program yield a legal coin and a valid world budget. The final quantifier compares that budget with every legal competing certificate.
+63.1	offSquare	370	The square of the center is nonnegative, and subtracting it from the squared radius bounds the endpoint product for arbitrary rational inputs.
+63.2	offHalf	371	Strict crossing ensures positive spread. Cancelling it in the product bound gives a price at most half the radius.
+63.3	offRadius	372	The program returns a legal coin and a valid price no larger than half the radius, including at zero radius and at dominance boundaries.
+63.4	offSymmetric	373	The two comparator losses at opposite endpoints sum to the radius. The necessary half-radius budget holds even when that radius vanishes.
+64.1	offRemaining	375	The unknown return lies between minus one and one with nonnegative exposure. The gain bound imposes no restriction on the observed coordinate.
+64.2	offAfter	376	The rule depends only on the observed coordinate. It returns a legal probability and satisfies both regret bounds uniformly in the unobserved return.
+64.3	offBefore	377	Every rule uses the same probability in the two worlds with observation zero and opposite hidden endpoints. Their losses force the half-exposure bound.
+64.4	offNeutral	378	With positive remaining exposure, the two inequalities at the neutral observation force every optimal rule to choose the fair coin there.
+65.1	offChoose	380	The disjunction permits either deterministic measurement choice. Each ordering supplies the corresponding contingent strategy, and all one-test strategies face the matching lower bound.
+65.2	offFairBlind	382	With no observation, the fixed fair coin satisfies both comparator bounds on the entire square of returns for nonnegative exposures.
+65.3	offBlindCost	383	The two opposite corners of the square share the same blind probability. Adding the necessary losses gives the lower bound for every blind certificate.
+65.4	offDispatch	384	The six conclusions pair explicit feasible strategies with lower bounds. The optimal costs are three eighths blind, one eighth after measuring the river and one quarter after measuring the ring road.

@@ -1,0 +1,8 @@
+landing_page = "MathBooks.Research.C37"
+docstrings_as_text = true
+show_imports = false
+hide_commands = ["namespace", "end", "open"]
+[metadata]
+title = "C37 · Reinforcement Learning"
+[modules."MathBooks.Research.C37"]
+title = "Reinforcement Learning"

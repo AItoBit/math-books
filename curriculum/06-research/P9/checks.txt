@@ -1,0 +1,100 @@
+P9.wSecond {n : ℕ} (H : Matrix (Fin n) (Fin n) ℝ) (h : ∀ (i j : Fin n), H i j = H j i) :
+  (H * H).trace = ∑ i, ∑ j, H i j ^ 2
+'P9.wSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.wTreeCounts (v e r : ℕ) (connected : v ≤ e + 1) (paired : 2 * e ≤ 2 * r) (full : r + 1 ≤ v) : v = r + 1 ∧ e = r
+'P9.wTreeCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.wOddLoss (v e r : ℕ) (cyclic : v ≤ e) (paired : 2 * e ≤ 2 * r + 1) : 2 * v + 1 ≤ 2 * r + 1
+'P9.wOddLoss' depends on axioms: [propext, Quot.sound]
+P9.wCatalan (c z m : ℂ) (hz : z ≠ 0) (hc : z ^ 2 * c = z ^ 2 + c ^ 2) (hm : z * m = -c) : 1 + z * m + m ^ 2 = 0
+'P9.wCatalan' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.wPaired {ι : Type} [Fintype ι] (x a : ι → ℝ) : (∑ i, x i - ∑ i, a i) ^ 2 = ∑ i, ∑ j, (x i - a i) * (x j - a j)
+'P9.wPaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.wFactor (p a b : ℝ) (h : p = a * b) : p - a * b = 0
+'P9.wFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.wMatch {ι : Type} [Fintype ι] (a b : ι → ℝ) (s : ℝ) (h : s ≤ ∑ i, a i * b i) :
+  ∑ i, (a i - b i) ^ 2 ≤ ∑ i, a i ^ 2 + ∑ i, b i ^ 2 - 2 * s
+'P9.wMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.wThird (a b c : ℝ) : (P9.wTriangle a b c ^ 3).trace = 6 * a * b * c
+'P9.wThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.wDefect (t c D s : ℝ) (hc : c = 1 + t * c ^ 2) (hd : D = t * c ^ 2 * D + t ^ 2 * c ^ 5) (hs : c * s = 2 - c) :
+  D * s = t ^ 2 * c ^ 4
+'P9.wDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.wEdgeVariance (n d v : ℝ) (hn : 0 < n) (hd : 0 < d) (hv : v = n * (n - 1) / 2 * (d / n) * (1 - d / n)) :
+  (2 / (n * d)) ^ 2 * v = 2 * (n - 1) / (n ^ 2 * d) * (1 - d / n)
+'P9.wEdgeVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.sGram {p n k : ℕ} (hk : k ≠ 0) (X : Matrix (Fin p) (Fin n) ℝ) :
+  ((X * X.transpose) ^ k).trace = ((X.transpose * X) ^ k).trace
+'P9.sGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.sZero {p n : ℕ} (X : Matrix (Fin p) (Fin n) ℝ) : ((X * X.transpose) ^ 0).trace = ↑p
+'P9.sZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.sTest {n m : ℕ} (x : Fin m → Fin n → ℝ) (w : Fin m → ℝ) (A C : Matrix (Fin n) (Fin n) ℝ)
+  (h : ∀ (i j : Fin n), ∑ k, w k * (x k i * x k j) = C i j) :
+  ∑ k, w k * ∑ i, ∑ j, A i j * (x k i * x k j) = ∑ i, ∑ j, A i j * C i j
+'P9.sTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.sSlope (t c x y : ℝ) (hc : 0 ≤ c) (hx : 0 ≤ x) (hy : x ≤ y) :
+  t * (y - x) ≤ t * y + y / (1 + c * y) - (t * x + x / (1 + c * x))
+'P9.sSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.sResponse (q v : ℝ) (hq : 0 ≤ q) (h : v * (1 + q) = q) : v = q / (1 + q)
+'P9.sResponse' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.sCompanion (z c m w : ℂ) (h : c * z * m ^ 2 + (z + c - 1) * m + 1 = 0) (hw : w = c * z * m - (1 - c)) :
+  w ^ 2 + (z + 1 - c) * w + z = 0
+'P9.sCompanion' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.sCompare (r s : ℝ) (hr : r ≤ 1) (hs : s ≤ 1) : 2 - 2 * r * s ≤ 4 - 2 * r - 2 * s
+'P9.sCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.sTight (r s : ℝ) (h : 2 - 2 * r * s = 4 - 2 * r - 2 * s) : r = 1 ∨ s = 1
+'P9.sTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.sGap (a d : ℝ) : (1 + d) * (d + a ^ 2) - d * (1 + a) ^ 2 = (d - a) ^ 2
+'P9.sGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.sSeparated (a d : ℝ) (hd : 0 < d) (h : a < d) : (1 + a) ^ 2 < (1 + d) * (d + a ^ 2) / d
+'P9.sSeparated' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.sRegret (A s t u : ℝ) : (A * t ^ 2 + A * u * s) * (s + u) - A * u * (s + t) ^ 2 = A * s * (t - u) ^ 2
+'P9.sRegret' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.sOptimal (A s t u : ℝ) (ha : 0 ≤ A) (hs : 0 ≤ s) (ht : 0 < t) (hu : 0 < u) :
+  A * u / (s + u) ≤ (A * t ^ 2 + A * u * s) / (s + t) ^ 2
+'P9.sOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.sNoPair {n : ℕ} (x y : Fin n → ℝ) (hx : ∑ i, x i ^ 2 < 1) (hy : ∑ i, y i ^ 2 < 1) : ∑ i, x i * y i < 1
+'P9.sNoPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.rDifference {n : ℕ} (A B X Y : Matrix (Fin n) (Fin n) ℂ) (hX : X * A = 1) (hY : B * Y = 1) : X * (A - B) * Y = Y - X
+'P9.rDifference' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.rSchurSum {n : ℕ} (m z : ℂ) (g d : Fin n → ℂ) (hm : ∑ i, g i = ↑n * m)
+  (h : ∀ (i : Fin n), (-z - m + d i) * g i = 1) : ∑ i, d i * g i = ↑n * (1 + z * m + m ^ 2)
+'P9.rSchurSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.rDescent (x : ℕ → ℝ) (start : x 0 ≤ 1) (step : ∀ (j : ℕ), x (j + 1) ≤ x j + 1 / 2)
+  (gain : ∀ (j : ℕ), x j ≤ 2 → x j ≤ 3 / 2) (j : ℕ) : x j ≤ 3 / 2
+'P9.rDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.rCovariance {n : ℕ} (x y u v : Fin n → ℂ) (hx : ∑ i, x i * v i = 0) (hy : ∑ i, u i * y i = 0)
+  (hu : ∑ i, u i * v i = 0) : ∑ i, (x i - u i) * (y i - v i) = ∑ i, x i * y i
+'P9.rCovariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.rJump (a b t d : ℝ) (h : d ≤ b - a) : d / 2 ≤ t - a ∨ d / 2 ≤ b - t
+'P9.rJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.rSecant (h U b : ℝ) (p : 0 < h) (ray : 2 + h * b ≤ U) (cap : U ≤ 1 + h + 1 / (1 + h)) : b ≤ h / (1 + h)
+'P9.rSecant' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.rLinearize (a b g y : ℂ) (old : a * g = -1) (new : (a + b) * y = -1) : y - g = g ^ 2 * b + g ^ 2 * y * b ^ 2
+'P9.rLinearize' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.rCusp (p q z w : ℂ) (hp : (1 - w) * p = 1) (hq : (-1 - w) * q = 1) (mean : 2 * (w - z) = p + q) :
+  z * (1 - w ^ 2) = -w ^ 3
+'P9.rCusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.dPair (x y z r s : ℂ) (hr : (x - z) * r = 1) (hs : (y - z) * s = 1) : r - s = -(x - y) * r * s
+'P9.dPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.dGram (a b c d : ℝ) : (a ^ 2 + b ^ 2) * (c ^ 2 + d ^ 2) - (a * c + b * d) ^ 2 = (a * d - b * c) ^ 2
+'P9.dGram' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.dPairNonneg (a b c d : ℝ) : 0 ≤ (a ^ 2 + b ^ 2) * (c ^ 2 + d ^ 2) - (a * c + b * d) ^ 2
+'P9.dPairNonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.dTrials (p q : ℝ) :
+  have a := p * (1 - q) + (1 - p) * q;
+  have b := p * q;
+  a + 2 * b = p + q ∧ a + 4 * b - (a + 2 * b) ^ 2 = p * (1 - p) + q * (1 - q)
+'P9.dTrials' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.dTelescope (x y : ℝ) (D F : ℕ → ℝ) (base : D 0 = 0) (step : ∀ (j : ℕ), D (j + 1) - D j = (x - y) * F j) (n : ℕ) :
+  (x - y) * ∑ j ∈ Finset.range n, F j = D n
+'P9.dTelescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.dWronskian (u v t a b p q r s : ℝ) (ha : r = (u + t) * a) (hb : s = (v + t) * b) :
+  r * b + p * q - (p * q + a * s) = (u - v) * a * b
+'P9.dWronskian' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.dQuartic (b t : ℝ) (hb : 0 < b) (ht : t ≤ 2) (hm : 3 * b ^ 2 - 4 * t * b = 16) : 0 ≤ b / 2 - t
+'P9.dQuartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.dReflect (a b c d : ℝ) : (P9.dDist a b c d + P9.dDist a b (-c) (-d)) / 2 = a ^ 2 + b ^ 2 + (c ^ 2 + d ^ 2)
+'P9.dReflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+P9.dOverlap (S R : ℕ → ℝ) (init : S 0 = 1) (step : ∀ (k : ℕ), S (k + 1) = S k + S k * R k) (m : ℕ) :
+  S m = ∏ k ∈ Finset.range m, (1 + R k)
+'P9.dOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]

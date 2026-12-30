@@ -1,0 +1,987 @@
+{
+  "source_sha256": "4769ccec9b54e5f0757ea84281fda4a2ba8e352b045ca16bf822aba1b9b9b93f",
+  "lean": "4.36.0",
+  "theorems": 260,
+  "dependencies": {
+    "X13.riskPool": [
+      "propext"
+    ],
+    "X13.riskFlat": [
+      "propext"
+    ],
+    "X13.riskMono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskLinear": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskRegret": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskTie": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskTable": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskBayes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskMergeCost": [
+      "propext"
+    ],
+    "X13.riskHide": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskInfo": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskPure": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskPerturb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskExactGrid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskSquareMin": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskNeighbors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskPickMem": [
+      "propext"
+    ],
+    "X13.riskProtect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskERM": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskRetain": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskTransfer": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskReference": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskTubeERM": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskTight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskEnlarge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskOverlap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskUnion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskCover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskMap": [
+      "propext"
+    ],
+    "X13.riskTrays": [
+      "propext"
+    ],
+    "X13.riskCubeSize": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskHistory": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskGate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskComplement": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskSurvive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskDetected": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskRange": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskPower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskSelect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskHalf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskSlice": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskSlices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskMessage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskLeak": [],
+    "X13.riskBoards": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskCentered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskVariance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskBinary": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskShift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskPathZero": [
+      "propext"
+    ],
+    "X13.riskPathStep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskPathExact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskPay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskSecond": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskFixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskAllowance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskUniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskWitness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskLearn": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.riskBinaryRate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olInvoice": [],
+    "X13.olJoin": [
+      "propext"
+    ],
+    "X13.olLength": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olAlternatives": [],
+    "X13.olForce": [
+      "propext"
+    ],
+    "X13.olConstants": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olRegretFloor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olBothMiss": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olMembership": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olLiveJoin": [],
+    "X13.olConflict": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olRepeat": [],
+    "X13.olPartition": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olPaid": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olTie": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olMinWrong": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olLife": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olReal": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olBits": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olNoSurvivor": [],
+    "X13.olTreeMass": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olAttack": [],
+    "X13.olFourTree": [],
+    "X13.olFourStops": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olInherit": [
+      "propext"
+    ],
+    "X13.olDrop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olPreserve": [
+      "propext"
+    ],
+    "X13.olBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olWeigh": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olReward": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olPrice": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olEntry": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olAccount": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olOwn": [
+      "propext"
+    ],
+    "X13.olNoisy": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olAllowance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olInside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olProjection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olRaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olRound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olReplay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olUnit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olSquareBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olCredit": [],
+    "X13.olExchange": [
+      "propext"
+    ],
+    "X13.olDotAdd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olFields": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olUpdateCost": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olPull": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olMix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olInvisible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olCauchy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olGrowth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olProgress": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olClean": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olFresh": [
+      "propext"
+    ],
+    "X13.olLedger": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olSeparable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olExceptions": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.olTouch": [
+      "propext"
+    ],
+    "X13.netNearest": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netGateBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netTwoChannels": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netCap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netTentSpec": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netCalibrate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netBaseline": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netDuplicate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netAffineXor": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netXorGate": [],
+    "X13.netFoldParity": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netEncoding": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netEvalSub": [
+      "propext"
+    ],
+    "X13.netCompose": [
+      "propext"
+    ],
+    "X13.netCompiledTable": [
+      "propext"
+    ],
+    "X13.netRepresent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netSumDist": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netScaleDist": [
+      "propext"
+    ],
+    "X13.netRobust": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netLostCorrelation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netStacks": [],
+    "X13.netDeep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netAmplify": [
+      "propext"
+    ],
+    "X13.netTight": [
+      "propext"
+    ],
+    "X13.netScoreTest": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netStable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netBoxExact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netShared": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netStretchSafe": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netIntervals": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netDark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netWide": [
+      "propext"
+    ],
+    "X13.netMerge": [
+      "propext"
+    ],
+    "X13.netOrder": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netPoolAdd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netGain": [
+      "propext"
+    ],
+    "X13.netCount": [
+      "propext"
+    ],
+    "X13.netComplete": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netFactor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netCollision": [],
+    "X13.netLiftPerm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netPaired": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netQueryPool": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netCascade": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netSupport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netRange": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netNoMass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netAgreement": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netAttEquiv": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netTotals": [
+      "propext"
+    ],
+    "X13.netUniform": [
+      "propext"
+    ],
+    "X13.netSelective": [],
+    "X13.netZero": [
+      "propext"
+    ],
+    "X13.netExchange": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netRight": [
+      "propext"
+    ],
+    "X13.netLinear": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netArrival": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netCard": [
+      "propext"
+    ],
+    "X13.netSplit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.netCausal": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpPartition": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpMono": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpNone": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpTicket": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpReverse": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpPivot": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpTied": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpAllTied": [],
+    "X13.cpBound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpTail": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpSharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpJump": [],
+    "X13.cpLevel": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpKeep": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpScale": [
+      "propext"
+    ],
+    "X13.cpSeven": [],
+    "X13.cpPool": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpMixture": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpTwoBatches": [],
+    "X13.cpReveal": [],
+    "X13.cpPerm": [
+      "propext"
+    ],
+    "X13.cpRecover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpDuplicate": [],
+    "X13.cpFloor": [],
+    "X13.cpAgree": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpCoverage": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpBit": [],
+    "X13.cpFull": [
+      "propext"
+    ],
+    "X13.cpIntersect": [
+      "propext"
+    ],
+    "X13.cpGroup": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpConcentrated": [],
+    "X13.cpRecalibrate": [],
+    "X13.cpFiber": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpRouted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpParity": [],
+    "X13.cpSingletons": [],
+    "X13.cpDominate": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpTransfer": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpMinimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpNovel": [],
+    "X13.cpWitness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpUniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpAgainst": [],
+    "X13.cpWithGain": [],
+    "X13.cpUnion": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpSelect": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpTwoOrders": [],
+    "X13.cpBoth": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpTotalMono": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpColumn": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpSlots": [
+      "propext"
+    ],
+    "X13.cpCross": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpPaid": [
+      "propext"
+    ],
+    "X13.cpControl": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpInfeasible": [],
+    "X13.cpFive": [],
+    "X13.cpFound": [
+      "propext"
+    ],
+    "X13.cpExhaust": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpSearchRisk": [
+      "propext"
+    ],
+    "X13.cpDefault": [],
+    "X13.cpDefect": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpComputed": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpExact": [],
+    "X13.cpAdjacent": [
+      "propext"
+    ],
+    "X13.cpTrap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpStays": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpCycle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpBreach": [
+      "propext"
+    ],
+    "X13.cpBalance": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpInitial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpCut": [],
+    "X13.cpWindow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpFlagLegal": [
+      "propext"
+    ],
+    "X13.cpReplayOk": [
+      "propext"
+    ],
+    "X13.cpFeedback": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpConstant": [],
+    "X13.cpLabDefect": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpLabSharp": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpLabColumns": [
+      "Quot.sound",
+      "propext"
+    ],
+    "X13.cpLabZero": []
+  }
+}

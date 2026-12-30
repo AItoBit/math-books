@@ -1,0 +1,3871 @@
+[
+  {
+    "id": "1.1",
+    "chapter": 1,
+    "section": 1,
+    "category": "Theorem",
+    "title": "Charging only when both lines run",
+    "mathematical_page": 13,
+    "lean_page": 14,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 101,
+    "argument_line": 103,
+    "declaration": "C33.iAProduct",
+    "declaration_line": 111,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "1.2",
+    "chapter": 1,
+    "section": 2,
+    "category": "Theorem",
+    "title": "A fee for either line",
+    "mathematical_page": 15,
+    "lean_page": 16,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 135,
+    "argument_line": 137,
+    "declaration": "C33.iAEither",
+    "declaration_line": 140,
+    "earlier_theorems_referenced": [
+      "C33.iAProduct"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "1.3",
+    "chapter": 1,
+    "section": 3,
+    "category": "Theorem",
+    "title": "One authorization for many tasks",
+    "mathematical_page": 17,
+    "lean_page": 18,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 160,
+    "argument_line": 162,
+    "declaration": "C33.iAPermit",
+    "declaration_line": 165,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "1.4",
+    "chapter": 1,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Reading fractions as operating plans",
+    "mathematical_page": 19,
+    "lean_page": 20,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 194,
+    "argument_line": 198,
+    "declaration": "C33.iADecompose",
+    "declaration_line": 205,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "1.5",
+    "chapter": 1,
+    "section": 5,
+    "category": "Theorem",
+    "title": "From schedules back to inequalities",
+    "mathematical_page": 21,
+    "lean_page": 22,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 227,
+    "argument_line": 229,
+    "declaration": "C33.iAReconstruct",
+    "declaration_line": 232,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "1.6",
+    "chapter": 1,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Certifying a bound on joint cost",
+    "mathematical_page": 23,
+    "lean_page": 24,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 252,
+    "argument_line": 254,
+    "declaration": "C33.iAPrice",
+    "declaration_line": 257,
+    "earlier_theorems_referenced": [
+      "C33.iADecompose"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "1.7",
+    "chapter": 1,
+    "section": 7,
+    "category": "Exercise",
+    "title": "Pairwise consistency can fail globally",
+    "mathematical_page": 25,
+    "lean_page": 26,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 276,
+    "argument_line": 278,
+    "declaration": "C33.iAConflict",
+    "declaration_line": 281,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "2.1",
+    "chapter": 2,
+    "section": 1,
+    "category": "Theorem",
+    "title": "The physical alternatives",
+    "mathematical_page": 29,
+    "lean_page": 30,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 323,
+    "argument_line": 325,
+    "declaration": "C33.iAStates",
+    "declaration_line": 331,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "2.2",
+    "chapter": 2,
+    "section": 2,
+    "category": "Theorem",
+    "title": "Recovering the rate of a running machine",
+    "mathematical_page": 31,
+    "lean_page": 32,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 353,
+    "argument_line": 355,
+    "declaration": "C33.iARecover",
+    "declaration_line": 358,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "2.3",
+    "chapter": 2,
+    "section": 3,
+    "category": "Theorem",
+    "title": "Checking the converse mixture",
+    "mathematical_page": 33,
+    "lean_page": 34,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 381,
+    "argument_line": 383,
+    "declaration": "C33.iARun",
+    "declaration_line": 386,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "2.4",
+    "chapter": 2,
+    "section": 4,
+    "category": "Theorem",
+    "title": "How large must the linking coefficient be?",
+    "mathematical_page": 35,
+    "lean_page": 36,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 405,
+    "argument_line": 407,
+    "declaration": "C33.iABigM",
+    "declaration_line": 410,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "2.5",
+    "chapter": 2,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Charging energy at the active rate",
+    "mathematical_page": 37,
+    "lean_page": 38,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 433,
+    "argument_line": 437,
+    "declaration": "C33.iAEnergy",
+    "declaration_line": 440,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "2.6",
+    "chapter": 2,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Reading a quadratic budget backward",
+    "mathematical_page": 39,
+    "lean_page": 40,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 460,
+    "argument_line": 462,
+    "declaration": "C33.iAEnergyBack",
+    "declaration_line": 465,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "2.7",
+    "chapter": 2,
+    "section": 7,
+    "category": "Exercise",
+    "title": "The cost of ignoring duration",
+    "mathematical_page": 41,
+    "lean_page": 42,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 488,
+    "argument_line": 490,
+    "declaration": "C33.iAEnergyGap",
+    "declaration_line": 493,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "3.1",
+    "chapter": 3,
+    "section": 1,
+    "category": "Theorem",
+    "title": "Choosing between two intervals",
+    "mathematical_page": 45,
+    "lean_page": 46,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 533,
+    "argument_line": 535,
+    "declaration": "C33.iARecipe",
+    "declaration_line": 541,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "3.2",
+    "chapter": 3,
+    "section": 2,
+    "category": "Theorem",
+    "title": "What survives aggregation",
+    "mathematical_page": 47,
+    "lean_page": 48,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 564,
+    "argument_line": 566,
+    "declaration": "C33.iAProject",
+    "declaration_line": 573,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "3.3",
+    "chapter": 3,
+    "section": 3,
+    "category": "Theorem",
+    "title": "Lifting any feasible total",
+    "mathematical_page": 49,
+    "lean_page": 50,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 590,
+    "argument_line": 596,
+    "declaration": "C33.iALift",
+    "declaration_line": 599,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "3.4",
+    "chapter": 3,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Recovering complete recipe plans",
+    "mathematical_page": 51,
+    "lean_page": 52,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 627,
+    "argument_line": 631,
+    "declaration": "C33.iAPlans",
+    "declaration_line": 634,
+    "earlier_theorems_referenced": [
+      "C33.iARecover"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "3.5",
+    "chapter": 3,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Mixing two priced recipes",
+    "mathematical_page": 53,
+    "lean_page": 54,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 659,
+    "argument_line": 663,
+    "declaration": "C33.iAPricedPlans",
+    "declaration_line": 666,
+    "earlier_theorems_referenced": [
+      "C33.iARun"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "3.6",
+    "chapter": 3,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Pricing the least first contribution",
+    "mathematical_page": 55,
+    "lean_page": 56,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 691,
+    "argument_line": 697,
+    "declaration": "C33.iALeast",
+    "declaration_line": 700,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "3.7",
+    "chapter": 3,
+    "section": 7,
+    "category": "Exercise",
+    "title": "A batch that cannot be split",
+    "mathematical_page": 57,
+    "lean_page": 58,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 721,
+    "argument_line": 723,
+    "declaration": "C33.iABatch",
+    "declaration_line": 726,
+    "earlier_theorems_referenced": [
+      "C33.iARecipe"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "4.1",
+    "chapter": 4,
+    "section": 1,
+    "category": "Theorem",
+    "title": "The cheapest fractional purchase at one site",
+    "mathematical_page": 61,
+    "lean_page": 62,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 764,
+    "argument_line": 766,
+    "declaration": "C33.iABuy",
+    "declaration_line": 769,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "4.2",
+    "chapter": 4,
+    "section": 2,
+    "category": "Theorem",
+    "title": "A price that every unit must cover",
+    "mathematical_page": 63,
+    "lean_page": 64,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 797,
+    "argument_line": 799,
+    "declaration": "C33.iAUnitPrice",
+    "declaration_line": 806,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "4.3",
+    "chapter": 4,
+    "section": 3,
+    "category": "Theorem",
+    "title": "A lower bound for the whole order",
+    "mathematical_page": 65,
+    "lean_page": 66,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 825,
+    "argument_line": 829,
+    "declaration": "C33.iAOrder",
+    "declaration_line": 832,
+    "earlier_theorems_referenced": [
+      "C33.iAUnitPrice"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "4.4",
+    "chapter": 4,
+    "section": 4,
+    "category": "Theorem",
+    "title": "The integer bill for a compulsory plant",
+    "mathematical_page": 67,
+    "lean_page": 68,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 859,
+    "argument_line": 861,
+    "declaration": "C33.iAMustOpen",
+    "declaration_line": 864,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "4.5",
+    "chapter": 4,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Measuring the relaxation gap",
+    "mathematical_page": 69,
+    "lean_page": 70,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 891,
+    "argument_line": 893,
+    "declaration": "C33.iARatio",
+    "declaration_line": 896,
+    "earlier_theorems_referenced": [
+      "C33.iABuy"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "4.6",
+    "chapter": 4,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Tightening capacity using exact demand",
+    "mathematical_page": 71,
+    "lean_page": 72,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 920,
+    "argument_line": 924,
+    "declaration": "C33.iATighten",
+    "declaration_line": 927,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "4.7",
+    "chapter": 4,
+    "section": 7,
+    "category": "Exercise",
+    "title": "A gap even after tightening",
+    "mathematical_page": 73,
+    "lean_page": 74,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 952,
+    "argument_line": 954,
+    "declaration": "C33.iATwoBills",
+    "declaration_line": 960,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "5.1",
+    "chapter": 5,
+    "section": 1,
+    "category": "Theorem",
+    "title": "Summing the balances",
+    "mathematical_page": 77,
+    "lean_page": 78,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1000,
+    "argument_line": 1004,
+    "declaration": "C33.iABalance",
+    "declaration_line": 1007,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "5.2",
+    "chapter": 5,
+    "section": 2,
+    "category": "Theorem",
+    "title": "A future demand limit",
+    "mathematical_page": 79,
+    "lean_page": 80,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1031,
+    "argument_line": 1033,
+    "declaration": "C33.iAFuture",
+    "declaration_line": 1036,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "5.3",
+    "chapter": 5,
+    "section": 3,
+    "category": "Theorem",
+    "title": "Measuring useful production before a deadline",
+    "mathematical_page": 81,
+    "lean_page": 82,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1062,
+    "argument_line": 1066,
+    "declaration": "C33.iAUseful",
+    "declaration_line": 1071,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "5.4",
+    "chapter": 5,
+    "section": 4,
+    "category": "Theorem",
+    "title": "A deadline inequality for any horizon",
+    "mathematical_page": 83,
+    "lean_page": 84,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1102,
+    "argument_line": 1106,
+    "declaration": "C33.iADeadline",
+    "declaration_line": 1109,
+    "earlier_theorems_referenced": [
+      "C33.iAUseful"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "5.5",
+    "chapter": 5,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Producing ordinary linear rows",
+    "mathematical_page": 85,
+    "lean_page": 86,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1146,
+    "argument_line": 1152,
+    "declaration": "C33.iALotRows",
+    "declaration_line": 1155,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "5.6",
+    "chapter": 5,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Accounting for holding costs",
+    "mathematical_page": 87,
+    "lean_page": 88,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1176,
+    "argument_line": 1180,
+    "declaration": "C33.iAHolding",
+    "declaration_line": 1183,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "5.7",
+    "chapter": 5,
+    "section": 7,
+    "category": "Exercise",
+    "title": "A three-period stress test",
+    "mathematical_page": 89,
+    "lean_page": 90,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1204,
+    "argument_line": 1206,
+    "declaration": "C33.iAThreeTest",
+    "declaration_line": 1213,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "6.1",
+    "chapter": 6,
+    "section": 1,
+    "category": "Theorem",
+    "title": "Service shares have natural upper bounds",
+    "mathematical_page": 93,
+    "lean_page": 94,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1257,
+    "argument_line": 1259,
+    "declaration": "C33.iAShareRange",
+    "declaration_line": 1266,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "6.2",
+    "chapter": 6,
+    "section": 2,
+    "category": "Theorem",
+    "title": "Two ways to close a depot",
+    "mathematical_page": 95,
+    "lean_page": 96,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1284,
+    "argument_line": 1286,
+    "declaration": "C33.iADepotLinks",
+    "declaration_line": 1289,
+    "earlier_theorems_referenced": [
+      "C33.iAPermit",
+      "C33.iAShareRange"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "6.3",
+    "chapter": 6,
+    "section": 3,
+    "category": "Theorem",
+    "title": "A fractional dispatch accepted by aggregation",
+    "mathematical_page": 97,
+    "lean_page": 98,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1313,
+    "argument_line": 1315,
+    "declaration": "C33.iAFractionalDispatch",
+    "declaration_line": 1318,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "6.4",
+    "chapter": 6,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Customer prices as a bill certificate",
+    "mathematical_page": 99,
+    "lean_page": 100,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1342,
+    "argument_line": 1346,
+    "declaration": "C33.iADepotPrice",
+    "declaration_line": 1349,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "6.5",
+    "chapter": 6,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Eliminating a two-depot assignment",
+    "mathematical_page": 101,
+    "lean_page": 102,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1385,
+    "argument_line": 1387,
+    "declaration": "C33.iAPair",
+    "declaration_line": 1393,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "6.6",
+    "chapter": 6,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Three overlapping service territories",
+    "mathematical_page": 103,
+    "lean_page": 104,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1417,
+    "argument_line": 1419,
+    "declaration": "C33.iATerritoryBound",
+    "declaration_line": 1427,
+    "earlier_theorems_referenced": [
+      "C33.iAPair"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "6.7",
+    "chapter": 6,
+    "section": 7,
+    "category": "Exercise",
+    "title": "Computing both optimal bills",
+    "mathematical_page": 105,
+    "lean_page": 106,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1446,
+    "argument_line": 1448,
+    "declaration": "C33.iATerritoryOpt",
+    "declaration_line": 1451,
+    "earlier_theorems_referenced": [
+      "C33.iAPair",
+      "C33.iATerritoryBound"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "7.1",
+    "chapter": 7,
+    "section": 1,
+    "category": "Theorem",
+    "title": "Adding priced rows",
+    "mathematical_page": 109,
+    "lean_page": 110,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1498,
+    "argument_line": 1504,
+    "declaration": "C33.iBPrice",
+    "declaration_line": 1510,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "7.2",
+    "chapter": 7,
+    "section": 2,
+    "category": "Theorem",
+    "title": "Collecting the column prices",
+    "mathematical_page": 111,
+    "lean_page": 112,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1526,
+    "argument_line": 1532,
+    "declaration": "C33.iBCollect",
+    "declaration_line": 1539,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "7.3",
+    "chapter": 7,
+    "section": 3,
+    "category": "Theorem",
+    "title": "The gap between lattice levels",
+    "mathematical_page": 113,
+    "lean_page": 114,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1555,
+    "argument_line": 1557,
+    "declaration": "C33.iBRound",
+    "declaration_line": 1560,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "7.4",
+    "chapter": 7,
+    "section": 4,
+    "category": "Theorem",
+    "title": "A complete rounded row",
+    "mathematical_page": 115,
+    "lean_page": 116,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1576,
+    "argument_line": 1582,
+    "declaration": "C33.iBCut",
+    "declaration_line": 1585,
+    "earlier_theorems_referenced": [
+      "C33.iBPrice",
+      "C33.iBCollect",
+      "C33.iBRound"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "7.5",
+    "chapter": 7,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Allowing coefficient remainders",
+    "mathematical_page": 117,
+    "lean_page": 118,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1611,
+    "argument_line": 1613,
+    "declaration": "C33.iBLowerRow",
+    "declaration_line": 1616,
+    "earlier_theorems_referenced": [
+      "C33.iBRound"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "7.6",
+    "chapter": 7,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Passing a bound to mixtures",
+    "mathematical_page": 119,
+    "lean_page": 120,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1639,
+    "argument_line": 1641,
+    "declaration": "C33.iBMixture",
+    "declaration_line": 1644,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "7.7",
+    "chapter": 7,
+    "section": 7,
+    "category": "Exercise",
+    "title": "A corner priced in thirds",
+    "mathematical_page": 121,
+    "lean_page": 122,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1664,
+    "argument_line": 1666,
+    "declaration": "C33.iBThirds",
+    "declaration_line": 1669,
+    "earlier_theorems_referenced": [
+      "C33.iBRound"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "8.1",
+    "chapter": 8,
+    "section": 1,
+    "category": "Theorem",
+    "title": "Measuring disagreement with a bit",
+    "mathematical_page": 125,
+    "lean_page": 126,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1703,
+    "argument_line": 1709,
+    "declaration": "C33.iBBitCost",
+    "declaration_line": 1716,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "8.2",
+    "chapter": 8,
+    "section": 2,
+    "category": "Theorem",
+    "title": "Accounting for a shared one",
+    "mathematical_page": 127,
+    "lean_page": 128,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1732,
+    "argument_line": 1738,
+    "declaration": "C33.iBOverlap",
+    "declaration_line": 1750,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "8.3",
+    "chapter": 8,
+    "section": 3,
+    "category": "Theorem",
+    "title": "Excluding every odd corner",
+    "mathematical_page": 129,
+    "lean_page": 130,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1764,
+    "argument_line": 1766,
+    "declaration": "C33.iBOddCorner",
+    "declaration_line": 1769,
+    "earlier_theorems_referenced": [
+      "C33.iBBitCost",
+      "C33.iBOverlap"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "8.4",
+    "chapter": 8,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Writing the signed inequality",
+    "mathematical_page": 131,
+    "lean_page": 132,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1788,
+    "argument_line": 1794,
+    "declaration": "C33.iBForbidden",
+    "declaration_line": 1797,
+    "earlier_theorems_referenced": [
+      "C33.iBOddCorner"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "8.5",
+    "chapter": 8,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Completeness on binary points",
+    "mathematical_page": 133,
+    "lean_page": 134,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1821,
+    "argument_line": 1823,
+    "declaration": "C33.iBParityBack",
+    "declaration_line": 1826,
+    "earlier_theorems_referenced": [
+      "C33.iBBitCost"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "8.6",
+    "chapter": 8,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Neighbors lie on the boundary",
+    "mathematical_page": 135,
+    "lean_page": 136,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1852,
+    "argument_line": 1854,
+    "declaration": "C33.iBNeighbor",
+    "declaration_line": 1857,
+    "earlier_theorems_referenced": [
+      "C33.iBBitCost",
+      "C33.iBOverlap"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "8.7",
+    "chapter": 8,
+    "section": 7,
+    "category": "Exercise",
+    "title": "Decomposing the three-switch relaxation",
+    "mathematical_page": 137,
+    "lean_page": 138,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1883,
+    "argument_line": 1885,
+    "declaration": "C33.iBTetra",
+    "declaration_line": 1888,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "9.1",
+    "chapter": 9,
+    "section": 1,
+    "category": "Theorem",
+    "title": "Restricting a resource to a subset",
+    "mathematical_page": 141,
+    "lean_page": 142,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1927,
+    "argument_line": 1929,
+    "declaration": "C33.iBRestrict",
+    "declaration_line": 1932,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "9.2",
+    "chapter": 9,
+    "section": 2,
+    "category": "Theorem",
+    "title": "Counting what cannot all fit",
+    "mathematical_page": 143,
+    "lean_page": 144,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1950,
+    "argument_line": 1956,
+    "declaration": "C33.iBCover",
+    "declaration_line": 1959,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "9.3",
+    "chapter": 9,
+    "section": 3,
+    "category": "Theorem",
+    "title": "Why a redundant item weakens a cover",
+    "mathematical_page": 145,
+    "lean_page": 146,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 1989,
+    "argument_line": 1995,
+    "declaration": "C33.iBAddItems",
+    "declaration_line": 1998,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "9.4",
+    "chapter": 9,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Evaluating a single omission",
+    "mathematical_page": 147,
+    "lean_page": 148,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2020,
+    "argument_line": 2026,
+    "declaration": "C33.iBOmission",
+    "declaration_line": 2032,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "9.5",
+    "chapter": 9,
+    "section": 5,
+    "category": "Theorem",
+    "title": "The excess test for minimality",
+    "mathematical_page": 149,
+    "lean_page": 150,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2052,
+    "argument_line": 2054,
+    "declaration": "C33.iBDeletionTest",
+    "declaration_line": 2057,
+    "earlier_theorems_referenced": [
+      "C33.iBOmission"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "9.6",
+    "chapter": 9,
+    "section": 6,
+    "category": "Theorem",
+    "title": "What the tight points determine",
+    "mathematical_page": 151,
+    "lean_page": 152,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2078,
+    "argument_line": 2080,
+    "declaration": "C33.iBNormal",
+    "declaration_line": 2083,
+    "earlier_theorems_referenced": [
+      "C33.iBOmission"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "9.7",
+    "chapter": 9,
+    "section": 7,
+    "category": "Exercise",
+    "title": "Testing a three-item cover",
+    "mathematical_page": 153,
+    "lean_page": 154,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2099,
+    "argument_line": 2101,
+    "declaration": "C33.iBManifest",
+    "declaration_line": 2104,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "10.1",
+    "chapter": 10,
+    "section": 1,
+    "category": "Theorem",
+    "title": "The largest valid coefficient",
+    "mathematical_page": 157,
+    "lean_page": 158,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2139,
+    "argument_line": 2145,
+    "declaration": "C33.iBLiftPrice",
+    "declaration_line": 2148,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "10.2",
+    "chapter": 10,
+    "section": 2,
+    "category": "Theorem",
+    "title": "Comparing two outside weights",
+    "mathematical_page": 159,
+    "lean_page": 160,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2175,
+    "argument_line": 2177,
+    "declaration": "C33.iBHeavier",
+    "declaration_line": 2180,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "10.3",
+    "chapter": 10,
+    "section": 3,
+    "category": "Theorem",
+    "title": "Bounding a residual count by weight",
+    "mathematical_page": 161,
+    "lean_page": 162,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2199,
+    "argument_line": 2201,
+    "declaration": "C33.iBResidual",
+    "declaration_line": 2204,
+    "earlier_theorems_referenced": [
+      "C33.iBRound"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "10.4",
+    "chapter": 10,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Pricing an item from its residual budget",
+    "mathematical_page": 163,
+    "lean_page": 164,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2228,
+    "argument_line": 2234,
+    "declaration": "C33.iBResidualLift",
+    "declaration_line": 2237,
+    "earlier_theorems_referenced": [
+      "C33.iBCover",
+      "C33.iBResidual"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "10.5",
+    "chapter": 10,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Weighing the omitted items",
+    "mathematical_page": 165,
+    "lean_page": 166,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2261,
+    "argument_line": 2267,
+    "declaration": "C33.iBSaving",
+    "declaration_line": 2270,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "10.6",
+    "chapter": 10,
+    "section": 6,
+    "category": "Theorem",
+    "title": "An item heavier than every cover member",
+    "mathematical_page": 167,
+    "lean_page": 168,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2296,
+    "argument_line": 2302,
+    "declaration": "C33.iBUnitLift",
+    "declaration_line": 2305,
+    "earlier_theorems_referenced": [
+      "C33.iBSaving"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "10.7",
+    "chapter": 10,
+    "section": 7,
+    "category": "Exercise",
+    "title": "A coefficient of two is necessary for sharpness",
+    "mathematical_page": 169,
+    "lean_page": 170,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2326,
+    "argument_line": 2328,
+    "declaration": "C33.iBNine",
+    "declaration_line": 2331,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "11.1",
+    "chapter": 11,
+    "section": 1,
+    "category": "Theorem",
+    "title": "A conflict from a capacity row",
+    "mathematical_page": 173,
+    "lean_page": 174,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2375,
+    "argument_line": 2377,
+    "declaration": "C33.iBEdge",
+    "declaration_line": 2380,
+    "earlier_theorems_referenced": [
+      "C33.iBRestrict"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "11.2",
+    "chapter": 11,
+    "section": 2,
+    "category": "Theorem",
+    "title": "From edges to one clique row",
+    "mathematical_page": 175,
+    "lean_page": 176,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2406,
+    "argument_line": 2412,
+    "declaration": "C33.iBClique",
+    "declaration_line": 2418,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "11.3",
+    "chapter": 11,
+    "section": 3,
+    "category": "Theorem",
+    "title": "A clique of conditional choices",
+    "mathematical_page": 177,
+    "lean_page": 178,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2444,
+    "argument_line": 2446,
+    "declaration": "C33.iBEnable",
+    "declaration_line": 2449,
+    "earlier_theorems_referenced": [
+      "C33.iBClique"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "11.4",
+    "chapter": 11,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Valuing the best available choice",
+    "mathematical_page": 179,
+    "lean_page": 180,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2470,
+    "argument_line": 2472,
+    "declaration": "C33.iBReward",
+    "declaration_line": 2475,
+    "earlier_theorems_referenced": [
+      "C33.iBClique"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "11.5",
+    "chapter": 11,
+    "section": 5,
+    "category": "Theorem",
+    "title": "A real simplex on one clique",
+    "mathematical_page": 181,
+    "lean_page": 182,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2500,
+    "argument_line": 2502,
+    "declaration": "C33.iBSimplex",
+    "declaration_line": 2505,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "11.6",
+    "chapter": 11,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Charging a score to overlapping cliques",
+    "mathematical_page": 183,
+    "lean_page": 184,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2529,
+    "argument_line": 2535,
+    "declaration": "C33.iBCharge",
+    "declaration_line": 2538,
+    "earlier_theorems_referenced": [
+      "C33.iBCollect"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "11.7",
+    "chapter": 11,
+    "section": 7,
+    "category": "Exercise",
+    "title": "Four choices at half activity",
+    "mathematical_page": 185,
+    "lean_page": 186,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2566,
+    "argument_line": 2568,
+    "declaration": "C33.iBFourGap",
+    "declaration_line": 2577,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "12.1",
+    "chapter": 12,
+    "section": 1,
+    "category": "Theorem",
+    "title": "Counting incidences along a walk",
+    "mathematical_page": 189,
+    "lean_page": 190,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2616,
+    "argument_line": 2622,
+    "declaration": "C33.iBWalk",
+    "declaration_line": 2631,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "12.2",
+    "chapter": 12,
+    "section": 2,
+    "category": "Theorem",
+    "title": "The total slack of a closed walk",
+    "mathematical_page": 191,
+    "lean_page": 192,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2648,
+    "argument_line": 2654,
+    "declaration": "C33.iBClosed",
+    "declaration_line": 2660,
+    "earlier_theorems_referenced": [
+      "C33.iBWalk"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "12.3",
+    "chapter": 12,
+    "section": 3,
+    "category": "Theorem",
+    "title": "Rounding the odd rim",
+    "mathematical_page": 193,
+    "lean_page": 194,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2685,
+    "argument_line": 2687,
+    "declaration": "C33.iBOddRim",
+    "declaration_line": 2690,
+    "earlier_theorems_referenced": [
+      "C33.iBRound",
+      "C33.iBClosed"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "12.4",
+    "chapter": 12,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Reading the distance from equality",
+    "mathematical_page": 195,
+    "lean_page": 196,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2708,
+    "argument_line": 2714,
+    "declaration": "C33.iBRimGap",
+    "declaration_line": 2717,
+    "earlier_theorems_referenced": [
+      "C33.iBClosed",
+      "C33.iBOddRim"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "12.5",
+    "chapter": 12,
+    "section": 5,
+    "category": "Theorem",
+    "title": "An alternating witness at every odd length",
+    "mathematical_page": 197,
+    "lean_page": 198,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2739,
+    "argument_line": 2741,
+    "declaration": "C33.iBPattern",
+    "declaration_line": 2746,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "12.6",
+    "chapter": 12,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Lifting the rim to a wheel",
+    "mathematical_page": 199,
+    "lean_page": 200,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2777,
+    "argument_line": 2783,
+    "declaration": "C33.iBWheel",
+    "declaration_line": 2786,
+    "earlier_theorems_referenced": [
+      "C33.iBOddRim"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "12.7",
+    "chapter": 12,
+    "section": 7,
+    "category": "Exercise",
+    "title": "How much the five-wheel row adds",
+    "mathematical_page": 201,
+    "lean_page": 202,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2810,
+    "argument_line": 2812,
+    "declaration": "C33.iBPentagon",
+    "declaration_line": 2815,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "13.1",
+    "chapter": 13,
+    "section": 1,
+    "category": "Theorem",
+    "title": "Testing a unit of supply",
+    "mathematical_page": 205,
+    "lean_page": 206,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2854,
+    "argument_line": 2858,
+    "declaration": "C33.iCUnit",
+    "declaration_line": 2864,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "13.2",
+    "chapter": 13,
+    "section": 2,
+    "category": "Theorem",
+    "title": "The incidence identity",
+    "mathematical_page": 207,
+    "lean_page": 208,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2884,
+    "argument_line": 2886,
+    "declaration": "C33.iCIncidence",
+    "declaration_line": 2897,
+    "earlier_theorems_referenced": [
+      "C33.iCUnit"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "13.3",
+    "chapter": 13,
+    "section": 3,
+    "category": "Theorem",
+    "title": "The consistency check on balances",
+    "mathematical_page": 209,
+    "lean_page": 210,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2920,
+    "argument_line": 2922,
+    "declaration": "C33.iCConserve",
+    "declaration_line": 2925,
+    "earlier_theorems_referenced": [
+      "C33.iCIncidence"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "13.4",
+    "chapter": 13,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Differences of shipment plans",
+    "mathematical_page": 211,
+    "lean_page": 212,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2944,
+    "argument_line": 2948,
+    "declaration": "C33.iCMix",
+    "declaration_line": 2951,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "13.5",
+    "chapter": 13,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Reading an individual arc",
+    "mathematical_page": 213,
+    "lean_page": 214,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2971,
+    "argument_line": 2973,
+    "declaration": "C33.iCArc",
+    "declaration_line": 2976,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "13.6",
+    "chapter": 13,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Integer balances on a cut",
+    "mathematical_page": 215,
+    "lean_page": 216,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 2995,
+    "argument_line": 2999,
+    "declaration": "C33.iCCutInt",
+    "declaration_line": 3010,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "13.7",
+    "chapter": 13,
+    "section": 7,
+    "category": "Exercise",
+    "title": "An isolating cut",
+    "mathematical_page": 217,
+    "lean_page": 218,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3028,
+    "argument_line": 3030,
+    "declaration": "C33.iCIsolate",
+    "declaration_line": 3033,
+    "earlier_theorems_referenced": [
+      "C33.iCCutInt"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "14.1",
+    "chapter": 14,
+    "section": 1,
+    "category": "Theorem",
+    "title": "The contribution of one crossing",
+    "mathematical_page": 221,
+    "lean_page": 222,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3078,
+    "argument_line": 3082,
+    "declaration": "C33.iCCharge",
+    "declaration_line": 3085,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "14.2",
+    "chapter": 14,
+    "section": 2,
+    "category": "Theorem",
+    "title": "The cut upper bound",
+    "mathematical_page": 223,
+    "lean_page": 224,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3105,
+    "argument_line": 3107,
+    "declaration": "C33.iCUpper",
+    "declaration_line": 3118,
+    "earlier_theorems_referenced": [
+      "C33.iCCharge"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "14.3",
+    "chapter": 14,
+    "section": 3,
+    "category": "Theorem",
+    "title": "Equality at the boundary",
+    "mathematical_page": 225,
+    "lean_page": 226,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3141,
+    "argument_line": 3143,
+    "declaration": "C33.iCTight",
+    "declaration_line": 3146,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "14.4",
+    "chapter": 14,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Feasibility and the certificate gap",
+    "mathematical_page": 227,
+    "lean_page": 228,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3176,
+    "argument_line": 3178,
+    "declaration": "C33.iCGap",
+    "declaration_line": 3181,
+    "earlier_theorems_referenced": [
+      "C33.iCUpper"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "14.5",
+    "chapter": 14,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Which moves can leave a set?",
+    "mathematical_page": 229,
+    "lean_page": 230,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3208,
+    "argument_line": 3210,
+    "declaration": "C33.iCClosed",
+    "declaration_line": 3218,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "14.6",
+    "chapter": 14,
+    "section": 6,
+    "category": "Theorem",
+    "title": "The cut found by reachability",
+    "mathematical_page": 231,
+    "lean_page": 232,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3244,
+    "argument_line": 3246,
+    "declaration": "C33.iCReach",
+    "declaration_line": 3249,
+    "earlier_theorems_referenced": [
+      "C33.iCTight",
+      "C33.iCClosed"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "14.7",
+    "chapter": 14,
+    "section": 7,
+    "category": "Exercise",
+    "title": "A crossing in the wrong direction",
+    "mathematical_page": 233,
+    "lean_page": 234,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3283,
+    "argument_line": 3285,
+    "declaration": "C33.iCReturn",
+    "declaration_line": 3288,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "15.1",
+    "chapter": 15,
+    "section": 1,
+    "category": "Theorem",
+    "title": "Signed transfers avoiding a chosen arc",
+    "mathematical_page": 237,
+    "lean_page": 238,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3335,
+    "argument_line": 3337,
+    "declaration": "C33.iCStay",
+    "declaration_line": 3346,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "15.2",
+    "chapter": 15,
+    "section": 2,
+    "category": "Theorem",
+    "title": "Joining available transfers",
+    "mathematical_page": 239,
+    "lean_page": 240,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3362,
+    "argument_line": 3366,
+    "declaration": "C33.iCJoin",
+    "declaration_line": 3369,
+    "earlier_theorems_referenced": [
+      "C33.iCMix"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "15.3",
+    "chapter": 15,
+    "section": 3,
+    "category": "Theorem",
+    "title": "Using an arc in either orientation",
+    "mathematical_page": 241,
+    "lean_page": 242,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3391,
+    "argument_line": 3395,
+    "declaration": "C33.iCEdge",
+    "declaration_line": 3398,
+    "earlier_theorems_referenced": [
+      "C33.iCArc"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "15.4",
+    "chapter": 15,
+    "section": 4,
+    "category": "Theorem",
+    "title": "A rigid support forbids a detour",
+    "mathematical_page": 243,
+    "lean_page": 244,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3431,
+    "argument_line": 3433,
+    "declaration": "C33.iCNoBypass",
+    "declaration_line": 3441,
+    "earlier_theorems_referenced": [
+      "C33.iCMix",
+      "C33.iCArc"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "15.5",
+    "chapter": 15,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Constructing an isolating cut",
+    "mathematical_page": 245,
+    "lean_page": 246,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3468,
+    "argument_line": 3470,
+    "declaration": "C33.iCSeparate",
+    "declaration_line": 3473,
+    "earlier_theorems_referenced": [
+      "C33.iCStay",
+      "C33.iCJoin",
+      "C33.iCEdge",
+      "C33.iCNoBypass"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "15.6",
+    "chapter": 15,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Integrality from independence",
+    "mathematical_page": 247,
+    "lean_page": 248,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3497,
+    "argument_line": 3501,
+    "declaration": "C33.iCInteger",
+    "declaration_line": 3504,
+    "earlier_theorems_referenced": [
+      "C33.iCIsolate",
+      "C33.iCSeparate"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "15.7",
+    "chapter": 15,
+    "section": 7,
+    "category": "Exercise",
+    "title": "Uniqueness on a prescribed support",
+    "mathematical_page": 249,
+    "lean_page": 250,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3523,
+    "argument_line": 3525,
+    "declaration": "C33.iCUnique",
+    "declaration_line": 3528,
+    "earlier_theorems_referenced": [
+      "C33.iCMix"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "16.1",
+    "chapter": 16,
+    "section": 1,
+    "category": "Theorem",
+    "title": "Fitting a signed direction inside the support",
+    "mathematical_page": 253,
+    "lean_page": 254,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3568,
+    "argument_line": 3570,
+    "declaration": "C33.iCScale",
+    "declaration_line": 3573,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "16.2",
+    "chapter": 16,
+    "section": 2,
+    "category": "Theorem",
+    "title": "A vertex has rigid support",
+    "mathematical_page": 255,
+    "lean_page": 256,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3605,
+    "argument_line": 3609,
+    "declaration": "C33.iCIndependent",
+    "declaration_line": 3617,
+    "earlier_theorems_referenced": [
+      "C33.iCScale"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "16.3",
+    "chapter": 16,
+    "section": 3,
+    "category": "Theorem",
+    "title": "A table as a directed network",
+    "mathematical_page": 257,
+    "lean_page": 258,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3645,
+    "argument_line": 3649,
+    "declaration": "C33.iCTable",
+    "declaration_line": 3658,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "16.4",
+    "chapter": 16,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Integral margins as signed balances",
+    "mathematical_page": 259,
+    "lean_page": 260,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3679,
+    "argument_line": 3681,
+    "declaration": "C33.iCMargins",
+    "declaration_line": 3684,
+    "earlier_theorems_referenced": [
+      "C33.iCTable"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "16.5",
+    "chapter": 16,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Integral transportation vertices",
+    "mathematical_page": 261,
+    "lean_page": 262,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3704,
+    "argument_line": 3708,
+    "declaration": "C33.iCTransport",
+    "declaration_line": 3711,
+    "earlier_theorems_referenced": [
+      "C33.iCInteger",
+      "C33.iCIndependent",
+      "C33.iCMargins"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "16.6",
+    "chapter": 16,
+    "section": 6,
+    "category": "Theorem",
+    "title": "A four-cell exchange",
+    "mathematical_page": 263,
+    "lean_page": 264,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3732,
+    "argument_line": 3734,
+    "declaration": "C33.iCCycle",
+    "declaration_line": 3746,
+    "earlier_theorems_referenced": [
+      "C33.iCMix",
+      "C33.iCArc"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "16.7",
+    "chapter": 16,
+    "section": 7,
+    "category": "Exercise",
+    "title": "Detecting a nonvertex from a rectangle",
+    "mathematical_page": 265,
+    "lean_page": 266,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3763,
+    "argument_line": 3765,
+    "declaration": "C33.iCPositiveRect",
+    "declaration_line": 3768,
+    "earlier_theorems_referenced": [
+      "C33.iCIndependent",
+      "C33.iCCycle"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "17.1",
+    "chapter": 17,
+    "section": 1,
+    "category": "Theorem",
+    "title": "Charging both endpoints",
+    "mathematical_page": 269,
+    "lean_page": 270,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3814,
+    "argument_line": 3820,
+    "declaration": "C33.iCPrice",
+    "declaration_line": 3826,
+    "earlier_theorems_referenced": [
+      "C33.iCTable"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "17.2",
+    "chapter": 17,
+    "section": 2,
+    "category": "Theorem",
+    "title": "Weak duality for a weighted matching",
+    "mathematical_page": 271,
+    "lean_page": 272,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3850,
+    "argument_line": 3854,
+    "declaration": "C33.iCCover",
+    "declaration_line": 3857,
+    "earlier_theorems_referenced": [
+      "C33.iCPrice"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "17.3",
+    "chapter": 17,
+    "section": 3,
+    "category": "Theorem",
+    "title": "Equality by complementary conditions",
+    "mathematical_page": 273,
+    "lean_page": 274,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3890,
+    "argument_line": 3892,
+    "declaration": "C33.iCCoverTight",
+    "declaration_line": 3895,
+    "earlier_theorems_referenced": [
+      "C33.iCPrice"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "17.4",
+    "chapter": 17,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Comparing a matching with a cover",
+    "mathematical_page": 275,
+    "lean_page": 276,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3920,
+    "argument_line": 3924,
+    "declaration": "C33.iCCoverWins",
+    "declaration_line": 3927,
+    "earlier_theorems_referenced": [
+      "C33.iCCover"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "17.5",
+    "chapter": 17,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Counting a saturated side",
+    "mathematical_page": 277,
+    "lean_page": 278,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3951,
+    "argument_line": 3953,
+    "declaration": "C33.iCFullRows",
+    "declaration_line": 3956,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "17.6",
+    "chapter": 17,
+    "section": 6,
+    "category": "Theorem",
+    "title": "The neighborhood obstruction",
+    "mathematical_page": 279,
+    "lean_page": 280,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 3972,
+    "argument_line": 3974,
+    "declaration": "C33.iCHall",
+    "declaration_line": 3977,
+    "earlier_theorems_referenced": [
+      "C33.iCCover",
+      "C33.iCFullRows"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "17.7",
+    "chapter": 17,
+    "section": 7,
+    "category": "Exercise",
+    "title": "What remains after a unit entry?",
+    "mathematical_page": 281,
+    "lean_page": 282,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4010,
+    "argument_line": 4012,
+    "declaration": "C33.iCOnly",
+    "declaration_line": 4015,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "18.1",
+    "chapter": 18,
+    "section": 1,
+    "category": "Theorem",
+    "title": "Finding a unit in a row",
+    "mathematical_page": 285,
+    "lean_page": 286,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4052,
+    "argument_line": 4056,
+    "declaration": "C33.iCFind",
+    "declaration_line": 4059,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "18.2",
+    "chapter": 18,
+    "section": 2,
+    "category": "Theorem",
+    "title": "Collision of selected jobs",
+    "mathematical_page": 287,
+    "lean_page": 288,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4088,
+    "argument_line": 4092,
+    "declaration": "C33.iCSelect",
+    "declaration_line": 4095,
+    "earlier_theorems_referenced": [
+      "C33.iCOnly"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "18.3",
+    "chapter": 18,
+    "section": 3,
+    "category": "Theorem",
+    "title": "Every assignment vertex is a roster",
+    "mathematical_page": 289,
+    "lean_page": 290,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4116,
+    "argument_line": 4120,
+    "declaration": "C33.iCRoster",
+    "declaration_line": 4123,
+    "earlier_theorems_referenced": [
+      "C33.iCTransport",
+      "C33.iCOnly",
+      "C33.iCFind",
+      "C33.iCSelect"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "18.4",
+    "chapter": 18,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Building a feasible table from a permutation",
+    "mathematical_page": 291,
+    "lean_page": 292,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4152,
+    "argument_line": 4156,
+    "declaration": "C33.iCFeasible",
+    "declaration_line": 4163,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "18.5",
+    "chapter": 18,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Prices below costs",
+    "mathematical_page": 293,
+    "lean_page": 294,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4185,
+    "argument_line": 4191,
+    "declaration": "C33.iCLower",
+    "declaration_line": 4194,
+    "earlier_theorems_referenced": [
+      "C33.iCPrice"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "18.6",
+    "chapter": 18,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Certifying an integral optimum",
+    "mathematical_page": 295,
+    "lean_page": 296,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4215,
+    "argument_line": 4219,
+    "declaration": "C33.iCOptimal",
+    "declaration_line": 4222,
+    "earlier_theorems_referenced": [
+      "C33.iCPrice",
+      "C33.iCFeasible",
+      "C33.iCLower"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "18.7",
+    "chapter": 18,
+    "section": 7,
+    "category": "Exercise",
+    "title": "Changing the cost baseline",
+    "mathematical_page": 297,
+    "lean_page": 298,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4253,
+    "argument_line": 4257,
+    "declaration": "C33.iCShift",
+    "declaration_line": 4260,
+    "earlier_theorems_referenced": [
+      "C33.iCPrice"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "19.1",
+    "chapter": 19,
+    "section": 1,
+    "category": "Theorem",
+    "title": "A finite portfolio of rows",
+    "mathematical_page": 301,
+    "lean_page": 302,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4307,
+    "argument_line": 4311,
+    "declaration": "C33.iDPortfolio",
+    "declaration_line": 4321,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "19.2",
+    "chapter": 19,
+    "section": 2,
+    "category": "Theorem",
+    "title": "Weak duality with a constant",
+    "mathematical_page": 303,
+    "lean_page": 304,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4339,
+    "argument_line": 4341,
+    "declaration": "C33.iDWeak",
+    "declaration_line": 4344,
+    "earlier_theorems_referenced": [
+      "C33.iDPortfolio"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "19.3",
+    "chapter": 19,
+    "section": 3,
+    "category": "Theorem",
+    "title": "Reading the duality gap",
+    "mathematical_page": 305,
+    "lean_page": 306,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4364,
+    "argument_line": 4370,
+    "declaration": "C33.iDGap",
+    "declaration_line": 4373,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "19.4",
+    "chapter": 19,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Pricing a single unused resource",
+    "mathematical_page": 307,
+    "lean_page": 308,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4391,
+    "argument_line": 4395,
+    "declaration": "C33.iDOneSlack",
+    "declaration_line": 4398,
+    "earlier_theorems_referenced": [
+      "C33.iDGap"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "19.5",
+    "chapter": 19,
+    "section": 5,
+    "category": "Theorem",
+    "title": "When a positive price forces equality",
+    "mathematical_page": 309,
+    "lean_page": 310,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4423,
+    "argument_line": 4425,
+    "declaration": "C33.iDTight",
+    "declaration_line": 4428,
+    "earlier_theorems_referenced": [
+      "C33.iDOneSlack"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "19.6",
+    "chapter": 19,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Certifying inconsistency by prices",
+    "mathematical_page": 311,
+    "lean_page": 312,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4450,
+    "argument_line": 4452,
+    "declaration": "C33.iDConflict",
+    "declaration_line": 4455,
+    "earlier_theorems_referenced": [
+      "C33.iDPortfolio"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "19.7",
+    "chapter": 19,
+    "section": 7,
+    "category": "Exercise",
+    "title": "Two prices in a blending plant",
+    "mathematical_page": 313,
+    "lean_page": 314,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4472,
+    "argument_line": 4474,
+    "declaration": "C33.iDBlend",
+    "declaration_line": 4477,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "20.1",
+    "chapter": 20,
+    "section": 1,
+    "category": "Theorem",
+    "title": "From a price surplus to a penalty",
+    "mathematical_page": 317,
+    "lean_page": 318,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4518,
+    "argument_line": 4522,
+    "declaration": "C33.iDPenalty",
+    "declaration_line": 4525,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "20.2",
+    "chapter": 20,
+    "section": 2,
+    "category": "Theorem",
+    "title": "Strict exclusion at a lower bound",
+    "mathematical_page": 319,
+    "lean_page": 320,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4551,
+    "argument_line": 4553,
+    "declaration": "C33.iDFix",
+    "declaration_line": 4556,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "20.3",
+    "chapter": 20,
+    "section": 3,
+    "category": "Theorem",
+    "title": "What happens on the boundary",
+    "mathematical_page": 321,
+    "lean_page": 322,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4575,
+    "argument_line": 4577,
+    "declaration": "C33.iDImprove",
+    "declaration_line": 4580,
+    "earlier_theorems_referenced": [
+      "C33.iDFix"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "20.4",
+    "chapter": 20,
+    "section": 4,
+    "category": "Theorem",
+    "title": "A penalty at the upper endpoint",
+    "mathematical_page": 323,
+    "lean_page": 324,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4597,
+    "argument_line": 4599,
+    "declaration": "C33.iDUpper",
+    "declaration_line": 4602,
+    "earlier_theorems_referenced": [
+      "C33.iDFix"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "20.5",
+    "chapter": 20,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Several activities sharing one gap",
+    "mathematical_page": 325,
+    "lean_page": 326,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4624,
+    "argument_line": 4628,
+    "declaration": "C33.iDGroup",
+    "declaration_line": 4631,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "20.6",
+    "chapter": 20,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Paying for omitted alternatives",
+    "mathematical_page": 327,
+    "lean_page": 328,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4653,
+    "argument_line": 4655,
+    "declaration": "C33.iDRestore",
+    "declaration_line": 4658,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "20.7",
+    "chapter": 20,
+    "section": 7,
+    "category": "Exercise",
+    "title": "A tie that disappears",
+    "mathematical_page": 329,
+    "lean_page": 330,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4678,
+    "argument_line": 4680,
+    "declaration": "C33.iDTie",
+    "declaration_line": 4683,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "21.1",
+    "chapter": 21,
+    "section": 1,
+    "category": "Theorem",
+    "title": "Which endpoint pays for an error?",
+    "mathematical_page": 333,
+    "lean_page": 334,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4723,
+    "argument_line": 4725,
+    "declaration": "C33.iDEndpoint",
+    "declaration_line": 4730,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "21.2",
+    "chapter": 21,
+    "section": 2,
+    "category": "Theorem",
+    "title": "The exact support of a box",
+    "mathematical_page": 335,
+    "lean_page": 336,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4748,
+    "argument_line": 4752,
+    "declaration": "C33.iDCorner",
+    "declaration_line": 4755,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "21.3",
+    "chapter": 21,
+    "section": 3,
+    "category": "Theorem",
+    "title": "A corrected inequality",
+    "mathematical_page": 337,
+    "lean_page": 338,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4783,
+    "argument_line": 4787,
+    "declaration": "C33.iDSafe",
+    "declaration_line": 4790,
+    "earlier_theorems_referenced": [
+      "C33.iDEndpoint"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "21.4",
+    "chapter": 21,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Paying for uncertainty in the error",
+    "mathematical_page": 339,
+    "lean_page": 340,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4814,
+    "argument_line": 4816,
+    "declaration": "C33.iDUncertain",
+    "declaration_line": 4819,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "21.5",
+    "chapter": 21,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Why finite bounds matter",
+    "mathematical_page": 341,
+    "lean_page": 342,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4837,
+    "argument_line": 4839,
+    "declaration": "C33.iDNoCap",
+    "declaration_line": 4842,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "21.6",
+    "chapter": 21,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Comparing a nested pair of boxes",
+    "mathematical_page": 343,
+    "lean_page": 344,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4861,
+    "argument_line": 4865,
+    "declaration": "C33.iDNested",
+    "declaration_line": 4868,
+    "earlier_theorems_referenced": [
+      "C33.iDEndpoint"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "21.7",
+    "chapter": 21,
+    "section": 7,
+    "category": "Exercise",
+    "title": "The last integer below a ceiling",
+    "mathematical_page": 345,
+    "lean_page": 346,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4882,
+    "argument_line": 4884,
+    "declaration": "C33.iDHundredths",
+    "declaration_line": 4887,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "22.1",
+    "chapter": 22,
+    "section": 1,
+    "category": "Theorem",
+    "title": "Sending a competitor forward",
+    "mathematical_page": 349,
+    "lean_page": 350,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4922,
+    "argument_line": 4924,
+    "declaration": "C33.iDSend",
+    "declaration_line": 4932,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "22.2",
+    "chapter": 22,
+    "section": 2,
+    "category": "Theorem",
+    "title": "Composing a sequence of reductions",
+    "mathematical_page": 351,
+    "lean_page": 352,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4951,
+    "argument_line": 4953,
+    "declaration": "C33.iDCompose",
+    "declaration_line": 4956,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "22.3",
+    "chapter": 22,
+    "section": 3,
+    "category": "Theorem",
+    "title": "Recovering an optimal witness",
+    "mathematical_page": 353,
+    "lean_page": 354,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 4976,
+    "argument_line": 4978,
+    "declaration": "C33.iDRecover",
+    "declaration_line": 4981,
+    "earlier_theorems_referenced": [
+      "C33.iDSend"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "22.4",
+    "chapter": 22,
+    "section": 4,
+    "category": "Theorem",
+    "title": "Eliminating a complementary count",
+    "mathematical_page": 355,
+    "lean_page": 356,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5004,
+    "argument_line": 5008,
+    "declaration": "C33.iDEliminate",
+    "declaration_line": 5011,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "22.5",
+    "chapter": 22,
+    "section": 5,
+    "category": "Theorem",
+    "title": "The constant that accompanies a column",
+    "mathematical_page": 357,
+    "lean_page": 358,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5032,
+    "argument_line": 5036,
+    "declaration": "C33.iDOffset",
+    "declaration_line": 5039,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "22.6",
+    "chapter": 22,
+    "section": 6,
+    "category": "Theorem",
+    "title": "The missing congruence",
+    "mathematical_page": 359,
+    "lean_page": 360,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5055,
+    "argument_line": 5057,
+    "declaration": "C33.iDParity",
+    "declaration_line": 5060,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "22.7",
+    "chapter": 22,
+    "section": 7,
+    "category": "Exercise",
+    "title": "Auditing an elimination",
+    "mathematical_page": 361,
+    "lean_page": 362,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5076,
+    "argument_line": 5078,
+    "declaration": "C33.iDOddList",
+    "declaration_line": 5081,
+    "earlier_theorems_referenced": [
+      "C33.iDParity"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "23.1",
+    "chapter": 23,
+    "section": 1,
+    "category": "Theorem",
+    "title": "The two sides of an integer test",
+    "mathematical_page": 365,
+    "lean_page": 366,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5119,
+    "argument_line": 5121,
+    "declaration": "C33.iDSplit",
+    "declaration_line": 5124,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "23.2",
+    "chapter": 23,
+    "section": 2,
+    "category": "Theorem",
+    "title": "The ceiling stored by a tree",
+    "mathematical_page": 367,
+    "lean_page": 368,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5139,
+    "argument_line": 5141,
+    "declaration": "C33.iDReadLe",
+    "declaration_line": 5157,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "23.3",
+    "chapter": 23,
+    "section": 3,
+    "category": "Theorem",
+    "title": "Empty leaves and valid labels",
+    "mathematical_page": 369,
+    "lean_page": 370,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5176,
+    "argument_line": 5178,
+    "declaration": "C33.iDEmpty",
+    "declaration_line": 5188,
+    "earlier_theorems_referenced": [],
+    "axioms": [],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "23.4",
+    "chapter": 23,
+    "section": 4,
+    "category": "Theorem",
+    "title": "A local bound along the path",
+    "mathematical_page": 371,
+    "lean_page": 372,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5204,
+    "argument_line": 5206,
+    "declaration": "C33.iDPath",
+    "declaration_line": 5209,
+    "earlier_theorems_referenced": [
+      "C33.iDSplit"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "23.5",
+    "chapter": 23,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Closing the root",
+    "mathematical_page": 373,
+    "lean_page": 374,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5234,
+    "argument_line": 5236,
+    "declaration": "C33.iDRoot",
+    "declaration_line": 5239,
+    "earlier_theorems_referenced": [
+      "C33.iDReadLe",
+      "C33.iDPath"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "23.6",
+    "chapter": 23,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Adding a primal witness",
+    "mathematical_page": 375,
+    "lean_page": 376,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5255,
+    "argument_line": 5257,
+    "declaration": "C33.iDMatch",
+    "declaration_line": 5260,
+    "earlier_theorems_referenced": [
+      "C33.iDRoot"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "23.7",
+    "chapter": 23,
+    "section": 7,
+    "category": "Exercise",
+    "title": "An unreachable large label",
+    "mathematical_page": 377,
+    "lean_page": 378,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5276,
+    "argument_line": 5278,
+    "declaration": "C33.iDLoose",
+    "declaration_line": 5281,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "24.1",
+    "chapter": 24,
+    "section": 1,
+    "category": "Theorem",
+    "title": "The best divisible plan",
+    "mathematical_page": 381,
+    "lean_page": 382,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5323,
+    "argument_line": 5325,
+    "declaration": "C33.iDFactoryLP",
+    "declaration_line": 5328,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "24.2",
+    "chapter": 24,
+    "section": 2,
+    "category": "Theorem",
+    "title": "The high A branch",
+    "mathematical_page": 383,
+    "lean_page": 384,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5348,
+    "argument_line": 5350,
+    "declaration": "C33.iDHigh",
+    "declaration_line": 5359,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "24.3",
+    "chapter": 24,
+    "section": 3,
+    "category": "Theorem",
+    "title": "The small output rectangle",
+    "mathematical_page": 385,
+    "lean_page": 386,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5376,
+    "argument_line": 5378,
+    "declaration": "C33.iDLow",
+    "declaration_line": 5381,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "24.4",
+    "chapter": 24,
+    "section": 4,
+    "category": "Theorem",
+    "title": "The remaining region",
+    "mathematical_page": 387,
+    "lean_page": 388,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5400,
+    "argument_line": 5402,
+    "declaration": "C33.iDTall",
+    "declaration_line": 5405,
+    "earlier_theorems_referenced": [],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "24.5",
+    "chapter": 24,
+    "section": 5,
+    "category": "Theorem",
+    "title": "Assembling the three leaves",
+    "mathematical_page": 389,
+    "lean_page": 390,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5425,
+    "argument_line": 5427,
+    "declaration": "C33.iDPlantProof",
+    "declaration_line": 5435,
+    "earlier_theorems_referenced": [
+      "C33.iDHigh",
+      "C33.iDLow",
+      "C33.iDTall"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "24.6",
+    "chapter": 24,
+    "section": 6,
+    "category": "Theorem",
+    "title": "Closing the gap",
+    "mathematical_page": 391,
+    "lean_page": 392,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5458,
+    "argument_line": 5460,
+    "declaration": "C33.iDFactory",
+    "declaration_line": 5463,
+    "earlier_theorems_referenced": [
+      "C33.iDMatch",
+      "C33.iDHigh",
+      "C33.iDLow",
+      "C33.iDTall",
+      "C33.iDPlantProof"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  },
+  {
+    "id": "24.7",
+    "chapter": 24,
+    "section": 7,
+    "category": "Exercise",
+    "title": "Changing the value of A",
+    "mathematical_page": 393,
+    "lean_page": 394,
+    "source": "MathBooks/Research/C33.lean",
+    "statement_line": 5491,
+    "argument_line": 5493,
+    "declaration": "C33.iDPriceRange",
+    "declaration_line": 5496,
+    "earlier_theorems_referenced": [
+      "C33.iDLow"
+    ],
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "kernel_checked": true,
+    "correspondence": "Paired in source. No independent certification of prose equivalence."
+  }
+]

@@ -2,7 +2,7 @@
 
 For each entry, open the numbered argument in [the book](../C26.lean). The second column names the inline theorem. In the third column, `Fit.plane` means `C26.Fit.plane` in [Fit.lean](C26Lab/Fit.lean). Names follow the same convention in every companion module.
 
-These 398 entries record an initial comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. Several entries explicitly record partial correspondence, and unnumbered obligations still require a complete inventory. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
+These 454 entries record an initial comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. Several entries explicitly record partial correspondence, and unnumbered obligations still require a complete inventory. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
 
 The scalar results use Lean's standard algebraic interfaces. For instance a statement quantified over an ordered field applies to real arithmetic given those instances. This project does not construct the real numbers. Running [verify.py](verify.py) checks both sets of names, the order of statements and arguments, and axiom dependencies. Mathematical correspondence requires reading the hypotheses and the conclusion.
 
@@ -241,10 +241,66 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 19.19 | `matrix_operator_markov` | Inline only | On a finite measure space with integrable squared Frobenius loss, the measure of operator error greater than ε>0 is at most the integral of that loss divided by ε². |
 | 19.20 | `leverage_gram_operator_risk` | Inline only | With positive rank and draw count and independent leverage sampling, the probability of operator error greater than ε>0 is at most r(r−1)/(sε²). |
 | 19.21 | `rsMarkov` | `Sampling.markov`, `Sampling.markov_budget` | For r=100, ε=1/4 and risk tolerance 1/100, find the least integer sample count certified by this estimate. |
-| 20.1 | `rsDerivative` | `Sampling.derivative`, `Sampling.slope` | Check the rational derivative difference with positive denominator and the slope bound on the unit interval. Differentiation of the logarithm and integration remain external. |
-| 20.2 | `rsDominance` | `Sampling.leverage_rule`, `Sampling.uniform_rule`, `Sampling.coverage_rule` | Compute the ratio for a positive leverage score. For uniform draws the supplied maximum defines coherence. Under a positive coverage factor the per-row bound holds on the positive support. |
-| 20.3 | `rsChernoffCount` | `Sampling.both_tails`, `Sampling.exponential`, `Sampling.ten`, `Sampling.leverage_budget` | The matrix tail estimates and exponent comparisons are inputs. One hundred tangent steps yield the bound on the exponential at one. The supplied exponential laws then certify 48000 draws and the factor of 330. |
-| 20.4 | `rsAllocate` | `Sampling.two_pass` | Average the conditional failure probabilities over finite first-pass histories. On a bad history pay at most one. Fresh sampling is used to justify the supplied conditional bounds. |
+| 20.1 | `exp_chord` | Inline only | For any real tilt θ, positive R, and 0≤x≤R, exp(θx)≤1+x(exp(θR)−1)/R. |
+| 20.2 | `exp_in_eigenbasis` | Inline only | For a real symmetric matrix A, the matrix exponential of θA is diagonal in an orthonormal eigenbasis of A, with entries exp(θλᵢ). |
+| 20.3 | `trace_exp_eigenvalues` | Inline only | The trace of exp(θA) is ∑ᵢ exp(θλᵢ). |
+| 20.4 | `trace_exp_bounds_eigenvalue` | Inline only | If θt≤θλᵢ for one eigenvalue, then exp(θt)≤tr exp(θA). |
+| 20.5 | `exp_chord_psd` | Inline only | If A is real symmetric with eigenvalues between 0 and R, the difference I+(exp(θR)−1)A/R−exp(θA) is positive semidefinite. |
+| 20.6 | `exp_is_psd` | Inline only | The exponential of any real multiple of a real symmetric matrix is positive semidefinite. |
+| 20.7 | `trace_product_nonneg` | Inline only | For positive semidefinite A and B, tr(AB)≥0. |
+| 20.8 | `trace_product_mono` | Inline only | If A and C−B are positive semidefinite, then tr(AB)≤tr(AC). |
+| 20.9 | `weighted_exponential_chord` | Inline only | For a finite table of symmetric matrices with spectrum between 0 and R, take nonnegative weights summing to one. If their weighted mean is mI, the weighted mean of exp(θX) is bounded in quadratic form order by (1+m(exp(θR)−1)/R)I. |
+| 20.10 | `trace_step_of_exponential_chord` | Inline only | For fixed symmetric H, assume the weighted exponential mean is at most αI in quadratic form order. Assume also the Golden–Thompson trace comparison for H and each θXᵢ. The weighted trace after one draw is at most α tr exp(H). |
+| 20.11 | `trace_read_average_bound` | Inline only | Inducts on the number of reads using the one-step trace comparison for symmetric accumulators. Golden–Thompson enters as an explicit premise in this lemma and is supplied in 20.50. |
+| 20.12 | `trace_growth_scalar_bound` | Inline only | For a positive sample count s and R>0 with sR≥1, α=1+(exp(θR)−1)/(sR) is positive and αˢ≤exp((exp(θR)−1)/R). |
+| 20.13 | `row_psd` | Inline only | The row contribution formed from the square-root-scaled row is positive semidefinite. |
+| 20.14 | `sum_rows_is_gram` | Inline only | For a fixed tuple of row labels, the sum of their row contribution matrices is (SW)ᵀ(SW). |
+| 20.15 | `mean_single_row` | Inline only | With orthonormal columns, a positive draw count s, nonnegative weights and support on every positive-score row, the weighted mean of one row contribution is I/s. |
+| 20.16 | `row_trace` | Inline only | With nonnegative weights, the trace of one row contribution is ℓᵢ/(spᵢ), using the total inverse convention. |
+| 20.17 | `row_eigenvalue_cap` | Inline only | If s>0, B≥0 and ℓᵢ≤Bpᵢ, each eigenvalue of the row contribution is at most B/s. |
+| 20.18 | `independent_tuple_law` | Inline only | A finite tuple of independent measurable reads with categorical marginals has their product law. |
+| 20.19 | `product_atom_mass` | Inline only | For normalized nonnegative weights, the product measure of a singleton tuple is the product of its coordinate weights. |
+| 20.20 | `finite_integral_atoms` | Inline only | On a finite space with measurable singletons and finite measure, the integral of any real function is the sum of its values times the singleton masses. |
+| 20.21 | `integrate_independent_tuple` | Inline only | For independent reads with normalized categorical weights, the integral of a real function of the read tuple equals its finite sum with product weights. |
+| 20.22 | `trace_read_average_eq_sum` | Inline only | The recursive trace average equals the finite sum over complete read tuples weighted by the product of their weights. |
+| 20.23 | `rsDerivative` | `Sampling.derivative`, `Sampling.slope` | Checks the cleared square numerator. The real logarithm comparison and both full rate estimates are checked separately in 20.25–20.26. |
+| 20.24 | `upper_log_by_derivative` | Inline only | For x≥0, log(1+x)≥2x/(2+x). |
+| 20.25 | `chernoff_rates` | Inline only | For 0≤ε<1, the lower-tail rate ε+(1−ε)log(1−ε) is at least ε²/2, and the upper-tail rate (1+ε)log(1+ε)−ε is at least ε²/3. |
+| 20.26 | `combine_chernoff_tails` | Inline only | Given the two spectral-rate bounds with common positive R and nonnegative dimension factor r, the union has measure at most 2r exp(−ε²/(3R)). |
+| 20.27 | `chernoff_budget` | Inline only | For positive r, B, δ and ε, a draw count at least 3B log(2r/δ)/ε² makes 2r exp(−sε²/(3B)) at most δ. |
+| 20.28 | `log_twenty_thousand_lt_ten` | Inline only | The natural logarithm of 20,000 is less than 10. |
+| 20.29 | `spectral_band_controls_quadratic` | Inline only | If every eigenvalue of a symmetric operator lies between 1−ε and 1+ε, every quadratic reading differs from the vector's squared norm by at most ε times that norm. |
+| 20.30 | `gram_symmetric` | Inline only | The Euclidean linear map associated with AᵀA is symmetric. |
+| 20.31 | `gram_band_embeds_range` | Inline only | For a frame W with orthonormal columns and sketch S, the closed spectral band from 1−ε to 1+ε for (SW)ᵀ(SW) implies the same squared-length factors for every vector in the column range of W. |
+| 20.32 | `spectral_band_controls_operator` | Inline only | A symmetric operator with all eigenvalues between 1−ε and 1+ε and ε≥0 differs from the identity by at most ε in operator norm. |
+| 20.33 | `gram_operator_risk_from_spectral_tails` | Inline only | Proves failure event inclusion and the rate-to-risk conversion. The actual spectral bounds are supplied in 20.44 and the matrix comparison premise is discharged in 20.50. |
+| 20.34 | `coverage_implies_budget` | Inline only | If r,β>0 and βℓ/r≤p, then ℓ≤(r/β)p. |
+| 20.35 | `uniform_law_score_budget` | Inline only | For a nonempty orthonormal-column frame of positive rank, uniform weights satisfy the score budget B=cr, where c=n times the maximum score divided by rank. |
+| 20.36 | `forty_eight_thousand_budget` | Inline only | At r=B=100, ε=1/4, and s=48,000, the upper risk bound is at most 1/100. |
+| 20.37 | `gram_target_risk_given_matrix_tails` | Inline only | Transforms the logarithmic budget into the real probability target under the given spectral tails. |
+| 20.38 | `bounded_trace_moment_event` | Inline only | Let μ be a finite measure. If a nonnegative integrable f is at least exp(a) on a set A and its integral is at most r exp(b), then μ(A)≤r exp(b−a). |
+| 20.39 | `optimized_trace_upper` | Inline only | Let μ be finite, with R>0 and ε≥0. For each real θ suppose fθ is nonnegative and integrable, and its integral is at most r exp((exp(θR)−1)/R). On a set U suppose fθ≥exp(θ(1+ε)) for θ≥0. Then μ(U)≤r exp(−((1+ε)log(1+ε)−ε)/R). |
+| 20.40 | `optimized_trace_lower` | Inline only | Keep the hypotheses of Theorem 20.39 on μ, R and the family fθ. Take 0≤ε<1. On a set L suppose fθ≥exp(θ(1−ε)) for every θ≤0. Then μ(L)≤r exp(−(ε+(1−ε)log(1−ε))/R). |
+| 20.41 | `trace_moment_of_weighted_gram` | Inline only | Uses the actual product law of the reads, the matrix chord, and the trace recurrence. Takes Golden–Thompson as a premise for the tilted rank-one contribution and any Hermitian partial sum. Result 20.50 supplies it. |
+| 20.42 | `finite_integrable_atoms` | Inline only | Every real function on a finite space with measurable singletons is integrable for a finite measure. |
+| 20.43 | `mean_gram_psd` | Inline only | The actual Gram for the specified nonnegative weights is positive semidefinite on every realized draw tuple. |
+| 20.44 | `conditional_weighted_gram_spectral_tails` | Inline only | Uses a finite integral of the trace exponential and chooses the sign of the tilt separately for the two inclusive spectral events. Golden–Thompson is explicit here. |
+| 20.45 | `matrix_eigenvalues_congr` | Inline only | When symmetric matrices are equal, their eigenvalue functions agree at each index. |
+| 20.46 | `euclidean_eigenvalues_correspond` | Inline only | Every real eigenvalue in the Euclidean map's indexed list occurs in the Hermitian matrix's indexed list. |
+| 20.47 | `conditional_weighted_gram_operator_risk` | Inline only | Transfers the matrix eigenvalues to the Euclidean operator and bounds its strict failure event. Comparison of the trace exponential remains a premise here. |
+| 20.48 | `conditional_leverage_risk_48000` | Inline only | Substitutes the normalized leverage law and the exact real risk estimate. The conditional matrix comparison is discharged in 20.51. |
+| 20.49 | `real_golden_thompson` | Inline only | Transports the complex theorem through the real-to-complex matrix homomorphism; checks Hermitian preservation, continuity, exponential and trace transport. The four attributed support modules are separate imported proofs. |
+| 20.50 | `weighted_gram_operator_risk` | Inline only | Supplies the matrix comparison from 20.49 using the Hermitian property of the real tilted row contribution. The conclusion controls the actual weighted Gram on a common probability law. |
+| 20.51 | `leverage_risk_48000` | Inline only | Supplies the matrix comparison for the normalized leverage distribution. No analytic moment, rate or matrix inequality is passed as a hypothesis. |
+| 20.52 | `gram_operator_band_embeds_range` | Inline only | If (SW)ᵀ(SW) differs from the identity by at most ε in Euclidean operator norm, the sketch preserves squared lengths on the column range of W within the factors 1−ε and 1+ε. |
+| 20.53 | `weighted_embedding_failure` | Inline only | Uses deterministic all-direction capture to compare the strict range failure event with the operator event. The concentration conclusion holds for the actual law. |
+| 20.54 | `rsDominance` | `Sampling.leverage_rule`, `Sampling.uniform_rule`, `Sampling.coverage_rule` | Checks the cleared grid calculation. The real coverage bound is proved separately in 20.34. |
+| 20.55 | `rsChernoffCount` | `Sampling.both_tails`, `Sampling.exponential`, `Sampling.ten`, `Sampling.leverage_budget` | Checks the integer comparison and ratio against the earlier Markov certificate. The real logarithm and tail are checked separately in 20.28 and 20.51. |
+| 20.56 | `weightedRead_measurable` | Inline only | Expands the selected entry over labels and checks measurability of the finite sum, including the total inverse at zero. |
+| 20.57 | `weightedRangeFailure_iff` | Inline only | Identifies the two strict failure events using the orthonormal frame and the exact weighted read formula. |
+| 20.58 | `weightedRangeFailure_measurable` | Inline only | Pulls back the open union of strict coefficient tests through the measurable tuple of sampled rows. |
+| 20.59 | `weightedTwoPassBudget` | Inline only | Constructs the good pilot set and the joint event, proves the fresh weighted bound on every good fiber and combines it with the bad-pilot probability via 15.28. |
+| 20.60 | `rsAllocate` | `Sampling.two_pass` | Checks the cleared additive allocation. The weighted conditional law and product-measure argument for the exercise are proved in 20.59. |
 | 21.1 | `rsBands` | `Coverage.count_axis`, `Coverage.only_three`, `Coverage.example_word`, `Coverage.regroup`, `Coverage.test_axes` | A twelve-letter word realizes all four counts. For arbitrary words on distinct labels the simultaneous quadratic-form inequalities are equivalent to the count bands in the block model. |
 | 21.2 | `rsMissPair` | `Coverage.restrict`, `Coverage.one_missing`, `Coverage.two_missing`, `Coverage.negative`, `Coverage.moments`, `Coverage.support_square`, `Coverage.sandwich` | Enumerating independent words gives exact marginal and joint miss counts. The second-moment and support inequalities yield both risk bounds after clearing the outcome count. |
 | 21.3 | `rsMissBudget` | `Coverage.rational_risk`, `Coverage.necessary` | Invert the fraction over an ordered field, then deduce the integer requirement from the actual missing-word count. The later logarithmic interpretation is separate. |

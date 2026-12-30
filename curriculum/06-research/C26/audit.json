@@ -1,7 +1,7 @@
 {
-  "source_sha256": "9f2b53bfe68c71a7241fe2d220057e54ef3ce9c5ff4742f98ed08e6ac6916843",
+  "source_sha256": "d3c1958aa9e4ddb5595c2321ad656779b1f1d133dd6e0134c1a6758235cde48a",
   "lean": "4.36.0",
-  "theorems": 398,
+  "theorems": 454,
   "dependencies": {
     "C26.cfLossPair": [
       "Classical.choice",
@@ -1105,7 +1105,267 @@
       "Quot.sound",
       "propext"
     ],
+    "C26.exp_chord": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.exp_in_eigenbasis": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trace_exp_eigenvalues": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trace_exp_bounds_eigenvalue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.exp_chord_psd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.exp_is_psd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trace_product_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trace_product_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.weighted_exponential_chord": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trace_step_of_exponential_chord": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trace_read_average_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trace_growth_scalar_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.row_psd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.sum_rows_is_gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.mean_single_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.row_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.row_eigenvalue_cap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.independent_tuple_law": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.product_atom_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.finite_integral_atoms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.integrate_independent_tuple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trace_read_average_eq_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.rsDerivative": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.upper_log_by_derivative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.chernoff_rates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.combine_chernoff_tails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.chernoff_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.log_twenty_thousand_lt_ten": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.spectral_band_controls_quadratic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.gram_symmetric": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.gram_band_embeds_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.spectral_band_controls_operator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.gram_operator_risk_from_spectral_tails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.coverage_implies_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.uniform_law_score_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.forty_eight_thousand_budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.gram_target_risk_given_matrix_tails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.bounded_trace_moment_event": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.optimized_trace_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.optimized_trace_lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trace_moment_of_weighted_gram": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.finite_integrable_atoms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.mean_gram_psd": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.conditional_weighted_gram_spectral_tails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.matrix_eigenvalues_congr": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.euclidean_eigenvalues_correspond": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.conditional_weighted_gram_operator_risk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.conditional_leverage_risk_48000": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.real_golden_thompson": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.weighted_gram_operator_risk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.leverage_risk_48000": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.gram_operator_band_embeds_range": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.weighted_embedding_failure": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -1113,6 +1373,26 @@
       "propext"
     ],
     "C26.rsChernoffCount": [
+      "propext"
+    ],
+    "C26.weightedRead_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.weightedRangeFailure_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.weightedRangeFailure_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.weightedTwoPassBudget": [
+      "Classical.choice",
+      "Quot.sound",
       "propext"
     ],
     "C26.rsAllocate": [

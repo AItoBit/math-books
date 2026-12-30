@@ -29,6 +29,13 @@ def check(src):
             "Mathlib.Probability.Distributions.Bernoulli",
             "Mathlib.Analysis.CStarAlgebra.Matrix",
             "Mathlib.Probability.Moments.Variance",
+            "Mathlib.Algebra.Order.Star.Real",
+            "Mathlib.Analysis.SpecialFunctions.Exponential",
+            "Mathlib.Analysis.Matrix.PosDef",
+            "Mathlib.Analysis.Normed.Algebra.MatrixExponential",
+            "Mathlib.Analysis.Convex.SpecificFunctions.Basic",
+            "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+            "MathBooks.Research.C26Support.GoldenThompsonInequality",
         ]
     assert re.findall(r"^(?:public )?import (.*)$", code, re.M) == imports
     stack, names = [], []

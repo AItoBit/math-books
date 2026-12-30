@@ -1,6 +1,6 @@
 # C26 · Lean 4 formalization
 
-The project checks 398 [book declarations](../C26.lean) and 1277 public companion theorems with Lean 4.36.0 and the pinned Mathlib measure interface. Companion modules use Std. The verifier extracts the shared enumerations and inequalities directly from the printed source in Chapters 11–13 and checks the generated `C26StdKernel.lean` before building. This lets the companion use the exact statements and proof bodies without importing Mathlib instances from the book. The [correspondence table](Correspondence.md) explains where to look for all 398 numbered arguments. Partial correspondences and the inventory of unnumbered results still need work before claiming full formal coverage.
+The project checks 454 [book declarations](../C26.lean) and 1277 public companion theorems with Lean 4.36.0 and the pinned Mathlib measure interface. Companion modules use Std. The verifier extracts the shared enumerations and inequalities directly from the printed source in Chapters 11–13 and checks the generated `C26StdKernel.lean` before building. This lets the companion use the exact statements and proof bodies without importing Mathlib instances from the book. The [correspondence table](Correspondence.md) explains where to look for all 398 numbered arguments. Partial correspondences and the inventory of unnumbered results still need work before claiming full formal coverage.
 
 | Chapters | Modules | Main question |
 | --- | --- | --- |
@@ -90,3 +90,5 @@ example :
 [Supplement axiom report](axioms.txt) · [Book axiom report](../axioms.txt) · [Book proof index](../proofs.md)
 
 The supplemental report lists public theorems in source order. The dependencies of private helpers are included transitively. The audit checks for the standard Lean axioms and detects unfinished proofs through their dependencies. All statements must be read with their actual hypotheses.
+
+The matrix Chernoff proof uses the attributed [Golden–Thompson support modules](../ATLAS/README.md). Lake builds them from the book directory, and the book audit checks their axiom dependencies through the real transfer theorem.

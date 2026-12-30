@@ -18,6 +18,13 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 public import Mathlib.Probability.Distributions.Bernoulli
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Probability.Moments.Variance
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.Matrix.PosDef
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+public import MathBooks.Research.C26Support.GoldenThompsonInequality
 
 set_option doc.verso true
 set_option doc.verso.suggestions false
@@ -7529,25 +7536,630 @@ end
 
 # 20. A simultaneous bound from matrix Chernoff
 
-A direction chosen after the sample may align with the largest error. For an embedding we need every direction at once. The expected Gram matrix is already isotropic. Its summands are positive semidefinite, a hypothesis that gives a particularly effective concentration theorem.
+A direction chosen after the sample may align with the largest error. Controlling errors on a list of coordinate vectors cannot rule out this possibility. We instead control the extreme eigenvalues of the sampled Gram matrix. The trace of a matrix exponential detects either extreme in the appropriate direction, and the expected trace can be bounded because the sampled outer products are independent and positive semidefinite.
 
-## The external input
+We prove the specialization of Tropp's matrix Chernoff bounds for independent draws with a common finite categorical law and an orthonormal frame. The proof begins with a scalar exponential chord, lifts it to positive matrices and iterates a trace bound. The sample may contain repeated labels. Independence concerns the draws, so repetitions are compatible with the calculation. Throughout this chapter I denotes the identity on the coordinate space of the frame. That space has positive dimension in the probability bounds. The zero space is embedded exactly by every sketch.
 
-We use the matrix Chernoff inequalities of Joel Tropp, User-friendly tail bounds for sums of random matrices. Here is the specialization needed below. Suppose independent random real symmetric r by r matrices Xⱼ are positive semidefinite, each bounded above by R times the identity in quadratic form order, and the expected sum is the identity. Take R positive. For 0 < ε < 1, the probability that the least eigenvalue of their sum is below 1−ε is at most
+## From a scalar chord to a trace bound
 
-r exp(−(ε + (1−ε) log(1−ε))/R).
+-/
 
-The probability that the largest eigenvalue exceeds 1+ε is at most
+section
 
-r exp(−((1+ε) log(1+ε) − ε)/R).
+open Matrix Unitary
+open MathlibExt.LinearAlgebra.Matrix.GoldenThompsonWanted
+open scoped ENNReal InnerProductSpace Matrix
 
-These are matrix inequalities. Treating individual entries by scalar concentration and declaring the same dimension factor would skip the central argument. We invoke the cited theorem for this step. The simplifications, the choice of summands and the conversion to a statement on the original data follow here.
+/-!
 
-The first numerator has derivative −log(1−ε), at least ε. The second has derivative log(1+ε), at least 2ε/(2+ε) and hence at least 2ε/3. To see the middle comparison, differentiate log(1+x)−2x/(2+x). Its derivative is x² divided by (1+x)(2+x)². Both original numerators vanish at zero. Integrating the derivative bounds yields ε²/2 and ε²/3 respectively.
+**Theorem 20.1 · The scalar exponential chord.** For any real tilt θ, positive R, and 0≤x≤R, exp(θx)≤1+x(exp(θR)−1)/R.
 
-**Lemma 20.1 · The derivative comparison.** After clearing denominators the numerator in the upper tail derivative comparison is a square.
+**Proof.** Put b=x/R. The number θx is the weighted average of 0 and θR with weights 1−b and b. Convexity of the exponential gives the weighted average of their exponentials as an upper bound. Substituting b gives the displayed expression. This argument applies to a negative tilt as well.
 
-**Proof.** Subtract four times 1+x from the square of 2+x. Constant and linear terms cancel. For nonnegative x the cleared denominator is positive.
+-/
+
+theorem exp_chord (θ R x : ℝ) (hR : 0 < R) (hx0 : 0 ≤ x) (hxR : x ≤ R)
+  :
+    Real.exp (θ*x) ≤ 1 + ((Real.exp (θ*R) - 1)/R)*x := by
+  let b := x/R
+  have b0 : 0 ≤ b := div_nonneg hx0 hR.le
+  have b1 : b ≤ 1 := (div_le_one hR).2 hxR
+  have hb : b*R = x := div_mul_cancel₀ x hR.ne'
+  have h := convexOn_exp.2 (Set.mem_univ (0:ℝ)) (Set.mem_univ (θ*R))
+    (sub_nonneg.mpr b1) b0 (sub_add_cancel 1 b)
+  simp only [smul_eq_mul, mul_zero, zero_add, Real.exp_zero, mul_one]
+    at h
+  have arg : b*(θ*R) = θ*x := by rw [← mul_left_comm θ b R, hb]
+  rw [arg] at h
+  calc
+    Real.exp (θ*x) ≤ 1-b+b*Real.exp (θ*R) := h
+    _ = 1 + ((Real.exp (θ*R) - 1)/R)*x := by dsimp [b]; ring
+
+/-!
+
+**Theorem 20.2 · Exponentiate in an eigenbasis.** For a real symmetric matrix A, the matrix exponential of θA is diagonal in an orthonormal eigenbasis of A, with entries exp(θλᵢ).
+
+**Proof.** Write A as UDUᵀ. The change of basis commutes with scalar multiplication and with matrix powers. It therefore commutes with their convergent exponential series. In the diagonal matrix the series acts entry by entry.
+
+-/
+
+theorem exp_in_eigenbasis {n : Type*} [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℝ) (h : A.IsHermitian) (θ : ℝ) :
+    NormedSpace.exp (θ • A) =
+      conjStarAlgAut ℝ _ h.eigenvectorUnitary
+        (diagonal (fun i => Real.exp (θ*h.eigenvalues i))) := by
+  let F := conjStarAlgAut ℝ (Matrix n n ℝ) h.eigenvectorUnitary
+  have diag : F (diagonal h.eigenvalues) = A := by
+    simpa only [F, Function.comp_def, RCLike.ofReal_real_eq_id, id_eq]
+      using
+      h.spectral_theorem.symm
+  change NormedSpace.exp (θ • A) =
+    F (diagonal (fun i => Real.exp (θ*h.eigenvalues i)))
+  have sd : θ • A = F (diagonal (fun i => θ*h.eigenvalues i)) := by
+    calc
+      θ • A = θ • F (diagonal h.eigenvalues) := congrArg (θ • ·)
+        diag.symm
+      _ = F (θ • diagonal h.eigenvalues) := (map_smul F θ _).symm
+      _ = _ := by rw [← diagonal_smul]; rfl
+  calc
+    NormedSpace.exp (θ • A) = NormedSpace.exp (F (diagonal (fun i =>
+      θ*h.eigenvalues i))) :=
+      congrArg NormedSpace.exp sd
+    _ = F (NormedSpace.exp (diagonal (fun i => θ*h.eigenvalues i))) :=
+      Matrix.exp_units_conj (Unitary.toUnits h.eigenvectorUnitary) _
+    _ = F (diagonal (fun i => Real.exp (θ*h.eigenvalues i))) := by
+      rw [Matrix.exp_diagonal, Pi.exp_def, Real.exp_eq_exp_ℝ]
+
+/-!
+
+**Theorem 20.3 · The trace is the sum of exponentials.** The trace of exp(θA) is ∑ᵢ exp(θλᵢ).
+
+**Proof.** Use the previous diagonalization. Cyclic permutation of factors in the trace brings Uᵀ next to U. Their product is the identity, so we are left with the diagonal sum.
+
+-/
+
+theorem trace_exp_eigenvalues {n : Type*} [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℝ) (h : A.IsHermitian) (θ : ℝ) :
+    (NormedSpace.exp (θ • A)).trace = ∑ i, Real.exp (θ*h.eigenvalues i)
+      := by
+  rw [exp_in_eigenbasis A h θ, conjStarAlgAut_apply, trace_mul_cycle,
+    coe_star_mul_self, one_mul, trace_diagonal]
+
+/-!
+
+**Theorem 20.4 · One eigenvalue detects a violation.** If θt≤θλᵢ for one eigenvalue, then exp(θt)≤tr exp(θA).
+
+**Proof.** Apply monotonicity of the real exponential to the given comparison. The resulting individual exponential is at most the full sum, because every other term is nonnegative.
+
+-/
+
+theorem trace_exp_bounds_eigenvalue {n : Type*} [Fintype n]
+  [DecidableEq n]
+    (A : Matrix n n ℝ) (h : A.IsHermitian) (θ threshold : ℝ)
+    (i : n) (hi : θ*threshold ≤ θ*h.eigenvalues i) :
+    Real.exp (θ*threshold) ≤ (NormedSpace.exp (θ • A)).trace := by
+  rw [trace_exp_eigenvalues A h θ]
+  exact (Real.exp_le_exp.mpr hi).trans
+    (Finset.single_le_sum (f := fun j => Real.exp (θ*h.eigenvalues j))
+      (fun j _ => (Real.exp_pos _).le) (Finset.mem_univ i))
+
+/-!
+
+**Theorem 20.5 · Lift the chord to symmetric matrices.** If A is real symmetric with eigenvalues between 0 and R, the difference I+(exp(θR)−1)A/R−exp(θA) is positive semidefinite.
+
+**Proof.** In an orthonormal eigenbasis the three terms are diagonal. The scalar chord says every entry of their difference is nonnegative. Its quadratic readings are therefore sums of nonnegative terms. The orthogonal coordinate change preserves that property.
+
+-/
+
+theorem exp_chord_psd {n : Type*} [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℝ) (h : A.IsHermitian) (θ R : ℝ) (hR : 0 < R)
+    (lo : ∀ i, 0 ≤ h.eigenvalues i) (hi : ∀ i, h.eigenvalues i ≤ R) :
+    (1 + ((Real.exp (θ*R)-1)/R) • A - NormedSpace.exp (θ •
+      A)).PosSemidef := by
+  let c := (Real.exp (θ*R)-1)/R
+  let F := conjStarAlgAut ℝ (Matrix n n ℝ) h.eigenvectorUnitary
+  let d (i : n) := 1 + c*h.eigenvalues i - Real.exp (θ*h.eigenvalues i)
+  have diag : F (diagonal h.eigenvalues) = A := by
+    simpa only [F, Function.comp_def, RCLike.ofReal_real_eq_id, id_eq]
+      using
+      h.spectral_theorem.symm
+  have hed := exp_in_eigenbasis A h θ
+  change NormedSpace.exp (θ • A) = F (diagonal (fun i => Real.exp
+    (θ*h.eigenvalues i))) at hed
+  have form : 1 + c • A - NormedSpace.exp (θ • A) = F (diagonal d) :=
+    by
+    calc
+      _ = F (1 + c • diagonal h.eigenvalues - diagonal (fun i =>
+        Real.exp (θ*h.eigenvalues i))) := by
+        rw [map_sub, map_add, map_one, map_smul, diag, ← hed]
+      _ = _ := by
+        congr 1
+        ext i j
+        by_cases e : i=j
+        · subst j
+          simp [d, smul_eq_mul]
+        · simp [e, smul_eq_mul]
+  have hd : (diagonal d).PosSemidef :=
+    posSemidef_diagonal_iff.mpr fun i => sub_nonneg.mpr (exp_chord θ R
+      _ hR (lo i) (hi i))
+  change (1 + c • A - NormedSpace.exp (θ • A)).PosSemidef
+  rw [form]
+  simpa only [F, conjStarAlgAut_apply, star_eq_conjTranspose] using
+    hd.mul_mul_conjTranspose_same (h.eigenvectorUnitary : Matrix n n ℝ)
+
+/-!
+
+**Theorem 20.6 · Positivity of the matrix exponential.** The exponential of any real multiple of a real symmetric matrix is positive semidefinite.
+
+**Proof.** Its diagonal entries in the eigenbasis are real exponentials, all strictly positive. A quadratic reading in that basis is the sum of those entries times squared coordinates. In particular it is nonnegative, also in dimension zero.
+
+-/
+
+theorem exp_is_psd {n : Type*} [Fintype n] [DecidableEq n]
+    (A : Matrix n n ℝ) (h : A.IsHermitian) (θ : ℝ) :
+    (NormedSpace.exp (θ • A)).PosSemidef := by
+  rw [exp_in_eigenbasis A h θ]
+  have hp : (diagonal (fun i => Real.exp (θ*h.eigenvalues
+    i))).PosSemidef :=
+    posSemidef_diagonal_iff.mpr fun i => (Real.exp_pos (θ*h.eigenvalues
+      i)).le
+  simpa only [conjStarAlgAut_apply, star_eq_conjTranspose] using
+    hp.mul_mul_conjTranspose_same (h.eigenvectorUnitary : Matrix n n ℝ)
+
+/-!
+
+**Theorem 20.7 · Trace of a product of two positive matrices.** For positive semidefinite A and B, tr(AB)≥0.
+
+**Proof.** Diagonalize A with an orthogonal U and rotate B into the same basis. The diagonal entries of UᵀBU are its quadratic values on coordinate vectors, hence nonnegative. Cyclic permutation identifies tr(AB) with the sum of these diagonal entries times the nonnegative eigenvalues of A.
+
+-/
+
+theorem trace_product_nonneg {n : Type*} [Fintype n] [DecidableEq n]
+    (A B : Matrix n n ℝ) (hA : A.PosSemidef) (hB : B.PosSemidef) :
+    0 ≤ (A*B).trace := by
+  let U : Matrix n n ℝ := hA.isHermitian.eigenvectorUnitary
+  let D := diagonal hA.isHermitian.eigenvalues
+  let C := star U * B * U
+  have hC : C.PosSemidef := by
+    simpa only [C, star_eq_conjTranspose] using
+      hB.conjTranspose_mul_mul_same U
+  have spectral : A = U*D*star U := by
+    simpa only [U, D, conjStarAlgAut_apply, Function.comp_def,
+      RCLike.ofReal_real_eq_id, id_eq]
+      using hA.isHermitian.spectral_theorem
+  calc
+    0 ≤ ∑ i, hA.isHermitian.eigenvalues i * C i i :=
+      Finset.sum_nonneg fun i _ => mul_nonneg (hA.eigenvalues_nonneg i)
+        (hC.diag_nonneg)
+    _ = (D*C).trace := by simp [Matrix.trace, D, diagonal_mul]
+    _ = ((U*D)*(star U*B)).trace := by
+      symm
+      change ((U*D)*(star U*B)).trace = (D*(star U*B*U)).trace
+      rw [Matrix.mul_assoc U D, Matrix.trace_mul_comm U,
+        Matrix.mul_assoc D]
+    _ = (A*B).trace := by rw [spectral]; simp only [Matrix.mul_assoc]
+
+/-!
+
+**Theorem 20.8 · Compare traces against a positive factor.** If A and C−B are positive semidefinite, then tr(AB)≤tr(AC).
+
+**Proof.** Apply the trace product result to A and C−B, then expand the product and use linearity of trace.
+
+-/
+
+theorem trace_product_mono {n : Type*} [Fintype n] [DecidableEq n]
+    (A B C : Matrix n n ℝ) (hA : A.PosSemidef) (h : (C-B).PosSemidef) :
+    (A*B).trace ≤ (A*C).trace := by
+  have lower := trace_product_nonneg A (C-B) hA h
+  rw [mul_sub, Matrix.trace_sub] at lower
+  exact sub_nonneg.mp lower
+
+/-!
+
+**Theorem 20.9 · Average the exponential chord.** For a finite table of symmetric matrices with spectrum between 0 and R, take nonnegative weights summing to one. If their weighted mean is mI, the weighted mean of exp(θX) is bounded in quadratic form order by (1+m(exp(θR)−1)/R)I.
+
+**Proof.** Sum the positive semidefinite chord differences with the stated nonnegative weights. The constant terms sum to I, and the linear terms give the scalar coefficient times mI. The resulting difference is positive semidefinite.
+
+-/
+
+theorem weighted_exponential_chord {n ι : Type*} [Fintype n]
+  [DecidableEq n] [Fintype ι]
+    (X : ι → Matrix n n ℝ) (w : ι → ℝ) (θ R mean : ℝ) (hR : 0 < R)
+    (w0 : ∀ i, 0 ≤ w i) (w1 : ∑ i, w i = 1)
+    (hX : ∀ i, (X i).IsHermitian)
+    (lo : ∀ i j, 0 ≤ (hX i).eigenvalues j)
+    (hi : ∀ i j, (hX i).eigenvalues j ≤ R)
+    (iso : ∑ i, w i • X i = mean • (1 : Matrix n n ℝ)) :
+    (((1 + (Real.exp (θ*R)-1)/R * mean) : ℝ) • (1 : Matrix n n ℝ) -
+      ∑ i, w i • NormedSpace.exp (θ • X i)).PosSemidef := by
+  let c := (Real.exp (θ*R)-1)/R
+  have total :
+      (∑ i, w i • (1 + c • X i - NormedSpace.exp (θ • X i))).PosSemidef
+        :=
+    posSemidef_sum Finset.univ fun i _ =>
+      (exp_chord_psd (X i) (hX i) θ R hR (lo i) (hi i)).smul (w0 i)
+  have const : (∑ i, w i • (1 : Matrix n n ℝ)) = 1 := by
+    rw [← Finset.sum_smul, w1, one_smul]
+  have lin : (∑ i, w i • (c • X i)) = (c*mean) • (1 : Matrix n n ℝ) :=
+    by
+    simp_rw [smul_comm (w _) c]
+    rw [← Finset.smul_sum, iso, smul_smul]
+  change ((1+c*mean) • (1 : Matrix n n ℝ) -
+    ∑ i, w i • NormedSpace.exp (θ • X i)).PosSemidef
+  simp only [smul_sub, smul_add, Finset.sum_sub_distrib,
+    Finset.sum_add_distrib] at total
+  rw [add_smul, one_smul]
+  simpa only [const, lin] using total
+
+/-!
+
+**Theorem 20.10 · One trace step.** For fixed symmetric H, assume the weighted exponential mean is at most αI in quadratic form order. Assume also the Golden–Thompson trace comparison for H and each θXᵢ. The weighted trace after one draw is at most α tr exp(H).
+
+**Proof.** Multiply the individual Golden–Thompson inequalities by the nonnegative weights and sum. Move the sum into the second factor by linearity of trace. The first factor exp(H) is positive, so the trace product comparison gives the desired bound.
+
+-/
+
+theorem trace_step_of_exponential_chord {n ι : Type*} [Fintype n]
+  [DecidableEq n] [Fintype ι]
+    (H : Matrix n n ℝ) (hH : H.IsHermitian) (X : ι → Matrix n n ℝ)
+    (w : ι → ℝ) (θ α : ℝ) (w0 : ∀ i, 0 ≤ w i)
+    (moment : (α • (1 : Matrix n n ℝ) -
+      ∑ i, w i • NormedSpace.exp (θ • X i)).PosSemidef)
+    (gt : ∀ i, (NormedSpace.exp (H+θ • X i)).trace ≤
+      (NormedSpace.exp H * NormedSpace.exp (θ • X i)).trace) :
+    (∑ i, w i * (NormedSpace.exp (H+θ • X i)).trace) ≤
+      α * (NormedSpace.exp H).trace := by
+  let E := NormedSpace.exp H
+  have epos : E.PosSemidef := by simpa [E] using exp_is_psd H hH 1
+  have h := trace_product_mono E _ _ epos moment
+  calc
+    _ ≤ ∑ i, w i * (E * NormedSpace.exp (θ • X i)).trace :=
+      Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (gt i) (w0
+        i)
+    _ = (E*(∑ i, w i • NormedSpace.exp (θ • X i))).trace := by
+      simp [Finset.mul_sum, Matrix.trace_sum, Matrix.trace_smul]
+    _ ≤ (E*(α • (1 : Matrix n n ℝ))).trace := h
+    _ = _ := by simp [E, Matrix.trace_smul]
+
+/-!
+
+Define a recursive expected trace. Start with the trace exponential of the current sum. Each recursive step averages the value after one further read, using its categorical weights. The argument of the recursion counts the number of reads still to make.
+
+-/
+
+noncomputable def traceReadAverage {n ι : Type*} [Fintype n]
+  [DecidableEq n] [Fintype ι]
+    (w : ι → ℝ) (X : ι → Matrix n n ℝ) (θ : ℝ) :
+    ℕ → Matrix n n ℝ → ℝ
+  | 0, H => (NormedSpace.exp H).trace
+  | k+1, H => ∑ i, w i * traceReadAverage w X θ k (H + θ • X i)
+
+/-!
+
+**Theorem 20.11 · Iterate the trace step.** For symmetric summands, nonnegative weights, α≥0 and the preceding one-step hypotheses at each symmetric partial sum, the depth-k recursive average is at most αᵏ tr exp(H).
+
+**Proof.** At depth zero the recursive average is the initial trace. At a successor depth, apply induction to every extended partial sum. These sums remain symmetric. Factor αᵏ out of their weighted sum using nonnegativity, and apply the one-step estimate. The result is αᵏ⁺¹ times the initial trace.
+
+-/
+
+theorem trace_read_average_bound {n ι : Type*} [Fintype n] [DecidableEq
+  n] [Fintype ι]
+    (w : ι → ℝ) (X : ι → Matrix n n ℝ) (θ α : ℝ) (hα : 0 ≤ α)
+    (w0 : ∀ i, 0 ≤ w i) (hX : ∀ i, (X i).IsHermitian)
+    (moment : (α • (1 : Matrix n n ℝ) -
+      ∑ i, w i • NormedSpace.exp (θ • X i)).PosSemidef)
+    (gt : ∀ (H : Matrix n n ℝ), H.IsHermitian → ∀ i,
+      (NormedSpace.exp (H+θ • X i)).trace ≤
+        (NormedSpace.exp H * NormedSpace.exp (θ • X i)).trace)
+    (k : ℕ) (H : Matrix n n ℝ) (hH : H.IsHermitian) :
+    traceReadAverage w X θ k H ≤ α^k * (NormedSpace.exp H).trace := by
+  induction k generalizing H with
+  | zero => simp [traceReadAverage]
+  | succ k ih =>
+    have hh (i) : (H+θ • X i).IsHermitian :=
+      hH.add ((hX i).smul (show IsSelfAdjoint θ from rfl))
+    calc
+      _ ≤ ∑ i, w i * (α^k * (NormedSpace.exp (H+θ • X i)).trace) :=
+        Finset.sum_le_sum fun i _ => mul_le_mul_of_nonneg_left (ih _
+          (hh i)) (w0 i)
+      _ = α^k * ∑ i, w i * (NormedSpace.exp (H+θ • X i)).trace := by
+        rw [Finset.mul_sum]
+        exact Finset.sum_congr rfl fun i _ => mul_left_comm _ _ _
+      _ ≤ α^k * (α * (NormedSpace.exp H).trace) :=
+        mul_le_mul_of_nonneg_left (trace_step_of_exponential_chord H hH
+          X w θ α w0
+          moment (gt H hH)) (pow_nonneg hα _)
+      _ = _ := by rw [pow_succ, mul_assoc]
+
+/-!
+
+**Theorem 20.12 · Bound the scalar multiplier.** For a positive sample count s and R>0 with sR≥1, α=1+(exp(θR)−1)/(sR) is positive and αˢ≤exp((exp(θR)−1)/R).
+
+**Proof.** The numerator after multiplying α by sR is sR−1+exp(θR), which is positive. Put q=(exp(θR)−1)/(sR). The tangent bound 1+q≤exp(q) and positivity allow raising to the s-th power. Since sq=(exp(θR)−1)/R, this gives the result.
+
+-/
+
+theorem trace_growth_scalar_bound (θ R : ℝ) (s : ℕ)
+    (hR : 0 < R) (hs : 0 < s) (hsize : 1 ≤ (s:ℝ)*R) :
+    let α := 1+(Real.exp (θ*R)-1)/((s:ℝ)*R)
+    0 < α ∧ α^s ≤ Real.exp ((Real.exp (θ*R)-1)/R) := by
+  let t := Real.exp (θ*R)-1
+  let q := t/((s:ℝ)*R)
+  have sp : 0 < (s:ℝ) := Nat.cast_pos.mpr hs
+  have den : 0 < (s:ℝ)*R := mul_pos sp hR
+  have qp : 0 < 1+q := by
+    dsimp [q]
+    rw [← div_self den.ne', ← add_div]
+    apply div_pos _ den
+    dsimp [t]
+    linarith [Real.exp_pos (θ*R)]
+  have ex : 1+q ≤ Real.exp q := by
+    simpa only [add_comm] using Real.add_one_le_exp q
+  have move : (s:ℝ)*q = t/R := by
+    dsimp [q]
+    field_simp
+  change 0 < 1+q ∧ (1+q)^s ≤ Real.exp (t/R)
+  refine ⟨qp, (pow_le_pow_left₀ qp.le ex s).trans_eq ?_⟩
+  rw [← Real.exp_nat_mul, move]
+
+/-!
+
+## The law and scale of a single read
+
+Let W be an n by r real matrix with orthonormal columns. For each row index i write wᵢ for its row as a column vector and let pᵢ be the probability of that label. For s draws define the contribution at a positive weight by X(i)=wᵢwᵢᵀ/(spᵢ). The Lean definition uses total division, giving zero when pᵢ=0. The hypothesis that every omitted row vanishes is needed for isotropy.
+
+-/
+
+noncomputable def rowContribution {n r : ℕ} (s : ℕ)
+    (W : Fin n → Fin r → ℝ) (p : Fin n → ℝ) (i : Fin n) : Matrix (Fin
+      r) (Fin r) ℝ :=
+  vecMulVec (C26.rsWeightedRow s W p i) (C26.rsWeightedRow s W p i)
+
+/-!
+
+**Theorem 20.13 · Each weighted outer product is positive.** The row contribution formed from the square-root-scaled row is positive semidefinite.
+
+**Proof.** Its quadratic reading is the square of the scalar product with the scaled row. This square is nonnegative, and the outer product is symmetric.
+
+-/
+
+theorem row_psd {n r : ℕ} (s : ℕ) (W : Fin n → Fin r → ℝ)
+    (p : Fin n → ℝ) (i : Fin n) :
+    (rowContribution s W p i).PosSemidef := by
+  simpa [rowContribution] using posSemidef_vecMulVec_self_star
+    (C26.rsWeightedRow s W p i)
+
+/-!
+
+**Theorem 20.14 · The sum is the sampled Gram.** For a fixed tuple of row labels, the sum of their row contribution matrices is (SW)ᵀ(SW).
+
+**Proof.** Compare entries. The entry of the outer product is the product of the two corresponding scaled coordinates. Summing over positions gives exactly the entry of (SW)ᵀ(SW), by the sampling matrix calculation in Chapter 18.
+
+-/
+
+theorem sum_rows_is_gram {n r s : ℕ} (W : Matrix (Fin n) (Fin r) ℝ)
+    (p : Fin n → ℝ) (I : Fin s → Fin n) :
+    let A := C26.samplingMatrix p I * W
+    ∑ k, rowContribution s W p (I k) = A.transpose * A := by
+  dsimp
+  ext a b
+  rw [C26.sampling_matrix_gram]
+  simp [rowContribution, Matrix.sum_apply, vecMulVec_apply]
+
+/-!
+
+**Theorem 20.15 · The mean of one contribution.** With orthonormal columns, a positive draw count s, nonnegative weights and support on every positive-score row, the weighted mean of one row contribution is I/s.
+
+**Proof.** At positive weight pᵢ the probability cancels the factor pᵢ in the denominator spᵢ. A zero weight has zero score and hence a zero row by support. The surviving sum of the entry products is the corresponding entry of WᵀW divided by s.
+
+-/
+
+theorem mean_single_row {n r s : ℕ} (hs : 0 < s)
+    (W : Fin n → Fin r → ℝ) (p : Fin n → ℝ)
+    (np : ∀ i, 0 ≤ p i)
+    (support : ∀ i, 0 < C26.rsScore W i → 0 < p i)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a=b then 1 else 0) :
+    ∑ i, p i • rowContribution s W p i =
+      ((s:ℝ)⁻¹) • (1 : Matrix (Fin r) (Fin r) ℝ) := by
+  ext a b
+  simp only [rowContribution, Matrix.sum_apply, Matrix.smul_apply,
+    smul_eq_mul,
+    vecMulVec_apply, Matrix.one_apply]
+  rw [← orth, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  rw [C26.rsWeightedEntry s W p np]
+  by_cases h : p i=0
+  · have score : C26.rsScore W i=0 := by
+      apply le_antisymm _ (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+      by_contra! above
+      exact (ne_of_gt (support i above)) h
+    simp [h, C26.rsZeroScoreRow W i score a]
+  · have spos : (s:ℝ) ≠ 0 := ne_of_gt (Nat.cast_pos.mpr hs)
+    field_simp
+
+/-!
+
+**Theorem 20.16 · The trace reads the row score.** With nonnegative weights, the trace of one row contribution is ℓᵢ/(spᵢ), using the total inverse convention.
+
+**Proof.** Each diagonal entry is one scaled coordinate squared. By the scaling identity the common divisor is spᵢ, so the sum over coordinates is the squared row length divided by that number. The zero denominator contributes zero by the same convention.
+
+-/
+
+theorem row_trace {n r : ℕ} (s : ℕ) (W : Fin n → Fin r → ℝ)
+    (p : Fin n → ℝ) (np : ∀ i, 0 ≤ p i) (i : Fin n) :
+    (rowContribution s W p i).trace = C26.rsScore W i/((s:ℝ)*p i) := by
+  unfold Matrix.trace C26.rsScore
+  simp only [Matrix.diag, rowContribution, vecMulVec_apply,
+    C26.rsWeightedEntry s W p np]
+  rw [Finset.sum_div]
+  simp [pow_two]
+
+/-!
+
+**Theorem 20.17 · Every row eigenvalue obeys the budget.** If s>0, B≥0 and ℓᵢ≤Bpᵢ, each eigenvalue of the row contribution is at most B/s.
+
+**Proof.** Every eigenvalue is nonnegative and their sum is the trace. Thus each is at most the trace computed above. At positive weight, divide ℓᵢ≤Bpᵢ by spᵢ. At zero weight the trace is zero, which is at most B/s.
+
+-/
+
+theorem row_eigenvalue_cap {n r s : ℕ} (hs : 0 < s)
+    (W : Fin n → Fin r → ℝ) (p : Fin n → ℝ) (np : ∀ i, 0 ≤ p i)
+    (B : ℝ) (hB : 0 ≤ B) (i : Fin n) (bound : C26.rsScore W i ≤ B*p i)
+    (j : Fin r) :
+    (row_psd s W p i).isHermitian.eigenvalues j ≤ B/(s:ℝ) := by
+  let h := row_psd s W p i
+  have one : h.isHermitian.eigenvalues j ≤ (rowContribution s W p
+    i).trace := by
+    rw [h.isHermitian.trace_eq_sum_eigenvalues]
+    simpa using Finset.single_le_sum (f := h.isHermitian.eigenvalues)
+      (fun k _ => h.eigenvalues_nonneg k) (Finset.mem_univ j)
+  refine one.trans ?_
+  rw [row_trace s W p np]
+  rcases (np i).eq_or_lt with zero | pos
+  · rw [← zero, mul_zero, div_zero]
+    exact div_nonneg hB (Nat.cast_nonneg s)
+  · have sp : 0 < (s:ℝ) := Nat.cast_pos.mpr hs
+    apply (div_le_iff₀ (mul_pos sp pos)).mpr
+    calc
+      C26.rsScore W i ≤ B*p i := bound
+      _ = (B/(s:ℝ))*((s:ℝ)*p i) := by field_simp
+
+/-!
+
+## From mixtures to the experiment
+
+The probability statements concern measured draws on their original probability space. The finite product law lets us check the expectation by summing over label sequences. All labels, including those of weight zero, may occur in the written sum. Their zero mass removes them.
+
+**Theorem 20.18 · The joint law is a product.** A finite tuple of independent measurable reads with categorical marginals has their product law.
+
+**Proof.** The joint pushforward is the product of the individual pushforwards by independence. Each marginal law identifies its pushforward with the categorical measure. The tuple is measurable up to a null set because each component is.
+
+-/
+
+theorem independent_tuple_law {n s : ℕ} (p : Fin n → ℝ)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (C26.rsCategorical p) μ) :
+    HasLaw (fun ω k => I k ω) (Measure.pi (fun _ : Fin s =>
+      C26.rsCategorical p)) μ := by
+  refine ⟨AEMeasurable.of_eval (fun k => (law k).aemeasurable), ?_⟩
+  rw [ind.map_fun_eq_pi_map (fun k => (law k).aemeasurable)]
+  congr 1
+  funext k
+  exact (law k).map_eq
+
+/-!
+
+**Theorem 20.19 · Multiply the weights on a tuple.** For normalized nonnegative weights, the product measure of a singleton tuple is the product of its coordinate weights.
+
+**Proof.** A singleton tuple is the Cartesian product of its singleton coordinates. The product measure formula multiplies their masses, and each categorical singleton has its specified weight.
+
+-/
+
+theorem product_atom_mass {n s : ℕ} (p : Fin n → ℝ)
+    (hp : ∀ i, 0 ≤ p i) (h1 : ∑ i, p i=1) (x : Fin s → Fin n) :
+    (Measure.pi (fun _ : Fin s => C26.rsCategorical p)) {x} =
+      ∏ k, ENNReal.ofReal (p (x k)) := by
+  let probability : IsProbabilityMeasure (C26.rsCategorical p) :=
+    C26.rsCategoricalProbability p hp h1
+  rw [Measure.pi_singleton]
+  simp only [C26.categorical_singleton]
+
+/-!
+
+**Theorem 20.20 · Integrate over finite atoms.** On a finite space with measurable singletons and finite measure, the integral of any real function is the sum of its values times the singleton masses.
+
+**Proof.** Write the measure as the finite sum of point masses scaled by their atom masses. At each point mass the function is integrable, also after scaling by a finite mass. Linearity in the measure gives the finite weighted sum.
+
+-/
+
+theorem finite_integral_atoms {E : Type*} [Fintype E] [MeasurableSpace
+  E]
+    [MeasurableSingletonClass E] (ν : Measure E) [IsFiniteMeasure ν] (f
+      : E → ℝ) :
+    (∫ x, f x ∂ν) = ∑ x, (ν {x}).toReal * f x := by
+  classical
+  have whole : ν = ∑ x : E, ν {x} • Measure.dirac x :=
+    (Measure.ae_mem_finset_iff (μ := ν) (s := Finset.univ)).mp (by
+      simp)
+  have int (x : E) : Integrable f (ν {x} • Measure.dirac x) :=
+    (integrable_dirac (by simp)).smul_measure (measure_ne_top ν {x})
+  calc
+    _ = ∫ x, f x ∂(∑ y : E, ν {y} • Measure.dirac y) :=
+      congrArg (fun m => ∫ x, f x ∂m) whole
+    _ = ∑ x, (ν {x}).toReal * f x := by
+      rw [integral_finsetSum_measure (fun i _ => int i)]
+      simp only [integral_smul_measure, integral_dirac, smul_eq_mul]
+
+/-!
+
+**Theorem 20.21 · Integrate a function of actual reads.** For independent reads with normalized categorical weights, the integral of a real function of the read tuple equals its finite sum with product weights.
+
+**Proof.** Transport the integral through the joint law. Expand the integral over atoms of the product measure, and substitute the product of the singleton weights. All masses are finite, so their real values commute with multiplication.
+
+-/
+
+theorem integrate_independent_tuple {n s : ℕ}
+    (p : Fin n → ℝ) (hp : ∀ i, 0 ≤ p i) (h1 : ∑ i, p i=1)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (C26.rsCategorical p) μ) (F : (Fin s → Fin
+      n) → ℝ) :
+    (∫ ω, F (fun k => I k ω) ∂μ) = ∑ x, (∏ k, p (x k)) * F x := by
+  let probability : IsProbabilityMeasure (C26.rsCategorical p) :=
+    C26.rsCategoricalProbability p hp h1
+  have joint := independent_tuple_law p I ind law
+  have fm : Measurable F := measurable_of_countable _
+  change (∫ ω, (F ∘ fun ω k => I k ω) ω ∂μ) = _
+  rw [joint.integral_comp fm.aestronglyMeasurable,
+    finite_integral_atoms]
+  simp_rw [product_atom_mass p hp h1, ENNReal.toReal_prod,
+    ENNReal.toReal_ofReal (hp _)]
+
+/-!
+
+**Theorem 20.22 · Identify the recursive expectation.** The recursive trace average equals the finite sum over complete read tuples weighted by the product of their weights.
+
+**Proof.** Induct on the tuple length. The empty tuple gives the trace of the initial exponential. At a successor length split a tuple into its first label and its tail. Its probability factor and matrix sum split accordingly. Apply induction with the initial matrix extended by the first tilted term, then sum over the first label.
+
+-/
+
+theorem trace_read_average_eq_sum {n r : ℕ} (w : Fin n → ℝ)
+    (X : Fin n → Matrix (Fin r) (Fin r) ℝ) (θ : ℝ) (s : ℕ)
+    (H : Matrix (Fin r) (Fin r) ℝ) :
+    traceReadAverage w X θ s H =
+      ∑ labels : Fin s → Fin n, (∏ k, w (labels k)) *
+        (NormedSpace.exp (H + θ • ∑ k, X (labels k))).trace := by
+  induction s generalizing H with
+  | zero =>
+    simp [traceReadAverage]
+  | succ s ih =>
+    let F (v : Fin (s+1) → Fin n) : ℝ :=
+      (∏ k, w (v k)) * (NormedSpace.exp (H + θ • ∑ k, X (v k))).trace
+    have reidx := (Fin.consEquiv (fun _ : Fin (s+1) => Fin n)).sum_comp
+      F
+    change _ = ∑ v, F v
+    rw [← reidx, Fintype.sum_prod_type]
+    simp only [traceReadAverage, ih]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro v _
+    simp only [F, Fin.consEquiv_apply, Fin.prod_univ_succ,
+      Fin.sum_univ_succ,
+      Fin.cons_zero, Fin.cons_succ, smul_add, add_assoc, mul_assoc]
+
+/-!
+
+## Rates and spectral events
+
+For distortion ε in (0,1), the lower and upper rates are respectively ε+(1−ε)log(1−ε) and (1+ε)log(1+ε)−ε. Their bounds by multiples of ε² will make the count formula explicit.
+
+**Lemma 20.23 · The numerator after clearing denominators.** For integer x, the expression (2+x)²−4(1+x) is x².
+
+**Proof.** Expand both expressions. Their constant and linear terms cancel, leaving the square.
+
 -/
 
 theorem rsDerivative (x : Int) :
@@ -7556,17 +8168,1110 @@ theorem rsDerivative (x : Int) :
   omega
 
 /-!
-## Apply the theorem
 
-Use Xⱼ equal to the sampled outer product divided by spᵢ. The conditions of Chapter 18 give R = B/s and linearity gives the required expectation. Independence is a property of draws, even if two selected indices happen to agree. By a union bound the probability of operator error exceeding ε is at most 2r exp(−sε²/(3B)). Thus it suffices to take
+**Theorem 20.24 · The upper logarithmic comparison.** For x≥0, log(1+x)≥2x/(2+x).
 
-s ≥ 3B log(2r/δ) / ε²
+**Proof.** Differentiate the difference. With common denominator (1+x)(2+x)² its numerator is x². The derivative is therefore nonnegative on the interval from zero to x. Integrate the derivative over that interval, using that the original difference is zero at the left endpoint.
 
-for failure at most δ between zero and one. On the complementary event, testing the Gram matrix on every coordinate vector z in the r-dimensional parameter space proves the squared-norm embedding of the entire column space. Here z may be any vector, including one selected after observing S.
+-/
 
-**Proposition 20.2 · Three sampling rules.** The formula uses B=r at leverage probabilities, B=μr at uniform probabilities and B at most r/β when each pᵢ is at least βℓᵢ/r for positive β at most one.
+theorem upper_log_by_derivative (e : ℝ) (he : 0 ≤ e) :
+    2*e/(2+e) ≤ Real.log (1+e) := by
+  let f (x : ℝ) := Real.log (1+x) - 2*x/(2+x)
+  let g (x : ℝ) := x^2/((1+x)*(2+x)^2)
+  have p₁ (x : ℝ) (hx : x ∈ Set.uIcc 0 e) : 0 < 1+x := by
+    rw [Set.uIcc_of_le he] at hx
+    linarith [hx.1]
+  have p₂ (x : ℝ) (hx : x ∈ Set.uIcc 0 e) : 0 < 2+x := by
+    linarith [p₁ x hx]
+  have deriv (x : ℝ) (hx : x ∈ Set.uIcc 0 e) : HasDerivAt f (g x) x :=
+    by
+    have a := ((hasDerivAt_id x).const_add 1).log (p₁ x hx).ne'
+    have b := ((hasDerivAt_id x).const_mul (2:ℝ)).div
+      ((hasDerivAt_id x).const_add 2) (p₂ x hx).ne'
+    convert a.sub b using 1
+    · rfl
+    · simp only [id_eq, mul_one, g]
+      field_simp [(p₁ x hx).ne', (p₂ x hx).ne']
+      ring
+  have cont : ContinuousOn g (Set.uIcc 0 e) := by
+    exact (continuous_id.pow 2).continuousOn.div
+      ((continuous_const.add continuous_id).mul
+        ((continuous_const.add continuous_id).pow 2)).continuousOn (fun
+          x hx =>
+          (mul_pos (p₁ x hx) (sq_pos_of_pos (p₂ x hx))).ne')
+  have fundamental := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    deriv
+    cont.intervalIntegrable
+  have nonneg : 0 ≤ ∫ x in 0..e, g x := by
+    apply intervalIntegral.integral_nonneg he
+    intro x hx
+    have hu : x ∈ Set.uIcc (0:ℝ) e := by simpa [Set.uIcc_of_le he]
+      using hx
+    exact div_nonneg (sq_nonneg _) (mul_nonneg (p₁ x hu).le (sq_nonneg
+      _))
+  rw [fundamental] at nonneg
+  simpa [f, sub_nonneg] using nonneg
 
-**Proof.** Substitute the first two probabilities into the ratio from Chapter 18. For the third rule write β as a positive fraction a/d. Clearing the denominator turns the coverage promise into the desired bound on the ratio. The checked statement permits score and probability numerators on the same grid.
+/-!
+
+**Theorem 20.25 · Simplify the two scalar rates.** For 0≤ε<1, the lower-tail rate ε+(1−ε)log(1−ε) is at least ε²/2, and the upper-tail rate (1+ε)log(1+ε)−ε is at least ε²/3.
+
+**Proof.** The rates vanish at zero. Their derivatives at x are −log(1−x) and log(1+x). For 0≤x≤ε, the first is at least x by the logarithm tangent bound, and the second is at least 2x/(2+x)≥2x/3 by the preceding comparison. Integrating these lower bounds proves both inequalities.
+
+-/
+
+theorem chernoff_rates (e : ℝ) (he : 0 ≤ e) (h1 : e < 1) :
+    e^2/2 ≤ e+(1-e)*Real.log (1-e) ∧
+      e^2/3 ≤ (1+e)*Real.log (1+e)-e := by
+  have plus (x : ℝ) (hx : x ∈ Set.uIcc 0 e) : 0 < 1+x := by
+    rw [Set.uIcc_of_le he] at hx
+    linarith [hx.1]
+  have minus (x : ℝ) (hx : x ∈ Set.uIcc 0 e) : 0 < 1-x := by
+    rw [Set.uIcc_of_le he] at hx
+    linarith [hx.2]
+  have ip : IntervalIntegrable (fun x => Real.log (1+x)) volume 0 e :=
+    ((continuous_const.add continuous_id).continuousOn.log
+      (fun x h => (plus x h).ne')).intervalIntegrable
+  have im : IntervalIntegrable (fun x => -Real.log (1-x)) volume 0 e :=
+    ((continuous_const.sub continuous_id).continuousOn.log
+      (fun x h => (minus x h).ne')).neg.intervalIntegrable
+  have ep := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f := fun x : ℝ => (1+x)*Real.log (1+x)-x)
+    (fun x hx => by
+      have a := (hasDerivAt_id x).const_add 1
+      have b := a.log (plus x hx).ne'
+      convert (a.mul b).sub (hasDerivAt_id x) using 1
+      · rfl
+      · simp only [id_eq, one_mul]
+        field_simp [(plus x hx).ne']
+        ring) ip
+  have em := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f := fun x : ℝ => x+(1-x)*Real.log (1-x))
+    (fun x hx => by
+      have a := (hasDerivAt_id x).const_sub 1
+      have b := a.log (minus x hx).ne'
+      convert (hasDerivAt_id x).add (a.mul b) using 1
+      · rfl
+      · simp only [id_eq]
+        field_simp [(minus x hx).ne']
+        ring) im
+  constructor
+  · have h := intervalIntegral.integral_mono_on he
+      (continuous_id.intervalIntegrable 0 e) im (fun x hx => by
+        have hu : x ∈ Set.uIcc (0:ℝ) e := by simpa [Set.uIcc_of_le he]
+          using hx
+        exact show x ≤ -Real.log (1-x) by
+          linarith [Real.log_le_sub_one_of_pos (minus x hu)])
+    simpa [integral_id, em] using h
+  · have h := intervalIntegral.integral_mono_on he
+      ((continuous_id.const_mul (2:ℝ)).div_const 3
+        |>.intervalIntegrable 0 e)
+      ip (fun x hx => by
+        have denom : 0 < 2+x := by linarith [hx.1]
+        have le : 2*x/3 ≤ 2*x/(2+x) := by
+          apply (le_div_iff₀ denom).2
+          nlinarith [mul_nonneg hx.1 (show 0 ≤ 1-x by linarith [hx.2])]
+        exact le.trans (upper_log_by_derivative x hx.1))
+    have twice : (∫ x : ℝ in 0..e, 2*x) = e^2 := by
+      rw [intervalIntegral.integral_const_mul]
+      change 2*(∫ x : ℝ in 0..e, x) = _
+      rw [integral_id]
+      ring
+    simp only [id_eq, intervalIntegral.integral_div, twice, ep,
+      add_zero,
+      Real.log_one, mul_zero, sub_zero] at h
+    exact h
+
+/-!
+
+**Theorem 20.26 · Combine the two events.** Given the two spectral-rate bounds with common positive R and nonnegative dimension factor r, the union has measure at most 2r exp(−ε²/(3R)).
+
+**Proof.** Each rate dominates ε²/3. Divide by R, negate and use monotonicity of the exponential to bound each individual risk by the same expression. Add them using measure subadditivity.
+
+-/
+
+theorem combine_chernoff_tails {Ω : Type*} [MeasurableSpace Ω] {μ :
+  Measure Ω}
+    (L U : Set Ω) (r R e : ℝ) (hr : 0 ≤ r) (hR : 0 < R) (he : 0 ≤ e)
+      (he1 : e < 1)
+    (lower : μ.real L ≤ r * Real.exp (-(e+(1-e)*Real.log (1-e))/R))
+    (upper : μ.real U ≤ r * Real.exp (-((1+e)*Real.log (1+e)-e)/R)) :
+    μ.real (L ∪ U) ≤ 2*r*Real.exp (-e^2/(3*R)) := by
+  obtain ⟨left, right⟩ := chernoff_rates e he he1
+  have a : μ.real L ≤ r*Real.exp (-e^2/(3*R)) := by
+    refine lower.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr
+      ?_) hr)
+    rw [← div_div, div_le_div_iff_of_pos_right hR]
+    nlinarith [sq_nonneg e]
+  have b : μ.real U ≤ r*Real.exp (-e^2/(3*R)) := by
+    refine upper.trans (mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr
+      ?_) hr)
+    rw [← div_div, div_le_div_iff_of_pos_right hR]
+    linarith
+  calc
+    _ ≤ μ.real L + μ.real U := measureReal_union_le _ _
+    _ ≤ _ := by linarith
+
+/-!
+
+**Theorem 20.27 · Solve the draw-count inequality.** For positive r, B, δ and ε, a draw count at least 3B log(2r/δ)/ε² makes 2r exp(−sε²/(3B)) at most δ.
+
+**Proof.** Multiply by ε² and divide by 3B, both positive. Negate the result, apply exponential monotonicity and use exp(−log(2r/δ))=δ/(2r). Multiplying by 2r gives δ.
+
+-/
+
+theorem chernoff_budget (r B s e δ : ℝ) (hr : 0 < r) (hB : 0 < B)
+    (he : 0 < e) (hd : 0 < δ)
+    (hs : 3*B*Real.log (2*r/δ)/e^2 ≤ s) :
+    2*r*Real.exp (-(s*e^2)/(3*B)) ≤ δ := by
+  have ep : 0 < e^2 := sq_pos_of_pos he
+  have den : 0 < 3*B := by positivity
+  have er : 0 < 2*r/δ := by positivity
+  have h := (div_le_iff₀ ep).mp hs
+  have logBound : Real.log (2*r/δ) ≤ s*e^2/(3*B) := by
+    apply (le_div_iff₀ den).mpr
+    simpa only [mul_comm (Real.log (2*r/δ)) (3*B)] using h
+  have negBound : -(s*e^2)/(3*B) ≤ -Real.log (2*r/δ) := by
+    rw [neg_div]
+    exact neg_le_neg logBound
+  calc
+    _ ≤ 2*r * Real.exp (-Real.log (2*r/δ)) :=
+      mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr negBound) (by
+        positivity)
+    _ = _ := by rw [Real.exp_neg, Real.exp_log er, inv_div]; field_simp
+
+/-!
+
+**Theorem 20.28 · A strict logarithmic check.** The natural logarithm of 20,000 is less than 10.
+
+**Proof.** The first six nonnegative terms of the exponential series at one already sum to more than 27/10. Raising to the tenth power yields exp(10)>(27/10)¹⁰>20,000, where the last comparison is exact integer arithmetic. Apply the increasing logarithm.
+
+-/
+
+theorem log_twenty_thousand_lt_ten : Real.log (20000:ℝ) < 10 := by
+  have lowerSeries := Real.sum_le_exp_of_nonneg (x:=1) (by positivity)
+    6
+  norm_num [Finset.sum_range_succ] at lowerSeries
+  have h : (27/10:ℝ) < Real.exp 1 := by linarith
+  have h10 : (27/10:ℝ)^10 ≤ (Real.exp 1)^10 :=
+    pow_le_pow_left₀ (by norm_num) h.le _
+  have exp10 : Real.exp 10 = (Real.exp 1)^10 := by
+    simpa only [Nat.cast_ofNat, mul_one] using Real.exp_nat_mul (1:ℝ)
+      10
+  rw [← Real.exp_lt_exp, Real.exp_log (by norm_num : 0 < (20000:ℝ)),
+    exp10]
+  exact (show (20000:ℝ) < (27/10)^10 by norm_num).trans_le h10
+
+/-!
+
+**Theorem 20.29 · Read quadratic values in the eigenbasis.** If every eigenvalue of a symmetric operator lies between 1−ε and 1+ε, every quadratic reading differs from the vector's squared norm by at most ε times that norm.
+
+**Proof.** Express the vector in an orthonormal eigenbasis. The difference of the two quadratic values is the sum of the squared coordinates times the shifted eigenvalues λᵢ−1. Bound the absolute value using the triangle inequality and |λᵢ−1|≤ε. The sum of coordinate squares is the original squared norm.
+
+-/
+
+theorem spectral_band_controls_quadratic {E : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ
+      E]
+    {n : ℕ} (dim : Module.finrank ℝ E = n)
+    (T : E →ₗ[ℝ] E) (sym : T.IsSymmetric)
+    (e : ℝ) (band : ∀ i, 1-e ≤ sym.eigenvalues dim i ∧
+                         sym.eigenvalues dim i ≤ 1+e) (z : E) :
+    |⟪z,T z⟫_ℝ-‖z‖^2| ≤ e*‖z‖^2 := by
+  let b := sym.eigenvectorBasis dim
+  let c (i : Fin n) := b.repr z i
+  let eigenvalues := sym.eigenvalues dim
+  have energy : (∑ i, (c i)^2) = ‖z‖^2 := by
+    have h := PiLp.norm_sq_eq_of_L2 (fun _ : Fin n => ℝ) (b.repr z)
+    rw [b.repr.norm_map] at h
+    simpa only [Real.norm_eq_abs, sq_abs] using h.symm
+  have quad : ⟪z,T z⟫_ℝ = ∑ i, eigenvalues i * (c i)^2 := by
+    rw [← b.repr.inner_map_map, PiLp.inner_apply]
+    apply Finset.sum_congr rfl
+    intro i _
+    have eq : b.repr (T z) i = eigenvalues i * c i :=
+      sym.eigenvectorBasis_apply_self_apply dim z i
+    rw [eq, Real.inner_apply]
+    change c i * (eigenvalues i * c i) = _
+    ring
+  rw [quad, ← energy, ← Finset.sum_sub_distrib]
+  calc
+    _ ≤ ∑ i, |eigenvalues i*(c i)^2-(c i)^2| :=
+      Finset.abs_sum_le_sum_abs _ _
+    _ ≤ _ := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_le_sum
+      intro i _
+      rw [show eigenvalues i*(c i)^2-(c i)^2 = (eigenvalues i-1)*(c
+        i)^2 by ring,
+        abs_mul, abs_of_nonneg (sq_nonneg (c i))]
+      apply mul_le_mul_of_nonneg_right _ (sq_nonneg _)
+      exact abs_le.mpr ⟨by linarith [(band i).1], by linarith [(band
+        i).2]⟩
+
+/-!
+
+**Theorem 20.30 · A Gram matrix is symmetric.** The Euclidean linear map associated with AᵀA is symmetric.
+
+**Proof.** The conjugate transpose of AᵀA is itself, since the entries are real and conjugation is trivial. Hermitian symmetry corresponds to symmetry of the associated Euclidean operator.
+
+-/
+
+theorem gram_symmetric {m r : ℕ} (A : Matrix (Fin m) (Fin r) ℝ) :
+    (Aᵀ*A).toEuclideanLin.IsSymmetric := by
+  rw [Matrix.isSymmetric_toEuclideanLin_iff]
+  have h : Aᴴ = Aᵀ := by ext i j; simp
+  simpa only [h] using Matrix.isHermitian_conjTranspose_mul_self A
+
+/-!
+
+**Theorem 20.31 · A spectral band embeds the column range.** For a frame W with orthonormal columns and sketch S, the closed spectral band from 1−ε to 1+ε for (SW)ᵀ(SW) implies the same squared-length factors for every vector in the column range of W.
+
+**Proof.** Write a range vector as Wz. Orthonormality gives ‖Wz‖²=‖z‖², while the Gram quadratic form at z is ‖SWz‖². Substitute both identities in the quadratic spectral-band estimate.
+
+-/
+
+theorem gram_band_embeds_range {m n r : ℕ} (W : Matrix (Fin n) (Fin r)
+  ℝ)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    (S : Matrix (Fin m) (Fin n) ℝ)
+    (e : ℝ) (band : ∀ i,
+      let eig := (gram_symmetric (S*W)).eigenvalues
+        finrank_euclideanSpace_fin i
+      1-e ≤ eig ∧ eig ≤ 1+e) :
+    ∀ y ∈ Set.range (W.mulVec), (1-e)*(∑ j, (y j)^2) ≤
+      ∑ i, ((S.mulVec y) i)^2 ∧
+      (∑ i, ((S.mulVec y) i)^2) ≤ (1+e)*(∑ j, (y j)^2) := by
+  intro y hy
+  obtain ⟨z,rfl⟩ := hy
+  let A := S*W
+  let u : EuclideanSpace ℝ (Fin r) := WithLp.toLp 2 z
+  have energy : ‖u‖^2 = ∑ j, ((W.mulVec z) j)^2 := by
+    rw [PiLp.norm_sq_eq_of_L2]
+    simp only [Real.norm_eq_abs, sq_abs]
+    exact (C26.cfSampleFrameEnergy W orth z).symm
+  have form : ⟪u,(Aᵀ*A).toEuclideanLin u⟫_ℝ =
+      ∑ i, ((S.mulVec (W.mulVec z)) i)^2 := by
+    rw [EuclideanSpace.inner_eq_star_dotProduct, Matrix.ofLp_toLpLin,
+      Matrix.toLin'_apply]
+    change dotProduct ((Aᵀ*A).mulVec z) (star z) = _
+    rw [show star z = z by ext; simp, dotProduct_comm,
+      ← Matrix.mulVec_mulVec, Matrix.dotProduct_transpose_mulVec]
+    simp only [A, ← Matrix.mulVec_mulVec, dotProduct, pow_two]
+  have c := spectral_band_controls_quadratic finrank_euclideanSpace_fin
+    (Aᵀ*A).toEuclideanLin (gram_symmetric A) e band u
+  rw [form, energy, abs_le] at c
+  constructor <;> linarith [c.1,c.2]
+
+/-!
+
+**Theorem 20.32 · A spectral band controls operator error.** A symmetric operator with all eigenvalues between 1−ε and 1+ε and ε≥0 differs from the identity by at most ε in operator norm.
+
+**Proof.** In an orthonormal eigenbasis, each coordinate of the difference applied to z is (λᵢ−1) times that coordinate of z. Sum their squares and bound each multiplier squared by ε². Taking nonnegative square roots gives the norm bound for every z.
+
+-/
+
+theorem spectral_band_controls_operator {E : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ
+      E]
+    {n : ℕ} (dim : Module.finrank ℝ E = n)
+    (T : E →ₗ[ℝ] E) (sym : T.IsSymmetric)
+    (e : ℝ) (he : 0 ≤ e) (band : ∀ i, 1-e ≤ sym.eigenvalues dim i ∧
+                                     sym.eigenvalues dim i ≤ 1+e) :
+    ‖T.toContinuousLinearMap - ContinuousLinearMap.id ℝ E‖ ≤ e := by
+  let b := sym.eigenvectorBasis dim
+  have energy (z : E) : ‖z‖^2 = ∑ i, (b.repr z i)^2 := by
+    have h := PiLp.norm_sq_eq_of_L2 (fun _ : Fin n => ℝ) (b.repr z)
+    rw [b.repr.norm_map] at h
+    simpa only [Real.norm_eq_abs, sq_abs] using h
+  apply ContinuousLinearMap.opNorm_le_bound _ he
+  intro z
+  change ‖T z-z‖ ≤ e*‖z‖
+  apply (sq_le_sq₀ (norm_nonneg _) (mul_nonneg he (norm_nonneg _))).mp
+  rw [mul_pow, energy (T z-z), energy z, Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro i _
+  have eq : b.repr (T z) i = sym.eigenvalues dim i * b.repr z i :=
+    sym.eigenvectorBasis_apply_self_apply dim z i
+  have h : |sym.eigenvalues dim i-1| ≤ e :=
+    abs_le.mpr ⟨by linarith [(band i).1], by linarith [(band i).2]⟩
+  have hs : (sym.eigenvalues dim i-1)^2 ≤ e^2 := by
+    simpa only [sq_abs] using (sq_le_sq₀ (abs_nonneg _) he).mpr h
+  rw [map_sub]
+  change (b.repr (T z) i - b.repr z i)^2 ≤ _
+  rw [eq, ← sub_one_mul, mul_pow]
+  exact mul_le_mul_of_nonneg_right hs (sq_nonneg _)
+
+/-!
+
+**Theorem 20.33 · Failure is in one of the two tails.** For a random sampled matrix with the stated strict spectral-tail bounds, operator error greater than ε has measure at most 2r exp(−ε²/(3R)).
+
+**Proof.** Outside the union every eigenvalue is in the closed band. The preceding result rules out operator error above ε there. Apply measure monotonicity to this inclusion and then the union bound for the rates.
+
+-/
+
+theorem gram_operator_risk_from_spectral_tails {Ω : Type*}
+    [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+    {m r : ℕ} (A : Ω → Matrix (Fin m) (Fin r) ℝ)
+    (e R : ℝ) (he : 0 ≤ e) (he1 : e < 1) (hR : 0 < R)
+    (lower : μ.real {ω | ∃ i,
+      (gram_symmetric (A ω)).eigenvalues finrank_euclideanSpace_fin i <
+        1-e} ≤
+        (r:ℝ)*Real.exp (-(e+(1-e)*Real.log (1-e))/R))
+    (upper : μ.real {ω | ∃ i,
+      1+e < (gram_symmetric (A ω)).eigenvalues
+        finrank_euclideanSpace_fin i} ≤
+        (r:ℝ)*Real.exp (-((1+e)*Real.log (1+e)-e)/R)) :
+    μ.real {ω | e < ‖(((A ω)ᵀ*(A
+      ω)).toEuclideanLin).toContinuousLinearMap
+      - ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin r))‖} ≤
+      2*(r:ℝ)*Real.exp (-e^2/(3*R)) := by
+  let L := {ω | ∃ i, (gram_symmetric (A ω)).eigenvalues
+    finrank_euclideanSpace_fin i < 1-e}
+  let U := {ω | ∃ i, 1+e < (gram_symmetric (A ω)).eigenvalues
+    finrank_euclideanSpace_fin i}
+  have incl : {ω | e < ‖(((A ω)ᵀ*(A
+    ω)).toEuclideanLin).toContinuousLinearMap
+      - ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin r))‖} ⊆ L ∪ U
+        := by
+    intro ω h
+    by_contra hbad
+    have band (i) :
+        1-e ≤ (gram_symmetric (A ω)).eigenvalues
+          finrank_euclideanSpace_fin i ∧
+        (gram_symmetric (A ω)).eigenvalues finrank_euclideanSpace_fin i
+          ≤ 1+e := by
+      constructor
+      · exact le_of_not_gt fun h' => hbad (Or.inl ⟨i,h'⟩)
+      · exact le_of_not_gt fun h' => hbad (Or.inr ⟨i,h'⟩)
+    exact (not_lt_of_ge (spectral_band_controls_operator
+      finrank_euclideanSpace_fin
+      _ (gram_symmetric (A ω)) e he band)) h
+  exact (measureReal_mono incl).trans
+    (combine_chernoff_tails L U r R e (Nat.cast_nonneg _) hR he he1
+      lower upper)
+
+/-!
+
+**Theorem 20.34 · A dominated proposal buys a score budget.** If r,β>0 and βℓ/r≤p, then ℓ≤(r/β)p.
+
+**Proof.** Multiply by r and divide by β, preserving the order because both are positive.
+
+-/
+
+theorem coverage_implies_budget (r β l p : ℝ) (hr : 0 < r) (hb : 0 < β)
+    (h : β*l/r ≤ p) : l ≤ (r/β)*p := by
+  have h' := (div_le_iff₀ hr).mp h
+  calc
+    l ≤ (p*r)/β := (le_div_iff₀ hb).2 (by linarith [mul_comm l β])
+    _ = _ := by ring
+
+/-!
+
+**Theorem 20.35 · The coherence budget for uniform reads.** For a nonempty orthonormal-column frame of positive rank, uniform weights satisfy the score budget B=cr, where c=n times the maximum score divided by rank.
+
+**Proof.** Choose a maximizing row on the nonempty finite set. Each score is at most this maximum, and multiplying cr by the uniform weight 1/n gives precisely that maximum.
+
+-/
+
+theorem uniform_law_score_budget {n r : ℕ} (hn : 0 < n) (hr : 0 < r)
+    (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a = b then 1 else 0) :
+    ∃ i : Fin n, (∀ k, C26.rsScore W k ≤ C26.rsScore W i) ∧
+      let c := (n:ℝ)*C26.rsScore W i/r
+      ∀ k, C26.rsScore W k ≤ (c*r)*(1/(n:ℝ)) := by
+  obtain ⟨i, largest, _⟩ := C26.rsUniformCoherence (s:=1) hn hr (by
+    decide) W orth
+  refine ⟨i,largest,?_⟩
+  dsimp
+  intro k
+  have n0 : (n:ℝ) ≠ 0 := by positivity
+  have r0 : (r:ℝ) ≠ 0 := by positivity
+  calc
+    _ ≤ C26.rsScore W i := largest k
+    _ = _ := by field_simp
+
+/-!
+
+**Theorem 20.36 · Evaluate the exponential certificate.** At r=B=100, ε=1/4, and s=48,000, the upper risk bound is at most 1/100.
+
+**Proof.** Substitute the values in the count condition. The logarithm is log(20,000)<10, and 3·100·10·16=48,000. Apply the draw-count inequality.
+
+-/
+
+theorem forty_eight_thousand_budget :
+    2*(100:ℝ)*Real.exp (-(48000*(1/4)^2)/(3*100)) ≤ 1/100 := by
+  apply chernoff_budget 100 100 48000 (1/4) (1/100) <;> norm_num
+  nlinarith [log_twenty_thousand_lt_ten]
+
+/-!
+
+**Theorem 20.37 · Use a target failure tolerance.** If a random sampled Gram satisfies the two rate bounds with R=B/s and s meets the logarithmic budget, operator error greater than ε has measure at most δ.
+
+**Proof.** Use the spectral-to-operator conversion and union estimate. Substituting R=B/s rewrites its exponent as −sε²/(3B). The scalar budget then bounds the expression by δ.
+
+-/
+
+theorem gram_target_risk_given_matrix_tails {Ω : Type*}
+    [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+    {m r : ℕ} (A : Ω → Matrix (Fin m) (Fin r) ℝ) (hr : 0 < r)
+    (e B s δ : ℝ) (he : 0 < e) (he1 : e < 1)
+    (hB : 0 < B) (hs : 0 < s) (hd : 0 < δ)
+    (budget : 3*B*Real.log (2*(r:ℝ)/δ)/e^2 ≤ s)
+    (lower : μ.real {ω | ∃ i,
+      (gram_symmetric (A ω)).eigenvalues finrank_euclideanSpace_fin i <
+        1-e} ≤
+        (r:ℝ)*Real.exp (-(e+(1-e)*Real.log (1-e))/(B/s)))
+    (upper : μ.real {ω | ∃ i,
+      1+e < (gram_symmetric (A ω)).eigenvalues
+        finrank_euclideanSpace_fin i} ≤
+        (r:ℝ)*Real.exp (-((1+e)*Real.log (1+e)-e)/(B/s))) :
+    μ.real {ω | e < ‖(((A ω)ᵀ*(A
+      ω)).toEuclideanLin).toContinuousLinearMap
+      - ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin r))‖} ≤ δ := by
+  have q := gram_operator_risk_from_spectral_tails A e (B/s) he.le he1
+    (div_pos hB hs) lower upper
+  have algebra : -e^2/(3*(B/s)) = -(s*e^2)/(3*B) := by field_simp
+  rw [algebra] at q
+  exact q.trans (chernoff_budget r B s e δ (Nat.cast_pos.mpr hr) hB he
+    hd budget)
+
+/-!
+
+**Theorem 20.38 · Markov at an exponential threshold.** Let μ be a finite measure. If a nonnegative integrable f is at least exp(a) on a set A and its integral is at most r exp(b), then μ(A)≤r exp(b−a).
+
+**Proof.** The event lies in the level set where f is at least exp(a). Markov bounds its measure by the integral divided by that positive number. Substitute the moment upper bound and divide the exponentials.
+
+-/
+
+theorem bounded_trace_moment_event {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsFiniteMeasure μ] {A : Set Ω} (f : Ω → ℝ)
+    (nonneg : ∀ ω, 0 ≤ f ω) (fi : Integrable f μ) (a b r : ℝ)
+    (major : ∀ ω ∈ A, Real.exp a ≤ f ω)
+    (moment : (∫ ω, f ω ∂μ) ≤ r*Real.exp b) :
+    μ.real A ≤ r*Real.exp (b-a) := by
+  have sub : A ⊆ {ω | Real.exp a ≤ f ω} := major
+  have m := mul_meas_ge_le_integral_of_nonneg (ae_of_all μ nonneg) fi
+    (Real.exp a)
+  calc
+    _ ≤ μ.real {ω | Real.exp a ≤ f ω} := measureReal_mono sub
+    _ ≤ (r*Real.exp b)/(Real.exp a) := by
+      apply (le_div_iff₀ (Real.exp_pos a)).mpr
+      simpa only [mul_comm (μ.real {ω | Real.exp a ≤ f ω}) (Real.exp
+        a)]
+        using m.trans moment
+    _ = _ := by rw [Real.exp_sub, mul_div_assoc]
+
+/-!
+
+**Theorem 20.39 · Optimize the upper tilt.** Let μ be finite, with R>0 and ε≥0. For each real θ suppose fθ is nonnegative and integrable, and its integral is at most r exp((exp(θR)−1)/R). On a set U suppose fθ≥exp(θ(1+ε)) for θ≥0. Then μ(U)≤r exp(−((1+ε)log(1+ε)−ε)/R).
+
+**Proof.** Choose θ=log(1+ε)/R, which is nonnegative. Markov gives the exponent (exp(θR)−1)/R−θ(1+ε). Since exp(θR)=1+ε, simplification gives the stated rate.
+
+-/
+
+theorem optimized_trace_upper {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsFiniteMeasure μ] {U : Set Ω} (f : ℝ → Ω → ℝ)
+    (nonneg : ∀ θ ω, 0 ≤ f θ ω) (integ : ∀ θ, Integrable (f θ) μ)
+    (r R e : ℝ) (hR : 0 < R) (he : 0 ≤ e)
+    (major : ∀ θ ≥ 0, ∀ ω ∈ U, Real.exp (θ*(1+e)) ≤ f θ ω)
+    (moment : ∀ θ, (∫ ω, f θ ω ∂μ) ≤ r*Real.exp ((Real.exp (θ*R)-1)/R))
+      :
+    μ.real U ≤ r*Real.exp (-((1+e)*Real.log (1+e)-e)/R) := by
+  let θ := Real.log (1+e)/R
+  have p : 0 < 1+e := by linarith
+  have θ0 : 0 ≤ θ :=
+    div_nonneg (Real.log_nonneg (by linarith)) hR.le
+  have q := bounded_trace_moment_event (f θ) (nonneg θ) (integ θ)
+    (θ*(1+e)) ((Real.exp (θ*R)-1)/R) r (major θ θ0) (moment θ)
+  have exp : Real.exp (θ*R) = 1+e := by
+    dsimp [θ]
+    rw [div_mul_cancel₀ _ hR.ne',Real.exp_log p]
+  rw [exp] at q
+  have exponent : ((1+e-1)/R)-θ*(1+e) = -((1+e)*Real.log (1+e)-e)/R :=
+    by
+    dsimp [θ]
+    ring
+  rw [exponent] at q
+  exact q
+
+/-!
+
+**Theorem 20.40 · Optimize the lower tilt.** Keep the hypotheses of Theorem 20.39 on μ, R and the family fθ. Take 0≤ε<1. On a set L suppose fθ≥exp(θ(1−ε)) for every θ≤0. Then μ(L)≤r exp(−(ε+(1−ε)log(1−ε))/R).
+
+**Proof.** Choose θ=log(1−ε)/R, which is nonpositive because 1−ε is positive and at most one. Markov gives exponent (exp(θR)−1)/R−θ(1−ε). Replace exp(θR) by 1−ε and simplify.
+
+-/
+
+theorem optimized_trace_lower {Ω : Type*} [MeasurableSpace Ω]
+    {μ : Measure Ω} [IsFiniteMeasure μ] {L : Set Ω} (f : ℝ → Ω → ℝ)
+    (nonneg : ∀ θ ω, 0 ≤ f θ ω) (integ : ∀ θ, Integrable (f θ) μ)
+    (r R e : ℝ) (hR : 0 < R) (he : 0 ≤ e) (he1 : e < 1)
+    (major : ∀ θ ≤ 0, ∀ ω ∈ L, Real.exp (θ*(1-e)) ≤ f θ ω)
+    (moment : ∀ θ, (∫ ω, f θ ω ∂μ) ≤ r*Real.exp ((Real.exp (θ*R)-1)/R))
+      :
+    μ.real L ≤ r*Real.exp (-(e+(1-e)*Real.log (1-e))/R) := by
+  let θ := Real.log (1-e)/R
+  have p : 0 < 1-e := sub_pos.mpr he1
+  have θ0 : θ ≤ 0 :=
+    div_nonpos_of_nonpos_of_nonneg (Real.log_nonpos p.le (by linarith))
+      hR.le
+  have q := bounded_trace_moment_event (f θ) (nonneg θ) (integ θ)
+    (θ*(1-e)) ((Real.exp (θ*R)-1)/R) r (major θ θ0) (moment θ)
+  have exp : Real.exp (θ*R) = 1-e := by
+    dsimp [θ]
+    rw [div_mul_cancel₀ _ hR.ne',Real.exp_log p]
+  rw [exp] at q
+  have exponent : ((1-e-1)/R)-θ*(1-e) = -(e+(1-e)*Real.log (1-e))/R :=
+    by
+    dsimp [θ]
+    ring
+  rw [exponent] at q
+  exact q
+
+/-!
+
+## Apply the trace calculation to the sampled Gram
+
+For each real tilt, the expected trace is a finite categorical average. The chord bound uses a cap R=B/s and the expectation I/s of each contribution. The resulting trace bound retains the dimension factor r.
+
+**Theorem 20.41 · The moment of the actual Gram trace.** Under the independent supported sampling law, positive rank and draw count, and the score budget, assume Golden–Thompson for each partial sum and possible row. For R=B/s the integral of the trace of the tilted Gram exponential is at most r exp((exp(θR)−1)/R).
+
+**Proof.** The per-row spectrum lies between 0 and R and its mean is I/s, so the averaged chord gives multiplier α=1+(exp(θR)−1)/(sR). Summing all score inequalities gives B≥r and hence sR≥1. Starting the trace recursion at zero gives αˢ times r. Identify this recursion with the integral over the actual independent draws, using the joint product law and the sum of row contributions. Finally apply the scalar multiplier bound.
+
+-/
+
+theorem trace_moment_of_weighted_gram {n r s : ℕ} (hr : 0 < r) (hs : 0
+  < s)
+    (W : Matrix (Fin n) (Fin r) ℝ) (p : Fin n → ℝ)
+    (np : ∀ i, 0 ≤ p i) (p1 : ∑ i, p i=1)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a=b then 1 else 0)
+    (support : ∀ i, 0 < C26.rsScore W i → 0 < p i)
+    (B θ : ℝ) (budget : ∀ i, C26.rsScore W i ≤ B*p i)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (C26.rsCategorical p) μ)
+    (gt : ∀ (H : Matrix (Fin r) (Fin r) ℝ), H.IsHermitian → ∀ i,
+      (NormedSpace.exp (H + θ • rowContribution s W p i)).trace ≤
+        (NormedSpace.exp H * NormedSpace.exp (θ • rowContribution s W p
+          i)).trace) :
+    let R := B/(s:ℝ)
+    (∫ ω, (NormedSpace.exp (θ • C26.meanGram W p I ω)).trace ∂μ) ≤
+      (r:ℝ) * Real.exp ((Real.exp (θ*R)-1)/R) := by
+  let R := B/(s:ℝ)
+  let X := rowContribution s W p
+  let α := 1+(Real.exp (θ*R)-1)/((s:ℝ)*R)
+  have sp : 0 < (s:ℝ) := Nat.cast_pos.mpr hs
+  have rb : (r:ℝ) ≤ B := (C26.rsLeverageOptimal hr W orth).2.2.2 p B p1
+    budget |>.1
+  have hB : 0 < B := (Nat.cast_pos.mpr hr).trans_le rb
+  have R0 : 0 < R := div_pos hB sp
+  have size : 1 ≤ (s:ℝ)*R := by
+    dsimp [R]
+    rw [mul_comm, div_mul_cancel₀ _ sp.ne']
+    exact le_trans (by exact_mod_cast hr) rb
+  have hX (i) : (X i).IsHermitian := (row_psd s W p i).isHermitian
+  have lo (i j) : 0 ≤ (hX i).eigenvalues j := (row_psd s W p
+    i).eigenvalues_nonneg j
+  have hi (i j) : (hX i).eigenvalues j ≤ R :=
+    row_eigenvalue_cap hs W p np B hB.le i (budget i) j
+  have iso : ∑ i, p i • X i = ((s:ℝ)⁻¹) • (1 : Matrix (Fin r) (Fin r)
+    ℝ) :=
+    mean_single_row hs W p np support orth
+  have mgf := weighted_exponential_chord X p θ R ((s:ℝ)⁻¹) R0 np p1 hX
+    lo hi iso
+  have coefficient :
+      1+(Real.exp (θ*R)-1)/R * (s:ℝ)⁻¹ = α := by
+    dsimp [α]
+    simp only [div_eq_mul_inv, _root_.mul_inv_rev]
+    ring
+  rw [coefficient] at mgf
+  have ag := trace_growth_scalar_bound θ R s R0 hs size
+  change 0 < α ∧ α^s ≤ Real.exp ((Real.exp (θ*R)-1)/R) at ag
+  have htree := trace_read_average_bound p X θ α ag.1.le np hX mgf gt s
+    (0 : Matrix (Fin r) (Fin r) ℝ) isHermitian_zero
+  have trace0 : (NormedSpace.exp (0 : Matrix (Fin r) (Fin r) ℝ)).trace
+    = (r:ℝ) := by
+    rw [NormedSpace.exp_zero, Matrix.trace_one, Fintype.card_fin]
+  rw [trace0] at htree
+  let F (labels : Fin s → Fin n) := (NormedSpace.exp (θ • ∑ k, X
+    (labels k))).trace
+  have agree (ω : Ω) : C26.meanGram W p I ω = ∑ k, X (I k ω) :=
+    (C26.actual_gram_eq_mean W p np I ω).symm.trans (sum_rows_is_gram W
+      p (fun k => I k ω)).symm
+  have joint := integrate_independent_tuple p np p1 I ind law F
+  have recover := trace_read_average_eq_sum p X θ s (0 : Matrix (Fin r)
+    (Fin r) ℝ)
+  simp only [zero_add] at recover
+  change (∫ ω, (NormedSpace.exp (θ • C26.meanGram W p I ω)).trace ∂μ) ≤
+    _
+  simp_rw [agree]
+  change (∫ ω, F (fun k => I k ω) ∂μ) ≤ _
+  rw [joint, ← recover]
+  calc
+    _ ≤ α^s*(r:ℝ) := htree
+    _ = (r:ℝ)*α^s := mul_comm _ _
+    _ ≤ _ := mul_le_mul_of_nonneg_left ag.2 (Nat.cast_nonneg r)
+
+/-!
+
+**Theorem 20.42 · Finite real readings are integrable.** Every real function on a finite space with measurable singletons is integrable for a finite measure.
+
+**Proof.** Decompose the measure into the finite sum of scaled point masses. The integral of the absolute value at a single point is finite. A finite multiplier and a finite sum preserve integrability.
+
+-/
+
+theorem finite_integrable_atoms {E : Type*} [Fintype E]
+  [MeasurableSpace E]
+    [MeasurableSingletonClass E] (ν : Measure E) [IsFiniteMeasure ν]
+    (f : E → ℝ) : Integrable f ν := by
+  classical
+  have whole : ν = ∑ x : E, ν {x} • Measure.dirac x :=
+    (Measure.ae_mem_finset_iff (μ := ν) (s := Finset.univ)).mp (by
+      simp)
+  rw [whole]
+  exact integrable_finsetSum_measure.mpr fun i _ =>
+    (integrable_dirac (by simp)).smul_measure (measure_ne_top ν {i})
+
+/-!
+
+**Theorem 20.43 · The sampled Gram is positive.** The actual Gram for the specified nonnegative weights is positive semidefinite on every realized draw tuple.
+
+**Proof.** It is the sum of the corresponding weighted row outer products. Each has a nonnegative quadratic form, so their sum has one as well.
+
+-/
+
+theorem mean_gram_psd {n r s : ℕ} (W : Matrix (Fin n) (Fin r) ℝ)
+    (p : Fin n → ℝ) (np : ∀ i, 0 ≤ p i) {Ω : Type*}
+    (I : Fin s → Ω → Fin n) (ω : Ω) : (C26.meanGram W p I ω).PosSemidef
+      := by
+  have sum := (sum_rows_is_gram W p (fun k => I k ω)).trans
+    (C26.actual_gram_eq_mean W p np I ω)
+  rw [← sum]
+  exact posSemidef_sum Finset.univ fun k _ => row_psd s W p (I k ω)
+
+/-!
+
+**Theorem 20.44 · Both tails for the actual draw.** Assume the hypotheses of Theorem 20.41 for all real tilts. For 0≤ε<1, the probability that the minimum eigenvalue of the sampled Gram is at most 1−ε is bounded by r exp(−(ε+(1−ε)log(1−ε))/R). The probability that its maximum eigenvalue is at least 1+ε is bounded by r exp(−((1+ε)log(1+ε)−ε)/R).
+
+**Proof.** The trace exponential is nonnegative. It is integrable because it depends on a finite tuple of labels with a finite product measure. On an upper violation, a nonnegative tilt makes at least one exponential term exceed the upper threshold. A nonpositive tilt does the same at a lower violation, with the inequality reversed when multiplying the eigenvalue by the tilt. The optimized scalar bounds give the two rates.
+
+-/
+
+theorem conditional_weighted_gram_spectral_tails {n r s : ℕ}
+    (hr : 0 < r) (hs : 0 < s) (W : Matrix (Fin n) (Fin r) ℝ) (p : Fin n
+      → ℝ)
+    (np : ∀ i, 0 ≤ p i) (p1 : ∑ i, p i=1)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a=b then 1 else 0)
+    (support : ∀ i, 0 < C26.rsScore W i → 0 < p i)
+    (B : ℝ) (budget : ∀ i, C26.rsScore W i ≤ B*p i)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (C26.rsCategorical p) μ)
+    (gt : ∀ (H : Matrix (Fin r) (Fin r) ℝ), H.IsHermitian → ∀ (θ : ℝ)
+      (i : Fin n),
+      (NormedSpace.exp (H + θ • rowContribution s W p i)).trace ≤
+        (NormedSpace.exp H * NormedSpace.exp (θ • rowContribution s W p
+          i)).trace)
+    (ε : ℝ) (he : 0 ≤ ε) (he1 : ε < 1) :
+    let R := B/(s:ℝ)
+    let eigs (ω : Ω) := (mean_gram_psd W p np I
+      ω).isHermitian.eigenvalues
+    μ.real {ω | ∃ j, eigs ω j ≤ 1-ε} ≤
+        (r:ℝ)*Real.exp (-(ε+(1-ε)*Real.log (1-ε))/R) ∧
+      μ.real {ω | ∃ j, 1+ε ≤ eigs ω j} ≤
+        (r:ℝ)*Real.exp (-((1+ε)*Real.log (1+ε)-ε)/R) := by
+  let probability : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  let categorical : IsProbabilityMeasure (C26.rsCategorical p) :=
+    C26.rsCategoricalProbability p np p1
+  let R := B/(s:ℝ)
+  let G := C26.meanGram W p I
+  let g (ω : Ω) : (G ω).IsHermitian := (mean_gram_psd W p np I
+    ω).isHermitian
+  let f (θ : ℝ) (ω : Ω) := (NormedSpace.exp (θ • G ω)).trace
+  have R0 : 0 < R := div_pos ((Nat.cast_pos.mpr hr).trans_le
+    ((C26.rsLeverageOptimal hr W orth).2.2.2 p B p1 budget).1)
+      (Nat.cast_pos.mpr hs)
+  have nonneg (θ ω) : 0 ≤ f θ ω := (exp_is_psd (G ω) (g ω)
+    θ).trace_nonneg
+  have integ (θ) : Integrable (f θ) μ := by
+    let eval (labels : Fin s → Fin n) :=
+      (NormedSpace.exp (θ • (C26.meanGram W p (fun k (_ : Unit) =>
+        labels k) ()))).trace
+    exact (independent_tuple_law p I ind law).integrable_comp
+      (finite_integrable_atoms (Measure.pi (fun _ : Fin s =>
+        C26.rsCategorical p)) eval)
+  have moment (θ) : (∫ ω, f θ ω ∂μ) ≤ (r:ℝ)*Real.exp ((Real.exp
+    (θ*R)-1)/R) :=
+    trace_moment_of_weighted_gram hr hs W p np p1 orth support B θ
+      budget I ind law
+      (fun H hH i => gt H hH θ i)
+  refine ⟨optimized_trace_lower f nonneg integ r R ε R0 he he1 ?_
+    moment,
+    optimized_trace_upper f nonneg integ r R ε R0 he ?_ moment⟩
+  · intro θ hθ ω ho
+    obtain ⟨j,hj⟩ := ho
+    exact trace_exp_bounds_eigenvalue (G ω) (g ω) θ (1-ε) j
+      (mul_le_mul_of_nonpos_left hj hθ)
+  · intro θ hθ ω ho
+    obtain ⟨j,hj⟩ := ho
+    exact trace_exp_bounds_eigenvalue (G ω) (g ω) θ (1+ε) j
+      (mul_le_mul_of_nonneg_left hj hθ)
+
+/-!
+
+**Theorem 20.45 · Equal symmetric matrices have equal spectra.** When symmetric matrices are equal, their eigenvalue functions agree at each index.
+
+**Proof.** Substitute one matrix for the other. Both eigenvalue functions are now computed from the same matrix; the two proofs of symmetry are identified by proof irrelevance.
+
+-/
+
+theorem matrix_eigenvalues_congr {r : ℕ} {A B : Matrix (Fin r) (Fin r)
+  ℝ}
+    (same : A=B) (ha : A.IsHermitian) (hb : B.IsHermitian) (i : Fin r)
+      :
+    ha.eigenvalues i = hb.eigenvalues i := by
+  subst B
+  rfl
+
+/-!
+
+**Theorem 20.46 · Transfer an eigenvalue to matrix indexing.** Every real eigenvalue in the Euclidean map's indexed list occurs in the Hermitian matrix's indexed list.
+
+**Proof.** The chosen real scalar is an eigenvalue of the Euclidean map. The matrix's indexed list is obtained from this same symmetric map using the cardinality of the row index type. In that list the spectral theorem gives an index for the scalar. Transport it through the indexing equivalence.
+
+-/
+
+theorem euclidean_eigenvalues_correspond {r : ℕ} (A : Matrix (Fin r)
+  (Fin r) ℝ)
+    (h : A.toEuclideanLin.IsSymmetric) (i : Fin r) :
+    ∃ j, (isSymmetric_toEuclideanLin_iff.mp h).eigenvalues j =
+      h.eigenvalues finrank_euclideanSpace_fin i := by
+  let e : Fin (Fintype.card (Fin r)) ≃ Fin r :=
+    Fintype.equivOfCardEq (Fintype.card_fin _)
+  have heig := h.hasEigenvalue_eigenvalues finrank_euclideanSpace_fin i
+  obtain ⟨k,hk⟩ := h.exists_eigenvalues_eq finrank_euclideanSpace heig
+  refine ⟨e k, ?_⟩
+  change h.eigenvalues finrank_euclideanSpace (e.symm (e k)) = _
+  simpa only [Equiv.symm_apply_apply, RCLike.ofReal_real_eq_id, id_eq]
+    using hk
+
+/-!
+
+**Theorem 20.47 · Operator risk with the matrix comparison supplied.** Under the independent supported sampling model and Golden–Thompson comparison, the operator error above ε has probability at most 2r exp(−sε²/(3B)).
+
+**Proof.** Identify the actual Gram with the matrix used in the trace proof. The Euclidean operator has the corresponding eigenvalues, so its strict spectral events lie in the inclusive events already bounded. Apply the spectral-to-operator union estimate and replace R by B/s.
+
+-/
+
+theorem conditional_weighted_gram_operator_risk {n r s : ℕ}
+    (hr : 0 < r) (hs : 0 < s) (W : Matrix (Fin n) (Fin r) ℝ) (p : Fin n
+      → ℝ)
+    (np : ∀ i, 0 ≤ p i) (p1 : ∑ i, p i=1)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a=b then 1 else 0)
+    (support : ∀ i, 0 < C26.rsScore W i → 0 < p i)
+    (B : ℝ) (budget : ∀ i, C26.rsScore W i ≤ B*p i)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (C26.rsCategorical p) μ)
+    (gt : ∀ (H : Matrix (Fin r) (Fin r) ℝ), H.IsHermitian → ∀ (θ : ℝ)
+      (i : Fin n),
+      (NormedSpace.exp (H + θ • rowContribution s W p i)).trace ≤
+        (NormedSpace.exp H * NormedSpace.exp (θ • rowContribution s W p
+          i)).trace)
+    (ε : ℝ) (he : 0 ≤ ε) (he1 : ε < 1) :
+    let A (ω : Ω) := C26.samplingMatrix p (fun k => I k ω) * W
+    μ.real {ω | ε < ‖((A ω)ᵀ*(A
+      ω)).toEuclideanLin.toContinuousLinearMap -
+        ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin r))‖} ≤
+      2*(r:ℝ)*Real.exp (-(s:ℝ)*ε^2/(3*B)) := by
+  let probability : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  let R := B/(s:ℝ)
+  let A (ω : Ω) := C26.samplingMatrix p (fun k => I k ω) * W
+  have sp : 0 < (s:ℝ) := Nat.cast_pos.mpr hs
+  have B0 : 0 < B := (Nat.cast_pos.mpr hr).trans_le
+    ((C26.rsLeverageOptimal hr W orth).2.2.2 p B p1 budget).1
+  have R0 : 0 < R := div_pos B0 sp
+  have eqeigs (ω) (i : Fin r) :
+      ∃ j, (mean_gram_psd W p np I ω).isHermitian.eigenvalues j =
+        (gram_symmetric (A ω)).eigenvalues finrank_euclideanSpace_fin i
+          := by
+    obtain ⟨j,hj⟩ := euclidean_eigenvalues_correspond ((A ω)ᵀ*(A ω))
+      (gram_symmetric (A ω)) i
+    refine ⟨j, ?_⟩
+    rw [← hj]
+    exact matrix_eigenvalues_congr (C26.actual_gram_eq_mean W p np I
+      ω).symm _ _ j
+  obtain ⟨lower,upper⟩ := conditional_weighted_gram_spectral_tails hr
+    hs W p np p1
+    orth support B budget I ind law gt ε he he1
+  have L :
+      μ.real {ω | ∃ j, (gram_symmetric (A ω)).eigenvalues
+        finrank_euclideanSpace_fin j < 1-ε} ≤
+        (r:ℝ)*Real.exp (-(ε+(1-ε)*Real.log (1-ε))/R) := by
+    refine (measureReal_mono ?_).trans lower
+    intro ω h
+    obtain ⟨i,hi⟩ := h
+    obtain ⟨j,hj⟩ := eqeigs ω i
+    exact ⟨j,hj.le.trans hi.le⟩
+  have U :
+      μ.real {ω | ∃ j, 1+ε < (gram_symmetric (A ω)).eigenvalues
+        finrank_euclideanSpace_fin j} ≤
+        (r:ℝ)*Real.exp (-((1+ε)*Real.log (1+ε)-ε)/R) := by
+    refine (measureReal_mono ?_).trans upper
+    intro ω h
+    obtain ⟨i,hi⟩ := h
+    obtain ⟨j,hj⟩ := eqeigs ω i
+    exact ⟨j,hi.le.trans hj.symm.le⟩
+  have risk := gram_operator_risk_from_spectral_tails (μ:=μ) A ε R he
+    he1 R0 L U
+  have ex : -ε^2/(3*R) = -(s:ℝ)*ε^2/(3*B) := by
+    dsimp [R]
+    field_simp
+  rw [ex] at risk
+  exact risk
+
+/-!
+
+**Theorem 20.48 · The sampling certificate with the comparison supplied.** For rank 100 and 48,000 independent leverage draws, the probability of Gram operator error above 1/4 is at most 1/100 under the same matrix comparison.
+
+**Proof.** Normalized leverage has full support on positive scores and attains B=r. Substitute this budget, rank and draw count into the preceding result, then use the real exponential certificate.
+
+-/
+
+theorem conditional_leverage_risk_48000 {n r s : ℕ} (rank : (r:ℝ)=100)
+  (rows : (s:ℝ)=48000)
+    (W : Matrix (Fin n) (Fin r) ℝ)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a=b then 1 else 0)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (C26.rsCategorical (fun i => C26.rsScore W
+      i/(r:ℝ))) μ)
+    (gt : ∀ (H : Matrix (Fin r) (Fin r) ℝ), H.IsHermitian →
+      ∀ (θ : ℝ) (i : Fin n),
+      (NormedSpace.exp (H + θ • rowContribution s W (fun i =>
+        C26.rsScore W i/(r:ℝ)) i)).trace ≤
+        (NormedSpace.exp H * NormedSpace.exp
+          (θ • rowContribution s W (fun i => C26.rsScore W i/(r:ℝ))
+            i)).trace) :
+    let p := fun i => C26.rsScore W i/(r:ℝ)
+    let A (ω : Ω) := C26.samplingMatrix p (fun k => I k ω) * W
+    μ.real {ω | (1:ℝ)/4 < ‖((A ω)ᵀ*(A
+      ω)).toEuclideanLin.toContinuousLinearMap -
+        ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin r))‖} ≤ 1/100
+          := by
+  let p := fun i => C26.rsScore W i/(r:ℝ)
+  have rp : 0 < (r:ℝ) := by rw [rank]; norm_num
+  have hr : 0 < r := Nat.cast_pos.mp rp
+  have opt := C26.rsLeverageOptimal hr W orth
+  have np : ∀ i, 0 ≤ p i := by simpa [p] using opt.1
+  have p1 : ∑ i, p i=1 := by simpa [p] using opt.2.1
+  have covered (i) (hi : 0 < C26.rsScore W i) : 0 < p i := div_pos hi
+    rp
+  have bound (i) : C26.rsScore W i ≤ (r:ℝ)*p i := by
+    simpa [p] using (opt.2.2.1 i).le
+  have hs : 0 < s := by
+    apply (Nat.cast_pos : (0:ℝ) < s ↔ 0 < s).mp
+    rw [rows]
+    norm_num
+  have q := conditional_weighted_gram_operator_risk
+    hr hs W p np p1 orth covered (r:ℝ) bound I ind law gt
+    (1/4) (by norm_num) (by norm_num)
+  rw [rank, rows] at q
+  refine q.trans ?_
+  simpa only [Nat.cast_ofNat, neg_mul] using
+    forty_eight_thousand_budget
+
+/-!
+
+## Supply the matrix comparison
+
+For the Golden–Thompson step, the companion sources include the ATLAS complex proof as ported to Lean 4.36 by the Palomar project. The proof uses Schur triangularization, a dyadic trace inequality and the Lie–Trotter product formula. The argument immediately below transfers that theorem to real symmetric matrices. The source inventory records attribution and the exact proof dependencies.
+
+**Theorem 20.49 · Golden–Thompson over the reals.** For real symmetric A and B, tr exp(A+B)≤tr(exp(A)exp(B)).
+
+**Proof.** View the matrices as complex matrices. Entrywise scalar inclusion preserves the Hermitian identities, products, finite trace sums, and the convergent series for the exponential. Apply complex Golden–Thompson to these two Hermitian matrices and take the real parts of the trace inequality. This yields exactly the two real expressions. The imported complex proof is credited with its full Lean sources in the companion ATLAS directory.
+
+-/
+
+theorem real_golden_thompson {n : Type*} [Fintype n] [DecidableEq n]
+    {A B : Matrix n n ℝ} (hA : A.IsHermitian) (hB : B.IsHermitian) :
+    (NormedSpace.exp (A+B)).trace ≤ (NormedSpace.exp A *
+      NormedSpace.exp B).trace := by
+  let f : Matrix n n ℝ →+* Matrix n n ℂ := Complex.ofRealHom.mapMatrix
+  have hc : Continuous f := continuous_id.matrix_map
+    Complex.continuous_ofReal
+  have herm (M : Matrix n n ℝ) (hM : M.IsHermitian) : (f M).IsHermitian
+    := by
+    ext i j
+    change star ((M j i : ℝ) : ℂ) = ((M i j : ℝ) : ℂ)
+    have eq : star (M j i) = M i j := congr_fun (congr_fun hM.eq i) j
+    simpa using congrArg (fun x : ℝ => (x : ℂ)) eq
+  have h := golden_thompson
+    (herm A hA) (herm B hB)
+  have exp_map (M : Matrix n n ℝ) :
+      f (NormedSpace.exp M) = NormedSpace.exp (f M) := by
+    open scoped Matrix.Norms.Operator in
+    exact NormedSpace.map_exp f hc M
+  rw [← map_add f, ← exp_map] at h
+  rw [← exp_map A, ← exp_map B, ← map_mul f] at h
+  have trace_cast (M : Matrix n n ℝ) : (f M).trace = (M.trace : ℂ) :=
+    (AddMonoidHom.map_trace Complex.ofRealHom M).symm
+  rw [trace_cast, trace_cast] at h
+  simpa only [Complex.ofReal_re] using (Complex.le_def.mp h).1
+
+/-!
+
+**Theorem 20.50 · The weighted Gram concentration theorem.** Let W have r>0 orthonormal columns and sample s>0 rows independently with common probabilities pᵢ. Assume pᵢ>0 at each positive row score ℓᵢ and ℓᵢ≤Bpᵢ at every index. For 0≤ε<1, the probability that the Euclidean operator norm of (SW)ᵀ(SW)−I exceeds ε is at most 2r exp(−sε²/(3B)).
+
+**Proof.** Each row contribution and each partial sum of its real multiples is symmetric. Apply real Golden–Thompson to the partial sum and the tilted row to supply the remaining comparison in the trace argument. The operator-risk result now applies to the sample law itself.
+
+-/
+
+theorem weighted_gram_operator_risk {n r s : ℕ}
+    (hr : 0 < r) (hs : 0 < s) (W : Matrix (Fin n) (Fin r) ℝ) (p : Fin n
+      → ℝ)
+    (np : ∀ i, 0 ≤ p i) (p1 : ∑ i, p i=1)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a=b then 1 else 0)
+    (support : ∀ i, 0 < C26.rsScore W i → 0 < p i)
+    (B : ℝ) (budget : ∀ i, C26.rsScore W i ≤ B*p i)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (C26.rsCategorical p) μ)
+    (ε : ℝ) (he : 0 ≤ ε) (he1 : ε < 1) :
+    let A (ω : Ω) := C26.samplingMatrix p (fun k => I k ω) * W
+    μ.real {ω | ε < ‖((A ω)ᵀ*(A
+      ω)).toEuclideanLin.toContinuousLinearMap -
+        ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin r))‖} ≤
+      2*(r:ℝ)*Real.exp (-(s:ℝ)*ε^2/(3*B)) :=
+  conditional_weighted_gram_operator_risk hr hs W p np p1 orth support
+    B budget I ind law
+    (fun _ hH θ i => real_golden_thompson hH
+      ((row_psd s W p i).isHermitian.smul (show IsSelfAdjoint θ from
+        rfl))) ε he he1
+
+/-!
+
+**Theorem 20.51 · The actual 48,000-draw guarantee.** For independent leverage sampling at rank 100, 48,000 rows suffice to make the probability of Gram operator error exceeding 1/4 at most 1/100.
+
+**Proof.** Each real symmetric partial sum and tilted contribution meets real Golden–Thompson. The leverage sampling certificate then gives the desired numerical risk with no additional matrix comparison premise. The variance certificate in Chapter 19 required 15,840,000 draws for the same tolerance and risk, which is 330 times as many.
+
+-/
+
+theorem leverage_risk_48000 {n r s : ℕ} (rank : (r:ℝ)=100) (rows :
+  (s:ℝ)=48000)
+    (W : Matrix (Fin n) (Fin r) ℝ)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a=b then 1 else 0)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (C26.rsCategorical (fun i => C26.rsScore W
+      i/(r:ℝ))) μ) :
+    let p := fun i => C26.rsScore W i/(r:ℝ)
+    let A (ω : Ω) := C26.samplingMatrix p (fun k => I k ω) * W
+    μ.real {ω | (1:ℝ)/4 < ‖((A ω)ᵀ*(A
+      ω)).toEuclideanLin.toContinuousLinearMap -
+        ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin r))‖} ≤ 1/100
+          :=
+  conditional_leverage_risk_48000 rank rows W orth I ind law
+    (fun _ hH θ i => real_golden_thompson hH
+      ((row_psd s W (fun j => C26.rsScore W j/(r:ℝ))
+        i).isHermitian.smul
+        (show IsSelfAdjoint θ from rfl)))
+
+/-!
+
+**Theorem 20.52 · Operator error controls every represented vector.** If (SW)ᵀ(SW) differs from the identity by at most ε in Euclidean operator norm, the sketch preserves squared lengths on the column range of W within the factors 1−ε and 1+ε.
+
+**Proof.** Write y=Wz. The difference between the sampled and original squared lengths is the quadratic reading of the centered Gram at z. By Cauchy–Schwarz its absolute value is at most the operator error times ‖z‖². Use ‖z‖²=‖Wz‖² from orthonormality to obtain the two factors.
+
+-/
+
+theorem gram_operator_band_embeds_range {m n r : ℕ} (W : Matrix (Fin n)
+  (Fin r) ℝ)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a=b then 1 else 0)
+    (S : Matrix (Fin m) (Fin n) ℝ) (ε : ℝ)
+    (h : ‖(((S*W)ᵀ*(S*W)).toEuclideanLin).toContinuousLinearMap -
+      ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin r))‖ ≤ ε) :
+    ∀ y ∈ Set.range W.mulVec, (1-ε)*(∑ j, (y j)^2) ≤
+      ∑ i, ((S.mulVec y) i)^2 ∧
+      (∑ i, ((S.mulVec y) i)^2) ≤ (1+ε)*(∑ j, (y j)^2) := by
+  intro y hy
+  obtain ⟨z,rfl⟩ := hy
+  let A := S*W
+  let u : EuclideanSpace ℝ (Fin r) := WithLp.toLp 2 z
+  let d := (Aᵀ*A).toEuclideanLin.toContinuousLinearMap -
+    ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin r))
+  have energy : ‖u‖^2 = ∑ j, (W.mulVec z j)^2 := by
+    rw [PiLp.norm_sq_eq_of_L2]
+    simp only [Real.norm_eq_abs, sq_abs]
+    exact (C26.cfSampleFrameEnergy W orth z).symm
+  have form : ⟪u,(Aᵀ*A).toEuclideanLin u⟫_ℝ =
+      ∑ i, ((S.mulVec (W.mulVec z)) i)^2 := by
+    rw [EuclideanSpace.inner_eq_star_dotProduct, Matrix.ofLp_toLpLin,
+      Matrix.toLin'_apply]
+    change dotProduct ((Aᵀ*A).mulVec z) (star z) = _
+    rw [show star z = z by ext; simp, dotProduct_comm,
+      ← Matrix.mulVec_mulVec, Matrix.dotProduct_transpose_mulVec]
+    simp only [A, ← Matrix.mulVec_mulVec, dotProduct, pow_two]
+  have dh : ‖d u‖ ≤ ε*‖u‖ :=
+    (d.le_opNorm u).trans (mul_le_mul_of_nonneg_right h (norm_nonneg
+      _))
+  have dform : ⟪u,d u⟫_ℝ =
+      (∑ i, (S.mulVec (W.mulVec z) i)^2) - ∑ j, (W.mulVec z j)^2 := by
+    change ⟪u,(Aᵀ*A).toEuclideanLin u-u⟫_ℝ = _
+    rw [inner_sub_right, real_inner_self_eq_norm_sq, form, energy]
+  have bound : |⟪u,d u⟫_ℝ| ≤ ε*‖u‖^2 := by
+    calc
+      _ ≤ ‖u‖*‖d u‖ := abs_real_inner_le_norm _ _
+      _ ≤ ‖u‖*(ε*‖u‖) := mul_le_mul_of_nonneg_left dh (norm_nonneg u)
+      _ = _ := by ring
+  rw [dform, energy, abs_le] at bound
+  constructor <;> linarith [bound.1,bound.2]
+
+/-!
+
+**Theorem 20.53 · The probability of any range violation.** Under the hypotheses of Theorem 20.50, the probability that there exists a vector y in the column range of W with ‖Sy‖² strictly below (1−ε)‖y‖² or strictly above (1+ε)‖y‖² is at most 2r exp(−sε²/(3B)).
+
+**Proof.** At every outcome outside the Gram operator failure event, the preceding deterministic argument works for every vector in the range. Thus any range violation implies Gram operator failure. Taking measures and applying the concentration theorem gives the bound.
+
+-/
+
+theorem weighted_embedding_failure {n r s : ℕ}
+    (hr : 0 < r) (hs : 0 < s) (W : Matrix (Fin n) (Fin r) ℝ) (p : Fin n
+      → ℝ)
+    (np : ∀ i, 0 ≤ p i) (p1 : ∑ i, p i=1)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a=b then 1 else 0)
+    (support : ∀ i, 0 < C26.rsScore W i → 0 < p i)
+    (B : ℝ) (budget : ∀ i, C26.rsScore W i ≤ B*p i)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (ind : iIndepFun I μ)
+    (law : ∀ k, HasLaw (I k) (C26.rsCategorical p) μ)
+    (ε : ℝ) (he : 0 ≤ ε) (he1 : ε < 1) :
+    let S (ω : Ω) := C26.samplingMatrix p (fun k => I k ω)
+    μ.real {ω | ¬ ∀ y ∈ Set.range W.mulVec,
+      (1-ε)*(∑ j, (y j)^2) ≤ ∑ i, ((S ω).mulVec y i)^2 ∧
+        (∑ i, ((S ω).mulVec y i)^2) ≤ (1+ε)*(∑ j, (y j)^2)} ≤
+      2*(r:ℝ)*Real.exp (-(s:ℝ)*ε^2/(3*B)) := by
+  let probability : IsProbabilityMeasure μ := ind.isProbabilityMeasure
+  refine (measureReal_mono ?_).trans
+    (weighted_gram_operator_risk hr hs W p np p1 orth support B budget
+      I ind law ε he he1)
+  intro ω failure
+  by_contra! outside
+  exact failure (gram_operator_band_embeds_range W orth _ ε
+    (le_of_not_gt outside))
+
+/-!
+
+## Exercises and design choices
+
+At leverage probabilities the ratio of score to probability is r wherever the score is positive. At uniform probabilities the maximum ratio is μr, where μ is the largest row score divided by the average score. A proposal dominating the leverage law by β transports the upper budget r/β from Theorem 20.34.
+
+**Proposition 20.54 · A cleared coverage comparison.** For natural grid numerators a,d,r,l,p with a·l≤d·(r·p), the inequality l·a≤d·r·p holds.
+
+**Proof.** Commute the factors on the left and reassociate the product on the right. This is the integer clearing used in the score-budget check.
+
 -/
 
 theorem rsDominance (a d r l p : Nat)
@@ -7576,9 +9281,10 @@ theorem rsDominance (a d r l p : Nat)
 
 /-!
 
-**Exercise 20.3 · Close the numerical gap.** Use r equal to 100, δ equal to 0.01 and ε equal to one quarter. Give a certified leverage count using log 20000 less than ten. Compare with Chapter 19.
+**Exercise 20.55 · Reproduce the numerical comparison.** Check the exact arithmetic behind the logarithm test, the 48,000-row certificate and its ratio to 15,840,000.
 
-**Solution.** The logarithm comparison follows from e greater than 2.7 by its positive series, and 2.7 raised to ten exceeds 20000. A count of 48000 suffices, a factor of 330 below the previous certificate. This ratio compares bounds for the same event.
+**Solution.** Compute 27¹⁰ and compare it to 20,000·10¹⁰. Multiplying 3·100·10·16 gives 48,000. Multiplying that count by 330 gives the older number.
+
 -/
 
 theorem rsChernoffCount :
@@ -7588,9 +9294,204 @@ theorem rsChernoffCount :
 
 /-!
 
-**Exercise 20.4 · A random design chosen earlier.** A first random pass selects a distribution satisfying B ≤ 2r except with probability δ/3. Give the conditional second-pass failure budget that yields total failure at most δ. Which random choices must be fresh?
+## A pilot-dependent sampling law
 
-**Solution.** Condition on all first-pass information and use fresh independent draws with the fixed selected distribution on the good event. Allocate 2δ/3 there. Total failure is bounded by the sum of the probability of a bad first pass and the conditional allowance on the good event. Independently choosing a new distribution on every second-pass draw would require its own argument.
+Treat the pilot and the fresh random values as two coordinates of a product space. The selected law depends on the first coordinate. We require independence of the second-stage draws at every fixed pilot value. The joint failure event must also be measurable before we integrate over the pilot.
+
+-/
+
+variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+
+/-!
+
+**Theorem 20.56 · The selected weighted row is measurable.** Let each pilot weight pᵢ(x) be measurable and each label Iₖ(x,y) be jointly measurable. For a fixed frame W, the resulting scaled row of the second-stage sample is a measurable Euclidean vector.
+
+**Proof.** At a fixed coordinate, express the selected row entry as a sum over all possible labels. In the term for label i, multiply the fixed frame entry by the inverse square root of spᵢ(x) on the measurable event that Iₖ(x,y)=i. Put zero elsewhere. The inverse and the square root are measurable on the reals, including the zero convention. The finite sum is measurable. Apply coordinatewise measurability in the Euclidean space.
+
+-/
+
+theorem weightedRead_measurable {n r s : ℕ} (W : Matrix (Fin n) (Fin r)
+  ℝ)
+    (p : X → Fin n → ℝ) (pm : ∀ i, Measurable (fun x => p x i))
+    (I : Fin s → X × Y → Fin n) (im : ∀ k, Measurable (I k)) (k : Fin
+      s) :
+    Measurable (fun z : X × Y =>
+      WithLp.toLp 2 (C26.rsWeightedRow s W (p z.1) (I k z))) := by
+  classical
+  apply (WithLp.measurable_toLp 2 (Fin r → ℝ)).comp
+  apply Measurable.of_eval
+  intro j
+  have rewrite : (fun z : X × Y => C26.rsWeightedRow s W (p z.1) (I k
+    z) j) =
+      (fun z => ∑ i : Fin n, if I k z = i then C26.rsWeightedRow s W (p
+        z.1) i j else 0) := by
+    funext z
+    simp
+  rw [rewrite]
+  apply Finset.measurable_sum
+  intro i _
+  apply Measurable.ite (measurableSet_eq_fun (im k) measurable_const) _
+    measurable_const
+  unfold C26.rsWeightedRow
+  exact ((Real.continuous_sqrt.measurable.comp (measurable_const.mul
+    ((pm i).comp measurable_fst))).inv).mul measurable_const
+
+/-!
+
+**Theorem 20.57 · The two readings of strict range failure.** For an orthonormal frame and a fixed tuple of weighted reads, a coefficient vector with absolute squared-energy error greater than ε times its squared norm exists exactly when some vector in the column range violates the closed band with multipliers 1−ε and 1+ε.
+
+**Proof.** Write the represented vector as Wz, with z the coefficient vector. Orthonormality gives ‖Wz‖²=‖z‖². The squared read energy is the sum of squared inner products of z with the returned rows. The entry formula for SW identifies it with ‖SWz‖². The absolute error test is equivalent to the disjunction of the two strict inequalities outside the closed band. Apply this equivalence to every coefficient vector and to a representative of each range vector.
+
+-/
+
+theorem weightedRangeFailure_iff {n r s : ℕ} (W : Matrix (Fin n) (Fin
+  r) ℝ)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a=b then 1 else 0)
+    (p : Fin n → ℝ) (I : Fin s → Fin n) (ε : ℝ) :
+    let S := C26.samplingMatrix p I
+    (∃ u : EuclideanSpace ℝ (Fin r), ε * ‖u‖^2 <
+      |(∑ k, ⟪u, WithLp.toLp 2 (C26.rsWeightedRow s W p (I k))⟫_ℝ^2) -
+        ‖u‖^2|) ↔
+      ¬ ∀ y ∈ Set.range W.mulVec,
+        (1-ε)*(∑ j, (y j)^2) ≤ ∑ i, ((S.mulVec y) i)^2 ∧
+        (∑ i, ((S.mulVec y) i)^2) ≤ (1+ε)*(∑ j, (y j)^2) := by
+  dsimp only
+  have energy (z : Fin r → ℝ) :
+      ‖WithLp.toLp 2 z‖^2 = ∑ j, (W.mulVec z j)^2 := by
+    rw [PiLp.norm_sq_eq_of_L2]
+    simp only [Real.norm_eq_abs, sq_abs]
+    exact (C26.cfSampleFrameEnergy W orth z).symm
+  have sampled (u : EuclideanSpace ℝ (Fin r)) :
+      (∑ k, ⟪u, WithLp.toLp 2 (C26.rsWeightedRow s W p (I k))⟫_ℝ^2) =
+      ∑ i, ((C26.samplingMatrix p I).mulVec (W.mulVec u.ofLp) i)^2 :=
+        by
+    apply Finset.sum_congr rfl
+    intro k _
+    rw [show (C26.samplingMatrix p I).mulVec (W.mulVec u.ofLp) =
+        (C26.samplingMatrix p I * W).mulVec u.ofLp by
+      rw [← Matrix.mulVec_mulVec]]
+    congr 1
+    rw [EuclideanSpace.inner_eq_star_dotProduct]
+    simp only [star_trivial]
+    change (∑ j, C26.rsWeightedRow s W p (I k) j * u.ofLp j) =
+      ∑ j, (C26.samplingMatrix p I * W) k j * u.ofLp j
+    exact Finset.sum_congr rfl (fun j _ => by rw
+      [C26.sampling_matrix_apply])
+  classical
+  constructor
+  · rintro ⟨u,hu⟩ h
+    have eq := h (W.mulVec u.ofLp) ⟨u.ofLp,rfl⟩
+    rw [sampled, energy u.ofLp] at hu
+    rw [lt_abs] at hu
+    rcases hu with hu | hu <;> nlinarith only [hu,eq.1,eq.2]
+  · intro h
+    by_contra nh
+    apply h
+    rintro y ⟨z,rfl⟩
+    have hz := le_of_not_gt (fun bad => nh ⟨WithLp.toLp 2 z,bad⟩)
+    rw [sampled, energy z, abs_le] at hz
+    exact ⟨by nlinarith only [hz.1], by nlinarith only [hz.2]⟩
+
+/-!
+
+**Theorem 20.58 · The joint range failure event is measurable.** Under the measurability hypotheses of Theorem 20.56 and orthonormality of W, the joint event of strict range failure is measurable on the product of the pilot and fresh randomness spaces.
+
+**Proof.** For any fixed coefficient vector, the error test is a continuous function of the finite tuple of returned Euclidean rows. Its strict failure set is open. The union of these open sets over all coefficients is open. The measurable tuple of returned rows pulls this set back to a measurable event. Theorem 20.57 identifies the pullback with range failure.
+
+-/
+
+theorem weightedRangeFailure_measurable {n r s : ℕ} (W : Matrix (Fin n)
+  (Fin r) ℝ)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a=b then 1 else 0)
+    (p : X → Fin n → ℝ) (pm : ∀ i, Measurable (fun x => p x i))
+    (I : Fin s → X × Y → Fin n) (im : ∀ k, Measurable (I k)) (ε : ℝ) :
+    let S (z : X × Y) := C26.samplingMatrix (p z.1) (fun k => I k z)
+    MeasurableSet {z | ¬ ∀ y ∈ Set.range W.mulVec,
+        (1-ε)*(∑ j, (y j)^2) ≤ ∑ i, ((S z).mulVec y i)^2 ∧
+        (∑ i, ((S z).mulVec y i)^2) ≤ (1+ε)*(∑ j, (y j)^2)} := by
+  let row (z : X × Y) (k : Fin s) :=
+    WithLp.toLp 2 (C26.rsWeightedRow s W (p z.1) (I k z))
+  let test (u : EuclideanSpace ℝ (Fin r)) (g : Fin s → EuclideanSpace ℝ
+    (Fin r)) :=
+    |(∑ k, ⟪u, g k⟫_ℝ^2) - ‖u‖^2|
+  let cut (u : EuclideanSpace ℝ (Fin r)) := {g | ε*‖u‖^2 < test u g}
+  have isOpen (u) : IsOpen (cut u) := by
+    apply isOpen_lt continuous_const
+    unfold test
+    fun_prop
+  have openUnion : IsOpen (⋃ u, cut u) := isOpen_iUnion isOpen
+  have measured : Measurable row :=
+    Measurable.of_eval (weightedRead_measurable W p pm I im)
+  convert openUnion.measurableSet.preimage measured using 1
+  ext z
+  simp only [Set.mem_ofPred_eq, Set.mem_preimage, Set.mem_iUnion, cut,
+    test, row]
+  exact (weightedRangeFailure_iff W orth (p z.1) (fun k => I k z)
+    ε).symm
+
+/-!
+
+**Theorem 20.59 · Use the selected proposal on a fresh pass.** Let 0<δ≤1 and 0<ε<1, take positive rank r and s>0, and suppose all pilot proposals are supported on the positive row scores. On each fixed pilot history let the fresh draws be independent with the selected common law. Require the proposal weights and the draw labels to be measurable as in Theorem 20.56. If the pilot probability of violating any inequality ℓᵢ≤2rpᵢ is at most δ/3 and s≥6r log(3r/δ)/ε², the probability of strict range failure on the product space is at most δ.
+
+**Proof.** The good pilot set is the intersection of the finitely many measurable score inequalities. On each good fiber use B=2r in the weighted range theorem. Its exponential bound is at most 2δ/3 by the draw-count inequality, since 2r divided by 2δ/3 equals 3r/δ. The joint event is measurable by Theorem 20.58. The product-budget proposition gives δ/3+(1−δ/3)·2δ/3, at most δ. The fresh coordinates are independent at each fixed pilot history.
+
+-/
+
+theorem weightedTwoPassBudget {n r s : ℕ} (hr : 0 < r) (hs : 0 < s)
+    (μ : Measure X) (ν : Measure Y) [IsProbabilityMeasure μ]
+      [IsProbabilityMeasure ν]
+    (W : Matrix (Fin n) (Fin r) ℝ)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a=b then 1 else 0)
+    (p : X → Fin n → ℝ) (pm : ∀ i, Measurable (fun x => p x i))
+    (np : ∀ x i, 0 ≤ p x i) (p1 : ∀ x, ∑ i, p x i=1)
+    (support : ∀ x i, 0 < C26.rsScore W i → 0 < p x i)
+    (I : Fin s → X × Y → Fin n) (im : ∀ k, Measurable (I k))
+    (ind : ∀ x, iIndepFun (fun k y => I k (x,y)) ν)
+    (law : ∀ x k, HasLaw (fun y => I k (x,y)) (C26.rsCategorical (p x))
+      ν)
+    (ε δ : ℝ) (he : 0 < ε) (he1 : ε < 1) (hd : 0 < δ) (hd1 : δ ≤ 1)
+    (first : μ.real {x | ∃ i, 2*(r:ℝ)*p x i < C26.rsScore W i} ≤ δ/3)
+    (budget : 3*(2*(r:ℝ))*Real.log (2*(r:ℝ)/(2*δ/3))/ε^2 ≤ (s:ℝ)) :
+    let S (z : X × Y) := C26.samplingMatrix (p z.1) (fun k => I k z)
+    (μ.prod ν).real {z | ¬ ∀ y ∈ Set.range W.mulVec,
+        (1-ε)*(∑ j, (y j)^2) ≤ ∑ i, ((S z).mulVec y i)^2 ∧
+        (∑ i, ((S z).mulVec y i)^2) ≤ (1+ε)*(∑ j, (y j)^2)} ≤ δ := by
+  let S (z : X × Y) := C26.samplingMatrix (p z.1) (fun k => I k z)
+  let E := {z | ¬ ∀ y ∈ Set.range W.mulVec,
+        (1-ε)*(∑ j, (y j)^2) ≤ ∑ i, ((S z).mulVec y i)^2 ∧
+        (∑ i, ((S z).mulVec y i)^2) ≤ (1+ε)*(∑ j, (y j)^2)}
+  let G : Set X := {x | ∀ i, C26.rsScore W i ≤ 2*(r:ℝ)*p x i}
+  have gm : MeasurableSet G := by
+    simp only [G, Set.ofPred_forall]
+    exact MeasurableSet.iInter (fun i =>
+      measurableSet_le measurable_const (measurable_const.mul (pm i)))
+  have em : MeasurableSet E := weightedRangeFailure_measurable W orth p
+    pm I im ε
+  have fg : μ.real Gᶜ ≤ δ/3 := by
+    rw [show Gᶜ = {x | ∃ i, 2*(r:ℝ)*p x i < C26.rsScore W i} by
+      ext x
+      simp only [G, Set.mem_compl_iff, Set.mem_ofPred_eq, not_forall,
+        not_le]]
+    exact first
+  have pr : 0 < (r:ℝ) := Nat.cast_pos.mpr hr
+  have target := C26.chernoff_budget r (2*(r:ℝ)) s ε (2*δ/3) pr
+    (by positivity) he (by positivity) budget
+  have sectionBound (x) (hx : x ∈ G) : ν.real (Prod.mk x ⁻¹' E) ≤ 2*δ/3
+    := by
+    exact (C26.weighted_embedding_failure hr hs W (p x) (np x) (p1 x)
+      orth
+      (support x) (2*(r:ℝ)) hx (fun k y => I k (x,y)) (ind x) (law x) ε
+        he.le he1).trans (by simpa only [neg_mul] using target)
+  have all := C26.cfSampleCombinedBudget μ ν E em G gm (δ/3) (2*δ/3)
+    (by positivity) (by linarith) fg sectionBound
+  exact all.trans (by nlinarith only [sq_nonneg δ])
+
+/-!
+
+**Exercise 20.60 · Allocate risk after a random first pass.** A first pass selects a proposal of budget at most 2r except with probability δ/3. What conditional failure allowance on that good event suffices for total failure at most δ?
+
+**Solution.** Condition on all first-pass choices and draw independently from the selected proposal on the second pass. An allowance of 2δ/3 on each good fiber is sufficient. Integrating over good fibers gives at most 2δ/3 since their first-pass probability is at most one. Add the bad first-pass probability. The code verifies the exact cleared additive comparison; the actual conditional weighted law and fiber bound are proved in Theorem 20.59.
+
 -/
 
 theorem rsAllocate (bad good d : Nat)
@@ -7598,6 +9499,13 @@ theorem rsAllocate (bad good d : Nat)
   omega
 
 /-!
+
+-/
+
+end
+
+/-!
+
 # 21. The price of seeing every direction
 
 The logarithm of the rank in the preceding estimate might look like a technical loss from a matrix inequality. There is a family of perfectly balanced tables on which a logarithm is necessary just to avoid a singular sample. This is a limitation of independent row selection. Mixing rows by an orthogonal transform changes the problem.
@@ -11049,7 +12957,7 @@ David Woodruff’s [survey of sketching for numerical linear algebra](https://ar
 
 For the fast transform compare Joel Tropp’s [analysis of subsampled Hadamard matrices](https://arxiv.org/abs/1011.1595) and the [matrix algorithms of Boutsidis and Gittens](https://arxiv.org/abs/1204.0062). Derive the length normalization for one column and determine whether rows are sampled with replacement. The proof in Chapter 15 makes a particular sampling choice.
 
-Tropp’s [matrix tail bounds](https://arxiv.org/abs/1004.4389) are a source for the matrix Chernoff input of Chapter 20. For the leverage computation read Drineas, Magdon-Ismail, Mahoney and Woodruff on [approximating statistical leverage and coherence](https://arxiv.org/abs/1109.3843). Clarkson and Woodruff’s [input sparsity algorithms](https://arxiv.org/abs/1207.6365) address the cost of even forming a sketch. Compare the number of operations per nonzero entry with that of a dense Gaussian map.
+Joel A. Tropp’s [User-Friendly Tail Bounds for Sums of Random Matrices](https://doi.org/10.1007/s10208-011-9099-z), Foundations of Computational Mathematics 12 (2012), 389–434, gives the general matrix Chernoff bounds. Compare its hypotheses with the common categorical law in Chapter 20. For the leverage computation read Drineas, Magdon-Ismail, Mahoney and Woodruff on [approximating statistical leverage and coherence](https://arxiv.org/abs/1109.3843). Clarkson and Woodruff’s [input sparsity algorithms](https://arxiv.org/abs/1207.6365) address the cost of even forming a sketch. Compare the number of operations per nonzero entry with that of a dense Gaussian map.
 
 For Chapters 25–27 consult Epperly, Meier and Nakatsukasa on [stability of randomized least squares](https://arxiv.org/abs/2406.03468). A conditioning theorem for an exact change of variables leaves a substantial question about computed corrections. For Chapters 28–30 compare Cohen, Musco and Musco on [ridge leverage score sampling](https://arxiv.org/abs/1511.07263) with Cohen and collaborators on [preserving projection costs](https://arxiv.org/abs/1410.6801). Identify the additive term that is independent of the chosen projection before comparing two candidate solutions.
 

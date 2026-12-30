@@ -6,7 +6,7 @@
 
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 398 numbered arguments with the formal statements in Chapters 1–60. Several of these proofs take mathematical facts as inputs. The table records remaining gaps in the numbered arguments. A complete inventory and review of the unnumbered arguments remain open.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 454 numbered arguments with the formal statements in Chapters 1–60. Several of these proofs take mathematical facts as inputs. The table records remaining gaps in the numbered arguments. A complete inventory and review of the unnumbered arguments remain open.
 
 The book proves the real fair-sign upper tail by Gaussian averaging and the lower tail by a recurrence for exact real moments. Both estimates hold on the same probability space. The companion also keeps a finite-average proof using an ordered field, an Archimedean property and the exponential laws.
 
@@ -51,7 +51,7 @@ Theorems 14.5–14.7 prove the scalar concentration and the simultaneous logarit
 
 The uniform law is normalized counting measure. The fixed-frame proof checks the real scaling, the mean-one reading and both inclusive tails. The quarter-net argument compares all directions on the same row sample. The product-measure proof checks measurability of the sampled row tuple and the uniform failure event, and bounds every fiber over the good first-stage set. Choosing the smaller deterministic row budget gives the final failure bound γ+(1−γ)β. The sharpened half-net budget uses 128/49 times the logarithm and keeps the same sign draw for every test.
 
-The print profile uses a 704.0-point page height at the established width, type sizes and line spacing. This fits the additional weighted-sampling and variance listings into 350 pages.
+The print profile uses a 787.4-point page height at the established width, type sizes and line spacing to accommodate the matrix Chernoff chapter within the 350-page target.
 
 ## Chapter 16 · Row deletion on the column space
 
@@ -75,7 +75,13 @@ Results 18.22–18.31 close the prose obligations about singleton weights, almos
 
 Results 19.2–19.7 transport real moments through the categorical marginal laws, prove the variance of the sample average using independence, identify the actual sampled Gram matrix and integrate the entrywise squared deviations. The resulting expectation is the excess of the single-draw second moment over rank, divided by the positive draw count.
 
-Results 19.9–19.16 prove the squared-slack identity, characterize equality, establish attainment by leverage, and distinguish rank-one almost-sure exactness from strictly positive rank-two loss. Results 19.18–19.20 prove the operator norm comparison on Euclidean space and use Markov's inequality to control the actual Gram operator error. The numerical certificate in 19.21 uses the same dimension-dependent bound. The matrix Chernoff estimates in Chapter 20 still require their own formal proof.
+Results 19.9–19.16 prove the squared-slack identity, characterize equality, establish attainment by leverage, and distinguish rank-one almost-sure exactness from strictly positive rank-two loss. Results 19.18–19.20 prove the operator norm comparison on Euclidean space and use Markov's inequality to control the actual Gram operator error. The numerical certificate in 19.21 uses the same dimension-dependent bound. Chapter 20 develops a separate matrix Chernoff argument for the same sampling model.
+
+## Chapter 20 · Matrix Chernoff for weighted row reads
+
+Results 20.1–20.23 prove the exponential chord, the trace iteration, the row contribution and the product law for the actual reads. Results 20.24–20.48 derive the real rates, optimize the trace bounds for both tails and transfer them to Euclidean operator error. The inequalities concern the common finite categorical law, with independent draws, orthonormal columns, positive rank and draw count, and positive sampling probability at each nonzero row.
+
+Results 20.49–20.53 prove the real matrix comparison from the attributed [complex Lean proof](ATLAS/README.md), discharge the trace comparison premise and prove the operator and range guarantees. Result 20.51 certifies the probability bound of 1/100 at 48,000 leverage draws for rank 100 and distortion 1/4. Results 20.56–20.59 establish the measurable weighted reads, identify the strict range failure event, and bound the good fibers of the actual two-stage law. Exercise 20.60 keeps the cleared additive comparison, with the corresponding weighted model proved in 20.59.
 
 ## Applications in Chapters 23–45
 
@@ -119,12 +125,12 @@ The codes below preserve the earlier review labels. Each description distinguish
 | 18-D | Optimal proposal and insurance | Results 18.17–18.21 verify the unique optimum and both bounds for the uniform mixture. |
 | 19-A | Independent draws and the exact variance | Results 19.2–19.7 connect the actual sampled Gram to the marginal moments and integrate the squared loss. |
 | 19-B | Optimal law and spectral risk | Results 19.9–19.20 prove attainment, rank cases, the actual Euclidean norm comparison and Markov risk. |
-| 20-A | Matrix concentration | The matrix Chernoff inequality and the analytic rate comparisons used there are external. Sampling checks the supported probability ratios, conditional budget and numerical application. |
+| 20-A | Matrix concentration | Results 20.1–20.53 establish the two analytic rates and the operator and range bounds for the independent common categorical law, with the matrix comparison proved in attributed support modules. Results 20.56–20.59 verify the weighted sampling law conditional on a pilot and bound its total failure probability. |
 | 21-A | Missing directions | Coverage enumerates independent words, relates counts to block energies and gives a risk sandwich and the exact critical-length law. The independent-clock interpretation remains external. |
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 398 inline and 1277 public companion declarations.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 454 inline and 1277 public companion declarations.
 - The rendered PDF has 350 pages against a target of 350 and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
 - The print profile preserves the existing type sizes. It uses the line spacing recorded in the C26 renderer profile to fit the full proofs into the 350-page edition.
@@ -157,4 +163,4 @@ These findings delimit the work still needed for an exact book-wide coverage fig
 
 ## Outstanding work
 
-Resolve the partial numbered correspondences and extend the inventory of unnumbered reasoning. The Chapter 16 rank test now works on represented outputs, including a design with redundant columns. Chapter 17 now connects the rank of a sampled frame to both sampling laws. Integrate the checked scalar rates and spectral-event bridge into Chapter 20. The matrix concentration step and the remaining proof assumptions throughout the book still require formalization. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.
+Continue with the independent-clock argument in Chapter 21 and the other partial numbered correspondences. Extend the inventory of unnumbered proofs and compare revised Lean types and arguments against the prose before completing the editorial and formal audits.

@@ -11,6 +11,11 @@ name = "C26Lab"
 [[lean_lib]]
 name = "C26StdKernel"
 
+[[lean_lib]]
+name = "MathBooks.Research.C26Support"
+srcDir = ".."
+globs = ["MathBooks.Research.C26Support.+"]
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"

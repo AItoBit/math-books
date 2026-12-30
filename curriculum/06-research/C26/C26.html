@@ -47,6 +47,7 @@ public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.Positivity
 public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import Mathlib.Analysis.InnerProductSpace.Rayleigh
+public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Tactic.FunProp
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 public import Mathlib.Probability.Distributions.Bernoulli
@@ -4669,41 +4670,420 @@ noncomputable def rsRegionSample {m s : ℕ} (I : Fin s → Fin (m+1)) :
     · simp</code></pre>
 <pre><code>end</code></pre>
 <div class="end"><a href="#contents">Contents</a> &#183; <a href="#part18">Next &#8594;</a></div></section><section id="part18"><p class="meta">C26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>18. Which sampling law buys the smallest bound?</h1>
-<p>The two regions in Chapter 16 had very different populations and equal total leverage. Let a random draw choose the region first with probability one half and then choose a row uniformly within that region. Even a solitary row now has a substantial chance to appear. To use the resulting table in a fit we must also change its weights.</p>
-<h2>Unbiased rows</h2>
-<p>Fix probabilities pᵢ summing to one, positive whenever ℓᵢ is positive. Draw indices independently with replacement s times. In each output position put the selected row divided by the square root of spᵢ. This defines the sampling matrix S by its action. A repeated index contributes repeatedly. One can aggregate repeats by replacing a row of multiplicity c with a single row scaled by √(c/(spᵢ)) whenever only the Gram matrix matters.</p>
-<p>For a fixed draw its contribution to the Gram matrix of SU is uᵢuᵢᵀ divided by spᵢ. Multiplication by the probability cancels pᵢ. Summing yields I/s because omitted zero-score rows of U vanish. Thus the expected Gram matrix is the identity. This argument does not assert unbiasedness after taking an inverse or solving a regression. Also, if a response is nonzero on a zero-score row, the expected sampled response norm can lose that contribution.</p>
-<p><strong>Lemma 18.1 · Group repetitions exactly.</strong> Suppose integer row weights w occur a and b times in two batches. For any tested scalar coordinate x, combining their counts gives the same unnormalized weighted sum of squares. Explain why the row itself receives a square root factor.</p>
-<p><strong>Proof.</strong> Distribute multiplication across the sum a+b. A row multiplier is squared in the Gram contribution. Therefore multiplying the row by the total count would replace a+b by its square.</p>
-<pre><code>theorem rsAggregate (w a b x : Int) :
-    (a+b)*w*(x*x) = a*w*(x*x) + b*w*(x*x) := by
-  rw [Int.add_mul,Int.add_mul]</code></pre>
-<h2>A minimax calculation</h2>
-<p>Define B as the maximum of ℓᵢ/pᵢ over positive-score rows. Every summand in the sampled Gram matrix is positive semidefinite with largest eigenvalue at most B/s. The inequalities ℓᵢ ≤ Bpᵢ sum to r ≤ B. Assigning pᵢ = ℓᵢ/r attains equality. If B equals r every summand of the sum of slacks is zero. Otherwise their nonnegative total would be positive. This forces the stated law on all rows, including zero-score rows. Hence the minimizer is unique.</p>
-<p><strong>Proposition 18.2 · A finite minimax certificate.</strong> Write the two masses and probabilities in common integer units. If score numerators a,b sum to r times the probability denominator, and each is bounded by r times its probability numerator, both inequalities must be tight.</p>
-<p><strong>Proof.</strong> Add the two candidate upper bounds. Their sum equals the total being bounded. A strict inequality for either term is impossible. For more rows group all but one term, then repeat for each chosen term.</p>
-<pre><code>theorem rsTight (a b r p q : Nat)
-    (h : a+b = r*(p+q)) (ha : a ≤ r*p) (hb : b ≤ r*q) :
-    a = r*p ∧ b = r*q := by
-  rw [Nat.mul_add] at h
-  omega
+<p>In the two-region table of Chapter 16, a uniform draw gives a solitary row the same chance as one ordinary row. A draw that first chooses either region with probability one half gives the solitary row half the total chance. If we change the sampling law, we must also change the weights used to compute column inner products.</p>
+<h2>A law on a finite table</h2>
+<p>Let W have n rows and r orthonormal columns. Its row scores ℓᵢ are the squared row lengths. A proposal is a list p of nonnegative weights with sum one. Its categorical law puts the weight pᵢ on the single label i. Whenever we speak of an actual draw with this law, its measurable label has the given law as its distribution.</p>
+<pre><code>section
 
-def rsPairBound (p q b : Nat) := p+q ≤ b*p ∧ p+q ≤ b*q</code></pre>
-<p><strong>Exercise 18.3 · Two attempts at balance.</strong> Take the design with one solitary row and nine ordinary rows. Compare B for uniform sampling, leverage sampling and a rule assigning the solitary row probability one quarter and sharing the rest equally.</p>
-<p><strong>Solution.</strong> Under uniform sampling the solitary row gives ten and the ordinary rows give ten ninths. Under leverage sampling every positive ratio equals two. The last rule yields four and four thirds, so the worst ratio is four. The checks use products to compare the two competing ratios for each law.</p>
-<pre><code>theorem rsTwoMasses (b : Nat) :
-    (rsPairBound 1 9 b ↔ 10 ≤ b) ∧
-    (rsPairBound 1 1 b ↔ 2 ≤ b) ∧
-    (rsPairBound 1 3 b ↔ 4 ≤ b) := by
-  unfold rsPairBound
-  omega</code></pre>
+open scoped ENNReal InnerProductSpace
+open InnerProductSpace
+
+noncomputable def rsCategorical {n : ℕ} (p : Fin n → ℝ) : Measure (Fin
+  n) :=
+  ∑ i, ENNReal.ofReal (p i) • Measure.dirac i</code></pre>
+<p><strong>Lemma 18.1 · A normalized law on labels.</strong> Nonnegative weights with sum one define a probability measure on the labels.</p>
+<p><strong>Proof.</strong> Each point mass has total mass one. Evaluation of the finite sum of weighted point masses on all labels gives the sum of the weights, which is one.</p>
+<pre><code>theorem rsCategoricalProbability {n : ℕ} (p : Fin n → ℝ)
+    (nonneg : ∀ i, 0 ≤ p i) (total : ∑ i, p i = 1) :
+    IsProbabilityMeasure (rsCategorical p) := by
+  constructor
+  rw [rsCategorical, FunLike.coe_sum, Finset.sum_apply]
+  simp only [smul_apply, Measure.dirac_apply_of_mem (Set.mem_univ _),
+    smul_eq_mul, mul_one]
+  rw [← ENNReal.ofReal_sum_of_nonneg (fun i _ =&gt; nonneg i), total,
+    ENNReal.ofReal_one]</code></pre>
+<p><strong>Lemma 18.2 · Finite readings are integrable.</strong> Every real reading on the finite labels is integrable for the categorical measure built from real weights.</p>
+<p><strong>Proof.</strong> Under a point mass its absolute integral is the finite absolute value at that point. A finite measure multiplier preserves integrability. Adding the finitely many scaled point masses preserves it as well.</p>
+<pre><code>theorem rsCategoricalIntegrable {n : ℕ} (p f : Fin n → ℝ) :
+    Integrable f (rsCategorical p) := by
+  unfold rsCategorical
+  exact integrable_finsetSum_measure.2 fun i _ =&gt;
+    (integrable_dirac (by simp)).smul_measure ENNReal.ofReal_ne_top</code></pre>
+<p><strong>Proposition 18.3 · Integrate by weighting the readings.</strong> Under nonnegative weights, the integral of a reading f is the sum of pᵢf(i).</p>
+<p><strong>Proof.</strong> Integrate against the finite sum of scaled point masses, using the previous integrability proof. The integral on each point mass evaluates f at its label. Scaling that measure multiplies the value by the weight, since the weight is nonnegative.</p>
+<pre><code>theorem rsCategoricalAverage {n : ℕ} (p f : Fin n → ℝ)
+    (nonneg : ∀ i, 0 ≤ p i) :
+    (∫ i, f i ∂rsCategorical p) = ∑ i, p i * f i := by
+  unfold rsCategorical
+  rw [integral_finsetSum_measure (fun _ _ =&gt;
+    (integrable_dirac (by simp)).smul_measure ENNReal.ofReal_ne_top)]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [integral_smul_measure, integral_dirac, ENNReal.toReal_ofReal
+    (nonneg i),
+    smul_eq_mul]</code></pre>
+<h2>Scaling and coalescing rows</h2>
+<p>Let s be a positive number of reads. When position k observes label i with pᵢ&gt;0, it returns row i divided by √(spᵢ). We use the zero row when a label of zero probability enters an algebraic formula. The sampling matrix S implements these readings, so the Gram matrix of the sampled frame SW contains the sum of the products of pairs of returned entries.</p>
+<pre><code>noncomputable def rsWeightedRow {n r : ℕ} (s : ℕ) (W : Fin n → Fin r →
+  ℝ)
+    (p : Fin n → ℝ) (i : Fin n) (a : Fin r) : ℝ :=
+  (Real.sqrt ((s:ℝ)*p i))⁻¹ * W i a</code></pre>
+<p><strong>Lemma 18.4 · One weighted Gram entry.</strong> The product of entries a and b of one weighted row is WᵢₐWᵢᵦ/(spᵢ), using zero at a zero denominator.</p>
+<p><strong>Proof.</strong> Take out the two copies of the same reciprocal square root. Squaring the reciprocal gives the reciprocal of spᵢ because spᵢ is nonnegative. The convention on the inverse of zero gives the same identity at a zero denominator.</p>
+<pre><code>theorem rsWeightedEntry {n r : ℕ} (s : ℕ)
+    (W : Fin n → Fin r → ℝ) (p : Fin n → ℝ) (nonneg : ∀ i, 0 ≤ p i)
+    (i : Fin n) (a b : Fin r) :
+    rsWeightedRow s W p i a * rsWeightedRow s W p i b = W i a * W i b /
+      (s*p i) := by
+  unfold rsWeightedRow
+  calc
+    _ = ((Real.sqrt ((s:ℝ)*p i))⁻¹)^2 * (W i a * W i b) := by ring
+    _ = _ := by
+      rw [inv_pow, Real.sq_sqrt (mul_nonneg (Nat.cast_nonneg _) (nonneg
+        i))]
+      ring</code></pre>
+<p><strong>Theorem 18.5 · Group all repeated labels.</strong> Fix the sampled labels and let cᵢ count the reads of label i. Replacing the cᵢ copies by one row of weight √(cᵢ/(spᵢ)) preserves every Gram entry.</p>
+<p><strong>Proof.</strong> Partition the read positions into fibers of their label. Each fiber contributes cᵢ times the same product of scaled entries. By the single-entry identity this is WᵢₐWᵢᵦ times cᵢ/(spᵢ). This factor is nonnegative. It is the square of the proposed new multiplier, so the coalesced row gives the same product. Sum over labels. Labels of zero count contribute zero.</p>
+<pre><code>theorem rsGroupWeightedRows {n r s : ℕ} (W : Fin n → Fin r → ℝ)
+    (p : Fin n → ℝ) (nonneg : ∀ i, 0 ≤ p i)
+    (I : Fin s → Fin n) (a b : Fin r) :
+    let c (i : Fin n) := (Finset.univ.filter fun k =&gt; I k = i).card
+    let u (i : Fin n) := Real.sqrt ((c i:ℝ)/((s:ℝ)*p i))
+    (∑ k, rsWeightedRow s W p (I k) a * rsWeightedRow s W p (I k) b) =
+      ∑ i, (u i * W i a) * (u i * W i b) := by
+  let c (i : Fin n) := (Finset.univ.filter fun k =&gt; I k = i).card
+  let u (i : Fin n) := Real.sqrt ((c i:ℝ)/((s:ℝ)*p i))
+  let f (i : Fin n) := rsWeightedRow s W p i a * rsWeightedRow s W p i
+    b
+  have grouping : (∑ i : Fin n, ∑ k ∈ Finset.univ with I k = i, f i) =
+      ∑ k, f (I k) :=
+    Finset.sum_fiberwise_of_maps_to&#x27; (fun _ _ =&gt; Finset.mem_univ _) f
+  change (∑ k, f (I k)) = ∑ i, (u i * W i a) * (u i * W i b)
+  rw [← grouping]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.sum_const, nsmul_eq_mul]
+  change (c i:ℝ) * f i = (u i * W i a) * (u i * W i b)
+  dsimp [f]
+  rw [rsWeightedEntry s W p nonneg]
+  calc
+    _ = ((c i:ℝ)/((s:ℝ)*p i)) * (W i a * W i b) := by ring
+    _ = (u i)^2 * (W i a * W i b) := by
+      dsimp [u]
+      rw [Real.sq_sqrt (div_nonneg (Nat.cast_nonneg _)
+        (mul_nonneg (Nat.cast_nonneg _) (nonneg i)))]
+    _ = _ := by ring</code></pre>
+<h2>Why the Gram matrix is unbiased</h2>
+<p>First suppose that every row with pᵢ=0 vanishes. Each read has the categorical marginal. Its law may be coupled with the other reads. Expectation here is entrywise, which will let us use the weaker hypothesis of matching marginals.</p>
+<p><strong>Theorem 18.6 · The expected sampled Gram matrix is the identity.</strong> If s&gt;0, columns of W are orthonormal, every zero-probability row vanishes and every read has the law p, the expected product sum in entry a,b is the corresponding identity entry.</p>
+<p><strong>Proof.</strong> Each product is integrable by the finite law. Transport its integral to the row labels and expand the categorical average. On pᵢ&gt;0 the weight cancels pᵢ in the single-entry formula. On pᵢ=0 the row is zero, so the canceled formula gives the same zero value. The column Gram identity now gives the identity entry divided by s for one read. Sum the s expectations to recover the identity.</p>
+<pre><code>theorem rsWeightedGramMean {n r s : ℕ} (hs : 0 &lt; s)
+    (W : Fin n → Fin r → ℝ) (p : Fin n → ℝ) (nonneg : ∀ i, 0 ≤ p i)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    (support : ∀ i, p i = 0 → ∀ a, W i a = 0)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (law : ∀ k, HasLaw (I k) (rsCategorical p)
+      μ)
+    (a b : Fin r) :
+    (∫ ω, ∑ k, rsWeightedRow s W p (I k ω) a *
+      rsWeightedRow s W p (I k ω) b ∂μ) = if a = b then 1 else 0 := by
+  let f (i : Fin n) := rsWeightedRow s W p i a * rsWeightedRow s W p i
+    b
+  have fi : Integrable f (rsCategorical p) := rsCategoricalIntegrable p
+    f
+  have each k : Integrable (fun ω =&gt; f (I k ω)) μ :=
+    (law k).integrable_comp fi
+  change (∫ ω, ∑ k, f (I k ω) ∂μ) = _
+  rw [integral_finsetSum _ (fun k _ =&gt; each k)]
+  have m : Measurable f := measurable_of_countable _
+  have eq (k : Fin s) : (∫ ω, f (I k ω) ∂μ) = (if a = b then 1 else 0)
+    / (s:ℝ) := by
+    change (∫ ω, (f ∘ I k) ω ∂μ) = _
+    rw [(law k).integral_comp m.aestronglyMeasurable,
+      rsCategoricalAverage p f nonneg,
+      ← orth, Finset.sum_div]
+    apply Finset.sum_congr rfl
+    intro i _
+    dsimp [f]
+    rw [rsWeightedEntry s W p nonneg]
+    by_cases z : p i = 0
+    · simp [z, support i z a]
+    · have s0 : (s:ℝ) ≠ 0 := by positivity
+      field_simp
+  simp only [eq, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+    nsmul_eq_mul]
+  have sn : (s:ℝ) ≠ 0 := by positivity
+  field_simp</code></pre>
+<p><strong>Lemma 18.7 · Zero score means a zero row.</strong> A row whose score vanishes has every coordinate zero.</p>
+<p><strong>Proof.</strong> The squared coordinates are nonnegative and have sum zero. A positive summand would make the sum positive, so every square is zero. A real coordinate with square zero vanishes.</p>
+<pre><code>theorem rsZeroScoreRow {n r : ℕ} (W : Fin n → Fin r → ℝ)
+    (i : Fin n) (hz : rsScore W i = 0) (a : Fin r) : W i a = 0 := by
+  unfold rsScore at hz
+  have sqz := (Finset.sum_eq_zero_iff_of_nonneg (fun _ _ =&gt; sq_nonneg
+    _)).mp hz
+    a (Finset.mem_univ _)
+  exact (pow_eq_zero_iff (by decide : 2 ≠ 0)).mp sqz</code></pre>
+<p><strong>Corollary 18.8 · Positive scores are enough for support.</strong> The same Gram expectation holds if every positive-score row has positive proposal weight.</p>
+<p><strong>Proof.</strong> Suppose pᵢ=0. Its score cannot be positive by the support assumption. The score is a sum of squares and is therefore nonnegative, so it is zero. The row then vanishes. This gives the zero-row hypothesis of the preceding Gram expectation theorem.</p>
+<pre><code>theorem rsWeightedGramSupport {n r s : ℕ} (hs : 0 &lt; s)
+    (W : Fin n → Fin r → ℝ) (p : Fin n → ℝ) (nonneg : ∀ i, 0 ≤ p i)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    (support : ∀ i, 0 &lt; rsScore W i → 0 &lt; p i)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (law : ∀ k, HasLaw (I k) (rsCategorical p)
+      μ)
+    (a b : Fin r) :
+    (∫ ω, ∑ k, rsWeightedRow s W p (I k ω) a *
+      rsWeightedRow s W p (I k ω) b ∂μ) = if a = b then 1 else 0 := by
+  apply rsWeightedGramMean hs W p nonneg orth _ I law
+  intro i h a&#x27;
+  apply rsZeroScoreRow W i _ a&#x27;
+  apply le_antisymm _ (Finset.sum_nonneg fun _ _ =&gt; sq_nonneg _)
+  by_contra! positive
+  exact (ne_of_gt (support i positive)) h</code></pre>
+<p>The identity concerns the Gram matrix before solving a fit. A response vector can still have energy on a row that has no role in the column space.</p>
+<p><strong>Counterexample 18.9 · A response on an unobserved row.</strong> Take the one-column frame (1,0) and response (0,1). A proposal concentrated on the first label preserves the frame Gram but observes no response energy.</p>
+<p><strong>Proof.</strong> The frame and the response each have squared norm one. The second row has score zero, so omitting it is allowed. At the only possible label the scaled frame entry is 1/√s and the scaled response is zero. The s frame squares add to one and the s response squares add to zero.</p>
+<pre><code>theorem rsBlindResponse (s : ℕ) (hs : 0 &lt; s) :
+    let W : Fin 2 → Fin 1 → ℝ := fun i _ =&gt; if i = 0 then 1 else 0
+    let p : Fin 2 → ℝ := fun i =&gt; if i = 0 then 1 else 0
+    let b : Fin 2 → ℝ := fun i =&gt; if i = 0 then 0 else 1
+    rsCategorical p = Measure.dirac 0 ∧
+      (∑ i, (W i 0)^2) = 1 ∧
+      (∑ i, (b i)^2) = 1 ∧
+      (∑ _k : Fin s, (rsWeightedRow s W p 0 0)^2) = 1 ∧
+      (∑ _k : Fin s, ((Real.sqrt ((s:ℝ)*p 0))⁻¹ * b 0)^2) = 0 := by
+  dsimp
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · simp [rsCategorical, Fin.sum_univ_two]
+  · norm_num [Fin.sum_univ_two]
+  · norm_num [Fin.sum_univ_two]
+  · have sn : (s:ℝ) ≠ 0 := by positivity
+    simp [rsWeightedRow, inv_pow, Real.sq_sqrt (Nat.cast_nonneg s), sn]
+  · simp</code></pre>
+<h2>The operator contributed by one row</h2>
+<p>Use a coefficient vector z in the r-dimensional Euclidean space. For a fixed label with positive weight p, write v for the row viewed as a vector in that space. Its Gram operator sends z to v times the inner product of v and z, divided by sp. A real linear operator is positive if it is symmetric and all its quadratic readings are nonnegative.</p>
+<pre><code>noncomputable def rsWeightedOuter {r : ℕ} (v : EuclideanSpace ℝ (Fin
+  r)) (s p : ℝ) :
+    EuclideanSpace ℝ (Fin r) →L[ℝ] EuclideanSpace ℝ (Fin r) :=
+  (s*p)⁻¹ • rankOne ℝ v v</code></pre>
+<p><strong>Lemma 18.10 · Quadratic readings of the weighted row.</strong> The quadratic reading of a weighted row on z is the square of its row reading divided by sp.</p>
+<p><strong>Proof.</strong> Apply the operator to z. The inner product with z pulls out both the factor 1/(sp) and the first inner product with v. The second inner product is the same by real symmetry. Express the row reading in coordinates and combine the two factors into a square.</p>
+<pre><code>theorem rsWeightedOperatorForm {n r : ℕ} (W : Fin n → Fin r → ℝ)
+    (i : Fin n) (s p : ℝ) (z : EuclideanSpace ℝ (Fin r)) :
+    let v : EuclideanSpace ℝ (Fin r) := WithLp.toLp 2 (W i)
+    ⟪z,rsWeightedOuter v s p z⟫_ℝ = (∑ a, W i a*z a)^2/(s*p) := by
+  let v : EuclideanSpace ℝ (Fin r) := WithLp.toLp 2 (W i)
+  have read : ⟪v,z⟫_ℝ = ∑ a, W i a*z a := by
+    simp [PiLp.inner_apply, v, mul_comm]
+  have flip : ⟪z,v⟫_ℝ = ⟪v,z⟫_ℝ := real_inner_comm _ _
+  change ⟪z,rsWeightedOuter v s p z⟫_ℝ = _
+  rw [rsWeightedOuter, smul_apply, rankOne_apply, smul_smul,
+    inner_smul_right, flip, read]
+  ring</code></pre>
+<p><strong>Proposition 18.11 · One weighted row is positive.</strong> The rank-one operator for v with nonnegative s and p is positive.</p>
+<p><strong>Proof.</strong> The unscaled outer product is symmetric because the associated bilinear form is the product of two real readings. Its quadratic form is a square. The scalar 1/(sp) is nonnegative, so it preserves symmetry and the sign of every quadratic reading, including the zero operator at a zero denominator.</p>
+<pre><code>theorem rsWeightedOuterPositive {r : ℕ} (v : EuclideanSpace ℝ (Fin r))
+  (s p : ℝ)
+    (hs : 0 ≤ s) (hp : 0 ≤ p) : (rsWeightedOuter v s p).IsPositive :=
+      by
+  exact (isPositive_rankOne_self v).smul_of_nonneg (inv_nonneg.mpr
+    (mul_nonneg hs hp))</code></pre>
+<p><strong>Proposition 18.12 · The row direction and its perpendicular space.</strong> The operator sends v to ‖v‖²v/(sp) and vanishes on all directions perpendicular to v.</p>
+<p><strong>Proof.</strong> At v its inner product is the squared norm. At a perpendicular vector the inner product is zero. Substitute these two readings into the formula for the operator. If v is nonzero and sp is positive, this gives its nonzero eigendirection and the action on the perpendicular complement.</p>
+<pre><code>theorem rsWeightedOuterAction {r : ℕ} (v : EuclideanSpace ℝ (Fin r)) (s
+  p : ℝ) :
+    rsWeightedOuter v s p v = (‖v‖^2/(s*p)) • v ∧
+      ∀ z, ⟪v,z⟫_ℝ = 0 → rsWeightedOuter v s p z = 0 := by
+  constructor
+  · rw [rsWeightedOuter, smul_apply, rankOne_apply, smul_smul,
+      real_inner_self_eq_norm_sq, div_eq_mul_inv, mul_comm]
+  · intro z h
+    rw [rsWeightedOuter, smul_apply, rankOne_apply, h, zero_smul,
+      smul_zero]</code></pre>
+<p><strong>Lemma 18.13 · Exact norm of one weighted row.</strong> For nonnegative s and p the operator norm is ‖v‖²/(sp).</p>
+<p><strong>Proof.</strong> For the unscaled rank-one map, Cauchy–Schwarz bounds the output norm by the product of ‖v‖² and the input norm. If v is nonzero, using a unit vector in its direction attains the bound. If v is zero, the map vanishes. Multiply this exact norm by the absolute value of 1/(sp), which equals 1/(sp).</p>
+<pre><code>theorem rsWeightedOuterNorm {r : ℕ} (v : EuclideanSpace ℝ (Fin r)) (s p
+  : ℝ)
+    (hs : 0 ≤ s) (hp : 0 ≤ p) :
+    ‖rsWeightedOuter v s p‖ = ‖v‖^2/(s*p) := by
+  rw [rsWeightedOuter, norm_smul, norm_rankOne, ← sq, Real.norm_eq_abs,
+    abs_of_nonneg (inv_nonneg.mpr (mul_nonneg hs hp)), div_eq_mul_inv,
+      mul_comm]</code></pre>
+<p><strong>Proposition 18.14 · A scalar budget bounds every quadratic reading.</strong> For positive s and p, if ℓᵢ≤Bp, the quadratic reading of the weighted row lies between zero and (B/s) times the squared coefficient norm.</p>
+<p><strong>Proof.</strong> The reading is nonnegative by the square formula. Cauchy–Schwarz on the row coordinates bounds its numerator by ℓᵢ times the input energy. Substitute ℓᵢ≤Bp and cancel the positive p in the denominator.</p>
+<pre><code>theorem rsWeightedDirectionalCap {n r : ℕ} (W : Fin n → Fin r → ℝ)
+    (i : Fin n) (p s B : ℝ) (hp : 0 &lt; p) (hs : 0 &lt; s)
+    (budget : rsScore W i ≤ B*p) (z : Fin r → ℝ) :
+    let q := (∑ a, W i a * z a)^2 / (s*p)
+    0 ≤ q ∧ q ≤ (B/s) * ∑ a, (z a)^2 := by
+  dsimp
+  have den : 0 &lt; s*p := mul_pos hs hp
+  constructor
+  · exact div_nonneg (sq_nonneg _) den.le
+  · apply (div_le_iff₀ den).mpr
+    calc
+      _ ≤ rsScore W i * ∑ a, (z a)^2 :=
+        Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (W i) z
+      _ ≤ (B*p)*(∑ a, (z a)^2) :=
+        mul_le_mul_of_nonneg_right budget (Finset.sum_nonneg fun _ _ =&gt;
+          sq_nonneg _)
+      _ = _ := by field_simp
+
+
+
+
+
+
+open InnerProductSpace</code></pre>
+<p><strong>Theorem 18.15 · From the score budget to the operator norm.</strong> For a selected row i with p&gt;0 and s&gt;0, if ℓᵢ≤Bp, its Gram operator is positive and has norm ℓᵢ/(sp)≤B/s.</p>
+<p><strong>Proof.</strong> Put the actual row into the Euclidean coefficient space. Its squared norm is the sum of its coordinate squares, exactly ℓᵢ. Apply positivity and the norm computation. Dividing the budget comparison by the positive sp gives the upper bound.</p>
+<pre><code>theorem rsWeightedOperatorCap {n r : ℕ} (W : Fin n → Fin r → ℝ)
+    (i : Fin n) (s p B : ℝ) (hs : 0 &lt; s) (hp : 0 &lt; p)
+    (budget : rsScore W i ≤ B*p) :
+    let v : EuclideanSpace ℝ (Fin r) := WithLp.toLp 2 (W i)
+    let T := rsWeightedOuter v s p
+    T.IsPositive ∧ ‖T‖ = rsScore W i/(s*p) ∧ ‖T‖ ≤ B/s := by
+  let v : EuclideanSpace ℝ (Fin r) := WithLp.toLp 2 (W i)
+  have score : ‖v‖^2 = rsScore W i := by
+    rw [PiLp.norm_sq_eq_of_L2]
+    simp [rsScore, v, Real.norm_eq_abs, sq_abs]
+  change (rsWeightedOuter v s p).IsPositive ∧
+    ‖rsWeightedOuter v s p‖ = rsScore W i/(s*p) ∧
+    ‖rsWeightedOuter v s p‖ ≤ B/s
+  refine ⟨rsWeightedOuterPositive v s p hs.le hp.le, ?_, ?_⟩
+  · rw [rsWeightedOuterNorm v s p hs.le hp.le, score]
+  · rw [rsWeightedOuterNorm v s p hs.le hp.le, score]
+    apply (div_le_iff₀ (mul_pos hs hp)).mpr
+    calc
+      _ ≤ B*p := budget
+      _ = _ := by field_simp</code></pre>
+<p><strong>Corollary 18.16 · Every eigenvalue obeys the same bound.</strong> Under the same assumptions, the absolute value of a real eigenvalue with a nonzero eigenvector is at most B/s.</p>
+<p><strong>Proof.</strong> Take norms in the eigenvector equation. Its left side is bounded by the operator norm times the norm of the eigenvector. Its right side is the absolute eigenvalue times that same vector norm. Cancel the positive vector norm and apply the operator bound.</p>
+<pre><code>theorem rsWeightedEigenvalueCap {n r : ℕ} (W : Fin n → Fin r → ℝ)
+    (i : Fin n) (s p B : ℝ) (hs : 0 &lt; s) (hp : 0 &lt; p)
+    (budget : rsScore W i ≤ B*p) (z : EuclideanSpace ℝ (Fin r))
+    (hz : z ≠ 0) (eigenvalue : ℝ)
+    (he : rsWeightedOuter (WithLp.toLp 2 (W i)) s p z = eigenvalue • z)
+      :
+    |eigenvalue| ≤ B/s := by
+  let v : EuclideanSpace ℝ (Fin r) := WithLp.toLp 2 (W i)
+  have action := (rsWeightedOuter v s p).le_opNorm z
+  change rsWeightedOuter v s p z = eigenvalue • z at he
+  rw [he, norm_smul, Real.norm_eq_abs] at action
+  exact (le_of_mul_le_mul_right action (norm_pos_iff.mpr hz)).trans
+    (rsWeightedOperatorCap W i s p B hs hp budget).2.2</code></pre>
+<h2>A minimax calculation</h2>
+<p>Call B feasible if every score satisfies ℓᵢ≤Bpᵢ. For positive-score labels this compares B with the ratio ℓᵢ/pᵢ. The constraint formulation also handles labels where both numbers vanish.</p>
+<p><strong>Lemma 18.17 · Add the budget constraints.</strong> For any finite real scores and weights with sum one, feasibility gives ∑ℓᵢ≤B. At equality every individual constraint is tight.</p>
+<p><strong>Proof.</strong> Sum the individual inequalities and factor out B. If equality holds, the sum of the nonnegative slacks Bpᵢ−ℓᵢ is zero. Thus each slack is zero.</p>
+<pre><code>theorem rsScoreBudget {n : ℕ} (l p : Fin n → ℝ) (B : ℝ)
+    (psum : ∑ i, p i = 1) (dom : ∀ i, l i ≤ B*p i) :
+    (∑ i, l i) ≤ B ∧ ((∑ i, l i) = B → ∀ i, l i = B*p i) := by
+  have bsum : ∑ i, B*p i = B := by rw [← Finset.mul_sum, psum, mul_one]
+  constructor
+  · simpa only [bsum] using Finset.sum_le_sum (s := Finset.univ) (fun i
+    _ =&gt; dom i)
+  · intro total i
+    have zero : ∑ j, (B*p j - l j) = 0 := by
+      rw [Finset.sum_sub_distrib, bsum, total, sub_self]
+    exact (sub_eq_zero.mp ((Finset.sum_eq_zero_iff_of_nonneg
+      (fun j _ =&gt; sub_nonneg.mpr (dom j))).mp zero i (Finset.mem_univ
+        _))).symm</code></pre>
+<p><strong>Theorem 18.18 · The unique optimal law is normalized leverage.</strong> For r&gt;0 and an orthonormal-column frame, the weights ℓᵢ/r are nonnegative, sum to one and attain B=r. Every feasible proposal has B≥r, and attaining r forces these weights on every label.</p>
+<p><strong>Proof.</strong> The sum of the scores is the sum of the squared column norms after interchanging two finite sums, hence r. Divide by r to obtain normalized weights and equality in each feasibility constraint. The preceding lower bound gives B≥r for any proposal. If equality holds, every score equals r times its probability, so division by r fixes the whole law.</p>
+<pre><code>theorem rsLeverageOptimal {n r : ℕ} (hr : 0 &lt; r)
+    (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a = b then 1 else 0) :
+    let p₀ : Fin n → ℝ := fun i =&gt; rsScore W i / (r:ℝ)
+    (∀ i, 0 ≤ p₀ i) ∧ (∑ i, p₀ i) = 1 ∧
+      (∀ i, rsScore W i = (r:ℝ)*p₀ i) ∧
+      ∀ (p : Fin n → ℝ) (B : ℝ), (∑ i, p i) = 1 →
+        (∀ i, rsScore W i ≤ B*p i) →
+          (r:ℝ) ≤ B ∧ (B = (r:ℝ) → p = p₀) := by
+  have R : 0 &lt; (r:ℝ) := Nat.cast_pos.mpr hr
+  have total : ∑ i, rsScore W i = (r:ℝ) := by
+    unfold rsScore
+    rw [Finset.sum_comm]
+    calc
+      _ = ∑ _a : Fin r, (1:ℝ) := Finset.sum_congr rfl fun a _ =&gt; by
+        simpa [pow_two] using orth a a
+      _ = _ := by simp
+  dsimp
+  refine ⟨fun i =&gt; div_nonneg (Finset.sum_nonneg fun _ _ =&gt; sq_nonneg
+    _) R.le, ?_, ?_, ?_⟩
+  · rw [← Finset.sum_div, total, div_self R.ne&#x27;]
+  · intro i
+    field_simp
+  · intro p B psum dom
+    obtain ⟨low, tight⟩ := rsScoreBudget (rsScore W) p B psum dom
+    rw [total] at low tight
+    refine ⟨low, ?_⟩
+    intro eq
+    funext i
+    have h := tight eq.symm i
+    rw [eq] at h
+    exact (eq_div_iff R.ne&#x27;).2 (by rw [mul_comm, h])</code></pre>
+<pre><code>def rsPairBudget (p B : ℝ) := 1 ≤ B*p ∧ 1/9 ≤ B*((1-p)/9)</code></pre>
+<p><strong>Exercise 18.19 · Two attempts at balance.</strong> Take a table with one solitary row and nine ordinary rows. Compare the least feasible budget when the solitary probability is 1/10, 1/2 or 1/4 and the ordinary probability is divided equally among the nine rows.</p>
+<p><strong>Solution.</strong> The solitary score is one and the ordinary score is one ninth. Dividing by the two probabilities gives ratios 10 and 10/9 for uniform sampling, 2 and 2 for leverage sampling, and 4 and 4/3 for the last proposal. For each proposal a budget is feasible precisely when it dominates both ratios. Their respective maxima are 10, 2 and 4.</p>
+<pre><code>theorem rsTwoMassesReal :
+    (1:ℝ)/(1/10) = 10 ∧ (1:ℝ)/9/((1-1/10)/9) = 10/9 ∧
+    (1:ℝ)/(1/2) = 2 ∧ (1:ℝ)/9/((1-1/2)/9) = 2 ∧
+    (1:ℝ)/(1/4) = 4 ∧ (1:ℝ)/9/((1-1/4)/9) = 4/3 ∧
+    ∀ B, (rsPairBudget (1/10) B ↔ 10 ≤ B) ∧
+      (rsPairBudget (1/2) B ↔ 2 ≤ B) ∧
+      (rsPairBudget (1/4) B ↔ 4 ≤ B) := by
+  refine ⟨by norm_num, by norm_num, by norm_num, by norm_num, by
+    norm_num,
+    by norm_num, ?_⟩
+  intro B
+  unfold rsPairBudget
+  grind</code></pre>
 <h2>A support safeguard</h2>
-<p>Suppose it is cheap to obtain a useful but imperfect distribution q. Mixing it with a fraction γ of the uniform law puts a floor γ/n on all probabilities. For any score upper bound B valid for q, the mixture has a bound B divided by 1−γ when γ is less than one. The floor can protect an additional quantity such as the response norm. It cannot repair an arbitrarily bad q at constant cost when leverage is highly concentrated.</p>
-<p><strong>Exercise 18.4 · One quarter for insurance.</strong> If q has B at most six, show that the mixture with one quarter uniform has B at most eight. Give a bound even for a row missed by a proposed distribution when no such guarantee on q is available.</p>
-<p><strong>Solution.</strong> Every new probability is at least three quarters of its old value. Therefore eight times the new probability covers six times the old one. Independently, the floor of one over four n and the bound ℓᵢ ≤ 1 give B at most 4n for any proposal.</p>
-<pre><code>theorem rsMix (p q l : Nat) (h : l ≤ 6*q) (e : 3*q ≤ 4*p) :
-    l ≤ 8*p := by
-  omega</code></pre>
+<p>A low-cost proposal can miss a row. To maintain a positive chance of seeing every label, use a fraction γ of uniform draws mixed with the proposal.</p>
+<p><strong>Theorem 18.20 · Uniform mixing insures support.</strong> For n&gt;0, 0&lt;γ&lt;1 and scores at most one, the mixture qᵢ=(1−γ)pᵢ+γ/n sums to one and has floor γ/n. It transfers a nonnegative feasible B to B/(1−γ) and always gives the independent bound n/γ.</p>
+<p><strong>Proof.</strong> Sum the weights using the normalization of p. The old term is nonnegative, so the uniform term gives the floor. The mixture is also at least (1−γ)pᵢ. Multiply that inequality by B/(1−γ) to obtain the transferred constraints. Separately, multiplying the floor by n/γ gives one, which dominates every score.</p>
+<pre><code>theorem rsUniformSafeguard {n : ℕ} (hn : 0 &lt; n) (p l : Fin n → ℝ)
+    (p0 : ∀ i, 0 ≤ p i) (p1 : ∑ i, p i = 1)
+    (cap : ∀ i, l i ≤ 1) (γ : ℝ) (hg : 0 &lt; γ) (hg1 : γ &lt; 1) :
+    let q : Fin n → ℝ := fun i =&gt; (1-γ)*p i + γ/(n:ℝ)
+    (∑ i, q i) = 1 ∧
+      (∀ i, γ/(n:ℝ) ≤ q i) ∧
+      (∀ B : ℝ, 0 ≤ B → (∀ i, l i ≤ B*p i) →
+        ∀ i, l i ≤ (B/(1-γ))*q i) ∧
+      ∀ i, l i ≤ ((n:ℝ)/γ)*q i := by
+  have n0 : (0:ℝ) &lt; n := Nat.cast_pos.mpr hn
+  have g0 : 0 &lt; 1-γ := sub_pos.mpr hg1
+  dsimp
+  refine ⟨?_, fun i =&gt; le_add_of_nonneg_left (mul_nonneg g0.le (p0 i)),
+    ?_, ?_⟩
+  · rw [Finset.sum_add_distrib, ← Finset.mul_sum, p1, mul_one]
+    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
+      nsmul_eq_mul]
+    field_simp
+    ring
+  · intro B hB dom i
+    calc
+      l i ≤ B*p i := dom i
+      _ = (B/(1-γ))*((1-γ)*p i) := by field_simp
+      _ ≤ _ := mul_le_mul_of_nonneg_left (le_add_of_nonneg_right (by
+        positivity))
+        (div_nonneg hB g0.le)
+  · intro i
+    calc
+      l i ≤ 1 := cap i
+      _ = ((n:ℝ)/γ)*(γ/(n:ℝ)) := by field_simp
+      _ ≤ _ := mul_le_mul_of_nonneg_left
+        (le_add_of_nonneg_left (mul_nonneg g0.le (p0 i))) (by
+          positivity)</code></pre>
+<p><strong>Exercise 18.21 · One quarter for insurance.</strong> Use one quarter uniform. Show that six as an old budget implies eight as a new budget. Give a new bound without assuming the old budget.</p>
+<p><strong>Solution.</strong> The transferred factor is 1/(1−1/4), so six becomes eight. The uniform floor is 1/(4n). Multiplying that floor by 4n covers every score under the unit cap, regardless of the old proposal.</p>
+<pre><code>theorem rsMixQuarter {n : ℕ} (hn : 0 &lt; n) (p l : Fin n → ℝ)
+    (p0 : ∀ i, 0 ≤ p i) (p1 : ∑ i, p i = 1)
+    (cap : ∀ i, l i ≤ 1) :
+    let q : Fin n → ℝ := fun i =&gt; (1-1/4)*p i + (1/4)/(n:ℝ)
+    (∀ i, l i ≤ (4*(n:ℝ))*q i) ∧
+      ((∀ i, l i ≤ 6*p i) → ∀ i, l i ≤ 8*q i) := by
+  have res := rsUniformSafeguard hn p l p0 p1 cap (1/4) (by norm_num)
+    (by norm_num)
+  dsimp
+  constructor
+  · intro i
+    convert res.2.2.2 i using 1; ring
+  · intro h i
+    convert res.2.2.1 6 (by norm_num) h i using 1; norm_num</code></pre>
+<pre><code>end</code></pre>
 <div class="end"><a href="#contents">Contents</a> &#183; <a href="#part19">Next &#8594;</a></div></section><section id="part19"><p class="meta">C26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>19. The variance of a sampled Gram matrix</h1>
 <p>Two sampling rules can agree on the expectation of every Gram entry and differ substantially in accuracy. Let us compute one measure of that spread exactly. This will give a short elementary guarantee and also isolate the loss from using the Frobenius norm for a spectral question.</p>
 <h2>First center the random matrix</h2>

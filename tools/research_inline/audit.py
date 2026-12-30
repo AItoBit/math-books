@@ -23,6 +23,7 @@ def check(src):
             "Mathlib.Tactic.Positivity",
             "Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar",
             "Mathlib.Analysis.InnerProductSpace.Rayleigh",
+            "Mathlib.Analysis.InnerProductSpace.Positive",
             "Mathlib.Tactic.FunProp",
             "Mathlib.Analysis.SpecialFunctions.Trigonometric.Series",
             "Mathlib.Probability.Distributions.Bernoulli",

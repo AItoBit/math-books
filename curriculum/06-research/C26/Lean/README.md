@@ -1,6 +1,6 @@
 # C26 · Lean 4 formalization
 
-The project checks 354 [book declarations](../C26.lean) and 1277 public companion theorems with Lean 4.36.0 and the pinned Mathlib measure interface. Companion modules use Std. The verifier extracts the shared enumerations and inequalities directly from the printed source in Chapters 11–13 and checks the generated `C26StdKernel.lean` before building. This lets the companion use the exact statements and proof bodies without importing Mathlib instances from the book. The [correspondence table](Correspondence.md) explains where to look for all 354 numbered arguments. Partial correspondences and the inventory of unnumbered results still need work before claiming full formal coverage.
+The project checks 371 [book declarations](../C26.lean) and 1277 public companion theorems with Lean 4.36.0 and the pinned Mathlib measure interface. Companion modules use Std. The verifier extracts the shared enumerations and inequalities directly from the printed source in Chapters 11–13 and checks the generated `C26StdKernel.lean` before building. This lets the companion use the exact statements and proof bodies without importing Mathlib instances from the book. The [correspondence table](Correspondence.md) explains where to look for all 371 numbered arguments. Partial correspondences and the inventory of unnumbered results still need work before claiming full formal coverage.
 
 | Chapters | Modules | Main question |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ In [CoreSketch.tilted](C26Lab/CoreSketch.lean), the expression for a pure outsid
 
 ## Verify
 
-Keep this directory next to the book source. Run `lake exe cache get Mathlib.Probability.Distributions.Gaussian.Multivariate Mathlib.Probability.StrongLaw Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar Mathlib.Analysis.InnerProductSpace.Rayleigh Mathlib.Analysis.Normed.Module.Normalize Mathlib.Tactic.FunProp Mathlib.Analysis.SpecialFunctions.Integrals.Basic` and then `python verify.py` here with Python 3.10 or newer. The script rebuilds the modules, checks the order of the statements, arguments and inline proofs, and compares both fresh axiom reports with the recorded dependencies. It checks the names in the comparison table. Reading the mathematical statements is still necessary to assess coverage. Use `python verify.py --write` to regenerate the audit files after a reviewed change to the companion sources.
+Keep this directory next to the book source. Run `lake exe cache get Mathlib.Probability.Distributions.Gaussian.Multivariate Mathlib.Probability.StrongLaw Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar Mathlib.Analysis.InnerProductSpace.Rayleigh Mathlib.Analysis.InnerProductSpace.Positive Mathlib.Analysis.Normed.Module.Normalize Mathlib.Tactic.FunProp Mathlib.Analysis.SpecialFunctions.Integrals.Basic` and then `python verify.py` here with Python 3.10 or newer. The script rebuilds the modules, checks the order of the statements, arguments and inline proofs, and compares both fresh axiom reports with the recorded dependencies. It checks the names in the comparison table. Reading the mathematical statements is still necessary to assess coverage. Use `python verify.py --write` to regenerate the audit files after a reviewed change to the companion sources.
 
 To inspect the Lean reports directly, run the following commands.
 

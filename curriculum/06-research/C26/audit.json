@@ -1,7 +1,7 @@
 {
-  "source_sha256": "32e2f055e3ae989f12d79dcf6c90b54afdd035987bcd3998bbda1cb3b4a7475d",
+  "source_sha256": "a84a18246ded8a7fbf462982e43fdfb63f02cd0133c7f602f6e0c7377dc7b858",
   "lean": "4.36.0",
-  "theorems": 354,
+  "theorems": 371,
   "dependencies": {
     "C26.cfLossPair": [
       "Classical.choice",
@@ -847,20 +847,108 @@
       "Quot.sound",
       "propext"
     ],
-    "C26.rsAggregate": [
-      "propext"
-    ],
-    "C26.rsTight": [
+    "C26.rsCategoricalProbability": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "C26.rsTwoMasses": [
+    "C26.rsCategoricalIntegrable": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "C26.rsMix": [
+    "C26.rsCategoricalAverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsWeightedEntry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsGroupWeightedRows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsWeightedGramMean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsZeroScoreRow": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsWeightedGramSupport": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsBlindResponse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsWeightedOperatorForm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsWeightedOuterPositive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsWeightedOuterAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsWeightedOuterNorm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsWeightedDirectionalCap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsWeightedOperatorCap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsWeightedEigenvalueCap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsScoreBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsLeverageOptimal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsTwoMassesReal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsUniformSafeguard": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rsMixQuarter": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],

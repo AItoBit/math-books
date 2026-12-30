@@ -2,7 +2,7 @@
 
 For each entry, open the numbered argument in [the book](../C26.lean). The second column names the inline theorem. In the third column, `Fit.plane` means `C26.Fit.plane` in [Fit.lean](C26Lab/Fit.lean). Names follow the same convention in every companion module.
 
-These 354 entries record an initial comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. Several entries explicitly record partial correspondence, and unnumbered obligations still require a complete inventory. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
+These 371 entries record an initial comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. Several entries explicitly record partial correspondence, and unnumbered obligations still require a complete inventory. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
 
 The scalar results use Lean's standard algebraic interfaces. For instance a statement quantified over an ordered field applies to real arithmetic given those instances. This project does not construct the real numbers. Running [verify.py](verify.py) checks both sets of names, the order of statements and arguments, and axiom dependencies. Mathematical correspondence requires reading the hypotheses and the conclusion.
 
@@ -189,10 +189,27 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 17.18 | `rsFlatRotationCoordinate` | Inline only | Exact conclusion for any flat real matrix and any coordinate input. |
 | 17.19 | `rsFixedRotationConcentrates` | Inline only | Produces the actual adversarial unit vector for an arbitrary fixed matrix with orthonormal rows. |
 | 17.20 | `rsRotationReal` | Inline only | The actual real normalization preserves energy and yields (√2,0) on input (1,1). |
-| 18.1 | `rsAggregate` | `Sensitivity.aggregate`, `Sensitivity.grouping`, `Sensitivity.coalesce`, `Sensitivity.unbiased`, `Sensitivity.charge` | Count actual repeated indices and preserve every Gram entry given roots of the counts. Unbiasedness is a one-draw marginal sum multiplied by the draw count. The multiplier identity is required only on nonzero rows. |
-| 18.2 | `rsTight` | `Sensitivity.ratios`, `Sensitivity.lower`, `Sensitivity.tight`, `Sensitivity.minimax`, `Sensitivity.leverage_law` | For a finite list with nonnegative scores and positive total, the smallest budget equals that total. The law is uniquely determined on all listed indices, including zero-score ones. For an orthonormal matrix the total equals its column count. |
-| 18.3 | `rsTwoMasses` | `Sensitivity.two_regions` | Compute all six ratios and characterize each feasible budget over an ordered field. Equal splitting among the nine ordinary rows is part of the sampling model. |
-| 18.4 | `rsMix` | `Sensitivity.floor`, `Sensitivity.insured`, `Sensitivity.quarter`, `Sensitivity.quarter_law` | The mixture has a positive floor. For arbitrary proposals the one-quarter law normalizes and gives a 4n budget when each score is at most one. A budget of six for the proposal improves this to eight. |
+| 18.1 | `rsCategoricalProbability` | Inline only | Constructs the actual probability measure from the weights. |
+| 18.2 | `rsCategoricalIntegrable` | Inline only | Covers all real readings. The measure constructor takes the nonnegative part of each weight. |
+| 18.3 | `rsCategoricalAverage` | Inline only | Exact expectation under the measure, with sum one needed only to call it a probability law. |
+| 18.4 | `rsWeightedEntry` | Inline only | Derives the multiplier identity from an actual real square root. |
+| 18.5 | `rsGroupWeightedRows` | `Sensitivity.grouping`, `Sensitivity.coalesce` | Uses actual finite label fibers and constructs the square roots instead of assuming them. |
+| 18.6 | `rsWeightedGramMean` | `Sensitivity.gram`, `Sensitivity.unbiased` | The probability model is Mathlib HasLaw and integral linearity. No independence is used. |
+| 18.7 | `rsZeroScoreRow` | Inline only | Connects a zero real score to every entry of the actual row. |
+| 18.8 | `rsWeightedGramSupport` | Inline only | The support premise is about leverage and is converted to the exact zero-row hypothesis. |
+| 18.9 | `rsBlindResponse` | Inline only | The actual proposal is a point mass, and the two sampled energies are evaluated on its support. |
+| 18.10 | `rsWeightedOperatorForm` | Inline only | Identifies the quadratic form of the actual continuous Euclidean operator. |
+| 18.11 | `rsWeightedOuterPositive` | Inline only | Uses positivity of the self outer product and nonnegative scalar multiplication. |
+| 18.12 | `rsWeightedOuterAction` | Inline only | Computes the action in both types of direction, including the zero row. |
+| 18.13 | `rsWeightedOuterNorm` | Inline only | Uses the rank-one norm identity, whose upper bound and attaining direction are the same argument. |
+| 18.14 | `rsWeightedDirectionalCap` | Inline only | Proves the directional bound on coordinate vectors without spectral theory. |
+| 18.15 | `rsWeightedOperatorCap` | `Sensitivity.charge` | Uses the actual row, identifies its Euclidean norm and applies the bound with positive denominators. |
+| 18.16 | `rsWeightedEigenvalueCap` | Inline only | Bounds every eigenvalue of the displayed real Gram operator with an actual vector witness. |
+| 18.17 | `rsScoreBudget` | `Sensitivity.lower`, `Sensitivity.tight` | Works for finite real scores and includes zero weights in the tightness conclusion. |
+| 18.18 | `rsLeverageOptimal` | `Sensitivity.minimax`, `Sensitivity.leverage_law` | Shows admissibility, attainment, lower bound and uniqueness in the real frame model. |
+| 18.19 | `rsTwoMassesReal` | `Sensitivity.two_regions` | Computes both real ratios in each proposal and gives a cutoff for every real budget. |
+| 18.20 | `rsUniformSafeguard` | `Sensitivity.mass`, `Sensitivity.floor`, `Sensitivity.insured` | The transferred bound requires an old budget. The independent bound uses only the score cap and the uniform floor. |
+| 18.21 | `rsMixQuarter` | `Sensitivity.quarter`, `Sensitivity.quarter_law` | Instantiates both real budget bounds under the same normalized mixed proposal. |
 | 19.1 | `rsTwoVariance` | `Sampling.equally_likely`, `Sampling.center`, `Sampling.independent`, `Sampling.variance`, `Sampling.gram_mean`, `Sampling.outer`, `Sampling.gram_loss` | The two-point identity and product-law calculation use supported rows with unit total mass. The Gram version takes a matrix of column inner products and sums over every ordered entry. Its loss is before division by the squared number of draws. |
 | 19.2 | `rsImbalance` | `Sampling.imbalance`, `Sampling.excess_sum`, `Sampling.exact_law`, `Sampling.optimal` | Use the actual normalized probabilities for two blocks. For an arbitrary finite support a sum of squares gives both optimality and the equality condition. |
 | 19.3 | `rsNoVariance` | `Sampling.rank_one`, `Sampling.rank_two`, `Sampling.norm_positive` | A rank-one contribution is one on every supported row. The rank-two formula assumes the target Gram energy and total score equal two. A nonnegative norm with the supplied square identity also has positive expectation. |

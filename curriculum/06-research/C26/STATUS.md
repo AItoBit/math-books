@@ -6,7 +6,7 @@
 
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 354 numbered arguments with the formal statements in Chapters 1–60. Several of these proofs take mathematical facts as inputs. The table records remaining gaps in the numbered arguments. A complete inventory and review of the unnumbered arguments remain open.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 371 numbered arguments with the formal statements in Chapters 1–60. Several of these proofs take mathematical facts as inputs. The table records remaining gaps in the numbered arguments. A complete inventory and review of the unnumbered arguments remain open.
 
 The book proves the real fair-sign upper tail by Gaussian averaging and the lower tail by a recurrence for exact real moments. Both estimates hold on the same probability space. The companion also keeps a finite-average proof using an ordered field, an Archimedean property and the exponential laws.
 
@@ -51,7 +51,7 @@ Theorems 14.5–14.7 prove the scalar concentration and the simultaneous logarit
 
 The uniform law is normalized counting measure. The fixed-frame proof checks the real scaling, the mean-one reading and both inclusive tails. The quarter-net argument compares all directions on the same row sample. The product-measure proof checks measurability of the sampled row tuple and the uniform failure event, and bounds every fiber over the good first-stage set. Choosing the smaller deterministic row budget gives the final failure bound γ+(1−γ)β. The sharpened half-net budget uses 128/49 times the logarithm and keeps the same sign draw for every test.
 
-The print profile uses a nine-inch page height at the established width and type sizes. The extra height accommodates the complete proof listings while retaining a 350-page edition.
+The print profile uses a page height of 674.6 points at the established width, type sizes and line spacing. The larger trim accommodates the complete weighted-sampling proof listings at the catalogue target of 350 pages.
 
 ## Chapter 16 · Row deletion on the column space
 
@@ -62,6 +62,12 @@ The rank test applies [rank–nullity](https://github.com/leanprover-community/m
 The coherence bound is proved on every fixed unit output in the range, and the expectation uses only the uniform marginal law. The actual rank criterion for the sampled two-region frame follows from rank–nullity and the two distinct readings. With positive sample length and independent draws, the two ways of losing rank are disjoint. Their probability is the sum of the all-ordinary and the all-solitary probabilities. The four-row exercise checks the first successful count of nine.
 
 The sampling-without-replacement proof uses the uniform law on subsets of a fixed size. The replacement calculation identifies the event of missing the designated index and gives the exact feasibility test. The two logarithm proofs, one by integration and one by the exponential tangent bound, establish the hypotheses for the budget comparisons.
+
+## Chapter 18 · Weighted rows and the optimal proposal
+
+The categorical law is built from weighted point masses, and each real reading is integrable. Theorems 18.5–18.8 construct the square-root row weights, identify the Gram matrix after grouping repeated labels and prove its entrywise expectation on actual draws. The support hypothesis only requires positive probability at positive leverage. Counterexample 18.9 records a discarded response coordinate even though the frame Gram is preserved.
+
+Results 18.10–18.16 identify the actual Euclidean row operator, its quadratic form, its action on the row direction and its perpendicular space, and the exact norm and eigenvalue bound. Theorems 18.17–18.21 give the lower bound, attainment and uniqueness of the normalized leverage law, the real two-region thresholds and both mixture guarantees. The expectation argument uses the marginal laws. The variance calculation in Chapter 19 additionally needs independence.
 
 ## Applications in Chapters 23–45
 
@@ -99,14 +105,17 @@ The codes below preserve the earlier review labels. Each description distinguish
 | 17-B | Two kinds of failure | Theorems and lemmas 17.5–17.9 identify the sampling map and rank event and compute its probability. The unscaled linear map and any common nonzero rescaling have the same injectivity property. |
 | 17-C | One designated row | Theorem 17.11 and results 17.13–17.17 verify both miss laws, the integral and tangent proofs, and the exact replacement budget. |
 | 17-D | Fixed rotations | Proposition 17.18 and Counterexample 17.19 verify the concentrated coordinate case and construct the hostile input for an arbitrary fixed rotation. |
-| 18-A | Grouping and minimax sampling | Sensitivity supplies the Gram grouping law and the optimal finite distribution. The square roots used to rescale rows are inputs. |
+| 18-A | Grouping and Gram expectation | Results 18.1–18.8 construct the row law and square-root weights, group actual draws and integrate the weighted entries. |
+| 18-B | Response support | Counterexample 18.9 exhibits an actual point-mass proposal and zero observed response energy. |
+| 18-C | One-row operator | Results 18.10–18.16 identify its positivity, quadratic form, norm, action and eigenvalue cap. |
+| 18-D | Optimal proposal and insurance | Results 18.17–18.21 verify the unique optimum and both bounds for the uniform mixture. |
 | 19-A | Variance | Sampling treats independent finite draws and matrix entry sums. An operator-norm comparison still needs the norm theory behind the Frobenius estimate. |
 | 20-A | Matrix concentration | The matrix Chernoff inequality and the analytic rate comparisons used there are external. Sampling checks the supported probability ratios, conditional budget and numerical application. |
 | 21-A | Missing directions | Coverage enumerates independent words, relates counts to block energies and gives a risk sandwich and the exact critical-length law. The independent-clock interpretation remains external. |
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 354 inline and 1277 public companion declarations.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 371 inline and 1277 public companion declarations.
 - The rendered PDF has 350 pages against a target of 350 and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
 - The print profile preserves the existing type sizes. It uses the line spacing recorded in the C26 renderer profile to fit the full proofs into the 350-page edition.
@@ -139,4 +148,4 @@ These findings delimit the work still needed for an exact book-wide coverage fig
 
 ## Outstanding work
 
-Resolve the partial numbered correspondences and extend the inventory of unnumbered reasoning. The Chapter 16 rank test now works on represented outputs, including a design with redundant columns. Chapter 17 now connects the rank of a sampled frame to both sampling laws. Review the next grouping and minimax results in Chapter 18, and resolve the remaining proof assumptions throughout the book. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.
+Resolve the partial numbered correspondences and extend the inventory of unnumbered reasoning. The Chapter 16 rank test now works on represented outputs, including a design with redundant columns. Chapter 17 now connects the rank of a sampled frame to both sampling laws. Integrate the actual independent-draw Frobenius variance and operator-risk estimates in Chapter 19, then continue resolving proof assumptions throughout the book. Check the mathematical correspondence of every revised declaration before changing the draft status. Rebuild all editions after source changes. Merge remains gated on the complete editorial and formal audit.

@@ -8,7 +8,7 @@ Working draft. The English statements below include the assumptions. The Lean si
 
 The two losses sum to four plus twice the squared input, and at the origin each equals two.
 
-Checked inline · 1. The row that decides a fit · PDF code p. 10 · EPUB c1.xhtml · [C26.cfLossPair](C26.lean#L85)
+Checked inline · 1. The row that decides a fit · PDF code p. 10 · EPUB c1.xhtml · [C26.cfLossPair](C26.lean#L86)
 
 ```lean
 theorem cfLossPair (x : Int) :
@@ -21,7 +21,7 @@ theorem cfLossPair (x : Int) :
 
 Success on nine tenths of all sign and position pairs forces inspection of at least four fifths of the candidate rows on the zero path for a deterministic algorithm.
 
-Checked inline · 1. The row that decides a fit · PDF code p. 12 · EPUB c1.xhtml · [C26.cfBudget](C26.lean#L113)
+Checked inline · 1. The row that decides a fit · PDF code p. 12 · EPUB c1.xhtml · [C26.cfBudget](C26.lean#L114)
 
 ```lean
 theorem cfBudget (n h wins : Nat) (u : h ≤ n)
@@ -34,7 +34,7 @@ theorem cfBudget (n h wins : Nat) (u : h ≤ n)
 
 For n equal to fifteen, find the smallest number of distinct requests that allows failure probability at most one tenth on every input. Describe the randomization explicitly.
 
-Checked inline · 1. The row that decides a fit · PDF code p. 12 · EPUB c1.xhtml · [C26.cfFifteen](C26.lean#L125)
+Checked inline · 1. The row that decides a fit · PDF code p. 12 · EPUB c1.xhtml · [C26.cfFifteen](C26.lean#L126)
 
 ```lean
 theorem cfFifteen :
@@ -47,7 +47,7 @@ theorem cfFifteen :
 
 A preprocessing stage costs 800 units and makes each later fit cost 30 units. A direct fit costs 110 units each time. Determine the first number of fits at which the preprocessing plan is strictly cheaper.
 
-Checked inline · 1. The row that decides a fit · PDF code p. 13 · EPUB c1.xhtml · [C26.cfAmortized](C26.lean#L148)
+Checked inline · 1. The row that decides a fit · PDF code p. 13 · EPUB c1.xhtml · [C26.cfAmortized](C26.lean#L149)
 
 ```lean
 theorem cfAmortized (k : Nat) :
@@ -59,7 +59,7 @@ theorem cfAmortized (k : Nat) :
 
 If two plane vectors (a,b) and (u,v) have zero inner product then the squared length of their difference is the sum of the two squared lengths.
 
-Checked inline · 2. The choice of a coordinate system · PDF code p. 15 · EPUB c2.xhtml · [C26.cfPythagoras](C26.lean#L176)
+Checked inline · 2. The choice of a coordinate system · PDF code p. 15 · EPUB c2.xhtml · [C26.cfPythagoras](C26.lean#L177)
 
 ```lean
 theorem cfPythagoras (a b u v : Int) (h : a*u+b*v = 0) :
@@ -71,7 +71,7 @@ theorem cfPythagoras (a b u v : Int) (h : a*u+b*v = 0) :
 
 Multiplying the two-row objective by twenty-five gives a square measuring the coefficient discrepancy plus a square independent of the choice of coefficient.
 
-Checked inline · 2. The choice of a coordinate system · PDF code p. 16 · EPUB c2.xhtml · [C26.cfResolved](C26.lean#L195)
+Checked inline · 2. The choice of a coordinate system · PDF code p. 16 · EPUB c2.xhtml · [C26.cfResolved](C26.lean#L196)
 
 ```lean
 theorem cfResolved (x p q : Int) :
@@ -84,7 +84,7 @@ theorem cfResolved (x p q : Int) :
 
 Take p equal to two and q equal to eleven. Find the optimum and the error at coefficient three. Which part of the objective remains after an exact solve?
 
-Checked inline · 2. The choice of a coordinate system · PDF code p. 17 · EPUB c2.xhtml · [C26.cfUnavoidable](C26.lean#L208)
+Checked inline · 2. The choice of a coordinate system · PDF code p. 17 · EPUB c2.xhtml · [C26.cfUnavoidable](C26.lean#L209)
 
 ```lean
 theorem cfUnavoidable :
@@ -97,7 +97,7 @@ theorem cfUnavoidable :
 
 Take the column (3,4) twice. With the same data as before show that any coefficient pair of sum two is optimal and determine the unique minimum length pair.
 
-Checked inline · 2. The choice of a coordinate system · PDF code p. 17 · EPUB c2.xhtml · [C26.cfSingular](C26.lean#L223)
+Checked inline · 2. The choice of a coordinate system · PDF code p. 17 · EPUB c2.xhtml · [C26.cfSingular](C26.lean#L224)
 
 ```lean
 theorem cfSingular (x y : Int) (h : x+y = 2) :
@@ -105,13 +105,13 @@ theorem cfSingular (x y : Int) (h : x+y = 2) :
     2*(x^2+y^2) = 4+(x-y)^2
 ```
 
-- Checked inside [C26.cfSingular / e](C26.lean#L229) · `: 2*(x^2+y^2) = (x+y)^2+(x-y)^2`
+- Checked inside [C26.cfSingular / e](C26.lean#L230) · `: 2*(x^2+y^2) = (x+y)^2+(x-y)^2`
 
 ## Lemma 3.1 · The missing lower bound.
 
 If a squared prediction error P dominates a squared coefficient error E times a positive squared lower scale s, and P is at most t, then sE ≤ t. In particular P smaller than sk excludes E at least k.
 
-Checked inline · 3. A small residual can hide a large coefficient · PDF code p. 19 · EPUB c3.xhtml · [C26.cfPredict](C26.lean#L250)
+Checked inline · 3. A small residual can hide a large coefficient · PDF code p. 19 · EPUB c3.xhtml · [C26.cfPredict](C26.lean#L251)
 
 ```lean
 theorem cfPredict (P E s t k : Nat)
@@ -119,13 +119,13 @@ theorem cfPredict (P E s t k : Nat)
     s*E ≤ t ∧ E < k
 ```
 
-- Checked inside [C26.cfPredict / a](C26.lean#L256) · `:= Nat.mul_le_mul_left s (Nat.le_of_not_gt w)`
+- Checked inside [C26.cfPredict / a](C26.lean#L257) · `:= Nat.mul_le_mul_left s (Nat.le_of_not_gt w)`
 
 ## Exercise 3.2 · A visible input disappears.
 
 On the grid with M equal to one hundred take t equal to one hundredth. Compute the exact Gram determinant and the determinant after rounding.
 
-Checked inline · 3. A small residual can hide a large coefficient · PDF code p. 20 · EPUB c3.xhtml · [C26.cfRoundedGram](C26.lean#L271)
+Checked inline · 3. A small residual can hide a large coefficient · PDF code p. 20 · EPUB c3.xhtml · [C26.cfRoundedGram](C26.lean#L272)
 
 ```lean
 theorem cfRoundedGram :
@@ -139,7 +139,7 @@ theorem cfRoundedGram :
 
 The determinant of the Gram matrix of two plane columns equals the square of their signed area.
 
-Checked inline · 3. A small residual can hide a large coefficient · PDF code p. 20 · EPUB c3.xhtml · [C26.cfArea](C26.lean#L286)
+Checked inline · 3. A small residual can hide a large coefficient · PDF code p. 20 · EPUB c3.xhtml · [C26.cfArea](C26.lean#L287)
 
 ```lean
 theorem cfArea (a b c d : Int) :
@@ -152,7 +152,7 @@ theorem cfArea (a b c d : Int) :
 
 Give two coefficients an arbitrarily large distance apart that make the same prediction for the row (1,1). Explain why comparing only losses cannot distinguish them.
 
-Checked inline · 3. A small residual can hide a large coefficient · PDF code p. 20 · EPUB c3.xhtml · [C26.cfNull](C26.lean#L298)
+Checked inline · 3. A small residual can hide a large coefficient · PDF code p. 20 · EPUB c3.xhtml · [C26.cfNull](C26.lean#L299)
 
 ```lean
 theorem cfNull (k : Int) :
@@ -164,7 +164,7 @@ theorem cfNull (k : Int) :
 
 For a list of squared singular values bounded by M, their sum is at most the length of the list times M.
 
-Checked inline · 4. The scale on which to compare errors · PDF code p. 22 · EPUB c4.xhtml · [C26.cfEnergyBound](C26.lean#L325)
+Checked inline · 4. The scale on which to compare errors · PDF code p. 22 · EPUB c4.xhtml · [C26.cfEnergyBound](C26.lean#L326)
 
 ```lean
 theorem cfEnergyBound (xs : List Nat) (M : Nat)
@@ -172,14 +172,14 @@ theorem cfEnergyBound (xs : List Nat) (M : Nat)
     cfEnergy xs ≤ xs.length*M
 ```
 
-- Checked inside [C26.cfEnergyBound / a](C26.lean#L331) · `:= h x (by simp)`
-- Checked inside [C26.cfEnergyBound / b](C26.lean#L332) · `:= ih (by intro y hy exact h y (by simp [hy]))`
+- Checked inside [C26.cfEnergyBound / a](C26.lean#L332) · `:= h x (by simp)`
+- Checked inside [C26.cfEnergyBound / b](C26.lean#L333) · `:= ih (by intro y hy exact h y (by simp [hy]))`
 
 ## Proposition 4.2 · Four probes in the plane.
 
 For a row (a,b) and all four possible pairs of signs, the sum of the four squared dot products equals four times the squared row length.
 
-Checked inline · 4. The scale on which to compare errors · PDF code p. 23 · EPUB c4.xhtml · [C26.cfPlaneProbe](C26.lean#L348)
+Checked inline · 4. The scale on which to compare errors · PDF code p. 22 · EPUB c4.xhtml · [C26.cfPlaneProbe](C26.lean#L349)
 
 ```lean
 theorem cfPlaneProbe (a b : Int) :
@@ -192,7 +192,7 @@ theorem cfPlaneProbe (a b : Int) :
 
 Compare the diagonal errors (3,0,0) and (2,2,2) in both norms. Which is preferred under mean squared probe loss? Which is preferred under the worst unit input?
 
-Checked inline · 4. The scale on which to compare errors · PDF code p. 23 · EPUB c4.xhtml · [C26.cfPreference](C26.lean#L360)
+Checked inline · 4. The scale on which to compare errors · PDF code p. 23 · EPUB c4.xhtml · [C26.cfPreference](C26.lean#L361)
 
 ```lean
 theorem cfPreference :
@@ -205,7 +205,7 @@ theorem cfPreference :
 
 Consider one squared singular value 10000 and k further squared singular values equal to one. For which k is the stable rank at most 1.01? What is the largest possible exact rank in this family under that constraint?
 
-Checked inline · 4. The scale on which to compare errors · PDF code p. 24 · EPUB c4.xhtml · [C26.cfTailCount](C26.lean#L377)
+Checked inline · 4. The scale on which to compare errors · PDF code p. 23 · EPUB c4.xhtml · [C26.cfTailCount](C26.lean#L378)
 
 ```lean
 theorem cfTailCount (k : Nat) :
@@ -217,7 +217,7 @@ theorem cfTailCount (k : Nat) :
 
 On three coordinates each fixed axis is kept in exactly two of the three erasures. The axis indexed by the erased coordinate is never kept.
 
-Checked inline · 5. A guarantee with the quantifiers in order · PDF code p. 26 · EPUB c5.xhtml · [C26.cfAdaptive](C26.lean#L407)
+Checked inline · 5. A guarantee with the quantifiers in order · PDF code p. 25 · EPUB c5.xhtml · [C26.cfAdaptive](C26.lean#L408)
 
 ```lean
 theorem cfAdaptive (i : Nat) (h : i < 3) :
@@ -225,13 +225,13 @@ theorem cfAdaptive (i : Nat) (h : i < 3) :
     cfKeeps i i = 0
 ```
 
-- Checked inside [C26.cfAdaptive / u](C26.lean#L410) · `: i = 0 ∨ i = 1 ∨ i = 2`
+- Checked inside [C26.cfAdaptive / u](C26.lean#L411) · `: i = 0 ∨ i = 1 ∨ i = 2`
 
 ## Exercise 5.2 · Translate a design requirement.
 
 What is the largest allowed squared distortion if the displayed condition number estimate is required to be at most two? Check a rational distortion p/q with q positive and p below q.
 
-Checked inline · 5. A guarantee with the quantifiers in order · PDF code p. 27 · EPUB c5.xhtml · [C26.cfCondition](C26.lean#L425)
+Checked inline · 5. A guarantee with the quantifiers in order · PDF code p. 26 · EPUB c5.xhtml · [C26.cfCondition](C26.lean#L426)
 
 ```lean
 theorem cfCondition (p q : Nat) (h : p < q) :
@@ -243,7 +243,7 @@ theorem cfCondition (p q : Nat) (h : p < q) :
 
 Suppose signed errors a and b of two squared norms are bounded in absolute value by p and q respectively. If p+q = 4e and a−b = 4h then h lies between −e and e.
 
-Checked inline · 5. A guarantee with the quantifiers in order · PDF code p. 28 · EPUB c5.xhtml · [C26.cfPolar](C26.lean#L441)
+Checked inline · 5. A guarantee with the quantifiers in order · PDF code p. 27 · EPUB c5.xhtml · [C26.cfPolar](C26.lean#L442)
 
 ```lean
 theorem cfPolar (a b p q e h : Int)
@@ -257,7 +257,7 @@ theorem cfPolar (a b p q e h : Int)
 
 Send both coordinate unit vectors of a plane to the scalar one. Verify that the lengths of those two vectors are preserved. Which vector detects a rank failure? Explain the role of a mixed term.
 
-Checked inline · 5. A guarantee with the quantifiers in order · PDF code p. 28 · EPUB c5.xhtml · [C26.cfAxesOnly](C26.lean#L454)
+Checked inline · 5. A guarantee with the quantifiers in order · PDF code p. 27 · EPUB c5.xhtml · [C26.cfAxesOnly](C26.lean#L455)
 
 ```lean
 theorem cfAxesOnly :
@@ -270,7 +270,7 @@ theorem cfAxesOnly :
 
 Suppose the original and compressed losses at two candidates satisfy their bands with distortion p/q, and the second compressed loss is at most the first. Then the second original loss times q−p is bounded by the first times q+p.
 
-Checked inline · 6. Embed the residual family · PDF code p. 30 · EPUB c6.xhtml · [C26.cfTransfer](C26.lean#L487)
+Checked inline · 6. Embed the residual family · PDF code p. 29 · EPUB c6.xhtml · [C26.cfTransfer](C26.lean#L488)
 
 ```lean
 theorem cfTransfer (p q f g u v : Nat)
@@ -284,7 +284,7 @@ theorem cfTransfer (p q f g u v : Nat)
 
 Find the largest embedding distortion that suffices in this comparison to bound the residual norm ratio by 11/10. Interpret the answer for a consistent system.
 
-Checked inline · 6. Embed the residual family · PDF code p. 31 · EPUB c6.xhtml · [C26.cfTenPercent](C26.lean#L499)
+Checked inline · 6. Embed the residual family · PDF code p. 30 · EPUB c6.xhtml · [C26.cfTenPercent](C26.lean#L500)
 
 ```lean
 theorem cfTenPercent (p q : Nat) (h : p < q) :
@@ -296,7 +296,7 @@ theorem cfTenPercent (p q : Nat) (h : p < q) :
 
 On integer inputs the sketch in this example fixes the first axis and annihilates the residual at x equal to M. For any nonnegative integer budget K, setting M equal to K+1 gives original loss greater than K.
 
-Checked inline · 6. Embed the residual family · PDF code p. 32 · EPUB c6.xhtml · [C26.cfBadResponse](C26.lean#L513)
+Checked inline · 6. Embed the residual family · PDF code p. 31 · EPUB c6.xhtml · [C26.cfBadResponse](C26.lean#L514)
 
 ```lean
 theorem cfBadResponse (x : Int) (K : Nat) :
@@ -310,7 +310,7 @@ theorem cfBadResponse (x : Int) (K : Nat) :
 
 Take ε equal to one fifth and τ equal to zero. The optimum original loss is fifty. Find the largest integer η allowed by the displayed upper estimate if it must imply an original loss of at most eighty without any rounding.
 
-Checked inline · 6. Embed the residual family · PDF code p. 32 · EPUB c6.xhtml · [C26.cfTolerance](C26.lean#L535)
+Checked inline · 6. Embed the residual family · PDF code p. 31 · EPUB c6.xhtml · [C26.cfTolerance](C26.lean#L536)
 
 ```lean
 theorem cfTolerance (eta : Nat) :
@@ -322,7 +322,7 @@ theorem cfTolerance (eta : Nat) :
 
 Write U for prediction error squared and E for optimal loss. Given q²U ≤ p²(U+E) with p ≤ q, the total loss U+E times q²−p² is at most q²E.
 
-Checked inline · 7. The angle that improves the loss bound · PDF code p. 34 · EPUB c7.xhtml · [C26.cfAngle](C26.lean#L561)
+Checked inline · 7. The angle that improves the loss bound · PDF code p. 33 · EPUB c7.xhtml · [C26.cfAngle](C26.lean#L562)
 
 ```lean
 theorem cfAngle (p q U E : Nat) (le : p ≤ q)
@@ -330,14 +330,14 @@ theorem cfAngle (p q U E : Nat) (le : p ≤ q)
     (q^2-p^2)*(U+E) ≤ q^2*E
 ```
 
-- Checked inside [C26.cfAngle / t](C26.lean#L564) · `:= Nat.pow_le_pow_left le 2`
-- Checked inside [C26.cfAngle / s](C26.lean#L565) · `:= Nat.mul_le_mul_right (U+E) t`
+- Checked inside [C26.cfAngle / t](C26.lean#L565) · `:= Nat.pow_le_pow_left le 2`
+- Checked inside [C26.cfAngle / s](C26.lean#L566) · `:= Nat.mul_le_mul_right (U+E) t`
 
 ## Exercise 7.2 · Compare sketch sizes.
 
 For a squared loss factor of 101/100, find the largest distortion allowed by the sharper result and by the comparison in Chapter 6. Compare dimensions for a sketch whose row bound is proportional to the inverse squared distortion.
 
-Checked inline · 7. The angle that improves the loss bound · PDF code p. 34 · EPUB c7.xhtml · [C26.cfPrecision](C26.lean#L577)
+Checked inline · 7. The angle that improves the loss bound · PDF code p. 33 · EPUB c7.xhtml · [C26.cfPrecision](C26.lean#L578)
 
 ```lean
 theorem cfPrecision (p q : Nat) (le : p < q) :
@@ -346,13 +346,13 @@ theorem cfPrecision (p q : Nat) (le : p < q) :
     201^2 = 400*101+1
 ```
 
-- Checked inside [C26.cfPrecision / a](C26.lean#L581) · `:= Nat.pow_le_pow_left (Nat.le_of_lt le) 2`
+- Checked inside [C26.cfPrecision / a](C26.lean#L582) · `:= Nat.pow_le_pow_left (Nat.le_of_lt le) 2`
 
 ## Proposition 7.3 · An extremal metric.
 
 The symmetric matrix with rows (−9,12) and (12,9) multiplies every squared length by 225.
 
-Checked inline · 7. The angle that improves the loss bound · PDF code p. 35 · EPUB c7.xhtml · [C26.cfMetric](C26.lean#L596)
+Checked inline · 7. The angle that improves the loss bound · PDF code p. 34 · EPUB c7.xhtml · [C26.cfMetric](C26.lean#L597)
 
 ```lean
 theorem cfMetric (x y : Int) :
@@ -364,7 +364,7 @@ theorem cfMetric (x y : Int) :
 
 Replace 3,4,5 by positive lengths a,b,c satisfying a²+b² = c². Guess a symmetric matrix which, divided by c², has eigenvalues 1 plus or minus a/c and produces coefficient a/b.
 
-Checked inline · 7. The angle that improves the loss bound · PDF code p. 35 · EPUB c7.xhtml · [C26.cfTriple](C26.lean#L607)
+Checked inline · 7. The angle that improves the loss bound · PDF code p. 34 · EPUB c7.xhtml · [C26.cfTriple](C26.lean#L608)
 
 ```lean
 theorem cfTriple (a b c x y : Int) (h : a^2+b^2 = c^2) :
@@ -377,7 +377,7 @@ theorem cfTriple (a b c x y : Int) (h : a^2+b^2 = c^2) :
 
 For a two-coordinate vector the sum of fourth powers over all sign choices is four times the sum of the two fourth powers and six mixed products.
 
-Checked inline · 8. A sketch made of fair signs · PDF code p. 37 · EPUB c8.xhtml · [C26.cfFourth](C26.lean#L635)
+Checked inline · 8. A sketch made of fair signs · PDF code p. 36 · EPUB c8.xhtml · [C26.cfFourth](C26.lean#L636)
 
 ```lean
 theorem cfFourth (x y : Int) :
@@ -389,7 +389,7 @@ theorem cfFourth (x y : Int) :
 
 Compute the second moment and the variance of the squared row output in the dependent experiment. Does the independent upper bound still hold?
 
-Checked inline · 8. A sketch made of fair signs · PDF code p. 37 · EPUB c8.xhtml · [C26.cfDependent](C26.lean#L649)
+Checked inline · 8. A sketch made of fair signs · PDF code p. 36 · EPUB c8.xhtml · [C26.cfDependent](C26.lean#L650)
 
 ```lean
 theorem cfDependent :
@@ -402,7 +402,7 @@ theorem cfDependent :
 
 Suppose the variance V of the sum is at most m times a common bound B, and the variance W of the average satisfies m²W = V. For positive m the inequality mW ≤ B follows.
 
-Checked inline · 8. A sketch made of fair signs · PDF code p. 38 · EPUB c8.xhtml · [C26.cfAverage](C26.lean#L664)
+Checked inline · 8. A sketch made of fair signs · PDF code p. 37 · EPUB c8.xhtml · [C26.cfAverage](C26.lean#L665)
 
 ```lean
 theorem cfAverage (m V W B : Nat) (h : 0 < m)
@@ -414,7 +414,7 @@ theorem cfAverage (m V W B : Nat) (h : 0 < m)
 
 Let x have two unit entries. Use one sign row and copy it m times before scaling. For which m does the estimated squared norm lie within one half of its true value with positive probability?
 
-Checked inline · 8. A sketch made of fair signs · PDF code p. 38 · EPUB c8.xhtml · [C26.cfRepeat](C26.lean#L677)
+Checked inline · 8. A sketch made of fair signs · PDF code p. 37 · EPUB c8.xhtml · [C26.cfRepeat](C26.lean#L678)
 
 ```lean
 theorem cfRepeat (m : Nat) (h : 0 < m) :
@@ -426,7 +426,7 @@ theorem cfRepeat (m : Nat) (h : 0 < m) :
 
 For nonnegative integer certificates in a list, the count at or above a threshold times that threshold is bounded by the total.
 
-Checked inline · 9. Buying confidence with repetitions · PDF code p. 40 · EPUB c9.xhtml · [C26.cfMarkov](C26.lean#L706)
+Checked inline · 9. Buying confidence with repetitions · PDF code p. 39 · EPUB c9.xhtml · [C26.cfMarkov](C26.lean#L707)
 
 ```lean
 theorem cfMarkov (xs : List Nat) (q : Nat) :
@@ -438,7 +438,7 @@ theorem cfMarkov (xs : List Nat) (q : Nat) :
 
 Use ε equal to one quarter and require failure at most one in 1024. Compare the direct second moment row count with the median construction using the displayed bound. Take the smallest odd k certified by that bound.
 
-Checked inline · 9. Buying confidence with repetitions · PDF code p. 40 · EPUB c9.xhtml · [C26.cfRepeatBudget](C26.lean#L728)
+Checked inline · 9. Buying confidence with repetitions · PDF code p. 39 · EPUB c9.xhtml · [C26.cfRepeatBudget](C26.lean#L729)
 
 ```lean
 theorem cfRepeatBudget :
@@ -451,7 +451,7 @@ theorem cfRepeatBudget :
 
 In a sorted list of 2h+1 values, if the median is below the target interval then at least h+1 values lie below the lower endpoint. If the median is above the interval, at least h+1 lie above the upper endpoint. In either case at most h values can be good.
 
-Checked inline · 9. Buying confidence with repetitions · PDF code p. 41 · EPUB c9.xhtml · [C26.cfMedian](C26.lean#L740)
+Checked inline · 9. Buying confidence with repetitions · PDF code p. 40 · EPUB c9.xhtml · [C26.cfMedian](C26.lean#L741)
 
 ```lean
 theorem cfMedian (h below above good : Nat)
@@ -464,7 +464,7 @@ theorem cfMedian (h below above good : Nat)
 
 On a plane take the median of three readings x², y² and (x+y)². Show that this function cannot be ‖S(x,y)‖² for any fixed real linear S.
 
-Checked inline · 9. Buying confidence with repetitions · PDF code p. 41 · EPUB c9.xhtml · [C26.cfNotLinear](C26.lean#L757)
+Checked inline · 9. Buying confidence with repetitions · PDF code p. 40 · EPUB c9.xhtml · [C26.cfNotLinear](C26.lean#L758)
 
 ```lean
 theorem cfNotLinear :
@@ -477,7 +477,7 @@ theorem cfNotLinear :
 
 With ε = p/q, the upper tilt satisfies (1−2λ)(q+p) = q and the lower tilt satisfies (1−2λ)(q−p) = q. Both tilted precisions are positive.
 
-Checked inline · 10. A Gaussian calculation with constants · PDF code p. 43 · EPUB c10.xhtml · [C26.cfTilts](C26.lean#L780)
+Checked inline · 10. A Gaussian calculation with constants · PDF code p. 41 · EPUB c10.xhtml · [C26.cfTilts](C26.lean#L781)
 
 ```lean
 theorem cfTilts (p q : Int) (h : 0 < p) (k : p < q) :
@@ -490,7 +490,7 @@ theorem cfTilts (p q : Int) (h : 0 < p) (k : p < q) :
 
 For 0 ≤ t < 1 both integrands dominate t/2. In integer coordinates t = a/b this follows from a(b+a) ≤ 2ab and a(b−a) ≤ 2ab.
 
-Checked inline · 10. A Gaussian calculation with constants · PDF code p. 43 · EPUB c10.xhtml · [C26.cfIntegrands](C26.lean#L799)
+Checked inline · 10. A Gaussian calculation with constants · PDF code p. 42 · EPUB c10.xhtml · [C26.cfIntegrands](C26.lean#L800)
 
 ```lean
 theorem cfIntegrands (a b : Int) (ha : 0 ≤ a) (h : a < b) :
@@ -502,7 +502,7 @@ theorem cfIntegrands (a b : Int) (ha : 0 ≤ a) (h : a < b) :
 
 Use the common exponent to guarantee failure at most 2 raised to −20 for one vector, with ε = 1/4. Give a sufficient integer row count using log 2 less than 7/10.
 
-Checked inline · 10. A Gaussian calculation with constants · PDF code p. 44 · EPUB c10.xhtml · [C26.cfGaussianBudget](C26.lean#L811)
+Checked inline · 10. A Gaussian calculation with constants · PDF code p. 42 · EPUB c10.xhtml · [C26.cfGaussianBudget](C26.lean#L812)
 
 ```lean
 theorem cfGaussianBudget :
@@ -515,7 +515,7 @@ theorem cfGaussianBudget :
 
 If ε is halved, find a row multiplier that keeps the exponent unchanged. Does the same multiplier work for the direct variance bound of Chapter 9?
 
-Checked inline · 10. A Gaussian calculation with constants · PDF code p. 45 · EPUB c10.xhtml · [C26.cfScaling](C26.lean#L832)
+Checked inline · 10. A Gaussian calculation with constants · PDF code p. 43 · EPUB c10.xhtml · [C26.cfScaling](C26.lean#L833)
 
 ```lean
 theorem cfScaling (m p q : Nat) :
@@ -527,7 +527,7 @@ theorem cfScaling (m p q : Nat) :
 
 For every real t < 1/2, exp(tZ²) is integrable and its expectation is 1/√(1−2t).
 
-Checked inline · 10. A Gaussian calculation with constants · PDF code p. 46 · EPUB c10.xhtml · [C26.cfSquareGaussian](C26.lean#L846)
+Checked inline · 10. A Gaussian calculation with constants · PDF code p. 44 · EPUB c10.xhtml · [C26.cfSquareGaussian](C26.lean#L847)
 
 ```lean
 theorem cfSquareGaussian (t : ℝ) (ht : t < 1/2) :
@@ -536,15 +536,15 @@ theorem cfSquareGaussian (t : ℝ) (ht : t < 1/2) :
       (Real.sqrt (1-2*t))⁻¹
 ```
 
-- Checked inside [C26.cfSquareGaussian / hb](C26.lean#L850) · `: 0 < (1/2:ℝ)-t`
-- Checked inside [C26.cfSquareGaussian / hv](C26.lean#L851) · `: (1 : NNReal) ≠ 0`
-- Checked inside [C26.cfSquareGaussian / shape](C26.lean#L852) · `(x : ℝ) : gaussianPDFReal 0 1 x * Real.exp (t*x^2) = (Real.sqrt (2*Real.pi))⁻¹ * Real.exp (-((1/2:ℝ)-t)*x^2)`
+- Checked inside [C26.cfSquareGaussian / hb](C26.lean#L851) · `: 0 < (1/2:ℝ)-t`
+- Checked inside [C26.cfSquareGaussian / hv](C26.lean#L852) · `: (1 : NNReal) ≠ 0`
+- Checked inside [C26.cfSquareGaussian / shape](C26.lean#L853) · `(x : ℝ) : gaussianPDFReal 0 1 x * Real.exp (t*x^2) = (Real.sqrt (2*Real.pi))⁻¹ * Real.exp (-((1/2:ℝ)-t)*x^2)`
 
 ## Proposition 10.6 · Multiply the tilted moments.
 
 Let Z₁,…,Zₘ be independent measurable standard normal random variables on a common probability space, and let Y be the sum of their squares. For t < 1/2, exp(tY) is integrable and its expectation is (1/√(1−2t)) raised to the m-th power. An empty sum has Y=0 and gives expectation one.
 
-Checked inline · 10. A Gaussian calculation with constants · PDF code p. 47 · EPUB c10.xhtml · [C26.cfIndependentSquares](C26.lean#L884)
+Checked inline · 10. A Gaussian calculation with constants · PDF code p. 45 · EPUB c10.xhtml · [C26.cfIndependentSquares](C26.lean#L885)
 
 ```lean
 theorem cfIndependentSquares {Ω : Type*} [MeasurableSpace Ω]
@@ -558,16 +558,16 @@ theorem cfIndependentSquares {Ω : Type*} [MeasurableSpace Ω]
       mgf Y μ t = ((Real.sqrt (1-2*t))⁻¹)^m
 ```
 
-- Checked inside [C26.cfIndependentSquares / hX](C26.lean#L894) · `: iIndepFun X μ`
-- Checked inside [C26.cfIndependentSquares / hmeas](C26.lean#L896) · `(i : Fin m) : Measurable (X i)`
-- Checked inside [C26.cfIndependentSquares / hrow](C26.lean#L898) · `:= cfSquareGaussian t ht`
-- Checked inside [C26.cfIndependentSquares / h](C26.lean#L905) · `(i : Fin m) : mgf (X i) μ t = (Real.sqrt (1-2*t))⁻¹`
+- Checked inside [C26.cfIndependentSquares / hX](C26.lean#L895) · `: iIndepFun X μ`
+- Checked inside [C26.cfIndependentSquares / hmeas](C26.lean#L897) · `(i : Fin m) : Measurable (X i)`
+- Checked inside [C26.cfIndependentSquares / hrow](C26.lean#L899) · `:= cfSquareGaussian t ht`
+- Checked inside [C26.cfIndependentSquares / h](C26.lean#L906) · `(i : Fin m) : mgf (X i) μ t = (Real.sqrt (1-2*t))⁻¹`
 
 ## Lemma 10.7 · Lower bounds for the two rates.
 
 If 0 ≤ ε < 1, then ε−log(1+ε) ≥ ε²/4 and −ε−log(1−ε) ≥ ε²/2.
 
-Checked inline · 10. A Gaussian calculation with constants · PDF code p. 48 · EPUB c10.xhtml · [C26.cfGaussianRates](C26.lean#L922)
+Checked inline · 10. A Gaussian calculation with constants · PDF code p. 46 · EPUB c10.xhtml · [C26.cfGaussianRates](C26.lean#L923)
 
 ```lean
 theorem cfGaussianRates (e : ℝ) (he : 0 ≤ e) (hlt : e < 1) :
@@ -575,26 +575,26 @@ theorem cfGaussianRates (e : ℝ) (he : 0 ≤ e) (hlt : e < 1) :
     e^2/2 ≤ -e-Real.log (1-e)
 ```
 
-- Checked inside [C26.cfGaussianRates / up](C26.lean#L925) · `(x : ℝ) (hx : x ∈ Set.uIcc 0 e) : 0 < 1+x`
-- Checked inside [C26.cfGaussianRates / down](C26.lean#L928) · `(x : ℝ) (hx : x ∈ Set.uIcc 0 e) : 0 < 1-x`
-- Checked inside [C26.cfGaussianRates / iup](C26.lean#L931) · `: IntervalIntegrable (fun x => x/(1+x)) volume 0 e`
-- Checked inside [C26.cfGaussianRates / idown](C26.lean#L935) · `: IntervalIntegrable (fun x => x/(1-x)) volume 0 e`
-- Checked inside [C26.cfGaussianRates / eu](C26.lean#L940) · `: (∫ x in 0..e, x/(1+x)) = e-Real.log (1+e)`
-- Checked inside [C26.cfGaussianRates / h](C26.lean#L941) · `:= intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun x => x-Real.log (1+x)) (f' := fun x => x/(1+x)) (fun x hx => by have d := ((hasDerivAt_id x).const_add 1).log (up x hx).ne' convert (hasDerivAt_id x).sub d using 1 · rfl · simp only [id_eq] field_simp [(up x hx).ne'] ring) iup`
-- Checked inside [C26.cfGaussianRates / d](C26.lean#L944) · `:= ((hasDerivAt_id x).const_add 1).log (up x hx).ne'`
-- Checked inside [C26.cfGaussianRates / ed](C26.lean#L951) · `: (∫ x in 0..e, x/(1-x)) = -e-Real.log (1-e)`
-- Checked inside [C26.cfGaussianRates / h](C26.lean#L952) · `:= intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun x => -x-Real.log (1-x)) (f' := fun x => x/(1-x)) (fun x hx => by have d := ((hasDerivAt_id x).const_sub 1).log (down x hx).ne' convert (hasDerivAt_id x).neg.sub d using 1 · rfl · simp only [id_eq] field_simp [(down x hx).ne'] ring) idown`
-- Checked inside [C26.cfGaussianRates / d](C26.lean#L955) · `:= ((hasDerivAt_id x).const_sub 1).log (down x hx).ne'`
-- Checked inside [C26.cfGaussianRates / small](C26.lean#L964) · `:= intervalIntegral.integral_mono_on he ((continuous_id.div_const 2).intervalIntegrable 0 e) iup (fun x hx => by have hx' : x < 1 := hx.2.trans_lt hlt have hp : 0 < 1+x := by linarith [hx.1] apply (le_div_iff₀ hp).2 simp only [id_eq] nlinarith [mul_nonneg hx.1 (show 0 ≤ 1-x by linarith)])`
-- Checked inside [C26.cfGaussianRates / hp](C26.lean#L968) · `: 0 < 1+x`
-- Checked inside [C26.cfGaussianRates / small](C26.lean#L976) · `:= intervalIntegral.integral_mono_on he (continuous_id.intervalIntegrable 0 e) idown (fun x hx => by have hp : 0 < 1-x := by linarith [hx.2] apply (le_div_iff₀ hp).2 simp only [id_eq] nlinarith [sq_nonneg x])`
-- Checked inside [C26.cfGaussianRates / hp](C26.lean#L979) · `: 0 < 1-x`
+- Checked inside [C26.cfGaussianRates / up](C26.lean#L926) · `(x : ℝ) (hx : x ∈ Set.uIcc 0 e) : 0 < 1+x`
+- Checked inside [C26.cfGaussianRates / down](C26.lean#L929) · `(x : ℝ) (hx : x ∈ Set.uIcc 0 e) : 0 < 1-x`
+- Checked inside [C26.cfGaussianRates / iup](C26.lean#L932) · `: IntervalIntegrable (fun x => x/(1+x)) volume 0 e`
+- Checked inside [C26.cfGaussianRates / idown](C26.lean#L936) · `: IntervalIntegrable (fun x => x/(1-x)) volume 0 e`
+- Checked inside [C26.cfGaussianRates / eu](C26.lean#L941) · `: (∫ x in 0..e, x/(1+x)) = e-Real.log (1+e)`
+- Checked inside [C26.cfGaussianRates / h](C26.lean#L942) · `:= intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun x => x-Real.log (1+x)) (f' := fun x => x/(1+x)) (fun x hx => by have d := ((hasDerivAt_id x).const_add 1).log (up x hx).ne' convert (hasDerivAt_id x).sub d using 1 · rfl · simp only [id_eq] field_simp [(up x hx).ne'] ring) iup`
+- Checked inside [C26.cfGaussianRates / d](C26.lean#L945) · `:= ((hasDerivAt_id x).const_add 1).log (up x hx).ne'`
+- Checked inside [C26.cfGaussianRates / ed](C26.lean#L952) · `: (∫ x in 0..e, x/(1-x)) = -e-Real.log (1-e)`
+- Checked inside [C26.cfGaussianRates / h](C26.lean#L953) · `:= intervalIntegral.integral_eq_sub_of_hasDerivAt (f := fun x => -x-Real.log (1-x)) (f' := fun x => x/(1-x)) (fun x hx => by have d := ((hasDerivAt_id x).const_sub 1).log (down x hx).ne' convert (hasDerivAt_id x).neg.sub d using 1 · rfl · simp only [id_eq] field_simp [(down x hx).ne'] ring) idown`
+- Checked inside [C26.cfGaussianRates / d](C26.lean#L956) · `:= ((hasDerivAt_id x).const_sub 1).log (down x hx).ne'`
+- Checked inside [C26.cfGaussianRates / small](C26.lean#L965) · `:= intervalIntegral.integral_mono_on he ((continuous_id.div_const 2).intervalIntegrable 0 e) iup (fun x hx => by have hx' : x < 1 := hx.2.trans_lt hlt have hp : 0 < 1+x := by linarith [hx.1] apply (le_div_iff₀ hp).2 simp only [id_eq] nlinarith [mul_nonneg hx.1 (show 0 ≤ 1-x by linarith)])`
+- Checked inside [C26.cfGaussianRates / hp](C26.lean#L969) · `: 0 < 1+x`
+- Checked inside [C26.cfGaussianRates / small](C26.lean#L977) · `:= intervalIntegral.integral_mono_on he (continuous_id.intervalIntegrable 0 e) idown (fun x hx => by have hp : 0 < 1-x := by linarith [hx.2] apply (le_div_iff₀ hp).2 simp only [id_eq] nlinarith [sq_nonneg x])`
+- Checked inside [C26.cfGaussianRates / hp](C26.lean#L980) · `: 0 < 1-x`
 
 ## Theorem 10.8 · Two tails for normalized Gaussian energy.
 
 With the independent normals and Y from Proposition 10.6, assume m>0 and 0<ε<1. The probability of |Y/m−1| ≥ ε is at most 2 exp(−mε²/8).
 
-Checked inline · 10. A Gaussian calculation with constants · PDF code p. 50 · EPUB c10.xhtml · [C26.cfGaussianTail](C26.lean#L994)
+Checked inline · 10. A Gaussian calculation with constants · PDF code p. 48 · EPUB c10.xhtml · [C26.cfGaussianTail](C26.lean#L995)
 
 ```lean
 theorem cfGaussianTail {Ω : Type*} [MeasurableSpace Ω]
@@ -608,35 +608,35 @@ theorem cfGaussianTail {Ω : Type*} [MeasurableSpace Ω]
       2*Real.exp (-(m:ℝ)*e^2/8)
 ```
 
-- Checked inside [C26.cfGaussianTail / hp](C26.lean#L1006) · `: 0 < 1+e`
-- Checked inside [C26.cfGaussianTail / hn](C26.lean#L1007) · `: 0 < 1-e`
-- Checked inside [C26.cfGaussianTail / mass](C26.lean#L1008) · `: 0 < (m:ℝ)`
-- Checked inside [C26.cfGaussianTail / up](C26.lean#L1010) · `: 1-2*u = (1+e)⁻¹`
-- Checked inside [C26.cfGaussianTail / lo](C26.lean#L1014) · `: 1-2*l = (1-e)⁻¹`
-- Checked inside [C26.cfGaussianTail / ut](C26.lean#L1018) · `: u < 1/2`
-- Checked inside [C26.cfGaussianTail / pos](C26.lean#L1019) · `: 0 < (1+e)⁻¹`
-- Checked inside [C26.cfGaussianTail / lt](C26.lean#L1021) · `: l < 1/2`
-- Checked inside [C26.cfGaussianTail / pos](C26.lean#L1022) · `: 0 < (1-e)⁻¹`
-- Checked inside [C26.cfGaussianTail / zu](C26.lean#L1024) · `: 0 ≤ u`
-- Checked inside [C26.cfGaussianTail / zl](C26.lean#L1026) · `: l ≤ 0`
-- Checked inside [C26.cfGaussianTail / hu](C26.lean#L1028) · `:= cfIndependentSquares Z meas independent law u ut`
-- Checked inside [C26.cfGaussianTail / hl](C26.lean#L1029) · `:= cfIndependentSquares Z meas independent law l lt`
-- Checked inside [C26.cfGaussianTail / rate](C26.lean#L1030) · `:= cfGaussianRates e he.le hlt`
-- Checked inside [C26.cfGaussianTail / gu](C26.lean#L1031) · `: cgf Y μ u = (m:ℝ)/2 * Real.log (1+e)`
-- Checked inside [C26.cfGaussianTail / gl](C26.lean#L1035) · `: cgf Y μ l = (m:ℝ)/2 * Real.log (1-e)`
-- Checked inside [C26.cfGaussianTail / ux](C26.lean#L1039) · `: -u*((m:ℝ)*(1+e)) = -(m:ℝ)*e/2`
-- Checked inside [C26.cfGaussianTail / lx](C26.lean#L1042) · `: -l*((m:ℝ)*(1-e)) = (m:ℝ)*e/2`
-- Checked inside [C26.cfGaussianTail / upper](C26.lean#L1045) · `: μ.real {ω | (m:ℝ)*(1+e) ≤ Y ω} ≤ Real.exp (-(m:ℝ)*e^2/8)`
-- Checked inside [C26.cfGaussianTail / h](C26.lean#L1047) · `:= measure_ge_le_exp_cgf ((m:ℝ)*(1+e)) zu hu.1`
-- Checked inside [C26.cfGaussianTail / lower](C26.lean#L1051) · `: μ.real {ω | Y ω ≤ (m:ℝ)*(1-e)} ≤ Real.exp (-(m:ℝ)*e^2/8)`
-- Checked inside [C26.cfGaussianTail / h](C26.lean#L1053) · `:= measure_le_le_exp_cgf ((m:ℝ)*(1-e)) zl hl.1`
-- Checked inside [C26.cfGaussianTail / event](C26.lean#L1058) · `: {ω | e ≤ |Y ω/(m:ℝ)-1|} = {ω | (m:ℝ)*(1+e) ≤ Y ω} ∪ {ω | Y ω ≤ (m:ℝ)*(1-e)}`
+- Checked inside [C26.cfGaussianTail / hp](C26.lean#L1007) · `: 0 < 1+e`
+- Checked inside [C26.cfGaussianTail / hn](C26.lean#L1008) · `: 0 < 1-e`
+- Checked inside [C26.cfGaussianTail / mass](C26.lean#L1009) · `: 0 < (m:ℝ)`
+- Checked inside [C26.cfGaussianTail / up](C26.lean#L1011) · `: 1-2*u = (1+e)⁻¹`
+- Checked inside [C26.cfGaussianTail / lo](C26.lean#L1015) · `: 1-2*l = (1-e)⁻¹`
+- Checked inside [C26.cfGaussianTail / ut](C26.lean#L1019) · `: u < 1/2`
+- Checked inside [C26.cfGaussianTail / pos](C26.lean#L1020) · `: 0 < (1+e)⁻¹`
+- Checked inside [C26.cfGaussianTail / lt](C26.lean#L1022) · `: l < 1/2`
+- Checked inside [C26.cfGaussianTail / pos](C26.lean#L1023) · `: 0 < (1-e)⁻¹`
+- Checked inside [C26.cfGaussianTail / zu](C26.lean#L1025) · `: 0 ≤ u`
+- Checked inside [C26.cfGaussianTail / zl](C26.lean#L1027) · `: l ≤ 0`
+- Checked inside [C26.cfGaussianTail / hu](C26.lean#L1029) · `:= cfIndependentSquares Z meas independent law u ut`
+- Checked inside [C26.cfGaussianTail / hl](C26.lean#L1030) · `:= cfIndependentSquares Z meas independent law l lt`
+- Checked inside [C26.cfGaussianTail / rate](C26.lean#L1031) · `:= cfGaussianRates e he.le hlt`
+- Checked inside [C26.cfGaussianTail / gu](C26.lean#L1032) · `: cgf Y μ u = (m:ℝ)/2 * Real.log (1+e)`
+- Checked inside [C26.cfGaussianTail / gl](C26.lean#L1036) · `: cgf Y μ l = (m:ℝ)/2 * Real.log (1-e)`
+- Checked inside [C26.cfGaussianTail / ux](C26.lean#L1040) · `: -u*((m:ℝ)*(1+e)) = -(m:ℝ)*e/2`
+- Checked inside [C26.cfGaussianTail / lx](C26.lean#L1043) · `: -l*((m:ℝ)*(1-e)) = (m:ℝ)*e/2`
+- Checked inside [C26.cfGaussianTail / upper](C26.lean#L1046) · `: μ.real {ω | (m:ℝ)*(1+e) ≤ Y ω} ≤ Real.exp (-(m:ℝ)*e^2/8)`
+- Checked inside [C26.cfGaussianTail / h](C26.lean#L1048) · `:= measure_ge_le_exp_cgf ((m:ℝ)*(1+e)) zu hu.1`
+- Checked inside [C26.cfGaussianTail / lower](C26.lean#L1052) · `: μ.real {ω | Y ω ≤ (m:ℝ)*(1-e)} ≤ Real.exp (-(m:ℝ)*e^2/8)`
+- Checked inside [C26.cfGaussianTail / h](C26.lean#L1054) · `:= measure_le_le_exp_cgf ((m:ℝ)*(1-e)) zl hl.1`
+- Checked inside [C26.cfGaussianTail / event](C26.lean#L1059) · `: {ω | e ≤ |Y ω/(m:ℝ)-1|} = {ω | (m:ℝ)*(1+e) ≤ Y ω} ∪ {ω | Y ω ≤ (m:ℝ)*(1-e)}`
 
 ## Corollary 10.9 · A fixed unit vector through a Gaussian sketch.
 
 Let the m unscaled rows be independent measurable standard Gaussian vectors in d-dimensional Euclidean space. Let x be a fixed unit vector and form S by dividing every row by √m, where m>0. If 0<ε<1, the probability of |‖Sx‖²−1| ≥ ε is at most 2 exp(−mε²/8).
 
-Checked inline · 10. A Gaussian calculation with constants · PDF code p. 52 · EPUB c10.xhtml · [C26.cfGaussianProjection](C26.lean#L1092)
+Checked inline · 10. A Gaussian calculation with constants · PDF code p. 50 · EPUB c10.xhtml · [C26.cfGaussianProjection](C26.lean#L1093)
 
 ```lean
 theorem cfGaussianProjection {Ω : Type*} [MeasurableSpace Ω]
@@ -652,14 +652,14 @@ theorem cfGaussianProjection {Ω : Type*} [MeasurableSpace Ω]
       2*Real.exp (-(m:ℝ)*e^2/8)
 ```
 
-- Checked inside [C26.cfGaussianProjection / projected](C26.lean#L1105) · `: (stdGaussian _).map L = gaussianReal 0 1`
-- Checked inside [C26.cfGaussianProjection / result](C26.lean#L1111) · `:= cfGaussianTail hm (fun i => L ∘ row i) (fun i => L.continuous.measurable.comp (meas i)) (independent.comp _ (fun _ => L.continuous.measurable)) (fun i => HasLaw.comp ⟨L.continuous.aemeasurable, projected⟩ (law i)) e he hlt`
+- Checked inside [C26.cfGaussianProjection / projected](C26.lean#L1106) · `: (stdGaussian _).map L = gaussianReal 0 1`
+- Checked inside [C26.cfGaussianProjection / result](C26.lean#L1112) · `:= cfGaussianTail hm (fun i => L ∘ row i) (fun i => L.continuous.measurable.comp (meas i)) (independent.comp _ (fun _ => L.continuous.measurable)) (fun i => HasLaw.comp ⟨L.continuous.aemeasurable, projected⟩ (law i)) e he hlt`
 
 ## Proposition 11.1 · Count unordered pairs.
 
 Index N locations from zero through N−1, keeping separate indices even for coincident locations. The list obtained by comparing each new location with each earlier one contains exactly the pairs (i,j) with i < j < N, without repetitions. If L is its length, then 2L+N=N². Thus the test budget before discarding zero or repeated directions is N(N−1)/2.
 
-Checked inline · 11. How many lengths must survive? · PDF code p. 54 · EPUB c11.xhtml · [C26.cfPairsFormula](C26.lean#L1146)
+Checked inline · 11. How many lengths must survive? · PDF code p. 52 · EPUB c11.xhtml · [C26.cfPairsFormula](C26.lean#L1147)
 
 ```lean
 theorem cfPairsFormula (n : Nat) :
@@ -668,16 +668,16 @@ theorem cfPairsFormula (n : Nat) :
     (cfPairs n).Nodup
 ```
 
-- Checked inside [C26.cfPairsFormula / newMember](C26.lean#L1155) · `(i j : Nat) : (i,j) ∈ (List.range n).map (fun v => (v,n)) ↔ i < n ∧ j = n`
-- Checked inside [C26.cfPairsFormula / step](C26.lean#L1161) · `: (n+1)^2 = n^2+2*n+1`
-- Checked inside [C26.cfPairsFormula / oldBound](C26.lean#L1176) · `:= ((members i j).mp hp).2`
-- Checked inside [C26.cfPairsFormula / newIndex](C26.lean#L1177) · `:= ((newMember i j).mp hq).2`
+- Checked inside [C26.cfPairsFormula / newMember](C26.lean#L1156) · `(i j : Nat) : (i,j) ∈ (List.range n).map (fun v => (v,n)) ↔ i < n ∧ j = n`
+- Checked inside [C26.cfPairsFormula / step](C26.lean#L1162) · `: (n+1)^2 = n^2+2*n+1`
+- Checked inside [C26.cfPairsFormula / oldBound](C26.lean#L1177) · `:= ((members i j).mp hp).2`
+- Checked inside [C26.cfPairsFormula / newIndex](C26.lean#L1178) · `:= ((newMember i j).mp hq).2`
 
 ## Exercise 11.2 · The vertices of a simplex.
 
 Take one hundred and one locations, ε equal to one half and δ equal to 1/100. Bound the Gaussian row count by a multiple of log 2 using a nearby power of two. Would the result compress a simplex in one hundred dimensions?
 
-Checked inline · 11. How many lengths must survive? · PDF code p. 55 · EPUB c11.xhtml · [C26.cfSimplex](C26.lean#L1187)
+Checked inline · 11. How many lengths must survive? · PDF code p. 53 · EPUB c11.xhtml · [C26.cfSimplex](C26.lean#L1188)
 
 ```lean
 theorem cfSimplex :
@@ -690,7 +690,7 @@ theorem cfSimplex :
 
 Let f and g be original squared distances and u and v their sketched squared distances. Fix 0 ≤ ε < 1. Suppose u ≤ (1+ε)f, (1−ε)g ≤ v and (1+ε)f < (1−ε)g. Then u < v. For identifying a unique nearest candidate, use the smallest original squared distance for f and apply the lemma to each competing candidate as g.
 
-Checked inline · 11. How many lengths must survive? · PDF code p. 57 · EPUB c11.xhtml · [C26.cfMargin](C26.lean#L1214)
+Checked inline · 11. How many lengths must survive? · PDF code p. 54 · EPUB c11.xhtml · [C26.cfMargin](C26.lean#L1215)
 
 ```lean
 theorem cfMargin {K : Type} [Lean.Grind.CommRing K]
@@ -706,7 +706,7 @@ theorem cfMargin {K : Type} [Lean.Grind.CommRing K]
 
 Let d=k+3 for a natural number k. Multiply the projector by d to obtain the matrix dI−J, where J has every entry one. Write its first two columns as lists u and v. Compute their squared lengths, the squared length of u−v and the sum of each row. By permuting indices this suffices for any one column, any two distinct columns and any row. **Hint.** Set a=d−1. The remaining k+1 coordinates of both columns equal −1. Compare their tails before squaring.
 
-Checked inline · 11. How many lengths must survive? · PDF code p. 58 · EPUB c11.xhtml · [C26.cfLostDirection](C26.lean#L1232)
+Checked inline · 11. How many lengths must survive? · PDF code p. 55 · EPUB c11.xhtml · [C26.cfLostDirection](C26.lean#L1233)
 
 ```lean
 theorem cfLostDirection (k : Nat) :
@@ -724,7 +724,7 @@ theorem cfLostDirection (k : Nat) :
 
 For any finite list L of events on a common measure space, the measure of U(L) is at most the sum of the measures of the listed events. In the probability setting the same estimate applies even when every test uses the same random sketch.
 
-Checked inline · 11. How many lengths must survive? · PDF code p. 60 · EPUB c11.xhtml · [C26.cfFailureUnion](C26.lean#L1263)
+Checked inline · 11. How many lengths must survive? · PDF code p. 57 · EPUB c11.xhtml · [C26.cfFailureUnion](C26.lean#L1264)
 
 ```lean
 theorem cfFailureUnion {Ω : Type*} [MeasurableSpace Ω]
@@ -737,7 +737,7 @@ theorem cfFailureUnion {Ω : Type*} [MeasurableSpace Ω]
 
 If each event in L has measure at most p, where p is an extended nonnegative real number, then μ(U(L)) ≤ |L|p. In particular, a finite test schedule whose per-test bound is p meets any allowed failure budget δ with |L|p ≤ δ.
 
-Checked inline · 11. How many lengths must survive? · PDF code p. 60 · EPUB c11.xhtml · [C26.cfUniformFailure](C26.lean#L1283)
+Checked inline · 11. How many lengths must survive? · PDF code p. 58 · EPUB c11.xhtml · [C26.cfUniformFailure](C26.lean#L1284)
 
 ```lean
 theorem cfUniformFailure {Ω : Type*} [MeasurableSpace Ω]
@@ -748,16 +748,16 @@ theorem cfUniformFailure {Ω : Type*} [MeasurableSpace Ω]
       μ (events.foldr (· ∪ ·) ∅) ≤ δ)
 ```
 
-- Checked inside [C26.cfUniformFailure / totals](C26.lean#L1289) · `: (events.map μ).sum ≤ (events.length : ENNReal)*p`
-- Checked inside [C26.cfUniformFailure / head](C26.lean#L1294) · `:= each event (by simp)`
-- Checked inside [C26.cfUniformFailure / rest](C26.lean#L1295) · `:= ih fun s hs => each s (List.mem_cons_of_mem _ hs)`
-- Checked inside [C26.cfUniformFailure / union](C26.lean#L1298) · `:= le_trans (cfFailureUnion μ events) totals`
+- Checked inside [C26.cfUniformFailure / totals](C26.lean#L1290) · `: (events.map μ).sum ≤ (events.length : ENNReal)*p`
+- Checked inside [C26.cfUniformFailure / head](C26.lean#L1295) · `:= each event (by simp)`
+- Checked inside [C26.cfUniformFailure / rest](C26.lean#L1296) · `:= ih fun s hs => each s (List.mem_cons_of_mem _ hs)`
+- Checked inside [C26.cfUniformFailure / union](C26.lean#L1299) · `:= le_trans (cfFailureUnion μ events) totals`
 
 ## Proposition 11.7 · Apply the budget to unordered pairs.
 
 For N labelled locations, assign an event Aᵢⱼ to each pair i < j < N. Suppose μ(Aᵢⱼ) ≤ 2p for every such pair. Then the measure of their union is at most N(N−1)p. A coincident pair may be assigned the empty event. The bound holds for N=0 and N=1, when the union is empty.
 
-Checked inline · 11. How many lengths must survive? · PDF code p. 61 · EPUB c11.xhtml · [C26.cfPairFailure](C26.lean#L1308)
+Checked inline · 11. How many lengths must survive? · PDF code p. 58 · EPUB c11.xhtml · [C26.cfPairFailure](C26.lean#L1309)
 
 ```lean
 theorem cfPairFailure {Ω : Type*} [MeasurableSpace Ω]
@@ -768,17 +768,17 @@ theorem cfPairFailure {Ω : Type*} [MeasurableSpace Ω]
       (↑(n*(n-1)) : ENNReal)*p
 ```
 
-- Checked inside [C26.cfPairFailure / each](C26.lean#L1314) · `: ∀ s ∈ (cfPairs n).map failure, μ s ≤ 2*p`
-- Checked inside [C26.cfPairFailure / pair](C26.lean#L1317) · `:= (cfPairsFormula n).2.1 i j`
-- Checked inside [C26.cfPairFailure / budget](C26.lean#L1320) · `:= (cfUniformFailure μ _ (2*p) 0 each).1`
-- Checked inside [C26.cfPairFailure / sq](C26.lean#L1322) · `: 2*(cfPairs n).length+n = n*n`
-- Checked inside [C26.cfPairFailure / count](C26.lean#L1324) · `: n*(n-1) = 2*(cfPairs n).length`
+- Checked inside [C26.cfPairFailure / each](C26.lean#L1315) · `: ∀ s ∈ (cfPairs n).map failure, μ s ≤ 2*p`
+- Checked inside [C26.cfPairFailure / pair](C26.lean#L1318) · `:= (cfPairsFormula n).2.1 i j`
+- Checked inside [C26.cfPairFailure / budget](C26.lean#L1321) · `:= (cfUniformFailure μ _ (2*p) 0 each).1`
+- Checked inside [C26.cfPairFailure / sq](C26.lean#L1323) · `: 2*(cfPairs n).length+n = n*n`
+- Checked inside [C26.cfPairFailure / count](C26.lean#L1325) · `: n*(n-1) = 2*(cfPairs n).length`
 
 ## Lemma 11.8 · Remove the unit-length restriction.
 
 Let the m unscaled rows be independent measurable standard Gaussian vectors and let m>0. For a fixed vector v, write E(v) for the sum of its squared row readings divided by m. If 0<ε<1, the probability of |E(v)−‖v‖²| > ε‖v‖² is at most 2 exp(−mε²/8).
 
-Checked inline · 11. How many lengths must survive? · PDF code p. 62 · EPUB c11.xhtml · [C26.cfGaussianRelative](C26.lean#L1349)
+Checked inline · 11. How many lengths must survive? · PDF code p. 59 · EPUB c11.xhtml · [C26.cfGaussianRelative](C26.lean#L1350)
 
 ```lean
 theorem cfGaussianRelative {Ω : Type*} [MeasurableSpace Ω]
@@ -793,19 +793,19 @@ theorem cfGaussianRelative {Ω : Type*} [MeasurableSpace Ω]
       2*ENNReal.ofReal (Real.exp (-(m:ℝ)*e^2/8))
 ```
 
-- Checked inside [C26.cfGaussianRelative / hu](C26.lean#L1363) · `: ‖u‖ = 1`
-- Checked inside [C26.cfGaussianRelative / scale](C26.lean#L1364) · `: ‖v‖ • u = v`
-- Checked inside [C26.cfGaussianRelative / energy](C26.lean#L1365) · `(ω : Ω) : cfSketchEnergy row v ω = ‖v‖^2*cfSketchEnergy row u ω`
-- Checked inside [C26.cfGaussianRelative / sumEq](C26.lean#L1368) · `: (∑ i, (innerSL ℝ v (row i ω))^2) = ‖v‖^2 * (∑ i, (innerSL ℝ u (row i ω))^2)`
-- Checked inside [C26.cfGaussianRelative / lin](C26.lean#L1373) · `: innerSL ℝ v (row i ω) = ‖v‖ * innerSL ℝ u (row i ω)`
-- Checked inside [C26.cfGaussianRelative / cut](C26.lean#L1380) · `: {ω | e*‖v‖^2 < |cfSketchEnergy row v ω - ‖v‖^2|} ⊆ {ω | e ≤ |cfSketchEnergy row u ω - 1|}`
-- Checked inside [C26.cfGaussianRelative / tail](C26.lean#L1391) · `:= cfGaussianProjection hm u hu row meas independent law e he hlt`
+- Checked inside [C26.cfGaussianRelative / hu](C26.lean#L1364) · `: ‖u‖ = 1`
+- Checked inside [C26.cfGaussianRelative / scale](C26.lean#L1365) · `: ‖v‖ • u = v`
+- Checked inside [C26.cfGaussianRelative / energy](C26.lean#L1366) · `(ω : Ω) : cfSketchEnergy row v ω = ‖v‖^2*cfSketchEnergy row u ω`
+- Checked inside [C26.cfGaussianRelative / sumEq](C26.lean#L1369) · `: (∑ i, (innerSL ℝ v (row i ω))^2) = ‖v‖^2 * (∑ i, (innerSL ℝ u (row i ω))^2)`
+- Checked inside [C26.cfGaussianRelative / lin](C26.lean#L1374) · `: innerSL ℝ v (row i ω) = ‖v‖ * innerSL ℝ u (row i ω)`
+- Checked inside [C26.cfGaussianRelative / cut](C26.lean#L1381) · `: {ω | e*‖v‖^2 < |cfSketchEnergy row v ω - ‖v‖^2|} ⊆ {ω | e ≤ |cfSketchEnergy row u ω - 1|}`
+- Checked inside [C26.cfGaussianRelative / tail](C26.lean#L1392) · `:= cfGaussianProjection hm u hu row meas independent law e he hlt`
 
 ## Theorem 11.9 · Simultaneous preservation of a fixed data set.
 
 Fix N labelled points before drawing the Gaussian sketch from Lemma 11.8. The probability that there exist two labels in the data set whose squared distance changes by more than ε times that distance is at most N(N−1) exp(−mε²/8). Here the relative error is measured against the original squared distance.
 
-Checked inline · 11. How many lengths must survive? · PDF code p. 64 · EPUB c11.xhtml · [C26.cfGaussianPairs](C26.lean#L1406)
+Checked inline · 11. How many lengths must survive? · PDF code p. 61 · EPUB c11.xhtml · [C26.cfGaussianPairs](C26.lean#L1407)
 
 ```lean
 theorem cfGaussianPairs {Ω : Type*} [MeasurableSpace Ω]
@@ -822,16 +822,16 @@ theorem cfGaussianPairs {Ω : Type*} [MeasurableSpace Ω]
         ENNReal.ofReal (Real.exp (-(m:ℝ)*e^2/8))
 ```
 
-- Checked inside [C26.cfGaussianPairs / unionMem](C26.lean#L1421) · `(ω : Ω) (pairs : List (Nat × Nat)) : ω ∈ (pairs.map fail).foldr (· ∪ ·) ∅ ↔ ∃ ij ∈ pairs, ω ∈ fail ij`
-- Checked inside [C26.cfGaussianPairs / hset](C26.lean#L1427) · `: {ω | ∃ i j, i < n ∧ j < n ∧ e*‖x i-x j‖^2 < |cfSketchEnergy row (x i-x j) ω - ‖x i-x j‖^2|} = ((cfPairs n).map fail).foldr (· ∪ ·) ∅`
-- Checked inside [C26.cfGaussianPairs / flip](C26.lean#L1438) · `: x i-x j = -(x j-x i)`
-- Checked inside [C26.cfGaussianPairs / eneg](C26.lean#L1439) · `(v : EuclideanSpace ℝ (Fin d)) : cfSketchEnergy row (-v) ω = cfSketchEnergy row v ω`
+- Checked inside [C26.cfGaussianPairs / unionMem](C26.lean#L1422) · `(ω : Ω) (pairs : List (Nat × Nat)) : ω ∈ (pairs.map fail).foldr (· ∪ ·) ∅ ↔ ∃ ij ∈ pairs, ω ∈ fail ij`
+- Checked inside [C26.cfGaussianPairs / hset](C26.lean#L1428) · `: {ω | ∃ i j, i < n ∧ j < n ∧ e*‖x i-x j‖^2 < |cfSketchEnergy row (x i-x j) ω - ‖x i-x j‖^2|} = ((cfPairs n).map fail).foldr (· ∪ ·) ∅`
+- Checked inside [C26.cfGaussianPairs / flip](C26.lean#L1439) · `: x i-x j = -(x j-x i)`
+- Checked inside [C26.cfGaussianPairs / eneg](C26.lean#L1440) · `(v : EuclideanSpace ℝ (Fin d)) : cfSketchEnergy row (-v) ω = cfSketchEnergy row v ω`
 
 ## Corollary 11.10 · A sufficient row count at confidence 1−δ.
 
 Assume N≥2 and δ>0. Under the previous hypotheses, if mε²/8 ≥ log(N(N−1)/δ), then the probability that any pair fails is at most δ. In the confidence interpretation take δ<1.
 
-Checked inline · 11. How many lengths must survive? · PDF code p. 65 · EPUB c11.xhtml · [C26.cfGaussianPairBudget](C26.lean#L1461)
+Checked inline · 11. How many lengths must survive? · PDF code p. 62 · EPUB c11.xhtml · [C26.cfGaussianPairBudget](C26.lean#L1462)
 
 ```lean
 theorem cfGaussianPairBudget {Ω : Type*} [MeasurableSpace Ω]
@@ -848,17 +848,17 @@ theorem cfGaussianPairBudget {Ω : Type*} [MeasurableSpace Ω]
       ENNReal.ofReal δ
 ```
 
-- Checked inside [C26.cfGaussianPairBudget / h](C26.lean#L1473) · `:= cfGaussianPairs hm n row meas independent law x e he hlt`
-- Checked inside [C26.cfGaussianPairBudget / hk](C26.lean#L1480) · `: 0 < k`
-- Checked inside [C26.cfGaussianPairBudget / hpos](C26.lean#L1481) · `: 0 < n * (n-1)`
-- Checked inside [C26.cfGaussianPairBudget / hratio](C26.lean#L1484) · `: k/δ ≤ Real.exp t`
-- Checked inside [C26.cfGaussianPairBudget / expNeg](C26.lean#L1488) · `: -(m:ℝ)*e^2/8 = -t`
+- Checked inside [C26.cfGaussianPairBudget / h](C26.lean#L1474) · `:= cfGaussianPairs hm n row meas independent law x e he hlt`
+- Checked inside [C26.cfGaussianPairBudget / hk](C26.lean#L1481) · `: 0 < k`
+- Checked inside [C26.cfGaussianPairBudget / hpos](C26.lean#L1482) · `: 0 < n * (n-1)`
+- Checked inside [C26.cfGaussianPairBudget / hratio](C26.lean#L1485) · `: k/δ ≤ Real.exp t`
+- Checked inside [C26.cfGaussianPairBudget / expNeg](C26.lean#L1489) · `: -(m:ℝ)*e^2/8 = -t`
 
 ## Corollary 11.11 · A deterministic choice exists.
 
 Under Corollary 11.10 with 0<δ<1, some realization of the sketch preserves every squared distance in the data set to relative error at most ε.
 
-Checked inline · 11. How many lengths must survive? · PDF code p. 66 · EPUB c11.xhtml · [C26.cfGaussianPairsExist](C26.lean#L1506)
+Checked inline · 11. How many lengths must survive? · PDF code p. 63 · EPUB c11.xhtml · [C26.cfGaussianPairsExist](C26.lean#L1507)
 
 ```lean
 theorem cfGaussianPairsExist {Ω : Type*} [MeasurableSpace Ω]
@@ -876,14 +876,14 @@ theorem cfGaussianPairsExist {Ω : Type*} [MeasurableSpace Ω]
         e*‖x i-x j‖^2
 ```
 
-- Checked inside [C26.cfGaussianPairsExist / hF](C26.lean#L1522) · `: μ F < 1`
-- Checked inside [C26.cfGaussianPairsExist / every](C26.lean#L1526) · `(ω : Ω) : ω ∈ F`
+- Checked inside [C26.cfGaussianPairsExist / hF](C26.lean#L1523) · `: μ F < 1`
+- Checked inside [C26.cfGaussianPairsExist / every](C26.lean#L1527) · `(ω : Ω) : ω ∈ F`
 
 ## Proposition 12.1 · A net with integer radius ratio.
 
 For ρ equal to one quarter the ratio of outer to inner radii is nine. If the volume argument yields k times t raised to r at most (9t) raised to r for a positive t, then k ≤ 9ʳ.
 
-Checked inline · 12. From a finite net to an entire sphere · PDF code p. 68 · EPUB c12.xhtml · [C26.cfPacking](C26.lean#L1551)
+Checked inline · 12. From a finite net to an entire sphere · PDF code p. 64 · EPUB c12.xhtml · [C26.cfPacking](C26.lean#L1552)
 
 ```lean
 theorem cfPacking (k t r : Nat) (ht : 0 < t)
@@ -895,7 +895,7 @@ theorem cfPacking (k t r : Nat) (ht : 0 < t)
 
 Let D be the unknown norm, α the bound on the tested values and E the desired bound. Express the net radius as ρ=a/b with b positive and 2a<b. If bD ≤ bα+2aD and bα ≤ (b−2a)E, then D ≤ E.
 
-Checked inline · 12. From a finite net to an entire sphere · PDF code p. 68 · EPUB c12.xhtml · [C26.cfAbsorb](C26.lean#L1566)
+Checked inline · 12. From a finite net to an entire sphere · PDF code p. 65 · EPUB c12.xhtml · [C26.cfAbsorb](C26.lean#L1567)
 
 ```lean
 theorem cfAbsorb {K : Type} [Lean.Grind.CommRing K]
@@ -907,15 +907,15 @@ theorem cfAbsorb {K : Type} [Lean.Grind.CommRing K]
     (budget : b*alpha ≤ (b-2*a)*E) : D ≤ E
 ```
 
-- Checked inside [C26.cfAbsorb / absorbed](C26.lean#L1573) · `: (b-2*a)*D ≤ b*alpha`
-- Checked inside [C26.cfAbsorb / combined](C26.lean#L1574) · `: (b-2*a)*D ≤ (b-2*a)*E`
-- Checked inside [C26.cfAbsorb / other](C26.lean#L1578) · `:= Lean.Grind.OrderedRing.mul_lt_mul_of_pos_left (show E < D by grind) (show 0 < b-2*a by grind)`
+- Checked inside [C26.cfAbsorb / absorbed](C26.lean#L1574) · `: (b-2*a)*D ≤ b*alpha`
+- Checked inside [C26.cfAbsorb / combined](C26.lean#L1575) · `: (b-2*a)*D ≤ (b-2*a)*E`
+- Checked inside [C26.cfAbsorb / other](C26.lean#L1579) · `:= Lean.Grind.OrderedRing.mul_lt_mul_of_pos_left (show E < D by grind) (show 0 < b-2*a by grind)`
 
 ## Exercise 12.3 · Include the response.
 
 A design has rank twelve. Its response is outside the column space. For ε equal to one half and δ equal to 1/64, give a sufficient row count by bounding 9 by 16 and log 2 by 7/10. Round up after the last multiplication.
 
-Checked inline · 12. From a finite net to an entire sphere · PDF code p. 70 · EPUB c12.xhtml · [C26.cfAugmentedCount](C26.lean#L1600)
+Checked inline · 12. From a finite net to an entire sphere · PDF code p. 67 · EPUB c12.xhtml · [C26.cfAugmentedCount](C26.lean#L1601)
 
 ```lean
 theorem cfAugmentedCount :
@@ -928,7 +928,7 @@ theorem cfAugmentedCount :
 
 Compare ρ equal to one eighth with one quarter at fixed ε. Which gives the smaller coefficient of r in the sufficient Gaussian dimension, ignoring the confidence term?
 
-Checked inline · 12. From a finite net to an entire sphere · PDF code p. 70 · EPUB c12.xhtml · [C26.cfNetChoice](C26.lean#L1612)
+Checked inline · 12. From a finite net to an entire sphere · PDF code p. 67 · EPUB c12.xhtml · [C26.cfNetChoice](C26.lean#L1613)
 
 ```lean
 theorem cfNetChoice : 17^4 < 9^9 ∧ 16 < 4*9
@@ -939,7 +939,7 @@ theorem cfNetChoice : 17^4 < 9^9 ∧ 16 < 4*9
 
 Let F be an r-dimensional real normed space. If ρ>0 and s is a finite set of unit vectors with d(x,y)>ρ for distinct members x and y, then |s|≤(1+2/ρ)ʳ.
 
-Checked inline · 12. From a finite net to an entire sphere · PDF code p. 71 · EPUB c12.xhtml · [C26.cfVolumePacking](C26.lean#L1633)
+Checked inline · 12. From a finite net to an entire sphere · PDF code p. 68 · EPUB c12.xhtml · [C26.cfVolumePacking](C26.lean#L1634)
 
 ```lean
 theorem cfVolumePacking (s : Finset E) (ρ : ℝ) (hρ : 0 < ρ)
@@ -948,21 +948,21 @@ theorem cfVolumePacking (s : Finset E) (ρ : ℝ) (hρ : 0 < ρ)
     (s.card : ℝ) ≤ (1 + 2/ρ) ^ finrank ℝ E
 ```
 
-- Checked inside [C26.cfVolumePacking / ht](C26.lean#L1642) · `: 0 < t`
-- Checked inside [C26.cfVolumePacking / hR](C26.lean#L1643) · `: 0 < R`
-- Checked inside [C26.cfVolumePacking / disjoint](C26.lean#L1645) · `: Set.PairwiseDisjoint (s : Set E) fun x => ball x t`
-- Checked inside [C26.cfVolumePacking / h](C26.lean#L1649) · `:= separated hx hy hxy`
-- Checked inside [C26.cfVolumePacking / inside](C26.lean#L1653) · `: U ⊆ ball (0 : E) R`
-- Checked inside [C26.cfVolumePacking / scaling](C26.lean#L1660) · `(x : E) (r : ℝ) (hr : 0 < r) : μ (ball x r) = ENNReal.ofReal (r^k) * μ (ball 0 1)`
-- Checked inside [C26.cfVolumePacking / budget](C26.lean#L1663) · `: (s.card : ℝ≥0∞) * ENNReal.ofReal (t^k) * μ (ball 0 1) ≤ ENNReal.ofReal (R^k) * μ (ball 0 1)`
-- Checked inside [C26.cfVolumePacking / canceled](C26.lean#L1674) · `:= (ENNReal.mul_le_mul_iff_left (measure_ball_pos μ (0 : E) zero_lt_one).ne' measure_ball_lt_top.ne).1 budget`
-- Checked inside [C26.cfVolumePacking / realBudget](C26.lean#L1678) · `:= ENNReal.toReal_le_of_le_ofReal (pow_nonneg hR.le _) canceled`
+- Checked inside [C26.cfVolumePacking / ht](C26.lean#L1643) · `: 0 < t`
+- Checked inside [C26.cfVolumePacking / hR](C26.lean#L1644) · `: 0 < R`
+- Checked inside [C26.cfVolumePacking / disjoint](C26.lean#L1646) · `: Set.PairwiseDisjoint (s : Set E) fun x => ball x t`
+- Checked inside [C26.cfVolumePacking / h](C26.lean#L1650) · `:= separated hx hy hxy`
+- Checked inside [C26.cfVolumePacking / inside](C26.lean#L1654) · `: U ⊆ ball (0 : E) R`
+- Checked inside [C26.cfVolumePacking / scaling](C26.lean#L1661) · `(x : E) (r : ℝ) (hr : 0 < r) : μ (ball x r) = ENNReal.ofReal (r^k) * μ (ball 0 1)`
+- Checked inside [C26.cfVolumePacking / budget](C26.lean#L1664) · `: (s.card : ℝ≥0∞) * ENNReal.ofReal (t^k) * μ (ball 0 1) ≤ ENNReal.ofReal (R^k) * μ (ball 0 1)`
+- Checked inside [C26.cfVolumePacking / canceled](C26.lean#L1675) · `:= (ENNReal.mul_le_mul_iff_left (measure_ball_pos μ (0 : E) zero_lt_one).ne' measure_ball_lt_top.ne).1 budget`
+- Checked inside [C26.cfVolumePacking / realBudget](C26.lean#L1679) · `:= ENNReal.toReal_le_of_le_ofReal (pow_nonneg hR.le _) canceled`
 
 ## Proposition 12.6 · Build a net at a prescribed radius.
 
 In a finite-dimensional real normed space of dimension r, let ρ>0 and let the integer N be at least (1+2/ρ)ʳ. There is a finite set of at most N unit vectors within distance ρ of every unit vector.
 
-Checked inline · 12. From a finite net to an entire sphere · PDF code p. 73 · EPUB c12.xhtml · [C26.cfRadiusNet](C26.lean#L1698)
+Checked inline · 12. From a finite net to an entire sphere · PDF code p. 69 · EPUB c12.xhtml · [C26.cfRadiusNet](C26.lean#L1699)
 
 ```lean
 theorem cfRadiusNet (ρ : ℝ) (hρ : 0 < ρ) (N : ℕ)
@@ -972,19 +972,19 @@ theorem cfRadiusNet (ρ : ℝ) (hρ : 0 < ρ) (N : ℕ)
       ∀ x : E, ‖x‖ = 1 → ∃ y ∈ s, dist x y ≤ ρ
 ```
 
-- Checked inside [C26.cfRadiusNet / cap](C26.lean#L1707) · `(s : Finset E) (hs : onSphere s) (ha : apart s) : s.card ≤ N`
-- Checked inside [C26.cfRadiusNet / h](C26.lean#L1709) · `:= (C26.cfVolumePacking s ρ hρ hs ha).trans size`
-- Checked inside [C26.cfRadiusNet / extend](C26.lean#L1711) · `(fuel : ℕ) : ∀ s : Finset E, onSphere s → apart s → N < s.card + fuel → ∃ t : Finset E, t.card ≤ N ∧ onSphere t ∧ ∀ x : E, ‖x‖ = 1 → ∃ y ∈ t, dist x y ≤ ρ`
-- Checked inside [C26.cfRadiusNet / fresh](C26.lean#L1725) · `: x ∉ s`
-- Checked inside [C26.cfRadiusNet / bad](C26.lean#L1727) · `:= distance x mem`
-- Checked inside [C26.cfRadiusNet / largerSphere](C26.lean#L1730) · `: onSphere (insert x s)`
-- Checked inside [C26.cfRadiusNet / largerApart](C26.lean#L1735) · `: apart (insert x s)`
+- Checked inside [C26.cfRadiusNet / cap](C26.lean#L1708) · `(s : Finset E) (hs : onSphere s) (ha : apart s) : s.card ≤ N`
+- Checked inside [C26.cfRadiusNet / h](C26.lean#L1710) · `:= (C26.cfVolumePacking s ρ hρ hs ha).trans size`
+- Checked inside [C26.cfRadiusNet / extend](C26.lean#L1712) · `(fuel : ℕ) : ∀ s : Finset E, onSphere s → apart s → N < s.card + fuel → ∃ t : Finset E, t.card ≤ N ∧ onSphere t ∧ ∀ x : E, ‖x‖ = 1 → ∃ y ∈ t, dist x y ≤ ρ`
+- Checked inside [C26.cfRadiusNet / fresh](C26.lean#L1726) · `: x ∉ s`
+- Checked inside [C26.cfRadiusNet / bad](C26.lean#L1728) · `:= distance x mem`
+- Checked inside [C26.cfRadiusNet / largerSphere](C26.lean#L1731) · `: onSphere (insert x s)`
+- Checked inside [C26.cfRadiusNet / largerApart](C26.lean#L1736) · `: apart (insert x s)`
 
 ## Corollary 12.7 · The quarter-net.
 
 A sphere of dimension parameter r as in Proposition 12.6 has a quarter-net of at most 9ʳ points.
 
-Checked inline · 12. From a finite net to an entire sphere · PDF code p. 74 · EPUB c12.xhtml · [C26.cfQuarterNet](C26.lean#L1761)
+Checked inline · 12. From a finite net to an entire sphere · PDF code p. 70 · EPUB c12.xhtml · [C26.cfQuarterNet](C26.lean#L1762)
 
 ```lean
 theorem cfQuarterNet :
@@ -998,7 +998,7 @@ theorem cfQuarterNet :
 
 In a nonzero finite-dimensional real inner-product space let T be self-adjoint. If |q(y)|≤a for each point y of a quarter-net on the unit sphere, then ‖T‖≤2a.
 
-Checked inline · 12. From a finite net to an entire sphere · PDF code p. 75 · EPUB c12.xhtml · [C26.cfQuarterCapture](C26.lean#L1790)
+Checked inline · 12. From a finite net to an entire sphere · PDF code p. 72 · EPUB c12.xhtml · [C26.cfQuarterCapture](C26.lean#L1791)
 
 ```lean
 theorem cfQuarterCapture [Nontrivial F] (T : F →L[ℝ] F)
@@ -1008,24 +1008,24 @@ theorem cfQuarterCapture [Nontrivial F] (T : F →L[ℝ] F)
     (α : ℝ) (tested : ∀ y ∈ s, |⟪T y, y⟫_ℝ| ≤ α) : ‖T‖ ≤ 2*α
 ```
 
-- Checked inside [C26.cfQuarterCapture / sphereNonempty](C26.lean#L1796) · `: (sphere (0:F) 1).Nonempty`
-- Checked inside [C26.cfQuarterCapture / qcont](C26.lean#L1800) · `: Continuous q`
-- Checked inside [C26.cfQuarterCapture / hx](C26.lean#L1804) · `: ‖x‖ = 1`
-- Checked inside [C26.cfQuarterCapture / normAt](C26.lean#L1805) · `: ‖T‖ ≤ q x`
-- Checked inside [C26.cfQuarterCapture / one](C26.lean#L1816) · `: ‖u‖ = 1`
-- Checked inside [C26.cfQuarterCapture / hy1](C26.lean#L1821) · `:= unit y hy`
-- Checked inside [C26.cfQuarterCapture / near](C26.lean#L1822) · `: ‖x-y‖ ≤ (4:ℝ)⁻¹`
-- Checked inside [C26.cfQuarterCapture / first](C26.lean#L1824) · `: |⟪T (x-y), x⟫_ℝ| ≤ ‖T‖/4`
-- Checked inside [C26.cfQuarterCapture / second](C26.lean#L1831) · `: |⟪T y, x-y⟫_ℝ| ≤ ‖T‖/4`
-- Checked inside [C26.cfQuarterCapture / exactDifference](C26.lean#L1840) · `: ⟪T x,x⟫_ℝ = ⟪T y,y⟫_ℝ + ⟪T (x-y),x⟫_ℝ + ⟪T y,x-y⟫_ℝ`
-- Checked inside [C26.cfQuarterCapture / expand](C26.lean#L1844) · `: q x ≤ q y + |⟪T (x-y),x⟫_ℝ| + |⟪T y,x-y⟫_ℝ|`
-- Checked inside [C26.cfQuarterCapture / bound](C26.lean#L1848) · `: q y ≤ α`
+- Checked inside [C26.cfQuarterCapture / sphereNonempty](C26.lean#L1797) · `: (sphere (0:F) 1).Nonempty`
+- Checked inside [C26.cfQuarterCapture / qcont](C26.lean#L1801) · `: Continuous q`
+- Checked inside [C26.cfQuarterCapture / hx](C26.lean#L1805) · `: ‖x‖ = 1`
+- Checked inside [C26.cfQuarterCapture / normAt](C26.lean#L1806) · `: ‖T‖ ≤ q x`
+- Checked inside [C26.cfQuarterCapture / one](C26.lean#L1817) · `: ‖u‖ = 1`
+- Checked inside [C26.cfQuarterCapture / hy1](C26.lean#L1822) · `:= unit y hy`
+- Checked inside [C26.cfQuarterCapture / near](C26.lean#L1823) · `: ‖x-y‖ ≤ (4:ℝ)⁻¹`
+- Checked inside [C26.cfQuarterCapture / first](C26.lean#L1825) · `: |⟪T (x-y), x⟫_ℝ| ≤ ‖T‖/4`
+- Checked inside [C26.cfQuarterCapture / second](C26.lean#L1832) · `: |⟪T y, x-y⟫_ℝ| ≤ ‖T‖/4`
+- Checked inside [C26.cfQuarterCapture / exactDifference](C26.lean#L1841) · `: ⟪T x,x⟫_ℝ = ⟪T y,y⟫_ℝ + ⟪T (x-y),x⟫_ℝ + ⟪T y,x-y⟫_ℝ`
+- Checked inside [C26.cfQuarterCapture / expand](C26.lean#L1845) · `: q x ≤ q y + |⟪T (x-y),x⟫_ℝ| + |⟪T y,x-y⟫_ℝ|`
+- Checked inside [C26.cfQuarterCapture / bound](C26.lean#L1849) · `: q y ≤ α`
 
 ## Lemma 12.9 · Self-adjointness of the error operator.
 
 For any realized rows and a linear isometry Q, the operator T defined above is self-adjoint.
 
-Checked inline · 12. From a finite net to an entire sphere · PDF code p. 77 · EPUB c12.xhtml · [C26.cfSubspaceSelfAdjoint](C26.lean#L1871)
+Checked inline · 12. From a finite net to an entire sphere · PDF code p. 73 · EPUB c12.xhtml · [C26.cfSubspaceSelfAdjoint](C26.lean#L1872)
 
 ```lean
 theorem cfSubspaceSelfAdjoint (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d))
@@ -1038,7 +1038,7 @@ theorem cfSubspaceSelfAdjoint (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d))
 
 For every v in F, ⟨Tv,v⟩=E(Qv)−‖v‖².
 
-Checked inline · 12. From a finite net to an entire sphere · PDF code p. 77 · EPUB c12.xhtml · [C26.cfSubspaceEnergy](C26.lean#L1885)
+Checked inline · 12. From a finite net to an entire sphere · PDF code p. 74 · EPUB c12.xhtml · [C26.cfSubspaceEnergy](C26.lean#L1886)
 
 ```lean
 theorem cfSubspaceEnergy (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d))
@@ -1052,7 +1052,7 @@ theorem cfSubspaceEnergy (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin d))
 
 If every row is measurable, the event that some v in F has |E(Qv)−‖v‖²|>ε‖v‖² is measurable.
 
-Checked inline · 12. From a finite net to an entire sphere · PDF code p. 78 · EPUB c12.xhtml · [C26.cfSubspaceFailureMeasurable](C26.lean#L1913)
+Checked inline · 12. From a finite net to an entire sphere · PDF code p. 74 · EPUB c12.xhtml · [C26.cfSubspaceFailureMeasurable](C26.lean#L1914)
 
 ```lean
 theorem cfSubspaceFailureMeasurable
@@ -1063,16 +1063,16 @@ theorem cfSubspaceFailureMeasurable
       e*‖v‖^2 < |cfSketchEnergy row (Q v) ω - ‖v‖^2|}
 ```
 
-- Checked inside [C26.cfSubspaceFailureMeasurable / cont](C26.lean#L1923) · `(v) : Continuous (test v)`
-- Checked inside [C26.cfSubspaceFailureMeasurable / openCut](C26.lean#L1926) · `(v) : IsOpen (cut v)`
-- Checked inside [C26.cfSubspaceFailureMeasurable / openUnion](C26.lean#L1928) · `: IsOpen (⋃ v, cut v)`
-- Checked inside [C26.cfSubspaceFailureMeasurable / measured](C26.lean#L1929) · `: Measurable (fun ω i => row i ω)`
+- Checked inside [C26.cfSubspaceFailureMeasurable / cont](C26.lean#L1924) · `(v) : Continuous (test v)`
+- Checked inside [C26.cfSubspaceFailureMeasurable / openCut](C26.lean#L1927) · `(v) : IsOpen (cut v)`
+- Checked inside [C26.cfSubspaceFailureMeasurable / openUnion](C26.lean#L1929) · `: IsOpen (⋃ v, cut v)`
+- Checked inside [C26.cfSubspaceFailureMeasurable / measured](C26.lean#L1930) · `: Measurable (fun ω i => row i ω)`
 
 ## Theorem 12.12 · One draw for the whole subspace.
 
 Let m>0 and 0<ε<1. Under the measurable independent standard Gaussian row model of Chapter 11, the probability of any v∈F for which |E(Qv)−‖v‖²|>ε‖v‖² is at most 2·9ʳ exp(−mε²/32).
 
-Checked inline · 12. From a finite net to an entire sphere · PDF code p. 79 · EPUB c12.xhtml · [C26.cfGaussianSubspace](C26.lean#L1945)
+Checked inline · 12. From a finite net to an entire sphere · PDF code p. 75 · EPUB c12.xhtml · [C26.cfGaussianSubspace](C26.lean#L1946)
 
 ```lean
 theorem cfGaussianSubspace {μ : Measure Ω} (hm : 0 < m)
@@ -1087,21 +1087,21 @@ theorem cfGaussianSubspace {μ : Measure Ω} (hm : 0 < m)
         ENNReal.ofReal (Real.exp (-(m:ℝ)*e^2/32))
 ```
 
-- Checked inside [C26.cfGaussianSubspace / empty](C26.lean#L1957) · `: {ω | ∃ v : F, e*‖v‖^2 < |cfSketchEnergy row (Q v) ω - ‖v‖^2|} = (∅ : Set Ω)`
-- Checked inside [C26.cfGaussianSubspace / containment](C26.lean#L1968) · `: {ω | ∃ v : F, e*‖v‖^2 < |cfSketchEnergy row (Q v) ω - ‖v‖^2|} ⊆ ⋃ y ∈ s, bad y`
-- Checked inside [C26.cfGaussianSubspace / good](C26.lean#L1972) · `(y) (hy : y ∈ s) : |cfSketchEnergy row (Q y) ω - ‖Q y‖^2| ≤ (e/2)*‖Q y‖^2`
-- Checked inside [C26.cfGaussianSubspace / tested](C26.lean#L1978) · `(y) (hy : y ∈ s) : |⟪T y, y⟫_ℝ| ≤ e/2`
-- Checked inside [C26.cfGaussianSubspace / normLe](C26.lean#L1981) · `:= cfQuarterCapture T (cfSubspaceSelfAdjoint Q row ω) s unit cover (e/2) tested`
-- Checked inside [C26.cfGaussianSubspace / check](C26.lean#L1985) · `: |cfSketchEnergy row (Q v) ω - ‖v‖^2| ≤ e*‖v‖^2`
-- Checked inside [C26.cfGaussianSubspace / eventBound](C26.lean#L1997) · `(y : F) : μ (bad y) ≤ 2*p`
-- Checked inside [C26.cfGaussianSubspace / tail](C26.lean#L1998) · `:= cfGaussianRelative hm row meas independent law (Q y) (e/2) (by positivity) (by linarith)`
-- Checked inside [C26.cfGaussianSubspace / rate](C26.lean#L2000) · `: -(m:ℝ)*(e/2)^2/8 = -(m:ℝ)*e^2/32`
+- Checked inside [C26.cfGaussianSubspace / empty](C26.lean#L1958) · `: {ω | ∃ v : F, e*‖v‖^2 < |cfSketchEnergy row (Q v) ω - ‖v‖^2|} = (∅ : Set Ω)`
+- Checked inside [C26.cfGaussianSubspace / containment](C26.lean#L1969) · `: {ω | ∃ v : F, e*‖v‖^2 < |cfSketchEnergy row (Q v) ω - ‖v‖^2|} ⊆ ⋃ y ∈ s, bad y`
+- Checked inside [C26.cfGaussianSubspace / good](C26.lean#L1973) · `(y) (hy : y ∈ s) : |cfSketchEnergy row (Q y) ω - ‖Q y‖^2| ≤ (e/2)*‖Q y‖^2`
+- Checked inside [C26.cfGaussianSubspace / tested](C26.lean#L1979) · `(y) (hy : y ∈ s) : |⟪T y, y⟫_ℝ| ≤ e/2`
+- Checked inside [C26.cfGaussianSubspace / normLe](C26.lean#L1982) · `:= cfQuarterCapture T (cfSubspaceSelfAdjoint Q row ω) s unit cover (e/2) tested`
+- Checked inside [C26.cfGaussianSubspace / check](C26.lean#L1986) · `: |cfSketchEnergy row (Q v) ω - ‖v‖^2| ≤ e*‖v‖^2`
+- Checked inside [C26.cfGaussianSubspace / eventBound](C26.lean#L1998) · `(y : F) : μ (bad y) ≤ 2*p`
+- Checked inside [C26.cfGaussianSubspace / tail](C26.lean#L1999) · `:= cfGaussianRelative hm row meas independent law (Q y) (e/2) (by positivity) (by linarith)`
+- Checked inside [C26.cfGaussianSubspace / rate](C26.lean#L2001) · `: -(m:ℝ)*(e/2)^2/8 = -(m:ℝ)*e^2/32`
 
 ## Corollary 12.13 · A sufficient row threshold for a subspace.
 
 Under Theorem 12.12, let δ>0. If mε²/32 ≥ r log 9 + log(2/δ), the probability of uniform failure is at most δ. For a confidence statement take δ<1.
 
-Checked inline · 12. From a finite net to an entire sphere · PDF code p. 81 · EPUB c12.xhtml · [C26.cfGaussianSubspaceBudget](C26.lean#L2019)
+Checked inline · 12. From a finite net to an entire sphere · PDF code p. 77 · EPUB c12.xhtml · [C26.cfGaussianSubspaceBudget](C26.lean#L2020)
 
 ```lean
 theorem cfGaussianSubspaceBudget {μ : Measure Ω} (hm : 0 < m)
@@ -1117,16 +1117,16 @@ theorem cfGaussianSubspaceBudget {μ : Measure Ω} (hm : 0 < m)
       ENNReal.ofReal δ
 ```
 
-- Checked inside [C26.cfGaussianSubspaceBudget / h](C26.lean#L2030) · `:= cfGaussianSubspace hm Q row meas independent law e he hlt`
-- Checked inside [C26.cfGaussianSubspaceBudget / ratio](C26.lean#L2038) · `: (9:ℝ)^k*(2/δ) ≤ Real.exp t`
-- Checked inside [C26.cfGaussianSubspaceBudget / expBudget](C26.lean#L2039) · `:= Real.exp_le_exp.mpr budget`
-- Checked inside [C26.cfGaussianSubspaceBudget / opp](C26.lean#L2044) · `: -(m:ℝ)*e^2/32 = -t`
+- Checked inside [C26.cfGaussianSubspaceBudget / h](C26.lean#L2031) · `:= cfGaussianSubspace hm Q row meas independent law e he hlt`
+- Checked inside [C26.cfGaussianSubspaceBudget / ratio](C26.lean#L2039) · `: (9:ℝ)^k*(2/δ) ≤ Real.exp t`
+- Checked inside [C26.cfGaussianSubspaceBudget / expBudget](C26.lean#L2040) · `:= Real.exp_le_exp.mpr budget`
+- Checked inside [C26.cfGaussianSubspaceBudget / opp](C26.lean#L2045) · `: -(m:ℝ)*e^2/32 = -t`
 
 ## Lemma 13.1 · The discarded odd factors.
 
 The product of the positive even integers through 2k is no larger than the factorial of 2k.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 82 · EPUB c13.xhtml · [C26.cfCosh](C26.lean#L2083)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 78 · EPUB c13.xhtml · [C26.cfCosh](C26.lean#L2084)
 
 ```lean
 theorem cfCosh (k : Nat) : cfEvenProd k ≤ cfFact (2*k)
@@ -1137,7 +1137,7 @@ theorem cfCosh (k : Nat) : cfEvenProd k ≤ cfFact (2*k)
 
 Six times the expression −λε+3λ²/2 is (3λ−ε)²−ε². The minimum at λ equal to ε/3 is therefore minus ε²/6 for positive ε.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 83 · EPUB c13.xhtml · [C26.cfLowerTilt](C26.lean#L2107)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 79 · EPUB c13.xhtml · [C26.cfLowerTilt](C26.lean#L2108)
 
 ```lean
 theorem cfLowerTilt (l e : Int) :
@@ -1149,7 +1149,7 @@ theorem cfLowerTilt (l e : Int) :
 
 For x a coordinate vector, compare the true lower-tail probability with the exponential estimate proved below. Which step in the derivation loses information even about a single row?
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 84 · EPUB c13.xhtml · [C26.cfMomentLoss](C26.lean#L2118)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 80 · EPUB c13.xhtml · [C26.cfMomentLoss](C26.lean#L2119)
 
 ```lean
 theorem cfMomentLoss (l : Int) :
@@ -1161,7 +1161,7 @@ theorem cfMomentLoss (l : Int) :
 
 Use the net radius one quarter for a rank-eight design and no additional response direction. With ε equal to one half and δ equal to one sixteenth, certify a sufficient row count using 9 < 16 and log 2 < 7/10.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 84 · EPUB c13.xhtml · [C26.cfSignRows](C26.lean#L2129)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 80 · EPUB c13.xhtml · [C26.cfSignRows](C26.lean#L2130)
 
 ```lean
 theorem cfSignRows :
@@ -1174,7 +1174,7 @@ theorem cfSignRows :
 
 For one fair sign S and real a,t, E exp(taS)=cosh(ta).
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 85 · EPUB c13.xhtml · [C26.cfFairSignMGF](C26.lean#L2156)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 81 · EPUB c13.xhtml · [C26.cfFairSignMGF](C26.lean#L2157)
 
 ```lean
 theorem cfFairSignMGF (S : Ω → ℝ)
@@ -1183,13 +1183,13 @@ theorem cfFairSignMGF (S : Ω → ℝ)
     mgf (fun ω => a*S ω) μ t = Real.cosh (t*a)
 ```
 
-- Checked inside [C26.cfFairSignMGF / hg](C26.lean#L2161) · `: Continuous g`
+- Checked inside [C26.cfFairSignMGF / hg](C26.lean#L2162) · `: Continuous g`
 
 ## Proposition 13.6 · Multiplication of moments.
 
 For the independent signs above, M(Z,t)=∏ cosh(txᵢ), and exp(tZ) is integrable.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 85 · EPUB c13.xhtml · [C26.cfSignLinearMGF](C26.lean#L2174)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 81 · EPUB c13.xhtml · [C26.cfSignLinearMGF](C26.lean#L2175)
 
 ```lean
 theorem cfSignLinearMGF {n : ℕ} (S : Fin n → Ω → ℝ)
@@ -1201,31 +1201,31 @@ theorem cfSignLinearMGF {n : ℕ} (S : Fin n → Ω → ℝ)
     Integrable (fun ω => Real.exp (t*(∑ i, x i*S i ω))) μ
 ```
 
-- Checked inside [C26.cfSignLinearMGF / wMeas](C26.lean#L2182) · `(i) : Measurable (W i)`
-- Checked inside [C26.cfSignLinearMGF / wInd](C26.lean#L2183) · `: iIndepFun W μ`
-- Checked inside [C26.cfSignLinearMGF / hprob](C26.lean#L2185) · `: IsProbabilityMeasure μ`
-- Checked inside [C26.cfSignLinearMGF / expInt](C26.lean#L2186) · `(i : Fin n) : Integrable (fun ω => Real.exp (t*W i ω)) μ`
-- Checked inside [C26.cfSignLinearMGF / applySum](C26.lean#L2191) · `(ω : Ω) : (∑ i, W i) ω = ∑ i, x i*S i ω`
-- Checked inside [C26.cfSignLinearMGF / hInt](C26.lean#L2197) · `:= iIndepFun.integrable_exp_mul_sum (t := t) (X := W) wInd wMeas (s := Finset.univ) (fun i _ => expInt i)`
+- Checked inside [C26.cfSignLinearMGF / wMeas](C26.lean#L2183) · `(i) : Measurable (W i)`
+- Checked inside [C26.cfSignLinearMGF / wInd](C26.lean#L2184) · `: iIndepFun W μ`
+- Checked inside [C26.cfSignLinearMGF / hprob](C26.lean#L2186) · `: IsProbabilityMeasure μ`
+- Checked inside [C26.cfSignLinearMGF / expInt](C26.lean#L2187) · `(i : Fin n) : Integrable (fun ω => Real.exp (t*W i ω)) μ`
+- Checked inside [C26.cfSignLinearMGF / applySum](C26.lean#L2192) · `(ω : Ω) : (∑ i, W i) ω = ∑ i, x i*S i ω`
+- Checked inside [C26.cfSignLinearMGF / hInt](C26.lean#L2198) · `:= iIndepFun.integrable_exp_mul_sum (t := t) (X := W) wInd wMeas (s := Finset.univ) (fun i _ => expInt i)`
 
 ## Lemma 13.7 · A Gaussian bound on the product.
 
 The product is at most exp(t² ∑ xᵢ²/2).
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 86 · EPUB c13.xhtml · [C26.cfSignCoshProduct](C26.lean#L2208)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 82 · EPUB c13.xhtml · [C26.cfSignCoshProduct](C26.lean#L2209)
 
 ```lean
 theorem cfSignCoshProduct {n : ℕ} (x : Fin n → ℝ) (t : ℝ) :
     (∏ i, Real.cosh (t*x i)) ≤ Real.exp (t^2*(∑ i, (x i)^2)/2)
 ```
 
-- Checked inside [C26.cfSignCoshProduct / prod](C26.lean#L2211) · `(u : Finset (Fin n)) : (∏ i ∈ u, Real.cosh (t*x i)) ≤ ∏ i ∈ u, Real.exp ((t*x i)^2/2)`
+- Checked inside [C26.cfSignCoshProduct / prod](C26.lean#L2212) · `(u : Finset (Fin n)) : (∏ i ∈ u, Real.cosh (t*x i)) ≤ ∏ i ∈ u, Real.exp ((t*x i)^2/2)`
 
 ## Corollary 13.8 · Two one-sided tails.
 
 If ∑ xᵢ²=1 and a>0, then each of P(Z≥a) and P(Z≤−a) is at most exp(−a²/2).
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 87 · EPUB c13.xhtml · [C26.cfSignLinearTails](C26.lean#L2234)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 83 · EPUB c13.xhtml · [C26.cfSignLinearTails](C26.lean#L2235)
 
 ```lean
 theorem cfSignLinearTails {n : ℕ} (S : Fin n → Ω → ℝ)
@@ -1237,17 +1237,17 @@ theorem cfSignLinearTails {n : ℕ} (S : Fin n → Ω → ℝ)
     μ.real {ω | (∑ i, x i*S i ω) ≤ -a} ≤ Real.exp (-(a^2)/2)
 ```
 
-- Checked inside [C26.cfSignLinearTails / hprob](C26.lean#L2241) · `: IsProbabilityMeasure μ`
-- Checked inside [C26.cfSignLinearTails / h](C26.lean#L2244) · `:= measure_ge_le_exp_mul_mgf a ha.le int`
-- Checked inside [C26.cfSignLinearTails / bound](C26.lean#L2247) · `:= cfSignCoshProduct x a`
-- Checked inside [C26.cfSignLinearTails / h](C26.lean#L2254) · `:= measure_le_le_exp_mul_mgf (-a) (neg_nonpos.mpr ha.le) int`
-- Checked inside [C26.cfSignLinearTails / bound](C26.lean#L2257) · `:= cfSignCoshProduct x (-a)`
+- Checked inside [C26.cfSignLinearTails / hprob](C26.lean#L2242) · `: IsProbabilityMeasure μ`
+- Checked inside [C26.cfSignLinearTails / h](C26.lean#L2245) · `:= measure_ge_le_exp_mul_mgf a ha.le int`
+- Checked inside [C26.cfSignLinearTails / bound](C26.lean#L2248) · `:= cfSignCoshProduct x a`
+- Checked inside [C26.cfSignLinearTails / h](C26.lean#L2255) · `:= measure_le_le_exp_mul_mgf (-a) (neg_nonpos.mpr ha.le) int`
+- Checked inside [C26.cfSignLinearTails / bound](C26.lean#L2258) · `:= cfSignCoshProduct x (-a)`
 
 ## Theorem 13.9 · Gaussian averaging.
 
 Suppose Z is measurable and every real exponential tilt exp(tZ) is integrable, with E exp(tZ)≤exp(t²/2). For 0≤λ<1/2, the function exp(λZ²) is integrable and has expectation at most (1−2λ) raised to minus one half.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 88 · EPUB c13.xhtml · [C26.cfSquareFromLinear](C26.lean#L2274)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 84 · EPUB c13.xhtml · [C26.cfSquareFromLinear](C26.lean#L2275)
 
 ```lean
 theorem cfSquareFromLinear [IsProbabilityMeasure μ] (Z : Ω → ℝ)
@@ -1259,21 +1259,21 @@ theorem cfSquareFromLinear [IsProbabilityMeasure μ] (Z : Ω → ℝ)
       mgf (fun ω => (Z ω)^2) μ l ≤ (Real.sqrt (1-2*l))⁻¹
 ```
 
-- Checked inside [C26.cfSquareFromLinear / aSq](C26.lean#L2284) · `: a^2 = 2*l`
-- Checked inside [C26.cfSquareFromLinear / exponent](C26.lean#L2285) · `(z : ℝ) : (a*z)^2/2 = l*z^2`
-- Checked inside [C26.cfSquareFromLinear / row](C26.lean#L2288) · `(ω : Ω) : (∫⁻ g, f ω g ∂ν) = ENNReal.ofReal (Real.exp (l*(Z ω)^2))`
-- Checked inside [C26.cfSquareFromLinear / shape](C26.lean#L2290) · `(g : ℝ) : (a*g)*Z ω = (a*Z ω)*g`
-- Checked inside [C26.cfSquareFromLinear / col](C26.lean#L2298) · `(g : ℝ) : (∫⁻ ω, f ω g ∂μ) ≤ ENNReal.ofReal (Real.exp (l*g^2))`
-- Checked inside [C26.cfSquareFromLinear / square](C26.lean#L2306) · `:= cfSquareGaussian l hlt`
-- Checked inside [C26.cfSquareFromLinear / swapped](C26.lean#L2307) · `: AEMeasurable (Function.uncurry f) (μ.prod ν)`
-- Checked inside [C26.cfSquareFromLinear / hbound](C26.lean#L2311) · `: (∫⁻ ω, ENNReal.ofReal (Real.exp (l*(Z ω)^2)) ∂μ) ≤ ENNReal.ofReal ((Real.sqrt (1-2*l))⁻¹)`
-- Checked inside [C26.cfSquareFromLinear / hIntegrable](C26.lean#L2323) · `: Integrable (fun ω => Real.exp (l*(Z ω)^2)) μ`
+- Checked inside [C26.cfSquareFromLinear / aSq](C26.lean#L2285) · `: a^2 = 2*l`
+- Checked inside [C26.cfSquareFromLinear / exponent](C26.lean#L2286) · `(z : ℝ) : (a*z)^2/2 = l*z^2`
+- Checked inside [C26.cfSquareFromLinear / row](C26.lean#L2289) · `(ω : Ω) : (∫⁻ g, f ω g ∂ν) = ENNReal.ofReal (Real.exp (l*(Z ω)^2))`
+- Checked inside [C26.cfSquareFromLinear / shape](C26.lean#L2291) · `(g : ℝ) : (a*g)*Z ω = (a*Z ω)*g`
+- Checked inside [C26.cfSquareFromLinear / col](C26.lean#L2299) · `(g : ℝ) : (∫⁻ ω, f ω g ∂μ) ≤ ENNReal.ofReal (Real.exp (l*g^2))`
+- Checked inside [C26.cfSquareFromLinear / square](C26.lean#L2307) · `:= cfSquareGaussian l hlt`
+- Checked inside [C26.cfSquareFromLinear / swapped](C26.lean#L2308) · `: AEMeasurable (Function.uncurry f) (μ.prod ν)`
+- Checked inside [C26.cfSquareFromLinear / hbound](C26.lean#L2312) · `: (∫⁻ ω, ENNReal.ofReal (Real.exp (l*(Z ω)^2)) ∂μ) ≤ ENNReal.ofReal ((Real.sqrt (1-2*l))⁻¹)`
+- Checked inside [C26.cfSquareFromLinear / hIntegrable](C26.lean#L2324) · `: Integrable (fun ω => Real.exp (l*(Z ω)^2)) μ`
 
 ## Theorem 13.10 · Independent rows.
 
 Let Z₁,…,Zₘ be independent measurable real row readings, each satisfying the integrability and linear moment hypotheses in the preceding theorem. Write Y=∑ Zᵢ². For 0<ε<1, P(Y≥m(1+ε))≤exp(−mε²/8).
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 89 · EPUB c13.xhtml · [C26.cfSquareSumUpper](C26.lean#L2339)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 85 · EPUB c13.xhtml · [C26.cfSquareSumUpper](C26.lean#L2340)
 
 ```lean
 theorem cfSquareSumUpper {m : ℕ} (Z : Fin m → Ω → ℝ)
@@ -1285,32 +1285,32 @@ theorem cfSquareSumUpper {m : ℕ} (Z : Fin m → Ω → ℝ)
       Real.exp (-(m:ℝ)*e^2/8)
 ```
 
-- Checked inside [C26.cfSquareSumUpper / prob](C26.lean#L2350) · `: IsProbabilityMeasure μ`
-- Checked inside [C26.cfSquareSumUpper / hX](C26.lean#L2351) · `(i) : Measurable (X i)`
-- Checked inside [C26.cfSquareSumUpper / iX](C26.lean#L2352) · `: iIndepFun X μ`
-- Checked inside [C26.cfSquareSumUpper / hp](C26.lean#L2354) · `: 0 < 1+e`
-- Checked inside [C26.cfSquareSumUpper / up](C26.lean#L2355) · `: 1-2*u = (1+e)⁻¹`
-- Checked inside [C26.cfSquareSumUpper / zu](C26.lean#L2359) · `: 0 ≤ u`
-- Checked inside [C26.cfSquareSumUpper / ut](C26.lean#L2360) · `: u < 1/2`
-- Checked inside [C26.cfSquareSumUpper / pos](C26.lean#L2361) · `: 0 < (1+e)⁻¹`
-- Checked inside [C26.cfSquareSumUpper / ha](C26.lean#L2363) · `: 0 < a`
-- Checked inside [C26.cfSquareSumUpper / rows](C26.lean#L2364) · `(i : Fin m)`
-- Checked inside [C26.cfSquareSumUpper / total](C26.lean#L2366) · `: Integrable (fun ω => Real.exp (u*Y ω)) μ`
-- Checked inside [C26.cfSquareSumUpper / eachNonneg](C26.lean#L2368) · `(i : Fin m) : 0 ≤ mgf (X i) μ u`
-- Checked inside [C26.cfSquareSumUpper / prod](C26.lean#L2370) · `(s : Finset (Fin m)) : (∏ i ∈ s, mgf (X i) μ u) ≤ ∏ _ ∈ s, a`
-- Checked inside [C26.cfSquareSumUpper / mgfLe](C26.lean#L2379) · `: mgf Y μ u ≤ a^m`
-- Checked inside [C26.cfSquareSumUpper / aEq](C26.lean#L2383) · `: a^m = Real.exp ((m:ℝ)/2 * Real.log (1+e))`
-- Checked inside [C26.cfSquareSumUpper / ux](C26.lean#L2389) · `: -u*((m:ℝ)*(1+e)) = -(m:ℝ)*e/2`
-- Checked inside [C26.cfSquareSumUpper / evalY](C26.lean#L2392) · `(ω : Ω) : Y ω = ∑ i, (Z i ω)^2`
-- Checked inside [C26.cfSquareSumUpper / t](C26.lean#L2395) · `:= measure_ge_le_exp_mul_mgf ((m:ℝ)*(1+e)) zu total`
-- Checked inside [C26.cfSquareSumUpper / rate](C26.lean#L2407) · `:= (cfGaussianRates e he.le hlt).1`
-- Checked inside [C26.cfSquareSumUpper / mass](C26.lean#L2408) · `: 0 ≤ (m:ℝ)`
+- Checked inside [C26.cfSquareSumUpper / prob](C26.lean#L2351) · `: IsProbabilityMeasure μ`
+- Checked inside [C26.cfSquareSumUpper / hX](C26.lean#L2352) · `(i) : Measurable (X i)`
+- Checked inside [C26.cfSquareSumUpper / iX](C26.lean#L2353) · `: iIndepFun X μ`
+- Checked inside [C26.cfSquareSumUpper / hp](C26.lean#L2355) · `: 0 < 1+e`
+- Checked inside [C26.cfSquareSumUpper / up](C26.lean#L2356) · `: 1-2*u = (1+e)⁻¹`
+- Checked inside [C26.cfSquareSumUpper / zu](C26.lean#L2360) · `: 0 ≤ u`
+- Checked inside [C26.cfSquareSumUpper / ut](C26.lean#L2361) · `: u < 1/2`
+- Checked inside [C26.cfSquareSumUpper / pos](C26.lean#L2362) · `: 0 < (1+e)⁻¹`
+- Checked inside [C26.cfSquareSumUpper / ha](C26.lean#L2364) · `: 0 < a`
+- Checked inside [C26.cfSquareSumUpper / rows](C26.lean#L2365) · `(i : Fin m)`
+- Checked inside [C26.cfSquareSumUpper / total](C26.lean#L2367) · `: Integrable (fun ω => Real.exp (u*Y ω)) μ`
+- Checked inside [C26.cfSquareSumUpper / eachNonneg](C26.lean#L2369) · `(i : Fin m) : 0 ≤ mgf (X i) μ u`
+- Checked inside [C26.cfSquareSumUpper / prod](C26.lean#L2371) · `(s : Finset (Fin m)) : (∏ i ∈ s, mgf (X i) μ u) ≤ ∏ _ ∈ s, a`
+- Checked inside [C26.cfSquareSumUpper / mgfLe](C26.lean#L2380) · `: mgf Y μ u ≤ a^m`
+- Checked inside [C26.cfSquareSumUpper / aEq](C26.lean#L2384) · `: a^m = Real.exp ((m:ℝ)/2 * Real.log (1+e))`
+- Checked inside [C26.cfSquareSumUpper / ux](C26.lean#L2390) · `: -u*((m:ℝ)*(1+e)) = -(m:ℝ)*e/2`
+- Checked inside [C26.cfSquareSumUpper / evalY](C26.lean#L2393) · `(ω : Ω) : Y ω = ∑ i, (Z i ω)^2`
+- Checked inside [C26.cfSquareSumUpper / t](C26.lean#L2396) · `:= measure_ge_le_exp_mul_mgf ((m:ℝ)*(1+e)) zu total`
+- Checked inside [C26.cfSquareSumUpper / rate](C26.lean#L2408) · `:= (cfGaussianRates e he.le hlt).1`
+- Checked inside [C26.cfSquareSumUpper / mass](C26.lean#L2409) · `: 0 ≤ (m:ℝ)`
 
 ## Corollary 13.11 · The actual fair-sign row law.
 
 Fix a unit coefficient vector x. Within each row let entries be independent measurable fair signs. Suppose also that the row vectors are independent of one another. Then Y=∑ⱼ(∑ᵢ xᵢ Sⱼᵢ)² obeys the independent-row upper bound.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 91 · EPUB c13.xhtml · [C26.cfFairSignUpper](C26.lean#L2417)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 87 · EPUB c13.xhtml · [C26.cfFairSignUpper](C26.lean#L2418)
 
 ```lean
 theorem cfFairSignUpper {m n : ℕ} (S : Fin m → Ω → Fin n → ℝ)
@@ -1325,16 +1325,16 @@ theorem cfFairSignUpper {m n : ℕ} (S : Fin m → Ω → Fin n → ℝ)
       Real.exp (-(m:ℝ)*e^2/8)
 ```
 
-- Checked inside [C26.cfFairSignUpper / zMeas](C26.lean#L2428) · `(j) : Measurable (z j)`
-- Checked inside [C26.cfFairSignUpper / zInd](C26.lean#L2431) · `: iIndepFun z μ`
-- Checked inside [C26.cfFairSignUpper / zInt](C26.lean#L2433) · `(j) (t : ℝ) : Integrable (fun ω => Real.exp (t*z j ω)) μ`
-- Checked inside [C26.cfFairSignUpper / zBound](C26.lean#L2437) · `(j) (t : ℝ) : mgf (z j) μ t ≤ Real.exp (t^2/2)`
+- Checked inside [C26.cfFairSignUpper / zMeas](C26.lean#L2429) · `(j) : Measurable (z j)`
+- Checked inside [C26.cfFairSignUpper / zInd](C26.lean#L2432) · `: iIndepFun z μ`
+- Checked inside [C26.cfFairSignUpper / zInt](C26.lean#L2434) · `(j) (t : ℝ) : Integrable (fun ω => Real.exp (t*z j ω)) μ`
+- Checked inside [C26.cfFairSignUpper / zBound](C26.lean#L2438) · `(j) (t : ℝ) : mgf (z j) μ t ≤ Real.exp (t^2/2)`
 
 ## Proposition 13.12 · The law of one weighted sign.
 
 If a real random variable S is a fair sign, then aS takes each of the values a and −a with mass one half, with both masses at the same point when a=0.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 92 · EPUB c13.xhtml · [C26.cfWeightedSignLaw](C26.lean#L2466)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 88 · EPUB c13.xhtml · [C26.cfWeightedSignLaw](C26.lean#L2467)
 
 ```lean
 theorem cfWeightedSignLaw (S : Ω → ℝ)
@@ -1343,14 +1343,14 @@ theorem cfWeightedSignLaw (S : Ω → ℝ)
       (bernoulliMeasure a (-a) cfFairHalf) μ
 ```
 
-- Checked inside [C26.cfWeightedSignLaw / scaleMeas](C26.lean#L2470) · `: Measurable (fun x : ℝ => a*x)`
-- Checked inside [C26.cfWeightedSignLaw / ht](C26.lean#L2471) · `: (bernoulliMeasure (1:ℝ) (-1) cfFairHalf).map (fun x => a*x) = bernoulliMeasure a (-a) cfFairHalf`
+- Checked inside [C26.cfWeightedSignLaw / scaleMeas](C26.lean#L2471) · `: Measurable (fun x : ℝ => a*x)`
+- Checked inside [C26.cfWeightedSignLaw / ht](C26.lean#L2472) · `: (bernoulliMeasure (1:ℝ) (-1) cfFairHalf).map (fun x => a*x) = bernoulliMeasure a (-a) cfFairHalf`
 
 ## Proposition 13.13 · Adding an independent weighted sign.
 
 Let U and V be independent measurable real variables on a probability space and suppose U has the fair law at a and −a. The law of U+V is the average of the laws of a+V and −a+V.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 93 · EPUB c13.xhtml · [C26.cfSignSumLaw](C26.lean#L2490)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 89 · EPUB c13.xhtml · [C26.cfSignSumLaw](C26.lean#L2491)
 
 ```lean
 theorem cfSignSumLaw [IsProbabilityMeasure μ] (U V : Ω → ℝ) (a : ℝ)
@@ -1362,16 +1362,16 @@ theorem cfSignSumLaw [IsProbabilityMeasure μ] (U V : Ω → ℝ) (a : ℝ)
         (1/2:ℝ≥0) • μ.map (fun ω => -a+V ω)
 ```
 
-- Checked inside [C26.cfSignSumLaw / hp](C26.lean#L2500) · `: unitInterval.toNNReal cfFairHalf = (1/2:ℝ≥0)`
-- Checked inside [C26.cfSignSumLaw / hn](C26.lean#L2504) · `: unitInterval.toNNReal (unitInterval.symm cfFairHalf) = (1/2:ℝ≥0)`
-- Checked inside [C26.cfSignSumLaw / plus](C26.lean#L2514) · `: Measurable (fun t : ℝ => a+t)`
-- Checked inside [C26.cfSignSumLaw / minus](C26.lean#L2515) · `: Measurable (fun t : ℝ => -a+t)`
+- Checked inside [C26.cfSignSumLaw / hp](C26.lean#L2501) · `: unitInterval.toNNReal cfFairHalf = (1/2:ℝ≥0)`
+- Checked inside [C26.cfSignSumLaw / hn](C26.lean#L2505) · `: unitInterval.toNNReal (unitInterval.symm cfFairHalf) = (1/2:ℝ≥0)`
+- Checked inside [C26.cfSignSumLaw / plus](C26.lean#L2515) · `: Measurable (fun t : ℝ => a+t)`
+- Checked inside [C26.cfSignSumLaw / minus](C26.lean#L2516) · `: Measurable (fun t : ℝ => -a+t)`
 
 ## Corollary 13.14 · The expectation recurrence.
 
 Under the preceding hypotheses, suppose f is measurable and both f(a+V) and f(−a+V) are integrable. Then f(U+V) is integrable and its expectation is the average of the two translated expectations.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 94 · EPUB c13.xhtml · [C26.cfSignExpectation](C26.lean#L2527)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 90 · EPUB c13.xhtml · [C26.cfSignExpectation](C26.lean#L2528)
 
 ```lean
 theorem cfSignExpectation [IsProbabilityMeasure μ]
@@ -1387,31 +1387,31 @@ theorem cfSignExpectation [IsProbabilityMeasure μ]
       ((∫ ω, f (a+V ω) ∂μ)+(∫ ω, f (-a+V ω) ∂μ))/2
 ```
 
-- Checked inside [C26.cfSignExpectation / pMeas](C26.lean#L2541) · `: Measurable P`
-- Checked inside [C26.cfSignExpectation / nMeas](C26.lean#L2542) · `: Measurable N`
-- Checked inside [C26.cfSignExpectation / tMeas](C26.lean#L2543) · `: Measurable T`
-- Checked inside [C26.cfSignExpectation / pInt](C26.lean#L2544) · `: Integrable f (μ.map P)`
-- Checked inside [C26.cfSignExpectation / nInt](C26.lean#L2547) · `: Integrable f (μ.map N)`
-- Checked inside [C26.cfSignExpectation / ht](C26.lean#L2550) · `: μ.map T = (1/2:ℝ≥0) • μ.map P + (1/2:ℝ≥0) • μ.map N`
+- Checked inside [C26.cfSignExpectation / pMeas](C26.lean#L2542) · `: Measurable P`
+- Checked inside [C26.cfSignExpectation / nMeas](C26.lean#L2543) · `: Measurable N`
+- Checked inside [C26.cfSignExpectation / tMeas](C26.lean#L2544) · `: Measurable T`
+- Checked inside [C26.cfSignExpectation / pInt](C26.lean#L2545) · `: Integrable f (μ.map P)`
+- Checked inside [C26.cfSignExpectation / nInt](C26.lean#L2548) · `: Integrable f (μ.map N)`
+- Checked inside [C26.cfSignExpectation / ht](C26.lean#L2551) · `: μ.map T = (1/2:ℝ≥0) • μ.map P + (1/2:ℝ≥0) • μ.map N`
 
 ## Lemma 13.15 · A partial row is measurable.
 
 A finite sum of measurable weighted entries on the same probability space is measurable.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 95 · EPUB c13.xhtml · [C26.cfPartialRowMeas](C26.lean#L2592)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 91 · EPUB c13.xhtml · [C26.cfPartialRowMeas](C26.lean#L2593)
 
 ```lean
 theorem cfPartialRowMeas (s : Finset (Fin n)) :
     Measurable (cfPartialRow U s)
 ```
 
-- Checked inside [C26.cfPartialRowMeas / pointwise](C26.lean#L2594) · `(ω : Ω) : cfPartialRow U s ω = ∑ i ∈ s, U i ω`
+- Checked inside [C26.cfPartialRowMeas / pointwise](C26.lean#L2595) · `(ω : Ω) : cfPartialRow U s ω = ∑ i ∈ s, U i ω`
 
 ## Lemma 13.16 · Integrability on a finite row.
 
 Let Uᵢ be independent measurable weighted signs with the fair laws at xᵢ and −xᵢ. If V is their sum over a finite set and f is measurable and real-valued, then f(V) is integrable.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 96 · EPUB c13.xhtml · [C26.cfPartialRowIntegral](C26.lean#L2607)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 92 · EPUB c13.xhtml · [C26.cfPartialRowIntegral](C26.lean#L2608)
 
 ```lean
 theorem cfPartialRowIntegral (s : Finset (Fin n))
@@ -1419,18 +1419,18 @@ theorem cfPartialRowIntegral (s : Finset (Fin n))
     Integrable (fun ω => f (cfPartialRow U s ω)) μ
 ```
 
-- Checked inside [C26.cfPartialRowIntegral / prob](C26.lean#L2611) · `: IsProbabilityMeasure μ`
-- Checked inside [C26.cfPartialRowIntegral / hmeas](C26.lean#L2616) · `:= cfPartialRowMeas U meas s`
-- Checked inside [C26.cfPartialRowIntegral / hiDep](C26.lean#L2617) · `: IndepFun (U i) (cfPartialRow U s) μ`
-- Checked inside [C26.cfPartialRowIntegral / p](C26.lean#L2619) · `:= ih (fun t => f (x i+t)) (hf.comp (measurable_const.add measurable_id))`
-- Checked inside [C26.cfPartialRowIntegral / q](C26.lean#L2621) · `:= ih (fun t => f (-x i+t)) (hf.comp (measurable_const.add measurable_id))`
-- Checked inside [C26.cfPartialRowIntegral / h](C26.lean#L2623) · `:= (cfSignExpectation (U i) (cfPartialRow U s) (x i) (law i) (meas i) hmeas hiDep f hf p q).1`
+- Checked inside [C26.cfPartialRowIntegral / prob](C26.lean#L2612) · `: IsProbabilityMeasure μ`
+- Checked inside [C26.cfPartialRowIntegral / hmeas](C26.lean#L2617) · `:= cfPartialRowMeas U meas s`
+- Checked inside [C26.cfPartialRowIntegral / hiDep](C26.lean#L2618) · `: IndepFun (U i) (cfPartialRow U s) μ`
+- Checked inside [C26.cfPartialRowIntegral / p](C26.lean#L2620) · `:= ih (fun t => f (x i+t)) (hf.comp (measurable_const.add measurable_id))`
+- Checked inside [C26.cfPartialRowIntegral / q](C26.lean#L2622) · `:= ih (fun t => f (-x i+t)) (hf.comp (measurable_const.add measurable_id))`
+- Checked inside [C26.cfPartialRowIntegral / h](C26.lean#L2624) · `:= (cfSignExpectation (U i) (cfPartialRow U s) (x i) (law i) (meas i) hmeas hiDep f hf p q).1`
 
 ## Theorem 13.17 · Second and fourth moments of a sign row.
 
 Under the preceding hypotheses, put H=∑ xᵢ² and K=∑ xᵢ⁴ over the partial row. Its sum V satisfies E V²=H and E V⁴=3H²−2K.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 96 · EPUB c13.xhtml · [C26.cfSignRowMoments](C26.lean#L2634)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 92 · EPUB c13.xhtml · [C26.cfSignRowMoments](C26.lean#L2635)
 
 ```lean
 theorem cfSignRowMoments (s : Finset (Fin n)) :
@@ -1439,41 +1439,41 @@ theorem cfSignRowMoments (s : Finset (Fin n)) :
       3*(∑ i ∈ s, (x i)^2)^2 - 2*(∑ i ∈ s, (x i)^4)
 ```
 
-- Checked inside [C26.cfSignRowMoments / prob](C26.lean#L2639) · `: IsProbabilityMeasure μ`
-- Checked inside [C26.cfSignRowMoments / hV](C26.lean#L2645) · `:= cfPartialRowMeas U meas s`
-- Checked inside [C26.cfSignRowMoments / hInd](C26.lean#L2646) · `: IndepFun (U i) V μ`
-- Checked inside [C26.cfSignRowMoments / ea](C26.lean#L2648) · `(k : ℕ) : (∫ ω, (U i ω+V ω)^k ∂μ) = ∫ ω, ((a+V ω)^k + (-a+V ω)^k)/2 ∂μ`
-- Checked inside [C26.cfSignRowMoments / fp](C26.lean#L2651) · `: Measurable (fun t : ℝ => t^k)`
-- Checked inside [C26.cfSignRowMoments / hplus](C26.lean#L2652) · `: Integrable (fun ω => (a+V ω)^k) μ`
-- Checked inside [C26.cfSignRowMoments / hminus](C26.lean#L2655) · `: Integrable (fun ω => (-a+V ω)^k) μ`
-- Checked inside [C26.cfSignRowMoments / p2](C26.lean#L2661) · `(ω : Ω) : ((a+V ω)^2 + (-a+V ω)^2)/2 = (V ω)^2+a^2`
-- Checked inside [C26.cfSignRowMoments / p4](C26.lean#L2663) · `(ω : Ω) : ((a+V ω)^4 + (-a+V ω)^4)/2 = (V ω)^4 + 6*a^2*(V ω)^2 + a^4`
-- Checked inside [C26.cfSignRowMoments / e2](C26.lean#L2665) · `: Integrable (fun ω => (V ω)^2) μ`
-- Checked inside [C26.cfSignRowMoments / e4](C26.lean#L2668) · `: Integrable (fun ω => (V ω)^4) μ`
-- Checked inside [C26.cfSignRowMoments / one](C26.lean#L2671) · `: μ.real Set.univ = 1`
-- Checked inside [C26.cfSignRowMoments / mid](C26.lean#L2681) · `: Integrable (fun ω => 6*a^2*(V ω)^2) μ`
-- Checked inside [C26.cfSignRowMoments / upper](C26.lean#L2683) · `: Integrable (fun ω => (V ω)^4 + 6*a^2*(V ω)^2) μ`
+- Checked inside [C26.cfSignRowMoments / prob](C26.lean#L2640) · `: IsProbabilityMeasure μ`
+- Checked inside [C26.cfSignRowMoments / hV](C26.lean#L2646) · `:= cfPartialRowMeas U meas s`
+- Checked inside [C26.cfSignRowMoments / hInd](C26.lean#L2647) · `: IndepFun (U i) V μ`
+- Checked inside [C26.cfSignRowMoments / ea](C26.lean#L2649) · `(k : ℕ) : (∫ ω, (U i ω+V ω)^k ∂μ) = ∫ ω, ((a+V ω)^k + (-a+V ω)^k)/2 ∂μ`
+- Checked inside [C26.cfSignRowMoments / fp](C26.lean#L2652) · `: Measurable (fun t : ℝ => t^k)`
+- Checked inside [C26.cfSignRowMoments / hplus](C26.lean#L2653) · `: Integrable (fun ω => (a+V ω)^k) μ`
+- Checked inside [C26.cfSignRowMoments / hminus](C26.lean#L2656) · `: Integrable (fun ω => (-a+V ω)^k) μ`
+- Checked inside [C26.cfSignRowMoments / p2](C26.lean#L2662) · `(ω : Ω) : ((a+V ω)^2 + (-a+V ω)^2)/2 = (V ω)^2+a^2`
+- Checked inside [C26.cfSignRowMoments / p4](C26.lean#L2664) · `(ω : Ω) : ((a+V ω)^4 + (-a+V ω)^4)/2 = (V ω)^4 + 6*a^2*(V ω)^2 + a^4`
+- Checked inside [C26.cfSignRowMoments / e2](C26.lean#L2666) · `: Integrable (fun ω => (V ω)^2) μ`
+- Checked inside [C26.cfSignRowMoments / e4](C26.lean#L2669) · `: Integrable (fun ω => (V ω)^4) μ`
+- Checked inside [C26.cfSignRowMoments / one](C26.lean#L2672) · `: μ.real Set.univ = 1`
+- Checked inside [C26.cfSignRowMoments / mid](C26.lean#L2682) · `: Integrable (fun ω => 6*a^2*(V ω)^2) μ`
+- Checked inside [C26.cfSignRowMoments / upper](C26.lean#L2684) · `: Integrable (fun ω => (V ω)^4 + 6*a^2*(V ω)^2) μ`
 
 ## Lemma 13.18 · A quadratic bound for a negative exponential.
 
 For u≥0, exp(−u)≤1−u+u²/2.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 98 · EPUB c13.xhtml · [C26.cfNegativeExpQuadratic](C26.lean#L2705)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 94 · EPUB c13.xhtml · [C26.cfNegativeExpQuadratic](C26.lean#L2706)
 
 ```lean
 theorem cfNegativeExpQuadratic (u : ℝ) (hu : 0 ≤ u) :
     Real.exp (-u) ≤ 1-u+u^2/2
 ```
 
-- Checked inside [C26.cfNegativeExpQuadratic / hp](C26.lean#L2707) · `: 0 ≤ 1-u+u^2/2`
-- Checked inside [C26.cfNegativeExpQuadratic / h](C26.lean#L2708) · `:= mul_le_mul_of_nonneg_left (Real.quadratic_le_exp_of_nonneg hu) hp`
-- Checked inside [C26.cfNegativeExpQuadratic / hprod](C26.lean#L2710) · `: (1-u+u^2/2)*(1+u+u^2/2) = 1+u^4/4`
+- Checked inside [C26.cfNegativeExpQuadratic / hp](C26.lean#L2708) · `: 0 ≤ 1-u+u^2/2`
+- Checked inside [C26.cfNegativeExpQuadratic / h](C26.lean#L2709) · `:= mul_le_mul_of_nonneg_left (Real.quadratic_le_exp_of_nonneg hu) hp`
+- Checked inside [C26.cfNegativeExpQuadratic / hprod](C26.lean#L2711) · `: (1-u+u^2/2)*(1+u+u^2/2) = 1+u^4/4`
 
 ## Proposition 13.19 · The negative square tilt.
 
 Let Z be measurable on a probability space, with integrable second and fourth powers, E Z²=1 and E Z⁴≤3. For λ≥0, exp(−λZ²) is integrable and has expectation at most exp(−λ+3λ²/2).
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 98 · EPUB c13.xhtml · [C26.cfNegativeSquareTilt](C26.lean#L2722)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 94 · EPUB c13.xhtml · [C26.cfNegativeSquareTilt](C26.lean#L2723)
 
 ```lean
 theorem cfNegativeSquareTilt [IsProbabilityMeasure μ] (Z : Ω → ℝ)
@@ -1486,22 +1486,22 @@ theorem cfNegativeSquareTilt [IsProbabilityMeasure μ] (Z : Ω → ℝ)
       mgf (fun ω => (Z ω)^2) μ (-l) ≤ Real.exp (-l+3*l^2/2)
 ```
 
-- Checked inside [C26.cfNegativeSquareTilt / bnd](C26.lean#L2732) · `(ω) : F ω ≤ 1`
-- Checked inside [C26.cfNegativeSquareTilt / fInt](C26.lean#L2736) · `: Integrable F μ`
-- Checked inside [C26.cfNegativeSquareTilt / gInt](C26.lean#L2741) · `: Integrable G μ`
-- Checked inside [C26.cfNegativeSquareTilt / tangent](C26.lean#L2744) · `(ω) : F ω ≤ G ω`
-- Checked inside [C26.cfNegativeSquareTilt / z](C26.lean#L2745) · `:= cfNegativeExpQuadratic (l*(Z ω)^2) (by positivity)`
-- Checked inside [C26.cfNegativeSquareTilt / one](C26.lean#L2754) · `: μ.real Set.univ = 1`
-- Checked inside [C26.cfNegativeSquareTilt / p2](C26.lean#L2755) · `: Integrable (fun ω => l*(Z ω)^2) μ`
-- Checked inside [C26.cfNegativeSquareTilt / p4](C26.lean#L2756) · `: Integrable (fun ω => (l^2/2)*(Z ω)^4) μ`
-- Checked inside [C26.cfNegativeSquareTilt / p](C26.lean#L2758) · `: Integrable (fun ω => 1-l*(Z ω)^2) μ`
-- Checked inside [C26.cfNegativeSquareTilt / h](C26.lean#L2767) · `:= Real.add_one_le_exp (-l+3*l^2/2)`
+- Checked inside [C26.cfNegativeSquareTilt / bnd](C26.lean#L2733) · `(ω) : F ω ≤ 1`
+- Checked inside [C26.cfNegativeSquareTilt / fInt](C26.lean#L2737) · `: Integrable F μ`
+- Checked inside [C26.cfNegativeSquareTilt / gInt](C26.lean#L2742) · `: Integrable G μ`
+- Checked inside [C26.cfNegativeSquareTilt / tangent](C26.lean#L2745) · `(ω) : F ω ≤ G ω`
+- Checked inside [C26.cfNegativeSquareTilt / z](C26.lean#L2746) · `:= cfNegativeExpQuadratic (l*(Z ω)^2) (by positivity)`
+- Checked inside [C26.cfNegativeSquareTilt / one](C26.lean#L2755) · `: μ.real Set.univ = 1`
+- Checked inside [C26.cfNegativeSquareTilt / p2](C26.lean#L2756) · `: Integrable (fun ω => l*(Z ω)^2) μ`
+- Checked inside [C26.cfNegativeSquareTilt / p4](C26.lean#L2757) · `: Integrable (fun ω => (l^2/2)*(Z ω)^4) μ`
+- Checked inside [C26.cfNegativeSquareTilt / p](C26.lean#L2759) · `: Integrable (fun ω => 1-l*(Z ω)^2) μ`
+- Checked inside [C26.cfNegativeSquareTilt / h](C26.lean#L2768) · `:= Real.add_one_le_exp (-l+3*l^2/2)`
 
 ## Theorem 13.20 · Independent readings with a negative tilt.
 
 Suppose m independent measurable readings each satisfy the moment and integrability hypotheses of the preceding proposition. If Y is the sum of their squares and ε>0, then P(Y≤m(1−ε))≤exp(−mε²/6).
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 100 · EPUB c13.xhtml · [C26.cfIndependentSignLower](C26.lean#L2776)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 96 · EPUB c13.xhtml · [C26.cfIndependentSignLower](C26.lean#L2777)
 
 ```lean
 theorem cfIndependentSignLower {m : ℕ} (Z : Fin m → Ω → ℝ)
@@ -1515,24 +1515,24 @@ theorem cfIndependentSignLower {m : ℕ} (Z : Fin m → Ω → ℝ)
       Real.exp (-(m:ℝ)*e^2/6)
 ```
 
-- Checked inside [C26.cfIndependentSignLower / hl](C26.lean#L2789) · `: 0 ≤ l`
-- Checked inside [C26.cfIndependentSignLower / prob](C26.lean#L2790) · `: IsProbabilityMeasure μ`
-- Checked inside [C26.cfIndependentSignLower / hX](C26.lean#L2791) · `(i) : Measurable (X i)`
-- Checked inside [C26.cfIndependentSignLower / iX](C26.lean#L2792) · `: iIndepFun X μ`
-- Checked inside [C26.cfIndependentSignLower / tilted](C26.lean#L2794) · `(i : Fin m)`
-- Checked inside [C26.cfIndependentSignLower / eInt](C26.lean#L2797) · `(i : Fin m) : Integrable (fun ω => Real.exp (-l*X i ω)) μ`
-- Checked inside [C26.cfIndependentSignLower / total](C26.lean#L2800) · `: Integrable (fun ω => Real.exp (-l*Y ω)) μ`
-- Checked inside [C26.cfIndependentSignLower / eachNonneg](C26.lean#L2802) · `(i : Fin m) : 0 ≤ mgf (X i) μ (-l)`
-- Checked inside [C26.cfIndependentSignLower / prod](C26.lean#L2804) · `(s : Finset (Fin m)) : (∏ i ∈ s, mgf (X i) μ (-l)) ≤ ∏ _ ∈ s, Real.exp b`
-- Checked inside [C26.cfIndependentSignLower / mgfLe](C26.lean#L2814) · `: mgf Y μ (-l) ≤ Real.exp ((m:ℝ)*b)`
-- Checked inside [C26.cfIndependentSignLower / evalY](C26.lean#L2818) · `(ω : Ω) : Y ω = ∑ i, (Z i ω)^2`
-- Checked inside [C26.cfIndependentSignLower / bound](C26.lean#L2821) · `:= measure_le_le_exp_mul_mgf ((m:ℝ)*(1-e)) (neg_nonpos.mpr hl) total`
+- Checked inside [C26.cfIndependentSignLower / hl](C26.lean#L2790) · `: 0 ≤ l`
+- Checked inside [C26.cfIndependentSignLower / prob](C26.lean#L2791) · `: IsProbabilityMeasure μ`
+- Checked inside [C26.cfIndependentSignLower / hX](C26.lean#L2792) · `(i) : Measurable (X i)`
+- Checked inside [C26.cfIndependentSignLower / iX](C26.lean#L2793) · `: iIndepFun X μ`
+- Checked inside [C26.cfIndependentSignLower / tilted](C26.lean#L2795) · `(i : Fin m)`
+- Checked inside [C26.cfIndependentSignLower / eInt](C26.lean#L2798) · `(i : Fin m) : Integrable (fun ω => Real.exp (-l*X i ω)) μ`
+- Checked inside [C26.cfIndependentSignLower / total](C26.lean#L2801) · `: Integrable (fun ω => Real.exp (-l*Y ω)) μ`
+- Checked inside [C26.cfIndependentSignLower / eachNonneg](C26.lean#L2803) · `(i : Fin m) : 0 ≤ mgf (X i) μ (-l)`
+- Checked inside [C26.cfIndependentSignLower / prod](C26.lean#L2805) · `(s : Finset (Fin m)) : (∏ i ∈ s, mgf (X i) μ (-l)) ≤ ∏ _ ∈ s, Real.exp b`
+- Checked inside [C26.cfIndependentSignLower / mgfLe](C26.lean#L2815) · `: mgf Y μ (-l) ≤ Real.exp ((m:ℝ)*b)`
+- Checked inside [C26.cfIndependentSignLower / evalY](C26.lean#L2819) · `(ω : Ω) : Y ω = ∑ i, (Z i ω)^2`
+- Checked inside [C26.cfIndependentSignLower / bound](C26.lean#L2822) · `:= measure_le_le_exp_mul_mgf ((m:ℝ)*(1-e)) (neg_nonpos.mpr hl) total`
 
 ## Corollary 13.21 · The lower tail for fair-sign rows.
 
 Fix a unit coefficient vector x. Let signs be independent within each row, with fair marginal laws, and suppose the row vectors are independent of one another. If Y is the sum of the squared row readings and ε>0, then P(Y≤m(1−ε))≤exp(−mε²/6).
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 101 · EPUB c13.xhtml · [C26.cfFairSignLower](C26.lean#L2840)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 97 · EPUB c13.xhtml · [C26.cfFairSignLower](C26.lean#L2841)
 
 ```lean
 theorem cfFairSignLower {m n : ℕ} (S : Fin m → Ω → Fin n → ℝ)
@@ -1547,24 +1547,24 @@ theorem cfFairSignLower {m n : ℕ} (S : Fin m → Ω → Fin n → ℝ)
       Real.exp (-(m:ℝ)*e^2/6)
 ```
 
-- Checked inside [C26.cfFairSignLower / wMeas](C26.lean#L2852) · `(j i) : Measurable (W j i)`
-- Checked inside [C26.cfFairSignLower / wInd](C26.lean#L2853) · `(j) : iIndepFun (W j) μ`
-- Checked inside [C26.cfFairSignLower / wLaw](C26.lean#L2855) · `(j i) : HasLaw (W j i) (bernoulliMeasure (x i) (-x i) cfFairHalf) μ`
-- Checked inside [C26.cfFairSignLower / eZ](C26.lean#L2858) · `(j ω) : Z j ω = ∑ i, x i*S j ω i`
-- Checked inside [C26.cfFairSignLower / zMeas](C26.lean#L2860) · `(j) : Measurable (Z j)`
-- Checked inside [C26.cfFairSignLower / zInd](C26.lean#L2862) · `: iIndepFun Z μ`
-- Checked inside [C26.cfFairSignLower / eq](C26.lean#L2863) · `: Z = (fun j ω => ∑ i, x i*S j ω i)`
-- Checked inside [C26.cfFairSignLower / zInt](C26.lean#L2867) · `(j) (k : ℕ) : Integrable (fun ω => (Z j ω)^k) μ`
-- Checked inside [C26.cfFairSignLower / zMom](C26.lean#L2870) · `(j)`
-- Checked inside [C26.cfFairSignLower / zTwo](C26.lean#L2872) · `(j) : (∫ ω, (Z j ω)^2 ∂μ) = 1`
-- Checked inside [C26.cfFairSignLower / zFour](C26.lean#L2874) · `(j) : (∫ ω, (Z j ω)^4 ∂μ) ≤ 3`
-- Checked inside [C26.cfFairSignLower / p](C26.lean#L2877) · `: 0 ≤ ∑ i, (x i)^4`
+- Checked inside [C26.cfFairSignLower / wMeas](C26.lean#L2853) · `(j i) : Measurable (W j i)`
+- Checked inside [C26.cfFairSignLower / wInd](C26.lean#L2854) · `(j) : iIndepFun (W j) μ`
+- Checked inside [C26.cfFairSignLower / wLaw](C26.lean#L2856) · `(j i) : HasLaw (W j i) (bernoulliMeasure (x i) (-x i) cfFairHalf) μ`
+- Checked inside [C26.cfFairSignLower / eZ](C26.lean#L2859) · `(j ω) : Z j ω = ∑ i, x i*S j ω i`
+- Checked inside [C26.cfFairSignLower / zMeas](C26.lean#L2861) · `(j) : Measurable (Z j)`
+- Checked inside [C26.cfFairSignLower / zInd](C26.lean#L2863) · `: iIndepFun Z μ`
+- Checked inside [C26.cfFairSignLower / eq](C26.lean#L2864) · `: Z = (fun j ω => ∑ i, x i*S j ω i)`
+- Checked inside [C26.cfFairSignLower / zInt](C26.lean#L2868) · `(j) (k : ℕ) : Integrable (fun ω => (Z j ω)^k) μ`
+- Checked inside [C26.cfFairSignLower / zMom](C26.lean#L2871) · `(j)`
+- Checked inside [C26.cfFairSignLower / zTwo](C26.lean#L2873) · `(j) : (∫ ω, (Z j ω)^2 ∂μ) = 1`
+- Checked inside [C26.cfFairSignLower / zFour](C26.lean#L2875) · `(j) : (∫ ω, (Z j ω)^4 ∂μ) ≤ 3`
+- Checked inside [C26.cfFairSignLower / p](C26.lean#L2878) · `: 0 ≤ ∑ i, (x i)^4`
 
 ## Corollary 13.22 · The inclusive two-sided estimate.
 
 In the fair-sign row model, for m>0 and 0<ε<1, the event ε≤|Y/m−1| has probability at most 2 exp(−mε²/8).
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 102 · EPUB c13.xhtml · [C26.cfFairSignTails](C26.lean#L2889)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 98 · EPUB c13.xhtml · [C26.cfFairSignTails](C26.lean#L2890)
 
 ```lean
 theorem cfFairSignTails {m n : ℕ} (hm : 0 < m)
@@ -1581,18 +1581,18 @@ theorem cfFairSignTails {m n : ℕ} (hm : 0 < m)
       2*Real.exp (-(m:ℝ)*e^2/8)
 ```
 
-- Checked inside [C26.cfFairSignTails / prob](C26.lean#L2902) · `: IsProbabilityMeasure μ`
-- Checked inside [C26.cfFairSignTails / mass](C26.lean#L2903) · `: 0 < (m:ℝ)`
-- Checked inside [C26.cfFairSignTails / upper](C26.lean#L2904) · `:= cfFairSignUpper S meas coord rows law x unit e he hlt`
-- Checked inside [C26.cfFairSignTails / lower](C26.lean#L2905) · `:= cfFairSignLower S meas coord rows law x unit e he`
-- Checked inside [C26.cfFairSignTails / lo](C26.lean#L2906) · `: Real.exp (-(m:ℝ)*e^2/6) ≤ Real.exp (-(m:ℝ)*e^2/8)`
-- Checked inside [C26.cfFairSignTails / event](C26.lean#L2909) · `: {ω | e ≤ |Y ω/(m:ℝ)-1|} = {ω | (m:ℝ)*(1+e) ≤ Y ω} ∪ {ω | Y ω ≤ (m:ℝ)*(1-e)}`
+- Checked inside [C26.cfFairSignTails / prob](C26.lean#L2903) · `: IsProbabilityMeasure μ`
+- Checked inside [C26.cfFairSignTails / mass](C26.lean#L2904) · `: 0 < (m:ℝ)`
+- Checked inside [C26.cfFairSignTails / upper](C26.lean#L2905) · `:= cfFairSignUpper S meas coord rows law x unit e he hlt`
+- Checked inside [C26.cfFairSignTails / lower](C26.lean#L2906) · `:= cfFairSignLower S meas coord rows law x unit e he`
+- Checked inside [C26.cfFairSignTails / lo](C26.lean#L2907) · `: Real.exp (-(m:ℝ)*e^2/6) ≤ Real.exp (-(m:ℝ)*e^2/8)`
+- Checked inside [C26.cfFairSignTails / event](C26.lean#L2910) · `: {ω | e ≤ |Y ω/(m:ℝ)-1|} = {ω | (m:ℝ)*(1+e) ≤ Y ω} ∪ {ω | Y ω ≤ (m:ℝ)*(1-e)}`
 
 ## Theorem 13.23 · The quarter-net transfer.
 
 Fix a linear isometry Q from a real r-dimensional inner-product space F into the ambient space. If a fixed ambient unit vector fails the strict energy test at tolerance ε/2 with measure at most p, then the event that some vector in F fails the strict relative energy test at tolerance ε has measure at most 9ʳp.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 104 · EPUB c13.xhtml · [C26.cfQuarterNetTransfer](C26.lean#L2946)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 100 · EPUB c13.xhtml · [C26.cfQuarterNetTransfer](C26.lean#L2947)
 
 ```lean
 theorem cfQuarterNetTransfer {m n : ℕ}
@@ -1606,20 +1606,20 @@ theorem cfQuarterNetTransfer {m n : ℕ}
         (↑(9 ^ finrank ℝ F : ℕ) : ENNReal)*p
 ```
 
-- Checked inside [C26.cfQuarterNetTransfer / empty](C26.lean#L2957) · `: {ω | ∃ v : F, e*‖v‖^2 < |cfSketchEnergy row (Q v) ω - ‖v‖^2|} = (∅ : Set Ω)`
-- Checked inside [C26.cfQuarterNetTransfer / containment](C26.lean#L2967) · `: {ω | ∃ v : F, e*‖v‖^2 < |cfSketchEnergy row (Q v) ω - ‖v‖^2|} ⊆ ⋃ y ∈ s, bad y`
-- Checked inside [C26.cfQuarterNetTransfer / good](C26.lean#L2972) · `(y) (hy : y ∈ s) : |cfSketchEnergy row (Q y) ω - ‖Q y‖^2| ≤ (e/2)*‖Q y‖^2`
-- Checked inside [C26.cfQuarterNetTransfer / tested](C26.lean#L2978) · `(y) (hy : y ∈ s) : |⟪T y, y⟫_ℝ| ≤ e/2`
-- Checked inside [C26.cfQuarterNetTransfer / normLe](C26.lean#L2981) · `:= cfQuarterCapture T (cfSubspaceSelfAdjoint Q row ω) s unit cover (e/2) tested`
-- Checked inside [C26.cfQuarterNetTransfer / check](C26.lean#L2985) · `: |cfSketchEnergy row (Q v) ω - ‖v‖^2| ≤ e*‖v‖^2`
-- Checked inside [C26.cfQuarterNetTransfer / eventBound](C26.lean#L2998) · `(y : F) (hy : y ∈ s) : μ (bad y) ≤ p`
-- Checked inside [C26.cfQuarterNetTransfer / one](C26.lean#L2999) · `: ‖Q y‖ = 1`
+- Checked inside [C26.cfQuarterNetTransfer / empty](C26.lean#L2958) · `: {ω | ∃ v : F, e*‖v‖^2 < |cfSketchEnergy row (Q v) ω - ‖v‖^2|} = (∅ : Set Ω)`
+- Checked inside [C26.cfQuarterNetTransfer / containment](C26.lean#L2968) · `: {ω | ∃ v : F, e*‖v‖^2 < |cfSketchEnergy row (Q v) ω - ‖v‖^2|} ⊆ ⋃ y ∈ s, bad y`
+- Checked inside [C26.cfQuarterNetTransfer / good](C26.lean#L2973) · `(y) (hy : y ∈ s) : |cfSketchEnergy row (Q y) ω - ‖Q y‖^2| ≤ (e/2)*‖Q y‖^2`
+- Checked inside [C26.cfQuarterNetTransfer / tested](C26.lean#L2979) · `(y) (hy : y ∈ s) : |⟪T y, y⟫_ℝ| ≤ e/2`
+- Checked inside [C26.cfQuarterNetTransfer / normLe](C26.lean#L2982) · `:= cfQuarterCapture T (cfSubspaceSelfAdjoint Q row ω) s unit cover (e/2) tested`
+- Checked inside [C26.cfQuarterNetTransfer / check](C26.lean#L2986) · `: |cfSketchEnergy row (Q v) ω - ‖v‖^2| ≤ e*‖v‖^2`
+- Checked inside [C26.cfQuarterNetTransfer / eventBound](C26.lean#L2999) · `(y : F) (hy : y ∈ s) : μ (bad y) ≤ p`
+- Checked inside [C26.cfQuarterNetTransfer / one](C26.lean#L3000) · `: ‖Q y‖ = 1`
 
 ## Lemma 13.24 · A single direction in Euclidean coordinates.
 
 In the fair-sign row model, for a fixed Euclidean unit vector u, the measure of the strict energy error event ε<|E(u)−1| is at most 2 exp(−mε²/8), when m>0 and 0<ε<1.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 105 · EPUB c13.xhtml · [C26.cfSignUnitVector](C26.lean#L3016)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 101 · EPUB c13.xhtml · [C26.cfSignUnitVector](C26.lean#L3017)
 
 ```lean
 theorem cfSignUnitVector {m n : ℕ} (hm : 0 < m)
@@ -1636,17 +1636,17 @@ theorem cfSignUnitVector {m n : ℕ} (hm : 0 < m)
       2*ENNReal.ofReal (Real.exp (-(m:ℝ)*e^2/8))
 ```
 
-- Checked inside [C26.cfSignUnitVector / prob](C26.lean#L3028) · `: IsProbabilityMeasure μ`
-- Checked inside [C26.cfSignUnitVector / unit](C26.lean#L3029) · `: ∑ i, (u i)^2 = 1`
-- Checked inside [C26.cfSignUnitVector / energy](C26.lean#L3031) · `(ω : Ω) : cfSketchEnergy (fun j ω => WithLp.toLp 2 (S j ω)) u ω = (∑ j, (∑ i, u i * S j ω i)^2)/(m:ℝ)`
-- Checked inside [C26.cfSignUnitVector / subset](C26.lean#L3046) · `: B ⊆ D`
-- Checked inside [C26.cfSignUnitVector / tail](C26.lean#L3051) · `: μ.real D ≤ 2*Real.exp (-(m:ℝ)*e^2/8)`
+- Checked inside [C26.cfSignUnitVector / prob](C26.lean#L3029) · `: IsProbabilityMeasure μ`
+- Checked inside [C26.cfSignUnitVector / unit](C26.lean#L3030) · `: ∑ i, (u i)^2 = 1`
+- Checked inside [C26.cfSignUnitVector / energy](C26.lean#L3032) · `(ω : Ω) : cfSketchEnergy (fun j ω => WithLp.toLp 2 (S j ω)) u ω = (∑ j, (∑ i, u i * S j ω i)^2)/(m:ℝ)`
+- Checked inside [C26.cfSignUnitVector / subset](C26.lean#L3047) · `: B ⊆ D`
+- Checked inside [C26.cfSignUnitVector / tail](C26.lean#L3052) · `: μ.real D ≤ 2*Real.exp (-(m:ℝ)*e^2/8)`
 
 ## Theorem 13.25 · A fair-sign embedding of a fixed subspace.
 
 In the preceding fair-sign model, fix an r-dimensional subspace before the draw. For m>0 and 0<ε<1, the chance that some vector violates the closed relative energy band at tolerance ε is at most 2·9ʳ exp(−mε²/32).
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 106 · EPUB c13.xhtml · [C26.cfSignEmbedding](C26.lean#L3066)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 102 · EPUB c13.xhtml · [C26.cfSignEmbedding](C26.lean#L3067)
 
 ```lean
 theorem cfSignEmbedding {m n : ℕ} (hm : 0 < m)
@@ -1664,15 +1664,15 @@ theorem cfSignEmbedding {m n : ℕ} (hm : 0 < m)
         ENNReal.ofReal (Real.exp (-(m:ℝ)*e^2/32))
 ```
 
-- Checked inside [C26.cfSignEmbedding / cut](C26.lean#L3080) · `(u : EuclideanSpace ℝ (Fin n)) (hu : ‖u‖ = 1) : μ {ω | e/2 < |cfSketchEnergy (fun j ω => WithLp.toLp 2 (S j ω)) u ω - 1|} ≤ p`
-- Checked inside [C26.cfSignEmbedding / h](C26.lean#L3083) · `:= cfSignUnitVector hm S meas coord rows law u hu (e/2) (by positivity) (by linarith)`
-- Checked inside [C26.cfSignEmbedding / rate](C26.lean#L3085) · `: -(m:ℝ)*(e/2)^2/8 = -(m:ℝ)*e^2/32`
+- Checked inside [C26.cfSignEmbedding / cut](C26.lean#L3081) · `(u : EuclideanSpace ℝ (Fin n)) (hu : ‖u‖ = 1) : μ {ω | e/2 < |cfSketchEnergy (fun j ω => WithLp.toLp 2 (S j ω)) u ω - 1|} ≤ p`
+- Checked inside [C26.cfSignEmbedding / h](C26.lean#L3084) · `:= cfSignUnitVector hm S meas coord rows law u hu (e/2) (by positivity) (by linarith)`
+- Checked inside [C26.cfSignEmbedding / rate](C26.lean#L3086) · `: -(m:ℝ)*(e/2)^2/8 = -(m:ℝ)*e^2/32`
 
 ## Corollary 13.26 · A logarithmic row count.
 
 With the preceding hypotheses and δ>0, if mε²/32≥r log 9+log(2/δ), the relative energy band fails with probability at most δ.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 107 · EPUB c13.xhtml · [C26.cfSignEmbeddingBudget](C26.lean#L3098)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 103 · EPUB c13.xhtml · [C26.cfSignEmbeddingBudget](C26.lean#L3099)
 
 ```lean
 theorem cfSignEmbeddingBudget {m n : ℕ} (hm : 0 < m)
@@ -1691,15 +1691,15 @@ theorem cfSignEmbeddingBudget {m n : ℕ} (hm : 0 < m)
       ENNReal.ofReal δ
 ```
 
-- Checked inside [C26.cfSignEmbeddingBudget / ratio](C26.lean#L3119) · `: (9:ℝ)^k*(2/δ) ≤ Real.exp t`
-- Checked inside [C26.cfSignEmbeddingBudget / expBudget](C26.lean#L3120) · `:= Real.exp_le_exp.mpr budget`
-- Checked inside [C26.cfSignEmbeddingBudget / opp](C26.lean#L3125) · `: -(m:ℝ)*e^2/32 = -t`
+- Checked inside [C26.cfSignEmbeddingBudget / ratio](C26.lean#L3120) · `: (9:ℝ)^k*(2/δ) ≤ Real.exp t`
+- Checked inside [C26.cfSignEmbeddingBudget / expBudget](C26.lean#L3121) · `:= Real.exp_le_exp.mpr budget`
+- Checked inside [C26.cfSignEmbeddingBudget / opp](C26.lean#L3126) · `: -(m:ℝ)*e^2/32 = -t`
 
 ## Corollary 13.27 · The eight-dimensional budget.
 
 For a fixed eight-dimensional subspace, 3316 independent fair-sign rows suffice for tolerance one half and failure probability at most one sixteenth.
 
-Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 108 · EPUB c13.xhtml · [C26.cfSign3316](C26.lean#L3143)
+Checked inline · 13. Exponential accuracy from binary randomness · PDF code p. 104 · EPUB c13.xhtml · [C26.cfSign3316](C26.lean#L3144)
 
 ```lean
 theorem cfSign3316 {n : ℕ} (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
@@ -1716,17 +1716,17 @@ theorem cfSign3316 {n : ℕ} (Q : F →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n))
       ENNReal.ofReal (1/16)
 ```
 
-- Checked inside [C26.cfSign3316 / expGt](C26.lean#L3157) · `: (2:ℝ) < Real.exp (7/10)`
-- Checked inside [C26.cfSign3316 / logTwo](C26.lean#L3161) · `: Real.log 2 < (7/10:ℝ)`
-- Checked inside [C26.cfSign3316 / logNine](C26.lean#L3163) · `: Real.log 9 ≤ 4*Real.log 2`
-- Checked inside [C26.cfSign3316 / h](C26.lean#L3164) · `: Real.log 9 ≤ Real.log ((2:ℝ)^4)`
-- Checked inside [C26.cfSign3316 / log32](C26.lean#L3167) · `: Real.log ((2:ℝ)/(1/16)) = 5*Real.log 2`
+- Checked inside [C26.cfSign3316 / expGt](C26.lean#L3158) · `: (2:ℝ) < Real.exp (7/10)`
+- Checked inside [C26.cfSign3316 / logTwo](C26.lean#L3162) · `: Real.log 2 < (7/10:ℝ)`
+- Checked inside [C26.cfSign3316 / logNine](C26.lean#L3164) · `: Real.log 9 ≤ 4*Real.log 2`
+- Checked inside [C26.cfSign3316 / h](C26.lean#L3165) · `: Real.log 9 ≤ Real.log ((2:ℝ)^4)`
+- Checked inside [C26.cfSign3316 / log32](C26.lean#L3168) · `: Real.log ((2:ℝ)/(1/16)) = 5*Real.log 2`
 
 ## Lemma 14.1 · Energy and inversion.
 
 The two outputs of one unnormalized pair transformation have twice the incoming energy. Applying the operation a second time gives twice each original coordinate.
 
-Checked inline · 14. Spread the mass before taking samples · PDF code p. 111 · EPUB c14.xhtml · [C26.cfPairStage](C26.lean#L3211)
+Checked inline · 14. Spread the mass before taking samples · PDF code p. 107 · EPUB c14.xhtml · [C26.cfPairStage](C26.lean#L3212)
 
 ```lean
 theorem cfPairStage (a b : Int) :
@@ -1740,7 +1740,7 @@ theorem cfPairStage (a b : Int) :
 
 For n equal to 2 raised to k, let C(k) count all the additions and subtractions performed by the complete recursion, with C(0) zero. Derive a closed formula and evaluate it for n equal to 1024.
 
-Checked inline · 14. Spread the mass before taking samples · PDF code p. 111 · EPUB c14.xhtml · [C26.cfStageCost](C26.lean#L3229)
+Checked inline · 14. Spread the mass before taking samples · PDF code p. 107 · EPUB c14.xhtml · [C26.cfStageCost](C26.lean#L3230)
 
 ```lean
 theorem cfStageCost (k : Nat) :
@@ -1752,7 +1752,7 @@ theorem cfStageCost (k : Nat) :
 
 If a row of r squared entries has each scaled entry bounded by B, its scaled row energy is at most rB. Thus a simultaneous entry event suffices for a row bound without further probability loss.
 
-Checked inline · 14. Spread the mass before taking samples · PDF code p. 112 · EPUB c14.xhtml · [C26.cfMixedRow](C26.lean#L3251)
+Checked inline · 14. Spread the mass before taking samples · PDF code p. 108 · EPUB c14.xhtml · [C26.cfMixedRow](C26.lean#L3252)
 
 ```lean
 theorem cfMixedRow (xs : List Nat) (B r : Nat)
@@ -1765,7 +1765,7 @@ theorem cfMixedRow (xs : List Nat) (B r : Nat)
 
 Take a subspace generated by r distinct coordinate axes. Compute every row energy of HₙDQ exactly for this Q, and compare with the all-ones input in the absence of D.
 
-Checked inline · 14. Spread the mass before taking samples · PDF code p. 113 · EPUB c14.xhtml · [C26.cfPeak](C26.lean#L3267)
+Checked inline · 14. Spread the mass before taking samples · PDF code p. 109 · EPUB c14.xhtml · [C26.cfPeak](C26.lean#L3268)
 
 ```lean
 theorem cfPeak :
@@ -1778,7 +1778,7 @@ theorem cfPeak :
 
 For n>0 let H be a flat real matrix of order n, so that every entry has square 1/n. Let Q have unit columns. For one row i and column j, the probability that nWᵢⱼ² exceeds a² is at most 2 exp(−a²/2) for a>0.
 
-Checked inline · 14. Spread the mass before taking samples · PDF code p. 114 · EPUB c14.xhtml · [C26.cfMixEntryTail](C26.lean#L3301)
+Checked inline · 14. Spread the mass before taking samples · PDF code p. 110 · EPUB c14.xhtml · [C26.cfMixEntryTail](C26.lean#L3302)
 
 ```lean
 theorem cfMixEntryTail (hn : 0 < n) (i : Fin n) (j : Fin r)
@@ -1787,23 +1787,23 @@ theorem cfMixEntryTail (hn : 0 < n) (i : Fin n) (j : Fin r)
       ≤ 2 * Real.exp (-(a^2) / 2)
 ```
 
-- Checked inside [C26.cfMixEntryTail / npos](C26.lean#L3308) · `: (0 : ℝ) < n`
-- Checked inside [C26.cfMixEntryTail / dsq](C26.lean#L3309) · `: d^2 = (n : ℝ)`
-- Checked inside [C26.cfMixEntryTail / xsq](C26.lean#L3310) · `(k : Fin n) : (x k)^2 = (Q k j)^2`
-- Checked inside [C26.cfMixEntryTail / xunit](C26.lean#L3313) · `: ∑ k, (x k)^2 = 1`
-- Checked inside [C26.cfMixEntryTail / y_eq](C26.lean#L3317) · `(ω : Ω) : Y ω = d * cfMixedEntry S H Q i j ω`
-- Checked inside [C26.cfMixEntryTail / y_sq](C26.lean#L3321) · `(ω : Ω) : (Y ω)^2 = (n : ℝ) * (cfMixedEntry S H Q i j ω)^2`
-- Checked inside [C26.cfMixEntryTail / sub](C26.lean#L3326) · `: {ω | a^2 < (n : ℝ) * (cfMixedEntry S H Q i j ω)^2} ⊆ U ∪ L`
-- Checked inside [C26.cfMixEntryTail / hU](C26.lean#L3332) · `: Y ω < a`
-- Checked inside [C26.cfMixEntryTail / hL](C26.lean#L3333) · `: -a < Y ω`
-- Checked inside [C26.cfMixEntryTail / habs](C26.lean#L3334) · `: |Y ω| < a`
-- Checked inside [C26.cfMixEntryTail / hs](C26.lean#L3335) · `:= (sq_lt_sq₀ (abs_nonneg _) ha.le).2 habs`
+- Checked inside [C26.cfMixEntryTail / npos](C26.lean#L3309) · `: (0 : ℝ) < n`
+- Checked inside [C26.cfMixEntryTail / dsq](C26.lean#L3310) · `: d^2 = (n : ℝ)`
+- Checked inside [C26.cfMixEntryTail / xsq](C26.lean#L3311) · `(k : Fin n) : (x k)^2 = (Q k j)^2`
+- Checked inside [C26.cfMixEntryTail / xunit](C26.lean#L3314) · `: ∑ k, (x k)^2 = 1`
+- Checked inside [C26.cfMixEntryTail / y_eq](C26.lean#L3318) · `(ω : Ω) : Y ω = d * cfMixedEntry S H Q i j ω`
+- Checked inside [C26.cfMixEntryTail / y_sq](C26.lean#L3322) · `(ω : Ω) : (Y ω)^2 = (n : ℝ) * (cfMixedEntry S H Q i j ω)^2`
+- Checked inside [C26.cfMixEntryTail / sub](C26.lean#L3327) · `: {ω | a^2 < (n : ℝ) * (cfMixedEntry S H Q i j ω)^2} ⊆ U ∪ L`
+- Checked inside [C26.cfMixEntryTail / hU](C26.lean#L3333) · `: Y ω < a`
+- Checked inside [C26.cfMixEntryTail / hL](C26.lean#L3334) · `: -a < Y ω`
+- Checked inside [C26.cfMixEntryTail / habs](C26.lean#L3335) · `: |Y ω| < a`
+- Checked inside [C26.cfMixEntryTail / hs](C26.lean#L3336) · `:= (sq_lt_sq₀ (abs_nonneg _) ha.le).2 habs`
 
 ## Proposition 14.6 · Control all entries on one draw.
 
 In the model of Lemma 14.5 with r columns, the probability that at least one scaled square exceeds a² is at most 2nr exp(−a²/2).
 
-Checked inline · 14. Spread the mass before taking samples · PDF code p. 115 · EPUB c14.xhtml · [C26.cfMixAllEntries](C26.lean#L3352)
+Checked inline · 14. Spread the mass before taking samples · PDF code p. 111 · EPUB c14.xhtml · [C26.cfMixAllEntries](C26.lean#L3353)
 
 ```lean
 theorem cfMixAllEntries (hn : 0 < n) (a : ℝ) (ha : 0 < a) :
@@ -1811,13 +1811,13 @@ theorem cfMixAllEntries (hn : 0 < n) (a : ℝ) (ha : 0 < a) :
       ≤ (2 * n * r : ℝ) * Real.exp (-(a^2) / 2)
 ```
 
-- Checked inside [C26.cfMixAllEntries / eql](C26.lean#L3358) · `: {ω | ∃ i j, a^2 < (n : ℝ) * (cfMixedEntry S H Q i j ω)^2} = ⋃ p, E p`
+- Checked inside [C26.cfMixAllEntries / eql](C26.lean#L3359) · `: {ω | ∃ i j, a^2 < (n : ℝ) * (cfMixedEntry S H Q i j ω)^2} = ⋃ p, E p`
 
 ## Theorem 14.7 · The largest mixed row.
 
 If n,r>0 and 0<γ<1, the probability that any scaled row energy n∑ⱼWᵢⱼ² exceeds 2r log(2nr/γ) is at most γ.
 
-Checked inline · 14. Spread the mass before taking samples · PDF code p. 116 · EPUB c14.xhtml · [C26.cfMixRowBudget](C26.lean#L3377)
+Checked inline · 14. Spread the mass before taking samples · PDF code p. 112 · EPUB c14.xhtml · [C26.cfMixRowBudget](C26.lean#L3378)
 
 ```lean
 theorem cfMixRowBudget (hn : 0 < n) (hr : 0 < r) (γ : ℝ) (hg : 0 < γ)
@@ -1826,27 +1826,27 @@ theorem cfMixRowBudget (hn : 0 < n) (hr : 0 < r) (γ : ℝ) (hg : 0 < γ)
       (n : ℝ) * ∑ j, (cfMixedEntry S H Q i j ω)^2} ≤ γ
 ```
 
-- Checked inside [C26.cfMixRowBudget / npos](C26.lean#L3382) · `: (0 : ℝ) < n`
-- Checked inside [C26.cfMixRowBudget / rpos](C26.lean#L3383) · `: (0 : ℝ) < r`
-- Checked inside [C26.cfMixRowBudget / n1](C26.lean#L3384) · `: (1 : ℝ) ≤ n`
-- Checked inside [C26.cfMixRowBudget / r1](C26.lean#L3385) · `: (1 : ℝ) ≤ r`
-- Checked inside [C26.cfMixRowBudget / Npos](C26.lean#L3387) · `: 0 < N`
-- Checked inside [C26.cfMixRowBudget / hN](C26.lean#L3388) · `: 1 < N / γ`
-- Checked inside [C26.cfMixRowBudget / log_pos](C26.lean#L3395) · `:= Real.log_pos hN`
-- Checked inside [C26.cfMixRowBudget / ha](C26.lean#L3396) · `: 0 < a`
-- Checked inside [C26.cfMixRowBudget / ha_sq](C26.lean#L3397) · `: a^2 = 2 * Real.log (N / γ)`
-- Checked inside [C26.cfMixRowBudget / sub](C26.lean#L3399) · `: {ω | ∃ i, (2 * r : ℝ) * Real.log (2 * n * r / γ) < (n : ℝ) * ∑ j, (cfMixedEntry S H Q i j ω)^2} ⊆ {ω | ∃ i j, a^2 < (n : ℝ) * (cfMixedEntry S H Q i j ω)^2}`
-- Checked inside [C26.cfMixRowBudget / each](C26.lean#L3405) · `(j : Fin r) : (n : ℝ) * (cfMixedEntry S H Q i j ω)^2 ≤ a^2`
-- Checked inside [C26.cfMixRowBudget / hsum](C26.lean#L3408) · `:= Finset.sum_le_sum (s := Finset.univ) (fun j _ => each j)`
-- Checked inside [C26.cfMixRowBudget / Htail](C26.lean#L3416) · `:= cfMixAllEntries S meas ind law H Q flat unit hn a ha`
-- Checked inside [C26.cfMixRowBudget / exp_eq](C26.lean#L3417) · `: Real.exp (-(a^2) / 2) = (N / γ)⁻¹`
-- Checked inside [C26.cfMixRowBudget / exponent](C26.lean#L3418) · `: -(2 * Real.log (N / γ)) / 2 = -Real.log (N / γ)`
+- Checked inside [C26.cfMixRowBudget / npos](C26.lean#L3383) · `: (0 : ℝ) < n`
+- Checked inside [C26.cfMixRowBudget / rpos](C26.lean#L3384) · `: (0 : ℝ) < r`
+- Checked inside [C26.cfMixRowBudget / n1](C26.lean#L3385) · `: (1 : ℝ) ≤ n`
+- Checked inside [C26.cfMixRowBudget / r1](C26.lean#L3386) · `: (1 : ℝ) ≤ r`
+- Checked inside [C26.cfMixRowBudget / Npos](C26.lean#L3388) · `: 0 < N`
+- Checked inside [C26.cfMixRowBudget / hN](C26.lean#L3389) · `: 1 < N / γ`
+- Checked inside [C26.cfMixRowBudget / log_pos](C26.lean#L3396) · `:= Real.log_pos hN`
+- Checked inside [C26.cfMixRowBudget / ha](C26.lean#L3397) · `: 0 < a`
+- Checked inside [C26.cfMixRowBudget / ha_sq](C26.lean#L3398) · `: a^2 = 2 * Real.log (N / γ)`
+- Checked inside [C26.cfMixRowBudget / sub](C26.lean#L3400) · `: {ω | ∃ i, (2 * r : ℝ) * Real.log (2 * n * r / γ) < (n : ℝ) * ∑ j, (cfMixedEntry S H Q i j ω)^2} ⊆ {ω | ∃ i j, a^2 < (n : ℝ) * (cfMixedEntry S H Q i j ω)^2}`
+- Checked inside [C26.cfMixRowBudget / each](C26.lean#L3406) · `(j : Fin r) : (n : ℝ) * (cfMixedEntry S H Q i j ω)^2 ≤ a^2`
+- Checked inside [C26.cfMixRowBudget / hsum](C26.lean#L3409) · `:= Finset.sum_le_sum (s := Finset.univ) (fun j _ => each j)`
+- Checked inside [C26.cfMixRowBudget / Htail](C26.lean#L3417) · `:= cfMixAllEntries S meas ind law H Q flat unit hn a ha`
+- Checked inside [C26.cfMixRowBudget / exp_eq](C26.lean#L3418) · `: Real.exp (-(a^2) / 2) = (N / γ)⁻¹`
+- Checked inside [C26.cfMixRowBudget / exponent](C26.lean#L3419) · `: -(2 * Real.log (N / γ)) / 2 = -Real.log (N / γ)`
 
 ## Lemma 14.8 · The support of a fair sign.
 
 A real random variable with the fair two-point law at 1 and −1 has square one almost surely.
 
-Checked inline · 14. Spread the mass before taking samples · PDF code p. 117 · EPUB c14.xhtml · [C26.cfMixSignsSquare](C26.lean#L3444)
+Checked inline · 14. Spread the mass before taking samples · PDF code p. 113 · EPUB c14.xhtml · [C26.cfMixSignsSquare](C26.lean#L3445)
 
 ```lean
 theorem cfMixSignsSquare {Ω : Type*} [MeasurableSpace Ω]
@@ -1855,14 +1855,14 @@ theorem cfMixSignsSquare {Ω : Type*} [MeasurableSpace Ω]
     ∀ᵐ ω ∂μ, (S ω)^2 = 1
 ```
 
-- Checked inside [C26.cfMixSignsSquare / sq_meas](C26.lean#L3449) · `: Measurable (fun x : ℝ => x^2)`
-- Checked inside [C26.cfMixSignsSquare / good](C26.lean#L3451) · `: MeasurableSet {x : ℝ | x^2 = 1}`
+- Checked inside [C26.cfMixSignsSquare / sq_meas](C26.lean#L3450) · `: Measurable (fun x : ℝ => x^2)`
+- Checked inside [C26.cfMixSignsSquare / good](C26.lean#L3452) · `: MeasurableSet {x : ℝ | x^2 = 1}`
 
 ## Proposition 14.9 · Preserve all column inner products.
 
 Let the columns of H be orthonormal and let every sign sₖ satisfy sₖ²=1. The column Gram matrix of H D Q is the column Gram matrix of Q. The claim holds for any real input matrix Q.
 
-Checked inline · 14. Spread the mass before taking samples · PDF code p. 118 · EPUB c14.xhtml · [C26.cfMixGram](C26.lean#L3466)
+Checked inline · 14. Spread the mass before taking samples · PDF code p. 114 · EPUB c14.xhtml · [C26.cfMixGram](C26.lean#L3467)
 
 ```lean
 theorem cfMixGram (H : Fin n → Fin n → ℝ) (Q : Fin n → Fin r → ℝ)
@@ -1873,13 +1873,13 @@ theorem cfMixGram (H : Fin n → Fin n → ℝ) (Q : Fin n → Fin r → ℝ)
     ∑ i, W i a * W i b = ∑ k, Q k a * Q k b
 ```
 
-- Checked inside [C26.cfMixGram / diag](C26.lean#L3497) · `: (if k = k then (1 : ℝ) else 0) = 1`
+- Checked inside [C26.cfMixGram / diag](C26.lean#L3498) · `: (if k = k then (1 : ℝ) else 0) = 1`
 
 ## Corollary 14.10 · Isometry on the same random draw.
 
 If every diagonal entry has the fair sign law and H has orthonormal columns, the mixed column Gram matrix equals the original one almost surely.
 
-Checked inline · 14. Spread the mass before taking samples · PDF code p. 119 · EPUB c14.xhtml · [C26.cfMixGramAE](C26.lean#L3513)
+Checked inline · 14. Spread the mass before taking samples · PDF code p. 115 · EPUB c14.xhtml · [C26.cfMixGramAE](C26.lean#L3514)
 
 ```lean
 theorem cfMixGramAE {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
@@ -1893,13 +1893,13 @@ theorem cfMixGramAE {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
             (∑ k, H i k * (S k ω * Q k b))) = ∑ k, Q k a * Q k b
 ```
 
-- Checked inside [C26.cfMixGramAE / squares](C26.lean#L3522) · `: ∀ᵐ ω ∂μ, ∀ k, (S k ω)^2 = 1`
+- Checked inside [C26.cfMixGramAE / squares](C26.lean#L3523) · `: ∀ᵐ ω ∂μ, ∀ k, (S k ω)^2 = 1`
 
 ## Lemma 14.11 · The sum of squared readings.
 
 If W has orthonormal columns, the sum of the squares of its readings on any real vector v equals the sum of the squares of the coordinates of v.
 
-Checked inline · 14. Spread the mass before taking samples · PDF code p. 119 · EPUB c14.xhtml · [C26.cfSampleFrameEnergy](C26.lean#L3533)
+Checked inline · 14. Spread the mass before taking samples · PDF code p. 115 · EPUB c14.xhtml · [C26.cfSampleFrameEnergy](C26.lean#L3534)
 
 ```lean
 theorem cfSampleFrameEnergy {n r : ℕ} (W : Fin n → Fin r → ℝ)
@@ -1913,7 +1913,7 @@ theorem cfSampleFrameEnergy {n r : ℕ} (W : Fin n → Fin r → ℝ)
 
 Every row of a real matrix with orthonormal columns has squared length at most one.
 
-Checked inline · 14. Spread the mass before taking samples · PDF code p. 120 · EPUB c14.xhtml · [C26.cfMixRowCap](C26.lean#L3572)
+Checked inline · 14. Spread the mass before taking samples · PDF code p. 116 · EPUB c14.xhtml · [C26.cfMixRowCap](C26.lean#L3573)
 
 ```lean
 theorem cfMixRowCap (W : Fin n → Fin r → ℝ)
@@ -1921,17 +1921,17 @@ theorem cfMixRowCap (W : Fin n → Fin r → ℝ)
     (i : Fin n) : ∑ j, (W i j)^2 ≤ 1
 ```
 
-- Checked inside [C26.cfMixRowCap / p_energy](C26.lean#L3579) · `: ∑ k, (p k)^2 = E`
-- Checked inside [C26.cfMixRowCap / self](C26.lean#L3581) · `: p i = E`
-- Checked inside [C26.cfMixRowCap / hsquare](C26.lean#L3583) · `: E^2 ≤ E`
-- Checked inside [C26.cfMixRowCap / hE](C26.lean#L3591) · `: 1 < E`
-- Checked inside [C26.cfMixRowCap / hmul](C26.lean#L3592) · `:= mul_pos (show 0 < E by linarith) (show 0 < E - 1 by linarith)`
+- Checked inside [C26.cfMixRowCap / p_energy](C26.lean#L3580) · `: ∑ k, (p k)^2 = E`
+- Checked inside [C26.cfMixRowCap / self](C26.lean#L3582) · `: p i = E`
+- Checked inside [C26.cfMixRowCap / hsquare](C26.lean#L3584) · `: E^2 ≤ E`
+- Checked inside [C26.cfMixRowCap / hE](C26.lean#L3592) · `: 1 < E`
+- Checked inside [C26.cfMixRowCap / hmul](C26.lean#L3593) · `:= mul_pos (show 0 < E by linarith) (show 0 < E - 1 by linarith)`
 
 ## Corollary 14.13 · How much energy is available.
 
 If W has r unit columns, the sum of the squared lengths of its rows is r.
 
-Checked inline · 14. Spread the mass before taking samples · PDF code p. 121 · EPUB c14.xhtml · [C26.cfMixTotalEnergy](C26.lean#L3602)
+Checked inline · 14. Spread the mass before taking samples · PDF code p. 117 · EPUB c14.xhtml · [C26.cfMixTotalEnergy](C26.lean#L3603)
 
 ```lean
 theorem cfMixTotalEnergy (W : Fin n → Fin r → ℝ)
@@ -1944,7 +1944,7 @@ theorem cfMixTotalEnergy (W : Fin n → Fin r → ℝ)
 
 Let H have order n and every entry square 1/n. Select r distinct coordinate columns and multiply each selected column by a sign with square one. For every row the squared length is r/n.
 
-Checked inline · 14. Spread the mass before taking samples · PDF code p. 121 · EPUB c14.xhtml · [C26.cfMixCoordinateFlat](C26.lean#L3615)
+Checked inline · 14. Spread the mass before taking samples · PDF code p. 117 · EPUB c14.xhtml · [C26.cfMixCoordinateFlat](C26.lean#L3616)
 
 ```lean
 theorem cfMixCoordinateFlat (H : Fin n → Fin n → ℝ)
@@ -1958,21 +1958,21 @@ theorem cfMixCoordinateFlat (H : Fin n → Fin n → ℝ)
 
 Suppose u,v are nonnegative reals and u−v≤u/2. Then u²≤4v². For a row reading, u is the row norm and v is the absolute reading in the chosen nearby direction.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 122 · EPUB c15.xhtml · [C26.cfLinearNet](C26.lean#L3644)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 118 · EPUB c15.xhtml · [C26.cfLinearNet](C26.lean#L3645)
 
 ```lean
 theorem cfLinearNet (u v : ℝ) (hu : 0 ≤ u) (h : u-v ≤ u/2) :
     u^2 ≤ 4*v^2
 ```
 
-- Checked inside [C26.cfLinearNet / hle](C26.lean#L3646) · `: u ≤ 2*v`
-- Checked inside [C26.cfLinearNet / hsq](C26.lean#L3647) · `:= (sq_le_sq₀ hu (hu.trans hle)).2 hle`
+- Checked inside [C26.cfLinearNet / hle](C26.lean#L3647) · `: u ≤ 2*v`
+- Checked inside [C26.cfLinearNet / hsq](C26.lean#L3648) · `:= (sq_le_sq₀ hu (hu.trans hle)).2 hle`
 
 ## Exercise 15.2 · Catch a missing factor.
 
 Let W have one column with four entries all equal to 1/2. For a positive number m of reads with replacement, compute the squared sketch norm on the unit coefficient 1, first with √(4/m) and then with √(1/m).
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 123 · EPUB c15.xhtml · [C26.cfNormalization](C26.lean#L3656)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 119 · EPUB c15.xhtml · [C26.cfNormalization](C26.lean#L3657)
 
 ```lean
 theorem cfNormalization {m : ℕ} (hm : 0 < m) (pick : Fin m → Fin 4) :
@@ -1981,14 +1981,14 @@ theorem cfNormalization {m : ℕ} (hm : 0 < m) (pick : Fin m → Fin 4) :
     (∑ k, (Real.sqrt (1/(m:ℝ)) * row (pick k))^2) = 1/4
 ```
 
-- Checked inside [C26.cfNormalization / mh](C26.lean#L3660) · `: 0 < (m:ℝ)`
-- Checked inside [C26.cfNormalization / constant](C26.lean#L3661) · `(c : ℝ) (hc : 0 ≤ c) : (∑ _k : Fin m, (Real.sqrt (c/(m:ℝ)) * (1/2))^2) = c/4`
+- Checked inside [C26.cfNormalization / mh](C26.lean#L3661) · `: 0 < (m:ℝ)`
+- Checked inside [C26.cfNormalization / constant](C26.lean#L3662) · `(c : ℝ) (hc : 0 ≤ c) : (∑ _k : Fin m, (Real.sqrt (c/(m:ℝ)) * (1/2))^2) = c/4`
 
 ## Proposition 15.3 · A conditional count.
 
 Among q first-stage labels and t continuations per label, suppose h first-stage labels are bad. For each remaining label at most b of its continuations fail. The total count is at most ht+(q−h)b, which is at most ht+qb.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 123 · EPUB c15.xhtml · [C26.cfConditional](C26.lean#L3676)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 119 · EPUB c15.xhtml · [C26.cfConditional](C26.lean#L3677)
 
 ```lean
 theorem cfConditional {q t : ℕ} (bad : Finset (Fin q)) (b : ℕ)
@@ -1997,15 +1997,15 @@ theorem cfConditional {q t : ℕ} (bad : Finset (Fin q)) (b : ℕ)
       bad.card*t+(q-bad.card)*b ≤ bad.card*t+q*b
 ```
 
-- Checked inside [C26.cfConditional / hsub](C26.lean#L3681) · `: bad ⊆ Finset.univ`
-- Checked inside [C26.cfConditional / bad_sum](C26.lean#L3682) · `: (∑ i ∈ bad, (F i).card) ≤ bad.card*t`
-- Checked inside [C26.cfConditional / good_sum](C26.lean#L3687) · `: (∑ i ∈ Finset.univ \ bad, (F i).card) ≤ (q-bad.card)*b`
+- Checked inside [C26.cfConditional / hsub](C26.lean#L3682) · `: bad ⊆ Finset.univ`
+- Checked inside [C26.cfConditional / bad_sum](C26.lean#L3683) · `: (∑ i ∈ bad, (F i).card) ≤ bad.card*t`
+- Checked inside [C26.cfConditional / good_sum](C26.lean#L3688) · `: (∑ i ∈ Finset.univ \ bad, (F i).card) ≤ (q-bad.card)*b`
 
 ## Exercise 15.4 · Compare two confidence budgets.
 
 For γ=β=1/100 compute γ+(1−γ)β and compare it with 1/50.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 124 · EPUB c15.xhtml · [C26.cfTwoFailures](C26.lean#L3705)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 120 · EPUB c15.xhtml · [C26.cfTwoFailures](C26.lean#L3706)
 
 ```lean
 theorem cfTwoFailures :
@@ -2018,7 +2018,7 @@ theorem cfTwoFailures :
 
 If W has n>0 rows and r orthonormal columns, a row attains the maximum squared length. Write B for n times this maximum. Then r≤B≤n.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 124 · EPUB c15.xhtml · [C26.cfSampleMaximumNormalizedRow](C26.lean#L3722)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 120 · EPUB c15.xhtml · [C26.cfSampleMaximumNormalizedRow](C26.lean#L3723)
 
 ```lean
 theorem cfSampleMaximumNormalizedRow {n r : ℕ} (hn : 0 < n)
@@ -2029,15 +2029,15 @@ theorem cfSampleMaximumNormalizedRow {n r : ℕ} (hn : 0 < n)
       (r:ℝ) ≤ (n:ℝ)*∑ j, (W i j)^2 ∧ (n:ℝ)*∑ j, (W i j)^2 ≤ n
 ```
 
-- Checked inside [C26.cfSampleMaximumNormalizedRow / nonempty](C26.lean#L3729) · `: (Finset.univ : Finset (Fin n)).Nonempty`
-- Checked inside [C26.cfSampleMaximumNormalizedRow / columns](C26.lean#L3734) · `(j : Fin r) : ∑ i, (W i j)^2 = 1`
-- Checked inside [C26.cfSampleMaximumNormalizedRow / cap](C26.lean#L3740) · `:= C26.cfMixRowCap W orth i`
+- Checked inside [C26.cfSampleMaximumNormalizedRow / nonempty](C26.lean#L3730) · `: (Finset.univ : Finset (Fin n)).Nonempty`
+- Checked inside [C26.cfSampleMaximumNormalizedRow / columns](C26.lean#L3735) · `(j : Fin r) : ∑ i, (W i j)^2 = 1`
+- Checked inside [C26.cfSampleMaximumNormalizedRow / cap](C26.lean#L3741) · `:= C26.cfMixRowCap W orth i`
 
 ## Corollary 15.6 · A half-net of controlled size.
 
 In an r-dimensional real normed space a half-net on the unit sphere exists with at most 5ʳ members.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 125 · EPUB c15.xhtml · [C26.cfHalfNet](C26.lean#L3757)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 121 · EPUB c15.xhtml · [C26.cfHalfNet](C26.lean#L3758)
 
 ```lean
 theorem cfHalfNet :
@@ -2051,21 +2051,21 @@ theorem cfHalfNet :
 
 If x and y are unit vectors in a real inner-product space and d(x,y)≤1/2, then ⟨x,y⟩≥7/8.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 125 · EPUB c15.xhtml · [C26.cfSampleUnitInner](C26.lean#L3778)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 121 · EPUB c15.xhtml · [C26.cfSampleUnitInner](C26.lean#L3779)
 
 ```lean
 theorem cfSampleUnitInner (x y : F) (hx : ‖x‖ = 1) (hy : ‖y‖ = 1)
     (near : dist x y ≤ 1/2) : 7/8 ≤ ⟪x,y⟫_ℝ
 ```
 
-- Checked inside [C26.cfSampleUnitInner / h](C26.lean#L3780) · `:= norm_sub_sq_real x y`
-- Checked inside [C26.cfSampleUnitInner / hsq](C26.lean#L3783) · `:= (sq_le_sq₀ (norm_nonneg (x-y)) (by norm_num)).2 near`
+- Checked inside [C26.cfSampleUnitInner / h](C26.lean#L3781) · `:= norm_sub_sq_real x y`
+- Checked inside [C26.cfSampleUnitInner / hsq](C26.lean#L3784) · `:= (sq_le_sq₀ (norm_nonneg (x-y)) (by norm_num)).2 near`
 
 ## Proposition 15.8 · Capture a row by one reading.
 
 For each nonzero vector w and each half-net on the unit sphere, a member y has 49‖w‖²≤64⟨w,y⟩².
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 126 · EPUB c15.xhtml · [C26.cfSampleHalfCapture](C26.lean#L3792)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 122 · EPUB c15.xhtml · [C26.cfSampleHalfCapture](C26.lean#L3793)
 
 ```lean
 theorem cfSampleHalfCapture (v : F) (hv : v ≠ 0) (s : Finset F)
@@ -2074,19 +2074,19 @@ theorem cfSampleHalfCapture (v : F) (hv : v ≠ 0) (s : Finset F)
     ∃ y ∈ s, 49 * ‖v‖^2 ≤ 64 * ⟪v,y⟫_ℝ^2
 ```
 
-- Checked inside [C26.cfSampleHalfCapture / hx](C26.lean#L3797) · `: ‖x‖ = 1`
-- Checked inside [C26.cfSampleHalfCapture / h](C26.lean#L3800) · `:= cfSampleUnitInner x y hx (unit y hy) hxy`
-- Checked inside [C26.cfSampleHalfCapture / scale](C26.lean#L3801) · `: ‖v‖ • x = v`
-- Checked inside [C26.cfSampleHalfCapture / inner_scale](C26.lean#L3802) · `: ⟪v,y⟫_ℝ = ‖v‖ * ⟪x,y⟫_ℝ`
-- Checked inside [C26.cfSampleHalfCapture / lower](C26.lean#L3806) · `: (7/8)*‖v‖ ≤ ‖v‖ * ⟪x,y⟫_ℝ`
-- Checked inside [C26.cfSampleHalfCapture / left_nonneg](C26.lean#L3809) · `: 0 ≤ (7/8:ℝ)*‖v‖`
-- Checked inside [C26.cfSampleHalfCapture / hs](C26.lean#L3810) · `:= (sq_le_sq₀ left_nonneg (left_nonneg.trans lower)).2 lower`
+- Checked inside [C26.cfSampleHalfCapture / hx](C26.lean#L3798) · `: ‖x‖ = 1`
+- Checked inside [C26.cfSampleHalfCapture / h](C26.lean#L3801) · `:= cfSampleUnitInner x y hx (unit y hy) hxy`
+- Checked inside [C26.cfSampleHalfCapture / scale](C26.lean#L3802) · `: ‖v‖ • x = v`
+- Checked inside [C26.cfSampleHalfCapture / inner_scale](C26.lean#L3803) · `: ⟪v,y⟫_ℝ = ‖v‖ * ⟪x,y⟫_ℝ`
+- Checked inside [C26.cfSampleHalfCapture / lower](C26.lean#L3807) · `: (7/8)*‖v‖ ≤ ‖v‖ * ⟪x,y⟫_ℝ`
+- Checked inside [C26.cfSampleHalfCapture / left_nonneg](C26.lean#L3810) · `: 0 ≤ (7/8:ℝ)*‖v‖`
+- Checked inside [C26.cfSampleHalfCapture / hs](C26.lean#L3811) · `:= (sq_le_sq₀ left_nonneg (left_nonneg.trans lower)).2 lower`
 
 ## Example 15.9 · Equality for a pair.
 
 In five dimensions there are two unit vectors at distance 1/2 whose inner product is 7/8.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 126 · EPUB c15.xhtml · [C26.cfSampleHalfCaptureSharp](C26.lean#L3819)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 122 · EPUB c15.xhtml · [C26.cfSampleHalfCaptureSharp](C26.lean#L3820)
 
 ```lean
 theorem cfSampleHalfCaptureSharp :
@@ -2094,15 +2094,15 @@ theorem cfSampleHalfCaptureSharp :
       ‖x‖ = 1 ∧ ‖y‖ = 1 ∧ dist x y = 1/2 ∧ ⟪x,y⟫_ℝ = 7/8
 ```
 
-- Checked inside [C26.cfSampleHalfCaptureSharp / hx](C26.lean#L3828) · `: ‖x‖ = 1`
-- Checked inside [C26.cfSampleHalfCaptureSharp / hy](C26.lean#L3832) · `: ‖y‖ = 1`
-- Checked inside [C26.cfSampleHalfCaptureSharp / hin](C26.lean#L3836) · `: ⟪x,y⟫_ℝ = 7/8`
+- Checked inside [C26.cfSampleHalfCaptureSharp / hx](C26.lean#L3829) · `: ‖x‖ = 1`
+- Checked inside [C26.cfSampleHalfCaptureSharp / hy](C26.lean#L3833) · `: ‖y‖ = 1`
+- Checked inside [C26.cfSampleHalfCaptureSharp / hin](C26.lean#L3837) · `: ⟪x,y⟫_ℝ = 7/8`
 
 ## Theorem 15.10 · A directional bound for all mixed rows.
 
 Let n>0. Let H be flat with entry squares 1/n, let Q have r orthonormal columns, and form W=HDQ with the independent fair signs of Chapter 14. For 0<γ<1 the probability that some scaled row energy exceeds (128/49)log(2n5ʳ/γ) is at most γ.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 128 · EPUB c15.xhtml · [C26.cfSampleMixedRowsHalfnet](C26.lean#L3860)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 123 · EPUB c15.xhtml · [C26.cfSampleMixedRowsHalfnet](C26.lean#L3861)
 
 ```lean
 theorem cfSampleMixedRowsHalfnet {X : Type*} [MeasurableSpace X] {μ :
@@ -2121,32 +2121,32 @@ theorem cfSampleMixedRowsHalfnet {X : Type*} [MeasurableSpace X] {μ :
         (n:ℝ) * ∑ j, (C26.cfMixedEntry S H Q i j x)^2} ≤ γ
 ```
 
-- Checked inside [C26.cfSampleMixedRowsHalfnet / prob](C26.lean#L3875) · `: IsProbabilityMeasure μ`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / card](C26.lean#L3878) · `: s.card ≤ 5^r`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / n1](C26.lean#L3880) · `: (1:ℝ) ≤ n`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / p1](C26.lean#L3881) · `: (1:ℝ) ≤ 5^r`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / hD](C26.lean#L3882) · `: 1 < D/γ`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / d2](C26.lean#L3884) · `: (2:ℝ) ≤ D`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / logpos](C26.lean#L3888) · `:= Real.log_pos hD`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / a0](C26.lean#L3890) · `: 0 < a`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / asq](C26.lean#L3891) · `: a^2 = 2 * Real.log (D/γ)`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / reading](C26.lean#L3895) · `(x i y) : ⟪w x i,y⟫_ℝ = C26.cfMixedEntry S H (coeff y) i 0 x`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / each](C26.lean#L3910) · `(i) (y) (hy : y ∈ s) : μ.real (A i y) ≤ 2*Real.exp (-(a^2)/2)`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / single](C26.lean#L3912) · `(_ : Fin 1) : ∑ k, (coeff y k 0)^2 = 1`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / h](C26.lean#L3916) · `:= C26.cfMixEntryTail S sm si sl H (coeff y) flat single hn i 0 a a0`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / sub](C26.lean#L3919) · `: {x | ∃ i, (128/49:ℝ)*Real.log (2*n*5^r/γ) < (n:ℝ) * ∑ j, (C26.cfMixedEntry S H Q i j x)^2} ⊆ ⋃ i, ⋃ y ∈ s, A i y`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / energy](C26.lean#L3925) · `: ‖w x i‖^2 = ∑ j, (C26.cfMixedEntry S H Q i j x)^2`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / wn](C26.lean#L3932) · `: w x i ≠ 0`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / h](C26.lean#L3937) · `:= mul_le_mul_of_nonneg_left hyn (Nat.cast_nonneg n : (0:ℝ) ≤ n)`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / exp_eq](C26.lean#L3942) · `: Real.exp (-(a^2)/2) = (D/γ)⁻¹`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / castcard](C26.lean#L3958) · `: (s.card:ℝ) ≤ (5:ℝ)^r`
-- Checked inside [C26.cfSampleMixedRowsHalfnet / Dne](C26.lean#L3964) · `: D ≠ 0`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / prob](C26.lean#L3876) · `: IsProbabilityMeasure μ`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / card](C26.lean#L3879) · `: s.card ≤ 5^r`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / n1](C26.lean#L3881) · `: (1:ℝ) ≤ n`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / p1](C26.lean#L3882) · `: (1:ℝ) ≤ 5^r`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / hD](C26.lean#L3883) · `: 1 < D/γ`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / d2](C26.lean#L3885) · `: (2:ℝ) ≤ D`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / logpos](C26.lean#L3889) · `:= Real.log_pos hD`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / a0](C26.lean#L3891) · `: 0 < a`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / asq](C26.lean#L3892) · `: a^2 = 2 * Real.log (D/γ)`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / reading](C26.lean#L3896) · `(x i y) : ⟪w x i,y⟫_ℝ = C26.cfMixedEntry S H (coeff y) i 0 x`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / each](C26.lean#L3911) · `(i) (y) (hy : y ∈ s) : μ.real (A i y) ≤ 2*Real.exp (-(a^2)/2)`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / single](C26.lean#L3913) · `(_ : Fin 1) : ∑ k, (coeff y k 0)^2 = 1`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / h](C26.lean#L3917) · `:= C26.cfMixEntryTail S sm si sl H (coeff y) flat single hn i 0 a a0`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / sub](C26.lean#L3920) · `: {x | ∃ i, (128/49:ℝ)*Real.log (2*n*5^r/γ) < (n:ℝ) * ∑ j, (C26.cfMixedEntry S H Q i j x)^2} ⊆ ⋃ i, ⋃ y ∈ s, A i y`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / energy](C26.lean#L3926) · `: ‖w x i‖^2 = ∑ j, (C26.cfMixedEntry S H Q i j x)^2`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / wn](C26.lean#L3933) · `: w x i ≠ 0`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / h](C26.lean#L3938) · `:= mul_le_mul_of_nonneg_left hyn (Nat.cast_nonneg n : (0:ℝ) ≤ n)`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / exp_eq](C26.lean#L3943) · `: Real.exp (-(a^2)/2) = (D/γ)⁻¹`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / castcard](C26.lean#L3959) · `: (s.card:ℝ) ≤ (5:ℝ)^r`
+- Checked inside [C26.cfSampleMixedRowsHalfnet / Dne](C26.lean#L3965) · `: D ≠ 0`
 
 ## Lemma 15.11 · Integrate a uniform row index.
 
 For a uniformly distributed index I among n labels, the expectation of any real reading f(I) is the sum of the n readings divided by n. The formal identity also uses zero for both sides under the zero measure at n=0.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 130 · EPUB c15.xhtml · [C26.cfSampleUniformAverage](C26.lean#L3979)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 126 · EPUB c15.xhtml · [C26.cfSampleUniformAverage](C26.lean#L3980)
 
 ```lean
 theorem cfSampleUniformAverage {n : ℕ}
@@ -2155,14 +2155,14 @@ theorem cfSampleUniformAverage {n : ℕ}
     (∫ ω, f (I ω) ∂μ) = (∑ i, f i) / (n:ℝ)
 ```
 
-- Checked inside [C26.cfSampleUniformAverage / fmeas](C26.lean#L3983) · `: Measurable f`
-- Checked inside [C26.cfSampleUniformAverage / law_eq](C26.lean#L3984) · `: (uniformOn (Set.univ : Set (Fin n))) = (n:ENNReal)⁻¹ • Measure.count`
+- Checked inside [C26.cfSampleUniformAverage / fmeas](C26.lean#L3984) · `: Measurable f`
+- Checked inside [C26.cfSampleUniformAverage / law_eq](C26.lean#L3985) · `: (uniformOn (Set.univ : Set (Fin n))) = (n:ENNReal)⁻¹ • Measure.count`
 
 ## Lemma 15.12 · The sample scale.
 
 For m reads fₖ, the sum of the squares of √(n/m)fₖ equals the sum of n fₖ² divided by m. Here n and m are nonnegative integers, and at m=0 the empty sum is zero.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 131 · EPUB c15.xhtml · [C26.cfSampleNormalizedSampleEnergy](C26.lean#L4000)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 126 · EPUB c15.xhtml · [C26.cfSampleNormalizedSampleEnergy](C26.lean#L4001)
 
 ```lean
 theorem cfSampleNormalizedSampleEnergy {n m : ℕ}
@@ -2176,7 +2176,7 @@ theorem cfSampleNormalizedSampleEnergy {n m : ℕ}
 
 For B>0, 0≤y≤B and real s, exp(sy/B)≤1+(exp(s)−1)y/B.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 131 · EPUB c15.xhtml · [C26.cfSampleChord](C26.lean#L4016)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 127 · EPUB c15.xhtml · [C26.cfSampleChord](C26.lean#L4017)
 
 ```lean
 theorem cfSampleChord (B : ℝ) (hB : 0 < B) (s y : ℝ)
@@ -2184,15 +2184,15 @@ theorem cfSampleChord (B : ℝ) (hB : 0 < B) (s y : ℝ)
     Real.exp (s*y/B) ≤ 1 + (Real.exp s - 1)/B*y
 ```
 
-- Checked inside [C26.cfSampleChord / hu](C26.lean#L4020) · `: 0 ≤ u`
-- Checked inside [C26.cfSampleChord / huv](C26.lean#L4021) · `: u ≤ 1`
-- Checked inside [C26.cfSampleChord / h](C26.lean#L4022) · `:= convexOn_exp.2 (Set.mem_univ (0:ℝ)) (Set.mem_univ s) (show 0 ≤ 1-u by linarith) hu (show 1-u+u = 1 by ring)`
+- Checked inside [C26.cfSampleChord / hu](C26.lean#L4021) · `: 0 ≤ u`
+- Checked inside [C26.cfSampleChord / huv](C26.lean#L4022) · `: u ≤ 1`
+- Checked inside [C26.cfSampleChord / h](C26.lean#L4023) · `:= convexOn_exp.2 (Set.mem_univ (0:ℝ)) (Set.mem_univ s) (show 0 ≤ 1-u by linarith) hu (show 1-u+u = 1 by ring)`
 
 ## Proposition 15.14 · One bounded reading.
 
 If Y is measurable, lies between zero and B almost surely with B>0, and has expectation one on a probability space, then exp(sY/B) is integrable and its expectation is at most exp((exp(s)−1)/B) for every real s.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 132 · EPUB c15.xhtml · [C26.cfSampleBoundedMgf](C26.lean#L4043)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 127 · EPUB c15.xhtml · [C26.cfSampleBoundedMgf](C26.lean#L4044)
 
 ```lean
 theorem cfSampleBoundedMgf [IsProbabilityMeasure μ] (B : ℝ) (hB : 0 <
@@ -2204,20 +2204,20 @@ theorem cfSampleBoundedMgf [IsProbabilityMeasure μ] (B : ℝ) (hB : 0 <
       (∫ ω, Real.exp (s*Y ω/B) ∂μ) ≤ Real.exp ((Real.exp s-1)/B)
 ```
 
-- Checked inside [C26.cfSampleBoundedMgf / Fmeas](C26.lean#L4052) · `: Measurable F`
-- Checked inside [C26.cfSampleBoundedMgf / intY](C26.lean#L4055) · `: Integrable Y μ`
-- Checked inside [C26.cfSampleBoundedMgf / intF](C26.lean#L4060) · `: Integrable F μ`
-- Checked inside [C26.cfSampleBoundedMgf / b](C26.lean#L4063) · `:= cfSampleChord B hB s (Y ω) hw.1 hw.2`
-- Checked inside [C26.cfSampleBoundedMgf / u0](C26.lean#L4064) · `: 0 ≤ Y ω/B`
-- Checked inside [C26.cfSampleBoundedMgf / u1](C26.lean#L4065) · `: Y ω/B ≤ 1`
-- Checked inside [C26.cfSampleBoundedMgf / p](C26.lean#L4066) · `:= mul_le_mul_of_nonneg_right u1 (Real.exp_pos s).le`
-- Checked inside [C26.cfSampleBoundedMgf / intc](C26.lean#L4073) · `: Integrable (fun ω => c*Y ω) μ`
+- Checked inside [C26.cfSampleBoundedMgf / Fmeas](C26.lean#L4053) · `: Measurable F`
+- Checked inside [C26.cfSampleBoundedMgf / intY](C26.lean#L4056) · `: Integrable Y μ`
+- Checked inside [C26.cfSampleBoundedMgf / intF](C26.lean#L4061) · `: Integrable F μ`
+- Checked inside [C26.cfSampleBoundedMgf / b](C26.lean#L4064) · `:= cfSampleChord B hB s (Y ω) hw.1 hw.2`
+- Checked inside [C26.cfSampleBoundedMgf / u0](C26.lean#L4065) · `: 0 ≤ Y ω/B`
+- Checked inside [C26.cfSampleBoundedMgf / u1](C26.lean#L4066) · `: Y ω/B ≤ 1`
+- Checked inside [C26.cfSampleBoundedMgf / p](C26.lean#L4067) · `:= mul_le_mul_of_nonneg_right u1 (Real.exp_pos s).le`
+- Checked inside [C26.cfSampleBoundedMgf / intc](C26.lean#L4074) · `: Integrable (fun ω => c*Y ω) μ`
 
 ## Proposition 15.15 · Independent readings.
 
 For m independent measurable readings satisfying the preceding range and mean assumptions with the same B, the exponential tilt of their sum at s/B is integrable and has expectation at most exp(m(exp(s)−1)/B).
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 133 · EPUB c15.xhtml · [C26.cfSampleBoundedSumMgf](C26.lean#L4092)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 129 · EPUB c15.xhtml · [C26.cfSampleBoundedSumMgf](C26.lean#L4093)
 
 ```lean
 theorem cfSampleBoundedSumMgf {m : ℕ} (B : ℝ) (hB : 0 < B)
@@ -2236,17 +2236,17 @@ theorem cfSampleBoundedSumMgf {m : ℕ} (B : ℝ) (hB : 0 < B)
     ω)) μ
 ```
 
-- Checked inside [C26.cfSampleBoundedSumMgf / prob](C26.lean#L4100) · `: IsProbabilityMeasure μ`
-- Checked inside [C26.cfSampleBoundedSumMgf / one](C26.lean#L4102) · `(i : Fin m)`
-- Checked inside [C26.cfSampleBoundedSumMgf / integral](C26.lean#L4104) · `(i : Fin m) : Integrable (fun ω => Real.exp ((s/B)*Y i ω)) μ`
-- Checked inside [C26.cfSampleBoundedSumMgf / bound](C26.lean#L4108) · `(u : Finset (Fin m)) : (∏ i ∈ u, mgf (Y i) μ (s/B)) ≤ ∏ _ ∈ u, Real.exp cap`
-- Checked inside [C26.cfSampleBoundedSumMgf / single](C26.lean#L4115) · `: mgf (Y i) μ (s/B) ≤ Real.exp cap`
+- Checked inside [C26.cfSampleBoundedSumMgf / prob](C26.lean#L4101) · `: IsProbabilityMeasure μ`
+- Checked inside [C26.cfSampleBoundedSumMgf / one](C26.lean#L4103) · `(i : Fin m)`
+- Checked inside [C26.cfSampleBoundedSumMgf / integral](C26.lean#L4105) · `(i : Fin m) : Integrable (fun ω => Real.exp ((s/B)*Y i ω)) μ`
+- Checked inside [C26.cfSampleBoundedSumMgf / bound](C26.lean#L4109) · `(u : Finset (Fin m)) : (∏ i ∈ u, mgf (Y i) μ (s/B)) ≤ ∏ _ ∈ u, Real.exp cap`
+- Checked inside [C26.cfSampleBoundedSumMgf / single](C26.lean#L4116) · `: mgf (Y i) μ (s/B) ≤ Real.exp cap`
 
 ## Lemma 15.16 · The logarithmic tilt maximizes the rate.
 
 For d>−1, the rate s(1+d)−(exp(s)−1) is at most (1+d)log(1+d)−d, attained when s=log(1+d).
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 134 · EPUB c15.xhtml · [C26.cfSampleLogTilt](C26.lean#L4130)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 129 · EPUB c15.xhtml · [C26.cfSampleLogTilt](C26.lean#L4131)
 
 ```lean
 theorem cfSampleLogTilt (d : ℝ) (hd : -1 < d) (s : ℝ) :
@@ -2255,31 +2255,31 @@ theorem cfSampleLogTilt (d : ℝ) (hd : -1 < d) (s : ℝ) :
         (1+d)*Real.log (1+d)-d
 ```
 
-- Checked inside [C26.cfSampleLogTilt / hp](C26.lean#L4134) · `: 0 < 1+d`
-- Checked inside [C26.cfSampleLogTilt / et](C26.lean#L4136) · `: Real.exp t = 1+d`
-- Checked inside [C26.cfSampleLogTilt / h](C26.lean#L4137) · `:= mul_le_mul_of_nonneg_left (Real.add_one_le_exp (s-t)) (Real.exp_pos t).le`
+- Checked inside [C26.cfSampleLogTilt / hp](C26.lean#L4135) · `: 0 < 1+d`
+- Checked inside [C26.cfSampleLogTilt / et](C26.lean#L4137) · `: Real.exp t = 1+d`
+- Checked inside [C26.cfSampleLogTilt / h](C26.lean#L4138) · `:= mul_le_mul_of_nonneg_left (Real.add_one_le_exp (s-t)) (Real.exp_pos t).le`
 
 ## Lemma 15.17 · A lower bound for log(1+d).
 
 If 0≤d≤1, then log(1+d)≥d/2.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 134 · EPUB c15.xhtml · [C26.cfSampleLogOnePlusLower](C26.lean#L4157)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 130 · EPUB c15.xhtml · [C26.cfSampleLogOnePlusLower](C26.lean#L4158)
 
 ```lean
 theorem cfSampleLogOnePlusLower (d : ℝ) (d0 : 0 ≤ d) (d1 : d ≤ 1) :
     d/2 ≤ Real.log (1+d)
 ```
 
-- Checked inside [C26.cfSampleLogOnePlusLower / xpos](C26.lean#L4159) · `: 0 < 1+d`
-- Checked inside [C26.cfSampleLogOnePlusLower / hinv](C26.lean#L4160) · `:= Real.log_le_sub_one_of_pos (inv_pos.mpr xpos)`
-- Checked inside [C26.cfSampleLogOnePlusLower / bound](C26.lean#L4162) · `: d/2 ≤ d/(1+d)`
-- Checked inside [C26.cfSampleLogOnePlusLower / eq](C26.lean#L4165) · `: d/(1+d) = 1-(1+d)⁻¹`
+- Checked inside [C26.cfSampleLogOnePlusLower / xpos](C26.lean#L4160) · `: 0 < 1+d`
+- Checked inside [C26.cfSampleLogOnePlusLower / hinv](C26.lean#L4161) · `:= Real.log_le_sub_one_of_pos (inv_pos.mpr xpos)`
+- Checked inside [C26.cfSampleLogOnePlusLower / bound](C26.lean#L4163) · `: d/2 ≤ d/(1+d)`
+- Checked inside [C26.cfSampleLogOnePlusLower / eq](C26.lean#L4166) · `: d/(1+d) = 1-(1+d)⁻¹`
 
 ## Lemma 15.18 · Differentiate the logarithmic rate.
 
 For d>−1 the derivative of the function t ↦ (1+t)log(1+t)−t at d is log(1+d).
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 135 · EPUB c15.xhtml · [C26.cfSampleLogRateDeriv](C26.lean#L4177)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 131 · EPUB c15.xhtml · [C26.cfSampleLogRateDeriv](C26.lean#L4178)
 
 ```lean
 theorem cfSampleLogRateDeriv (d : ℝ) (hd : 0 < 1+d) :
@@ -2292,92 +2292,92 @@ theorem cfSampleLogRateDeriv (d : ℝ) (hd : 0 < 1+d) :
   have eq : Real.log (1+d) + (1+d)*(1+d)⁻¹ - 1 = Real.log (1+d)
 ```
 
-- Checked inside [C26.cfSampleLogRateDeriv / l](C26.lean#L4180) · `: HasDerivAt (fun t : ℝ => 1+t) 1 d`
-- Checked inside [C26.cfSampleLogRateDeriv / logD](C26.lean#L4182) · `:= (Real.hasDerivAt_log hd.ne').comp d l`
-- Checked inside [C26.cfSampleLogRateDeriv / h](C26.lean#L4183) · `:= (l.mul logD).sub (hasDerivAt_id d)`
-- Checked inside [C26.cfSampleLogRateDeriv / eq](C26.lean#L4184) · `: Real.log (1+d) + (1+d)*(1+d)⁻¹ - 1 = Real.log (1+d)`
-- Checked inside [C26.cfSampleLogRateDeriv / form](C26.lean#L4186) · `: (fun t : ℝ => (1+t)*Real.log (1+t)-t) = (fun t : ℝ => 1+t) * (Real.log ∘ fun t : ℝ => 1+t) - id`
+- Checked inside [C26.cfSampleLogRateDeriv / l](C26.lean#L4181) · `: HasDerivAt (fun t : ℝ => 1+t) 1 d`
+- Checked inside [C26.cfSampleLogRateDeriv / logD](C26.lean#L4183) · `:= (Real.hasDerivAt_log hd.ne').comp d l`
+- Checked inside [C26.cfSampleLogRateDeriv / h](C26.lean#L4184) · `:= (l.mul logD).sub (hasDerivAt_id d)`
+- Checked inside [C26.cfSampleLogRateDeriv / eq](C26.lean#L4185) · `: Real.log (1+d) + (1+d)*(1+d)⁻¹ - 1 = Real.log (1+d)`
+- Checked inside [C26.cfSampleLogRateDeriv / form](C26.lean#L4187) · `: (fun t : ℝ => (1+t)*Real.log (1+t)-t) = (fun t : ℝ => 1+t) * (Real.log ∘ fun t : ℝ => 1+t) - id`
 
 ## Lemma 15.19 · Differentiate the quadratic comparison.
 
 The derivative of t ↦ t²/4 at d equals d/2.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 135 · EPUB c15.xhtml · [C26.cfSampleSquareQuarterDeriv](C26.lean#L4199)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 131 · EPUB c15.xhtml · [C26.cfSampleSquareQuarterDeriv](C26.lean#L4200)
 
 ```lean
 theorem cfSampleSquareQuarterDeriv (d : ℝ) :
     HasDerivAt (fun t : ℝ => t^2/4) (d/2) d
 ```
 
-- Checked inside [C26.cfSampleSquareQuarterDeriv / h](C26.lean#L4201) · `:= ((hasDerivAt_id d).pow 2).div_const 4`
-- Checked inside [C26.cfSampleSquareQuarterDeriv / eq](C26.lean#L4202) · `: (2:ℝ)*d/4 = d/2`
+- Checked inside [C26.cfSampleSquareQuarterDeriv / h](C26.lean#L4202) · `:= ((hasDerivAt_id d).pow 2).div_const 4`
+- Checked inside [C26.cfSampleSquareQuarterDeriv / eq](C26.lean#L4203) · `: (2:ℝ)*d/4 = d/2`
 
 ## Corollary 15.20 · The upper logarithmic rate.
 
 For 0≤a≤1, the expression (1+a)log(1+a)−a is at least a²/4.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 136 · EPUB c15.xhtml · [C26.cfSampleLogUpperRate](C26.lean#L4211)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 131 · EPUB c15.xhtml · [C26.cfSampleLogUpperRate](C26.lean#L4212)
 
 ```lean
 theorem cfSampleLogUpperRate (a : ℝ) (a0 : 0 ≤ a) (a1 : a ≤ 1) :
     a^2/4 ≤ (1+a)*Real.log (1+a)-a
 ```
 
-- Checked inside [C26.cfSampleLogUpperRate / fd](C26.lean#L4214) · `(t : ℝ) (ht : t ∈ Icc 0 a) : HasDerivAt f (Real.log (1+t)-t/2) t`
-- Checked inside [C26.cfSampleLogUpperRate / diff](C26.lean#L4218) · `: DifferentiableOn ℝ f (Icc 0 a)`
-- Checked inside [C26.cfSampleLogUpperRate / mono](C26.lean#L4220) · `:= monotoneOn_of_deriv_nonneg (convex_Icc 0 a) diff.continuousOn (diff.mono interior_subset) (by intro t ht have h : t ∈ Icc 0 a := interior_subset ht rw [(fd t h).deriv] exact sub_nonneg.2 (cfSampleLogOnePlusLower t h.1 (h.2.trans a1)))`
-- Checked inside [C26.cfSampleLogUpperRate / h](C26.lean#L4223) · `: t ∈ Icc 0 a`
-- Checked inside [C26.cfSampleLogUpperRate / h](C26.lean#L4227) · `:= mono (left_mem_Icc.2 a0) (right_mem_Icc.2 a0) a0`
-- Checked inside [C26.cfSampleLogUpperRate / zero](C26.lean#L4228) · `: f 0 = 0`
+- Checked inside [C26.cfSampleLogUpperRate / fd](C26.lean#L4215) · `(t : ℝ) (ht : t ∈ Icc 0 a) : HasDerivAt f (Real.log (1+t)-t/2) t`
+- Checked inside [C26.cfSampleLogUpperRate / diff](C26.lean#L4219) · `: DifferentiableOn ℝ f (Icc 0 a)`
+- Checked inside [C26.cfSampleLogUpperRate / mono](C26.lean#L4221) · `:= monotoneOn_of_deriv_nonneg (convex_Icc 0 a) diff.continuousOn (diff.mono interior_subset) (by intro t ht have h : t ∈ Icc 0 a := interior_subset ht rw [(fd t h).deriv] exact sub_nonneg.2 (cfSampleLogOnePlusLower t h.1 (h.2.trans a1)))`
+- Checked inside [C26.cfSampleLogUpperRate / h](C26.lean#L4224) · `: t ∈ Icc 0 a`
+- Checked inside [C26.cfSampleLogUpperRate / h](C26.lean#L4228) · `:= mono (left_mem_Icc.2 a0) (right_mem_Icc.2 a0) a0`
+- Checked inside [C26.cfSampleLogUpperRate / zero](C26.lean#L4229) · `: f 0 = 0`
 
 ## Corollary 15.21 · The lower logarithmic rate.
 
 For 0≤a<1, the expression (1−a)log(1−a)+a is at least a²/4.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 136 · EPUB c15.xhtml · [C26.cfSampleLogLowerRate](C26.lean#L4238)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 132 · EPUB c15.xhtml · [C26.cfSampleLogLowerRate](C26.lean#L4239)
 
 ```lean
 theorem cfSampleLogLowerRate (a : ℝ) (a0 : 0 ≤ a) (a1 : a < 1) :
     a^2/4 ≤ (1-a)*Real.log (1-a)+a
 ```
 
-- Checked inside [C26.cfSampleLogLowerRate / pos](C26.lean#L4241) · `(t : ℝ) (ht : t ∈ Icc 0 a) : 0 < 1-t`
-- Checked inside [C26.cfSampleLogLowerRate / fd](C26.lean#L4242) · `(t : ℝ) (ht : t ∈ Icc 0 a) : HasDerivAt f (-Real.log (1-t)-t/2) t`
-- Checked inside [C26.cfSampleLogLowerRate / hpos](C26.lean#L4244) · `: 0 < 1 + -t`
-- Checked inside [C26.cfSampleLogLowerRate / D](C26.lean#L4245) · `:= (cfSampleLogRateDeriv (-t) hpos).comp t (hasDerivAt_id t).neg`
-- Checked inside [C26.cfSampleLogLowerRate / diff](C26.lean#L4251) · `: DifferentiableOn ℝ f (Icc 0 a)`
-- Checked inside [C26.cfSampleLogLowerRate / mono](C26.lean#L4253) · `:= monotoneOn_of_deriv_nonneg (convex_Icc 0 a) diff.continuousOn (diff.mono interior_subset) (by intro t ht have h : t ∈ Icc 0 a := interior_subset ht rw [(fd t h).deriv] linarith [Real.log_le_sub_one_of_pos (pos t h), h.1])`
-- Checked inside [C26.cfSampleLogLowerRate / h](C26.lean#L4256) · `: t ∈ Icc 0 a`
-- Checked inside [C26.cfSampleLogLowerRate / h](C26.lean#L4259) · `:= mono (left_mem_Icc.2 a0) (right_mem_Icc.2 a0) a0`
-- Checked inside [C26.cfSampleLogLowerRate / zero](C26.lean#L4260) · `: f 0 = 0`
+- Checked inside [C26.cfSampleLogLowerRate / pos](C26.lean#L4242) · `(t : ℝ) (ht : t ∈ Icc 0 a) : 0 < 1-t`
+- Checked inside [C26.cfSampleLogLowerRate / fd](C26.lean#L4243) · `(t : ℝ) (ht : t ∈ Icc 0 a) : HasDerivAt f (-Real.log (1-t)-t/2) t`
+- Checked inside [C26.cfSampleLogLowerRate / hpos](C26.lean#L4245) · `: 0 < 1 + -t`
+- Checked inside [C26.cfSampleLogLowerRate / D](C26.lean#L4246) · `:= (cfSampleLogRateDeriv (-t) hpos).comp t (hasDerivAt_id t).neg`
+- Checked inside [C26.cfSampleLogLowerRate / diff](C26.lean#L4252) · `: DifferentiableOn ℝ f (Icc 0 a)`
+- Checked inside [C26.cfSampleLogLowerRate / mono](C26.lean#L4254) · `:= monotoneOn_of_deriv_nonneg (convex_Icc 0 a) diff.continuousOn (diff.mono interior_subset) (by intro t ht have h : t ∈ Icc 0 a := interior_subset ht rw [(fd t h).deriv] linarith [Real.log_le_sub_one_of_pos (pos t h), h.1])`
+- Checked inside [C26.cfSampleLogLowerRate / h](C26.lean#L4257) · `: t ∈ Icc 0 a`
+- Checked inside [C26.cfSampleLogLowerRate / h](C26.lean#L4260) · `:= mono (left_mem_Icc.2 a0) (right_mem_Icc.2 a0) a0`
+- Checked inside [C26.cfSampleLogLowerRate / zero](C26.lean#L4261) · `: f 0 = 0`
 
 ## Lemma 15.22 · A polynomial bound for the fixed tilt.
 
 For −1≤d≤1 we have exp(d/2)≤1+d/2+d²/4.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 137 · EPUB c15.xhtml · [C26.cfSampleTiltPolynomial](C26.lean#L4270)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 133 · EPUB c15.xhtml · [C26.cfSampleTiltPolynomial](C26.lean#L4271)
 
 ```lean
 theorem cfSampleTiltPolynomial (d : ℝ) (lo : -1 ≤ d) (hi : d ≤ 1) :
     Real.exp (d/2) ≤ 1+d/2+d^2/4
 ```
 
-- Checked inside [C26.cfSampleTiltPolynomial / hP](C26.lean#L4273) · `: 0 ≤ P`
-- Checked inside [C26.cfSampleTiltPolynomial / base](C26.lean#L4274) · `: 0 ≤ 1-d/6`
-- Checked inside [C26.cfSampleTiltPolynomial / tangent](C26.lean#L4275) · `: 1-d/6 ≤ Real.exp (-d/6)`
-- Checked inside [C26.cfSampleTiltPolynomial / cube](C26.lean#L4277) · `:= pow_le_pow_left₀ base tangent 3`
-- Checked inside [C26.cfSampleTiltPolynomial / scale](C26.lean#L4279) · `: (3:ℕ) * (-d/6) = -(d/2)`
-- Checked inside [C26.cfSampleTiltPolynomial / hu](C26.lean#L4282) · `: 0 ≤ u`
-- Checked inside [C26.cfSampleTiltPolynomial / identity](C26.lean#L4283) · `: P * (1-d/6)^3 - 1 = d^2 * (11+47*u+13*u^2+u^3)/864`
-- Checked inside [C26.cfSampleTiltPolynomial / nonneg](C26.lean#L4287) · `: 0 ≤ d^2 * (11+47*u+13*u^2+u^3)/864`
-- Checked inside [C26.cfSampleTiltPolynomial / lower](C26.lean#L4288) · `: 1 ≤ P * (1-d/6)^3`
-- Checked inside [C26.cfSampleTiltPolynomial / h](C26.lean#L4289) · `:= lower.trans (mul_le_mul_of_nonneg_left cube hP)`
+- Checked inside [C26.cfSampleTiltPolynomial / hP](C26.lean#L4274) · `: 0 ≤ P`
+- Checked inside [C26.cfSampleTiltPolynomial / base](C26.lean#L4275) · `: 0 ≤ 1-d/6`
+- Checked inside [C26.cfSampleTiltPolynomial / tangent](C26.lean#L4276) · `: 1-d/6 ≤ Real.exp (-d/6)`
+- Checked inside [C26.cfSampleTiltPolynomial / cube](C26.lean#L4278) · `:= pow_le_pow_left₀ base tangent 3`
+- Checked inside [C26.cfSampleTiltPolynomial / scale](C26.lean#L4280) · `: (3:ℕ) * (-d/6) = -(d/2)`
+- Checked inside [C26.cfSampleTiltPolynomial / hu](C26.lean#L4283) · `: 0 ≤ u`
+- Checked inside [C26.cfSampleTiltPolynomial / identity](C26.lean#L4284) · `: P * (1-d/6)^3 - 1 = d^2 * (11+47*u+13*u^2+u^3)/864`
+- Checked inside [C26.cfSampleTiltPolynomial / nonneg](C26.lean#L4288) · `: 0 ≤ d^2 * (11+47*u+13*u^2+u^3)/864`
+- Checked inside [C26.cfSampleTiltPolynomial / lower](C26.lean#L4289) · `: 1 ≤ P * (1-d/6)^3`
+- Checked inside [C26.cfSampleTiltPolynomial / h](C26.lean#L4290) · `:= lower.trans (mul_le_mul_of_nonneg_left cube hP)`
 
 ## Corollary 15.23 · The rate at the fixed tilt.
 
 For −1≤d≤1, putting s=d/2 gives s(1+d)−(exp(s)−1)≥d²/4.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 138 · EPUB c15.xhtml · [C26.cfSampleTiltRate](C26.lean#L4299)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 133 · EPUB c15.xhtml · [C26.cfSampleTiltRate](C26.lean#L4300)
 
 ```lean
 theorem cfSampleTiltRate (d : ℝ) (lo : -1 ≤ d) (hi : d ≤ 1) :
@@ -2389,7 +2389,7 @@ theorem cfSampleTiltRate (d : ℝ) (lo : -1 ≤ d) (hi : d ≤ 1) :
 
 If m independent measurable readings lie almost surely between zero and B, with B>0 and each of mean one, then for 0<a<1 each of the events ∑Yᵢ≥m(1+a) and ∑Yᵢ≤m(1−a) has probability at most exp(−ma²/(4B)).
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 138 · EPUB c15.xhtml · [C26.cfSampleBoundedSumTails](C26.lean#L4315)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 134 · EPUB c15.xhtml · [C26.cfSampleBoundedSumTails](C26.lean#L4316)
 
 ```lean
 theorem cfSampleBoundedSumTails {m : ℕ} (B : ℝ) (hB : 0 < B)
@@ -2404,20 +2404,20 @@ theorem cfSampleBoundedSumTails {m : ℕ} (B : ℝ) (hB : 0 < B)
       (-(m:ℝ)*ε^2/(4*B))
 ```
 
-- Checked inside [C26.cfSampleBoundedSumTails / prob](C26.lean#L4325) · `: IsProbabilityMeasure μ`
-- Checked inside [C26.cfSampleBoundedSumTails / eval](C26.lean#L4326) · `(ω : Ω) : (∑ i, Y i) ω = ∑ i, Y i ω`
-- Checked inside [C26.cfSampleBoundedSumTails / exp_bound](C26.lean#L4328) · `(d : ℝ) (lo : -1 ≤ d) (hi : d ≤ 1) : Real.exp (-(d/2/B)*((m:ℝ)*(1+d))) * Real.exp ((m:ℝ)*((Real.exp (d/2)-1)/B)) ≤ Real.exp (-(m:ℝ)*d^2/(4*B))`
-- Checked inside [C26.cfSampleBoundedSumTails / factor](C26.lean#L4334) · `: 0 ≤ (m:ℝ)/B`
-- Checked inside [C26.cfSampleBoundedSumTails / h](C26.lean#L4335) · `:= mul_le_mul_of_nonneg_left (cfSampleTiltRate d lo hi) factor`
-- Checked inside [C26.cfSampleBoundedSumTails / pos](C26.lean#L4345) · `: 0 ≤ ε/2/B`
-- Checked inside [C26.cfSampleBoundedSumTails / neg](C26.lean#L4351) · `: -ε/2/B ≤ 0`
-- Checked inside [C26.cfSampleBoundedSumTails / bound](C26.lean#L4355) · `:= (measure_le_le_exp_mul_mgf ((m:ℝ)*(1-ε)) neg int).trans (mul_le_mul_of_nonneg_left cap (Real.exp_pos _).le)`
+- Checked inside [C26.cfSampleBoundedSumTails / prob](C26.lean#L4326) · `: IsProbabilityMeasure μ`
+- Checked inside [C26.cfSampleBoundedSumTails / eval](C26.lean#L4327) · `(ω : Ω) : (∑ i, Y i) ω = ∑ i, Y i ω`
+- Checked inside [C26.cfSampleBoundedSumTails / exp_bound](C26.lean#L4329) · `(d : ℝ) (lo : -1 ≤ d) (hi : d ≤ 1) : Real.exp (-(d/2/B)*((m:ℝ)*(1+d))) * Real.exp ((m:ℝ)*((Real.exp (d/2)-1)/B)) ≤ Real.exp (-(m:ℝ)*d^2/(4*B))`
+- Checked inside [C26.cfSampleBoundedSumTails / factor](C26.lean#L4335) · `: 0 ≤ (m:ℝ)/B`
+- Checked inside [C26.cfSampleBoundedSumTails / h](C26.lean#L4336) · `:= mul_le_mul_of_nonneg_left (cfSampleTiltRate d lo hi) factor`
+- Checked inside [C26.cfSampleBoundedSumTails / pos](C26.lean#L4346) · `: 0 ≤ ε/2/B`
+- Checked inside [C26.cfSampleBoundedSumTails / neg](C26.lean#L4352) · `: -ε/2/B ≤ 0`
+- Checked inside [C26.cfSampleBoundedSumTails / bound](C26.lean#L4356) · `:= (measure_le_le_exp_mul_mgf ((m:ℝ)*(1-ε)) neg int).trans (mul_le_mul_of_nonneg_left cap (Real.exp_pos _).le)`
 
 ## Theorem 15.25 · Uniform reads of a fixed frame.
 
 Fix n,m>0 and a matrix W with orthonormal columns and scaled row energies at most B>0. Draw m independent uniform rows with replacement. For a unit coefficient vector and 0<a<1, the probability of absolute squared sketch error at least a is at most 2 exp(−ma²/(4B)). The sketch scales each read by √(n/m).
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 140 · EPUB c15.xhtml · [C26.cfSampleFixedSamplingTails](C26.lean#L4367)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 135 · EPUB c15.xhtml · [C26.cfSampleFixedSamplingTails](C26.lean#L4368)
 
 ```lean
 theorem cfSampleFixedSamplingTails {n r m : ℕ} (hn : 0 < n) (hm : 0 <
@@ -2435,22 +2435,22 @@ theorem cfSampleFixedSamplingTails {n r m : ℕ} (hn : 0 < n) (hm : 0 <
       ≤ 2 * Real.exp (-(m:ℝ)*ε^2/(4*B))
 ```
 
-- Checked inside [C26.cfSampleFixedSamplingTails / prob](C26.lean#L4380) · `: IsProbabilityMeasure μ`
-- Checked inside [C26.cfSampleFixedSamplingTails / gmeas](C26.lean#L4383) · `: Measurable g`
-- Checked inside [C26.cfSampleFixedSamplingTails / mx](C26.lean#L4384) · `: ∀ k, Measurable (X k)`
-- Checked inside [C26.cfSampleFixedSamplingTails / ix](C26.lean#L4385) · `: iIndepFun X μ`
-- Checked inside [C26.cfSampleFixedSamplingTails / bounds](C26.lean#L4386) · `(k : Fin m) : ∀ᵐ ω ∂μ, 0 ≤ X k ω ∧ X k ω ≤ B`
-- Checked inside [C26.cfSampleFixedSamplingTails / c](C26.lean#L4389) · `:= Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (W (I k ω)) z`
-- Checked inside [C26.cfSampleFixedSamplingTails / avg](C26.lean#L4394) · `(k : Fin m) : (∫ ω, X k ω ∂μ) = 1`
-- Checked inside [C26.cfSampleFixedSamplingTails / npos](C26.lean#L4395) · `: (0:ℝ) < n`
-- Checked inside [C26.cfSampleFixedSamplingTails / mpos](C26.lean#L4404) · `: (0:ℝ) < m`
-- Checked inside [C26.cfSampleFixedSamplingTails / sub](C26.lean#L4407) · `: {ω | ε ≤ |(∑ k, (Real.sqrt ((n:ℝ)/m) * (∑ j, W (I k ω) j * z j))^2) - 1|} ⊆ U ∪ L`
+- Checked inside [C26.cfSampleFixedSamplingTails / prob](C26.lean#L4381) · `: IsProbabilityMeasure μ`
+- Checked inside [C26.cfSampleFixedSamplingTails / gmeas](C26.lean#L4384) · `: Measurable g`
+- Checked inside [C26.cfSampleFixedSamplingTails / mx](C26.lean#L4385) · `: ∀ k, Measurable (X k)`
+- Checked inside [C26.cfSampleFixedSamplingTails / ix](C26.lean#L4386) · `: iIndepFun X μ`
+- Checked inside [C26.cfSampleFixedSamplingTails / bounds](C26.lean#L4387) · `(k : Fin m) : ∀ᵐ ω ∂μ, 0 ≤ X k ω ∧ X k ω ≤ B`
+- Checked inside [C26.cfSampleFixedSamplingTails / c](C26.lean#L4390) · `:= Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (W (I k ω)) z`
+- Checked inside [C26.cfSampleFixedSamplingTails / avg](C26.lean#L4395) · `(k : Fin m) : (∫ ω, X k ω ∂μ) = 1`
+- Checked inside [C26.cfSampleFixedSamplingTails / npos](C26.lean#L4396) · `: (0:ℝ) < n`
+- Checked inside [C26.cfSampleFixedSamplingTails / mpos](C26.lean#L4405) · `: (0:ℝ) < m`
+- Checked inside [C26.cfSampleFixedSamplingTails / sub](C26.lean#L4408) · `: {ω | ε ≤ |(∑ k, (Real.sqrt ((n:ℝ)/m) * (∑ j, W (I k ω) j * z j))^2) - 1|} ⊆ U ∪ L`
 
 ## Theorem 15.26 · One sample for every coefficient vector.
 
 Under the fixed-frame model with n,m>0, bound B>0 and 0<ε<1, the probability that any vector violates the closed relative squared-energy band is at most 2·9ʳ exp(−mε²/(16B)).
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 141 · EPUB c15.xhtml · [C26.cfSampleFixedSamplingUniform](C26.lean#L4434)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 137 · EPUB c15.xhtml · [C26.cfSampleFixedSamplingUniform](C26.lean#L4435)
 
 ```lean
 theorem cfSampleFixedSamplingUniform {n r m : ℕ} (hn : 0 < n) (hm : 0 <
@@ -2470,21 +2470,21 @@ theorem cfSampleFixedSamplingUniform {n r m : ℕ} (hn : 0 < n) (hm : 0 <
         (-(m:ℝ)*ε^2/(16*B)))
 ```
 
-- Checked inside [C26.cfSampleFixedSamplingUniform / prob](C26.lean#L4449) · `: IsProbabilityMeasure μ`
-- Checked inside [C26.cfSampleFixedSamplingUniform / energy](C26.lean#L4452) · `(u : EuclideanSpace ℝ (Fin r)) (ω : Ω) : C26.cfSketchEnergy row u ω = ∑ k, (Real.sqrt ((n:ℝ)/m) * (∑ j, W (I k ω) j * u j))^2`
-- Checked inside [C26.cfSampleFixedSamplingUniform / reading](C26.lean#L4459) · `: innerSL ℝ u (row k ω) = Real.sqrt (n:ℝ) * ∑ j, W (I k ω) j * u j`
-- Checked inside [C26.cfSampleFixedSamplingUniform / cut](C26.lean#L4468) · `(u : EuclideanSpace ℝ (Fin r)) (h : ‖u‖ = 1) : μ {ω | ε/2 < |C26.cfSketchEnergy row u ω - 1|} ≤ P`
-- Checked inside [C26.cfSampleFixedSamplingUniform / unit](C26.lean#L4470) · `: ∑ j, (u j)^2 = 1`
-- Checked inside [C26.cfSampleFixedSamplingUniform / tail](C26.lean#L4472) · `:= cfSampleFixedSamplingTails hn hm B hB W orth rows I meas ind law (fun j => u j) unit (ε/2) (by positivity) (by linarith)`
-- Checked inside [C26.cfSampleFixedSamplingUniform / sub](C26.lean#L4477) · `: {ω | ε/2 < |C26.cfSketchEnergy row u ω - 1|} ⊆ D`
-- Checked inside [C26.cfSampleFixedSamplingUniform / rate](C26.lean#L4483) · `: -(m:ℝ)*(ε/2)^2/(4*B) = -(m:ℝ)*ε^2/(16*B)`
-- Checked inside [C26.cfSampleFixedSamplingUniform / q](C26.lean#L4488) · `:= C26.cfQuarterNetTransfer (μ := μ) (LinearIsometry.id : EuclideanSpace ℝ (Fin r) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin r)) row ε P cut`
+- Checked inside [C26.cfSampleFixedSamplingUniform / prob](C26.lean#L4450) · `: IsProbabilityMeasure μ`
+- Checked inside [C26.cfSampleFixedSamplingUniform / energy](C26.lean#L4453) · `(u : EuclideanSpace ℝ (Fin r)) (ω : Ω) : C26.cfSketchEnergy row u ω = ∑ k, (Real.sqrt ((n:ℝ)/m) * (∑ j, W (I k ω) j * u j))^2`
+- Checked inside [C26.cfSampleFixedSamplingUniform / reading](C26.lean#L4460) · `: innerSL ℝ u (row k ω) = Real.sqrt (n:ℝ) * ∑ j, W (I k ω) j * u j`
+- Checked inside [C26.cfSampleFixedSamplingUniform / cut](C26.lean#L4469) · `(u : EuclideanSpace ℝ (Fin r)) (h : ‖u‖ = 1) : μ {ω | ε/2 < |C26.cfSketchEnergy row u ω - 1|} ≤ P`
+- Checked inside [C26.cfSampleFixedSamplingUniform / unit](C26.lean#L4471) · `: ∑ j, (u j)^2 = 1`
+- Checked inside [C26.cfSampleFixedSamplingUniform / tail](C26.lean#L4473) · `:= cfSampleFixedSamplingTails hn hm B hB W orth rows I meas ind law (fun j => u j) unit (ε/2) (by positivity) (by linarith)`
+- Checked inside [C26.cfSampleFixedSamplingUniform / sub](C26.lean#L4478) · `: {ω | ε/2 < |C26.cfSketchEnergy row u ω - 1|} ⊆ D`
+- Checked inside [C26.cfSampleFixedSamplingUniform / rate](C26.lean#L4484) · `: -(m:ℝ)*(ε/2)^2/(4*B) = -(m:ℝ)*ε^2/(16*B)`
+- Checked inside [C26.cfSampleFixedSamplingUniform / q](C26.lean#L4489) · `:= C26.cfQuarterNetTransfer (μ := μ) (LinearIsometry.id : EuclideanSpace ℝ (Fin r) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin r)) row ε P cut`
 
 ## Lemma 15.27 · Translate a tail bound into a row budget.
 
 For β>0, if t≥r log 9+log(2/β), then 2·9ʳ exp(−t)≤β.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 143 · EPUB c15.xhtml · [C26.cfSampleLogBudget](C26.lean#L4499)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 138 · EPUB c15.xhtml · [C26.cfSampleLogBudget](C26.lean#L4500)
 
 ```lean
 theorem cfSampleLogBudget (r : ℕ) (t β : ℝ) (β0 : 0 < β)
@@ -2492,13 +2492,13 @@ theorem cfSampleLogBudget (r : ℕ) (t β : ℝ) (β0 : 0 < β)
     (9:ℝ)^r*(2*Real.exp (-t)) ≤ β
 ```
 
-- Checked inside [C26.cfSampleLogBudget / h](C26.lean#L4502) · `:= Real.exp_le_exp.mpr budget`
+- Checked inside [C26.cfSampleLogBudget / h](C26.lean#L4503) · `:= Real.exp_le_exp.mpr budget`
 
 ## Proposition 15.28 · Combine two randomness budgets.
 
 On a product of probability spaces let E be a measurable failure event. If the first-stage good set G is measurable with complement of measure at most γ, and every fiber of E over G has measure at most β with 0≤β≤1, then E has measure at most γ+(1−γ)β.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 143 · EPUB c15.xhtml · [C26.cfSampleCombinedBudget](C26.lean#L4522)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 139 · EPUB c15.xhtml · [C26.cfSampleCombinedBudget](C26.lean#L4523)
 
 ```lean
 theorem cfSampleCombinedBudget (μ : Measure X) (ν : Measure Y)
@@ -2511,19 +2511,19 @@ theorem cfSampleCombinedBudget (μ : Measure X) (ν : Measure Y)
     (μ.prod ν).real E ≤ γ + (1-γ)*β
 ```
 
-- Checked inside [C26.cfSampleCombinedBudget / mbad](C26.lean#L4533) · `: Measurable bad`
-- Checked inside [C26.cfSampleCombinedBudget / bound](C26.lean#L4534) · `: μ.prod ν E ≤ μ Gᶜ + b*μ G`
-- Checked inside [C26.cfSampleCombinedBudget / hbad](C26.lean#L4551) · `: μ Gᶜ ≠ ∞`
-- Checked inside [C26.cfSampleCombinedBudget / hgood](C26.lean#L4552) · `: b * μ G ≠ ∞`
-- Checked inside [C26.cfSampleCombinedBudget / real_bound](C26.lean#L4554) · `:= ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨hbad,hgood⟩) bound`
-- Checked inside [C26.cfSampleCombinedBudget / good_eq](C26.lean#L4558) · `: μ.real G = 1-μ.real Gᶜ`
-- Checked inside [C26.cfSampleCombinedBudget / h](C26.lean#L4559) · `:= measureReal_compl (μ := μ) Gmeas.compl`
+- Checked inside [C26.cfSampleCombinedBudget / mbad](C26.lean#L4534) · `: Measurable bad`
+- Checked inside [C26.cfSampleCombinedBudget / bound](C26.lean#L4535) · `: μ.prod ν E ≤ μ Gᶜ + b*μ G`
+- Checked inside [C26.cfSampleCombinedBudget / hbad](C26.lean#L4552) · `: μ Gᶜ ≠ ∞`
+- Checked inside [C26.cfSampleCombinedBudget / hgood](C26.lean#L4553) · `: b * μ G ≠ ∞`
+- Checked inside [C26.cfSampleCombinedBudget / real_bound](C26.lean#L4555) · `:= ENNReal.toReal_mono (ENNReal.add_ne_top.2 ⟨hbad,hgood⟩) bound`
+- Checked inside [C26.cfSampleCombinedBudget / good_eq](C26.lean#L4559) · `: μ.real G = 1-μ.real Gᶜ`
+- Checked inside [C26.cfSampleCombinedBudget / h](C26.lean#L4560) · `:= measureReal_compl (μ := μ) Gmeas.compl`
 
 ## Theorem 15.29 · A measurable two-stage sampling model.
 
 Let W be a random matrix with measurable entries, n>0 rows and r columns that are orthonormal almost surely. Suppose the chance that any scaled row energy exceeds B>0 is at most γ. On a separate probability space draw m>0 independent uniform row indices, and give the two stages their product law. If 0<ε<1, 0<β≤1 and mε²/(16B)≥r log 9+log(2/β), the probability of uniform strict failure is at most γ+(1−γ)β.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 145 · EPUB c15.xhtml · [C26.cfSampleSampleAfterMixing](C26.lean#L4573)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 140 · EPUB c15.xhtml · [C26.cfSampleSampleAfterMixing](C26.lean#L4574)
 
 ```lean
 theorem cfSampleSampleAfterMixing (μ : Measure X) (ν : Measure Y)
@@ -2547,23 +2547,23 @@ theorem cfSampleSampleAfterMixing (μ : Measure X) (ν : Measure Y)
       ε * ‖u‖^2 < |C26.cfSketchEnergy row u p - ‖u‖^2|} ≤ γ + (1-γ)*β
 ```
 
-- Checked inside [C26.cfSampleSampleAfterMixing / Gmeas](C26.lean#L4601) · `: MeasurableSet G`
-- Checked inside [C26.cfSampleSampleAfterMixing / mrow](C26.lean#L4610) · `: Measurable (fun x => ∑ j : Fin r, (W x i j)^2)`
-- Checked inside [C26.cfSampleSampleAfterMixing / row_meas](C26.lean#L4615) · `(k) : Measurable (row k)`
-- Checked inside [C26.cfSampleSampleAfterMixing / eq](C26.lean#L4620) · `: (fun p : X × Y => W p.1 (I k p.2) j) = (fun p => ∑ i : Fin n, if I k p.2 = i then W p.1 i j else 0)`
-- Checked inside [C26.cfSampleSampleAfterMixing / Emeas](C26.lean#L4632) · `: MeasurableSet E`
-- Checked inside [C26.cfSampleSampleAfterMixing / null_bad](C26.lean#L4637) · `: μ.real {x | ¬ isFrame x} = 0`
-- Checked inside [C26.cfSampleSampleAfterMixing / sub](C26.lean#L4640) · `: Gᶜ ⊆ F ∪ {x | ¬isFrame x}`
-- Checked inside [C26.cfSampleSampleAfterMixing / first_le](C26.lean#L4648) · `: μ.real Gᶜ ≤ γ`
-- Checked inside [C26.cfSampleSampleAfterMixing / βbound](C26.lean#L4652) · `: (↑(9^r : ℕ):ENNReal) * ENNReal.ofReal (2 * Real.exp (-(m:ℝ)*ε^2/(16*B))) ≤ ENNReal.ofReal β`
-- Checked inside [C26.cfSampleSampleAfterMixing / section_bound](C26.lean#L4660) · `(x : X) (hx : x ∈ G) : ν.real (Prod.mk x ⁻¹' E) ≤ β`
-- Checked inside [C26.cfSampleSampleAfterMixing / h](C26.lean#L4662) · `:= cfSampleFixedSamplingUniform hn hm B hB (W x) hx.1 hx.2 I im ind law ε he hlt`
+- Checked inside [C26.cfSampleSampleAfterMixing / Gmeas](C26.lean#L4602) · `: MeasurableSet G`
+- Checked inside [C26.cfSampleSampleAfterMixing / mrow](C26.lean#L4611) · `: Measurable (fun x => ∑ j : Fin r, (W x i j)^2)`
+- Checked inside [C26.cfSampleSampleAfterMixing / row_meas](C26.lean#L4616) · `(k) : Measurable (row k)`
+- Checked inside [C26.cfSampleSampleAfterMixing / eq](C26.lean#L4621) · `: (fun p : X × Y => W p.1 (I k p.2) j) = (fun p => ∑ i : Fin n, if I k p.2 = i then W p.1 i j else 0)`
+- Checked inside [C26.cfSampleSampleAfterMixing / Emeas](C26.lean#L4633) · `: MeasurableSet E`
+- Checked inside [C26.cfSampleSampleAfterMixing / null_bad](C26.lean#L4638) · `: μ.real {x | ¬ isFrame x} = 0`
+- Checked inside [C26.cfSampleSampleAfterMixing / sub](C26.lean#L4641) · `: Gᶜ ⊆ F ∪ {x | ¬isFrame x}`
+- Checked inside [C26.cfSampleSampleAfterMixing / first_le](C26.lean#L4649) · `: μ.real Gᶜ ≤ γ`
+- Checked inside [C26.cfSampleSampleAfterMixing / βbound](C26.lean#L4653) · `: (↑(9^r : ℕ):ENNReal) * ENNReal.ofReal (2 * Real.exp (-(m:ℝ)*ε^2/(16*B))) ≤ ENNReal.ofReal β`
+- Checked inside [C26.cfSampleSampleAfterMixing / section_bound](C26.lean#L4661) · `(x : X) (hx : x ∈ G) : ν.real (Prod.mk x ⁻¹' E) ≤ β`
+- Checked inside [C26.cfSampleSampleAfterMixing / h](C26.lean#L4663) · `:= cfSampleFixedSamplingUniform hn hm B hB (W x) hx.1 hx.2 I im ind law ε he hlt`
 
 ## Theorem 15.30 · Mix, then sample with the smaller budget.
 
 Let n,r,m>0, let Q have orthonormal columns and let H be a flat orthogonal matrix of order n. Use an independent fair sign diagonal on the first probability space and independent uniform row indices on the second. Choose B as the smaller of 2r log(2nr/γ) and (128/49)log(2n5ʳ/γ) before either draw, with 0<γ<1. If 0<ε<1, 0<β≤1 and mε²/(16B)≥r log 9+log(2/β), some coefficient vector fails the closed relative squared-energy band with probability at most γ+(1−γ)β.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 147 · EPUB c15.xhtml · [C26.cfSampleSignedMixingAndSamplingBest](C26.lean#L4675)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 142 · EPUB c15.xhtml · [C26.cfSampleSignedMixingAndSamplingBest](C26.lean#L4676)
 
 ```lean
 theorem cfSampleSignedMixingAndSamplingBest {X Y : Type*}
@@ -2597,25 +2597,25 @@ theorem cfSampleSignedMixingAndSamplingBest {X Y : Type*}
       ε * ‖u‖^2 < |C26.cfSketchEnergy row u p - ‖u‖^2|} ≤ γ + (1-γ)*β
 ```
 
-- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / logpos](C26.lean#L4709) · `(u : ℝ) (hu : 1 ≤ u) : 0 < Real.log (2*n*u/γ)`
-- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / n1](C26.lean#L4712) · `: (1:ℝ) ≤ n`
-- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / two](C26.lean#L4713) · `: (2:ℝ) ≤ 2*n*u`
-- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / r1](C26.lean#L4717) · `: (1:ℝ) ≤ r`
-- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / rpos](C26.lean#L4718) · `: (0:ℝ) < r`
-- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / p1](C26.lean#L4719) · `: (1:ℝ) ≤ 5^r`
-- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / entry_pos](C26.lean#L4720) · `: 0 < entry`
-- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / net_pos](C26.lean#L4723) · `: 0 < net`
-- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / hB](C26.lean#L4726) · `: 0 < B`
-- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / wm](C26.lean#L4727) · `(i j) : Measurable (fun x => W x i j)`
-- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / orth](C26.lean#L4731) · `: ∀ᵐ x ∂μ, ∀ a b : Fin r, ∑ i, W x i a * W x i b = if a = b then 1 else 0`
-- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / unit](C26.lean#L4735) · `(j : Fin r) : ∑ k, (Q k j)^2 = 1`
-- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / first](C26.lean#L4737) · `: μ.real {x | ∃ i, B < (n:ℝ) * ∑ j, (W x i j)^2} ≤ γ`
+- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / logpos](C26.lean#L4710) · `(u : ℝ) (hu : 1 ≤ u) : 0 < Real.log (2*n*u/γ)`
+- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / n1](C26.lean#L4713) · `: (1:ℝ) ≤ n`
+- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / two](C26.lean#L4714) · `: (2:ℝ) ≤ 2*n*u`
+- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / r1](C26.lean#L4718) · `: (1:ℝ) ≤ r`
+- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / rpos](C26.lean#L4719) · `: (0:ℝ) < r`
+- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / p1](C26.lean#L4720) · `: (1:ℝ) ≤ 5^r`
+- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / entry_pos](C26.lean#L4721) · `: 0 < entry`
+- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / net_pos](C26.lean#L4724) · `: 0 < net`
+- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / hB](C26.lean#L4727) · `: 0 < B`
+- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / wm](C26.lean#L4728) · `(i j) : Measurable (fun x => W x i j)`
+- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / orth](C26.lean#L4732) · `: ∀ᵐ x ∂μ, ∀ a b : Fin r, ∑ i, W x i a * W x i b = if a = b then 1 else 0`
+- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / unit](C26.lean#L4736) · `(j : Fin r) : ∑ k, (Q k j)^2 = 1`
+- Checked inside [C26.cfSampleSignedMixingAndSamplingBest / first](C26.lean#L4738) · `: μ.real {x | ∃ i, B < (n:ℝ) * ∑ j, (W x i j)^2} ≤ γ`
 
 ## Example 15.31 · An exact two-stage count.
 
 With 100 labels at each stage, declare the first row bad and all its outcomes failures. In every other row let the continuation fail exactly when its label matches the row label. There are 199 failures.
 
-Checked inline · 15. A complete transform followed by a short read · PDF code p. 149 · EPUB c15.xhtml · [C26.cfSampleAttainCount](C26.lean#L4753)
+Checked inline · 15. A complete transform followed by a short read · PDF code p. 144 · EPUB c15.xhtml · [C26.cfSampleAttainCount](C26.lean#L4754)
 
 ```lean
 theorem cfSampleAttainCount :
@@ -2624,15 +2624,15 @@ theorem cfSampleAttainCount :
       = 199
 ```
 
-- Checked inside [C26.cfSampleAttainCount / hsub](C26.lean#L4758) · `: ({0} : Finset (Fin 100)) ⊆ Finset.univ`
-- Checked inside [C26.cfSampleAttainCount / h](C26.lean#L4762) · `: (∑ i ∈ (Finset.univ : Finset (Fin 100)) \ {0}, ((if i = 0 then Finset.univ else {i}) : Finset (Fin 100)).card) = 99`
-- Checked inside [C26.cfSampleAttainCount / ne](C26.lean#L4769) · `: i ≠ 0`
+- Checked inside [C26.cfSampleAttainCount / hsub](C26.lean#L4759) · `: ({0} : Finset (Fin 100)) ⊆ Finset.univ`
+- Checked inside [C26.cfSampleAttainCount / h](C26.lean#L4763) · `: (∑ i ∈ (Finset.univ : Finset (Fin 100)) \ {0}, ((if i = 0 then Finset.univ else {i}) : Finset (Fin 100)).card) = 99`
+- Checked inside [C26.cfSampleAttainCount / ne](C26.lean#L4770) · `: i ≠ 0`
 
 ## Lemma 16.1 · Two coordinates of sensitivity.
 
 For a row (a,b) and a coefficient direction (x,y), the deficit in the squared Cauchy–Schwarz bound equals the square of ay−bx. Verify the identity over integers, which also checks the cleared formula on a rational grid.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 151 · EPUB c16.xhtml · [C26.rsPlane](C26.lean#L4798)
+Checked inline · 16. A row seen from the column space · PDF code p. 146 · EPUB c16.xhtml · [C26.rsPlane](C26.lean#L4799)
 
 ```lean
 theorem rsPlane (a b x y : Int) :
@@ -2645,7 +2645,7 @@ theorem rsPlane (a b x y : Int) :
 
 For an orthonormal-column frame W the least admissible constant at row i is ℓᵢ.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 152 · EPUB c16.xhtml · [C26.rsLeastScore](C26.lean#L4833)
+Checked inline · 16. A row seen from the column space · PDF code p. 146 · EPUB c16.xhtml · [C26.rsLeastScore](C26.lean#L4834)
 
 ```lean
 theorem rsLeastScore (W : Fin n → Fin r → ℝ)
@@ -2654,16 +2654,16 @@ theorem rsLeastScore (W : Fin n → Fin r → ℝ)
       (rsScore W i)
 ```
 
-- Checked inside [C26.rsLeastScore / ss](C26.lean#L4837) · `: 0 ≤ rsScore W i`
-- Checked inside [C26.rsLeastScore / energy](C26.lean#L4838) · `(z : Fin r → ℝ) : ∑ k, (rsEval W z k)^2 = ∑ j, (z j)^2`
-- Checked inside [C26.rsLeastScore / reading](C26.lean#L4850) · `: rsEval W (W i) i = rsScore W i`
-- Checked inside [C26.rsLeastScore / v](C26.lean#L4852) · `:= h (rsEval W (W i)) ⟨W i, rfl⟩`
+- Checked inside [C26.rsLeastScore / ss](C26.lean#L4838) · `: 0 ≤ rsScore W i`
+- Checked inside [C26.rsLeastScore / energy](C26.lean#L4839) · `(z : Fin r → ℝ) : ∑ k, (rsEval W z k)^2 = ∑ j, (z j)^2`
+- Checked inside [C26.rsLeastScore / reading](C26.lean#L4851) · `: rsEval W (W i) i = rsScore W i`
+- Checked inside [C26.rsLeastScore / v](C26.lean#L4853) · `:= h (rsEval W (W i)) ⟨W i, rfl⟩`
 
 ## Corollary 16.3 · The largest visible fraction.
 
 If W has at least one column and its columns are orthonormal, the largest ratio yᵢ²/‖y‖² for nonzero range vectors y is ℓᵢ.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 152 · EPUB c16.xhtml · [C26.rsGreatestRatio](C26.lean#L4865)
+Checked inline · 16. A row seen from the column space · PDF code p. 147 · EPUB c16.xhtml · [C26.rsGreatestRatio](C26.lean#L4866)
 
 ```lean
 theorem rsGreatestRatio (W : Fin n → Fin r → ℝ)
@@ -2673,19 +2673,19 @@ theorem rsGreatestRatio (W : Fin n → Fin r → ℝ)
       q = (y i)^2 / (∑ k, (y k)^2)} (rsScore W i)
 ```
 
-- Checked inside [C26.rsGreatestRatio / cap](C26.lean#L4871) · `:= (rsLeastScore W orth i).1`
-- Checked inside [C26.rsGreatestRatio / energy](C26.lean#L4872) · `(z : Fin r → ℝ) : ∑ k, (rsEval W z k)^2 = ∑ j, (z j)^2`
-- Checked inside [C26.rsGreatestRatio / eu](C26.lean#L4879) · `: ∑ k, (rsEval W z k)^2 = 1`
-- Checked inside [C26.rsGreatestRatio / le](C26.lean#L4885) · `:= cap.2 (rsEval W z) ⟨z, rfl⟩`
-- Checked inside [C26.rsGreatestRatio / at_i](C26.lean#L4889) · `: rsEval W (W i) i = rsScore W i`
-- Checked inside [C26.rsGreatestRatio / at_zero](C26.lean#L4893) · `: rsEval W (W i) i = 0`
-- Checked inside [C26.rsGreatestRatio / pos](C26.lean#L4901) · `: 0 < ∑ k, (y k)^2`
+- Checked inside [C26.rsGreatestRatio / cap](C26.lean#L4872) · `:= (rsLeastScore W orth i).1`
+- Checked inside [C26.rsGreatestRatio / energy](C26.lean#L4873) · `(z : Fin r → ℝ) : ∑ k, (rsEval W z k)^2 = ∑ j, (z j)^2`
+- Checked inside [C26.rsGreatestRatio / eu](C26.lean#L4880) · `: ∑ k, (rsEval W z k)^2 = 1`
+- Checked inside [C26.rsGreatestRatio / le](C26.lean#L4886) · `:= cap.2 (rsEval W z) ⟨z, rfl⟩`
+- Checked inside [C26.rsGreatestRatio / at_i](C26.lean#L4890) · `: rsEval W (W i) i = rsScore W i`
+- Checked inside [C26.rsGreatestRatio / at_zero](C26.lean#L4894) · `: rsEval W (W i) i = 0`
+- Checked inside [C26.rsGreatestRatio / pos](C26.lean#L4902) · `: 0 < ∑ k, (y k)^2`
 
 ## Proposition 16.4 · Nested ranges.
 
 If two orthonormal frames U and V have nested ranges, with the range of U contained in that of V, then ℓᵢ(U) ≤ ℓᵢ(V) at every row i.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 153 · EPUB c16.xhtml · [C26.rsNestedScore](C26.lean#L4913)
+Checked inline · 16. A row seen from the column space · PDF code p. 148 · EPUB c16.xhtml · [C26.rsNestedScore](C26.lean#L4914)
 
 ```lean
 theorem rsNestedScore {s : ℕ} (U : Fin n → Fin r → ℝ)
@@ -2696,13 +2696,13 @@ theorem rsNestedScore {s : ℕ} (U : Fin n → Fin r → ℝ)
     rsScore U i ≤ rsScore V i
 ```
 
-- Checked inside [C26.rsNestedScore / bv](C26.lean#L4919) · `:= (rsLeastScore V vo i).1`
+- Checked inside [C26.rsNestedScore / bv](C26.lean#L4920) · `:= (rsLeastScore V vo i).1`
 
 ## Corollary 16.5 · Equal ranges.
 
 Two orthonormal frames with the same range have the same score in every row.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 154 · EPUB c16.xhtml · [C26.rsEqualRangeScore](C26.lean#L4929)
+Checked inline · 16. A row seen from the column space · PDF code p. 148 · EPUB c16.xhtml · [C26.rsEqualRangeScore](C26.lean#L4930)
 
 ```lean
 theorem rsEqualRangeScore {s : ℕ} (U : Fin n → Fin r → ℝ)
@@ -2720,7 +2720,7 @@ theorem rsEqualRangeScore {s : ℕ} (U : Fin n → Fin r → ℝ)
 
 For a real matrix W, the i-th diagonal entry of WWᵀ is the squared length ℓᵢ of row i.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 154 · EPUB c16.xhtml · [C26.rsProjectionDiagonal](C26.lean#L4945)
+Checked inline · 16. A row seen from the column space · PDF code p. 149 · EPUB c16.xhtml · [C26.rsProjectionDiagonal](C26.lean#L4946)
 
 ```lean
 theorem rsProjectionDiagonal (W : Fin n → Fin r → ℝ) (i : Fin n) :
@@ -2733,35 +2733,35 @@ theorem rsProjectionDiagonal (W : Fin n → Fin r → ℝ) (i : Fin n) :
 
 For m > 0 the two normalized columns form an orthonormal frame.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 155 · EPUB c16.xhtml · [C26.rsRegionGram](C26.lean#L4970)
+Checked inline · 16. A row seen from the column space · PDF code p. 149 · EPUB c16.xhtml · [C26.rsRegionGram](C26.lean#L4971)
 
 ```lean
 theorem rsRegionGram (m : ℕ) (hm : 0 < m) (a b : Fin 2) :
     ∑ i, rsTwoRegion m i a * rsTwoRegion m i b = if a = b then 1 else 0
 ```
 
-- Checked inside [C26.rsRegionGram / hmR](C26.lean#L4973) · `: 0 < (m:ℝ)`
-- Checked inside [C26.rsRegionGram / hs](C26.lean#L4974) · `: Real.sqrt (m:ℝ) ≠ 0`
-- Checked inside [C26.rsRegionGram / eq](C26.lean#L4975) · `: (m:ℝ) * ((Real.sqrt (m:ℝ))⁻¹ * (Real.sqrt (m:ℝ))⁻¹) = 1`
+- Checked inside [C26.rsRegionGram / hmR](C26.lean#L4974) · `: 0 < (m:ℝ)`
+- Checked inside [C26.rsRegionGram / hs](C26.lean#L4975) · `: Real.sqrt (m:ℝ) ≠ 0`
+- Checked inside [C26.rsRegionGram / eq](C26.lean#L4976) · `: (m:ℝ) * ((Real.sqrt (m:ℝ))⁻¹ * (Real.sqrt (m:ℝ))⁻¹) = 1`
 
 ## Proposition 16.8 · The two regional scores.
 
 For m > 0 the solitary row has score one and the ordinary rows have score 1/m.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 155 · EPUB c16.xhtml · [C26.rsRegionScores](C26.lean#L4989)
+Checked inline · 16. A row seen from the column space · PDF code p. 150 · EPUB c16.xhtml · [C26.rsRegionScores](C26.lean#L4990)
 
 ```lean
 theorem rsRegionScores (m : ℕ) (hm : 0 < m) (i : Fin (m+1)) :
     rsScore (rsTwoRegion m) i = if i = 0 then 1 else (m:ℝ)⁻¹
 ```
 
-- Checked inside [C26.rsRegionScores / h](C26.lean#L4991) · `: 0 < (m:ℝ)`
+- Checked inside [C26.rsRegionScores / h](C26.lean#L4992) · `: 0 < (m:ℝ)`
 
 ## Lemma 16.9 · An explicit change of units.
 
 For m > 0 the raw design and the normalized frame have the same range.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 156 · EPUB c16.xhtml · [C26.rsRegionRange](C26.lean#L5014)
+Checked inline · 16. A row seen from the column space · PDF code p. 150 · EPUB c16.xhtml · [C26.rsRegionRange](C26.lean#L5015)
 
 ```lean
 theorem rsRegionRange (m : ℕ) (hm : 0 < m) :
@@ -2769,13 +2769,13 @@ theorem rsRegionRange (m : ℕ) (hm : 0 < m) :
       (rsTwoRegion m))
 ```
 
-- Checked inside [C26.rsRegionRange / h](C26.lean#L5017) · `: Real.sqrt (m:ℝ) ≠ 0`
+- Checked inside [C26.rsRegionRange / h](C26.lean#L5018) · `: Real.sqrt (m:ℝ) ≠ 0`
 
 ## Exercise 16.10 · A small entry with a large vote.
 
 Take m = 1000 in the raw design. Compare the probabilities of choosing its solitary row by squared raw row lengths and by leverage.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 157 · EPUB c16.xhtml · [C26.rsRareRow](C26.lean#L5049)
+Checked inline · 16. A row seen from the column space · PDF code p. 151 · EPUB c16.xhtml · [C26.rsRareRow](C26.lean#L5050)
 
 ```lean
 theorem rsRareRow :
@@ -2786,14 +2786,14 @@ theorem rsRareRow :
       = 1/2
 ```
 
-- Checked inside [C26.rsRareRow / trace](C26.lean#L5055) · `: (∑ i, rsScore (rsTwoRegion 1000) i) = 2`
-- Checked inside [C26.rsRareRow / norms](C26.lean#L5058) · `(i : Fin (1000+1)) : rsScore (rsTwoRegionDesign 1000) i = if i = 0 then 1/10000 else 1`
+- Checked inside [C26.rsRareRow / trace](C26.lean#L5056) · `: (∑ i, rsScore (rsTwoRegion 1000) i) = 2`
+- Checked inside [C26.rsRareRow / norms](C26.lean#L5059) · `(i : Fin (1000+1)) : rsScore (rsTwoRegionDesign 1000) i = if i = 0 then 1/10000 else 1`
 
 ## Lemma 16.11 · The Gram entries after deletion.
 
 For an orthonormal-column frame, the entry at a,b of the Gram matrix after deleting row i is the corresponding identity entry minus WᵢₐWᵢᵦ.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 158 · EPUB c16.xhtml · [C26.rsDeletionGram](C26.lean#L5082)
+Checked inline · 16. A row seen from the column space · PDF code p. 152 · EPUB c16.xhtml · [C26.rsDeletionGram](C26.lean#L5083)
 
 ```lean
 theorem rsDeletionGram (W : Fin n → Fin r → ℝ)
@@ -2803,13 +2803,13 @@ theorem rsDeletionGram (W : Fin n → Fin r → ℝ)
       (if a = b then 1 else 0) - W i a * W i b
 ```
 
-- Checked inside [C26.rsDeletionGram / h](C26.lean#L5087) · `:= Finset.sum_erase_add Finset.univ (fun j => W j a * W j b) (Finset.mem_univ i)`
+- Checked inside [C26.rsDeletionGram / h](C26.lean#L5088) · `:= Finset.sum_erase_add Finset.univ (fun j => W j a * W j b) (Finset.mem_univ i)`
 
 ## Proposition 16.12 · The action of the Gram downdate.
 
 Under the same frame hypothesis, the action of the new Gram matrix on z has coordinate a equal to zₐ minus Wᵢₐ times the i-th reading of Wz.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 158 · EPUB c16.xhtml · [C26.rsDeletionAction](C26.lean#L5099)
+Checked inline · 16. A row seen from the column space · PDF code p. 152 · EPUB c16.xhtml · [C26.rsDeletionAction](C26.lean#L5100)
 
 ```lean
 theorem rsDeletionAction (W : Fin n → Fin r → ℝ)
@@ -2824,7 +2824,7 @@ theorem rsDeletionAction (W : Fin n → Fin r → ℝ)
 
 The new Gram matrix maps wᵢ to (1−ℓᵢ)wᵢ and fixes every coefficient vector whose i-th reading vanishes.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 159 · EPUB c16.xhtml · [C26.rsDeletionDirections](C26.lean#L5117)
+Checked inline · 16. A row seen from the column space · PDF code p. 153 · EPUB c16.xhtml · [C26.rsDeletionDirections](C26.lean#L5118)
 
 ```lean
 theorem rsDeletionDirections (W : Fin n → Fin r → ℝ)
@@ -2838,13 +2838,13 @@ theorem rsDeletionDirections (W : Fin n → Fin r → ℝ)
   have reading : rsEval W (W i) i = rsScore W i
 ```
 
-- Checked inside [C26.rsDeletionDirections / reading](C26.lean#L5125) · `: rsEval W (W i) i = rsScore W i`
+- Checked inside [C26.rsDeletionDirections / reading](C26.lean#L5126) · `: rsEval W (W i) i = rsScore W i`
 
 ## Proposition 16.14 · A deletion determinant.
 
 In two dimensions the determinant of the rank one downdate with diagonal base tI and vector (a,b) is t times t−a²−b² in parentheses.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 159 · EPUB c16.xhtml · [C26.rsDeletion](C26.lean#L5140)
+Checked inline · 16. A row seen from the column space · PDF code p. 153 · EPUB c16.xhtml · [C26.rsDeletion](C26.lean#L5141)
 
 ```lean
 theorem rsDeletion (t a b : Int) :
@@ -2856,7 +2856,7 @@ theorem rsDeletion (t a b : Int) :
 
 For an orthonormal-column frame the range contains a nonzero output supported only at i exactly when ℓᵢ = 1.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 160 · EPUB c16.xhtml · [C26.rsDeletionSupport](C26.lean#L5154)
+Checked inline · 16. A row seen from the column space · PDF code p. 154 · EPUB c16.xhtml · [C26.rsDeletionSupport](C26.lean#L5155)
 
 ```lean
 theorem rsDeletionSupport (W : Fin n → Fin r → ℝ)
@@ -2866,24 +2866,24 @@ theorem rsDeletionSupport (W : Fin n → Fin r → ℝ)
       rsScore W i = 1
 ```
 
-- Checked inside [C26.rsDeletionSupport / cap](C26.lean#L5160) · `: rsScore W i ≤ 1`
-- Checked inside [C26.rsDeletionSupport / nz](C26.lean#L5163) · `: y i ≠ 0`
-- Checked inside [C26.rsDeletionSupport / e](C26.lean#L5171) · `: (∑ j, (y j)^2) = (y i)^2`
-- Checked inside [C26.rsDeletionSupport / h](C26.lean#L5176) · `:= (rsLeastScore W orth i).1.2 y hy`
-- Checked inside [C26.rsDeletionSupport / c](C26.lean#L5178) · `: 1 ≤ rsScore W i`
-- Checked inside [C26.rsDeletionSupport / yi](C26.lean#L5184) · `: y i = 1`
-- Checked inside [C26.rsDeletionSupport / e](C26.lean#L5185) · `: ∑ j, (y j)^2 = 1`
-- Checked inside [C26.rsDeletionSupport / rest](C26.lean#L5187) · `: ∑ j ∈ Finset.univ.erase i, (y j)^2 = 0`
-- Checked inside [C26.rsDeletionSupport / sum](C26.lean#L5188) · `:= Finset.sum_erase_add Finset.univ (fun j => (y j)^2) (Finset.mem_univ i)`
-- Checked inside [C26.rsDeletionSupport / zero](C26.lean#L5194) · `: y i = 0`
-- Checked inside [C26.rsDeletionSupport / nonneg](C26.lean#L5197) · `: ∀ k ∈ Finset.univ.erase i, 0 ≤ (y k)^2`
-- Checked inside [C26.rsDeletionSupport / hj](C26.lean#L5199) · `:= Finset.single_le_sum nonneg (Finset.mem_erase.mpr ⟨ne, Finset.mem_univ j⟩)`
+- Checked inside [C26.rsDeletionSupport / cap](C26.lean#L5161) · `: rsScore W i ≤ 1`
+- Checked inside [C26.rsDeletionSupport / nz](C26.lean#L5164) · `: y i ≠ 0`
+- Checked inside [C26.rsDeletionSupport / e](C26.lean#L5172) · `: (∑ j, (y j)^2) = (y i)^2`
+- Checked inside [C26.rsDeletionSupport / h](C26.lean#L5177) · `:= (rsLeastScore W orth i).1.2 y hy`
+- Checked inside [C26.rsDeletionSupport / c](C26.lean#L5179) · `: 1 ≤ rsScore W i`
+- Checked inside [C26.rsDeletionSupport / yi](C26.lean#L5185) · `: y i = 1`
+- Checked inside [C26.rsDeletionSupport / e](C26.lean#L5186) · `: ∑ j, (y j)^2 = 1`
+- Checked inside [C26.rsDeletionSupport / rest](C26.lean#L5188) · `: ∑ j ∈ Finset.univ.erase i, (y j)^2 = 0`
+- Checked inside [C26.rsDeletionSupport / sum](C26.lean#L5189) · `:= Finset.sum_erase_add Finset.univ (fun j => (y j)^2) (Finset.mem_univ i)`
+- Checked inside [C26.rsDeletionSupport / zero](C26.lean#L5195) · `: y i = 0`
+- Checked inside [C26.rsDeletionSupport / nonneg](C26.lean#L5198) · `: ∀ k ∈ Finset.univ.erase i, 0 ≤ (y k)^2`
+- Checked inside [C26.rsDeletionSupport / hj](C26.lean#L5200) · `:= Finset.single_le_sum nonneg (Finset.mem_erase.mpr ⟨ne, Finset.mem_univ j⟩)`
 
 ## Corollary 16.16 · Indistinguishable retained readings.
 
 For an orthonormal-column frame two distinct outputs agree on every retained coordinate exactly when ℓᵢ = 1.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 161 · EPUB c16.xhtml · [C26.rsRestrictionLoses](C26.lean#L5211)
+Checked inline · 16. A row seen from the column space · PDF code p. 155 · EPUB c16.xhtml · [C26.rsRestrictionLoses](C26.lean#L5212)
 
 ```lean
 theorem rsRestrictionLoses (W : Fin n → Fin r → ℝ)
@@ -2893,14 +2893,14 @@ theorem rsRestrictionLoses (W : Fin n → Fin r → ℝ)
         x ≠ y ∧ ∀ j, j ≠ i → x j = y j) ↔ rsScore W i = 1
 ```
 
-- Checked inside [C26.rsRestrictionLoses / sub](C26.lean#L5217) · `(a b : Fin r → ℝ) : rsEval W (a - b) = rsEval W a - rsEval W b`
-- Checked inside [C26.rsRestrictionLoses / zero](C26.lean#L5222) · `: rsEval W 0 = 0`
+- Checked inside [C26.rsRestrictionLoses / sub](C26.lean#L5218) · `(a b : Fin r → ℝ) : rsEval W (a - b) = rsEval W a - rsEval W b`
+- Checked inside [C26.rsRestrictionLoses / zero](C26.lean#L5223) · `: rsEval W 0 = 0`
 
 ## Theorem 16.17 · When deleting a row lowers rank.
 
 Suppose the linear design A and the orthonormal-column frame W have the same output range. The rank of D composed with A is strictly less than the rank of A exactly when ℓᵢ = 1.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 162 · EPUB c16.xhtml · [C26.rsColumnRankDrop](C26.lean#L5261)
+Checked inline · 16. A row seen from the column space · PDF code p. 156 · EPUB c16.xhtml · [C26.rsColumnRankDrop](C26.lean#L5262)
 
 ```lean
 theorem rsColumnRankDrop {d : ℕ}
@@ -2912,20 +2912,20 @@ theorem rsColumnRankDrop {d : ℕ}
       Module.finrank ℝ (LinearMap.range A)) ↔ rsScore W i = 1
 ```
 
-- Checked inside [C26.rsColumnRankDrop / images](C26.lean#L5269) · `: LinearMap.range F = LinearMap.range ((rsDelete i).comp A)`
-- Checked inside [C26.rsColumnRankDrop / loss](C26.lean#L5275) · `: (Module.finrank ℝ (LinearMap.range F) < Module.finrank ℝ (LinearMap.range A)) ↔ LinearMap.ker F ≠ ⊥`
-- Checked inside [C26.rsColumnRankDrop / relation](C26.lean#L5277) · `:= F.finrank_range_add_finrank_ker`
-- Checked inside [C26.rsColumnRankDrop / pos](C26.lean#L5283) · `: 0 < Module.finrank ℝ (LinearMap.ker F)`
-- Checked inside [C26.rsColumnRankDrop / supported](C26.lean#L5287) · `: LinearMap.ker F ≠ ⊥ ↔ ∃ y ∈ Set.range (rsEval W), y ≠ 0 ∧ ∀ j, j ≠ i → y j = 0`
-- Checked inside [C26.rsColumnRankDrop / hx0](C26.lean#L5293) · `: F x = 0`
-- Checked inside [C26.rsColumnRankDrop / frame](C26.lean#L5294) · `: x.val ∈ LinearMap.range (rsFrame W)`
-- Checked inside [C26.rsColumnRankDrop / frame](C26.lean#L5300) · `: y ∈ LinearMap.range (rsFrame W)`
+- Checked inside [C26.rsColumnRankDrop / images](C26.lean#L5270) · `: LinearMap.range F = LinearMap.range ((rsDelete i).comp A)`
+- Checked inside [C26.rsColumnRankDrop / loss](C26.lean#L5276) · `: (Module.finrank ℝ (LinearMap.range F) < Module.finrank ℝ (LinearMap.range A)) ↔ LinearMap.ker F ≠ ⊥`
+- Checked inside [C26.rsColumnRankDrop / relation](C26.lean#L5278) · `:= F.finrank_range_add_finrank_ker`
+- Checked inside [C26.rsColumnRankDrop / pos](C26.lean#L5284) · `: 0 < Module.finrank ℝ (LinearMap.ker F)`
+- Checked inside [C26.rsColumnRankDrop / supported](C26.lean#L5288) · `: LinearMap.ker F ≠ ⊥ ↔ ∃ y ∈ Set.range (rsEval W), y ≠ 0 ∧ ∀ j, j ≠ i → y j = 0`
+- Checked inside [C26.rsColumnRankDrop / hx0](C26.lean#L5294) · `: F x = 0`
+- Checked inside [C26.rsColumnRankDrop / frame](C26.lean#L5295) · `: x.val ∈ LinearMap.range (rsFrame W)`
+- Checked inside [C26.rsColumnRankDrop / frame](C26.lean#L5301) · `: y ∈ LinearMap.range (rsFrame W)`
 
 ## Exercise 16.18 · An obligation to several rows.
 
 Suppose three scores, scaled by a common denominator d, have numerators a,b,c summing to twice d. Show that removing two designated rows leaves a total score at most d in the remaining row. Deduce a lower bound for the removed mass. Does this assert that the two rows span?
 
-Checked inline · 16. A row seen from the column space · PDF code p. 163 · EPUB c16.xhtml · [C26.rsRemoved](C26.lean#L5315)
+Checked inline · 16. A row seen from the column space · PDF code p. 157 · EPUB c16.xhtml · [C26.rsRemoved](C26.lean#L5316)
 
 ```lean
 theorem rsRemoved (a b c d : Nat)
@@ -2938,7 +2938,7 @@ theorem rsRemoved (a b c d : Nat)
 
 The two columns of this three-row example are orthonormal.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 164 · EPUB c16.xhtml · [C26.rsRepeatedGram](C26.lean#L5336)
+Checked inline · 16. A row seen from the column space · PDF code p. 158 · EPUB c16.xhtml · [C26.rsRepeatedGram](C26.lean#L5337)
 
 ```lean
 theorem rsRepeatedGram (a b : Fin 2) :
@@ -2946,14 +2946,14 @@ theorem rsRepeatedGram (a b : Fin 2) :
       0
 ```
 
-- Checked inside [C26.rsRepeatedGram / h](C26.lean#L5339) · `: Real.sqrt (2:ℝ) * Real.sqrt 2 = 2`
-- Checked inside [C26.rsRepeatedGram / q](C26.lean#L5341) · `: (Real.sqrt (2:ℝ))⁻¹ * (Real.sqrt 2)⁻¹ = 1/2`
+- Checked inside [C26.rsRepeatedGram / h](C26.lean#L5340) · `: Real.sqrt (2:ℝ) * Real.sqrt 2 = 2`
+- Checked inside [C26.rsRepeatedGram / q](C26.lean#L5342) · `: (Real.sqrt (2:ℝ))⁻¹ * (Real.sqrt 2)⁻¹ = 1/2`
 
 ## Counterexample 16.20 · A full unit of mass can miss a direction.
 
 The first two rows carry leverage mass one but have a common nonzero vector in their nullspace.
 
-Checked inline · 16. A row seen from the column space · PDF code p. 164 · EPUB c16.xhtml · [C26.rsMassCounterexample](C26.lean#L5353)
+Checked inline · 16. A row seen from the column space · PDF code p. 158 · EPUB c16.xhtml · [C26.rsMassCounterexample](C26.lean#L5354)
 
 ```lean
 theorem rsMassCounterexample :
@@ -2963,14 +2963,14 @@ theorem rsMassCounterexample :
       rsRepeatedPair z 1 = 0
 ```
 
-- Checked inside [C26.rsMassCounterexample / h](C26.lean#L5358) · `: (Real.sqrt (2:ℝ))^2 = 2`
-- Checked inside [C26.rsMassCounterexample / eq](C26.lean#L5364) · `:= congrFun hzero 1`
+- Checked inside [C26.rsMassCounterexample / h](C26.lean#L5359) · `: (Real.sqrt (2:ℝ))^2 = 2`
+- Checked inside [C26.rsMassCounterexample / eq](C26.lean#L5365) · `:= congrFun hzero 1`
 
 ## Theorem 17.1 · Coherence controls a single read.
 
 For positive n, r and s and an orthonormal-column frame, a maximizing row exists. Its normalized coherence lies between 1 and n/r. For each unit output in the range and each row k, the scaled squared reading is at most μr/s.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 166 · EPUB c17.xhtml · [C26.rsUniformCoherence](C26.lean#L5399)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 159 · EPUB c17.xhtml · [C26.rsUniformCoherence](C26.lean#L5400)
 
 ```lean
 theorem rsUniformCoherence {n r s : ℕ} (hn : 0 < n) (hr : 0 < r) (hs :
@@ -2985,16 +2985,16 @@ theorem rsUniformCoherence {n r s : ℕ} (hn : 0 < n) (hr : 0 < r) (hs :
         ∀ k, (n:ℝ)/s * (y k)^2 ≤ c*r/s
 ```
 
-- Checked inside [C26.rsUniformCoherence / r0](C26.lean#L5411) · `: 0 < (r:ℝ)`
-- Checked inside [C26.rsUniformCoherence / visible](C26.lean#L5418) · `:= (rsLeastScore W orth k).1.2 y hy`
-- Checked inside [C26.rsUniformCoherence / dom](C26.lean#L5420) · `: (y k)^2 ≤ rsScore W i`
-- Checked inside [C26.rsUniformCoherence / sn](C26.lean#L5425) · `: (s:ℝ) ≠ 0`
+- Checked inside [C26.rsUniformCoherence / r0](C26.lean#L5412) · `: 0 < (r:ℝ)`
+- Checked inside [C26.rsUniformCoherence / visible](C26.lean#L5419) · `:= (rsLeastScore W orth k).1.2 y hy`
+- Checked inside [C26.rsUniformCoherence / dom](C26.lean#L5421) · `: (y k)^2 ≤ rsScore W i`
+- Checked inside [C26.rsUniformCoherence / sn](C26.lean#L5426) · `: (s:ℝ) ≠ 0`
 
 ## Proposition 17.2 · The sampled energy has mean one.
 
 Let each of the s positive draws have the uniform law on the n positive rows. For a fixed unit vector y, the expected sum of its scaled squared readings equals one.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 167 · EPUB c17.xhtml · [C26.rsUniformEnergy](C26.lean#L5435)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 160 · EPUB c17.xhtml · [C26.rsUniformEnergy](C26.lean#L5436)
 
 ```lean
 theorem rsUniformEnergy {n s : ℕ} (hn : 0 < n) (hs : 0 < s)
@@ -3004,30 +3004,30 @@ theorem rsUniformEnergy {n s : ℕ} (hn : 0 < n) (hs : 0 < s)
     (∫ ω, ∑ k, (n:ℝ)/s * (y (I k ω))^2 ∂μ) = 1
 ```
 
-- Checked inside [C26.rsUniformEnergy / gi](C26.lean#L5442) · `: Integrable g (uniformOn (Set.univ : Set (Fin n)))`
-- Checked inside [C26.rsUniformEnergy / each](C26.lean#L5445) · `(k) : Integrable (fun ω => (n:ℝ)/s * (y (I k ω))^2) μ`
-- Checked inside [C26.rsUniformEnergy / value](C26.lean#L5447) · `(k) : (∫ ω, (n:ℝ)/s * (y (I k ω))^2 ∂μ) = 1/(s:ℝ)`
-- Checked inside [C26.rsUniformEnergy / hnr](C26.lean#L5453) · `: (n:ℝ) ≠ 0`
-- Checked inside [C26.rsUniformEnergy / hsr](C26.lean#L5454) · `: (s:ℝ) ≠ 0`
+- Checked inside [C26.rsUniformEnergy / gi](C26.lean#L5443) · `: Integrable g (uniformOn (Set.univ : Set (Fin n)))`
+- Checked inside [C26.rsUniformEnergy / each](C26.lean#L5446) · `(k) : Integrable (fun ω => (n:ℝ)/s * (y (I k ω))^2) μ`
+- Checked inside [C26.rsUniformEnergy / value](C26.lean#L5448) · `(k) : (∫ ω, (n:ℝ)/s * (y (I k ω))^2 ∂μ) = 1/(s:ℝ)`
+- Checked inside [C26.rsUniformEnergy / hnr](C26.lean#L5454) · `: (n:ℝ) ≠ 0`
+- Checked inside [C26.rsUniformEnergy / hsr](C26.lean#L5455) · `: (s:ℝ) ≠ 0`
 
 ## Lemma 17.3 · Charging an exceptional row.
 
 For positive s and d, a single scaled contribution (n/s)(h/d) is at most b/d exactly when nh ≤ sb.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 167 · EPUB c17.xhtml · [C26.rsChargeReal](C26.lean#L5468)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 161 · EPUB c17.xhtml · [C26.rsChargeReal](C26.lean#L5469)
 
 ```lean
 theorem rsChargeReal (n s d h b : ℝ) (hs : 0 < s) (hd : 0 < d) :
     n/s*(h/d) ≤ b/d ↔ n*h ≤ s*b
 ```
 
-- Checked inside [C26.rsChargeReal / eq](C26.lean#L5470) · `: n/s*(h/d) = (n*h/s)/d`
+- Checked inside [C26.rsChargeReal / eq](C26.lean#L5471) · `: n/s*(h/d) = (n*h/s)/d`
 
 ## Corollary 17.4 · The rounded budget.
 
 For a positive natural b the integer feasibility test is equivalent to s being at least the integer floor of (nh+b−1)/b.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 168 · EPUB c17.xhtml · [C26.rsDrawCutoff](C26.lean#L5488)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 161 · EPUB c17.xhtml · [C26.rsDrawCutoff](C26.lean#L5489)
 
 ```lean
 theorem rsDrawCutoff (n h s b : Nat) (hb : 0 < b) :
@@ -3039,7 +3039,7 @@ theorem rsDrawCutoff (n h s b : Nat) (hb : 0 < b) :
 
 For s independent draws, each uniform on n labels, the probability that all draws fall in a subset Q is (|Q|/n)ˢ. The assertion applies to a nonempty set of labels when draws are made, and the empty product equals one.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 169 · EPUB c17.xhtml · [C26.rsAllReadsIn](C26.lean#L5506)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 162 · EPUB c17.xhtml · [C26.rsAllReadsIn](C26.lean#L5507)
 
 ```lean
 theorem rsAllReadsIn {n s : ℕ} (I : Fin s → Ω → Fin n)
@@ -3049,14 +3049,14 @@ theorem rsAllReadsIn {n s : ℕ} (I : Fin s → Ω → Fin n)
     μ.real {ω | ∀ i, I i ω ∈ Q} = ((Q.card : ℝ) / n)^s
 ```
 
-- Checked inside [C26.rsAllReadsIn / sets_eq](C26.lean#L5512) · `: {ω | ∀ i, I i ω ∈ Q} = ⋂ i ∈ (Finset.univ : Finset (Fin s)), I i ⁻¹' (Q : Set (Fin n))`
-- Checked inside [C26.rsAllReadsIn / one_draw](C26.lean#L5517) · `(i : Fin s) : μ (I i ⁻¹' (Q : Set (Fin n))) = (Q.card : ℝ≥0∞) / n`
+- Checked inside [C26.rsAllReadsIn / sets_eq](C26.lean#L5513) · `: {ω | ∀ i, I i ω ∈ Q} = ⋂ i ∈ (Finset.univ : Finset (Fin s)), I i ⁻¹' (Q : Set (Fin n))`
+- Checked inside [C26.rsAllReadsIn / one_draw](C26.lean#L5518) · `(i : Fin s) : μ (I i ⁻¹' (Q : Set (Fin n))) = (Q.card : ℝ≥0∞) / n`
 
 ## Theorem 17.6 · Both regions are necessary and sufficient.
 
 When m is positive, the sampled two-region design has rank two exactly when it samples both kinds of rows.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 170 · EPUB c17.xhtml · [C26.rsRegionSampleRank](C26.lean#L5552)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 163 · EPUB c17.xhtml · [C26.rsRegionSampleRank](C26.lean#L5553)
 
 ```lean
 theorem rsRegionSampleRank {m s : ℕ} (hm : 0 < m) (I : Fin s → Fin
@@ -3065,24 +3065,24 @@ theorem rsRegionSampleRank {m s : ℕ} (hm : 0 < m) (I : Fin s → Fin
       ((∃ i, I i = 0) ∧ ∃ i, I i ≠ 0)
 ```
 
-- Checked inside [C26.rsRegionSampleRank / fz](C26.lean#L5557) · `(z : Fin 2 → ℝ) (i : Fin s) (h : I i = 0) : (F z) i = z 0`
-- Checked inside [C26.rsRegionSampleRank / fn](C26.lean#L5561) · `(z : Fin 2 → ℝ) (i : Fin s) (h : I i ≠ 0) : (F z) i = (Real.sqrt (m:ℝ))⁻¹ * z 1`
-- Checked inside [C26.rsRegionSampleRank / rn](C26.lean#L5565) · `:= F.finrank_range_add_finrank_ker`
-- Checked inside [C26.rsRegionSampleRank / fd](C26.lean#L5566) · `: Module.finrank ℝ (Fin 2 → ℝ) = 2`
-- Checked inside [C26.rsRegionSampleRank / step](C26.lean#L5569) · `: Module.finrank ℝ (LinearMap.range F) = 2 ↔ Function.Injective F`
-- Checked inside [C26.rsRegionSampleRank / killed](C26.lean#L5586) · `: F e = F 0`
-- Checked inside [C26.rsRegionSampleRank / z](C26.lean#L5590) · `:= congrFun (hinj killed) 0`
-- Checked inside [C26.rsRegionSampleRank / killed](C26.lean#L5594) · `: F e = F 0`
-- Checked inside [C26.rsRegionSampleRank / z](C26.lean#L5598) · `:= congrFun (hinj killed) 1`
-- Checked inside [C26.rsRegionSampleRank / x0](C26.lean#L5601) · `:= congrFun h i`
-- Checked inside [C26.rsRegionSampleRank / x1](C26.lean#L5603) · `:= congrFun h j`
-- Checked inside [C26.rsRegionSampleRank / nz](C26.lean#L5605) · `: (Real.sqrt (m:ℝ))⁻¹ ≠ 0`
+- Checked inside [C26.rsRegionSampleRank / fz](C26.lean#L5558) · `(z : Fin 2 → ℝ) (i : Fin s) (h : I i = 0) : (F z) i = z 0`
+- Checked inside [C26.rsRegionSampleRank / fn](C26.lean#L5562) · `(z : Fin 2 → ℝ) (i : Fin s) (h : I i ≠ 0) : (F z) i = (Real.sqrt (m:ℝ))⁻¹ * z 1`
+- Checked inside [C26.rsRegionSampleRank / rn](C26.lean#L5566) · `:= F.finrank_range_add_finrank_ker`
+- Checked inside [C26.rsRegionSampleRank / fd](C26.lean#L5567) · `: Module.finrank ℝ (Fin 2 → ℝ) = 2`
+- Checked inside [C26.rsRegionSampleRank / step](C26.lean#L5570) · `: Module.finrank ℝ (LinearMap.range F) = 2 ↔ Function.Injective F`
+- Checked inside [C26.rsRegionSampleRank / killed](C26.lean#L5587) · `: F e = F 0`
+- Checked inside [C26.rsRegionSampleRank / z](C26.lean#L5591) · `:= congrFun (hinj killed) 0`
+- Checked inside [C26.rsRegionSampleRank / killed](C26.lean#L5595) · `: F e = F 0`
+- Checked inside [C26.rsRegionSampleRank / z](C26.lean#L5599) · `:= congrFun (hinj killed) 1`
+- Checked inside [C26.rsRegionSampleRank / x0](C26.lean#L5602) · `:= congrFun h i`
+- Checked inside [C26.rsRegionSampleRank / x1](C26.lean#L5604) · `:= congrFun h j`
+- Checked inside [C26.rsRegionSampleRank / nz](C26.lean#L5606) · `: (Real.sqrt (m:ℝ))⁻¹ ≠ 0`
 
 ## Lemma 17.7 · Common row scaling preserves injectivity.
 
 Multiplying the sampled reading map by a nonzero common scalar preserves injectivity on the coefficient space.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 171 · EPUB c17.xhtml · [C26.rsRegionSampleScale](C26.lean#L5619)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 164 · EPUB c17.xhtml · [C26.rsRegionSampleScale](C26.lean#L5620)
 
 ```lean
 theorem rsRegionSampleScale {m s : ℕ} (I : Fin s → Fin (m+1))
@@ -3096,7 +3096,7 @@ theorem rsRegionSampleScale {m s : ℕ} (I : Fin s → Fin (m+1))
 
 For a positive number s of independent uniform draws, the probability that they are all ordinary or all solitary is (mˢ+1)/(m+1)ˢ.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 172 · EPUB c17.xhtml · [C26.rsRegionFailureUnion](C26.lean#L5638)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 165 · EPUB c17.xhtml · [C26.rsRegionFailureUnion](C26.lean#L5639)
 
 ```lean
 theorem rsRegionFailureUnion {m s : ℕ} (hs : 0 < s)
@@ -3107,18 +3107,18 @@ theorem rsRegionFailureUnion {m s : ℕ} (hs : 0 < s)
       ((m:ℝ)^s + 1) / (m+1:ℝ)^s
 ```
 
-- Checked inside [C26.rsRegionFailureUnion / hp](C26.lean#L5645) · `: IsProbabilityMeasure μ`
-- Checked inside [C26.rsRegionFailureUnion / dis](C26.lean#L5646) · `: Disjoint {ω | ∀ i, I i ω ≠ 0} {ω | ∀ i, I i ω = 0}`
-- Checked inside [C26.rsRegionFailureUnion / sm](C26.lean#L5648) · `: MeasurableSet {ω | ∀ i, I i ω = 0}`
-- Checked inside [C26.rsRegionFailureUnion / eq](C26.lean#L5649) · `: {ω | ∀ i, I i ω = 0} = ⋂ i, I i ⁻¹' ({0} : Set (Fin (m+1)))`
-- Checked inside [C26.rsRegionFailureUnion / out_eq](C26.lean#L5656) · `: {ω | ∀ i, I i ω ≠ 0} = {ω | ∀ i, I i ω ∈ (Finset.univ.erase 0 : Finset (Fin (m+1)))}`
-- Checked inside [C26.rsRegionFailureUnion / in_eq](C26.lean#L5661) · `: {ω | ∀ i, I i ω = 0} = {ω | ∀ i, I i ω ∈ ({0} : Finset (Fin (m+1)))}`
+- Checked inside [C26.rsRegionFailureUnion / hp](C26.lean#L5646) · `: IsProbabilityMeasure μ`
+- Checked inside [C26.rsRegionFailureUnion / dis](C26.lean#L5647) · `: Disjoint {ω | ∀ i, I i ω ≠ 0} {ω | ∀ i, I i ω = 0}`
+- Checked inside [C26.rsRegionFailureUnion / sm](C26.lean#L5649) · `: MeasurableSet {ω | ∀ i, I i ω = 0}`
+- Checked inside [C26.rsRegionFailureUnion / eq](C26.lean#L5650) · `: {ω | ∀ i, I i ω = 0} = ⋂ i, I i ⁻¹' ({0} : Set (Fin (m+1)))`
+- Checked inside [C26.rsRegionFailureUnion / out_eq](C26.lean#L5657) · `: {ω | ∀ i, I i ω ≠ 0} = {ω | ∀ i, I i ω ∈ (Finset.univ.erase 0 : Finset (Fin (m+1)))}`
+- Checked inside [C26.rsRegionFailureUnion / in_eq](C26.lean#L5662) · `: {ω | ∀ i, I i ω = 0} = {ω | ∀ i, I i ω ∈ ({0} : Finset (Fin (m+1)))}`
 
 ## Corollary 17.9 · The exact rank-failure probability.
 
 For positive m and s under the independent uniform law, the probability that the sampled design has rank different from two is (mˢ+1)/(m+1)ˢ.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 173 · EPUB c17.xhtml · [C26.rsRegionRankFailure](C26.lean#L5676)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 166 · EPUB c17.xhtml · [C26.rsRegionRankFailure](C26.lean#L5677)
 
 ```lean
 theorem rsRegionRankFailure {m s : ℕ} (hm : 0 < m) (hs : 0 < s)
@@ -3130,30 +3130,30 @@ theorem rsRegionRankFailure {m s : ℕ} (hm : 0 < m) (hs : 0 < s)
       ((m:ℝ)^s + 1) / (m+1:ℝ)^s
 ```
 
-- Checked inside [C26.rsRegionRankFailure / events](C26.lean#L5683) · `: {ω | Module.finrank ℝ (LinearMap.range (rsRegionSample (fun i => I i ω))) ≠ 2} = {ω | ∀ i, I i ω ≠ 0} ∪ {ω | ∀ i, I i ω = 0}`
+- Checked inside [C26.rsRegionRankFailure / events](C26.lean#L5684) · `: {ω | Module.finrank ℝ (LinearMap.range (rsRegionSample (fun i => I i ω))) ≠ 2} = {ω | ∀ i, I i ω ≠ 0} ∪ {ω | ∀ i, I i ω = 0}`
 
 ## Exercise 17.10 · Four rows.
 
 For three ordinary rows and one solitary row, determine whether eight independent uniform draws meet a failure tolerance of one tenth. Find the first successful positive sample count.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 174 · EPUB c17.xhtml · [C26.rsFourRowsFirst](C26.lean#L5702)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 166 · EPUB c17.xhtml · [C26.rsFourRowsFirst](C26.lean#L5703)
 
 ```lean
 theorem rsFourRowsFirst (s : ℕ) :
     ((3:ℝ)^s + 1) / 4^s ≤ 1/10 ↔ 9 ≤ s
 ```
 
-- Checked inside [C26.rsFourRowsFirst / form](C26.lean#L5705) · `(k : ℕ) : ((3:ℝ)^k + 1)/4^k = miss k`
-- Checked inside [C26.rsFourRowsFirst / anti](C26.lean#L5707) · `: Antitone miss`
-- Checked inside [C26.rsFourRowsFirst / miss8](C26.lean#L5712) · `: (1/10:ℝ) < miss 8`
-- Checked inside [C26.rsFourRowsFirst / miss9](C26.lean#L5713) · `: miss 9 ≤ (1/10:ℝ)`
-- Checked inside [C26.rsFourRowsFirst / e](C26.lean#L5718) · `:= anti (show s ≤ 8 by omega)`
+- Checked inside [C26.rsFourRowsFirst / form](C26.lean#L5706) · `(k : ℕ) : ((3:ℝ)^k + 1)/4^k = miss k`
+- Checked inside [C26.rsFourRowsFirst / anti](C26.lean#L5708) · `: Antitone miss`
+- Checked inside [C26.rsFourRowsFirst / miss8](C26.lean#L5713) · `: (1/10:ℝ) < miss 8`
+- Checked inside [C26.rsFourRowsFirst / miss9](C26.lean#L5714) · `: miss 9 ≤ (1/10:ℝ)`
+- Checked inside [C26.rsFourRowsFirst / e](C26.lean#L5719) · `:= anti (show s ≤ 8 by omega)`
 
 ## Theorem 17.11 · A uniformly chosen subset.
 
 Among N = n+1 rows choose uniformly a subset of size s ≤ N. The probability of missing a designated row is (N−s)/N.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 175 · EPUB c17.xhtml · [C26.rsUniformSubsetMiss](C26.lean#L5733)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 167 · EPUB c17.xhtml · [C26.rsUniformSubsetMiss](C26.lean#L5734)
 
 ```lean
 theorem rsUniformSubsetMiss {n s : ℕ}
@@ -3165,20 +3165,20 @@ theorem rsUniformSubsetMiss {n s : ℕ}
         {Q | a ∉ Q} = ((n+1:ℝ)-s) / (n+1)
 ```
 
-- Checked inside [C26.rsUniformSubsetMiss / inter](C26.lean#L5744) · `: space.filter (a ∉ ·) = miss`
-- Checked inside [C26.rsUniformSubsetMiss / measured](C26.lean#L5753) · `: (uniformOn (space : Set (Finset (Fin (n+1))))).real {Q | a ∉ Q} = (miss.card : ℝ) / space.card`
-- Checked inside [C26.rsUniformSubsetMiss / eq](C26.lean#L5755) · `: (space : Set (Finset (Fin (n+1)))) ∩ {Q | a ∉ Q} = (miss : Set (Finset (Fin (n+1))))`
-- Checked inside [C26.rsUniformSubsetMiss / count₀](C26.lean#L5768) · `: space.card = (n+1).choose s`
-- Checked inside [C26.rsUniformSubsetMiss / count₁](C26.lean#L5770) · `: miss.card = n.choose s`
-- Checked inside [C26.rsUniformSubsetMiss / p](C26.lean#L5773) · `: (0:ℝ) < ((n+1).choose s : ℝ)`
-- Checked inside [C26.rsUniformSubsetMiss / b](C26.lean#L5775) · `: (0:ℝ) < (n:ℝ)+1`
-- Checked inside [C26.rsUniformSubsetMiss / eq](C26.lean#L5777) · `:= congrArg (fun x : ℕ => (x : ℝ)) (Nat.choose_mul_succ_eq n s)`
+- Checked inside [C26.rsUniformSubsetMiss / inter](C26.lean#L5745) · `: space.filter (a ∉ ·) = miss`
+- Checked inside [C26.rsUniformSubsetMiss / measured](C26.lean#L5754) · `: (uniformOn (space : Set (Finset (Fin (n+1))))).real {Q | a ∉ Q} = (miss.card : ℝ) / space.card`
+- Checked inside [C26.rsUniformSubsetMiss / eq](C26.lean#L5756) · `: (space : Set (Finset (Fin (n+1)))) ∩ {Q | a ∉ Q} = (miss : Set (Finset (Fin (n+1))))`
+- Checked inside [C26.rsUniformSubsetMiss / count₀](C26.lean#L5769) · `: space.card = (n+1).choose s`
+- Checked inside [C26.rsUniformSubsetMiss / count₁](C26.lean#L5771) · `: miss.card = n.choose s`
+- Checked inside [C26.rsUniformSubsetMiss / p](C26.lean#L5774) · `: (0:ℝ) < ((n+1).choose s : ℝ)`
+- Checked inside [C26.rsUniformSubsetMiss / b](C26.lean#L5776) · `: (0:ℝ) < (n:ℝ)+1`
+- Checked inside [C26.rsUniformSubsetMiss / eq](C26.lean#L5778) · `:= congrArg (fun x : ℕ => (x : ℝ)) (Nat.choose_mul_succ_eq n s)`
 
 ## Corollary 17.12 · The finite population threshold.
 
 For a nonempty population of n rows and an allowed size s ≤ n, risk at most one twentieth is equivalent to the cleared bound 19n ≤ 20s.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 176 · EPUB c17.xhtml · [C26.rsWithout](C26.lean#L5789)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 168 · EPUB c17.xhtml · [C26.rsWithout](C26.lean#L5790)
 
 ```lean
 theorem rsWithout (s n : Nat) (h : s ≤ n) :
@@ -3190,7 +3190,7 @@ theorem rsWithout (s n : Nat) (h : s ≤ n) :
 
 With s independent uniform draws on n+1 labels, the probability of missing a fixed label is (n/(n+1))ˢ.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 176 · EPUB c17.xhtml · [C26.rsDesignatedMiss](C26.lean#L5802)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 169 · EPUB c17.xhtml · [C26.rsDesignatedMiss](C26.lean#L5803)
 
 ```lean
 theorem rsDesignatedMiss {n s : ℕ} (I : Fin s → Ω → Fin (n+1))
@@ -3200,34 +3200,34 @@ theorem rsDesignatedMiss {n s : ℕ} (I : Fin s → Ω → Fin (n+1))
     μ.real {ω | ∀ i, I i ω ≠ a} = ((n:ℝ)/(n+1))^s
 ```
 
-- Checked inside [C26.rsDesignatedMiss / eq](C26.lean#L5808) · `: {ω | ∀ i, I i ω ≠ a} = {ω | ∀ i, I i ω ∈ (Finset.univ.erase a : Finset (Fin (n+1)))}`
+- Checked inside [C26.rsDesignatedMiss / eq](C26.lean#L5809) · `: {ω | ∀ i, I i ω ≠ a} = {ω | ∀ i, I i ω ∈ (Finset.univ.erase a : Finset (Fin (n+1)))}`
 
 ## Lemma 17.14 · Bounding the logarithm by integration.
 
 For real n>1, the logarithm L = log(n/(n−1)) lies between 1/n and 1/(n−1).
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 177 · EPUB c17.xhtml · [C26.rsMissLogIntegral](C26.lean#L5823)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 169 · EPUB c17.xhtml · [C26.rsMissLogIntegral](C26.lean#L5824)
 
 ```lean
 theorem rsMissLogIntegral (n : ℝ) (hn : 1 < n) :
     1/n ≤ Real.log (n/(n-1)) ∧ Real.log (n/(n-1)) ≤ 1/(n-1)
 ```
 
-- Checked inside [C26.rsMissLogIntegral / le](C26.lean#L5825) · `: n-1 ≤ n`
-- Checked inside [C26.rsMissLogIntegral / h₁](C26.lean#L5826) · `: 0 < n-1`
-- Checked inside [C26.rsMissLogIntegral / h₂](C26.lean#L5827) · `: 0 < n`
-- Checked inside [C26.rsMissLogIntegral / pos](C26.lean#L5828) · `(x : ℝ) (hx : x ∈ Set.Icc (n-1) n) : 0 < x`
-- Checked inside [C26.rsMissLogIntegral / integ](C26.lean#L5830) · `: IntervalIntegrable (fun x : ℝ => x⁻¹) volume (n-1) n`
-- Checked inside [C26.rsMissLogIntegral / exactLog](C26.lean#L5835) · `:= integral_inv_of_pos h₁ h₂`
-- Checked inside [C26.rsMissLogIntegral / lower](C26.lean#L5836) · `:= intervalIntegral.integral_mono_on le (intervalIntegrable_const (c := (1/n:ℝ))) integ (fun x hx => by simpa only [one_div] using inv_anti₀ (pos x hx) hx.2)`
-- Checked inside [C26.rsMissLogIntegral / upper](C26.lean#L5840) · `:= intervalIntegral.integral_mono_on le integ (intervalIntegrable_const (c := (1/(n-1):ℝ))) (fun x hx => by simpa only [one_div] using inv_anti₀ h₁ hx.1)`
-- Checked inside [C26.rsMissLogIntegral / width](C26.lean#L5843) · `: n-(n-1)=1`
+- Checked inside [C26.rsMissLogIntegral / le](C26.lean#L5826) · `: n-1 ≤ n`
+- Checked inside [C26.rsMissLogIntegral / h₁](C26.lean#L5827) · `: 0 < n-1`
+- Checked inside [C26.rsMissLogIntegral / h₂](C26.lean#L5828) · `: 0 < n`
+- Checked inside [C26.rsMissLogIntegral / pos](C26.lean#L5829) · `(x : ℝ) (hx : x ∈ Set.Icc (n-1) n) : 0 < x`
+- Checked inside [C26.rsMissLogIntegral / integ](C26.lean#L5831) · `: IntervalIntegrable (fun x : ℝ => x⁻¹) volume (n-1) n`
+- Checked inside [C26.rsMissLogIntegral / exactLog](C26.lean#L5836) · `:= integral_inv_of_pos h₁ h₂`
+- Checked inside [C26.rsMissLogIntegral / lower](C26.lean#L5837) · `:= intervalIntegral.integral_mono_on le (intervalIntegrable_const (c := (1/n:ℝ))) integ (fun x hx => by simpa only [one_div] using inv_anti₀ (pos x hx) hx.2)`
+- Checked inside [C26.rsMissLogIntegral / upper](C26.lean#L5841) · `:= intervalIntegral.integral_mono_on le integ (intervalIntegrable_const (c := (1/(n-1):ℝ))) (fun x hx => by simpa only [one_div] using inv_anti₀ h₁ hx.1)`
+- Checked inside [C26.rsMissLogIntegral / width](C26.lean#L5844) · `: n-(n-1)=1`
 
 ## Lemma 17.15 · A strict lower endpoint.
 
 For n>1, the same logarithm L satisfies 1/n < L ≤ 1/(n−1).
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 178 · EPUB c17.xhtml · [C26.rsMissLogTangent](C26.lean#L5859)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 170 · EPUB c17.xhtml · [C26.rsMissLogTangent](C26.lean#L5860)
 
 ```lean
 theorem rsMissLogTangent (n : ℝ) (hn : 1 < n) :
@@ -3235,41 +3235,41 @@ theorem rsMissLogTangent (n : ℝ) (hn : 1 < n) :
     1/n < L ∧ L ≤ 1/(n-1)
 ```
 
-- Checked inside [C26.rsMissLogTangent / d](C26.lean#L5863) · `: 0 < n-1`
-- Checked inside [C26.rsMissLogTangent / n0](C26.lean#L5864) · `: 0 < n`
-- Checked inside [C26.rsMissLogTangent / r](C26.lean#L5865) · `: 1 < n/(n-1)`
-- Checked inside [C26.rsMissLogTangent / L0](C26.lean#L5866) · `: 0 < L`
-- Checked inside [C26.rsMissLogTangent / p](C26.lean#L5867) · `: Real.exp L = n/(n-1)`
-- Checked inside [C26.rsMissLogTangent / q](C26.lean#L5868) · `: Real.exp (-L) = (n-1)/n`
-- Checked inside [C26.rsMissLogTangent / strict](C26.lean#L5869) · `: 1-L < Real.exp (-L)`
-- Checked inside [C26.rsMissLogTangent / l](C26.lean#L5871) · `: 0 ≤ 1 - L/2`
-- Checked inside [C26.rsMissLogTangent / b](C26.lean#L5872) · `: 1 - L/2 ≤ Real.exp (-L/2)`
-- Checked inside [C26.rsMissLogTangent / square](C26.lean#L5874) · `:= mul_le_mul b b l (Real.exp_pos _).le`
-- Checked inside [C26.rsMissLogTangent / ee](C26.lean#L5875) · `: Real.exp (-L/2) * Real.exp (-L/2) = Real.exp (-L)`
-- Checked inside [C26.rsMissLogTangent / d₁](C26.lean#L5883) · `: (1-L)*n < n-1`
-- Checked inside [C26.rsMissLogTangent / d₂](C26.lean#L5886) · `: (L+1)*(n-1) ≤ n`
+- Checked inside [C26.rsMissLogTangent / d](C26.lean#L5864) · `: 0 < n-1`
+- Checked inside [C26.rsMissLogTangent / n0](C26.lean#L5865) · `: 0 < n`
+- Checked inside [C26.rsMissLogTangent / r](C26.lean#L5866) · `: 1 < n/(n-1)`
+- Checked inside [C26.rsMissLogTangent / L0](C26.lean#L5867) · `: 0 < L`
+- Checked inside [C26.rsMissLogTangent / p](C26.lean#L5868) · `: Real.exp L = n/(n-1)`
+- Checked inside [C26.rsMissLogTangent / q](C26.lean#L5869) · `: Real.exp (-L) = (n-1)/n`
+- Checked inside [C26.rsMissLogTangent / strict](C26.lean#L5870) · `: 1-L < Real.exp (-L)`
+- Checked inside [C26.rsMissLogTangent / l](C26.lean#L5872) · `: 0 ≤ 1 - L/2`
+- Checked inside [C26.rsMissLogTangent / b](C26.lean#L5873) · `: 1 - L/2 ≤ Real.exp (-L/2)`
+- Checked inside [C26.rsMissLogTangent / square](C26.lean#L5875) · `:= mul_le_mul b b l (Real.exp_pos _).le`
+- Checked inside [C26.rsMissLogTangent / ee](C26.lean#L5876) · `: Real.exp (-L/2) * Real.exp (-L/2) = Real.exp (-L)`
+- Checked inside [C26.rsMissLogTangent / d₁](C26.lean#L5884) · `: (1-L)*n < n-1`
+- Checked inside [C26.rsMissLogTangent / d₂](C26.lean#L5887) · `: (L+1)*(n-1) ≤ n`
 
 ## Proposition 17.16 · The exact feasibility test.
 
 For n>1 and δ>0, write D=log(1/δ). The test ((n−1)/n)ˢ ≤ δ is equivalent to D ≤ sL.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 179 · EPUB c17.xhtml · [C26.rsMissLogTest](C26.lean#L5898)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 171 · EPUB c17.xhtml · [C26.rsMissLogTest](C26.lean#L5899)
 
 ```lean
 theorem rsMissLogTest (n δ : ℝ) (hn : 1 < n) (hd : 0 < δ) (s : ℕ) :
     ((n-1)/n)^s ≤ δ ↔ Real.log (1/δ) ≤ (s:ℝ) * Real.log (n/(n-1))
 ```
 
-- Checked inside [C26.rsMissLogTest / n0](C26.lean#L5900) · `: 0 < n`
-- Checked inside [C26.rsMissLogTest / h](C26.lean#L5901) · `: 0 < n/(n-1)`
-- Checked inside [C26.rsMissLogTest / hx](C26.lean#L5902) · `: (n-1)/n = Real.exp (-Real.log (n/(n-1)))`
-- Checked inside [C26.rsMissLogTest / e](C26.lean#L5906) · `:= Real.exp_le_exp (x := (s:ℝ) * -Real.log (n/(n-1))) (y := Real.log δ)`
+- Checked inside [C26.rsMissLogTest / n0](C26.lean#L5901) · `: 0 < n`
+- Checked inside [C26.rsMissLogTest / h](C26.lean#L5902) · `: 0 < n/(n-1)`
+- Checked inside [C26.rsMissLogTest / hx](C26.lean#L5903) · `: (n-1)/n = Real.exp (-Real.log (n/(n-1)))`
+- Checked inside [C26.rsMissLogTest / e](C26.lean#L5907) · `:= Real.exp_le_exp (x := (s:ℝ) * -Real.log (n/(n-1))) (y := Real.log δ)`
 
 ## Corollary 17.17 · Necessary and sufficient budget bounds.
 
 For n>1 and 0<δ<1, passing the exact test requires s ≥ (n−1)D. The stronger budget s ≥ nD gives miss probability strictly less than δ.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 179 · EPUB c17.xhtml · [C26.rsMissLogBudget](C26.lean#L5921)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 171 · EPUB c17.xhtml · [C26.rsMissLogBudget](C26.lean#L5922)
 
 ```lean
 theorem rsMissLogBudget (n δ : ℝ) (hn : 1 < n) (hd : 0 < δ)
@@ -3278,22 +3278,22 @@ theorem rsMissLogBudget (n δ : ℝ) (hn : 1 < n) (hd : 0 < δ)
       (n * Real.log (1/δ) ≤ (s:ℝ) → ((n-1)/n)^s < δ)
 ```
 
-- Checked inside [C26.rsMissLogBudget / n0](C26.lean#L5927) · `: 0 < n`
-- Checked inside [C26.rsMissLogBudget / d0](C26.lean#L5928) · `: 0 < n-1`
-- Checked inside [C26.rsMissLogBudget / D0](C26.lean#L5929) · `: 0 < D`
-- Checked inside [C26.rsMissLogBudget / bound](C26.lean#L5934) · `:= h'.trans (mul_le_mul_of_nonneg_left hi (Nat.cast_nonneg s))`
-- Checked inside [C26.rsMissLogBudget / sp](C26.lean#L5939) · `: 0 < (s:ℝ)`
-- Checked inside [C26.rsMissLogBudget / b](C26.lean#L5940) · `: D < (s:ℝ)*L`
-- Checked inside [C26.rsMissLogBudget / e](C26.lean#L5941) · `: D ≤ (s:ℝ)/n`
-- Checked inside [C26.rsMissLogBudget / h](C26.lean#L5946) · `: 0 < n/(n-1)`
-- Checked inside [C26.rsMissLogBudget / hx](C26.lean#L5947) · `: (n-1)/n = Real.exp (-L)`
-- Checked inside [C26.rsMissLogBudget / Deq](C26.lean#L5949) · `: D = -Real.log δ`
+- Checked inside [C26.rsMissLogBudget / n0](C26.lean#L5928) · `: 0 < n`
+- Checked inside [C26.rsMissLogBudget / d0](C26.lean#L5929) · `: 0 < n-1`
+- Checked inside [C26.rsMissLogBudget / D0](C26.lean#L5930) · `: 0 < D`
+- Checked inside [C26.rsMissLogBudget / bound](C26.lean#L5935) · `:= h'.trans (mul_le_mul_of_nonneg_left hi (Nat.cast_nonneg s))`
+- Checked inside [C26.rsMissLogBudget / sp](C26.lean#L5940) · `: 0 < (s:ℝ)`
+- Checked inside [C26.rsMissLogBudget / b](C26.lean#L5941) · `: D < (s:ℝ)*L`
+- Checked inside [C26.rsMissLogBudget / e](C26.lean#L5942) · `: D ≤ (s:ℝ)/n`
+- Checked inside [C26.rsMissLogBudget / h](C26.lean#L5947) · `: 0 < n/(n-1)`
+- Checked inside [C26.rsMissLogBudget / hx](C26.lean#L5948) · `: (n-1)/n = Real.exp (-L)`
+- Checked inside [C26.rsMissLogBudget / Deq](C26.lean#L5950) · `: D = -Real.log δ`
 
 ## Proposition 17.18 · A coordinate under a flat matrix.
 
 If every matrix entry has square 1/n, applying the matrix to any unit coordinate vector produces an output with each squared entry equal to 1/n.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 180 · EPUB c17.xhtml · [C26.rsFlatRotationCoordinate](C26.lean#L5966)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 172 · EPUB c17.xhtml · [C26.rsFlatRotationCoordinate](C26.lean#L5967)
 
 ```lean
 theorem rsFlatRotationCoordinate {n : ℕ} (H : Fin n → Fin n → ℝ)
@@ -3301,13 +3301,13 @@ theorem rsFlatRotationCoordinate {n : ℕ} (H : Fin n → Fin n → ℝ)
     (rsEval H (fun j => if j = a then 1 else 0) i)^2 = 1/(n:ℝ)
 ```
 
-- Checked inside [C26.rsFlatRotationCoordinate / entry](C26.lean#L5969) · `: rsEval H (fun j => if j = a then 1 else 0) i = H i a`
+- Checked inside [C26.rsFlatRotationCoordinate / entry](C26.lean#L5970) · `: rsEval H (fun j => if j = a then 1 else 0) i = H i a`
 
 ## Counterexample 17.19 · A unit input concentrated by a fixed rotation.
 
 For any square real matrix with orthonormal rows and any chosen row a, there is a unit input whose output is the coordinate vector at a.
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 181 · EPUB c17.xhtml · [C26.rsFixedRotationConcentrates](C26.lean#L5982)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 173 · EPUB c17.xhtml · [C26.rsFixedRotationConcentrates](C26.lean#L5983)
 
 ```lean
 theorem rsFixedRotationConcentrates {n : ℕ} (H : Fin n → Fin n → ℝ)
@@ -3322,7 +3322,7 @@ theorem rsFixedRotationConcentrates {n : ℕ} (H : Fin n → Fin n → ℝ)
 
 Verify that dividing the output of (a,b) ↦ (a+b,a−b) by √2 preserves squared length. Compute the normalized readings for the input (1,1).
 
-Checked inline · 17. Uniform sampling and coherence · PDF code p. 181 · EPUB c17.xhtml · [C26.rsRotationReal](C26.lean#L5998)
+Checked inline · 17. Uniform sampling and coherence · PDF code p. 173 · EPUB c17.xhtml · [C26.rsRotationReal](C26.lean#L5999)
 
 ```lean
 theorem rsRotationReal (a b : ℝ) :
@@ -3330,65 +3330,367 @@ theorem rsRotationReal (a b : ℝ) :
       (1+1:ℝ)/Real.sqrt 2 = Real.sqrt 2 ∧ (1-1:ℝ)/Real.sqrt 2 = 0
 ```
 
-- Checked inside [C26.rsRotationReal / v](C26.lean#L6001) · `: (Real.sqrt (2:ℝ))^2 = 2`
-- Checked inside [C26.rsRotationReal / nz](C26.lean#L6002) · `: Real.sqrt (2:ℝ) ≠ 0`
+- Checked inside [C26.rsRotationReal / v](C26.lean#L6002) · `: (Real.sqrt (2:ℝ))^2 = 2`
+- Checked inside [C26.rsRotationReal / nz](C26.lean#L6003) · `: Real.sqrt (2:ℝ) ≠ 0`
 
-## Lemma 18.1 · Group repetitions exactly.
+## Lemma 18.1 · A normalized law on labels.
 
-Suppose integer row weights w occur a and b times in two batches. For any tested scalar coordinate x, combining their counts gives the same unnormalized weighted sum of squares. Explain why the row itself receives a square root factor.
+Nonnegative weights with sum one define a probability measure on the labels.
 
-Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 183 · EPUB c18.xhtml · [C26.rsAggregate](C26.lean#L6034)
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 174 · EPUB c18.xhtml · [C26.rsCategoricalProbability](C26.lean#L6046)
 
 ```lean
-theorem rsAggregate (w a b x : Int) :
-    (a+b)*w*(x*x) = a*w*(x*x) + b*w*(x*x)
+theorem rsCategoricalProbability {n : ℕ} (p : Fin n → ℝ)
+    (nonneg : ∀ i, 0 ≤ p i) (total : ∑ i, p i = 1) :
+    IsProbabilityMeasure (rsCategorical p)
 ```
 
 
-## Proposition 18.2 · A finite minimax certificate.
+## Lemma 18.2 · Finite readings are integrable.
 
-Write the two masses and probabilities in common integer units. If score numerators a,b sum to r times the probability denominator, and each is bounded by r times its probability numerator, both inequalities must be tight.
+Every real reading on the finite labels is integrable for the categorical measure built from real weights.
 
-Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 183 · EPUB c18.xhtml · [C26.rsTight](C26.lean#L6048)
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 175 · EPUB c18.xhtml · [C26.rsCategoricalIntegrable](C26.lean#L6063)
 
 ```lean
-theorem rsTight (a b r p q : Nat)
-    (h : a+b = r*(p+q)) (ha : a ≤ r*p) (hb : b ≤ r*q) :
-    a = r*p ∧ b = r*q
+theorem rsCategoricalIntegrable {n : ℕ} (p f : Fin n → ℝ) :
+    Integrable f (rsCategorical p)
 ```
 
 
-## Exercise 18.3 · Two attempts at balance.
+## Proposition 18.3 · Integrate by weighting the readings.
 
-Take the design with one solitary row and nine ordinary rows. Compare B for uniform sampling, leverage sampling and a rule assigning the solitary row probability one quarter and sharing the rest equally.
+Under nonnegative weights, the integral of a reading f is the sum of pᵢf(i).
 
-Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 184 · EPUB c18.xhtml · [C26.rsTwoMasses](C26.lean#L6063)
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 175 · EPUB c18.xhtml · [C26.rsCategoricalAverage](C26.lean#L6076)
 
 ```lean
-theorem rsTwoMasses (b : Nat) :
-    (rsPairBound 1 9 b ↔ 10 ≤ b) ∧
-    (rsPairBound 1 1 b ↔ 2 ≤ b) ∧
-    (rsPairBound 1 3 b ↔ 4 ≤ b)
+theorem rsCategoricalAverage {n : ℕ} (p f : Fin n → ℝ)
+    (nonneg : ∀ i, 0 ≤ p i) :
+    (∫ i, f i ∂rsCategorical p) = ∑ i, p i * f i
 ```
 
 
-## Exercise 18.4 · One quarter for insurance.
+## Lemma 18.4 · One weighted Gram entry.
 
-If q has B at most six, show that the mixture with one quarter uniform has B at most eight. Give a bound even for a row missed by a proposed distribution when no such guarantee on q is available.
+The product of entries a and b of one weighted row is WᵢₐWᵢᵦ/(spᵢ), using zero at a zero denominator.
 
-Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 184 · EPUB c18.xhtml · [C26.rsMix](C26.lean#L6080)
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 176 · EPUB c18.xhtml · [C26.rsWeightedEntry](C26.lean#L6108)
 
 ```lean
-theorem rsMix (p q l : Nat) (h : l ≤ 6*q) (e : 3*q ≤ 4*p) :
-    l ≤ 8*p
+theorem rsWeightedEntry {n r : ℕ} (s : ℕ)
+    (W : Fin n → Fin r → ℝ) (p : Fin n → ℝ) (nonneg : ∀ i, 0 ≤ p i)
+    (i : Fin n) (a b : Fin r) :
+    rsWeightedRow s W p i a * rsWeightedRow s W p i b = W i a * W i b /
+      (s*p i)
 ```
 
+
+## Theorem 18.5 · Group all repeated labels.
+
+Fix the sampled labels and let cᵢ count the reads of label i. Replacing the cᵢ copies by one row of weight √(cᵢ/(spᵢ)) preserves every Gram entry.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 177 · EPUB c18.xhtml · [C26.rsGroupWeightedRows](C26.lean#L6128)
+
+```lean
+theorem rsGroupWeightedRows {n r s : ℕ} (W : Fin n → Fin r → ℝ)
+    (p : Fin n → ℝ) (nonneg : ∀ i, 0 ≤ p i)
+    (I : Fin s → Fin n) (a b : Fin r) :
+    let c (i : Fin n) := (Finset.univ.filter fun k => I k = i).card
+    let u (i : Fin n) := Real.sqrt ((c i:ℝ)/((s:ℝ)*p i))
+    (∑ k, rsWeightedRow s W p (I k) a * rsWeightedRow s W p (I k) b) =
+      ∑ i, (u i * W i a) * (u i * W i b)
+```
+
+- Checked inside [C26.rsGroupWeightedRows / grouping](C26.lean#L6139) · `: (∑ i : Fin n, ∑ k ∈ Finset.univ with I k = i, f i) = ∑ k, f (I k)`
+
+## Theorem 18.6 · The expected sampled Gram matrix is the identity.
+
+If s>0, columns of W are orthonormal, every zero-probability row vanishes and every read has the law p, the expected product sum in entry a,b is the corresponding identity entry.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 178 · EPUB c18.xhtml · [C26.rsWeightedGramMean](C26.lean#L6170)
+
+```lean
+theorem rsWeightedGramMean {n r s : ℕ} (hs : 0 < s)
+    (W : Fin n → Fin r → ℝ) (p : Fin n → ℝ) (nonneg : ∀ i, 0 ≤ p i)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    (support : ∀ i, p i = 0 → ∀ a, W i a = 0)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (law : ∀ k, HasLaw (I k) (rsCategorical p)
+      μ)
+    (a b : Fin r) :
+    (∫ ω, ∑ k, rsWeightedRow s W p (I k ω) a *
+      rsWeightedRow s W p (I k ω) b ∂μ) = if a = b then 1 else 0
+```
+
+- Checked inside [C26.rsWeightedGramMean / fi](C26.lean#L6182) · `: Integrable f (rsCategorical p)`
+- Checked inside [C26.rsWeightedGramMean / each](C26.lean#L6184) · `k : Integrable (fun ω => f (I k ω)) μ`
+- Checked inside [C26.rsWeightedGramMean / m](C26.lean#L6188) · `: Measurable f`
+- Checked inside [C26.rsWeightedGramMean / eq](C26.lean#L6189) · `(k : Fin s) : (∫ ω, f (I k ω) ∂μ) = (if a = b then 1 else 0) / (s:ℝ)`
+- Checked inside [C26.rsWeightedGramMean / s0](C26.lean#L6201) · `: (s:ℝ) ≠ 0`
+- Checked inside [C26.rsWeightedGramMean / sn](C26.lean#L6205) · `: (s:ℝ) ≠ 0`
+
+## Lemma 18.7 · Zero score means a zero row.
+
+A row whose score vanishes has every coordinate zero.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 179 · EPUB c18.xhtml · [C26.rsZeroScoreRow](C26.lean#L6215)
+
+```lean
+theorem rsZeroScoreRow {n r : ℕ} (W : Fin n → Fin r → ℝ)
+    (i : Fin n) (hz : rsScore W i = 0) (a : Fin r) : W i a = 0
+```
+
+- Checked inside [C26.rsZeroScoreRow / sqz](C26.lean#L6218) · `:= (Finset.sum_eq_zero_iff_of_nonneg (fun _ _ => sq_nonneg _)).mp hz a (Finset.mem_univ _)`
+
+## Corollary 18.8 · Positive scores are enough for support.
+
+The same Gram expectation holds if every positive-score row has positive proposal weight.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 179 · EPUB c18.xhtml · [C26.rsWeightedGramSupport](C26.lean#L6230)
+
+```lean
+theorem rsWeightedGramSupport {n r s : ℕ} (hs : 0 < s)
+    (W : Fin n → Fin r → ℝ) (p : Fin n → ℝ) (nonneg : ∀ i, 0 ≤ p i)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a = b then 1 else 0)
+    (support : ∀ i, 0 < rsScore W i → 0 < p i)
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
+    (I : Fin s → Ω → Fin n) (law : ∀ k, HasLaw (I k) (rsCategorical p)
+      μ)
+    (a b : Fin r) :
+    (∫ ω, ∑ k, rsWeightedRow s W p (I k ω) a *
+      rsWeightedRow s W p (I k ω) b ∂μ) = if a = b then 1 else 0
+```
+
+
+## Counterexample 18.9 · A response on an unobserved row.
+
+Take the one-column frame (1,0) and response (0,1). A proposal concentrated on the first label preserves the frame Gram but observes no response energy.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 180 · EPUB c18.xhtml · [C26.rsBlindResponse](C26.lean#L6257)
+
+```lean
+theorem rsBlindResponse (s : ℕ) (hs : 0 < s) :
+    let W : Fin 2 → Fin 1 → ℝ := fun i _ => if i = 0 then 1 else 0
+    let p : Fin 2 → ℝ := fun i => if i = 0 then 1 else 0
+    let b : Fin 2 → ℝ := fun i => if i = 0 then 0 else 1
+    rsCategorical p = Measure.dirac 0 ∧
+      (∑ i, (W i 0)^2) = 1 ∧
+      (∑ i, (b i)^2) = 1 ∧
+      (∑ _k : Fin s, (rsWeightedRow s W p 0 0)^2) = 1 ∧
+      (∑ _k : Fin s, ((Real.sqrt ((s:ℝ)*p 0))⁻¹ * b 0)^2) = 0
+```
+
+- Checked inside [C26.rsBlindResponse / sn](C26.lean#L6271) · `: (s:ℝ) ≠ 0`
+
+## Lemma 18.10 · Quadratic readings of the weighted row.
+
+The quadratic reading of a weighted row on z is the square of its row reading divided by sp.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 181 · EPUB c18.xhtml · [C26.rsWeightedOperatorForm](C26.lean#L6295)
+
+```lean
+theorem rsWeightedOperatorForm {n r : ℕ} (W : Fin n → Fin r → ℝ)
+    (i : Fin n) (s p : ℝ) (z : EuclideanSpace ℝ (Fin r)) :
+    let v : EuclideanSpace ℝ (Fin r) := WithLp.toLp 2 (W i)
+    ⟪z,rsWeightedOuter v s p z⟫_ℝ = (∑ a, W i a*z a)^2/(s*p)
+```
+
+- Checked inside [C26.rsWeightedOperatorForm / read](C26.lean#L6300) · `: ⟪v,z⟫_ℝ = ∑ a, W i a*z a`
+- Checked inside [C26.rsWeightedOperatorForm / flip](C26.lean#L6302) · `: ⟪z,v⟫_ℝ = ⟪v,z⟫_ℝ`
+
+## Proposition 18.11 · One weighted row is positive.
+
+The rank-one operator for v with nonnegative s and p is positive.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 181 · EPUB c18.xhtml · [C26.rsWeightedOuterPositive](C26.lean#L6315)
+
+```lean
+theorem rsWeightedOuterPositive {r : ℕ} (v : EuclideanSpace ℝ (Fin r))
+  (s p : ℝ)
+    (hs : 0 ≤ s) (hp : 0 ≤ p) : (rsWeightedOuter v s p).IsPositive :=
+      by
+  exact (isPositive_rankOne_self v).smul_of_nonneg (inv_nonneg.mpr
+    (mul_nonneg hs hp))
+```
+
+
+## Proposition 18.12 · The row direction and its perpendicular space.
+
+The operator sends v to ‖v‖²v/(sp) and vanishes on all directions perpendicular to v.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 181 · EPUB c18.xhtml · [C26.rsWeightedOuterAction](C26.lean#L6329)
+
+```lean
+theorem rsWeightedOuterAction {r : ℕ} (v : EuclideanSpace ℝ (Fin r)) (s
+  p : ℝ) :
+    rsWeightedOuter v s p v = (‖v‖^2/(s*p)) • v ∧
+      ∀ z, ⟪v,z⟫_ℝ = 0 → rsWeightedOuter v s p z = 0
+```
+
+
+## Lemma 18.13 · Exact norm of one weighted row.
+
+For nonnegative s and p the operator norm is ‖v‖²/(sp).
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 182 · EPUB c18.xhtml · [C26.rsWeightedOuterNorm](C26.lean#L6347)
+
+```lean
+theorem rsWeightedOuterNorm {r : ℕ} (v : EuclideanSpace ℝ (Fin r)) (s p
+  : ℝ)
+    (hs : 0 ≤ s) (hp : 0 ≤ p) :
+    ‖rsWeightedOuter v s p‖ = ‖v‖^2/(s*p)
+```
+
+
+## Proposition 18.14 · A scalar budget bounds every quadratic reading.
+
+For positive s and p, if ℓᵢ≤Bp, the quadratic reading of the weighted row lies between zero and (B/s) times the squared coefficient norm.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 182 · EPUB c18.xhtml · [C26.rsWeightedDirectionalCap](C26.lean#L6362)
+
+```lean
+theorem rsWeightedDirectionalCap {n r : ℕ} (W : Fin n → Fin r → ℝ)
+    (i : Fin n) (p s B : ℝ) (hp : 0 < p) (hs : 0 < s)
+    (budget : rsScore W i ≤ B*p) (z : Fin r → ℝ) :
+    let q := (∑ a, W i a * z a)^2 / (s*p)
+    0 ≤ q ∧ q ≤ (B/s) * ∑ a, (z a)^2
+```
+
+- Checked inside [C26.rsWeightedDirectionalCap / den](C26.lean#L6368) · `: 0 < s*p`
+
+## Theorem 18.15 · From the score budget to the operator norm.
+
+For a selected row i with p>0 and s>0, if ℓᵢ≤Bp, its Gram operator is positive and has norm ℓᵢ/(sp)≤B/s.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 183 · EPUB c18.xhtml · [C26.rsWeightedOperatorCap](C26.lean#L6394)
+
+```lean
+theorem rsWeightedOperatorCap {n r : ℕ} (W : Fin n → Fin r → ℝ)
+    (i : Fin n) (s p B : ℝ) (hs : 0 < s) (hp : 0 < p)
+    (budget : rsScore W i ≤ B*p) :
+    let v : EuclideanSpace ℝ (Fin r) := WithLp.toLp 2 (W i)
+    let T := rsWeightedOuter v s p
+    T.IsPositive ∧ ‖T‖ = rsScore W i/(s*p) ∧ ‖T‖ ≤ B/s
+```
+
+- Checked inside [C26.rsWeightedOperatorCap / score](C26.lean#L6401) · `: ‖v‖^2 = rsScore W i`
+
+## Corollary 18.16 · Every eigenvalue obeys the same bound.
+
+Under the same assumptions, the absolute value of a real eigenvalue with a nonzero eigenvector is at most B/s.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 184 · EPUB c18.xhtml · [C26.rsWeightedEigenvalueCap](C26.lean#L6422)
+
+```lean
+theorem rsWeightedEigenvalueCap {n r : ℕ} (W : Fin n → Fin r → ℝ)
+    (i : Fin n) (s p B : ℝ) (hs : 0 < s) (hp : 0 < p)
+    (budget : rsScore W i ≤ B*p) (z : EuclideanSpace ℝ (Fin r))
+    (hz : z ≠ 0) (eigenvalue : ℝ)
+    (he : rsWeightedOuter (WithLp.toLp 2 (W i)) s p z = eigenvalue • z)
+      :
+    |eigenvalue| ≤ B/s
+```
+
+- Checked inside [C26.rsWeightedEigenvalueCap / action](C26.lean#L6430) · `:= (rsWeightedOuter v s p).le_opNorm z`
+
+## Lemma 18.17 · Add the budget constraints.
+
+For any finite real scores and weights with sum one, feasibility gives ∑ℓᵢ≤B. At equality every individual constraint is tight.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 184 · EPUB c18.xhtml · [C26.rsScoreBudget](C26.lean#L6448)
+
+```lean
+theorem rsScoreBudget {n : ℕ} (l p : Fin n → ℝ) (B : ℝ)
+    (psum : ∑ i, p i = 1) (dom : ∀ i, l i ≤ B*p i) :
+    (∑ i, l i) ≤ B ∧ ((∑ i, l i) = B → ∀ i, l i = B*p i)
+```
+
+- Checked inside [C26.rsScoreBudget / bsum](C26.lean#L6451) · `: ∑ i, B*p i = B`
+- Checked inside [C26.rsScoreBudget / zero](C26.lean#L6456) · `: ∑ j, (B*p j - l j) = 0`
+
+## Theorem 18.18 · The unique optimal law is normalized leverage.
+
+For r>0 and an orthonormal-column frame, the weights ℓᵢ/r are nonnegative, sum to one and attain B=r. Every feasible proposal has B≥r, and attaining r forces these weights on every label.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 185 · EPUB c18.xhtml · [C26.rsLeverageOptimal](C26.lean#L6469)
+
+```lean
+theorem rsLeverageOptimal {n r : ℕ} (hr : 0 < r)
+    (W : Fin n → Fin r → ℝ)
+    (orth : ∀ a b, ∑ i, W i a * W i b = if a = b then 1 else 0) :
+    let p₀ : Fin n → ℝ := fun i => rsScore W i / (r:ℝ)
+    (∀ i, 0 ≤ p₀ i) ∧ (∑ i, p₀ i) = 1 ∧
+      (∀ i, rsScore W i = (r:ℝ)*p₀ i) ∧
+      ∀ (p : Fin n → ℝ) (B : ℝ), (∑ i, p i) = 1 →
+        (∀ i, rsScore W i ≤ B*p i) →
+          (r:ℝ) ≤ B ∧ (B = (r:ℝ) → p = p₀)
+```
+
+- Checked inside [C26.rsLeverageOptimal / R](C26.lean#L6478) · `: 0 < (r:ℝ)`
+- Checked inside [C26.rsLeverageOptimal / total](C26.lean#L6479) · `: ∑ i, rsScore W i = (r:ℝ)`
+- Checked inside [C26.rsLeverageOptimal / h](C26.lean#L6498) · `:= tight eq.symm i`
+
+## Exercise 18.19 · Two attempts at balance.
+
+Take a table with one solitary row and nine ordinary rows. Compare the least feasible budget when the solitary probability is 1/10, 1/2 or 1/4 and the ordinary probability is divided equally among the nine rows.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 186 · EPUB c18.xhtml · [C26.rsTwoMassesReal](C26.lean#L6514)
+
+```lean
+theorem rsTwoMassesReal :
+    (1:ℝ)/(1/10) = 10 ∧ (1:ℝ)/9/((1-1/10)/9) = 10/9 ∧
+    (1:ℝ)/(1/2) = 2 ∧ (1:ℝ)/9/((1-1/2)/9) = 2 ∧
+    (1:ℝ)/(1/4) = 4 ∧ (1:ℝ)/9/((1-1/4)/9) = 4/3 ∧
+    ∀ B, (rsPairBudget (1/10) B ↔ 10 ≤ B) ∧
+      (rsPairBudget (1/2) B ↔ 2 ≤ B) ∧
+      (rsPairBudget (1/4) B ↔ 4 ≤ B)
+```
+
+
+## Theorem 18.20 · Uniform mixing insures support.
+
+For n>0, 0<γ<1 and scores at most one, the mixture qᵢ=(1−γ)pᵢ+γ/n sums to one and has floor γ/n. It transfers a nonnegative feasible B to B/(1−γ) and always gives the independent bound n/γ.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 186 · EPUB c18.xhtml · [C26.rsUniformSafeguard](C26.lean#L6540)
+
+```lean
+theorem rsUniformSafeguard {n : ℕ} (hn : 0 < n) (p l : Fin n → ℝ)
+    (p0 : ∀ i, 0 ≤ p i) (p1 : ∑ i, p i = 1)
+    (cap : ∀ i, l i ≤ 1) (γ : ℝ) (hg : 0 < γ) (hg1 : γ < 1) :
+    let q : Fin n → ℝ := fun i => (1-γ)*p i + γ/(n:ℝ)
+    (∑ i, q i) = 1 ∧
+      (∀ i, γ/(n:ℝ) ≤ q i) ∧
+      (∀ B : ℝ, 0 ≤ B → (∀ i, l i ≤ B*p i) →
+        ∀ i, l i ≤ (B/(1-γ))*q i) ∧
+      ∀ i, l i ≤ ((n:ℝ)/γ)*q i
+```
+
+- Checked inside [C26.rsUniformSafeguard / n0](C26.lean#L6549) · `: (0:ℝ) < n`
+- Checked inside [C26.rsUniformSafeguard / g0](C26.lean#L6550) · `: 0 < 1-γ`
+
+## Exercise 18.21 · One quarter for insurance.
+
+Use one quarter uniform. Show that six as an old budget implies eight as a new budget. Give a new bound without assuming the old budget.
+
+Checked inline · 18. Which sampling law buys the smallest bound? · PDF code p. 187 · EPUB c18.xhtml · [C26.rsMixQuarter](C26.lean#L6581)
+
+```lean
+theorem rsMixQuarter {n : ℕ} (hn : 0 < n) (p l : Fin n → ℝ)
+    (p0 : ∀ i, 0 ≤ p i) (p1 : ∑ i, p i = 1)
+    (cap : ∀ i, l i ≤ 1) :
+    let q : Fin n → ℝ := fun i => (1-1/4)*p i + (1/4)/(n:ℝ)
+    (∀ i, l i ≤ (4*(n:ℝ))*q i) ∧
+      ((∀ i, l i ≤ 6*p i) → ∀ i, l i ≤ 8*q i)
+```
+
+- Checked inside [C26.rsMixQuarter / res](C26.lean#L6587) · `:= rsUniformSafeguard hn p l p0 p1 cap (1/4) (by norm_num) (by norm_num)`
 
 ## Lemma 19.1 · Center after averaging.
 
 For a scalar entry with possible values a and b of equal probability, four times the centered second moment equals the squared difference of the values.
 
-Checked inline · 19. The variance of a sampled Gram matrix · PDF code p. 186 · EPUB c19.xhtml · [C26.rsTwoVariance](C26.lean#L6102)
+Checked inline · 19. The variance of a sampled Gram matrix · PDF code p. 189 · EPUB c19.xhtml · [C26.rsTwoVariance](C26.lean#L6620)
 
 ```lean
 theorem rsTwoVariance (a b : Int) :
@@ -3400,7 +3702,7 @@ theorem rsTwoVariance (a b : Int) :
 
 For two blocks of scores a,b sampled with relative probabilities p,q, the excess of the second moment above (a+b)², multiplied by pq, is (aq−bp)².
 
-Checked inline · 19. The variance of a sampled Gram matrix · PDF code p. 186 · EPUB c19.xhtml · [C26.rsImbalance](C26.lean#L6117)
+Checked inline · 19. The variance of a sampled Gram matrix · PDF code p. 189 · EPUB c19.xhtml · [C26.rsImbalance](C26.lean#L6635)
 
 ```lean
 theorem rsImbalance (a b p q : Int) :
@@ -3413,7 +3715,7 @@ theorem rsImbalance (a b p q : Int) :
 
 For rank one, describe the sampled Gram matrix under leverage sampling. For rank two, can its Frobenius error have zero expectation at any finite positive s?
 
-Checked inline · 19. The variance of a sampled Gram matrix · PDF code p. 187 · EPUB c19.xhtml · [C26.rsNoVariance](C26.lean#L6136)
+Checked inline · 19. The variance of a sampled Gram matrix · PDF code p. 190 · EPUB c19.xhtml · [C26.rsNoVariance](C26.lean#L6654)
 
 ```lean
 theorem rsNoVariance (r : Nat) (h : 0 < r) :
@@ -3425,7 +3727,7 @@ theorem rsNoVariance (r : Nat) (h : 0 < r) :
 
 For r equal to 100, ε equal to one quarter and risk at most one hundredth, find the smallest integer sample count certified by this Markov estimate.
 
-Checked inline · 19. The variance of a sampled Gram matrix · PDF code p. 187 · EPUB c19.xhtml · [C26.rsMarkov](C26.lean#L6151)
+Checked inline · 19. The variance of a sampled Gram matrix · PDF code p. 190 · EPUB c19.xhtml · [C26.rsMarkov](C26.lean#L6669)
 
 ```lean
 theorem rsMarkov (s : Nat) :
@@ -3437,7 +3739,7 @@ theorem rsMarkov (s : Nat) :
 
 After clearing denominators the numerator in the upper tail derivative comparison is a square.
 
-Checked inline · 20. A simultaneous bound from matrix Chernoff · PDF code p. 189 · EPUB c20.xhtml · [C26.rsDerivative](C26.lean#L6179)
+Checked inline · 20. A simultaneous bound from matrix Chernoff · PDF code p. 192 · EPUB c20.xhtml · [C26.rsDerivative](C26.lean#L6697)
 
 ```lean
 theorem rsDerivative (x : Int) :
@@ -3449,7 +3751,7 @@ theorem rsDerivative (x : Int) :
 
 The formula uses B=r at leverage probabilities, B=μr at uniform probabilities and B at most r/β when each pᵢ is at least βℓᵢ/r for positive β at most one.
 
-Checked inline · 20. A simultaneous bound from matrix Chernoff · PDF code p. 190 · EPUB c20.xhtml · [C26.rsDominance](C26.lean#L6198)
+Checked inline · 20. A simultaneous bound from matrix Chernoff · PDF code p. 193 · EPUB c20.xhtml · [C26.rsDominance](C26.lean#L6716)
 
 ```lean
 theorem rsDominance (a d r l p : Nat)
@@ -3461,7 +3763,7 @@ theorem rsDominance (a d r l p : Nat)
 
 Use r equal to 100, δ equal to 0.01 and ε equal to one quarter. Give a certified leverage count using log 20000 less than ten. Compare with Chapter 19.
 
-Checked inline · 20. A simultaneous bound from matrix Chernoff · PDF code p. 190 · EPUB c20.xhtml · [C26.rsChernoffCount](C26.lean#L6210)
+Checked inline · 20. A simultaneous bound from matrix Chernoff · PDF code p. 193 · EPUB c20.xhtml · [C26.rsChernoffCount](C26.lean#L6728)
 
 ```lean
 theorem rsChernoffCount :
@@ -3474,7 +3776,7 @@ theorem rsChernoffCount :
 
 A first random pass selects a distribution satisfying B ≤ 2r except with probability δ/3. Give the conditional second-pass failure budget that yields total failure at most δ. Which random choices must be fresh?
 
-Checked inline · 20. A simultaneous bound from matrix Chernoff · PDF code p. 190 · EPUB c20.xhtml · [C26.rsAllocate](C26.lean#L6222)
+Checked inline · 20. A simultaneous bound from matrix Chernoff · PDF code p. 193 · EPUB c20.xhtml · [C26.rsAllocate](C26.lean#L6740)
 
 ```lean
 theorem rsAllocate (bad good d : Nat)
@@ -3486,7 +3788,7 @@ theorem rsAllocate (bad good d : Nat)
 
 For four blocks and twelve samples with tolerance one quarter determine every acceptable individual integer count. Give a list covering all blocks but failing the embedding.
 
-Checked inline · 21. The price of seeing every direction · PDF code p. 192 · EPUB c21.xhtml · [C26.rsBands](C26.lean#L6249)
+Checked inline · 21. The price of seeing every direction · PDF code p. 195 · EPUB c21.xhtml · [C26.rsBands](C26.lean#L6767)
 
 ```lean
 theorem rsBands (k : Nat) :
@@ -3499,7 +3801,7 @@ theorem rsBands (k : Nat) :
 
 The one-draw comparison after clearing denominators is r(r−2) ≤ (r−1)². It remains valid after taking the same natural power of both sides.
 
-Checked inline · 21. The price of seeing every direction · PDF code p. 193 · EPUB c21.xhtml · [C26.rsMissPair](C26.lean#L6269)
+Checked inline · 21. The price of seeing every direction · PDF code p. 196 · EPUB c21.xhtml · [C26.rsMissPair](C26.lean#L6787)
 
 ```lean
 theorem rsMissPair (r s : Nat) (h : 2 ≤ r) :
@@ -3511,20 +3813,20 @@ theorem rsMissPair (r s : Nat) (h : 2 ≤ r) :
 
 Suppose the expected missing count is represented by a/b and the permitted risk is 1/d. The lower bound a/(a+b) fits that risk precisely when (d−1)a ≤ b for positive denominators.
 
-Checked inline · 21. The price of seeing every direction · PDF code p. 193 · EPUB c21.xhtml · [C26.rsMissBudget](C26.lean#L6290)
+Checked inline · 21. The price of seeing every direction · PDF code p. 196 · EPUB c21.xhtml · [C26.rsMissBudget](C26.lean#L6808)
 
 ```lean
 theorem rsMissBudget (a b d : Nat) (h : 0 < d) :
     d*a ≤ a+b ↔ (d-1)*a ≤ b
 ```
 
-- Checked inside [C26.rsMissBudget / e](C26.lean#L6293) · `:= Nat.mul_le_mul_right a h`
+- Checked inside [C26.rsMissBudget / e](C26.lean#L6811) · `:= Nat.mul_le_mul_right a h`
 
 ## Exercise 21.4 · Six independent labels.
 
 At s=r=6 compute the exact probability of full rank and compare with one fiftieth. Would drawing the six distinct indices of a six-row identity without replacement give the same answer?
 
-Checked inline · 21. The price of seeing every direction · PDF code p. 194 · EPUB c21.xhtml · [C26.rsSixLabels](C26.lean#L6309)
+Checked inline · 21. The price of seeing every direction · PDF code p. 197 · EPUB c21.xhtml · [C26.rsSixLabels](C26.lean#L6827)
 
 ```lean
 theorem rsSixLabels :
@@ -3536,7 +3838,7 @@ theorem rsSixLabels :
 
 With θ at most one third, each squared row norm lies between three quarters and three halves of its score. If a second map preserves these squared row norms within one third, the final weights lie between one half and twice the scores.
 
-Checked inline · 22. Estimating leverage before sampling · PDF code p. 197 · EPUB c22.xhtml · [C26.rsTwoMaps](C26.lean#L6341)
+Checked inline · 22. Estimating leverage before sampling · PDF code p. 200 · EPUB c22.xhtml · [C26.rsTwoMaps](C26.lean#L6859)
 
 ```lean
 theorem rsTwoMaps (l b w : Nat) (a : 3*l ≤ 4*b)
@@ -3549,7 +3851,7 @@ theorem rsTwoMaps (l b w : Nat) (a : 3*l ≤ 4*b)
 
 If every score is between zero and one, the scores sum to a positive d, and the weights satisfy the conclusion of Lemma 22.1, sampling proportional to the weights yields B at most 4d in the notation of Chapter 18.
 
-Checked inline · 22. Estimating leverage before sampling · PDF code p. 198 · EPUB c22.xhtml · [C26.rsNormalize](C26.lean#L6358)
+Checked inline · 22. Estimating leverage before sampling · PDF code p. 201 · EPUB c22.xhtml · [C26.rsNormalize](C26.lean#L6876)
 
 ```lean
 theorem rsNormalize (l w d W : Nat) (a : l ≤ 2*w)
@@ -3561,7 +3863,7 @@ theorem rsNormalize (l w d W : Nat) (a : l ≤ 2*w)
 
 Suppose k is less than d. Can a fixed realization of the right map preserve the squared norm of every row chosen after seeing it, with relative error γ strictly below one? Give the two-dimensional version.
 
-Checked inline · 22. Estimating leverage before sampling · PDF code p. 198 · EPUB c22.xhtml · [C26.rsNullRow](C26.lean#L6372)
+Checked inline · 22. Estimating leverage before sampling · PDF code p. 201 · EPUB c22.xhtml · [C26.rsNullRow](C26.lean#L6890)
 
 ```lean
 theorem rsNullRow (a b : Int) (h : a ≠ 0 ∨ b ≠ 0) :
@@ -3573,7 +3875,7 @@ theorem rsNullRow (a b : Int) (h : a ≠ 0 ∨ b ≠ 0) :
 
 In an idealized model charge nd² for forming the full transformed table and (d²+nd)k for the compressed alternative. For n equal to ten thousand and d equal to two hundred, determine the greatest integer k with a strict saving. Which costs are being held fixed?
 
-Checked inline · 22. Estimating leverage before sampling · PDF code p. 199 · EPUB c22.xhtml · [C26.rsCompressWork](C26.lean#L6390)
+Checked inline · 22. Estimating leverage before sampling · PDF code p. 202 · EPUB c22.xhtml · [C26.rsCompressWork](C26.lean#L6908)
 
 ```lean
 theorem rsCompressWork (k : Nat) :
@@ -3585,7 +3887,7 @@ theorem rsCompressWork (k : Nat) :
 
 For a scalar quadratic Gu²−2gu with Gh=g, the excess over its value at h is G times the square of u−h.
 
-Checked inline · 23. The cross term the embedding misses · PDF code p. 201 · EPUB c23.xhtml · [C26.rsTilt](C26.lean#L6426)
+Checked inline · 23. The cross term the embedding misses · PDF code p. 204 · EPUB c23.xhtml · [C26.rsTilt](C26.lean#L6944)
 
 ```lean
 theorem rsTilt (G g h u : Int) (a : G*h = g) :
@@ -3597,7 +3899,7 @@ theorem rsTilt (G g h u : Int) (a : G*h = g) :
 
 In a two-block model suppose the two sampling ratios are bounded by B. Then their residual-weighted sum is at most B times the total residual energy for any nonnegative block energies.
 
-Checked inline · 23. The cross term the embedding misses · PDF code p. 202 · EPUB c23.xhtml · [C26.rsResidualMass](C26.lean#L6448)
+Checked inline · 23. The cross term the embedding misses · PDF code p. 205 · EPUB c23.xhtml · [C26.rsResidualMass](C26.lean#L6966)
 
 ```lean
 theorem rsResidualMass (x y u v B : Nat) (h : u ≤ B) (j : v ≤ B) :
@@ -3609,7 +3911,7 @@ theorem rsResidualMass (x y u v B : Nat) (h : u ≤ B) (j : v ≤ B) :
 
 Let s be positive and k the number of first-row draws. Find the fitted coordinate and characterize when its square is at most one quarter.
 
-Checked inline · 23. The cross term the embedding misses · PDF code p. 203 · EPUB c23.xhtml · [C26.rsSignBalance](C26.lean#L6464)
+Checked inline · 23. The cross term the embedding misses · PDF code p. 206 · EPUB c23.xhtml · [C26.rsSignBalance](C26.lean#L6982)
 
 ```lean
 theorem rsSignBalance (s k : Int) :
@@ -3622,7 +3924,7 @@ theorem rsSignBalance (s k : Int) :
 
 Return to the uniform draws in Exercise 23.3 and set s equal to two. Write down the three possible fitted coordinates and their probabilities for the fixed residual. Then explain why selecting a response after observing a general sketch is outside the preceding moment proof.
 
-Checked inline · 23. The cross term the embedding misses · PDF code p. 205 · EPUB c23.xhtml · [C26.rsPairEnergy](C26.lean#L6491)
+Checked inline · 23. The cross term the embedding misses · PDF code p. 208 · EPUB c23.xhtml · [C26.rsPairEnergy](C26.lean#L7009)
 
 ```lean
 theorem rsPairEnergy (x : Int) :
@@ -3635,7 +3937,7 @@ theorem rsPairEnergy (x : Int) :
 
 Suppose the first-row indicators are pairwise independent and identically distributed with first-row probability p strictly between zero and one. Almost surely Gₙ tends to one, gₙ tends to zero, the pooled displacement gₙ/Gₙ tends to zero and the average 2tₙ−1 of the one-draw fits tends to 2p−1.
 
-Checked inline · 23. The cross term the embedding misses · PDF code p. 206 · EPUB c23.xhtml · [C26.rsStrongLaw](C26.lean#L6535)
+Checked inline · 23. The cross term the embedding misses · PDF code p. 209 · EPUB c23.xhtml · [C26.rsStrongLaw](C26.lean#L7053)
 
 ```lean
 theorem rsStrongLaw {Ω : Type*} [MeasurableSpace Ω]
@@ -3660,25 +3962,25 @@ theorem rsStrongLaw {Ω : Type*} [MeasurableSpace Ω]
         atTop (nhds (2*p-1))
 ```
 
-- Checked inside [C26.rsStrongLaw / hx](C26.lean#L6556) · `: Integrable (X 0) μ`
-- Checked inside [C26.rsStrongLaw / mean](C26.lean#L6558) · `: (∫ x, X 0 x ∂μ) = p`
-- Checked inside [C26.rsStrongLaw / freq](C26.lean#L6560) · `: ∀ᵐ ω ∂μ, Tendsto (fun n => rsFrequency A n ω) atTop (nhds p)`
-- Checked inside [C26.rsStrongLaw / q](C26.lean#L6562) · `:= strong_law_ae_real X hx (fun {i j} hij => ind i j hij) law`
-- Checked inside [C26.rsStrongLaw / t](C26.lean#L6567) · `: Tendsto (fun n => rsFrequency A n ω / (2*p)) atTop (nhds (1/2))`
-- Checked inside [C26.rsStrongLaw / h](C26.lean#L6569) · `:= hω.div_const (2*p)`
-- Checked inside [C26.rsStrongLaw / z](C26.lean#L6572) · `: Tendsto (fun n => (1-rsFrequency A n ω) / (2*(1-p))) atTop (nhds (1/2))`
-- Checked inside [C26.rsStrongLaw / nz](C26.lean#L6575) · `: 0 < 1-p`
-- Checked inside [C26.rsStrongLaw / h](C26.lean#L6576) · `:= (tendsto_const_nhds (x := (1:ℝ))).sub hω`
-- Checked inside [C26.rsStrongLaw / q](C26.lean#L6577) · `:= h.div_const (2*(1-p))`
-- Checked inside [C26.rsStrongLaw / g](C26.lean#L6580) · `:= t.add z`
-- Checked inside [C26.rsStrongLaw / b](C26.lean#L6581) · `:= t.sub z`
-- Checked inside [C26.rsStrongLaw / ratio](C26.lean#L6584) · `:= b.div g (by norm_num)`
+- Checked inside [C26.rsStrongLaw / hx](C26.lean#L7074) · `: Integrable (X 0) μ`
+- Checked inside [C26.rsStrongLaw / mean](C26.lean#L7076) · `: (∫ x, X 0 x ∂μ) = p`
+- Checked inside [C26.rsStrongLaw / freq](C26.lean#L7078) · `: ∀ᵐ ω ∂μ, Tendsto (fun n => rsFrequency A n ω) atTop (nhds p)`
+- Checked inside [C26.rsStrongLaw / q](C26.lean#L7080) · `:= strong_law_ae_real X hx (fun {i j} hij => ind i j hij) law`
+- Checked inside [C26.rsStrongLaw / t](C26.lean#L7085) · `: Tendsto (fun n => rsFrequency A n ω / (2*p)) atTop (nhds (1/2))`
+- Checked inside [C26.rsStrongLaw / h](C26.lean#L7087) · `:= hω.div_const (2*p)`
+- Checked inside [C26.rsStrongLaw / z](C26.lean#L7090) · `: Tendsto (fun n => (1-rsFrequency A n ω) / (2*(1-p))) atTop (nhds (1/2))`
+- Checked inside [C26.rsStrongLaw / nz](C26.lean#L7093) · `: 0 < 1-p`
+- Checked inside [C26.rsStrongLaw / h](C26.lean#L7094) · `:= (tendsto_const_nhds (x := (1:ℝ))).sub hω`
+- Checked inside [C26.rsStrongLaw / q](C26.lean#L7095) · `:= h.div_const (2*(1-p))`
+- Checked inside [C26.rsStrongLaw / g](C26.lean#L7098) · `:= t.add z`
+- Checked inside [C26.rsStrongLaw / b](C26.lean#L7099) · `:= t.sub z`
+- Checked inside [C26.rsStrongLaw / ratio](C26.lean#L7102) · `:= b.div g (by norm_num)`
 
 ## Theorem 24.1 · A cleared certificate.
 
 Let E be the optimal squared residual, H the squared displacement of the fit, and D an upper bound on the squared tilt. With τ represented by a/d, assume H ≤ 4D and 4dD ≤ aE. Then the full error clears the desired target.
 
-Checked inline · 24. Two tolerances for least squares · PDF code p. 208 · EPUB c24.xhtml · [C26.rsFit](C26.lean#L6605)
+Checked inline · 24. Two tolerances for least squares · PDF code p. 211 · EPUB c24.xhtml · [C26.rsFit](C26.lean#L7123)
 
 ```lean
 theorem rsFit (E H D a d : Nat)
@@ -3686,13 +3988,13 @@ theorem rsFit (E H D a d : Nat)
     d*(E+H) ≤ (d+a)*E
 ```
 
-- Checked inside [C26.rsFit / m](C26.lean#L6608) · `:= Nat.mul_le_mul_left d h`
+- Checked inside [C26.rsFit / m](C26.lean#L7126) · `:= Nat.mul_le_mul_left d h`
 
 ## Exercise 24.2 · A budget for a fixed response.
 
 Let r and B be 50, τ equal to 0.01 and δ equal to 0.1. Use the bound log 2000 less than eight. Which term dominates and by how much does the sufficient count change if τ halves?
 
-Checked inline · 24. Two tolerances for least squares · PDF code p. 209 · EPUB c24.xhtml · [C26.rsFitBudget](C26.lean#L6631)
+Checked inline · 24. Two tolerances for least squares · PDF code p. 212 · EPUB c24.xhtml · [C26.rsFitBudget](C26.lean#L7149)
 
 ```lean
 theorem rsFitBudget :
@@ -3706,7 +4008,7 @@ theorem rsFitBudget :
 
 If some energy in a list is at most a threshold, the running minimum initialized with any energy finishes at most that threshold.
 
-Checked inline · 24. Two tolerances for least squares · PDF code p. 210 · EPUB c24.xhtml · [C26.rsWitness](C26.lean#L6655)
+Checked inline · 24. Two tolerances for least squares · PDF code p. 213 · EPUB c24.xhtml · [C26.rsWitness](C26.lean#L7173)
 
 ```lean
 theorem rsWitness (b t : Nat) (xs : List Nat)
@@ -3718,7 +4020,7 @@ theorem rsWitness (b t : Nat) (xs : List Nat)
 
 Suppose a common pilot for estimating the probabilities fails with probability at most one thousandth. Given a good pilot, each of five independent trials fails with probability at most one quarter. Is total risk at most two thousandths certified?
 
-Checked inline · 24. Two tolerances for least squares · PDF code p. 211 · EPUB c24.xhtml · [C26.rsSharedPilot](C26.lean#L6677)
+Checked inline · 24. Two tolerances for least squares · PDF code p. 214 · EPUB c24.xhtml · [C26.rsSharedPilot](C26.lean#L7195)
 
 ```lean
 theorem rsSharedPilot :
@@ -3730,7 +4032,7 @@ theorem rsSharedPilot :
 
 To guarantee a condition number for B of at most K by this bound, it suffices that ε ≤ (K²−1)/(K²+1). Under the stated estimate these tests are equivalent after clearing the positive denominators.
 
-Checked inline · 25. A sketch as a change of coordinates · PDF code p. 213 · EPUB c25.xhtml · [C26.rsCondition](C26.lean#L6707)
+Checked inline · 25. A sketch as a change of coordinates · PDF code p. 216 · EPUB c25.xhtml · [C26.rsCondition](C26.lean#L7225)
 
 ```lean
 theorem rsCondition (h d M : Int) :
@@ -3742,7 +4044,7 @@ theorem rsCondition (h d M : Int) :
 
 Compare ε equal to three fifths with ε equal to one third. Determine the smallest certified integer bound for the condition number of H in each case, and say what this implies for B.
 
-Checked inline · 25. A sketch as a change of coordinates · PDF code p. 213 · EPUB c25.xhtml · [C26.rsConditionTargets](C26.lean#L6719)
+Checked inline · 25. A sketch as a change of coordinates · PDF code p. 216 · EPUB c25.xhtml · [C26.rsConditionTargets](C26.lean#L7237)
 
 ```lean
 theorem rsConditionTargets (M : Nat) :
@@ -3755,7 +4057,7 @@ theorem rsConditionTargets (M : Nat) :
 
 Let R have rows (1,t) and (0,1). For a row (a,b) of A and a vector (x,y), applying the row after the triangular solve equals applying the transformed row directly.
 
-Checked inline · 25. A sketch as a change of coordinates · PDF code p. 214 · EPUB c25.xhtml · [C26.rsRightSolve](C26.lean#L6736)
+Checked inline · 25. A sketch as a change of coordinates · PDF code p. 217 · EPUB c25.xhtml · [C26.rsRightSolve](C26.lean#L7254)
 
 ```lean
 theorem rsRightSolve (t a b x y : Int) :
@@ -3767,7 +4069,7 @@ theorem rsRightSolve (t a b x y : Int) :
 
 A setup costs 120 time units. Each transformed solve costs 15 and a direct alternative costs 39 per response. At how many responses is the setup strictly profitable? State the assumption on the design.
 
-Checked inline · 25. A sketch as a change of coordinates · PDF code p. 215 · EPUB c25.xhtml · [C26.rsAmortize](C26.lean#L6751)
+Checked inline · 25. A sketch as a change of coordinates · PDF code p. 218 · EPUB c25.xhtml · [C26.rsAmortize](C26.lean#L7269)
 
 ```lean
 theorem rsAmortize (m : Nat) :
@@ -3779,7 +4081,7 @@ theorem rsAmortize (m : Nat) :
 
 For positive a ≤ c, after clearing the denominator a+c the two optimal endpoint multipliers are c−a and a−c. A trial step whose cleared endpoint magnitudes are both at most this radius must equal the balancing step.
 
-Checked inline · 26. Refinement with the true residual · PDF code p. 217 · EPUB c26.xhtml · [C26.rsBalance](C26.lean#L6783)
+Checked inline · 26. Refinement with the true residual · PDF code p. 220 · EPUB c26.xhtml · [C26.rsBalance](C26.lean#L7301)
 
 ```lean
 theorem rsBalance (a c D w h : Int)
@@ -3792,7 +4094,7 @@ theorem rsBalance (a c D w h : Int)
 
 With ω equal to one, derive the worst contraction factor as a function of ε. At which distortion does the bound cease to guarantee strict contraction? Construct a scalar example showing the boundary can occur.
 
-Checked inline · 26. Refinement with the true residual · PDF code p. 217 · EPUB c26.xhtml · [C26.rsUndamped](C26.lean#L6799)
+Checked inline · 26. Refinement with the true residual · PDF code p. 220 · EPUB c26.xhtml · [C26.rsUndamped](C26.lean#L7317)
 
 ```lean
 theorem rsUndamped (h d : Nat) (u : h < d) :
@@ -3804,7 +4106,7 @@ theorem rsUndamped (h d : Nat) (u : h < d) :
 
 Suppose the initial error is at most E, and every certified output error times m is bounded by the preceding error. After k steps the error times m raised to k is at most E.
 
-Checked inline · 26. Refinement with the true residual · PDF code p. 219 · EPUB c26.xhtml · [C26.rsGeometric](C26.lean#L6835)
+Checked inline · 26. Refinement with the true residual · PDF code p. 222 · EPUB c26.xhtml · [C26.rsGeometric](C26.lean#L7353)
 
 ```lean
 theorem rsGeometric (x : Nat → Nat) (m E : Nat) (h : x 0 ≤ E)
@@ -3816,7 +4118,7 @@ theorem rsGeometric (x : Nat → Nat) (m E : Nat) (h : x 0 ≤ E)
 
 With ε equal to one third and the optimal constant step, determine the first iteration at which the bound certifies a reduction by a million in the excess over the minimum squared loss. Does the same count suffice for a millionfold reduction of the fitted error norm?
 
-Checked inline · 26. Refinement with the true residual · PDF code p. 219 · EPUB c26.xhtml · [C26.rsPrecision](C26.lean#L6850)
+Checked inline · 26. Refinement with the true residual · PDF code p. 222 · EPUB c26.xhtml · [C26.rsPrecision](C26.lean#L7368)
 
 ```lean
 theorem rsPrecision :
@@ -3829,7 +4131,7 @@ theorem rsPrecision :
 
 In integer units take a contraction factor one third and a noise budget two thirds of F. The excess of the new error over F, capped below by zero, times three is bounded by the previous capped excess.
 
-Checked inline · 27. What a small computed residual certifies · PDF code p. 221 · EPUB c27.xhtml · [C26.rsPlateau](C26.lean#L6873)
+Checked inline · 27. What a small computed residual certifies · PDF code p. 224 · EPUB c27.xhtml · [C26.rsPlateau](C26.lean#L7391)
 
 ```lean
 theorem rsPlateau (v w F : Nat) (h : 3*w ≤ v+2*F) :
@@ -3841,7 +4143,7 @@ theorem rsPlateau (v w F : Nat) (h : 3*w ≤ v+2*F) :
 
 Suppose a is at least one half. The computed gradient norm is three units and its evaluation error is at most one. Can one certify squared fitted error at most thirty? What if the error bound drops to one half?
 
-Checked inline · 27. What a small computed residual certifies · PDF code p. 222 · EPUB c27.xhtml · [C26.rsStop](C26.lean#L6891)
+Checked inline · 27. What a small computed residual certifies · PDF code p. 225 · EPUB c27.xhtml · [C26.rsStop](C26.lean#L7409)
 
 ```lean
 theorem rsStop :
@@ -3853,7 +4155,7 @@ theorem rsStop :
 
 If J equals the optimal value O plus D, and D is at most U while J is at least L, the cleared comparison 101U ≤ L guarantees 100D ≤ O.
 
-Checked inline · 27. What a small computed residual certifies · PDF code p. 224 · EPUB c27.xhtml · [C26.rsRelativeStop](C26.lean#L6917)
+Checked inline · 27. What a small computed residual certifies · PDF code p. 227 · EPUB c27.xhtml · [C26.rsRelativeStop](C26.lean#L7435)
 
 ```lean
 theorem rsRelativeStop (J O D U L : Nat)
@@ -3866,7 +4168,7 @@ theorem rsRelativeStop (J O D U L : Nat)
 
 Suppose exact scalar residual updates subtract a correction c, while stored updates subtract the same c and introduce an additive perturbation h. Show how the discrepancy evolves and decide whether a fixed positive h can accumulate even if the exact residual stays fixed.
 
-Checked inline · 27. What a small computed residual certifies · PDF code p. 224 · EPUB c27.xhtml · [C26.rsDrift](C26.lean#L6932)
+Checked inline · 27. What a small computed residual certifies · PDF code p. 227 · EPUB c27.xhtml · [C26.rsDrift](C26.lean#L7450)
 
 ```lean
 theorem rsDrift (saved actual c h : Int) :
@@ -3878,7 +4180,7 @@ theorem rsDrift (saved actual c h : Int) :
 
 A squared singular value t contributes t/(t+λ) to a quantity studied below. Increasing λ from a to b with 0 < a ≤ b decreases this fraction. Determine when equality can occur.
 
-Checked inline · 28. Leverage at a chosen resolution · PDF code p. 226 · EPUB c28.xhtml · [C26.rsShrink](C26.lean#L6958)
+Checked inline · 28. Leverage at a chosen resolution · PDF code p. 229 · EPUB c28.xhtml · [C26.rsShrink](C26.lean#L7476)
 
 ```lean
 theorem rsShrink (t a b : Nat) (h : a ≤ b) :
@@ -3886,15 +4188,15 @@ theorem rsShrink (t a b : Nat) (h : a ≤ b) :
     (t*(t+a) = t*(t+b) ↔ t = 0 ∨ a = b)
 ```
 
-- Checked inside [C26.rsShrink / ht](C26.lean#L6965) · `: 0 < t`
-- Checked inside [C26.rsShrink / e](C26.lean#L6968) · `:= Nat.eq_of_mul_eq_mul_left ht k`
-- Checked inside [C26.rsShrink / e](C26.lean#L6971) · `: a = b`
+- Checked inside [C26.rsShrink / ht](C26.lean#L7483) · `: 0 < t`
+- Checked inside [C26.rsShrink / e](C26.lean#L7486) · `:= Nat.eq_of_mul_eq_mul_left ht k`
+- Checked inside [C26.rsShrink / e](C26.lean#L7489) · `: a = b`
 
 ## Exercise 28.2 · A direction made cheap to ignore.
 
 Revisit Chapter 16 with one solitary observation, 100 ordinary observations, first-column entry 1/10 and all nonzero second-column entries one. Set λ equal to one. Compare the ridge score of the solitary row with that of a single ordinary row.
 
-Checked inline · 28. Leverage at a chosen resolution · PDF code p. 227 · EPUB c28.xhtml · [C26.rsRidgePair](C26.lean#L6986)
+Checked inline · 28. Leverage at a chosen resolution · PDF code p. 230 · EPUB c28.xhtml · [C26.rsRidgePair](C26.lean#L7504)
 
 ```lean
 theorem rsRidgePair :
@@ -3907,20 +4209,20 @@ theorem rsRidgePair :
 
 Suppose the unregularized energy is at least the measured row energy h, and h ≤ tc with t an upper bound on squared row norm and c the squared coefficient norm. Show that the regularized fraction cannot exceed t/(t+λ).
 
-Checked inline · 28. Leverage at a chosen resolution · PDF code p. 228 · EPUB c28.xhtml · [C26.rsCeiling](C26.lean#L7005)
+Checked inline · 28. Leverage at a chosen resolution · PDF code p. 231 · EPUB c28.xhtml · [C26.rsCeiling](C26.lean#L7523)
 
 ```lean
 theorem rsCeiling (h D c t l : Nat) (a : h ≤ D) (b : h ≤ t*c) :
     h*(t+l) ≤ t*(D+l*c)
 ```
 
-- Checked inside [C26.rsCeiling / z](C26.lean#L7008) · `:= Nat.mul_le_mul_right l b`
+- Checked inside [C26.rsCeiling / z](C26.lean#L7526) · `:= Nat.mul_le_mul_right l b`
 
 ## Exercise 28.4 · A row of many copies.
 
 For m identical scalar rows of value one and penalty λ, find the total ridge leverage of the data and the leverage of the single added penalty row.
 
-Checked inline · 28. Leverage at a chosen resolution · PDF code p. 228 · EPUB c28.xhtml · [C26.rsPenalty](C26.lean#L7019)
+Checked inline · 28. Leverage at a chosen resolution · PDF code p. 231 · EPUB c28.xhtml · [C26.rsPenalty](C26.lean#L7537)
 
 ```lean
 theorem rsPenalty (m p q : Nat) :
@@ -3932,20 +4234,20 @@ theorem rsPenalty (m p q : Nat) :
 
 Suppose the scale λ is represented indirectly by a positive estimate E of T and λ=E/k. If E is at least half the true T then the bound becomes D ≤ 3k.
 
-Checked inline · 29. An effective dimension for sampling · PDF code p. 229 · EPUB c29.xhtml · [C26.rsTailScale](C26.lean#L7041)
+Checked inline · 29. An effective dimension for sampling · PDF code p. 232 · EPUB c29.xhtml · [C26.rsTailScale](C26.lean#L7559)
 
 ```lean
 theorem rsTailScale (E T k : Nat) (h : T ≤ 2*E) :
     k*E+k*T ≤ 3*k*E
 ```
 
-- Checked inside [C26.rsTailScale / a](C26.lean#L7043) · `:= Nat.mul_le_mul_left k h`
+- Checked inside [C26.rsTailScale / a](C26.lean#L7561) · `:= Nat.mul_le_mul_left k h`
 
 ## Proposition 29.2 · A penalty does not cancel from a relative error.
 
 If the sampled regularized energy lies within one quarter of the original regularized energy then the absolute data error times four is at most the sum of the data energy and the penalty.
 
-Checked inline · 29. An effective dimension for sampling · PDF code p. 230 · EPUB c29.xhtml · [C26.rsPenaltyError](C26.lean#L7062)
+Checked inline · 29. An effective dimension for sampling · PDF code p. 233 · EPUB c29.xhtml · [C26.rsPenaltyError](C26.lean#L7580)
 
 ```lean
 theorem rsPenaltyError (f g p : Int)
@@ -3958,7 +4260,7 @@ theorem rsPenaltyError (f g p : Int)
 
 Give a nonnegative scalar example where a sampled energy vanishes and the regularized comparison with distortion one quarter still holds. Find the smallest penalty relative to the nonzero original energy permitting this.
 
-Checked inline · 29. An effective dimension for sampling · PDF code p. 231 · EPUB c29.xhtml · [C26.rsHidden](C26.lean#L7074)
+Checked inline · 29. An effective dimension for sampling · PDF code p. 234 · EPUB c29.xhtml · [C26.rsHidden](C26.lean#L7592)
 
 ```lean
 theorem rsHidden (f p : Nat) :
@@ -3970,7 +4272,7 @@ theorem rsHidden (f p : Nat) :
 
 A certificate controls both signs of the data discrepancy at penalty p. Transfer the guarantee to a larger penalty q with the same tolerance. Why can the direction not be reversed?
 
-Checked inline · 29. An effective dimension for sampling · PDF code p. 231 · EPUB c29.xhtml · [C26.rsPath](C26.lean#L7088)
+Checked inline · 29. An effective dimension for sampling · PDF code p. 234 · EPUB c29.xhtml · [C26.rsPath](C26.lean#L7606)
 
 ```lean
 theorem rsPath (f g p q : Int) (a : p ≤ q)
@@ -3983,20 +4285,20 @@ theorem rsPath (f g p q : Int) (a : p ≤ q)
 
 Two weights x and y are attached to values a ≥ b. Moving h from y to x increases the captured sum by h(a−b). For h nonnegative this is nonnegative.
 
-Checked inline · 30. From one direction to a projection cost · PDF code p. 232 · EPUB c30.xhtml · [C26.rsExchange](C26.lean#L7107)
+Checked inline · 30. From one direction to a projection cost · PDF code p. 235 · EPUB c30.xhtml · [C26.rsExchange](C26.lean#L7625)
 
 ```lean
 theorem rsExchange (a b x y h : Int) (p : b ≤ a) (q : 0 ≤ h) :
     a*x+b*y ≤ a*(x+h)+b*(y-h)
 ```
 
-- Checked inside [C26.rsExchange / e](C26.lean#L7109) · `:= Int.mul_le_mul_of_nonneg_right p q`
+- Checked inside [C26.rsExchange / e](C26.lean#L7627) · `:= Int.mul_le_mul_of_nonneg_right p q`
 
 ## Exercise 30.2 · Two poor estimates on one instance.
 
 Let k equal one, d equal 101, the top squared singular value equal 10000 and the remaining hundred values each equal one. At λ = T/k and the optimal P, compare the two bounds after removing the common factor ε.
 
-Checked inline · 30. From one direction to a projection cost · PDF code p. 233 · EPUB c30.xhtml · [C26.rsTwoCosts](C26.lean#L7127)
+Checked inline · 30. From one direction to a projection cost · PDF code p. 236 · EPUB c30.xhtml · [C26.rsTwoCosts](C26.lean#L7645)
 
 ```lean
 theorem rsTwoCosts :
@@ -4009,7 +4311,7 @@ theorem rsTwoCosts :
 
 Suppose a candidate has sampled cost at most the sampled cost of P⋆ plus η. With α = 1/40 and hence ε = 1/10, the above assumptions give nine times its true cost at most eleven times T plus ten times η.
 
-Checked inline · 30. From one direction to a projection cost · PDF code p. 236 · EPUB c30.xhtml · [C26.rsOffset](C26.lean#L7164)
+Checked inline · 30. From one direction to a projection cost · PDF code p. 239 · EPUB c30.xhtml · [C26.rsOffset](C26.lean#L7682)
 
 ```lean
 theorem rsOffset (f g t u c e : Int)
@@ -4023,7 +4325,7 @@ theorem rsOffset (f g t u c e : Int)
 
 Two candidates have true costs 1 and 100. Their sampled costs are 2 and 1 respectively. Find separate corrections making both corrected costs exact. Show that no single correction even gives ten percent accuracy for both.
 
-Checked inline · 30. From one direction to a projection cost · PDF code p. 236 · EPUB c30.xhtml · [C26.rsSelectionTrap](C26.lean#L7177)
+Checked inline · 30. From one direction to a projection cost · PDF code p. 239 · EPUB c30.xhtml · [C26.rsSelectionTrap](C26.lean#L7695)
 
 ```lean
 theorem rsSelectionTrap (z : Int) :
@@ -4036,7 +4338,7 @@ theorem rsSelectionTrap (z : Int) :
 
 If the sum of the projection error and a list of nonnegative coefficient errors equals the projection error, every listed coefficient error is zero.
 
-Checked inline · 31. Finding the range before finding the factors · PDF code p. 239 · EPUB c31.xhtml · [C26.rfNoSlack](C26.lean#L7219)
+Checked inline · 31. Finding the range before finding the factors · PDF code p. 242 · EPUB c31.xhtml · [C26.rfNoSlack](C26.lean#L7737)
 
 ```lean
 theorem rfNoSlack (xs : List Nat) (e : Nat)
@@ -4048,7 +4350,7 @@ theorem rfNoSlack (xs : List Nat) (e : Nat)
 
 Let A be diagonal with entries three and two. Restrict the approximation to have columns in the first coordinate line. Exhibit two distinct diagonal minimizers for the spectral norm and compare their squared Frobenius errors.
 
-Checked inline · 31. Finding the range before finding the factors · PDF code p. 239 · EPUB c31.xhtml · [C26.rfNonunique](C26.lean#L7237)
+Checked inline · 31. Finding the range before finding the factors · PDF code p. 242 · EPUB c31.xhtml · [C26.rfNonunique](C26.lean#L7755)
 
 ```lean
 theorem rfNonunique :
@@ -4060,7 +4362,7 @@ theorem rfNonunique :
 
 Suppose n = r+a and d = r+b. The two factors take strictly less space than the original exactly when ab exceeds r squared.
 
-Checked inline · 31. Finding the range before finding the factors · PDF code p. 241 · EPUB c31.xhtml · [C26.rfStorage](C26.lean#L7265)
+Checked inline · 31. Finding the range before finding the factors · PDF code p. 244 · EPUB c31.xhtml · [C26.rfStorage](C26.lean#L7783)
 
 ```lean
 theorem rfStorage (r a b : Nat) :
@@ -4072,7 +4374,7 @@ theorem rfStorage (r a b : Nat) :
 
 For a matrix with 120 rows and 80 columns determine the largest integer width giving a strict saving in this storage model. What if the target is forty and the extra width is eight?
 
-Checked inline · 31. Finding the range before finding the factors · PDF code p. 241 · EPUB c31.xhtml · [C26.rfLastWidth](C26.lean#L7277)
+Checked inline · 31. Finding the range before finding the factors · PDF code p. 244 · EPUB c31.xhtml · [C26.rfLastWidth](C26.lean#L7795)
 
 ```lean
 theorem rfLastWidth (r : Nat) :
@@ -4085,7 +4387,7 @@ theorem rfLastWidth (r : Nat) :
 
 In one leading coordinate and one tail coordinate, a trial map whose leading action is the identity leaves only the weighted tail discrepancy.
 
-Checked inline · 32. A graph inside the sampled space · PDF code p. 243 · EPUB c32.xhtml · [C26.rfTrialResidual](C26.lean#L7308)
+Checked inline · 32. A graph inside the sampled space · PDF code p. 246 · EPUB c32.xhtml · [C26.rfTrialResidual](C26.lean#L7826)
 
 ```lean
 theorem rfTrialResidual (s t h z a b : Int) (e : h = 1) :
@@ -4097,20 +4399,20 @@ theorem rfTrialResidual (s t h z a b : Int) (e : h = 1) :
 
 Given a squared optimal tail T and a certified leakage bound D, suppose the error e satisfies e ≤ T+D and vD ≤ uT with v positive. Then ve ≤ (v+u)T.
 
-Checked inline · 32. A graph inside the sampled space · PDF code p. 244 · EPUB c32.xhtml · [C26.rfTransfer](C26.lean#L7326)
+Checked inline · 32. A graph inside the sampled space · PDF code p. 247 · EPUB c32.xhtml · [C26.rfTransfer](C26.lean#L7844)
 
 ```lean
 theorem rfTransfer (e t d u v : Nat) (h : e ≤ t+d)
     (b : v*d ≤ u*t) : v*e ≤ (v+u)*t
 ```
 
-- Checked inside [C26.rfTransfer / q](C26.lean#L7328) · `:= Nat.mul_le_mul_left v h`
+- Checked inside [C26.rfTransfer / q](C26.lean#L7846) · `:= Nat.mul_le_mul_left v h`
 
 ## Exercise 32.3 · A tilted line.
 
 Let A have diagonal (4,1) and Ω be the column (1,2). Compute the deterministic squared bound and the actual squared Frobenius projection error. Use only integers after clearing the common denominator.
 
-Checked inline · 32. A graph inside the sampled space · PDF code p. 244 · EPUB c32.xhtml · [C26.rfTilted](C26.lean#L7340)
+Checked inline · 32. A graph inside the sampled space · PDF code p. 247 · EPUB c32.xhtml · [C26.rfTilted](C26.lean#L7858)
 
 ```lean
 theorem rfTilted :
@@ -4123,7 +4425,7 @@ theorem rfTilted :
 
 For diagonal entries s and t with s larger, take Ω equal to the second coordinate vector. Show that the squared error to squared optimal tail ratio can exceed any fixed positive integer B even when the sampled column is perfectly conditioned on its own span.
 
-Checked inline · 32. A graph inside the sampled space · PDF code p. 244 · EPUB c32.xhtml · [C26.rfMissLeading](C26.lean#L7352)
+Checked inline · 32. A graph inside the sampled space · PDF code p. 247 · EPUB c32.xhtml · [C26.rfMissLeading](C26.lean#L7870)
 
 ```lean
 theorem rfMissLeading (B : Nat) : B < (B+1)^2
@@ -4134,7 +4436,7 @@ theorem rfMissLeading (B : Nat) : B < (B+1)^2
 
 After removing the span of the other k−1 independent rows from k+p coordinates, the remaining dimension exceeds two exactly when p exceeds one.
 
-Checked inline · 33. What the extra Gaussian columns buy · PDF code p. 246 · EPUB c33.xhtml · [C26.rfReciprocal](C26.lean#L7379)
+Checked inline · 33. What the extra Gaussian columns buy · PDF code p. 249 · EPUB c33.xhtml · [C26.rfReciprocal](C26.lean#L7897)
 
 ```lean
 theorem rfReciprocal (k p : Nat) (h : 0 < k) :
@@ -4147,7 +4449,7 @@ theorem rfReciprocal (k p : Nat) (h : 0 < k) :
 
 For integer k, p with p at least two, a sufficient condition for a squared error factor at most 1+1/m, where m is positive, is p ≥ mk+1. It is necessary for this particular bound.
 
-Checked inline · 33. What the extra Gaussian columns buy · PDF code p. 247 · EPUB c33.xhtml · [C26.rfWidth](C26.lean#L7399)
+Checked inline · 33. What the extra Gaussian columns buy · PDF code p. 250 · EPUB c33.xhtml · [C26.rfWidth](C26.lean#L7917)
 
 ```lean
 theorem rfWidth (m k p : Nat) (hp : 2 ≤ p) :
@@ -4159,7 +4461,7 @@ theorem rfWidth (m k p : Nat) (hp : 2 ≤ p) :
 
 With k = 12 and p = 10, certify an expected Frobenius norm at most eight fifths of the optimal tail norm. Can the same numerical factor be certified for its square by this estimate?
 
-Checked inline · 33. What the extra Gaussian columns buy · PDF code p. 247 · EPUB c33.xhtml · [C26.rfTwoScales](C26.lean#L7411)
+Checked inline · 33. What the extra Gaussian columns buy · PDF code p. 250 · EPUB c33.xhtml · [C26.rfTwoScales](C26.lean#L7929)
 
 ```lean
 theorem rfTwoScales :
@@ -4171,7 +4473,7 @@ theorem rfTwoScales :
 
 Suppose a researcher discards all trials with residual energy above five times the certified expected upper bound. How small is the chance that four independent trials all fail this test when the bound is positive?
 
-Checked inline · 33. What the extra Gaussian columns buy · PDF code p. 247 · EPUB c33.xhtml · [C26.rfRepeated](C26.lean#L7422)
+Checked inline · 33. What the extra Gaussian columns buy · PDF code p. 250 · EPUB c33.xhtml · [C26.rfRepeated](C26.lean#L7940)
 
 ```lean
 theorem rfRepeated (x y : Nat) (h : 5*x ≤ y) :
@@ -4183,20 +4485,20 @@ theorem rfRepeated (x y : Nat) (h : 5*x ≤ y) :
 
 For tail energy T at least a² and extra width p at least two, the numerator saved by bounding only the leakage with its Frobenius norm is (p−1)(T−a²). This is a valid improvement even when the leakage estimate itself is loose.
 
-Checked inline · 34. Spectral error and the shape of a tail · PDF code p. 249 · EPUB c34.xhtml · [C26.rfSaved](C26.lean#L7451)
+Checked inline · 34. Spectral error and the shape of a tail · PDF code p. 252 · EPUB c34.xhtml · [C26.rfSaved](C26.lean#L7969)
 
 ```lean
 theorem rfSaved (p k t a : Nat) (h : a*a ≤ t) :
     (p-1)*t+k*t = (p-1)*(a*a)+k*t+(p-1)*(t-a*a)
 ```
 
-- Checked inside [C26.rfSaved / e](C26.lean#L7453) · `:= congrArg (fun z => (p-1)*z) (Nat.add_sub_of_le h)`
+- Checked inside [C26.rfSaved / e](C26.lean#L7971) · `:= congrArg (fun z => (p-1)*z) (Nat.add_sub_of_le h)`
 
 ## Lemma 34.2 · Distance from the limiting ratio.
 
 In the sign example the difference between m+1 and the squared residual is m(m+1) divided by L²+m.
 
-Checked inline · 34. Spectral error and the shape of a tail · PDF code p. 251 · EPUB c34.xhtml · [C26.rfTiltLimit](C26.lean#L7497)
+Checked inline · 34. Spectral error and the shape of a tail · PDF code p. 254 · EPUB c34.xhtml · [C26.rfTiltLimit](C26.lean#L8015)
 
 ```lean
 theorem rfTiltLimit (l m : Nat) :
@@ -4208,7 +4510,7 @@ theorem rfTiltLimit (l m : Nat) :
 
 Set L = 100 and m = 99. Show that the spectral norm of the residual exceeds nine while the absolute inner product between the sampled unit vector and the leading direction exceeds 99 hundredths.
 
-Checked inline · 34. Spectral error and the shape of a tail · PDF code p. 251 · EPUB c34.xhtml · [C26.rfTwoDiagnostics](C26.lean#L7508)
+Checked inline · 34. Spectral error and the shape of a tail · PDF code p. 254 · EPUB c34.xhtml · [C26.rfTwoDiagnostics](C26.lean#L8026)
 
 ```lean
 theorem rfTwoDiagnostics :
@@ -4221,7 +4523,7 @@ theorem rfTwoDiagnostics :
 
 Let the tail have m equal singular values a. If the sampled space contains all leading directions and exactly b independent directions in that tail, with b less than m, compute both residual norms. Explain the discrepancy with the large stable rank bound.
 
-Checked inline · 34. Spectral error and the shape of a tail · PDF code p. 251 · EPUB c34.xhtml · [C26.rfTailSplit](C26.lean#L7520)
+Checked inline · 34. Spectral error and the shape of a tail · PDF code p. 254 · EPUB c34.xhtml · [C26.rfTailSplit](C26.lean#L8038)
 
 ```lean
 theorem rfTailSplit (m b a : Nat) (h : b ≤ m) :
@@ -4233,7 +4535,7 @@ theorem rfTailSplit (m b a : Nat) (h : b ≤ m) :
 
 For two values with equal weights the square of their sum plus their squared difference equals twice the sum of their squares.
 
-Checked inline · 35. Power iteration without forming a large power · PDF code p. 253 · EPUB c35.xhtml · [C26.rfJensenPair](C26.lean#L7548)
+Checked inline · 35. Power iteration without forming a large power · PDF code p. 256 · EPUB c35.xhtml · [C26.rfJensenPair](C26.lean#L8066)
 
 ```lean
 theorem rfJensenPair (x y : Int) :
@@ -4245,7 +4547,7 @@ theorem rfJensenPair (x y : Int) :
 
 Suppose an upper bound for the dimensionless moment factor is F ≥ 1. A proposed norm factor a/b with positive b suffices for this estimate if b raised to 2h times F is at most a raised to 2h. Prove the corresponding implication after clearing the scale σ.
 
-Checked inline · 35. Power iteration without forming a large power · PDF code p. 254 · EPUB c35.xhtml · [C26.rfMomentBudget](C26.lean#L7568)
+Checked inline · 35. Power iteration without forming a large power · PDF code p. 257 · EPUB c35.xhtml · [C26.rfMomentBudget](C26.lean#L8086)
 
 ```lean
 theorem rfMomentBudget (a b h f s e : Nat)
@@ -4258,7 +4560,7 @@ theorem rfMomentBudget (a b h f s e : Nat)
 
 Let F = 256. Find the smallest q for which the root test certifies norm factor at most two. Count all block products including the factor extraction.
 
-Checked inline · 35. Power iteration without forming a large power · PDF code p. 255 · EPUB c35.xhtml · [C26.rfSixProducts](C26.lean#L7587)
+Checked inline · 35. Power iteration without forming a large power · PDF code p. 257 · EPUB c35.xhtml · [C26.rfSixProducts](C26.lean#L8105)
 
 ```lean
 theorem rfSixProducts :
@@ -4270,7 +4572,7 @@ theorem rfSixProducts :
 
 A wanted direction has singular value one eighth of the leading value. With q = 9, compare its relative magnitude after one unbroken power with two to the power minus 53. What does this test establish?
 
-Checked inline · 35. Power iteration without forming a large power · PDF code p. 255 · EPUB c35.xhtml · [C26.rfUnbroken](C26.lean#L7598)
+Checked inline · 35. Power iteration without forming a large power · PDF code p. 257 · EPUB c35.xhtml · [C26.rfUnbroken](C26.lean#L8116)
 
 ```lean
 theorem rfUnbroken : 2^53 < (8 : Nat)^(2*9+1)
@@ -4281,7 +4583,7 @@ theorem rfUnbroken : 2^53 < (8 : Nat)^(2*9+1)
 
 All the filters have value one at x equal to one in the scaled variable.
 
-Checked inline · 36. Keeping the Krylov history · PDF code p. 257 · EPUB c36.xhtml · [C26.rfAtOne](C26.lean#L7625)
+Checked inline · 36. Keeping the Krylov history · PDF code p. 259 · EPUB c36.xhtml · [C26.rfAtOne](C26.lean#L8143)
 
 ```lean
 theorem rfAtOne (n : Nat) :
@@ -4293,7 +4595,7 @@ theorem rfAtOne (n : Nat) :
 
 Suppose the squared correction under the square root is at most δ. Then the root is at most 1+δ for nonnegative δ. Verify the comparison after writing δ = a/b with a and b nonnegative and b positive.
 
-Checked inline · 36. Keeping the Krylov history · PDF code p. 259 · EPUB c36.xhtml · [C26.rfLeakRoot](C26.lean#L7670)
+Checked inline · 36. Keeping the Krylov history · PDF code p. 261 · EPUB c36.xhtml · [C26.rfLeakRoot](C26.lean#L8188)
 
 ```lean
 theorem rfLeakRoot (a b : Nat) :
@@ -4305,7 +4607,7 @@ theorem rfLeakRoot (a b : Nat) :
 
 Evaluate T₅ at two. Compare with the fifth power there. Does this gain come with growth at the endpoint one?
 
-Checked inline · 36. Keeping the Krylov history · PDF code p. 259 · EPUB c36.xhtml · [C26.rfFilter](C26.lean#L7682)
+Checked inline · 36. Keeping the Krylov history · PDF code p. 261 · EPUB c36.xhtml · [C26.rfFilter](C26.lean#L8200)
 
 ```lean
 theorem rfFilter :
@@ -4317,7 +4619,7 @@ theorem rfFilter :
 
 If each block has width ℓ and no direction is discarded, how many candidate columns are stored? Compare this with storing just the last block under a capacity of 192 columns for ℓ = 24.
 
-Checked inline · 36. Keeping the Krylov history · PDF code p. 259 · EPUB c36.xhtml · [C26.rfHistory](C26.lean#L7693)
+Checked inline · 36. Keeping the Krylov history · PDF code p. 261 · EPUB c36.xhtml · [C26.rfHistory](C26.lean#L8211)
 
 ```lean
 theorem rfHistory (q : Nat) :
@@ -4329,7 +4631,7 @@ theorem rfHistory (q : Nat) :
 
 Suppose the selected coefficient tail is no larger than the coefficient error of a feasible competitor. If the competitor has total energy equal to the optimal tail plus leakage, the selected energy is bounded by that same sum.
 
-Checked inline · 37. Return exactly k directions · PDF code p. 261 · EPUB c37.xhtml · [C26.rfCompare](C26.lean#L7722)
+Checked inline · 37. Return exactly k directions · PDF code p. 263 · EPUB c37.xhtml · [C26.rfCompare](C26.lean#L8240)
 
 ```lean
 theorem rfCompare (miss tail alt t leak : Nat) (h : tail ≤ alt)
@@ -4341,7 +4643,7 @@ theorem rfCompare (miss tail alt t leak : Nat) (h : tail ≤ alt)
 
 Take A diagonal with entries five, four, three. Let Q contain the first and third coordinate vectors and let k be one. Compute the spectral residual of the projection, that of the small truncation on its domain and the final error. Locate the slack in adding squared maxima.
 
-Checked inline · 37. Return exactly k directions · PDF code p. 263 · EPUB c37.xhtml · [C26.rfSeparateMax](C26.lean#L7755)
+Checked inline · 37. Return exactly k directions · PDF code p. 265 · EPUB c37.xhtml · [C26.rfSeparateMax](C26.lean#L8273)
 
 ```lean
 theorem rfSeparateMax :
@@ -4354,7 +4656,7 @@ theorem rfSeparateMax :
 
 Suppose E is the energy of A and s is the sum of the first k squared singular values of B. The squared Frobenius residual e satisfies e+s = E. Hence an implementation can certify a budget b by the comparison E ≤ s+b.
 
-Checked inline · 37. Return exactly k directions · PDF code p. 263 · EPUB c37.xhtml · [C26.rfScore](C26.lean#L7767)
+Checked inline · 37. Return exactly k directions · PDF code p. 265 · EPUB c37.xhtml · [C26.rfScore](C26.lean#L8285)
 
 ```lean
 theorem rfScore (e s t E miss : Nat) (a : E = miss+(s+t))
@@ -4367,7 +4669,7 @@ theorem rfScore (e s t E miss : Nat) (a : E = miss+(s+t))
 
 An array has energy 200 and the squared singular values of the small matrix start with 81, 64, 25 and 9. The budget for squared residual is 30. Determine the minimum number of triples to keep.
 
-Checked inline · 37. Return exactly k directions · PDF code p. 263 · EPUB c37.xhtml · [C26.rfBudgetChoice](C26.lean#L7779)
+Checked inline · 37. Return exactly k directions · PDF code p. 265 · EPUB c37.xhtml · [C26.rfBudgetChoice](C26.lean#L8297)
 
 ```lean
 theorem rfBudgetChoice :
@@ -4380,7 +4682,7 @@ theorem rfBudgetChoice :
 
 Express all weights in units of a common denominator. When the leading captured mass and the trailing mass sum to the prescribed total, the missing leading mass equals the trailing mass.
 
-Checked inline · 38. Principal components and ambiguous directions · PDF code p. 265 · EPUB c38.xhtml · [C26.rfMissMass](C26.lean#L7813)
+Checked inline · 38. Principal components and ambiguous directions · PDF code p. 267 · EPUB c38.xhtml · [C26.rfMissMass](C26.lean#L8331)
 
 ```lean
 theorem rfMissMass (total hit outside : Nat)
@@ -4392,7 +4694,7 @@ theorem rfMissMass (total hit outside : Nat)
 
 Suppose the missed leading energy is at least λ times m and the captured trailing energy is at most ν times m. Then the positive difference of these energies is at least (λ−ν)m when λ ≥ ν.
 
-Checked inline · 38. Principal components and ambiguous directions · PDF code p. 265 · EPUB c38.xhtml · [C26.rfGap](C26.lean#L7825)
+Checked inline · 38. Principal components and ambiguous directions · PDF code p. 267 · EPUB c38.xhtml · [C26.rfGap](C26.lean#L8343)
 
 ```lean
 theorem rfGap (a b m hi lo : Nat)
@@ -4404,7 +4706,7 @@ theorem rfGap (a b m hi lo : Nat)
 
 Take squared singular values 10001 and 10000. Compare the two coordinate lines as candidates for one principal component. Determine their relative squared reconstruction error and explain equality in the gap inequality.
 
-Checked inline · 38. Principal components and ambiguous directions · PDF code p. 266 · EPUB c38.xhtml · [C26.rfNearTie](C26.lean#L7840)
+Checked inline · 38. Principal components and ambiguous directions · PDF code p. 268 · EPUB c38.xhtml · [C26.rfNearTie](C26.lean#L8358)
 
 ```lean
 theorem rfNearTie :
@@ -4417,7 +4719,7 @@ theorem rfNearTie :
 
 Two batches have sizes two and three with respective means one and six. Each batch is constant. Compute the sum of squared deviations about the global mean and explain the error of adding just the within-batch deviations.
 
-Checked inline · 38. Principal components and ambiguous directions · PDF code p. 266 · EPUB c38.xhtml · [C26.rfCenters](C26.lean#L7852)
+Checked inline · 38. Principal components and ambiguous directions · PDF code p. 268 · EPUB c38.xhtml · [C26.rfCenters](C26.lean#L8370)
 
 ```lean
 theorem rfCenters :
@@ -4429,7 +4731,7 @@ theorem rfCenters :
 
 Use the matrix with every entry one in dimension two, and let P project onto the first coordinate. The symmetrized left projection has a negative quadratic form.
 
-Checked inline · 39. A positive approximation from one block of columns · PDF code p. 268 · EPUB c39.xhtml · [C26.rfSymFailure](C26.lean#L7887)
+Checked inline · 39. A positive approximation from one block of columns · PDF code p. 270 · EPUB c39.xhtml · [C26.rfSymFailure](C26.lean#L8405)
 
 ```lean
 theorem rfSymFailure :
@@ -4441,7 +4743,7 @@ theorem rfSymFailure :
 
 The first column is (4,6). If a positive semidefinite completion has trace at most seventeen, determine every allowed second diagonal value. What if the trace bound is removed?
 
-Checked inline · 39. A positive approximation from one block of columns · PDF code p. 270 · EPUB c39.xhtml · [C26.rfCompletion](C26.lean#L7909)
+Checked inline · 39. A positive approximation from one block of columns · PDF code p. 272 · EPUB c39.xhtml · [C26.rfCompletion](C26.lean#L8427)
 
 ```lean
 theorem rfCompletion (c : Int) :
@@ -4453,21 +4755,21 @@ theorem rfCompletion (c : Int) :
 
 A positive semidefinite two by two matrix with zero first diagonal must have zero off-diagonal entry. Verify the determinant implication for integer entries.
 
-Checked inline · 39. A positive approximation from one block of columns · PDF code p. 270 · EPUB c39.xhtml · [C26.rfZeroPivot](C26.lean#L7920)
+Checked inline · 39. A positive approximation from one block of columns · PDF code p. 272 · EPUB c39.xhtml · [C26.rfZeroPivot](C26.lean#L8438)
 
 ```lean
 theorem rfZeroPivot (b c : Int) (h : 0*c-b*b ≥ 0) : b = 0
 ```
 
-- Checked inside [C26.rfZeroPivot / he](C26.lean#L7921) · `: b*b = 0`
-- Checked inside [C26.rfZeroPivot / hs](C26.lean#L7922) · `: 0 ≤ b*b`
-- Checked inside [C26.rfZeroPivot / u](C26.lean#L7925) · `: 0 ≤ -b`
+- Checked inside [C26.rfZeroPivot / he](C26.lean#L8439) · `: b*b = 0`
+- Checked inside [C26.rfZeroPivot / hs](C26.lean#L8440) · `: 0 ≤ b*b`
+- Checked inside [C26.rfZeroPivot / u](C26.lean#L8443) · `: 0 ≤ -b`
 
 ## Exercise 39.4 · A redundant query.
 
 For the matrix with first column (4,6) and second diagonal thirteen, compare the Nyström answer from querying the first coordinate once with that from querying it twice. Why would using an ordinary inverse in the second calculation fail?
 
-Checked inline · 39. A positive approximation from one block of columns · PDF code p. 270 · EPUB c39.xhtml · [C26.rfDuplicate](C26.lean#L7938)
+Checked inline · 39. A positive approximation from one block of columns · PDF code p. 272 · EPUB c39.xhtml · [C26.rfDuplicate](C26.lean#L8456)
 
 ```lean
 theorem rfDuplicate :
@@ -4479,7 +4781,7 @@ theorem rfDuplicate :
 
 Let E be the total energy of S, equal to the trace of A. Suppose e plus the retained singular energy of PS equals E and the retained energy equals the trace m of Nₖ. Then e is the trace deficit of Nₖ.
 
-Checked inline · 40. A fixed rank trace guarantee · PDF code p. 273 · EPUB c40.xhtml · [C26.rfTraceBridge](C26.lean#L7989)
+Checked inline · 40. A fixed rank trace guarantee · PDF code p. 275 · EPUB c40.xhtml · [C26.rfTraceBridge](C26.lean#L8507)
 
 ```lean
 theorem rfTraceBridge (E kept m e : Nat) (h : e+kept = E)
@@ -4491,7 +4793,7 @@ theorem rfTraceBridge (E kept m e : Nat) (h : e+kept = E)
 
 Give two positive diagonal matrices of trace six whose difference has trace norm eight. Explain which assumption in the trace argument fails.
 
-Checked inline · 40. A fixed rank trace guarantee · PDF code p. 273 · EPUB c40.xhtml · [C26.rfWrongOrder](C26.lean#L8001)
+Checked inline · 40. A fixed rank trace guarantee · PDF code p. 275 · EPUB c40.xhtml · [C26.rfWrongOrder](C26.lean#L8519)
 
 ```lean
 theorem rfWrongOrder :
@@ -4504,7 +4806,7 @@ theorem rfWrongOrder :
 
 If the true trace is at most U and the retained trace at least L, then U ≤ L+b certifies that the true nonnegative deficit is at most b.
 
-Checked inline · 40. A fixed rank trace guarantee · PDF code p. 274 · EPUB c40.xhtml · [C26.rfTraceBox](C26.lean#L8018)
+Checked inline · 40. A fixed rank trace guarantee · PDF code p. 276 · EPUB c40.xhtml · [C26.rfTraceBox](C26.lean#L8536)
 
 ```lean
 theorem rfTraceBox (E m U L b : Nat)
@@ -4517,7 +4819,7 @@ theorem rfTraceBox (E m U L b : Nat)
 
 The measured total is 1000 with absolute uncertainty two. Three retained eigenvalues sum to 970 with absolute uncertainty three on the sum. A fourth is measured as eight with uncertainty one. Which ranks can be certified against a budget of thirty using just these intervals?
 
-Checked inline · 40. A fixed rank trace guarantee · PDF code p. 274 · EPUB c40.xhtml · [C26.rfTraceRounding](C26.lean#L8031)
+Checked inline · 40. A fixed rank trace guarantee · PDF code p. 276 · EPUB c40.xhtml · [C26.rfTraceRounding](C26.lean#L8549)
 
 ```lean
 theorem rfTraceRounding :
@@ -4530,7 +4832,7 @@ theorem rfTraceRounding :
 
 Let m be the denominator and a the residual quadratic form. If m ≥ λt and a ≤ et for a common squared length t, then λ(m+a) ≤ (λ+e)m.
 
-Checked inline · 41. A shifted solve with a positive sketch · PDF code p. 276 · EPUB c41.xhtml · [C26.rfShifted](C26.lean#L8061)
+Checked inline · 41. A shifted solve with a positive sketch · PDF code p. 278 · EPUB c41.xhtml · [C26.rfShifted](C26.lean#L8579)
 
 ```lean
 theorem rfShifted (m a l t e : Nat) (h : l*t ≤ m)
@@ -4542,7 +4844,7 @@ theorem rfShifted (m a l t e : Nat) (h : l*t ≤ m)
 
 Let e ≤ 3λ and λ positive. Assume the initial error norm is positive. Show that the energy error bound after seven steps is less than one thousandth of the initial norm.
 
-Checked inline · 41. A shifted solve with a positive sketch · PDF code p. 277 · EPUB c41.xhtml · [C26.rfSevenSteps](C26.lean#L8083)
+Checked inline · 41. A shifted solve with a positive sketch · PDF code p. 279 · EPUB c41.xhtml · [C26.rfSevenSteps](C26.lean#L8601)
 
 ```lean
 theorem rfSevenSteps (e l : Nat) (h : e ≤ 3*l) :
@@ -4554,7 +4856,7 @@ theorem rfSevenSteps (e l : Nat) (h : e ≤ 3*l) :
 
 For m equal omitted eigenvalues λ, the trace certificate would give condition bound 1+m, while the spectral certificate gives two for m positive and λ positive.
 
-Checked inline · 41. A shifted solve with a positive sketch · PDF code p. 277 · EPUB c41.xhtml · [C26.rfFlatShift](C26.lean#L8096)
+Checked inline · 41. A shifted solve with a positive sketch · PDF code p. 279 · EPUB c41.xhtml · [C26.rfFlatShift](C26.lean#L8614)
 
 ```lean
 theorem rfFlatShift (m l : Nat) :
@@ -4566,7 +4868,7 @@ theorem rfFlatShift (m l : Nat) :
 
 Let A be zero and choose a candidate N diagonal with entries nine and zero. Take λ equal to one. Compute the preconditioned eigenvalues. What would go wrong with testing only the largest eigenvalue of A−N against zero?
 
-Checked inline · 41. A shifted solve with a positive sketch · PDF code p. 277 · EPUB c41.xhtml · [C26.rfOverestimate](C26.lean#L8108)
+Checked inline · 41. A shifted solve with a positive sketch · PDF code p. 279 · EPUB c41.xhtml · [C26.rfOverestimate](C26.lean#L8626)
 
 ```lean
 theorem rfOverestimate :
@@ -4579,7 +4881,7 @@ theorem rfOverestimate :
 
 The numerator of the coefficient inflation factor over the denominator s−r−1 equals s−1 for every admissible r.
 
-Checked inline · 42. Recovering coefficients in one pass · PDF code p. 279 · EPUB c42.xhtml · [C26.rfFactor](C26.lean#L8144)
+Checked inline · 42. Recovering coefficients in one pass · PDF code p. 281 · EPUB c42.xhtml · [C26.rfFactor](C26.lean#L8662)
 
 ```lean
 theorem rfFactor (s r : Nat) (h : r+2 ≤ s) :
@@ -4591,7 +4893,7 @@ theorem rfFactor (s r : Nat) (h : r+2 ≤ s) :
 
 Suppose r ≤ ℓ and ℓ+2 ≤ s. For every nonnegative target numerator t the comparison t/(s−r−1) ≤ t/(s−ℓ−1) follows by clearing the two positive denominators.
 
-Checked inline · 42. Recovering coefficients in one pass · PDF code p. 281 · EPUB c42.xhtml · [C26.rfRankMonotone](C26.lean#L8169)
+Checked inline · 42. Recovering coefficients in one pass · PDF code p. 282 · EPUB c42.xhtml · [C26.rfRankMonotone](C26.lean#L8687)
 
 ```lean
 theorem rfRankMonotone (r l s t : Nat)
@@ -4604,7 +4906,7 @@ theorem rfRankMonotone (r l s t : Nat)
 
 For k = 8 and ℓ+s = 64, compare ℓ equal to 12, 16 and 24 using the displayed product estimate. Which candidate wins?
 
-Checked inline · 42. Recovering coefficients in one pass · PDF code p. 281 · EPUB c42.xhtml · [C26.rfAllocation](C26.lean#L8184)
+Checked inline · 42. Recovering coefficients in one pass · PDF code p. 282 · EPUB c42.xhtml · [C26.rfAllocation](C26.lean#L8702)
 
 ```lean
 theorem rfAllocation :
@@ -4617,7 +4919,7 @@ theorem rfAllocation :
 
 Let a row measurement select the second coordinate of a two-dimensional vector and suppose the chosen basis consists of the first coordinate vector. Show that this measurement cannot recover its coefficient, even for an exactly represented vector.
 
-Checked inline · 42. Recovering coefficients in one pass · PDF code p. 282 · EPUB c42.xhtml · [C26.rfBlind](C26.lean#L8212)
+Checked inline · 42. Recovering coefficients in one pass · PDF code p. 283 · EPUB c42.xhtml · [C26.rfBlind](C26.lean#L8730)
 
 ```lean
 theorem rfBlind :
@@ -4632,7 +4934,7 @@ theorem rfBlind :
 
 The sum of the two one-sided omitted energies exceeds the ideal two-sided residual by exactly the energy of the block outside both spaces.
 
-Checked inline · 43. Two subspaces and a streaming core · PDF code p. 284 · EPUB c43.xhtml · [C26.rfBothSides](C26.lean#L8249)
+Checked inline · 43. Two subspaces and a streaming core · PDF code p. 285 · EPUB c43.xhtml · [C26.rfBothSides](C26.lean#L8767)
 
 ```lean
 theorem rfBothSides (c d e : Nat) :
@@ -4644,7 +4946,7 @@ theorem rfBothSides (c d e : Nat) :
 
 Suppose each second moment factor is at most one. Write them as x/u and y/v with positive denominators. After clearing uv, the expected extra core error is at most the exact-core error.
 
-Checked inline · 43. Two subspaces and a streaming core · PDF code p. 285 · EPUB c43.xhtml · [C26.rfCore](C26.lean#L8270)
+Checked inline · 43. Two subspaces and a streaming core · PDF code p. 286 · EPUB c43.xhtml · [C26.rfCore](C26.lean#L8788)
 
 ```lean
 theorem rfCore (x y u v c d e : Nat) (h : x ≤ u) (g : y ≤ v) :
@@ -4656,7 +4958,7 @@ theorem rfCore (x y u v c d e : Nat) (h : x ≤ u) (g : y ≤ v) :
 
 A linear measurement gives value z on the raw data and u on the outer product of the all-ones vector with the sum of the rows. If z₁,z₂ and u₁,u₂ are additive contributions, show how to form the measurement of n times the centered matrix.
 
-Checked inline · 43. Two subspaces and a streaming core · PDF code p. 286 · EPUB c43.xhtml · [C26.rfMergedCenter](C26.lean#L8292)
+Checked inline · 43. Two subspaces and a streaming core · PDF code p. 287 · EPUB c43.xhtml · [C26.rfMergedCenter](C26.lean#L8810)
 
 ```lean
 theorem rfMergedCenter (n x y u v : Int) :
@@ -4668,7 +4970,7 @@ theorem rfMergedCenter (n x y u v : Int) :
 
 Suppose both factors α and β equal two and the entire omitted energy lies in E. Compare the expected squared error factor against the ideal core with the factor one would obtain by considering only the LD and CRᵀ terms.
 
-Checked inline · 43. Two subspaces and a streaming core · PDF code p. 286 · EPUB c43.xhtml · [C26.rfCoupled](C26.lean#L8304)
+Checked inline · 43. Two subspaces and a streaming core · PDF code p. 287 · EPUB c43.xhtml · [C26.rfCoupled](C26.lean#L8822)
 
 ```lean
 theorem rfCoupled (e : Nat) (h : 0 < e) :
@@ -4680,7 +4982,7 @@ theorem rfCoupled (e : Nat) (h : 0 < e) :
 
 With α equal to ten and three independent probes, the miss probability bound is one in a thousand. Doubling the number of independent probes squares the bound.
 
-Checked inline · 44. Measure a residual with fresh randomness · PDF code p. 288 · EPUB c44.xhtml · [C26.rfMissBudget](C26.lean#L8345)
+Checked inline · 44. Measure a residual with fresh randomness · PDF code p. 289 · EPUB c44.xhtml · [C26.rfMissBudget](C26.lean#L8863)
 
 ```lean
 theorem rfMissBudget (a m : Nat) :
@@ -4693,7 +4995,7 @@ theorem rfMissBudget (a m : Nat) :
 
 Let an observation use just the first coordinate vector. Give a projection that passes the observation perfectly and fails on the second coordinate vector. Verify that its residual is idempotent on every integer pair.
 
-Checked inline · 44. Measure a residual with fresh randomness · PDF code p. 289 · EPUB c44.xhtml · [C26.rfUnseen](C26.lean#L8366)
+Checked inline · 44. Measure a residual with fresh randomness · PDF code p. 290 · EPUB c44.xhtml · [C26.rfUnseen](C26.lean#L8884)
 
 ```lean
 theorem rfUnseen (p : Int × Int) :
@@ -4706,7 +5008,7 @@ theorem rfUnseen (p : Int × Int) :
 
 For r equal nonzero squared singular values a, the effective count is r. Verify the identity after clearing the sum of their squares.
 
-Checked inline · 44. Measure a residual with fresh randomness · PDF code p. 290 · EPUB c44.xhtml · [C26.rfEffective](C26.lean#L8385)
+Checked inline · 44. Measure a residual with fresh randomness · PDF code p. 291 · EPUB c44.xhtml · [C26.rfEffective](C26.lean#L8903)
 
 ```lean
 theorem rfEffective (r a : Nat) :
@@ -4718,7 +5020,7 @@ theorem rfEffective (r a : Nat) :
 
 For r₂ at least ten, how many probes suffice by Chebyshev's inequality to make a relative error of at least one fifth have probability at most one tenth? Give the least count justified by this particular comparison.
 
-Checked inline · 44. Measure a residual with fresh randomness · PDF code p. 290 · EPUB c44.xhtml · [C26.rfVarianceBudget](C26.lean#L8396)
+Checked inline · 44. Measure a residual with fresh randomness · PDF code p. 291 · EPUB c44.xhtml · [C26.rfVarianceBudget](C26.lean#L8914)
 
 ```lean
 theorem rfVarianceBudget (m : Nat) :
@@ -4730,7 +5032,7 @@ theorem rfVarianceBudget (m : Nat) :
 
 If each candidate has a miss allowance at most a in units of a common probability denominator, the sum of the allowances is at most the number of candidates times a.
 
-Checked inline · 45. Stopping on evidence · PDF code p. 292 · EPUB c45.xhtml · [C26.rfMenu](C26.lean#L8429)
+Checked inline · 45. Stopping on evidence · PDF code p. 293 · EPUB c45.xhtml · [C26.rfMenu](C26.lean#L8947)
 
 ```lean
 theorem rfMenu (events : List Nat) (a : Nat)
@@ -4738,14 +5040,14 @@ theorem rfMenu (events : List Nat) (a : Nat)
     rfCap events ≤ events.length*a
 ```
 
-- Checked inside [C26.rfMenu / hx](C26.lean#L8436) · `:= h x (by simp)`
-- Checked inside [C26.rfMenu / ht](C26.lean#L8437) · `:= ih (by intro y hy exact h y (by simp [hy]))`
+- Checked inside [C26.rfMenu / hx](C26.lean#L8954) · `:= h x (by simp)`
+- Checked inside [C26.rfMenu / ht](C26.lean#L8955) · `:= ih (by intro y hy exact h y (by simp [hy]))`
 
 ## Lemma 45.2 · Spending half the remainder.
 
 In integer units choose a starting budget and let a round consume at most half of what is left. Define the next remainder by subtraction. Then accumulated spending plus the remainder stays equal to the initial amount and the next allowance fits.
 
-Checked inline · 45. Stopping on evidence · PDF code p. 293 · EPUB c45.xhtml · [C26.rfReserve](C26.lean#L8455)
+Checked inline · 45. Stopping on evidence · PDF code p. 294 · EPUB c45.xhtml · [C26.rfReserve](C26.lean#L8973)
 
 ```lean
 theorem rfReserve (total spent left take : Nat)
@@ -4758,7 +5060,7 @@ theorem rfReserve (total spent left take : Nat)
 
 Budget a miss probability of at most one in ten thousand over 32 preselected candidates with α equal to ten. Find the smallest certified common batch size.
 
-Checked inline · 45. Stopping on evidence · PDF code p. 293 · EPUB c45.xhtml · [C26.rfSharedBatch](C26.lean#L8467)
+Checked inline · 45. Stopping on evidence · PDF code p. 294 · EPUB c45.xhtml · [C26.rfSharedBatch](C26.lean#L8985)
 
 ```lean
 theorem rfSharedBatch :
@@ -4770,7 +5072,7 @@ theorem rfSharedBatch :
 
 A positive residual has trace bounded above by twelve, and a solver uses a shift of two. A fresh spectral test supplies an upper bound five on an event of the stated confidence. Compare the two upper bounds on condition number. May the solver certify a target of four on that event?
 
-Checked inline · 45. Stopping on evidence · PDF code p. 295 · EPUB c45.xhtml · [C26.rfCertifiedShift](C26.lean#L8487)
+Checked inline · 45. Stopping on evidence · PDF code p. 296 · EPUB c45.xhtml · [C26.rfCertifiedShift](C26.lean#L9005)
 
 ```lean
 theorem rfCertifiedShift :
@@ -4782,7 +5084,7 @@ theorem rfCertifiedShift :
 
 For an arbitrary integral symmetric two by two matrix, the sum of the four sign measurements equals four times the trace.
 
-Checked inline · 46. A trace from a quadratic form · PDF code p. 297 · EPUB c46.xhtml · [C26.trFour](C26.lean#L8527)
+Checked inline · 46. A trace from a quadratic form · PDF code p. 298 · EPUB c46.xhtml · [C26.trFour](C26.lean#L9045)
 
 ```lean
 theorem trFour (a b d : Int) :
@@ -4796,7 +5098,7 @@ theorem trFour (a b d : Int) :
 
 Compare the sign and coordinate estimators on the two matrices with diagonal pairs (2,0) and (1,1), with respective off-diagonal entries zero and one. Which is exact in each case?
 
-Checked inline · 46. A trace from a quadratic form · PDF code p. 298 · EPUB c46.xhtml · [C26.trTrade](C26.lean#L8543)
+Checked inline · 46. A trace from a quadratic form · PDF code p. 299 · EPUB c46.xhtml · [C26.trTrade](C26.lean#L9061)
 
 ```lean
 theorem trTrade :
@@ -4810,7 +5112,7 @@ theorem trTrade :
 
 Take the two-dimensional sign vector (1,1). The integer matrix equal to twice the complementary projector gives a zero measurement on that vector and four on the orthogonal sign vector.
 
-Checked inline · 46. A trace from a quadratic form · PDF code p. 299 · EPUB c46.xhtml · [C26.trBlind](C26.lean#L8559)
+Checked inline · 46. A trace from a quadratic form · PDF code p. 300 · EPUB c46.xhtml · [C26.trBlind](C26.lean#L9077)
 
 ```lean
 theorem trBlind :
@@ -4823,7 +5125,7 @@ theorem trBlind :
 
 Which portion of a real square matrix is visible in a quadratic measurement? Explain why estimating the trace of a nonsymmetric matrix is still possible.
 
-Checked inline · 46. A trace from a quadratic form · PDF code p. 299 · EPUB c46.xhtml · [C26.trSkew](C26.lean#L8573)
+Checked inline · 46. A trace from a quadratic form · PDF code p. 300 · EPUB c46.xhtml · [C26.trSkew](C26.lean#L9091)
 
 ```lean
 theorem trSkew (b x y : Int) : b*x*y - b*y*x = 0
@@ -4834,7 +5136,7 @@ theorem trSkew (b x y : Int) : b*x*y - b*y*x = 0
 
 On three independent signs, multiply the vector by its first sign to fix that coordinate at one. For off-diagonal entries a,b,c the four remaining errors have sum zero.
 
-Checked inline · 47. The price of an off-diagonal entry · PDF code p. 301 · EPUB c47.xhtml · [C26.trThree](C26.lean#L8602)
+Checked inline · 47. The price of an off-diagonal entry · PDF code p. 302 · EPUB c47.xhtml · [C26.trThree](C26.lean#L9120)
 
 ```lean
 theorem trThree (a b c : Int) :
@@ -4847,7 +5149,7 @@ theorem trThree (a b c : Int) :
 
 Compute the variance for this matrix under fully independent signs and under the constrained signs.
 
-Checked inline · 47. The price of an off-diagonal entry · PDF code p. 301 · EPUB c47.xhtml · [C26.trFourth](C26.lean#L8617)
+Checked inline · 47. The price of an off-diagonal entry · PDF code p. 302 · EPUB c47.xhtml · [C26.trFourth](C26.lean#L9135)
 
 ```lean
 theorem trFourth :
@@ -4860,7 +5162,7 @@ theorem trFourth :
 
 For a finite list of nonnegative integer eigenvalue units, the sum of squares is bounded by the square of the sum.
 
-Checked inline · 47. The price of an off-diagonal entry · PDF code p. 302 · EPUB c47.xhtml · [C26.trPositive](C26.lean#L8641)
+Checked inline · 47. The price of an off-diagonal entry · PDF code p. 303 · EPUB c47.xhtml · [C26.trPositive](C26.lean#L9159)
 
 ```lean
 theorem trPositive (xs : List Nat) : trMass xs ≤ xs.sum*xs.sum
@@ -4871,7 +5173,7 @@ theorem trPositive (xs : List Nat) : trMass xs ≤ xs.sum*xs.sum
 
 For a symmetric matrix with zero diagonal and off-diagonal k, compare the trace and the error of a single sign measurement. Can a fixed relative tolerance express the typical uncertainty?
 
-Checked inline · 47. The price of an off-diagonal entry · PDF code p. 302 · EPUB c47.xhtml · [C26.trZeroMean](C26.lean#L8655)
+Checked inline · 47. The price of an off-diagonal entry · PDF code p. 303 · EPUB c47.xhtml · [C26.trZeroMean](C26.lean#L9173)
 
 ```lean
 theorem trZeroMean (k : Int) :
@@ -4883,7 +5185,7 @@ theorem trZeroMean (k : Int) :
 
 For 2k+1 groups the union estimate with k+1 bad groups is at most one divided by two raised to k. In fact the displayed comparison has fourfold slack.
 
-Checked inline · 48. Confidence is a separate resource · PDF code p. 304 · EPUB c48.xhtml · [C26.trAmplify](C26.lean#L8680)
+Checked inline · 48. Confidence is a separate resource · PDF code p. 305 · EPUB c48.xhtml · [C26.trAmplify](C26.lean#L9198)
 
 ```lean
 theorem trAmplify (k : Nat) :
@@ -4895,7 +5197,7 @@ theorem trAmplify (k : Nat) :
 
 For ε equal to one quarter choose the group size and the number of groups with k equal to twenty. Verify that the failure estimate is below one millionth.
 
-Checked inline · 48. Confidence is a separate resource · PDF code p. 304 · EPUB c48.xhtml · [C26.trBudget](C26.lean#L8695)
+Checked inline · 48. Confidence is a separate resource · PDF code p. 305 · EPUB c48.xhtml · [C26.trBudget](C26.lean#L9213)
 
 ```lean
 theorem trBudget : 16*4^2 * trGroups 20 = 10496 ∧
@@ -4907,7 +5209,7 @@ theorem trBudget : 16*4^2 * trGroups 20 = 10496 ∧
 
 Given x at most y at most z, if at least two observations are in the closed integer interval from l to u, the middle one belongs to that interval.
 
-Checked inline · 48. Confidence is a separate resource · PDF code p. 305 · EPUB c48.xhtml · [C26.trMedian](C26.lean#L8709)
+Checked inline · 48. Confidence is a separate resource · PDF code p. 306 · EPUB c48.xhtml · [C26.trMedian](C26.lean#L9227)
 
 ```lean
 theorem trMedian (l u x y z : Int) (a : x ≤ y) (b : y ≤ z)
@@ -4920,7 +5222,7 @@ theorem trMedian (l u x y z : Int) (a : x ≤ y) (b : y ≤ z)
 
 Suppose all groups receive the same random response, which lies outside the requested interval with probability one eighth. For any odd group count find the probability of median failure. Compare with the independent estimate for nine groups.
 
-Checked inline · 48. Confidence is a separate resource · PDF code p. 305 · EPUB c48.xhtml · [C26.trRepeat](C26.lean#L8721)
+Checked inline · 48. Confidence is a separate resource · PDF code p. 306 · EPUB c48.xhtml · [C26.trRepeat](C26.lean#L9239)
 
 ```lean
 theorem trRepeat : 8^5 = 64 * 2^trGroups 4 ∧ 8 < 64
@@ -4931,7 +5233,7 @@ theorem trRepeat : 8^5 = 64 * 2^trGroups 4 ∧ 8 < 64
 
 Compress an integral symmetric plane matrix to the diagonal line and its perpendicular. The two Rayleigh quotients add to the trace.
 
-Checked inline · 49. Pay exactly for a subspace · PDF code p. 307 · EPUB c49.xhtml · [C26.trRotated](C26.lean#L8747)
+Checked inline · 49. Pay exactly for a subspace · PDF code p. 308 · EPUB c49.xhtml · [C26.trRotated](C26.lean#L9265)
 
 ```lean
 theorem trRotated (a b d : Int) :
@@ -4943,7 +5245,7 @@ theorem trRotated (a b d : Int) :
 
 Check the two full probe values and the two deflated values for this identity. Compute the resulting variance.
 
-Checked inline · 49. Pay exactly for a subspace · PDF code p. 307 · EPUB c49.xhtml · [C26.trMoreNoise](C26.lean#L8762)
+Checked inline · 49. Pay exactly for a subspace · PDF code p. 308 · EPUB c49.xhtml · [C26.trMoreNoise](C26.lean#L9280)
 
 ```lean
 theorem trMoreNoise :
@@ -4957,7 +5259,7 @@ theorem trMoreNoise :
 
 Two experiments have group totals mτ and nτ and are combined without rescaling their observations. The resulting total is exactly (m+n)τ.
 
-Checked inline · 49. Pay exactly for a subspace · PDF code p. 308 · EPUB c49.xhtml · [C26.trMix](C26.lean#L8778)
+Checked inline · 49. Pay exactly for a subspace · PDF code p. 309 · EPUB c49.xhtml · [C26.trMix](C26.lean#L9296)
 
 ```lean
 theorem trMix (m n t a b : Int) (ha : a = m*t) (hb : b = n*t) :
@@ -4969,7 +5271,7 @@ theorem trMix (m n t a b : Int) (ha : a = m*t) (hb : b = n*t) :
 
 A pilot uses h products at once. It returns r columns. An exact compression and s independent corrections are required. How many further products and adaptive batches are necessary for the procedure above?
 
-Checked inline · 49. Pay exactly for a subspace · PDF code p. 308 · EPUB c49.xhtml · [C26.trCost](C26.lean#L8789)
+Checked inline · 49. Pay exactly for a subspace · PDF code p. 309 · EPUB c49.xhtml · [C26.trCost](C26.lean#L9307)
 
 ```lean
 theorem trCost (h r s : Nat) (hr : r ≤ h) :
@@ -4981,7 +5283,7 @@ theorem trCost (h r s : Nat) (hr : r ≤ h) :
 
 Suppose every member x of a finite list satisfies hx ≤ t and the sum is at most t. Then h times the sum of squares is at most t squared.
 
-Checked inline · 50. An inverse accuracy law for positive matrices · PDF code p. 310 · EPUB c50.xhtml · [C26.trTailBound](C26.lean#L8820)
+Checked inline · 50. An inverse accuracy law for positive matrices · PDF code p. 311 · EPUB c50.xhtml · [C26.trTailBound](C26.lean#L9338)
 
 ```lean
 theorem trTailBound (xs : List Nat) (h t : Nat)
@@ -4994,7 +5296,7 @@ theorem trTailBound (xs : List Nat) (h t : Nat)
 
 With the stated k and s, nine times the numerator of the Chebyshev estimate is at most the denominator. The maximum product count is 30u+2.
 
-Checked inline · 50. An inverse accuracy law for positive matrices · PDF code p. 311 · EPUB c50.xhtml · [C26.trHutch](C26.lean#L8844)
+Checked inline · 50. An inverse accuracy law for positive matrices · PDF code p. 312 · EPUB c50.xhtml · [C26.trHutch](C26.lean#L9362)
 
 ```lean
 theorem trHutch (u : Nat) :
@@ -5002,41 +5304,41 @@ theorem trHutch (u : Nat) :
     2*(2*(6*u)+1)+6*u = 30*u+2
 ```
 
-- Checked inside [C26.trHutch / h](C26.lean#L8848) · `: 6*u*(6*u) = 36*(u*u)`
+- Checked inside [C26.trHutch / h](C26.lean#L9366) · `: 6*u*(6*u) = 36*(u*u)`
 
 ## Exercise 50.3 · A break-even check.
 
 For reciprocal accuracy u compare this conservative budget with the single-group sign bound of Chapter 48. Determine when the displayed linear budget is no larger than the quadratic one for positive integer u.
 
-Checked inline · 50. An inverse accuracy law for positive matrices · PDF code p. 312 · EPUB c50.xhtml · [C26.trBreakEven](C26.lean#L8861)
+Checked inline · 50. An inverse accuracy law for positive matrices · PDF code p. 313 · EPUB c50.xhtml · [C26.trBreakEven](C26.lean#L9379)
 
 ```lean
 theorem trBreakEven (u : Nat) (h : 2 ≤ u) :
     30*u+2 ≤ 16*(u*u)
 ```
 
-- Checked inside [C26.trBreakEven / e](C26.lean#L8863) · `:= Nat.mul_le_mul_right u h`
+- Checked inside [C26.trBreakEven / e](C26.lean#L9381) · `:= Nat.mul_le_mul_right u h`
 
 ## Exercise 50.4 · A fixed total budget.
 
 Suppose the available count beyond two is 8k₀ and you can choose k and s with 4k+s = 8k₀. Show that the simplified variance denominator ks is maximized at k equal to k₀.
 
-Checked inline · 50. An inverse accuracy law for positive matrices · PDF code p. 312 · EPUB c50.xhtml · [C26.trBalance](C26.lean#L8873)
+Checked inline · 50. An inverse accuracy law for positive matrices · PDF code p. 313 · EPUB c50.xhtml · [C26.trBalance](C26.lean#L9391)
 
 ```lean
 theorem trBalance (k s u : Int) (h : 4*k+s = 8*u) :
     k*s ≤ 4*(u*u)
 ```
 
-- Checked inside [C26.trBalance / p](C26.lean#L8875) · `: 0 ≤ (k-u)*(k-u)`
-- Checked inside [C26.trBalance / f](C26.lean#L8879) · `: 0 ≤ -(k-u)`
-- Checked inside [C26.trBalance / q](C26.lean#L8881) · `:= congrArg (fun z => k*z) h`
+- Checked inside [C26.trBalance / p](C26.lean#L9393) · `: 0 ≤ (k-u)*(k-u)`
+- Checked inside [C26.trBalance / f](C26.lean#L9397) · `: 0 ≤ -(k-u)`
+- Checked inside [C26.trBalance / q](C26.lean#L9399) · `:= congrArg (fun z => k*z) h`
 
 ## Theorem 51.1 · Symmetrization on a pair.
 
 Four times the squared error of the average of x and y about t, expressed without fractions, plus the squared difference of x and y is twice the sum of their individual squared errors.
 
-Checked inline · 51. Exchange the pilot and the test · PDF code p. 314 · EPUB c51.xhtml · [C26.trSymmetry](C26.lean#L8910)
+Checked inline · 51. Exchange the pilot and the test · PDF code p. 315 · EPUB c51.xhtml · [C26.trSymmetry](C26.lean#L9428)
 
 ```lean
 theorem trSymmetry (x y t : Int) :
@@ -5044,14 +5346,14 @@ theorem trSymmetry (x y t : Int) :
       2*(trDev x t + trDev y t)
 ```
 
-- Checked inside [C26.trSymmetry / e](C26.lean#L8913) · `: x+y-2*t = (x-t)+(y-t)`
-- Checked inside [C26.trSymmetry / f](C26.lean#L8914) · `: x-y = (x-t)-(y-t)`
+- Checked inside [C26.trSymmetry / e](C26.lean#L9431) · `: x+y-2*t = (x-t)+(y-t)`
+- Checked inside [C26.trSymmetry / f](C26.lean#L9432) · `: x-y = (x-t)-(y-t)`
 
 ## Exercise 51.2 · A deceptive error bar.
 
 Verify that rescaling the two equal estimates by subtracting the true trace gives a squared error of one in both cases. Compare with their squared difference.
 
-Checked inline · 51. Exchange the pilot and the test · PDF code p. 315 · EPUB c51.xhtml · [C26.trPaired](C26.lean#L8940)
+Checked inline · 51. Exchange the pilot and the test · PDF code p. 316 · EPUB c51.xhtml · [C26.trPaired](C26.lean#L9458)
 
 ```lean
 theorem trPaired (p : Bool) :
@@ -5064,7 +5366,7 @@ theorem trPaired (p : Bool) :
 
 For m pilot columns whose joint image has rank r at most m, the initial sketch and the products with the joint basis fit in a budget of 2m.
 
-Checked inline · 51. Exchange the pilot and the test · PDF code p. 316 · EPUB c51.xhtml · [C26.trShare](C26.lean#L8955)
+Checked inline · 51. Exchange the pilot and the test · PDF code p. 317 · EPUB c51.xhtml · [C26.trShare](C26.lean#L9473)
 
 ```lean
 theorem trShare (m r : Nat) (h : r ≤ m) : m+r ≤ 2*m
@@ -5075,7 +5377,7 @@ theorem trShare (m r : Nat) (h : r ≤ m) : m+r ≤ 2*m
 
 Supply three columns in a plane for which dropping one distinguished column changes the rank but dropping either other column does not. Why should a program hesitate before inverting all triangular factors?
 
-Checked inline · 51. Exchange the pilot and the test · PDF code p. 316 · EPUB c51.xhtml · [C26.trRankLoss](C26.lean#L8965)
+Checked inline · 51. Exchange the pilot and the test · PDF code p. 317 · EPUB c51.xhtml · [C26.trRankLoss](C26.lean#L9483)
 
 ```lean
 theorem trRankLoss :
@@ -5088,7 +5390,7 @@ theorem trRankLoss :
 
 If a matrix is the outer product of an integral vector with itself, using its two scalar test responses x and y gives a core xy. The crossed product of the response vectors equals the core times the original matrix.
 
-Checked inline · 52. All questions in one batch · PDF code p. 318 · EPUB c52.xhtml · [C26.trOuterEntry](C26.lean#L8994)
+Checked inline · 52. All questions in one batch · PDF code p. 319 · EPUB c52.xhtml · [C26.trOuterEntry](C26.lean#L9512)
 
 ```lean
 theorem trOuterEntry (u v x y : Int) :
@@ -5100,7 +5402,7 @@ theorem trOuterEntry (u v x y : Int) :
 
 For A with all entries one on a plane, let both tests be independent pairs of signs. Find the probability that a scalar core vanishes. What does the pseudoinverse construction return for B in that event?
 
-Checked inline · 52. All questions in one batch · PDF code p. 318 · EPUB c52.xhtml · [C26.trCoreFailure](C26.lean#L9007)
+Checked inline · 52. All questions in one batch · PDF code p. 319 · EPUB c52.xhtml · [C26.trCoreFailure](C26.lean#L9525)
 
 ```lean
 theorem trCoreFailure :
@@ -5115,7 +5417,7 @@ theorem trCoreFailure :
 
 If v ≤ u, the sum uv+v² is at most 2uv. If u ≤ v, it is at most twice v².
 
-Checked inline · 52. All questions in one batch · PDF code p. 319 · EPUB c52.xhtml · [C26.trRegimes](C26.lean#L9030)
+Checked inline · 52. All questions in one batch · PDF code p. 320 · EPUB c52.xhtml · [C26.trRegimes](C26.lean#L9548)
 
 ```lean
 theorem trRegimes (u v : Nat) :
@@ -5123,13 +5425,13 @@ theorem trRegimes (u v : Nat) :
     (u ≤ v → u*v+v*v ≤ 2*(v*v))
 ```
 
-- Checked inside [C26.trRegimes / e](C26.lean#L9034) · `:= Nat.mul_le_mul_right v h <;> omega`
+- Checked inside [C26.trRegimes / e](C26.lean#L9552) · `:= Nat.mul_le_mul_right v h <;> omega`
 
 ## Exercise 52.4 · Exact fallback.
 
 Suppose n equals 5000, u equals 100 and v equals eight. Evaluate uv+v² and uv². Can you conclude that the nonadaptive method will beat exact recovery on this machine?
 
-Checked inline · 52. All questions in one batch · PDF code p. 319 · EPUB c52.xhtml · [C26.trQueryScales](C26.lean#L9043)
+Checked inline · 52. All questions in one batch · PDF code p. 320 · EPUB c52.xhtml · [C26.trQueryScales](C26.lean#L9561)
 
 ```lean
 theorem trQueryScales :
@@ -5142,7 +5444,7 @@ theorem trQueryScales :
 
 For a diagonal plane operator with eigenvalues a and b and a vector (x,y), the first unnormalized moment is the sum of the eigenvalues times their squared coordinates. For a constant eigenvalue it is that value times the entire mass.
 
-Checked inline · 53. The measure seen by a vector · PDF code p. 321 · EPUB c53.xhtml · [C26.trEqualMass](C26.lean#L9069)
+Checked inline · 53. The measure seen by a vector · PDF code p. 322 · EPUB c53.xhtml · [C26.trEqualMass](C26.lean#L9587)
 
 ```lean
 theorem trEqualMass (a x y : Int) :
@@ -5154,7 +5456,7 @@ theorem trEqualMass (a x y : Int) :
 
 In a plane choose the first axis with probability one quarter and the second with probability three quarters. Give the chosen vector squared length four or four thirds respectively, with a balanced sign. Check isotropy and evaluate the expected normalized Rayleigh quotient on the projector onto the first axis.
 
-Checked inline · 53. The measure seen by a vector · PDF code p. 321 · EPUB c53.xhtml · [C26.trBiased](C26.lean#L9081)
+Checked inline · 53. The measure seen by a vector · PDF code p. 322 · EPUB c53.xhtml · [C26.trBiased](C26.lean#L9599)
 
 ```lean
 theorem trBiased :
@@ -5166,7 +5468,7 @@ theorem trBiased :
 
 Two assignments of integer weights to the same pair of distinct integer nodes agree if their total and first moments agree.
 
-Checked inline · 53. The measure seen by a vector · PDF code p. 322 · EPUB c53.xhtml · [C26.trTwoNodes](C26.lean#L9095)
+Checked inline · 53. The measure seen by a vector · PDF code p. 323 · EPUB c53.xhtml · [C26.trTwoNodes](C26.lean#L9613)
 
 ```lean
 theorem trTwoNodes (a b x y u v : Int) (hab : a ≠ b)
@@ -5174,14 +5476,14 @@ theorem trTwoNodes (a b x y u v : Int) (hab : a ≠ b)
     x = u ∧ y = v
 ```
 
-- Checked inside [C26.trTwoNodes / e](C26.lean#L9098) · `:= congrArg (fun t => b*t) s`
-- Checked inside [C26.trTwoNodes / p](C26.lean#L9100) · `: (a-b)*(x-u) = 0`
+- Checked inside [C26.trTwoNodes / e](C26.lean#L9616) · `:= congrArg (fun t => b*t) s`
+- Checked inside [C26.trTwoNodes / p](C26.lean#L9618) · `: (a-b)*(x-u) = 0`
 
 ## Exercise 53.4 · Unknown nodes.
 
 Give two different symmetric pairs of nodes with equal weights whose first moments match and whose second moments differ. Explain the implication for one-step quadrature.
 
-Checked inline · 53. The measure seen by a vector · PDF code p. 322 · EPUB c53.xhtml · [C26.trMomentTrap](C26.lean#L9112)
+Checked inline · 53. The measure seen by a vector · PDF code p. 323 · EPUB c53.xhtml · [C26.trMomentTrap](C26.lean#L9630)
 
 ```lean
 theorem trMomentTrap :
@@ -5194,7 +5496,7 @@ theorem trMomentTrap :
 
 For degree d no greater than twice n, the pair produced by taking the smaller of d and n and assigning the remainder to the other side sums to d and has both entries at most n.
 
-Checked inline · 54. Why k steps buy nearly twice as many moments · PDF code p. 324 · EPUB c54.xhtml · [C26.trSplitIndex](C26.lean#L9142)
+Checked inline · 54. Why k steps buy nearly twice as many moments · PDF code p. 325 · EPUB c54.xhtml · [C26.trSplitIndex](C26.lean#L9660)
 
 ```lean
 theorem trSplitIndex (d n : Nat) (h : d ≤ 2*n) :
@@ -5207,7 +5509,7 @@ theorem trSplitIndex (d n : Nat) (h : d ≤ 2*n) :
 
 Suppose two answers are each within e of the same exact polynomial integral. Then they are within 2e of each other.
 
-Checked inline · 54. Why k steps buy nearly twice as many moments · PDF code p. 325 · EPUB c54.xhtml · [C26.trTwoErrors](C26.lean#L9165)
+Checked inline · 54. Why k steps buy nearly twice as many moments · PDF code p. 326 · EPUB c54.xhtml · [C26.trTwoErrors](C26.lean#L9683)
 
 ```lean
 theorem trTwoErrors (a b p e : Int)
@@ -5220,7 +5522,7 @@ theorem trTwoErrors (a b p e : Int)
 
 Take a symmetric matrix with two diagonal entries 1,3 and start with equal squared weights. Compare the exact degree two moment with the one-node rule. Identify the difference as a variance.
 
-Checked inline · 54. Why k steps buy nearly twice as many moments · PDF code p. 325 · EPUB c54.xhtml · [C26.trOneStep](C26.lean#L9178)
+Checked inline · 54. Why k steps buy nearly twice as many moments · PDF code p. 326 · EPUB c54.xhtml · [C26.trOneStep](C26.lean#L9696)
 
 ```lean
 theorem trOneStep :
@@ -5234,7 +5536,7 @@ theorem trOneStep :
 
 A program checks only that the quadrature weights add to one and that the nodes lie in the spectral interval. Construct a rule on the preceding example passing both checks while failing already at degree one.
 
-Checked inline · 54. Why k steps buy nearly twice as many moments · PDF code p. 325 · EPUB c54.xhtml · [C26.trBadRule](C26.lean#L9191)
+Checked inline · 54. Why k steps buy nearly twice as many moments · PDF code p. 326 · EPUB c54.xhtml · [C26.trBadRule](C26.lean#L9709)
 
 ```lean
 theorem trBadRule :
@@ -5246,7 +5548,7 @@ theorem trBadRule :
 
 For ρ = p/q with p smaller than q, the condition that the displayed tail bound is at most the reciprocal of a positive scale is equivalent to the integer comparison above. Multiplying both sides by q leaves the test unchanged.
 
-Checked inline · 55. The logarithm has two error budgets · PDF code p. 327 · EPUB c55.xhtml · [C26.trPolyTest](C26.lean#L9222)
+Checked inline · 55. The logarithm has two error budgets · PDF code p. 328 · EPUB c55.xhtml · [C26.trPolyTest](C26.lean#L9740)
 
 ```lean
 theorem trPolyTest (p q d scale : Nat) (h : p < q) :
@@ -5259,7 +5561,7 @@ theorem trPolyTest (p q d scale : Nat) (h : p < q) :
 
 For b twice a and k equal to four, certify the scalar tail bound at degree seven. If n equals 64, what is the resulting two-sided quadrature allowance?
 
-Checked inline · 55. The logarithm has two error budgets · PDF code p. 329 · EPUB c55.xhtml · [C26.trLogEight](C26.lean#L9241)
+Checked inline · 55. The logarithm has two error budgets · PDF code p. 329 · EPUB c55.xhtml · [C26.trLogEight](C26.lean#L9759)
 
 ```lean
 theorem trLogEight :
@@ -5272,7 +5574,7 @@ theorem trLogEight :
 
 Suppose the computed average is within q units of the exact sample average, and the latter within s units of the true trace. The total error is at most q+s.
 
-Checked inline · 55. The logarithm has two error budgets · PDF code p. 329 · EPUB c55.xhtml · [C26.trCombine](C26.lean#L9254)
+Checked inline · 55. The logarithm has two error budgets · PDF code p. 329 · EPUB c55.xhtml · [C26.trCombine](C26.lean#L9772)
 
 ```lean
 theorem trCombine (x y t q s : Int)
@@ -5285,7 +5587,7 @@ theorem trCombine (x y t q s : Int)
 
 Use a diagonal matrix with entries four and one quarter. Compare exact sign measurements of its logarithm with the single-node Lanczos answer on those signs.
 
-Checked inline · 55. The logarithm has two error budgets · PDF code p. 329 · EPUB c55.xhtml · [C26.trLogBias](C26.lean#L9267)
+Checked inline · 55. The logarithm has two error budgets · PDF code p. 329 · EPUB c55.xhtml · [C26.trLogBias](C26.lean#L9785)
 
 ```lean
 theorem trLogBias : 16*1 = 4^2 ∧ 16+1 = 17 ∧ 17 > 8
@@ -5296,7 +5598,7 @@ theorem trLogBias : 16*1 = 4^2 ∧ 16+1 = 17 ∧ 17 > 8
 
 For a symmetric two by two K and diagonal scaling with entries x and y, the determinant after congruence is the original determinant times x²y². No assumption relates the diagonal basis of the scaling to the eigenvectors of K.
 
-Checked inline · 56. A preconditioner with a known determinant · PDF code p. 331 · EPUB c56.xhtml · [C26.trCongruence](C26.lean#L9295)
+Checked inline · 56. A preconditioner with a known determinant · PDF code p. 331 · EPUB c56.xhtml · [C26.trCongruence](C26.lean#L9813)
 
 ```lean
 theorem trCongruence (a b d x y : Int) :
@@ -5309,7 +5611,7 @@ theorem trCongruence (a b d x y : Int) :
 
 Take B diagonal with entries one and zero. Let A−B have all entries one. Compute the two products AB and BA and compare the determinant ratio of I+A to I+B.
 
-Checked inline · 56. A preconditioner with a known determinant · PDF code p. 332 · EPUB c56.xhtml · [C26.trNoCommute](C26.lean#L9314)
+Checked inline · 56. A preconditioner with a known determinant · PDF code p. 332 · EPUB c56.xhtml · [C26.trNoCommute](C26.lean#L9832)
 
 ```lean
 theorem trNoCommute :
@@ -5323,7 +5625,7 @@ theorem trNoCommute :
 
 If a finite nonnegative list is bounded by r and its sum by t, its sum of squares is at most rt.
 
-Checked inline · 56. A preconditioner with a known determinant · PDF code p. 332 · EPUB c56.xhtml · [C26.trMixedNorm](C26.lean#L9327)
+Checked inline · 56. A preconditioner with a known determinant · PDF code p. 332 · EPUB c56.xhtml · [C26.trMixedNorm](C26.lean#L9845)
 
 ```lean
 theorem trMixedNorm (xs : List Nat) (r t : Nat)
@@ -5336,7 +5638,7 @@ theorem trMixedNorm (xs : List Nat) (r t : Nat)
 
 At fixed trace six and norm bound four, compare the two residual spectra (4,2,0) and (2,2,2). Evaluate the common bound and the actual sums of squares.
 
-Checked inline · 56. A preconditioner with a known determinant · PDF code p. 332 · EPUB c56.xhtml · [C26.trSummaries](C26.lean#L9347)
+Checked inline · 56. A preconditioner with a known determinant · PDF code p. 332 · EPUB c56.xhtml · [C26.trSummaries](C26.lean#L9865)
 
 ```lean
 theorem trSummaries :
@@ -5349,7 +5651,7 @@ theorem trSummaries :
 
 In the integer test for inverse failure probability h, if m probes suffice and m is at most n, then n probes also suffice with the same pilot and error budgets.
 
-Checked inline · 57. When one probe can be justified · PDF code p. 334 · EPUB c57.xhtml · [C26.trMore](C26.lean#L9378)
+Checked inline · 57. When one probe can be justified · PDF code p. 334 · EPUB c57.xhtml · [C26.trMore](C26.lean#L9896)
 
 ```lean
 theorem trMore (v a b m n h : Nat) (x : trAdequate v a b m h)
@@ -5361,7 +5663,7 @@ theorem trMore (v a b m n h : Nat) (x : trAdequate v a b m h)
 
 Use thousandths as error units and their squares as variance units. Take total tolerance 50, quadrature allowance ten and inverse failure probability twenty. Where is the largest integral V for a single probe, and what happens at the next integer?
 
-Checked inline · 57. When one probe can be justified · PDF code p. 334 · EPUB c57.xhtml · [C26.trOneOrTwo](C26.lean#L9389)
+Checked inline · 57. When one probe can be justified · PDF code p. 334 · EPUB c57.xhtml · [C26.trOneOrTwo](C26.lean#L9907)
 
 ```lean
 theorem trOneOrTwo :
@@ -5375,7 +5677,7 @@ theorem trOneOrTwo :
 
 With fixed k, compare a pilot enlarged by d products against a saving of j probes. The enlarged pilot costs no more precisely when d is at most kj.
 
-Checked inline · 57. When one probe can be justified · PDF code p. 335 · EPUB c57.xhtml · [C26.trBuy](C26.lean#L9406)
+Checked inline · 57. When one probe can be justified · PDF code p. 335 · EPUB c57.xhtml · [C26.trBuy](C26.lean#L9924)
 
 ```lean
 theorem trBuy (r k m j d : Nat) :
@@ -5387,7 +5689,7 @@ theorem trBuy (r k m j d : Nat) :
 
 A pilot of width twenty leaves a requirement of five probes at twelve steps. A pilot of width fifty leaves a single probe at eight steps. Compare total products and determine the extra projection overhead, in product-time units, that would erase the advantage.
 
-Checked inline · 57. When one probe can be justified · PDF code p. 335 · EPUB c57.xhtml · [C26.trTwoPilots](C26.lean#L9418)
+Checked inline · 57. When one probe can be justified · PDF code p. 335 · EPUB c57.xhtml · [C26.trTwoPilots](C26.lean#L9936)
 
 ```lean
 theorem trTwoPilots (e : Nat) :
@@ -5399,7 +5701,7 @@ theorem trTwoPilots (e : Nat) :
 
 The mean squared deviation of the four distinct measurements is 196. The sum-of-squares formula of Chapter 47 gives the same answer.
 
-Checked inline · 58. Enumerate every probe · PDF code p. 337 · EPUB c58.xhtml · [C26.trCensus](C26.lean#L9445)
+Checked inline · 58. Enumerate every probe · PDF code p. 337 · EPUB c58.xhtml · [C26.trCensus](C26.lean#L9963)
 
 ```lean
 theorem trCensus :
@@ -5412,7 +5714,7 @@ theorem trCensus :
 
 For every squared inner product s the two centered estimates, with the second multiplied by fourteen, are negatives of one another.
 
-Checked inline · 58. Enumerate every probe · PDF code p. 337 · EPUB c58.xhtml · [C26.trPointwise](C26.lean#L9462)
+Checked inline · 58. Enumerate every probe · PDF code p. 337 · EPUB c58.xhtml · [C26.trPointwise](C26.lean#L9980)
 
 ```lean
 theorem trPointwise (s : Int) :
@@ -5424,7 +5726,7 @@ theorem trPointwise (s : Int) :
 
 Recover the two measurements after coordinate deflation by considering the product of the second and third signs. Compute the variance reduction factor with respect to an ordinary sign probe.
 
-Checked inline · 58. Enumerate every probe · PDF code p. 338 · EPUB c58.xhtml · [C26.trAxis](C26.lean#L9473)
+Checked inline · 58. Enumerate every probe · PDF code p. 338 · EPUB c58.xhtml · [C26.trAxis](C26.lean#L9991)
 
 ```lean
 theorem trAxis :
@@ -5437,7 +5739,7 @@ theorem trAxis :
 
 Replace u by the first coordinate vector, keeping the same rule A = I+uuᵀ. What does the sign estimator return? Compare the variance of the coordinate estimator.
 
-Checked inline · 58. Enumerate every probe · PDF code p. 338 · EPUB c58.xhtml · [C26.trDiagonalCheck](C26.lean#L9485)
+Checked inline · 58. Enumerate every probe · PDF code p. 338 · EPUB c58.xhtml · [C26.trDiagonalCheck](C26.lean#L10003)
 
 ```lean
 theorem trDiagonalCheck :
@@ -5449,7 +5751,7 @@ theorem trDiagonalCheck :
 
 For any squared projection s the corrected error about eighteen is (1−α)(s−14). In particular the correction α equal to one gives zero error on every input.
 
-Checked inline · 59. A control variate can beat deflation · PDF code p. 340 · EPUB c59.xhtml · [C26.trCorrect](C26.lean#L9516)
+Checked inline · 59. A control variate can beat deflation · PDF code p. 340 · EPUB c59.xhtml · [C26.trCorrect](C26.lean#L10034)
 
 ```lean
 theorem trCorrect (s a : Int) :
@@ -5462,7 +5764,7 @@ theorem trCorrect (s a : Int) :
 
 Evaluate the corrected mean in the two-outcome example. What would happen if the coefficient were the independent sign of a second experiment?
 
-Checked inline · 59. A control variate can beat deflation · PDF code p. 340 · EPUB c59.xhtml · [C26.trFitted](C26.lean#L9535)
+Checked inline · 59. A control variate can beat deflation · PDF code p. 340 · EPUB c59.xhtml · [C26.trFitted](C26.lean#L10053)
 
 ```lean
 theorem trFitted :
@@ -5476,21 +5778,21 @@ theorem trFitted :
 
 Adding the squared covariance to the scaled score gives exactly the squared residual of the normal equation.
 
-Checked inline · 59. A control variate can beat deflation · PDF code p. 341 · EPUB c59.xhtml · [C26.trComplete](C26.lean#L9556)
+Checked inline · 59. A control variate can beat deflation · PDF code p. 341 · EPUB c59.xhtml · [C26.trComplete](C26.lean#L10074)
 
 ```lean
 theorem trComplete (v c a : Int) :
     v*trScore v c a + c*c = (v*a-c)*(v*a-c)
 ```
 
-- Checked inside [C26.trComplete / p](C26.lean#L9558) · `: v*(v*(a*a)) = v*a*(v*a)`
-- Checked inside [C26.trComplete / q](C26.lean#L9559) · `: v*(2*(c*a)) = 2*(v*a*c)`
+- Checked inside [C26.trComplete / p](C26.lean#L10076) · `: v*(v*(a*a)) = v*a*(v*a)`
+- Checked inside [C26.trComplete / q](C26.lean#L10077) · `: v*(2*(c*a)) = 2*(v*a*c)`
 
 ## Exercise 59.4 · A zero-variance control.
 
 Can the optimal coefficient formula be used when W is already constant? Show what the correction does and determine the covariance.
 
-Checked inline · 59. A control variate can beat deflation · PDF code p. 341 · EPUB c59.xhtml · [C26.trConstant](C26.lean#L9572)
+Checked inline · 59. A control variate can beat deflation · PDF code p. 341 · EPUB c59.xhtml · [C26.trConstant](C26.lean#L10090)
 
 ```lean
 theorem trConstant (x w a : Int) :
@@ -5502,7 +5804,7 @@ theorem trConstant (x w a : Int) :
 
 For every budget at least three the leading-direction strategy has no larger risk than the coordinate strategy, which has no larger risk than the ordinary estimator under the given menu.
 
-Checked inline · 60. A decision under a product budget · PDF code p. 343 · EPUB c60.xhtml · [C26.trOrdering](C26.lean#L9598)
+Checked inline · 60. A decision under a product budget · PDF code p. 343 · EPUB c60.xhtml · [C26.trOrdering](C26.lean#L10116)
 
 ```lean
 theorem trOrdering (b : Nat) (h : 3 ≤ b) :
@@ -5514,7 +5816,7 @@ theorem trOrdering (b : Nat) (h : 3 ≤ b) :
 
 A better pilot costs eleven products and achieves variance one per subsequent observation. The cheaper pilot still costs one with variance sixteen. Find the first admissible integer budget at which the more expensive method is at least as accurate.
 
-Checked inline · 60. A decision under a product budget · PDF code p. 343 · EPUB c60.xhtml · [C26.trLate](C26.lean#L9610)
+Checked inline · 60. A decision under a product budget · PDF code p. 343 · EPUB c60.xhtml · [C26.trLate](C26.lean#L10128)
 
 ```lean
 theorem trLate (b : Nat) :
@@ -5526,20 +5828,20 @@ theorem trLate (b : Nat) :
 
 The cleared excess is the square of y−3x. It vanishes at counts two and six. This argument compares allocations with the same expected cost.
 
-Checked inline · 60. A decision under a product budget · PDF code p. 344 · EPUB c60.xhtml · [C26.trAllocation](C26.lean#L9632)
+Checked inline · 60. A decision under a product budget · PDF code p. 344 · EPUB c60.xhtml · [C26.trAllocation](C26.lean#L10150)
 
 ```lean
 theorem trAllocation (x y : Int) :
     trAlloc x y = (y-3*x)*(y-3*x) ∧ trAlloc 2 6 = 0
 ```
 
-- Checked inside [C26.trAllocation / e](C26.lean#L9639) · `: 3*x*(3*x) = 9*(x*x)`
+- Checked inside [C26.trAllocation / e](C26.lean#L10157) · `: 3*x*(3*x) = 9*(x*x)`
 
 ## Exercise 60.4 · Expected cost versus a hard cap.
 
 For the two allocations compare the average number of probes and the largest number on any run. Which one is allowed under a hard cap of four?
 
-Checked inline · 60. A decision under a product budget · PDF code p. 345 · EPUB c60.xhtml · [C26.trHardCap](C26.lean#L9653)
+Checked inline · 60. A decision under a product budget · PDF code p. 345 · EPUB c60.xhtml · [C26.trHardCap](C26.lean#L10171)
 
 ```lean
 theorem trHardCap (x y : Nat) (a : x ≤ 4) (b : y ≤ 4)

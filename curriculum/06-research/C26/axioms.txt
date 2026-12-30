@@ -1,6 +1,6 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-32e2f055e3ae989f12d79dcf6c90b54afdd035987bcd3998bbda1cb3b4a7475d
-Checked declarations: 354
+a84a18246ded8a7fbf462982e43fdfb63f02cd0133c7f602f6e0c7377dc7b858
+Checked declarations: 371
 'C26.cfLossPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfBudget' depends on axioms: [propext, Quot.sound]
 'C26.cfFifteen' does not depend on any axioms
@@ -182,10 +182,27 @@ Checked declarations: 354
 'C26.rsFlatRotationCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsFixedRotationConcentrates' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsRotationReal' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.rsAggregate' depends on axioms: [propext]
-'C26.rsTight' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.rsTwoMasses' depends on axioms: [propext, Classical.choice, Quot.sound]
-'C26.rsMix' depends on axioms: [propext, Quot.sound]
+'C26.rsCategoricalProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsCategoricalIntegrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsCategoricalAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsWeightedEntry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsGroupWeightedRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsWeightedGramMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsZeroScoreRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsWeightedGramSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsBlindResponse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsWeightedOperatorForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsWeightedOuterPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsWeightedOuterAction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsWeightedOuterNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsWeightedDirectionalCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsWeightedOperatorCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsWeightedEigenvalueCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsScoreBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsLeverageOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsTwoMassesReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsUniformSafeguard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.rsMixQuarter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.rsTwoVariance' depends on axioms: [propext, Quot.sound]
 'C26.rsImbalance' depends on axioms: [propext, Quot.sound]
 'C26.rsNoVariance' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,44 @@
+section	kind	statement	declarations
+10.70	definition	Collection covers every input that has an output and excludes unrelated elements.	Collects
+10.70	lemma	An exact image collects outputs with no uniqueness premise.	image_collects
+10.71	proposition	The output tree collects witnesses at a uniformly truthful filter even for a relation with several outputs.	output_collects
+10.72	exercise	Recover the exact image by factoring the construction through collection.	collected_image output_via_collection
+10.72	solution	For a single-valued relation any collection is an exact image.	collected_image
+10.72	alternative	The collection property of the output tree and abstract uniqueness recover its exact image property.	output_via_collection
+10.73	definition	An equality test on the input ignores the output register.	allOutputs
+10.73	calculation	Every pair of arguments passes the input reflexivity test.	all_relations
+10.73	counterexample	The first two finite ordinals give distinct outputs at the same input in the domain of finite ordinals.	all_not_single
+10.74	exercise	Find a collecting object where the whole image cannot be an object of the same domain.	small_collection no_all_image
+10.74	solution	The first successor collects all required witnesses in the example.	small_collection
+10.74	counterexample	An exact image inside this domain would have to contain itself.	no_all_image
+10.75	theorem	Output closure and child closure place a collecting witness in the value domain at a uniformly truthful filter.	collection_in_domain
+10.76	lemma	Updates at distinct positions commute as functions.	swap_assign
+10.76	lemma	Reassigning an index that is not free preserves evaluation.	ignore_fresh
+10.77	definition	Two spare indices differ from one another and the argument positions and are not free in the test.	Spare
+10.77	exercise	Choose spare registers and prove invariance for a relation with both arguments installed.	spare_indices relates_fresh
+10.77	solution	The fresh pair computed above the output register avoids zero as well.	spare_indices
+10.77	solution	An update outside the free indices preserves the relation on fixed arguments.	relates_fresh
+10.78	definition	The comparison tests every possible second output against the stored value.	compareF
+10.78	calculation	After the copy the comparison requires equality with every successful second output.	compare_read
+10.79	exercise	Simulate copying by a guarded universal binder and establish the resulting comparison.	saveF save_read
+10.79	construction	The guard equates a fresh register with the current output before testing another candidate.	saveF
+10.79	solution	For a first output in the domain the copy test has the same reading as the stored comparison.	save_read
+10.80	definition	The first universal binder requests comparison only after success of a first candidate.	atMostF
+10.80	definition	Uniqueness at a fixed input compares any two successful domain candidates.	AtMost
+10.80	proposition	The candidate test expresses uniqueness at the current input.	at_most_read
+10.81	definition	The input guard restricts uniqueness to members of the source.	singleF
+10.81	calculation	For a spare pair the input test is independent of the stored source after the guard.	single_at_read
+10.82	lemma	On a source in a transitive domain the input formula expresses single-valuedness on the entire source.	single_read
+10.83	definition	The preimage formula searches the input register with a source guard.	reachesF
+10.83	calculation	Writing arguments in reverse order and removing the spare registers recovers the source test and the binary relation.	reaches_test
+10.84	exercise	Show that the internal preimage search detects exactly the outputs reached from the source.	reaches_read
+10.84	solution	Transitivity supplies visibility of an external witnessing source member.	reaches_read
+10.85	definition	Image membership is tested against reachability at each output in the domain.	imageF
+10.85	lemma	The comparison evaluates to agreement of membership and reachability on all visible outputs.	image_test_read
+10.86	exercise	Upgrade the visible comparison to the full ambient image specification.	image_read
+10.86	solution	Transitivity on the proposed image recovers visibility of each actual member.	image_read
+10.87	definition	The Replacement formula allows a common spare index in two disjoint scopes.	replaceF
+10.87	theorem	In a transitive domain each Replacement instance requires an exact image for every source on which the relation is single valued.	replace_read
+10.88	theorem	Under output and child closure and uniform supply every condition forces each Replacement instance at admissible assignments.	forced_replacement
+10.89	exercise	Derive the forcing statement for externally indexed families without assuming uniform supply separately.	forced_replacement_encoded
+10.89	solution	The scheduling theorem supplies uniform truth through each condition given a default index and the two encodings.	forced_replacement_encoded

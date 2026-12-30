@@ -1,0 +1,321 @@
+section	kind	statement	declarations
+1.1	definition	A finite binary record and an infinite branch have different domains.	Condition Branch
+1.1	definition	Agreement on the observed coordinates defines cylinder membership.	Fits
+1.1	boundary	The empty record admits every branch.	fits_empty
+1.2	example	The branch with chosen third bit fits 01.	window window_fits
+1.2	calculation	Reading the third switch gives exactly the chosen value.	third_switch
+1.2	counterexample	A shared two-bit window does not determine the future.	different_futures
+1.3	definition	The stronger record comes first in the extension relation.	Extends
+1.3	lemma	The extension relation is a partial order.	extends_self extends_trans extends_antisymm
+1.4	lemma	Restriction of agreement along extension gives cylinder inclusion.	restrict_fit
+1.4	example	The inclusion for 011 inside 01 is strict.	strict_example
+1.5	construction	Totalize optional lookup with a fixed tail and recover the prefix.	fill fill_fits
+1.5	calculation	At and beyond the first unobserved index the default is read.	fill_outside
+1.5	lemma	Either prescribed bit is attainable outside the record.	two_answers
+1.6	definition	Forcing a coordinate means agreement of all fitting branches.	ForcesBit
+1.6	theorem	A bit is forced exactly when optional lookup records it.	bit_test
+1.7	lemma	Strengthening preserves a forced coordinate.	persists
+1.7	definition	Compatibility is existence of a common strengthening.	Compatible
+1.7	lemma	Appending one bit extends the record and decides the new position.	child
+1.7	theorem	The two one-bit extensions are incompatible.	split
+1.8	exercise	Shared branches give comparable prefixes, with equal lengths allowed.	shared_prefix comparable
+1.8	solution	Cylinders meet exactly when the two conditions are compatible.	cylinder_test
+1.9	exercise	At coordinate zero the empty record forces neither bit.	undecided
+1.9	solution	Some decision exists exactly at indices below the length.	some_decision
+2.1	definition	Separate requests, density below every start and a single branch hit.	Requirement Dense Hits
+2.1	construction	Appending i plus one zeroes gives enough room without changing earlier bits.	room room_spec
+2.1	lemma	Deciding any fixed coordinate is dense.	decisions_dense
+2.2	exercise	Both last-bit requests are dense but no single string belongs to both.	Ends ends_dense disjoint_ends
+2.2	solution	One branch hits the disjoint sets using different prefixes.	hits_both
+2.3	counterexample	Padding after a hit can destroy a last-bit request.	padding_loses_hit
+2.3	lemma	Make room first and then satisfy the dense request.	respond
+2.3	construction	Choose successive responses starting at the prescribed prefix.	play
+2.4	lemma	At each successor obtain extension, adequate length and request membership.	step
+2.4	lemma	Every later stage extends each earlier stage.	later
+2.5	construction	Read coordinate i from stage i plus one.	limit
+2.5	lemma	The reading fits every stage in either temporal order.	limit_fits
+2.6	theorem	There is a branch through any start hitting every listed dense request.	meet_countably
+2.6	corollary	Fixing all responses fixes the branch.	unique_limit
+2.7	construction	Avoid a given branch by disagreeing on a fresh coordinate.	Avoid avoid_dense
+2.7	lemma	Avoidance is preserved under extension.	avoid_persists
+2.7	counterexample	No branch can meet every dense set of strings.	no_absolute_generic
+2.8	exercise	Every cylinder has a point outside the given catalogue.	escape
+2.8	solution	No sequence enumerates all binary branches.	no_enumeration
+2.9	definition	A filter is inhabited, closed under weakening and directed within itself.	IsFilter
+2.9	theorem	The prefixes of one branch form a filter.	branch_filter
+2.10	exercise	Construct a generic filter for a dense sequence through a specified condition.	GenericFor generic_through
+2.10	solution	A filter cannot contain the two immediate successors.	filter_cannot_split
+3.1	lemma	Two members agree at every coordinate in their overlap.	overlap
+3.2	definition	Lengths are unbounded when the filter hits each strict length threshold.	UnboundedLength Long
+3.2	lemma	Each length threshold is dense.	long_dense
+3.2	theorem	For filters, genericity for the thresholds is equivalent to unbounded length.	length_criterion
+3.3	construction	Choose a long witness separately for every bit.	recover
+3.3	lemma	The recovered reading fits every filter member independently of the witnesses.	recover_fits
+3.4	lemma	Every prefix of the reading belongs to the filter by weakening.	all_prefixes
+3.4	corollary	Membership and agreement with the recovered reading are equivalent.	recover_exact
+3.4	counterexample	Deleting the empty list preserves long witnesses and directedness but destroys weakening.	positivePart missing_empty
+3.5	exercise	The prefixes of a finite record form a filter with bounded lengths.	Stopped stopped_filter stopped_bounded
+3.5	solution	Two distinct completions fit every member of that bounded filter.	stopped_ambiguous
+3.6	lemma	Two readings consistent with arbitrarily long records agree.	same_reading
+3.6	theorem	An unbounded filter has a unique representing branch.	representation
+3.7	exercise	Transport a meeting to a branch hit and back without density.	transport_hit
+3.7	solution	Transport genericity for an entire list.	transport_generic
+3.8	definition	Transfer a dense subset of a preorder to a cofinal subset of its dual.	DenseBelow asCofinal
+3.8	theorem	Density and dual cofinality are equivalent.	dual_dense
+3.9	definition	Interpret an ideal of the dual by its accepted conditions.	ForcingFilter accepts
+3.9	lemma	The accepted conditions satisfy all three filter laws.	ideal_filter
+3.10	theorem	A filter through any given point meets a sequence of dense sets.	rasiowa_sikorski
+4.1	definition	Meeting a set and being generic for the dense members of a family.	Meets RelativeGeneric
+4.1	lemma	Genericity descends to smaller families.	shrink_family
+4.2	definition	Distinguish coverage of a family and accuracy of a partial list.	Covers Accurate
+4.2	construction	Screen a slot by requiring membership only for a dense entry.	screen
+4.2	boundary	A blank slot imposes no restriction.	screen_blank
+4.2	lemma	An occupied slot imposes exactly its conditional membership test.	screen_entry
+4.3	lemma	Every screened slot is dense by cases on the entry and its density.	screen_dense
+4.4	lemma	A filter meeting the screened slots is generic for every covered family.	from_slots
+4.4	theorem	An external cover suffices for existence through any prescribed start.	generic_from_cover
+4.5	exercise	Accuracy and nonemptiness give the reverse implication for a fixed filter.	to_slots
+4.6	boundary	The empty family admits a generic filter through any given point.	empty_family
+4.6	example	Repeating one request is equivalent to making it once.	repeat_entry
+4.6	counterexample	The screened empty entry accepts every point, but nobody meets the empty set.	empty_entry
+4.7	definition	Interpret a family of codes and list the values by partial decoding.	holdings roster
+4.7	lemma	Decoded slots cover the holdings and never add extraneous sets.	roster_exact
+4.8	corollary	One filter handles every dense interpreted code.	generic_for_codes
+4.8	alternative	For an all-dense family use the indexed ideal theorem directly.	direct_for_codes
+4.9	exercise	In the dual natural order positivity is dense and zero alone is a filter generic for the empty family.	atZero positive positive_dense zero_generic
+4.10	solution	The extra positive entry breaks the converse despite coverage.	extra extra_slot
+4.11	definition	An exact list has range precisely the family. Complement its diagonal.	ListsExactly diagonal
+4.11	lemma	The diagonal complement differs from each listed entry.	diagonal_fresh
+4.11	theorem	Closure under allowed diagonal complements excludes an allowed exact list.	no_closed_listing
+4.12	exercise	Restrict the allowed sequences to constant lists of constant branches and verify closure.	constants internalLists constant_closure
+4.12	solution	Both collections are inhabited and an exact list exists only outside the allowed class.	outsideList outside_exact outside_only
+4.13	lemma	Meeting the avoidance requests puts a generic branch outside the old collection.	BranchGeneric fresh_over
+4.13	theorem	A dense external cover gives a generic branch outside the collection through any prefix.	generic_outside
+5.1	definition	Fix the base of a cone and characterize compatibility by common extensions.	LocalDense Joint
+5.1	lemma	Global density restricts to any starting point.	global_local
+5.1	lemma	Strengthening the base preserves local density.	local_strengthen_base
+5.2	lemma	Globalize a local test by adding only incompatible conditions, in both directions.	EscapeSet escape_test
+5.3	lemma	Two members of one forcing filter are compatible.	filter_joint
+5.3	lemma	A filter through the original condition cannot use the incompatible part.	no_escape
+5.4	theorem	One forcing filter through the base meets a sequence of locally dense sets.	local_rasiowa
+5.5	exercise	Construct a filter containing an outside point and omitting a globally dense singleton.	PositiveCone outside_fails
+5.5	solution	The positive naturals witness failure of the enlarged test with two compatible with one.	outside_fails
+5.6	definition	Define the downward closure of a family and local predensity.	Refinements PredenseAt
+5.6	proposition	Predensity is local density of the downward closure.	predense_test
+5.7	lemma	For a forcing filter, hitting a downward closure is equivalent to hitting its generating set.	meets_refinements
+5.7	theorem	One forcing filter meets countably many predense families below a fixed base.	predense_filter
+5.8	exercise	Compare density and predensity at a point in a preorder.	dense_predense predense_only
+5.8	solution	Use a singleton on the usual natural order to separate the two properties.	predense_only
+5.9	definition	A dense map preserves and reflects order and its image refines each target.	DenseMap
+5.9	lemma	The trace of the upward closure of an image recovers the source filter.	LiftFamily recover_source
+5.10	proposition	The lift is inhabited, closed under weakening and directed.	lift_filter
+5.11	lemma	A translated test for refinement of a member of a dense set is dense.	PullTest pull_dense
+5.11	lemma	Interchange the source and target witnesses to transport hits.	pull_hit
+5.12	theorem	A lifted filter meets all the listed tests and contains the requested starting point.	lift_through
+5.13	exercise	Find two disjoint dense subsets of the reversed natural numbers.	twiceDual oddDual doubling_dense odd_test
+5.13	solution	The dense doubling map misses every odd number.	doubling_dense odd_test
+5.14	definition	Define the trace on the source and internal refinement at every member.	TraceFamily Inside
+5.14	proposition	The lift of the trace recovers the target filter exactly under internal refinement.	lift_trace
+5.15	theorem	Internal refinement supplies nonemptiness and common strengthenings in the trace.	trace_filter
+5.16	exercise	Use the successor map on the dual order to test whether image density suffices.	shiftDual shift_dense
+5.16	solution	The image is dense and the filter at zero has empty trace.	trace_empty
+5.17	lemma	Require an image below a target point or a condition incompatible with it.	ImageBelow image_request
+5.17	theorem	Hits on all the image requests imply refinement inside a filter.	hits_inside
+5.18	theorem	An external coding of the target produces a filter with a trace that lifts back to it.	coded_trace
+5.19	definition	An exact request test records membership at every represented point.	ExactTests
+5.19	lemma	The codes passing an exact test form the inverse image of the request.	decoded_set
+5.20	proposition	Internal density transports outward using a dense embedding and exact tests.	dense_out
+5.21	definition	An available refinement in the image remains in the same request.	HasRepresentatives
+5.21	lemma	Closure under strengthening supplies represented refinements.	representatives_closed
+5.22	theorem	Represented refinements let an external density witness return to the code order.	dense_iff_codes
+5.22	example	Surjectivity supplies represented refinements without a closure assumption.	representatives_onto
+5.23	exercise	Test whether excess acceptance can misrepresent an empty request.	accepting_too_much
+5.23	solution	The always-true test on natural numbers is dense while its intended request is empty.	accepting_too_much
+5.24	theorem	An external coding supplies one filter for all requests whose internal tests are dense.	generic_decoded
+5.25	definition	Membership in the domain object and the order on representatives have separate exactness conditions.	ExactDomain ExactOrder
+5.25	lemma	Transitivity of the collection puts every representative in the collection.	TransitiveOn represented_in
+5.26	definition	A bounded search and the ambient interpretation use the same test for request membership.	interpretRequest DenseInside
+5.26	proposition	Bounded density implies external density when every representative is available.	internal_to_dense
+5.27	theorem	Bounded density agrees with external density for exact tests on a transitive collection.	dense_absolute
+5.28	exercise	Remove one possible starting condition from the bounded density test.	tinyMember visible
+5.28	solution	The visible point witnesses internal density while the missing point obstructs external density.	lost_start
+5.29	theorem	One filter meets all internally dense requests from the externally encoded ground collection.	generic_over_structure
+6.1	definition	A small pre-set presents a collection by an indexed family of child presentations.	Display
+6.1	example	The unique index of a one-child display witnesses membership of the empty set.	oneDisplay one_has_empty
+6.2	example	A repeated empty member does not change the extensional value.	twiceDisplay repeat_empty
+6.3	definition	A node label packages the edge type and condition labels for a well-founded tree.	Layout NameTree guarded
+6.3	example	The empty family of children forms a leaf for every type of conditions.	leaf leaf_exists
+6.4	definition	Evaluate the tree recursively by retaining the subtype of selected edges.	readName
+6.4	lemma	The evaluation equation restricts the child values to the indices with selected guards.	read_guarded
+6.5	theorem	Membership is equivalent to an edge with a selected guard and an equivalent child value.	mem_read
+6.6	proposition	The value is empty precisely when every guard is rejected.	read_empty
+6.6	boundary	The leaf has empty value for every predicate.	leaf_value
+6.7	example	A single edge over a leaf tests selection of its guard.	signal signal_test
+6.8	exercise	Ask whether all one-edge readings determine the selection predicate.	signal_separates
+6.8	solution	Membership of the empty set recovers the predicate pointwise and equality gives the converse.	signal_separates
+6.9	exercise	Construct a two-edge name testing a disjunction, including coincident guards.	eitherSignal
+6.9	solution	A Boolean edge witness chooses exactly the corresponding alternative.	either_test
+6.10	theorem	The tree induction rule gives structural induction on all immediate child names.	name_induction
+6.11	definition	A recursive guard restriction tests the current edge labels and all child trees.	usesOnly
+6.11	lemma	The restriction on a constructor is equivalent to its two families of tests.	uses_node
+6.11	boundary	A leaf satisfies every guard restriction by empty elimination.	uses_leaf
+6.12	theorem	Agreement at every occurrence of a guard suffices for equivalent readings.	read_local
+6.13	exercise	Find a tree in which two selectors differ on a guard hidden below the root.	hidden
+6.13	solution	A rejected root edge prevents the difference at its child from affecting evaluation.	hidden_difference
+6.13	boundary	For a one-edge signal, equivalence forces agreement on its guard.	single_agreement
+6.14	definition	Translate each guard and retain all child indices, even under a noninjective map.	relabelName
+6.14	lemma	At a node the new guard function is a composite and each child is relabelled recursively.	relabel_node
+6.15	theorem	Reading after relabelling agrees up to equivalence with pulling the selector back.	read_relabel
+6.16	proposition	Two successive translations agree as trees with the translation by the composite.	relabel_comp
+6.17	corollary	Local agreement along a guard map gives equivalent readings of the original and translated trees.	read_transport
+6.18	lemma	An old member persists when selected edges persist and their child values stay equivalent.	retain_members
+6.19	corollary	Selector extension preserves membership for a family of leaf children.	retain_leaves
+6.20	exercise	Seek a pair of nested selections for which a root member disappears.	member_can_disappear
+6.20	solution	Selecting the inner guard changes the value behind the only root edge and loses empty-set membership.	member_can_disappear
+6.21	definition	Unpack the root layout into its slot type, labels and children.	slots labelAt childAt
+6.21	definition	A direct subname is a child in some slot.	Subname
+6.21	theorem	Every name is accessible for the direct subname relation.	subname_wf
+6.22	definition	Form the set value as the equivalence class of the selected display.	value
+6.22	lemma	Membership of a set in the quotient value has an active slot and a child value equal to that set.	value_mem
+6.23	theorem	The recursive membership rule determines the evaluator uniquely.	valuation_unique
+6.24	definition	The one-slot constructor guards a child by a single label.	gate
+6.24	boundary	The quotient at a leaf has empty value for every predicate.	blank_value
+6.24	lemma	A gate contributes exactly the value of its child when active.	gate_mem
+6.25	calculation	Evaluation of an active gate gives a singleton.	gate_on
+6.25	calculation	Failure of the guard makes the value empty.	gate_off
+6.25	corollary	An active child cannot have the same value as its parent.	active_child_ne
+6.26	corollary	Lifting a filter along a dense map preserves evaluations of relabelled source names.	lift_evaluation
+6.27	example	Nest the two gates around an empty child.	nestedGate
+6.27	calculation	The active outer and inactive inner gate give the empty set as a member.	lost_member
+6.27	counterexample	Activating the inner gate removes that member regardless of outer activity.	lost_member
+6.28	exercise	Find properly increasing filters that do not yield increasing values.	increasing_filters
+6.28	solution	The whole family in the reversed natural order is directed by addition and strictly contains the zero filter.	increasing_filters
+6.28	counterexample	The guards zero and one witness failure of inclusion of the two evaluations.	increasing_filters
+7.1	lemma	Membership in a presented set is equivalent to equality with the class of an indexed entry.	family_mem
+7.2	construction	Attach one fixed label at every slot of a pre-set tree.	constantTree
+7.2	theorem	An accepted common label recovers the class of every pre-set presentation.	constant_value
+7.3	definition	Use a chosen representative to define the check name of an extensional set.	checkName
+7.3	theorem	Evaluating an accepted check name gives the original set.	check_eval
+7.3	corollary	Check names with a fixed guard are injective by evaluation at the universal predicate.	check_injective
+7.3	corollary	Membership between evaluated checks agrees with original membership under the guard.	check_mem
+7.4	exercise	Determine the effect of rejecting a common check guard.	check_inactive check_failure
+7.4	solution	A rejected guard collapses the entire check value to the empty set.	check_inactive
+7.4	counterexample	The singleton of the empty set fails recovery for a rejected guard.	check_failure
+7.5	lemma	Every forcing filter accepts any greatest element.	greatest_active
+7.5	alternative	Replace every slot with copies indexed by all possible labels.	everywhere
+7.5	alternative proof	One accepted label suffices to evaluate the replicated tree to the original class.	everywhere_value
+7.6	definition	Select proposed tags with independently guarded slots and a shared check guard.	namedSelection
+7.6	lemma	Membership characterizes the image of the active indices under the tag map.	selection_mem
+7.7	definition	Index by all conditions with the identity label to define the generic name.	genericName
+7.7	theorem	Injective tags and an active guard identify each accepted label by set membership.	read_generic
+7.8	exercise	Test for false positives and prove uniqueness of the recovered predicate.	tag_collision distinguish_filters
+7.8	counterexample	A constant tag for zero and one makes a rejected condition appear accepted.	tag_collision
+7.8	solution	Equal generic values for a common active guard and injective tags identify the predicates.	distinguish_filters
+7.9	definition	Decode any set by testing the tags of individual conditions.	decodedFamily
+7.9	theorem	Realize a relative generic filter through the seed with exact recovery from the generic name.	generic_realization
+7.10	construction	Use successive nested singletons for numerical tags.	numeral
+7.10	boundary	Each successor tag has a member and differs from the empty tag.	numeral_nonzero
+7.10	theorem	Singleton cancellation and the zero case yield injectivity of the numeral tags.	numeral_injective
+7.11	construction	Assign a set to a condition via its natural number encoding.	codeTag
+7.11	lemma	Injectivity survives composition of the encoder and the nested singletons.	codeTag_injective
+7.11	application	An encodable preorder with a greatest condition admits the explicit generic membership test.	read_encoded
+7.12	definition	Index a slot by a position and a condition certifying true there.	BitSlot
+7.12	construction	Use the empty record to protect the numeral tags of on positions.	onesName
+7.12	lemma	Membership of a numeral is witnessed by an accepted record forcing true at that position.	ones_test
+7.13	construction	Form the observation through a given position from an initial segment of the branch.	observe
+7.13	calculation	This observation fits the branch and displays the requested position.	observe_spec
+7.13	theorem	Read membership at the branch by applying the forcing assertion to that branch.	bit_read
+7.13	converse	An on bit supplies a witnessing observation via the finite decision criterion.	bit_read
+7.14	exercise	Recover the branch and prove uniqueness from the value of the on-position name.	decodeBits read_back different_sets
+7.14	definition	Decode an arbitrary set by classical membership tests on all numeral tags.	decodeBits
+7.14	solution	Decoding after evaluation returns the branch in both Boolean cases.	read_back
+7.14	corollary	Apply the left inverse to prove that distinct branches give different sets.	different_sets
+7.15	exercise	Avoid a sequence of arbitrary sets and identify the decoding on unbounded filters.	escape_sets recover_ones
+7.15	solution	Escape the list of decoded branches through an arbitrary prescribed prefix.	escape_sets
+7.15	solution	For an unbounded filter decoding agrees with reconstruction by long witnesses.	recover_ones
+8.1	definition	An ordered pair of names indexes the atomic questions.	NamePair
+8.1	definition	Replace one argument by a child and optionally exchange the resulting pair.	Descends
+8.1	lemma	Exchanging the output pair preserves the descent relation.	descends_swap
+8.2	definition	Readiness records accessibility of a pair in both orders.	ReadyPair
+8.2	lemma	Readiness at left and right children covers all four kinds of predecessors.	acc_pair
+8.3	lemma	The accessibility step can be used twice to establish readiness at a pair.	ready_step
+8.3	theorem	Nested induction gives well-founded descent with exchanges after a child step.	pair_wf
+8.4	exercise	Identify why a recursive comparison requires a genuine child step.	exchange_only_fails child_left child_right
+8.4	counterexample	Exchange alone has a self-loop at a pair of leaves.	exchange_only_fails
+8.4	solution	A slot witnesses an ordinary left or right descent.	child_left child_right
+8.5	definition	A pair of predicates answers the two atomic questions at every condition.	Answers
+8.5	definition	The membership step tests the local supply of labelled equality witnesses.	memberStep
+8.6	definition	The equality step checks membership in both directions under joint bounds.	equalStep
+8.6	construction	Use the established descent relation to compute both answers simultaneously.	atomic
+8.7	definition	Project the membership and equality predicates from the fixed point.	ForcedMem ForcedEq
+8.7	theorem	The first projection satisfies the dense witness equation.	mem_clause
+8.8	exercise	Derive symmetry using just the fixed point and the exchange of two requirements.	eq_clause forced_symm
+8.8	solution	The second projection satisfies the two-sided membership equation.	eq_clause
+8.8	corollary	Forced equality is symmetric by switching the two universal tests.	forced_symm
+8.9	lemma	Forced membership persists under strengthening.	mem_persistent
+8.9	lemma	Forced equality persists under strengthening on either family of slots.	eq_persistent
+8.10	exercise	Test whether membership forced densely below a condition is forced there.	mem_dense_iff
+8.10	solution	Two successive refinements compose to produce the original slot witness.	mem_closure
+8.10	converse	Persistence supplies the dense family of forcing conditions.	mem_dense_iff
+8.11	theorem	Local density of forced equality suffices for forced equality at the base.	eq_closure
+8.12	lemma	A fixed slot, a label bound and a forced equality give forced membership.	slot_witness
+8.12	theorem	All conditions force each name to equal itself by induction on that name.	forced_refl
+8.12	corollary	A condition below a label forces membership of the corresponding child.	forced_child
+8.13	exercise	Characterize the names forced equal to the empty name.	empty_target forced_empty_iff
+8.13	boundary	No condition can force a member into a tree with no slots.	empty_target
+8.13	solution	Forced emptiness is equivalent to incompatibility with every slot label.	forced_empty_iff
+8.14	specialization	A gate is forced empty exactly under incompatibility with its guard.	gate_empty_iff
+8.14	theorem	Under the guard, forced membership in the gate is forced equality with its child.	gate_mem_iff
+8.15	exercise	Compare equality of two gates to that of their children below both guards.	active_gates_iff
+8.15	solution	The two membership tests cancel the active gates using persistence and symmetry.	active_gates_iff
+8.16	definition	Reachability below a base asks for compatibility with every strengthening.	ReachableBelow
+8.16	theorem	Reachability is exactly the criterion for forced membership of a child in its gate.	gate_self_iff
+8.17	exercise	Find a failure of atomic soundness for an unrestricted filter.	delayed_guard insufficient_filter
+8.17	calculation	One is reachable below zero in the dual natural order although zero is not below one.	delayed_guard
+8.17	solution	The filter at zero misses a forced gate member after evaluation.	insufficient_filter
+8.18	definition	A matching condition selects a slot and forces the required equality there.	MatchSet
+8.18	equivalence	Forced membership is equivalent to local density of the match set.	match_dense
+8.18	lemma	Match sets are closed under strengthening.	match_open
+8.19	proposition	A filter through the base meeting the dense escape test supplies an active slot and a forced equality inside the filter.	realize_match
+8.20	definition	Closure requires all direct children of each name to remain in the collection.	ClosedNames
+8.20	definition	Membership truth compares a forcing witness inside the filter with membership of values.	MemTruth
+8.20	definition	Equality truth compares an internal forcing witness with equality of values.	EqTruth
+8.20	definition	The simultaneous induction assertion includes both equivalences.	BothTruth
+8.21	lemma	Failure to force membership admits a strengthening below which no condition forces membership.	persistent_failure
+8.22	exercise	A counterexample slot has a label bound and a persistent failure of membership.	CounterSlot
+8.22	solution	A counterexample slot excludes equality at every strengthening.	counter_excludes
+8.23	definition	The equality test admits equality witnesses or a counterexample slot on either side.	EqualityTest
+8.23	lemma	Absence of left counterexamples below the base gives the left equality clause.	absence_of_counter
+8.23	theorem	Every pair has a dense equality test.	equality_test_dense
+8.24	definition	The atomic family consists of equality tests and all localized match requests for pairs in a collection.	AtomicTests
+8.24	lemma	Relative genericity supplies an active match from a forcing witness in the filter.	selected_match
+8.25	proposition	Equality soundness on smaller pairs gives membership soundness with a selected slot.	membership_sound
+8.26	exercise	Find a forcing witness from membership of values without another dense request.	membership_truth
+8.26	solution	Refine the accepted slot label with the supplied equality witness and apply the slot rule.	membership_truth
+8.27	lemma	Forced equality gives one inclusion of values by a common refinement inside the filter.	inclusion_sound
+8.27	proposition	Both inclusions give equality of values by extensionality.	equality_sound
+8.28	lemma	Equality of values and truth for smaller membership statements exclude a counterexample slot.	exclude_counter
+8.29	exercise	Recover a condition in the generic filter forcing equality of two names with equal values.	equality_truth
+8.29	solution	A hit on the equality test must be a forcing witness after excluding the two counterexample cases.	equality_truth
+8.30	proposition	Three families of smaller equivalences imply the two equivalences at the current pair.	truth_step
+8.31	theorem	Both atomic truth equivalences hold for a closed collection and a filter generic for its atomic tests.	atomic_truth
+8.32	construction	Use two name indices and an optional base to encode the two kinds of atomic request.	atomicRoster
+8.32	theorem	This roster lists precisely the tests for the range of the supplied names.	roster_tests
+8.33	definition	Enough filters means availability of a relative generic filter through each condition.	EnoughFilters
+8.33	existence	External encodings of the names by indices and of the conditions give enough filters.	encoded_filters
+8.34	exercise	Derive local density of a persistent property from witnesses in every relative generic filter through the base.	semantic_density
+8.34	solution	Choose a filter through the requested strengthening and refine it with a witness inside this filter.	semantic_density
+8.35	theorem	Forced membership at a fixed base is equivalent to membership in every relevant evaluation through that base.	mem_semantics
+8.36	exercise	Characterize forced equality at a fixed base using all atomic generic filters through it.	eq_semantics
+8.36	solution	Persistence yields local density from varying witnesses and equality closure gives the assertion at the base.	eq_semantics
+8.37	theorem	Forced equality is transitive in a closed collection with enough filters.	forced_trans
+8.38	substitution	An equal name may replace the proposed member under the same semantic hypotheses.	replace_member
+8.38	substitution	An equal name may also replace the containing set at the same condition.	replace_container
+8.39	exercise	Exclude membership cycles of lengths one and two in a closed collection with enough filters.	no_self_forcing no_cycle
+8.39	solution	A forced self-member would yield a set belonging to itself.	no_self_forcing
+8.39	solution	Two opposite memberships forced at the same condition contradict asymmetry in a single filter.	no_cycle
+8.40	example	List a leaf and a gate over that leaf by two Boolean indices.	twoNames
+8.40	lemma	The range of this two-entry family is closed under children.	two_closed
+8.41	corollary	For encodable conditions reachability is acceptance in every relative generic filter for the two names through the base.	reach_semantics
+8.42	exercise	Locate a dense request missed by the filter at zero in the earlier counterexample.	missed_request
+8.42	solution	The match escape test at zero occurs in the two-name family and is dense, but a hit would activate the rejected guard one.	missed_request

@@ -1,0 +1,99 @@
+# Forcing · Review through Section 8.42
+
+This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 163 pages against a 510-page target. Its 156 sections run from pages 7 to 162. Page 1 introduces the problem and its diagram, pages 2–6 give the contents and page 163 supplies conventions, reading routes and references.
+
+## What the counts mean
+
+The [ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) groups related declarations by mathematical task, including examples in running prose. The ledger, the [Lean source](../../../MathBooks/Forcing.lean) and [the generated audit](audit.json) can be checked against one another. Each entry has a section number, a kind, a statement and one or more declaration names. One exercise can entail several tasks. A declaration can be a definition, and one Lean theorem can prove several clauses.
+
+| Chapter | Inventoried tasks | Linked to Lean | Lean declarations | Exercises |
+| --- | ---: | ---: | ---: | ---: |
+| 1. Finite information | 23 | 23 | 29 | 2 |
+| 2. Meeting countably many requests | 23 | 23 | 30 | 3 |
+| 3. Recovering a branch from a filter | 20 | 20 | 26 | 2 |
+| 4. External enumerations | 26 | 26 | 39 | 3 |
+| 5. Local density and dense embeddings | 49 | 49 | 62 | 6 |
+| 6. Names and well-founded recursion | 51 | 51 | 54 | 5 |
+| 7. Check names and the generic object | 42 | 42 | 37 | 4 |
+| 8. Atomic forcing | 86 | 86 | 76 | 13 |
+| Total | 320 | 320 | 353 | 38 |
+
+The mapping covers 320/320 (100%) of the tasks currently identified. This measures traceability only. The draft has 233 theorem declarations and 120 definitions or abbreviations. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a transitive model, the forcing theorem or the preservation of any set-theoretic axiom.
+
+## Twelve review passes
+
+| Pass | Evidence and limits |
+| --- | --- |
+| Mathematical correctness | Checked the directions of extension and weakening. In 2.6 the unique object is a branch through a fixed play. In 4.4 the existential quantifier for the filter precedes the universal quantifier for the requests. |
+| Logical architecture | The proof of the coordinate test uses a completion on either tail, before splitting is introduced. Genericity in 2.10 uses 2.6. Reconstruction uses the length hypotheses only from 3.2 onward. The [dependency plan](STATUS.md) identifies later prerequisites. |
+| Pedagogy | The opening two-bit window recurs in 1.4 and 2.2. The diagonal example in 4.12 separates allowed sequences from outside sequences. Further exercises on this distinction are needed before the treatment of models. |
+| Proof quality | Section 2.5 checks both possible temporal orders. Section 3.10 transfers an imported ideal theorem. Section 4.8 also gives a direct indexed transfer under the stronger all-dense hypothesis. The two routes have different hypotheses. |
+| Exercises | Thirty-eight questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
+| Solutions | The comparability problem can be solved by comparing lengths. In 2.2 distinct prefixes give the two hits. In 4.9 use the reversed order, where a successor is stronger. Section 4.10 supplies the final obstruction. Solutions are inline, with explicit links from each problem in the reader, PDF and EPUB. An independent solve-through is outstanding. |
+| Lean | The driver queries dependencies for every recorded declaration. An unused preorder assumption in the roster proof was removed by giving the interpretation its own unconstrained type. Verify the pinned imports and each dependency list with the commands below. The source follows the repository’s literate file convention, which can produce a module-system advisory for the Mathlib import. |
+| Counterexamples | Section 2.3 exhibits loss of a hit after padding. Section 3.4 deletes the empty list but retains both unboundedness and directedness. Section 3.5 retains weakening but loses unboundedness. Sections 4.9–4.10 show why coverage alone fails for the reverse implication. |
+| Editorial | Corrected the description of appending a bit. Its value need not differ from the previous last bit. Standardized the direction of the phrase “a branch fits a condition” in 3.3. |
+| Visual | Inspected rendered examples, contents, proof pages, a long exercise and the conventions page. Fixed run-in appendix headings. The print generator compares each extracted listing after removing whitespace and rejects overfull boxes and missing glyphs. Device-specific EPUB layout and keyboard navigation still require review. |
+| Bibliography | The [source notes](STATUS.md) separate the imported Mathlib result from the background notes. Historical and metatheoretic chapters still need their own references. |
+| Publication | The site build checks edition hashes, proof dependencies, registry totals and the visible code in the three digital formats. The catalogue checks cover the F9 links. Ten missing solution anchors were fixed by wrapping the solutions in identified blocks. Final approval requires the complete manuscript, clean CI for its last revision, deployment and a live-link check. |
+
+## Transfer between orders
+
+In 5.1–5.4 an incompatible condition discharges the global test, while a filter through the original condition must take the other alternative. In 5.8 predensity supplies a common refinement and the proof uses weakening to get an element of the original set. In 5.9–5.13 the test pulled back to the source asks for an image below a witness. Direct inverse image can fail even for dense subsets, as doubling and the odd numbers show. In 5.14–5.18 the converse requires an image in the filter below each of its members. An externally encoded target gives enough requests to arrange that property. This restricts the collection of conditions, without claiming countability of their power set.
+
+## Density, evaluation and the scope of the examples
+
+In 5.19–5.24 exactness controls both directions of membership for a represented point. Density of the image alone lets a code be found below a point, but its membership in the request can be lost. Section 5.21 supplies the missing refinement condition. Section 5.23 uses the empty request to test the direction of exactness that excludes spurious witnesses.
+
+In 5.25–5.29 the relation for the order is a parameter. Transitivity supplies every starting point for the bounded search. Both domains of quantification matter. In 5.28 removing a starting point loses an obligation even though the remaining test has a witness. The external encoding in 5.29 is a separate hypothesis. No proof constructs a model of set theory.
+
+Sections 6.1–6.10 concern small trees and pre-sets. The two edges of the example in 6.2 have equal values. Equivalence of presentations forgets repetitions, whereas equality of their indexing types would keep them. The recursive call in 6.4 is on a child of the given tree. At a selected edge the witness needed in 6.5 is equivalence with the resulting value. In 6.8 the reverse implication uses the same predicate on both sides. In 6.9 equal guards still work. No assumption of filterhood is needed for either exercise.
+
+Sections 6.11–6.17 distinguish a sufficient locality condition from a necessary one. Descending through a rejected edge can expose a difference that has no effect at the root. Translating an edge label keeps its index, so the proof of 6.15 needs no injectivity. The equality in 6.16 is about trees. In 6.17 the compared outputs need only be equivalent as presentations.
+
+Sections 6.18–6.20 isolate the extra premise needed for membership to persist along a selected edge. Keeping that edge may change the subtree behind it. The two selectors in Section 6.20 are arbitrary predicates and no claim about filters on a fixed order is made.
+
+## Semantic checks on the continuation
+
+- Section 6.22 takes the class of the existing display, so there is only one recursive evaluator. The witness is oriented by symmetry before passage to quotient equality. Section 6.26 applies the earlier selector transport to a lifted filter. The exercise at 6.28 strengthens the example in 6.20 by requiring genuine filters.
+- Sections 7.1–7.9 distinguish activation of the guard from injectivity of tags. The alternative in 7.5 uses nonemptiness alone. In 7.10–7.15 nested singletons serve as distinct codes. The observation includes position n. The decoder only needs to be a left inverse, even for an arbitrary list of sets.
+- Sections 8.1–8.6 require a child replacement before any exchange. Exchange alone gives a cycle at two leaves. The two projections unfold to different equations, with a universal quantifier over stronger conditions before the existential slot in the membership clause.
+- In 8.10–8.15 density closure precedes gate cancellation. The proof of reflexivity uses structural induction and persistence. In 8.17 the chosen filter is directed and contains the forcing condition, yet fails a membership assertion on evaluation. Section 8.19 recovers a forced equality inside the filter. Section 8.31 supplies the simultaneous induction needed for equality after evaluation.
+- In 8.20–8.24 the counterexample slot includes refusal at every strengthening. A single failure at the base would leave the argument at 8.28 without the needed contradiction. The test for equality is always dense. The localized match test only has to be met when it is dense.
+- In 8.25–8.31 membership soundness and the equality converse use genericity. Membership recovery and equality soundness only use the filter laws and smaller equivalences. The three recursive applications use a right step, a left step and an exchanged right step, respectively.
+- In 8.32–8.39 the extra supply of generic filters is used through each stronger condition. The proofs of substitution and transitivity use one common collection. The final example in 8.42 gives an explicit failure of the relative genericity assumption in 8.17.
+
+## Provisional editorial assessment for Chapters 1–8
+
+These scores apply only to the opening chapters. They document editorial judgment, not a release grade.
+
+| Criterion | Points | Main reason for the deduction |
+| --- | ---: | --- |
+| Correctness | 17/20 | The quantifier checks above cover the main results. The semantic inventory still needs a second reader. |
+| Proof rigor | 13/15 | Direct and imported arguments are distinguished. The transfer to models remains to be established. |
+| Pedagogy | 9/12 | The repeated window example gives continuity. The jump to arbitrary preorders needs more practice. |
+| Progression | 9/10 | Prerequisites and the dependency map are present. Chapter-level entry diagnostics are still sparse. |
+| Lean | 8/10 | The ledger tracks visible declarations and dependencies. A separate review of incidental claims is outstanding. |
+| Intuition | 6/8 | Switches and external catalogues motivate the proofs. Further geometric illustrations would help. |
+| Examples | 7/8 | Counterexamples separate the hypotheses. A broader range of partial orders is still needed. |
+| Exercises | 6/8 | Two hints and full solutions are present. The highest difficulty levels remain open. |
+| Typography | 3/4 | Listings fit the print layout. More device testing is needed. |
+| Bibliography | 2/3 | The annotated sources now cover W types, pre-sets and ZFSet. Broader reading remains to be added. |
+| Originality and coherence | 2/2 | The same observation problem drives the argument from coordinate tests through reconstruction. |
+| Total | **82/100** | The opening chapters remain below the editorial target. |
+
+## Reproduction and next step
+
+From the repository root, install the versions in [the authoring record](../../../library/05-graduate/foundations/F9/draft/README.md) and make the pinned Mathlib cache available. Set EPUBCHECK_JAR to the path of EPUBCheck 5.4.0.
+
+```sh
+lake exe cache get Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
+python3 library/05-graduate/foundations/F9/draft/print/build.py
+java -jar "$EPUBCHECK_JAR" curriculum/05-graduate/F9-forcing/Forcing.epub
+python3 tools/book_folders.py --check
+python3 tools/test_curriculum.py
+python3 tools/test_school_editions.py
+python3 tools/build.py
+```
+
+Continue with the connective clauses in Chapter 9. Ensure that decisions for negation have their own dense requests before applying an induction hypothesis to an evaluated formula.

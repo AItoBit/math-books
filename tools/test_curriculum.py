@@ -163,7 +163,13 @@ class CurriculumTests(unittest.TestCase):
         html = render(ROOT, self.books, slug)
         data = json.loads(html.split('id="data">', 1)[1].split("</script>", 1)[0])
         self.assertEqual(data["volumes"]["F8"]["books"], ["graduate-F8", "graduate-F8-draft"])
-        self.assertEqual(data["volumes"]["F9"]["books"], [])
+        self.assertEqual(data["volumes"]["F9"]["books"], ["graduate-F9"])
+        self.assertEqual(data["volumes"]["F10"]["books"], [])
+        forcing = data["books"]["graduate-F9"]["editions"]
+        self.assertEqual(forcing["Verso"], "../../MathBooks/Forcing/")
+        for label, ext in (("PDF", "pdf"), ("EPUB", "epub"), ("Lean", "lean")):
+            self.assertEqual(forcing[label], f"../../books/Forcing/Forcing.{ext}")
+            self.assertIn(f'href="../books/Forcing/Forcing.{ext}"', shelf)
         self.assertIn("Opening manuscript (draft)", shelf)
         for label, href in model_theory_draft_links("../").items():
             self.assertIn(f'href="{href}"', shelf)
@@ -171,6 +177,34 @@ class CurriculumTests(unittest.TestCase):
             self.assertEqual(urljoin(base, href), urljoin(base + "curriculum/", catalog_link))
         self.assertEqual(data["books"]["graduate-F8"]["editions"]["PDF"],
                          "../../books/ModelTheory/ModelTheory.pdf")
+
+    def test_tactic_states_are_not_source(self):
+        from graduate import ListingReader
+
+        reader = ListingReader()
+        reader.feed('<code>example in prose</code><code class="hl lean block">'
+                    '<span>theorem test : 0 &lt; 1 := by</span>'
+                    '<span class="tactic-state"><span>⊢ 0 &lt; 1</span></span>'
+                    '<span> decide</span></code>')
+        reader.close()
+        self.assertEqual(reader.blocks, ["theorem test : 0 < 1 := by decide"])
+
+    def test_graduate_proof_body_must_remain_visible(self):
+        from graduate import verify_listings
+        from html import escape, unescape
+
+        folder = ROOT / "curriculum/05-graduate/F9-forcing"
+        source = (ROOT / "MathBooks/Forcing.lean").read_text(encoding="utf-8")
+        web = (folder / "index.html").read_text(encoding="utf-8")
+        blocks = re.findall(r"<pre><code>(.*?)</code></pre>", web, re.S)
+        visible = "".join(f'<code class="hl lean block">{escape(unescape(s))}</code>'
+                          for s in blocks)
+        verify_listings(source, visible, folder, "Forcing")
+        # Keep every declaration name but remove a proof step.
+        damaged = visible.replace("exact False.elim (Nat.not_lt_zero i hi)", "", 1)
+        self.assertNotEqual(damaged, visible)
+        with self.assertRaisesRegex(ValueError, "Verso differs"):
+            verify_listings(source, damaged, folder, "Forcing")
 
     def test_detects_cycle_without_relying_on_path_membership(self):
         graph = {"A1": dict(level="undergraduate", year=1, requires=["A2"]),

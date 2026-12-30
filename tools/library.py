@@ -139,7 +139,7 @@ def graduate_shelf(editions):
         articles.append(
             f'<article><h3><a href="{escape(links["Read"], quote=True)}">'
             f'{edition["code"]} · {title}</a></h3>'
-            f'<p class="count">{escape(edition["status"])} · {edition["pages"]} PDF pages</p>'
+            f'<p class="count">{escape(edition["status"])} · {edition["pages"]} target pages</p>'
             f'<div class="links">{downloads}</div>{draft}</article>'
         )
     if not articles:

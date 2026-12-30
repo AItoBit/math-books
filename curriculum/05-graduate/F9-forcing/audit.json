@@ -1,0 +1,6064 @@
+{
+  "code": "F9",
+  "title": "Forcing",
+  "status": "Chapter draft",
+  "pages": 163,
+  "target": 510,
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "sha256": {
+    "Forcing.lean": "718f30e288439b8e5215b6aeb84f6be2d296685af1f87e879b07dd6940e8b09c",
+    "Forcing.pdf": "cd18e14c5dec155b27b8db15b284c88990b98d0075b140be8bb57de8ccf3c395",
+    "Forcing.epub": "373da72ecba13095b65a21d2b61ec714b8e90e20895c318b8172a1313963b9d7",
+    "index.html": "bf2f6a33e8f3b62e95b0d3ba59e8fabadc4197cbb89957ec0006935d50870c86",
+    "Forcing.tex": "e3eb06a33fa8d6c067cb0467b3b0716c69e62470325cd8f89c5e365492268548"
+  },
+  "coverage": {
+    "scope": "Explicitly inventoried obligations in this draft",
+    "linked": 320,
+    "inventoried": 320,
+    "independent_review": false,
+    "whole_volume_percent": null
+  },
+  "obligations": [
+    {
+      "section": "1.1",
+      "kind": "definition",
+      "statement": "A finite binary record and an infinite branch have different domains.",
+      "declarations": [
+        "Condition",
+        "Branch"
+      ],
+      "id": "F9.1.1.1"
+    },
+    {
+      "section": "1.1",
+      "kind": "definition",
+      "statement": "Agreement on the observed coordinates defines cylinder membership.",
+      "declarations": [
+        "Fits"
+      ],
+      "id": "F9.1.1.2"
+    },
+    {
+      "section": "1.1",
+      "kind": "boundary",
+      "statement": "The empty record admits every branch.",
+      "declarations": [
+        "fits_empty"
+      ],
+      "id": "F9.1.1.3"
+    },
+    {
+      "section": "1.2",
+      "kind": "example",
+      "statement": "The branch with chosen third bit fits 01.",
+      "declarations": [
+        "window",
+        "window_fits"
+      ],
+      "id": "F9.1.2.1"
+    },
+    {
+      "section": "1.2",
+      "kind": "calculation",
+      "statement": "Reading the third switch gives exactly the chosen value.",
+      "declarations": [
+        "third_switch"
+      ],
+      "id": "F9.1.2.2"
+    },
+    {
+      "section": "1.2",
+      "kind": "counterexample",
+      "statement": "A shared two-bit window does not determine the future.",
+      "declarations": [
+        "different_futures"
+      ],
+      "id": "F9.1.2.3"
+    },
+    {
+      "section": "1.3",
+      "kind": "definition",
+      "statement": "The stronger record comes first in the extension relation.",
+      "declarations": [
+        "Extends"
+      ],
+      "id": "F9.1.3.1"
+    },
+    {
+      "section": "1.3",
+      "kind": "lemma",
+      "statement": "The extension relation is a partial order.",
+      "declarations": [
+        "extends_self",
+        "extends_trans",
+        "extends_antisymm"
+      ],
+      "id": "F9.1.3.2"
+    },
+    {
+      "section": "1.4",
+      "kind": "lemma",
+      "statement": "Restriction of agreement along extension gives cylinder inclusion.",
+      "declarations": [
+        "restrict_fit"
+      ],
+      "id": "F9.1.4.1"
+    },
+    {
+      "section": "1.4",
+      "kind": "example",
+      "statement": "The inclusion for 011 inside 01 is strict.",
+      "declarations": [
+        "strict_example"
+      ],
+      "id": "F9.1.4.2"
+    },
+    {
+      "section": "1.5",
+      "kind": "construction",
+      "statement": "Totalize optional lookup with a fixed tail and recover the prefix.",
+      "declarations": [
+        "fill",
+        "fill_fits"
+      ],
+      "id": "F9.1.5.1"
+    },
+    {
+      "section": "1.5",
+      "kind": "calculation",
+      "statement": "At and beyond the first unobserved index the default is read.",
+      "declarations": [
+        "fill_outside"
+      ],
+      "id": "F9.1.5.2"
+    },
+    {
+      "section": "1.5",
+      "kind": "lemma",
+      "statement": "Either prescribed bit is attainable outside the record.",
+      "declarations": [
+        "two_answers"
+      ],
+      "id": "F9.1.5.3"
+    },
+    {
+      "section": "1.6",
+      "kind": "definition",
+      "statement": "Forcing a coordinate means agreement of all fitting branches.",
+      "declarations": [
+        "ForcesBit"
+      ],
+      "id": "F9.1.6.1"
+    },
+    {
+      "section": "1.6",
+      "kind": "theorem",
+      "statement": "A bit is forced exactly when optional lookup records it.",
+      "declarations": [
+        "bit_test"
+      ],
+      "id": "F9.1.6.2"
+    },
+    {
+      "section": "1.7",
+      "kind": "lemma",
+      "statement": "Strengthening preserves a forced coordinate.",
+      "declarations": [
+        "persists"
+      ],
+      "id": "F9.1.7.1"
+    },
+    {
+      "section": "1.7",
+      "kind": "definition",
+      "statement": "Compatibility is existence of a common strengthening.",
+      "declarations": [
+        "Compatible"
+      ],
+      "id": "F9.1.7.2"
+    },
+    {
+      "section": "1.7",
+      "kind": "lemma",
+      "statement": "Appending one bit extends the record and decides the new position.",
+      "declarations": [
+        "child"
+      ],
+      "id": "F9.1.7.3"
+    },
+    {
+      "section": "1.7",
+      "kind": "theorem",
+      "statement": "The two one-bit extensions are incompatible.",
+      "declarations": [
+        "split"
+      ],
+      "id": "F9.1.7.4"
+    },
+    {
+      "section": "1.8",
+      "kind": "exercise",
+      "statement": "Shared branches give comparable prefixes, with equal lengths allowed.",
+      "declarations": [
+        "shared_prefix",
+        "comparable"
+      ],
+      "id": "F9.1.8.1"
+    },
+    {
+      "section": "1.8",
+      "kind": "solution",
+      "statement": "Cylinders meet exactly when the two conditions are compatible.",
+      "declarations": [
+        "cylinder_test"
+      ],
+      "id": "F9.1.8.2"
+    },
+    {
+      "section": "1.9",
+      "kind": "exercise",
+      "statement": "At coordinate zero the empty record forces neither bit.",
+      "declarations": [
+        "undecided"
+      ],
+      "id": "F9.1.9.1"
+    },
+    {
+      "section": "1.9",
+      "kind": "solution",
+      "statement": "Some decision exists exactly at indices below the length.",
+      "declarations": [
+        "some_decision"
+      ],
+      "id": "F9.1.9.2"
+    },
+    {
+      "section": "2.1",
+      "kind": "definition",
+      "statement": "Separate requests, density below every start and a single branch hit.",
+      "declarations": [
+        "Requirement",
+        "Dense",
+        "Hits"
+      ],
+      "id": "F9.2.1.1"
+    },
+    {
+      "section": "2.1",
+      "kind": "construction",
+      "statement": "Appending i plus one zeroes gives enough room without changing earlier bits.",
+      "declarations": [
+        "room",
+        "room_spec"
+      ],
+      "id": "F9.2.1.2"
+    },
+    {
+      "section": "2.1",
+      "kind": "lemma",
+      "statement": "Deciding any fixed coordinate is dense.",
+      "declarations": [
+        "decisions_dense"
+      ],
+      "id": "F9.2.1.3"
+    },
+    {
+      "section": "2.2",
+      "kind": "exercise",
+      "statement": "Both last-bit requests are dense but no single string belongs to both.",
+      "declarations": [
+        "Ends",
+        "ends_dense",
+        "disjoint_ends"
+      ],
+      "id": "F9.2.2.1"
+    },
+    {
+      "section": "2.2",
+      "kind": "solution",
+      "statement": "One branch hits the disjoint sets using different prefixes.",
+      "declarations": [
+        "hits_both"
+      ],
+      "id": "F9.2.2.2"
+    },
+    {
+      "section": "2.3",
+      "kind": "counterexample",
+      "statement": "Padding after a hit can destroy a last-bit request.",
+      "declarations": [
+        "padding_loses_hit"
+      ],
+      "id": "F9.2.3.1"
+    },
+    {
+      "section": "2.3",
+      "kind": "lemma",
+      "statement": "Make room first and then satisfy the dense request.",
+      "declarations": [
+        "respond"
+      ],
+      "id": "F9.2.3.2"
+    },
+    {
+      "section": "2.3",
+      "kind": "construction",
+      "statement": "Choose successive responses starting at the prescribed prefix.",
+      "declarations": [
+        "play"
+      ],
+      "id": "F9.2.3.3"
+    },
+    {
+      "section": "2.4",
+      "kind": "lemma",
+      "statement": "At each successor obtain extension, adequate length and request membership.",
+      "declarations": [
+        "step"
+      ],
+      "id": "F9.2.4.1"
+    },
+    {
+      "section": "2.4",
+      "kind": "lemma",
+      "statement": "Every later stage extends each earlier stage.",
+      "declarations": [
+        "later"
+      ],
+      "id": "F9.2.4.2"
+    },
+    {
+      "section": "2.5",
+      "kind": "construction",
+      "statement": "Read coordinate i from stage i plus one.",
+      "declarations": [
+        "limit"
+      ],
+      "id": "F9.2.5.1"
+    },
+    {
+      "section": "2.5",
+      "kind": "lemma",
+      "statement": "The reading fits every stage in either temporal order.",
+      "declarations": [
+        "limit_fits"
+      ],
+      "id": "F9.2.5.2"
+    },
+    {
+      "section": "2.6",
+      "kind": "theorem",
+      "statement": "There is a branch through any start hitting every listed dense request.",
+      "declarations": [
+        "meet_countably"
+      ],
+      "id": "F9.2.6.1"
+    },
+    {
+      "section": "2.6",
+      "kind": "corollary",
+      "statement": "Fixing all responses fixes the branch.",
+      "declarations": [
+        "unique_limit"
+      ],
+      "id": "F9.2.6.2"
+    },
+    {
+      "section": "2.7",
+      "kind": "construction",
+      "statement": "Avoid a given branch by disagreeing on a fresh coordinate.",
+      "declarations": [
+        "Avoid",
+        "avoid_dense"
+      ],
+      "id": "F9.2.7.1"
+    },
+    {
+      "section": "2.7",
+      "kind": "lemma",
+      "statement": "Avoidance is preserved under extension.",
+      "declarations": [
+        "avoid_persists"
+      ],
+      "id": "F9.2.7.2"
+    },
+    {
+      "section": "2.7",
+      "kind": "counterexample",
+      "statement": "No branch can meet every dense set of strings.",
+      "declarations": [
+        "no_absolute_generic"
+      ],
+      "id": "F9.2.7.3"
+    },
+    {
+      "section": "2.8",
+      "kind": "exercise",
+      "statement": "Every cylinder has a point outside the given catalogue.",
+      "declarations": [
+        "escape"
+      ],
+      "id": "F9.2.8.1"
+    },
+    {
+      "section": "2.8",
+      "kind": "solution",
+      "statement": "No sequence enumerates all binary branches.",
+      "declarations": [
+        "no_enumeration"
+      ],
+      "id": "F9.2.8.2"
+    },
+    {
+      "section": "2.9",
+      "kind": "definition",
+      "statement": "A filter is inhabited, closed under weakening and directed within itself.",
+      "declarations": [
+        "IsFilter"
+      ],
+      "id": "F9.2.9.1"
+    },
+    {
+      "section": "2.9",
+      "kind": "theorem",
+      "statement": "The prefixes of one branch form a filter.",
+      "declarations": [
+        "branch_filter"
+      ],
+      "id": "F9.2.9.2"
+    },
+    {
+      "section": "2.10",
+      "kind": "exercise",
+      "statement": "Construct a generic filter for a dense sequence through a specified condition.",
+      "declarations": [
+        "GenericFor",
+        "generic_through"
+      ],
+      "id": "F9.2.10.1"
+    },
+    {
+      "section": "2.10",
+      "kind": "solution",
+      "statement": "A filter cannot contain the two immediate successors.",
+      "declarations": [
+        "filter_cannot_split"
+      ],
+      "id": "F9.2.10.2"
+    },
+    {
+      "section": "3.1",
+      "kind": "lemma",
+      "statement": "Two members agree at every coordinate in their overlap.",
+      "declarations": [
+        "overlap"
+      ],
+      "id": "F9.3.1.1"
+    },
+    {
+      "section": "3.2",
+      "kind": "definition",
+      "statement": "Lengths are unbounded when the filter hits each strict length threshold.",
+      "declarations": [
+        "UnboundedLength",
+        "Long"
+      ],
+      "id": "F9.3.2.1"
+    },
+    {
+      "section": "3.2",
+      "kind": "lemma",
+      "statement": "Each length threshold is dense.",
+      "declarations": [
+        "long_dense"
+      ],
+      "id": "F9.3.2.2"
+    },
+    {
+      "section": "3.2",
+      "kind": "theorem",
+      "statement": "For filters, genericity for the thresholds is equivalent to unbounded length.",
+      "declarations": [
+        "length_criterion"
+      ],
+      "id": "F9.3.2.3"
+    },
+    {
+      "section": "3.3",
+      "kind": "construction",
+      "statement": "Choose a long witness separately for every bit.",
+      "declarations": [
+        "recover"
+      ],
+      "id": "F9.3.3.1"
+    },
+    {
+      "section": "3.3",
+      "kind": "lemma",
+      "statement": "The recovered reading fits every filter member independently of the witnesses.",
+      "declarations": [
+        "recover_fits"
+      ],
+      "id": "F9.3.3.2"
+    },
+    {
+      "section": "3.4",
+      "kind": "lemma",
+      "statement": "Every prefix of the reading belongs to the filter by weakening.",
+      "declarations": [
+        "all_prefixes"
+      ],
+      "id": "F9.3.4.1"
+    },
+    {
+      "section": "3.4",
+      "kind": "corollary",
+      "statement": "Membership and agreement with the recovered reading are equivalent.",
+      "declarations": [
+        "recover_exact"
+      ],
+      "id": "F9.3.4.2"
+    },
+    {
+      "section": "3.4",
+      "kind": "counterexample",
+      "statement": "Deleting the empty list preserves long witnesses and directedness but destroys weakening.",
+      "declarations": [
+        "positivePart",
+        "missing_empty"
+      ],
+      "id": "F9.3.4.3"
+    },
+    {
+      "section": "3.5",
+      "kind": "exercise",
+      "statement": "The prefixes of a finite record form a filter with bounded lengths.",
+      "declarations": [
+        "Stopped",
+        "stopped_filter",
+        "stopped_bounded"
+      ],
+      "id": "F9.3.5.1"
+    },
+    {
+      "section": "3.5",
+      "kind": "solution",
+      "statement": "Two distinct completions fit every member of that bounded filter.",
+      "declarations": [
+        "stopped_ambiguous"
+      ],
+      "id": "F9.3.5.2"
+    },
+    {
+      "section": "3.6",
+      "kind": "lemma",
+      "statement": "Two readings consistent with arbitrarily long records agree.",
+      "declarations": [
+        "same_reading"
+      ],
+      "id": "F9.3.6.1"
+    },
+    {
+      "section": "3.6",
+      "kind": "theorem",
+      "statement": "An unbounded filter has a unique representing branch.",
+      "declarations": [
+        "representation"
+      ],
+      "id": "F9.3.6.2"
+    },
+    {
+      "section": "3.7",
+      "kind": "exercise",
+      "statement": "Transport a meeting to a branch hit and back without density.",
+      "declarations": [
+        "transport_hit"
+      ],
+      "id": "F9.3.7.1"
+    },
+    {
+      "section": "3.7",
+      "kind": "solution",
+      "statement": "Transport genericity for an entire list.",
+      "declarations": [
+        "transport_generic"
+      ],
+      "id": "F9.3.7.2"
+    },
+    {
+      "section": "3.8",
+      "kind": "definition",
+      "statement": "Transfer a dense subset of a preorder to a cofinal subset of its dual.",
+      "declarations": [
+        "DenseBelow",
+        "asCofinal"
+      ],
+      "id": "F9.3.8.1"
+    },
+    {
+      "section": "3.8",
+      "kind": "theorem",
+      "statement": "Density and dual cofinality are equivalent.",
+      "declarations": [
+        "dual_dense"
+      ],
+      "id": "F9.3.8.2"
+    },
+    {
+      "section": "3.9",
+      "kind": "definition",
+      "statement": "Interpret an ideal of the dual by its accepted conditions.",
+      "declarations": [
+        "ForcingFilter",
+        "accepts"
+      ],
+      "id": "F9.3.9.1"
+    },
+    {
+      "section": "3.9",
+      "kind": "lemma",
+      "statement": "The accepted conditions satisfy all three filter laws.",
+      "declarations": [
+        "ideal_filter"
+      ],
+      "id": "F9.3.9.2"
+    },
+    {
+      "section": "3.10",
+      "kind": "theorem",
+      "statement": "A filter through any given point meets a sequence of dense sets.",
+      "declarations": [
+        "rasiowa_sikorski"
+      ],
+      "id": "F9.3.10.1"
+    },
+    {
+      "section": "4.1",
+      "kind": "definition",
+      "statement": "Meeting a set and being generic for the dense members of a family.",
+      "declarations": [
+        "Meets",
+        "RelativeGeneric"
+      ],
+      "id": "F9.4.1.1"
+    },
+    {
+      "section": "4.1",
+      "kind": "lemma",
+      "statement": "Genericity descends to smaller families.",
+      "declarations": [
+        "shrink_family"
+      ],
+      "id": "F9.4.1.2"
+    },
+    {
+      "section": "4.2",
+      "kind": "definition",
+      "statement": "Distinguish coverage of a family and accuracy of a partial list.",
+      "declarations": [
+        "Covers",
+        "Accurate"
+      ],
+      "id": "F9.4.2.1"
+    },
+    {
+      "section": "4.2",
+      "kind": "construction",
+      "statement": "Screen a slot by requiring membership only for a dense entry.",
+      "declarations": [
+        "screen"
+      ],
+      "id": "F9.4.2.2"
+    },
+    {
+      "section": "4.2",
+      "kind": "boundary",
+      "statement": "A blank slot imposes no restriction.",
+      "declarations": [
+        "screen_blank"
+      ],
+      "id": "F9.4.2.3"
+    },
+    {
+      "section": "4.2",
+      "kind": "lemma",
+      "statement": "An occupied slot imposes exactly its conditional membership test.",
+      "declarations": [
+        "screen_entry"
+      ],
+      "id": "F9.4.2.4"
+    },
+    {
+      "section": "4.3",
+      "kind": "lemma",
+      "statement": "Every screened slot is dense by cases on the entry and its density.",
+      "declarations": [
+        "screen_dense"
+      ],
+      "id": "F9.4.3.1"
+    },
+    {
+      "section": "4.4",
+      "kind": "lemma",
+      "statement": "A filter meeting the screened slots is generic for every covered family.",
+      "declarations": [
+        "from_slots"
+      ],
+      "id": "F9.4.4.1"
+    },
+    {
+      "section": "4.4",
+      "kind": "theorem",
+      "statement": "An external cover suffices for existence through any prescribed start.",
+      "declarations": [
+        "generic_from_cover"
+      ],
+      "id": "F9.4.4.2"
+    },
+    {
+      "section": "4.5",
+      "kind": "exercise",
+      "statement": "Accuracy and nonemptiness give the reverse implication for a fixed filter.",
+      "declarations": [
+        "to_slots"
+      ],
+      "id": "F9.4.5.1"
+    },
+    {
+      "section": "4.6",
+      "kind": "boundary",
+      "statement": "The empty family admits a generic filter through any given point.",
+      "declarations": [
+        "empty_family"
+      ],
+      "id": "F9.4.6.1"
+    },
+    {
+      "section": "4.6",
+      "kind": "example",
+      "statement": "Repeating one request is equivalent to making it once.",
+      "declarations": [
+        "repeat_entry"
+      ],
+      "id": "F9.4.6.2"
+    },
+    {
+      "section": "4.6",
+      "kind": "counterexample",
+      "statement": "The screened empty entry accepts every point, but nobody meets the empty set.",
+      "declarations": [
+        "empty_entry"
+      ],
+      "id": "F9.4.6.3"
+    },
+    {
+      "section": "4.7",
+      "kind": "definition",
+      "statement": "Interpret a family of codes and list the values by partial decoding.",
+      "declarations": [
+        "holdings",
+        "roster"
+      ],
+      "id": "F9.4.7.1"
+    },
+    {
+      "section": "4.7",
+      "kind": "lemma",
+      "statement": "Decoded slots cover the holdings and never add extraneous sets.",
+      "declarations": [
+        "roster_exact"
+      ],
+      "id": "F9.4.7.2"
+    },
+    {
+      "section": "4.8",
+      "kind": "corollary",
+      "statement": "One filter handles every dense interpreted code.",
+      "declarations": [
+        "generic_for_codes"
+      ],
+      "id": "F9.4.8.1"
+    },
+    {
+      "section": "4.8",
+      "kind": "alternative",
+      "statement": "For an all-dense family use the indexed ideal theorem directly.",
+      "declarations": [
+        "direct_for_codes"
+      ],
+      "id": "F9.4.8.2"
+    },
+    {
+      "section": "4.9",
+      "kind": "exercise",
+      "statement": "In the dual natural order positivity is dense and zero alone is a filter generic for the empty family.",
+      "declarations": [
+        "atZero",
+        "positive",
+        "positive_dense",
+        "zero_generic"
+      ],
+      "id": "F9.4.9.1"
+    },
+    {
+      "section": "4.10",
+      "kind": "solution",
+      "statement": "The extra positive entry breaks the converse despite coverage.",
+      "declarations": [
+        "extra",
+        "extra_slot"
+      ],
+      "id": "F9.4.10.1"
+    },
+    {
+      "section": "4.11",
+      "kind": "definition",
+      "statement": "An exact list has range precisely the family. Complement its diagonal.",
+      "declarations": [
+        "ListsExactly",
+        "diagonal"
+      ],
+      "id": "F9.4.11.1"
+    },
+    {
+      "section": "4.11",
+      "kind": "lemma",
+      "statement": "The diagonal complement differs from each listed entry.",
+      "declarations": [
+        "diagonal_fresh"
+      ],
+      "id": "F9.4.11.2"
+    },
+    {
+      "section": "4.11",
+      "kind": "theorem",
+      "statement": "Closure under allowed diagonal complements excludes an allowed exact list.",
+      "declarations": [
+        "no_closed_listing"
+      ],
+      "id": "F9.4.11.3"
+    },
+    {
+      "section": "4.12",
+      "kind": "exercise",
+      "statement": "Restrict the allowed sequences to constant lists of constant branches and verify closure.",
+      "declarations": [
+        "constants",
+        "internalLists",
+        "constant_closure"
+      ],
+      "id": "F9.4.12.1"
+    },
+    {
+      "section": "4.12",
+      "kind": "solution",
+      "statement": "Both collections are inhabited and an exact list exists only outside the allowed class.",
+      "declarations": [
+        "outsideList",
+        "outside_exact",
+        "outside_only"
+      ],
+      "id": "F9.4.12.2"
+    },
+    {
+      "section": "4.13",
+      "kind": "lemma",
+      "statement": "Meeting the avoidance requests puts a generic branch outside the old collection.",
+      "declarations": [
+        "BranchGeneric",
+        "fresh_over"
+      ],
+      "id": "F9.4.13.1"
+    },
+    {
+      "section": "4.13",
+      "kind": "theorem",
+      "statement": "A dense external cover gives a generic branch outside the collection through any prefix.",
+      "declarations": [
+        "generic_outside"
+      ],
+      "id": "F9.4.13.2"
+    },
+    {
+      "section": "5.1",
+      "kind": "definition",
+      "statement": "Fix the base of a cone and characterize compatibility by common extensions.",
+      "declarations": [
+        "LocalDense",
+        "Joint"
+      ],
+      "id": "F9.5.1.1"
+    },
+    {
+      "section": "5.1",
+      "kind": "lemma",
+      "statement": "Global density restricts to any starting point.",
+      "declarations": [
+        "global_local"
+      ],
+      "id": "F9.5.1.2"
+    },
+    {
+      "section": "5.1",
+      "kind": "lemma",
+      "statement": "Strengthening the base preserves local density.",
+      "declarations": [
+        "local_strengthen_base"
+      ],
+      "id": "F9.5.1.3"
+    },
+    {
+      "section": "5.2",
+      "kind": "lemma",
+      "statement": "Globalize a local test by adding only incompatible conditions, in both directions.",
+      "declarations": [
+        "EscapeSet",
+        "escape_test"
+      ],
+      "id": "F9.5.2.1"
+    },
+    {
+      "section": "5.3",
+      "kind": "lemma",
+      "statement": "Two members of one forcing filter are compatible.",
+      "declarations": [
+        "filter_joint"
+      ],
+      "id": "F9.5.3.1"
+    },
+    {
+      "section": "5.3",
+      "kind": "lemma",
+      "statement": "A filter through the original condition cannot use the incompatible part.",
+      "declarations": [
+        "no_escape"
+      ],
+      "id": "F9.5.3.2"
+    },
+    {
+      "section": "5.4",
+      "kind": "theorem",
+      "statement": "One forcing filter through the base meets a sequence of locally dense sets.",
+      "declarations": [
+        "local_rasiowa"
+      ],
+      "id": "F9.5.4.1"
+    },
+    {
+      "section": "5.5",
+      "kind": "exercise",
+      "statement": "Construct a filter containing an outside point and omitting a globally dense singleton.",
+      "declarations": [
+        "PositiveCone",
+        "outside_fails"
+      ],
+      "id": "F9.5.5.1"
+    },
+    {
+      "section": "5.5",
+      "kind": "solution",
+      "statement": "The positive naturals witness failure of the enlarged test with two compatible with one.",
+      "declarations": [
+        "outside_fails"
+      ],
+      "id": "F9.5.5.2"
+    },
+    {
+      "section": "5.6",
+      "kind": "definition",
+      "statement": "Define the downward closure of a family and local predensity.",
+      "declarations": [
+        "Refinements",
+        "PredenseAt"
+      ],
+      "id": "F9.5.6.1"
+    },
+    {
+      "section": "5.6",
+      "kind": "proposition",
+      "statement": "Predensity is local density of the downward closure.",
+      "declarations": [
+        "predense_test"
+      ],
+      "id": "F9.5.6.2"
+    },
+    {
+      "section": "5.7",
+      "kind": "lemma",
+      "statement": "For a forcing filter, hitting a downward closure is equivalent to hitting its generating set.",
+      "declarations": [
+        "meets_refinements"
+      ],
+      "id": "F9.5.7.1"
+    },
+    {
+      "section": "5.7",
+      "kind": "theorem",
+      "statement": "One forcing filter meets countably many predense families below a fixed base.",
+      "declarations": [
+        "predense_filter"
+      ],
+      "id": "F9.5.7.2"
+    },
+    {
+      "section": "5.8",
+      "kind": "exercise",
+      "statement": "Compare density and predensity at a point in a preorder.",
+      "declarations": [
+        "dense_predense",
+        "predense_only"
+      ],
+      "id": "F9.5.8.1"
+    },
+    {
+      "section": "5.8",
+      "kind": "solution",
+      "statement": "Use a singleton on the usual natural order to separate the two properties.",
+      "declarations": [
+        "predense_only"
+      ],
+      "id": "F9.5.8.2"
+    },
+    {
+      "section": "5.9",
+      "kind": "definition",
+      "statement": "A dense map preserves and reflects order and its image refines each target.",
+      "declarations": [
+        "DenseMap"
+      ],
+      "id": "F9.5.9.1"
+    },
+    {
+      "section": "5.9",
+      "kind": "lemma",
+      "statement": "The trace of the upward closure of an image recovers the source filter.",
+      "declarations": [
+        "LiftFamily",
+        "recover_source"
+      ],
+      "id": "F9.5.9.2"
+    },
+    {
+      "section": "5.10",
+      "kind": "proposition",
+      "statement": "The lift is inhabited, closed under weakening and directed.",
+      "declarations": [
+        "lift_filter"
+      ],
+      "id": "F9.5.10.1"
+    },
+    {
+      "section": "5.11",
+      "kind": "lemma",
+      "statement": "A translated test for refinement of a member of a dense set is dense.",
+      "declarations": [
+        "PullTest",
+        "pull_dense"
+      ],
+      "id": "F9.5.11.1"
+    },
+    {
+      "section": "5.11",
+      "kind": "lemma",
+      "statement": "Interchange the source and target witnesses to transport hits.",
+      "declarations": [
+        "pull_hit"
+      ],
+      "id": "F9.5.11.2"
+    },
+    {
+      "section": "5.12",
+      "kind": "theorem",
+      "statement": "A lifted filter meets all the listed tests and contains the requested starting point.",
+      "declarations": [
+        "lift_through"
+      ],
+      "id": "F9.5.12.1"
+    },
+    {
+      "section": "5.13",
+      "kind": "exercise",
+      "statement": "Find two disjoint dense subsets of the reversed natural numbers.",
+      "declarations": [
+        "twiceDual",
+        "oddDual",
+        "doubling_dense",
+        "odd_test"
+      ],
+      "id": "F9.5.13.1"
+    },
+    {
+      "section": "5.13",
+      "kind": "solution",
+      "statement": "The dense doubling map misses every odd number.",
+      "declarations": [
+        "doubling_dense",
+        "odd_test"
+      ],
+      "id": "F9.5.13.2"
+    },
+    {
+      "section": "5.14",
+      "kind": "definition",
+      "statement": "Define the trace on the source and internal refinement at every member.",
+      "declarations": [
+        "TraceFamily",
+        "Inside"
+      ],
+      "id": "F9.5.14.1"
+    },
+    {
+      "section": "5.14",
+      "kind": "proposition",
+      "statement": "The lift of the trace recovers the target filter exactly under internal refinement.",
+      "declarations": [
+        "lift_trace"
+      ],
+      "id": "F9.5.14.2"
+    },
+    {
+      "section": "5.15",
+      "kind": "theorem",
+      "statement": "Internal refinement supplies nonemptiness and common strengthenings in the trace.",
+      "declarations": [
+        "trace_filter"
+      ],
+      "id": "F9.5.15.1"
+    },
+    {
+      "section": "5.16",
+      "kind": "exercise",
+      "statement": "Use the successor map on the dual order to test whether image density suffices.",
+      "declarations": [
+        "shiftDual",
+        "shift_dense"
+      ],
+      "id": "F9.5.16.1"
+    },
+    {
+      "section": "5.16",
+      "kind": "solution",
+      "statement": "The image is dense and the filter at zero has empty trace.",
+      "declarations": [
+        "trace_empty"
+      ],
+      "id": "F9.5.16.2"
+    },
+    {
+      "section": "5.17",
+      "kind": "lemma",
+      "statement": "Require an image below a target point or a condition incompatible with it.",
+      "declarations": [
+        "ImageBelow",
+        "image_request"
+      ],
+      "id": "F9.5.17.1"
+    },
+    {
+      "section": "5.17",
+      "kind": "theorem",
+      "statement": "Hits on all the image requests imply refinement inside a filter.",
+      "declarations": [
+        "hits_inside"
+      ],
+      "id": "F9.5.17.2"
+    },
+    {
+      "section": "5.18",
+      "kind": "theorem",
+      "statement": "An external coding of the target produces a filter with a trace that lifts back to it.",
+      "declarations": [
+        "coded_trace"
+      ],
+      "id": "F9.5.18.1"
+    },
+    {
+      "section": "5.19",
+      "kind": "definition",
+      "statement": "An exact request test records membership at every represented point.",
+      "declarations": [
+        "ExactTests"
+      ],
+      "id": "F9.5.19.1"
+    },
+    {
+      "section": "5.19",
+      "kind": "lemma",
+      "statement": "The codes passing an exact test form the inverse image of the request.",
+      "declarations": [
+        "decoded_set"
+      ],
+      "id": "F9.5.19.2"
+    },
+    {
+      "section": "5.20",
+      "kind": "proposition",
+      "statement": "Internal density transports outward using a dense embedding and exact tests.",
+      "declarations": [
+        "dense_out"
+      ],
+      "id": "F9.5.20.1"
+    },
+    {
+      "section": "5.21",
+      "kind": "definition",
+      "statement": "An available refinement in the image remains in the same request.",
+      "declarations": [
+        "HasRepresentatives"
+      ],
+      "id": "F9.5.21.1"
+    },
+    {
+      "section": "5.21",
+      "kind": "lemma",
+      "statement": "Closure under strengthening supplies represented refinements.",
+      "declarations": [
+        "representatives_closed"
+      ],
+      "id": "F9.5.21.2"
+    },
+    {
+      "section": "5.22",
+      "kind": "theorem",
+      "statement": "Represented refinements let an external density witness return to the code order.",
+      "declarations": [
+        "dense_iff_codes"
+      ],
+      "id": "F9.5.22.1"
+    },
+    {
+      "section": "5.22",
+      "kind": "example",
+      "statement": "Surjectivity supplies represented refinements without a closure assumption.",
+      "declarations": [
+        "representatives_onto"
+      ],
+      "id": "F9.5.22.2"
+    },
+    {
+      "section": "5.23",
+      "kind": "exercise",
+      "statement": "Test whether excess acceptance can misrepresent an empty request.",
+      "declarations": [
+        "accepting_too_much"
+      ],
+      "id": "F9.5.23.1"
+    },
+    {
+      "section": "5.23",
+      "kind": "solution",
+      "statement": "The always-true test on natural numbers is dense while its intended request is empty.",
+      "declarations": [
+        "accepting_too_much"
+      ],
+      "id": "F9.5.23.2"
+    },
+    {
+      "section": "5.24",
+      "kind": "theorem",
+      "statement": "An external coding supplies one filter for all requests whose internal tests are dense.",
+      "declarations": [
+        "generic_decoded"
+      ],
+      "id": "F9.5.24.1"
+    },
+    {
+      "section": "5.25",
+      "kind": "definition",
+      "statement": "Membership in the domain object and the order on representatives have separate exactness conditions.",
+      "declarations": [
+        "ExactDomain",
+        "ExactOrder"
+      ],
+      "id": "F9.5.25.1"
+    },
+    {
+      "section": "5.25",
+      "kind": "lemma",
+      "statement": "Transitivity of the collection puts every representative in the collection.",
+      "declarations": [
+        "TransitiveOn",
+        "represented_in"
+      ],
+      "id": "F9.5.25.2"
+    },
+    {
+      "section": "5.26",
+      "kind": "definition",
+      "statement": "A bounded search and the ambient interpretation use the same test for request membership.",
+      "declarations": [
+        "interpretRequest",
+        "DenseInside"
+      ],
+      "id": "F9.5.26.1"
+    },
+    {
+      "section": "5.26",
+      "kind": "proposition",
+      "statement": "Bounded density implies external density when every representative is available.",
+      "declarations": [
+        "internal_to_dense"
+      ],
+      "id": "F9.5.26.2"
+    },
+    {
+      "section": "5.27",
+      "kind": "theorem",
+      "statement": "Bounded density agrees with external density for exact tests on a transitive collection.",
+      "declarations": [
+        "dense_absolute"
+      ],
+      "id": "F9.5.27.1"
+    },
+    {
+      "section": "5.28",
+      "kind": "exercise",
+      "statement": "Remove one possible starting condition from the bounded density test.",
+      "declarations": [
+        "tinyMember",
+        "visible"
+      ],
+      "id": "F9.5.28.1"
+    },
+    {
+      "section": "5.28",
+      "kind": "solution",
+      "statement": "The visible point witnesses internal density while the missing point obstructs external density.",
+      "declarations": [
+        "lost_start"
+      ],
+      "id": "F9.5.28.2"
+    },
+    {
+      "section": "5.29",
+      "kind": "theorem",
+      "statement": "One filter meets all internally dense requests from the externally encoded ground collection.",
+      "declarations": [
+        "generic_over_structure"
+      ],
+      "id": "F9.5.29.1"
+    },
+    {
+      "section": "6.1",
+      "kind": "definition",
+      "statement": "A small pre-set presents a collection by an indexed family of child presentations.",
+      "declarations": [
+        "Display"
+      ],
+      "id": "F9.6.1.1"
+    },
+    {
+      "section": "6.1",
+      "kind": "example",
+      "statement": "The unique index of a one-child display witnesses membership of the empty set.",
+      "declarations": [
+        "oneDisplay",
+        "one_has_empty"
+      ],
+      "id": "F9.6.1.2"
+    },
+    {
+      "section": "6.2",
+      "kind": "example",
+      "statement": "A repeated empty member does not change the extensional value.",
+      "declarations": [
+        "twiceDisplay",
+        "repeat_empty"
+      ],
+      "id": "F9.6.2.1"
+    },
+    {
+      "section": "6.3",
+      "kind": "definition",
+      "statement": "A node label packages the edge type and condition labels for a well-founded tree.",
+      "declarations": [
+        "Layout",
+        "NameTree",
+        "guarded"
+      ],
+      "id": "F9.6.3.1"
+    },
+    {
+      "section": "6.3",
+      "kind": "example",
+      "statement": "The empty family of children forms a leaf for every type of conditions.",
+      "declarations": [
+        "leaf",
+        "leaf_exists"
+      ],
+      "id": "F9.6.3.2"
+    },
+    {
+      "section": "6.4",
+      "kind": "definition",
+      "statement": "Evaluate the tree recursively by retaining the subtype of selected edges.",
+      "declarations": [
+        "readName"
+      ],
+      "id": "F9.6.4.1"
+    },
+    {
+      "section": "6.4",
+      "kind": "lemma",
+      "statement": "The evaluation equation restricts the child values to the indices with selected guards.",
+      "declarations": [
+        "read_guarded"
+      ],
+      "id": "F9.6.4.2"
+    },
+    {
+      "section": "6.5",
+      "kind": "theorem",
+      "statement": "Membership is equivalent to an edge with a selected guard and an equivalent child value.",
+      "declarations": [
+        "mem_read"
+      ],
+      "id": "F9.6.5.1"
+    },
+    {
+      "section": "6.6",
+      "kind": "proposition",
+      "statement": "The value is empty precisely when every guard is rejected.",
+      "declarations": [
+        "read_empty"
+      ],
+      "id": "F9.6.6.1"
+    },
+    {
+      "section": "6.6",
+      "kind": "boundary",
+      "statement": "The leaf has empty value for every predicate.",
+      "declarations": [
+        "leaf_value"
+      ],
+      "id": "F9.6.6.2"
+    },
+    {
+      "section": "6.7",
+      "kind": "example",
+      "statement": "A single edge over a leaf tests selection of its guard.",
+      "declarations": [
+        "signal",
+        "signal_test"
+      ],
+      "id": "F9.6.7.1"
+    },
+    {
+      "section": "6.8",
+      "kind": "exercise",
+      "statement": "Ask whether all one-edge readings determine the selection predicate.",
+      "declarations": [
+        "signal_separates"
+      ],
+      "id": "F9.6.8.1"
+    },
+    {
+      "section": "6.8",
+      "kind": "solution",
+      "statement": "Membership of the empty set recovers the predicate pointwise and equality gives the converse.",
+      "declarations": [
+        "signal_separates"
+      ],
+      "id": "F9.6.8.2"
+    },
+    {
+      "section": "6.9",
+      "kind": "exercise",
+      "statement": "Construct a two-edge name testing a disjunction, including coincident guards.",
+      "declarations": [
+        "eitherSignal"
+      ],
+      "id": "F9.6.9.1"
+    },
+    {
+      "section": "6.9",
+      "kind": "solution",
+      "statement": "A Boolean edge witness chooses exactly the corresponding alternative.",
+      "declarations": [
+        "either_test"
+      ],
+      "id": "F9.6.9.2"
+    },
+    {
+      "section": "6.10",
+      "kind": "theorem",
+      "statement": "The tree induction rule gives structural induction on all immediate child names.",
+      "declarations": [
+        "name_induction"
+      ],
+      "id": "F9.6.10.1"
+    },
+    {
+      "section": "6.11",
+      "kind": "definition",
+      "statement": "A recursive guard restriction tests the current edge labels and all child trees.",
+      "declarations": [
+        "usesOnly"
+      ],
+      "id": "F9.6.11.1"
+    },
+    {
+      "section": "6.11",
+      "kind": "lemma",
+      "statement": "The restriction on a constructor is equivalent to its two families of tests.",
+      "declarations": [
+        "uses_node"
+      ],
+      "id": "F9.6.11.2"
+    },
+    {
+      "section": "6.11",
+      "kind": "boundary",
+      "statement": "A leaf satisfies every guard restriction by empty elimination.",
+      "declarations": [
+        "uses_leaf"
+      ],
+      "id": "F9.6.11.3"
+    },
+    {
+      "section": "6.12",
+      "kind": "theorem",
+      "statement": "Agreement at every occurrence of a guard suffices for equivalent readings.",
+      "declarations": [
+        "read_local"
+      ],
+      "id": "F9.6.12.1"
+    },
+    {
+      "section": "6.13",
+      "kind": "exercise",
+      "statement": "Find a tree in which two selectors differ on a guard hidden below the root.",
+      "declarations": [
+        "hidden"
+      ],
+      "id": "F9.6.13.1"
+    },
+    {
+      "section": "6.13",
+      "kind": "solution",
+      "statement": "A rejected root edge prevents the difference at its child from affecting evaluation.",
+      "declarations": [
+        "hidden_difference"
+      ],
+      "id": "F9.6.13.2"
+    },
+    {
+      "section": "6.13",
+      "kind": "boundary",
+      "statement": "For a one-edge signal, equivalence forces agreement on its guard.",
+      "declarations": [
+        "single_agreement"
+      ],
+      "id": "F9.6.13.3"
+    },
+    {
+      "section": "6.14",
+      "kind": "definition",
+      "statement": "Translate each guard and retain all child indices, even under a noninjective map.",
+      "declarations": [
+        "relabelName"
+      ],
+      "id": "F9.6.14.1"
+    },
+    {
+      "section": "6.14",
+      "kind": "lemma",
+      "statement": "At a node the new guard function is a composite and each child is relabelled recursively.",
+      "declarations": [
+        "relabel_node"
+      ],
+      "id": "F9.6.14.2"
+    },
+    {
+      "section": "6.15",
+      "kind": "theorem",
+      "statement": "Reading after relabelling agrees up to equivalence with pulling the selector back.",
+      "declarations": [
+        "read_relabel"
+      ],
+      "id": "F9.6.15.1"
+    },
+    {
+      "section": "6.16",
+      "kind": "proposition",
+      "statement": "Two successive translations agree as trees with the translation by the composite.",
+      "declarations": [
+        "relabel_comp"
+      ],
+      "id": "F9.6.16.1"
+    },
+    {
+      "section": "6.17",
+      "kind": "corollary",
+      "statement": "Local agreement along a guard map gives equivalent readings of the original and translated trees.",
+      "declarations": [
+        "read_transport"
+      ],
+      "id": "F9.6.17.1"
+    },
+    {
+      "section": "6.18",
+      "kind": "lemma",
+      "statement": "An old member persists when selected edges persist and their child values stay equivalent.",
+      "declarations": [
+        "retain_members"
+      ],
+      "id": "F9.6.18.1"
+    },
+    {
+      "section": "6.19",
+      "kind": "corollary",
+      "statement": "Selector extension preserves membership for a family of leaf children.",
+      "declarations": [
+        "retain_leaves"
+      ],
+      "id": "F9.6.19.1"
+    },
+    {
+      "section": "6.20",
+      "kind": "exercise",
+      "statement": "Seek a pair of nested selections for which a root member disappears.",
+      "declarations": [
+        "member_can_disappear"
+      ],
+      "id": "F9.6.20.1"
+    },
+    {
+      "section": "6.20",
+      "kind": "solution",
+      "statement": "Selecting the inner guard changes the value behind the only root edge and loses empty-set membership.",
+      "declarations": [
+        "member_can_disappear"
+      ],
+      "id": "F9.6.20.2"
+    },
+    {
+      "section": "6.21",
+      "kind": "definition",
+      "statement": "Unpack the root layout into its slot type, labels and children.",
+      "declarations": [
+        "slots",
+        "labelAt",
+        "childAt"
+      ],
+      "id": "F9.6.21.1"
+    },
+    {
+      "section": "6.21",
+      "kind": "definition",
+      "statement": "A direct subname is a child in some slot.",
+      "declarations": [
+        "Subname"
+      ],
+      "id": "F9.6.21.2"
+    },
+    {
+      "section": "6.21",
+      "kind": "theorem",
+      "statement": "Every name is accessible for the direct subname relation.",
+      "declarations": [
+        "subname_wf"
+      ],
+      "id": "F9.6.21.3"
+    },
+    {
+      "section": "6.22",
+      "kind": "definition",
+      "statement": "Form the set value as the equivalence class of the selected display.",
+      "declarations": [
+        "value"
+      ],
+      "id": "F9.6.22.1"
+    },
+    {
+      "section": "6.22",
+      "kind": "lemma",
+      "statement": "Membership of a set in the quotient value has an active slot and a child value equal to that set.",
+      "declarations": [
+        "value_mem"
+      ],
+      "id": "F9.6.22.2"
+    },
+    {
+      "section": "6.23",
+      "kind": "theorem",
+      "statement": "The recursive membership rule determines the evaluator uniquely.",
+      "declarations": [
+        "valuation_unique"
+      ],
+      "id": "F9.6.23.1"
+    },
+    {
+      "section": "6.24",
+      "kind": "definition",
+      "statement": "The one-slot constructor guards a child by a single label.",
+      "declarations": [
+        "gate"
+      ],
+      "id": "F9.6.24.1"
+    },
+    {
+      "section": "6.24",
+      "kind": "boundary",
+      "statement": "The quotient at a leaf has empty value for every predicate.",
+      "declarations": [
+        "blank_value"
+      ],
+      "id": "F9.6.24.2"
+    },
+    {
+      "section": "6.24",
+      "kind": "lemma",
+      "statement": "A gate contributes exactly the value of its child when active.",
+      "declarations": [
+        "gate_mem"
+      ],
+      "id": "F9.6.24.3"
+    },
+    {
+      "section": "6.25",
+      "kind": "calculation",
+      "statement": "Evaluation of an active gate gives a singleton.",
+      "declarations": [
+        "gate_on"
+      ],
+      "id": "F9.6.25.1"
+    },
+    {
+      "section": "6.25",
+      "kind": "calculation",
+      "statement": "Failure of the guard makes the value empty.",
+      "declarations": [
+        "gate_off"
+      ],
+      "id": "F9.6.25.2"
+    },
+    {
+      "section": "6.25",
+      "kind": "corollary",
+      "statement": "An active child cannot have the same value as its parent.",
+      "declarations": [
+        "active_child_ne"
+      ],
+      "id": "F9.6.25.3"
+    },
+    {
+      "section": "6.26",
+      "kind": "corollary",
+      "statement": "Lifting a filter along a dense map preserves evaluations of relabelled source names.",
+      "declarations": [
+        "lift_evaluation"
+      ],
+      "id": "F9.6.26.1"
+    },
+    {
+      "section": "6.27",
+      "kind": "example",
+      "statement": "Nest the two gates around an empty child.",
+      "declarations": [
+        "nestedGate"
+      ],
+      "id": "F9.6.27.1"
+    },
+    {
+      "section": "6.27",
+      "kind": "calculation",
+      "statement": "The active outer and inactive inner gate give the empty set as a member.",
+      "declarations": [
+        "lost_member"
+      ],
+      "id": "F9.6.27.2"
+    },
+    {
+      "section": "6.27",
+      "kind": "counterexample",
+      "statement": "Activating the inner gate removes that member regardless of outer activity.",
+      "declarations": [
+        "lost_member"
+      ],
+      "id": "F9.6.27.3"
+    },
+    {
+      "section": "6.28",
+      "kind": "exercise",
+      "statement": "Find properly increasing filters that do not yield increasing values.",
+      "declarations": [
+        "increasing_filters"
+      ],
+      "id": "F9.6.28.1"
+    },
+    {
+      "section": "6.28",
+      "kind": "solution",
+      "statement": "The whole family in the reversed natural order is directed by addition and strictly contains the zero filter.",
+      "declarations": [
+        "increasing_filters"
+      ],
+      "id": "F9.6.28.2"
+    },
+    {
+      "section": "6.28",
+      "kind": "counterexample",
+      "statement": "The guards zero and one witness failure of inclusion of the two evaluations.",
+      "declarations": [
+        "increasing_filters"
+      ],
+      "id": "F9.6.28.3"
+    },
+    {
+      "section": "7.1",
+      "kind": "lemma",
+      "statement": "Membership in a presented set is equivalent to equality with the class of an indexed entry.",
+      "declarations": [
+        "family_mem"
+      ],
+      "id": "F9.7.1.1"
+    },
+    {
+      "section": "7.2",
+      "kind": "construction",
+      "statement": "Attach one fixed label at every slot of a pre-set tree.",
+      "declarations": [
+        "constantTree"
+      ],
+      "id": "F9.7.2.1"
+    },
+    {
+      "section": "7.2",
+      "kind": "theorem",
+      "statement": "An accepted common label recovers the class of every pre-set presentation.",
+      "declarations": [
+        "constant_value"
+      ],
+      "id": "F9.7.2.2"
+    },
+    {
+      "section": "7.3",
+      "kind": "definition",
+      "statement": "Use a chosen representative to define the check name of an extensional set.",
+      "declarations": [
+        "checkName"
+      ],
+      "id": "F9.7.3.1"
+    },
+    {
+      "section": "7.3",
+      "kind": "theorem",
+      "statement": "Evaluating an accepted check name gives the original set.",
+      "declarations": [
+        "check_eval"
+      ],
+      "id": "F9.7.3.2"
+    },
+    {
+      "section": "7.3",
+      "kind": "corollary",
+      "statement": "Check names with a fixed guard are injective by evaluation at the universal predicate.",
+      "declarations": [
+        "check_injective"
+      ],
+      "id": "F9.7.3.3"
+    },
+    {
+      "section": "7.3",
+      "kind": "corollary",
+      "statement": "Membership between evaluated checks agrees with original membership under the guard.",
+      "declarations": [
+        "check_mem"
+      ],
+      "id": "F9.7.3.4"
+    },
+    {
+      "section": "7.4",
+      "kind": "exercise",
+      "statement": "Determine the effect of rejecting a common check guard.",
+      "declarations": [
+        "check_inactive",
+        "check_failure"
+      ],
+      "id": "F9.7.4.1"
+    },
+    {
+      "section": "7.4",
+      "kind": "solution",
+      "statement": "A rejected guard collapses the entire check value to the empty set.",
+      "declarations": [
+        "check_inactive"
+      ],
+      "id": "F9.7.4.2"
+    },
+    {
+      "section": "7.4",
+      "kind": "counterexample",
+      "statement": "The singleton of the empty set fails recovery for a rejected guard.",
+      "declarations": [
+        "check_failure"
+      ],
+      "id": "F9.7.4.3"
+    },
+    {
+      "section": "7.5",
+      "kind": "lemma",
+      "statement": "Every forcing filter accepts any greatest element.",
+      "declarations": [
+        "greatest_active"
+      ],
+      "id": "F9.7.5.1"
+    },
+    {
+      "section": "7.5",
+      "kind": "alternative",
+      "statement": "Replace every slot with copies indexed by all possible labels.",
+      "declarations": [
+        "everywhere"
+      ],
+      "id": "F9.7.5.2"
+    },
+    {
+      "section": "7.5",
+      "kind": "alternative proof",
+      "statement": "One accepted label suffices to evaluate the replicated tree to the original class.",
+      "declarations": [
+        "everywhere_value"
+      ],
+      "id": "F9.7.5.3"
+    },
+    {
+      "section": "7.6",
+      "kind": "definition",
+      "statement": "Select proposed tags with independently guarded slots and a shared check guard.",
+      "declarations": [
+        "namedSelection"
+      ],
+      "id": "F9.7.6.1"
+    },
+    {
+      "section": "7.6",
+      "kind": "lemma",
+      "statement": "Membership characterizes the image of the active indices under the tag map.",
+      "declarations": [
+        "selection_mem"
+      ],
+      "id": "F9.7.6.2"
+    },
+    {
+      "section": "7.7",
+      "kind": "definition",
+      "statement": "Index by all conditions with the identity label to define the generic name.",
+      "declarations": [
+        "genericName"
+      ],
+      "id": "F9.7.7.1"
+    },
+    {
+      "section": "7.7",
+      "kind": "theorem",
+      "statement": "Injective tags and an active guard identify each accepted label by set membership.",
+      "declarations": [
+        "read_generic"
+      ],
+      "id": "F9.7.7.2"
+    },
+    {
+      "section": "7.8",
+      "kind": "exercise",
+      "statement": "Test for false positives and prove uniqueness of the recovered predicate.",
+      "declarations": [
+        "tag_collision",
+        "distinguish_filters"
+      ],
+      "id": "F9.7.8.1"
+    },
+    {
+      "section": "7.8",
+      "kind": "counterexample",
+      "statement": "A constant tag for zero and one makes a rejected condition appear accepted.",
+      "declarations": [
+        "tag_collision"
+      ],
+      "id": "F9.7.8.2"
+    },
+    {
+      "section": "7.8",
+      "kind": "solution",
+      "statement": "Equal generic values for a common active guard and injective tags identify the predicates.",
+      "declarations": [
+        "distinguish_filters"
+      ],
+      "id": "F9.7.8.3"
+    },
+    {
+      "section": "7.9",
+      "kind": "definition",
+      "statement": "Decode any set by testing the tags of individual conditions.",
+      "declarations": [
+        "decodedFamily"
+      ],
+      "id": "F9.7.9.1"
+    },
+    {
+      "section": "7.9",
+      "kind": "theorem",
+      "statement": "Realize a relative generic filter through the seed with exact recovery from the generic name.",
+      "declarations": [
+        "generic_realization"
+      ],
+      "id": "F9.7.9.2"
+    },
+    {
+      "section": "7.10",
+      "kind": "construction",
+      "statement": "Use successive nested singletons for numerical tags.",
+      "declarations": [
+        "numeral"
+      ],
+      "id": "F9.7.10.1"
+    },
+    {
+      "section": "7.10",
+      "kind": "boundary",
+      "statement": "Each successor tag has a member and differs from the empty tag.",
+      "declarations": [
+        "numeral_nonzero"
+      ],
+      "id": "F9.7.10.2"
+    },
+    {
+      "section": "7.10",
+      "kind": "theorem",
+      "statement": "Singleton cancellation and the zero case yield injectivity of the numeral tags.",
+      "declarations": [
+        "numeral_injective"
+      ],
+      "id": "F9.7.10.3"
+    },
+    {
+      "section": "7.11",
+      "kind": "construction",
+      "statement": "Assign a set to a condition via its natural number encoding.",
+      "declarations": [
+        "codeTag"
+      ],
+      "id": "F9.7.11.1"
+    },
+    {
+      "section": "7.11",
+      "kind": "lemma",
+      "statement": "Injectivity survives composition of the encoder and the nested singletons.",
+      "declarations": [
+        "codeTag_injective"
+      ],
+      "id": "F9.7.11.2"
+    },
+    {
+      "section": "7.11",
+      "kind": "application",
+      "statement": "An encodable preorder with a greatest condition admits the explicit generic membership test.",
+      "declarations": [
+        "read_encoded"
+      ],
+      "id": "F9.7.11.3"
+    },
+    {
+      "section": "7.12",
+      "kind": "definition",
+      "statement": "Index a slot by a position and a condition certifying true there.",
+      "declarations": [
+        "BitSlot"
+      ],
+      "id": "F9.7.12.1"
+    },
+    {
+      "section": "7.12",
+      "kind": "construction",
+      "statement": "Use the empty record to protect the numeral tags of on positions.",
+      "declarations": [
+        "onesName"
+      ],
+      "id": "F9.7.12.2"
+    },
+    {
+      "section": "7.12",
+      "kind": "lemma",
+      "statement": "Membership of a numeral is witnessed by an accepted record forcing true at that position.",
+      "declarations": [
+        "ones_test"
+      ],
+      "id": "F9.7.12.3"
+    },
+    {
+      "section": "7.13",
+      "kind": "construction",
+      "statement": "Form the observation through a given position from an initial segment of the branch.",
+      "declarations": [
+        "observe"
+      ],
+      "id": "F9.7.13.1"
+    },
+    {
+      "section": "7.13",
+      "kind": "calculation",
+      "statement": "This observation fits the branch and displays the requested position.",
+      "declarations": [
+        "observe_spec"
+      ],
+      "id": "F9.7.13.2"
+    },
+    {
+      "section": "7.13",
+      "kind": "theorem",
+      "statement": "Read membership at the branch by applying the forcing assertion to that branch.",
+      "declarations": [
+        "bit_read"
+      ],
+      "id": "F9.7.13.3"
+    },
+    {
+      "section": "7.13",
+      "kind": "converse",
+      "statement": "An on bit supplies a witnessing observation via the finite decision criterion.",
+      "declarations": [
+        "bit_read"
+      ],
+      "id": "F9.7.13.4"
+    },
+    {
+      "section": "7.14",
+      "kind": "exercise",
+      "statement": "Recover the branch and prove uniqueness from the value of the on-position name.",
+      "declarations": [
+        "decodeBits",
+        "read_back",
+        "different_sets"
+      ],
+      "id": "F9.7.14.1"
+    },
+    {
+      "section": "7.14",
+      "kind": "definition",
+      "statement": "Decode an arbitrary set by classical membership tests on all numeral tags.",
+      "declarations": [
+        "decodeBits"
+      ],
+      "id": "F9.7.14.2"
+    },
+    {
+      "section": "7.14",
+      "kind": "solution",
+      "statement": "Decoding after evaluation returns the branch in both Boolean cases.",
+      "declarations": [
+        "read_back"
+      ],
+      "id": "F9.7.14.3"
+    },
+    {
+      "section": "7.14",
+      "kind": "corollary",
+      "statement": "Apply the left inverse to prove that distinct branches give different sets.",
+      "declarations": [
+        "different_sets"
+      ],
+      "id": "F9.7.14.4"
+    },
+    {
+      "section": "7.15",
+      "kind": "exercise",
+      "statement": "Avoid a sequence of arbitrary sets and identify the decoding on unbounded filters.",
+      "declarations": [
+        "escape_sets",
+        "recover_ones"
+      ],
+      "id": "F9.7.15.1"
+    },
+    {
+      "section": "7.15",
+      "kind": "solution",
+      "statement": "Escape the list of decoded branches through an arbitrary prescribed prefix.",
+      "declarations": [
+        "escape_sets"
+      ],
+      "id": "F9.7.15.2"
+    },
+    {
+      "section": "7.15",
+      "kind": "solution",
+      "statement": "For an unbounded filter decoding agrees with reconstruction by long witnesses.",
+      "declarations": [
+        "recover_ones"
+      ],
+      "id": "F9.7.15.3"
+    },
+    {
+      "section": "8.1",
+      "kind": "definition",
+      "statement": "An ordered pair of names indexes the atomic questions.",
+      "declarations": [
+        "NamePair"
+      ],
+      "id": "F9.8.1.1"
+    },
+    {
+      "section": "8.1",
+      "kind": "definition",
+      "statement": "Replace one argument by a child and optionally exchange the resulting pair.",
+      "declarations": [
+        "Descends"
+      ],
+      "id": "F9.8.1.2"
+    },
+    {
+      "section": "8.1",
+      "kind": "lemma",
+      "statement": "Exchanging the output pair preserves the descent relation.",
+      "declarations": [
+        "descends_swap"
+      ],
+      "id": "F9.8.1.3"
+    },
+    {
+      "section": "8.2",
+      "kind": "definition",
+      "statement": "Readiness records accessibility of a pair in both orders.",
+      "declarations": [
+        "ReadyPair"
+      ],
+      "id": "F9.8.2.1"
+    },
+    {
+      "section": "8.2",
+      "kind": "lemma",
+      "statement": "Readiness at left and right children covers all four kinds of predecessors.",
+      "declarations": [
+        "acc_pair"
+      ],
+      "id": "F9.8.2.2"
+    },
+    {
+      "section": "8.3",
+      "kind": "lemma",
+      "statement": "The accessibility step can be used twice to establish readiness at a pair.",
+      "declarations": [
+        "ready_step"
+      ],
+      "id": "F9.8.3.1"
+    },
+    {
+      "section": "8.3",
+      "kind": "theorem",
+      "statement": "Nested induction gives well-founded descent with exchanges after a child step.",
+      "declarations": [
+        "pair_wf"
+      ],
+      "id": "F9.8.3.2"
+    },
+    {
+      "section": "8.4",
+      "kind": "exercise",
+      "statement": "Identify why a recursive comparison requires a genuine child step.",
+      "declarations": [
+        "exchange_only_fails",
+        "child_left",
+        "child_right"
+      ],
+      "id": "F9.8.4.1"
+    },
+    {
+      "section": "8.4",
+      "kind": "counterexample",
+      "statement": "Exchange alone has a self-loop at a pair of leaves.",
+      "declarations": [
+        "exchange_only_fails"
+      ],
+      "id": "F9.8.4.2"
+    },
+    {
+      "section": "8.4",
+      "kind": "solution",
+      "statement": "A slot witnesses an ordinary left or right descent.",
+      "declarations": [
+        "child_left",
+        "child_right"
+      ],
+      "id": "F9.8.4.3"
+    },
+    {
+      "section": "8.5",
+      "kind": "definition",
+      "statement": "A pair of predicates answers the two atomic questions at every condition.",
+      "declarations": [
+        "Answers"
+      ],
+      "id": "F9.8.5.1"
+    },
+    {
+      "section": "8.5",
+      "kind": "definition",
+      "statement": "The membership step tests the local supply of labelled equality witnesses.",
+      "declarations": [
+        "memberStep"
+      ],
+      "id": "F9.8.5.2"
+    },
+    {
+      "section": "8.6",
+      "kind": "definition",
+      "statement": "The equality step checks membership in both directions under joint bounds.",
+      "declarations": [
+        "equalStep"
+      ],
+      "id": "F9.8.6.1"
+    },
+    {
+      "section": "8.6",
+      "kind": "construction",
+      "statement": "Use the established descent relation to compute both answers simultaneously.",
+      "declarations": [
+        "atomic"
+      ],
+      "id": "F9.8.6.2"
+    },
+    {
+      "section": "8.7",
+      "kind": "definition",
+      "statement": "Project the membership and equality predicates from the fixed point.",
+      "declarations": [
+        "ForcedMem",
+        "ForcedEq"
+      ],
+      "id": "F9.8.7.1"
+    },
+    {
+      "section": "8.7",
+      "kind": "theorem",
+      "statement": "The first projection satisfies the dense witness equation.",
+      "declarations": [
+        "mem_clause"
+      ],
+      "id": "F9.8.7.2"
+    },
+    {
+      "section": "8.8",
+      "kind": "exercise",
+      "statement": "Derive symmetry using just the fixed point and the exchange of two requirements.",
+      "declarations": [
+        "eq_clause",
+        "forced_symm"
+      ],
+      "id": "F9.8.8.1"
+    },
+    {
+      "section": "8.8",
+      "kind": "solution",
+      "statement": "The second projection satisfies the two-sided membership equation.",
+      "declarations": [
+        "eq_clause"
+      ],
+      "id": "F9.8.8.2"
+    },
+    {
+      "section": "8.8",
+      "kind": "corollary",
+      "statement": "Forced equality is symmetric by switching the two universal tests.",
+      "declarations": [
+        "forced_symm"
+      ],
+      "id": "F9.8.8.3"
+    },
+    {
+      "section": "8.9",
+      "kind": "lemma",
+      "statement": "Forced membership persists under strengthening.",
+      "declarations": [
+        "mem_persistent"
+      ],
+      "id": "F9.8.9.1"
+    },
+    {
+      "section": "8.9",
+      "kind": "lemma",
+      "statement": "Forced equality persists under strengthening on either family of slots.",
+      "declarations": [
+        "eq_persistent"
+      ],
+      "id": "F9.8.9.2"
+    },
+    {
+      "section": "8.10",
+      "kind": "exercise",
+      "statement": "Test whether membership forced densely below a condition is forced there.",
+      "declarations": [
+        "mem_dense_iff"
+      ],
+      "id": "F9.8.10.1"
+    },
+    {
+      "section": "8.10",
+      "kind": "solution",
+      "statement": "Two successive refinements compose to produce the original slot witness.",
+      "declarations": [
+        "mem_closure"
+      ],
+      "id": "F9.8.10.2"
+    },
+    {
+      "section": "8.10",
+      "kind": "converse",
+      "statement": "Persistence supplies the dense family of forcing conditions.",
+      "declarations": [
+        "mem_dense_iff"
+      ],
+      "id": "F9.8.10.3"
+    },
+    {
+      "section": "8.11",
+      "kind": "theorem",
+      "statement": "Local density of forced equality suffices for forced equality at the base.",
+      "declarations": [
+        "eq_closure"
+      ],
+      "id": "F9.8.11.1"
+    },
+    {
+      "section": "8.12",
+      "kind": "lemma",
+      "statement": "A fixed slot, a label bound and a forced equality give forced membership.",
+      "declarations": [
+        "slot_witness"
+      ],
+      "id": "F9.8.12.1"
+    },
+    {
+      "section": "8.12",
+      "kind": "theorem",
+      "statement": "All conditions force each name to equal itself by induction on that name.",
+      "declarations": [
+        "forced_refl"
+      ],
+      "id": "F9.8.12.2"
+    },
+    {
+      "section": "8.12",
+      "kind": "corollary",
+      "statement": "A condition below a label forces membership of the corresponding child.",
+      "declarations": [
+        "forced_child"
+      ],
+      "id": "F9.8.12.3"
+    },
+    {
+      "section": "8.13",
+      "kind": "exercise",
+      "statement": "Characterize the names forced equal to the empty name.",
+      "declarations": [
+        "empty_target",
+        "forced_empty_iff"
+      ],
+      "id": "F9.8.13.1"
+    },
+    {
+      "section": "8.13",
+      "kind": "boundary",
+      "statement": "No condition can force a member into a tree with no slots.",
+      "declarations": [
+        "empty_target"
+      ],
+      "id": "F9.8.13.2"
+    },
+    {
+      "section": "8.13",
+      "kind": "solution",
+      "statement": "Forced emptiness is equivalent to incompatibility with every slot label.",
+      "declarations": [
+        "forced_empty_iff"
+      ],
+      "id": "F9.8.13.3"
+    },
+    {
+      "section": "8.14",
+      "kind": "specialization",
+      "statement": "A gate is forced empty exactly under incompatibility with its guard.",
+      "declarations": [
+        "gate_empty_iff"
+      ],
+      "id": "F9.8.14.1"
+    },
+    {
+      "section": "8.14",
+      "kind": "theorem",
+      "statement": "Under the guard, forced membership in the gate is forced equality with its child.",
+      "declarations": [
+        "gate_mem_iff"
+      ],
+      "id": "F9.8.14.2"
+    },
+    {
+      "section": "8.15",
+      "kind": "exercise",
+      "statement": "Compare equality of two gates to that of their children below both guards.",
+      "declarations": [
+        "active_gates_iff"
+      ],
+      "id": "F9.8.15.1"
+    },
+    {
+      "section": "8.15",
+      "kind": "solution",
+      "statement": "The two membership tests cancel the active gates using persistence and symmetry.",
+      "declarations": [
+        "active_gates_iff"
+      ],
+      "id": "F9.8.15.2"
+    },
+    {
+      "section": "8.16",
+      "kind": "definition",
+      "statement": "Reachability below a base asks for compatibility with every strengthening.",
+      "declarations": [
+        "ReachableBelow"
+      ],
+      "id": "F9.8.16.1"
+    },
+    {
+      "section": "8.16",
+      "kind": "theorem",
+      "statement": "Reachability is exactly the criterion for forced membership of a child in its gate.",
+      "declarations": [
+        "gate_self_iff"
+      ],
+      "id": "F9.8.16.2"
+    },
+    {
+      "section": "8.17",
+      "kind": "exercise",
+      "statement": "Find a failure of atomic soundness for an unrestricted filter.",
+      "declarations": [
+        "delayed_guard",
+        "insufficient_filter"
+      ],
+      "id": "F9.8.17.1"
+    },
+    {
+      "section": "8.17",
+      "kind": "calculation",
+      "statement": "One is reachable below zero in the dual natural order although zero is not below one.",
+      "declarations": [
+        "delayed_guard"
+      ],
+      "id": "F9.8.17.2"
+    },
+    {
+      "section": "8.17",
+      "kind": "solution",
+      "statement": "The filter at zero misses a forced gate member after evaluation.",
+      "declarations": [
+        "insufficient_filter"
+      ],
+      "id": "F9.8.17.3"
+    },
+    {
+      "section": "8.18",
+      "kind": "definition",
+      "statement": "A matching condition selects a slot and forces the required equality there.",
+      "declarations": [
+        "MatchSet"
+      ],
+      "id": "F9.8.18.1"
+    },
+    {
+      "section": "8.18",
+      "kind": "equivalence",
+      "statement": "Forced membership is equivalent to local density of the match set.",
+      "declarations": [
+        "match_dense"
+      ],
+      "id": "F9.8.18.2"
+    },
+    {
+      "section": "8.18",
+      "kind": "lemma",
+      "statement": "Match sets are closed under strengthening.",
+      "declarations": [
+        "match_open"
+      ],
+      "id": "F9.8.18.3"
+    },
+    {
+      "section": "8.19",
+      "kind": "proposition",
+      "statement": "A filter through the base meeting the dense escape test supplies an active slot and a forced equality inside the filter.",
+      "declarations": [
+        "realize_match"
+      ],
+      "id": "F9.8.19.1"
+    },
+    {
+      "section": "8.20",
+      "kind": "definition",
+      "statement": "Closure requires all direct children of each name to remain in the collection.",
+      "declarations": [
+        "ClosedNames"
+      ],
+      "id": "F9.8.20.1"
+    },
+    {
+      "section": "8.20",
+      "kind": "definition",
+      "statement": "Membership truth compares a forcing witness inside the filter with membership of values.",
+      "declarations": [
+        "MemTruth"
+      ],
+      "id": "F9.8.20.2"
+    },
+    {
+      "section": "8.20",
+      "kind": "definition",
+      "statement": "Equality truth compares an internal forcing witness with equality of values.",
+      "declarations": [
+        "EqTruth"
+      ],
+      "id": "F9.8.20.3"
+    },
+    {
+      "section": "8.20",
+      "kind": "definition",
+      "statement": "The simultaneous induction assertion includes both equivalences.",
+      "declarations": [
+        "BothTruth"
+      ],
+      "id": "F9.8.20.4"
+    },
+    {
+      "section": "8.21",
+      "kind": "lemma",
+      "statement": "Failure to force membership admits a strengthening below which no condition forces membership.",
+      "declarations": [
+        "persistent_failure"
+      ],
+      "id": "F9.8.21.1"
+    },
+    {
+      "section": "8.22",
+      "kind": "exercise",
+      "statement": "A counterexample slot has a label bound and a persistent failure of membership.",
+      "declarations": [
+        "CounterSlot"
+      ],
+      "id": "F9.8.22.1"
+    },
+    {
+      "section": "8.22",
+      "kind": "solution",
+      "statement": "A counterexample slot excludes equality at every strengthening.",
+      "declarations": [
+        "counter_excludes"
+      ],
+      "id": "F9.8.22.2"
+    },
+    {
+      "section": "8.23",
+      "kind": "definition",
+      "statement": "The equality test admits equality witnesses or a counterexample slot on either side.",
+      "declarations": [
+        "EqualityTest"
+      ],
+      "id": "F9.8.23.1"
+    },
+    {
+      "section": "8.23",
+      "kind": "lemma",
+      "statement": "Absence of left counterexamples below the base gives the left equality clause.",
+      "declarations": [
+        "absence_of_counter"
+      ],
+      "id": "F9.8.23.2"
+    },
+    {
+      "section": "8.23",
+      "kind": "theorem",
+      "statement": "Every pair has a dense equality test.",
+      "declarations": [
+        "equality_test_dense"
+      ],
+      "id": "F9.8.23.3"
+    },
+    {
+      "section": "8.24",
+      "kind": "definition",
+      "statement": "The atomic family consists of equality tests and all localized match requests for pairs in a collection.",
+      "declarations": [
+        "AtomicTests"
+      ],
+      "id": "F9.8.24.1"
+    },
+    {
+      "section": "8.24",
+      "kind": "lemma",
+      "statement": "Relative genericity supplies an active match from a forcing witness in the filter.",
+      "declarations": [
+        "selected_match"
+      ],
+      "id": "F9.8.24.2"
+    },
+    {
+      "section": "8.25",
+      "kind": "proposition",
+      "statement": "Equality soundness on smaller pairs gives membership soundness with a selected slot.",
+      "declarations": [
+        "membership_sound"
+      ],
+      "id": "F9.8.25.1"
+    },
+    {
+      "section": "8.26",
+      "kind": "exercise",
+      "statement": "Find a forcing witness from membership of values without another dense request.",
+      "declarations": [
+        "membership_truth"
+      ],
+      "id": "F9.8.26.1"
+    },
+    {
+      "section": "8.26",
+      "kind": "solution",
+      "statement": "Refine the accepted slot label with the supplied equality witness and apply the slot rule.",
+      "declarations": [
+        "membership_truth"
+      ],
+      "id": "F9.8.26.2"
+    },
+    {
+      "section": "8.27",
+      "kind": "lemma",
+      "statement": "Forced equality gives one inclusion of values by a common refinement inside the filter.",
+      "declarations": [
+        "inclusion_sound"
+      ],
+      "id": "F9.8.27.1"
+    },
+    {
+      "section": "8.27",
+      "kind": "proposition",
+      "statement": "Both inclusions give equality of values by extensionality.",
+      "declarations": [
+        "equality_sound"
+      ],
+      "id": "F9.8.27.2"
+    },
+    {
+      "section": "8.28",
+      "kind": "lemma",
+      "statement": "Equality of values and truth for smaller membership statements exclude a counterexample slot.",
+      "declarations": [
+        "exclude_counter"
+      ],
+      "id": "F9.8.28.1"
+    },
+    {
+      "section": "8.29",
+      "kind": "exercise",
+      "statement": "Recover a condition in the generic filter forcing equality of two names with equal values.",
+      "declarations": [
+        "equality_truth"
+      ],
+      "id": "F9.8.29.1"
+    },
+    {
+      "section": "8.29",
+      "kind": "solution",
+      "statement": "A hit on the equality test must be a forcing witness after excluding the two counterexample cases.",
+      "declarations": [
+        "equality_truth"
+      ],
+      "id": "F9.8.29.2"
+    },
+    {
+      "section": "8.30",
+      "kind": "proposition",
+      "statement": "Three families of smaller equivalences imply the two equivalences at the current pair.",
+      "declarations": [
+        "truth_step"
+      ],
+      "id": "F9.8.30.1"
+    },
+    {
+      "section": "8.31",
+      "kind": "theorem",
+      "statement": "Both atomic truth equivalences hold for a closed collection and a filter generic for its atomic tests.",
+      "declarations": [
+        "atomic_truth"
+      ],
+      "id": "F9.8.31.1"
+    },
+    {
+      "section": "8.32",
+      "kind": "construction",
+      "statement": "Use two name indices and an optional base to encode the two kinds of atomic request.",
+      "declarations": [
+        "atomicRoster"
+      ],
+      "id": "F9.8.32.1"
+    },
+    {
+      "section": "8.32",
+      "kind": "theorem",
+      "statement": "This roster lists precisely the tests for the range of the supplied names.",
+      "declarations": [
+        "roster_tests"
+      ],
+      "id": "F9.8.32.2"
+    },
+    {
+      "section": "8.33",
+      "kind": "definition",
+      "statement": "Enough filters means availability of a relative generic filter through each condition.",
+      "declarations": [
+        "EnoughFilters"
+      ],
+      "id": "F9.8.33.1"
+    },
+    {
+      "section": "8.33",
+      "kind": "existence",
+      "statement": "External encodings of the names by indices and of the conditions give enough filters.",
+      "declarations": [
+        "encoded_filters"
+      ],
+      "id": "F9.8.33.2"
+    },
+    {
+      "section": "8.34",
+      "kind": "exercise",
+      "statement": "Derive local density of a persistent property from witnesses in every relative generic filter through the base.",
+      "declarations": [
+        "semantic_density"
+      ],
+      "id": "F9.8.34.1"
+    },
+    {
+      "section": "8.34",
+      "kind": "solution",
+      "statement": "Choose a filter through the requested strengthening and refine it with a witness inside this filter.",
+      "declarations": [
+        "semantic_density"
+      ],
+      "id": "F9.8.34.2"
+    },
+    {
+      "section": "8.35",
+      "kind": "theorem",
+      "statement": "Forced membership at a fixed base is equivalent to membership in every relevant evaluation through that base.",
+      "declarations": [
+        "mem_semantics"
+      ],
+      "id": "F9.8.35.1"
+    },
+    {
+      "section": "8.36",
+      "kind": "exercise",
+      "statement": "Characterize forced equality at a fixed base using all atomic generic filters through it.",
+      "declarations": [
+        "eq_semantics"
+      ],
+      "id": "F9.8.36.1"
+    },
+    {
+      "section": "8.36",
+      "kind": "solution",
+      "statement": "Persistence yields local density from varying witnesses and equality closure gives the assertion at the base.",
+      "declarations": [
+        "eq_semantics"
+      ],
+      "id": "F9.8.36.2"
+    },
+    {
+      "section": "8.37",
+      "kind": "theorem",
+      "statement": "Forced equality is transitive in a closed collection with enough filters.",
+      "declarations": [
+        "forced_trans"
+      ],
+      "id": "F9.8.37.1"
+    },
+    {
+      "section": "8.38",
+      "kind": "substitution",
+      "statement": "An equal name may replace the proposed member under the same semantic hypotheses.",
+      "declarations": [
+        "replace_member"
+      ],
+      "id": "F9.8.38.1"
+    },
+    {
+      "section": "8.38",
+      "kind": "substitution",
+      "statement": "An equal name may also replace the containing set at the same condition.",
+      "declarations": [
+        "replace_container"
+      ],
+      "id": "F9.8.38.2"
+    },
+    {
+      "section": "8.39",
+      "kind": "exercise",
+      "statement": "Exclude membership cycles of lengths one and two in a closed collection with enough filters.",
+      "declarations": [
+        "no_self_forcing",
+        "no_cycle"
+      ],
+      "id": "F9.8.39.1"
+    },
+    {
+      "section": "8.39",
+      "kind": "solution",
+      "statement": "A forced self-member would yield a set belonging to itself.",
+      "declarations": [
+        "no_self_forcing"
+      ],
+      "id": "F9.8.39.2"
+    },
+    {
+      "section": "8.39",
+      "kind": "solution",
+      "statement": "Two opposite memberships forced at the same condition contradict asymmetry in a single filter.",
+      "declarations": [
+        "no_cycle"
+      ],
+      "id": "F9.8.39.3"
+    },
+    {
+      "section": "8.40",
+      "kind": "example",
+      "statement": "List a leaf and a gate over that leaf by two Boolean indices.",
+      "declarations": [
+        "twoNames"
+      ],
+      "id": "F9.8.40.1"
+    },
+    {
+      "section": "8.40",
+      "kind": "lemma",
+      "statement": "The range of this two-entry family is closed under children.",
+      "declarations": [
+        "two_closed"
+      ],
+      "id": "F9.8.40.2"
+    },
+    {
+      "section": "8.41",
+      "kind": "corollary",
+      "statement": "For encodable conditions reachability is acceptance in every relative generic filter for the two names through the base.",
+      "declarations": [
+        "reach_semantics"
+      ],
+      "id": "F9.8.41.1"
+    },
+    {
+      "section": "8.42",
+      "kind": "exercise",
+      "statement": "Locate a dense request missed by the filter at zero in the earlier counterexample.",
+      "declarations": [
+        "missed_request"
+      ],
+      "id": "F9.8.42.1"
+    },
+    {
+      "section": "8.42",
+      "kind": "solution",
+      "statement": "The match escape test at zero occurs in the two-name family and is dense, but a hit would activate the rejected guard one.",
+      "declarations": [
+        "missed_request"
+      ],
+      "id": "F9.8.42.2"
+    }
+  ],
+  "sections": [
+    {
+      "number": "1.1",
+      "title": "What a finite observation decides",
+      "page": 7,
+      "declarations": {
+        "Condition": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "Branch": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "Fits": {
+          "kind": "def",
+          "axioms": []
+        },
+        "fits_empty": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "1.2",
+      "title": "Two futures for one observation",
+      "page": 8,
+      "declarations": {
+        "window": {
+          "kind": "def",
+          "axioms": []
+        },
+        "window_fits": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "third_switch": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "different_futures": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "1.3",
+      "title": "Why the order points backwards",
+      "page": 9,
+      "declarations": {
+        "Extends": {
+          "kind": "def",
+          "axioms": []
+        },
+        "extends_self": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "extends_trans": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "extends_antisymm": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "1.4",
+      "title": "Reading the order on cylinders",
+      "page": 10,
+      "declarations": {
+        "restrict_fit": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "strict_example": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "1.5",
+      "title": "A branch through every condition",
+      "page": 11,
+      "declarations": {
+        "fill": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "fill_fits": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "fill_outside": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "two_answers": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "1.6",
+      "title": "The exact test for an atomic decision",
+      "page": 12,
+      "declarations": {
+        "ForcesBit": {
+          "kind": "def",
+          "axioms": []
+        },
+        "bit_test": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "1.7",
+      "title": "Splitting a condition",
+      "page": 13,
+      "declarations": {
+        "persists": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "Compatible": {
+          "kind": "def",
+          "axioms": []
+        },
+        "child": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "split": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "1.8",
+      "title": "Exercise. When do cylinders intersect?",
+      "page": 14,
+      "declarations": {
+        "shared_prefix": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "comparable": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "cylinder_test": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "1.9",
+      "title": "Exercise. Does failure force the opposite?",
+      "page": 15,
+      "declarations": {
+        "undecided": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "some_decision": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.1",
+      "title": "A finite response to any one request",
+      "page": 16,
+      "declarations": {
+        "Requirement": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "Dense": {
+          "kind": "def",
+          "axioms": []
+        },
+        "Hits": {
+          "kind": "def",
+          "axioms": []
+        },
+        "room": {
+          "kind": "def",
+          "axioms": []
+        },
+        "room_spec": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "decisions_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.2",
+      "title": "Exercise. Two dense sets with empty intersection",
+      "page": 17,
+      "declarations": {
+        "Ends": {
+          "kind": "def",
+          "axioms": []
+        },
+        "ends_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "disjoint_ends": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "hits_both": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.3",
+      "title": "A schedule that cannot stall",
+      "page": 18,
+      "declarations": {
+        "padding_loses_hit": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "respond": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "play": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.4",
+      "title": "The invariant across two stages",
+      "page": 19,
+      "declarations": {
+        "step": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "later": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.5",
+      "title": "Reading the infinite branch",
+      "page": 20,
+      "declarations": {
+        "limit": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "limit_fits": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.6",
+      "title": "The countable dense set lemma",
+      "page": 21,
+      "declarations": {
+        "meet_countably": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "unique_limit": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.7",
+      "title": "Avoiding a prescribed branch",
+      "page": 22,
+      "declarations": {
+        "Avoid": {
+          "kind": "def",
+          "axioms": []
+        },
+        "avoid_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "avoid_persists": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "no_absolute_generic": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.8",
+      "title": "Exercise. Escaping an entire catalogue",
+      "page": 23,
+      "declarations": {
+        "escape": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "no_enumeration": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.9",
+      "title": "A filter of observations",
+      "page": 24,
+      "declarations": {
+        "IsFilter": {
+          "kind": "def",
+          "axioms": []
+        },
+        "branch_filter": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.10",
+      "title": "Exercise. A generic filter for a given list",
+      "page": 25,
+      "declarations": {
+        "GenericFor": {
+          "kind": "def",
+          "axioms": []
+        },
+        "generic_through": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "filter_cannot_split": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "3.1",
+      "title": "Agreement before existence",
+      "page": 26,
+      "declarations": {
+        "overlap": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "3.2",
+      "title": "Enough information for every bit",
+      "page": 27,
+      "declarations": {
+        "UnboundedLength": {
+          "kind": "def",
+          "axioms": []
+        },
+        "Long": {
+          "kind": "def",
+          "axioms": []
+        },
+        "long_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "length_criterion": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "3.3",
+      "title": "Reading with arbitrary witnesses",
+      "page": 28,
+      "declarations": {
+        "recover": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice"
+          ]
+        },
+        "recover_fits": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice"
+          ]
+        }
+      }
+    },
+    {
+      "number": "3.4",
+      "title": "The missing inclusion",
+      "page": 29,
+      "declarations": {
+        "all_prefixes": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "recover_exact": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "positivePart": {
+          "kind": "def",
+          "axioms": []
+        },
+        "missing_empty": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "3.5",
+      "title": "Exercise. A filter that stops",
+      "page": 30,
+      "declarations": {
+        "Stopped": {
+          "kind": "def",
+          "axioms": []
+        },
+        "stopped_filter": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "stopped_bounded": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "stopped_ambiguous": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "3.6",
+      "title": "Uniqueness without synchronized choices",
+      "page": 31,
+      "declarations": {
+        "same_reading": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "representation": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "3.7",
+      "title": "Exercise. What counts as a generic branch?",
+      "page": 32,
+      "declarations": {
+        "transport_hit": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "transport_generic": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "3.8",
+      "title": "Reversing the convention in Mathlib",
+      "page": 33,
+      "declarations": {
+        "DenseBelow": {
+          "kind": "def",
+          "axioms": []
+        },
+        "asCofinal": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "dual_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "3.9",
+      "title": "From ideals to filters",
+      "page": 34,
+      "declarations": {
+        "ForcingFilter": {
+          "kind": "def",
+          "axioms": []
+        },
+        "accepts": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "ideal_filter": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "3.10",
+      "title": "The Rasiowa–Sikorski lemma",
+      "page": 35,
+      "declarations": {
+        "rasiowa_sikorski": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.1",
+      "title": "Who gets to write the list?",
+      "page": 36,
+      "declarations": {
+        "Meets": {
+          "kind": "def",
+          "axioms": []
+        },
+        "RelativeGeneric": {
+          "kind": "def",
+          "axioms": []
+        },
+        "shrink_family": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "4.2",
+      "title": "What a blank entry requests",
+      "page": 37,
+      "declarations": {
+        "Covers": {
+          "kind": "def",
+          "axioms": []
+        },
+        "Accurate": {
+          "kind": "def",
+          "axioms": []
+        },
+        "screen": {
+          "kind": "def",
+          "axioms": []
+        },
+        "screen_blank": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "screen_entry": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "4.3",
+      "title": "Screening preserves the construction",
+      "page": 38,
+      "declarations": {
+        "screen_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.4",
+      "title": "From a covering list to the family",
+      "page": 39,
+      "declarations": {
+        "from_slots": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "generic_from_cover": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.5",
+      "title": "Exercise. When does the converse hold?",
+      "page": 40,
+      "declarations": {
+        "to_slots": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.6",
+      "title": "Empty and repeated entries",
+      "page": 41,
+      "declarations": {
+        "empty_family": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "repeat_entry": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "empty_entry": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "4.7",
+      "title": "Countable codes need no first element",
+      "page": 42,
+      "declarations": {
+        "holdings": {
+          "kind": "def",
+          "axioms": []
+        },
+        "roster": {
+          "kind": "def",
+          "axioms": []
+        },
+        "roster_exact": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.8",
+      "title": "Genericity over interpreted codes",
+      "page": 43,
+      "declarations": {
+        "generic_for_codes": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "direct_for_codes": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.9",
+      "title": "Exercise. The cost of an extra entry",
+      "page": 44,
+      "declarations": {
+        "atZero": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "positive": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "positive_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "zero_generic": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.10",
+      "title": "A witness against the converse",
+      "page": 45,
+      "declarations": {
+        "extra": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "extra_slot": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.11",
+      "title": "A diagonal test for internal lists",
+      "page": 46,
+      "declarations": {
+        "ListsExactly": {
+          "kind": "def",
+          "axioms": []
+        },
+        "diagonal": {
+          "kind": "def",
+          "axioms": []
+        },
+        "diagonal_fresh": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "no_closed_listing": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.12",
+      "title": "Exercise. A collection with an outside list",
+      "page": 47,
+      "declarations": {
+        "constants": {
+          "kind": "def",
+          "axioms": []
+        },
+        "internalLists": {
+          "kind": "def",
+          "axioms": []
+        },
+        "outsideList": {
+          "kind": "def",
+          "axioms": []
+        },
+        "constant_closure": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "outside_exact": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "outside_only": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.13",
+      "title": "A generic branch escapes the old collection",
+      "page": 48,
+      "declarations": {
+        "BranchGeneric": {
+          "kind": "def",
+          "axioms": []
+        },
+        "fresh_over": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "generic_outside": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.1",
+      "title": "A promise made below one condition",
+      "page": 49,
+      "declarations": {
+        "LocalDense": {
+          "kind": "def",
+          "axioms": []
+        },
+        "Joint": {
+          "kind": "def",
+          "axioms": []
+        },
+        "global_local": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "local_strengthen_base": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.2",
+      "title": "Making a local requirement global",
+      "page": 50,
+      "declarations": {
+        "EscapeSet": {
+          "kind": "def",
+          "axioms": []
+        },
+        "escape_test": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.3",
+      "title": "Why a filter cannot escape",
+      "page": 51,
+      "declarations": {
+        "filter_joint": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "no_escape": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.4",
+      "title": "Local Rasiowa–Sikorski",
+      "page": 52,
+      "declarations": {
+        "local_rasiowa": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.5",
+      "title": "Exercise. Outside is too large",
+      "page": 53,
+      "declarations": {
+        "PositiveCone": {
+          "kind": "def",
+          "axioms": []
+        },
+        "outside_fails": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.6",
+      "title": "Predensity",
+      "page": 54,
+      "declarations": {
+        "Refinements": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PredenseAt": {
+          "kind": "def",
+          "axioms": []
+        },
+        "predense_test": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.7",
+      "title": "Countably many predense families",
+      "page": 55,
+      "declarations": {
+        "meets_refinements": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "predense_filter": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.8",
+      "title": "Exercise. The difference between the two tests",
+      "page": 56,
+      "declarations": {
+        "dense_predense": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "predense_only": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.9",
+      "title": "Changing the presentation",
+      "page": 57,
+      "declarations": {
+        "DenseMap": {
+          "kind": "def",
+          "axioms": []
+        },
+        "LiftFamily": {
+          "kind": "def",
+          "axioms": []
+        },
+        "recover_source": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.10",
+      "title": "Directedness survives lifting",
+      "page": 58,
+      "declarations": {
+        "lift_filter": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.11",
+      "title": "Moving a dense test",
+      "page": 59,
+      "declarations": {
+        "PullTest": {
+          "kind": "def",
+          "axioms": []
+        },
+        "pull_dense": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "pull_hit": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.12",
+      "title": "One filter for all the translated tests",
+      "page": 60,
+      "declarations": {
+        "lift_through": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.13",
+      "title": "Exercise. Failure of the direct inverse image",
+      "page": 61,
+      "declarations": {
+        "twiceDual": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "oddDual": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "doubling_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "odd_test": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.14",
+      "title": "A condition inside the filter",
+      "page": 62,
+      "declarations": {
+        "TraceFamily": {
+          "kind": "def",
+          "axioms": []
+        },
+        "Inside": {
+          "kind": "def",
+          "axioms": []
+        },
+        "lift_trace": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.15",
+      "title": "Directedness of the trace",
+      "page": 63,
+      "declarations": {
+        "trace_filter": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.16",
+      "title": "Exercise. A dense image can miss the filter",
+      "page": 64,
+      "declarations": {
+        "shiftDual": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "shift_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "trace_empty": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.17",
+      "title": "A sufficient list of tests",
+      "page": 65,
+      "declarations": {
+        "ImageBelow": {
+          "kind": "def",
+          "axioms": []
+        },
+        "image_request": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "hits_inside": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.18",
+      "title": "Recovering a filter on a countable target",
+      "page": 66,
+      "declarations": {
+        "coded_trace": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.19",
+      "title": "What does a code describe?",
+      "page": 67,
+      "declarations": {
+        "ExactTests": {
+          "kind": "def",
+          "axioms": []
+        },
+        "decoded_set": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.20",
+      "title": "From an internal witness to an external one",
+      "page": 68,
+      "declarations": {
+        "dense_out": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.21",
+      "title": "Which witnesses can be brought back?",
+      "page": 69,
+      "declarations": {
+        "HasRepresentatives": {
+          "kind": "def",
+          "axioms": []
+        },
+        "representatives_closed": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.22",
+      "title": "A two-way density test",
+      "page": 70,
+      "declarations": {
+        "dense_iff_codes": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "representatives_onto": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.23",
+      "title": "Exercise. How much exactness is enough?",
+      "page": 71,
+      "declarations": {
+        "accepting_too_much": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.24",
+      "title": "A generic filter for the decoded requests",
+      "page": 72,
+      "declarations": {
+        "generic_decoded": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.25",
+      "title": "Where the quantifiers range",
+      "page": 73,
+      "declarations": {
+        "ExactDomain": {
+          "kind": "def",
+          "axioms": []
+        },
+        "ExactOrder": {
+          "kind": "def",
+          "axioms": []
+        },
+        "TransitiveOn": {
+          "kind": "def",
+          "axioms": []
+        },
+        "represented_in": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.26",
+      "title": "Reading a bounded search",
+      "page": 74,
+      "declarations": {
+        "interpretRequest": {
+          "kind": "def",
+          "axioms": []
+        },
+        "DenseInside": {
+          "kind": "def",
+          "axioms": []
+        },
+        "internal_to_dense": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.27",
+      "title": "Bringing the witness inside",
+      "page": 75,
+      "declarations": {
+        "dense_absolute": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.28",
+      "title": "Exercise. A missing starting point",
+      "page": 76,
+      "declarations": {
+        "tinyMember": {
+          "kind": "def",
+          "axioms": []
+        },
+        "visible": {
+          "kind": "def",
+          "axioms": []
+        },
+        "lost_start": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.29",
+      "title": "One filter for all the available parameters",
+      "page": 77,
+      "declarations": {
+        "generic_over_structure": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.1",
+      "title": "A label on a door",
+      "page": 78,
+      "declarations": {
+        "Display": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "oneDisplay": {
+          "kind": "def",
+          "axioms": []
+        },
+        "one_has_empty": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "6.2",
+      "title": "Two labels may show the same member",
+      "page": 79,
+      "declarations": {
+        "twiceDisplay": {
+          "kind": "def",
+          "axioms": []
+        },
+        "repeat_empty": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "6.3",
+      "title": "A condition on each edge",
+      "page": 80,
+      "declarations": {
+        "Layout": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "NameTree": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "guarded": {
+          "kind": "def",
+          "axioms": []
+        },
+        "leaf": {
+          "kind": "def",
+          "axioms": []
+        },
+        "leaf_exists": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "6.4",
+      "title": "Evaluating a name",
+      "page": 81,
+      "declarations": {
+        "readName": {
+          "kind": "def",
+          "axioms": []
+        },
+        "read_guarded": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "6.5",
+      "title": "Reading a membership claim in both directions",
+      "page": 82,
+      "declarations": {
+        "mem_read": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.6",
+      "title": "When does a box stay empty?",
+      "page": 83,
+      "declarations": {
+        "read_empty": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "leaf_value": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.7",
+      "title": "Returning to the single door",
+      "page": 84,
+      "declarations": {
+        "signal": {
+          "kind": "def",
+          "axioms": []
+        },
+        "signal_test": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.8",
+      "title": "Exercise. Reconstruct the predicate",
+      "page": 85,
+      "declarations": {
+        "signal_separates": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.9",
+      "title": "Exercise. A disjunction with two edges",
+      "page": 86,
+      "declarations": {
+        "eitherSignal": {
+          "kind": "def",
+          "axioms": []
+        },
+        "either_test": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.10",
+      "title": "What can be proved by induction on a name?",
+      "page": 87,
+      "declarations": {
+        "name_induction": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "6.11",
+      "title": "How many tests matter?",
+      "page": 88,
+      "declarations": {
+        "usesOnly": {
+          "kind": "def",
+          "axioms": []
+        },
+        "uses_node": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "uses_leaf": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "6.12",
+      "title": "Locality of evaluation",
+      "page": 89,
+      "declarations": {
+        "read_local": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.13",
+      "title": "Exercise. A hidden difference",
+      "page": 90,
+      "declarations": {
+        "hidden": {
+          "kind": "def",
+          "axioms": []
+        },
+        "hidden_difference": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "single_agreement": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.14",
+      "title": "Changing the guard language",
+      "page": 91,
+      "declarations": {
+        "relabelName": {
+          "kind": "def",
+          "axioms": []
+        },
+        "relabel_node": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "6.15",
+      "title": "Pulling the selector back",
+      "page": 92,
+      "declarations": {
+        "read_relabel": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.16",
+      "title": "One translation or two?",
+      "page": 93,
+      "declarations": {
+        "relabel_comp": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.17",
+      "title": "Transport with a local hypothesis",
+      "page": 94,
+      "declarations": {
+        "read_transport": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.18",
+      "title": "Adding a selected edge",
+      "page": 95,
+      "declarations": {
+        "retain_members": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.19",
+      "title": "A family with only leaves",
+      "page": 96,
+      "declarations": {
+        "retain_leaves": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.20",
+      "title": "Exercise. Can a member disappear?",
+      "page": 97,
+      "declarations": {
+        "member_can_disappear": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.21",
+      "title": "Direct subnames and accessibility",
+      "page": 98,
+      "declarations": {
+        "slots": {
+          "kind": "def",
+          "axioms": []
+        },
+        "labelAt": {
+          "kind": "def",
+          "axioms": []
+        },
+        "childAt": {
+          "kind": "def",
+          "axioms": []
+        },
+        "Subname": {
+          "kind": "def",
+          "axioms": []
+        },
+        "subname_wf": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "6.22",
+      "title": "The set represented by a display",
+      "page": 99,
+      "declarations": {
+        "value": {
+          "kind": "def",
+          "axioms": []
+        },
+        "value_mem": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.23",
+      "title": "Uniqueness from membership alone",
+      "page": 100,
+      "declarations": {
+        "valuation_unique": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.24",
+      "title": "The leaf and the gate",
+      "page": 101,
+      "declarations": {
+        "gate": {
+          "kind": "def",
+          "axioms": []
+        },
+        "blank_value": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "gate_mem": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.25",
+      "title": "Opening a gate",
+      "page": 102,
+      "declarations": {
+        "gate_on": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "gate_off": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "active_child_ne": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.26",
+      "title": "A commuting square for dense maps",
+      "page": 103,
+      "declarations": {
+        "lift_evaluation": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.27",
+      "title": "A member disappears",
+      "page": 104,
+      "declarations": {
+        "nestedGate": {
+          "kind": "def",
+          "axioms": []
+        },
+        "lost_member": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "6.28",
+      "title": "Exercise. Enlarging the filter",
+      "page": 105,
+      "declarations": {
+        "increasing_filters": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "7.1",
+      "title": "Seeing the members of an old set",
+      "page": 106,
+      "declarations": {
+        "family_mem": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "7.2",
+      "title": "One label throughout the tree",
+      "page": 107,
+      "declarations": {
+        "constantTree": {
+          "kind": "def",
+          "axioms": []
+        },
+        "constant_value": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "7.3",
+      "title": "The check name",
+      "page": 108,
+      "declarations": {
+        "checkName": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice"
+          ]
+        },
+        "check_eval": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "check_injective": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "check_mem": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "7.4",
+      "title": "Exercise. A missing guard",
+      "page": 109,
+      "declarations": {
+        "check_inactive": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "check_failure": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "7.5",
+      "title": "An alternative without a greatest condition",
+      "page": 110,
+      "declarations": {
+        "greatest_active": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "everywhere": {
+          "kind": "def",
+          "axioms": []
+        },
+        "everywhere_value": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "7.6",
+      "title": "A set selected by conditions",
+      "page": 111,
+      "declarations": {
+        "namedSelection": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice"
+          ]
+        },
+        "selection_mem": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "7.7",
+      "title": "The canonical name for a family",
+      "page": 112,
+      "declarations": {
+        "genericName": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice"
+          ]
+        },
+        "read_generic": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "7.8",
+      "title": "Exercise. Losing the identity of a condition",
+      "page": 113,
+      "declarations": {
+        "tag_collision": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "distinguish_filters": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "7.9",
+      "title": "Realizing the generic name",
+      "page": 114,
+      "declarations": {
+        "decodedFamily": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "generic_realization": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "7.10",
+      "title": "Building a supply of distinct tags",
+      "page": 115,
+      "declarations": {
+        "numeral": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "numeral_nonzero": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "numeral_injective": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "7.11",
+      "title": "From encodings to sets",
+      "page": 116,
+      "declarations": {
+        "codeTag": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "codeTag_injective": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "read_encoded": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "7.12",
+      "title": "A name for the positions that are on",
+      "page": 117,
+      "declarations": {
+        "BitSlot": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "onesName": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "ones_test": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "7.13",
+      "title": "Reading a single bit",
+      "page": 118,
+      "declarations": {
+        "observe": {
+          "kind": "def",
+          "axioms": []
+        },
+        "observe_spec": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "bit_read": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "7.14",
+      "title": "Exercise. A left inverse",
+      "page": 119,
+      "declarations": {
+        "decodeBits": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "read_back": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "different_sets": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "7.15",
+      "title": "Exercise. Avoiding an arbitrary list of sets",
+      "page": 120,
+      "declarations": {
+        "escape_sets": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "recover_ones": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.1",
+      "title": "What does a condition guarantee?",
+      "page": 121,
+      "declarations": {
+        "NamePair": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "Descends": {
+          "kind": "def",
+          "axioms": []
+        },
+        "descends_swap": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "8.2",
+      "title": "The induction hypothesis must face both ways",
+      "page": 122,
+      "declarations": {
+        "ReadyPair": {
+          "kind": "def",
+          "axioms": []
+        },
+        "acc_pair": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "8.3",
+      "title": "Two nested inductions",
+      "page": 123,
+      "declarations": {
+        "ready_step": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "pair_wf": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "8.4",
+      "title": "Exercise. What must decrease?",
+      "page": 124,
+      "declarations": {
+        "exchange_only_fails": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "child_left": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "child_right": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "8.5",
+      "title": "Membership needs a dense supply of witnesses",
+      "page": 125,
+      "declarations": {
+        "Answers": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "memberStep": {
+          "kind": "def",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "8.6",
+      "title": "Equality compares potential members",
+      "page": 126,
+      "declarations": {
+        "equalStep": {
+          "kind": "def",
+          "axioms": []
+        },
+        "atomic": {
+          "kind": "def",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "8.7",
+      "title": "Recovering the membership equation",
+      "page": 127,
+      "declarations": {
+        "ForcedMem": {
+          "kind": "def",
+          "axioms": []
+        },
+        "ForcedEq": {
+          "kind": "def",
+          "axioms": []
+        },
+        "mem_clause": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "8.8",
+      "title": "Exercise. Symmetry before reflexivity",
+      "page": 128,
+      "declarations": {
+        "eq_clause": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "forced_symm": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.9",
+      "title": "Information persists",
+      "page": 129,
+      "declarations": {
+        "mem_persistent": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "eq_persistent": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.10",
+      "title": "Exercise. Is dense membership enough?",
+      "page": 130,
+      "declarations": {
+        "mem_closure": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "mem_dense_iff": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.11",
+      "title": "Dense equality suffices too",
+      "page": 131,
+      "declarations": {
+        "eq_closure": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "8.12",
+      "title": "Reflexivity and the child rule",
+      "page": 132,
+      "declarations": {
+        "slot_witness": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "forced_refl": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "forced_child": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.13",
+      "title": "Exercise. When is a name forced empty?",
+      "page": 133,
+      "declarations": {
+        "empty_target": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "forced_empty_iff": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.14",
+      "title": "A gate under an active label",
+      "page": 134,
+      "declarations": {
+        "gate_empty_iff": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "gate_mem_iff": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.15",
+      "title": "Exercise. Cancel two active gates",
+      "page": 135,
+      "declarations": {
+        "active_gates_iff": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.16",
+      "title": "A reachable guard",
+      "page": 136,
+      "declarations": {
+        "ReachableBelow": {
+          "kind": "def",
+          "axioms": []
+        },
+        "gate_self_iff": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.17",
+      "title": "Exercise. A filter that reads the wrong answer",
+      "page": 137,
+      "declarations": {
+        "delayed_guard": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "insufficient_filter": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.18",
+      "title": "The test a filter needs",
+      "page": 138,
+      "declarations": {
+        "MatchSet": {
+          "kind": "def",
+          "axioms": []
+        },
+        "match_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "match_open": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.19",
+      "title": "Recovering a slot inside the filter",
+      "page": 139,
+      "declarations": {
+        "realize_match": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.20",
+      "title": "Two directions of truth",
+      "page": 140,
+      "declarations": {
+        "ClosedNames": {
+          "kind": "def",
+          "axioms": []
+        },
+        "MemTruth": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "EqTruth": {
+          "kind": "def",
+          "axioms": []
+        },
+        "BothTruth": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.21",
+      "title": "Turning failure into persistent failure",
+      "page": 141,
+      "declarations": {
+        "persistent_failure": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.22",
+      "title": "Exercise. An obstruction to equality",
+      "page": 142,
+      "declarations": {
+        "CounterSlot": {
+          "kind": "def",
+          "axioms": []
+        },
+        "counter_excludes": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "8.23",
+      "title": "A dense test for equality",
+      "page": 143,
+      "declarations": {
+        "EqualityTest": {
+          "kind": "def",
+          "axioms": []
+        },
+        "absence_of_counter": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "equality_test_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.24",
+      "title": "Exactly which requests are used",
+      "page": 144,
+      "declarations": {
+        "AtomicTests": {
+          "kind": "def",
+          "axioms": []
+        },
+        "selected_match": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.25",
+      "title": "Membership from a forcing witness",
+      "page": 145,
+      "declarations": {
+        "membership_sound": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.26",
+      "title": "Exercise. Recover a membership witness",
+      "page": 146,
+      "declarations": {
+        "membership_truth": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.27",
+      "title": "Equality from a forcing witness",
+      "page": 147,
+      "declarations": {
+        "inclusion_sound": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "equality_sound": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.28",
+      "title": "Why a counterexample slot cannot occur",
+      "page": 148,
+      "declarations": {
+        "exclude_counter": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.29",
+      "title": "Exercise. Find an equality witness",
+      "page": 149,
+      "declarations": {
+        "equality_truth": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.30",
+      "title": "The induction step",
+      "page": 150,
+      "declarations": {
+        "truth_step": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.31",
+      "title": "The atomic truth lemma",
+      "page": 151,
+      "declarations": {
+        "atomic_truth": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.32",
+      "title": "Listing the tests without listing subsets",
+      "page": 152,
+      "declarations": {
+        "atomicRoster": {
+          "kind": "def",
+          "axioms": []
+        },
+        "roster_tests": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.33",
+      "title": "Filters through every condition",
+      "page": 153,
+      "declarations": {
+        "EnoughFilters": {
+          "kind": "def",
+          "axioms": []
+        },
+        "encoded_filters": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.34",
+      "title": "Exercise. From many filters to local density",
+      "page": 154,
+      "declarations": {
+        "semantic_density": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "8.35",
+      "title": "What a fixed condition forces",
+      "page": 155,
+      "declarations": {
+        "mem_semantics": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.36",
+      "title": "Exercise. Equality at the base",
+      "page": 156,
+      "declarations": {
+        "eq_semantics": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.37",
+      "title": "Transitivity with a common family",
+      "page": 157,
+      "declarations": {
+        "forced_trans": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.38",
+      "title": "Substitution in either place",
+      "page": 158,
+      "declarations": {
+        "replace_member": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "replace_container": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.39",
+      "title": "Exercise. Rule out short membership cycles",
+      "page": 159,
+      "declarations": {
+        "no_self_forcing": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "no_cycle": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.40",
+      "title": "A closed collection of two names",
+      "page": 160,
+      "declarations": {
+        "twoNames": {
+          "kind": "def",
+          "axioms": []
+        },
+        "two_closed": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "8.41",
+      "title": "Reading reachability from filters",
+      "page": 161,
+      "declarations": {
+        "reach_semantics": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "8.42",
+      "title": "Exercise. Exhibit the missing request",
+      "page": 162,
+      "declarations": {
+        "missed_request": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    }
+  ]
+}

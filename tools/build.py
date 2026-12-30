@@ -297,7 +297,7 @@ if __name__ == "__main__":
     BOOKS.update(year4.books())
     sampling_imports = re.findall(r"^(?:public )?import (Mathlib[\w.]*)",
                                   year4.source("SamplingTechniques").read_text(encoding="utf-8"), re.M)
-    modules = sorted(set(sampling_imports) | set(year4.dependencies()) | set(third_year.dependencies())
+    modules = sorted({"Mathlib.Order.Ideal", "Mathlib.Data.W.Basic", "Mathlib.SetTheory.ZFC.Basic"} | set(sampling_imports) | set(year4.dependencies()) | set(third_year.dependencies())
                      | set(algebraic_topology.dependencies())
                      | set(year2.dependencies()) | set(functional_analysis.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
@@ -343,6 +343,8 @@ if __name__ == "__main__":
     study.mkdir(parents=True, exist_ok=True)
     for name in ("index.html", "ModelTheory.pdf", "ModelTheory.epub", "ModelTheory.lean", "audit.json"):
         shutil.copyfile(preview / "edition" / name, study / name)
+    import graduate
+    graduate.stage(ROOT, OUT)
     algebraic_topology.publish(OUT, topology_report)
     manifolds_site.stage(OUT, second_year)
     import complex_analysis_site

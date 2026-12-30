@@ -2,7 +2,7 @@
 
 ## Baseline and scope
 
-The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 14.30. Questions of relative consistency remain open in the manuscript. The separate F8 study edition is unchanged.
+The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 15.26. Questions of relative consistency remain open in the manuscript. The separate F8 study edition is unchanged.
 
 ## Proposed allocation
 
@@ -10,7 +10,7 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 
 | Part | Prerequisites | Outcome | Target pages |
 | --- | --- | --- | ---: |
-| Front matter | F2, G1 | Notation and reading routes | 17 |
+| Front matter | F2, G1 | Notation and reading routes | 18 |
 | 1. Finite information | Front matter | Identify exactly which bits are decided | 9 |
 | 2. Meeting countably many requests | 1 | Construct a branch and its filter | 10 |
 | 3. Recovering a branch from a filter | 1–2 | Prove representation and dualize the order | 10 |
@@ -25,31 +25,32 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 | 12. Chain conditions | 9–11 | Bound antichains and prove preservation | 30 |
 | 13. Closed forcing | 8–9, 12 | Build lower bounds and control sequences | 24 |
 | 14. Products and iterations | 4–6, 9, 13 | Factor product evaluation and construct a restricted two-step iteration | 30 |
-| 15. Boolean completions | 5, 8–9 | Compare Boolean values and conditions | 26 |
+| 15. Boolean completions | 5, 8–9, 13 | Compare Boolean values and conditions | 26 |
 | 16. Relative consistency | 10–15 | State the metatheory and prove scoped applications | 27 |
-| Appendices and indexes | All | Audit, references and dependency maps | 12 |
+| Appendices and indexes | All | Audit, references and dependency maps | 11 |
 | **Total** | | | **510** |
 
 ## Actual print allocation
 
-This draft has 446 rendered pages. Pages 1–17 give the opening guide and contents, pages 18–445 contain the following sections, and page 446 gives conventions and sources. Chapters 9–14 currently use 46, 116, 26, 30, 24 and 30 pages. The plan reserves 65 pages for Chapters 15–16 and the back matter, including the current page of references.
+This draft has 473 rendered pages. Pages 1–18 give the opening guide and contents, pages 19–472 contain the following sections, and page 473 gives conventions and sources. Chapters 9–15 currently use 46, 116, 26, 30, 24, 30 and 26 pages. The plan reserves 38 pages for Chapter 16 and the back matter, including the current page of references.
 
 | Chapter | Printed pages | Sections | Exercises |
 | --- | ---: | ---: | ---: |
-| 1 | 18–26 | 9 | 2 |
-| 2 | 27–36 | 10 | 3 |
-| 3 | 37–46 | 10 | 2 |
-| 4 | 47–59 | 13 | 3 |
-| 5 | 60–88 | 29 | 6 |
-| 6 | 89–116 | 28 | 5 |
-| 7 | 117–131 | 15 | 4 |
-| 8 | 132–173 | 42 | 13 |
-| 9 | 174–219 | 46 | 14 |
-| 10 | 220–335 | 116 | 38 |
-| 11 | 336–361 | 26 | 8 |
-| 12 | 362–391 | 30 | 12 |
-| 13 | 392–415 | 24 | 9 |
-| 14 | 416–445 | 30 | 11 |
+| 1 | 19–27 | 9 | 2 |
+| 2 | 28–37 | 10 | 3 |
+| 3 | 38–47 | 10 | 2 |
+| 4 | 48–60 | 13 | 3 |
+| 5 | 61–89 | 29 | 6 |
+| 6 | 90–117 | 28 | 5 |
+| 7 | 118–132 | 15 | 4 |
+| 8 | 133–174 | 42 | 13 |
+| 9 | 175–220 | 46 | 14 |
+| 10 | 221–336 | 116 | 38 |
+| 11 | 337–362 | 26 | 8 |
+| 12 | 363–392 | 30 | 12 |
+| 13 | 393–416 | 24 | 9 |
+| 14 | 417–446 | 30 | 11 |
+| 15 | 447–472 | 26 | 9 |
 
 ## Current proof map
 
@@ -149,8 +150,13 @@ This draft has 446 rendered pages. Pages 1–17 give the opening guide and conte
 | 14.18–14.20 | Evaluate product names in two stages and lift names along an accepted companion | freezeFirst, freeze_node, read_in_stages, value_in_stages, trace_lift_left |
 | 14.21–14.26 | Bind filters on the variable live suborder, synchronize witnesses and turn local requests into global requests | OpensMore, StepOrder, Live, sync_live, bindStage, bind_inhabited, bind_weaken, bind_filter, priorRequest, prior_local, prior_global, liveSection, live_dense, live_hit, bind_cofinal |
 | 14.27–14.30 | Prove existence through any legal pair under encodability and test variable availability on Boolean cells | prepare_live, staged_iteration, cellChoices, cell_opens, live_points, chosenPairs, chosen_dense, crossed_pair |
+| 15.1–15.6 | Regularize by local density and compute double avoidance | hullOpen, RegularOpen, hull_open, inside_hull, hull_mono, hull_regular, regular_iff_fixed, least_hull, singleton_zero_hull, singleton_one_hull, avoidOpen, avoid_regular, avoid_one, avoid_twice, avoid_involution |
+| 15.7–15.12 | Verify intersections, binary joins, bounds, complements, distributivity and arbitrary meets and joins | regular_inter, avoid_meet, regJoin, join_bounds, join_least, avoid_join, regular_extremes, inter_hull, join_distrib, regMeetAll, meet_all_regular, meet_all_bound, regJoinAll, join_all_bound, empty_bounds |
+| 15.13–15.19 | Map conditions to cone values, test compatibility, prove the separative criterion and calculate two strict examples | coneValue, cone_test, cone_basic, cone_le_iff, cone_mono, cone_dense, cone_compatible, SeparativeOrder, cone_reflects, natural_collapse, natural_not_separative, regular_generated, join_all_regular, cell_cone, union_gap |
+| 15.20–15.23 | Identify forcing with Boolean containment and compute the operations for connectives and quantifiers | truthOpen, truth_regular, boolean_test, truth_connectives, instanceFamily, truth_existential, truth_universal, empty_quantifiers |
+| 15.24–15.26 | Read meets, complements and arbitrary joins via filter tests and compare the top value with uniform truth | hit_inter, hit_avoid, hit_join_all, boolean_semantics, boolean_validity |
 
-The 130 exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.23a, 10.23d, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66, 10.69, 10.72, 10.74, 10.77, 10.79, 10.84, 10.86, 10.89, 10.91, 10.93, 10.96, 10.98, 10.101, 10.103, 10.106, 10.110, 11.2, 11.5, 11.10, 11.11, 11.14, 11.19, 11.21, 11.23, 12.2, 12.5, 12.7, 12.10, 12.12, 12.16, 12.18, 12.20, 12.22, 12.24, 12.27, 12.29, 13.3, 13.8, 13.9, 13.12, 13.14, 13.18, 13.20, 13.22, 13.23, 14.3, 14.5, 14.7, 14.10, 14.14, 14.16, 14.20, 14.23, 14.25, 14.28 and 14.30 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 972 tasks in the current text. The 925 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
+The 139 exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.23a, 10.23d, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66, 10.69, 10.72, 10.74, 10.77, 10.79, 10.84, 10.86, 10.89, 10.91, 10.93, 10.96, 10.98, 10.101, 10.103, 10.106, 10.110, 11.2, 11.5, 11.10, 11.11, 11.14, 11.19, 11.21, 11.23, 12.2, 12.5, 12.7, 12.10, 12.12, 12.16, 12.18, 12.20, 12.22, 12.24, 12.27, 12.29, 13.3, 13.8, 13.9, 13.12, 13.14, 13.18, 13.20, 13.22, 13.23, 14.3, 14.5, 14.7, 14.10, 14.14, 14.16, 14.20, 14.23, 14.25, 14.28, 14.30, 15.3, 15.6, 15.8, 15.11, 15.14, 15.16, 15.21, 15.23 and 15.25 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 1041 tasks in the current text. The 983 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
 
 Chapter 5 uses explicit order arguments. Sections 5.1–5.8 only require a preorder. The counterexamples use the natural numbers with both order conventions. The existence result in 5.18 assumes an encoding for target conditions. It gives no enumeration of the power set of the preorder.
 
@@ -180,9 +186,13 @@ Sections 13.1–13.14 separate openness of the requests from existence of bounds
 
 Sections 14.1–14.17 use coordinatewise comparison. The exact equivalence in 14.13 is for the catalogue enlarged by first cylinders. The reading theorem in 14.19 works even for arbitrary selectors. Sections 14.21–14.30 allow additional second points to become available under strengthening. They keep the comparison in the second order fixed throughout. The result is a restricted two-step construction and does not cover arbitrary names for preorders.
 
-Next construct regular open sets from the dense-below operation. Establish completeness, the Boolean laws and the canonical dense image, then connect it to the forcing clauses.
+Sections 15.1–15.12 establish the laws on subsets under inclusion. They do not install a global algebra instance. Sections 15.13–15.19 separate density and compatibility from order reflection. Section 15.26 assumes uniform supply and an on-domain assignment. Boolean values are defined by the forcing predicates, with their connective and quantifier laws proved afterward.
+
+Next formulate a semantic transfer theorem for theories, distinguish semantic satisfiability from formal consistency, and work out applications and limitations of the preceding constructions.
 
 ## Sources
+
+- [Mathlib, elementary set operations](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Set/Basic.lean) supplies the inclusion and set distributivity lemmas used in Chapter 15. The regularization argument, cone representation and forcing calculations are developed here.
 
 - [Mathlib, orders](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/Basic.lean) provides the preorder pulled back by a function. Section 13.4 applies it to the constant map on two points. The product and subtype comparisons in Chapter 14 also use this file. The filtering, splitting and decoding arguments use earlier results in the text.
 

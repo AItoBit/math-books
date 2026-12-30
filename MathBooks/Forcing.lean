@@ -17573,4 +17573,1091 @@ theorem crossed_pair (x : StepOrder cellChoices)
     (show point false ≤ x.val.1 by rw [e]), k ▸ x.property⟩
   exact Bool.false_ne_true bad
 
+/-!
+## 15. Boolean completions
+
+### 15.1  A value for an assertion
+
+The assertion that a name has a given digit may remain
+undecided at some conditions. Instead of assigning one
+Boolean answer immediately, collect the conditions
+where the assertion is forced. Which sets can serve
+as values in this way?
+
+Recall downward closure from Section 13.1. For a set U
+write H of U for the conditions p at which U is dense
+below p. Call U *regular open* when it is downward
+closed and contains every point at which it is dense
+below. Inclusion will be the order on such values.
+
+**Lemma 15.1.** H of any set is open. If U is open,
+it is contained in H of U.
+
+**Proof.** Density below p restricts to density below
+a stronger condition by Section 5.1. For the other
+assertion take p in U. Each q below p remains in U
+and witnesses a response to itself. This is precisely
+local density at p. □
+
+Our construction uses the order directly. In particular
+the definition does not require a separate topological
+space or any separation assumption on P.
+-/
+
+def hullOpen (U : Set P) : Set P := {p | LocalDense p U}
+
+def RegularOpen (U : Set P) : Prop :=
+  Downward U ∧ ∀ p, LocalDense p U → p ∈ U
+
+theorem hull_open (U : Set P) : Downward (hullOpen U) :=
+  fun _ d _ h => local_strengthen_base d h
+
+theorem inside_hull {U : Set P} (d : Downward U) : U ⊆ hullOpen U :=
+  fun p hp q qp => ⟨q,d p hp q qp,le_rfl⟩
+
+/-!
+### 15.2  Two successive density tests
+
+**Proposition 15.2.** The operation H preserves
+inclusion, and its output is always regular open.
+
+**Proof.** If U is contained in V, a witness in U below
+any requested refinement also belongs to V. Keep that
+witness and its order comparison. This proves monotonicity.
+
+We already have openness from Section 15.1. Suppose
+H of U is dense below p. Given q below p, find r
+in H of U below q. By definition U is dense below r.
+Test this at r itself to find an s in U below r.
+By transitivity s lies below q, as required. □
+
+The two witnesses have different jobs. The first
+moves us to a place where U is dense. The second
+meets U there. Simply returning the first witness
+would leave us without evidence of membership in U.
+-/
+
+theorem hull_mono {U V : Set P} (sub : U ⊆ V) :
+    hullOpen U ⊆ hullOpen V := by
+  intro p h q qp
+  obtain ⟨r, hr, rq⟩ := h q qp
+  exact ⟨r,sub hr,rq⟩
+
+theorem hull_regular (U : Set P) : RegularOpen (hullOpen U) := by
+  refine ⟨hull_open U, ?_⟩
+  intro p d q qp
+  obtain ⟨r, hr, rq⟩ := d q qp
+  obtain ⟨s, hs, sr⟩ := hr r le_rfl
+  exact ⟨s,hs,le_trans sr rq⟩
+
+/-!
+### 15.3  Exercise. A least regular extension
+
+**Problem.** Prove that the regular open sets are
+exactly the fixed points of H. For open U show that H
+of U is the least regular open set containing U.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Separate the inclusion of U in
+its image from the minimality of that image.
+
+**Strategy.** Use regularity for one inclusion in the
+fixed-point equation and openness for the other. Apply
+monotonicity to a proposed upper bound.
+
+**Solution.** For regular U, local density implies
+membership. Thus H of U is contained in U. Section 15.1
+gives the reverse inclusion. Conversely a fixed point
+is regular by Section 15.2. If a regular V contains U,
+monotonicity places H of U inside H of V, which is V.
+This last implication holds even for arbitrary U.
+For an open input Section 15.1 supplies the remaining
+containment. □
+-/
+
+theorem regular_iff_fixed (U : Set P) : RegularOpen U ↔ hullOpen U = U := by
+  constructor
+  · intro h
+    exact Set.Subset.antisymm (fun p hp => h.2 p hp) (inside_hull h.1)
+  · intro e
+    rw [← e]
+    exact hull_regular U
+
+theorem least_hull {U V : Set P} (v : RegularOpen V) (sub : U ⊆ V) :
+    hullOpen U ⊆ V :=
+  fun p hp => v.2 p (hull_mono sub hp)
+
+/-!
+### 15.4  Two singleton calculations
+
+**Example 15.4.** In the ordinary natural order the
+image under H of the singleton of zero is the entire
+order. The image of the singleton of one is empty.
+
+**Proof.** Fix p. Below each q below p there is zero.
+Thus the first singleton is dense below every p.
+Now suppose the second singleton were dense below p.
+We can test density at zero, since zero is below p.
+The response would be equal to one and at most zero.
+This is impossible. □
+
+In the second calculation the input contains one
+and its image contains nothing. This is why the
+openness hypothesis was needed when calling H an
+extension in Section 15.3.
+
+Think of a density test as a demand to answer every
+challenge below the current point. A point of a set
+can still fail the test if some stronger point cuts
+off every future visit to that set.
+-/
+
+theorem singleton_zero_hull : hullOpen ({0} : Set Nat) = Set.univ := by
+  apply Set.eq_univ_of_forall
+  intro p q _
+  exact ⟨0,rfl,Nat.zero_le q⟩
+
+theorem singleton_one_hull : hullOpen ({1} : Set Nat) = ∅ := by
+  apply Set.eq_empty_of_forall_notMem
+  intro p h
+  obtain ⟨q, hq, q0⟩ := h 0 (Nat.zero_le p)
+  have e : q = 1 := hq
+  rw [e] at q0
+  exact Nat.not_succ_le_zero 0 q0
+
+/-!
+### 15.5  Avoidance as a complement
+
+Define the *avoidance* of U to consist of conditions
+with no extension in U, counting themselves as extensions.
+
+**Lemma 15.5.** The avoidance of an open set U is regular
+open. For arbitrary U this assertion can fail.
+
+**Proof.** Avoidance persists under strengthening by
+transitivity. Suppose it holds densely below p but
+some q below p belongs to U. Take r below q in the
+avoidance set. Openness puts r in U. Then r itself
+violates its avoidance test.
+
+For the counterexample take U to be the singleton of
+one in the ordinary natural order. One fails avoidance
+at itself. Yet below every challenge at one, zero is
+available and avoids U, since one cannot be below
+zero. Thus avoidance holds densely below one without
+holding there. □
+-/
+
+def avoidOpen (U : Set P) : Set P := {p | ∀ q, q ≤ p → q ∉ U}
+
+theorem avoid_regular {U : Set P} (down : Downward U) :
+    RegularOpen (avoidOpen U) := by
+  constructor
+  · intro p h q qp r rq
+    exact h r (le_trans rq qp)
+  · intro p d q qp hit
+    obtain ⟨r,hr,rq⟩ := d q qp
+    exact hr r le_rfl (down q hit r rq)
+
+theorem avoid_one :
+    1 ∉ avoidOpen ({1} : Set Nat) ∧
+      1 ∈ hullOpen (avoidOpen ({1} : Set Nat)) := by
+  refine ⟨fun h => h 1 le_rfl rfl, ?_⟩
+  intro q _
+  refine ⟨0, ?_, Nat.zero_le _⟩
+  intro r hr eq
+  have one : r = 1 := eq
+  rw [one] at hr
+  exact Nat.not_succ_le_zero 0 hr
+
+/-!
+### 15.6  Exercise. Avoiding avoidance
+
+**Problem.** Compute double avoidance for an arbitrary
+subset U. Deduce the involution law for regular open sets.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** The assertion that q avoids U is
+the obstruction to finding a response in U below q.
+
+**Strategy.** Start with a point p in the double avoidance
+set. Challenge it with q below p and suppose every
+possible response fails.
+
+**Solution.** If there were no member of U below q,
+then q would avoid U. This contradicts double avoidance
+at p. By classical contradiction a response exists,
+giving local density below p. Conversely if U is dense
+below p, any q below p has an extension in U, excluding
+avoidance at q. Hence double avoidance equals H of U.
+For regular U the fixed-point equation of Section 15.3
+reduces this to U. □
+
+Only the last step uses regularity. The first equality
+makes precise how negation is linked to density.
+-/
+
+theorem avoid_twice (U : Set P) : avoidOpen (avoidOpen U) = hullOpen U := by
+  ext p
+  constructor
+  · intro h q qp
+    by_contra miss
+    exact h q qp (fun r rq hr => miss ⟨r,hr,rq⟩)
+  · intro d q qp h
+    obtain ⟨r,hr,rq⟩ := d q qp
+    exact h r rq hr
+
+theorem avoid_involution {U : Set P} (u : RegularOpen U) :
+    avoidOpen (avoidOpen U) = U :=
+  (avoid_twice U).trans ((regular_iff_fixed U).mp u)
+
+/-!
+### 15.7  Conjunction and exclusion
+
+**Proposition 15.7.** Two regular open sets have regular
+open intersection. The intersection of any set with its
+avoidance is empty.
+
+**Proof.** Downward closure of the intersection follows by
+applying the respective rules to a shared point and its
+strengthening. If the intersection is dense below p, its
+inclusion in the first factor and the least-bound argument
+of Section 15.3 put p in that factor. Apply the same
+argument to the second factor.
+
+For exclusion, a point common to a set and its avoidance
+would witness a forbidden extension of itself. □
+
+Thus intersection can be used without any correction
+by H. For the other lattice operation the analogous
+claim about ordinary union would be premature. We will
+construct the operation first and see a strict example
+in Section 15.19.
+-/
+
+theorem regular_inter {U V : Set P} (u : RegularOpen U) (v : RegularOpen V) :
+    RegularOpen (U ∩ V) := by
+  refine ⟨fun p h q e => ⟨u.1 p h.1 q e, v.1 p h.2 q e⟩, ?_⟩
+  intro p d
+  exact ⟨least_hull u Set.inter_subset_left d,
+    least_hull v Set.inter_subset_right d⟩
+
+theorem avoid_meet (U : Set P) : U ∩ avoidOpen U = ∅ := by
+  apply Set.eq_empty_of_forall_notMem
+  rintro p ⟨h,k⟩
+  exact k p le_rfl h
+
+/-!
+### 15.8  Exercise. Finding the right join
+
+**Problem.** Define the join of U and V by applying H
+to their union. Show that for regular open inputs it is
+a regular open least upper bound.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** An upper bound for both factors
+contains their union.
+
+**Strategy.** For each lower comparison first embed the
+factor into its own H image. Then use monotonicity.
+
+**Solution.** Regularity follows from Section 15.2.
+Each factor lies in its own H image by openness. That
+image lies inside the H image of the union by inclusion
+of the factor in the union. Conversely, let W be a
+regular upper bound. By the two given comparisons it
+contains the union. Section 15.3 puts the H image of the
+union inside W, as needed. □
+
+Here the leastness comparison is made among regular
+open sets. A proposed upper bound in a larger collection
+need not satisfy the fixed-point equation used in the proof.
+-/
+
+def regJoin (U V : Set P) : Set P := hullOpen (U ∪ V)
+
+theorem join_bounds {U V : Set P} (u : RegularOpen U) (v : RegularOpen V) :
+    RegularOpen (regJoin U V) ∧ U ⊆ regJoin U V ∧ V ⊆ regJoin U V := by
+  refine ⟨hull_regular _, ?_, ?_⟩
+  · exact fun _ hp => hull_mono Set.subset_union_left (inside_hull u.1 hp)
+  · exact fun _ hp => hull_mono Set.subset_union_right (inside_hull v.1 hp)
+
+theorem join_least {U V W : Set P} (w : RegularOpen W) (u : U ⊆ W)
+    (v : V ⊆ W) : regJoin U V ⊆ W :=
+  least_hull w (Set.union_subset u v)
+
+/-!
+### 15.9  The bounds and the complement law
+
+**Proposition 15.9.** The join of U with its avoidance
+is the whole order. Both the empty set and the whole
+order are regular open.
+
+**Proof.** Test density of the union below any p.
+At q below p there are two cases. If some r in U lies
+below q, use r. Otherwise q avoids U and serves as its
+own witness. This proves the join equation.
+
+For the empty set downward closure has no cases. Local
+density would give a member by testing at p itself,
+which is impossible. For the whole order the required
+membership claims hold at every point. □
+
+For regular U, Section 15.5 keeps avoidance in the
+same collection, and Section 15.7 supplies the empty
+intersection. We have now verified both complement
+equations. The union used to compute a join can be
+dense without covering every point before applying H.
+-/
+
+theorem avoid_join (U : Set P) : regJoin U (avoidOpen U) = Set.univ := by
+  apply Set.eq_univ_of_forall
+  intro p q _
+  by_cases h : ∃ r ∈ U, r ≤ q
+  · obtain ⟨r,hr,rq⟩ := h
+    exact ⟨r,Or.inl hr,rq⟩
+  · exact ⟨q, Or.inr (fun r rq hr => h ⟨r,hr,rq⟩), le_rfl⟩
+
+theorem regular_extremes :
+    RegularOpen (∅ : Set P) ∧ RegularOpen (Set.univ : Set P) := by
+  constructor
+  · refine ⟨fun _ h => False.elim h, ?_⟩
+    intro p d
+    obtain ⟨_,bad,_⟩ := d p le_rfl
+    exact False.elim bad
+  · exact ⟨fun _ _ _ _ => Set.mem_univ _, fun _ _ => Set.mem_univ _⟩
+
+/-!
+### 15.10  Distributing a meet over a join
+
+**Theorem 15.10.** For regular open U, intersecting with
+U commutes with H. Consequently intersection with U
+distributes over binary joins.
+
+**Proof.** Suppose p belongs to U and V is dense below p.
+A response r in V below any q below p also belongs to
+U by downward closure and transitivity. Thus the
+intersection is dense below p.
+
+Conversely, local density of the intersection gives
+membership in U by regularity, and local density of V
+by monotonicity. This proves the commutation rule.
+Apply it to the union of V and W, then distribute
+ordinary intersection over ordinary union inside H.
+The result is the join of the two intersections. □
+
+This is the distributive law needed for a complemented
+bounded distributive lattice. What remains for
+completeness is the ability to form bounds of arbitrary
+families, including empty ones.
+-/
+
+theorem inter_hull {U : Set P} (u : RegularOpen U) (V : Set P) :
+    U ∩ hullOpen V = hullOpen (U ∩ V) := by
+  apply Set.Subset.antisymm
+  · rintro p ⟨h,d⟩ q qp
+    obtain ⟨r,hr,rq⟩ := d q qp
+    exact ⟨r, ⟨u.1 p h r (le_trans rq qp),hr⟩, rq⟩
+  · intro p d
+    exact ⟨least_hull u Set.inter_subset_left d,
+      hull_mono Set.inter_subset_right d⟩
+
+theorem join_distrib {U : Set P} (u : RegularOpen U) (V W : Set P) :
+    U ∩ regJoin V W = regJoin (U ∩ V) (U ∩ W) := by
+  unfold regJoin
+  rw [inter_hull u, Set.inter_union_distrib_left]
+
+/-!
+### 15.11  Exercise. Infima without a size restriction
+
+**Problem.** For a family C of regular opens define
+its meet to consist of the points belonging to every
+member of C. Prove regularity and the greatest lower
+bound property.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Given a particular U in C, the
+intersection is contained in U.
+
+**Strategy.** Use this one inclusion each time you
+need to infer membership in a selected U.
+
+**Solution.** Downward closure follows component by
+component. If the intersection is dense below p, its
+inclusion in any chosen U and regularity of U imply
+that p belongs to U. This holds for every U in C.
+Finally, containment of V in the intersection says that
+each point of V belongs to every U in C. Changing the
+order of these universal tests says exactly that V
+is contained in every U in C. □
+-/
+
+def regMeetAll (C : Set (Set P)) : Set P := {p | ∀ U ∈ C, p ∈ U}
+
+theorem meet_all_regular {C : Set (Set P)}
+    (family : ∀ U ∈ C, RegularOpen U) : RegularOpen (regMeetAll C) := by
+  constructor
+  · intro p h q qp U hu
+    exact (family U hu).1 p (h U hu) q qp
+  · intro p d U hu
+    exact least_hull (family U hu)
+      (show regMeetAll C ⊆ U from fun _ h => h U hu) d
+
+omit [Preorder P] in
+theorem meet_all_bound (C : Set (Set P)) (V : Set P) :
+    V ⊆ regMeetAll C ↔ ∀ U ∈ C, V ⊆ U :=
+  ⟨fun sub U hu _ hp => sub hp U hu, fun sub _ hp U hu => sub U hu hp⟩
+
+/-!
+### 15.12  Arbitrary suprema and the empty cases
+
+**Theorem 15.12.** The join of a family of regular opens
+is H applied to their union. It lies below a regular V
+exactly when each member lies below V. The empty meet is
+the whole order. The empty join is empty.
+
+**Proof.** The output is regular by Section 15.2.
+Each point of a member U witnesses local density of
+the union because every stronger point remains in U.
+Thus any upper bound of the proposed join bounds U.
+Conversely V containing all members contains their
+union, so Section 15.3 gives the comparison.
+
+Membership in an empty intersection requires no tests.
+Density of an empty union would yield an index in
+the empty family by testing at the base itself. □
+
+Under inclusion these bounds, distributivity and
+complements give a complete Boolean algebra.
+-/
+
+def regJoinAll (C : Set (Set P)) : Set P :=
+  hullOpen {p | ∃ U ∈ C, p ∈ U}
+
+theorem join_all_bound {C : Set (Set P)}
+    (family : ∀ U ∈ C, RegularOpen U) {V : Set P} (v : RegularOpen V) :
+    regJoinAll C ⊆ V ↔ ∀ U ∈ C, U ⊆ V := by
+  constructor
+  · intro sub U hu p hp
+    apply sub
+    intro q qp
+    exact ⟨q, ⟨U,hu,(family U hu).1 p hp q qp⟩, le_rfl⟩
+  · intro upper
+    apply least_hull v
+    rintro p ⟨U,hu,hp⟩
+    exact upper U hu hp
+
+theorem empty_bounds : regMeetAll (∅ : Set (Set P)) = Set.univ ∧
+    regJoinAll (∅ : Set (Set P)) = ∅ := by
+  constructor
+  · exact Set.eq_univ_of_forall (fun _ _ h => False.elim h)
+  · apply Set.eq_empty_of_forall_notMem
+    intro p d
+    obtain ⟨_,⟨_,bad,_⟩,_⟩ := d p le_rfl
+    exact False.elim bad
+
+/-!
+### 15.13  How a condition enters the algebra
+
+Associate to p the regularization of the cone of
+conditions below p. Call this the *cone value* of p.
+Simply taking the cone would leave us with the task of
+checking regularity in every preorder.
+
+**Lemma 15.13.** A condition q belongs to the cone
+value of p exactly when every r below q is compatible
+with p. The cone value is regular and contains p.
+
+**Proof.** At r below q a density witness s belongs to
+the cone, so it lies below p, and it also lies below r.
+This is the desired compatibility. Conversely a common
+strengthening of r and p belongs to the cone and answers
+the challenge at r. The proofs use the same point with
+the two comparisons in reverse order.
+
+Regularity follows from Section 15.2. For p itself,
+any r below p lies in the cone and is a response to
+itself. □
+
+The universal quantifier over refinements is essential
+to this description of the value. Compatibility at the
+base is just one of the tests.
+-/
+
+def coneValue (p : P) : Set P := hullOpen {r | r ≤ p}
+
+theorem cone_test (p q : P) :
+    q ∈ coneValue p ↔ ∀ r, r ≤ q → Joint r p := by
+  constructor
+  · intro d r rq
+    obtain ⟨s,sp,sr⟩ := d r rq
+    exact ⟨s,sr,sp⟩
+  · intro h r rq
+    obtain ⟨s,sr,sp⟩ := h r rq
+    exact ⟨s,sp,sr⟩
+
+theorem cone_basic (p : P) :
+    RegularOpen (coneValue p) ∧ p ∈ coneValue p :=
+  ⟨hull_regular _, fun r rp => ⟨r,rp,le_rfl⟩⟩
+
+/-!
+### 15.14  Exercise. Density of the cone values
+
+**Problem.** Show that a cone value lies inside a
+regular open U exactly when its generating point is in
+U. Deduce monotonicity of the assignment and density of
+its image among nonempty regular open sets.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** The generating point belongs to
+its own value.
+
+**Strategy.** To prove containment, first check the
+unregularized cone. For density start with a member
+of the given nonempty U.
+
+**Solution.** Containment gives membership by
+Section 15.13. Conversely if p belongs to U, so does
+its whole cone by openness. Section 15.3 gives the
+inclusion for the cone value. For q below p, openness
+puts q in the value of p. Apply the criterion to get
+monotonicity. Finally choose p in U. Its cone value
+is contained in U and contains p, as required. □
+-/
+
+theorem cone_le_iff {U : Set P} (u : RegularOpen U) (p : P) :
+    coneValue p ⊆ U ↔ p ∈ U :=
+  ⟨fun sub => sub (cone_basic p).2,
+    fun hp => least_hull u (fun q qp => u.1 p hp q qp)⟩
+
+theorem cone_mono {p q : P} (qp : q ≤ p) : coneValue q ⊆ coneValue p :=
+  (cone_le_iff (cone_basic p).1 q).mpr
+    ((cone_basic p).1.1 p (cone_basic p).2 q qp)
+
+theorem cone_dense {U : Set P} (u : RegularOpen U) (ne : U.Nonempty) :
+    ∃ p, (coneValue p).Nonempty ∧ coneValue p ⊆ U := by
+  obtain ⟨p,hp⟩ := ne
+  exact ⟨p, ⟨p,(cone_basic p).2⟩, (cone_le_iff u p).mpr hp⟩
+
+/-!
+### 15.15  Compatibility without order reflection
+
+**Theorem 15.15.** Two cone values have a nonempty
+intersection exactly when their generators are compatible.
+
+**Proof.** Suppose r lies in both values. The first
+cone is dense below r. At r itself choose a response
+s below the first generator p. It lies below r, so
+we may now challenge the second density statement at
+s. Take t below s and below the second generator q.
+Transitivity through s puts t below p, giving
+compatibility.
+
+Conversely, let r strengthen both generators. It
+belongs to its own cone value. By monotonicity
+that value is contained in both given values.
+Thus r witnesses the nonempty intersection. □
+
+The order of these choices is worth noting. Choosing
+one response in each cone independently at r would
+give two points below r. The second density test lets
+us instead make the later response strengthen the
+earlier one.
+-/
+
+theorem cone_compatible (p q : P) :
+    (coneValue p ∩ coneValue q).Nonempty ↔ Joint p q := by
+  constructor
+  · rintro ⟨r,h,k⟩
+    obtain ⟨s,sp,sr⟩ := h r le_rfl
+    obtain ⟨t,tq,ts⟩ := k s sr
+    exact ⟨t,le_trans ts sp,tq⟩
+  · rintro ⟨r,rp,rq⟩
+    exact ⟨r,cone_mono rp (cone_basic r).2,
+      cone_mono rq (cone_basic r).2⟩
+
+/-!
+### 15.16  Exercise. When is the order reflected?
+
+**Problem.** Call P *separative* if whenever q fails
+to strengthen p, some r below q is incompatible with p.
+Prove that this is equivalent to reflection of order
+by the cone value assignment.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Compare separativity to the
+universal compatibility test of Section 15.13.
+
+**Strategy.** For the reverse implication, negate the
+existence of the separating witness and derive the
+forbidden comparison.
+
+**Solution.** Suppose the value of q lies inside that
+of p. Then q is in the value of p. No extension of q
+can separate it from p, so separativity gives the
+comparison. Conversely, if separation fails for q and p,
+every extension of q is compatible with p. This places
+q in the value of p. Section 15.14 now gives inclusion
+of values, so order reflection gives the original
+comparison, a contradiction. □
+-/
+
+def SeparativeOrder (P : Type) [Preorder P] : Prop :=
+  ∀ p q : P, ¬ q ≤ p → ∃ r, r ≤ q ∧ ¬ Joint r p
+
+theorem cone_reflects : SeparativeOrder P ↔
+    ∀ p q : P, coneValue q ⊆ coneValue p → q ≤ p := by
+  constructor
+  · intro sep p q sub
+    by_contra miss
+    obtain ⟨r,rq,bad⟩ := sep p q miss
+    exact bad ((cone_test p q).mp (sub (cone_basic q).2) r rq)
+  · intro reflect p q miss
+    by_contra no
+    apply miss
+    apply reflect
+    apply (cone_le_iff (cone_basic p).1 q).mpr
+    apply (cone_test p q).mpr
+    intro r rq
+    exact Classical.byContradiction fun bad => no ⟨r,rq,bad⟩
+
+/-!
+### 15.17  What can collapse
+
+**Example 15.17.** In the ordinary natural order every
+cone value is the whole order. This preorder fails
+separativity.
+
+**Proof.** Fix p and challenge the cone below p with
+any refinement of any starting point. Zero lies below
+both p and the challenge. This proves membership at
+every starting point. Now the value of one is contained
+in the value of zero. If the order were separative,
+Section 15.16 would imply that one is below zero. □
+
+The distinction between two preservation statements
+is now visible. Section 15.15 concerns compatibility,
+while Section 15.16 concerns the order relation itself.
+Checking only the former would fail to detect the loss
+of order information in this example.
+
+When using the phrase *Boolean completion* here, we
+retain the map of conditions along with its regular
+open algebra. We will not assume that distinct
+conditions have distinct images.
+-/
+
+theorem natural_collapse (p : Nat) : coneValue p = Set.univ := by
+  apply Set.eq_univ_of_forall
+  intro q r _
+  exact ⟨0,Nat.zero_le _,Nat.zero_le _⟩
+
+theorem natural_not_separative : ¬ SeparativeOrder Nat := by
+  intro sep
+  apply Nat.not_succ_le_zero 0
+  apply cone_reflects.mp sep
+  rw [natural_collapse, natural_collapse]
+
+/-!
+### 15.18  Generating every regular open value
+
+**Proposition 15.18.** Each regular open U is the join
+of the cone values of its members.
+
+**Proof.** A cone value belonging to this family lies
+inside U by Section 15.14. Thus the union is contained
+in U. Since U is regular, its containment of the
+regularized union follows from Section 15.3.
+
+Conversely fix p in U. For any q below p, openness
+puts q in U. Its cone value is therefore among those
+being joined. This value contains q by Section 15.13.
+The point q itself answers the challenge, so p belongs
+to the regularized union. □
+
+For clarity, the final declaration states regularity
+of an arbitrary family join directly by applying
+Section 15.2. This observation also applies when some
+inputs are not regular. The least upper bound argument
+of Section 15.12 was for regular inputs.
+-/
+
+theorem regular_generated {U : Set P} (u : RegularOpen U) :
+    regJoinAll {V | ∃ p ∈ U, V = coneValue p} = U := by
+  apply Set.Subset.antisymm
+  · apply least_hull u
+    rintro r ⟨_, ⟨p,hp,rfl⟩, hr⟩
+    exact (cone_le_iff u p).mpr hp hr
+  · intro p hp q qp
+    have hq := u.1 p hp q qp
+    exact ⟨q, ⟨coneValue q, ⟨q,hq,rfl⟩, (cone_basic q).2⟩, le_rfl⟩
+
+theorem join_all_regular (C : Set (Set P)) : RegularOpen (regJoinAll C) :=
+  hull_regular _
+
+/-!
+### 15.19  A join larger than the union
+
+**Example 15.19.** In the cell order of Section 9.46
+the whole cell is in the join of the cone values of the
+two points, yet in neither value.
+
+**Proof.** Membership in a point value forces every bit
+c in the cell to equal that point. Indeed the singleton
+of c refines the cell. By Section 15.13 it has a common
+refinement with the given point. A bit in that nonempty
+refinement must equal both bits. The converse follows
+from monotonicity and self-membership.
+
+Thus the whole cell misses each value by its opposite
+bit. But below any cell choose a bit it contains.
+The singleton of that bit refines the cell and belongs
+to one of the two values. This proves local density of
+the union at the whole cell. □
+-/
+
+theorem cell_cone (b : Bool) (x : Cell) :
+    x ∈ coneValue (point b) ↔ x ≤ point b := by
+  constructor
+  · intro h c hc
+    have cx : point c ≤ x := by
+      intro d hd
+      rwa [show d = c from hd]
+    obtain ⟨y,yc,yb⟩ := (cone_test _ _).mp h _ cx
+    obtain ⟨d,hd⟩ := y.property
+    have e : d = c := yc hd
+    exact e ▸ (show d ∈ (point b).val from yb hd)
+  · exact fun h => cone_mono h (cone_basic x).2
+
+theorem union_gap :
+    whole ∉ coneValue (point false) ∪ coneValue (point true) ∧
+    whole ∈ regJoin (coneValue (point false)) (coneValue (point true)) := by
+  constructor
+  · rintro (l | r)
+    · exact Bool.false_ne_true
+        (show true = false from (cell_cone _ _).mp l (Set.mem_univ true)).symm
+    · exact Bool.false_ne_true ((cell_cone _ _).mp r (Set.mem_univ false))
+  · intro x _
+    obtain ⟨b,hb⟩ := x.property
+    have bx : point b ≤ x := by
+      intro c hc
+      rwa [show c = b from hc]
+    refine ⟨point b, ?_, bx⟩
+    cases b
+    · exact Or.inl (cone_basic _).2
+    · exact Or.inr (cone_basic _).2
+
+/-!
+### 15.20  From formulas to values
+
+Fix a collection T of names and an assignment v. The
+*Boolean value* of a formula is the set of conditions
+forcing it with these parameters. In particular the
+atomic cases use the membership and equality relations
+of Chapter 8. This construction keeps track of the
+domain of quantification.
+
+**Theorem 15.20.** Each Boolean value is regular open.
+A condition forces the formula precisely when its cone
+value is contained in the Boolean value.
+
+**Proof.** Section 9.7 gives downward closure of the
+forcing set. Section 9.21
+gives membership of every point below which the set
+is dense. These are the two parts of regularity. Apply
+Section 15.14 to this regular set and reverse the
+equivalence. □
+
+Neither enumerability nor existence of a generic filter
+enters this calculation. Those hypotheses will return
+when we compare values with truth after evaluation.
+-/
+
+def truthOpen (T : Set (NameTree P)) (f : Formula)
+    (v : Nat → NameTree P) : Set P := {p | forcesFormula T f v p}
+
+theorem truth_regular (T : Set (NameTree P)) (f : Formula)
+    (v : Nat → NameTree P) : RegularOpen (truthOpen T f v) :=
+  ⟨fun _ h _ e => formula_persistent T f v h e, formula_closure T f v⟩
+
+theorem boolean_test (T : Set (NameTree P)) (f : Formula)
+    (v : Nat → NameTree P) (p : P) :
+    forcesFormula T f v p ↔ coneValue p ⊆ truthOpen T f v :=
+  (cone_le_iff (truth_regular T f v) p).symm
+
+/-!
+### 15.21  Exercise. Three connective laws
+
+**Problem.** Identify the Boolean values of conjunction,
+negation and disjunction in terms of the component
+values. Use the derived disjunction of Chapter 9.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** At a single condition, the test
+for negation excludes every positive refinement.
+
+**Strategy.** Use set extensionality, the recursive
+equations and the density criterion for disjunction.
+
+**Solution.** At p, forcing a conjunction requires
+both forcing tests, giving intersection. Negation
+requires refutation of the inner formula, so the set
+is its avoidance. Finally Section 9.44
+says that below p the refinements forcing one of the
+two formulas are dense. This is H applied to the
+union of the two values, exactly their join. □
+
+The correction from union to join is the operation
+examined in Section 15.19.
+-/
+
+theorem truth_connectives (T : Set (NameTree P)) (f g : Formula)
+    (v : Nat → NameTree P) :
+    truthOpen T (.both f g) v = truthOpen T f v ∩ truthOpen T g v ∧
+    truthOpen T (.neg f) v = avoidOpen (truthOpen T f v) ∧
+    truthOpen T (eitherF f g) v = regJoin (truthOpen T f v)
+      (truthOpen T g v) := by
+  refine ⟨?_, ?_, ?_⟩
+  · ext p
+    change forcesFormula T (.both f g) v p ↔ _
+    rw [forcesFormula]
+    rfl
+  · ext p
+    change forcesFormula T (.neg f) v p ↔ _
+    rw [forcesFormula]
+    rfl
+  · exact Set.ext (force_either T f g v)
+
+/-!
+### 15.22  The existential quantifier is a join
+
+Use the family of Boolean values of the body obtained
+by assigning each name in T to the bound index. Other
+indices retain their previous assignments.
+
+**Theorem 15.22.** The Boolean value of the existential
+formula equals the join of the instance family.
+
+**Proof.** Test the equality at p. The forcing clause
+asks for a refinement r and a witnessing name after
+each challenge q below p. Put the value of the body
+at that name into the instance family. It contains r,
+so r witnesses local density of the union.
+
+Conversely, an answer in the union gives a member of
+the family containing r. Unpack its representation by
+a name in T. That name and r are just the witnesses
+required by the forcing clause. □
+
+The witness name is chosen after the challenge. This
+proof never interchanges those quantifiers.
+-/
+
+def instanceFamily (T : Set (NameTree P)) (i : Nat)
+    (f : Formula) (v : Nat → NameTree P) : Set (Set P) :=
+  {U | ∃ t ∈ T, U = truthOpen T f (assign v i t)}
+
+theorem truth_existential (T : Set (NameTree P)) (i : Nat)
+    (f : Formula) (v : Nat → NameTree P) :
+    truthOpen T (.someAt i f) v = regJoinAll (instanceFamily T i f v) := by
+  ext p
+  change forcesFormula T (.someAt i f) v p ↔ _
+  rw [forcesFormula]
+  constructor
+  · intro d q qp
+    obtain ⟨r,⟨t,ht,h⟩,rq⟩ := d q qp
+    exact ⟨r,⟨_,⟨t,ht,rfl⟩,h⟩,rq⟩
+  · intro d q qp
+    obtain ⟨r,⟨_,⟨t,ht,rfl⟩,h⟩,rq⟩ := d q qp
+    exact ⟨r,⟨t,ht,h⟩,rq⟩
+
+/-!
+### 15.23  Exercise. The universal and the empty family
+
+**Problem.** Identify the value of a universal formula.
+Compute both quantified values when T is empty.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Membership in a family meet
+requires membership in every represented value.
+
+**Strategy.** Translate the universal forcing
+criterion in both directions. Check what it takes
+to belong to the instance family for empty T.
+
+**Solution.** Forcing the universal gives each instance,
+hence membership in any family member by unpacking its
+witness. Conversely, for a given name use the member
+it represents. This supplies every instance and so the
+universal formula. For empty T a member of the family
+would give a name in the empty collection. Thus the
+family is empty. The universal value is the whole order
+and the existential value is empty by Section 15.12. □
+
+These are statements about the forcing recursion with
+an assignment in the ambient type.
+-/
+
+theorem truth_universal (T : Set (NameTree P)) (i : Nat)
+    (f : Formula) (v : Nat → NameTree P) :
+    truthOpen T (everyF i f) v = regMeetAll (instanceFamily T i f v) := by
+  ext p
+  change forcesFormula T (everyF i f) v p ↔ _
+  rw [force_every]
+  constructor
+  · rintro h _ ⟨t,ht,rfl⟩
+    exact h t ht
+  · exact fun h t ht => h _ ⟨t,ht,rfl⟩
+
+theorem empty_quantifiers (i : Nat) (f : Formula) (v : Nat → NameTree P) :
+    truthOpen ∅ (everyF i f) v = Set.univ ∧
+    truthOpen ∅ (.someAt i f) v = ∅ := by
+  have e : instanceFamily ∅ i f v = ∅ := by
+    apply Set.eq_empty_of_forall_notMem
+    rintro U ⟨_,bad,_⟩
+    exact False.elim bad
+  rw [truth_universal,truth_existential,e]
+  exact empty_bounds
+
+/-!
+### 15.24  What a filter can detect
+
+**Proposition 15.24.** A filter meets the intersection
+of two open sets exactly when it meets each one. If it
+meets the union of an open set and its avoidance, then
+it meets the avoidance exactly when it misses the set.
+
+**Proof.** A common hit gives two hits. Conversely
+refine the two accepted witnesses jointly in the filter.
+Openness on both sides puts the result in the intersection.
+
+Hits on the set and its avoidance would yield a common
+strengthening. It stays in the set by openness, contrary
+to avoidance at the other witness. Conversely a hit on
+the given union must be on the avoidance side if the
+filter misses the set. □
+
+The last implication has a hypothesis about the actual
+filter. The join equation alone is a statement inside
+the algebra.
+-/
+
+theorem hit_inter (filter : ForcingFilter A) {U V : Set P}
+    (u : Downward U) (v : Downward V) :
+    Meets A (U ∩ V) ↔ Meets A U ∧ Meets A V := by
+  constructor
+  · rintro ⟨p,hp,x,y⟩
+    exact ⟨⟨p,hp,x⟩,⟨p,hp,y⟩⟩
+  · rintro ⟨⟨p,hp,x⟩,⟨q,hq,y⟩⟩
+    obtain ⟨r,hr,rp,rq⟩ := filter.2.2 _ _ hp hq
+    exact ⟨r,hr,u p x r rp,v q y r rq⟩
+
+theorem hit_avoid {U : Set P} (d : Downward U)
+    (filter : ForcingFilter A) (hit : Meets A (U ∪ avoidOpen U)) :
+    Meets A (avoidOpen U) ↔ ¬ Meets A U := by
+  constructor
+  · rintro ⟨p,hp,h⟩ ⟨q,hq,k⟩
+    obtain ⟨r,rp,rq⟩ := filter_joint filter hp hq
+    exact h r rp (d q k r rq)
+  · intro no
+    obtain ⟨p,hp,left | right⟩ := hit
+    · exact False.elim (no ⟨p,hp,left⟩)
+    · exact ⟨p,hp,right⟩
+
+/-!
+### 15.25  Exercise. Reading an arbitrary join
+
+**Problem.** Let C consist of regular opens and A be
+generic for a catalogue containing, for each p in their
+join, the escape set at p of their union. Show that A
+meets the join exactly when it meets a member of C.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** At an accepted point of the join
+the union is locally dense.
+
+**Strategy.** Use Section 5.2 to invoke genericity,
+then Section 5.3 to remove the escape alternative.
+
+**Solution.** Given an accepted p in the join, the
+local density of the union there makes its listed
+escape set dense. Obtain a hit. Since A contains p
+it must meet the union. Unpack that hit to obtain a
+member of C and a hit on it. Conversely the join is
+regular and contains itself. The bound criterion in
+Section 15.12 therefore puts every member inside it.
+Keep the given hit on that member. □
+-/
+
+theorem hit_join_all {C : Set (Set P)} (family : ∀ U ∈ C, RegularOpen U)
+    {S : Set (Set P)} (gen : RelativeGeneric A S)
+    (tests : ∀ p ∈ regJoinAll C,
+      EscapeSet p {q | ∃ U ∈ C, q ∈ U} ∈ S) :
+    Meets A (regJoinAll C) ↔ ∃ U ∈ C, Meets A U := by
+  constructor
+  · rintro ⟨p,hp,d⟩
+    let V := {q | ∃ U ∈ C, q ∈ U}
+    have visit := gen.2 _ (tests p d) ((escape_test p V).mpr d)
+    obtain ⟨q,hq,U,hu,h⟩ := (no_escape gen.1 hp V).mp visit
+    exact ⟨U,hu,q,hq,h⟩
+  · rintro ⟨U,hu,p,hp,h⟩
+    have le := (join_all_bound family (join_all_regular C)).mp
+      (Set.Subset.refl _)
+    exact ⟨p,hp,le U hu h⟩
+
+/-!
+### 15.26  Top value and truth in every prepared reading
+
+**Theorem 15.26.** Assume uniform supply as in
+Section 9.37 and an assignment in T. Containment of
+the cone value of p in the value of a formula is
+equivalent to truth in every reading through p with
+atomic genericity and uniform truth. The value is the
+whole order exactly when the formula holds in every
+such reading without prescribing p.
+
+**Proof.** Combine Section 15.20 with Section 9.38
+for the first assertion. For the second, given a
+reading choose an accepted p by nonemptiness. Its
+cone value lies inside the whole order. Apply the
+first assertion. Conversely, validity in every reading
+in particular gives validity in those through any
+fixed p. Section 9.38 puts p in the value. This holds
+for every p. □
+-/
+
+theorem boolean_semantics (supply : UniformSupply T)
+    {v : Nat → NameTree P} (hv : OnDomain T v) (f : Formula) (p : P) :
+    coneValue p ⊆ truthOpen T f v ↔
+      ∀ B, RelativeGeneric B (AtomicTests T) →
+        UniformTruth T B → B p → TrueAt T B f v :=
+  (boolean_test T f v p).symm.trans (uniform_semantics supply hv f p)
+
+theorem boolean_validity (supply : UniformSupply T)
+    {v : Nat → NameTree P} (hv : OnDomain T v) (f : Formula) :
+    truthOpen T f v = Set.univ ↔
+      ∀ B, RelativeGeneric B (AtomicTests T) →
+        UniformTruth T B → TrueAt T B f v := by
+  constructor
+  · intro all B gen truth
+    obtain ⟨p,hp⟩ := gen.1.1
+    have sub : coneValue p ⊆ truthOpen T f v := by
+      rw [all]
+      exact Set.subset_univ _
+    exact (boolean_semantics supply hv f p).mp sub B gen truth hp
+  · intro valid
+    apply Set.eq_univ_of_forall
+    intro p
+    exact (uniform_semantics supply hv f p).mpr
+      (fun B gen truth _ => valid B gen truth)
+
 end MathBooks.Forcing

@@ -971,3 +971,72 @@ section	kind	statement	declarations
 14.30	definition	The distinguished legal family consists of two equal singleton coordinates.	chosenPairs
 14.30	solution	Choosing a point of the first cell produces a legal equal singleton refinement of any legal pair.	chosen_dense
 14.30	counterexample	Pairing the false singleton with the true singleton violates the availability rule.	crossed_pair
+15.1	definition	The regularization test records all bases below which the input is dense.	hullOpen
+15.1	definition	A regular open is downward closed and contains every base of local density.	RegularOpen
+15.1	lemma	The regularization test defines an open set for any input.	hull_open
+15.1	lemma	Every open input lies in its regularization.	inside_hull
+15.2	proposition	Regularization preserves inclusion by keeping the response.	hull_mono
+15.2	proposition	Two nested local density tests yield one response in the original set, giving regularity of the output.	hull_regular
+15.3	exercise	Identify the fixed points and the least regular open extension of an open set.	regular_iff_fixed least_hull
+15.3	solution	Regularity is equivalent to being fixed by the local density operation.	regular_iff_fixed
+15.3	solution	Every regular open containing the input also contains its regularization.	least_hull
+15.4	example	The regularization of the zero singleton in the natural order is the whole order.	singleton_zero_hull
+15.4	counterexample	The regularization of the one singleton in the natural order is empty.	singleton_one_hull
+15.5	definition	Avoidance at a point excludes all refinements in the input.	avoidOpen
+15.5	lemma	Avoidance of an open set is itself regular open.	avoid_regular
+15.5	counterexample	One lies in the regularization of the avoidance of its singleton but fails that avoidance test.	avoid_one
+15.6	exercise	Compute double avoidance for arbitrary and regular open inputs.	avoid_twice avoid_involution
+15.6	solution	Double avoidance equals the local density operation without an openness assumption.	avoid_twice
+15.6	solution	Regularity makes avoidance involutive on the given input.	avoid_involution
+15.7	proposition	The intersection of two regular opens is regular open.	regular_inter
+15.7	proposition	Any set has empty intersection with its avoidance.	avoid_meet
+15.8	definition	The binary join is the regularized union.	regJoin
+15.8	exercise	Prove that the regularized union is a least upper bound for regular opens.	join_bounds join_least
+15.8	solution	The binary join is regular and contains each regular input.	join_bounds
+15.8	solution	The regularized union is contained in every regular common upper bound.	join_least
+15.9	proposition	The join of a set and its avoidance is universal by a case split at each challenge.	avoid_join
+15.9	proposition	The empty and universal sets are regular open.	regular_extremes
+15.10	lemma	Intersection with a regular open commutes with the local density operation.	inter_hull
+15.10	theorem	Intersection with a regular open distributes over the binary regularized join.	join_distrib
+15.11	definition	A family meet tests membership of every member of the family.	regMeetAll
+15.11	exercise	Prove closure and the universal property for arbitrary meets.	meet_all_regular meet_all_bound
+15.11	solution	Every intersection of regular opens is regular open.	meet_all_regular
+15.11	solution	A set lies below the meet exactly when it is a lower bound for all family members.	meet_all_bound
+15.12	definition	The family join regularizes the union indexed by the family.	regJoinAll
+15.12	theorem	An arbitrary join of regular opens lies below a regular value exactly when each argument does.	join_all_bound
+15.12	example	The empty meet is universal and the empty join is empty.	empty_bounds
+15.13	definition	The Boolean image of a condition regularizes its principal downward cone.	coneValue
+15.13	lemma	Membership in a cone value requires compatibility with the generator at every refinement.	cone_test
+15.13	lemma	Cone values are regular and contain their generators.	cone_basic
+15.14	exercise	Show that cone values form a monotone dense image in the nonempty regular opens.	cone_le_iff cone_mono cone_dense
+15.14	solution	Inclusion of a cone value in a regular open amounts to membership of its generator.	cone_le_iff
+15.14	corollary	A stronger condition is assigned a smaller or equal cone value.	cone_mono
+15.14	solution	Every nonempty regular open contains a nonempty cone value.	cone_dense
+15.15	theorem	Two cone values overlap precisely for compatible generators.	cone_compatible
+15.16	definition	Separativity supplies an incompatible refinement whenever an order comparison fails.	SeparativeOrder
+15.16	exercise	Characterize order reflection for the assignment of cone values.	cone_reflects
+15.16	solution	Separativity is equivalent to reflection of order by the cone value assignment.	cone_reflects
+15.17	example	All natural-number cone values in the ordinary order are universal.	natural_collapse
+15.17	counterexample	Collapse of one and zero under the assignment contradicts separativity of the ordinary natural order.	natural_not_separative
+15.18	proposition	Every regular open is the join of cone values at its points.	regular_generated
+15.18	lemma	The regularized union of any family is regular open.	join_all_regular
+15.19	lemma	For a Boolean singleton cell, membership in the cone value is just refinement of the point.	cell_cone
+15.19	example	The whole Boolean cell lies in the join of the two point values and outside their ordinary union.	union_gap
+15.20	definition	The Boolean value collects conditions forcing the formula at an assignment.	truthOpen
+15.20	theorem	Persistence and density closure make the truth set regular open.	truth_regular
+15.20	theorem	Forcing is equivalent to inclusion of the condition value in the truth value.	boolean_test
+15.21	exercise	Compute the meet, avoidance and regularized join rules for the three connectives.	truth_connectives
+15.21	solution	Conjunction takes the intersection of the two truth sets.	truth_connectives
+15.21	solution	Negation takes the avoidance of the inner truth set.	truth_connectives
+15.21	solution	Disjunction gives the regularized union of the two truth sets.	truth_connectives
+15.22	definition	Instance values are obtained by substituting the names in the specified collection at the bound index.	instanceFamily
+15.22	theorem	Existential forcing takes the arbitrary join of instance values, allowing the witness to vary after a challenge.	truth_existential
+15.23	exercise	Compute the universal value and test both quantifiers at an empty collection of names.	truth_universal empty_quantifiers
+15.23	solution	Universal forcing takes the arbitrary meet over the instance family.	truth_universal
+15.23	solution	An empty name collection yields universal top and existential bottom values.	empty_quantifiers
+15.24	proposition	Hits on two open sets are equivalent to a hit on their intersection for a filter.	hit_inter
+15.24	proposition	Under a decision hit the filter meets the avoidance of an open set exactly when it misses that set.	hit_avoid
+15.25	exercise	Identify the escape requests needed for a hit on a family join to give a hit on a member.	hit_join_all
+15.25	solution	A filter generic for those tests hits the regularized union exactly when it hits a member of the regular family.	hit_join_all
+15.26	theorem	Under uniform supply and an on-domain assignment, Boolean containment tests truth in all admissible readings through a base.	boolean_semantics
+15.26	theorem	Under the stated supply hypothesis the top Boolean value characterizes truth in every admissible reading.	boolean_validity

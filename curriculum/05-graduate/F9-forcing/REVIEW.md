@@ -1,6 +1,6 @@
-# Forcing · Review through Section 14.30
+# Forcing · Review through Section 15.26
 
-This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 446 pages against a 510-page target. Its 428 sections run from pages 18 to 445. Page 1 introduces the problem and its diagram, pages 2–17 give the contents and page 446 supplies conventions, reading routes and references.
+This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 473 pages against a 510-page target. Its 454 sections run from pages 19 to 472. Page 1 introduces the problem and its diagram, pages 2–18 give the contents and page 473 supplies conventions, reading routes and references.
 
 ## What the counts mean
 
@@ -22,9 +22,10 @@ The [ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) 
 | 12. Chain conditions | 67 | 67 | 54 | 12 |
 | 13. Closed forcing | 63 | 63 | 50 | 9 |
 | 14. Products and iterations | 76 | 76 | 63 | 11 |
-| Total | 972 | 972 | 925 | 130 |
+| 15. Boolean completions | 69 | 69 | 58 | 9 |
+| Total | 1041 | 1041 | 983 | 139 |
 
-The mapping covers 972/972 (100%) of the tasks currently identified. This measures traceability only. For example, 10.93 has three ledger rows for one declaration, while the combined search assignment and test in 10.98 refer to several declarations. The draft has 609 theorem declarations and 316 definitions, abbreviations or inductive types. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a transitive model, internal definability of the forcing relation or the preservation of all axioms by a generic extension.
+The mapping covers 1041/1041 (100%) of the tasks currently identified. This measures traceability only. For example, 10.93 has three ledger rows for one declaration, while the combined search assignment and test in 10.98 refer to several declarations. The draft has 657 theorem declarations and 326 definitions, abbreviations or inductive types. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a transitive model, internal definability of the forcing relation or the preservation of all axioms by a generic extension.
 
 ## Twelve review passes
 
@@ -34,7 +35,7 @@ The mapping covers 972/972 (100%) of the tasks currently identified. This measur
 | Logical architecture | The proof of the coordinate test uses a completion on either tail, before splitting is introduced. Genericity in 2.10 uses 2.6. Reconstruction uses the length hypotheses only from 3.2 onward. The [dependency plan](STATUS.md) identifies later prerequisites. |
 | Pedagogy | The opening two-bit window recurs in 1.4 and 2.2. The diagonal example in 4.12 separates allowed sequences from outside sequences. Further exercises on this distinction are needed before the treatment of models. |
 | Proof quality | Section 2.5 checks both possible temporal orders. Section 3.10 transfers an imported ideal theorem. Section 4.8 also gives a direct indexed transfer under the stronger all-dense hypothesis. The two routes have different hypotheses. |
-| Exercises | All 130 questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
+| Exercises | All 139 questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
 | Solutions | The comparability problem can be solved by comparing lengths. In 2.2 distinct prefixes give the two hits. In 4.9 use the reversed order, where a successor is stronger. Section 4.10 supplies the final obstruction. Solutions are inline, with explicit links from each problem in the reader, PDF and EPUB. An independent solve-through is outstanding. |
 | Lean | The driver queries dependencies for every recorded declaration. An unused preorder assumption in the roster proof was removed by giving the interpretation its own unconstrained type. Verify the pinned imports and each dependency list with the commands below. The source follows the repository’s literate file convention, which can produce a module-system advisory for the Mathlib import. |
 | Counterexamples | Section 2.3 exhibits loss of a hit after padding. Section 3.4 deletes the empty list but retains both unboundedness and directedness. Section 3.5 retains weakening but loses unboundedness. Sections 4.9–4.10 show why coverage alone fails for the reverse implication. |
@@ -101,8 +102,11 @@ Sections 6.18–6.20 isolate the extra premise needed for membership to persist 
 - Sections 14.1–14.10 reassemble a product order filter using directedness before weakening. The two companions in 14.4 may differ. The counterexample in 14.10 even has an empty section. Rechecked the membership witness of the principal filter at one against the request for zero.
 - Sections 14.11–14.17 use both directions with the correct catalogues. The first schedule in 14.14 requires an encoding of the right conditions. The second schedule uses the original indices. The diagonal counterexample tests joint genericity with one dense set, independently of the size of the original dense schedule.
 - Sections 14.18–14.20 distinguish equivalence of displays from equality of sets. Sections 14.21–14.30 check availability explicitly when forming each legal pair, including the final joint refinement in 14.23. The second comparison relation is fixed and only the permitted points vary. The construction in 14.28 uses encodable indices and encodable legal pairs. Its claim is external.
+- Sections 15.1–15.12 use downward closure exactly when propagating membership. Regularization alone need not contain an arbitrary input. The singleton of one shows the two separate failures concerning extensivity and regularity of avoidance. Empty families are included in both bound calculations.
+- Sections 15.13–15.19 recover compatibility for all preorders. Reflection needs separativity. The ordinary natural order and the three Boolean cells test the two potential errors of assuming order reflection and treating a Boolean join as ordinary union.
+- Sections 15.20–15.26 derive the operations for the forcing sets. Witness names in 15.22 can depend on the challenge. The empty-family calculation concerns the recursion before any admissibility assumption. The filter statement for a join in 15.25 needs specific local escape tests. Uniform supply and the assignment hypothesis return in 15.26.
 
-## Provisional editorial assessment for Chapters 1–14
+## Provisional editorial assessment for Chapters 1–15
 
 These scores apply only to the opening chapters. They document editorial judgment, not a release grade.
 
@@ -135,4 +139,4 @@ python3 tools/test_school_editions.py
 python3 tools/build.py
 ```
 
-Continue at 15.1 with the Boolean completion via regular open sets. Internal definitions, further preservation results and the final relative consistency discussion are outstanding.
+Continue at 16.1 with satisfiability, soundness and the scope of relative consistency. Internal definitions, further preservation results and independent review remain outstanding.

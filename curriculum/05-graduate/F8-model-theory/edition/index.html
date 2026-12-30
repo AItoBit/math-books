@@ -987,7 +987,7 @@ theorem finiteEvidence {M I : Type} (req : I → M → Prop) (goal : M → Prop)
       obtain ⟨z, hz, hc⟩ := dense a c ha
       exact ⟨z, hz, hz, hc⟩
     · obtain ⟨z, hz, hc⟩ := dense a c ha
-      exact ⟨z, hz, step b a z h hz, hc⟩</code></pre></details><p><strong>Exercise.</strong> Eliminate one existential quantifier in an arbitrary formula of the pure strict order language, assuming the inner formula has no quantifiers.</p><p><strong>Hint.</strong> Put the Boolean combination in disjunctive normal form and distribute the quantifier across its finite disjunction.</p><p><strong>Solution.</strong> Expand a failed strict comparison into equality or the reverse comparison. Similarly replace a disequality by the two possible strict comparisons. Remove reflexive comparisons according to their truth value. Each remaining conjunction either specifies the new point by an equality, in which case substitute that value throughout, or gives finitely many strict upper and lower bounds. Conditions that omit the new variable can be kept unchanged.</p><p>When both lists are nonempty require every lower bound to be below every upper bound. These finitely many comparisons suffice by taking a greatest lower entry and a least upper entry and using density. A single nonempty list is handled by the absence of endpoints. With both lists empty use nonemptiness. The resulting disjunction is quantifier-free. Negation converts universal quantification to the existential case. Induction from the innermost binder eliminates all quantifiers. The next result formalizes the finite two-sided case. The other cases in this solution explain how that result fits into elimination for the full order language.</p><h2>From two inequalities to arbitrarily many</h2><p>The choice of witness should be uniform in the length of the lists. In the rational order, require a point above 1, 3 and 2 and below 9 and 5. The tightest lower bound is 3 and the tightest upper bound is 5, so 4 works. Repetitions change neither conclusion. A list is useful here because a formula can repeat a parameter and because we can prove statements about lists by induction.</p><p>Write r for the strict comparison and use the relation x ≤ y defined by x = y or r x y. Transitivity of r gives transitivity of this auxiliary relation. Totality says that for any two elements at least one dominates the other. In a nonempty list a maximum can be chosen from the entries themselves. To see this, start with the head as the maximum of a singleton. If the tail is nonempty, compare the head with a maximum of the tail. When the head dominates that maximum, transitivity makes the head dominate every tail entry. Otherwise the tail maximum dominates the entire list. The same argument in the reversed relation finds a minimum.</p><p><strong>Theorem.</strong> Given two nonempty lists of strict lower and upper bounds, a common witness exists exactly when every lower entry precedes every upper entry.</p><p><strong>Proof.</strong> Transitivity through a witness gives each requested comparison. In the reverse direction take a maximum lower entry and a minimum upper entry. Both are drawn from their own lists, so the comparisons give a strict inequality between them. Density supplies a point between these two selected entries. Every lower entry either equals the maximum or lies strictly before it. In the latter case use transitivity to reach the witness. Every upper entry either equals the minimum or lies strictly after it, so the same reasoning applies on that side.</p><p><strong>Exercise.</strong> Explain why replacing strict pairwise comparisons by weak ones is insufficient, even when neither list is empty and the order is dense.</p><p><strong>Solution.</strong> Use the singleton list containing 0 on both sides. Their weak comparison holds by equality. A strict witness would satisfy 0 &lt; z &lt; 0 and transitivity would give 0 &lt; 0, contradicting irreflexivity.</p><p>The Lean proof isolates the list argument from order theory. The helper only needs a transitive, total relation and returns an entry together with the evidence that it dominates the list. In the theorem we use it once for the weak comparison and once for its reverse.</p><details class="lean"><summary>Lean 4</summary><pre><code>theorem listDominatingEntry {A : Type} (le : A → A → Prop)
+      exact ⟨z, hz, step b a z h hz, hc⟩</code></pre></details><p><strong>Exercise.</strong> Eliminate one existential quantifier in an arbitrary formula of the pure strict order language, assuming the inner formula has no quantifiers.</p><p><strong>Hint.</strong> Put the Boolean combination in disjunctive normal form and distribute the quantifier across its finite disjunction.</p><p><strong>Solution.</strong> Expand a failed strict comparison into equality or the reverse comparison. Similarly replace a disequality by the two possible strict comparisons. Remove reflexive comparisons according to their truth value. Each remaining conjunction either specifies the new point by an equality, in which case substitute that value throughout, or gives finitely many strict upper and lower bounds. Conditions that omit the new variable can be kept unchanged.</p><p>When both lists are nonempty require every lower bound to be below every upper bound. These finitely many comparisons suffice by taking a greatest lower entry and a least upper entry and using density. A single nonempty list is handled by the absence of endpoints. With both lists empty use nonemptiness. The resulting disjunction is quantifier-free. Negation converts universal quantification to the existential case. Induction from the innermost binder eliminates all quantifiers. The rest of this workshop formalizes witness elimination for lists of bounds and for finite disjunctions of normalized clauses. The conversion of arbitrary Boolean syntax to that normal form remains a separate step.</p><h2>From two inequalities to arbitrarily many</h2><p>The choice of witness should be uniform in the length of the lists. In the rational order, require a point above 1, 3 and 2 and below 9 and 5. The tightest lower bound is 3 and the tightest upper bound is 5, so 4 works. Repetitions change neither conclusion. A list is useful here because a formula can repeat a parameter and because we can prove statements about lists by induction.</p><p>Write r for the strict comparison and use the relation x ≤ y defined by x = y or r x y. Transitivity of r gives transitivity of this auxiliary relation. Totality says that for any two elements at least one dominates the other. In a nonempty list a maximum can be chosen from the entries themselves. To see this, start with the head as the maximum of a singleton. If the tail is nonempty, compare the head with a maximum of the tail. When the head dominates that maximum, transitivity makes the head dominate every tail entry. Otherwise the tail maximum dominates the entire list. The same argument in the reversed relation finds a minimum.</p><p><strong>Theorem.</strong> Given two nonempty lists of strict lower and upper bounds, a common witness exists exactly when every lower entry precedes every upper entry.</p><p><strong>Proof.</strong> Transitivity through a witness gives each requested comparison. In the reverse direction take a maximum lower entry and a minimum upper entry. Both are drawn from their own lists, so the comparisons give a strict inequality between them. Density supplies a point between these two selected entries. Every lower entry either equals the maximum or lies strictly before it. In the latter case use transitivity to reach the witness. Every upper entry either equals the minimum or lies strictly after it, so the same reasoning applies on that side.</p><p><strong>Exercise.</strong> Explain why replacing strict pairwise comparisons by weak ones is insufficient, even when neither list is empty and the order is dense.</p><p><strong>Solution.</strong> Use the singleton list containing 0 on both sides. Their weak comparison holds by equality. A strict witness would satisfy 0 &lt; z &lt; 0 and transitivity would give 0 &lt; 0, contradicting irreflexivity.</p><p>The Lean proof isolates the list argument from order theory. The helper only needs a transitive, total relation and returns an entry together with the evidence that it dominates the list. In the theorem we use it once for the weak comparison and once for its reverse.</p><details class="lean"><summary>Lean 4</summary><pre><code>theorem listDominatingEntry {A : Type} (le : A → A → Prop)
     (trans : ∀ x y z, le x y → le y z → le x z)
     (total : ∀ x y, le x y ∨ le y x) (head : A) (tail : List A) :
     ∃ m, m ∈ head :: tail ∧ ∀ a ∈ head :: tail, le a m := by
@@ -1054,7 +1054,135 @@ theorem eliminateFiniteInterval {A : Type} (r : A → A → Prop)
     · intro y hy
       rcases least y hy with eq | lt
       · simpa [eq] using right
-      · exact step z b y right lt</code></pre></details><h2>Types, saturation and counting</h2><p>A complete one-type records the formulas in one variable, with parameters from a fixed set, true of a possible element in an elementary extension. Two elements have the same type if every such test agrees. A type is realized in a given structure if one of its elements passes exactly the recorded tests. In a saturated structure, types over small parameter sets have realizations already inside it. More precisely, for an infinite cardinal κ, one calls a structure κ-saturated when it realizes every complete one-type over subsets of size less than κ.</p><p>In the rationals the infinitely many conditions saying that the new element exceeds each integer are finitely satisfiable. No rational realizes them. By compactness with the elementary diagram there is an elementary extension containing such an element. The set of integer parameters is countable. This example obstructs saturation over countable parameter sets, while saying nothing against saturation over finite sets.</p><p><strong>Counting principle.</strong> Suppose every profile in a family has a witness. If two profiles receive the same witness, then they agree at each test, since a test has one truth value at that witness. Extensionality makes the profiles equal. The lemma below concerns a chosen realization map. Asking whether such a map exists is a separate mathematical problem.</p><details class="lean"><summary>Lean 4</summary><pre><code>theorem distinctProfiles {M I P : Type} (truth : I → M → Prop)
+      · exact step z b y right lt</code></pre></details><h2>What if there is no bound on one side?</h2><p>Take the rational constraints 7 &lt; z and 11 &lt; z, with no upper bound. There is no pair of bounds to compare, and a witness such as 12 exists. In the nonpositive rational numbers the constraint 0 &lt; z would fail. An upper endpoint can therefore obstruct a witness even in a dense order. The missing condition here is that every point has a strictly greater point. For an upper list with no lower bounds, we need the corresponding condition in the opposite direction.</p><p>Lemma. Let r be transitive, with any two elements strictly comparable unless they are equal. Assume a nonempty domain and assume each point has a strictly greater point. Then every finite list has a point strictly above all its entries.</p><p><strong>Proof.</strong> For the empty list choose any point. For a head a and a tail, induction supplies a witness w for the tail. If a precedes w, then w serves again. If a equals w, take a point above w. If w precedes a, take a point above a. Transitivity shows that every tail entry precedes the new point in the last two cases.</p><details class="lean"><summary>Lean 4</summary><pre><code>theorem existsBeyondBounds {A : Type} [Nonempty A] (r : A → A → Prop)
+    (step : ∀ x y z, r x y → r y z → r x z)
+    (linear : ∀ x y, r x y ∨ x = y ∨ r y x)
+    (unbounded : ∀ x, ∃ y, r x y) (bounds : List A) :
+    ∃ z, ∀ x ∈ bounds, r x z := by
+  induction bounds with
+  | nil =&gt;
+    obtain ⟨z⟩ := ‹Nonempty A›
+    exact ⟨z, fun _ h =&gt; False.elim (List.not_mem_nil h)⟩
+  | cons a tail ih =&gt;
+    obtain ⟨w, hw⟩ := ih
+    rcases linear a w with aw | eq | wa
+    · refine ⟨w, ?_⟩
+      intro x hx
+      rcases List.mem_cons.mp hx with rfl | hx
+      · exact aw
+      · exact hw x hx
+    · subst a
+      obtain ⟨z, wz⟩ := unbounded w
+      refine ⟨z, ?_⟩
+      intro x hx
+      rcases List.mem_cons.mp hx with rfl | hx
+      · exact wz
+      · exact step x w z (hw x hx) wz
+    · obtain ⟨z, az⟩ := unbounded a
+      refine ⟨z, ?_⟩
+      intro x hx
+      rcases List.mem_cons.mp hx with rfl | hx
+      · exact az
+      · exact step x w z (hw x hx) (step w a z wa az)</code></pre></details><p><strong>Theorem.</strong> In a nonempty dense strict linear order without endpoints, a point strictly between two finite lists of bounds exists if and only if every lower entry precedes every upper entry. The lists may be empty.</p><p><strong>Proof.</strong> Every witness yields the comparisons by transitivity. If both lists are nonempty, the finite interval theorem selects a witness between the greatest lower entry and the least upper entry. If the upper list is empty, the preceding lemma yields a point above the lower list. If the lower list is empty, apply that lemma in the reversed order to obtain a point below the upper list. With two empty lists either application gives a point because the domain is nonempty.</p><details class="lean"><summary>Lean 4</summary><pre><code>theorem eliminateBounds {A : Type} [Nonempty A] (r : A → A → Prop)
+    (step : ∀ x y z, r x y → r y z → r x z)
+    (linear : ∀ x y, r x y ∨ x = y ∨ r y x)
+    (dense : ∀ x y, r x y → ∃ z, r x z ∧ r z y)
+    (above : ∀ x, ∃ y, r x y) (below : ∀ x, ∃ y, r y x)
+    (lower upper : List A) :
+    (∃ z, (∀ a ∈ lower, r a z) ∧ (∀ b ∈ upper, r z b)) ↔
+    (∀ a ∈ lower, ∀ b ∈ upper, r a b) := by
+  constructor
+  · rintro ⟨z, left, right⟩ a ha b hb
+    exact step a z b (left a ha) (right b hb)
+  · intro comparisons
+    cases lower with
+    | nil =&gt;
+      have reverseLinear : ∀ x y, r y x ∨ x = y ∨ r x y := by
+        intro x y
+        rcases linear x y with xy | eq | yx
+        · exact Or.inr (Or.inr xy)
+        · exact Or.inr (Or.inl eq)
+        · exact Or.inl yx
+      obtain ⟨z, hz⟩ := existsBeyondBounds (fun x y =&gt; r y x)
+        (fun x y z xy yz =&gt; step z y x yz xy) reverseLinear below upper
+      exact ⟨z, fun _ ha =&gt; False.elim (List.not_mem_nil ha), hz⟩
+    | cons a rest =&gt;
+      cases upper with
+      | nil =&gt;
+        obtain ⟨z, hz⟩ := existsBeyondBounds r step linear above (a :: rest)
+        exact ⟨z, hz, fun _ hb =&gt; False.elim (List.not_mem_nil hb)⟩
+      | cons b more =&gt;
+        exact (eliminateFiniteInterval r step linear dense a b rest more).mpr comparisons</code></pre></details><p><strong>Exercise.</strong> A finite lower list contains a point a. The same point occurs in the upper list. Show that no strict witness can exist, even if the domain itself has no endpoints. This also explains why the weak comparisons proposed in the preceding exercise are insufficient.</p><p><strong>Solution.</strong> If there were a witness z, membership in the two lists would give a before z and z before a. Their composition contradicts irreflexivity at a.</p><details class="lean"><summary>Lean 4</summary><pre><code>theorem noWitnessAtSharedBound {A : Type} (r : A → A → Prop)
+    (step : ∀ x y z, r x y → r y z → r x z)
+    (irrefl : ∀ x, ¬ r x x) (lower upper : List A)
+    (a : A) (ha : a ∈ lower) (hb : a ∈ upper) :
+    ¬ ∃ z, (∀ x ∈ lower, r x z) ∧ (∀ y ∈ upper, r z y) := by
+  rintro ⟨z, left, right⟩
+  exact irrefl a (step a z a (left a ha) (right a hb))</code></pre></details><h2>Equalities determine the witness</h2><p>Consider a conjunction that requires 2 &lt; z, z = 4 and z &lt; 7. The equality tells us what to substitute for z. The resulting checks are 2 &lt; 4 and 4 &lt; 7. Adding z = 5 makes the same substitution fail that equality. This argument does not use density. Density becomes useful when inequalities leave the choice of z open.</p><p>A normalized order clause records four kinds of requirements. A proposition called the side condition records tests that do not involve the witness. Three finite lists record the points that the witness must equal, precede, or follow. All parameters have already been interpreted as elements of the order. A witness satisfies the clause if the side condition is true, it equals every prescribed point, it lies above all lower bounds, and it lies below all upper bounds. Empty lists contribute no requirements.</p><details class="lean"><summary>Lean 4</summary><pre><code>structure OrderClause (A : Type) where
+  side : Prop
+  pins : List A
+  lower : List A
+  upper : List A
+
+def OrderClause.Holds {A : Type} (c : OrderClause A)
+    (r : A → A → Prop) (z : A) : Prop :=
+  c.side ∧ (∀ a ∈ c.pins, z = a) ∧
+    (∀ a ∈ c.lower, r a z) ∧ (∀ b ∈ c.upper, r z b)
+
+def OrderClause.Checks {A : Type} (c : OrderClause A)
+    (r : A → A → Prop) : Prop :=
+  match c.pins with
+  | a :: _ =&gt; c.Holds r a
+  | [] =&gt; c.side ∧ (∀ a ∈ c.lower, ∀ b ∈ c.upper, r a b)</code></pre></details><p><strong>Theorem.</strong> Under the hypotheses of the finite bounds theorem, a normalized clause has a witness exactly when its checks hold. If the list of equalities is nonempty, the checks substitute the first pinned value throughout. Otherwise, the checks require the side condition and all the lower-to-upper comparisons.</p><p><strong>Proof.</strong> When there is a first pinned value a, every witness equals a because a belongs to the list. Substituting that equality in the hypothesis gives the checks. Conversely, if the checks hold, choose a. With an empty list of equalities, no equation constrains the witness. A witness gives the side condition and the pairwise comparisons via the finite bounds theorem. Given the side condition and those comparisons, the same theorem supplies a witness. The equality requirement is then vacuous.</p><details class="lean"><summary>Lean 4</summary><pre><code>theorem OrderClause.exists_iff_checks {A : Type} [Nonempty A]
+    (r : A → A → Prop)
+    (step : ∀ x y z, r x y → r y z → r x z)
+    (linear : ∀ x y, r x y ∨ x = y ∨ r y x)
+    (dense : ∀ x y, r x y → ∃ z, r x z ∧ r z y)
+    (above : ∀ x, ∃ y, r x y) (below : ∀ x, ∃ y, r y x)
+    (c : OrderClause A) :
+    (∃ z, c.Holds r z) ↔ c.Checks r := by
+  unfold OrderClause.Checks
+  cases pinsEq : c.pins with
+  | nil =&gt;
+    have bounds := eliminateBounds r step linear dense above below c.lower c.upper
+    constructor
+    · rintro ⟨z, h⟩
+      rcases h with ⟨side, _, left, right⟩
+      exact ⟨side, bounds.mp ⟨z, left, right⟩⟩
+    · rintro ⟨side, checks⟩
+      obtain ⟨z, left, right⟩ := bounds.mpr checks
+      refine ⟨z, side, ?_, left, right⟩
+      intro a ha
+      exact False.elim (List.not_mem_nil (pinsEq ▸ ha))
+  | cons a rest =&gt;
+    constructor
+    · rintro ⟨z, h⟩
+      have mem : a ∈ c.pins := pinsEq.symm ▸ List.mem_cons_self
+      have equal : z = a := h.2.1 a mem
+      exact equal ▸ h
+    · intro h
+      exact ⟨a, h⟩</code></pre></details><h2>Disjunctions of normalized clauses</h2><p>Suppose one branch of a formula requires z = a and a second requires z = b. The disjunction holds for some z whenever either branch has a witness. The witnesses need not satisfy both branches. The same reasoning applies to a finite list of normalized clauses.</p><p>Corollary. Some point satisfies a member of a finite list of normalized order clauses if and only if some member passes its checks.</p><p><strong>Proof.</strong> A point and the clause it satisfies give a successful check for that very clause, by the previous theorem. Conversely choose a clause whose checks succeed and apply the reverse implication to obtain a witness for it. If the list is empty, neither side can provide a clause.</p><details class="lean"><summary>Lean 4</summary><pre><code>theorem exists_disjunction_iff_checks {A : Type} [Nonempty A]
+    (r : A → A → Prop)
+    (step : ∀ x y z, r x y → r y z → r x z)
+    (linear : ∀ x y, r x y ∨ x = y ∨ r y x)
+    (dense : ∀ x y, r x y → ∃ z, r x z ∧ r z y)
+    (above : ∀ x, ∃ y, r x y) (below : ∀ x, ∃ y, r y x)
+    (clauses : List (OrderClause A)) :
+    (∃ z, ∃ c ∈ clauses, c.Holds r z) ↔
+    (∃ c ∈ clauses, c.Checks r) := by
+  constructor
+  · rintro ⟨z, c, hc, holds⟩
+    exact ⟨c, hc, (OrderClause.exists_iff_checks r step linear dense above below c).mp
+      ⟨z, holds⟩⟩
+  · rintro ⟨c, hc, checks⟩
+    obtain ⟨z, holds⟩ :=
+      (OrderClause.exists_iff_checks r step linear dense above below c).mpr checks
+    exact ⟨z, c, hc, holds⟩</code></pre></details><p><strong>Exercise.</strong> Two distinct points a and b both occur in the equality list of one clause. Prove that the clause has no witness in any structure, regardless of the comparison relation.</p><p><strong>Solution.</strong> A witness would equal a and would also equal b. Reversing the first equality and composing it with the second gives a = b, a contradiction. No hypothesis about the comparison relation is used.</p><details class="lean"><summary>Lean 4</summary><pre><code>theorem OrderClause.noWitnessOfDistinctPins {A : Type} (c : OrderClause A)
+    (r : A → A → Prop) (a b : A)
+    (ha : a ∈ c.pins) (hb : b ∈ c.pins) (different : a ≠ b) :
+    ¬ ∃ z, c.Holds r z := by
+  rintro ⟨z, h⟩
+  exact different ((h.2.1 a ha).symm.trans (h.2.1 b hb))</code></pre></details><h2>Types, saturation and counting</h2><p>A complete one-type records the formulas in one variable, with parameters from a fixed set, true of a possible element in an elementary extension. Two elements have the same type if every such test agrees. A type is realized in a given structure if one of its elements passes exactly the recorded tests. In a saturated structure, types over small parameter sets have realizations already inside it. More precisely, for an infinite cardinal κ, one calls a structure κ-saturated when it realizes every complete one-type over subsets of size less than κ.</p><p>In the rationals the infinitely many conditions saying that the new element exceeds each integer are finitely satisfiable. No rational realizes them. By compactness with the elementary diagram there is an elementary extension containing such an element. The set of integer parameters is countable. This example obstructs saturation over countable parameter sets, while saying nothing against saturation over finite sets.</p><p><strong>Counting principle.</strong> Suppose every profile in a family has a witness. If two profiles receive the same witness, then they agree at each test, since a test has one truth value at that witness. Extensionality makes the profiles equal. The lemma below concerns a chosen realization map. Asking whether such a map exists is a separate mathematical problem.</p><details class="lean"><summary>Lean 4</summary><pre><code>theorem distinctProfiles {M I P : Type} (truth : I → M → Prop)
     (profile : P → I → Prop) (choose : P → M)
     (realizes : ∀ p i, truth i (choose p) ↔ profile p i)
     (separates : ∀ p q, (∀ i, profile p i ↔ profile q i) → p = q) :
@@ -1062,7 +1190,7 @@ theorem eliminateFiniteInterval {A : Type} (r : A → A → Prop)
   intro p q e
   apply separates
   intro i
-  rw [← realizes, ← realizes, e]</code></pre></details><p><strong>Exercise.</strong> How many complete one-types are there over a countably infinite subset A in the pure equality theory of infinite sets? How does this compare with the rational order over all rational parameters?</p><p><strong>Hint.</strong> Compare a new point with every named element. In an order, think about a cut.</p><p><strong>Solution.</strong> In pure equality, eliminating a bound variable means either substituting a forced value or avoiding finitely many forbidden values. An infinite domain always permits the second choice. Thus a point is described completely by being one of the named elements or by being different from all of them. The last possibility is consistent by compactness. There are countably many types.</p><p>For the rational order, each irrational real defines a different cut of the rationals. Every finite set of its strict comparisons holds at some rational. Compactness of the elementary diagram supplies a realization in an elementary extension. Distinct cuts differ on a rational comparison. This gives at least continuum many types. There are only countably many formulas with rational parameters, so their sets number at most continuum many. This contrast is the starting point of stability theory. A complete theory in a countable language is called omega-stable if over each countable parameter set it has at most countably many complete one-types. The preceding calculations separate the two examples.</p><details class="lean"><summary>Lean 4</summary><pre><code>end ModelTheoryWorkshop</code></pre></details><p class="foot"><a href="#c43">Previous</a> &#160; · &#160; <a href="#toc">Contents</a> &#160; · &#160; <a href="#credits">Sources and license</a></p></article><article id="proof-Basic" tabindex="-1"><div class="meta">Proof companion · Print page 129</div><h1>Mathlib.ModelTheory.Basic</h1><p><a href="#c8">Return to What a language can observe</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+  rw [← realizes, ← realizes, e]</code></pre></details><p><strong>Exercise.</strong> How many complete one-types are there over a countably infinite subset A in the pure equality theory of infinite sets? How does this compare with the rational order over all rational parameters?</p><p><strong>Hint.</strong> Compare a new point with every named element. In an order, think about a cut.</p><p><strong>Solution.</strong> In pure equality, eliminating a bound variable means either substituting a forced value or avoiding finitely many forbidden values. An infinite domain always permits the second choice. Thus a point is described completely by being one of the named elements or by being different from all of them. The last possibility is consistent by compactness. There are countably many types.</p><p>For the rational order, each irrational real defines a different cut of the rationals. Every finite set of its strict comparisons holds at some rational. Compactness of the elementary diagram supplies a realization in an elementary extension. Distinct cuts differ on a rational comparison. This gives at least continuum many types. There are only countably many formulas with rational parameters, so their sets number at most continuum many. This contrast is the starting point of stability theory. A complete theory in a countable language is called omega-stable if over each countable parameter set it has at most countably many complete one-types. The preceding calculations separate the two examples.</p><details class="lean"><summary>Lean 4</summary><pre><code>end ModelTheoryWorkshop</code></pre></details><p class="foot"><a href="#c43">Previous</a> &#160; · &#160; <a href="#toc">Contents</a> &#160; · &#160; <a href="#credits">Sources and license</a></p></article><article id="proof-Basic" tabindex="-1"><div class="meta">Proof companion · Print page 134</div><h1>Mathlib.ModelTheory.Basic</h1><p><a href="#c8">Return to What a language can observe</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2021 Aaron Anderson, Jesse Michael Han, Floris van Doorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson, Jesse Michael Han, Floris van Doorn
@@ -1901,7 +2029,7 @@ theorem toFun_inducedStructureEquiv_Symm (e : M ≃ N) :
   rfl
 
 end Equiv
-</code></pre><p><a href="#c8">Return to What a language can observe</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-LanguageMap" tabindex="-1"><div class="meta">Proof companion · Print page 148</div><h1>Mathlib.ModelTheory.LanguageMap</h1><p><a href="#c9">Return to Forgetting a name and adding it back</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c8">Return to What a language can observe</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-LanguageMap" tabindex="-1"><div class="meta">Proof companion · Print page 153</div><h1>Mathlib.ModelTheory.LanguageMap</h1><p><a href="#c9">Return to Forgetting a name and adding it back</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2021 Aaron Anderson, Jesse Michael Han, Floris van Doorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson, Jesse Michael Han, Floris van Doorn
@@ -2437,7 +2565,7 @@ end WithConstants
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c9">Return to Forgetting a name and adding it back</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Syntax" tabindex="-1"><div class="meta">Proof companion · Print page 161</div><h1>Mathlib.ModelTheory.Syntax</h1><p><a href="#c10">Return to Building expressions without looking at a model</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c9">Return to Forgetting a name and adding it back</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Syntax" tabindex="-1"><div class="meta">Proof companion · Print page 165</div><h1>Mathlib.ModelTheory.Syntax</h1><p><a href="#c10">Return to Building expressions without looking at a model</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2021 Aaron Anderson, Jesse Michael Han, Floris van Doorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson, Jesse Michael Han, Floris van Doorn
@@ -3352,7 +3480,7 @@ end Cardinality
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c10">Return to Building expressions without looking at a model</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Semantics" tabindex="-1"><div class="meta">Proof companion · Print page 183</div><h1>Mathlib.ModelTheory.Semantics</h1><p><a href="#c11">Return to From a tree to a truth value</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c10">Return to Building expressions without looking at a model</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Semantics" tabindex="-1"><div class="meta">Proof companion · Print page 186</div><h1>Mathlib.ModelTheory.Semantics</h1><p><a href="#c11">Return to From a tree to a truth value</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2021 Aaron Anderson, Jesse Michael Han, Floris van Doorn. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson, Jesse Michael Han, Floris van Doorn
@@ -4510,7 +4638,7 @@ end ElementarilyEquivalent
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c11">Return to From a tree to a truth value</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Encoding" tabindex="-1"><div class="meta">Proof companion · Print page 210</div><h1>Mathlib.ModelTheory.Encoding</h1><p><a href="#c12">Return to Counting the possible questions</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c11">Return to From a tree to a truth value</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Encoding" tabindex="-1"><div class="meta">Proof companion · Print page 213</div><h1>Mathlib.ModelTheory.Encoding</h1><p><a href="#c12">Return to Counting the possible questions</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -4842,7 +4970,7 @@ end BoundedFormula
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c12">Return to Counting the possible questions</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Substructures" tabindex="-1"><div class="meta">Proof companion · Print page 218</div><h1>Mathlib.ModelTheory.Substructures</h1><p><a href="#c13">Return to Closing a set under the available operations</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c12">Return to Counting the possible questions</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Substructures" tabindex="-1"><div class="meta">Proof companion · Print page 221</div><h1>Mathlib.ModelTheory.Substructures</h1><p><a href="#c13">Return to Closing a set under the available operations</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2021 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson, Gabin Kolly
@@ -5831,7 +5959,7 @@ end Substructure
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c13">Return to Closing a set under the available operations</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-FinitelyGenerated" tabindex="-1"><div class="meta">Proof companion · Print page 241</div><h1>Mathlib.ModelTheory.FinitelyGenerated</h1><p><a href="#c14">Return to How many choices determine a map?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c13">Return to Closing a set under the available operations</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-FinitelyGenerated" tabindex="-1"><div class="meta">Proof companion · Print page 244</div><h1>Mathlib.ModelTheory.FinitelyGenerated</h1><p><a href="#c14">Return to How many choices determine a map?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -6164,7 +6292,7 @@ instance Substructure.instCountable_fg_substructures_of_countable [Countable M] 
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c14">Return to How many choices determine a map?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-ElementaryMaps" tabindex="-1"><div class="meta">Proof companion · Print page 249</div><h1>Mathlib.ModelTheory.ElementaryMaps</h1><p><a href="#c15">Return to Recording the truth about a tuple</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c14">Return to How many choices determine a map?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-ElementaryMaps" tabindex="-1"><div class="meta">Proof companion · Print page 252</div><h1>Mathlib.ModelTheory.ElementaryMaps</h1><p><a href="#c15">Return to Recording the truth about a tuple</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -6481,7 +6609,7 @@ theorem realize_term_substructure {α : Type*} {S : L.Substructure M} (v : α �
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c15">Return to Recording the truth about a tuple</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Definability" tabindex="-1"><div class="meta">Proof companion · Print page 256</div><h1>Mathlib.ModelTheory.Definability</h1><p><a href="#c16">Return to Which sets can a formula pick out?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c15">Return to Recording the truth about a tuple</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Definability" tabindex="-1"><div class="meta">Proof companion · Print page 259</div><h1>Mathlib.ModelTheory.Definability</h1><p><a href="#c16">Return to Which sets can a formula pick out?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2021 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -7188,7 +7316,7 @@ theorem TermDefinable₁.comp_termDefinable {f : M → M} {g : (α → M) → M}
   hf.termDefinable.comp fun _ ↦ hg
 
 end Set
-</code></pre><p><a href="#c16">Return to Which sets can a formula pick out?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-ElementarySubstructures" tabindex="-1"><div class="meta">Proof companion · Print page 273</div><h1>Mathlib.ModelTheory.ElementarySubstructures</h1><p><a href="#c17">Return to Meeting every definable demand</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c16">Return to Which sets can a formula pick out?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-ElementarySubstructures" tabindex="-1"><div class="meta">Proof companion · Print page 275</div><h1>Mathlib.ModelTheory.ElementarySubstructures</h1><p><a href="#c17">Return to Meeting every definable demand</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -7426,7 +7554,7 @@ end ElementarySubstructure
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c17">Return to Meeting every definable demand</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Bundled" tabindex="-1"><div class="meta">Proof companion · Print page 278</div><h1>Mathlib.ModelTheory.Bundled</h1><p><a href="#c18">Return to Keeping a model and its theory together</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c17">Return to Meeting every definable demand</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Bundled" tabindex="-1"><div class="meta">Proof companion · Print page 280</div><h1>Mathlib.ModelTheory.Bundled</h1><p><a href="#c18">Return to Keeping a model and its theory together</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -7633,7 +7761,7 @@ instance ElementarySubstructure.toModel.instSmall {M : T.ModelType}
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c18">Return to Keeping a model and its theory together</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Quotients" tabindex="-1"><div class="meta">Proof companion · Print page 283</div><h1>Mathlib.ModelTheory.Quotients</h1><p><a href="#c19">Return to What survives identification?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c18">Return to Keeping a model and its theory together</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Quotients" tabindex="-1"><div class="meta">Proof companion · Print page 285</div><h1>Mathlib.ModelTheory.Quotients</h1><p><a href="#c19">Return to What survives identification?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -7711,7 +7839,7 @@ theorem Term.realize_quotient_mk&#x27; {β : Type*} (t : L.Term β) (x : β → 
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c19">Return to What survives identification?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Ultraproducts" tabindex="-1"><div class="meta">Proof companion · Print page 285</div><h1>Mathlib.ModelTheory.Ultraproducts</h1><p><a href="#c20">Return to Truth on a large set of coordinates</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c19">Return to What survives identification?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Ultraproducts" tabindex="-1"><div class="meta">Proof companion · Print page 287</div><h1>Mathlib.ModelTheory.Ultraproducts</h1><p><a href="#c20">Return to Truth on a large set of coordinates</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -7879,7 +8007,7 @@ end Ultraproduct
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c20">Return to Truth on a large set of coordinates</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Skolem" tabindex="-1"><div class="meta">Proof companion · Print page 289</div><h1>Mathlib.ModelTheory.Skolem</h1><p><a href="#c21">Return to Choosing enough witnesses</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c20">Return to Truth on a large set of coordinates</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Skolem" tabindex="-1"><div class="meta">Proof companion · Print page 291</div><h1>Mathlib.ModelTheory.Skolem</h1><p><a href="#c21">Return to Choosing enough witnesses</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -8040,7 +8168,7 @@ theorem exists_elementarySubstructure_card_eq (s : Set M) (κ : Cardinal.{w&#x27
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c21">Return to Choosing enough witnesses</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Satisfiability" tabindex="-1"><div class="meta">Proof companion · Print page 293</div><h1>Mathlib.ModelTheory.Satisfiability</h1><p><a href="#c22">Return to Putting finite promises together</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c21">Return to Choosing enough witnesses</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Satisfiability" tabindex="-1"><div class="meta">Proof companion · Print page 295</div><h1>Mathlib.ModelTheory.Satisfiability</h1><p><a href="#c22">Return to Putting finite promises together</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2021 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -8577,7 +8705,7 @@ theorem empty_infinite_Theory_isComplete : Language.empty.infiniteTheory.IsCompl
     fun M =&gt; (model_infiniteTheory_iff Language.empty).1 M.is_model
 
 end Cardinal
-</code></pre><p><a href="#c22">Return to Putting finite promises together</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Equivalence" tabindex="-1"><div class="meta">Proof companion · Print page 306</div><h1>Mathlib.ModelTheory.Equivalence</h1><p><a href="#c23">Return to When formulas can replace one another</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c22">Return to Putting finite promises together</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Equivalence" tabindex="-1"><div class="meta">Proof companion · Print page 308</div><h1>Mathlib.ModelTheory.Equivalence</h1><p><a href="#c23">Return to When formulas can replace one another</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2021 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -8841,7 +8969,7 @@ end Formula
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c23">Return to When formulas can replace one another</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Complexity" tabindex="-1"><div class="meta">Proof companion · Print page 312</div><h1>Mathlib.ModelTheory.Complexity</h1><p><a href="#c24">Return to The direction in which truth travels</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c23">Return to When formulas can replace one another</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Complexity" tabindex="-1"><div class="meta">Proof companion · Print page 314</div><h1>Mathlib.ModelTheory.Complexity</h1><p><a href="#c24">Return to The direction in which truth travels</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2021 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -9313,7 +9441,7 @@ theorem Formula.isAtomic_graph (f : L.Functions n) : (Formula.graph f).IsAtomic 
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c24">Return to The direction in which truth travels</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Types" tabindex="-1"><div class="meta">Proof companion · Print page 323</div><h1>Mathlib.ModelTheory.Types</h1><p><a href="#c25">Return to Which descriptions can a tuple realize?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c24">Return to The direction in which truth travels</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Types" tabindex="-1"><div class="meta">Proof companion · Print page 325</div><h1>Mathlib.ModelTheory.Types</h1><p><a href="#c25">Return to Which descriptions can a tuple realize?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -9572,7 +9700,7 @@ end Theory
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c25">Return to Which descriptions can a tuple realize?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Topology.Types" tabindex="-1"><div class="meta">Proof companion · Print page 329</div><h1>Mathlib.ModelTheory.Topology.Types</h1><p><a href="#c26">Return to A space whose points are descriptions</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c25">Return to Which descriptions can a tuple realize?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Topology.Types" tabindex="-1"><div class="meta">Proof companion · Print page 331</div><h1>Mathlib.ModelTheory.Topology.Types</h1><p><a href="#c26">Return to A space whose points are descriptions</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2025 Jonas van der Schaaf. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Jonas van der Schaaf, Anish Rajeev
@@ -9671,7 +9799,7 @@ instance : CompactSpace (T.CompleteType α) := by
 instance : BaireSpace (T.CompleteType α) := BaireSpace.of_t2Space_locallyCompactSpace
 
 end CompleteType
-</code></pre><p><a href="#c26">Return to A space whose points are descriptions</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-DirectLimit" tabindex="-1"><div class="meta">Proof companion · Print page 331</div><h1>Mathlib.ModelTheory.DirectLimit</h1><p><a href="#c27">Return to Assembling a structure in stages</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c26">Return to A space whose points are descriptions</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-DirectLimit" tabindex="-1"><div class="meta">Proof companion · Print page 333</div><h1>Mathlib.ModelTheory.DirectLimit</h1><p><a href="#c27">Return to Assembling a structure in stages</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson, Gabin Kolly
@@ -10170,7 +10298,7 @@ end Substructure
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c27">Return to Assembling a structure in stages</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-PartialEquiv" tabindex="-1"><div class="meta">Proof companion · Print page 343</div><h1>Mathlib.ModelTheory.PartialEquiv</h1><p><a href="#c28">Return to Extending a match one request at a time</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c27">Return to Assembling a structure in stages</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-PartialEquiv" tabindex="-1"><div class="meta">Proof companion · Print page 345</div><h1>Mathlib.ModelTheory.PartialEquiv</h1><p><a href="#c28">Return to Extending a match one request at a time</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2024 Gabin Kolly. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson, Gabin Kolly, David Wärn
@@ -10706,7 +10834,7 @@ end FGEquiv
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c28">Return to Extending a match one request at a time</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Fraisse" tabindex="-1"><div class="meta">Proof companion · Print page 356</div><h1>Mathlib.ModelTheory.Fraisse</h1><p><a href="#c29">Return to Reconstructing a structure from its age</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c28">Return to Extending a match one request at a time</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Fraisse" tabindex="-1"><div class="meta">Proof companion · Print page 358</div><h1>Mathlib.ModelTheory.Fraisse</h1><p><a href="#c29">Return to Reconstructing a structure from its age</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson, Gabin Kolly
@@ -11142,7 +11270,7 @@ end empty
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c29">Return to Reconstructing a structure from its age</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Order" tabindex="-1"><div class="meta">Proof companion · Print page 367</div><h1>Mathlib.ModelTheory.Order</h1><p><a href="#c30">Return to Dense orders and the removal of quantifiers</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c29">Return to Reconstructing a structure from its age</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Order" tabindex="-1"><div class="meta">Proof companion · Print page 369</div><h1>Mathlib.ModelTheory.Order</h1><p><a href="#c30">Return to Dense orders and the removal of quantifiers</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -11720,7 +11848,7 @@ example (α β : Type w&#x27;) [LinearOrder α] [LinearOrder β]
     (isFraisseLimit_of_countable_nonempty_dlo β)).some⟩
 
 end Order
-</code></pre><p><a href="#c30">Return to Dense orders and the removal of quantifiers</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Graph" tabindex="-1"><div class="meta">Proof companion · Print page 381</div><h1>Mathlib.ModelTheory.Graph</h1><p><a href="#c31">Return to Which structures are simple graphs?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c30">Return to Dense orders and the removal of quantifiers</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Graph" tabindex="-1"><div class="meta">Proof companion · Print page 382</div><h1>Mathlib.ModelTheory.Graph</h1><p><a href="#c31">Return to Which structures are simple graphs?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2022 Aaron Anderson. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Aaron Anderson
@@ -11836,7 +11964,7 @@ theorem Theory.simpleGraph_isSatisfiable : Theory.IsSatisfiable Theory.simpleGra
 end Language
 
 end FirstOrder
-</code></pre><p><a href="#c31">Return to Which structures are simple graphs?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Algebra.Ring.Basic" tabindex="-1"><div class="meta">Proof companion · Print page 384</div><h1>Mathlib.ModelTheory.Algebra.Ring.Basic</h1><p><a href="#c32">Return to The two meanings of addition</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c31">Return to Which structures are simple graphs?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Algebra.Ring.Basic" tabindex="-1"><div class="meta">Proof companion · Print page 385</div><h1>Mathlib.ModelTheory.Algebra.Ring.Basic</h1><p><a href="#c32">Return to The two meanings of addition</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2023 Chris Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Hughes
@@ -12159,7 +12287,7 @@ abbrev compatibleRingOfRingStructure : CompatibleRing R :=
 end Ring
 
 end FirstOrder
-</code></pre><p><a href="#c32">Return to The two meanings of addition</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Algebra.Ring.FreeCommRing" tabindex="-1"><div class="meta">Proof companion · Print page 392</div><h1>Mathlib.ModelTheory.Algebra.Ring.FreeCommRing</h1><p><a href="#c33">Return to Choosing a term for a polynomial</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c32">Return to The two meanings of addition</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Algebra.Ring.FreeCommRing" tabindex="-1"><div class="meta">Proof companion · Print page 393</div><h1>Mathlib.ModelTheory.Algebra.Ring.FreeCommRing</h1><p><a href="#c33">Return to Choosing a term for a polynomial</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2023 Chris Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Hughes
@@ -12230,7 +12358,7 @@ theorem realize_termOfFreeCommRing (p : FreeCommRing α) (v : α → R) :
 end Ring
 
 end FirstOrder
-</code></pre><p><a href="#c33">Return to Choosing a term for a polynomial</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Algebra.Ring.Definability" tabindex="-1"><div class="meta">Proof companion · Print page 394</div><h1>Mathlib.ModelTheory.Algebra.Ring.Definability</h1><p><a href="#c34">Return to Describing common zeros</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c33">Return to Choosing a term for a polynomial</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Algebra.Ring.Definability" tabindex="-1"><div class="meta">Proof companion · Print page 395</div><h1>Mathlib.ModelTheory.Algebra.Ring.Definability</h1><p><a href="#c34">Return to Describing common zeros</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2023 Chris Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Hughes
@@ -12276,7 +12404,7 @@ theorem mvPolynomial_zeroLocus_definable {ι K : Type*} [Field K]
 end Ring
 
 end FirstOrder
-</code></pre><p><a href="#c34">Return to Describing common zeros</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Algebra.Field.Basic" tabindex="-1"><div class="meta">Proof companion · Print page 395</div><h1>Mathlib.ModelTheory.Algebra.Field.Basic</h1><p><a href="#c35">Return to A field without a division symbol</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c34">Return to Describing common zeros</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Algebra.Field.Basic" tabindex="-1"><div class="meta">Proof companion · Print page 396</div><h1>Mathlib.ModelTheory.Algebra.Field.Basic</h1><p><a href="#c35">Return to A field without a division symbol</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2023 Chris Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Hughes
@@ -12439,7 +12567,7 @@ instance [Field K] [CompatibleRing K] : Theory.field.Model K :=
 end Field
 
 end FirstOrder
-</code></pre><p><a href="#c35">Return to A field without a division symbol</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Algebra.Field.CharP" tabindex="-1"><div class="meta">Proof companion · Print page 399</div><h1>Mathlib.ModelTheory.Algebra.Field.CharP</h1><p><a href="#c36">Return to Counting copies of one</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c35">Return to A field without a division symbol</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Algebra.Field.CharP" tabindex="-1"><div class="meta">Proof companion · Print page 400</div><h1>Mathlib.ModelTheory.Algebra.Field.CharP</h1><p><a href="#c36">Return to Counting copies of one</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2023 Chris Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Hughes
@@ -12535,7 +12663,7 @@ theorem charP_of_model_fieldOfChar [Field K] [CompatibleRing K]
 end Field
 
 end FirstOrder
-</code></pre><p><a href="#c36">Return to Counting copies of one</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Algebra.Field.IsAlgClosed" tabindex="-1"><div class="meta">Proof companion · Print page 401</div><h1>Mathlib.ModelTheory.Algebra.Field.IsAlgClosed</h1><p><a href="#c37">Return to Which sentences survive a change of characteristic?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c36">Return to Counting copies of one</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Algebra.Field.IsAlgClosed" tabindex="-1"><div class="meta">Proof companion · Print page 402</div><h1>Mathlib.ModelTheory.Algebra.Field.IsAlgClosed</h1><p><a href="#c37">Return to Which sentences survive a change of characteristic?</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2023 Chris Hughes. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chris Hughes
@@ -12778,7 +12906,7 @@ theorem ACF_zero_realize_iff_finite_ACF_prime_not_realize {φ : Language.ring.Se
 end Field
 
 end FirstOrder
-</code></pre><p><a href="#c37">Return to Which sentences survive a change of characteristic?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Arithmetic.Presburger.Basic" tabindex="-1"><div class="meta">Proof companion · Print page 407</div><h1>Mathlib.ModelTheory.Arithmetic.Presburger.Basic</h1><p><a href="#c38">Return to Arithmetic with addition alone</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c37">Return to Which sentences survive a change of characteristic?</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Arithmetic.Presburger.Basic" tabindex="-1"><div class="meta">Proof companion · Print page 408</div><h1>Mathlib.ModelTheory.Arithmetic.Presburger.Basic</h1><p><a href="#c38">Return to Arithmetic with addition alone</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2025 Dexin Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dexin Zhang
@@ -12907,7 +13035,7 @@ end
   induction l with simp [*]
 
 end FirstOrder.Language.presburger
-</code></pre><p><a href="#c38">Return to Arithmetic with addition alone</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Arithmetic.Presburger.Semilinear.Defs" tabindex="-1"><div class="meta">Proof companion · Print page 410</div><h1>Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Defs</h1><p><a href="#c39">Return to A geometry of repeating patterns</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c38">Return to Arithmetic with addition alone</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Arithmetic.Presburger.Semilinear.Defs" tabindex="-1"><div class="meta">Proof companion · Print page 411</div><h1>Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Defs</h1><p><a href="#c39">Return to A geometry of repeating patterns</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2025 Dexin Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dexin Zhang
@@ -13363,7 +13491,7 @@ theorem Nat.isSemilinearSet_iff_ultimately_periodic {s : Set ℕ} :
     · rintro (⟨hx, hx&#x27;⟩ | ⟨x, ⟨⟨hx, hx&#x27;⟩, _⟩, m, rfl⟩)
       · exact hx
       · induction m with grind
-</code></pre><p><a href="#c39">Return to A geometry of repeating patterns</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Arithmetic.Presburger.Semilinear.Basic" tabindex="-1"><div class="meta">Proof companion · Print page 421</div><h1>Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Basic</h1><p><a href="#c40">Return to When descriptions overlap</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c39">Return to A geometry of repeating patterns</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Arithmetic.Presburger.Semilinear.Basic" tabindex="-1"><div class="meta">Proof companion · Print page 422</div><h1>Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Basic</h1><p><a href="#c40">Return to When descriptions overlap</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2025 Dexin Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dexin Zhang
@@ -14168,7 +14296,7 @@ public theorem IsSemilinearSet.compl [AddMonoid.FG M] (hs : IsSemilinearSet s) :
     IsSemilinearSet sᶜ := by
   rw [compl_eq_univ_sdiff]
   exact sdiff .univ hs
-</code></pre><p><a href="#c40">Return to When descriptions overlap</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Arithmetic.Presburger.Definability" tabindex="-1"><div class="meta">Proof companion · Print page 441</div><h1>Mathlib.ModelTheory.Arithmetic.Presburger.Definability</h1><p><a href="#c41">Return to The sentence that addition cannot express</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
+</code></pre><p><a href="#c40">Return to When descriptions overlap</a> · <a href="#credits">Attribution and license</a></p></article><article id="proof-Arithmetic.Presburger.Definability" tabindex="-1"><div class="meta">Proof companion · Print page 442</div><h1>Mathlib.ModelTheory.Arithmetic.Presburger.Definability</h1><p><a href="#c41">Return to The sentence that addition cannot express</a> · <a href="#credits">Attribution and license</a></p><pre><code>/-
 Copyright (c) 2025 Dexin Zhang. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Dexin Zhang
@@ -14348,7 +14476,7 @@ theorem mul_not_definable : ¬ A.Definable presburger {v : Fin 3 → ℕ | v 0 =
     grind
 
 end FirstOrder.Language.presburger
-</code></pre><p><a href="#c41">Return to The sentence that addition cannot express</a> · <a href="#credits">Attribution and license</a></p></article><article id="credits" tabindex="-1"><h1>Sources and license</h1><p>The course develops first-order logic through directed graphs, general signatures, model constructions and applications. Lean 4.36.0 checks the 58 named theorems in the teaching file, including the theorem on compactness for graph formulas. The library readings are separate works. A discussion in words may specialize a library theorem or give an informal argument.</p><p>The proof companion reproduces 34 Mathlib.ModelTheory modules from leanprover-community/mathlib4, version v4.36.0. The original copyright, authorship and license notices appear at the start of each source. Line wrapping adapts to the display. The following license applies to those modules.</p><p><a href="#toc">Contents</a></p><pre><code>                                 Apache License
+</code></pre><p><a href="#c41">Return to The sentence that addition cannot express</a> · <a href="#credits">Attribution and license</a></p></article><article id="credits" tabindex="-1"><h1>Sources and license</h1><p>The course develops first-order logic through directed graphs, general signatures, model constructions and applications. Lean 4.36.0 checks the 64 named theorems in the teaching file, including the theorem on compactness for graph formulas. The library readings are separate works. A discussion in words may specialize a library theorem or give an informal argument.</p><p>The proof companion reproduces 34 Mathlib.ModelTheory modules from leanprover-community/mathlib4, version v4.36.0. The original copyright, authorship and license notices appear at the start of each source. Line wrapping adapts to the display. The following license applies to those modules.</p><p><a href="#toc">Contents</a></p><pre><code>                                 Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
 

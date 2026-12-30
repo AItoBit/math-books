@@ -662,6 +662,67 @@
       ],
       "file": "ModelTheory.lean",
       "report": "audit.json"
+    },
+    {
+      "id": "ModelTheoryWorkshop.existsBeyondBounds",
+      "name": "ModelTheoryWorkshop.existsBeyondBounds",
+      "claim": "theorem existsBeyondBounds {A : Type} [Nonempty A] (r : A → A → Prop) (step : ∀ x y z, r x y → r y z → r x z) (linear : ∀ x y, r x y ∨ x = y ∨ r y x) (unbounded : ∀ x, ∃ y, r x y) (bounds : List A) : ∃ z, ∀ x ∈ bounds, r x z",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "ModelTheoryWorkshop.eliminateBounds",
+      "name": "ModelTheoryWorkshop.eliminateBounds",
+      "claim": "theorem eliminateBounds {A : Type} [Nonempty A] (r : A → A → Prop) (step : ∀ x y z, r x y → r y z → r x z) (linear : ∀ x y, r x y ∨ x = y ∨ r y x) (dense : ∀ x y, r x y → ∃ z, r x z ∧ r z y) (above : ∀ x, ∃ y, r x y) (below : ∀ x, ∃ y, r y x) (lower upper : List A) : (∃ z, (∀ a ∈ lower, r a z) ∧ (∀ b ∈ upper, r z b)) ↔ (∀ a ∈ lower, ∀ b ∈ upper, r a b)",
+      "status": "lean",
+      "uses": [
+        "ModelTheoryWorkshop.existsBeyondBounds",
+        "ModelTheoryWorkshop.eliminateFiniteInterval"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "ModelTheoryWorkshop.noWitnessAtSharedBound",
+      "name": "ModelTheoryWorkshop.noWitnessAtSharedBound",
+      "claim": "theorem noWitnessAtSharedBound {A : Type} (r : A → A → Prop) (step : ∀ x y z, r x y → r y z → r x z) (irrefl : ∀ x, ¬ r x x) (lower upper : List A) (a : A) (ha : a ∈ lower) (hb : a ∈ upper) : ¬ ∃ z, (∀ x ∈ lower, r x z) ∧ (∀ y ∈ upper, r z y)",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "ModelTheoryWorkshop.OrderClause.exists_iff_checks",
+      "name": "ModelTheoryWorkshop.OrderClause.exists_iff_checks",
+      "claim": "theorem OrderClause.exists_iff_checks {A : Type} [Nonempty A] (r : A → A → Prop) (step : ∀ x y z, r x y → r y z → r x z) (linear : ∀ x y, r x y ∨ x = y ∨ r y x) (dense : ∀ x y, r x y → ∃ z, r x z ∧ r z y) (above : ∀ x, ∃ y, r x y) (below : ∀ x, ∃ y, r y x) (c : OrderClause A) : (∃ z, c.Holds r z) ↔ c.Checks r",
+      "status": "lean",
+      "uses": [
+        "ModelTheoryWorkshop.eliminateBounds"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "ModelTheoryWorkshop.exists_disjunction_iff_checks",
+      "name": "ModelTheoryWorkshop.exists_disjunction_iff_checks",
+      "claim": "theorem exists_disjunction_iff_checks {A : Type} [Nonempty A] (r : A → A → Prop) (step : ∀ x y z, r x y → r y z → r x z) (linear : ∀ x y, r x y ∨ x = y ∨ r y x) (dense : ∀ x y, r x y → ∃ z, r x z ∧ r z y) (above : ∀ x, ∃ y, r x y) (below : ∀ x, ∃ y, r y x) (clauses : List (OrderClause A)) : (∃ z, ∃ c ∈ clauses, c.Holds r z) ↔ (∃ c ∈ clauses, c.Checks r)",
+      "status": "lean",
+      "uses": [
+        "ModelTheoryWorkshop.OrderClause.exists_iff_checks"
+      ],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
+    },
+    {
+      "id": "ModelTheoryWorkshop.OrderClause.noWitnessOfDistinctPins",
+      "name": "ModelTheoryWorkshop.OrderClause.noWitnessOfDistinctPins",
+      "claim": "theorem OrderClause.noWitnessOfDistinctPins {A : Type} (c : OrderClause A) (r : A → A → Prop) (a b : A) (ha : a ∈ c.pins) (hb : b ∈ c.pins) (different : a ≠ b) : ¬ ∃ z, c.Holds r z",
+      "status": "lean",
+      "uses": [],
+      "file": "ModelTheory.lean",
+      "report": "audit.json"
     }
   ]
 }

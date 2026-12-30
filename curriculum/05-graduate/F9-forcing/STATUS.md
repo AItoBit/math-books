@@ -4,7 +4,7 @@
 
 The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.34. The transfer in Section 16.27 is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
 
-## Proposed allocation
+## Original allocation
 
 The following is a planning budget. It includes proofs, Lean listings, exercises and solutions. Rebalance it as the mathematics develops. The current book has no claim to full coverage.
 
@@ -32,26 +32,28 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 
 ## Actual print allocation
 
-This draft has 510 rendered pages. Pages 1–12 give the opening guide and contents. Pages 13–500 contain the following numbered sections. The three reading guides occupy pages 501–503. The 99 subject entries occupy pages 504–506 and the 151 worked solution entries occupy pages 507–509. Page 510 gives conventions and sources.
+The contents grew by one page. Groups of short sections now share a page, with longer proofs continuing on the next page when necessary. The final chapter develops the closure tests in 24 additional sections. The section labels keep the earlier numbering intact.
+
+This draft has 510 rendered pages. Pages 1–13 give the opening guide and contents. Pages 14–500 contain the following numbered sections. The three reading guides occupy pages 501–503. The 99 subject entries occupy pages 504–506 and the 158 worked solution entries occupy pages 507–509. Page 510 gives conventions and sources.
 
 | Chapter | Printed pages | Sections | Exercises |
 | --- | ---: | ---: | ---: |
-| 1 | 13–21 | 9 | 2 |
-| 2 | 22–31 | 10 | 3 |
-| 3 | 32–41 | 10 | 2 |
-| 4 | 42–54 | 13 | 3 |
-| 5 | 55–83 | 29 | 6 |
-| 6 | 84–111 | 28 | 5 |
-| 7 | 112–126 | 15 | 4 |
-| 8 | 127–168 | 42 | 13 |
-| 9 | 169–214 | 46 | 14 |
-| 10 | 215–330 | 116 | 38 |
-| 11 | 331–356 | 26 | 8 |
-| 12 | 357–386 | 30 | 12 |
-| 13 | 387–410 | 24 | 9 |
-| 14 | 411–440 | 30 | 11 |
-| 15 | 441–466 | 26 | 9 |
-| 16 | 467–500 | 34 | 12 |
+| 1 | 14–22 | 9 | 2 |
+| 2 | 23–31 | 10 | 3 |
+| 3 | 32–40 | 10 | 2 |
+| 4 | 41–52 | 13 | 3 |
+| 5 | 53–75 | 29 | 6 |
+| 6 | 76–100 | 28 | 5 |
+| 7 | 101–115 | 15 | 4 |
+| 8 | 116–150 | 42 | 13 |
+| 9 | 151–194 | 46 | 14 |
+| 10 | 195–301 | 116 | 38 |
+| 11 | 302–327 | 26 | 8 |
+| 12 | 328–357 | 30 | 12 |
+| 13 | 358–380 | 24 | 9 |
+| 14 | 381–410 | 30 | 11 |
+| 15 | 411–436 | 26 | 9 |
+| 16 | 437–500 | 58 | 19 |
 
 ## Current proof map
 
@@ -160,12 +162,17 @@ This draft has 510 rendered pages. Pages 1–12 give the opening guide and conte
 | 16.10–16.14 | Transfer a theory and its consequences across assignments and realize the three base axioms | values_in_range, read_all_iff, ForcesTheory, realized_at, theory_criterion, theory_consistent, consequence_transfer, encoded_consistency, CoreTheory, core_forced, core_realized |
 | 16.15–16.19 | Interpret a closed sentence and construct readings with opposite answers from incompatible conditions | edgeF, edge_read, edge_closed, gate_range, edge_gate, gate_extension, gate_readings, separatedBits, two_readings |
 | 16.20–16.23 | Prove independence, examine the effect of pairing and establish completeness for a finite fragment | blocks_proof, blocks_denial, core_independence, core_undecided, pairs_give_edge, edge_required, negative_obstruction, SmallFragment, finite_completeness |
-| 16.24–16.27 | Combine the fixed and schematic formulas in one domain and isolate both hypotheses of the consistency transfer | FixedPart, FixedClosure, fixed_transfer, SchemaPart, schema_transfer, theory_union, combined_transfer, SuppliesConstruction, relative_transfer |
+| 16.24–16.26 | Read the fixed sentences and schemes in the same domain | FixedPart, FixedClosure, fixed_transfer, SchemaPart, schema_transfer, theory_union, combined_transfer |
+| 16.26a–16.26f | Recover the full closure test from a countable table by restricting parameter assignments | agrees_write, cutFromTable, cut_tree_local, outputFromTable, output_tree_local, ClosureRow, rowHolds, closed_row, rows_closed, closureAt, countable_closure |
+| 16.26g–16.26l | Locate the inputs of each slot and delay a block to defeat any universal prefix bound | power_child_local, miss_prefix, eligible, search_prefix, delayBlock, delayFamily, delayed, delayed_range, delayed_search, delayed_power |
+| 16.26m–16.26r | Compare power values under reordering with the first hits chosen in a search | power_order_invariant, select_one, swapB, swapU, swapW, lateList, late_range, late_first, late_search_diff, branchesAt, hitsChoices, first_range_agrees |
+| 16.26s–16.26x | Characterize stable prefixes for separate blocks and test necessity on an overlapping family | repeatAt, repeatAt_spec, reveal_member, stableAt, stable_iff_hits, finite_choices, stable_some_iff, overlap_first_range |
+| 16.27 | Separate the source realization principle from the construction of the joint family | SuppliesConstruction, relative_transfer |
 | 16.28–16.30 | Prove uniform supply using atoms and calculate the power and transversal properties of the whole domain | full_preparation, supply_of_atoms, ambient_domain, ambient_powers, ambient_choice |
 | 16.31–16.32 | Force the fixed part and both schemes over all names and obtain a reading and a consistency statement in Lean | ambient_fixed, ambient_transfer, ambient_reading, reading_consistency |
 | 16.33–16.34 | Separate the forcing conclusion from having a countable dense list and prove the obstruction to any small roster | branch_atoms, unlisted_forcing, misses_value, no_small_roster |
 
-The 151 exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.23a, 10.23d, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66, 10.69, 10.72, 10.74, 10.77, 10.79, 10.84, 10.86, 10.89, 10.91, 10.93, 10.96, 10.98, 10.101, 10.103, 10.106, 10.110, 11.2, 11.5, 11.10, 11.11, 11.14, 11.19, 11.21, 11.23, 12.2, 12.5, 12.7, 12.10, 12.12, 12.16, 12.18, 12.20, 12.22, 12.24, 12.27, 12.29, 13.3, 13.8, 13.9, 13.12, 13.14, 13.18, 13.20, 13.22, 13.23, 14.3, 14.5, 14.7, 14.10, 14.14, 14.16, 14.20, 14.23, 14.25, 14.28, 14.30, 15.3, 15.6, 15.8, 15.11, 15.14, 15.16, 15.21, 15.23, 15.25, 16.3, 16.5, 16.9, 16.12, 16.15, 16.17, 16.20, 16.22, 16.25, 16.29, 16.33 and 16.34 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 1136 tasks in the current text. The 1058 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
+The 158 exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.23a, 10.23d, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66, 10.69, 10.72, 10.74, 10.77, 10.79, 10.84, 10.86, 10.89, 10.91, 10.93, 10.96, 10.98, 10.101, 10.103, 10.106, 10.110, 11.2, 11.5, 11.10, 11.11, 11.14, 11.19, 11.21, 11.23, 12.2, 12.5, 12.7, 12.10, 12.12, 12.16, 12.18, 12.20, 12.22, 12.24, 12.27, 12.29, 13.3, 13.8, 13.9, 13.12, 13.14, 13.18, 13.20, 13.22, 13.23, 14.3, 14.5, 14.7, 14.10, 14.14, 14.16, 14.20, 14.23, 14.25, 14.28, 14.30, 15.3, 15.6, 15.8, 15.11, 15.14, 15.16, 15.21, 15.23, 15.25, 16.3, 16.5, 16.9, 16.12, 16.15, 16.17, 16.20, 16.22, 16.25, 16.26c, 16.26e, 16.26j, 16.26l, 16.26o, 16.26s, 16.26x, 16.29, 16.33 and 16.34 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 1167 tasks in the current text. The 1099 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
 
 Chapter 5 uses explicit order arguments. Sections 5.1–5.8 only require a preorder. The counterexamples use the natural numbers with both order conventions. The existence result in 5.18 assumes an encoding for target conditions. It gives no enumeration of the power set of the preorder.
 
@@ -201,7 +208,9 @@ Sections 16.1–16.9 prove soundness for the stated rules. The two opposite read
 
 Sections 16.28–16.34 give a distinct application without a roster. The whole domain is a predicate on the type of sets in universe zero. The transversal uses external choice. The reading proves consistency for the explicit rules and formulas in this volume, within the ambient theory of Lean. The last exercise shows why this does not supply the small family required by Section 16.27. Its proof even works when the selection predicate rejects every label.
 
-Next review the joint closure premise in Sections 16.24–16.27. Check which operations depend on the whole enumeration, especially the power and search names. A construction using a transitive ground model would also need internal definitions and a proof that the required outputs belong to the model. Audit the unnumbered prose and solve the exercises independently before release.
+The closure test in 16.26f gives countably many rows for a fixed enumeration. A different enumeration can change the input of an operation already tested. Sections 16.26g–16.26l distinguish one slot from the full table. Section 16.26m proves invariance of the power value under its hypotheses, while 16.26q gives different search values at one filter. Check the hypotheses of each statement before passing from equality of trees to equality of values.
+
+The next construction would have to provide a single family satisfying the joint closure premise in 16.27. A construction using a transitive ground model would also need internal definitions and a proof that the required outputs belong to the model. Audit the unnumbered prose and solve the exercises independently before release.
 
 ## Sources
 

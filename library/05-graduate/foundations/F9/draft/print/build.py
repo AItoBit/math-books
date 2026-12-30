@@ -160,7 +160,7 @@ Mathlib.Order.Ideal</a>. Compare the cofinal ideal construction with the duality
                "<p>F9 · Graduate foundations · Chapters 1 to 16 · Working draft</p>"
                "<p>Background includes logic and elementary topology. Read the English proof first. "
                "The Lean 4 listings form a single module in reading order. "
-               "Begin with <code>import Std</code>, <code>import Mathlib.Order.Ideal</code>, <code>import Mathlib.Data.W.Basic</code>, <code>import Mathlib.SetTheory.ZFC.PSet</code>, <code>import Mathlib.SetTheory.ZFC.Basic</code> and <code>namespace MathBooks.Forcing</code>, "
+               "Begin with <code>import Std</code>, <code>import Mathlib.Order.Interval.Finset.Nat</code>, <code>import Mathlib.Data.Set.Finite.Basic</code>, <code>import Mathlib.Order.Ideal</code>, <code>import Mathlib.Data.W.Basic</code>, <code>import Mathlib.SetTheory.ZFC.PSet</code>, <code>import Mathlib.SetTheory.ZFC.Basic</code> and <code>namespace MathBooks.Forcing</code>, "
                "then close with <code>end MathBooks.Forcing</code>.</p>")
     opening += """<figure><svg xmlns="http://www.w3.org/2000/svg" width="300" height="115"
 viewBox="0 0 300 115" role="img" aria-label="Prefix 01 splits into 010 and 011">
@@ -278,9 +278,71 @@ def tex(s):
     return re.sub(r"`([^`]+)`", r"\\texttt{\1}", safe)
 
 
+# Facing spreads hold three sections. The middle section has its
+# explanation at the foot of the left page and its Lean listing at the
+# top of the right page. Long final sections occupy an individual spread.
+SPREADS = [
+    ('2.4', '2.5', '2.6'),
+    ('3.1', '3.2', '3.3'),
+    ('4.2', '4.3', '4.4'),
+    ('5.2', '5.3', '5.4'),
+    ('5.5', '5.6', '5.7'),
+    ('5.8', '5.9', '5.10'),
+    ('5.17', '5.18', '5.19'),
+    ('5.20', '5.21', '5.22'),
+    ('5.23', '5.24', '5.25'),
+    ('6.1', '6.2', '6.3'),
+    ('6.6', '6.7', '6.8'),
+    ('6.17', '6.18', '6.19'),
+    ('8.5', '8.6', '8.7'),
+    ('8.20', '8.21', '8.22'),
+    ('8.25', '8.26', '8.27'),
+    ('8.28', '8.29', '8.30'),
+    ('8.33', '8.34', '8.35'),
+    ('8.36', '8.37', '8.38'),
+    ('8.39', '8.40', '8.41'),
+    ('9.6', '9.7', '9.8'),
+    ('9.41', '9.42', '9.43'),
+    ('10.22', '10.23', '10.23a'),
+    ('10.23b', '10.23c', '10.23d'),
+    ('10.24', '10.25', '10.26'),
+    ('10.27', '10.28', '10.29'),
+    ('10.34', '10.35', '10.36'),
+    ('10.43', '10.44', '10.45'),
+    ('10.48', '10.49', '10.50'),
+    ('10.69', '10.70', '10.71'),
+    ('10.88', '10.89', '10.90'),
+    ('13.13', '13.14', '13.15'),
+]
+extra = set(['16.26j', '16.26o', '16.26q', '16.26r', '16.26u', '16.26v'])
+lead, middle, last = map(set, zip(*SPREADS))
+
+
+def pagination():
+    order = [item["number"] for item in sections()]
+    for a, b, c in SPREADS:
+        if order[order.index(a):order.index(a) + 3] != [a, b, c]:
+            raise ValueError(f"Stale spread at section {a}")
+    starts, listings = {}, {}
+    current = 14
+    for number in order:
+        if number in lead and current % 2:
+            raise ValueError(f"Spread {number} should start on an even page")
+        starts[number] = current
+        if number in middle or number in extra:
+            current += 1
+        listings[number] = current
+        if number not in lead | middle:
+            current += 1
+    return starts, listings, current
+
+
+starts, listings, guide_start = pagination()
+
+
 def typeset(items):
     head = r"""\documentclass[11pt]{article}
-\usepackage[paperwidth=204mm,paperheight=269mm,inner=19mm,outer=17mm,top=15mm,bottom=14mm]{geometry}
+\usepackage[paperwidth=210mm,paperheight=297mm,inner=19mm,outer=17mm,top=15mm,bottom=14mm]{geometry}
 \usepackage{fontspec,xcolor,fancyvrb}
 \usepackage[unicode,hidelinks]{hyperref}
 \hypersetup{pdftitle={Forcing — Names, generic filters and relative consistency},pdfauthor={AItoBit}}
@@ -291,7 +353,7 @@ def typeset(items):
 \definecolor{sea}{HTML}{006E62}
 \definecolor{edge}{HTML}{B1CFC8}
 \setlength\parindent{0pt}
-\setlength\parskip{7pt}
+\setlength\parskip{6pt}
 \pagestyle{empty}
 \raggedright
 \newcommand{\topline}[1]{{\sffamily\small\bfseries\color{sea} F9\quad / \quad FORCING\hfill #1}\par
@@ -326,7 +388,7 @@ Sections 1.2 and 1.7 verify the example and the general splitting rule.}
 This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves tests between orders. Chapters 6 and 7 evaluate names. Chapter 8 proves atomic truth. Chapter 9 proves the forcing theorem. Chapter 10 tests axioms. Chapters 11–15 study examples and Boolean values. Chapter 16 tests relative consistency.\par
 For each exercise, pause at the question before trying the hints. Compare your proof with the solution and then trace how the Lean proof uses each hypothesis. The stars indicate increasing difficulty on a six-point scale.\par
 {\large\bfseries Replaying the proofs\par}
-Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import Std}, \texttt{import Mathlib.Order.Ideal}, \texttt{import Mathlib.Data.W.Basic}, \texttt{import Mathlib.SetTheory.ZFC.PSet} and \texttt{import Mathlib.SetTheory.ZFC.Basic}, then open \texttt{namespace MathBooks.Forcing}. Read the code blocks in order and close with \texttt{end MathBooks.Forcing}.
+Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import Std}, \texttt{import Mathlib.Order.Interval.Finset.Nat}, \texttt{import Mathlib.Data.Set.Finite.Basic}, \texttt{import Mathlib.Order.Ideal}, \texttt{import Mathlib.Data.W.Basic}, \texttt{import Mathlib.SetTheory.ZFC.PSet} and \texttt{import Mathlib.SetTheory.ZFC.Basic}, then open \texttt{namespace MathBooks.Forcing}. Read the code blocks in order and close with \texttt{end MathBooks.Forcing}.
 \bottomline
 \hypertarget{contents}{}\pdfbookmark[0]{Contents}{toc}
 \topline{CHAPTERS AND EXERCISES}
@@ -335,9 +397,10 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
 """
     index, pages = [], []
     prev = ""
-    breaks = {"5.1", "6.17", "8.19", "9.22", "10.22", "10.62", "10.108", "12.17", "14.8", "15.23"}
+    breaks = {"5.1", "6.17", "8.19", "9.22", "10.22", "10.62", "10.108", "12.17", "14.8", "15.23", "16.20"}
     first = 3 + sum(d["number"] in breaks for d in items)
-    for n, d in enumerate(items, first):
+    for d in items:
+        n = starts[d["number"]]
         if d["number"] in breaks:
             index.append(r"\endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}")
         num, title, chapter = d["number"], tex(d["title"]), tex(d["chapter"])
@@ -346,7 +409,10 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
             prev = chapter
         index.append(rf"\hyperlink{{sec{num}}}{{\makebox[37pt][l]{{{num}}}{title}\hfill {n}}}\par")
         pages.append(rf"\hypertarget{{sec{num}}}{{}}\pdfbookmark[1]{{{num} {title}}}{{s{num}}}")
-        pages.append(rf"\topline{{{chapter}}}")
+        if num not in middle and num not in last:
+            pages.append(rf"\topline{{{chapter}}}")
+        else:
+            pages.append(r"\par\smallskip{\color{edge}\hrule}\smallskip")
         pages.append(r"{\Large\bfseries{\sffamily\color{sea} " + num + r"}\quad " + title + r"\par}")
         for para in d["paragraphs"]:
             text = re.sub(r"Section (\d+\.\d+[a-z]?)",
@@ -375,14 +441,21 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
 \end{picture}\\
 Figure 2. Both paths give the same set z.
 \end{center}""")
-        pages.append(r"{\sffamily\small\bfseries\color{sea} LEAN 4\par}")
+        if num in middle or num in extra:
+            pages.append(r"\bottomline")
+            pages.append(rf"\topline{{{chapter}}}")
+            pages.append(rf"{{\sffamily\small\bfseries\color{{sea}} LEAN 4\quad / \quad Section {num}\par}}")
+        else:
+            pages.append(r"{\sffamily\small\bfseries\color{sea} LEAN 4\par}")
         size = r"\footnotesize" if len(d["code"].splitlines()) > 21 else r"\small"
         pages += [r"\begin{Verbatim}[fontsize=" + size + r",frame=leftline,framesep=7pt,"
                   r"rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]",
-                  d["code"], r"\end{Verbatim}", r"\bottomline"]
+                  d["code"], r"\end{Verbatim}"]
+        if num not in lead and num not in middle:
+            pages.append(r"\bottomline")
     index.append(r"\vspace{5pt}{\sffamily\bfseries\color{sea}Study guide and indexes}\par\vspace{3pt}")
     for i, (title, entries) in enumerate(study_guide(), 1):
-        page = first + len(items) + i - 1
+        page = guide_start + i - 1
         index.append(rf"\hyperlink{{guide{i}}}{{{tex(title)}\hfill {page}}}\par")
         pages.append(rf"\hypertarget{{guide{i}}}{{}}\pdfbookmark[1]{{{tex(title)}}}{{g{i}}}")
         pages.append(r"\topline{STUDY GUIDE AND INDEXES}")
@@ -434,9 +507,10 @@ The order points toward weaker information. In \texttt{Extends q p}, the stronge
         from pypdf import PdfReader
         pdf = Path(work) / "Forcing.pdf"
         reader = PdfReader(str(pdf))
-        if len(reader.pages) != len(items) + first + len(study_guide()):
+        if len(reader.pages) != guide_start + len(study_guide()) or first != 14:
             raise ValueError(f"Unexpected print pagination: {len(reader.pages)}")
-        for page, d in zip(reader.pages[first - 1:], items):
+        for d in items:
+            page = reader.pages[listings[d["number"]] - 1]
             if "".join(d["code"].split()) not in "".join(page.extract_text().split()):
                 raise ValueError(f"Check print listing {d['number']}")
         (OUT / pdf.name).write_bytes(pdf.read_bytes())
@@ -512,7 +586,8 @@ def check_links(items):
         raise ValueError("Check solution index order and coverage")
     pdf = PdfReader(OUT / "Forcing.pdf")
     dest = pdf.named_destinations
-    for index, row in enumerate(items, len(pdf.pages) - len(items) - 1 - len(study_guide())):
+    for row in items:
+        index = starts[row["number"]] - 1
         number = row["number"]
         keys = ["sec" + number]
         if row["title"].startswith("Exercise."):
@@ -537,6 +612,10 @@ def export(items, deps):
     digital(items, obligations, deps)
     page_count = typeset(items)
     check_links(items)
+    write_audit(items, deps, obligations, page_count)
+
+
+def write_audit(items, deps, obligations, page_count):
     files = [MODULE, OUT / "Forcing.pdf", OUT / "Forcing.epub", OUT / "index.html", OUT / "Forcing.tex"]
     kinds = {n: k for k, n in re.findall(PATTERN, SOURCE, re.M)}
     audit = dict(code="F9", title=BOOK, status="Chapter draft", pages=page_count,
@@ -548,10 +627,10 @@ def export(items, deps):
                                linked=len(obligations), inventoried=len(obligations),
                                independent_review=False, whole_volume_percent=None),
                  obligations=obligations,
-                 sections=[dict(number=d["number"], title=d["title"], page=i,
+                 sections=[dict(number=d["number"], title=d["title"], page=starts[d["number"]], listing_page=listings[d["number"]],
                                 declarations={n: dict(kind=kinds[n], axioms=deps[n])
                                               for n in d["names"]})
-                           for i, d in enumerate(items, page_count - len(items) - len(study_guide()))])
+                           for d in items])
     (OUT / "audit.json").write_text(json.dumps(audit, indent=2, ensure_ascii=False) + "\n",
                                     encoding="utf-8")
     print(f"{audit['pages']} pages, {len(kinds)} declarations, "
@@ -596,11 +675,13 @@ def check_existing(items):
     pdf = PdfReader(OUT / "Forcing.pdf")
     if len(pdf.pages) != audit["pages"] or len(items) != len(audit["sections"]):
         raise ValueError("Pagination or section count differs from the audit")
-    first = len(pdf.pages) - len(items) - len(study_guide())
-    for i, (row, item) in enumerate(zip(audit["sections"], items), first):
+    for row, item in zip(audit["sections"], items):
+        i = starts[item["number"]]
+        if row["listing_page"] != listings[item["number"]]:
+            raise ValueError(f"Incorrect code page in {row}")
         if row["page"] != i or row["number"] != item["number"] or row["title"] != item["title"]:
             raise ValueError(f"Incorrect section metadata on page {i}")
-        page = "".join(pdf.pages[i - 1].extract_text().split())
+        page = "".join(pdf.pages[row["listing_page"] - 1].extract_text().split())
         if "".join(item["code"].split()) not in page:
             raise ValueError(f"Check the printed proof on page {i}")
     print(f"Checked {len(items)} listings in HTML, EPUB and PDF, "

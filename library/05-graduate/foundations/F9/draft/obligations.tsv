@@ -1114,6 +1114,37 @@ section	kind	statement	declarations
 16.25	solution	Closure under children, cuts and outputs with uniform supply forces both instance families.	schema_transfer
 16.25	solution	Forcing a union of theories is equivalent to forcing both parts at the same condition.	theory_union
 16.26	theorem	Under the displayed closure and encoding hypotheses a single atomically generic filter yields a transitive reading of the fixed sentences and both schemes.	combined_transfer
+16.26a	lemma	Writing one common entry in two assignments preserves their agreement on free registers.	agrees_write
+16.26b	proposition	A cut constructed from the table of forced tests is unchanged under agreement on the free registers.	cutFromTable cut_tree_local
+16.26c	exercise	Show that the chosen output tree itself is unchanged when unused parameters vary.	outputFromTable output_tree_local
+16.26c	solution	Factor the choice through equality of the whole witness table before choosing.	output_tree_local
+16.26d	lemma	The fixed, cut and output closure hypotheses imply each row of the closure requirements.	ClosureRow rowHolds closed_row
+16.26e	exercise	Recover closure for arbitrary listed parameters from all coded rows.	rows_closed
+16.26e	solution	Select indices on the finitely many relevant registers and apply locality to both tree constructions.	rows_closed
+16.26f	theorem	For an encodable preorder with a point, the three closure requirements are equivalent to all indexed assertions. Decidability and a closed list are not supplied.	closureAt countable_closure
+16.26g	lemma	The child at a specified power index depends only on the name at that index when the guard and input are fixed.	power_child_local
+16.26h	lemma	The negative part of a search before n depends on the block and the first n names, independently of the quantifier domain.	miss_prefix
+16.26i	proposition	Search eligibility is determined by the block entry and the entries through the candidate index.	eligible search_prefix
+16.26j	exercise	Construct late blocks without changing the range of names.	delayBlock delayFamily delayed delayed_range
+16.26j	solution	List the leaf, block and family and check closure under children.	delayed_range
+16.26k	counterexample	An arbitrary common initial segment and equal closed ranges can still give different eligible slots.	delayed_search
+16.26l	exercise	Detect the effect of delaying a block on a power child.	delayed_power
+16.26l	solution	Use a leaf present in the first trim and absent in the second.	delayed_power
+16.26m	theorem	Power evaluation is invariant under reordering a list with fixed range, for any acceptance predicate.	power_order_invariant
+16.26n	lemma	With uniform truth, child closure and a listed input evaluating to a singleton family, the search value is the singleton of the first hit.	select_one
+16.26o	exercise	Swap two late entries without losing the closed range.	swapB swapU swapW lateList late_range
+16.26o	solution	Keep the same four names in both ranges and exhibit indices for all four.	late_range
+16.26p	proposition	When the guard is accepted, the common prefix misses the block and the two orders give opposite first hits.	late_first
+16.26q	theorem	On any encodable preorder with a point, a common relatively generic filter can yield unequal search values after an arbitrarily late swap.	late_search_diff
+16.26r	lemma	Equal ranges and a common prefix meeting each block with distinct members give equal sets of first hits. Disjointness is unnecessary here.	branchesAt hitsChoices first_range_agrees
+16.26s	exercise	Repeat a list entry without erasing any previous value.	repeatAt repeatAt_spec
+16.26s	solution	Insert the old entry just after the fixed prefix and shift the remaining tail.	repeatAt_spec
+16.26t	proposition	A chosen member of a missed block can be revealed while preserving the name range and prefix, under uniform truth and closure.	reveal_member
+16.26u	theorem	For a listed input with separated blocks under uniform truth and closure, stability at k is equivalent to hitting all branching blocks before k.	stableAt stable_iff_hits
+16.26v	lemma	For separated blocks with all members listed, some prefix hits every branching block exactly when there are finitely many such blocks.	finite_choices
+16.26w	corollary	The search value for separated blocks is fixed by some prefix exactly when there are finitely many branching blocks, under the listed-input hypotheses.	stable_some_iff
+16.26x	exercise	Test necessity of the hit condition for overlapping blocks.	overlap_first_range
+16.26x	solution	The two singleton blocks force both members into every first-hit set even though the pair is missed at the empty prefix.	overlap_first_range
 16.27	definition	The construction hypothesis asks each source reading to supply a closed enumeration for the specified order.	SuppliesConstruction
 16.27	theorem	With an explicit source model implication, the construction hypothesis, a starting point and sound target rules, source consistency implies consistency of the combined theory.	relative_transfer
 16.28	lemma	Meeting all dense tests gives preparation by structural induction for every formula and assignment.	full_preparation

@@ -1,4 +1,6 @@
 import Std
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Order.Ideal
 import Mathlib.Data.W.Basic
 import Mathlib.SetTheory.ZFC.PSet
@@ -19773,6 +19775,1241 @@ theorem combined_transfer [Encodable P] {L : Nat → NameTree P}
     realized_at ⟨L 0,0,rfl⟩ d truth hp⟩
 
 /-!
+### 16.26a  What does a closure test see?
+
+A list L has at most countable range. The assignments of
+parameters to registers need not be countable. Even two
+distinct names permit one assignment for each infinite
+binary sequence. How much of an assignment is needed to
+check that the tree it defines occurs in the list?
+
+Equality after evaluation would be too weak. The range of
+L consists of literal trees. We must show that changing
+irrelevant parameters preserves the tree itself.
+
+**Lemma 16.26a.** Writing the same object in the same
+register preserves agreement on the free registers of f.
+
+**Proof.** At that register both assignments read the
+inserted object. At any other free register the original
+agreement applies. □
+-/
+
+theorem agrees_write {Y : Type*} {a b : Nat → Y}
+    {f : Formula} (h : Agrees f a b) (i : Nat) (x : Y) :
+    Agrees f (assign a i x) (assign b i x) := by
+  intro k hk
+  by_cases e : k = i
+  · subst k
+    rw [assigned, assigned]
+  · rw [unassigned _ _ e, unassigned _ _ e]
+    exact h k hk
+
+/-!
+### 16.26b  Equality before evaluating a cut
+
+Fix the input name t and the collection T. A table C
+takes a slot j of t and a condition q to a proposition.
+From this table build a name by retaining the pairs
+(j,q) for which q strengthens the label at j and
+C(j,q) holds. The label is q. The child is the original
+child at j.
+
+**Proposition 16.26b.** A cut has the same tree for
+any two assignments agreeing on the free registers
+of its formula.
+
+**Proof.** Use as table entry the forcing test obtained
+by writing child j at the designated register. After
+this insertion, Section 16.26a still gives agreement.
+Section 9.26 makes the two tests equivalent at q.
+Propositional extensionality makes the entries equal.
+Functional extensionality makes the tables equal.
+Building a tree from equal tables gives equal trees,
+including the types of their retained slots. □
+-/
+
+def cutFromTable {P : Type} [Preorder P] (t : NameTree P)
+    (C : slots t → P → Prop) : NameTree P :=
+  guarded (fun d : Σ j : slots t,
+      {q : P // q ≤ labelAt t j ∧ C j q} => d.2.val)
+    (fun d => childAt t d.1)
+
+theorem cut_tree_local {P : Type} [Preorder P]
+    (T : Set (NameTree P)) (t : NameTree P) (i : Nat)
+    {f : Formula} {a b : Nat → NameTree P} (h : Agrees f a b) :
+    cutTree T t i f a = cutTree T t i f b := by
+  let C := fun (v : Nat → NameTree P) (j : slots t) (q : P) =>
+    forcesFormula T f (assign v i (childAt t j)) q
+  have eq : C a = C b := by
+    funext j q
+    exact propext (forcing_agrees T (agrees_write h i (childAt t j)) q)
+  exact congrArg (cutFromTable t) eq
+
+/-!
+### 16.26c  Exercise. Does a chosen witness remember unused parameters?
+
+**Problem.** Establish the same locality for the output
+tree in Section 10.63. Explain why comparing only the
+eligibility of slots does not suffice.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** At a slot, knowing that some output
+exists gives less information than knowing the predicate
+from which it is chosen.
+
+**Strategy.** Keep the proposed output name s as a
+third argument of the table. Perform both register
+writes before applying Section 9.26.
+
+**Solution.** Two nonempty sets of possible outputs can
+be disjoint. Both pass the existence test, but no choice
+from one can be a choice from the other. Accordingly
+use the full table R(j,q,s) of forcing tests. Eligibility
+of (j,q) asks that q strengthen the guard and that
+some s in T pass the test. The child is the chosen s.
+
+For fixed j, q and s write child j at zero, then s at
+one. Section 16.26a preserves agreement twice. Section
+9.26 identifies the test on the two assignments. As in
+Section 16.26b, extensionality gives equality of the
+entire tables. The tree builder is one fixed function
+of this table, including its use of choice. Congruence
+gives equal trees. Nothing requires uniqueness of the
+witness to an existential statement. □
+-/
+
+noncomputable def outputFromTable {P : Type} [Preorder P]
+    (T : Set (NameTree P)) (t : NameTree P)
+    (R : slots t → P → NameTree P → Prop) : NameTree P :=
+  let D := Σ j : slots t,
+    {q : P // q ≤ labelAt t j ∧ ∃ s ∈ T, R j q s}
+  guarded (fun d : D => d.2.val)
+    (fun d => Classical.choose d.2.property.2)
+
+theorem output_tree_local {P : Type} [Preorder P]
+    (T : Set (NameTree P)) (t : NameTree P)
+    {f : Formula} {a b : Nat → NameTree P} (h : Agrees f a b) :
+    outputTree T t f a = outputTree T t f b := by
+  let R := fun (v : Nat → NameTree P) (j : slots t) (q : P)
+      (s : NameTree P) =>
+    forcesFormula T f (assign (assign v 0 (childAt t j)) 1 s) q
+  have eq : R a = R b := by
+    funext j q s
+    exact propext (forcing_agrees T
+      (agrees_write (agrees_write h 0 (childAt t j)) 1 s) q)
+  exact congrArg (outputFromTable T t) eq
+
+/-!
+### 16.26d  One row of the closure requirements
+
+Fix a list L of names. A row is indexed by a condition
+p, two natural numbers m and n, a finite script, a
+finite list of parameter indices and a register i.
+Decode the script as in Section 9.33. Pad the list with
+index zero as in Section 9.31. Put t = L m.
+
+The row requires membership in the range of L for the
+following names. Take all children of t, the pair of
+t and L n guarded by p, the union of t, its power tree
+guarded by p, the collection of finite ordinals guarded
+by p and the search tree for t. Finally include the cut
+at i and the output tree for the decoded formula with
+the padded parameters. Both use t as input.
+
+**Lemma 16.26d.** The three closure hypotheses in
+Section 16.26 imply every row.
+
+**Proof.** Each padded parameter is an entry of L,
+even beyond the end of the list. The input t and
+the second name are also entries. Apply the six
+components of fixed closure, then cut closure and
+output closure, to precisely these data. □
+-/
+
+abbrev ClosureRow (P : Type) := P × Nat × Nat × Query Nat
+
+def rowHolds {P : Type} [Preorder P] (L : Nat → NameTree P)
+    (r : ClosureRow P) : Prop :=
+  let t := L r.2.1
+  let q := r.2.2.2
+  let T := Set.range L
+  let f := parseScript q.1
+  let v := L ∘ pad 0 q.2.1
+  (∀ j : slots t, childAt t j ∈ T) ∧
+  pairTree r.1 t (L r.2.2.1) ∈ T ∧ unionTree t ∈ T ∧
+  powerTree L r.1 t ∈ T ∧ collectOrd r.1 ∈ T ∧
+  selectTree L t ∈ T ∧ cutTree T t q.2.2 f v ∈ T ∧
+  outputTree T t f v ∈ T
+
+theorem closed_row {P : Type} [Preorder P] {L : Nat → NameTree P}
+    (fixed : FixedClosure L) (cuts : CutClosed (Set.range L))
+    (outputs : OutputClosed (Set.range L)) (r : ClosureRow P) :
+    rowHolds L r := by
+  rcases r with ⟨p,m,n,ts,xs,i⟩
+  obtain ⟨closed,pairs,unions,powers,ordinals,search⟩ := fixed
+  have hm : L m ∈ Set.range L := ⟨m,rfl⟩
+  have hv : OnDomain (Set.range L) (L ∘ pad 0 xs) :=
+    fun j => ⟨pad 0 xs j,rfl⟩
+  exact ⟨closed _ hm, pairs p _ hm _ ⟨n,rfl⟩, unions _ hm,
+    powers p _ hm, ordinals p, search _ hm,
+    cuts (parseScript ts) i _ hv _ hm,
+    outputs _ hm (parseScript ts) _ hv⟩
+
+/-!
+### 16.26e  Exercise. Recover every parameter assignment
+
+**Problem.** Suppose a condition p exists. Recover all
+three closure hypotheses from the validity of every row.
+Why is it permissible for only the parameters to be
+replaced by finite data?
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Use a separate row for each formula.
+The collection over which its quantifiers range is fixed.
+
+**Strategy.** First use empty lists and zero as dummy
+fields. Next use the script of the desired formula and
+choose a list representing its assignment at the free
+registers.
+
+**Solution.** Select an index m of the input and, for
+pairing, an index n of the second name. With arbitrary
+dummy fields the first six parts of the corresponding
+rows give fixed closure. For cuts and outputs take the
+script and list just described. Parsing recovers the
+formula. The list from Section 9.31 gives agreement
+on the free registers. Sections 16.26b and 16.26c
+therefore return the very trees we wanted. Throughout
+this reduction the collection of names is the original
+range of L. Replacing it by a finite prefix would
+change the domain of the quantifiers. □
+-/
+
+theorem rows_closed {P : Type} [Preorder P] (p : P)
+    {L : Nat → NameTree P} (all : ∀ r, rowHolds L r) :
+    FixedClosure L ∧ CutClosed (Set.range L) ∧
+      OutputClosed (Set.range L) := by
+  have basic (b : P) (m n : Nat) :=
+    all (b,m,n,[],[],0)
+  refine ⟨⟨?_,?_,?_,?_,?_,?_⟩,?_,?_⟩
+  · rintro _ ⟨m,rfl⟩
+    exact (basic p m 0).1
+  · rintro b _ ⟨m,rfl⟩ _ ⟨n,rfl⟩
+    exact (basic b m n).2.1
+  · rintro _ ⟨m,rfl⟩
+    exact (basic p m 0).2.2.1
+  · rintro b _ ⟨m,rfl⟩
+    exact (basic b m 0).2.2.2.1
+  · intro b
+    exact (basic b 0 0).2.2.2.2.1
+  · rintro _ ⟨m,rfl⟩
+    exact (basic p m 0).2.2.2.2.2.1
+  · rintro f i v hv _ ⟨m,rfl⟩
+    obtain ⟨xs,agree⟩ := represent_assignment L 0 f hv
+    have test := (all (p,m,0,script f,xs,i)).2.2.2.2.2.2.1
+    rw [cut_tree_local _ _ _ agree]
+    simpa only [parse_script] using test
+  · rintro _ ⟨m,rfl⟩ f v hv
+    obtain ⟨xs,agree⟩ := represent_assignment L 0 f hv
+    have test := (all (p,m,0,script f,xs,0)).2.2.2.2.2.2.2
+    rw [output_tree_local _ _ agree]
+    simpa only [parse_script] using test
+
+/-!
+### 16.26f  A countable family of obligations
+
+**Theorem 16.26f.** For an encodable nonempty preorder
+and a proposed list L, there is a family of propositions
+indexed by natural numbers whose simultaneous truth is
+equivalent to all the closure requirements of Section
+16.26.
+
+**Proof.** A row uses finite lists of natural numbers
+and triples of natural numbers, some individual natural
+numbers and one condition. These data have a natural
+number encoding. At a code that decodes to a row ask
+for that row. At an invalid code impose no requirement.
+The forward implication follows from Section 16.26d.
+Conversely use the code of each desired row, whose
+decoding returns that row. Apply Section 16.26e. □
+
+Countably many propositions can still be hard to
+satisfy. A single row can quantify over all children,
+and the power and search constructions consult the
+entire proposed list. This theorem neither decides a
+row nor asserts that any one list passes them all.
+-/
+
+def closureAt {P : Type} [Preorder P] [Encodable P]
+    (L : Nat → NameTree P) (n : Nat) : Prop :=
+  ∀ r : ClosureRow P, Encodable.decode n = some r → rowHolds L r
+
+theorem countable_closure {P : Type} [Preorder P] [Encodable P]
+    (p : P) (L : Nat → NameTree P) :
+    (FixedClosure L ∧ CutClosed (Set.range L) ∧
+      OutputClosed (Set.range L)) ↔ ∀ n : Nat, closureAt L n := by
+  constructor
+  · rintro ⟨build,cuts,outputs⟩ _ r _
+    exact closed_row build cuts outputs r
+  · intro h
+    exact rows_closed p fun r => h (Encodable.encode r) r
+      (Encodable.encodek r)
+
+/-!
+### 16.26g  Where does the whole list enter?
+
+A prefix of length k contains positions strictly below k.
+Agreement through k also includes the position k.
+
+The formula used to trim t by s is a membership atom. A
+membership test mentions the two names and the ordering
+of conditions. It does not consult the collection over
+which a quantifier would range. This observation lets
+us be precise about which part of the power construction
+uses an entire list.
+
+**Lemma 16.26g.** The child at position j of the power
+name with input t and guard p is the same for any two
+lists having the same entry at j. No agreement of the
+other entries or equality of the two ranges is needed.
+
+**Proof.** The two children are trimmed names. In both
+cases a possible slot consists of a slot i of t and a
+condition q below the guard at i. The further test is
+that q forces the ith child to be a member of the name
+at j. This test is identical for the given entries.
+The guard remains q and the child remains the ith child
+of t. Thus the types of retained slots, their guards
+and their children agree. □
+-/
+
+theorem power_child_local (p : P) (t : NameTree P)
+    {L M : Nat → NameTree P} (j : Nat) (h : L j = M j) :
+    childAt (powerTree L p t) j = childAt (powerTree M p t) j := by
+  change trimTree (Set.range L) t (L j) =
+    trimTree (Set.range M) t (M j)
+  rw [h]
+  rfl
+
+/-!
+### 16.26h  A negative test still reads only finitely many entries
+
+For a fixed m the proposed block is L m. The first n
+candidates are L 0 through L (n−1), with an empty list
+at n equal to zero. A negative forcing statement tests
+all stronger conditions. This quantification over
+conditions is different from quantifying over names.
+
+**Lemma 16.26h.** Suppose L and M agree at m and at
+every j less than n. At every condition p the forcing
+tests for the first n misses agree. Even the two
+collections used to interpret formulas may be different.
+
+**Proof.** At zero the test is equality of the proposed
+block with itself, forced by reflexivity. At the next
+step retain the previous test and refute membership of
+the new candidate in the block. The previous tests
+agree by induction. At every stronger condition the
+membership atom has exactly the same two arguments
+on both sides. Consequently its refutations agree.
+No candidate after the newly tested one occurs. □
+-/
+
+theorem miss_prefix (T U : Set (NameTree P)) (t : NameTree P)
+    {L M : Nat → NameTree P} {m : Nat} (block : L m = M m)
+    (n : Nat) (same : ∀ j < n, L j = M j) (p : P) :
+    forcesFormula T (missBefore n) (searchEnv L t m) p ↔
+      forcesFormula U (missBefore n) (searchEnv M t m) p := by
+  induction n with
+  | zero =>
+    exact ⟨fun _ => forced_refl (M m) p,
+      fun _ => forced_refl (L m) p⟩
+  | succ n ih =>
+    have prev := ih (fun j hj => same j (Nat.lt_succ_of_lt hj))
+    refine and_congr prev ?_
+    change Refutes p (fun q => ForcedMem q (L n) (L m)) ↔
+      Refutes p (fun q => ForcedMem q (M n) (M m))
+    rw [same n (Nat.lt_succ_self n), block]
+
+/-!
+### 16.26i  Which indices determine a search slot?
+
+**Proposition 16.26i.** For proposed block m, candidate
+n and guard p, agreement at m and at the indices from
+zero through n preserves the eligibility test for the
+search slot (m,n,p). If the slot is retained, the names
+in the two child positions are equal.
+
+**Proof.** The first atom tests membership of the
+proposed block in t. The next tests the current candidate
+against that block. Both depend only on the indicated
+entries. The remaining conjunct is the test of Section
+16.26h. The child at an eligible slot is the candidate
+itself, equal on the two lists by agreement at n. □
+-/
+
+def eligible (L : Nat → NameTree P) (t : NameTree P)
+    (m n : Nat) (p : P) : Prop :=
+  forcesFormula (Set.range L) (firstTest n) (searchEnv L t m) p
+
+theorem search_prefix (t : NameTree P) {L M : Nat → NameTree P}
+    {m n : Nat} (block : L m = M m)
+    (same : ∀ j ≤ n, L j = M j) (p : P) :
+    (eligible L t m n p ↔ eligible M t m n p) ∧
+    ∀ a : eligible L t m n p, ∀ b : eligible M t m n p,
+      childAt (selectTree L t) ⟨m,n,p,a⟩ =
+        childAt (selectTree M t) ⟨m,n,p,b⟩ := by
+  have candidate := same n le_rfl
+  refine ⟨?_, fun _ _ => candidate⟩
+  have earlier := miss_prefix (Set.range L) (Set.range M) t
+    block n (fun j hj => same j hj.le) p
+  change (ForcedMem p (L m) t ∧ ForcedMem p (L n) (L m) ∧
+      forcesFormula (Set.range L) (missBefore n) (searchEnv L t m) p) ↔
+    (ForcedMem p (M m) t ∧ ForcedMem p (M n) (M m) ∧
+      forcesFormula (Set.range M) (missBefore n) (searchEnv M t m) p)
+  rw [earlier, block, candidate]
+
+/-!
+### 16.26j  Exercise. Moving a block farther out
+
+**Problem.** Fix p. Call the leaf e, the pair of two
+copies of e guarded by p the name b, and the analogous
+pair of copies of b the name t. At offset k, list b
+at k+1, t at k+3 and e everywhere else. Prove that
+every such list has precisely the same range, closed
+under children. Compare offsets k and k+1 at the
+indices up to and including k.
+
+**Difficulty.** ★★
+
+**Conceptual hint.** Give an explicit position for
+every name in the proposed range.
+
+**Strategy.** Use position zero for the leaf. For
+closure split a position of a pair according to its
+Boolean label in the indexing type.
+
+**Solution.** The range contains e at zero, b at k+1
+and t at k+3. The definition gives no other possibility.
+The leaf has no slots. Each slot of b has child e and
+each slot of t has child b. Both lists are constantly
+e through k. These are assertions about names, with
+no filter in the argument. □
+-/
+
+def delayBlock (p : P) : NameTree P :=
+  pairTree p (leaf P) (leaf P)
+
+def delayFamily (p : P) : NameTree P :=
+  pairTree p (delayBlock p) (delayBlock p)
+
+def delayed (p : P) (k i : Nat) : NameTree P :=
+  if i = k+1 then delayBlock p
+  else if i = k+3 then delayFamily p else leaf P
+
+omit [Preorder P] in
+theorem delayed_range (p : P) (k : Nat) :
+    Set.range (delayed p k) =
+      {x | x = leaf P ∨ x = delayBlock p ∨ x = delayFamily p} ∧
+    ClosedNames (Set.range (delayed p k)) ∧
+    ∀ i ≤ k, delayed p k i = delayed p (k+1) i := by
+  have eq : Set.range (delayed p k) =
+      {x | x = leaf P ∨ x = delayBlock p ∨ x = delayFamily p} := by
+    ext x
+    constructor
+    · rintro ⟨i,rfl⟩
+      change delayed p k i = _ ∨ _ ∨ _
+      unfold delayed
+      split
+      · exact Or.inr (Or.inl rfl)
+      · split
+        · exact Or.inr (Or.inr rfl)
+        · exact Or.inl rfl
+    · rintro (rfl | rfl | rfl)
+      · exact ⟨0, by simp [delayed]⟩
+      · exact ⟨k+1, by simp [delayed]⟩
+      · exact ⟨k+3, by simp [delayed]⟩
+  refine ⟨eq, ?_, ?_⟩
+  · rw [eq]
+    rintro x (rfl | rfl | rfl) i
+    · exact Empty.elim i
+    · change Bool at i
+      cases i <;> exact Or.inl rfl
+    · change Bool at i
+      cases i <;> exact Or.inr (Or.inl rfl)
+  · intro i hi
+    simp [delayed, show i ≠ k+1 by omega, show i ≠ k+3 by omega,
+      show i ≠ k+1+1 by omega, show i ≠ k+1+3 by omega]
+
+/-!
+### 16.26k  No uniform prefix for the search table
+
+**Counterexample 16.26k.** No universal prefix length
+determines the entire table of eligible triples, even
+on lists with the same three-name range closed under
+children. The family to be searched belongs to both
+ranges.
+
+**Proof.** Given k take the two lists in Section 16.26j.
+Use t as family, m = k+1 as proposed block position,
+n = 0 as candidate position and p as guard. On the first
+list the two membership tests are b in t and e in b.
+Both are forced at p, since in each case the indicated
+child is present with label p. With no earlier candidates,
+only reflexive equality remains. On the second list
+the proposed block is e. The candidate is again e,
+and membership in a leaf is impossible. The lists agree
+through k, which was arbitrary. □
+
+This difference concerns a particular table entry.
+A different triple could still supply the same value.
+It would be wrong to infer a difference of evaluated
+transversals from this argument.
+-/
+
+theorem delayed_search (p : P) (k : Nat) :
+    let L := delayed p k
+    let M := delayed p (k+1)
+    Set.range L = Set.range M ∧ ClosedNames (Set.range L) ∧
+    delayFamily p ∈ Set.range L ∧
+    (∀ i ≤ k, L i = M i) ∧
+    eligible L (delayFamily p) (k+1) 0 p ∧
+    ¬ eligible M (delayFamily p) (k+1) 0 p := by
+  intro L M
+  obtain ⟨eq,closed,agree⟩ := delayed_range p k
+  refine ⟨eq.trans (delayed_range p (k+1)).1.symm,closed,
+    ⟨k+3,by simp [L,delayed]⟩,agree,?_,?_⟩
+  · change ForcedMem p (L (k+1)) (delayFamily p) ∧
+      ForcedMem p (L 0) (L (k+1)) ∧ ForcedEq p (L (k+1)) (L (k+1))
+    rw [show L (k+1) = delayBlock p by simp [L,delayed],
+      show L 0 = leaf P by simp [L,delayed]]
+    exact ⟨forced_child (delayFamily p) true (p := p) le_rfl,
+      forced_child (delayBlock p) true (p := p) le_rfl, forced_refl _ _⟩
+  · intro yes
+    have impossible : ForcedMem p (M 0) (M (k+1)) := yes.2.1
+    rw [show M (k+1) = leaf P by simp [M,delayed]] at impossible
+    exact empty_target _ _ impossible
+
+/-!
+### 16.26l  Exercise. A detectable change in the power name
+
+**Problem.** For the same lists use b as the input of
+the power construction. Prove that at outer slot k+1
+the two children differ as names.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Ask whether the leaf occurs as
+an immediate child of each of these two children.
+
+**Strategy.** In the first trim take the Boolean slot
+true and condition p. In the second show that any
+retained slot would force membership in the leaf.
+
+**Solution.** On the first list b is trimmed by itself.
+The proposed slot is retained because p is below itself
+and forces the leaf into b. Its child is the leaf.
+On the second list b is trimmed by the leaf, so there
+can be no slot. Having the leaf as an immediate child
+distinguishes the two trees. Thus even when a single
+outer child is a function of one entry, the family of
+all outer children has no fixed prefix bound. □
+-/
+
+theorem delayed_power (p : P) (k : Nat) :
+    childAt (powerTree (delayed p k) p (delayBlock p)) (k+1) ≠
+    childAt (powerTree (delayed p (k+1)) p (delayBlock p)) (k+1) := by
+  let L := delayed p k
+  let M := delayed p (k+1)
+  let b := delayBlock p
+  change trimTree (Set.range L) b (L (k+1)) ≠
+    trimTree (Set.range M) b (M (k+1))
+  rw [show L (k+1) = b by simp [L,b,delayed],
+    show M (k+1) = leaf P by simp [M,delayed]]
+  have hit : Subname (leaf P) (trimTree (Set.range L) b b) := by
+    have forced : ForcedMem p (leaf P) b :=
+      forced_child b true (p := p) le_rfl
+    exact ⟨⟨true,p,le_rfl,forced⟩,rfl⟩
+  intro same
+  rw [same] at hit
+  obtain ⟨i,_⟩ := hit
+  change CutSlot (Set.range M) b 0 (.member 0 1) (fun _ => leaf P) at i
+  exact empty_target i.2.val (childAt b i.1) i.2.property.2
+
+/-!
+### 16.26m  The power value forgets the order
+
+The example of Section 16.26l distinguishes two
+children at the same index. It leaves open a different
+question. Can a change of order change the value of
+the whole power name?
+
+**Theorem 16.26m.** For lists of the same range, the
+two power names give equal values for every acceptance
+predicate, every guard and every input. Here even
+uniform truth is unnecessary.
+
+**Proof.** Take a member of the first value. It comes
+from a retained outer slot j. By equality of ranges
+the second list has an index i for the name at j.
+Both guards are the given condition. The two trimmed
+names agree because the input, the name used for the
+trim and the range agree. Thus the same member appears
+in the second value. Exchanging the lists gives the
+other inclusion. The argument does not compare the
+number of indices representing each name. □
+-/
+
+theorem power_order_invariant {L M : Nat → NameTree P}
+    (eq : Set.range L = Set.range M)
+    (A : P → Prop) (p : P) (t : NameTree P) :
+    value A (powerTree L p t) = value A (powerTree M p t) := by
+  have move {R S : Nat → NameTree P} (h : Set.range R = Set.range S)
+      (x : ZFSet.{0}) (hx : x ∈ value A (powerTree R p t)) :
+      x ∈ value A (powerTree S p t) := by
+    obtain ⟨j,hp,e⟩ := (value_mem A _ x).mp hx
+    change Nat at j
+    have mem : R j ∈ Set.range S := h ▸ (show R j ∈ Set.range R
+      from ⟨j,rfl⟩)
+    obtain ⟨i,hi⟩ := mem
+    refine (value_mem A _ x).mpr ⟨i,hp,?_⟩
+    change value A (trimTree (Set.range R) t (R j)) = x at e
+    change value A (trimTree (Set.range S) t (S i)) = x
+    rw [hi, ← h]
+    exact e
+  apply ZFSet.ext
+  intro x
+  exact ⟨move eq x, move eq.symm x⟩
+
+/-!
+### 16.26n  What the search returns for a single block
+
+**Lemma 16.26n.** Suppose uniform truth holds for a
+list closed under children. Take a listed family t
+whose value consists of a single block b. If the
+first hit of b is at n then the value of the search
+tree is the singleton of the value at n.
+
+**Proof.** By Section 10.100 an output member is a
+first hit at some index of some block in the family.
+The block must be b. Uniqueness of the first index
+from Section 10.94 identifies the index with n.
+Conversely b and n supply the witnesses for the
+membership of the specified entry. □
+-/
+
+theorem select_one {L : Nat → NameTree P} {A : P → Prop}
+    {t : NameTree P} {b : ZFSet.{0}} {n : Nat}
+    (truth : UniformTruth (Set.range L) A)
+    (closed : ClosedNames (Set.range L)) (ht : t ∈ Set.range L)
+    (fam : value A t = {b}) (first : FirstIn (value A ∘ L) b n) :
+    value A (selectTree L t) = {value A (L n)} := by
+  apply ZFSet.ext
+  intro x
+  rw [select_value truth closed ht x, fam, ZFSet.mem_singleton]
+  constructor
+  · rintro ⟨c,hc,m,hit,e⟩
+    obtain rfl := ZFSet.mem_singleton.mp hc
+    obtain rfl := first_in_unique hit first
+    exact e.symm
+  · rintro rfl
+    exact ⟨b,ZFSet.mem_singleton.mpr rfl,n,first,rfl⟩
+
+/-!
+### 16.26o  Exercise. Swapping two late entries
+
+**Problem.** Let e be the leaf and use the same guard
+p on every pair. Form b from e and e, form u from e
+and b, and form w from u and u. Fill a list with u.
+At k+1 and k+2 put e and b in either order. At k+3
+put w. Compare the ranges, check closure under children
+and locate a common prefix.
+
+**Difficulty.** ★★
+
+**Conceptual hint.** The entry filling the prefix
+also names the block. The family has a separate slot.
+
+**Strategy.** Exhibit four positions in each list.
+Check each of the two slot labels for each pair.
+
+**Solution.** Zero gives u and k+3 gives w. The two
+positions just before k+3 give e and b. Every entry
+is one of these four names. The leaf has no child.
+The children of b are e, the children of u are e
+and b, and the children of w are u. All occur on both
+lists. The positions from zero through k are filled
+with u for either order. The use of u will keep this
+whole prefix from giving an earlier hit. □
+-/
+
+def swapB (p : X) := pairTree p (leaf X) (leaf X)
+def swapU (p : X) := pairTree p (leaf X) (swapB p)
+def swapW (p : X) := pairTree p (swapU p) (swapU p)
+
+def lateList (p : X) (k : Nat) (rev : Bool) (i : Nat) : NameTree X :=
+  if i = k+1 then (if rev then swapB p else leaf X)
+  else if i = k+2 then (if rev then leaf X else swapB p)
+  else if i = k+3 then swapW p else swapU p
+
+theorem late_range (p : X) (k : Nat) (r : Bool) :
+    let L := lateList p k r
+    Set.range L = {s | s = leaf X ∨ s = swapB p ∨
+      s = swapU p ∨ s = swapW p} ∧
+    ClosedNames (Set.range L) ∧ swapW p ∈ Set.range L ∧
+    ∀ i ≤ k, L i = swapU p := by
+  intro L
+  have eq : Set.range L = {s | s = leaf X ∨ s = swapB p ∨
+      s = swapU p ∨ s = swapW p} := by
+    ext x
+    constructor
+    · rintro ⟨i,rfl⟩
+      change L i = leaf X ∨ L i = swapB p ∨
+        L i = swapU p ∨ L i = swapW p
+      unfold L lateList
+      split
+      · cases r
+        · exact Or.inl rfl
+        · exact Or.inr (Or.inl rfl)
+      · split
+        · cases r
+          · exact Or.inr (Or.inl rfl)
+          · exact Or.inl rfl
+        · split
+          · exact Or.inr (Or.inr (Or.inr rfl))
+          · exact Or.inr (Or.inr (Or.inl rfl))
+    · rintro (rfl | rfl | rfl | rfl)
+      · cases r
+        · exact ⟨k+1, by simp [L,lateList]⟩
+        · exact ⟨k+2, by simp [L,lateList]⟩
+      · cases r
+        · exact ⟨k+2, by simp [L,lateList]⟩
+        · exact ⟨k+1, by simp [L,lateList]⟩
+      · exact ⟨0, by simp [L,lateList]⟩
+      · exact ⟨k+3, by simp [L,lateList]⟩
+  refine ⟨eq,?_,⟨k+3, by simp [L,lateList]⟩,?_⟩
+  · rw [eq]
+    rintro x (rfl | rfl | rfl | rfl) i
+    · exact Empty.elim i
+    · change Bool at i
+      cases i <;> exact Or.inl rfl
+    · change Bool at i
+      cases i with
+      | false => exact Or.inr (Or.inl rfl)
+      | true => exact Or.inl rfl
+    · change Bool at i
+      cases i <;> exact Or.inr (Or.inr (Or.inl rfl))
+  · intro i hi
+    simp [L,lateList,show i ≠ k+1 by omega,
+      show i ≠ k+2 by omega,show i ≠ k+3 by omega]
+
+/-!
+### 16.26p  The prefix cannot contain a hit
+
+**Proposition 16.26p.** Let an acceptance predicate
+accept p. The family w then has just one block, the
+value of u. On either list the first hit of that block
+is exactly at k+1.
+
+**Proof.** Section 10.14 evaluates w as a pair of
+equal values and u as the pair of the values of e
+and b. The entry at k+1 is one of these two children.
+Every earlier entry has the value of u itself.
+A set cannot be a member of itself, so all these
+entries miss. This explains why repeating the block
+was a useful way to delay the decision. □
+-/
+
+theorem late_first {A : X → Prop} {p : X} (hp : A p)
+    (k : Nat) (r : Bool) :
+    value A (swapW p) = {value A (swapU p)} ∧
+    FirstIn (value A ∘ lateList p k r) (value A (swapU p)) (k+1) := by
+  refine ⟨?_,?_,?_⟩
+  · apply ZFSet.ext
+    intro x
+    rw [swapW,pair_value hp,ZFSet.mem_pair,ZFSet.mem_singleton]
+    exact ⟨fun h => h.elim id id, Or.inl⟩
+  · change value A (lateList p k r (k+1)) ∈ value A (swapU p)
+    rw [swapU,pair_value hp,ZFSet.mem_pair]
+    cases r
+    · exact Or.inl (by simp [lateList])
+    · exact Or.inr (by simp [lateList])
+  · intro i hi
+    change value A (lateList p k r i) ∉ value A (swapU p)
+    rw [(late_range p k r).2.2.2 i (by omega)]
+    exact ZFSet.mem_irrefl _
+
+/-!
+### 16.26q  One common filter, different search values
+
+**Theorem 16.26q.** Take any encodable preorder, any
+condition p and the two lists of Section 16.26o.
+There is one atomically generic filter through p with
+uniform truth on their common range for which the
+search values for w differ. All corresponding power
+values agree for this same filter.
+
+**Proof.** The range is closed under children, so
+Section 9.37 supplies a filter through p with uniform
+truth. Equality of ranges transports that very truth
+statement to the other list. Apply Section 16.26n
+twice with the first hits from Section 16.26p. The
+search values are singletons of the two respective
+hits. One hit is the value of the leaf and the other
+is the value of its guarded pair with itself. They
+are distinct since the first belongs to the second
+and no set belongs to itself. Therefore the singletons
+are distinct. Section 16.26m gives agreement of the
+power values for this filter as for every other one. □
+
+This example distinguishes two ways in which the list
+enters the closure requirements of Section 16.26.
+The common range is closed under children. We have
+made no claim of closure under all the operations of
+that section.
+-/
+
+theorem late_search_diff [Encodable P] (p : P) (k : Nat) :
+    let L := lateList p k false
+    let M := lateList p k true
+    Set.range L = Set.range M ∧ ClosedNames (Set.range L) ∧
+    swapW p ∈ Set.range L ∧ (∀ i ≤ k, L i = M i) ∧
+    ∃ A, RelativeGeneric A (AtomicTests (Set.range L)) ∧ A p ∧
+      UniformTruth (Set.range L) A ∧ UniformTruth (Set.range M) A ∧
+      value A (selectTree L (swapW p)) ≠
+        value A (selectTree M (swapW p)) ∧
+      ∀ q t, value A (powerTree L q t) = value A (powerTree M q t) := by
+  intro L M
+  obtain ⟨el,cl,wl,pl⟩ := late_range p k false
+  obtain ⟨em,cm,wm,pm⟩ := late_range p k true
+  have eq : Set.range L = Set.range M := el.trans em.symm
+  obtain ⟨A,gen,truth,hp⟩ := uniform_supply L 0 cl p
+  have other : UniformTruth (Set.range M) A := by rw [← eq]; exact truth
+  refine ⟨eq,cl,wl,fun i hi => (pl i hi).trans (pm i hi).symm,
+    A,gen,hp,truth,other,?_,power_order_invariant eq A⟩
+  have left := late_first hp k false
+  have right := late_first hp k true
+  rw [select_one truth cl wl left.1 left.2,
+    select_one other cm wm right.1 right.2]
+  rw [show L (k+1) = leaf P by simp [L,lateList],
+    show M (k+1) = swapB p by simp [M,lateList]]
+  intro same
+  have hx : value A (leaf P) ∈ ({value A (swapB p)} : ZFSet.{0}) :=
+    same ▸ (show value A (leaf P) ∈ ({value A (leaf P)} : ZFSet.{0})
+      from ZFSet.mem_singleton.mpr rfl)
+  have he := ZFSet.mem_singleton.mp hx
+  have mem : value A (leaf P) ∈ value A (swapB p) := by
+    rw [swapB, pair_value hp, ZFSet.mem_pair]
+    exact Or.inl rfl
+  rw [← he] at mem
+  exact ZFSet.mem_irrefl _ mem
+
+/-!
+### 16.26r  Which blocks require a choice?
+
+An empty block makes no contribution to a range of
+first hits. A singleton contributes its sole member
+as soon as the list contains it. Only a block with two
+distinct members can change its contribution when we
+change the order of a list.
+
+Call a block *branching* if it contains two distinct
+elements. We say a prefix of length k *covers the choices*
+if it has already hit every branching block. The entries
+of this prefix have indices strictly less than k.
+
+**Lemma 16.26r.** Let two lists of values have the same
+range and agree on a prefix that covers the choices
+of a family. Their ranges of first hits for that family
+are equal. The blocks may overlap.
+
+**Proof.** Suppose a first hit of a block b occurs at
+i on the first list. If i is below k, the other list
+has the very same first hit. If i is at least k, the
+whole prefix misses b. Since the prefix covers the
+choices, b cannot contain two distinct elements.
+The hit at i belongs to the range of the other list,
+so that list hits b. Its first hit has the same value.
+This proves one inclusion. Coverage transfers to the
+other list by agreement on the prefix, so the argument
+also gives the reverse inclusion. □
+-/
+
+def branchesAt (b : ZFSet.{0}) : Prop :=
+  ∃ x ∈ b, ∃ y ∈ b, x ≠ y
+
+def hitsChoices (r : Nat → ZFSet.{0}) (x : ZFSet.{0}) (k : Nat) :
+    Prop := ∀ b ∈ x, branchesAt b → ∃ j < k, r j ∈ b
+
+theorem first_range_agrees {r s : Nat → ZFSet.{0}}
+    {x u v : ZFSet.{0}} {k : Nat}
+    (hu : FirstRange r x u) (hv : FirstRange s x v)
+    (hr : Set.range r = Set.range s)
+    (same : ∀ i < k, r i = s i) (hits : hitsChoices r x k) :
+    u = v := by
+  have move {R S : Nat → ZFSet.{0}}
+      (eq : Set.range R = Set.range S)
+      (pre : ∀ i < k, R i = S i) (cov : hitsChoices R x k)
+      {b : ZFSet.{0}} (hb : b ∈ x) {i : Nat} (fi : FirstIn R b i) :
+      ∃ j, FirstIn S b j ∧ S j = R i := by
+    by_cases small : i < k
+    · refine ⟨i,⟨?_,?_⟩,(pre i small).symm⟩
+      · rw [← pre i small]
+        exact fi.1
+      · intro j hj
+        rw [← pre j (Nat.lt_trans hj small)]
+        exact fi.2 j hj
+    have mem : R i ∈ Set.range S := by
+      rw [← eq]
+      exact ⟨i,rfl⟩
+    obtain ⟨j,hj⟩ := mem
+    have hit : S j ∈ b := by rw [hj]; exact fi.1
+    obtain ⟨m,hm⟩ := first_in_exists hit
+    refine ⟨m,hm,?_⟩
+    by_contra ne
+    obtain ⟨l,hl,e⟩ := cov b hb ⟨S m,hm.1,R i,fi.1,ne⟩
+    exact fi.2 l (by omega) e
+  have other : hitsChoices s x k := by
+    intro b hb h
+    obtain ⟨j,hj,e⟩ := hits b hb h
+    exact ⟨j,hj,by rw [← same j hj]; exact e⟩
+  apply ZFSet.ext
+  intro z
+  rw [hu, hv]
+  constructor
+  · rintro ⟨b,hb,i,hi,rfl⟩
+    obtain ⟨j,hj,e⟩ := move hr same hits hb hi
+    exact ⟨b,hb,j,hj,e⟩
+  · rintro ⟨b,hb,i,hi,rfl⟩
+    obtain ⟨j,hj,e⟩ := move hr.symm (fun i h => (same i h).symm)
+      other hb hi
+    exact ⟨b,hb,j,hj,e⟩
+
+/-!
+### 16.26s  Exercise. Insert an old entry at a new position
+
+**Problem.** Given a list L and natural numbers k and j,
+construct a list of the same range with the same prefix
+of length k and with L j at k. Include k equal to zero.
+
+**Difficulty.** ★★
+
+**Conceptual hint.** Repeated entries are allowed.
+
+**Strategy.** Shift the entire suffix by one place.
+
+**Solution.** Keep L at every index below k. Put L j
+at k and L i at i+1 for each i at least k. Every new
+entry came from L. For the other inclusion, an old
+entry is either still in the prefix or has moved to
+its successor position. When k is zero all the old
+positions use this second rule. □
+-/
+
+def repeatAt {X : Type*} (L : Nat → X) (k j i : Nat) : X :=
+  if i < k then L i else if i = k then L j else L (i-1)
+
+theorem repeatAt_spec {X : Type*} (L : Nat → X) (k j : Nat) :
+    Set.range (repeatAt L k j) = Set.range L ∧
+    (∀ i < k, repeatAt L k j i = L i) ∧ repeatAt L k j k = L j := by
+  refine ⟨?_,fun i hi => ite_eq_left hi,by simp [repeatAt]⟩
+  ext x
+  constructor
+  · rintro ⟨i,rfl⟩
+    unfold repeatAt
+    split
+    · exact ⟨i,rfl⟩
+    · split
+      · exact ⟨j,rfl⟩
+      · exact ⟨i-1,rfl⟩
+  · rintro ⟨i,rfl⟩
+    by_cases h : i < k
+    · exact ⟨i,by simp [repeatAt,h]⟩
+    · exact ⟨i+1,by simp [repeatAt,show ¬i+1 < k by omega,
+        show i+1 ≠ k by omega]⟩
+
+/-!
+### 16.26t  Every missed member can be made visible
+
+**Proposition 16.26t.** Let L be closed under children,
+let t be listed, and assume uniform truth. Suppose the
+first k entries of the list of values miss some block
+b of the family named by t. For every z in b there is
+a list with the same range of names and the same prefix
+of length k for which the value of the search contains z.
+The acceptance predicate stays fixed.
+
+**Proof.** Transitivity places b and then z in the domain
+of values. Pick an index representing z. Use Section
+16.26s to insert that entry at k. Equality of ranges of
+names transfers uniform truth, closure and admission of t.
+The new list first hits b at k since no earlier value has
+changed. Section 10.100 gives membership of z in the
+search value. □
+-/
+
+theorem reveal_member {L : Nat → NameTree P}
+    (truth : UniformTruth (Set.range L) A)
+    (closed : ClosedNames (Set.range L)) (ht : t ∈ Set.range L)
+    {k : Nat} {b z : ZFSet.{0}} (hb : b ∈ value A t) (hz : z ∈ b)
+    (miss : ∀ i < k, value A (L i) ∉ b) :
+    ∃ M, Set.range M = Set.range L ∧ (∀ i < k, M i = L i) ∧
+      z ∈ value A (selectTree M t) := by
+  have tr := domain_transitive closed A
+  have bt := tr _ ⟨t,ht,rfl⟩ _ hb
+  obtain ⟨j,hj⟩ := value_index (tr _ bt _ hz)
+  let M := repeatAt L k j
+  obtain ⟨eq,pre,hit⟩ := repeatAt_spec L k j
+  have same : Set.range M = Set.range L := eq
+  have spec := select_value (L := M) (A := A) (t := t)
+    (by rw [same]; exact truth) (by rw [same]; exact closed)
+    (by rw [same]; exact ht)
+  have read : (value A ∘ M) k = z :=
+    (congrArg (value A) hit).trans hj
+  refine ⟨M,eq,pre,(spec z).mpr ⟨b,hb,k,⟨?_,?_⟩,read⟩⟩
+  · rw [read]
+    exact hz
+  · intro i hi
+    change value A (repeatAt L k j i) ∉ b
+    rw [pre i hi]
+    exact miss i hi
+
+/-!
+### 16.26u  An exact criterion for a stable prefix
+
+Say the search value is *stable at k* for a list L and
+a name t if it is unchanged for every list of the same
+range of names agreeing at all indices below k. We are
+comparing values for one fixed acceptance predicate.
+
+**Theorem 16.26u.** Assume closure under children,
+uniform truth and admission of t. Suppose the blocks
+of the value of t are separate. The search value is
+stable at k exactly when the prefix covers the choices.
+
+**Proof.** Suppose stability holds and the prefix misses
+a branching block b. By Section 16.26t each of two
+distinct elements of b can be put in a search value.
+Stability puts them both in the original search value.
+Each must come from a first hit of some block. Since
+the blocks are separate, each block of origin must be b.
+Uniqueness of the first index makes the two elements
+equal, a contradiction. Empty blocks cause no difficulty.
+
+Conversely, equal ranges of names give equal ranges of
+values. Both searches are ranges of first hits by
+Section 10.100 since all its hypotheses transfer along
+the equality of ranges. Equal names in the prefix give
+equal values there. Section 16.26r finishes the proof. □
+-/
+
+def stableAt (A : P → Prop) (L : Nat → NameTree P)
+    (t : NameTree P) (k : Nat) : Prop :=
+  ∀ M : Nat → NameTree P, Set.range M = Set.range L →
+    (∀ i < k, M i = L i) →
+    value A (selectTree M t) = value A (selectTree L t)
+
+theorem stable_iff_hits {L : Nat → NameTree P}
+    (truth : UniformTruth (Set.range L) A)
+    (closed : ClosedNames (Set.range L)) (ht : t ∈ Set.range L)
+    (sep : SeparateBlocks (value A t)) (k : Nat) :
+    stableAt A L t k ↔ hitsChoices (value A ∘ L) (value A t) k := by
+  have spec := select_value truth closed ht
+  constructor
+  · intro fix b hb br
+    by_contra fail
+    have miss : ∀ i < k, value A (L i) ∉ b :=
+      fun i hi e => fail ⟨i,hi,e⟩
+    have member (z : ZFSet.{0}) (hz : z ∈ b) :
+        ∃ i, FirstIn (value A ∘ L) b i ∧ (value A ∘ L) i = z := by
+      obtain ⟨M,eq,pre,h⟩ := reveal_member truth closed ht hb hz miss
+      rw [fix M eq pre] at h
+      obtain ⟨c,hc,i,hi,e⟩ := (spec z).mp h
+      have hzc : z ∈ c := e ▸ hi.1
+      have eqb := sep c hc b hb z hzc hz
+      subst c
+      exact ⟨i,hi,e⟩
+    obtain ⟨x,hx,y,hy,ne⟩ := br
+    obtain ⟨i,hi,ex⟩ := member x hx
+    obtain ⟨j,hj,ey⟩ := member y hy
+    exact ne (ex.symm.trans ((congrArg (value A ∘ L)
+      (first_in_unique hi hj)).trans ey))
+  · intro cover M eq pre
+    have other := select_value (L := M) (A := A) (t := t)
+      (by rw [eq]; exact truth) (by rw [eq]; exact closed)
+      (by rw [eq]; exact ht)
+    symm
+    apply first_range_agrees spec other _ _ cover
+    · rw [Set.range_comp, Set.range_comp, eq]
+    · intro i hi
+      exact congrArg (value A) (pre i hi).symm
+
+/-!
+### 16.26v  Finite control without counting singletons
+
+**Lemma 16.26v.** Suppose r lists every member of
+every block of a separate family x. Some prefix covers
+the choices if and only if the set of branching blocks
+is finite.
+
+**Proof.** From a covering prefix assign to each
+branching block a hitting index in the prefix.
+Separation makes this assignment injective since an
+entry cannot belong to two different blocks. Thus the
+set of branching blocks is finite.
+
+Conversely, start with the empty set of blocks and
+prefix length zero. When adjoining a branching block,
+take any one of its members and a listing index j.
+Increase the previous length to the larger of that
+length and j+1. This covers the new block without
+losing any earlier hit. Finite induction completes the
+argument. This direction does not use separation. □
+-/
+
+theorem finite_choices {r : Nat → ZFSet.{0}} {x : ZFSet.{0}}
+    (sep : SeparateBlocks x)
+    (all : ∀ b ∈ x, ∀ z ∈ b, ∃ i, r i = z) :
+    (∃ k, hitsChoices r x k) ↔
+      {b | b ∈ x ∧ branchesAt b}.Finite := by
+  classical
+  let S := {b | b ∈ x ∧ branchesAt b}
+  constructor
+  · rintro ⟨k,cov⟩
+    have find (b) (h : b ∈ S) : ∃ i < k, r i ∈ b := cov b h.1 h.2
+    let idx := fun b => if h : b ∈ S then
+      Classical.choose (find b h) else 0
+    have ok (b) (h : b ∈ S) : idx b < k ∧ r (idx b) ∈ b := by
+      unfold idx
+      rw [dite_eq_left h]
+      exact Classical.choose_spec (find b h)
+    have inside : Set.MapsTo idx S (Set.Iio k) :=
+      fun b h => (ok b h).1
+    have inj : Set.InjOn idx S := by
+      intro b hb c hc e
+      apply sep b hb.1 c hc.1 (r (idx b)) (ok b hb).2
+      rw [e]
+      exact (ok c hc).2
+    exact Set.Finite.of_injOn inside inj (Set.finite_Iio k)
+  · intro fin
+    have cover (D : Set ZFSet.{0}) (fd : D.Finite) (sub : D ⊆ S) :
+        ∃ k, ∀ b ∈ D, ∃ i < k, r i ∈ b := by
+      induction D, fd using Set.Finite.induction_on with
+      | empty => exact ⟨0,fun _ h => False.elim h⟩
+      | @insert b D _ _ ih =>
+        have hb := sub (Set.mem_insert b D)
+        obtain ⟨z,hz,_⟩ := hb.2
+        obtain ⟨j,hj⟩ := all b hb.1 z hz
+        obtain ⟨k,hk⟩ := ih (fun _ ha => sub (Set.mem_insert_of_mem _ ha))
+        refine ⟨max k (j+1),?_⟩
+        rintro c (rfl | hc)
+        · exact ⟨j,by omega,by rw [hj]; exact hz⟩
+        · obtain ⟨i,hi,e⟩ := hk c hc
+          exact ⟨i,by omega,e⟩
+    obtain ⟨k,hk⟩ := cover S fin (Set.Subset.rfl)
+    exact ⟨k,fun b hb br => hk b ⟨hb,br⟩⟩
+
+/-!
+### 16.26w  When does some finite prefix suffice?
+
+**Corollary 16.26w.** Under the hypotheses of Section
+16.26u, a stable finite prefix exists precisely when
+only finitely many blocks contain two distinct members.
+
+**Proof.** Closure under children gives transitivity of
+the value domain. Descend twice, from the family to a
+block and from that block to any of its members. An
+index for that member supplies the listing hypothesis of
+Section 16.26v. Replace prefix coverage by stability
+using Section 16.26u. □
+
+The bound belongs to a particular list, family and
+acceptance predicate. Moving candidates arbitrarily
+far back in a list is consistent with the existence of
+a finite bound for each list.
+-/
+
+theorem stable_some_iff {P : Type} [Preorder P] {A : P → Prop}
+    {L : Nat → NameTree P} {t : NameTree P}
+    (truth : UniformTruth (Set.range L) A)
+    (closed : ClosedNames (Set.range L)) (ht : t ∈ Set.range L)
+    (sep : SeparateBlocks (value A t)) :
+    (∃ k, stableAt A L t k) ↔
+      {b | b ∈ value A t ∧ branchesAt b}.Finite := by
+  simp_rw [stable_iff_hits truth closed ht sep]
+  apply finite_choices sep
+  intro b hb z hz
+  have tr := domain_transitive closed A
+  exact value_index (tr _ (tr _ ⟨t,ht,rfl⟩ _ hb) _ hz)
+
+/-!
+### 16.26x  Exercise. The missing hypothesis
+
+**Problem.** For distinct sets x and y take the three
+blocks from Section 10.93, namely the two singletons
+and their union. Suppose a sequence contains x and y.
+Prove that every range of first hits is the same even
+though the prefix of length zero misses a branching
+block. Explain where the necessity proof breaks.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** A marked element need not reveal
+the block that contributed it.
+
+**Strategy.** Use the two singleton blocks for one
+inclusion. Inspect the three possible origins for the
+other inclusion.
+
+**Solution.** The singleton of x has a first hit since
+x occurs. This contributes x. The singleton of y
+likewise contributes y. Every hit of any of the three
+blocks is either x or y. Thus the range is exactly
+the pair. The pair is itself a branching block and
+no index lies below zero. Both members already have
+a second source, so inferring the block of origin
+from the chosen element would be invalid. □
+-/
+
+theorem overlap_first_range {x y u : ZFSet.{0}} (ne : x ≠ y)
+    {r : Nat → ZFSet.{0}} (hx : x ∈ Set.range r)
+    (hy : y ∈ Set.range r) (hu : FirstRange r (overlapFamily x y) u) :
+    u = {x,y} ∧ ¬ hitsChoices r (overlapFamily x y) 0 := by
+  have pair : ({x,y} : ZFSet.{0}) ∈ overlapFamily x y :=
+    ZFSet.mem_insert_iff.mpr (Or.inr (ZFSet.mem_pair.mpr (Or.inr rfl)))
+  have single {z : ZFSet.{0}} (h : z ∈ Set.range r)
+      (hz : ({z} : ZFSet.{0}) ∈ overlapFamily x y) : z ∈ u := by
+    obtain ⟨i,hi⟩ := h
+    obtain ⟨j,hj⟩ := first_in_exists (r := r)
+      (show r i ∈ ({z} : ZFSet.{0}) from ZFSet.mem_singleton.mpr hi)
+    exact (hu z).mpr ⟨_,hz,j,hj,ZFSet.mem_singleton.mp hj.1⟩
+  constructor
+  · apply ZFSet.ext
+    intro z
+    constructor
+    · intro hz
+      obtain ⟨b,hb,j,hj,e⟩ := (hu z).mp hz
+      have m : z ∈ b := e ▸ hj.1
+      rw [overlapFamily, ZFSet.mem_insert_iff, ZFSet.mem_pair] at hb
+      rcases hb with (rfl | rfl | rfl)
+      · exact ZFSet.mem_pair.mpr (Or.inl (ZFSet.mem_singleton.mp m))
+      · exact ZFSet.mem_pair.mpr (Or.inr (ZFSet.mem_singleton.mp m))
+      · exact m
+    · intro hz
+      rcases ZFSet.mem_pair.mp hz with rfl | rfl
+      · exact single hx (ZFSet.mem_insert _ _)
+      · exact single hy (ZFSet.mem_insert_iff.mpr
+          (Or.inr (ZFSet.mem_pair.mpr (Or.inl rfl))))
+  · intro h
+    obtain ⟨i,hi,_⟩ := h _ pair
+      ⟨x,ZFSet.mem_pair.mpr (Or.inl rfl),
+       y,ZFSet.mem_pair.mpr (Or.inr rfl),ne⟩
+    exact Nat.not_lt_zero i hi
+
+/-!
 ### 16.27  The exact relative consistency implication
 
 Fix an encodable preorder with a starting condition.
@@ -20705,6 +21942,20 @@ Solution 16.20 · ★★★ · Refuting semantic entailment
 Solution 16.22 · ★★★ · What pairing changes
 
 Solution 16.25 · ★★★★ · Joining two schemes to a theory
+
+Solution 16.26c · ★★★★★ · Does a chosen witness remember unused parameters?
+
+Solution 16.26e · ★★★★ · Recover every parameter assignment
+
+Solution 16.26j · ★★ · Moving a block farther out
+
+Solution 16.26l · ★★★★ · A detectable change in the power name
+
+Solution 16.26o · ★★ · Swapping two late entries
+
+Solution 16.26s · ★★ · Insert an old entry at a new position
+
+Solution 16.26x · ★★★ · The missing hypothesis
 
 Solution 16.29 · ★★★★ · Which subsets are visible?
 

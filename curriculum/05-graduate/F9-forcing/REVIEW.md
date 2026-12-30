@@ -1,6 +1,6 @@
-# Forcing · Review through Section 10.69
+# Forcing · Review through Section 11.26
 
-This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 283 pages against a 510-page target. Its 271 sections run from pages 12 to 282. Page 1 introduces the problem and its diagram, pages 2–11 give the contents and page 283 supplies conventions, reading routes and references.
+This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 359 pages against a 510-page target. Its 344 sections run from pages 15 to 358. Page 1 introduces the problem and its diagram, pages 2–14 give the contents and page 359 supplies conventions, reading routes and references.
 
 ## What the counts mean
 
@@ -17,10 +17,11 @@ The [ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) 
 | 7. Check names and the generic object | 42 | 42 | 37 | 4 |
 | 8. Atomic forcing | 86 | 86 | 76 | 13 |
 | 9. Formulas and the forcing theorem | 104 | 104 | 91 | 14 |
-| 10. Preservation of axioms | 161 | 161 | 159 | 21 |
-| Total | 585 | 585 | 603 | 73 |
+| 10. Preservation of axioms | 268 | 268 | 248 | 38 |
+| 11. Cohen forcing | 74 | 74 | 66 | 8 |
+| Total | 766 | 766 | 758 | 98 |
 
-The mapping covers 585/585 (100%) of the tasks currently identified. This measures traceability only. The draft has 386 theorem declarations and 217 definitions, abbreviations or inductive types. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a transitive model, internal definability of the forcing relation or the preservation of all axioms by a generic extension.
+The mapping covers 766/766 (100%) of the tasks currently identified. This measures traceability only. For example, 10.93 has three ledger rows for one declaration, while the combined search assignment and test in 10.98 refer to several declarations. The draft has 490 theorem declarations and 268 definitions, abbreviations or inductive types. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a transitive model, internal definability of the forcing relation or the preservation of all axioms by a generic extension.
 
 ## Twelve review passes
 
@@ -30,7 +31,7 @@ The mapping covers 585/585 (100%) of the tasks currently identified. This measur
 | Logical architecture | The proof of the coordinate test uses a completion on either tail, before splitting is introduced. Genericity in 2.10 uses 2.6. Reconstruction uses the length hypotheses only from 3.2 onward. The [dependency plan](STATUS.md) identifies later prerequisites. |
 | Pedagogy | The opening two-bit window recurs in 1.4 and 2.2. The diagonal example in 4.12 separates allowed sequences from outside sequences. Further exercises on this distinction are needed before the treatment of models. |
 | Proof quality | Section 2.5 checks both possible temporal orders. Section 3.10 transfers an imported ideal theorem. Section 4.8 also gives a direct indexed transfer under the stronger all-dense hypothesis. The two routes have different hypotheses. |
-| Exercises | Seventy-three questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
+| Exercises | Ninety-eight questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
 | Solutions | The comparability problem can be solved by comparing lengths. In 2.2 distinct prefixes give the two hits. In 4.9 use the reversed order, where a successor is stronger. Section 4.10 supplies the final obstruction. Solutions are inline, with explicit links from each problem in the reader, PDF and EPUB. An independent solve-through is outstanding. |
 | Lean | The driver queries dependencies for every recorded declaration. An unused preorder assumption in the roster proof was removed by giving the interpretation its own unconstrained type. Verify the pinned imports and each dependency list with the commands below. The source follows the repository’s literate file convention, which can produce a module-system advisory for the Mathlib import. |
 | Counterexamples | Section 2.3 exhibits loss of a hit after padding. Section 3.4 deletes the empty list but retains both unboundedness and directedness. Section 3.5 retains weakening but loses unboundedness. Sections 4.9–4.10 show why coverage alone fails for the reverse implication. |
@@ -79,8 +80,17 @@ Sections 6.18–6.20 isolate the extra premise needed for membership to persist 
 - In 10.44–10.51 the external range of the finite ordinals and the set with those members play different roles. Requiring all finite ordinals individually cannot give the latter as an object in the domain. The common guard is necessary and sufficient for inductiveness of the collector's value.
 - In 10.52–10.58 the successor test is internal. The two uses of transitivity are visible in 10.52. The existential over a successor lies inside the universal over inputs in 10.56. The second proof at 10.58 weakens a selected condition to a greatest condition, which requires an extra hypothesis on the order.
 - In 10.59–10.69 the multi-valued case still has a unique image if an image exists. Single-valuedness is used only to compare an output with the value at a selected position. Section 10.69 tests the calculation without the additional output closure of 10.68. The construction uses external choice and does not establish a bound in a ground model.
+- Sections 10.23a–f use two different statements. Testing a pair of labels recovers directedness and weakening. The empty selector satisfies every gate test, which explains the separate nonemptiness assumption. The two coordinate vectors have a common lower bound outside the chosen selector.
+- In 10.70–10.75 collection includes the requirement that every retained output comes from an eligible input. Functionality then recovers the full image. The counterexample asks for an image inside the domain of finite ordinals. Taking the proposed image itself as an output leads to self-membership.
+- Sections 10.76–10.89 track binding in the comparison formula and both directions of the image specification. The right to test every element of the proposed image follows from transitivity. The result requires closure under the output construction. It supplies no proof of internal definability.
+- In 10.90–10.96 uniqueness is local to a block. The test allows extraneous elements outside the union. The range of first hits has none. The two singleton blocks in 10.93 force the conflicting marks, and the constant sequence in 10.96 checks repeated indices.
+- In 10.97–10.103 the name is specified before a filter is chosen. Each query inspects a finite prefix. In 10.100 child closure supplies an index for each block, and in 10.101 a second use of transitivity supplies the index of a hit. Identifying the value does not yet place it in the domain.
+- In 10.104–10.110 the binding of register three in the disjointness premise ends before the transversal is selected. The existential for that transversal precedes the universal on the blocks. No equivalence to the well-ordering principle in a weak domain is assumed. The argument for the leaf uses the constant enumeration directly.
+- In 11.1–11.14 the optional Boolean map is an ambient type. The support bound belongs in the definition of a condition and the witnesses to compatibility and hits. The branch-preserving direction of 11.7 matters for 11.13. Direct restriction in 11.14 fails for a requirement with a negative lookup.
+- In 11.15–11.21 totality and directedness play different roles. Assembling finitely many answers uses an induction with a genuine base member. The bound needed to recover an arbitrary record in 11.20 belongs to the record being recovered.
+- In 11.22–11.26 the names have different label types. Their values agree on arbitrary membership tests, including non-numerals. The avoidance argument compares decoded sets only in the direction required by equality. Neither external list is assumed to belong to a model.
 
-## Provisional editorial assessment for Chapters 1–10
+## Provisional editorial assessment for Chapters 1–11
 
 These scores apply only to the opening chapters. They document editorial judgment, not a release grade.
 
@@ -113,4 +123,4 @@ python3 tools/test_school_editions.py
 python3 tools/build.py
 ```
 
-Continue at 10.70 with the distinction between collecting witnesses and recovering the exact image of a relation that can have multiple outputs. The object-language Replacement formula and its forcing criterion are still due. Keep internal definability and the actual construction of an internal hierarchy open.
+Continue at 12.1 with the equivalence between maximality and predensity of an antichain. Keep the internal hierarchy, definability, remaining preservation results and relative consistency questions open.

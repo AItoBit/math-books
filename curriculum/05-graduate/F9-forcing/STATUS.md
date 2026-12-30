@@ -2,7 +2,7 @@
 
 ## Baseline and scope
 
-The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 10.69. Questions of relative consistency remain open in the manuscript. The separate F8 study edition is unchanged.
+The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 11.26. Questions of relative consistency remain open in the manuscript. The separate F8 study edition is unchanged.
 
 ## Proposed allocation
 
@@ -10,42 +10,43 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 
 | Part | Prerequisites | Outcome | Target pages |
 | --- | --- | --- | ---: |
-| Front matter | F2, G1 | Notation and reading routes | 11 |
-| 1. Finite information | Front matter | Identify exactly which bits are decided | 10 |
-| 2. Meeting countably many requests | 1 | Construct a branch and its filter | 12 |
-| 3. Recovering a branch from a filter | 1–2 | Prove representation and dualize the order | 13 |
-| 4. External enumerations | 3 | Separate the ambient count from the model's count | 16 |
+| Front matter | F2, G1 | Notation and reading routes | 14 |
+| 1. Finite information | Front matter | Identify exactly which bits are decided | 9 |
+| 2. Meeting countably many requests | 1 | Construct a branch and its filter | 10 |
+| 3. Recovering a branch from a filter | 1–2 | Prove representation and dualize the order | 10 |
+| 4. External enumerations | 3 | Separate the ambient count from the model's count | 13 |
 | 5. Local density and dense embeddings | 3–4 | Transport filters and interpret bounded searches | 29 |
-| 6. Names and well-founded recursion | 4–5 | Build the hierarchy and evaluate names | 30 |
-| 7. Check names and the generic object | 6 | Recover check values and the tagged generic filter | 18 |
+| 6. Names and well-founded recursion | 4–5 | Build the hierarchy and evaluate names | 28 |
+| 7. Check names and the generic object | 6 | Recover check values and the tagged generic filter | 15 |
 | 8. Atomic forcing | 5–7 | Prove atomic truth and the fixed-condition criteria | 42 |
 | 9. Formulas and the forcing theorem | 8 | Relate truth and forcing with precise hypotheses | 46 |
-| 10. Preservation of axioms | 9 | Verify the extension axiom by axiom | 69 |
-| 11. Cohen forcing | 5, 9–10 | Connect strings, finite maps and new reals | 28 |
+| 10. Preservation of axioms | 9 | Verify the extension axiom by axiom | 116 |
+| 11. Cohen forcing | 5, 9–10 | Connect strings, finite maps and new reals | 26 |
 | 12. Chain conditions | 9–11 | Bound antichains and prove preservation | 30 |
-| 13. Closed forcing | 9–10 | Build lower bounds and control sequences | 26 |
-| 14. Products and iterations | 9–13 | Factor a generic extension | 36 |
-| 15. Boolean completions | 5, 8–9 | Compare Boolean values and conditions | 32 |
-| 16. Relative consistency | 10–15 | State the metatheory and prove scoped applications | 30 |
-| Appendices and indexes | All | Audit, references and dependency maps | 32 |
+| 13. Closed forcing | 9–10 | Build lower bounds and control sequences | 24 |
+| 14. Products and iterations | 9–13 | Factor a generic extension | 30 |
+| 15. Boolean completions | 5, 8–9 | Compare Boolean values and conditions | 26 |
+| 16. Relative consistency | 10–15 | State the metatheory and prove scoped applications | 27 |
+| Appendices and indexes | All | Audit, references and dependency maps | 15 |
 | **Total** | | | **510** |
 
 ## Actual print allocation
 
-This draft has 283 rendered pages. Pages 1–11 give the opening guide and contents, pages 12–282 contain the following sections, and page 283 gives conventions and sources. Chapters 9 and 10 currently use 46 and 69 pages. The budget moves spare capacity in Chapters 1–4, 6 and 7 to the expanded contents and axiom calculations. This leaves the overall target unchanged.
+This draft has 359 rendered pages. Pages 1–14 give the opening guide and contents, pages 15–358 contain the following sections, and page 359 gives conventions and sources. Chapters 9–11 currently use 46, 116 and 26 pages. The budget matches the typeset opening chapters. It reserves 152 pages for Chapters 12–16 and the back matter, including the current page of references.
 
 | Chapter | Printed pages | Sections | Exercises |
 | --- | ---: | ---: | ---: |
-| 1 | 12–20 | 9 | 2 |
-| 2 | 21–30 | 10 | 3 |
-| 3 | 31–40 | 10 | 2 |
-| 4 | 41–53 | 13 | 3 |
-| 5 | 54–82 | 29 | 6 |
-| 6 | 83–110 | 28 | 5 |
-| 7 | 111–125 | 15 | 4 |
-| 8 | 126–167 | 42 | 13 |
-| 9 | 168–213 | 46 | 14 |
-| 10 | 214–282 | 69 | 21 |
+| 1 | 15–23 | 9 | 2 |
+| 2 | 24–33 | 10 | 3 |
+| 3 | 34–43 | 10 | 2 |
+| 4 | 44–56 | 13 | 3 |
+| 5 | 57–85 | 29 | 6 |
+| 6 | 86–113 | 28 | 5 |
+| 7 | 114–128 | 15 | 4 |
+| 8 | 129–170 | 42 | 13 |
+| 9 | 171–216 | 46 | 14 |
+| 10 | 217–332 | 116 | 38 |
+| 11 | 333–358 | 26 | 8 |
 
 ## Current proof map
 
@@ -106,6 +107,7 @@ This draft has 283 rendered pages. Pages 1–11 give the opening guide and conte
 | 10.10–10.12 | Relate internal membership to ambient regularity and transfer foundation | internal_foundation, has_entry_read, minimal_read, foundation_read, forced_foundation |
 | 10.13–10.17 | Test pairing on a leaf, then construct pairs under an active label | singleton_domain, only_leaf, pair_value, domain_pairs, diagonal_pair, pairing_read, forced_pairing, leaf_fails_pairing |
 | 10.18–10.23 | Flatten two successive guards using all their common refinements | union_forward, union_reverse, union_value, domain_unions, union_read, forced_union, two_gates_union, missing_inner |
+| 10.23a–10.23f | Recover directedness and weakening from nested gates, and test nonemptiness | awayFromOrigin, no_joint_label, flattened_gates, evaluated_gates, flat_counterexample, gate_filter_iff, union_filter_iff, rejected_gate_test |
 | 10.24–10.28 | Prove separation for a fixed formula, assignment and variable under cut closure | CutSlot, cutTree, cut_forward, cut_reverse, cut_value, domain_separation |
 | 10.29–10.36 | Lift parameters externally, avoid variable capture and force every fresh separation instance | lift_parameters, separation_scheme, fresh_pair, fresh_updates, cut_spec_read, separation_read, forced_separation, capture_changes_test |
 | 10.37–10.43 | Identify internal subsets and collect their trimmed representatives | contained_iff, trim_value, trim_subset, power_forward, power_reverse, domain_powers, subset_read, power_spec_read, power_read, forced_power |
@@ -115,8 +117,22 @@ This draft has 283 rendered pages. Pages 1–11 give the opening guide and conte
 | 10.59–10.61 | Test the image specification on empty input and the identity | Relates, SingleOn, IsImage, image_unique, image_empty, diagonal_read, diagonal_image |
 | 10.62–10.66 | Choose an output at each eligible position and isolate the use of functionality | OutputSlot, pickOutput, picked, outputTree, selected_output, output_forward, output_slot, output_reverse |
 | 10.67–10.69 | Transfer Replacement under output closure and test independence of presentation | output_image, OutputClosed, ReplacementScheme, replacement_scheme, output_identity |
+| 10.70–10.75 | Collect representatives and test the gap between collection and image | Collects, image_collects, output_collects, collected_image, output_via_collection, allOutputs, all_relations, all_not_single, small_collection, no_all_image, collection_in_domain |
+| 10.76–10.82 | Store one output while quantifying over another and read the functionality premise | swap_assign, ignore_fresh, Spare, spare_indices, relates_fresh, compareF, compare_read, saveF, save_read, atMostF, AtMost, at_most_read, singleF, single_at_read, single_read |
+| 10.83–10.89 | Specify the image with two spare indices and force an instance of Replacement | reachesF, reaches_test, reaches_read, imageF, image_test_read, image_read, replaceF, replace_read, forced_replacement, forced_replacement_encoded |
+| 10.90–10.93 | Separate two empty cases and obstruct a transversal by overlapping blocks | InhabitedBlocks, SeparateBlocks, Transversal, BlockChoice, empty_blocks, singleton_choice, overlapFamily, overlap_blocks, singleton_forced_in, overlap_obstruction |
+| 10.94–10.96 | Obtain a transversal from the range of first hits without assuming injectivity | FirstIn, first_in_exists, first_in_unique, FirstRange, first_range_transversal, repeat_first, constant_range |
+| 10.97–10.100 | Force a finite prefix test and recover the exact value of a search name | missBefore, miss_read, firstTest, searchEnv, search_on, first_test_read, SearchSlot, selectTree, select_forward, value_index, select_value |
+| 10.101–10.103 | Distinguish domain admission from identifying a value | blocks_covered, select_transversal, SearchClosed, domain_choice, blank_select |
+| 10.104–10.108 | Express the disjoint-family form of Choice using five registers | inhabitedF, inhabited_read, disjointF, disjoint_read, oneHitF, one_hit_read, transversalF, transversal_read, choiceF, choice_read |
+| 10.109–10.110 | Transfer Choice under search closure and independently for the leaf domain | forced_choice, leaf_forces_choice |
+| 11.1–11.5 | Recover refinement from cylinder inclusion and reflect the order on strings | PartialBits, BoundedBits, RefinesBits, ReadsBits, refines_trans, read_weaker, refines_order, resolveBits, resolve_reads, bits_test, bits_cylinder, asBits, as_bits_bounded, as_bits_read, as_bits_reflect |
+| 11.6–11.11 | Compare compatibility via a common branch and via a partial merge | loneBit, lone_bound, gap_at_zero, initial_refinement, as_bits_dense, JointBits, joint_bits_iff, joint_initial, sameBits, preferLeft, merge_bits, merge_bound, joint_bit_test, opposite_lone, merge_least, merge_symmetric |
+| 11.12–11.14 | Carry a requirement through the dense representation while preserving hits | BitsDense, BitsHit, toStems, to_stems_dense, to_stems_hit, bits_meet, freeZero, direct_pull_fails |
+| 11.15–11.21 | Recover a branch from a total record filter and recover the filter from the branch | RecordFilter, bounded_weaker, recordsOf, records_filter, recordsDecide, records_decide_dense, TotalRecords, records_total, records_agree, realized_coordinate, records_realized, covers_initial, record_recovery, records_injective, records_representation |
+| 11.22–11.26 | Compare the names by extensionality, preserve earlier hits and avoid a list of sets | lone_read, cohenName, cohen_mem, cohen_eq_ones, cohen_decode, excludesBranch, excludes_dense, excludes_hit, precededBy, preceded_dense, preceded_hit, cohen_escape |
 
-The seventy-three exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66 and 10.69 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 585 tasks in the current text. The 603 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
+The ninety-eight exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.23a, 10.23d, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66, 10.69, 10.72, 10.74, 10.77, 10.79, 10.84, 10.86, 10.89, 10.91, 10.93, 10.96, 10.98, 10.101, 10.103, 10.106, 10.110, 11.2, 11.5, 11.10, 11.11, 11.14, 11.19, 11.21 and 11.23 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 766 tasks in the current text. The 758 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
 
 Chapter 5 uses explicit order arguments. Sections 5.1–5.8 only require a preorder. The counterexamples use the natural numbers with both order conventions. The existence result in 5.18 assumes an encoding for target conditions. It gives no enumeration of the power set of the preorder.
 
@@ -134,7 +150,13 @@ Sections 10.29–10.36 separate external choice of names and avoidance of variab
 
 Sections 10.59–10.69 use positions indexed by an input slot and a refining condition. The existential specifying an output stays in the eligibility proof. The external choice of representatives and admission of the output tree in T are distinct. Neither gives a ground model the required internal definitions or bounds.
 
-Next analyze the loss of exactness for relations with multiple outputs. Express the Replacement instance in the object language with fresh variables and prove its forcing criterion.
+Sections 10.70–10.75 separate a set containing some witness for every eligible input from the full image. The example uses the finite ordinals and a relation accepting every output. Sections 10.76–10.89 use two spare registers to prove a forcing criterion for the Replacement formula. The criterion requires output closure and an adequate supply of filters.
+
+Sections 10.90–10.110 treat Choice in its disjoint-family form. An external enumeration permits finite formulas testing minimality of an index. Search closure gives admission of one tree containing all successful slots. We have no general internal enumeration or derivation of search closure for a ground model. The leaf example satisfies this form of Choice independently of the search construction while its domain fails pairing.
+
+Section 11.7 gives density along a prescribed branch. Section 11.14 explains why a requirement that is lost on refinement cannot simply be restricted to the image of the dense representation. Section 11.20 recovers the full filter by finite directedness. Section 11.26 combines two external lists in a single schedule. It does not derive countability of any particular model.
+
+Next develop antichains and countability. Begin with incompatibility, predensity and maximality under inclusion. Separate an explicit coding of a countable order from a proof that a larger order has only countable antichains.
 
 ## Sources
 

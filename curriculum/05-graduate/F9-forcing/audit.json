@@ -1,0 +1,1884 @@
+{
+  "code": "F9",
+  "title": "Forcing",
+  "status": "Chapter draft",
+  "pages": 45,
+  "target": 510,
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "sha256": {
+    "Forcing.lean": "a46cef7e5920ea417a07125ea8253c9ea9a2e8eb3d10cf28a11c3a38d24a6203",
+    "Forcing.pdf": "a9716e9a058b288bf226df9d9b1cd9d3ffa4cadba603298bd78aa7a1336e8a18",
+    "Forcing.epub": "f6dd484de908349efcdc9b9d46b4d6ba9a9f6ab0841ce90386272dd67622a246",
+    "index.html": "2ece9bef83170ee6ab935fc8deaa10035f316e1176878b8cb9ecd5bcf72a6a6d",
+    "Forcing.tex": "6178599686feaa7b1888406c5762fd648efbae5da635b30884d50a9ea547b7f9"
+  },
+  "coverage": {
+    "scope": "Explicitly inventoried obligations in this draft",
+    "linked": 92,
+    "inventoried": 92,
+    "independent_review": false,
+    "whole_volume_percent": null
+  },
+  "obligations": [
+    {
+      "section": "1.1",
+      "kind": "definition",
+      "statement": "A finite binary record and an infinite branch have different domains.",
+      "declarations": [
+        "Condition",
+        "Branch"
+      ],
+      "id": "F9.1.1.1"
+    },
+    {
+      "section": "1.1",
+      "kind": "definition",
+      "statement": "Agreement on the observed coordinates defines cylinder membership.",
+      "declarations": [
+        "Fits"
+      ],
+      "id": "F9.1.1.2"
+    },
+    {
+      "section": "1.1",
+      "kind": "boundary",
+      "statement": "The empty record admits every branch.",
+      "declarations": [
+        "fits_empty"
+      ],
+      "id": "F9.1.1.3"
+    },
+    {
+      "section": "1.2",
+      "kind": "example",
+      "statement": "The branch with chosen third bit fits 01.",
+      "declarations": [
+        "window",
+        "window_fits"
+      ],
+      "id": "F9.1.2.1"
+    },
+    {
+      "section": "1.2",
+      "kind": "calculation",
+      "statement": "Reading the third switch gives exactly the chosen value.",
+      "declarations": [
+        "third_switch"
+      ],
+      "id": "F9.1.2.2"
+    },
+    {
+      "section": "1.2",
+      "kind": "counterexample",
+      "statement": "A shared two-bit window does not determine the future.",
+      "declarations": [
+        "different_futures"
+      ],
+      "id": "F9.1.2.3"
+    },
+    {
+      "section": "1.3",
+      "kind": "definition",
+      "statement": "The stronger record comes first in the extension relation.",
+      "declarations": [
+        "Extends"
+      ],
+      "id": "F9.1.3.1"
+    },
+    {
+      "section": "1.3",
+      "kind": "lemma",
+      "statement": "The extension relation is a partial order.",
+      "declarations": [
+        "extends_self",
+        "extends_trans",
+        "extends_antisymm"
+      ],
+      "id": "F9.1.3.2"
+    },
+    {
+      "section": "1.4",
+      "kind": "lemma",
+      "statement": "Restriction of agreement along extension gives cylinder inclusion.",
+      "declarations": [
+        "restrict_fit"
+      ],
+      "id": "F9.1.4.1"
+    },
+    {
+      "section": "1.4",
+      "kind": "example",
+      "statement": "The inclusion for 011 inside 01 is strict.",
+      "declarations": [
+        "strict_example"
+      ],
+      "id": "F9.1.4.2"
+    },
+    {
+      "section": "1.5",
+      "kind": "construction",
+      "statement": "Totalize optional lookup with a fixed tail and recover the prefix.",
+      "declarations": [
+        "fill",
+        "fill_fits"
+      ],
+      "id": "F9.1.5.1"
+    },
+    {
+      "section": "1.5",
+      "kind": "calculation",
+      "statement": "At and beyond the first unobserved index the default is read.",
+      "declarations": [
+        "fill_outside"
+      ],
+      "id": "F9.1.5.2"
+    },
+    {
+      "section": "1.5",
+      "kind": "lemma",
+      "statement": "Either prescribed bit is attainable outside the record.",
+      "declarations": [
+        "two_answers"
+      ],
+      "id": "F9.1.5.3"
+    },
+    {
+      "section": "1.6",
+      "kind": "definition",
+      "statement": "Forcing a coordinate means agreement of all fitting branches.",
+      "declarations": [
+        "ForcesBit"
+      ],
+      "id": "F9.1.6.1"
+    },
+    {
+      "section": "1.6",
+      "kind": "theorem",
+      "statement": "A bit is forced exactly when optional lookup records it.",
+      "declarations": [
+        "bit_test"
+      ],
+      "id": "F9.1.6.2"
+    },
+    {
+      "section": "1.7",
+      "kind": "lemma",
+      "statement": "Strengthening preserves a forced coordinate.",
+      "declarations": [
+        "persists"
+      ],
+      "id": "F9.1.7.1"
+    },
+    {
+      "section": "1.7",
+      "kind": "definition",
+      "statement": "Compatibility is existence of a common strengthening.",
+      "declarations": [
+        "Compatible"
+      ],
+      "id": "F9.1.7.2"
+    },
+    {
+      "section": "1.7",
+      "kind": "lemma",
+      "statement": "Appending one bit extends the record and decides the new position.",
+      "declarations": [
+        "child"
+      ],
+      "id": "F9.1.7.3"
+    },
+    {
+      "section": "1.7",
+      "kind": "theorem",
+      "statement": "The two one-bit extensions are incompatible.",
+      "declarations": [
+        "split"
+      ],
+      "id": "F9.1.7.4"
+    },
+    {
+      "section": "1.8",
+      "kind": "exercise",
+      "statement": "Shared branches give comparable prefixes, with equal lengths allowed.",
+      "declarations": [
+        "shared_prefix",
+        "comparable"
+      ],
+      "id": "F9.1.8.1"
+    },
+    {
+      "section": "1.8",
+      "kind": "solution",
+      "statement": "Cylinders meet exactly when the two conditions are compatible.",
+      "declarations": [
+        "cylinder_test"
+      ],
+      "id": "F9.1.8.2"
+    },
+    {
+      "section": "1.9",
+      "kind": "exercise",
+      "statement": "At coordinate zero the empty record forces neither bit.",
+      "declarations": [
+        "undecided"
+      ],
+      "id": "F9.1.9.1"
+    },
+    {
+      "section": "1.9",
+      "kind": "solution",
+      "statement": "Some decision exists exactly at indices below the length.",
+      "declarations": [
+        "some_decision"
+      ],
+      "id": "F9.1.9.2"
+    },
+    {
+      "section": "2.1",
+      "kind": "definition",
+      "statement": "Separate requests, density below every start and a single branch hit.",
+      "declarations": [
+        "Requirement",
+        "Dense",
+        "Hits"
+      ],
+      "id": "F9.2.1.1"
+    },
+    {
+      "section": "2.1",
+      "kind": "construction",
+      "statement": "Appending i plus one zeroes gives enough room without changing earlier bits.",
+      "declarations": [
+        "room",
+        "room_spec"
+      ],
+      "id": "F9.2.1.2"
+    },
+    {
+      "section": "2.1",
+      "kind": "lemma",
+      "statement": "Deciding any fixed coordinate is dense.",
+      "declarations": [
+        "decisions_dense"
+      ],
+      "id": "F9.2.1.3"
+    },
+    {
+      "section": "2.2",
+      "kind": "exercise",
+      "statement": "Both last-bit requests are dense but no single string belongs to both.",
+      "declarations": [
+        "Ends",
+        "ends_dense",
+        "disjoint_ends"
+      ],
+      "id": "F9.2.2.1"
+    },
+    {
+      "section": "2.2",
+      "kind": "solution",
+      "statement": "One branch hits the disjoint sets using different prefixes.",
+      "declarations": [
+        "hits_both"
+      ],
+      "id": "F9.2.2.2"
+    },
+    {
+      "section": "2.3",
+      "kind": "counterexample",
+      "statement": "Padding after a hit can destroy a last-bit request.",
+      "declarations": [
+        "padding_loses_hit"
+      ],
+      "id": "F9.2.3.1"
+    },
+    {
+      "section": "2.3",
+      "kind": "lemma",
+      "statement": "Make room first and then satisfy the dense request.",
+      "declarations": [
+        "respond"
+      ],
+      "id": "F9.2.3.2"
+    },
+    {
+      "section": "2.3",
+      "kind": "construction",
+      "statement": "Choose successive responses starting at the prescribed prefix.",
+      "declarations": [
+        "play"
+      ],
+      "id": "F9.2.3.3"
+    },
+    {
+      "section": "2.4",
+      "kind": "lemma",
+      "statement": "At each successor obtain extension, adequate length and request membership.",
+      "declarations": [
+        "step"
+      ],
+      "id": "F9.2.4.1"
+    },
+    {
+      "section": "2.4",
+      "kind": "lemma",
+      "statement": "Every later stage extends each earlier stage.",
+      "declarations": [
+        "later"
+      ],
+      "id": "F9.2.4.2"
+    },
+    {
+      "section": "2.5",
+      "kind": "construction",
+      "statement": "Read coordinate i from stage i plus one.",
+      "declarations": [
+        "limit"
+      ],
+      "id": "F9.2.5.1"
+    },
+    {
+      "section": "2.5",
+      "kind": "lemma",
+      "statement": "The reading fits every stage in either temporal order.",
+      "declarations": [
+        "limit_fits"
+      ],
+      "id": "F9.2.5.2"
+    },
+    {
+      "section": "2.6",
+      "kind": "theorem",
+      "statement": "There is a branch through any start hitting every listed dense request.",
+      "declarations": [
+        "meet_countably"
+      ],
+      "id": "F9.2.6.1"
+    },
+    {
+      "section": "2.6",
+      "kind": "corollary",
+      "statement": "Fixing all responses fixes the branch.",
+      "declarations": [
+        "unique_limit"
+      ],
+      "id": "F9.2.6.2"
+    },
+    {
+      "section": "2.7",
+      "kind": "construction",
+      "statement": "Avoid a given branch by disagreeing on a fresh coordinate.",
+      "declarations": [
+        "Avoid",
+        "avoid_dense"
+      ],
+      "id": "F9.2.7.1"
+    },
+    {
+      "section": "2.7",
+      "kind": "lemma",
+      "statement": "Avoidance is preserved under extension.",
+      "declarations": [
+        "avoid_persists"
+      ],
+      "id": "F9.2.7.2"
+    },
+    {
+      "section": "2.7",
+      "kind": "counterexample",
+      "statement": "No branch can meet every dense set of strings.",
+      "declarations": [
+        "no_absolute_generic"
+      ],
+      "id": "F9.2.7.3"
+    },
+    {
+      "section": "2.8",
+      "kind": "exercise",
+      "statement": "Every cylinder has a point outside the given catalogue.",
+      "declarations": [
+        "escape"
+      ],
+      "id": "F9.2.8.1"
+    },
+    {
+      "section": "2.8",
+      "kind": "solution",
+      "statement": "No sequence enumerates all binary branches.",
+      "declarations": [
+        "no_enumeration"
+      ],
+      "id": "F9.2.8.2"
+    },
+    {
+      "section": "2.9",
+      "kind": "definition",
+      "statement": "A filter is inhabited, closed under weakening and directed within itself.",
+      "declarations": [
+        "IsFilter"
+      ],
+      "id": "F9.2.9.1"
+    },
+    {
+      "section": "2.9",
+      "kind": "theorem",
+      "statement": "The prefixes of one branch form a filter.",
+      "declarations": [
+        "branch_filter"
+      ],
+      "id": "F9.2.9.2"
+    },
+    {
+      "section": "2.10",
+      "kind": "exercise",
+      "statement": "Construct a generic filter for a dense sequence through a specified condition.",
+      "declarations": [
+        "GenericFor",
+        "generic_through"
+      ],
+      "id": "F9.2.10.1"
+    },
+    {
+      "section": "2.10",
+      "kind": "solution",
+      "statement": "A filter cannot contain the two immediate successors.",
+      "declarations": [
+        "filter_cannot_split"
+      ],
+      "id": "F9.2.10.2"
+    },
+    {
+      "section": "3.1",
+      "kind": "lemma",
+      "statement": "Two members agree at every coordinate in their overlap.",
+      "declarations": [
+        "overlap"
+      ],
+      "id": "F9.3.1.1"
+    },
+    {
+      "section": "3.2",
+      "kind": "definition",
+      "statement": "Lengths are unbounded when the filter hits each strict length threshold.",
+      "declarations": [
+        "UnboundedLength",
+        "Long"
+      ],
+      "id": "F9.3.2.1"
+    },
+    {
+      "section": "3.2",
+      "kind": "lemma",
+      "statement": "Each length threshold is dense.",
+      "declarations": [
+        "long_dense"
+      ],
+      "id": "F9.3.2.2"
+    },
+    {
+      "section": "3.2",
+      "kind": "theorem",
+      "statement": "For filters, genericity for the thresholds is equivalent to unbounded length.",
+      "declarations": [
+        "length_criterion"
+      ],
+      "id": "F9.3.2.3"
+    },
+    {
+      "section": "3.3",
+      "kind": "construction",
+      "statement": "Choose a long witness separately for every bit.",
+      "declarations": [
+        "recover"
+      ],
+      "id": "F9.3.3.1"
+    },
+    {
+      "section": "3.3",
+      "kind": "lemma",
+      "statement": "The recovered reading fits every filter member independently of the witnesses.",
+      "declarations": [
+        "recover_fits"
+      ],
+      "id": "F9.3.3.2"
+    },
+    {
+      "section": "3.4",
+      "kind": "lemma",
+      "statement": "Every prefix of the reading belongs to the filter by weakening.",
+      "declarations": [
+        "all_prefixes"
+      ],
+      "id": "F9.3.4.1"
+    },
+    {
+      "section": "3.4",
+      "kind": "corollary",
+      "statement": "Membership and agreement with the recovered reading are equivalent.",
+      "declarations": [
+        "recover_exact"
+      ],
+      "id": "F9.3.4.2"
+    },
+    {
+      "section": "3.4",
+      "kind": "counterexample",
+      "statement": "Deleting the empty list preserves long witnesses and directedness but destroys weakening.",
+      "declarations": [
+        "positivePart",
+        "missing_empty"
+      ],
+      "id": "F9.3.4.3"
+    },
+    {
+      "section": "3.5",
+      "kind": "exercise",
+      "statement": "The prefixes of a finite record form a filter with bounded lengths.",
+      "declarations": [
+        "Stopped",
+        "stopped_filter",
+        "stopped_bounded"
+      ],
+      "id": "F9.3.5.1"
+    },
+    {
+      "section": "3.5",
+      "kind": "solution",
+      "statement": "Two distinct completions fit every member of that bounded filter.",
+      "declarations": [
+        "stopped_ambiguous"
+      ],
+      "id": "F9.3.5.2"
+    },
+    {
+      "section": "3.6",
+      "kind": "lemma",
+      "statement": "Two readings consistent with arbitrarily long records agree.",
+      "declarations": [
+        "same_reading"
+      ],
+      "id": "F9.3.6.1"
+    },
+    {
+      "section": "3.6",
+      "kind": "theorem",
+      "statement": "An unbounded filter has a unique representing branch.",
+      "declarations": [
+        "representation"
+      ],
+      "id": "F9.3.6.2"
+    },
+    {
+      "section": "3.7",
+      "kind": "exercise",
+      "statement": "Transport a meeting to a branch hit and back without density.",
+      "declarations": [
+        "transport_hit"
+      ],
+      "id": "F9.3.7.1"
+    },
+    {
+      "section": "3.7",
+      "kind": "solution",
+      "statement": "Transport genericity for an entire list.",
+      "declarations": [
+        "transport_generic"
+      ],
+      "id": "F9.3.7.2"
+    },
+    {
+      "section": "3.8",
+      "kind": "definition",
+      "statement": "Transfer a dense subset of a preorder to a cofinal subset of its dual.",
+      "declarations": [
+        "DenseBelow",
+        "asCofinal"
+      ],
+      "id": "F9.3.8.1"
+    },
+    {
+      "section": "3.8",
+      "kind": "theorem",
+      "statement": "Density and dual cofinality are equivalent.",
+      "declarations": [
+        "dual_dense"
+      ],
+      "id": "F9.3.8.2"
+    },
+    {
+      "section": "3.9",
+      "kind": "definition",
+      "statement": "Interpret an ideal of the dual by its accepted conditions.",
+      "declarations": [
+        "ForcingFilter",
+        "accepts"
+      ],
+      "id": "F9.3.9.1"
+    },
+    {
+      "section": "3.9",
+      "kind": "lemma",
+      "statement": "The accepted conditions satisfy all three filter laws.",
+      "declarations": [
+        "ideal_filter"
+      ],
+      "id": "F9.3.9.2"
+    },
+    {
+      "section": "3.10",
+      "kind": "theorem",
+      "statement": "A filter through any given point meets a sequence of dense sets.",
+      "declarations": [
+        "rasiowa_sikorski"
+      ],
+      "id": "F9.3.10.1"
+    },
+    {
+      "section": "4.1",
+      "kind": "definition",
+      "statement": "Meeting a set and being generic for the dense members of a family.",
+      "declarations": [
+        "Meets",
+        "RelativeGeneric"
+      ],
+      "id": "F9.4.1.1"
+    },
+    {
+      "section": "4.1",
+      "kind": "lemma",
+      "statement": "Genericity descends to smaller families.",
+      "declarations": [
+        "shrink_family"
+      ],
+      "id": "F9.4.1.2"
+    },
+    {
+      "section": "4.2",
+      "kind": "definition",
+      "statement": "Distinguish coverage of a family and accuracy of a partial list.",
+      "declarations": [
+        "Covers",
+        "Accurate"
+      ],
+      "id": "F9.4.2.1"
+    },
+    {
+      "section": "4.2",
+      "kind": "construction",
+      "statement": "Screen a slot by requiring membership only for a dense entry.",
+      "declarations": [
+        "screen"
+      ],
+      "id": "F9.4.2.2"
+    },
+    {
+      "section": "4.2",
+      "kind": "boundary",
+      "statement": "A blank slot imposes no restriction.",
+      "declarations": [
+        "screen_blank"
+      ],
+      "id": "F9.4.2.3"
+    },
+    {
+      "section": "4.2",
+      "kind": "lemma",
+      "statement": "An occupied slot imposes exactly its conditional membership test.",
+      "declarations": [
+        "screen_entry"
+      ],
+      "id": "F9.4.2.4"
+    },
+    {
+      "section": "4.3",
+      "kind": "lemma",
+      "statement": "Every screened slot is dense by cases on the entry and its density.",
+      "declarations": [
+        "screen_dense"
+      ],
+      "id": "F9.4.3.1"
+    },
+    {
+      "section": "4.4",
+      "kind": "lemma",
+      "statement": "A filter meeting the screened slots is generic for every covered family.",
+      "declarations": [
+        "from_slots"
+      ],
+      "id": "F9.4.4.1"
+    },
+    {
+      "section": "4.4",
+      "kind": "theorem",
+      "statement": "An external cover suffices for existence through any prescribed start.",
+      "declarations": [
+        "generic_from_cover"
+      ],
+      "id": "F9.4.4.2"
+    },
+    {
+      "section": "4.5",
+      "kind": "exercise",
+      "statement": "Accuracy and nonemptiness give the reverse implication for a fixed filter.",
+      "declarations": [
+        "to_slots"
+      ],
+      "id": "F9.4.5.1"
+    },
+    {
+      "section": "4.6",
+      "kind": "boundary",
+      "statement": "The empty family admits a generic filter through any given point.",
+      "declarations": [
+        "empty_family"
+      ],
+      "id": "F9.4.6.1"
+    },
+    {
+      "section": "4.6",
+      "kind": "example",
+      "statement": "Repeating one request is equivalent to making it once.",
+      "declarations": [
+        "repeat_entry"
+      ],
+      "id": "F9.4.6.2"
+    },
+    {
+      "section": "4.6",
+      "kind": "counterexample",
+      "statement": "The screened empty entry accepts every point, but nobody meets the empty set.",
+      "declarations": [
+        "empty_entry"
+      ],
+      "id": "F9.4.6.3"
+    },
+    {
+      "section": "4.7",
+      "kind": "definition",
+      "statement": "Interpret a family of codes and list the values by partial decoding.",
+      "declarations": [
+        "holdings",
+        "roster"
+      ],
+      "id": "F9.4.7.1"
+    },
+    {
+      "section": "4.7",
+      "kind": "lemma",
+      "statement": "Decoded slots cover the holdings and never add extraneous sets.",
+      "declarations": [
+        "roster_exact"
+      ],
+      "id": "F9.4.7.2"
+    },
+    {
+      "section": "4.8",
+      "kind": "corollary",
+      "statement": "One filter handles every dense interpreted code.",
+      "declarations": [
+        "generic_for_codes"
+      ],
+      "id": "F9.4.8.1"
+    },
+    {
+      "section": "4.8",
+      "kind": "alternative",
+      "statement": "For an all-dense family use the indexed ideal theorem directly.",
+      "declarations": [
+        "direct_for_codes"
+      ],
+      "id": "F9.4.8.2"
+    },
+    {
+      "section": "4.9",
+      "kind": "exercise",
+      "statement": "In the dual natural order positivity is dense and zero alone is a filter generic for the empty family.",
+      "declarations": [
+        "atZero",
+        "positive",
+        "positive_dense",
+        "zero_generic"
+      ],
+      "id": "F9.4.9.1"
+    },
+    {
+      "section": "4.10",
+      "kind": "solution",
+      "statement": "The extra positive entry breaks the converse despite coverage.",
+      "declarations": [
+        "extra",
+        "extra_slot"
+      ],
+      "id": "F9.4.10.1"
+    },
+    {
+      "section": "4.11",
+      "kind": "definition",
+      "statement": "An exact list has range precisely the family. Complement its diagonal.",
+      "declarations": [
+        "ListsExactly",
+        "diagonal"
+      ],
+      "id": "F9.4.11.1"
+    },
+    {
+      "section": "4.11",
+      "kind": "lemma",
+      "statement": "The diagonal complement differs from each listed entry.",
+      "declarations": [
+        "diagonal_fresh"
+      ],
+      "id": "F9.4.11.2"
+    },
+    {
+      "section": "4.11",
+      "kind": "theorem",
+      "statement": "Closure under allowed diagonal complements excludes an allowed exact list.",
+      "declarations": [
+        "no_closed_listing"
+      ],
+      "id": "F9.4.11.3"
+    },
+    {
+      "section": "4.12",
+      "kind": "exercise",
+      "statement": "Restrict the allowed sequences to constant lists of constant branches and verify closure.",
+      "declarations": [
+        "constants",
+        "internalLists",
+        "constant_closure"
+      ],
+      "id": "F9.4.12.1"
+    },
+    {
+      "section": "4.12",
+      "kind": "solution",
+      "statement": "Both collections are inhabited and an exact list exists only outside the allowed class.",
+      "declarations": [
+        "outsideList",
+        "outside_exact",
+        "outside_only"
+      ],
+      "id": "F9.4.12.2"
+    },
+    {
+      "section": "4.13",
+      "kind": "lemma",
+      "statement": "Meeting the avoidance requests puts a generic branch outside the old collection.",
+      "declarations": [
+        "BranchGeneric",
+        "fresh_over"
+      ],
+      "id": "F9.4.13.1"
+    },
+    {
+      "section": "4.13",
+      "kind": "theorem",
+      "statement": "A dense external cover gives a generic branch outside the collection through any prefix.",
+      "declarations": [
+        "generic_outside"
+      ],
+      "id": "F9.4.13.2"
+    }
+  ],
+  "sections": [
+    {
+      "number": "1.1",
+      "title": "What a finite observation decides",
+      "page": 3,
+      "declarations": {
+        "Condition": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "Branch": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "Fits": {
+          "kind": "def",
+          "axioms": []
+        },
+        "fits_empty": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "1.2",
+      "title": "Two futures for one observation",
+      "page": 4,
+      "declarations": {
+        "window": {
+          "kind": "def",
+          "axioms": []
+        },
+        "window_fits": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "third_switch": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "different_futures": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "1.3",
+      "title": "Why the order points backwards",
+      "page": 5,
+      "declarations": {
+        "Extends": {
+          "kind": "def",
+          "axioms": []
+        },
+        "extends_self": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "extends_trans": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "extends_antisymm": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "1.4",
+      "title": "Reading the order on cylinders",
+      "page": 6,
+      "declarations": {
+        "restrict_fit": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "strict_example": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "1.5",
+      "title": "A branch through every condition",
+      "page": 7,
+      "declarations": {
+        "fill": {
+          "kind": "def",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "fill_fits": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "fill_outside": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "two_answers": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "1.6",
+      "title": "The exact test for an atomic decision",
+      "page": 8,
+      "declarations": {
+        "ForcesBit": {
+          "kind": "def",
+          "axioms": []
+        },
+        "bit_test": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "1.7",
+      "title": "Splitting a condition",
+      "page": 9,
+      "declarations": {
+        "persists": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "Compatible": {
+          "kind": "def",
+          "axioms": []
+        },
+        "child": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "split": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "1.8",
+      "title": "Exercise. When do cylinders intersect?",
+      "page": 10,
+      "declarations": {
+        "shared_prefix": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "comparable": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "cylinder_test": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "1.9",
+      "title": "Exercise. Does failure force the opposite?",
+      "page": 11,
+      "declarations": {
+        "undecided": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "some_decision": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.1",
+      "title": "A finite response to any one request",
+      "page": 12,
+      "declarations": {
+        "Requirement": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "Dense": {
+          "kind": "def",
+          "axioms": []
+        },
+        "Hits": {
+          "kind": "def",
+          "axioms": []
+        },
+        "room": {
+          "kind": "def",
+          "axioms": []
+        },
+        "room_spec": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "decisions_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.2",
+      "title": "Exercise. Two dense sets with empty intersection",
+      "page": 13,
+      "declarations": {
+        "Ends": {
+          "kind": "def",
+          "axioms": []
+        },
+        "ends_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "disjoint_ends": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "hits_both": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.3",
+      "title": "A schedule that cannot stall",
+      "page": 14,
+      "declarations": {
+        "padding_loses_hit": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "respond": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "play": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.4",
+      "title": "The invariant across two stages",
+      "page": 15,
+      "declarations": {
+        "step": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "later": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.5",
+      "title": "Reading the infinite branch",
+      "page": 16,
+      "declarations": {
+        "limit": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "limit_fits": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.6",
+      "title": "The countable dense set lemma",
+      "page": 17,
+      "declarations": {
+        "meet_countably": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "unique_limit": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.7",
+      "title": "Avoiding a prescribed branch",
+      "page": 18,
+      "declarations": {
+        "Avoid": {
+          "kind": "def",
+          "axioms": []
+        },
+        "avoid_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "avoid_persists": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "no_absolute_generic": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.8",
+      "title": "Exercise. Escaping an entire catalogue",
+      "page": 19,
+      "declarations": {
+        "escape": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "no_enumeration": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.9",
+      "title": "A filter of observations",
+      "page": 20,
+      "declarations": {
+        "IsFilter": {
+          "kind": "def",
+          "axioms": []
+        },
+        "branch_filter": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "2.10",
+      "title": "Exercise. A generic filter for a given list",
+      "page": 21,
+      "declarations": {
+        "GenericFor": {
+          "kind": "def",
+          "axioms": []
+        },
+        "generic_through": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "filter_cannot_split": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "3.1",
+      "title": "Agreement before existence",
+      "page": 22,
+      "declarations": {
+        "overlap": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "3.2",
+      "title": "Enough information for every bit",
+      "page": 23,
+      "declarations": {
+        "UnboundedLength": {
+          "kind": "def",
+          "axioms": []
+        },
+        "Long": {
+          "kind": "def",
+          "axioms": []
+        },
+        "long_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "length_criterion": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "3.3",
+      "title": "Reading with arbitrary witnesses",
+      "page": 24,
+      "declarations": {
+        "recover": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice"
+          ]
+        },
+        "recover_fits": {
+          "kind": "theorem",
+          "axioms": [
+            "Classical.choice"
+          ]
+        }
+      }
+    },
+    {
+      "number": "3.4",
+      "title": "The missing inclusion",
+      "page": 25,
+      "declarations": {
+        "all_prefixes": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "recover_exact": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "positivePart": {
+          "kind": "def",
+          "axioms": []
+        },
+        "missing_empty": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "3.5",
+      "title": "Exercise. A filter that stops",
+      "page": 26,
+      "declarations": {
+        "Stopped": {
+          "kind": "def",
+          "axioms": []
+        },
+        "stopped_filter": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        },
+        "stopped_bounded": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "stopped_ambiguous": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "3.6",
+      "title": "Uniqueness without synchronized choices",
+      "page": 27,
+      "declarations": {
+        "same_reading": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "representation": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "3.7",
+      "title": "Exercise. What counts as a generic branch?",
+      "page": 28,
+      "declarations": {
+        "transport_hit": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "transport_generic": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "3.8",
+      "title": "Reversing the convention in Mathlib",
+      "page": 29,
+      "declarations": {
+        "DenseBelow": {
+          "kind": "def",
+          "axioms": []
+        },
+        "asCofinal": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "dual_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "3.9",
+      "title": "From ideals to filters",
+      "page": 30,
+      "declarations": {
+        "ForcingFilter": {
+          "kind": "def",
+          "axioms": []
+        },
+        "accepts": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "ideal_filter": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "3.10",
+      "title": "The Rasiowa–Sikorski lemma",
+      "page": 31,
+      "declarations": {
+        "rasiowa_sikorski": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.1",
+      "title": "Who gets to write the list?",
+      "page": 32,
+      "declarations": {
+        "Meets": {
+          "kind": "def",
+          "axioms": []
+        },
+        "RelativeGeneric": {
+          "kind": "def",
+          "axioms": []
+        },
+        "shrink_family": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "4.2",
+      "title": "What a blank entry requests",
+      "page": 33,
+      "declarations": {
+        "Covers": {
+          "kind": "def",
+          "axioms": []
+        },
+        "Accurate": {
+          "kind": "def",
+          "axioms": []
+        },
+        "screen": {
+          "kind": "def",
+          "axioms": []
+        },
+        "screen_blank": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "screen_entry": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "4.3",
+      "title": "Screening preserves the construction",
+      "page": 34,
+      "declarations": {
+        "screen_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.4",
+      "title": "From a covering list to the family",
+      "page": 35,
+      "declarations": {
+        "from_slots": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "generic_from_cover": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.5",
+      "title": "Exercise. When does the converse hold?",
+      "page": 36,
+      "declarations": {
+        "to_slots": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.6",
+      "title": "Empty and repeated entries",
+      "page": 37,
+      "declarations": {
+        "empty_family": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "repeat_entry": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "empty_entry": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "4.7",
+      "title": "Countable codes need no first element",
+      "page": 38,
+      "declarations": {
+        "holdings": {
+          "kind": "def",
+          "axioms": []
+        },
+        "roster": {
+          "kind": "def",
+          "axioms": []
+        },
+        "roster_exact": {
+          "kind": "theorem",
+          "axioms": [
+            "propext"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.8",
+      "title": "Genericity over interpreted codes",
+      "page": 39,
+      "declarations": {
+        "generic_for_codes": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "direct_for_codes": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.9",
+      "title": "Exercise. The cost of an extra entry",
+      "page": 40,
+      "declarations": {
+        "atZero": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "positive": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "positive_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "zero_generic": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.10",
+      "title": "A witness against the converse",
+      "page": 41,
+      "declarations": {
+        "extra": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "extra_slot": {
+          "kind": "theorem",
+          "axioms": [
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.11",
+      "title": "A diagonal test for internal lists",
+      "page": 42,
+      "declarations": {
+        "ListsExactly": {
+          "kind": "def",
+          "axioms": []
+        },
+        "diagonal": {
+          "kind": "def",
+          "axioms": []
+        },
+        "diagonal_fresh": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "no_closed_listing": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.12",
+      "title": "Exercise. A collection with an outside list",
+      "page": 43,
+      "declarations": {
+        "constants": {
+          "kind": "def",
+          "axioms": []
+        },
+        "internalLists": {
+          "kind": "def",
+          "axioms": []
+        },
+        "outsideList": {
+          "kind": "def",
+          "axioms": []
+        },
+        "constant_closure": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "outside_exact": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "outside_only": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "4.13",
+      "title": "A generic branch escapes the old collection",
+      "page": 44,
+      "declarations": {
+        "BranchGeneric": {
+          "kind": "def",
+          "axioms": []
+        },
+        "fresh_over": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "generic_outside": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    }
+  ]
+}

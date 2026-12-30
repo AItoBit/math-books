@@ -11,6 +11,6 @@
 - [F2 · Logic](../../../04-undergraduate/foundations/F2/)
 - [G1 · Topology](../../../04-undergraduate/geometry-and-topology/G1/)
 
-This is a planned topic. No published book is linked yet.
+## Manuscript
 
-Start a draft from the repository root with `python library/start.py F9`.
+[Continue the draft](draft/)

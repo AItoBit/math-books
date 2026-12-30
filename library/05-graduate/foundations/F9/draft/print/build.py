@@ -1,0 +1,399 @@
+"""Typeset the F9 working edition from the literate Lean module."""
+from pathlib import Path
+from hashlib import sha256
+from html import escape
+from xml.etree import ElementTree as ET
+import csv
+import json
+import os
+import re
+import subprocess
+import tempfile
+import zipfile
+
+
+DRAFT = Path(__file__).resolve().parents[1]
+ROOT = DRAFT.parents[4]
+OUT = ROOT / "curriculum/05-graduate/F9-forcing"
+MODULE = ROOT / "MathBooks/Forcing.lean"
+SOURCE = MODULE.read_text(encoding="utf-8")
+AUDIT = DRAFT / "proofs/Audit.lean"
+BOOK = "Forcing"
+SUBTITLE = "Binary strings and countable dense sets"
+PATTERN = r"^(?:noncomputable )?(abbrev|def|theorem) (\w+)"
+
+
+def sections():
+    chapter = ""
+    for doc, code in re.findall(r"/-!\n(.*?)\n-/\n(.*?)(?=/-!|end MathBooks.Forcing)", SOURCE, re.S):
+        head, text = doc.split("### ", 1)
+        if "## " in head:
+            chapter = head.split("## ")[1].strip()
+        heading, prose = text.split("\n\n", 1)
+        number, title = heading.split("  ", 1)
+        declarations = re.findall(PATTERN, code, re.M)
+        yield dict(number=number, title=title, chapter=chapter,
+                   paragraphs=[p.replace("\n", " ") for p in prose.strip().split("\n\n")],
+                   code=code.strip(), names=[name for _, name in declarations])
+
+
+def marked(s):
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", escape(s))
+    s = re.sub(r"\*(.+?)\*", r"<i>\1</i>", s)
+    return re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+
+
+def markup(items):
+    body, toc = [], []
+    previous = ""
+    for row in items:
+        num = row["number"]
+        label = f"{num}  {row['title']}"
+        if row["chapter"] != previous:
+            previous = row["chapter"]
+            body.append(f"<h2>{escape(previous)}</h2>")
+            toc.append(f"<strong>{escape(previous)}</strong>")
+        body.append(f'<section id="s{num}"><h3>{escape(label)}</h3>')
+        toc.append(f'<a href="#s{num}">{escape(label)}</a>')
+        for para in row["paragraphs"]:
+            text = re.sub(r"Section (\d+\.\d+)",
+                          r'<a href="#s\1">Section \1</a>', marked(para))
+            anchor = ""
+            if para.startswith("**Problem.**"):
+                text += f' <a href="#solution-{num}">See solution</a>'
+            if para.startswith("**Solution.**"):
+                anchor = f' id="solution-{num}"'
+            body.append(f"<div{anchor}><p>{text}</p></div>" if anchor else f"<p>{text}</p>")
+        body.append(f'<pre><code>{escape(row["code"])}</code></pre></section>')
+    return "\n".join(body), "\n".join(toc)
+
+
+def digital(items):
+    body, toc = markup(items)
+    body += """<h2>Further reading</h2>
+<p><a href="https://karagila.org/files/Forcing-2023.pdf">Asaf Karagila,
+Lecture Notes: Forcing &amp; Symmetric Extensions</a>. See sections 2.1 and 2.2
+for names and generic models, and 3.1 for Cohen forcing.</p>
+<p><a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/Ideal.lean">Mathlib,
+Mathlib.Order.Ideal</a>. Compare the cofinal ideal construction with the duality argument in 3.10.</p>"""
+    opening = ("<h1>Forcing</h1><p>" + SUBTITLE + "</p>"
+               "<p>F9 · Graduate foundations · Chapters 1 to 4 · Working draft</p>"
+               "<p>Background includes logic and elementary topology. Read the English proof first. "
+               "The Lean 4 listings form a single module in reading order. "
+               "Begin with <code>import Std</code>, <code>import Mathlib.Order.Ideal</code> and <code>namespace MathBooks.Forcing</code>, "
+               "then close with <code>end MathBooks.Forcing</code>.</p>")
+    opening += """<figure><svg xmlns="http://www.w3.org/2000/svg" width="300" height="115"
+viewBox="0 0 300 115" role="img" aria-label="Prefix 01 splits into 010 and 011">
+<rect width="300" height="115" fill="#edf4f3"/>
+<path d="M150 36 L68 75 M150 36 L232 75" stroke="#006157" stroke-width="2" fill="none"/>
+<g fill="#142e40" font-family="monospace" font-size="21" text-anchor="middle">
+<text x="150" y="27">01</text><text x="68" y="99">010</text><text x="232" y="99">011</text></g>
+</svg><figcaption>The two children of 01 disagree at position two. See Sections 1.2 and 1.7.</figcaption></figure>"""
+    entries = []
+    for row in items:
+        for name in row["names"]:
+            entries.append(f'<a href="#s{row["number"]}">{row["number"]} · {name}</a>')
+    registry = ('<details><summary>Lean declaration index</summary>'
+                '<input type="search" aria-label="Filter declarations" placeholder="Find a declaration" />'
+                '<nav id="registry" aria-label="Lean declarations">' + "".join(entries) + '</nav></details>')
+    html = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forcing · Graduate mathematics</title>
+<style>
+body{margin:0;color:#142e40;background:#fcfcf8;font:1.16rem/1.65 Georgia,serif}
+main,header{max-width:45rem;margin:auto;padding:2rem max(1.25rem,4vw)}
+header{border-top:6px solid #007467;border-bottom:1px solid #adc8c3}
+h1,h2,h3{line-height:1.16;text-wrap:balance}
+h1{font-size:clamp(2.4rem,9vw,4.7rem);margin:.4em 0}
+h2{font-size:2rem;margin-top:2em}
+h3{font-size:1.5rem;color:#006157}
+nav,aside{display:flex;flex-wrap:wrap;gap:1.1em;font:600 1rem/1.5 system-ui}
+nav{display:grid;gap:.45rem}nav strong{margin-top:1rem}
+a{color:#006157;text-underline-offset:3px}
+pre{overflow:auto;padding:1.1rem;background:#edf4f3;border-left:3px solid #007467;
+font:.95rem/1.55 monospace}code{font-size:.92em}
+@media(prefers-color-scheme:dark){
+ body{background:#10222d;color:#eef6fa}h3,a{color:#7ee6d7}pre,input,button{background:#173340;color:#eef6fa}}
+button,input{font:inherit;border:1px solid #599086;padding:.4em .65em;border-radius:.2em}
+button{cursor:pointer}input{width:100%;box-sizing:border-box}
+section{padding:.3rem 0 1.2rem}
+</style></head><body><header>""" + opening + """
+<aside><a href="../../read/">Library</a><a href="../../MathBooks/Forcing/">Verso</a>
+<a href="Forcing.pdf">PDF</a><a href="Forcing.epub">EPUB</a>
+<a href="Forcing.lean">Lean 4</a></aside></header><main>
+<nav aria-label="Contents" id="contents">""" + toc + "</nav>" + registry + body.replace(
+        "</section>", '<a href="#contents">Back to contents</a></section>')
+    html += """</main><script>
+document.querySelector('input').addEventListener('input', event => {
+  const term = event.target.value.toLowerCase();
+  for (const link of document.querySelectorAll('#registry a'))
+    link.hidden = !link.textContent.toLowerCase().includes(term);
+});
+for (const pre of document.querySelectorAll('pre')) {
+  const copy = document.createElement('button');
+  copy.textContent = 'Copy Lean 4';
+  copy.onclick = async () => {
+    try { await navigator.clipboard.writeText(pre.textContent); copy.textContent = 'Copied'; }
+    catch { window.getSelection().selectAllChildren(pre); copy.textContent = 'Selected for copying'; }
+  };
+  pre.before(copy);
+}
+</script></body></html>
+"""
+    (OUT / "index.html").write_text(html, encoding="utf-8")
+    with tempfile.TemporaryDirectory() as temp:
+        css = Path(temp) / "reader.css"
+        css.write_text("body{line-height:1.45} pre {white-space:pre-wrap;"
+                       "overflow-wrap:anywhere;font-size:0.8em} h2,h3{break-after:avoid}")
+        subprocess.run(["pandoc", "-f", "html", "-t", "epub3", "--toc", "--toc-depth=3",
+                        "--split-level=2", "--css", str(css), "-M", "title=Forcing",
+                        "-M", "subtitle=" + SUBTITLE, "-M", "lang=en",
+                        "-M", "author=AItoBit", "-M", "date=2026-12-30",
+                        "-M", "identifier=urn:aitobit:math-books:f9:working",
+                        "-o", str(OUT / "Forcing.epub")], input=opening + body,
+                       text=True, check=True, env={**os.environ, "SOURCE_DATE_EPOCH": "1798588800"})
+    with zipfile.ZipFile(OUT / "Forcing.epub") as z:
+        listings = ["".join(el.itertext()).strip() for f in sorted(z.namelist())
+                    if f.endswith(".xhtml") for el in ET.fromstring(z.read(f)).iter()
+                    if el.tag.endswith("}pre")]
+        if listings != [item["code"] for item in items]:
+            raise ValueError("EPUB changed a Lean listing")
+
+
+def tex(s):
+    safe = "".join(("\\char" + str(ord(c)) + "{}") if c in "#$%&_{}~^\\" else c for c in s)
+    safe = safe.replace("★", r"\textsf{★}")
+    safe = re.sub(r"\*\*(.+?)\*\*", r"\\textbf{\1}", safe)
+    safe = re.sub(r"\*(.+?)\*", r"\\emph{\1}", safe)
+    return re.sub(r"`([^`]+)`", r"\\texttt{\1}", safe)
+
+
+def typeset(items):
+    head = r"""\documentclass[11pt]{article}
+\usepackage[paperwidth=204mm,paperheight=269mm,inner=19mm,outer=17mm,top=15mm,bottom=14mm]{geometry}
+\usepackage{fontspec,xcolor,fancyvrb}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Forcing — Binary strings and countable dense sets},pdfauthor={AItoBit}}
+\setmainfont{DejaVu Serif}
+\setsansfont{DejaVu Sans}
+\setmonofont[Ligatures=NoCommon]{DejaVu Sans Mono}
+\definecolor{ink}{HTML}{142E40}
+\definecolor{sea}{HTML}{006E62}
+\definecolor{edge}{HTML}{B1CFC8}
+\setlength\parindent{0pt}
+\setlength\parskip{7pt}
+\pagestyle{empty}
+\raggedright
+\newcommand{\topline}[1]{{\sffamily\small\bfseries\color{sea} F9\quad / \quad FORCING\hfill #1}\par
+\vspace{-12pt}{\color{edge}\rule{\linewidth}{0.6pt}}\par}
+\newcommand{\bottomline}{\vfill{\color{edge}\rule{\linewidth}{0.6pt}}\par
+{\sffamily\small\color{sea}\hyperlink{contents}{Contents}\hfill
+Working draft\quad / \quad Graduate foundations\hfill\thepage}\clearpage}
+\begin{document}
+\color{ink}
+\topline{GRADUATE FOUNDATIONS}
+\vspace{7mm}
+{\fontsize{44}{52}\selectfont\bfseries Forcing\par}
+{\Large\color{sea} Binary strings and countable dense sets\par}
+{\sffamily Chapters 1–4 \quad / \quad Working draft \quad / \quad English and Lean 4\par}
+\vspace{4mm}
+{\Large\bfseries How much can a finite record tell us?\par}
+The first two bits of a sequence are 0 and 1. The next bit can still go either way. By keeping track of which decisions survive further observations, we can build a single infinite object that answers an entire list of requests.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(280,95)
+\put(140,80){\makebox(0,0){\ttfamily 01}}
+\put(140,68){\line(-2,-1){80}}
+\put(140,68){\line(2,-1){80}}
+\put(60,15){\makebox(0,0){\ttfamily 010}}
+\put(220,15){\makebox(0,0){\ttfamily 011}}
+\end{picture}
+
+{\small\sffamily Figure 1. The two one-bit extensions of 01 disagree at position two.\\
+Sections 1.2 and 1.7 verify the example and the general splitting rule.}
+\end{center}
+{\large\bfseries Reading paths\par}
+This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Readers familiar with preorders can go directly to Sections 3.8–3.10 to study the order dual.\par
+For each exercise, pause at the question before trying the hints. Compare your proof with the solution and then trace how the Lean proof uses each hypothesis. The stars indicate increasing difficulty on a six-point scale.\par Section 3.10 identifies the imported Mathlib result.
+{\large\bfseries Replaying the proofs\par}
+Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import Std} and \texttt{import Mathlib.Order.Ideal}, then open \texttt{namespace MathBooks.Forcing}. Read the code blocks in order and close with \texttt{end MathBooks.Forcing}.
+\bottomline
+\hypertarget{contents}{}\pdfbookmark[0]{Contents}{toc}
+\topline{CHAPTERS AND EXERCISES}
+{\Large\bfseries Contents\par}
+\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
+"""
+    index, pages = [], []
+    prev = ""
+    for n, d in enumerate(items, 3):
+        num, title, chapter = d["number"], tex(d["title"]), tex(d["chapter"])
+        if chapter != prev:
+            index.append(r"\vspace{5pt}{\sffamily\bfseries\color{sea}" + chapter + r"}\par\vspace{3pt}")
+            prev = chapter
+        index.append(rf"\hyperlink{{sec{num}}}{{\makebox[37pt][l]{{{num}}}{title}\hfill {n}}}\par")
+        pages.append(rf"\hypertarget{{sec{num}}}{{}}\pdfbookmark[1]{{{num} {title}}}{{s{num}}}")
+        pages.append(rf"\topline{{{chapter}}}")
+        pages.append(r"{\Large\bfseries{\sffamily\color{sea} " + num + r"}\quad " + title + r"\par}")
+        for para in d["paragraphs"]:
+            text = re.sub(r"Section (\d+\.\d+)",
+                          r"\\hyperlink{sec\1}{Section \1}", tex(para))
+            if para.startswith("**Problem.**"):
+                text += rf" {{\small\color{{sea}}\hyperlink{{sol{num}}}{{See solution}}}}"
+            if para.startswith("**Solution.**"):
+                text = rf"\hypertarget{{sol{num}}}{{}}" + text
+            pages.append(text + r"\par")
+        pages.append(r"{\sffamily\small\bfseries\color{sea} LEAN 4\par}")
+        size = r"\footnotesize" if len(d["code"].splitlines()) > 21 else r"\small"
+        pages += [r"\begin{Verbatim}[fontsize=" + size + r",frame=leftline,framesep=7pt,"
+                  r"rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]",
+                  d["code"], r"\end{Verbatim}", r"\bottomline"]
+    appendix = r"""\topline{REFERENCES AND NOTATION}
+{\Large\bfseries Reading the formal arguments\par}
+{\large\bfseries Conventions\par}
+An index starts at zero. A natural number is written \texttt{Nat}, a bit \texttt{Bool}, a finite record \texttt{Condition} and an infinite record \texttt{Branch}. The notation \texttt{p[i]?} denotes optional lookup. In \texttt{p[i]}, Lean checks a proof that the index is in range.\par
+The order points toward weaker information. In \texttt{Extends q p}, the stronger condition comes first. The expression \texttt{Fits x p} says that branch x agrees with the finite observations p. When reading \texttt{Hits x U}, look for one fitting prefix in U.\par
+{\large\bfseries Four proof routes\par}
+\textbf{Decisions.} Sections 1.4 and 1.5 give restriction and tail completion. These lead to the test in 1.6 and the incompatible extensions in 1.7.\par
+\textbf{Existence.} Sections 2.3–2.6 choose responses and read their limit. Section 2.7 explains why the family of requirements must be specified. Section 2.10 turns the branch into a filter.\par
+\textbf{Reconstruction.} Sections 3.1–3.4 use directedness, unbounded lengths and weakening separately. The stopped filter in 3.5 tests the length hypothesis. Sections 3.8–3.10 translate the order convention to Mathlib.\par
+\textbf{External lists.} Sections 4.2–4.5 distinguish coverage and accuracy. Section 4.8 encodes the requests and Section 4.13 combines existence with avoidance. For the limits of the model analogy, compare the diagonal argument in 4.11 with the two-branch example in 4.12.\par
+{\large\bfseries Further reading\par}
+\href{https://karagila.org/files/Forcing-2023.pdf}{\textbf{Asaf Karagila, \emph{Lecture Notes: Forcing \& Symmetric Extensions}.}} Sections 2.1–2.2 address names and generic models. Section 3.1 places Cohen forcing in that setting. Our coordinate test does not yet interpret arbitrary formulas.\par
+\href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/Ideal.lean}{\textbf{Mathlib, \texttt{Mathlib.Order.Ideal}.}} The section on cofinal families supplies the ideal construction and the two membership results used in Section 3.10. Compare the direction of the inequalities before using the construction.
+\bottomline
+\end{document}
+"""
+    source = "\n".join([head, *index, r"\endgroup\bottomline", *pages, appendix])
+    path = OUT / "Forcing.tex"
+    path.write_text(source, encoding="utf-8")
+    with tempfile.TemporaryDirectory() as work:
+        run = subprocess.run(["tectonic", str(path), "--outdir", work, "--keep-logs"],
+                             capture_output=True, text=True,
+                             env={**os.environ, "SOURCE_DATE_EPOCH": "1798588800"})
+        if run.returncode:
+            raise RuntimeError(run.stdout + run.stderr)
+        log = (Path(work) / "Forcing.log").read_text(encoding="utf-8", errors="replace")
+        for line in log.splitlines():
+            if "Overfull" in line or "Missing character" in line or "undefined references" in line:
+                raise ValueError(line)
+        from pypdf import PdfReader
+        pdf = Path(work) / "Forcing.pdf"
+        reader = PdfReader(str(pdf))
+        if len(reader.pages) != len(items) + 3:
+            raise ValueError(f"Unexpected print pagination: {len(reader.pages)}")
+        for page, d in zip(reader.pages[2:], items):
+            if "".join(d["code"].split()) not in "".join(page.extract_text().split()):
+                raise ValueError(f"Check print listing {d['number']}")
+        (OUT / pdf.name).write_bytes(pdf.read_bytes())
+        return len(reader.pages)
+
+def evidence(items):
+    names = [name for row in items for name in row["names"]]
+    if names != [n for _, n in re.findall(PATTERN, SOURCE, re.M)] or len(set(names)) != len(names):
+        raise ValueError("Check section and declaration boundaries")
+    if re.search(r"\b(sorry|sorryAx|admit|axiom|native_decide)\b", SOURCE):
+        raise ValueError("Unexpected proof dependency")
+    checks = "import MathBooks.Forcing\n\nopen MathBooks.Forcing\n\n"
+    checks += "".join(f"#print axioms MathBooks.Forcing.{name}\n" for name in names)
+    AUDIT.write_text(checks, encoding="utf-8")
+    subprocess.run(["lake", "build", "MathBooks.Forcing"], cwd=ROOT, check=True)
+    lines = subprocess.check_output(["lake", "env", "lean", str(AUDIT)], cwd=ROOT, text=True)
+    deps = {}
+    for line in lines.splitlines():
+        match = re.fullmatch(r"'MathBooks.Forcing\.(\w+)' (?:does not depend on any axioms|"
+                             r"depends on axioms: \[(.*?)\])", line)
+        if not match:
+            raise ValueError(line)
+        used = match[2].split(", ") if match[2] else []
+        if set(used) - {"propext", "Classical.choice", "Quot.sound"}:
+            raise ValueError(line)
+        deps[match[1]] = used
+    if list(deps) != names:
+        raise ValueError("Incomplete axiom report")
+    return deps
+
+
+def inventory(items, deps):
+    with (DRAFT / "obligations.tsv").open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream, delimiter="\t"))
+    scope = {item["number"]: set(item["names"]) for item in items}
+    counts = {}
+    seen = set()
+    for row in rows:
+        number = row["section"]
+        names = row["declarations"].split()
+        if not names or not set(names) <= scope[number]:
+            raise ValueError(f"Unmatched obligation in {number}: {names}")
+        if not row["statement"] or row["statement"] in seen:
+            raise ValueError(f"Missing or duplicated obligation in {number}")
+        seen.add(row["statement"])
+        counts[number] = counts.get(number, 0) + 1
+        row.update(id=f"F9.{number}.{counts[number]}", declarations=names)
+    mapped = {name for row in rows for name in row["declarations"]}
+    if mapped != set(deps):
+        raise ValueError(f"Unmapped declarations: {set(deps) ^ mapped}")
+    for item in items:
+        if item["title"].startswith("Exercise."):
+            for key in ["Problem", "Difficulty", "Conceptual hint", "Strategy", "Solution"]:
+                if not any(p.startswith(f"**{key}.**") for p in item["paragraphs"]):
+                    raise ValueError(f"Missing {key} in {item['number']}")
+    return rows
+
+
+
+def check_links(items):
+    from pypdf import PdfReader
+
+    html = (OUT / "index.html").read_text(encoding="utf-8")
+    targets = re.findall(r'href="#([^"]+)"', html)
+    for target in targets:
+        if html.count(f'id="{target}"') != 1:
+            raise ValueError(f"Unresolved reader anchor {target}")
+    pdf = PdfReader(OUT / "Forcing.pdf")
+    dest = pdf.named_destinations
+    for index, row in enumerate(items, 2):
+        number = row["number"]
+        keys = ["sec" + number]
+        if row["title"].startswith("Exercise."):
+            keys.append("sol" + number)
+        for key in keys:
+            if pdf.get_destination_page_number(dest[key]) != index:
+                raise ValueError(f"Wrong PDF target for {key}")
+    links = [annotation.get_object()["/A"] for page in pdf.pages
+             for annotation in (page["/Annots"] if "/Annots" in page else [])]
+    if any(link["/D"] not in dest for link in links if link["/S"] == "/GoTo"):
+        raise ValueError("Unresolved PDF link")
+    print(f"{len(targets)} reader anchors and {len(links)} PDF links inspected")
+
+
+def export(items, deps):
+    OUT.mkdir(exist_ok=True)
+    digital(items)
+    page_count = typeset(items)
+    check_links(items)
+    obligations = inventory(items, deps)
+    files = [MODULE, OUT / "Forcing.pdf", OUT / "Forcing.epub", OUT / "index.html", OUT / "Forcing.tex"]
+    kinds = {n: k for k, n in re.findall(PATTERN, SOURCE, re.M)}
+    audit = dict(code="F9", title=BOOK, status="Chapter draft", pages=page_count,
+                 target=510, mathlib=next(p["rev"] for p in json.loads(
+                     (ROOT / "lake-manifest.json").read_text())["packages"] if p["name"] == "mathlib"),
+                 toolchain=(ROOT / "lean-toolchain").read_text().strip(),
+                 sha256={p.name: sha256(p.read_bytes()).hexdigest() for p in files},
+                 coverage=dict(scope="Explicitly inventoried obligations in this draft",
+                               linked=len(obligations), inventoried=len(obligations),
+                               independent_review=False, whole_volume_percent=None),
+                 obligations=obligations,
+                 sections=[dict(number=d["number"], title=d["title"], page=i,
+                                declarations={n: dict(kind=kinds[n], axioms=deps[n])
+                                              for n in d["names"]})
+                           for i, d in enumerate(items, 3)])
+    (OUT / "audit.json").write_text(json.dumps(audit, indent=2, ensure_ascii=False) + "\n",
+                                    encoding="utf-8")
+    print(f"{audit['pages']} pages, {len(kinds)} declarations, "
+          f"{list(kinds.values()).count('theorem')} theorems")
+
+
+if __name__ == "__main__":
+    lessons = list(sections())
+    export(lessons, evidence(lessons))

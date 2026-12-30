@@ -31,6 +31,7 @@ def pages(books, data):
     """Paths are relative to library/. Only generated indexes are managed."""
     files = {}
     topics, ideas = data["volumes"], data["projects"]
+    registered = {edition["code"] for edition in graduate_editions(ROOT)}
     levels, areas, proposals = defaultdict(list), defaultdict(list), defaultdict(list)
 
     def add(folder, heading, content, name="README.md"):
@@ -49,14 +50,18 @@ def pages(books, data):
         content = [f"[{LABELS[v['level']]}](../../) · [{SHELVES[v['code'][0]]}](../)", "",
                    "## Prerequisites", ""]
         content += [f"- {link(p, topics[c])}" for c in v["requires"]] or ["No prerequisites listed."]
+        has_draft = v["code"] in registered and (LIB / p / "draft" / "README.md").is_file()
+        if has_draft:
+            content += ["", "## Manuscript", "", "[Continue the draft](draft/)"]
         if v["books"]:
             content += ["", "## Related editions", "", "Each link opens a published book. Coverage varies by edition.", ""]
             content += [f"- **{data['books'][m]}** · {formats(m)}" for m in v["books"]]
-        else:
+        elif not has_draft:
             content += ["", "This is a planned topic. No published book is linked yet."]
         if v["projects"]:
             content += ["", "## Related proposals", ""] + [f"- {link(p, ideas[i])}" for i in v["projects"]]
-        content += ["", f"Start a draft from the repository root with `python library/start.py {v['code']}`."]
+        if not has_draft:
+            content += ["", f"Start a draft from the repository root with `python library/start.py {v['code']}`."]
         add(p, f"{v['code']} · {v['title']}", content)
 
     for p, items in areas.items():

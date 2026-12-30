@@ -6,7 +6,11 @@ import re
 
 
 # Graduate books have their own curriculum entries and no undergraduate semester.
-GRADUATE_MODULES = {"ModelTheory": "F8-model-theory", "ModelTheoryCourse": "F8-model-theory/edition"}
+GRADUATE_MODULES = {
+    "ModelTheory": "F8-model-theory",
+    "ModelTheoryCourse": "F8-model-theory/edition",
+    "Forcing": "F9-forcing",
+}
 
 
 # Chapter previews are linked from the Verso landing page.
@@ -277,8 +281,9 @@ def catalogue(root: Path) -> list[dict]:
     sources = {p.stem for p in (root / "MathBooks").glob("*.lean")} - {"Verification"}
     for module, directory in GRADUATE_MODULES.items():
         folder = root / "curriculum" / "05-graduate" / directory
+        stem = "ModelTheory" if module == "ModelTheoryCourse" else module
         if module not in sources or not all((folder / file).is_file() for file in (
-            "README.md", "ModelTheory.pdf", "ModelTheory.epub"
+            "README.md", f"{stem}.pdf", f"{stem}.epub"
         )):
             raise ValueError(f"Incomplete graduate volume {module}")
         sources.remove(module)

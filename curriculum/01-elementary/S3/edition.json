@@ -1,0 +1,41 @@
+{
+  "publisher": "school-v1",
+  "code": "S3",
+  "title": "Multiplying and Dividing",
+  "status": "draft",
+  "language": "en",
+  "prerequisites": [
+    "S2"
+  ],
+  "target_pdf_pages": 200,
+  "pdf_pages": 200,
+  "chapters": 20,
+  "exercises": 80,
+  "solutions": 80,
+  "arguments": 160,
+  "figures": 20,
+  "checked_declarations": 203,
+  "references": 0,
+  "epub_mathml": 212,
+  "epub_links": 423,
+  "sha256": {
+    "S3.lean": "bd147bc0c44e223a445b83a32989855dba57b23c9ea9a6c860653954d0e3cc47",
+    "S3.pdf": "978cff50a6b0466b9c177f839a7c01cbdd2a3270e324e459e72963dfe61fdf61",
+    "S3.epub": "ab1e6884eb4d00a2d7ebf3150578a2769d268c5e2c3a88819d2a5d25d10ecacc",
+    "S3.html": "fe2457008dd2a1d0cca919547c8eb0152edc4aac179ef287aa8e9c2868ad422d",
+    "proofs.md": "a0ee82a258a3bcdb3ab8a07db26992224850891bdd06474f6c88eea99b06f0f8",
+    "axioms.txt": "bdfaa4aa0d1ef7cc99582d50dac42fb2f814c904f6bf9196531e13d2241671d3",
+    "coverage.md": "836208d90415d8e449ebd5af405fb80b303aec6e1a0bf3e6cfe7df5469998f69",
+    "audit.py": "b4e330d786b9a8fa412ad8e6aa7caf2cb5344ca1b9b2370698ddc488c024a200",
+    "layout.tex": "cd6fba97a037801c839a7c4a71b7153d482b0b08d7eef87d51c9bdac1bb5f198",
+    "figures.py": "7eda6c67ad17b6e24b2baa9758f7a10ea9b7f6b5b67a2782b64ad0605081443f",
+    "artA.py": "570fffa8ad25cd0444bef78ea5b8c12138d1c8cbeaf3fec94b7ba1d868733b30",
+    "artB.py": "168bb02ef19f675207978edaa23321a740dacae774e281ebfbac03b527cc9772",
+    "artC.py": "778f81cdc7f1c4771ff611ef7670a3a6eb5e48ce0f49b9f0b185cc9d7bb5f052",
+    "artD.py": "4ada3803cf58cf7a3e942e96ef75e588ae2cdbf953ed27963b68a83b905aa561",
+    "reader.css": "6fa3efaf54711417e6e6b9b99c22c615ee9c4f978462687363097127b04d0b59",
+    "reading.py": "dfdaf2e46874980b9ed30b6acbb3ab9254666ce23c951ed011a614bab8248c48",
+    "publish.py": "caa24b139abce0e01d178567968f06f86108b3b070821d24ceba1fc7d4e476d3",
+    "jacket.py": "6dc888ca957d4dbbe0073dab10d2b87c7e356df2e82043275de4d16baed982cc"
+  }
+}

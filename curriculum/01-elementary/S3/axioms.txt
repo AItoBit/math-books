@@ -1,0 +1,209 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+S3.lean   SHA256 bd147bc0c44e223a445b83a32989855dba57b23c9ea9a6c860653954d0e3cc47
+Lean documentation mode: Verso
+Checked declarations: 203
+Observed dependencies: Classical.choice, Quot.sound, propext
+
+'S3.Groups.snackTable' does not depend on any axioms
+'S3.Groups.bensPlates' does not depend on any axioms
+'S3.Groups.recordTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Groups.shellJars' does not depend on any axioms
+'S3.Groups.kites' does not depend on any axioms
+'S3.Groups.marbleBags' does not depend on any axioms
+'S3.Groups.pencils' does not depend on any axioms
+'S3.Groups.baker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Groups.rabbitJumps' does not depend on any axioms
+'S3.Groups.rabbitOrder' does not depend on any axioms
+'S3.Groups.jumpCount' depends on axioms: [propext]
+'S3.Groups.jumpProduct' depends on axioms: [propext]
+'S3.Groups.lastBag' does not depend on any axioms
+'S3.Groups.trainStops' does not depend on any axioms
+'S3.Groups.beanBags' does not depend on any axioms
+'S3.Groups.fixSlip' does not depend on any axioms
+'S3.Groups.sandyTracks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Groups.windowPanes' does not depend on any axioms
+'S3.Groups.arrayTotal' depends on axioms: [propext]
+'S3.Groups.turnArray' depends on axioms: [propext]
+'S3.Groups.turnedWindow' does not depend on any axioms
+'S3.Groups.stickerSheet' does not depend on any axioms
+'S3.Groups.dotViews' does not depend on any axioms
+'S3.Groups.squarePicture' does not depend on any axioms
+'S3.Groups.toyCars' does not depend on any axioms
+'S3.Groups.cornerOvercount' depends on axioms: [propext, Quot.sound]
+'S3.Groups.borderTiles' does not depend on any axioms
+'S3.Groups.twoOrders' does not depend on any axioms
+'S3.Groups.emptyGroups' does not depend on any axioms
+'S3.Groups.zeroRule' depends on axioms: [propext]
+'S3.Groups.lemonOrders' does not depend on any axioms
+'S3.Groups.singleBasket' does not depend on any axioms
+'S3.Groups.oneEach' does not depend on any axioms
+'S3.Groups.oneRule' depends on axioms: [propext]
+'S3.Groups.busSeats' does not depend on any axioms
+'S3.Groups.priceTags' does not depend on any axioms
+'S3.Groups.pencilDays' does not depend on any axioms
+'S3.Groups.cardOutcomes' does not depend on any axioms
+'S3.Groups.twins' does not depend on any axioms
+'S3.Groups.countPairs' depends on axioms: [propext, Quot.sound]
+'S3.Groups.handPoster' does not depend on any axioms
+'S3.Groups.pairedFives' depends on axioms: [propext]
+'S3.Groups.spareFive' depends on axioms: [propext]
+'S3.Groups.wheels' does not depend on any axioms
+'S3.Groups.buttons' does not depend on any axioms
+'S3.Groups.strips' does not depend on any axioms
+'S3.Groups.puppetHands' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Groups.puppetCheck' does not depend on any axioms
+'S3.Products.firstPair' does not depend on any axioms
+'S3.Products.thirdRow' does not depend on any axioms
+'S3.Products.stampParts' does not depend on any axioms
+'S3.Products.fullSheet' does not depend on any axioms
+'S3.Products.fiveThenOne' does not depend on any axioms
+'S3.Products.splitRows' depends on axioms: [propext]
+'S3.Products.threeRows' depends on axioms: [propext, Quot.sound]
+'S3.Products.sixRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Products.breadShelves' does not depend on any axioms
+'S3.Products.chairRows' does not depend on any axioms
+'S3.Products.lastRow' does not depend on any axioms
+'S3.Products.tileCut' does not depend on any axioms
+'S3.Products.onlyTileCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Products.firstPress' does not depend on any axioms
+'S3.Products.secondPress' does not depend on any axioms
+'S3.Products.thirdPress' does not depend on any axioms
+'S3.Products.copyPairs' depends on axioms: [propext]
+'S3.Products.fourCopies' depends on axioms: [propext, Quot.sound]
+'S3.Products.eightCopies' depends on axioms: [propext, Quot.sound]
+'S3.Products.fingerDoubles' does not depend on any axioms
+'S3.Products.lastDouble' does not depend on any axioms
+'S3.Products.cherryPickers' does not depend on any axioms
+'S3.Products.marbleBags' does not depend on any axioms
+'S3.Products.partyRings' does not depend on any axioms
+'S3.Products.starTrials' does not depend on any axioms
+'S3.Products.mysteryStrip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Products.plumTray' does not depend on any axioms
+'S3.Products.liftCard' does not depend on any axioms
+'S3.Products.tenHasOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Products.oneLessGroup' depends on axioms: [propext, Quot.sound]
+'S3.Products.pearBaskets' does not depend on any axioms
+'S3.Products.fiveAndTwo' depends on axioms: [propext, Quot.sound]
+'S3.Products.extraPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Products.eggBox' does not depend on any axioms
+'S3.Products.sandyPaws' does not depend on any axioms
+'S3.Products.seedPackets' does not depend on any axioms
+'S3.Products.ribbonClue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Products.kiteTotals' does not depend on any axioms
+'S3.Products.twoBoxes' does not depend on any axioms
+'S3.Products.paintSpot' does not depend on any axioms
+'S3.Products.stepRight' does not depend on any axioms
+'S3.Products.stepDown' does not depend on any axioms
+'S3.Products.rowOfFour' does not depend on any axioms
+'S3.Products.missingSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Products.cornerTurn' does not depend on any axioms
+'S3.Products.picnicTrays' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Products.patsChoices' does not depend on any axioms
+'S3.Products.zeroRow' does not depend on any axioms
+'S3.Products.cornerClues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Products.cornerCheck' does not depend on any axioms
+'S3.Products.dozenTrains' does not depend on any axioms
+'S3.Products.shortTrains' does not depend on any axioms
+'S3.Products.longSticks' does not depend on any axioms
+'S3.Products.bundleTrade' depends on axioms: [propext, Quot.sound]
+'S3.Products.tensFirst' depends on axioms: [propext]
+'S3.Products.crayonPacks' does not depend on any axioms
+'S3.Products.birdTracks' does not depend on any axioms
+'S3.Products.countBags' does not depend on any axioms
+'S3.Products.dinnerSeats' does not depend on any axioms
+'S3.Products.outsideCount' does not depend on any axioms
+'S3.Products.onlyTrainCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Shares.muffinRounds' does not depend on any axioms
+'S3.Shares.nextRound' does not depend on any axioms
+'S3.Shares.rollBaskets' does not depend on any axioms
+'S3.Shares.checkShare' depends on axioms: [propext]
+'S3.Shares.cardDeal' does not depend on any axioms
+'S3.Shares.buttonSwap' does not depend on any axioms
+'S3.Shares.beadShares' does not depend on any axioms
+'S3.Shares.coveredPlates' depends on axioms: [propext, Quot.sound]
+'S3.Shares.paradeFlags' does not depend on any axioms
+'S3.Shares.countJumps' does not depend on any axioms
+'S3.Shares.unpackAll' depends on axioms: [propext]
+'S3.Shares.bundleCount' depends on axioms: [propext]
+'S3.Shares.twoFlagStories' does not depend on any axioms
+'S3.Shares.drumBreaks' does not depend on any axioms
+'S3.Shares.danceJumps' does not depend on any axioms
+'S3.Shares.marchers' does not depend on any axioms
+'S3.Shares.spareRibbon' does not depend on any axioms
+'S3.Shares.apples' does not depend on any axioms
+'S3.Shares.factFamily' depends on axioms: [propext]
+'S3.Shares.emptyBaskets' does not depend on any axioms
+'S3.Shares.zeroShared' depends on axioms: [propext]
+'S3.Shares.noBaskets' depends on axioms: [propext, Quot.sound]
+'S3.Shares.manyChecks' does not depend on any axioms
+'S3.Shares.turnedRows' does not depend on any axioms
+'S3.Shares.squareFacts' does not depend on any axioms
+'S3.Shares.wallCheck' depends on axioms: [propext, Quot.sound]
+'S3.Shares.trayContest' does not depend on any axioms
+'S3.Shares.beachBags' does not depend on any axioms
+'S3.Shares.unfinishedBags' does not depend on any axioms
+'S3.Shares.oneLessPile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Shares.finishPacking' depends on axioms: [propext]
+'S3.Shares.fullCount' depends on axioms: [propext, Quot.sound]
+'S3.Shares.uniquePacking' depends on axioms: [propext, Quot.sound]
+'S3.Shares.sixShells' does not depend on any axioms
+'S3.Shares.twoZeros' does not depend on any axioms
+'S3.Shares.missingSize' depends on axioms: [propext, Quot.sound]
+'S3.Shares.secretShells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Shares.trainSeats' depends on axioms: [propext, Quot.sound]
+'S3.Shares.fullStickerBags' depends on axioms: [propext, Quot.sound]
+'S3.Shares.pocketCoins' does not depend on any axioms
+'S3.Shares.justFull' does not depend on any axioms
+'S3.Shares.roundTrips' depends on axioms: [propext, Quot.sound]
+'S3.Shares.toyGarage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Shares.spareTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Shares.extraRide' does not depend on any axioms
+'S3.Shares.driverPuzzle' depends on axioms: [propext, Quot.sound]
+'S3.Workshop.lanterns' does not depend on any axioms
+'S3.Workshop.secondGift' does not depend on any axioms
+'S3.Workshop.twoRounds' depends on axioms: [propext, Quot.sound]
+'S3.Workshop.stickers' does not depend on any axioms
+'S3.Workshop.tableTags' does not depend on any axioms
+'S3.Workshop.bells' does not depend on any axioms
+'S3.Workshop.beadPlans' does not depend on any axioms
+'S3.Workshop.oneMoreStrip' does not depend on any axioms
+'S3.Workshop.tails' does not depend on any axioms
+'S3.Workshop.ribbon' does not depend on any axioms
+'S3.Workshop.oneCopy' depends on axioms: [propext]
+'S3.Workshop.twoQuestions' does not depend on any axioms
+'S3.Workshop.trains' does not depend on any axioms
+'S3.Workshop.rope' does not depend on any axioms
+'S3.Workshop.longerRow' depends on axioms: [propext, Quot.sound]
+'S3.Workshop.spotCheck' does not depend on any axioms
+'S3.Workshop.spotOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Workshop.badgeList' does not depend on any axioms
+'S3.Workshop.badgeUnique' does not depend on any axioms
+'S3.Workshop.countPairs' depends on axioms: [propext]
+'S3.Workshop.wideFish' does not depend on any axioms
+'S3.Workshop.strings' does not depend on any axioms
+'S3.Workshop.sandwiches' does not depend on any axioms
+'S3.Workshop.puppets' does not depend on any axioms
+'S3.Workshop.noTickets' does not depend on any axioms
+'S3.Workshop.cafe' does not depend on any axioms
+'S3.Workshop.firstFloor' does not depend on any axioms
+'S3.Workshop.narrowFloor' does not depend on any axioms
+'S3.Workshop.growFloor' depends on axioms: [propext, Quot.sound]
+'S3.Workshop.fifthRow' does not depend on any axioms
+'S3.Workshop.mat' does not depend on any axioms
+'S3.Workshop.topEdge' does not depend on any axioms
+'S3.Workshop.sameRim' does not depend on any axioms
+'S3.Workshop.floorList' does not depend on any axioms
+'S3.Workshop.floorOptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Workshop.onlyFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Workshop.hall' does not depend on any axioms
+'S3.Workshop.bookings' does not depend on any axioms
+'S3.Workshop.badgeSheets' does not depend on any axioms
+'S3.Workshop.sheetsNeeded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S3.Workshop.starsReady' does not depend on any axioms
+'S3.Workshop.lastSeat' does not depend on any axioms
+'S3.Workshop.glow' does not depend on any axioms
+'S3.Workshop.exits' does not depend on any axioms
+'S3.Workshop.groupBound' depends on axioms: [propext, Quot.sound]
+'S3.Workshop.exitMinimum' depends on axioms: [propext, Quot.sound]
+'S3.Workshop.rebuildLog' does not depend on any axioms
+'S3.Workshop.onlyLog' depends on axioms: [propext, Classical.choice, Quot.sound]

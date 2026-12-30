@@ -1,6 +1,6 @@
 # C26 · Randomized Numerical Linear Algebra
 
-350 PDF pages · 61 chapters · 122 solved exercises · 20 figures
+350 PDF pages · 61 chapters · 135 solved exercises · 20 figures
 
 [PDF](C26.pdf) · [EPUB](C26.epub) · [Verso source](C26.lean) · [Offline HTML](C26.html) · [XeLaTeX export](Latex/README.md)
 
@@ -24,25 +24,29 @@ Chapter 20 proves the matrix Chernoff bound for the common finite sampling law, 
 
 **Draft.** The [review record](STATUS.md) distinguishes exact matches from partial numerical checks and tracks unnumbered arguments. The full proof inventory and publication review remain open.
 
-This working edition has 626 inline Lean declarations and 1277 public companion theorems. Several helpers can support a single argument. The [comparison of 626 numbered arguments](Lean/Correspondence.md) covers Chapters 1–60. In particular it distinguishes the input assumptions from the conclusions of the formal statements. Where an initial calculation proves only part of the argument, the table identifies the follow-up statements and their assumptions. Some inline proofs establish only a numerical consequence or a restricted model.
+This working edition has 744 inline Lean declarations and 1277 public companion theorems. Several helpers can support a single argument. The [comparison of 744 numbered arguments](Lean/Correspondence.md) covers Chapters 1–60. In particular it distinguishes the input assumptions from the conclusions of the formal statements. Where an initial calculation proves only part of the argument, the table identifies the follow-up statements and their assumptions. Some inline proofs establish only a numerical consequence or a restricted model.
 
 [Proof index](proofs.md) · [Inline dependencies](axioms.txt) · [Audit](audit.json) · [Hashes and page numbers](edition.json)
 
 ## The last missing direction
 
-[Chapter 21](C26.pdf#page=166) starts from a matrix with equal leverage scores. Fix a sample size and count the directions still missing. Alternatively, keep sampling until the last direction appears and measure the waiting time. The two questions lead to different estimates. [Theorem 21.70](C26.pdf#page=198) returns to the original row experiment and derives a necessary sample size from the simultaneous lower embedding inequality.
+[Chapter 21](C26.pdf#page=156) starts from a matrix with equal leverage scores. Fix a sample size and count the directions still missing. Alternatively, keep sampling until the last direction appears and measure the waiting time. The two questions lead to different estimates. [Theorem 21.70](C26.pdf#page=183) returns to the original row experiment and derives a necessary sample size from the simultaneous lower embedding inequality.
 
 ## Counting products in trace estimation
 
-For a matrix with 80,000 columns, should you read the diagonal one entry at a time? [Exercise 50.16](C26.pdf#page=314) budgets 7,174 matrix products to reach a specified accuracy and confidence under the hypotheses of Theorem 50.15. The ceiling in that calculation is applied to the reciprocal before the multiplication by six.
+For a matrix with 80,000 columns, should you read the diagonal one entry at a time? [Exercise 50.16](C26.pdf#page=298) budgets 7,174 matrix products to reach a specified accuracy and confidence under the hypotheses of Theorem 50.15. The ceiling in that calculation is applied to the reciprocal before the multiplication by six.
 
-[Chapter 47](C26.pdf#page=265) computes the variance of a single reading. [Chapter 48](C26.pdf#page=283) builds confidence from independent readings. [Chapter 49](C26.pdf#page=293) separates a measured subspace from a random correction. [Chapter 50](C26.pdf#page=307) asks what the measured subspace has to achieve to make this worthwhile.
+[Chapter 47](C26.pdf#page=259) computes the variance of a single reading. [Chapter 48](C26.pdf#page=273) builds confidence from independent readings. [Chapter 49](C26.pdf#page=281) separates a measured subspace from a random correction. [Chapter 50](C26.pdf#page=292) asks what the measured subspace has to achieve to make this worthwhile.
+
+## Why the number of extra columns matters
+
+The inverse moment first becomes finite at two extra columns. [Theorem 33.23](C26.pdf#page=220) computes its value. [Theorem 33.36](C26.pdf#page=227) transfers that estimate to the actual sampled range. Compare the direct trace argument in 50.48 with the spectral argument in 50.62 and the endpoint analysis in 50.63.
 
 ## Additional Lean 4 formalization
 
 [Verification guide](Lean/README.md) · [Companion modules](Lean/C26Lab/) · [Example](Lean/C26Lab.lean) · [Axiom report](Lean/axioms.txt)
 
-Run `python verify.py` inside Lean with Python 3.10 or newer and Lean 4.36.0 available. It builds the book and companion modules, checks the index against the source and audits the names and dependencies of all 1903 public theorems. The Gaussian estimates for a shared sketch and the strong law for pooled fits use the repository’s pinned Mathlib. The companion library continues to use Std.
+Run `python verify.py` inside Lean with Python 3.10 or newer and Lean 4.36.0 available. It builds the book and companion modules, checks the index against the source and audits the names and dependencies of all 2021 public theorems. The Gaussian estimates for a shared sketch and the strong law for pooled fits use the repository’s pinned Mathlib. The companion library continues to use Std.
 
 The [projection argument](Lean/C26Lab/Locations.lean) gives a finite distance test that misses an entire direction. The [sign-row analysis](Lean/C26Lab/Binary.lean) proves a one-sided concentration estimate using finite averages. The [conditional sampling proof](Lean/C26Lab/Deviation.lean) handles independent draws from a fixed mixed matrix. The [coverage calculation](Lean/C26Lab/Coverage.lean) compares independent words with sampling without replacement.
 
@@ -70,65 +74,65 @@ For the illustrated editions, follow the [renderer guide](../../../tools/researc
 | --- | ---: |
 | [Introduction](C26.pdf#page=6) | 6 |
 | [1. The row that decides a fit](C26.pdf#page=8) | 8 |
-| [2. The choice of a coordinate system](C26.pdf#page=11) | 11 |
-| [3. A small residual can hide a large coefficient](C26.pdf#page=13) | 13 |
-| [4. The scale on which to compare errors](C26.pdf#page=15) | 15 |
-| [5. A guarantee with the quantifiers in order](C26.pdf#page=17) | 17 |
-| [6. Embed the residual family](C26.pdf#page=19) | 19 |
-| [7. The angle that improves the loss bound](C26.pdf#page=21) | 21 |
-| [8. A sketch made of fair signs](C26.pdf#page=23) | 23 |
-| [9. Buying confidence with repetitions](C26.pdf#page=25) | 25 |
-| [10. A Gaussian calculation with constants](C26.pdf#page=27) | 27 |
-| [11. How many lengths must survive?](C26.pdf#page=34) | 34 |
-| [12. From a finite net to an entire sphere](C26.pdf#page=42) | 42 |
-| [13. Exponential accuracy from binary randomness](C26.pdf#page=51) | 51 |
-| [14. Spread the mass before taking samples](C26.pdf#page=69) | 69 |
-| [15. A complete transform followed by a short read](C26.pdf#page=77) | 77 |
-| [16. A row seen from the column space](C26.pdf#page=95) | 95 |
-| [17. Uniform sampling and coherence](C26.pdf#page=104) | 104 |
-| [18. Which sampling law buys the smallest bound?](C26.pdf#page=114) | 114 |
-| [19. The variance of a sampled Gram matrix](C26.pdf#page=126) | 126 |
-| [20. A simultaneous bound from matrix Chernoff](C26.pdf#page=136) | 136 |
-| [21. The price of seeing every direction](C26.pdf#page=166) | 166 |
-| [22. Estimating leverage before sampling](C26.pdf#page=199) | 199 |
-| [23. The cross term the embedding misses](C26.pdf#page=201) | 201 |
-| [24. Two tolerances for least squares](C26.pdf#page=206) | 206 |
-| [25. A sketch as a change of coordinates](C26.pdf#page=209) | 209 |
-| [26. Refinement with the true residual](C26.pdf#page=211) | 211 |
-| [27. What a small computed residual certifies](C26.pdf#page=214) | 214 |
-| [28. Leverage at a chosen resolution](C26.pdf#page=217) | 217 |
-| [29. An effective dimension for sampling](C26.pdf#page=219) | 219 |
-| [30. From one direction to a projection cost](C26.pdf#page=221) | 221 |
-| [31. Finding the range before finding the factors](C26.pdf#page=224) | 224 |
-| [32. A graph inside the sampled space](C26.pdf#page=227) | 227 |
-| [33. What the extra Gaussian columns buy](C26.pdf#page=229) | 229 |
-| [34. Spectral error and the shape of a tail](C26.pdf#page=231) | 231 |
-| [35. Power iteration without forming a large power](C26.pdf#page=234) | 234 |
-| [36. Keeping the Krylov history](C26.pdf#page=236) | 236 |
+| [2. The choice of a coordinate system](C26.pdf#page=12) | 12 |
+| [3. A small residual can hide a large coefficient](C26.pdf#page=18) | 18 |
+| [4. The scale on which to compare errors](C26.pdf#page=27) | 27 |
+| [5. A guarantee with the quantifiers in order](C26.pdf#page=34) | 34 |
+| [6. Embed the residual family](C26.pdf#page=36) | 36 |
+| [7. The angle that improves the loss bound](C26.pdf#page=38) | 38 |
+| [8. A sketch made of fair signs](C26.pdf#page=40) | 40 |
+| [9. Buying confidence with repetitions](C26.pdf#page=42) | 42 |
+| [10. A Gaussian calculation with constants](C26.pdf#page=44) | 44 |
+| [11. How many lengths must survive?](C26.pdf#page=49) | 49 |
+| [12. From a finite net to an entire sphere](C26.pdf#page=56) | 56 |
+| [13. Exponential accuracy from binary randomness](C26.pdf#page=63) | 63 |
+| [14. Spread the mass before taking samples](C26.pdf#page=78) | 78 |
+| [15. A complete transform followed by a short read](C26.pdf#page=84) | 84 |
+| [16. A row seen from the column space](C26.pdf#page=98) | 98 |
+| [17. Uniform sampling and coherence](C26.pdf#page=106) | 106 |
+| [18. Which sampling law buys the smallest bound?](C26.pdf#page=115) | 115 |
+| [19. The variance of a sampled Gram matrix](C26.pdf#page=125) | 125 |
+| [20. A simultaneous bound from matrix Chernoff](C26.pdf#page=133) | 133 |
+| [21. The price of seeing every direction](C26.pdf#page=156) | 156 |
+| [22. Estimating leverage before sampling](C26.pdf#page=184) | 184 |
+| [23. The cross term the embedding misses](C26.pdf#page=186) | 186 |
+| [24. Two tolerances for least squares](C26.pdf#page=190) | 190 |
+| [25. A sketch as a change of coordinates](C26.pdf#page=192) | 192 |
+| [26. Refinement with the true residual](C26.pdf#page=194) | 194 |
+| [27. What a small computed residual certifies](C26.pdf#page=196) | 196 |
+| [28. Leverage at a chosen resolution](C26.pdf#page=198) | 198 |
+| [29. An effective dimension for sampling](C26.pdf#page=200) | 200 |
+| [30. From one direction to a projection cost](C26.pdf#page=202) | 202 |
+| [31. Finding the range before finding the factors](C26.pdf#page=205) | 205 |
+| [32. A graph inside the sampled space](C26.pdf#page=207) | 207 |
+| [33. What the extra Gaussian columns buy](C26.pdf#page=209) | 209 |
+| [34. Spectral error and the shape of a tail](C26.pdf#page=233) | 233 |
+| [35. Power iteration without forming a large power](C26.pdf#page=235) | 235 |
+| [36. Keeping the Krylov history](C26.pdf#page=237) | 237 |
 | [37. Return exactly k directions](C26.pdf#page=239) | 239 |
-| [38. Principal components and ambiguous directions](C26.pdf#page=242) | 242 |
-| [39. A positive approximation from one block of columns](C26.pdf#page=244) | 244 |
-| [40. A fixed rank trace guarantee](C26.pdf#page=247) | 247 |
-| [41. A shifted solve with a positive sketch](C26.pdf#page=249) | 249 |
-| [42. Recovering coefficients in one pass](C26.pdf#page=251) | 251 |
-| [43. Two subspaces and a streaming core](C26.pdf#page=254) | 254 |
-| [44. Measure a residual with fresh randomness](C26.pdf#page=257) | 257 |
-| [45. Stopping on evidence](C26.pdf#page=260) | 260 |
-| [46. A trace from a quadratic form](C26.pdf#page=263) | 263 |
-| [47. The price of an off-diagonal entry](C26.pdf#page=265) | 265 |
-| [48. Confidence is a separate resource](C26.pdf#page=283) | 283 |
-| [49. Pay exactly for a subspace](C26.pdf#page=293) | 293 |
-| [50. An inverse accuracy law for positive matrices](C26.pdf#page=307) | 307 |
-| [51. Exchange the pilot and the test](C26.pdf#page=319) | 319 |
-| [52. All questions in one batch](C26.pdf#page=322) | 322 |
-| [53. The measure seen by a vector](C26.pdf#page=325) | 325 |
-| [54. Why k steps buy nearly twice as many moments](C26.pdf#page=328) | 328 |
-| [55. The logarithm has two error budgets](C26.pdf#page=331) | 331 |
-| [56. A preconditioner with a known determinant](C26.pdf#page=334) | 334 |
-| [57. When one probe can be justified](C26.pdf#page=337) | 337 |
-| [58. Enumerate every probe](C26.pdf#page=339) | 339 |
-| [59. A control variate can beat deflation](C26.pdf#page=342) | 342 |
-| [60. A decision under a product budget](C26.pdf#page=345) | 345 |
-| [61. Reading guide and subject index](C26.pdf#page=348) | 348 |
+| [38. Principal components and ambiguous directions](C26.pdf#page=241) | 241 |
+| [39. A positive approximation from one block of columns](C26.pdf#page=243) | 243 |
+| [40. A fixed rank trace guarantee](C26.pdf#page=245) | 245 |
+| [41. A shifted solve with a positive sketch](C26.pdf#page=247) | 247 |
+| [42. Recovering coefficients in one pass](C26.pdf#page=249) | 249 |
+| [43. Two subspaces and a streaming core](C26.pdf#page=251) | 251 |
+| [44. Measure a residual with fresh randomness](C26.pdf#page=253) | 253 |
+| [45. Stopping on evidence](C26.pdf#page=255) | 255 |
+| [46. A trace from a quadratic form](C26.pdf#page=257) | 257 |
+| [47. The price of an off-diagonal entry](C26.pdf#page=259) | 259 |
+| [48. Confidence is a separate resource](C26.pdf#page=273) | 273 |
+| [49. Pay exactly for a subspace](C26.pdf#page=281) | 281 |
+| [50. An inverse accuracy law for positive matrices](C26.pdf#page=292) | 292 |
+| [51. Exchange the pilot and the test](C26.pdf#page=325) | 325 |
+| [52. All questions in one batch](C26.pdf#page=328) | 328 |
+| [53. The measure seen by a vector](C26.pdf#page=330) | 330 |
+| [54. Why k steps buy nearly twice as many moments](C26.pdf#page=333) | 333 |
+| [55. The logarithm has two error budgets](C26.pdf#page=335) | 335 |
+| [56. A preconditioner with a known determinant](C26.pdf#page=337) | 337 |
+| [57. When one probe can be justified](C26.pdf#page=339) | 339 |
+| [58. Enumerate every probe](C26.pdf#page=341) | 341 |
+| [59. A control variate can beat deflation](C26.pdf#page=344) | 344 |
+| [60. A decision under a product budget](C26.pdf#page=346) | 346 |
+| [61. Reading guide and subject index](C26.pdf#page=349) | 349 |
 
 [Research catalogue](../README.md)

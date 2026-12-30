@@ -294,6 +294,25 @@ def cover():
     printtext(W-49,45,'LEAN 4     +     VERSO','Bold',10,paper,True)
     C.showPage()
 
+def save_pdf(c):
+    """Use UTF-16BE destinations for astral symbols in Lean listings."""
+    from reportlab.pdfbase import ttfonts
+    from unittest.mock import patch
+    original = ttfonts.makeToUnicodeCMap
+
+    def unicode_map(name, subset):
+        cmap = original(name, subset)
+        for i, value in enumerate(subset):
+            if value > 0xFFFF:
+                words = chr(value).encode("utf-16-be").hex().upper()
+                source = f"<{i:02X}> <{value:04X}>"
+                destination = f"<{i:02X}> <{words}>"
+                cmap = cmap.replace(source, destination)
+                assert destination in cmap
+        return cmap
+    with patch.object(ttfonts, "makeToUnicodeCMap", unicode_map):
+        c.save()
+
 def render(chapters):
     global C
     course=[pages(t,b) for t,b in chapters]
@@ -358,6 +377,6 @@ def render(chapters):
                     printtext(profile.get("listing_inset", 39) + 7 if long_book else 61,y-6 if compact else y-4,t,'Mono',mono,style(t))
                 y-=h
             C.showPage()
-    C.save()
+    save_pdf(C)
     assert not symbols, symbols
     return starts, start-1

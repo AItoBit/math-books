@@ -122,7 +122,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | P19 | Modern Coding Theory | 400 | — | — | — | — | — |
 | C16 | Quantum Field Theory | 450 | — | — | — | — | — |
 | C25 | Finite Element Exterior Calculus | 400 | — | — | — | — | — |
-| C26 | [Randomized Numerical Linear Algebra](C26/) ([draft](C26/STATUS.md)) | 350 | 350 | [PDF](C26/C26.pdf) | [EPUB](C26/C26.epub) | [Lean 4](C26/C26.lean) | [626](C26/axioms.txt) |
+| C26 | [Randomized Numerical Linear Algebra](C26/) ([draft](C26/STATUS.md)) | 350 | 350 | [PDF](C26/C26.pdf) | [EPUB](C26/C26.epub) | [Lean 4](C26/C26.lean) | [744](C26/axioms.txt) |
 | C27 | [Uncertainty Quantification](C27/) | 400 | 42 | [PDF](C27/C27.pdf) | [EPUB](C27/C27.epub) | [Lean 4](C27/C27.lean) | [69](C27/axioms.txt) |
 | C28 | [Scientific Machine Learning](C28/) | 400 | 400 | [PDF](C28/C28.pdf) | [EPUB](C28/C28.epub) | [Lean 4](C28/C28.lean) | [180](C28/axioms.txt) |
 | C29 | [Theory of Deep Learning](C29/) | 450 | 450 | [PDF](C29/C29.pdf) | [EPUB](C29/C29.epub) | [Lean 4](C29/C29.lean) | [200](C29/axioms.txt) |

@@ -102,6 +102,32 @@ class ResearchTests(unittest.TestCase):
         for chapter, anchor in links:
             self.assertIn(f'id="{anchor}"', chapters[int(chapter)-1])
 
+    def test_c26_support_breadcrumbs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            root = out / "MathBooks/Research/C26Support"
+            research.c26_support_indexes(out)
+            self.assertFalse(root.exists())
+            for path in ["read/research/c26", "MathBooks/Research/C26"]:
+                library.write(out / path / "index.html", "C26")
+            leaves = ["GoldenThompsonInequality", "LinearAlgebra/Matrix/GoldenThompson",
+                      "LinearAlgebra/Matrix/Factorizations/Schur",
+                      "Analysis/Normed/Algebra/TrotterProductFormula"]
+            for name in leaves:
+                library.write(root / name / "index.html", "native " + name)
+            for _ in range(2):
+                research.c26_support_indexes(out)
+                self.assertEqual(len(list(root.rglob("index.html"))), 11)
+                for name in leaves:
+                    leaf = root / name / "index.html"
+                    self.assertEqual(leaf.read_text(), "native " + name + "\n")
+                    segment = leaf.parent
+                    while segment != root:
+                        parent = segment.parent / "index.html"
+                        self.assertIn(f'href="{segment.name}/"', parent.read_text())
+                        library.LinkCheck(parent)
+                        segment = segment.parent
+
     def test_shelf_and_chapters(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder)

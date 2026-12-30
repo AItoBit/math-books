@@ -2,7 +2,7 @@
 
 For each entry, open the numbered argument in [the book](../C26.lean). The second column names the inline theorem. In the third column, `Fit.plane` means `C26.Fit.plane` in [Fit.lean](C26Lab/Fit.lean). Names follow the same convention in every companion module.
 
-These 626 draft entries connect mathematical claims with the inline statements checked by Lean 4.36.0. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. The scope column records inputs and limitations. The links do not certify all surrounding prose. Unnumbered arguments require separate review. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
+These 744 draft entries connect mathematical claims with the inline statements checked by Lean 4.36.0. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. The scope column records inputs and limitations. The links do not certify all surrounding prose. Unnumbered arguments require separate review. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
 
 The scalar results use Lean's standard algebraic interfaces. For instance a statement quantified over an ordered field applies to real arithmetic given those instances. This project does not construct the real numbers. Running [verify.py](verify.py) checks both sets of names, the order of statements and arguments, and axiom dependencies. Mathematical correspondence requires reading the hypotheses and the conclusion.
 
@@ -12,18 +12,54 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 1.2 | `cfBudget` | `Query.hit_iff`, `Query.wins_bound`, `Query.necessary`, `Query.last_candidate`, `Query.path_bound`, `Risk.fit_sign`, `Risk.solver_budget` | The zero-answer path counts distinct candidates. Its cost is bounded by a genuine run. Loss strictly below two implies the correct sign. The randomized extension assumes constant preservation, additivity and monotonicity on bounded counts. |
 | 1.3 | `cfFifteen` | `Design.ticket_iff`, `Design.ticket_unique`, `Design.visit_count`, `Design.scan_run`, `Design.no_repeat`, `Design.threshold`, `Risk.loss_lower`, `Risk.loss_upper` | A uniform ticket selects twelve positions and a fallback sign. Each promised input earns 819 successes in 910 trials. The converse permits adaptive calls and arbitrary seed averages satisfying the stated laws. |
 | 1.4 | `cfAmortized` | Inline only | Integer costs and strict comparison. Equality at ten fits is insufficient. |
+| 1.5 | `cfTwoFiles` | Inline only | One real coefficient and N=n+1 rows. Equality of observed pairs is pointwise on any sample missing the designated label. |
+| 1.6 | `cfChangedFit` | Inline only | Completing the square gives an identity for every coefficient, so uniqueness also holds for a single row. |
+| 1.7 | `cfDecode` | Inline only | The target has magnitude one. Exact fit at zero optimum and strict success below loss two use separate implications. |
+| 1.8 | `cfPositiveMistake` | Inline only | This numerical witness refutes the converse from correct sign to small loss. |
+| 1.9 | `cfFallback` | Inline only | The same conditional probability q is used on every miss. The mean is constant and the worst sign determines the optimum. |
 | 2.1 | `cfPythagoras` | `Fit.plane`, `Fit.pythagoras`, `Fit.projection`, `Fit.minimum`, `Fit.prediction`, `Fit.normal_iff`, `Fit.solution_set` | The plane identity extends to finite vectors. Projection uses a supplied factorization with orthonormal columns and onto coefficient map. The normal equation characterization works independently of that factorization. |
 | 2.2 | `cfResolved` | `Fit.basis`, `Fit.resolved`, `Fit.coefficient_gap`, `Fit.coefficient_optimum` | The two columns along and across (3,4) resolve each response into its fitted and residual parts. Clearing denominators precedes optimization. |
 | 2.3 | `cfUnavoidable` | `Fit.example_triangle`, `Fit.example_values`, `Fit.example_optimum` | The optimum coefficient is two and the squared residual is 25. The theorem tests optimality against every coefficient. |
 | 2.4 | `cfSingular` | `Fit.duplicate_sum`, `Fit.all_pairs`, `Fit.length_gap`, `Fit.shortest_pair` | The duplicated column makes the sum identifiable. The norm gap singles out (1,1) among all optimal pairs. |
-| 3.1 | `cfPredict` | `Scale.predict`, `Scale.activeScale` | The lower scale is positive. The coordinate proof adds the assumed per-coordinate inequalities. Existence of singular coordinates is external. |
+| 2.5 | `cfCoordinateFactors` | Inline only | An orthonormal basis of the range is supplied. The adjoint of the associated isometry retrieves all reduced coordinates. |
+| 2.6 | `cfThin` | Inline only | Choosing an orthonormal basis of the range gives a factor with rank A labels, including an empty family. |
+| 2.7 | `cfTriangular` | Inline only | Full column rank permits ordered Gram–Schmidt. The vanishing statement uses a column label smaller than the row label. |
+| 2.8 | `cfProjectionGap` | Inline only | Compare squared distances to an arbitrary point of the range. Equality forces the predicted point. |
+| 2.9 | `cfOptimalProjection` | Inline only | The normal equation and the projection equation pick out the same coefficients, with no injectivity assumption. |
+| 2.10 | `cfReducedLoss` | Inline only | The irreducible part of the loss is independent of x. Surjectivity makes matching the reduced data possible. |
+| 2.11 | `cfNullCost` | Inline only | Active means perpendicular to the kernel. A competing preimage differs by a kernel vector, so its excess cost is a square. |
+| 2.12 | `cfUniqueActive` | Inline only | The shortest fit is unique even if several coefficients give the fitted point. |
+| 2.13 | `cfRetain` | Inline only | The retained family consists of actual images of input basis vectors. Selection precedes the orthonormal change of coordinates. |
+| 3.1 | `cfPredict` | `Scale.predict`, `Scale.activeScale` | The lower scale is positive. The coordinate proof adds the assumed per-coordinate inequalities. For a finite real design, see 3.5–3.10 for the construction of these coordinates. |
 | 3.2 | `cfRoundedGram` | `Scale.exactFile`, `Scale.nearestOne`, `Scale.gramRounds`, `Scale.hundredth` | Nearest-grid comparison ranges over all integers. The perturbation is strictly inside the rounding cell. Ties need no convention. |
 | 3.3 | `cfArea` | `Scale.gramArea` | Expand the Gram determinant as a polynomial in four entries. |
 | 3.4 | `cfNull` | `Scale.nullLine`, `Scale.separated` | Opposite displacements leave a sum unchanged. The separation can exceed a prescribed distance. |
+| 3.5 | `cfSingularAxes` | Inline only | The eigenbasis of the Gram operator gives the cross term for every x. Vanishing singular values are allowed. |
+| 3.6 | `cfImageEnergy` | Inline only | Parseval in the right basis weights direction i by the square of its gain, including the null directions. |
+| 3.7 | `cfActiveAxes` | Inline only | The rank determines exactly which images can be normalized. The active left vectors form an orthonormal family. |
+| 3.8 | `cfPinvProjection` | Inline only | The inverse formula takes reciprocals only on the active labels. The projection and active-space conclusions allow use of 2.12. |
+| 3.9 | `cfLeastGain` | Inline only | Positive rank provides a last active vector attaining equality. The lower estimate holds on the active space. |
+| 3.10 | `cfAmplification` | Inline only | The upper bound for changes of the shortest fit is sharp on a last active left vector. |
+| 3.11 | `cfSmallResidual` | Inline only | The positive diagonal perturbation depends on the prescribed tolerance. The separation in coefficient space stays equal to one. |
+| 3.12 | `cfGramNorms` | Inline only | Assume nonempty input and full column rank. Both extrema are attained before taking the ratio. |
+| 3.13 | `cfGramThreshold` | Inline only | The perturbation ranges over linear maps within the stated gain bound. This is a worst-case threshold for singularity. |
+| 3.14 | `cfCompact` | Inline only | Compact synthesis recovers the operator on all inputs. Active right vectors span the orthogonal complement of the kernel. |
+| 3.15 | `cfGridTie` | Inline only | The grid is indexed by all integers. Exactly the adjacent two indices minimize squared distance at a midpoint. |
 | 4.1 | `cfEnergyBound` | `Energy.budget` | A finite list and an upper bound on its entries suffice. |
 | 4.2 | `cfPlaneProbe` | `Energy.plane`, `Energy.row_mean`, `Energy.matrix_mean` | Average over the complete fair sign experiment. Finite summation gives the Frobenius identity for a rectangular matrix. |
 | 4.3 | `cfPreference` | `Energy.bands_peak`, `Energy.compare_three`, `Energy.peak_change`, `Energy.frob_change` | Worst squared gains are attained on a coordinate axis. The sign mean compares 9 with 12 and the peak compares 9 with 4. |
 | 4.4 | `cfTailCount` | `Energy.tail_inverse`, `Energy.tail_norms`, `Energy.threshold`, `Energy.largest_rank` | For the displayed diagonal family the tail count is at most 100. A witness realizes 101 positive spectral entries. |
+| 4.5 | `cfProbeEnergy` | Inline only | Use integrable coordinate products and the identity raw second moment. Expansion works for a rectangular matrix. |
+| 4.6 | `cfConstantProbe` | Inline only | The constant scalar has raw second moment one and centered variance zero. |
+| 4.7 | `cfFrameEnergy` | Inline only | The two coordinate systems are orthonormal bases. The entry sum is invariant and equals the sum of squared gains. |
+| 4.8 | `cfTopGain` | Inline only | An input direction attaining the maximum requires a nonempty sphere. The homogeneous inequality also handles zero input dimension. |
+| 4.9 | `cfStableRank` | Inline only | Positive rank makes division by the top squared gain legal. The upper endpoint counts active labels. |
+| 4.10 | `cfSketchRank` | Inline only | A strictly positive lower factor gives injectivity on the range alone. The target dimension must dominate that range dimension. |
+| 4.11 | `cfBlindTest` | Inline only | Proper image supplies an omitted unit vector. Complementary projection vanishes on all tested inputs and attains gain one. |
+| 4.12 | `cfBandTest` | Inline only | Symmetry and a nonnegative threshold relate a two-sided quadratic bound, the spectral interval and the gain bound. |
+| 4.13 | `cfCompressedGram` | Inline only | The Gram error is compressed to the tested coordinates. The conclusion controls every vector in that subspace. |
+| 4.14 | `cfEnergySuffices` | Inline only | A squared entry budget bounds the gain. Symmetry allows the additional quadratic conclusion. |
+| 4.15 | `cfCenteredProbe` | Inline only | Square integrability gives integrable pair products. Centering converts covariance to raw second moments before 4.5. |
 | 5.1 | `cfAdaptive` | `Angles.erasures`, `Angles.adaptive` | Count fixed-axis successes and evaluate the erased axis chosen after the map. |
 | 5.2 | `cfCondition` | `Angles.condition`, `Angles.sharp_plane` | The nonnegative condition bound satisfies its defining squared equation. The cutoff is three fifths. The plane example attains both endpoint gains. |
 | 5.3 | `cfPolar` | `Angles.polar`, `Angles.unit_pair` | Combine the two signed errors with the stated cross-term relation. |
@@ -189,6 +225,7 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 17.18 | `rsFlatRotationCoordinate` | Inline only | Exact conclusion for any flat real matrix and any coordinate input. |
 | 17.19 | `rsFixedRotationConcentrates` | Inline only | Produces the actual adversarial unit vector for an arbitrary fixed matrix with orthonormal rows. |
 | 17.20 | `rsRotationReal` | Inline only | The actual real normalization preserves energy and yields (√2,0) on input (1,1). |
+| 17.21 | `cfSameSample` | Inline only | The sample is a uniform subset with the prescribed size. The exceptional response alone identifies a hit on these two files. |
 | 18.1 | `rsCategoricalProbability` | Inline only | Constructs the actual probability measure from the weights. |
 | 18.2 | `rsCategoricalIntegrable` | Inline only | Covers all real readings. The measure constructor takes the nonnegative part of each weight. |
 | 18.3 | `rsCategoricalAverage` | Inline only | Exact expectation under the measure, with sum one needed only to call it a probability law. |
@@ -416,10 +453,51 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 32.2 | `rfTransfer` | `Range.image_split`, `Range.trial_energy`, `Range.trial_comparison`, `Range.energy_le`, `Range.frob_bound`, `Range.dual`, `Range.trial_gain`, `Range.spectral_bound`, `Range.relative`, `Range.relative_length` | Both deterministic matrix bounds follow from block orthogonality and the right inverse. Spectral estimates use squared gains on every vector and a dual quadratic test. Eigenvalue attainment and square root existence are unnecessary. The relative step takes the leakage budget as input. |
 | 32.3 | `rfTilted` | `Range.sampled_column`, `Range.tilted_error`, `Range.tilted_identity`, `Range.tilted_optimum`, `Range.tilted_example` | Completing squares yields an optimal coefficient row for every nonzero tilted sample. The numerical case certifies optimal error four against every row, trial error five and the perpendicular calculation. |
 | 32.4 | `rfMissLeading` | `Range.gain_from_energy`, `Range.kernel_test`, `Range.optimal_tail`, `Range.no_inverse`, `Range.second_axis`, `Range.missed_gain`, `Range.unbounded` | A kernel witness proves a lower bound for every rank-one product in two dimensions in both norms. The first axis attains it. The missed axis gives exact squared error, a unit sample, no right inverse and loss exceeding every prescribed positive integer. |
-| 33.1 | `rfReciprocal` | `Tails.gram_column`, `Tails.dot_column`, `Tails.unique_minimum`, `Tails.matrix_minimum`, `Tails.removed_reciprocal`, `Tails.sum_mean`, `Tails.first_pair`, `Tails.second_pair`, `Tails.conditional_energy`, `Tails.inverse_energy`, `Tails.mean_minimum`, `Tails.shell_obstruction` | Full row rank gives the unique minimum right inverse and the reciprocal residual formula. Isotropic second moments give conditional leakage. The finite mean of the inverse requires the radial recurrence with ν = p + 1. Divergence requires lower shell estimates and unbounded growth. Gaussian rotation, almost sure rank, the radial law and density integrals remain analytic inputs. |
+| 33.1 | `rfReciprocal` | `Tails.gram_column`, `Tails.dot_column`, `Tails.unique_minimum`, `Tails.matrix_minimum`, `Tails.removed_reciprocal`, `Tails.sum_mean`, `Tails.first_pair`, `Tails.second_pair`, `Tails.conditional_energy`, `Tails.inverse_energy`, `Tails.mean_minimum`, `Tails.shell_obstruction` | Full row rank gives the unique minimum right inverse and the reciprocal residual formula. Isotropic second moments give conditional leakage. The finite mean of the inverse requires the radial recurrence with ν = p + 1. Divergence requires lower shell estimates and unbounded growth. Sections 33.5–33.45 supply the Gaussian law, almost sure rank, density and two proofs of the reciprocal threshold. |
 | 33.2 | `rfWidth` | `Tails.average_error`, `Tails.width`, `Tails.savings` | The two expectations transfer the pointwise bound to the mean under explicit moment and conditioning hypotheses. The width comparison is an equivalence over ordered fields with positive denominators. |
 | 33.3 | `rfTwoScales` | `Tails.mean_square`, `Tails.two_scales` | Positivity and linearity yield the squared mean comparison. Given the stated second moment bound at k = 12 and p = 10, the norm factor follows and the same factor fails for the numerical bound on the square. |
 | 33.4 | `rfRepeated` | `Tails.markov`, `Tails.four_trials` | An integrable indicator gives the one trial bound. Four possibly different failure probabilities give the claimed product bound when the joint probability factors. |
+| 33.5 | `rfSlice` | Inline only | The lower endpoint is one. A positive argument gives a negative exponential rate and a finite integral. |
+| 33.6 | `rfPositive` | Inline only | The exceptional event is contained in the event that one continuous scalar coordinate vanishes. |
+| 33.7 | `rfLaplace` | Inline only | Independence enters through the exponential moment of the sum of squares. The parameter is strictly above one. |
+| 33.8 | `rfMoment` | Inline only | Nonnegativity permits integration in both orders before finiteness is known. The tail power gives the sharp cutoff. |
+| 33.9 | `rfTuple` | Inline only | The basis is fixed. Taking all coordinates gives the product law, including a product over an empty index set. |
+| 33.10 | `rfLength` | Inline only | Positive dimension permits the scalar result to be applied to a full set of orthonormal coordinates. |
+| 33.11 | `rfProjectLaw` | Inline only | The output law lives on the fixed subspace with its own inner product. |
+| 33.12 | `rfProjected` | Inline only | Dimension p+1 turns the threshold n greater than two into p greater than one. |
+| 33.13 | `rfSplit` | Inline only | A fixed label is removed from the finite product. The residual tuple and that label have the product law. |
+| 33.14 | `rfFull` | Inline only | At each stage the remaining orthogonal space has positive dimension. The new row misses the old span almost surely. |
+| 33.15 | `rfCostMeasurable` | Inline only | The distance is the infimum of continuous tests using fixed coefficients. The cost uses the Lean convention for inversion at zero. |
+| 33.16 | `rfFrozen` | Inline only | The other rows are fixed and independent in the linear algebra sense. Their number fixes the dimension of the orthogonal complement. |
+| 33.17 | `rfRowAverage` | Inline only | Apply the product integrability criterion in both directions. The bad tuples of remaining rows form a null set. |
+| 33.18 | `rfTotal` | Inline only | Each charge is bounded by the nonnegative sum. In the finite regime add the expectations, regardless of dependence. |
+| 33.19 | `rfDualCost` | Inline only | The squared cost identity holds even on the span. Unit pairing requires that the new row be outside it. |
+| 33.20 | `rfDualMinimum` | Inline only | The difference between feasible columns is orthogonal to the shortest choice. The norm gap vanishes only at that choice. |
+| 33.21 | `rfPerpMeasurable` | Inline only | Polarization uses distances to the variable span. Testing against basis vectors recovers measurability without choosing a moving basis. |
+| 33.22 | `rfBest` | Inline only | Independent rows give feasibility in every column. Summing the orthogonal decompositions gives uniqueness for the whole array. |
+| 33.23 | `rfInverseLaw` | Inline only | Measurability holds everywhere and right inversion holds almost surely. The moment threshold concerns the squared Frobenius norm. |
+| 33.24 | `rfScalar` | Inline only | The probe direction is fixed. Variance equals squared length even for the zero vector. |
+| 33.25 | `rfLeakFixed` | Inline only | Keep the entire inverse fixed. Linearity only uses the marginal probe laws for this conditional mean. |
+| 33.26 | `rfLeakLaw` | Inline only | The row blocks are independent. If the weight sum is zero the leakage vanishes, even below the inverse moment threshold. |
+| 33.27 | `rfErrorMean` | Inline only | An integrable majorant gives an upper bound. A divergent majorant alone gives no lower bound for the actual error. |
+| 33.28 | `rfFlatten` | Inline only | Product measures over pairs of labels describe both nested drawings. The flattening is reversible. |
+| 33.29 | `rfTranspose` | Inline only | Permute the coordinates of the flattened product before regrouping by the transposed row. |
+| 33.30 | `rfBlocksLaw` | Inline only | The rotation is fixed and is applied separately to each independent column. The split uses disjoint coordinate labels. |
+| 33.31 | `rfInSpan` | Inline only | A fixed linear combination of sampled products is feasible. Its basis coefficients come from the corresponding coordinate rows. |
+| 33.32 | `rfCancel` | Inline only | A right inverse cancels every unwanted leading coordinate. Trailing coefficients are scalar products with rows of the second block. |
+| 33.33 | `rfOrthogonalSum` | Inline only | Pairwise orthogonality removes every cross term. Zero trailing images cause no division. |
+| 33.34 | `rfComparison` | Inline only | Leading errors use the trial elements from 33.32. For trailing targets, the zero element of the sampled span suffices. |
+| 33.35 | `rfLoss` | Inline only | The distance formula gives measurable loss with a constant bound for every input. This permits integration under any probability law. |
+| 33.36 | `rfGaussianRange` | Inline only | Assume a positive leading width and p greater than one. The tail images in the given basis must be pairwise orthogonal. The conclusion concerns the whole sampled range. |
+| 33.37 | `rfGammaChange` | Inline only | The identity of weighted densities may fail on a Lebesgue null set. All shape and rate parameters are positive. |
+| 33.38 | `rfGammaTilt` | Inline only | The tilted rate must stay positive. Its normalization proves both finiteness and the value of the exponential moment. |
+| 33.39 | `rfMgfDetermines` | Inline only | Analytic continuation uses a connected common domain and agreement on a set accumulating inside it. |
+| 33.40 | `rfChiSquared` | Inline only | Positive degrees give a positive shape. The rate parameter is one half. Uniqueness transfers the moment identity to the law. |
+| 33.41 | `rfGammaReciprocal` | Inline only | Mathlib supplies the gamma recurrence. The change of weight is legitimate only for shape greater than one. |
+| 33.42 | `rfGammaNecessary` | Inline only | On the unit interval the exponential has a positive lower bound. Divergence at shape one is included. |
+| 33.43 | `rfDensityMoment` | Inline only | The density proof tests the reciprocal by its distribution. Zero degrees would give a point mass outside this gamma family. |
+| 33.44 | `rfNormalColumns` | Inline only | The inverse Gram matrix requires independent rows. The minimum column lies in the span and its squared norm is a diagonal entry. |
+| 33.45 | `rfNormalEntries` | Inline only | The row coordinates are real. Compute the matrix product entry by entry on the full row rank locus. |
 | 34.1 | `rfSaved` | `Tails.stable_range`, `Tails.geometric`, `Tails.flat_rank`, `Tails.average_error`, `Tails.savings` | Checks the stable rank range, the finite geometric estimate and the flat case. The spectral comparison uses the supplied pointwise estimate and the same expectation hypotheses as in Chapter 33. The saving holds for arbitrary field valued energies. |
 | 34.2 | `rfTiltLimit` | `Tails.sign_length`, `Tails.fold_sign`, `Tails.trial_form`, `Tails.least_trial`, `Tails.projected_line`, `Tails.deficit`, `Tails.exact_tilt`, `Tails.approach` | For every realized sign vector the least squares fit gives the projected loss. A sum of squares proves the sharp squared norm, exhibits a maximizing input and checks the perpendicular directions. An explicit threshold controls the distance from the limiting ratio. |
 | 34.3 | `rfTwoDiagnostics` | `Tails.diagnostics` | The squared error and squared correlation identities imply both strict comparisons for nonnegative lengths. The normalized leading coordinate is specified by its squared ratio. |
@@ -554,7 +632,7 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 49.26 | `trNoColumns` | Inline only | The empty matrix has a vacuous column Gram identity and contributes no trace. Its complementary action is the identity. |
 | 49.27 | `trDroppedRuns` | Inline only | A finite sign calculation contrasts the all-runs error with the full-basis branch. Only the empty branch has a random correction. |
 | 50.1 | `trTailBound` | Inline only | Exact for natural-valued units. The induction first bounds the weighted square sum by the trace budget times the sum of tail values, then invokes the sum bound. See 50.7 and 50.8 for the ordered real eigenvalue estimate. |
-| 50.2 | `trHutch` | Inline only | Exact for the denominator comparison and integer product count. See 50.11–50.15 for the risk transfer with explicit moment and pilot hypotheses. The conditional pilot step in 50.23 still has to be realized for the stated joint Gaussian law. |
+| 50.2 | `trHutch` | Inline only | Exact for the denominator comparison and integer product count. See 50.11–50.15 for the risk transfer with explicit moment and pilot hypotheses. Sections 50.24–50.54 realize this step on the specified joint probability space. |
 | 50.3 | `trBreakEven` | Inline only | Completed by 50.5. Positive integer equivalence and both boundary comparisons. |
 | 50.4 | `trBalance` | Inline only | Completed by 50.6. Signed square gap, feasibility, positivity, maximum and uniqueness over counts. |
 | 50.5 | `trCrossover` | Inline only | Positive integer equivalence and both boundary comparisons. |
@@ -571,11 +649,51 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 50.16 | `trRoundedExample` | Inline only | Exact ceiling and budget for 3/40. Minimal r for this upper bound only. No optimality claim over all algorithms. |
 | 50.17 | `trCubicGain` | Inline only | Finite nonnegative lengths. Cauchy–Schwarz in square-root weights includes zero residual without a division. |
 | 50.18 | `trPilotTrial` | Inline only | Real inner product geometry for any contractive linear map annihilating the proposed column. |
-| 50.19 | `trColumnGain` | Inline only | Two specified integrable mixed products. Identifying their means under Gaussian sampling remains a separate obligation. |
+| 50.19 | `trColumnGain` | Inline only | Two specified integrable mixed products. For the Gaussian case see 50.29. |
 | 50.20 | `trWholeGain` | Inline only | Sums branchwise bounds on the expected squared lengths. No independence of different columns in the response is used. |
 | 50.21 | `trGainStep` | Inline only | The reciprocal comparison uses the tangent bound and r at least two. No inversion of the running energy. |
 | 50.22 | `trGainAverage` | Inline only | Uses a conditional inequality, square integrability and nonnegative variance to remove the conditioning. |
-| 50.23 | `trPilotSchedule` | Inline only | Conditional recurrence implies a trace-based estimate at the chosen width. The measurable energy process for the actual Gaussian pilot and the sharper estimate in 33 are separate. |
+| 50.23 | `trPilotSchedule` | Inline only | Conditional recurrence implies a trace-based estimate at the chosen width. See 50.45–50.48 for the measurable process and 50.62–50.63 for the sharper spectral estimate. |
+| 50.24 | `trGaussianL2` | Inline only | Symmetry gives square integrability of the quadratic reading, including the zero matrix. |
+| 50.25 | `trGaussianPair` | Inline only | Both readings use the same Gaussian draw. The cross term is twice the entrywise inner product. |
+| 50.26 | `trPilotDot` | Inline only | A real scalar quadratic reading is unchanged by transposing the matrix. |
+| 50.27 | `trPilotMean` | Inline only | Symmetrization preserves both the reading and the trace. The conclusion needs no symmetry. |
+| 50.28 | `trPilotCoordinate` | Inline only | Separate the coordinate reading from the product with the entire quadratic form. Integrability is established in both cases. |
+| 50.29 | `trPilotMoments` | Inline only | Use the Gram matrix of the residual family. The direction is formed from the same Gaussian coefficients as the coordinate tests. |
+| 50.30 | `trRejectRange` | Inline only | At a zero direction, removal acts as the identity. The perpendicular space then includes all vectors. |
+| 50.31 | `trRejectLength` | Inline only | The energy removed from a column is a squared norm. Hence every individual column contracts. |
+| 50.32 | `trRejectMeasurable` | Inline only | The zero branch is measurable. A fixed starting column supplies a uniform bound for the squared output length. |
+| 50.33 | `trOneGaussianStep` | Inline only | The length budget is positive. Average the energy gain over one draw while retaining the length bound pointwise. |
+| 50.34 | `trFuelBound` | Inline only | The square of the length budget bounds the energy almost surely. This gives a second moment under any probability law with that budget. |
+| 50.35 | `trPairMeasurable` | Inline only | The new family depends on both the state and the draw. The finite family of coordinate updates is jointly measurable. |
+| 50.36 | `trAdvanceGain` | Inline only | Use a product law for the fresh draw. Integrating the quadratic gain uses the second moment bound from 50.34. |
+| 50.37 | `trEvolutionBound` | Inline only | The initial family is deterministic. Iteration preserves the budget and gives a mean bound at every natural time. |
+| 50.38 | `trEvolutionWidth` | Inline only | Substitute the odd width in the time estimate. The comparison also holds for a single draw. |
+| 50.39 | `trBasisEnergy` | Inline only | Apply Parseval to each row. This is a Frobenius identity for arbitrary rectangular input. |
+| 50.40 | `trEigenStart` | Inline only | Positive semidefiniteness turns lengths in the eigenbasis into eigenvalues. The estimate from 50.37 uses strictly positive trace. |
+| 50.41 | `trResidualBasis` | Inline only | Output contraction preserves a trace budget on the columns in the eigenbasis. The energy counts the one-sided residual. |
+| 50.42 | `trInsertDirection` | Inline only | Adjoining a vector only removes its component orthogonal to the old span. A dependent vector leaves the span unchanged. |
+| 50.43 | `trFreshLinear` | Inline only | Linearity interchanges one weighted sum and the fixed output map. This allows projection before drawing a new direction. |
+| 50.44 | `trBlockLast` | Inline only | The order of the columns may end with any prescribed label. The zero-column case initializes the recursion. |
+| 50.45 | `trBlockLaw` | Inline only | The law of the block matches the sequential construction. Measurability includes linearly dependent blocks. |
+| 50.46 | `trRotateBlock` | Inline only | Coordinate changes preserve products when the source family is transformed along with the inputs. |
+| 50.47 | `trRotateLaw` | Inline only | Apply the fixed orthogonal change to each independent Gaussian draw. This identifies the law computed with an eigenbasis. |
+| 50.48 | `trActualPilot` | Inline only | The pilot uses the actual span of the observed products. The trace bound includes a zero matrix and any nonnegative target k. |
+| 50.49 | `trFrame` | Inline only | Any orthonormal basis of the fixed subspace represents its projector. Empty and full frames are allowed. |
+| 50.50 | `trDEntries` | Inline only | Test the complementary projector on coordinate columns. This avoids a measurable selection of an orthonormal basis. |
+| 50.51 | `trFreeze` | Inline only | For a fixed pilot and positive probe count, the fresh sign mean is correct. Its error bound uses the one-sided residual. |
+| 50.52 | `trReportMeasurable` | Inline only | Entrywise measurability and finite matrix operations give a joint real-valued report. |
+| 50.53 | `trProductRisk` | Inline only | The common conditional mean and the integrable error envelope imply a square moment under the product law. |
+| 50.54 | `trCompleteRisk` | Inline only | The pilot and sign block are independent. The resulting bound is unconditional and allows zero trace. |
+| 50.55 | `trZeroReport` | Inline only | For a positive semidefinite matrix, zero trace forces every output to vanish, including on null sets. |
+| 50.56 | `trActualNinth` | Inline only | Positive trace and accuracy make the failure threshold positive. The single-run event includes equality. |
+| 50.57 | `trActualMedian` | Inline only | Resample both blocks independently. Compare the unique odd median with the target using the strict failure event. |
+| 50.58 | `trTranscriptLaw` | Inline only | An exact matrix-vector oracle suffices. The exact count uses the observed dimension, so deficient blocks can cost less. |
+| 50.59 | `trTranscriptBudget` | Inline only | The worst-case cost of each run is 30u+2. Counting all independent runs adds no query for sorting. |
+| 50.60 | `trRangeIdentity` | Inline only | The pointwise distance identity also holds for a zero or dependent sample. Summing in an arbitrary orthonormal basis gives the energy. |
+| 50.61 | `trLastLabels` | Inline only | A finite relabelling converts the zero-based filtered tail into a sum on the trailing labels. |
+| 50.62 | `trTailPilot` | Inline only | Apply 33.36 to an eigenbasis. A positive leading width at most the dimension and p greater than one give the spectral estimate. |
+| 50.63 | `trTwiceTail` | Inline only | Use the smaller of k and the dimension. The zero-width comparison uses the entire energy. The bound also covers empty tails and the empty matrix. |
 | 51.1 | `trSymmetry` | Inline only | Exact for the pair and cleared denominators. The full finite/probability symmetrization needs the general variance identity and measurable leave-one-out construction. |
 | 51.2 | `trPaired` | Inline only | Exact for the two values encoded by trLeave. The preceding geometric argument still needs to connect the parallel/perpendicular sign probes to those values and check their equal probabilities. |
 | 51.3 | `trShare` | Inline only | Exact for the accounting inequality conditional on r ≤ m. The claims about reconstructing a leave-one-out projector and the corresponding readings from stored products are separate. |

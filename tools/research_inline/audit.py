@@ -12,6 +12,14 @@ def check(src):
     imports = ["Std"]
     if book == "C26":
         imports += [
+            "Mathlib.Analysis.InnerProductSpace.SingularValues",
+            "Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho",
+            "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",
+            "Mathlib.Probability.Distributions.Gamma",
+            "Mathlib.Analysis.InnerProductSpace.GramMatrix",
+            "Mathlib.Probability.Moments.ComplexMGF",
+            "Mathlib.MeasureTheory.Function.SpecialFunctions.Inner",
+            "Mathlib.Analysis.Analytic.IsolatedZeros",
             "Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic",
             "Mathlib.Data.Fin.Tuple.Sort",
             "Mathlib.Data.Finset.Powerset",

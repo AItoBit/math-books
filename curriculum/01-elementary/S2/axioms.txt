@@ -1,0 +1,196 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+S2.lean   SHA256 4f7afcd84bf0271ca217a32a3c5085211ec7d91a900a6a2612d752981b214f39
+Lean documentation mode: Verso
+Checked declarations: 190
+Observed dependencies: Classical.choice, Quot.sound, propext
+
+'S2.Join.shelfLine' does not depend on any axioms
+'S2.Join.shelfCount' does not depend on any axioms
+'S2.Join.countShelf' depends on axioms: [propext]
+'S2.Join.emptySide' depends on axioms: [propext]
+'S2.Join.fourAndNone' does not depend on any axioms
+'S2.Join.switchedCount' depends on axioms: [propext]
+'S2.Join.blueFirst' does not depend on any axioms
+'S2.Join.stars' does not depend on any axioms
+'S2.Join.extraTouch' depends on axioms: [propext, Quot.sound]
+'S2.Join.shells' does not depend on any axioms
+'S2.Join.hiddenTray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Join.sevenButtons' depends on axioms: [propext, Quot.sound]
+'S2.Join.dotScores' does not depend on any axioms
+'S2.Join.onlyPartner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Join.threeHops' does not depend on any axioms
+'S2.Join.tripEnd' depends on axioms: [propext, Quot.sound]
+'S2.Join.tapCount' does not depend on any axioms
+'S2.Join.samTrips' does not depend on any axioms
+'S2.Join.twoOrders' depends on axioms: [propext, Quot.sound]
+'S2.Join.countOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Join.leesTrip' does not depend on any axioms
+'S2.Join.quietTrip' does not depend on any axioms
+'S2.Join.findHops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Join.missedFlower' does not depend on any axioms
+'S2.Join.meetAtTen' does not depend on any axioms
+'S2.Join.greenAndYellow' does not depend on any axioms
+'S2.Join.moveBreak' does not depend on any axioms
+'S2.Join.fullFrame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Join.exactFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Join.sevenAndThree' does not depend on any axioms
+'S2.Join.stillShort' depends on axioms: [propext, Quot.sound]
+'S2.Join.sixAndThree' does not depend on any axioms
+'S2.Join.nineAndSeven' does not depend on any axioms
+'S2.Join.countedTwice' does not depend on any axioms
+'S2.Join.bagPuzzle' depends on axioms: [propext, Quot.sound]
+'S2.Join.scarfClues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Join.scarfCheck' does not depend on any axioms
+'S2.Join.oneMorePair' depends on axioms: [propext, Quot.sound]
+'S2.Join.sixPairs' does not depend on any axioms
+'S2.Join.extraBlue' does not depend on any axioms
+'S2.Join.nearSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Join.nearLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Join.evenUp' depends on axioms: [propext, Quot.sound]
+'S2.Join.adaRows' does not depend on any axioms
+'S2.Join.spider' does not depend on any axioms
+'S2.Join.bensCheck' does not depend on any axioms
+'S2.Join.mysteryTrains' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Join.tileMove' depends on axioms: [propext, Quot.sound]
+'S2.Join.countTiles' does not depend on any axioms
+'S2.Gap.duckSteps' does not depend on any axioms
+'S2.Gap.pondAnswer' does not depend on any axioms
+'S2.Gap.twoBells' does not depend on any axioms
+'S2.Gap.takeNone' depends on axioms: [propext, Quot.sound]
+'S2.Gap.takeAll' depends on axioms: [propext, Quot.sound]
+'S2.Gap.emptyPond' does not depend on any axioms
+'S2.Gap.putBack' depends on axioms: [propext, Quot.sound]
+'S2.Gap.pondCheck' does not depend on any axioms
+'S2.Gap.starCheck' does not depend on any axioms
+'S2.Gap.parkedCars' does not depend on any axioms
+'S2.Gap.crayonStories' does not depend on any axioms
+'S2.Gap.onlyChoices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Gap.ferryCheck' does not depend on any axioms
+'S2.Gap.ferryNotes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Gap.beadCount' does not depend on any axioms
+'S2.Gap.hiddenBlue' does not depend on any axioms
+'S2.Gap.beadFamily' does not depend on any axioms
+'S2.Gap.partsFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Gap.familyRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Gap.sixTooMany' does not depend on any axioms
+'S2.Gap.sameMissing' depends on axioms: [propext, Quot.sound]
+'S2.Gap.buttonTrail' does not depend on any axioms
+'S2.Gap.twinWings' does not depend on any axioms
+'S2.Gap.equalParts' depends on axioms: [propext, Quot.sound]
+'S2.Gap.emptyBag' does not depend on any axioms
+'S2.Gap.noExtra' depends on axioms: [propext, Quot.sound]
+'S2.Gap.skyCheck' does not depend on any axioms
+'S2.Gap.skyClues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Gap.blockRoads' does not depend on any axioms
+'S2.Gap.jumpStops' does not depend on any axioms
+'S2.Gap.jumpCount' does not depend on any axioms
+'S2.Gap.jumpsFillGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Gap.gapFillsRoad' depends on axioms: [propext, Quot.sound]
+'S2.Gap.stamps' does not depend on any axioms
+'S2.Gap.twoQuestions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Gap.shellTie' does not depend on any axioms
+'S2.Gap.noJumps' depends on axioms: [propext, Quot.sound]
+'S2.Gap.anaStops' does not depend on any axioms
+'S2.Gap.anaCheck' does not depend on any axioms
+'S2.Gap.longerRoads' does not depend on any axioms
+'S2.Gap.sameGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Gap.chestGaps' does not depend on any axioms
+'S2.Gap.parrotPlan' does not depend on any axioms
+'S2.Gap.equalChests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Gap.trackPlan' does not depend on any axioms
+'S2.Gap.trackLanding' does not depend on any axioms
+'S2.Gap.snackPlan' does not depend on any axioms
+'S2.Gap.snackFinish' does not depend on any axioms
+'S2.Gap.bothFit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Gap.twoStages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Gap.shorterPlan' does not depend on any axioms
+'S2.Gap.fromThirteen' does not depend on any axioms
+'S2.Gap.extraJump' does not depend on any axioms
+'S2.Gap.fixedJump' does not depend on any axioms
+'S2.Gap.stopAtTen' does not depend on any axioms
+'S2.Gap.equalJumps' does not depend on any axioms
+'S2.Gap.frogPairs' does not depend on any axioms
+'S2.Gap.frogRoutes' does not depend on any axioms
+'S2.Gap.frogChoices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Trade.pencilDelivery' does not depend on any axioms
+'S2.Trade.addPackets' depends on axioms: [propext, Quot.sound]
+'S2.Trade.artRoom' does not depend on any axioms
+'S2.Trade.takePackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Trade.boxMoves' does not depend on any axioms
+'S2.Trade.missingDelivery' depends on axioms: [propext, Quot.sound]
+'S2.Trade.forgottenCup' does not depend on any axioms
+'S2.Trade.foxShelves' does not depend on any axioms
+'S2.Trade.sharePackets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Trade.sixLoose' does not depend on any axioms
+'S2.Trade.thirteenLoose' does not depend on any axioms
+'S2.Trade.joinCubes' depends on axioms: [propext, Quot.sound]
+'S2.Trade.buildStick' depends on axioms: [propext, Quot.sound]
+'S2.Trade.addWithTrade' depends on axioms: [propext, Quot.sound]
+'S2.Trade.oneNewStick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Trade.chooseTrade' does not depend on any axioms
+'S2.Trade.anasStick' does not depend on any axioms
+'S2.Trade.fullBox' does not depend on any axioms
+'S2.Trade.cardOnes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Trade.cardSums' does not depend on any axioms
+'S2.Trade.bridgeStart' does not depend on any axioms
+'S2.Trade.openedStick' does not depend on any axioms
+'S2.Trade.openTen' depends on axioms: [propext, Quot.sound]
+'S2.Trade.removeGroups' depends on axioms: [propext, Quot.sound]
+'S2.Trade.removeAfterTrade' depends on axioms: [propext, Quot.sound]
+'S2.Trade.backToTown' does not depend on any axioms
+'S2.Trade.checkGift' depends on axioms: [propext, Quot.sound]
+'S2.Trade.emptyOnes' does not depend on any axioms
+'S2.Trade.joFix' does not depend on any axioms
+'S2.Trade.hiddenGift' does not depend on any axioms
+'S2.Trade.magicTrade' does not depend on any axioms
+'S2.Trade.magicCard' depends on axioms: [propext, Quot.sound]
+'S2.Trade.moveAcross' depends on axioms: [propext, Quot.sound]
+'S2.Trade.redAndBlue' does not depend on any axioms
+'S2.Trade.giveBack' depends on axioms: [propext, Quot.sound]
+'S2.Trade.buttonJar' does not depend on any axioms
+'S2.Trade.stripMove' does not depend on any axioms
+'S2.Trade.slideRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Trade.slideLeft' depends on axioms: [propext, Quot.sound]
+'S2.Trade.oneCounter' does not depend on any axioms
+'S2.Trade.boSlide' does not depend on any axioms
+'S2.Trade.linChecks' does not depend on any axioms
+'S2.Trade.matchCards' does not depend on any axioms
+'S2.Stories.birds' does not depend on any axioms
+'S2.Stories.threeExtra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Stories.shelf' does not depend on any axioms
+'S2.Stories.smallShelf' does not depend on any axioms
+'S2.Stories.marbles' does not depend on any axioms
+'S2.Stories.bus' does not depend on any axioms
+'S2.Stories.shells' depends on axioms: [propext, Quot.sound]
+'S2.Stories.chalkTrip' does not depend on any axioms
+'S2.Stories.chalkStart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Stories.moveOne' does not depend on any axioms
+'S2.Stories.windowCheck' does not depend on any axioms
+'S2.Stories.windowOnly' depends on axioms: [propext, Quot.sound]
+'S2.Stories.fixSlip' does not depend on any axioms
+'S2.Stories.sameExtra' does not depend on any axioms
+'S2.Stories.eitherWay' does not depend on any axioms
+'S2.Stories.coverSix' does not depend on any axioms
+'S2.Stories.coverOnly' depends on axioms: [propext, Quot.sound]
+'S2.Stories.twoMore' does not depend on any axioms
+'S2.Stories.equalBoxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Stories.twoFillings' does not depend on any axioms
+'S2.Stories.kite' does not depend on any axioms
+'S2.Stories.oneBill' does not depend on any axioms
+'S2.Stories.shopRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S2.Stories.shortOne' does not depend on any axioms
+'S2.Stories.starString' does not depend on any axioms
+'S2.Stories.till' does not depend on any axioms
+'S2.Stories.pairs' does not depend on any axioms
+'S2.Stories.tickets' does not depend on any axioms
+'S2.Stories.pine' does not depend on any axioms
+'S2.Stories.shellBay' does not depend on any axioms
+'S2.Stories.tooSoon' does not depend on any axioms
+'S2.Stories.backward' does not depend on any axioms
+'S2.Stories.smudge' depends on axioms: [propext, Quot.sound]
+'S2.Stories.nextBoat' does not depend on any axioms
+'S2.Stories.gains' does not depend on any axioms
+'S2.Stories.fullBoat' does not depend on any axioms
+'S2.Stories.fullOnly' depends on axioms: [propext, Quot.sound]
+'S2.Stories.queueTrip' does not depend on any axioms
+'S2.Stories.queueMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]

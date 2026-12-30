@@ -1,0 +1,639 @@
+{
+  "source_sha256": {
+    "Angles.lean": "870314536cf1aeae3202da703c875a5631df37035e8b4073252aa99eec930f9d",
+    "Binary.lean": "d68f5ba0f62eb7b8363257f70a3cfff39fafb2ba3c2e66f026f3543c99fc4e2c",
+    "Columns.lean": "825378970f19b1b5ebc6812b97f78d30ddcdbdac50bdf6872832b3abe99c951d",
+    "CoreSketch.lean": "81150c81ad8b6de3403a1a1f845b2655491923a7a1a46562ebb0e84bd233e6cc",
+    "Coverage.lean": "5c6014df9b8d34f6b7ea54df8e4dc35ffde795422425ae3561804d1e93186c3a",
+    "Design.lean": "ee51c7bc5baf9c82ab2805d172d07e6f3105099fd0422f74ea5ba2f128ad7551",
+    "Deviation.lean": "a1148e0be707bdf10a44fed4fc4bfbf06c35c866be900b8d1e0baea81ec9503e",
+    "Dimension.lean": "9c9f90d1713c2ed9160db723f9c1c13905d7b6f0fe003123754d43a352687cc2",
+    "Energy.lean": "dd4cfbdf847e881a94dd91ab8d2e14b5e61186ca3124a090beaa2ba59268f8a6",
+    "Fit.lean": "309ada83c090ae73ee9173e3c8a25d40f3ee55d24ba763b23cb83180421a90bd",
+    "Formalization.lean": "32a5dfc205ba05b45333f614d73a1cf4646e609cad4ad1b7a8e33e76ec6435c8",
+    "Fourth.lean": "419c41a55f75c1d6a8cced86d9fd8a57f051dc2ddcc77a75954b6259a3e0b08f",
+    "Holdout.lean": "3e9bcf5d13e9aac76acc3ce06c7136d5e05b13e404b81defcdbae4e08c233d85",
+    "Leverage.lean": "b153cee985b6fb89fc7c751fef429619e78294f201b486f60e0a3a7ce042016f",
+    "Locations.lean": "3d8dad38ff65b1dd06327d6e06d8fb0a3d72d6740c9dc37e335242b5e2317c1a",
+    "Median.lean": "9685c091c9ffeaf6eb1a5c79f54a7f5ade87423fa90aea1f1e4155296d2bc815",
+    "Nets.lean": "498a99a38d6636d4f36c86b8e117359e40073c8ce72abf0f07d5e256d0e43d29",
+    "Powers.lean": "f015bdc407966ae5a351c90cfc1ae4bc934c4ba3fae48844e8cb2aa0e09f0f8a",
+    "Probes.lean": "52c134a7da5df5f44fde146e1756983d8430b2ffae021b1cd008e012b2629601",
+    "Projection.lean": "e54e3cfff6a9bb8b02f6f44dfd816ae7d251ea1401f3e1c522b4114dfe9d15ef",
+    "Query.lean": "27afda5457c53b15dad1ce42395472fa9e06308f57440f0bfb38809a248a5fb7",
+    "Range.lean": "82153c21c40efe8088ab0e561ba7b7665b570ec260e8eb37d492dda63b8fe657",
+    "Refine.lean": "c1acb9df00e0332fb9f2766266129cce08dd9b1c4adffd607c42320c3da37077",
+    "Ridge.lean": "fe35101f903ed4476491a774f7d8d25c213e9d1fec7ea0aca6c579be2fc50ecd",
+    "Risk.lean": "4a2634158a1d63482846af898a89ad3b8155e1b0f47d7d8b9f60ef31edd910f9",
+    "Sampling.lean": "9240c52b017d4df4209808610e6c9c1d12be68af716eb33d3c780228d475b47f",
+    "Scale.lean": "a7bd76948382830d16628e5923dd261e7ca3e709fd1b5df8c08a573b0212954c",
+    "Sensitivity.lean": "f8ca6a65ea1c14713cd200e9f29fa3671cb653f629b59edf64886852de6cf7d2",
+    "Slope.lean": "144f47731375a320f3207ba179f057449c8bad9d9ed7fdc57813169b1556e1a3",
+    "Stopping.lean": "f1c09dec4f69318b9a49a48e8a3a3b644ecb534da8b8d958a2a505961ba14d7b",
+    "Tails.lean": "c0906c82f9a47cc6829c78ed11b1f4f75977110469a275d6a5035f63abe2f981",
+    "Tilt.lean": "d5db6bfad70525a8440435333e1d5367a39a77d745ac7f64539da44ee0507901",
+    "Trace.lean": "5f70d1dde28f6418fe87841ec9337722588f34d4d9fea60874a4e93487cc8ca6",
+    "Transfer.lean": "c7fe1dcc28928eed46dd56c14e4fd235ae1858f9a23e5534da0843122ac2b86f",
+    "Truncation.lean": "c3b247fb3abed68ee9d8c260fabb9168b622bba762f52da6b1411c65753eda7c",
+    "Validation.lean": "e26858437ffb271f96d31f36eb21ccbf947ec900912470b4103d3789de03599d",
+    "Walsh.lean": "ce2901581486441693d151d9fc929183a6a3444558a98b88a7d649902e0e029e"
+  },
+  "kind": "Top-level definitions, abbreviations, structures and inductive types in the companion modules",
+  "declarations": 428,
+  "dependencies": {
+    "C26.Angles.kept": [],
+    "C26.Angles.image25": [],
+    "C26.Binary.Arch": [],
+    "C26.Binary.rows": [],
+    "C26.Binary.miss": [],
+    "C26.Binary.axis": [],
+    "C26.Binary.tally": [],
+    "C26.Binary.below": [],
+    "C26.Columns.form": [],
+    "C26.Columns.Positive": [],
+    "C26.Columns.Below": [],
+    "C26.Columns.middle": [],
+    "C26.Columns.Valid": [],
+    "C26.Columns.answer": [],
+    "C26.Columns.gram": [],
+    "C26.Columns.plane": [
+      "propext"
+    ],
+    "C26.Columns.query": [
+      "propext"
+    ],
+    "C26.Columns.data": [
+      "propext"
+    ],
+    "C26.Columns.trace": [],
+    "C26.Columns.Projector": [],
+    "C26.Columns.Basis": [],
+    "C26.Columns.Spectrum": [],
+    "C26.Columns.Singular": [],
+    "C26.Columns.update": [],
+    "C26.Columns.Box": [],
+    "C26.CoreSketch.Frame": [],
+    "C26.CoreSketch.cell": [],
+    "C26.CoreSketch.error": [],
+    "C26.CoreSketch.sketch": [],
+    "C26.CoreSketch.extra": [],
+    "C26.CoreSketch.Average": [],
+    "C26.CoreSketch.Moment": [],
+    "C26.CoreSketch.risk": [],
+    "C26.CoreSketch.outer": [],
+    "C26.Coverage.Alphabet": [],
+    "C26.Coverage.words": [],
+    "C26.Coverage.deal": [],
+    "C26.Coverage.factorial": [],
+    "C26.Coverage.covers": [],
+    "C26.Coverage.tally": [],
+    "C26.Coverage.miss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Coverage.missing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Coverage.anyMiss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Coverage.axis": [],
+    "C26.Coverage.readAxis": [],
+    "C26.Coverage.band": [],
+    "C26.Coverage.witness": [],
+    "C26.Coverage.action": [],
+    "C26.Coverage.coordinate": [],
+    "C26.Design.tickets": [],
+    "C26.Design.bin": [],
+    "C26.Design.visits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Design.scan": [],
+    "C26.Design.pair": [],
+    "C26.Design.lottery": [],
+    "C26.Design.fifteenRows": [],
+    "C26.Design.scheme": [],
+    "C26.Deviation.Average": [],
+    "C26.Deviation.uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Deviation.iid": [],
+    "C26.Deviation.tilt": [],
+    "C26.Deviation.bad": [],
+    "C26.Dimension.Row": [],
+    "C26.Dimension.mix": [],
+    "C26.Dimension.Linear": [],
+    "C26.Dimension.pad": [
+      "propext"
+    ],
+    "C26.Dimension.Nonzero": [],
+    "C26.Dimension.eliminate": [
+      "propext"
+    ],
+    "C26.Dimension.total": [
+      "propext"
+    ],
+    "C26.Dimension.right": [
+      "propext"
+    ],
+    "C26.Dimension.perp": [
+      "propext"
+    ],
+    "C26.Dimension.column": [
+      "propext"
+    ],
+    "C26.Dimension.energy": [
+      "propext"
+    ],
+    "C26.Dimension.PreservesAll": [
+      "propext"
+    ],
+    "C26.Energy.Vec": [],
+    "C26.Energy.Matrix": [],
+    "C26.Energy.total": [],
+    "C26.Energy.cons": [
+      "propext"
+    ],
+    "C26.Energy.sum": [
+      "propext"
+    ],
+    "C26.Energy.dot": [
+      "propext"
+    ],
+    "C26.Energy.sq": [
+      "propext"
+    ],
+    "C26.Energy.act": [
+      "propext"
+    ],
+    "C26.Energy.frob": [
+      "propext"
+    ],
+    "C26.Energy.mean": [
+      "propext"
+    ],
+    "C26.Energy.Peak": [
+      "propext"
+    ],
+    "C26.Energy.diag": [],
+    "C26.Energy.bands": [
+      "propext"
+    ],
+    "C26.Energy.Preserves": [
+      "propext"
+    ],
+    "C26.Energy.Frame": [
+      "propext"
+    ],
+    "C26.Energy.tailMatrix": [
+      "propext"
+    ],
+    "C26.Energy.undo": [
+      "propext"
+    ],
+    "C26.Energy.spectrum": [],
+    "C26.Energy.positiveCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Energy.stable": [],
+    "C26.Fit.Vec": [],
+    "C26.Fit.Mat": [],
+    "C26.Fit.total": [],
+    "C26.Fit.dot": [],
+    "C26.Fit.sq": [],
+    "C26.Fit.sub": [],
+    "C26.Fit.mix": [],
+    "C26.Fit.mv": [],
+    "C26.Fit.tr": [],
+    "C26.Fit.loss": [],
+    "C26.Fit.Orthonormal": [],
+    "C26.Fit.Factor": [],
+    "C26.Fit.Onto": [],
+    "C26.Fit.residual": [],
+    "C26.Fit.Minimizes": [],
+    "C26.Fit.Normal": [],
+    "C26.Fit.along": [],
+    "C26.Fit.across": [],
+    "C26.Fit.two": [],
+    "C26.Fit.estimate": [],
+    "C26.Fit.floorLoss": [],
+    "C26.Fit.duplicate": [],
+    "C26.Fit.BestPair": [],
+    "C26.Fit.Shortest": [],
+    "C26.Formalization.total": [],
+    "C26.Formalization.Probe": [],
+    "C26.Formalization.flip": [],
+    "C26.Formalization.ensemble": [],
+    "C26.Formalization.sign": [],
+    "C26.Formalization.Edge": [],
+    "C26.Formalization.chi": [],
+    "C26.Formalization.Covers": [],
+    "C26.Formalization.mixed": [],
+    "C26.Formalization.probe": [],
+    "C26.Formalization.hits": [],
+    "C26.Formalization.triangle": [],
+    "C26.Fourth.fair": [],
+    "C26.Fourth.powerSum": [],
+    "C26.Fourth.Ticket": [],
+    "C26.Fourth.tickets": [],
+    "C26.Fourth.sign": [],
+    "C26.Fourth.last": [],
+    "C26.Fourth.output": [],
+    "C26.Fourth.Omit": [],
+    "C26.Fourth.readThree": [],
+    "C26.Fourth.multiplicity": [],
+    "C26.Fourth.census": [],
+    "C26.Fourth.total": [],
+    "C26.Fourth.rowSum": [],
+    "C26.Fourth.Linear": [],
+    "C26.Fourth.average": [],
+    "C26.Fourth.copyValue": [],
+    "C26.Fourth.hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Holdout.InverseFit": [],
+    "C26.Holdout.Centered": [],
+    "C26.Holdout.White": [],
+    "C26.Holdout.Iterated": [],
+    "C26.Holdout.factor": [],
+    "C26.Holdout.plan": [],
+    "C26.Holdout.shifted": [],
+    "C26.Holdout.solve": [],
+    "C26.Holdout.coord": [],
+    "C26.Holdout.rate": [],
+    "C26.Holdout.errorEnergy": [],
+    "C26.Leverage.Embeds": [],
+    "C26.Leverage.ColumnBounds": [],
+    "C26.Leverage.Safe": [],
+    "C26.Leverage.prob": [],
+    "C26.Leverage.Law": [],
+    "C26.Leverage.direct": [],
+    "C26.Leverage.compressed": [],
+    "C26.Locations.pairs": [],
+    "C26.Locations.one": [],
+    "C26.Locations.someFail": [],
+    "C26.Locations.centered": [],
+    "C26.Locations.project": [],
+    "C26.Median.inside": [],
+    "C26.Median.middle": [],
+    "C26.Median.reading": [],
+    "C26.Nets.Separated": [],
+    "C26.Nets.Covers": [],
+    "C26.Nets.delta": [],
+    "C26.Nets.band": [],
+    "C26.Powers.diag": [],
+    "C26.Powers.System": [],
+    "C26.Powers.passes": [],
+    "C26.Powers.Same": [],
+    "C26.Powers.block": [],
+    "C26.Powers.work": [],
+    "C26.Powers.T": [],
+    "C26.Powers.D": [],
+    "C26.Powers.storage": [],
+    "C26.Powers.ch": [],
+    "C26.Powers.gram": [],
+    "C26.Powers.Krylov": [],
+    "C26.Powers.filtered": [],
+    "C26.Powers.onSet": [],
+    "C26.Powers.offSet": [],
+    "C26.Powers.trial": [],
+    "C26.Powers.coords": [],
+    "C26.Probes.signs": [],
+    "C26.Probes.coordinates": [],
+    "C26.Probes.characteristic": [],
+    "C26.Probes.Eigen": [],
+    "C26.Projection.energy": [],
+    "C26.Projection.part": [],
+    "C26.Projection.effective": [],
+    "C26.Projection.traceList": [],
+    "C26.Projection.score": [],
+    "C26.Projection.rate": [],
+    "C26.Projection.data": [],
+    "C26.Projection.sample": [],
+    "C26.Projection.project": [],
+    "C26.Projection.residualRows": [],
+    "C26.Projection.cost": [],
+    "C26.Projection.captured": [],
+    "C26.Projection.Diagonal": [],
+    "C26.Projection.selector": [],
+    "C26.Projection.inner": [],
+    "C26.Projection.blend": [],
+    "C26.Projection.plus": [],
+    "C26.Projection.high": [
+      "propext"
+    ],
+    "C26.Projection.spike": [
+      "propext"
+    ],
+    "C26.Projection.values": [
+      "propext"
+    ],
+    "C26.Projection.first": [
+      "propext"
+    ],
+    "C26.Projection.identityMatrix": [],
+    "C26.Query.Tree": [],
+    "C26.Query.run": [],
+    "C26.Query.history": [],
+    "C26.Query.path": [],
+    "C26.Query.guess": [],
+    "C26.Query.count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Query.hitCount": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Query.Within": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Query.win": [],
+    "C26.Query.wins": [],
+    "C26.Query.successes": [],
+    "C26.Query.Uniform": [],
+    "C26.Query.joint": [],
+    "C26.Query.exposure": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Range.coordinates": [],
+    "C26.Range.difference": [],
+    "C26.Range.err": [],
+    "C26.Range.lost": [],
+    "C26.Range.Upper": [],
+    "C26.Range.pair": [
+      "propext"
+    ],
+    "C26.Range.diag": [
+      "propext"
+    ],
+    "C26.Range.column": [
+      "propext"
+    ],
+    "C26.Range.row": [
+      "propext"
+    ],
+    "C26.Range.slots": [],
+    "C26.Range.blocks": [],
+    "C26.Range.Hits": [],
+    "C26.Range.leak": [],
+    "C26.Range.trial": [],
+    "C26.Range.tailMap": [],
+    "C26.Range.Contains": [],
+    "C26.Refine.Inverse": [],
+    "C26.Refine.gram": [],
+    "C26.Refine.correction": [],
+    "C26.Refine.action": [],
+    "C26.Refine.Bounds": [],
+    "C26.Refine.slack": [],
+    "C26.Refine.remainder": [],
+    "C26.Refine.sequence": [],
+    "C26.Refine.column": [],
+    "C26.Refine.answer": [],
+    "C26.Refine.sketch": [],
+    "C26.Refine.ident": [],
+    "C26.Ridge.memory": [],
+    "C26.Ridge.accumulate": [],
+    "C26.Ridge.positive": [],
+    "C26.Ridge.grad": [],
+    "C26.Ridge.testColumn": [],
+    "C26.Ridge.H": [],
+    "C26.Ridge.cost": [],
+    "C26.Ridge.tail": [],
+    "C26.Ridge.append": [
+      "propext"
+    ],
+    "C26.Ridge.Bound": [],
+    "C26.Ridge.table": [],
+    "C26.Ridge.inv": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Ridge.score": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Ridge.penalty": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Ridge.Blocks": [],
+    "C26.Ridge.embed": [],
+    "C26.Ridge.adjoint": [],
+    "C26.Ridge.block_dot": [],
+    "C26.Ridge.block_mix": [],
+    "C26.Ridge.project": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Ridge.Spectral": [],
+    "C26.Ridge.replicas": [],
+    "C26.Risk.target": [],
+    "C26.Risk.loss": [],
+    "C26.Risk.bit": [],
+    "C26.Risk.Solver": [],
+    "C26.Risk.estimate": [],
+    "C26.Risk.decode": [],
+    "C26.Risk.predict": [],
+    "C26.Risk.accept": [],
+    "C26.Risk.Bounded": [],
+    "C26.Risk.Law": [],
+    "C26.Sampling.mean": [],
+    "C26.Sampling.productMean": [],
+    "C26.Sampling.err": [],
+    "C26.Sampling.energy": [],
+    "C26.Sampling.empirical": [],
+    "C26.Sampling.cells": [],
+    "C26.Sampling.rowMatrix": [],
+    "C26.Sampling.excess": [],
+    "C26.Scale.coeffEnergy": [],
+    "C26.Scale.predEnergy": [],
+    "C26.Scale.Table": [],
+    "C26.Scale.gram": [],
+    "C26.Scale.det": [],
+    "C26.Scale.file": [],
+    "C26.Scale.flat": [],
+    "C26.Scale.Nearest": [],
+    "C26.Scale.Rounds": [],
+    "C26.Scale.area": [],
+    "C26.Scale.prediction": [],
+    "C26.Scale.residual": [],
+    "C26.Scale.loss": [],
+    "C26.Scale.distSq": [],
+    "C26.Sensitivity.axis": [],
+    "C26.Sensitivity.Drops": [],
+    "C26.Sensitivity.energy": [],
+    "C26.Sensitivity.words": [],
+    "C26.Sensitivity.failed": [],
+    "C26.Sensitivity.misses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Sensitivity.entry": [],
+    "C26.Sensitivity.multiplier": [],
+    "C26.Sensitivity.feasible": [],
+    "C26.Sensitivity.pairBudget": [],
+    "C26.Sensitivity.mixture": [],
+    "C26.Slope.draw": [],
+    "C26.Slope.objective": [],
+    "C26.Slope.words": [],
+    "C26.Slope.flipBoth": [],
+    "C26.Slope.answer": [],
+    "C26.Slope.select": [],
+    "C26.Slope.noneWin": [],
+    "C26.Stopping.risk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Stopping.report": [],
+    "C26.Tails.trial": [],
+    "C26.Tails.coefficient": [],
+    "C26.Tails.tilt": [],
+    "C26.Tails.FullRows": [],
+    "C26.Tails.Column": [],
+    "C26.Tails.Removed": [],
+    "C26.Tails.Mean": [],
+    "C26.Tails.Isotropic": [],
+    "C26.Tails.leakage": [],
+    "C26.Tails.RadialLaw": [],
+    "C26.Tails.Positive": [],
+    "C26.Tails.flag": [],
+    "C26.Tails.Decay": [],
+    "C26.Tilt.upper": [],
+    "C26.Tilt.lower": [],
+    "C26.Tilt.Exponential": [],
+    "C26.Trace.Vec": [],
+    "C26.Trace.Matrix": [],
+    "C26.Trace.total": [],
+    "C26.Trace.sum": [],
+    "C26.Trace.unit": [],
+    "C26.Trace.cross": [],
+    "C26.Trace.probe": [],
+    "C26.Trace.tr": [],
+    "C26.Trace.transpose": [],
+    "C26.Trace.symmetricPart": [],
+    "C26.Trace.skewPart": [],
+    "C26.Trace.plus": [],
+    "C26.Trace.Reader": [],
+    "C26.Trace.Linear": [],
+    "C26.Trace.flip": [],
+    "C26.Trace.trial": [],
+    "C26.Trace.signs": [],
+    "C26.Transfer.compose": [],
+    "C26.Transfer.Band": [],
+    "C26.Transfer.Embeds": [],
+    "C26.Transfer.OnColumns": [],
+    "C26.Transfer.row": [],
+    "C26.Transfer.original": [],
+    "C26.Transfer.sketched": [],
+    "C26.Transfer.perturb": [],
+    "C26.Transfer.gram": [],
+    "C26.Transfer.energy": [],
+    "C26.Transfer.Eigen": [],
+    "C26.Transfer.Triple": [],
+    "C26.Transfer.rootMap": [],
+    "C26.Truncation.Certified": [],
+    "C26.Truncation.pick": [],
+    "C26.Truncation.Spectrum": [],
+    "C26.Truncation.chosen": [],
+    "C26.Truncation.Best": [],
+    "C26.Truncation.three": [
+      "propext"
+    ],
+    "C26.Truncation.display": [
+      "propext"
+    ],
+    "C26.Truncation.sides": [
+      "propext"
+    ],
+    "C26.Truncation.keepOne": [
+      "propext"
+    ],
+    "C26.Truncation.sample": [
+      "propext"
+    ],
+    "C26.Truncation.Sharp": [],
+    "C26.Truncation.saved": [],
+    "C26.Truncation.center": [],
+    "C26.Truncation.IsMean": [],
+    "C26.Truncation.covariance": [],
+    "C26.Truncation.weight": [],
+    "C26.Truncation.closeColumns": [
+      "propext"
+    ],
+    "C26.Truncation.sums": [],
+    "C26.Truncation.scatter": [],
+    "C26.Truncation.Factored": [],
+    "C26.Validation.indicator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.Validation.mass": [],
+    "C26.Validation.estimate": [],
+    "C26.Validation.effective": [],
+    "C26.Walsh.Word": [],
+    "C26.Walsh.Signal": [],
+    "C26.Walsh.half": [],
+    "C26.Walsh.fuse": [
+      "propext"
+    ],
+    "C26.Walsh.transform": [
+      "propext"
+    ],
+    "C26.Walsh.energy": [],
+    "C26.Walsh.addresses": [],
+    "C26.Walsh.work": [],
+    "C26.Walsh.first": [],
+    "C26.Walsh.spike": [
+      "propext"
+    ],
+    "C26.Walsh.signedColumn": [
+      "propext"
+    ],
+    "C26.Walsh.readings": [],
+    "C26.Walsh.axis": [],
+    "C26.Walsh.neighbor": [],
+    "C26.Walsh.failures": [],
+    "C26.Walsh.ceiling": [],
+    "C26.Walsh.table": [],
+    "C26.Walsh.character": [
+      "propext"
+    ],
+    "C26.Walsh.change": [
+      "propext"
+    ],
+    "C26.Walsh.relabel": [
+      "propext"
+    ],
+    "C26.Walsh.fair": [
+      "propext"
+    ],
+    "C26.Walsh.rowValue": []
+  }
+}

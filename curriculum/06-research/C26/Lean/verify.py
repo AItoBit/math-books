@@ -85,7 +85,7 @@ proof = re.compile(r"^\*\*(Proof|Solution)\.\*\* ", re.M)
 events = sorted((m.start(), k, m) for k, regex in enumerate([label, proof, public])
                 for m in regex.finditer(raw))
 ids = [(ch, n) for ch in range(1, 61)
-       for n in range(1, {1: 10, 2: 14, 3: 16, 4: 16, 33: 46, 10: 10, 11: 12, 12: 14, 13: 28, 14: 15, 15: 32, 16: 21, 17: 22, 18: 32, 19: 22, 20: 61, 21: 71, 23: 6, 47: 36, 50: 64, 52: 7, 54: 7, 55: 8, 60: 7, 48: 20, 49: 28, 51: 6, 53: 8, 56: 6, 58: 7, 59: 7}.get(ch, 5))]
+       for n in range(1, {1: 10, 2: 14, 3: 16, 4: 16, 5: 16, 6: 15, 7: 12, 8: 8, 9: 8, 10: 14, 33: 46, 11: 12, 12: 14, 13: 33, 14: 15, 15: 32, 16: 21, 17: 22, 18: 32, 19: 24, 20: 63, 21: 71, 22: 17, 23: 11, 24: 9, 47: 41, 50: 64, 52: 7, 54: 7, 55: 8, 60: 7, 48: 20, 49: 32, 51: 6, 53: 8, 56: 6, 58: 7, 59: 7}.get(ch, 5))]
 check(len(events) == 3*len(ids), f"Expected {len(ids)} numbered arguments")
 numbered = {}
 for j, item in enumerate(ids):

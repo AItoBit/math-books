@@ -4,9 +4,13 @@
 
 This draft extends the sign census in [PR #89](https://github.com/AItoBit/math-books/pull/89) and the coverage calculation in [PR #112](https://github.com/AItoBit/math-books/pull/112). The edition from [PR #88](https://github.com/AItoBit/math-books/pull/88) is available alongside it as [Sketches, solvers and spectral estimates](../C26-sketches/). This review tracks the canonical manuscript.
 
+## Reading the verification records
+
+The formal checks cover 821 inline theorems and 1,277 public companion theorems. Separate reports record axiom dependencies of [175 book definitions](Lean/definitions.json) and [428 companion definitions](Lean/lab-definitions.json). The [first reading](Lean/background.tsv) distinguishes established implications, definitions, examples and outstanding claims. Each row gives the source location and the reason for its classification.
+
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 744 numbered arguments with the formal statements in Chapters 1–60. Several of these proofs take mathematical facts as inputs. The table records scope and points to further arguments where an early proof established only a special case. A complete inventory and review of the unnumbered arguments remain open.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 821 numbered arguments with the formal statements in Chapters 1–60. Several of these proofs take mathematical facts as inputs. The table records scope and points to further arguments where an early proof established only a special case. Each unnumbered passage has a first reading. A review of individual claims and their assumptions remains open.
 
 The book proves the real fair-sign upper tail by Gaussian averaging and the lower tail by a recurrence for exact real moments. Both estimates hold on the same probability space. The companion also keeps a finite-average proof using an ordered field, an Archimedean property and the exponential laws.
 
@@ -51,7 +55,7 @@ Theorems 14.5–14.7 prove the scalar concentration and the simultaneous logarit
 
 The uniform law is normalized counting measure. The fixed-frame proof checks the real scaling, the mean-one reading and both inclusive tails. The quarter-net argument compares all directions on the same row sample. The product-measure proof checks measurability of the sampled row tuple and the uniform failure event, and bounds every fiber over the good first-stage set. Choosing the smaller deterministic row budget gives the final failure bound γ+(1−γ)β. The sharpened half-net budget uses 128/49 times the logarithm and keeps the same sign draw for every test.
 
-The B4 layout uses separate margins for prose and Lean listings. The print source and code share the page, so a long proof may continue across a page turn.
+The 10 by 15 inch layout uses separate margins for prose and Lean listings. The print source and code share the page, so a long proof may continue across a page turn.
 
 ## Chapter 16 · Row deletion on the column space
 
@@ -134,14 +138,14 @@ Take at least two directions and a positive number of copies of each. The draws 
 
 The risk parameter lies strictly between zero and one. The lower embedding inequality must hold for all vectors on each good outcome, with distortion strictly below one. When the rank is at least the square of the risk odds, the sample size is at least one quarter of the rank times its natural logarithm. A sample can cover all coordinates and still distort lengths.
 
-The [background passage table](Lean/Chapter21.tsv) locates the chapter's eight definitional passages, its figure and 26 further passages. It records an author's comparison. A paragraph may contain several mathematical claims. The current inventory of the whole manuscript contains 2,262 paragraphs, of which 674 lie outside headings, numbered claims and their arguments. Those counts provide a review queue. They do not measure semantic coverage.
+The [background passage table](Lean/Chapter21.tsv) locates the chapter's eight definitional passages, its figure and 26 further passages. It records an author's comparison. A paragraph may contain several mathematical claims. The manuscript contains 2,953 indexed passages. Of these, 740 paragraphs and 20 figures lie outside the numbered arguments and headings.
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 744 inline and 1277 public companion declarations.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 821 inline and 1277 public companion declarations.
 - The rendered PDF has 350 pages against a target of 350 and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
-- The profile sets body text at about 11.55 points and code at about 8.53 points. A rendering check at 288 dpi found visible ink for all 8,260 underscores in the extracted text.
+- The profile sets body text at about 11.55 points and code at about 8.53 points. A rendering check at 288 dpi found visible ink for all 12,596 underscores in the extracted text.
 - The manifest records SHA-256 hashes of the primary editions. The companion audit includes a separate hash for each module.
 
 ## Chapter 12 proof dependencies
@@ -184,4 +188,8 @@ These findings delimit the work still needed for an exact book-wide coverage fig
 
 ## Outstanding work
 
-The [paragraph index](Lean/passages.tsv) records 2,612 passages. The [background table](Lean/background.tsv) gives individual notes for 119. Another 618 paragraphs and captions await review. Fourteen exercises have both hints explicitly labelled. Review the other 121 and check the remaining claims against the actual Lean hypotheses before final approval.
+The [paragraph index](Lean/passages.tsv) records 2,953 passages. Read the [760 first-pass notes](Lean/background.tsv) alongside the manuscript. Among these, 121 passages have partial support. One poses a research question about data-dependent selection. Review each assumption against the full argument, especially where a formal proof establishes only a special case. All 154 exercises have two explicit hints and a worked solution.
+
+The subject index associates block Krylov space with Chapter 42. The construction is in Chapter 36. Chapter 42 discusses one-pass regression. Correct the index at the next synchronized build.
+
+The [reference list](Lean/references.json) records the metadata for 25 sources. A citation requires a separate check that the theorem applies under the hypotheses used here.

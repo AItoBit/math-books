@@ -12,6 +12,7 @@ def check(src):
     imports = ["Std"]
     if book == "C26":
         imports += [
+            "Mathlib.Probability.Independence.Integration",
             "Mathlib.Analysis.InnerProductSpace.SingularValues",
             "Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho",
             "Mathlib.Analysis.SpecialFunctions.ImproperIntegrals",

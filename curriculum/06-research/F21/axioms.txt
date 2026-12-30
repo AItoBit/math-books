@@ -1,8 +1,8 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-F21.lean   SHA256 5d4e685c10794a81e233607d9e115a56dbfa97a25c7488956b0a719ca3acda61
+F21.lean   SHA256 b86345715287c892c57a5337045c24c651ca2e44f34d2703a9336537fc210426
 Lean documentation mode: Verso
-Checked declarations: 24
-Observed dependencies: Quot.sound, propext
+Checked declarations: 149
+Observed dependencies: Classical.choice, Quot.sound, propext
 
 'F21.six_histories' does not depend on any axioms
 'F21.capacity' depends on axioms: [propext, Quot.sound]
@@ -12,19 +12,144 @@ Observed dependencies: Quot.sound, propext
 'F21.finite_kraft' depends on axioms: [propext, Quot.sound]
 'F21.full_example' does not depend on any axioms
 'F21.early_bill' does not depend on any axioms
+'F21.unused_capacity' depends on axioms: [propext, Quot.sound]
+'F21.unresolved_fork' does not depend on any axioms
 'F21.first_step' depends on axioms: [propext]
 'F21.correct_bits' depends on axioms: [propext, Quot.sound]
 'F21.prediction_count' depends on axioms: [propext]
 'F21.prediction_budget' depends on axioms: [propext]
 'F21.caught_iff' depends on axioms: [propext, Quot.sound]
 'F21.retrospective' depends on axioms: [propext, Quot.sound]
+'F21.clashing_forecasts' depends on axioms: [propext, Quot.sound]
 'F21.maximal_bound' depends on axioms: [propext]
 'F21.opening' does not depend on any axioms
 'F21.stake_fair' does not depend on any axioms
 'F21.sharp_eight' does not depend on any axioms
+'F21.unreachable_target' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F21.same_count' depends on axioms: [propext]
 'F21.crossing_budget' depends on axioms: [propext]
 'F21.crossing_bill' depends on axioms: [propext, Quot.sound]
 'F21.price' depends on axioms: [propext]
 'F21.fair_price' depends on axioms: [propext]
 'F21.payoff' depends on axioms: [propext]
+'F21.add_payouts' depends on axioms: [propext]
+'F21.rings_join' depends on axioms: [propext]
+'F21.hits_join' depends on axioms: [propext, Quot.sound]
+'F21.rings_flip' depends on axioms: [propext]
+'F21.complement_count' depends on axioms: [propext, Quot.sound]
+'F21.delayed_decision' depends on axioms: [propext]
+'F21.meet_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.seen_later' depends on axioms: [propext, Quot.sound]
+'F21.seen_rings' depends on axioms: [propext]
+'F21.rings_seen' depends on axioms: [propext, Quot.sound]
+'F21.finite_witness' depends on axioms: [propext, Quot.sound]
+'F21.arbitrarily_late' depends on axioms: [propext]
+'F21.common_time' depends on axioms: [propext, Quot.sound]
+'F21.double_hits' depends on axioms: [propext, Quot.sound]
+'F21.refine_hits' depends on axioms: [propext, Quot.sound]
+'F21.one_budget_check' depends on axioms: [propext, Quot.sound]
+'F21.separated_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.horizon_price' depends on axioms: [propext, Quot.sound]
+'F21.screen_safe' depends on axioms: [propext, Quot.sound]
+'F21.screen_pass' depends on axioms: [propext, Quot.sound]
+'F21.filtered_safe' depends on axioms: [propext, Quot.sound]
+'F21.remaining_slot' depends on axioms: [propext, Quot.sound]
+'F21.route' does not depend on any axioms
+'F21.universal_criterion' does not depend on any axioms
+'F21.nested_smaller' depends on axioms: [propext, Quot.sound]
+'F21.nested_capture' does not depend on any axioms
+'F21.permanent_escape' does not depend on any axioms
+'F21.incidence' depends on axioms: [propext, Quot.sound]
+'F21.incidence_budget' depends on axioms: [propext, Quot.sound]
+'F21.warnings_example' does not depend on any axioms
+'F21.small_crowd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.second_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.fourth_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.fourth_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.alternating_walk' depends on axioms: [propext, Quot.sound]
+'F21.alternating_fails' depends on axioms: [propext, Quot.sound]
+'F21.fourth_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.avoids_image' does not depend on any axioms
+'F21.pull_composition' does not depend on any axioms
+'F21.free_positions' depends on axioms: [propext]
+'F21.repeat_caught' depends on axioms: [propext, Quot.sound]
+'F21.constants_price' depends on axioms: [propext, Quot.sound]
+'F21.select_twice' does not depend on any axioms
+'F21.synchronized_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.rising_capital' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.fleeting' depends on axioms: [propext, Quot.sound]
+'F21.bounded_accounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.too_fine' depends on axioms: [propext, Quot.sound]
+'F21.eligible_slot' depends on axioms: [propext, Quot.sound]
+'F21.split_price' depends on axioms: [propext, Quot.sound]
+'F21.wrong_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.all_fine' depends on axioms: [propext, Quot.sound]
+'F21.combine_costs' depends on axioms: [propext, Quot.sound]
+'F21.lower_transfer' depends on axioms: [propext, Quot.sound]
+'F21.invariant' depends on axioms: [propext, Quot.sound]
+'F21.short_inputs' depends on axioms: [propext, Quot.sound]
+'F21.no_global_header' depends on axioms: [propext, Quot.sound]
+'F21.common_overhead' depends on axioms: [propext, Quot.sound]
+'F21.shorts_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.savings_break_bound' depends on axioms: [propext, Quot.sound]
+'F21.coding_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.saving_margin' depends on axioms: [propext, Quot.sound]
+'F21.saturated_subtraction' does not depend on any axioms
+'F21.translate_deficit' depends on axioms: [propext, Quot.sound]
+'F21.ladder_cost' depends on axioms: [propext, Quot.sound]
+'F21.price_below_mass' depends on axioms: [propext, Quot.sound]
+'F21.eighth_example' does not depend on any axioms
+'F21.two_ladders' depends on axioms: [propext, Quot.sound]
+'F21.no_unseen' depends on axioms: [propext, Quot.sound]
+'F21.no_short_unseen' depends on axioms: [propext, Quot.sound]
+'F21.missing_output_transfer' does not depend on any axioms
+'F21.inclusive_endpoint' does not depend on any axioms
+'F21.two_unseen' depends on axioms: [propext, Quot.sound]
+'F21.tail_chain' depends on axioms: [propext]
+'F21.included_tail' depends on axioms: [propext, Quot.sound]
+'F21.unmatched_tails' does not depend on any axioms
+'F21.retime' does not depend on any axioms
+'F21.tail_precision' depends on axioms: [propext, Quot.sound]
+'F21.price_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.empty_level' does not depend on any axioms
+'F21.shared_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.simulate_chain' does not depend on any axioms
+'F21.simulate_avoids' does not depend on any axioms
+'F21.oracle_predicts' depends on axioms: [propext, Quot.sound]
+'F21.double_flip' depends on axioms: [propext, Quot.sound]
+'F21.cancel_mask' depends on axioms: [propext, Quot.sound]
+'F21.extract_pair' depends on axioms: [propext, Quot.sound]
+'F21.reassemble' depends on axioms: [propext, Quot.sound]
+'F21.section_capture' does not depend on any axioms
+'F21.section_tail' depends on axioms: [propext, Quot.sound]
+'F21.diagonal_catches' depends on axioms: [propext, Quot.sound]
+'F21.diagonal_price' depends on axioms: [propext]
+'F21.weave_equal' depends on axioms: [propext, Quot.sound]
+'F21.change_origin' depends on axioms: [Quot.sound]
+'F21.parse_failures' depends on axioms: [Quot.sound]
+'F21.visits_late' depends on axioms: [propext, Quot.sound]
+'F21.late_only' depends on axioms: [propext]
+'F21.shorten_parse' does not depend on any axioms
+'F21.fiber_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.pull_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.random_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F21.right_inverse' depends on axioms: [Quot.sound]
+'F21.unique_seed' depends on axioms: [Quot.sound]
+'F21.seed_criterion' depends on axioms: [Quot.sound]
+'F21.retained_bits' depends on axioms: [propext, Quot.sound]
+'F21.dilution_bounds' does not depend on any axioms
+'F21.block_endpoint' depends on axioms: [propext]
+'F21.bounded_deletion' depends on axioms: [propext, Quot.sound]
+'F21.split_weight' depends on axioms: [propext]
+'F21.surviving_terms' depends on axioms: [propext, Quot.sound]
+'F21.likelihood_example' does not depend on any axioms
+'F21.rescale_price' depends on axioms: [propext]
+'F21.atom_escapes' does not depend on any axioms
+'F21.weight_append' depends on axioms: [propext]
+'F21.weight_rotate' depends on axioms: [propext]
+'F21.trivial_transfer' depends on axioms: [propext, Quot.sound]
+'F21.economical_output' does not depend on any axioms
+'F21.incompatible_extremes' depends on axioms: [propext, Quot.sound]
+'F21.same_randoms' does not depend on any axioms
+'F21.self_observation' does not depend on any axioms
+'F21.recode_trivial' depends on axioms: [propext, Quot.sound]

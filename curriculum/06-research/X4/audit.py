@@ -1,0 +1,75 @@
+"""Check the exact manuscript, all proof dependencies and the reading copies."""
+from publish import *
+from collections import Counter
+from urllib.parse import unquote
+import posixpath
+lean=os.environ.get("LEAN","lean")
+theorems=[]
+cat=None
+for i,l in enumerate(src.splitlines(),1):
+    if l.startswith('namespace X4.'):cat=l.split()[1]
+    if l.startswith('theorem '):theorems.append((cat+'.'+l.split()[1],i))
+def check():
+    version=sp.check_output([lean,'--version'],encoding='utf-8').strip()
+    assert 'version 4.36.0,' in version
+    commands=re.sub(r'/-!.*?-/','',src,flags=re.S)
+    assert not re.search(r'\b(sorry|admit|axiom|native_decide|unsafe|sorryAx)\b',commands)
+    cmd=[lean,'-Ddoc.verso=true','-DwarningAsError=true']
+    sp.run(cmd+['X4.lean'],check=True)
+    queries='\n'.join('#print axioms '+n for n,_ in theorems)
+    proc=sp.run(cmd+['--stdin'],input=src+'\n'+queries+'\n',encoding='utf-8',stdout=sp.PIPE)
+    if proc.returncode: print(proc.stdout[-2000:]);proc.check_returncode()
+    result=proc.stdout.strip()
+    report=re.findall(r"^'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])$",result,re.M)
+    assert [r[0] for r in report]==[n for n,_ in theorems],result[:900]
+    used={a.strip() for _,ax in report for a in ax.split(',') if a}
+    assert used <= {'propext','Classical.choice','Quot.sound'}
+    put('axioms.txt',f"{version}\nX4.lean   SHA256 {digest('X4.lean')}\nLean documentation mode: Verso\nChecked declarations: {len(report)}\nObserved dependencies: {', '.join(sorted(used)) or 'none'}\n\n{result}")
+    print(version,len(report),sorted(used))
+def verify():
+    assert digest('X4.lean') in get('axioms.txt')
+    ex,solutions=[re.findall(r'^\*'+k+r' (\d+\.\d+)',src,re.M) for k in ('Exercise','Solution')]
+    assert Counter(ex)==Counter(solutions) and len(ex)==len(set(ex))==src.count('*Hint.*')
+    with pymupdf.open('X4.pdf') as pdf:
+        pages=len(pdf)
+        assert pages==450,pages
+        toc=[(t,p) for depth,t,p in pdf.get_toc() if depth==1]
+        texts=[p.get_text() for p in pdf]
+        assert all(len(t.strip())>25 and '??' not in t and '\ufffd' not in t for t in texts)
+        assert all(0<=a['page']<pages for p in pdf for a in p.get_links() if a['kind']==1)
+        origins={s:n for s,n in toc}
+        assert all(t in origins for _,t in chaps)
+        print('PDF',pages,len(toc),'top-level entries')
+        proofs=['# X4 · Proof index','','The Lean chapters check the claims in the declarations at the indicated lines. Chapters 1–36 also use mathematical arguments and imported results outside these checks. See [the complete axiom report](axioms.txt).','','| Checked declaration | Source | PDF |','| --- | ---: | ---: |']
+        for n,l in theorems:
+            key=n.split('.')[-1]
+            k=next(i for i,t in enumerate(texts,1) if 'theorem '+key+' ' in t.replace('\n',' '))
+            proofs.append(f'| '+chr(96)+n+chr(96)+f' | [L{l}](X4.lean#L{l}) | [{k}](X4.pdf#page={k}) |')
+        put('proofs.md','\n'.join(proofs))
+    with zipfile.ZipFile('X4.epub') as z:
+        ids={}
+        links=[]
+        maths=0
+        for p in z.namelist():
+            if p.endswith('.xhtml'):
+                doc=ET.fromstring(z.read(p))
+                ids[p]={e.attrib['id'] for e in doc.iter() if 'id' in e.attrib}
+                maths+=len(list(doc.iter('{http://www.w3.org/1998/Math/MathML}math')))
+                for e in doc.iter('{http://www.w3.org/1999/xhtml}a'):
+                    u=e.get('href','')
+                    if u and not u.startswith(('https:','http:')):
+                        file,_,anchor=u.partition('#')
+                        dest=posixpath.normpath(posixpath.join(posixpath.dirname(p),unquote(file))) if file else p
+                        links.append((dest,anchor))
+        bad=[(p,x) for p,x in links if p not in ids or x and x not in ids[p]]
+        assert not bad,bad[:6]
+    html=get('X4.html')
+    assert all('id="r'+i+'"' in html for i,t in chaps)
+    assert html.count('<math ')==maths
+    info={'code':'X4','title':'Geometric Langlands','status':'draft','language':'en','prerequisites':['X2','X3','A12'],'target_pdf_pages':450,'pdf_pages':pages,'chapters':len(chaps),'exercises':len(ex),'solutions':len(solutions),'checked_declarations':len(theorems),'references':len(re.findall(r' \[Source\]\(https://',src)),'epub_mathml':maths,'epub_links':len(links),'sha256':{f:digest(f) for f in ['X4.lean','X4.pdf','X4.epub','X4.html','proofs.md','axioms.txt']}}
+    put('edition.json',json.dumps(info,indent=2))
+    print(info)
+    return origins
+if __name__=='__main__':
+    if 'lean' in sys.argv:check()
+    if 'formats' in sys.argv:verify()

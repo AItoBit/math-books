@@ -1,0 +1,3586 @@
+{
+  "source_sha256": "4769ccec9b54e5f0757ea84281fda4a2ba8e352b045ca16bf822aba1b9b9b93f",
+  "lean": "4.36.0",
+  "results": [
+    {
+      "result": "1.1",
+      "kind": "Lemma",
+      "title": "Pooling.",
+      "statement": "For any two lists and a common integer cost function the load on their concatenation is the sum of their loads.",
+      "statement_line": 70,
+      "argument_line": 72,
+      "theorem_line": 75,
+      "declaration": "X13.riskPool",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "1.2",
+      "kind": "Exercise",
+      "title": "A fixed fee.",
+      "statement": "A laboratory charges the same integer c on every ticket. Compute the load as a function of list length, including length zero.",
+      "statement_line": 83,
+      "argument_line": 85,
+      "theorem_line": 88,
+      "declaration": "X13.riskFlat",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "1.3",
+      "kind": "Proposition",
+      "title": "Dominance on the support.",
+      "statement": "Let f and g be integer costs. If f is at most g on each record in a list, the same comparison holds for the loads.",
+      "statement_line": 100,
+      "argument_line": 102,
+      "theorem_line": 105,
+      "declaration": "X13.riskMono",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "1.4",
+      "kind": "Exercise",
+      "title": "Two accounts.",
+      "statement": "Given integer costs f,g and integer coefficients a,b, show that summing af+bg ticket by ticket yields a times the first load plus b times the second.",
+      "statement_line": 119,
+      "argument_line": 121,
+      "theorem_line": 124,
+      "declaration": "X13.riskLinear",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "2.1",
+      "kind": "Theorem",
+      "title": "Regret on a row.",
+      "statement": "For every row and action the cost equals the floor plus a surcharge. The surcharge is zero on agreement with the Bayes action and the larger count minus the smaller on disagreement.",
+      "statement_line": 168,
+      "argument_line": 170,
+      "theorem_line": 173,
+      "declaration": "X13.riskRegret",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "2.2",
+      "kind": "Exercise",
+      "title": "Uniqueness and ties.",
+      "statement": "Characterize the actions paying exactly the floor without using a maximum or a minimum in the answer.",
+      "statement_line": 180,
+      "argument_line": 182,
+      "theorem_line": 185,
+      "declaration": "X13.riskTie",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "2.3",
+      "kind": "Theorem",
+      "title": "Table decomposition.",
+      "statement": "For any table and any function from features to actions the load equals the sum of row floors plus the sum of the disagreement surcharges.",
+      "statement_line": 199,
+      "argument_line": 201,
+      "theorem_line": 204,
+      "declaration": "X13.riskTable",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "2.4",
+      "kind": "Exercise",
+      "title": "An attainable optimum.",
+      "statement": "Suppose b is a function of the feature agreeing with the Bayes action on every row of the table. Show that its load is no greater than that of any feature rule h.",
+      "statement_line": 217,
+      "argument_line": 219,
+      "theorem_line": 222,
+      "declaration": "X13.riskBayes",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "3.1",
+      "kind": "Lemma",
+      "title": "Action before aggregation.",
+      "statement": "The cost of a common action on the merged row is the sum of its costs on the two original rows.",
+      "statement_line": 252,
+      "argument_line": 254,
+      "theorem_line": 257,
+      "declaration": "X13.riskMergeCost",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "3.2",
+      "kind": "Exercise",
+      "title": "Can hiding help?",
+      "statement": "Compare the sum of floors to the floor after merging. State a weak inequality valid even with empty rows.",
+      "statement_line": 264,
+      "argument_line": 266,
+      "theorem_line": 269,
+      "declaration": "X13.riskHide",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "3.3",
+      "kind": "Theorem",
+      "title": "Exact value of separation.",
+      "statement": "Subtract the two separate floors from the merged floor. The difference is zero if the two row votes agree. Otherwise it equals the smaller of the two row gaps.",
+      "statement_line": 279,
+      "argument_line": 281,
+      "theorem_line": 284,
+      "declaration": "X13.riskInfo",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "3.4",
+      "kind": "Exercise",
+      "title": "Two pure dates.",
+      "statement": "Put m defective components and no sound components on the first date and n sound components and no defective ones on the second. Compute the separate total and the merged floor for arbitrary m,n.",
+      "statement_line": 296,
+      "argument_line": 298,
+      "theorem_line": 301,
+      "declaration": "X13.riskPure",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "4.1",
+      "kind": "Lemma",
+      "title": "A signed perturbation.",
+      "statement": "The change of score from a to a+u is twice u times the balance residual Ta−pq, plus Tu². The identity holds for arbitrary integral q,a,u.",
+      "statement_line": 331,
+      "argument_line": 333,
+      "theorem_line": 336,
+      "declaration": "X13.riskPerturb",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "4.2",
+      "kind": "Exercise",
+      "title": "Choose the reporting grid.",
+      "statement": "Use the row size T as q. Find a report with zero balance residual and give the exact score difference between any integer a and your report.",
+      "statement_line": 344,
+      "argument_line": 346,
+      "theorem_line": 349,
+      "declaration": "X13.riskExactGrid",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "4.3",
+      "kind": "Theorem",
+      "title": "A certificate for a squared-loss optimum.",
+      "statement": "Given any grid parameter q and a report m with zero balance residual, the score at m is at most the score at every integer a.",
+      "statement_line": 362,
+      "argument_line": 364,
+      "theorem_line": 367,
+      "declaration": "X13.riskSquareMin",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "4.4",
+      "kind": "Exercise",
+      "title": "A two-neighbor test.",
+      "statement": "Show that the score at m is no greater than the scores at m−1 and m+1 precisely when twice its balance residual lies in the closed interval from −T to T.",
+      "statement_line": 388,
+      "argument_line": 390,
+      "theorem_line": 393,
+      "declaration": "X13.riskNeighbors",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "5.1",
+      "kind": "Lemma",
+      "title": "Membership.",
+      "statement": "The returned entry belongs to the list consisting of the initial entry followed by its challengers.",
+      "statement_line": 424,
+      "argument_line": 426,
+      "theorem_line": 429,
+      "declaration": "X13.riskPickMem",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "5.2",
+      "kind": "Exercise",
+      "title": "Protect the starting score.",
+      "statement": "Show that no list of challengers can make the score of the final choice exceed the score of the initial entry.",
+      "statement_line": 444,
+      "argument_line": 446,
+      "theorem_line": 449,
+      "declaration": "X13.riskProtect",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "5.3",
+      "kind": "Theorem",
+      "title": "Exact finite minimization.",
+      "statement": "For every integer score f and every member h of the catalogue including its initial entry, the returned score is at most f(h).",
+      "statement_line": 463,
+      "argument_line": 465,
+      "theorem_line": 468,
+      "declaration": "X13.riskERM",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "5.4",
+      "kind": "Exercise",
+      "title": "Ties as a policy.",
+      "statement": "Suppose no challenger has a score strictly below the starting score. Identify the returned entry itself, even when several entries are minimizers.",
+      "statement_line": 484,
+      "argument_line": 486,
+      "theorem_line": 489,
+      "declaration": "X13.riskRetain",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "6.1",
+      "kind": "Lemma",
+      "title": "One-sided transfer.",
+      "statement": "Suppose P(w) ≤ S(w)+a, S(w) ≤ S(h)+e and S(h) ≤ P(h)+b. Then P(w) ≤ P(h)+a+b+e.",
+      "statement_line": 511,
+      "argument_line": 513,
+      "theorem_line": 516,
+      "declaration": "X13.riskTransfer",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "6.2",
+      "kind": "Exercise",
+      "title": "A trusted reference.",
+      "statement": "Assume the winner is in a catalogue with a tube of radius d. Suppose its training score is at most that of a reference h and the two boards agree exactly on h. Bound the population score of the winner by P(h)+d, allowing the reference to lie outside the catalogue.",
+      "statement_line": 530,
+      "argument_line": 532,
+      "theorem_line": 535,
+      "declaration": "X13.riskReference",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "6.3",
+      "kind": "Theorem",
+      "title": "Generalization from a tube.",
+      "statement": "If the two scoreboards satisfy a tube of radius d on the initial entry a and the list s of challengers, the population score of the training choice is at most P(h)+2d for every entry h of that catalogue.",
+      "statement_line": 547,
+      "argument_line": 549,
+      "theorem_line": 552,
+      "declaration": "X13.riskTubeERM",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "6.4",
+      "kind": "Exercise",
+      "title": "A sharp tie.",
+      "statement": "For every nonnegative integer d construct two models and two scoreboards in a tube of radius d for which selection leaves population score exactly 2d above the competitor.",
+      "statement_line": 564,
+      "argument_line": 566,
+      "theorem_line": 569,
+      "declaration": "X13.riskTight",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "7.1",
+      "kind": "Lemma",
+      "title": "Enlarge an event.",
+      "statement": "If on the given list every ticket passing test p passes test q, the mass of p is at most that of q.",
+      "statement_line": 599,
+      "argument_line": 601,
+      "theorem_line": 604,
+      "declaration": "X13.riskEnlarge",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "7.2",
+      "kind": "Exercise",
+      "title": "Pay for overlap once.",
+      "statement": "Show that the mass of the disjunction plus the mass of the conjunction equals the sum of the two individual masses.",
+      "statement_line": 615,
+      "argument_line": 617,
+      "theorem_line": 620,
+      "declaration": "X13.riskOverlap",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "7.3",
+      "kind": "Theorem",
+      "title": "Finite union with unequal allowances.",
+      "statement": "Let p(h,x) be a test for entry h on ticket x. If each listed entry has mass at most its integer allowance, the mass of tickets on which some listed test passes is at most the sum of allowances over the catalogue.",
+      "statement_line": 639,
+      "argument_line": 641,
+      "theorem_line": 644,
+      "declaration": "X13.riskUnion",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "7.4",
+      "kind": "Exercise",
+      "title": "A common budget for a selected failure.",
+      "statement": "Suppose every listed model test has mass at most B. Let e be an event such that each passing ticket in the experiment list has some listed witness passing its model test. Bound the mass of e by the catalogue length times B.",
+      "statement_line": 668,
+      "argument_line": 670,
+      "theorem_line": 673,
+      "declaration": "X13.riskCover",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "8.1",
+      "kind": "Lemma",
+      "title": "A transformed record.",
+      "statement": "For any transformation t from records to another type and integer cost f on that type, the load of f on the mapped list equals the load of x ↦ f(t(x)) on the input list.",
+      "statement_line": 698,
+      "argument_line": 700,
+      "theorem_line": 703,
+      "declaration": "X13.riskMap",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "8.2",
+      "kind": "Exercise",
+      "title": "A tray per record.",
+      "statement": "Now let t send each record to a list of outputs. Concatenate the lists in order. Show that the total cost of the resulting list is the load on the input list with each record charged the total on its own tray.",
+      "statement_line": 712,
+      "argument_line": 714,
+      "theorem_line": 717,
+      "declaration": "X13.riskTrays",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "8.3",
+      "kind": "Theorem",
+      "title": "Number of histories.",
+      "statement": "For every finite population of size M and every natural n the experiment list has length M raised to n, counting positions with multiplicity.",
+      "statement_line": 741,
+      "argument_line": 743,
+      "theorem_line": 746,
+      "declaration": "X13.riskCubeSize",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "8.4",
+      "kind": "Exercise",
+      "title": "Length of one history.",
+      "statement": "If xs occurs in the experiment list with parameter n, prove that its length is n. Do not assume that the records in xs are distinct.",
+      "statement_line": 758,
+      "argument_line": 760,
+      "theorem_line": 763,
+      "declaration": "X13.riskHistory",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "9.1",
+      "kind": "Lemma",
+      "title": "A shared gate.",
+      "statement": "The mass of tickets on which both p and a fixed Boolean b pass equals the mass of p times the mark of b.",
+      "statement_line": 786,
+      "argument_line": 788,
+      "theorem_line": 791,
+      "declaration": "X13.riskGate",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "9.2",
+      "kind": "Exercise",
+      "title": "Count the other color.",
+      "statement": "Let M be the population length and A the mass of p. Show that the mass of tickets failing p equals M−A.",
+      "statement_line": 798,
+      "argument_line": 800,
+      "theorem_line": 803,
+      "declaration": "X13.riskComplement",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "9.3",
+      "kind": "Theorem",
+      "title": "Exact survival count.",
+      "statement": "If the passing mass of test p is A, the mass of consistent histories in the n-draw experiment is A raised to n.",
+      "statement_line": 821,
+      "argument_line": 823,
+      "theorem_line": 826,
+      "declaration": "X13.riskSurvive",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "9.4",
+      "kind": "Exercise",
+      "title": "The first visible error by a deadline.",
+      "statement": "Among n-draw histories, count those for which the all test returns false in terms of M, A and n. Include the case n equal to zero.",
+      "statement_line": 850,
+      "argument_line": 852,
+      "theorem_line": 855,
+      "declaration": "X13.riskDetected",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "10.1",
+      "kind": "Lemma",
+      "title": "Mass is a count.",
+      "statement": "For any list and Boolean test, the mass lies between zero and the length inclusive.",
+      "statement_line": 871,
+      "argument_line": 873,
+      "theorem_line": 876,
+      "declaration": "X13.riskRange",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "10.2",
+      "kind": "Exercise",
+      "title": "Uniform allowance.",
+      "statement": "If 0 ≤ a ≤ b are integers, prove for every natural exponent n that a raised to n is no greater than b raised to n.",
+      "statement_line": 889,
+      "argument_line": 891,
+      "theorem_line": 894,
+      "declaration": "X13.riskPower",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "10.3",
+      "kind": "Theorem",
+      "title": "Consistent selection.",
+      "statement": "Let B be nonnegative. Suppose the selector A returns a catalogue member on every history in the n-draw experiment. The mass of histories on which A returns a consistent but poor model is at most K times B raised to n.",
+      "statement_line": 914,
+      "argument_line": 916,
+      "theorem_line": 919,
+      "declaration": "X13.riskSelect",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "10.4",
+      "kind": "Exercise",
+      "title": "Halving the passing fraction.",
+      "statement": "Let F be any integer satisfying F ≤ K times B raised to n. If K and B are nonnegative and twice B is at most M, prove the cleared bound that two raised to n times F is at most K times M raised to n.",
+      "statement_line": 940,
+      "argument_line": 942,
+      "theorem_line": 945,
+      "declaration": "X13.riskHalf",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "11.1",
+      "kind": "Lemma",
+      "title": "Slice a product event.",
+      "statement": "For a Boolean event p on pairs, its mass in the product list equals the load on the first list that charges each u the mass of v with p(u,v) true in the second list.",
+      "statement_line": 975,
+      "argument_line": 977,
+      "theorem_line": 980,
+      "declaration": "X13.riskSlice",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "11.2",
+      "kind": "Exercise",
+      "title": "A uniform bound over archives.",
+      "statement": "Suppose every u in the first list has a slice of mass at most D. Show that the total event mass is at most the first length times D.",
+      "statement_line": 990,
+      "argument_line": 992,
+      "theorem_line": 995,
+      "declaration": "X13.riskSlices",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "11.3",
+      "kind": "Theorem",
+      "title": "Validation with shared data.",
+      "statement": "Let B be nonnegative. The mass of experiment pairs on which the reconstructed rule passes the whole validation list but passes at most B population tickets is at most M raised to k times K times B raised to n.",
+      "statement_line": 1009,
+      "argument_line": 1011,
+      "theorem_line": 1014,
+      "declaration": "X13.riskMessage",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "11.4",
+      "kind": "Exercise",
+      "title": "Memorizing the test ticket.",
+      "statement": "For the population consisting of false and true once each, compute the mass of one-ticket histories on which the leaked rule is consistent and passes at most one population ticket. Compare to the allowance for one predetermined model at B = 1.",
+      "statement_line": 1033,
+      "argument_line": 1035,
+      "theorem_line": 1038,
+      "declaration": "X13.riskLeak",
+      "axioms": []
+    },
+    {
+      "result": "12.1",
+      "kind": "Lemma",
+      "title": "The two boards on one scale.",
+      "statement": "The load of the centered charge on any list xs equals M times its observed load of f minus the length of xs times T.",
+      "statement_line": 1066,
+      "argument_line": 1068,
+      "theorem_line": 1071,
+      "declaration": "X13.riskBoards",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "12.2",
+      "kind": "Exercise",
+      "title": "Balance the population.",
+      "statement": "Prove that the centered load on the population itself is zero. Include the empty population.",
+      "statement_line": 1082,
+      "argument_line": 1084,
+      "theorem_line": 1087,
+      "declaration": "X13.riskCentered",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "12.3",
+      "kind": "Theorem",
+      "title": "Exact centered energy.",
+      "statement": "For every finite population and every integer score f the energy of its centered charge equals M times the difference MQ−T².",
+      "statement_line": 1097,
+      "argument_line": 1099,
+      "theorem_line": 1102,
+      "declaration": "X13.riskVariance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "12.4",
+      "kind": "Exercise",
+      "title": "Binary energy.",
+      "statement": "Let T be the mass of an error event and E the centered energy of its marks on M tickets. Show that 4E + M(M−2T)² = M³ and deduce 4E ≤ M³.",
+      "statement_line": 1126,
+      "argument_line": 1128,
+      "theorem_line": 1131,
+      "declaration": "X13.riskBinary",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "13.1",
+      "kind": "Lemma",
+      "title": "Shift a balanced charge.",
+      "statement": "If the load of g on the population is zero, the energy of the charge g+u is E+Mu² for every integer u.",
+      "statement_line": 1164,
+      "argument_line": 1166,
+      "theorem_line": 1169,
+      "declaration": "X13.riskShift",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "13.2",
+      "kind": "Exercise",
+      "title": "The initial energy.",
+      "statement": "Determine D(0) for any population and any g. Does this require a zero-load hypothesis?",
+      "statement_line": 1198,
+      "argument_line": 1200,
+      "theorem_line": 1203,
+      "declaration": "X13.riskPathZero",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "13.3",
+      "kind": "Theorem",
+      "title": "Second-moment recursion.",
+      "statement": "For a charge with zero population load, D(n+1) equals M raised to n times E plus M times D(n).",
+      "statement_line": 1210,
+      "argument_line": 1212,
+      "theorem_line": 1215,
+      "declaration": "X13.riskPathStep",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "13.4",
+      "kind": "Exercise",
+      "title": "Solve the recurrence.",
+      "statement": "Assume g has zero population load. For each positive sample length n+1 prove that D(n+1) is exactly (n+1) times M raised to n times E. Give a proof that involves no cancellation of a power of M.",
+      "statement_line": 1237,
+      "argument_line": 1239,
+      "theorem_line": 1242,
+      "declaration": "X13.riskPathExact",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "14.1",
+      "kind": "Lemma",
+      "title": "Pay for a flag.",
+      "statement": "If d is nonnegative, d² times the mark of the test on any integer u is at most u².",
+      "statement_line": 1271,
+      "argument_line": 1273,
+      "theorem_line": 1276,
+      "declaration": "X13.riskPay",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "14.2",
+      "kind": "Exercise",
+      "title": "Finite second-moment inequality.",
+      "statement": "Let g assign any integer to each experiment in a list a. Bound d² times the mass of experiments for which g is flagged by the energy of g on a, for d nonnegative.",
+      "statement_line": 1295,
+      "argument_line": 1297,
+      "theorem_line": 1300,
+      "declaration": "X13.riskSecond",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "14.3",
+      "kind": "Theorem",
+      "title": "One policy on a product experiment.",
+      "statement": "Let E be the population energy of the centered charge for f. For d nonnegative, d² times the mass of exceptional histories with n+1 draws is at most (n+1) times M raised to n times E.",
+      "statement_line": 1325,
+      "argument_line": 1327,
+      "theorem_line": 1330,
+      "declaration": "X13.riskFixed",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "14.4",
+      "kind": "Exercise",
+      "title": "Convert a moment bound into a count.",
+      "statement": "Assume d is positive and the centered energy for f is at most V. Bound the exceptional mass on n+1 draws by the integer quotient of (n+1) times M raised to n times V by d², rounded down.",
+      "statement_line": 1344,
+      "argument_line": 1346,
+      "theorem_line": 1349,
+      "declaration": "X13.riskAllowance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "15.1",
+      "kind": "Theorem",
+      "title": "Uniform deviation.",
+      "statement": "Suppose d is positive and every entry in a catalogue of size K has centered population energy at most V. In the experiment with n+1 draws the mass of histories with any exceptional entry is at most K times the floor of (n+1) times M raised to n times V divided by d².",
+      "statement_line": 1386,
+      "argument_line": 1388,
+      "theorem_line": 1391,
+      "declaration": "X13.riskUniform",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "15.2",
+      "kind": "Exercise",
+      "title": "A bad selection triggers an alarm.",
+      "statement": "On any population and observed list, show that a failure of the selected model implies an exception somewhere in the full catalogue.",
+      "statement_line": 1423,
+      "argument_line": 1425,
+      "theorem_line": 1428,
+      "declaration": "X13.riskWitness",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "15.3",
+      "kind": "Theorem",
+      "title": "Excess risk of the training choice.",
+      "statement": "With positive d and centered energy at most V for every entry of the full catalogue, the failure mass on n+1 draws is at most K times the integer budget from Theorem 15.1.",
+      "statement_line": 1450,
+      "argument_line": 1452,
+      "theorem_line": 1455,
+      "declaration": "X13.riskLearn",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "15.4",
+      "kind": "Exercise",
+      "title": "A binary generalization rate.",
+      "statement": "For positive integers A, B, d and M satisfying Bd = AmM with m = n+1, prove that m(2A)² times F is at most B² times K times M raised to m, for every catalogue of Boolean error tests with an initial entry.",
+      "statement_line": 1472,
+      "argument_line": 1474,
+      "theorem_line": 1477,
+      "declaration": "X13.riskBinaryRate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "16.1",
+      "kind": "Lemma",
+      "title": "Binary loss.",
+      "statement": "For every prediction and label the loss is zero exactly on agreement. It is one exactly on disagreement.",
+      "statement_line": 1561,
+      "argument_line": 1563,
+      "theorem_line": 1566,
+      "declaration": "X13.olInvoice",
+      "axioms": []
+    },
+    {
+      "result": "16.2",
+      "kind": "Proposition",
+      "title": "Join without restarting.",
+      "statement": "On the concatenation of two test blocks a and b, the loss from history h equals the loss on a from h plus the loss on b from the history obtained by appending a to h.",
+      "statement_line": 1575,
+      "argument_line": 1577,
+      "theorem_line": 1580,
+      "declaration": "X13.olJoin",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "16.3",
+      "kind": "Exercise",
+      "title": "The largest possible count.",
+      "statement": "Prove that no rule incurs more losses than the length of the test block, for any initial history. The rule may change its prediction at every round.",
+      "statement_line": 1592,
+      "argument_line": 1594,
+      "theorem_line": 1597,
+      "declaration": "X13.olLength",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "16.4",
+      "kind": "Exercise",
+      "title": "Complementary continuations.",
+      "statement": "Given a rule p, a history h and a current observation x, evaluate the sum of the losses on the two one-round continuations with labels false and true.",
+      "statement_line": 1613,
+      "argument_line": 1615,
+      "theorem_line": 1618,
+      "declaration": "X13.olAlternatives",
+      "axioms": []
+    },
+    {
+      "result": "17.1",
+      "kind": "Theorem",
+      "title": "Replay the opponent.",
+      "statement": "For every rule p, initial history h and schedule xs, projecting the generated log to its observations gives xs. Replaying the rule from h on that log incurs exactly the length of xs in mistakes.",
+      "statement_line": 1647,
+      "argument_line": 1649,
+      "theorem_line": 1652,
+      "declaration": "X13.olForce",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "17.2",
+      "kind": "Lemma",
+      "title": "The two constant accounts.",
+      "statement": "On any log from any initial history the two constant losses sum to the length of the log.",
+      "statement_line": 1671,
+      "argument_line": 1673,
+      "theorem_line": 1676,
+      "declaration": "X13.olConstants",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "17.3",
+      "kind": "Exercise",
+      "title": "A regret lower bound.",
+      "statement": "On the generated log write M for the rule's loss and B for the smaller constant loss. Show that M is at least B plus half the schedule length, in the precise sense that twice M is at least twice B plus the length.",
+      "statement_line": 1692,
+      "argument_line": 1694,
+      "theorem_line": 1697,
+      "declaration": "X13.olRegretFloor",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "17.4",
+      "kind": "Exercise",
+      "title": "Simultaneous errors by both constants.",
+      "statement": "Characterize logs on which both constant rules make a mistake at every round. Include the case with no observations.",
+      "statement_line": 1715,
+      "argument_line": 1717,
+      "theorem_line": 1720,
+      "declaration": "X13.olBothMiss",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "18.1",
+      "kind": "Proposition",
+      "title": "The exact membership test.",
+      "statement": "An expert e survives a log from V exactly when e belongs to V and predicts the correct label on every pair occurring in that log.",
+      "statement_line": 1755,
+      "argument_line": 1757,
+      "theorem_line": 1760,
+      "declaration": "X13.olMembership",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "18.2",
+      "kind": "Lemma",
+      "title": "Restart from the survivors.",
+      "statement": "Filtering a concatenated log equals filtering the second block from the ordered list obtained on the first. The equality holds for every panel and initial list.",
+      "statement_line": 1775,
+      "argument_line": 1777,
+      "theorem_line": 1780,
+      "declaration": "X13.olLiveJoin",
+      "axioms": []
+    },
+    {
+      "result": "18.3",
+      "kind": "Exercise",
+      "title": "Contradictory evidence.",
+      "statement": "If a log contains both (x,false) and (x,true) for some common observation x, prove that the final list is empty. The conflicting records can occur anywhere in the log.",
+      "statement_line": 1792,
+      "argument_line": 1794,
+      "theorem_line": 1797,
+      "declaration": "X13.olConflict",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "18.4",
+      "kind": "Exercise",
+      "title": "A repeated test.",
+      "statement": "Use Boolean names, one possible observation and experts returning their own names. Begin with the list true, false, true. Run the positive observation twice and then, in a separate run, append a negative observation. Compute the two resulting ordered lists.",
+      "statement_line": 1816,
+      "argument_line": 1818,
+      "theorem_line": 1821,
+      "declaration": "X13.olRepeat",
+      "axioms": []
+    },
+    {
+      "result": "19.1",
+      "kind": "Lemma",
+      "title": "Conservation of votes.",
+      "statement": "The sum of the false and true counts at x equals the length of V.",
+      "statement_line": 1849,
+      "argument_line": 1851,
+      "theorem_line": 1854,
+      "declaration": "X13.olPartition",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "19.2",
+      "kind": "Proposition",
+      "title": "A charged survivor count.",
+      "statement": "At any observation x and revealed label y, twice the number of survivors on a mistake is bounded by the old length. The same bound holds with factor one on agreement. Equivalently, the survivor count times two raised to the binary loss is at most the old count.",
+      "statement_line": 1869,
+      "argument_line": 1871,
+      "theorem_line": 1874,
+      "declaration": "X13.olPaid",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "19.3",
+      "kind": "Exercise",
+      "title": "An equality case.",
+      "statement": "Suppose the two vote counts agree. Show that the prediction is false and that a true label then realizes equality in the doubled survivor bound. Do not assume a positive count.",
+      "statement_line": 1886,
+      "argument_line": 1888,
+      "theorem_line": 1891,
+      "declaration": "X13.olTie",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "19.4",
+      "kind": "Exercise",
+      "title": "The smaller wrong branch.",
+      "statement": "For any alternative deterministic bit b, compare the count surviving an error by the majority rule with the count surviving an error by b. Prove that the former is at most the latter at the same observation and on the same starting list.",
+      "statement_line": 1905,
+      "argument_line": 1907,
+      "theorem_line": 1910,
+      "declaration": "X13.olMinWrong",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "20.1",
+      "kind": "Theorem",
+      "title": "Pay all the mistakes.",
+      "statement": "On any test log t from history h, let M denote the loss of the reconstructed majority rule. Then two raised to M times the number of survivors after h followed by t is at most the number of survivors after h.",
+      "statement_line": 1939,
+      "argument_line": 1941,
+      "theorem_line": 1944,
+      "declaration": "X13.olLife",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "20.2",
+      "kind": "Corollary",
+      "title": "A power bound under realizability.",
+      "statement": "If a specified expert e belongs to the initial panel and is correct on every pair of t, then from empty history the power of two at the total mistake count is at most the initial list length.",
+      "statement_line": 1964,
+      "argument_line": 1966,
+      "theorem_line": 1969,
+      "declaration": "X13.olReal",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "20.3",
+      "kind": "Exercise",
+      "title": "Read a logarithmic threshold.",
+      "statement": "Suppose a log is realized by an expert in V and the length of V is strictly below two raised to k+1. Prove that the number of mistakes is at most k, using no real logarithms.",
+      "statement_line": 1984,
+      "argument_line": 1986,
+      "theorem_line": 1989,
+      "declaration": "X13.olBits",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "20.4",
+      "kind": "Exercise",
+      "title": "Prediction after the last expert leaves.",
+      "statement": "Start with one expert always predicting false. Give the rule three copies of the same observation with true labels. Compute the loss, the final list and the left side of the charged inequality.",
+      "statement_line": 2006,
+      "argument_line": 2008,
+      "theorem_line": 2011,
+      "declaration": "X13.olNoSurvivor",
+      "axioms": []
+    },
+    {
+      "result": "21.1",
+      "kind": "Proposition",
+      "title": "A tree needs names.",
+      "statement": "A list realizing depth n has at least two raised to n entries.",
+      "statement_line": 2042,
+      "argument_line": 2044,
+      "theorem_line": 2047,
+      "declaration": "X13.olTreeMass",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "21.2",
+      "kind": "Theorem",
+      "title": "A realizable attack.",
+      "statement": "For every deterministic rule p and initial history h, if V realizes depth n, there exists a log of length n on which p incurs n mistakes from h and a nonempty list survives from V.",
+      "statement_line": 2070,
+      "argument_line": 2072,
+      "theorem_line": 2075,
+      "declaration": "X13.olAttack",
+      "axioms": []
+    },
+    {
+      "result": "21.3",
+      "kind": "Exercise",
+      "title": "Four possible tables.",
+      "statement": "Use observations false and true. An expert is a pair of bits giving the two predictions in order. List the four different tables once each. Show that this list realizes depth two.",
+      "statement_line": 2114,
+      "argument_line": 2116,
+      "theorem_line": 2119,
+      "declaration": "X13.olFourTree",
+      "axioms": []
+    },
+    {
+      "result": "21.4",
+      "kind": "Exercise",
+      "title": "Stop at depth two.",
+      "statement": "Prove that the four-table list cannot realize depth three, even when different second observations may be selected in the two root branches.",
+      "statement_line": 2129,
+      "argument_line": 2131,
+      "theorem_line": 2134,
+      "declaration": "X13.olFourStops",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "22.1",
+      "kind": "Lemma",
+      "title": "Grow a tree into a larger class.",
+      "statement": "If V is included in W and V realizes depth n, then W realizes depth n.",
+      "statement_line": 2149,
+      "argument_line": 2151,
+      "theorem_line": 2154,
+      "declaration": "X13.olInherit",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "22.2",
+      "kind": "Proposition",
+      "title": "A mistaken branch loses a level.",
+      "statement": "Suppose V cannot realize depth k+1. If the revealed bit differs from the rule with allowance k, then the retained list cannot realize depth k.",
+      "statement_line": 2190,
+      "argument_line": 2192,
+      "theorem_line": 2195,
+      "declaration": "X13.olDrop",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "22.3",
+      "kind": "Exercise",
+      "title": "Correct predictions also preserve safety.",
+      "statement": "If V has no tree of depth n, show that filtering it on any observed bit leaves no tree of depth n. No assumption about the learner's chosen bit is needed.",
+      "statement_line": 2218,
+      "argument_line": 2220,
+      "theorem_line": 2223,
+      "declaration": "X13.olPreserve",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "22.4",
+      "kind": "Exercise",
+      "title": "The complete budget argument.",
+      "statement": "Given no tree of depth k+1 on the initial list and a named expert surviving the entire log, prove that the strategy makes at most k mistakes on that log.",
+      "statement_line": 2245,
+      "argument_line": 2247,
+      "theorem_line": 2250,
+      "declaration": "X13.olBudget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "23.1",
+      "kind": "Lemma",
+      "title": "Partition of the weight.",
+      "statement": "For every list, weight function and observation the false and true totals add to the entire weight of the list.",
+      "statement_line": 2310,
+      "argument_line": 2312,
+      "theorem_line": 2315,
+      "declaration": "X13.olWeigh",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "23.2",
+      "kind": "Proposition",
+      "title": "Accounting after feedback.",
+      "statement": "The new total equals the old total plus the old weight of the camp reporting the realized label.",
+      "statement_line": 2331,
+      "argument_line": 2333,
+      "theorem_line": 2336,
+      "declaration": "X13.olReward",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "23.3",
+      "kind": "Exercise",
+      "title": "Price an error.",
+      "statement": "Prove 4ᵃ W′ ≤ 2 · 3ᵃ W for the weighted prediction rule, including the case of a tie.",
+      "statement_line": 2353,
+      "argument_line": 2355,
+      "theorem_line": 2358,
+      "declaration": "X13.olPrice",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "23.4",
+      "kind": "Exercise",
+      "title": "Extract an entry.",
+      "statement": "If e occurs in V, prove w e ≤ W for any weight function.",
+      "statement_line": 2374,
+      "argument_line": 2376,
+      "theorem_line": 2379,
+      "declaration": "X13.olEntry",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "24.1",
+      "kind": "Theorem",
+      "title": "Aggregate account.",
+      "statement": "For initial total W and final total Z one has 4ᴹ Z ≤ 2ⁿ 3ᴹ W.",
+      "statement_line": 2418,
+      "argument_line": 2420,
+      "theorem_line": 2423,
+      "declaration": "X13.olAccount",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "24.2",
+      "kind": "Lemma",
+      "title": "Individual account.",
+      "statement": "For every expert, multiplying its final weight by 2ᵐ gives precisely 2ⁿ times its initial weight, even if that expert is absent from the voting list.",
+      "statement_line": 2446,
+      "argument_line": 2448,
+      "theorem_line": 2451,
+      "declaration": "X13.olOwn",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "24.3",
+      "kind": "Exercise",
+      "title": "Compare with a named expert.",
+      "statement": "If e belongs to the list and its initial weight is u, show 4ᴹ u ≤ 2ᵐ 3ᴹ W.",
+      "statement_line": 2469,
+      "argument_line": 2471,
+      "theorem_line": 2474,
+      "declaration": "X13.olNoisy",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "24.4",
+      "kind": "Exercise",
+      "title": "Three times a joint allowance.",
+      "statement": "Suppose e occurs in the list, has initial weight one and the entire initial total is at most 2ᵇ. Prove M ≤ 3(m + b).",
+      "statement_line": 2500,
+      "argument_line": 2502,
+      "theorem_line": 2505,
+      "declaration": "X13.olAllowance",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "25.1",
+      "kind": "Proposition",
+      "title": "Feasibility and fixed positions.",
+      "statement": "For nonnegative R every clipped proposal lies between −R and R inclusive. Clipping leaves the proposal unchanged exactly when the proposal itself lies in that interval.",
+      "statement_line": 2559,
+      "argument_line": 2561,
+      "theorem_line": 2564,
+      "declaration": "X13.olInside",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "25.2",
+      "kind": "Lemma",
+      "title": "Projected distance.",
+      "statement": "Let z lie in the interval and put c equal to the clipped value of a. Then D(c,z) + D(a,c) ≤ D(a,z).",
+      "statement_line": 2577,
+      "argument_line": 2579,
+      "theorem_line": 2582,
+      "declaration": "X13.olProjection",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "25.3",
+      "kind": "Exercise",
+      "title": "Price of a raw step.",
+      "statement": "For arbitrary integer inputs prove D(x − tg,z) + 2t g(x − z) = D(x,z) + t² g².",
+      "statement_line": 2606,
+      "argument_line": 2608,
+      "theorem_line": 2611,
+      "declaration": "X13.olRaw",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "25.4",
+      "kind": "Exercise",
+      "title": "A one-round certificate.",
+      "statement": "For a feasible comparator z, write a = x − tg and c for the next action. Bound D(c,z) + 2t g(x − z) + D(a,c) by D(x,z) + t² g².",
+      "statement_line": 2619,
+      "argument_line": 2621,
+      "theorem_line": 2624,
+      "declaration": "X13.olRound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "26.1",
+      "kind": "Theorem",
+      "title": "Replay bound.",
+      "statement": "For every rate list, starting position x and feasible z, the remainder is nonnegative. Adding it to 2t times regret gives at most D(x,z) plus t² times the energy.",
+      "statement_line": 2660,
+      "argument_line": 2662,
+      "theorem_line": 2665,
+      "declaration": "X13.olReplay",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "26.2",
+      "kind": "Lemma",
+      "title": "A coarse energy budget.",
+      "statement": "If all entries of a list s lie in the integer interval from −1 to 1, then its energy is at most its length.",
+      "statement_line": 2690,
+      "argument_line": 2692,
+      "theorem_line": 2695,
+      "declaration": "X13.olUnit",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "26.3",
+      "kind": "Exercise",
+      "title": "Square horizon.",
+      "statement": "For positive t, nonnegative q, limit tq, any feasible z and a unit rate list of length at most q², prove that regret from the origin is at most t q².",
+      "statement_line": 2712,
+      "argument_line": 2714,
+      "theorem_line": 2717,
+      "declaration": "X13.olSquareBudget",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "26.4",
+      "kind": "Exercise",
+      "title": "An advantageous move.",
+      "statement": "Start from zero with limit and step both one. Against the comparator zero, compute regret and remainder on two consecutive rates of one. Show that the regret is −1 and the remainder is 2.",
+      "statement_line": 2739,
+      "argument_line": 2741,
+      "theorem_line": 2744,
+      "declaration": "X13.olCredit",
+      "axioms": []
+    },
+    {
+      "result": "27.1",
+      "kind": "Lemma",
+      "title": "Exchange of arguments.",
+      "statement": "For every coordinate list and pair of integer vectors, ⟨u,v⟩ = ⟨v,u⟩.",
+      "statement_line": 2777,
+      "argument_line": 2779,
+      "theorem_line": 2782,
+      "declaration": "X13.olExchange",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "27.2",
+      "kind": "Proposition",
+      "title": "Addition in the measured argument.",
+      "statement": "For every coordinate list and vectors u, w and v one has ⟨u,w + v⟩ = ⟨u,w⟩ + ⟨u,v⟩, where addition is pointwise.",
+      "statement_line": 2794,
+      "argument_line": 2796,
+      "theorem_line": 2799,
+      "declaration": "X13.olDotAdd",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "27.3",
+      "kind": "Exercise",
+      "title": "Every examined field.",
+      "statement": "Show that Q(u) is nonnegative. If Q(u) is zero, prove uᵢ = 0 for every i occurring in J.",
+      "statement_line": 2812,
+      "argument_line": 2814,
+      "theorem_line": 2817,
+      "declaration": "X13.olFields",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "27.4",
+      "kind": "Exercise",
+      "title": "Full cost of an update.",
+      "statement": "Establish Q(w + x) = Q(w) + 2⟨w,x⟩ + Q(x) on every list.",
+      "statement_line": 2842,
+      "argument_line": 2844,
+      "theorem_line": 2847,
+      "declaration": "X13.olUpdateCost",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "28.1",
+      "kind": "Lemma",
+      "title": "Pulling out a coefficient.",
+      "statement": "For every list J, integer a and vectors u and v, ⟨u,av⟩ = a⟨u,v⟩.",
+      "statement_line": 2873,
+      "argument_line": 2875,
+      "theorem_line": 2878,
+      "declaration": "X13.olPull",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "28.2",
+      "kind": "Proposition",
+      "title": "A binary quadratic form.",
+      "statement": "For arbitrary integer coefficients a and b, Q(au + bv) = a²Q(u) + 2ab⟨u,v⟩ + b²Q(v).",
+      "statement_line": 2890,
+      "argument_line": 2892,
+      "theorem_line": 2895,
+      "declaration": "X13.olMix",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "28.3",
+      "kind": "Exercise",
+      "title": "Invisible directions.",
+      "statement": "If Q(u) = 0 then ⟨u,v⟩ = 0 for every v on the same list.",
+      "statement_line": 2912,
+      "argument_line": 2914,
+      "theorem_line": 2917,
+      "declaration": "X13.olInvisible",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "28.4",
+      "kind": "Exercise",
+      "title": "Cauchy–Schwarz on a list of coordinates.",
+      "statement": "Show ⟨u,v⟩² ≤ Q(u)Q(v) for every list, including lists with repeated names and the empty list.",
+      "statement_line": 2933,
+      "argument_line": 2935,
+      "theorem_line": 2938,
+      "declaration": "X13.olCauchy",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "29.1",
+      "kind": "Theorem",
+      "title": "Squared size after replay.",
+      "statement": "Suppose Q(x) ≤ B for every example in s. For any starting vector w, the count M is nonnegative and Q(w′) ≤ Q(w) + MB.",
+      "statement_line": 2993,
+      "argument_line": 2995,
+      "theorem_line": 2998,
+      "declaration": "X13.olGrowth",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "29.2",
+      "kind": "Theorem",
+      "title": "Progress with shortfalls.",
+      "statement": "For any signed log, starting weight w, reference vector u and integer γ, the inequality ⟨u,w⟩ + Mγ ≤ ⟨u,w′⟩ + H holds.",
+      "statement_line": 3030,
+      "argument_line": 3032,
+      "theorem_line": 3035,
+      "declaration": "X13.olProgress",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "29.3",
+      "kind": "Exercise",
+      "title": "No shortfall.",
+      "statement": "Suppose every signed example x has reference score at least γ. Show H = 0 on the entire list.",
+      "statement_line": 3056,
+      "argument_line": 3058,
+      "theorem_line": 3061,
+      "declaration": "X13.olClean",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "29.4",
+      "kind": "Exercise",
+      "title": "Initializing at zero.",
+      "statement": "For any list and reference vector, prove that the reference score on the origin and the squared size of the origin are both zero.",
+      "statement_line": 3077,
+      "argument_line": 3079,
+      "theorem_line": 3082,
+      "declaration": "X13.olFresh",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "30.1",
+      "kind": "Proposition",
+      "title": "The final score as intermediary.",
+      "statement": "Suppose every example has squared size at most B. For any integer margin one has M ≥ 0, Mγ ≤ C + H and C² ≤ U(MB).",
+      "statement_line": 3102,
+      "argument_line": 3104,
+      "theorem_line": 3107,
+      "declaration": "X13.olLedger",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "30.2",
+      "kind": "Theorem",
+      "title": "A margin budget.",
+      "statement": "Assume B ≥ 0 and γ > 0. If every signed example has squared size at most B and reference score at least γ, then Mγ² ≤ UB.",
+      "statement_line": 3127,
+      "argument_line": 3129,
+      "theorem_line": 3132,
+      "declaration": "X13.olSeparable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "30.3",
+      "kind": "Exercise",
+      "title": "A loss-sensitive alternative.",
+      "statement": "Assume B ≥ 0, γ > 0 and Q(x) ≤ B on every example. With no restriction on reference scores, show that Mγ ≤ 2H or Mγ² ≤ 4UB.",
+      "statement_line": 3161,
+      "argument_line": 3163,
+      "theorem_line": 3166,
+      "declaration": "X13.olExceptions",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "30.4",
+      "kind": "Exercise",
+      "title": "A sharp two-field run.",
+      "statement": "Verify that both examples have squared size two and reference score one, that U = 1 and that exactly two updates occur. Check equality in the margin budget with B = 2 and γ = 1.",
+      "statement_line": 3211,
+      "argument_line": 3213,
+      "theorem_line": 3216,
+      "declaration": "X13.olTouch",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "31.1",
+      "kind": "Lemma",
+      "title": "A nearest nonnegative output.",
+      "statement": "The rectified value is nonnegative. For every nonnegative integer z it is at least as close to x as z is. Equality of the two distances forces z to be the rectified value.",
+      "statement_line": 3248,
+      "argument_line": 3250,
+      "theorem_line": 3253,
+      "declaration": "X13.netNearest",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "31.2",
+      "kind": "Proposition",
+      "title": "A gate cannot enlarge a scalar discrepancy.",
+      "statement": "For any two integer inputs, their order is preserved weakly and the distance of the outputs is at most the distance of the inputs.",
+      "statement_line": 3261,
+      "argument_line": 3263,
+      "theorem_line": 3266,
+      "declaration": "X13.netGateBound",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "31.3",
+      "kind": "Exercise",
+      "title": "A signed pair of channels.",
+      "statement": "Construct readouts from R(x) and R(−x) that recover x and its distance to zero. Prove both identities for all signed counts including the boundary.",
+      "statement_line": 3277,
+      "argument_line": 3279,
+      "theorem_line": 3282,
+      "declaration": "X13.netTwoChannels",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "31.4",
+      "kind": "Exercise",
+      "title": "Specify a cap.",
+      "statement": "Let c be a nonnegative integer. Use the difference R(x)−R(x−c) and prove it equals x clipped to the interval from zero to c. Include the case c zero.",
+      "statement_line": 3290,
+      "argument_line": 3292,
+      "theorem_line": 3295,
+      "declaration": "X13.netCap",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "32.1",
+      "kind": "Lemma",
+      "title": "Exact localization.",
+      "statement": "The tent has value one at its center and zero at every other integer.",
+      "statement_line": 3329,
+      "argument_line": 3331,
+      "theorem_line": 3334,
+      "declaration": "X13.netTentSpec",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "32.2",
+      "kind": "Theorem",
+      "title": "Arbitrary calibration on a finite set.",
+      "statement": "For every duplicate-free list of integer centers and every integer-valued target f, the tent readout at x equals f(x) when x is listed and equals zero otherwise.",
+      "statement_line": 3341,
+      "argument_line": 3343,
+      "theorem_line": 3346,
+      "declaration": "X13.netCalibrate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "32.3",
+      "kind": "Exercise",
+      "title": "A reference that depends on the query.",
+      "statement": "For a duplicate-free list of centers and any integer functions f and b, add b(x) to the table readout with coefficients f(c)−b(c). Show that this agrees with f on the listed inputs and with b everywhere else.",
+      "statement_line": 3364,
+      "argument_line": 3366,
+      "theorem_line": 3369,
+      "declaration": "X13.netBaseline",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "32.4",
+      "kind": "Exercise",
+      "title": "Repeated measurements.",
+      "statement": "A preprocessing program appends a second copy of the first center. On the table consisting of just two copies of c, determine the response at every x and characterize when the center response still equals f(c).",
+      "statement_line": 3378,
+      "argument_line": 3380,
+      "theorem_line": 3383,
+      "declaration": "X13.netDuplicate",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "33.1",
+      "kind": "Theorem",
+      "title": "Four inequalities cannot hold together.",
+      "statement": "There are no integer u,v,b such that both scores on equal bits are nonpositive and both scores on unequal bits are positive.",
+      "statement_line": 3421,
+      "argument_line": 3423,
+      "theorem_line": 3426,
+      "declaration": "X13.netAffineXor",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "33.2",
+      "kind": "Exercise",
+      "title": "A hidden realization.",
+      "statement": "Prove that the two-channel detector on encoding the bits a and b gives the encoded Boolean exclusive or. Use the convention that the Boolean expression a different from b evaluates to true exactly for disagreement.",
+      "statement_line": 3432,
+      "argument_line": 3434,
+      "theorem_line": 3437,
+      "declaration": "X13.netXorGate",
+      "axioms": []
+    },
+    {
+      "result": "33.3",
+      "kind": "Proposition",
+      "title": "A reusable parity circuit.",
+      "statement": "For every finite bit list the rectified fold returns the encoding of the test that the number of true bits has remainder one modulo two.",
+      "statement_line": 3455,
+      "argument_line": 3457,
+      "theorem_line": 3460,
+      "declaration": "X13.netFoldParity",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "33.4",
+      "kind": "Exercise",
+      "title": "The encoding matters.",
+      "statement": "If the two input levels are zero and a positive integer c, compute the response on both unequal pairs and on the pair of high levels. When will the unequal response have the desired numerical value one?",
+      "statement_line": 3479,
+      "argument_line": 3481,
+      "theorem_line": 3484,
+      "declaration": "X13.netEncoding",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "34.1",
+      "kind": "Exercise",
+      "title": "Implement a difference.",
+      "statement": "For every assignment x and every pair of expressions a,b, prove that evaluating the subtraction constructor gives the first value minus the second.",
+      "statement_line": 3531,
+      "argument_line": 3533,
+      "theorem_line": 3536,
+      "declaration": "X13.netEvalSub",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "34.2",
+      "kind": "Theorem",
+      "title": "Substitution preserves evaluation.",
+      "statement": "Take any input x on J, a replacement p from I to expressions on J, and an expression a on I. Evaluating the replaced expression at x agrees with evaluating a on the assignment whose coordinate i is the value of p(i) at x.",
+      "statement_line": 3542,
+      "argument_line": 3544,
+      "theorem_line": 3547,
+      "declaration": "X13.netCompose",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "34.3",
+      "kind": "Lemma",
+      "title": "Correctness of the compiled list.",
+      "statement": "On every integer input and every list of centers, evaluating the expression produced by the compiler agrees exactly with the table function of Chapter 32.",
+      "statement_line": 3573,
+      "argument_line": 3575,
+      "theorem_line": 3578,
+      "declaration": "X13.netCompiledTable",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "34.4",
+      "kind": "Exercise",
+      "title": "An existence theorem for expression trees.",
+      "statement": "Given a duplicate-free list of centers and any integer function f, prove that a single expression on one input realizes f at those centers and returns zero elsewhere. The choice of expression must precede the choice of the query.",
+      "statement_line": 3588,
+      "argument_line": 3590,
+      "theorem_line": 3593,
+      "declaration": "X13.netRepresent",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "35.1",
+      "kind": "Lemma",
+      "title": "The price of a sum.",
+      "statement": "For old child values u,v and new child values s,t, the discrepancy of the two sums is at most the sum of their individual discrepancies.",
+      "statement_line": 3625,
+      "argument_line": 3627,
+      "theorem_line": 3630,
+      "declaration": "X13.netSumDist",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "35.2",
+      "kind": "Exercise",
+      "title": "Signed weights.",
+      "statement": "Prove an exact discrepancy formula for a single scale node with integer weight w. Does the formula require w to be positive?",
+      "statement_line": 3638,
+      "argument_line": 3640,
+      "theorem_line": 3643,
+      "declaration": "X13.netScaleDist",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "35.3",
+      "kind": "Theorem",
+      "title": "Whole-expression robustness.",
+      "statement": "For every expression a and every pair x,y satisfying the coordinate budgets r, the discrepancy of the two evaluated outputs is bounded by the propagated radius of a.",
+      "statement_line": 3658,
+      "argument_line": 3660,
+      "theorem_line": 3663,
+      "declaration": "X13.netRobust",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "35.4",
+      "kind": "Exercise",
+      "title": "A bound on a constant function.",
+      "statement": "On the one-coordinate tree that subtracts an input from itself, show that the value is identically zero while the radius computation returns twice the input radius, however large that radius is.",
+      "statement_line": 3684,
+      "argument_line": 3686,
+      "theorem_line": 3689,
+      "declaration": "X13.netLostCorrelation",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "36.1",
+      "kind": "Lemma",
+      "title": "Join two stacks.",
+      "statement": "Running the concatenation of two lists of layers equals running the first and then running the second on its output. The same composition law holds for their propagated radii.",
+      "statement_line": 3726,
+      "argument_line": 3728,
+      "theorem_line": 3731,
+      "declaration": "X13.netStacks",
+      "axioms": []
+    },
+    {
+      "result": "36.2",
+      "kind": "Theorem",
+      "title": "Depth does not change the specification.",
+      "statement": "For an arbitrary finite list of layers, starting assignments related by the input radii yield final assignments related by the propagated radii at every output coordinate.",
+      "statement_line": 3742,
+      "argument_line": 3744,
+      "theorem_line": 3747,
+      "declaration": "X13.netDeep",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "36.3",
+      "kind": "Exercise",
+      "title": "Exponential sensitivity can be attained.",
+      "statement": "For any number k of doubling layers show that the output at scalar u equals two raised to k times u, and that the corresponding output radius is two raised to k times the input radius r.",
+      "statement_line": 3770,
+      "argument_line": 3772,
+      "theorem_line": 3775,
+      "declaration": "X13.netAmplify",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "36.4",
+      "kind": "Exercise",
+      "title": "Test a full perturbation.",
+      "statement": "Take input zero and a nonnegative input encoded by a natural r. Show that the output discrepancy equals the computed radius for every depth k, including when r is zero.",
+      "statement_line": 3789,
+      "argument_line": 3791,
+      "theorem_line": 3794,
+      "declaration": "X13.netTight",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "37.1",
+      "kind": "Lemma",
+      "title": "A sufficient score test.",
+      "statement": "Given scores s and t within radii b of each other, Margin(b,s,c) implies Wins(t,c).",
+      "statement_line": 3826,
+      "argument_line": 3828,
+      "theorem_line": 3831,
+      "declaration": "X13.netScoreTest",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "37.2",
+      "kind": "Theorem",
+      "title": "Stable classification.",
+      "statement": "If the final score at x satisfies the margin for class c with the final radii propagated from r, then for every y within r of x the final score at y has strict winner c.",
+      "statement_line": 3846,
+      "argument_line": 3848,
+      "theorem_line": 3851,
+      "declaration": "X13.netStable",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "37.3",
+      "kind": "Exercise",
+      "title": "An extremal vector.",
+      "statement": "Assume decidable equality of class indices. If c wins strictly for every score vector within b of s, prove Margin(b,s,c).",
+      "statement_line": 3863,
+      "argument_line": 3865,
+      "theorem_line": 3868,
+      "declaration": "X13.netBoxExact",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "37.4",
+      "kind": "Exercise",
+      "title": "A correlated score pair.",
+      "statement": "Show that true wins for every input to this layer and that the propagated unit input radii fail the margin test at every nominal input.",
+      "statement_line": 3891,
+      "argument_line": 3893,
+      "theorem_line": 3896,
+      "declaration": "X13.netShared",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "38.1",
+      "kind": "Lemma",
+      "title": "Transport of a bound.",
+      "statement": "If a encloses v, then the interval stretched by w encloses w times v, for every integer w.",
+      "statement_line": 3931,
+      "argument_line": 3933,
+      "theorem_line": 3936,
+      "declaration": "X13.netStretchSafe",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "38.2",
+      "kind": "Theorem",
+      "title": "Sound interval evaluation.",
+      "statement": "Assume every input value x(i) lies in its interval b(i). For any expression a, the interval returned by the interpreter on b encloses the scalar evaluation of a at x.",
+      "statement_line": 3968,
+      "argument_line": 3970,
+      "theorem_line": 3973,
+      "declaration": "X13.netIntervals",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "38.3",
+      "kind": "Exercise",
+      "title": "Remove a unit.",
+      "statement": "Suppose the interval returned for a child encloses its actual evaluation and has nonpositive upper endpoint. Prove that the parent gate returns the interval with both endpoints zero and evaluates to zero.",
+      "statement_line": 3990,
+      "argument_line": 3992,
+      "theorem_line": 3995,
+      "declaration": "X13.netDark",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "38.4",
+      "kind": "Exercise",
+      "title": "A repeated reading.",
+      "statement": "Subtract a single reading from itself. With input endpoints zero and one, compute the returned interval and the actual output at every integer x.",
+      "statement_line": 4005,
+      "argument_line": 4007,
+      "theorem_line": 4010,
+      "declaration": "X13.netWide",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "39.1",
+      "kind": "Lemma",
+      "title": "Merging batches.",
+      "statement": "For every feature f the pool of the concatenation of lists xs and ys is the sum of their individual pools.",
+      "statement_line": 4037,
+      "argument_line": 4039,
+      "theorem_line": 4042,
+      "declaration": "X13.netMerge",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "39.2",
+      "kind": "Theorem",
+      "title": "Transmission order.",
+      "statement": "Let xs and ys be related by a permutation. Every shared feature has equal pools on xs and ys.",
+      "statement_line": 4051,
+      "argument_line": 4053,
+      "theorem_line": 4056,
+      "declaration": "X13.netOrder",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "39.3",
+      "kind": "Exercise",
+      "title": "Joining channels.",
+      "statement": "For features f and g, show that pooling their pointwise sum on any list gives the sum of their separate pools on that list.",
+      "statement_line": 4071,
+      "argument_line": 4073,
+      "theorem_line": 4076,
+      "declaration": "X13.netPoolAdd",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "39.4",
+      "kind": "Exercise",
+      "title": "Moving a gain.",
+      "statement": "Fix a natural gain a for the entire batch. Show that pooling t ↦ a f(t) equals a times the pool of f.",
+      "statement_line": 4087,
+      "argument_line": 4089,
+      "theorem_line": 4092,
+      "declaration": "X13.netGain",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "40.1",
+      "kind": "Lemma",
+      "title": "Occurrence counts.",
+      "statement": "For each token a and list xs, the histogram coordinate at a equals the list count of a in xs.",
+      "statement_line": 4117,
+      "argument_line": 4119,
+      "theorem_line": 4122,
+      "declaration": "X13.netCount",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "40.2",
+      "kind": "Theorem",
+      "title": "A complete invariant.",
+      "statement": "Two lists are permutations of each other if and only if their histogram functions are equal.",
+      "statement_line": 4133,
+      "argument_line": 4135,
+      "theorem_line": 4138,
+      "declaration": "X13.netComplete",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "40.3",
+      "kind": "Exercise",
+      "title": "Factor an invariant predictor.",
+      "statement": "Given any predictor F from lists to a type R with F(xs) equal to F(ys) whenever the lists are permutations, construct a function G on all histograms of type T → Nat such that G applied to the histogram of xs equals F(xs) for every xs.",
+      "statement_line": 4155,
+      "argument_line": 4157,
+      "theorem_line": 4160,
+      "declaration": "X13.netFactor",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "40.4",
+      "kind": "Exercise",
+      "title": "A missing outlier.",
+      "statement": "Compare the two lists with entries zero and two, and one and one. Prove that their lengths and identity feature pools coincide but their histograms differ.",
+      "statement_line": 4175,
+      "argument_line": 4177,
+      "theorem_line": 4180,
+      "declaration": "X13.netCollision",
+      "axioms": []
+    },
+    {
+      "result": "41.1",
+      "kind": "Lemma",
+      "title": "The output list.",
+      "statement": "For a function g stable in its context, lifting g on two permuted inputs gives two permuted lists of outputs.",
+      "statement_line": 4212,
+      "argument_line": 4214,
+      "theorem_line": 4217,
+      "declaration": "X13.netLiftPerm",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "41.2",
+      "kind": "Theorem",
+      "title": "The same decisions at the same tokens.",
+      "statement": "For any context stable g, permuting the input list gives a permutation of the list of token and decision pairs.",
+      "statement_line": 4229,
+      "argument_line": 4231,
+      "theorem_line": 4234,
+      "declaration": "X13.netPaired",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "41.3",
+      "kind": "Exercise",
+      "title": "A query dependent pool.",
+      "statement": "Prove that t,xs ↦ r(t,Pool(k(t,·),xs)) is stable in its context for every such k and r.",
+      "statement_line": 4247,
+      "argument_line": 4249,
+      "theorem_line": 4252,
+      "declaration": "X13.netQueryPool",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "41.4",
+      "kind": "Exercise",
+      "title": "Composition with a moving query.",
+      "statement": "If g takes tokens of type T to responses of type U and f takes tokens of type U to responses of type V, both stable in context, prove stability of t,xs ↦ f(g(t,xs),Lift(g,xs)).",
+      "statement_line": 4262,
+      "argument_line": 4264,
+      "theorem_line": 4267,
+      "declaration": "X13.netCascade",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "42.1",
+      "kind": "Lemma",
+      "title": "Positive mass.",
+      "statement": "For any feature w on a source list xs, its pool is positive if and only if some member of xs has positive w.",
+      "statement_line": 4295,
+      "argument_line": 4297,
+      "theorem_line": 4300,
+      "declaration": "X13.netSupport",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "42.2",
+      "kind": "Theorem",
+      "title": "A range certificate.",
+      "statement": "Fix a query q and list xs. Assume l ≤ v(t) ≤ u for each t in xs with positive weight at q. Then M l ≤ N ≤ M u for the returned pair (N,M).",
+      "statement_line": 4313,
+      "argument_line": 4315,
+      "theorem_line": 4318,
+      "declaration": "X13.netRange",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "42.3",
+      "kind": "Exercise",
+      "title": "An empty retrieval.",
+      "statement": "Prove that if the returned mass is zero then the numerator is zero.",
+      "statement_line": 4341,
+      "argument_line": 4343,
+      "theorem_line": 4346,
+      "declaration": "X13.netNoMass",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "42.4",
+      "kind": "Exercise",
+      "title": "Agreement on the support.",
+      "statement": "Suppose every member of xs with positive weight has value c. Show N = M c without imposing any requirement on the remaining values.",
+      "statement_line": 4358,
+      "argument_line": 4360,
+      "theorem_line": 4363,
+      "declaration": "X13.netAgreement",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "43.1",
+      "kind": "Theorem",
+      "title": "Equivariance of self attention.",
+      "statement": "Fix any natural weight rule K on two tokens and value rule v. If two lists are permutations, their lists of pairs of query token and exact attention response are permutations.",
+      "statement_line": 4386,
+      "argument_line": 4388,
+      "theorem_line": 4391,
+      "declaration": "X13.netAttEquiv",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "43.2",
+      "kind": "Lemma",
+      "title": "Replicated totals.",
+      "statement": "For any query and any natural k, attention on k copies of xs returns the pair obtained by multiplying each of the two original totals by k.",
+      "statement_line": 4416,
+      "argument_line": 4418,
+      "theorem_line": 4421,
+      "declaration": "X13.netTotals",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "43.3",
+      "kind": "Exercise",
+      "title": "Value under uniform replication.",
+      "statement": "Given positive original mass and a positive number of copies, prove that the original and replicated responses agree as normalized values.",
+      "statement_line": 4436,
+      "argument_line": 4438,
+      "theorem_line": 4441,
+      "declaration": "X13.netUniform",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "43.4",
+      "kind": "Exercise",
+      "title": "Duplicate only the high reading.",
+      "statement": "Compute the exact equal weight responses on the lists with entries zero and six, and zero, six and six. Show that their normalized values disagree.",
+      "statement_line": 4461,
+      "argument_line": 4463,
+      "theorem_line": 4466,
+      "declaration": "X13.netSelective",
+      "axioms": []
+    },
+    {
+      "result": "44.1",
+      "kind": "Exercise",
+      "title": "Empty contributions.",
+      "statement": "Prove that the pool of the constant zero feature on any list is zero.",
+      "statement_line": 4485,
+      "argument_line": 4487,
+      "theorem_line": 4490,
+      "declaration": "X13.netZero",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "44.2",
+      "kind": "Lemma",
+      "title": "Finite interchange.",
+      "statement": "Given a natural entry f(t,i) for each token and index, summing first over fs and then over xs gives the same result as summing first over xs and then over fs.",
+      "statement_line": 4498,
+      "argument_line": 4500,
+      "theorem_line": 4503,
+      "declaration": "X13.netExchange",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "44.3",
+      "kind": "Exercise",
+      "title": "Right multiplication.",
+      "statement": "For every natural a, pool of f times a equals the pool with each individual f(t) multiplied by a on the right.",
+      "statement_line": 4517,
+      "argument_line": 4519,
+      "theorem_line": 4522,
+      "declaration": "X13.netRight",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "44.4",
+      "kind": "Theorem",
+      "title": "Exact linear attention.",
+      "statement": "For every query, feature list, source list, pair of feature maps and value map, attention using the factored kernel equals the readout from the stored moments in both coordinates.",
+      "statement_line": 4551,
+      "argument_line": 4553,
+      "theorem_line": 4556,
+      "declaration": "X13.netLinear",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "45.1",
+      "kind": "Exercise",
+      "title": "One arrival.",
+      "statement": "Updating the moment state of any list h with t gives exactly the moment state of h followed by the single token t, as functions on the entire index type.",
+      "statement_line": 4591,
+      "argument_line": 4593,
+      "theorem_line": 4596,
+      "declaration": "X13.netArrival",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "45.2",
+      "kind": "Exercise",
+      "title": "No missing reports.",
+      "statement": "Prove that for all starting states and input lists the number of emitted pairs equals the length of the input list.",
+      "statement_line": 4621,
+      "argument_line": 4623,
+      "theorem_line": 4626,
+      "declaration": "X13.netCard",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "45.3",
+      "kind": "Lemma",
+      "title": "Splitting a run.",
+      "statement": "Start at the moments of h. The emissions on xs followed by ys equal the emissions on xs from that same start, followed by the emissions on ys from the moments of h followed by xs.",
+      "statement_line": 4639,
+      "argument_line": 4641,
+      "theorem_line": 4644,
+      "declaration": "X13.netSplit",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "45.4",
+      "kind": "Theorem",
+      "title": "Prefix correctness.",
+      "statement": "For all token feature maps φ and ψ, value maps v, index lists fs, earlier lists xs, current tokens t and later lists ys, start at the empty moment state and emit on xs followed by t and then ys. Looking up the entry at the length of xs succeeds with exactly the attention pair at query t on xs followed by t under the factored kernel.",
+      "statement_line": 4661,
+      "argument_line": 4663,
+      "theorem_line": 4666,
+      "declaration": "X13.netCausal",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "46.1",
+      "kind": "Lemma",
+      "title": "Two ledgers.",
+      "statement": "On any list the mass of a test plus the mass of its negation equals the total.",
+      "statement_line": 4699,
+      "argument_line": 4701,
+      "theorem_line": 4704,
+      "declaration": "X13.cpPartition",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "46.2",
+      "kind": "Lemma",
+      "title": "Inclusion on the observed support.",
+      "statement": "Suppose that each occurrence passing p also passes q. Its mass under p contributes to an event of at least as much mass under q.",
+      "statement_line": 4718,
+      "argument_line": 4720,
+      "theorem_line": 4723,
+      "declaration": "X13.cpMono",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "46.3",
+      "kind": "Exercise",
+      "title": "No marks.",
+      "statement": "Prove that a test which is false on every listed index has mass zero.",
+      "statement_line": 4741,
+      "argument_line": 4743,
+      "theorem_line": 4746,
+      "declaration": "X13.cpNone",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "46.4",
+      "kind": "Exercise",
+      "title": "A marked ticket of zero mass.",
+      "statement": "Take indices 0, 1, 1, 2 and let the weight of an index be its own value. Compute the total, the mass at index one and the mass at index zero. Check that zero actually occurs.",
+      "statement_line": 4757,
+      "argument_line": 4759,
+      "theorem_line": 4762,
+      "declaration": "X13.cpTicket",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "47.1",
+      "kind": "Proposition",
+      "title": "Reverse the order.",
+      "statement": "For arbitrary queries i and j, if s i is at most s j then the rank of j is at most the rank of i.",
+      "statement_line": 4786,
+      "argument_line": 4788,
+      "theorem_line": 4791,
+      "declaration": "X13.cpReverse",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "47.2",
+      "kind": "Lemma",
+      "title": "The pivot.",
+      "statement": "On a finite list, either the test p fails everywhere or there is a member passing p whose score is at most the score of every member passing p.",
+      "statement_line": 4804,
+      "argument_line": 4806,
+      "theorem_line": 4809,
+      "declaration": "X13.cpPivot",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "47.3",
+      "kind": "Exercise",
+      "title": "Equal scores.",
+      "statement": "Show that two queries with equal score have equal rank even if they have different weights.",
+      "statement_line": 4844,
+      "argument_line": 4846,
+      "theorem_line": 4849,
+      "declaration": "X13.cpTied",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "47.4",
+      "kind": "Exercise",
+      "title": "The price of strictness.",
+      "statement": "With three equal scores of seven and unit weights, compare the inclusive rank at seven with the count strictly above seven. Compute how much mass would be rejected by requiring the strict count to be zero.",
+      "statement_line": 4857,
+      "argument_line": 4859,
+      "theorem_line": 4862,
+      "declaration": "X13.cpAllTied",
+      "axioms": []
+    },
+    {
+      "result": "48.1",
+      "kind": "Theorem",
+      "title": "Weighted upper ranks.",
+      "statement": "For every finite list, natural weights, natural scores and natural budget b, the error mass is at most b.",
+      "statement_line": 4888,
+      "argument_line": 4890,
+      "theorem_line": 4893,
+      "declaration": "X13.cpBound",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "48.2",
+      "kind": "Proposition",
+      "title": "The realized tail.",
+      "statement": "Given a rejected query i with score at most that of every rejected occurrence, any listed j is rejected if and only if its score is at least that of i.",
+      "statement_line": 4908,
+      "argument_line": 4910,
+      "theorem_line": 4913,
+      "declaration": "X13.cpTail",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "48.3",
+      "kind": "Exercise",
+      "title": "Every budget can be attained.",
+      "statement": "Put weights b and one on two Boolean indices, giving the first index score one and the second score zero. Prove that the error mass at budget b is exactly b for every natural b.",
+      "statement_line": 4927,
+      "argument_line": 4929,
+      "theorem_line": 4932,
+      "declaration": "X13.cpSharp",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "48.4",
+      "kind": "Exercise",
+      "title": "An unattained intermediate budget.",
+      "statement": "With scores 1, 4, 4, 4, 9 and unit weights find the error masses at budgets one, three and four.",
+      "statement_line": 4939,
+      "argument_line": 4941,
+      "theorem_line": 4944,
+      "declaration": "X13.cpJump",
+      "axioms": []
+    },
+    {
+      "result": "49.1",
+      "kind": "Theorem",
+      "title": "Cross-multiplied error guarantee.",
+      "statement": "The mass of the misses times d is at most a times the total, with d placed on the left of the product.",
+      "statement_line": 4967,
+      "argument_line": 4969,
+      "theorem_line": 4972,
+      "declaration": "X13.cpLevel",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "49.2",
+      "kind": "Corollary",
+      "title": "The coverage ledger.",
+      "statement": "Add a times total to d times the mass of the retained tickets. The result is at least d times total.",
+      "statement_line": 4981,
+      "argument_line": 4983,
+      "theorem_line": 4986,
+      "declaration": "X13.cpKeep",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "49.3",
+      "kind": "Exercise",
+      "title": "Eliminate division.",
+      "statement": "For positive d prove that a ticket is missed exactly when d times its rank is at most a times the total.",
+      "statement_line": 5001,
+      "argument_line": 5003,
+      "theorem_line": 5006,
+      "declaration": "X13.cpScale",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "49.4",
+      "kind": "Exercise",
+      "title": "The first available rejection.",
+      "statement": "Use seven distinct scores from zero through six, each with unit weight. At level one tenth check the chosen budget and the actual miss mass. Then show that using budget one would violate the requested cross-product bound.",
+      "statement_line": 5015,
+      "argument_line": 5017,
+      "theorem_line": 5020,
+      "declaration": "X13.cpSeven",
+      "axioms": []
+    },
+    {
+      "result": "50.1",
+      "kind": "Lemma",
+      "title": "Pooling inequalities.",
+      "statement": "Let f and g be two natural counts per batch. If d times f is at most a times g on each listed batch, the same comparison holds for their pooled counts.",
+      "statement_line": 5053,
+      "argument_line": 5055,
+      "theorem_line": 5058,
+      "declaration": "X13.cpPool",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "50.2",
+      "kind": "Theorem",
+      "title": "Conditional rank tests aggregate.",
+      "statement": "At a common level a over d, the pooled mass of the batch-specific rank errors times d is bounded by a times the pooled ticket mass.",
+      "statement_line": 5072,
+      "argument_line": 5074,
+      "theorem_line": 5077,
+      "declaration": "X13.cpMixture",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "50.3",
+      "kind": "Exercise",
+      "title": "A batch of two and a batch of three.",
+      "statement": "Pool these two unit batches with multiplicity one. At level one half, compute the combined mass and error.",
+      "statement_line": 5094,
+      "argument_line": 5096,
+      "theorem_line": 5099,
+      "declaration": "X13.cpTwoBatches",
+      "axioms": []
+    },
+    {
+      "result": "50.4",
+      "kind": "Exercise",
+      "title": "Reveal the complement.",
+      "statement": "On scores zero and one, use a uniform hidden index and level one half. Check the pooled error mass and both possible decisions. When the observed calibration score is zero the hidden score is one.",
+      "statement_line": 5106,
+      "argument_line": 5108,
+      "theorem_line": 5111,
+      "declaration": "X13.cpReveal",
+      "axioms": []
+    },
+    {
+      "result": "51.1",
+      "kind": "Lemma",
+      "title": "Reordering the ledger.",
+      "statement": "Permuting a list leaves the mass of every fixed test unchanged under any fixed weighting.",
+      "statement_line": 5132,
+      "argument_line": 5134,
+      "theorem_line": 5137,
+      "declaration": "X13.cpPerm",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "51.2",
+      "kind": "Theorem",
+      "title": "Recover the full rank and total.",
+      "statement": "Given a deletion as above, the query at weight w i and score s i equals the full rank at i. Its weight plus the calibration total equals the full total.",
+      "statement_line": 5148,
+      "argument_line": 5150,
+      "theorem_line": 5153,
+      "declaration": "X13.cpRecover",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "51.3",
+      "kind": "Exercise",
+      "title": "A repeated maximum.",
+      "statement": "On a list with scores 2, 2, 0, hold out a single two. Compare its complete rank, the query on calibration scores 0, 2 and the query after all twos have been removed. Use unit weights.",
+      "statement_line": 5169,
+      "argument_line": 5171,
+      "theorem_line": 5174,
+      "declaration": "X13.cpDuplicate",
+      "axioms": []
+    },
+    {
+      "result": "51.4",
+      "kind": "Exercise",
+      "title": "An unavoidable contribution.",
+      "statement": "Show that no choice of candidate score can cause the query mass to fall below its own weight u. Give the result for an arbitrary calibration list.",
+      "statement_line": 5183,
+      "argument_line": 5185,
+      "theorem_line": 5188,
+      "declaration": "X13.cpFloor",
+      "axioms": []
+    },
+    {
+      "result": "52.1",
+      "kind": "Lemma",
+      "title": "Interface agreement.",
+      "statement": "Suppose cal is obtained by deleting i from xs. If the candidate score at y equals s i, the decision to omit y is exactly the full-list miss test at i with weight w i and level a over d.",
+      "statement_line": 5209,
+      "argument_line": 5211,
+      "theorem_line": 5214,
+      "declaration": "X13.cpAgree",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "52.2",
+      "kind": "Theorem",
+      "title": "Coverage of the true label.",
+      "statement": "For every listed i suppose that cal i deletes exactly one occurrence of i, up to permutation. Let s i be S(i,Y(i)). The weighted mass of indices for which the offered set omits the true label, multiplied by d, is at most a times the total mass.",
+      "statement_line": 5225,
+      "argument_line": 5227,
+      "theorem_line": 5230,
+      "declaration": "X13.cpCoverage",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "52.3",
+      "kind": "Exercise",
+      "title": "A binary set.",
+      "statement": "Use calibration scores 0, 1, 2 and unit weights. Give the false label score one and the true Boolean label score three. At level one quarter determine membership of both.",
+      "statement_line": 5250,
+      "argument_line": 5252,
+      "theorem_line": 5255,
+      "declaration": "X13.cpBit",
+      "axioms": []
+    },
+    {
+      "result": "52.4",
+      "kind": "Exercise",
+      "title": "Large query weight.",
+      "statement": "Prove that if u exceeds the integer budget computed with u included in the total, then every label is retained, whatever the scoring rule.",
+      "statement_line": 5263,
+      "argument_line": 5265,
+      "theorem_line": 5268,
+      "declaration": "X13.cpFull",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "53.1",
+      "kind": "Lemma",
+      "title": "Test within a group.",
+      "statement": "Under the masked weights, the mass of any test p equals the original mass of the conjunction of g and p.",
+      "statement_line": 5291,
+      "argument_line": 5293,
+      "theorem_line": 5296,
+      "declaration": "X13.cpIntersect",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "53.2",
+      "kind": "Theorem",
+      "title": "Conditional ledger.",
+      "statement": "Recompute both rank and budget using weights masked by g. The original mass of tickets in g rejected by this new procedure times d is at most a times the original mass of g.",
+      "statement_line": 5308,
+      "argument_line": 5310,
+      "theorem_line": 5313,
+      "declaration": "X13.cpGroup",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "53.3",
+      "kind": "Exercise",
+      "title": "Concentrated errors.",
+      "statement": "At level one tenth calculate the total error mass, the mass of the new device and the error mass on that device using the original global rule.",
+      "statement_line": 5332,
+      "argument_line": 5334,
+      "theorem_line": 5337,
+      "declaration": "X13.cpConcentrated",
+      "axioms": []
+    },
+    {
+      "result": "53.4",
+      "kind": "Exercise",
+      "title": "Recalibrate on the device.",
+      "statement": "For the same inputs compute the new group budget, the rank of ticket nine and its new decision.",
+      "statement_line": 5347,
+      "argument_line": 5349,
+      "theorem_line": 5352,
+      "declaration": "X13.cpRecalibrate",
+      "axioms": []
+    },
+    {
+      "result": "54.1",
+      "kind": "Lemma",
+      "title": "Agreement on a fiber.",
+      "statement": "If i passes the group test for k, the routed test at i agrees with specialist k.",
+      "statement_line": 5376,
+      "argument_line": 5378,
+      "theorem_line": 5381,
+      "declaration": "X13.cpFiber",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "54.2",
+      "kind": "Theorem",
+      "title": "Groupwise validity of the routed rule.",
+      "statement": "For every group label k, the mass of errors of the single routed procedure inside group k times d is at most a times the mass of that group.",
+      "statement_line": 5391,
+      "argument_line": 5393,
+      "theorem_line": 5396,
+      "declaration": "X13.cpRouted",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "54.3",
+      "kind": "Exercise",
+      "title": "Two specialist decisions.",
+      "statement": "With unit weights and indices zero through five as scores, use the remainder modulo two as group label. At level one third determine the error mass and the decisions on indices four and five.",
+      "statement_line": 5413,
+      "argument_line": 5415,
+      "theorem_line": 5418,
+      "declaration": "X13.cpParity",
+      "axioms": []
+    },
+    {
+      "result": "54.4",
+      "kind": "Exercise",
+      "title": "Six specialists.",
+      "statement": "With the same list, weights, scores and level, use the index itself as the group label. Compute the error mass of the routed rule.",
+      "statement_line": 5427,
+      "argument_line": 5429,
+      "theorem_line": 5432,
+      "declaration": "X13.cpSingletons",
+      "axioms": []
+    },
+    {
+      "result": "55.1",
+      "kind": "Lemma",
+      "title": "Domination with exceptions.",
+      "statement": "If v i is at most k times w i plus e i on the list, the v mass of any fixed event is bounded by k times its w mass plus the e mass of that event.",
+      "statement_line": 5451,
+      "argument_line": 5453,
+      "theorem_line": 5456,
+      "declaration": "X13.cpDominate",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "55.2",
+      "kind": "Theorem",
+      "title": "Frozen rank rule.",
+      "statement": "Compute rejections under w at budget b and count them under v. The resulting mass is at most kb plus the total positive excess of v over kw.",
+      "statement_line": 5471,
+      "argument_line": 5473,
+      "theorem_line": 5476,
+      "declaration": "X13.cpTransfer",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "55.3",
+      "kind": "Exercise",
+      "title": "A smallest allowance.",
+      "statement": "For arbitrary natural weights at one index show that its positive excess is at most an allowance t exactly when t suffices for the pointwise comparison.",
+      "statement_line": 5493,
+      "argument_line": 5495,
+      "theorem_line": 5498,
+      "declaration": "X13.cpMinimal",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "55.4",
+      "kind": "Exercise",
+      "title": "A new point of support.",
+      "statement": "On indices zero and one give source weights three and zero, target weights two and one, and scores zero and one. At budget zero compute the source error, the frozen target error and the total excess at multiplier one.",
+      "statement_line": 5504,
+      "argument_line": 5506,
+      "theorem_line": 5509,
+      "declaration": "X13.cpNovel",
+      "axioms": []
+    },
+    {
+      "result": "56.1",
+      "kind": "Lemma",
+      "title": "A witness event.",
+      "statement": "The target mass of the gain event equals k times its source mass plus the entire excess ledger.",
+      "statement_line": 5532,
+      "argument_line": 5534,
+      "theorem_line": 5537,
+      "declaration": "X13.cpWitness",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "56.2",
+      "kind": "Theorem",
+      "title": "Exact uniform correction.",
+      "statement": "For every event p, target mass is at most k times source mass plus C if and only if the total positive excess is at most C. The universal quantifier over p belongs to the left side.",
+      "statement_line": 5554,
+      "argument_line": 5556,
+      "theorem_line": 5559,
+      "declaration": "X13.cpUniform",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "56.3",
+      "kind": "Exercise",
+      "title": "Mass moves to the low score.",
+      "statement": "On zero and one use source weights one and three and target weights three and one. With scores equal to the indices compute the uniform correction for multiplier one and the frozen error at budget one.",
+      "statement_line": 5588,
+      "argument_line": 5590,
+      "theorem_line": 5593,
+      "declaration": "X13.cpAgainst",
+      "axioms": []
+    },
+    {
+      "result": "56.4",
+      "kind": "Exercise",
+      "title": "Align the ranking with the gain.",
+      "statement": "Reverse the scores by taking the target weight itself as score. Check the source and target masses of errors using the same budget one.",
+      "statement_line": 5600,
+      "argument_line": 5602,
+      "theorem_line": 5605,
+      "declaration": "X13.cpWithGain",
+      "axioms": []
+    },
+    {
+      "result": "57.1",
+      "kind": "Lemma",
+      "title": "Union accounting.",
+      "statement": "For two tests, the mass of their union plus the mass of their intersection equals the sum of the two individual masses.",
+      "statement_line": 5623,
+      "argument_line": 5625,
+      "theorem_line": 5628,
+      "declaration": "X13.cpUnion",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "57.2",
+      "kind": "Theorem",
+      "title": "A two-score selection guarantee.",
+      "statement": "Let p and q be rank tests with scores s and t and budgets b and c. Suppose every listed error of a rule r is a p error or a q error. Then its error mass plus the overlap of the two tests is at most b+c.",
+      "statement_line": 5642,
+      "argument_line": 5644,
+      "theorem_line": 5647,
+      "declaration": "X13.cpSelect",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "57.3",
+      "kind": "Exercise",
+      "title": "A sharp selection penalty.",
+      "statement": "Take a uniform population of four tickets with scores 0, 1, 2, 3. Give the second score table in reverse order. At budget one for each test, compute both error masses, their union and their intersection.",
+      "statement_line": 5663,
+      "argument_line": 5665,
+      "theorem_line": 5668,
+      "declaration": "X13.cpTwoOrders",
+      "axioms": []
+    },
+    {
+      "result": "57.4",
+      "kind": "Exercise",
+      "title": "An alternative to spending two budgets.",
+      "statement": "For arbitrary scores s and t, prove that the mass of simultaneous rank rejections is at most the smaller budget.",
+      "statement_line": 5680,
+      "argument_line": 5682,
+      "theorem_line": 5685,
+      "declaration": "X13.cpBoth",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "58.1",
+      "kind": "Lemma",
+      "title": "Compare two columns of counts.",
+      "statement": "If the natural count f i is at most g i at every listed index, the total of f is at most that of g.",
+      "statement_line": 5723,
+      "argument_line": 5725,
+      "theorem_line": 5728,
+      "declaration": "X13.cpTotalMono",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "58.2",
+      "kind": "Proposition",
+      "title": "The least inclusive column.",
+      "statement": "Suppose losses are nonincreasing on each listed row. If t is no greater than every selected parameter, the weighted cost of the selected entries is at most the cost of column t.",
+      "statement_line": 5742,
+      "argument_line": 5744,
+      "theorem_line": 5747,
+      "declaration": "X13.cpColumn",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "58.3",
+      "kind": "Exercise",
+      "title": "Unfilled slots.",
+      "statement": "Prove that the loss on natural indices defined by truncated subtraction of t from i satisfies the row condition on every list.",
+      "statement_line": 5760,
+      "argument_line": 5762,
+      "theorem_line": 5765,
+      "declaration": "X13.cpSlots",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "58.4",
+      "kind": "Exercise",
+      "title": "A diagonal failure.",
+      "statement": "Consider tickets zero and one of unit weight. Let the loss be one for equality of ticket and parameter and zero otherwise. Select the parameter equal to each ticket. Compute the two column costs at zero and one and the selected cost. Show that the row condition fails.",
+      "statement_line": 5772,
+      "argument_line": 5774,
+      "theorem_line": 5777,
+      "declaration": "X13.cpCross",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "59.1",
+      "kind": "Lemma",
+      "title": "A full column is affordable.",
+      "statement": "Suppose cal deletes i up to permutation. If L(i,t) is at most B, then the full risk at t is no greater than the reserve expression.",
+      "statement_line": 5803,
+      "argument_line": 5805,
+      "theorem_line": 5808,
+      "declaration": "X13.cpPaid",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "59.2",
+      "kind": "Theorem",
+      "title": "Finite conformal risk control.",
+      "statement": "Suppose each calibration list deletes the specified ticket up to permutation, all listed loss rows are nonincreasing, the selected loss at each listed ticket is bounded by its reserve level B i and every corresponding reserve expression is at most b. Then the weighted total of the selected losses is at most b.",
+      "statement_line": 5822,
+      "argument_line": 5824,
+      "theorem_line": 5827,
+      "declaration": "X13.cpControl",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "59.3",
+      "kind": "Exercise",
+      "title": "Detect infeasibility.",
+      "statement": "If the charge for the held-out ticket already exceeds b, prove that no parameter can satisfy the test on this calibration list.",
+      "statement_line": 5847,
+      "argument_line": 5849,
+      "theorem_line": 5852,
+      "declaration": "X13.cpInfeasible",
+      "axioms": []
+    },
+    {
+      "result": "59.4",
+      "kind": "Exercise",
+      "title": "An equality case with graded loss.",
+      "statement": "Give two unit-weight tickets constant losses two and three respectively, with exact reserves. Take parameters seven and nine. Compute the two reserve expressions and the selected cost.",
+      "statement_line": 5860,
+      "argument_line": 5862,
+      "theorem_line": 5865,
+      "declaration": "X13.cpFive",
+      "axioms": []
+    },
+    {
+      "result": "60.1",
+      "kind": "Proposition",
+      "title": "A returned setting is certified.",
+      "statement": "If the search returns t then t occurs on the grid and c t is at most b.",
+      "statement_line": 5889,
+      "argument_line": 5891,
+      "theorem_line": 5894,
+      "declaration": "X13.cpFound",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "60.2",
+      "kind": "Proposition",
+      "title": "Exhaustion is exact.",
+      "statement": "The search returns none if and only if every listed setting costs strictly more than the budget.",
+      "statement_line": 5910,
+      "argument_line": 5912,
+      "theorem_line": 5915,
+      "declaration": "X13.cpExhaust",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "60.3",
+      "kind": "Exercise",
+      "title": "Reserve search.",
+      "statement": "Suppose cal deletes i up to permutation, the search with the reserve cost returns t, and the actual loss at i and t is at most B. Show that t is on the grid and the full risk at t is at most b.",
+      "statement_line": 5929,
+      "argument_line": 5931,
+      "theorem_line": 5934,
+      "declaration": "X13.cpSearchRisk",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "60.4",
+      "kind": "Exercise",
+      "title": "The same maximum can hide failure.",
+      "statement": "Use an empty calibration list, a unit query weight, loss constantly three, a reserve of three and grid 0, 1, 2. Compute the search at budgets two and three. Compare the first result after replacing failure by two with the actual risk at two.",
+      "statement_line": 5944,
+      "argument_line": 5946,
+      "theorem_line": 5949,
+      "declaration": "X13.cpDefault",
+      "axioms": []
+    },
+    {
+      "result": "61.1",
+      "kind": "Lemma",
+      "title": "Pay the excursion.",
+      "statement": "Under the pairwise defect condition, if t is no greater than every listed selected setting, the weighted cost of the selection is at most the risk at t plus the full defect charge.",
+      "statement_line": 5975,
+      "argument_line": 5977,
+      "theorem_line": 5980,
+      "declaration": "X13.cpDefect",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "61.2",
+      "kind": "Theorem",
+      "title": "Risk of the computed settings.",
+      "statement": "Assume the defect condition, correct deletion lists and successful reserve searches at a common budget b on the individual grids. Assume also that each selected loss is bounded by its stated cap. Then the diagonal cost of the search outputs is at most b plus the defect charge.",
+      "statement_line": 6003,
+      "argument_line": 6005,
+      "theorem_line": 6008,
+      "declaration": "X13.cpComputed",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "61.3",
+      "kind": "Exercise",
+      "title": "Zero charge.",
+      "statement": "Show that the row condition with zero defect at every index is equivalent to nonincreasing losses on all listed rows.",
+      "statement_line": 6030,
+      "argument_line": 6032,
+      "theorem_line": 6035,
+      "declaration": "X13.cpExact",
+      "axioms": []
+    },
+    {
+      "result": "61.4",
+      "kind": "Exercise",
+      "title": "An adjacent estimate is insufficient.",
+      "statement": "On a single row take loss equal to the parameter. Show that each step from t to its successor adds at most one but defect one does not suffice for all ordered pairs.",
+      "statement_line": 6041,
+      "argument_line": 6043,
+      "theorem_line": 6046,
+      "declaration": "X13.cpAdjacent",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "62.1",
+      "kind": "Lemma",
+      "title": "One-step trapping.",
+      "statement": "Suppose zero is at most a and a is at most d. Starting inside the closed band from a−d to a+d, every legal update remains in the band.",
+      "statement_line": 6080,
+      "argument_line": 6082,
+      "theorem_line": 6085,
+      "declaration": "X13.cpTrap",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "62.2",
+      "kind": "Theorem",
+      "title": "Arbitrary legal histories.",
+      "statement": "Under the same target and starting band assumptions, the state after every finite legal history belongs to the band.",
+      "statement_line": 6106,
+      "argument_line": 6108,
+      "theorem_line": 6111,
+      "declaration": "X13.cpStays",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "62.3",
+      "kind": "Exercise",
+      "title": "A forced correction.",
+      "statement": "At a = 1, d = 3, start at one and use flags miss, hit, hit. Verify step legality and the final state.",
+      "statement_line": 6123,
+      "argument_line": 6125,
+      "theorem_line": 6128,
+      "declaration": "X13.cpCycle",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "62.4",
+      "kind": "Exercise",
+      "title": "Why constrain the extremes?",
+      "statement": "Start at one with the same parameters. Check that two successive misses are illegal and that the unconstrained update would leave the band after them.",
+      "statement_line": 6135,
+      "argument_line": 6137,
+      "theorem_line": 6140,
+      "declaration": "X13.cpBreach",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "63.1",
+      "kind": "Lemma",
+      "title": "Exact balance.",
+      "statement": "For every integer start and any finite list of flags, the final state plus the discrepancy equals the starting state.",
+      "statement_line": 6162,
+      "argument_line": 6164,
+      "theorem_line": 6167,
+      "declaration": "X13.cpBalance",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "63.2",
+      "kind": "Theorem",
+      "title": "The initial window.",
+      "statement": "With initial state a, target satisfying zero at most a at most d, and a legal history, the discrepancy is between minus d and d inclusive.",
+      "statement_line": 6183,
+      "argument_line": 6185,
+      "theorem_line": 6188,
+      "declaration": "X13.cpInitial",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "63.3",
+      "kind": "Exercise",
+      "title": "Restrict a trace.",
+      "statement": "Given legality on a prefix concatenated with a window, show that the prefix is legal and that the window is legal starting at the state reached by that prefix.",
+      "statement_line": 6201,
+      "argument_line": 6203,
+      "theorem_line": 6206,
+      "declaration": "X13.cpCut",
+      "axioms": []
+    },
+    {
+      "result": "63.4",
+      "kind": "Exercise",
+      "title": "A later window.",
+      "statement": "Starting at a with zero at most a at most d, suppose a prefix and a subsequent window together form a legal history. Prove that the discrepancy on the window alone lies between −2d and 2d.",
+      "statement_line": 6219,
+      "argument_line": 6221,
+      "theorem_line": 6224,
+      "declaration": "X13.cpWindow",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "64.1",
+      "kind": "Lemma",
+      "title": "Extreme ranks cannot break legality.",
+      "statement": "For positive scale, every state and every supplied rank, the computed miss flag satisfies both extreme-state conditions.",
+      "statement_line": 6255,
+      "argument_line": 6257,
+      "theorem_line": 6260,
+      "declaration": "X13.cpFlagLegal",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "64.2",
+      "kind": "Theorem",
+      "title": "Certified replay.",
+      "statement": "For positive d and arbitrary a, state and rank list, the replay produces a legal history with the same length as the rank list.",
+      "statement_line": 6271,
+      "argument_line": 6273,
+      "theorem_line": 6276,
+      "declaration": "X13.cpReplayOk",
+      "axioms": [
+        "propext"
+      ]
+    },
+    {
+      "result": "64.3",
+      "kind": "Exercise",
+      "title": "A feedback guarantee for arbitrary inputs.",
+      "statement": "Let d be positive and zero at most a at most d. Start at a. Show that d times the replay miss count minus a times the number of input ranks lies between −d and d.",
+      "statement_line": 6291,
+      "argument_line": 6293,
+      "theorem_line": 6296,
+      "declaration": "X13.cpFeedback",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "64.4",
+      "kind": "Exercise",
+      "title": "Constant evidence, different actions.",
+      "statement": "With a = 1, d = 3 and six true-label ranks all equal to three, compute the flags and the final state starting at one.",
+      "statement_line": 6309,
+      "argument_line": 6311,
+      "theorem_line": 6314,
+      "declaration": "X13.cpConstant",
+      "axioms": []
+    },
+    {
+      "result": "65.1",
+      "kind": "Lemma",
+      "title": "One broken row.",
+      "statement": "The loss table on the two indices satisfies the pairwise defect condition with zero defect on false and one on true. It fails the nonincreasing row condition.",
+      "statement_line": 6342,
+      "argument_line": 6344,
+      "theorem_line": 6347,
+      "declaration": "X13.cpLabDefect",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "65.2",
+      "kind": "Theorem",
+      "title": "The complete charge is spent.",
+      "statement": "For any positive k, both reserve searches return the prescribed settings, zero for false and one for true. The selected cost is twice k and the defect charge is k, so the cost equals the budget plus the charge.",
+      "statement_line": 6363,
+      "argument_line": 6365,
+      "theorem_line": 6368,
+      "declaration": "X13.cpLabSharp",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "65.3",
+      "kind": "Exercise",
+      "title": "Inspect the unseen charges.",
+      "statement": "For all natural k show that the full column cost at every natural setting is k. Also verify that the cap one bounds the actual loss on both rows for every setting.",
+      "statement_line": 6386,
+      "argument_line": 6388,
+      "theorem_line": 6391,
+      "declaration": "X13.cpLabColumns",
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "result": "65.4",
+      "kind": "Exercise",
+      "title": "Remove positivity.",
+      "statement": "At scale zero compute the two returned settings. Check that the prescribed choice for true now differs from its actual return.",
+      "statement_line": 6406,
+      "argument_line": 6408,
+      "theorem_line": 6411,
+      "declaration": "X13.cpLabZero",
+      "axioms": []
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "language": "en",
+  "status": "draft",
+  "code": "P9",
+  "target_pdf_pages": 400,
+  "formalization": "selected finite results and conditional steps only",
+  "chapters": 32,
+  "solutions": 40,
+  "figures": 16,
+  "pdf_pages": 400,
+  "theorems": 40,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "libraries": {
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "verso": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "sha256": {
+    "P9.lean": "d9e2e88624da1444817c38c684d53ec09675ebb4f6c4e1eabb09cf6a142ec76c",
+    "Audit.lean": "f558d5aacf6bae8222f297e4d58d4ecf5c448729ce05c7953386a4ec205bd8df",
+    "P9.pdf": "715923e0b40bec3b9fd08d8bf0bd2b0309a67832c77bee267a696456d47d5d55",
+    "P9.html": "2a9b4a3a31b52f07ccbd0bb4dd6e0c1067d969dbcbaaab13964ec0969f05257d",
+    "P9.epub": "812eb9eb9c705679b200db9c553023912b775d869bc9e0817d62761bdd02ee08",
+    "checks.txt": "12fcf99681954941567c62ba77cbf8a769cf4d63afcbd319348fd7c4a5ef6f5c",
+    "axioms.txt": "36332546ffd956620e13868842bf73b5dd27cd8ad50a70c60a93d8f5c456c9c6",
+    "book.py": "e532912f6a6bca9df43139ceffd7556a24bbe752ec470bad1482788ba6574aa8",
+    "figures.py": "0fa0e635dfedbb8e567eccb4a7c9d49e4542498a79a7974476a791ad3f5f8920"
+  }
+}

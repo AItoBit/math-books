@@ -6,7 +6,14 @@
 
 [A22–A26 · drafts and proof coverage](A22-A26-progress.md)
 
-The catalogue lists 137 subjects in reading order. 27 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+[Arithmetic Tensor Geometry](ATG/) · Companion outside the numbered catalogue · [PDF](ATG/ATG.pdf) · [EPUB](ATG/ATG.epub) · [Verso](ATG/ATG.lean)
+
+Two topics have additional, independently written manuscripts. Each topic has one entry in the table.
+
+- [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
+- [X13 · Learning theory and graph expressivity](X13-learning-theory/)
+
+The catalogue lists 137 subjects in reading order. 39 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -14,23 +21,23 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | --- | --- | ---: | ---: | --- | --- | --- | ---: |
 | F15 | [History of Modern Mathematics](F15/) | 400 | 400 | [PDF](F15/F15.pdf) | [EPUB](F15/F15.epub) | [Lean 4](F15/F15.lean) | [34](F15/axioms.txt) |
 | F16 | [Large Cardinals and Inner Models](F16/) | 450 | 450 | [PDF](F16/F16.pdf) | [EPUB](F16/F16.epub) | [Lean 4](F16/F16.lean) | [639](F16/axioms.txt) |
-| F17 | [Descriptive Set Theory and Borel Combinatorics](F17/) | 400 | 25 | [PDF](F17/F17.pdf) | [EPUB](F17/F17.epub) | [Lean 4](F17/F17.lean) | [50](F17/axioms.txt) |
+| F17 | [Descriptive Set Theory and Borel Combinatorics](F17/) | 400 | 29 | [PDF](F17/F17.pdf) | [EPUB](F17/F17.epub) | [Lean 4](F17/F17.lean) | [58](F17/axioms.txt) |
 | F18 | [O-Minimality and Diophantine Geometry](F18/) | 400 | 153 | [PDF](F18/F18.pdf) | [EPUB](F18/F18.epub) | [Lean 4](F18/F18.lean) | [119](F18/axioms.txt) |
 | F19 | [Stability and Neostability](F19/) | 400 | 14 | [PDF](F19/F19.pdf) | [EPUB](F19/F19.epub) | [Lean 4](F19/F19.lean) | [22](F19/axioms.txt) |
 | F20 | [Reverse Mathematics](F20/) | 400 | 107 | [PDF](F20/F20.pdf) | [EPUB](F20/F20.epub) | [Lean 4](F20/F20.lean) | [161](F20/axioms.txt) |
-| F21 | [Algorithmic Randomness](F21/) | 350 | 18 | [PDF](F21/F21.pdf) | [EPUB](F21/F21.epub) | [Lean 4](F21/F21.lean) | [24](F21/axioms.txt) |
-| F22 | [Proof Mining](F22/) | 350 | 15 | [PDF](F22/F22.pdf) | [EPUB](F22/F22.epub) | [Lean 4](F22/F22.lean) | [13](F22/axioms.txt) |
-| F23 | [Univalent Foundations](F23/) | 400 | 14 | [PDF](F23/F23.pdf) | [EPUB](F23/F23.epub) | [Lean 4](F23/F23.lean) | [13](F23/axioms.txt) |
+| F21 | [Algorithmic Randomness](F21/) | 350 | 350 | [PDF](F21/F21.pdf) | [EPUB](F21/F21.epub) | [Lean 4](F21/F21.lean) | [149](F21/axioms.txt) |
+| F22 | [Proof Mining](F22/) | 350 | 350 | [PDF](F22/F22.pdf) | [EPUB](F22/F22.epub) | [Lean 4](F22/F22.lean) | [271](F22/axioms.txt) |
+| F23 | [Univalent Foundations](F23/) | 400 | 400 | [PDF](F23/F23.pdf) | [EPUB](F23/F23.epub) | [Lean 4](F23/F23.lean) | [429](F23/axioms.txt) |
 | F24 | [Large-Scale Formalization](F24/) | 400 | 400 | [PDF](F24/F24.pdf) | [EPUB](F24/F24.epub) | [Lean 4](F24/F24.lean) | [407](F24/axioms.txt) |
 | F25 | [Tensor Categories](F25/) | 400 | 400 | [PDF](F25/F25.pdf) | [EPUB](F25/F25.epub) | [Lean 4](F25/F25.lean) | [290](F25/axioms.txt) |
-| A12 | [Geometric Representation Theory](A12/) | 450 | 16 | [PDF](A12/A12.pdf) | [EPUB](A12/A12.epub) | [Lean 4](A12/A12.lean) | [13](A12/axioms.txt) |
+| A12 | [Geometric Representation Theory](A12/) | 450 | 450 | [PDF](A12/A12.pdf) | [EPUB](A12/A12.epub) | [Lean 4](A12/A12.lean) | [318](A12/axioms.txt) |
 | A22 | [Constraint Satisfaction](A22/) | 400 | 9 | [PDF](A22/A22.pdf) | [EPUB](A22/A22.epub) | [Lean 4](A22/A22.lean) | [7](A22/axioms.txt) |
 | A23 | [Orderable Groups](A23/) | 300 | 9 | [PDF](A23/A23.pdf) | [EPUB](A23/A23.epub) | [Lean 4](A23/A23.lean) | [6](A23/axioms.txt) |
 | A24 | [Asymptotic Group Theory](A24/) | 400 | 9 | [PDF](A24/A24.pdf) | [EPUB](A24/A24.epub) | [Lean 4](A24/A24.lean) | [7](A24/axioms.txt) |
 | A25 | [Hyperbolic and Cubulated Groups](A25/) | 450 | 10 | [PDF](A25/A25.pdf) | [EPUB](A25/A25.epub) | [Lean 4](A25/A25.lean) | [7](A25/axioms.txt) |
 | A26 | [Representations of Finite Groups of Lie Type](A26/) | 450 | 10 | [PDF](A26/A26.pdf) | [EPUB](A26/A26.epub) | [Lean 4](A26/A26.lean) | [6](A26/axioms.txt) |
 | A27 | The Homological Conjectures | 400 | — | — | — | — | — |
-| A28 | Tensor Rank | 350 | — | — | — | — | — |
+| A28 | [Tensor Rank](A28/) | 350 | 350 | [PDF](A28/A28.pdf) | [EPUB](A28/A28.epub) | [Lean 4](A28/A28.lean) | [411](A28/axioms.txt) |
 | A29 | Noncommutative Projective Geometry | 400 | — | — | — | — | — |
 | A30 | Cluster Algebras | 400 | — | — | — | — | — |
 | A31 | Quantum Groups | 450 | — | — | — | — | — |
@@ -102,13 +109,13 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | D24 | Circuit and Proof Complexity | 400 | — | — | — | — | — |
 | D25 | Probabilistically Checkable Proofs | 400 | — | — | — | — | — |
 | D26 | Fine-Grained Complexity | 350 | — | — | — | — | — |
-| P9 | Random Matrices | 400 | — | — | — | — | — |
+| P9 | [Random Matrices](P9/) | 400 | 400 | [PDF](P9/P9.pdf) | [EPUB](P9/P9.epub) | [Lean 4](P9/P9.lean) | [40](P9/axioms.txt) |
 | P10 | Percolation and Lattice Models | 400 | — | — | — | — | — |
 | P11 | Stochastic PDE | 400 | — | — | — | — | — |
 | P12 | Schramm-Loewner Evolution and Liouville Quantum Gravity | 400 | — | — | — | — | — |
 | P13 | Interacting Particles and KPZ Universality | 400 | — | — | — | — | — |
 | P14 | Mixing Times | 350 | — | — | — | — | — |
-| P15 | High-Dimensional Statistics | 450 | — | — | — | — | — |
+| P15 | [High-Dimensional Statistics](P15/) | 450 | 450 | [PDF](P15/P15.pdf) | [EPUB](P15/P15.epub) | [Lean 4](P15/P15.lean) | [95](P15/axioms.txt) |
 | P16 | [Causal Inference](P16/) | 400 | 47 | [PDF](P16/P16.pdf) | [EPUB](P16/P16.epub) | [Lean 4](P16/P16.lean) | [75](P16/axioms.txt) |
 | P17 | [Bayesian Nonparametrics](P17/) | 400 | 35 | [PDF](P17/P17.pdf) | [EPUB](P17/P17.epub) | [Lean 4](P17/P17.lean) | [53](P17/axioms.txt) |
 | P18 | [Distribution-Free Inference](P18/) | 350 | 38 | [PDF](P18/P18.pdf) | [EPUB](P18/P18.epub) | [Lean 4](P18/P18.lean) | [43](P18/axioms.txt) |
@@ -117,16 +124,16 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | C25 | Finite Element Exterior Calculus | 400 | — | — | — | — | — |
 | C26 | [Randomized Numerical Linear Algebra](C26/) ([draft](C26/STATUS.md)) | 350 | 350 | [PDF](C26/C26.pdf) | [EPUB](C26/C26.epub) | [Lean 4](C26/C26.lean) | [454](C26/axioms.txt) |
 | C27 | [Uncertainty Quantification](C27/) | 400 | 42 | [PDF](C27/C27.pdf) | [EPUB](C27/C27.epub) | [Lean 4](C27/C27.lean) | [69](C27/axioms.txt) |
-| C28 | Scientific Machine Learning | 400 | — | — | — | — | — |
-| C29 | Theory of Deep Learning | 450 | — | — | — | — | — |
+| C28 | [Scientific Machine Learning](C28/) | 400 | 400 | [PDF](C28/C28.pdf) | [EPUB](C28/C28.epub) | [Lean 4](C28/C28.lean) | [180](C28/axioms.txt) |
+| C29 | [Theory of Deep Learning](C29/) | 450 | 450 | [PDF](C29/C29.pdf) | [EPUB](C29/C29.epub) | [Lean 4](C29/C29.lean) | [200](C29/axioms.txt) |
 | C30 | [Topological Data Analysis](C30/) | 400 | 39 | [PDF](C30/C30.pdf) | [EPUB](C30/C30.epub) | [Lean 4](C30/C30.lean) | [57](C30/axioms.txt) |
-| C31 | First-Order Methods | 400 | — | — | — | — | — |
-| C32 | Semidefinite Programming and Sums of Squares | 400 | — | — | — | — | — |
-| C33 | Integer Programming | 400 | — | — | — | — | — |
+| C31 | [First-Order Methods](C31/) | 400 | 400 | [PDF](C31/C31.pdf) | [EPUB](C31/C31.epub) | [Lean 4](C31/C31.lean) | [272](C31/axioms.txt) |
+| C32 | [Semidefinite Programming and Sums of Squares](C32/) | 400 | 400 | [PDF](C32/C32.pdf) | [EPUB](C32/C32.epub) | [Lean 4](C32/C32.lean) | [260](C32/axioms.txt) |
+| C33 | [Integer Programming](C33/) | 400 | 400 | [PDF](C33/C33.pdf) | [EPUB](C33/C33.epub) | [Lean 4](C33/C33.lean) | [168](C33/axioms.txt) |
 | C34 | [Mechanism Design](C34/) | 400 | 36 | [PDF](C34/C34.pdf) | [EPUB](C34/C34.epub) | [Lean 4](C34/C34.lean) | [73](C34/axioms.txt) |
 | C35 | [Model Uncertainty and Rough Volatility](C35/) | 400 | 30 | [PDF](C35/C35.pdf) | [EPUB](C35/C35.epub) | [Lean 4](C35/C35.lean) | [53](C35/axioms.txt) |
 | C36 | Mathematics of Evolution | 400 | — | — | — | — | — |
-| C37 | Reinforcement Learning | 400 | — | — | — | — | — |
+| C37 | [Reinforcement Learning](C37/) | 400 | 400 | [PDF](C37/C37.pdf) | [EPUB](C37/C37.epub) | [Lean 4](C37/C37.lean) | [260](C37/axioms.txt) |
 | C38 | Quantum Computation | 450 | — | — | — | — | — |
 | C39 | Quantum Many-Body Systems | 450 | — | — | — | — | — |
 | C40 | Black Hole Stability | 450 | — | — | — | — | — |
@@ -137,7 +144,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | X1 | Higher Categories | 450 | — | — | — | — | — |
 | X2 | Derived Algebraic Geometry | 400 | — | — | — | — | — |
 | X3 | The Langlands Program | 500 | — | — | — | — | — |
-| X4 | Geometric Langlands | 450 | — | — | — | — | — |
+| X4 | [Geometric Langlands](X4/) | 450 | 450 | [PDF](X4/X4.pdf) | [EPUB](X4/X4.epub) | [Lean 4](X4/X4.lean) | [37](X4/axioms.txt) |
 | X5 | Mirror Symmetry | 450 | — | — | — | — | — |
 | X6 | Condensed Mathematics | 400 | — | — | — | — | — |
 | X7 | Topological Field Theory | 400 | — | — | — | — | — |
@@ -145,7 +152,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | X9 | Motives | 400 | — | — | — | — | — |
 | X10 | Chromatic Homotopy Theory | 400 | — | — | — | — | — |
 | X11 | Combinatorial Hodge Theory | 400 | — | — | — | — | — |
-| X12 | Quantum Topology | 400 | — | — | — | — | — |
-| X13 | Mathematics and Machine Learning | 400 | — | — | — | — | — |
+| X12 | [Quantum Topology](X12/) | 400 | 400 | [PDF](X12/X12.pdf) | [EPUB](X12/X12.epub) | [Lean 4](X12/X12.lean) | [296](X12/axioms.txt) |
+| X13 | [Mathematics and Machine Learning](X13/) | 400 | 400 | [PDF](X13/X13.pdf) | [EPUB](X13/X13.epub) | [Lean 4](X13/X13.lean) | [260](X13/axioms.txt) |
 | X14 | Arithmetic Quantum Chaos | 400 | — | — | — | — | — |
 | X15 | Vertex Algebras and Moonshine | 400 | — | — | — | — | — |

@@ -1,0 +1,299 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+b22a2caeea3d3fb8530137a8ae9f3665a6782c8cf1a5011c6354032766f5268a
+Checked declarations: 296
+'X12.knCalibration' does not depend on any axioms
+'X12.knOneChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knTwoChanges' depends on axioms: [propext, Quot.sound]
+'X12.knGap' depends on axioms: [propext, Quot.sound]
+'X12.knGlobal' does not depend on any axioms
+'X12.knObstruction' does not depend on any axioms
+'X12.knWeakTest' does not depend on any axioms
+'X12.knContext' does not depend on any axioms
+'X12.knHalfCount' depends on axioms: [propext, Quot.sound]
+'X12.knChangeSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knOverCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knOneReversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knPushOff' depends on axioms: [propext, Quot.sound]
+'X12.knCompensate' depends on axioms: [propext, Quot.sound]
+'X12.knAbsorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knRibbonOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knBoundary' depends on axioms: [propext, Quot.sound]
+'X12.knSmallStack' depends on axioms: [propext]
+'X12.knAssociative' depends on axioms: [propext]
+'X12.knCyclicLoops' depends on axioms: [propext]
+'X12.knBasis' depends on axioms: [propext]
+'X12.knMulAssoc' depends on axioms: [propext]
+'X12.knPairedClose' depends on axioms: [propext]
+'X12.knTwoClosures' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knLeaves' does not depend on any axioms
+'X12.knBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knStateWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knFirstIntervals' does not depend on any axioms
+'X12.knShiftLaw' depends on axioms: [propext, Quot.sound]
+'X12.knSecondMove' depends on axioms: [propext, Quot.sound]
+'X12.knLoopShift' depends on axioms: [propext, Quot.sound]
+'X12.knForce' depends on axioms: [propext, Quot.sound]
+'X12.knExtra' depends on axioms: [propext, Quot.sound]
+'X12.knThirdMove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knMixed' does not depend on any axioms
+'X12.knInverted' does not depend on any axioms
+'X12.knCurlRule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knPayPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knPayNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knResidue' depends on axioms: [propext, Quot.sound]
+'X12.knSwitchResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knJonesRelation' depends on axioms: [propext, Quot.sound]
+'X12.knTwoSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knTwice' depends on axioms: [propext, Quot.sound]
+'X12.knHopf' depends on axioms: [propext, Quot.sound]
+'X12.knHopfDown' depends on axioms: [propext, Quot.sound]
+'X12.knHopfReverse' depends on axioms: [propext, Quot.sound]
+'X12.knThreePair' depends on axioms: [propext, Quot.sound]
+'X12.knTrefoil' depends on axioms: [propext, Quot.sound]
+'X12.knTrefoilNormal' depends on axioms: [propext, Quot.sound]
+'X12.knFourth' depends on axioms: [propext, Quot.sound]
+'X12.knReflection' depends on axioms: [propext, Quot.sound]
+'X12.knMirrorCorrection' depends on axioms: [propext, Quot.sound]
+'X12.knChiral' does not depend on any axioms
+'X12.knJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knMergers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knTree' depends on axioms: [propext, Quot.sound]
+'X12.knSpanBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knKinkBounds' does not depend on any axioms
+'X12.knRegions' depends on axioms: [propext, Quot.sound]
+'X12.knMinimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knFigureEight' does not depend on any axioms
+'X12.knTrefoilMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knSwapBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knSwapThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knSwapFar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knAbelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knCutPrinciple' does not depend on any axioms
+'X12.knStabilize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knBothStabilizations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knLinearFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knDecoding' depends on axioms: [propext, Quot.sound]
+'X12.knBurauBraid' depends on axioms: [propext, Quot.sound]
+'X12.knReduced' depends on axioms: [propext, Quot.sound]
+'X12.knTranslate' depends on axioms: [propext, Quot.sound]
+'X12.knGRoot' depends on axioms: [propext, Quot.sound]
+'X12.knGInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knBurauQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.knBurauHecke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.ribShortArc' does not depend on any axioms
+'X12.ribReadAppend' does not depend on any axioms
+'X12.ribConcat' does not depend on any axioms
+'X12.ribFour' does not depend on any axioms
+'X12.ribJoinAssoc' depends on axioms: [propext]
+'X12.ribSeams' does not depend on any axioms
+'X12.ribDistinct' does not depend on any axioms
+'X12.ribFactorThree' does not depend on any axioms
+'X12.ribInverseTest' depends on axioms: [propext]
+'X12.ribBraidDefect' depends on axioms: [propext, Quot.sound]
+'X12.ribOnTurn' depends on axioms: [propext]
+'X12.ribNilpotent' depends on axioms: [propext]
+'X12.ribCyclicThree' depends on axioms: [propext]
+'X12.ribLastRules' depends on axioms: [propext]
+'X12.ribStabilization' depends on axioms: [propext, Quot.sound]
+'X12.ribFramingCancel' depends on axioms: [propext, Quot.sound]
+'X12.ribPullBands' depends on axioms: [propext]
+'X12.ribGram' depends on axioms: [propext]
+'X12.ribInvisible' depends on axioms: [propext, Quot.sound]
+'X12.ribTraceWitness' does not depend on any axioms
+'X12.ribNumerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.ribUnique' does not depend on any axioms
+'X12.ribNested' does not depend on any axioms
+'X12.ribNoProjection' depends on axioms: [propext]
+'X12.ribSandwich' does not depend on any axioms
+'X12.ribTraceStep' depends on axioms: [propext, Quot.sound]
+'X12.ribAdjacent' depends on axioms: [propext, Quot.sound]
+'X12.ribClassical' depends on axioms: [propext, Quot.sound]
+'X12.ribCorner' does not depend on any axioms
+'X12.ribRetract' does not depend on any axioms
+'X12.ribWalkFour' does not depend on any axioms
+'X12.ribWalkBound' depends on axioms: [propext, Quot.sound]
+'X12.ribAnnularStep' depends on axioms: [propext, Quot.sound]
+'X12.ribFourth' depends on axioms: [propext, Quot.sound]
+'X12.ribSatelliteTest' does not depend on any axioms
+'X12.ribParity' depends on axioms: [propext]
+'X12.ribTwCount' depends on axioms: [propext, Quot.sound]
+'X12.ribTwoChannels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.ribTopEigen' depends on axioms: [propext, Quot.sound]
+'X12.ribChannelRatio' depends on axioms: [propext, Quot.sound]
+'X12.ribMeridianExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.ribHopfSymmetry' does not depend on any axioms
+'X12.ribDoubleMeridian' depends on axioms: [propext]
+'X12.ribLevelTwoZero' depends on axioms: [propext]
+'X12.ribBendScale' depends on axioms: [propext]
+'X12.ribBendInjective' does not depend on any axioms
+'X12.ribPullFunctional' does not depend on any axioms
+'X12.ribReverseSnake' depends on axioms: [propext]
+'X12.ribSwaps' does not depend on any axioms
+'X12.ribTwistTelescopes' depends on axioms: [propext, Quot.sound]
+'X12.ribCyclicRetract' does not depend on any axioms
+'X12.ribParityBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.ribDisjoint' does not depend on any axioms
+'X12.ribStack' depends on axioms: [propext, Quot.sound]
+'X12.ribLostScalar' depends on axioms: [propext]
+'X12.ribCutChoice' does not depend on any axioms
+'X12.ribCommTensor' depends on axioms: [propext, Quot.sound]
+'X12.ribWeightBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.ribWordDegree' depends on axioms: [propext, Quot.sound]
+'X12.ribFlipObstruction' depends on axioms: [propext]
+'X12.ribCupTest' depends on axioms: [propext]
+'X12.ribScaledBlock' depends on axioms: [propext, Quot.sound]
+'X12.ribCrossEigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.ribRankOne' does not depend on any axioms
+'X12.ribQuantumDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.ribWeightString' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.ribPairDimensions' depends on axioms: [propext, Quot.sound]
+'X12.ribThreeWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.ribFirstZero' depends on axioms: [propext, Quot.sound]
+'X12.ribZeroSimple' does not depend on any axioms
+'X12.ribSumVisible' does not depend on any axioms
+'X12.ribBoundaryWalk' does not depend on any axioms
+'X12.ribReflectStep' depends on axioms: [propext, Quot.sound]
+'X12.ribBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.ribSimpleCurrent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.ribLevelFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.ribHopfSign' depends on axioms: [propext, Quot.sound]
+'X12.ribFrequencies' depends on axioms: [propext, Quot.sound]
+'X12.ribSemionSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.ribIsingSquare' depends on axioms: [propext]
+'X12.surTwistArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surReconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surFrames' depends on axioms: [propext]
+'X12.surSevenThirds' does not depend on any axioms
+'X12.surAdjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surHopfKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surEqualOrders' does not depend on any axioms
+'X12.surNumeratorSymm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surLinkRelation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surFiveLink' does not depend on any axioms
+'X12.surNoMinusSquare' does not depend on any axioms
+'X12.surSlideMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surSlideDisc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surUndoDual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surDiagonalize' does not depend on any axioms
+'X12.surStabilize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surBothSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surSplitUnion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surEmptyAndZero' does not depend on any axioms
+'X12.surPrefixArea' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surRemovePrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surChainSeven' does not depend on any axioms
+'X12.surInsertOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surRootTwice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surRowsOff' does not depend on any axioms
+'X12.surRowsDiag' does not depend on any axioms
+'X12.surTransparent' does not depend on any axioms
+'X12.surFusionSquare' depends on axioms: [propext]
+'X12.surEvenAverage' depends on axioms: [propext]
+'X12.surMeasureUnit' does not depend on any axioms
+'X12.surUnweighted' does not depend on any axioms
+'X12.surInertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surReverse' does not depend on any axioms
+'X12.surCalibrate' does not depend on any axioms
+'X12.surHandles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surSemionGauss' does not depend on any axioms
+'X12.surQParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surQSlide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surSemionTests' does not depend on any axioms
+'X12.surPeriod' depends on axioms: [propext]
+'X12.surPeriodValues' does not depend on any axioms
+'X12.surLensFiveTwo' does not depend on any axioms
+'X12.surLensSigns' does not depend on any axioms
+'X12.surTwistAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surHalfTurn' depends on axioms: [propext]
+'X12.surComplement' does not depend on any axioms
+'X12.surSTCube' depends on axioms: [propext, Quot.sound]
+'X12.surMCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surPhaseOrder' does not depend on any axioms
+'X12.surLiftChoices' does not depend on any axioms
+'X12.surSew' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surTraceCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surThreeTorus' does not depend on any axioms
+'X12.surContraction' does not depend on any axioms
+'X12.surTwoSteps' depends on axioms: [propext]
+'X12.surEvenWalk' depends on axioms: [propext, Quot.sound]
+'X12.surOddWalk' depends on axioms: [propext, Quot.sound]
+'X12.surSixPoints' does not depend on any axioms
+'X12.surDiagonalX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surDiagonalY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surRecover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surRecoverSquare' does not depend on any axioms
+'X12.surHandleRates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surGenusRates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surGenusValues' does not depend on any axioms
+'X12.surSeparating' does not depend on any axioms
+'X12.surOrbitWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surSixGroup' does not depend on any axioms
+'X12.surTranspositions' does not depend on any axioms
+'X12.surFreeGenerator' does not depend on any axioms
+'X12.surGlueWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surCentralPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surCommutingTriples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surFixedPairs' does not depend on any axioms
+'X12.surVertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surNormSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.surDoubledLens' does not depend on any axioms
+'X12.surTwoAssociators' does not depend on any axioms
+'X12.khDouble' does not depend on any axioms
+'X12.khSquareCount' does not depend on any axioms
+'X12.khParity' depends on axioms: [propext, Quot.sound]
+'X12.khVacuum' does not depend on any axioms
+'X12.khAssoc' does not depend on any axioms
+'X12.khAdjoint' does not depend on any axioms
+'X12.khCounit' does not depend on any axioms
+'X12.khHandleSquare' depends on axioms: [propext]
+'X12.khMove' depends on axioms: [propext]
+'X12.khSplitX' does not depend on any axioms
+'X12.khCoassoc' does not depend on any axioms
+'X12.khDisjoint' does not depend on any axioms
+'X12.khSquareSign' depends on axioms: [propext, Quot.sound]
+'X12.khDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.khSwapTest' does not depend on any axioms
+'X12.khLabelParity' depends on axioms: [propext, Quot.sound]
+'X12.khState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.khEuler' depends on axioms: [propext, Quot.sound]
+'X12.khTwoCircles' depends on axioms: [propext, Quot.sound]
+'X12.khMiss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.khCurlKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.khCurlQuot' depends on axioms: [propext]
+'X12.khBothCurls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.khPivot' depends on axioms: [propext, Quot.sound]
+'X12.khDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.khHopfRemainder' depends on axioms: [propext]
+'X12.khHopfDegrees' does not depend on any axioms
+'X12.khReverseHopf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.khCyclicImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.khMixTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.khMixedGenerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.khTrefoilRank' does not depend on any axioms
+'X12.khEvenImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.khLastKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.khPolynomial' depends on axioms: [propext, Quot.sound]
+'X12.khTorsion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.khMarkedIso' depends on axioms: [propext]
+'X12.khLiftFails' does not depend on any axioms
+'X12.khReducedDegrees' depends on axioms: [propext, Quot.sound]
+'X12.khMarkedHopf' does not depend on any axioms
+'X12.leeAssociative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.leeColors' does not depend on any axioms
+'X12.leeColorSplit' does not depend on any axioms
+'X12.leeHandle' depends on axioms: [propext]
+'X12.leeShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.leeDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.leeCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.leePageRank' depends on axioms: [propext, Quot.sound]
+'X12.leeLocal' does not depend on any axioms
+'X12.leeOrientationCount' depends on axioms: [propext, Quot.sound]
+'X12.leeBasepoint' depends on axioms: [propext]
+'X12.leeGap' depends on axioms: [propext, Quot.sound]
+'X12.leeMovie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X12.leeSharp' depends on axioms: [propext, Quot.sound]
+'X12.leeTrefoil' does not depend on any axioms
+'X12.leeTorus' depends on axioms: [propext, Classical.choice, Quot.sound]

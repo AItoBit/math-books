@@ -1,0 +1,37 @@
+{
+  "code": "A28",
+  "title": "Tensor Rank",
+  "status": "draft",
+  "language": "en",
+  "prerequisites": [
+    "A9",
+    "G7",
+    "D14"
+  ],
+  "target_pdf_pages": 350,
+  "pdf_pages": 350,
+  "chapters": 35,
+  "exercises": 84,
+  "solutions": 84,
+  "arguments": 193,
+  "figures": 26,
+  "checked_declarations": 411,
+  "references": 21,
+  "epub_mathml": 1470,
+  "epub_links": 356,
+  "sha256": {
+    "A28.lean": "ffb42ce240afe4236deda916a056539394ea36ce023383f54529f5fda3e85b42",
+    "A28.pdf": "53a5b2e4293cbc73b2497caea6a8151b76f04face509dcdbeb8263a9ae689086",
+    "A28.epub": "3219744d0bdae533230fe006896245cf09564bae3ae0e9fb71877a248654242c",
+    "A28.html": "cab20feff9fe3e6a64e6c890a1c5791d766f8e1e91d11612f03cbaa357f0d523",
+    "proofs.md": "9f37d93ea9be52621c07bec64e454fd18c1c7a4e64d50191d2c41ecd98a2be9f",
+    "axioms.txt": "a7296f037ddc359b40e7393630bced49fd0cca0b86a3f2ae7e83b19cd978b685",
+    "coverage.md": "7717d5c4c4e93b62428bd18ca7f845d2154e187063a92dbc7b9374b430117729",
+    "audit.py": "a1de20ce296997f383893270b77d84c5506ad5dee7ba442fc1bc31a8559b5ade",
+    "layout.tex": "db4c7502ffd86261f616aea6285e68908d971164a74c67b86142f59bbf68d73d",
+    "figures.py": "d7bf9e332a3f797d6366a739a859f7c8b59c864475cf3c75eca8c03fa174a4bd",
+    "reader.css": "cc49380146e0b81da1e93e8035143ac039eb9353642872f87da1a95272f0fe8e",
+    "publish.py": "db1a0578038b9131de36dd55f92daa30a3f4c3fc9ef5e32d0faf4df5180ec3b5",
+    "jacket.py": "ae42f16038b60ed76508618e7a31e068f0c9d021df4a48c2473d8dcc9bfa6b55"
+  }
+}

@@ -1,0 +1,9 @@
+name = "atg-formalization"
+defaultTargets = ["ATGLab"]
+
+[[lean_lib]]
+name = "ATG"
+srcDir = ".."
+
+[[lean_lib]]
+name = "ATGLab"

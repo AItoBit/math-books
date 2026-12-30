@@ -1,0 +1,30 @@
+{
+  "code": "F21",
+  "title": "Algorithmic Randomness",
+  "status": "draft",
+  "pdf_pages": 350,
+  "target_pdf_pages": 350,
+  "chapters": 26,
+  "declarations": 149,
+  "exercises": 52,
+  "figures": 19,
+  "case_studies": 26,
+  "sha256": {
+    "F21.lean": "b86345715287c892c57a5337045c24c651ca2e44f34d2703a9336537fc210426",
+    "F21.pdf": "2336b2b9d40ce7ff72451e2f47d1518c9a02372fbcabb8ff056f713756b9df11",
+    "F21.epub": "573fdccd902d4a6bbe9b0c8bdda6798ede9dc2265aa44e5f8bfc1dc6cebf5f0e",
+    "F21.html": "15ccc0108b6c016bc7a87190c6d7907bb3431d1f74fc8545d10dce331e97eac7",
+    "seminar.md": "028a56791a400e35681c83941b220a7bd94bed37cc993405b5077156165a8f70",
+    "scope.tsv": "4e2aae88ec0880f5f9346f16c884b7ea343d0015670783b64af8d71bb9e26796",
+    "EXERCISES.md": "3e34dd3a991274dff26f69226a5d0d89ac4bb1b4ce732ccde4e4a4b1a6980600",
+    "guide.tsv": "0deb2c617552e96fa4505726301723a4c77defb0b12216033d6ec317971982b8",
+    "glossary.tsv": "1ea28e779bc1c625b133c4e31b837c7c575805754579433789b8483cd0c46ac4",
+    "layout.tex": "64bb0e8a7f9a9d30f363ae5b310fd5be3095492f42b6ae03304f78cf1967dd36",
+    "figures.py": "dcd57685a970d7fa44feeeaa1533ed815a9aa4d19b2cc9767a7c47947494fab8",
+    "examples.py": "5a9e93ab709137ac287d0c90587596fc371d272ffb39db1dea0e7a7e3d374dfd",
+    "check.py": "3cc23c6241e77c7bcc86623e476798c4666d045101dd9390b67309e82e249be3",
+    "publish.py": "dfe25aada64a7569d987faa312afe4716e0118ca41666656d17e51423c72ecb4",
+    "registry.json": "da11e3b72d7e0f3fe57bd749493df588654aaa7bcdf99802a4181ba5c151556f",
+    "axioms.txt": "bfa49a7e9990bd0e2204ca1141f3dc25d58c14ee4774e9f9eedf139fbc5f7c9d"
+  }
+}

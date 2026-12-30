@@ -1,0 +1,8 @@
+landing_page = "MathBooks.Research.A12"
+docstrings_as_text = true
+show_imports = false
+hide_commands = ["namespace", "end", "open"]
+[metadata]
+title = "A12 · Geometric Representation Theory"
+[modules."MathBooks.Research.A12"]
+title = "Geometric Representation Theory"

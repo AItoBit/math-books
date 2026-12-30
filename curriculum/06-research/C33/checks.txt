@@ -1,0 +1,557 @@
+C33.iAProduct (x y z : ℝ) (hx : C33.iABit x) (hy : C33.iABit y) : C33.iAJoint x y z ↔ z = x * y
+'C33.iAProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAEither (x y z : ℝ) (hx : C33.iABit x) (hy : C33.iABit y) (h : C33.iAJoint x y z) :
+  C33.iABit (x + y - z) ∧ (x + y - z = 1 ↔ x = 1 ∨ y = 1)
+'C33.iAEither' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAPermit {I : Type} [Fintype I] (x : I → ℝ) (y : ℝ) (hy : C33.iABit y) (hx : ∀ (i : I), 0 ≤ x i ∧ x i ≤ 1) :
+  (∀ (i : I), x i ≤ y) ↔ ∑ i, x i ≤ ↑(Fintype.card I) * y
+'C33.iAPermit' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iADecompose (x y z : ℝ) (h : C33.iAJoint x y z) : C33.iAShares x y z (1 - x - y + z) (x - z) (y - z) z
+'C33.iADecompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAReconstruct (x y z a b c d : ℝ) (h : C33.iAShares x y z a b c d) : C33.iAJoint x y z
+'C33.iAReconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAPrice (x y z u v w L : ℝ) (h : C33.iAJoint x y z) (a : L ≤ 0) (b : L ≤ u) (c : L ≤ v) (d : L ≤ u + v + w) :
+  L ≤ u * x + v * y + w * z
+'C33.iAPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAConflict :
+  (∀ (x y z : ℝ),
+      C33.iABit x →
+        C33.iABit y → C33.iABit z → C33.iAJoint x y 0 → C33.iAJoint x z 0 → C33.iAJoint y z 0 → x + y + z ≤ 1) ∧
+    ∃ x y z, C33.iAJoint x y 0 ∧ C33.iAJoint x z 0 ∧ C33.iAJoint y z 0 ∧ 1 < x + y + z
+'C33.iAConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAStates (l u y q : ℝ) (h : C33.iABit y) : C33.iABox l u y q ↔ y = 0 ∧ q = 0 ∨ y = 1 ∧ l ≤ q ∧ q ≤ u
+'C33.iAStates' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iARecover (l u y q : ℝ) (lu : l ≤ u) (h : C33.iABox l u y q) : ∃ r, l ≤ r ∧ r ≤ u ∧ q = y * r
+'C33.iARecover' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iARun (l u y r : ℝ) (hy : 0 ≤ y ∧ y ≤ 1) (hr : l ≤ r ∧ r ≤ u) : C33.iABox l u y (y * r)
+'C33.iARun' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iABigM (l u M : ℝ) (h : l ≤ u) : (∀ (y q : ℝ), C33.iABox l u y q → q ≤ M * y) ↔ u ≤ M
+'C33.iABigM' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAEnergy (y r e : ℝ) (hy : 0 ≤ y) (he : r ^ 2 ≤ e) : 0 ≤ y * e ∧ (y * r) ^ 2 ≤ y * (y * e)
+'C33.iAEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAEnergyBack (l u y q t : ℝ) (box : C33.iABox l u y q) (p : 0 < y) (energy : q ^ 2 ≤ y * t) :
+  ∃ r e, l ≤ r ∧ r ≤ u ∧ r ^ 2 ≤ e ∧ q = y * r ∧ t = y * e
+'C33.iAEnergyBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAEnergyGap (y q : ℝ) (lo : 0 < y) (hi : y < 1) (nz : q ≠ 0) :
+  y * q ^ 2 < q ^ 2 ∧ (∀ (t : ℝ), q ^ 2 ≤ y * t ↔ q ^ 2 / y ≤ t) ∧ q ^ 2 / y - q ^ 2 = (1 - y) * q ^ 2 / y
+'C33.iAEnergyGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iARecipe (l u v w y q : ℝ) (bit : C33.iABit y) :
+  C33.iAProjected l u v w y q ↔ y = 0 ∧ l ≤ q ∧ q ≤ u ∨ y = 1 ∧ v ≤ q ∧ q ≤ w
+'C33.iARecipe' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAProject (l u v w y q a b : ℝ) (h : C33.iASplit l u v w y q a b) : C33.iAProjected l u v w y q
+'C33.iAProject' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iALift (l u v w y q : ℝ) (lu : l ≤ u) (vw : v ≤ w) (hy : 0 ≤ y ∧ y ≤ 1) (h : C33.iAProjected l u v w y q) :
+  have a := max (l * (1 - y)) (q - w * y);
+  C33.iASplit l u v w y q a (q - a)
+'C33.iALift' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAPlans (l u v w y q a b : ℝ) (lu : l ≤ u) (vw : v ≤ w) (hy : 0 ≤ y ∧ y ≤ 1) (h : C33.iASplit l u v w y q a b) :
+  ∃ r s, (l ≤ r ∧ r ≤ u) ∧ (v ≤ s ∧ s ≤ w) ∧ a = (1 - y) * r ∧ b = y * s ∧ q = (1 - y) * r + y * s
+'C33.iAPlans' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAPricedPlans (l u v w y r s F G c d : ℝ) (hy : 0 ≤ y ∧ y ≤ 1) (hr : l ≤ r ∧ r ≤ u) (hs : v ≤ s ∧ s ≤ w) :
+  have a := (1 - y) * r;
+  have b := y * s;
+  C33.iASplit l u v w y (a + b) a b ∧ (1 - y) * (F + c * r) + y * (G + d * s) = F * (1 - y) + G * y + c * a + d * b
+'C33.iAPricedPlans' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iALeast (l u v w y q a b c d : ℝ) (order : d ≤ c) (h : C33.iASplit l u v w y q a b) :
+  have z := max (l * (1 - y)) (q - w * y);
+  c * z + d * (q - z) ≤ c * a + d * b
+'C33.iALeast' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iABatch (l u v w : ℝ) (lu : l ≤ u) (gap : u < v) (vw : v ≤ w) :
+  C33.iAProjected l u v w (1 / 2) ((u + v) / 2) ∧ ∀ (y : ℝ), C33.iABit y → ¬C33.iAProjected l u v w y ((u + v) / 2)
+'C33.iABatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iABuy (U F c q : ℝ) (cap : 0 < U) (fee : 0 ≤ F) (size : 0 ≤ q ∧ q ≤ U) :
+  C33.iABox 0 U (q / U) q ∧ ∀ (y : ℝ), C33.iABox 0 U y q → F * (q / U) + c * q ≤ F * y + c * q
+'C33.iABuy' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAUnitPrice (U F c q y p : ℝ) (cap : 0 < U) (fee : 0 ≤ F) (qty : 0 ≤ q) (link : q ≤ U * y)
+  (test : U * p ≤ F + U * c) : p * q ≤ F * y + c * q
+'C33.iAUnitPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAOrder {I : Type} [Fintype I] (U F c q y : I → ℝ) (D p : ℝ) (price : 0 ≤ p) (demand : D ≤ ∑ i, q i)
+  (cap : ∀ (i : I), 0 < U i) (fee : ∀ (i : I), 0 ≤ F i) (qty : ∀ (i : I), 0 ≤ q i) (link : ∀ (i : I), q i ≤ U i * y i)
+  (test : ∀ (i : I), U i * p ≤ F i + U i * c i) : p * D ≤ ∑ i, (F i * y i + c i * q i)
+'C33.iAOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAMustOpen (D U F c : ℝ) (pos : 0 < D) (fits : D ≤ U) (rate : 0 ≤ c) :
+  (C33.iABit 1 ∧ C33.iABox 0 U 1 D) ∧ ∀ (y q : ℝ), C33.iABit y → C33.iABox 0 U y q → D ≤ q → F + c * D ≤ F * y + c * q
+'C33.iAMustOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iARatio (D U : ℝ) (pos : 0 < D) (fits : D ≤ U) :
+  C33.iABox 0 U (D / U) D ∧ (∀ (y q : ℝ), C33.iABox 0 U y q → D ≤ q → D / U ≤ y) ∧ 1 / (D / U) = U / D
+'C33.iARatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iATighten {I : Type} [Fintype I] (q U y : I → ℝ) (D : ℝ) (nonneg : ∀ (i : I), 0 ≤ q i) (total : ∑ i, q i = D)
+  (bit : ∀ (i : I), C33.iABit (y i)) (link : ∀ (i : I), q i ≤ U i * y i) (i : I) : q i ≤ min (U i) D * y i
+'C33.iATighten' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iATwoBills :
+  (C33.iATwo 9 1 (1 / 10) ∧ 20 * (1 / 10) = 2) ∧
+    (C33.iATwo 9 1 1 ∧ C33.iABit 1 ∧ 20 * 1 = 20) ∧
+      ∀ (a b y : ℝ), C33.iATwo a b y → 2 ≤ 20 * y ∧ (C33.iABit y → 20 ≤ 20 * y)
+'C33.iATwoBills' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iABalance (s q d : ℕ → ℝ) (N : ℕ) (flow : ∀ k < N, s (k + 1) + d k = s k + q k) :
+  s N + ∑ k ∈ Finset.range N, d k = s 0 + ∑ k ∈ Finset.range N, q k
+'C33.iABalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAFuture (s q d D : ℕ → ℝ) (flow : ∀ (i : ℕ), s (i + 1) + d i = s i + q i) (rem : ∀ (i : ℕ), D i = d i + D (i + 1))
+  (pos : ∀ (i : ℕ), 0 ≤ q i) (k m : ℕ) (hs : s (k + m) = 0) (hd : D (k + m) = 0) : s k ≤ D k
+'C33.iAFuture' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAUseful (D s q d U y : ℝ) (hd : 0 ≤ D) (hs : 0 ≤ s) (hq : 0 ≤ q) (bit : C33.iABit y) (link : q ≤ U * y) :
+  C33.iANeed D s - C33.iANeed (D - d) (s + q - d) ≤ min q (D * y)
+'C33.iAUseful' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iADeadline (s q d D y U : ℕ → ℝ) (N : ℕ) (init : s 0 = 0) (last : D N = 0) (stock : ∀ i ≤ N, 0 ≤ s i)
+  (need : ∀ i ≤ N, 0 ≤ D i) (flow : ∀ i < N, s (i + 1) = s i + q i - d i) (rem : ∀ i < N, D (i + 1) = D i - d i)
+  (run : ∀ i < N, 0 ≤ q i ∧ C33.iABit (y i) ∧ q i ≤ U i * y i) : D 0 ≤ ∑ i ∈ Finset.range N, min (q i) (D i * y i)
+'C33.iADeadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iALotRows (q D y : ℕ → ℝ) (N : ℕ) (h : D 0 ≤ ∑ i ∈ Finset.range N, min (q i) (D i * y i)) (S : Finset ℕ) :
+  D 0 ≤ ∑ i ∈ Finset.range N, if i ∈ S then q i else D i * y i
+'C33.iALotRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAHolding (s q d : ℕ → ℝ) (N : ℕ) (flow : ∀ i < N, s (i + 1) = s i + q i - d i) :
+  ∑ i ∈ Finset.range N, s (i + 1) = ↑N * s N + ∑ i ∈ Finset.range N, ↑i * (d i - q i)
+'C33.iAHolding' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAThreeTest :
+  (∀ (a b c x y z s t : ℝ), C33.iAThree a b c x y z s t → C33.iABit y → 5 ≤ a + 3 * y) ∧
+    C33.iAThree 2 3 1 (1 / 3) (3 / 4) 1 0 0 ∧ 2 + 3 * (3 / 4) < 5
+'C33.iAThreeTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAShareRange {I J : Type} [Fintype I] (x : I → J → ℝ) (h : C33.iAService x) (i : I) (j : J) : 0 ≤ x i j ∧ x i j ≤ 1
+'C33.iAShareRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iADepotLinks {I J : Type} [Fintype I] [Fintype J] (x : I → J → ℝ) (y : I → ℝ) (serve : C33.iAService x)
+  (bits : ∀ (i : I), C33.iABit (y i)) :
+  (∀ (i : I) (j : J), x i j ≤ y i) ↔ ∀ (i : I), ∑ j, x i j ≤ ↑(Fintype.card J) * y i
+'C33.iADepotLinks' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAFractionalDispatch : ∃ x, C33.iAService x ∧ (∀ (i : Fin 2), ∑ j, x i j ≤ 2 * (1 / 2)) ∧ 1 / 2 < x 0 0
+'C33.iAFractionalDispatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iADepotPrice {I J : Type} [Fintype I] [Fintype J] (x c r : I → J → ℝ) (F y : I → ℝ) (p : J → ℝ)
+  (h : C33.iAService x) (openY : ∀ (i : I), 0 ≤ y i) (link : ∀ (i : I) (j : J), x i j ≤ y i)
+  (pos : ∀ (i : I) (j : J), 0 ≤ r i j) (pay : ∀ (i : I) (j : J), p j ≤ c i j + r i j)
+  (budget : ∀ (i : I), ∑ j, r i j ≤ F i) : ∑ j, p j ≤ ∑ i, (F i * y i + ∑ j, c i j * x i j)
+'C33.iADepotPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iAPair (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : C33.iAEligible a b ↔ 1 ≤ a + b
+'C33.iAPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iATerritoryBound (a b c : ℝ) (h : C33.iATerritory a b c) : 3 / 2 ≤ a + b + c ∧ (C33.iABit a → 2 ≤ a + b + c)
+'C33.iATerritoryBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iATerritoryOpt :
+  (C33.iATerritory (1 / 2) (1 / 2) (1 / 2) ∧ 1 / 2 + 1 / 2 + 1 / 2 = 3 / 2) ∧
+    (C33.iATerritory 1 1 0 ∧ C33.iABit 1 ∧ C33.iABit 0 ∧ 1 + 1 + 0 = 2) ∧
+      (∀ (a b c : ℝ),
+          C33.iATerritory a b c → 3 / 2 ≤ a + b + c ∧ (C33.iABit a → C33.iABit b → C33.iABit c → 2 ≤ a + b + c)) ∧
+        2 / (3 / 2) = 4 / 3
+'C33.iATerritoryOpt' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBPrice (R : Finset ℕ) (p u b : ℕ → ℤ) (hp : ∀ i ∈ R, 0 ≤ p i) (hu : ∀ i ∈ R, u i ≤ b i) :
+  C33.iBLoad R p u ≤ C33.iBLoad R p b
+'C33.iBPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBCollect (R S : Finset ℕ) (p x : ℕ → ℤ) (A : ℕ → ℕ → ℤ) :
+  (C33.iBLoad R p fun i => C33.iBLoad S (A i) x) = C33.iBLoad S (C33.iBColumn R p A) x
+'C33.iBCollect' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBRound (d t B q : ℤ) (hd : 0 < d) (ht : d * t ≤ B) (hnext : B < d * (q + 1)) : t ≤ q
+'C33.iBRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBCut (R S : Finset ℕ) (A : ℕ → ℕ → ℤ) (p b c x : ℕ → ℤ) (d q : ℤ) (hp : ∀ i ∈ R, 0 ≤ p i)
+  (hx : ∀ i ∈ R, C33.iBLoad S (A i) x ≤ b i) (hd : 0 < d) (hc : ∀ j ∈ S, C33.iBColumn R p A j = d * c j)
+  (hb : C33.iBLoad R p b < d * (q + 1)) : C33.iBLoad S c x ≤ q
+'C33.iBCut' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBLowerRow (S : Finset ℕ) (a c x : ℕ → ℤ) (d B q : ℤ) (hd : 0 < d) (hx : ∀ j ∈ S, 0 ≤ x j)
+  (hc : ∀ j ∈ S, d * c j ≤ a j) (ha : C33.iBLoad S a x ≤ B) (hb : B < d * (q + 1)) : C33.iBLoad S c x ≤ q
+'C33.iBLowerRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBMixture (R : Finset ℕ) (v w : ℕ → ℝ) (q : ℝ) (hw : ∀ i ∈ R, 0 ≤ w i) (ht : ∑ i ∈ R, w i = 1)
+  (hv : ∀ i ∈ R, v i ≤ q) : ∑ i ∈ R, w i * v i ≤ q
+'C33.iBMixture' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBThirds :
+  (∀ (x y : ℤ), 2 * x + y ≤ 4 → x + 2 * y ≤ 4 → x + y ≤ 2) ∧
+    (∃ x y, 2 * x + y ≤ 4 ∧ x + 2 * y ≤ 4 ∧ x + y = 2) ∧ ∃ x y, 2 * x + y = 4 ∧ x + 2 * y = 4 ∧ 2 < x + y
+'C33.iBThirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBBitCost (u v : ℤ) (hu : C33.iBBit u) (hv : C33.iBBit v) :
+  0 ≤ C33.iBDelta u v ∧ (C33.iBDelta u v = 0 ↔ u = v) ∧ (u ≠ v → C33.iBDelta u v = 1)
+'C33.iBBitCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBOverlap (S : Finset ℕ) (x z : ℕ → ℤ) : C33.iBDist S x z = C33.iBCount S x + C33.iBCount S z - 2 * C33.iBLoad S x z
+'C33.iBOverlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBOddCorner (S : Finset ℕ) (x z : ℕ → ℤ) (k l : ℤ) (hx : C33.iBBin S x) (hz : C33.iBBin S z)
+  (he : C33.iBCount S x = 2 * k) (ho : C33.iBCount S z = 2 * l + 1) : 1 ≤ C33.iBDist S x z
+'C33.iBOddCorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBForbidden (S : Finset ℕ) (x z : ℕ → ℤ) (k l : ℤ) (hx : C33.iBBin S x) (hz : C33.iBBin S z)
+  (he : C33.iBCount S x = 2 * k) (ho : C33.iBCount S z = 2 * l + 1) :
+  C33.iBLoad S (fun j => 2 * z j - 1) x ≤ C33.iBCount S z - 1
+'C33.iBForbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBParityBack (S : Finset ℕ) (x : ℕ → ℤ) (hx : C33.iBBin S x)
+  (h : ∀ (z : ℕ → ℤ), C33.iBBin S z → ∀ (l : ℤ), C33.iBCount S z = 2 * l + 1 → 1 ≤ C33.iBDist S x z) :
+  ∃ k, C33.iBCount S x = 2 * k
+'C33.iBParityBack' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBNeighbor (S : Finset ℕ) (x z : ℕ → ℤ) (a : ℕ) (l : ℤ) (ha : a ∈ S) (hx : C33.iBBin S x) (hz : C33.iBBin S z)
+  (ho : C33.iBCount S z = 2 * l + 1) (hne : x a ≠ z a) (he : ∀ j ∈ S, j ≠ a → x j = z j) :
+  C33.iBDist S x z = 1 ∧ ∃ k, C33.iBCount S x = 2 * k
+'C33.iBNeighbor' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBTetra (a b c : ℝ) (ha : a ≤ b + c) (hb : b ≤ a + c) (hc : c ≤ a + b) (ht : a + b + c ≤ 2) :
+  ∃ p q r s, 0 ≤ p ∧ 0 ≤ q ∧ 0 ≤ r ∧ 0 ≤ s ∧ p + q + r + s = 1 ∧ q + r = a ∧ q + s = b ∧ r + s = c
+'C33.iBTetra' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBRestrict (C S : Finset ℕ) (a x : ℕ → ℤ) (h : C ⊆ S) (ha : ∀ j ∈ S, 0 ≤ a j) (hx : C33.iBBin S x) :
+  C33.iBLoad C a x ≤ C33.iBLoad S a x
+'C33.iBRestrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBCover (C : Finset ℕ) (a x : ℕ → ℤ) (B : ℤ) (hx : C33.iBBin C x) (hl : C33.iBLoad C a x ≤ B)
+  (hc : B < C33.iBCount C a) : C33.iBCount C x ≤ ↑C.card - 1
+'C33.iBCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBAddItems (C T : Finset ℕ) (x : ℕ → ℤ) (hd : Disjoint C T) (hc : C33.iBCount C x ≤ ↑C.card - 1)
+  (ht : ∀ j ∈ T, x j ≤ 1) : C33.iBCount (C ∪ T) x ≤ ↑(C ∪ T).card - 1
+'C33.iBAddItems' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBOmission (C : Finset ℕ) (a : ℕ → ℤ) (r : ℕ) (hr : r ∈ C) : C33.iBLoad C a (C33.iBOmit r) = C33.iBCount C a - a r
+'C33.iBOmission' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBDeletionTest (C : Finset ℕ) (a : ℕ → ℤ) (B : ℤ) :
+  (∀ r ∈ C, C33.iBLoad C a (C33.iBOmit r) ≤ B) ↔ ∀ r ∈ C, C33.iBCount C a - B ≤ a r
+'C33.iBDeletionTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBNormal (C : Finset ℕ) (c : ℕ → ℤ) (b : ℤ) (ht : ∀ r ∈ C, C33.iBLoad C c (C33.iBOmit r) = b) (r : ℕ) :
+  r ∈ C → c r = C33.iBCount C c - b
+'C33.iBNormal' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBManifest :
+  4 + 5 + 6 > 11 ∧
+    5 + 6 ≤ 11 ∧
+      4 + 6 ≤ 11 ∧
+        4 + 5 ≤ 11 ∧
+          (∀ (x y z : ℤ), C33.iBBit x → C33.iBBit y → C33.iBBit z → 4 * x + 5 * y + 6 * z ≤ 11 → x + y + z ≤ 2) ∧
+            ∃ t, 0 < t ∧ t < 1 ∧ 15 * t = 11 ∧ 3 * t - 2 = 1 / 5
+'C33.iBManifest' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBLiftPrice (P : ℤ → ℤ → Prop) (k m a : ℤ) (h0 : ∀ (n : ℤ), P n 0 → n ≤ k) (h1 : ∀ (n : ℤ), P n 1 → n ≤ m)
+  (hm : P m 1) : (∀ (n y : ℤ), C33.iBBit y → P n y → n + a * y ≤ k) ↔ a ≤ k - m
+'C33.iBLiftPrice' depends on axioms: [propext, Quot.sound]
+C33.iBHeavier (n L w v y a k B : ℤ) (hy : C33.iBBit y) (hw : w ≤ v) (h : L + w * y ≤ B → n + a * y ≤ k)
+  (hv : L + v * y ≤ B) : n + a * y ≤ k
+'C33.iBHeavier' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBResidual (C : Finset ℕ) (a x : ℕ → ℤ) (d R m : ℤ) (hd : 0 < d) (ha : ∀ j ∈ C, d ≤ a j) (hx : C33.iBBin C x)
+  (hl : C33.iBLoad C a x ≤ R) (hr : R < d * (m + 1)) : C33.iBCount C x ≤ m
+'C33.iBResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBResidualLift (C : Finset ℕ) (a x : ℕ → ℤ) (d B w m y : ℤ) (hd : 0 < d) (ha : ∀ j ∈ C, d ≤ a j)
+  (hx : C33.iBBin C x) (hy : C33.iBBit y) (hc : B < C33.iBCount C a) (hl : C33.iBLoad C a x + w * y ≤ B)
+  (hr : B - w < d * (m + 1)) : C33.iBCount C x + (↑C.card - 1 - m) * y ≤ ↑C.card - 1
+'C33.iBResidualLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBSaving (C : Finset ℕ) (a x : ℕ → ℤ) (w : ℤ) (ha : ∀ j ∈ C, a j ≤ w) (hx : C33.iBBin C x) :
+  C33.iBCount C a - C33.iBLoad C a x ≤ w * (↑C.card - C33.iBCount C x)
+'C33.iBSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBUnitLift (C : Finset ℕ) (a x : ℕ → ℤ) (B w y : ℤ) (hw : 0 < w) (ha : ∀ j ∈ C, a j ≤ w) (hx : C33.iBBin C x)
+  (hc : B < C33.iBCount C a) (hl : C33.iBLoad C a x + w * y ≤ B) : C33.iBCount C x + y ≤ ↑C.card - 1
+'C33.iBUnitLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBNine :
+  (∀ (p : ℤ),
+      (∀ (a b c y : ℤ),
+          C33.iBBit a →
+            C33.iBBit b → C33.iBBit c → C33.iBBit y → 4 * a + 5 * b + 6 * c + 9 * y ≤ 11 → a + b + c + p * y ≤ 2) ↔
+        p ≤ 2) ∧
+    ∃ y, 0 < y ∧ y < 1 ∧ 4 + 9 * y ≤ 11 ∧ 1 + y ≤ 2 ∧ 2 < 1 + 2 * y
+'C33.iBNine' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBEdge (S : Finset ℕ) (a x : ℕ → ℤ) (i j : ℕ) (B : ℤ) (hi : i ∈ S) (hj : j ∈ S) (hne : i ≠ j)
+  (ha : ∀ r ∈ S, 0 ≤ a r) (hx : C33.iBBin S x) (hl : C33.iBLoad S a x ≤ B) (hw : B < a i + a j) : x i + x j ≤ 1
+'C33.iBEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBClique (Q : Finset ℕ) (x : ℕ → ℤ) (hx : C33.iBBin Q x) (he : C33.iBEdges Q x) : C33.iBCount Q x ≤ 1
+'C33.iBClique' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBEnable (Q : Finset ℕ) (x : ℕ → ℤ) (z : ℤ) (hx : C33.iBBin Q x) (he : C33.iBEdges Q x) (hz : C33.iBBit z)
+  (hc : ∀ j ∈ Q, x j + (1 - z) ≤ 1) : C33.iBCount Q x ≤ z
+'C33.iBEnable' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBReward (Q : Finset ℕ) (c x : ℕ → ℤ) (M : ℤ) (hm : 0 ≤ M) (hc : ∀ j ∈ Q, c j ≤ M) (hx : C33.iBBin Q x)
+  (he : C33.iBEdges Q x) : C33.iBLoad Q c x ≤ M
+'C33.iBReward' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBSimplex (Q : Finset ℕ) (x : ℕ → ℝ) (hx : ∀ j ∈ Q, 0 ≤ x j) (hs : ∑ j ∈ Q, x j ≤ 1) :
+  ∃ p w, 0 ≤ p ∧ (∀ i ∈ Q, 0 ≤ w i) ∧ p + ∑ i ∈ Q, w i = 1 ∧ ∀ j ∈ Q, (∑ i ∈ Q, w i * if i = j then 1 else 0) = x j
+'C33.iBSimplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBCharge (R S : Finset ℕ) (A : ℕ → ℕ → ℤ) (p c x : ℕ → ℤ) (hx : ∀ j ∈ S, 0 ≤ x j) (hp : ∀ i ∈ R, 0 ≤ p i)
+  (hr : ∀ i ∈ R, C33.iBLoad S (A i) x ≤ 1) (hc : ∀ j ∈ S, c j ≤ C33.iBColumn R p A j) :
+  C33.iBLoad S c x ≤ C33.iBCount R p
+'C33.iBCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBFourGap :
+  (∀ (a b c d : ℝ), C33.iBFour a b c d → a + b + c + d ≤ 2) ∧
+    C33.iBFour (1 / 2) (1 / 2) (1 / 2) (1 / 2) ∧
+      C33.iBFour 1 0 0 0 ∧
+        ∀ (a b c d : ℤ),
+          C33.iBBit a →
+            C33.iBBit b →
+              C33.iBBit c →
+                C33.iBBit d → a + b ≤ 1 → a + c ≤ 1 → a + d ≤ 1 → b + c ≤ 1 → b + d ≤ 1 → c + d ≤ 1 → a + b + c + d ≤ 1
+'C33.iBFourGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBWalk (n : ℕ) (x : ℕ → ℤ) : C33.iBInc n x = 2 * C33.iBPath n x + x n - x 0
+'C33.iBWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBClosed (n : ℕ) (x : ℕ → ℤ) (hc : x n = x 0) (he : ∀ i < n, x i + x (i + 1) ≤ 1) :
+  0 ≤ C33.iBSlack n x ∧ C33.iBSlack n x = ↑n - 2 * C33.iBPath n x
+'C33.iBClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBOddRim (n k : ℕ) (x : ℕ → ℤ) (hn : n = 2 * k + 1) (hc : x n = x 0) (he : ∀ i < n, x i + x (i + 1) ≤ 1) :
+  C33.iBPath n x ≤ ↑k
+'C33.iBOddRim' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBRimGap (n k : ℕ) (x : ℕ → ℤ) (hn : n = 2 * k + 1) (hc : x n = x 0) (he : ∀ i < n, x i + x (i + 1) ≤ 1) :
+  0 ≤ ↑k - C33.iBPath n x ∧
+    C33.iBSlack n x = 1 + 2 * (↑k - C33.iBPath n x) ∧ (C33.iBPath n x = ↑k ↔ C33.iBSlack n x = 1)
+'C33.iBRimGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBPattern (k : ℕ) :
+  C33.iBPath (2 * k + 1) C33.iBAlt = ↑k ∧
+    (∀ i < 2 * k + 1, C33.iBBit (C33.iBAlt i)) ∧
+      (∀ i < 2 * k, C33.iBAlt i + C33.iBAlt (i + 1) = 1) ∧ C33.iBAlt (2 * k) + C33.iBAlt 0 = 0
+'C33.iBPattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBWheel (n k : ℕ) (x : ℕ → ℤ) (y : ℤ) (hn : n = 2 * k + 1) (hc : x n = x 0) (he : ∀ i < n, x i + x (i + 1) ≤ 1)
+  (hy : C33.iBBit y) (hs : ∀ i < n, x i + y ≤ 1) : C33.iBPath n x + ↑k * y ≤ ↑k
+'C33.iBWheel' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iBPentagon :
+  (∀ (a b c d e y : ℝ),
+      a + b + y ≤ 1 →
+        b + c + y ≤ 1 →
+          c + d + y ≤ 1 → d + e + y ≤ 1 → e + a + y ≤ 1 → a + b + c + d + e ≤ 2 → a + b + c + d + e + 2 * y ≤ 12 / 5) ∧
+    ∃ t y, 0 ≤ t ∧ 0 ≤ y ∧ t + t + y = 1 ∧ 5 * t = 2 ∧ 5 * t + 2 * y = 12 / 5 ∧ 5 * t + 2 * y - 2 = 2 / 5
+'C33.iBPentagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCUnit {V : Type} [Fintype V] [DecidableEq V] (p : V → ℝ) (u w : V) :
+  ∑ v, p v * (C33.iCPin u v - C33.iCPin w v) = p u - p w
+'C33.iCUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCIncidence {E V : Type} [Fintype E] [Fintype V] [DecidableEq V] (a b : E → V) (x : E → ℝ) (p : V → ℝ) :
+  ∑ v, p v * C33.iCDiv a b x v = C33.iCWork a b x p
+'C33.iCIncidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCConserve {E V : Type} [Fintype E] [Fintype V] [DecidableEq V] (a b : E → V) (x : E → ℝ) (d : V → ℝ)
+  (bal : ∀ (v : V), C33.iCDiv a b x v = d v) : ∑ v, d v = 0
+'C33.iCConserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCMix {E V : Type} [Fintype E] (a b : E → V) (x y : E → ℝ) (c : ℝ) (p : V → ℝ) :
+  C33.iCWork a b (fun e => x e + c * y e) p = C33.iCWork a b x p + c * C33.iCWork a b y p
+'C33.iCMix' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCArc {E V : Type} [Fintype E] [DecidableEq E] (a b : E → V) (k : E) (p : V → ℝ) :
+  C33.iCWork a b (C33.iCPin k) p = p (a k) - p (b k)
+'C33.iCArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCCutInt {E V : Type} [Fintype E] [Fintype V] (a b : E → V) (x : E → ℝ) (d : V → ℤ) (h : C33.iCIntegral a b x d)
+  (S : V → Prop) [DecidablePred S] : C33.iCWork a b x (C33.iCMark S) = ↑(∑ v, if S v then d v else 0)
+'C33.iCCutInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCIsolate {E V : Type} [Fintype E] [Fintype V] (a b : E → V) (x : E → ℝ) (d : V → ℤ) (h : C33.iCIntegral a b x d)
+  (k : E) (S : V → Prop) [DecidablePred S] (u : S (a k)) (v : ¬S (b k))
+  (inside : ∀ (e : E), e ≠ k → x e ≠ 0 → (S (a e) ↔ S (b e))) : ∃ z, x k = ↑z
+'C33.iCIsolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCCharge (u v x c : ℝ) (hu : u = 0 ∨ u = 1) (hv : v = 0 ∨ v = 1) (h : 0 ≤ x ∧ x ≤ c) : x * (u - v) ≤ u * (1 - v) * c
+'C33.iCCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCUpper {E V : Type} [Fintype E] (a b : E → V) (c x : E → ℝ) (s t : V) (f : ℝ) (flow : C33.iCFlow a b x s t f)
+  (box : ∀ (e : E), 0 ≤ x e ∧ x e ≤ c e) (p : V → ℝ) (hp : ∀ (v : V), p v = 0 ∨ p v = 1) (u : p s = 1) (v : p t = 0) :
+  f ≤ C33.iCCap a b c p
+'C33.iCUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCTight {E V : Type} [Fintype E] (a b : E → V) (c x : E → ℝ) (s t : V) (f : ℝ) (flow : C33.iCFlow a b x s t f)
+  (p : V → ℝ) (hp : ∀ (v : V), p v = 0 ∨ p v = 1) (u : p s = 1) (v : p t = 0)
+  (out : ∀ (e : E), p (a e) = 1 → p (b e) = 0 → x e = c e) (back : ∀ (e : E), p (a e) = 0 → p (b e) = 1 → x e = 0) :
+  f = C33.iCCap a b c p
+'C33.iCTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCGap {E V : Type} [Fintype E] (a b : E → V) (c x y : E → ℝ) (s t : V) (f g : ℝ) (F : C33.iCFlow a b x s t f)
+  (G : C33.iCFlow a b y s t g) (X : ∀ (e : E), 0 ≤ x e ∧ x e ≤ c e) (Y : ∀ (e : E), 0 ≤ y e ∧ y e ≤ c e) (p : V → ℝ)
+  (hp : ∀ (v : V), p v = 0 ∨ p v = 1) (u : p s = 1) (v : p t = 0) :
+  0 ≤ C33.iCCap a b c p - f ∧ g - f ≤ C33.iCCap a b c p - f ∧ (C33.iCCap a b c p - f = 0 → g ≤ f)
+'C33.iCGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCClosed {E V : Type} (a b : E → V) (c x : E → ℝ) (box : ∀ (e : E), 0 ≤ x e ∧ x e ≤ c e) (S : V → Prop)
+  (cls : ∀ (u v : V), S u → C33.iCMove a b c x u v → S v) (e : E) :
+  (S (a e) → ¬S (b e) → x e = c e) ∧ (¬S (a e) → S (b e) → x e = 0)
+'C33.iCClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCReach {E V : Type} [Fintype E] (a b : E → V) (c x : E → ℝ) (s t : V) (f : ℝ) (F : C33.iCFlow a b x s t f)
+  (B : ∀ (e : E), 0 ≤ x e ∧ x e ≤ c e) (S : V → Prop) [DecidablePred S]
+  (H : ∀ (v : V), S v ↔ Relation.ReflTransGen (C33.iCMove a b c x) s v) (ht : ¬S t) : f = C33.iCCap a b c (C33.iCMark S)
+'C33.iCReach' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCReturn {E V : Type} [Fintype E] (a b : E → V) (c x : E → ℝ) (p : V → ℝ) (hp : ∀ (v : V), p v = 0 ∨ p v = 1)
+  (h : ∀ (e : E), p (a e) = 1 → p (b e) = 0 → x e = c e) :
+  C33.iCCap a b c p - C33.iCWork a b x p = ∑ e, (1 - p (a e)) * p (b e) * x e
+'C33.iCReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCStay {E V : Type} [Fintype E] (a b : E → V) (x : E → ℝ) (k : E) (u : V) : C33.iCRoute a b x k u u
+'C33.iCStay' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCJoin {E V : Type} [Fintype E] (a b : E → V) (x : E → ℝ) (k : E) (u v w : V) (h : C33.iCRoute a b x k u v)
+  (j : C33.iCRoute a b x k v w) : C33.iCRoute a b x k u w
+'C33.iCJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCEdge {E V : Type} [Fintype E] (a b : E → V) (x : E → ℝ) (k e : E) (h : e ≠ k) (z : x e ≠ 0) :
+  C33.iCRoute a b x k (a e) (b e) ∧ C33.iCRoute a b x k (b e) (a e)
+'C33.iCEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCNoBypass {E V : Type} [Fintype E] (a b : E → V) (x : E → ℝ) (k : E) (r : C33.iCRigid a b x) (h : x k ≠ 0) :
+  ¬C33.iCRoute a b x k (a k) (b k)
+'C33.iCNoBypass' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCSeparate {E V : Type} [Fintype E] (a b : E → V) (x : E → ℝ) (k : E) (r : C33.iCRigid a b x) (h : x k ≠ 0) :
+  ∃ S, S (a k) ∧ ¬S (b k) ∧ ∀ (e : E), e ≠ k → x e ≠ 0 → (S (a e) ↔ S (b e))
+'C33.iCSeparate' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCInteger {E V : Type} [Fintype E] [Fintype V] (a b : E → V) (x : E → ℝ) (d : V → ℤ) (h : C33.iCIntegral a b x d)
+  (r : C33.iCRigid a b x) (k : E) : ∃ z, x k = ↑z
+'C33.iCInteger' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCUnique {E V : Type} [Fintype E] (a b : E → V) (x y : E → ℝ) (r : C33.iCRigid a b x)
+  (z : ∀ (e : E), x e = 0 → y e = 0) (h : ∀ (p : V → ℝ), C33.iCWork a b y p = C33.iCWork a b x p) : y = x
+'C33.iCUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCScale {E : Type} (x d : E → ℝ) (h : ∀ (e : E), 0 ≤ x e) (z : ∀ (e : E), x e = 0 → d e = 0) (F : Finset E) :
+  ∃ t, 0 < t ∧ ∀ e ∈ F, t * |d e| ≤ x e
+'C33.iCScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCIndependent {E V : Type} [Fintype E] (a b : E → V) (x : E → ℝ) (h : ∀ (e : E), 0 ≤ x e) (v : C33.iCVertex a b x) :
+  C33.iCRigid a b x
+'C33.iCIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCTable {I J : Type} [Fintype I] [Fintype J] (x : I × J → ℝ) (p : I ⊕ J → ℝ) :
+  C33.iCWork C33.iCFrom C33.iCTo x p = ∑ i, (∑ j, x (i, j)) * p (Sum.inl i) - ∑ j, (∑ i, x (i, j)) * p (Sum.inr j)
+'C33.iCTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCMargins {I J : Type} [Fintype I] [Fintype J] (x : I × J → ℝ) (r : I → ℤ) (s : J → ℤ)
+  (R : ∀ (i : I), ∑ j, x (i, j) = ↑(r i)) (S : ∀ (j : J), ∑ i, x (i, j) = ↑(s j)) :
+  C33.iCIntegral C33.iCFrom C33.iCTo x (Sum.elim r fun j => -s j)
+'C33.iCMargins' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCTransport {I J : Type} [Fintype I] [Fintype J] (x : I × J → ℝ) (r : I → ℤ) (s : J → ℤ)
+  (R : ∀ (i : I), ∑ j, x (i, j) = ↑(r i)) (S : ∀ (j : J), ∑ i, x (i, j) = ↑(s j)) (h : ∀ (e : I × J), 0 ≤ x e)
+  (v : C33.iCVertex C33.iCFrom C33.iCTo x) (e : I × J) : ∃ z, x e = ↑z
+'C33.iCTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCCycle {I J : Type} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J] (i k : I) (j l : J) (p : I ⊕ J → ℝ) :
+  C33.iCWork C33.iCFrom C33.iCTo (C33.iCRect i k j l) p = 0
+'C33.iCCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCPositiveRect {I J : Type} [Fintype I] [Fintype J] (x : I × J → ℝ) (h : ∀ (e : I × J), 0 ≤ x e) (i k : I) (j l : J)
+  (a : i ≠ k) (b : j ≠ l) (p : 0 < x (i, j)) (q : 0 < x (k, l)) (r : 0 < x (i, l)) (s : 0 < x (k, j)) :
+  ¬C33.iCVertex C33.iCFrom C33.iCTo x
+'C33.iCPositiveRect' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCPrice {I J : Type} [Fintype I] [Fintype J] (u : I → ℝ) (v : J → ℝ) (x : I × J → ℝ) :
+  C33.iCCost (fun e => u e.1 + v e.2) x = ∑ i, (∑ j, x (i, j)) * u i + ∑ j, (∑ i, x (i, j)) * v j
+'C33.iCPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCCover {I J : Type} [Fintype I] [Fintype J] (c x : I × J → ℝ) (u : I → ℝ) (v : J → ℝ) (h : ∀ (e : I × J), 0 ≤ x e)
+  (R : ∀ (i : I), ∑ j, x (i, j) ≤ 1) (S : ∀ (j : J), ∑ i, x (i, j) ≤ 1) (U : ∀ (i : I), 0 ≤ u i)
+  (V : ∀ (j : J), 0 ≤ v j) (p : ∀ (e : I × J), 0 < x e → c e ≤ u e.1 + v e.2) : C33.iCCost c x ≤ ∑ i, u i + ∑ j, v j
+'C33.iCCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCCoverTight {I J : Type} [Fintype I] [Fintype J] (c x : I × J → ℝ) (u : I → ℝ) (v : J → ℝ)
+  (h : ∀ (e : I × J), 0 ≤ x e) (p : ∀ (e : I × J), 0 < x e → c e = u e.1 + v e.2)
+  (R : ∀ (i : I), (∑ j, x (i, j)) * u i = u i) (S : ∀ (j : J), (∑ i, x (i, j)) * v j = v j) :
+  C33.iCCost c x = ∑ i, u i + ∑ j, v j
+'C33.iCCoverTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCCoverWins {I J : Type} [Fintype I] [Fintype J] (c x y : I × J → ℝ) (u : I → ℝ) (v : J → ℝ)
+  (cert : C33.iCCost c x = ∑ i, u i + ∑ j, v j) (h : ∀ (e : I × J), 0 ≤ y e) (R : ∀ (i : I), ∑ j, y (i, j) ≤ 1)
+  (S : ∀ (j : J), ∑ i, y (i, j) ≤ 1) (U : ∀ (i : I), 0 ≤ u i) (V : ∀ (j : J), 0 ≤ v j)
+  (p : ∀ (e : I × J), 0 < y e → c e ≤ u e.1 + v e.2) : C33.iCCost c y ≤ C33.iCCost c x
+'C33.iCCoverWins' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCFullRows {I J : Type} [Fintype I] [Fintype J] (x : I × J → ℝ) (R : ∀ (i : I), ∑ j, x (i, j) = 1) :
+  C33.iCCost (fun x => 1) x = ↑(Fintype.card I)
+'C33.iCFullRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCHall {I J : Type} [Fintype I] [Fintype J] (x : I × J → ℝ) (P : I → ℝ) (Q : J → ℝ) (h : ∀ (e : I × J), 0 ≤ x e)
+  (R : ∀ (i : I), ∑ j, x (i, j) = 1) (S : ∀ (j : J), ∑ i, x (i, j) ≤ 1) (U : ∀ (i : I), P i = 0 ∨ P i = 1)
+  (V : ∀ (j : J), Q j = 0 ∨ Q j = 1) (H : ∀ (e : I × J), 0 < x e → P e.1 = 1 → Q e.2 = 1) : ∑ i, P i ≤ ∑ j, Q j
+'C33.iCHall' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCOnly {I : Type} [Fintype I] (x : I → ℝ) (h : ∀ (i : I), 0 ≤ x i) (s : ∑ i, x i = 1) (j k : I) (u : x j = 1)
+  (ne : k ≠ j) : x k = 0
+'C33.iCOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCFind {I : Type} [Fintype I] (x : I → ℝ) (h : ∀ (i : I), 0 ≤ x i) (s : ∑ i, x i = 1)
+  (H : ∀ (i : I), ∃ z, x i = ↑z) : ∃ i, x i = 1
+'C33.iCFind' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCSelect {I : Type} [Fintype I] (x : I × I → ℝ) (h : ∀ (e : I × I), 0 ≤ x e) (S : ∀ (j : I), ∑ i, x (i, j) = 1)
+  (f : I → I) (u : ∀ (i : I), x (i, f i) = 1) : Function.Bijective f
+'C33.iCSelect' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCRoster {I : Type} [Fintype I] (x : I × I → ℝ) (h : ∀ (e : I × I), 0 ≤ x e) (R : ∀ (i : I), ∑ j, x (i, j) = 1)
+  (S : ∀ (j : I), ∑ i, x (i, j) = 1) (v : C33.iCVertex C33.iCFrom C33.iCTo x) :
+  ∃ σ, (∀ (i : I), x (i, σ i) = 1) ∧ ∀ (i j : I), j ≠ σ i → x (i, j) = 0
+'C33.iCRoster' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCFeasible {I : Type} [Fintype I] [DecidableEq I] (σ : Equiv.Perm I) :
+  (∀ (e : I × I), 0 ≤ C33.iCSchedule σ e) ∧
+    (∀ (i : I), ∑ j, C33.iCSchedule σ (i, j) = 1) ∧ ∀ (j : I), ∑ i, C33.iCSchedule σ (i, j) = 1
+'C33.iCFeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCLower {I : Type} [Fintype I] (c x : I × I → ℝ) (u v : I → ℝ) (L : ∀ (i j : I), u i + v j ≤ c (i, j))
+  (h : ∀ (e : I × I), 0 ≤ x e) (R : ∀ (i : I), ∑ j, x (i, j) = 1) (S : ∀ (j : I), ∑ i, x (i, j) = 1) :
+  ∑ i, u i + ∑ j, v j ≤ C33.iCCost c x
+'C33.iCLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCOptimal {I : Type} [Fintype I] [DecidableEq I] (c x : I × I → ℝ) (u v : I → ℝ) (σ : Equiv.Perm I)
+  (L : ∀ (i j : I), u i + v j ≤ c (i, j)) (T : ∀ (i : I), u i + v (σ i) = c (i, σ i)) (h : ∀ (e : I × I), 0 ≤ x e)
+  (R : ∀ (i : I), ∑ j, x (i, j) = 1) (S : ∀ (j : I), ∑ i, x (i, j) = 1) :
+  C33.iCCost c (C33.iCSchedule σ) ≤ C33.iCCost c x
+'C33.iCOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iCShift {I : Type} [Fintype I] (c x y : I × I → ℝ) (u v : I → ℝ) (R : ∀ (i : I), ∑ j, x (i, j) = ∑ j, y (i, j))
+  (S : ∀ (j : I), ∑ i, x (i, j) = ∑ i, y (i, j)) :
+  have a := fun e => c e + (u e.1 + v e.2);
+  C33.iCCost a x - C33.iCCost a y = C33.iCCost c x - C33.iCCost c y
+'C33.iCShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDPortfolio {I X : Type} [Fintype I] (r : I → X → ℝ) (b w : I → ℝ) (hw : ∀ (i : I), 0 ≤ w i) (x : X)
+  (hx : C33.iDFit r b x) : (C33.iDPay w fun i => r i x) ≤ C33.iDPay w b
+'C33.iDPortfolio' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDWeak {I X : Type} [Fintype I] (r : I → X → ℝ) (b w : I → ℝ) (f : X → ℝ) (a : ℝ) (hw : ∀ (i : I), 0 ≤ w i)
+  (pay : ∀ (z : X), f z ≤ a + C33.iDPay w fun i => r i z) (x : X) (hx : C33.iDFit r b x) : f x ≤ a + C33.iDPay w b
+'C33.iDWeak' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDGap {I : Type} [Fintype I] (b w v : I → ℝ) (a profit : ℝ) :
+  a + C33.iDPay w b - profit = a + C33.iDPay w v - profit + C33.iDPay w fun i => b i - v i
+'C33.iDGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDOneSlack {I : Type} [Fintype I] (b w v : I → ℝ) (a p : ℝ) (hw : ∀ (i : I), 0 ≤ w i) (hv : ∀ (i : I), v i ≤ b i)
+  (hp : p ≤ a + C33.iDPay w v) (j : I) : w j * (b j - v j) ≤ a + C33.iDPay w b - p
+'C33.iDOneSlack' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDTight {I : Type} [Fintype I] (b w v : I → ℝ) (a p : ℝ) (hw : ∀ (i : I), 0 ≤ w i) (hv : ∀ (i : I), v i ≤ b i)
+  (hp : p ≤ a + C33.iDPay w v) (hit : p = a + C33.iDPay w b) (j : I) (pos : 0 < w j) : v j = b j
+'C33.iDTight' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDConflict {I X : Type} [Fintype I] (r : I → X → ℝ) (b w : I → ℝ) (L : ℝ) (hw : ∀ (i : I), 0 ≤ w i)
+  (req : ∀ (x : X), L ≤ C33.iDPay w fun i => r i x) (small : C33.iDPay w b < L) : ¬∃ x, C33.iDFit r b x
+'C33.iDConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDBlend (x y : ℝ) (h : 3 * x + y ≤ 11) (k : x + 2 * y ≤ 7) :
+  (7 * x + 4 * y ≤ 29 ∧ (7 * x + 4 * y = 29 ↔ x = 3 ∧ y = 2)) ∧
+    0 ≤ 3 ∧ 0 ≤ 2 ∧ 3 * 3 + 2 ≤ 11 ∧ 3 + 2 * 2 ≤ 7 ∧ 7 * 3 + 4 * 2 = 29
+'C33.iDBlend' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDPenalty {I : Type} [Fintype I] (c p x : I → ℝ) (U : ℝ) (h : ∀ (i : I), c i ≤ p i) (s : ∀ (i : I), 0 ≤ x i)
+  (b : C33.iDPay p x ≤ U) (j : I) : C33.iDPay c x + (p j - c j) * x j ≤ U
+'C33.iDPenalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDFix (v z d U L : ℝ) (domain : z = 0 ∨ 1 ≤ z) (sign : 0 ≤ d) (bound : v + d * z ≤ U) (keep : L ≤ v)
+  (gap : U - L < d) : z = 0
+'C33.iDFix' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDImprove (v z d U L : ℝ) (domain : z = 0 ∨ 1 ≤ z) (sign : 0 ≤ d) (bound : v + d * z ≤ U) (better : L < v)
+  (gap : U - L ≤ d) : z = 0
+'C33.iDImprove' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDUpper (x u v d A L : ℝ) (dom : x = u ∨ x ≤ u - 1) (sign : 0 ≤ d) (pay : v ≤ A + d * x) (keep : L ≤ v)
+  (gap : A + d * u - L < d) : x = u
+'C33.iDUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDGroup {I : Type} [Fintype I] (d x : I → ℝ) (m v L U : ℝ) (rate : ∀ (i : I), m ≤ d i) (qty : ∀ (i : I), 0 ≤ x i)
+  (budget : v + C33.iDPay d x ≤ U) (keep : L ≤ v) : m * ∑ i, x i ≤ U - L
+'C33.iDGroup' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDRestore {X : Type} (P R : X → Prop) (f : X → ℝ) (z : X) (L : ℝ) (hz : P z) (val : f z = L)
+  (retain : ∀ (x : X), P x → L < f x → R x) (cap : ∀ (x : X), P x → R x → f x ≤ L) : P z ∧ ∀ (x : X), P x → f x ≤ f z
+'C33.iDRestore' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDTie (L d : ℝ) (pos : 0 < d) :
+  have P := fun z => z = 0 ∨ z = 1;
+  have f := fun x => L;
+  (∀ (z : ℝ), P z → f z + d * z ≤ L + d) ∧ P 0 ∧ P 1 ∧ f 0 = f 1 ∧ (∀ (z : ℝ), P z → f z ≤ f 1) ∧ 1 ≠ 0 ∧ L + d - L = d
+'C33.iDTie' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDEndpoint (e l u x : ℝ) (lo : l ≤ x) (hi : x ≤ u) : e * x ≤ C33.iDCharge e l u
+'C33.iDEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDCorner {I : Type} [Fintype I] (e l u : I → ℝ) (h : ∀ (i : I), l i ≤ u i) :
+  ∃ y, (∀ (i : I), l i ≤ y i ∧ y i ≤ u i) ∧ C33.iDPay e y = ∑ i, C33.iDCharge (e i) (l i) (u i)
+'C33.iDCorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDSafe {I : Type} [Fintype I] (p c l u x : I → ℝ) (B : ℝ) (lo : ∀ (i : I), l i ≤ x i) (hi : ∀ (i : I), x i ≤ u i)
+  (cap : C33.iDPay p x ≤ B) : C33.iDPay c x ≤ B + ∑ i, C33.iDCharge (c i - p i) (l i) (u i)
+'C33.iDSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDUncertain (e x d R : ℝ) (err : |e| ≤ d) (box : |x| ≤ R) : e * x ≤ d * R
+'C33.iDUncertain' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDNoCap (e K : ℝ) (h : 0 < e) : ∃ x, 0 ≤ x ∧ K < e * x
+'C33.iDNoCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDNested (e l a b u : ℝ) (ha : l ≤ a) (hab : a ≤ b) (hb : b ≤ u) : C33.iDCharge e a b ≤ C33.iDCharge e l u
+'C33.iDNested' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDHundredths (r : ℤ) (hr : 0 ≤ r) : (∀ (z : ℤ), 100 * z ≤ 1099 + r → z ≤ 10) ↔ r = 0
+'C33.iDHundredths' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDSend {X Y : Type} (P : X → Prop) (Q : Y → Prop) (f : X → ℝ) (g : Y → ℝ) (T : X → Y) (t : C33.iDMap P Q f g T)
+  (U : ℝ) (cap : ∀ (y : Y), Q y → g y ≤ U) (x : X) : P x → f x ≤ U
+'C33.iDSend' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDCompose {X Y Z : Type} (P : X → Prop) (Q : Y → Prop) (R : Z → Prop) (f : X → ℝ) (g : Y → ℝ) (h : Z → ℝ)
+  (T : X → Y) (S : Y → Z) (a : C33.iDMap P Q f g T) (b : C33.iDMap Q R g h S) : C33.iDMap P R f h (S ∘ T)
+'C33.iDCompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDRecover {X Y : Type} (P : X → Prop) (Q : Y → Prop) (f : X → ℝ) (g : Y → ℝ) (T : X → Y) (S : Y → X)
+  (t : C33.iDMap P Q f g T) (s : C33.iDMap Q P g f S) (y : Y) (hy : Q y) (best : ∀ (z : Y), Q z → g z ≤ g y) :
+  P (S y) ∧ f (S y) = g y ∧ ∀ (x : X), P x → f x ≤ f (S y)
+'C33.iDRecover' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDEliminate (x y d a b B : ℤ) :
+  0 ≤ x ∧ 0 ≤ y ∧ x + y = d ∧ a * x + b * y ≤ B ↔ 0 ≤ x ∧ x ≤ d ∧ y = d - x ∧ (a - b) * x ≤ B - b * d
+'C33.iDEliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDOffset (x y d p q : ℝ) (balance : x + y = d) : p * x + q * y = (p - q) * x + q * d
+'C33.iDOffset' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDParity (x d : ℤ) : (∃ y, 0 ≤ y ∧ x + 2 * y = d) ↔ x ≤ d ∧ (d - x) % 2 = 0
+'C33.iDParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDOddList :
+  (0 ≤ 6 ∧ 6 ≤ 7 ∧ ¬∃ y, 0 ≤ y ∧ 6 + 2 * y = 7) ∧
+    ∀ (x : ℤ), (0 ≤ x ∧ ∃ y, 0 ≤ y ∧ x + 2 * y = 7) ↔ x = 1 ∨ x = 3 ∨ x = 5 ∨ x = 7
+'C33.iDOddList' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDSplit {X : Type} (q : X → ℤ) (k : ℤ) (x : X) : (q x ≤ k ∨ k + 1 ≤ q x) ∧ ¬(q x ≤ k ∧ k + 1 ≤ q x)
+'C33.iDSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDReadLe {X : Type} (x : X) (t : C33.iDTree X) : C33.iDRead x t ≤ C33.iDTop t
+'C33.iDReadLe' depends on axioms: [propext]
+C33.iDEmpty {X : Type} (f : X → ℤ) (b : ℤ) (P : X → Prop) (h : ¬∃ x, P x) : C33.iDValid f (C33.iDTree.leaf b) P
+'C33.iDEmpty' does not depend on any axioms
+C33.iDPath {X : Type} (f : X → ℤ) (t : C33.iDTree X) (P : X → Prop) (h : C33.iDValid f t P) (x : X) (hx : P x) :
+  f x ≤ C33.iDRead x t
+'C33.iDPath' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDRoot {X : Type} (f : X → ℤ) (t : C33.iDTree X) (P : X → Prop) (h : C33.iDValid f t P) (x : X) :
+  P x → f x ≤ C33.iDTop t
+'C33.iDRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDMatch {X : Type} (f : X → ℤ) (t : C33.iDTree X) (P : X → Prop) (h : C33.iDValid f t P) (z : X) (hz : P z)
+  (close : C33.iDTop t ≤ f z) : f z = C33.iDTop t ∧ ∀ (x : X), P x → f x ≤ f z
+'C33.iDMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDLoose {X : Type} (P : X → Prop) (q f : X → ℤ) (k b : ℤ) (dom : ∀ (x : X), P x → q x ≤ k)
+  (pay : ∀ (x : X), P x → f x ≤ b) :
+  have t := C33.iDTree.fork q k (C33.iDTree.leaf b) (C33.iDTree.leaf (b + 100));
+  C33.iDValid f t P ∧ C33.iDTop t = b + 100 ∧ ∀ (x : X), P x → C33.iDRead x t = b
+'C33.iDLoose' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDFactoryLP :
+  (∀ (x y : ℝ), 0 ≤ x → 0 ≤ y → 2 * x + y ≤ 7 → x + 2 * y ≤ 7 → 5 * x + 4 * y ≤ 21) ∧
+    have z := 7 / 3;
+    0 ≤ z ∧ 2 * z + z ≤ 7 ∧ z + 2 * z ≤ 7 ∧ 5 * z + 4 * z = 21
+'C33.iDFactoryLP' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDHigh (v : ℤ × ℤ) (h : C33.iDPlant v) (a : 3 ≤ v.1) : C33.iDProfit v ≤ 19 ∧ (C33.iDProfit v = 19 ↔ v = (3, 1))
+'C33.iDHigh' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDLow : (∀ (v : ℤ × ℤ), v.1 ≤ 2 → v.2 ≤ 2 → C33.iDProfit v ≤ 18) ∧ C33.iDPlant (2, 2) ∧ C33.iDProfit (2, 2) = 18
+'C33.iDLow' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDTall :
+  (∀ (v : ℤ × ℤ), C33.iDPlant v → 3 ≤ v.2 → C33.iDProfit v ≤ 17) ∧ C33.iDPlant (1, 3) ∧ C33.iDProfit (1, 3) = 17
+'C33.iDTall' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDPlantProof : C33.iDValid C33.iDProfit C33.iDPlanTree C33.iDPlant ∧ C33.iDTop C33.iDPlanTree = 19
+'C33.iDPlantProof' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDFactory :
+  C33.iDPlant (3, 1) ∧
+    C33.iDProfit (3, 1) = 19 ∧
+      (∀ (v : ℤ × ℤ), C33.iDPlant v → C33.iDProfit v ≤ 19 ∧ (C33.iDProfit v = 19 → v = (3, 1))) ∧
+        21 - C33.iDProfit (3, 1) = 2
+'C33.iDFactory' depends on axioms: [propext, Classical.choice, Quot.sound]
+C33.iDPriceRange (p : ℤ) : (∀ (v : ℤ × ℤ), C33.iDPlant v → p * v.1 + 4 * v.2 ≤ 3 * p + 4) ↔ 4 ≤ p
+'C33.iDPriceRange' depends on axioms: [propext, Classical.choice, Quot.sound]

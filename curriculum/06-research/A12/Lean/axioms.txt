@@ -1,0 +1,29 @@
+A12 · supplemental public declarations · Lean 4.36.0
+Source SHA256 48edddeefe63be2e601bacc1ea54ab41285c2b33053284a1f614d813563d90b1
+Public theorems 26
+'A12.Formalization.total_nil' does not depend on any axioms
+'A12.Formalization.total_cons' does not depend on any axioms
+'A12.Formalization.total_zero' depends on axioms: [propext]
+'A12.Formalization.total_add' depends on axioms: [propext, Quot.sound]
+'A12.Formalization.total_sub' depends on axioms: [propext, Quot.sound]
+'A12.Formalization.total_mul' depends on axioms: [propext]
+'A12.Formalization.mul_total' depends on axioms: [propext]
+'A12.Formalization.total_exchange' depends on axioms: [propext, Quot.sound]
+'A12.Formalization.total_perm' depends on axioms: [propext, Quot.sound]
+'A12.Formalization.total_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.Formalization.total_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.Formalization.conv_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.Formalization.conv_assoc' depends on axioms: [propext, Quot.sound]
+'A12.Formalization.conv_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.Formalization.conv_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A12.Formalization.diagonal_left' depends on axioms: [propext, Quot.sound]
+'A12.Formalization.diagonal_right' depends on axioms: [propext, Quot.sound]
+'A12.Formalization.conv_sub_left' depends on axioms: [propext, Quot.sound]
+'A12.Formalization.conv_sub_right' depends on axioms: [propext, Quot.sound]
+'A12.Formalization.panel_square' depends on axioms: [propext, Quot.sound]
+'A12.Formalization.adjacent_entry' depends on axioms: [propext]
+'A12.Formalization.adjacent_square' depends on axioms: [propext, Quot.sound]
+'A12.Formalization.hecke_relation' depends on axioms: [propext, Quot.sound]
+'A12.Formalization.parity_size' depends on axioms: [propext, Quot.sound]
+'A12.Formalization.parity_hecke' depends on axioms: [propext, Quot.sound]
+'A12.Formalization.parity_counts' depends on axioms: [propext, Quot.sound]

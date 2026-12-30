@@ -1,5 +1,17 @@
 """Generate all editions from Lean module documentation and check their contents."""
 from pathlib import Path
+import subprocess
+import sys
+
+# Edition 2 of F22 keeps its renderer and verifier with the book.
+if __name__ == "__main__" and sys.argv[1:] == ["F22"]:
+    root = Path(__file__).resolve().parents[2]
+    folder = root / "curriculum/06-research/F22"
+    (folder / "F22.lean").write_bytes((root / "MathBooks/Research/F22.lean").read_bytes())
+    for step in (["check.py", "--write"], ["publish.py"], ["review.py"]):
+        subprocess.run([sys.executable, str(folder / step[0]), *step[1:]], cwd=root, check=True)
+    raise SystemExit(0)
+
 import re, html, json, zipfile, hashlib
 import xml.etree.ElementTree as ET
 import fitz

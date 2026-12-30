@@ -1,0 +1,275 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+da22bc5d1a862e49bc952b7d6404e4258e18416b02e84a09edbc77c6083c09d7
+Checked declarations: 272
+'C31.ofmFirstQuery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmThreeSteps' does not depend on any axioms
+'C31.ofmCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmBarycenter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmCorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmMonotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmAverage' depends on axioms: [propext, Quot.sound]
+'C31.ofmQuadraticModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmDoublings' does not depend on any axioms
+'C31.ofmNoiseModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmNoisyStep' depends on axioms: [propext, Quot.sound]
+'C31.ofmCurvature' does not depend on any axioms
+'C31.ofmBowl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmGapInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmLinearShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmOscillation' does not depend on any axioms
+'C31.ofmStationary' depends on axioms: [propext, Quot.sound]
+'C31.ofmTwoBudgets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmDistance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmTelescoping' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmLastBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmQuadraticGaps' depends on axioms: [propext]
+'C31.ofmTwoPoint' depends on axioms: [propext, Quot.sound]
+'C31.ofmGradientDecay' depends on axioms: [propext, Quot.sound]
+'C31.ofmDescentPair' depends on axioms: [propext, Quot.sound]
+'C31.ofmImpossible' does not depend on any axioms
+'C31.ofmTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmExactBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmHuber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmLinearGap' depends on axioms: [propext, Quot.sound]
+'C31.ofmSector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmContract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmBalance' depends on axioms: [propext, Quot.sound]
+'C31.ofmInterior' does not depend on any axioms
+'C31.ofmLineOrthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmSlowPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmReuse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmMidpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmFirm' depends on axioms: [propext, Quot.sound]
+'C31.ofmHalfspace' does not depend on any axioms
+'C31.ofmOpenRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmRegretStep' depends on axioms: [propext, Quot.sound]
+'C31.ofmBalanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmNegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmCornerOrbit' does not depend on any axioms
+'C31.ofmPrice' depends on axioms: [propext, Quot.sound]
+'C31.ofmRootCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmSpike' does not depend on any axioms
+'C31.ofmEnergyUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmHistory' does not depend on any axioms
+'C31.ofmVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmFiniteBatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmAfterDraw' does not depend on any axioms
+'C31.ofmConfidence' does not depend on any axioms
+'C31.ofmWeightMatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmAccumulator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmTwoTargets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmClip' depends on axioms: [propext, Quot.sound]
+'C31.ofmNoiseFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmAverageNoise' does not depend on any axioms
+'C31.ofmRayStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmProjected' depends on axioms: [propext, Quot.sound]
+'C31.ofmThreePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.ofmProjectModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmDistances' depends on axioms: [propext, Quot.sound]
+'C31.spmSoftZone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmSoftAdd' depends on axioms: [propext, Quot.sound]
+'C31.spmKink' depends on axioms: [propext, Quot.sound]
+'C31.spmFirm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmEnvelope' depends on axioms: [propext, Quot.sound]
+'C31.spmBias' depends on axioms: [propext, Quot.sound]
+'C31.spmEnvelopeStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmLast' depends on axioms: [propext, Quot.sound]
+'C31.spmActive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmStepSigns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmNearby' depends on axioms: [propext]
+'C31.spmClip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmSmall' depends on axioms: [propext, Quot.sound]
+'C31.spmMaximum' depends on axioms: [propext]
+'C31.spmModel' depends on axioms: [propext, Quot.sound]
+'C31.spmCoord' depends on axioms: [propext, Quot.sound]
+'C31.spmMiss' depends on axioms: [propext, Quot.sound]
+'C31.spmParallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmUnequal' does not depend on any axioms
+'C31.spmLaw' does not depend on any axioms
+'C31.spmComposite' depends on axioms: [propext, Quot.sound]
+'C31.spmUnseen' does not depend on any axioms
+'C31.spmAffine' depends on axioms: [propext, Quot.sound]
+'C31.spmThree' depends on axioms: [propext, Quot.sound]
+'C31.spmOrder' depends on axioms: [propext, Quot.sound]
+'C31.spmPay' depends on axioms: [propext, Quot.sound]
+'C31.spmRefund' depends on axioms: [propext, Quot.sound]
+'C31.spmTelescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmBalance' depends on axioms: [propext]
+'C31.spmWrongWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmEntropy' depends on axioms: [propext, Quot.sound]
+'C31.spmNormalize' depends on axioms: [propext]
+'C31.spmRegret' depends on axioms: [propext, Quot.sound]
+'C31.spmOdds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmRelativeBand' does not depend on any axioms
+'C31.spmRelativeRate' depends on axioms: [propext, Quot.sound]
+'C31.spmCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmUnitGrowth' depends on axioms: [propext, Quot.sound]
+'C31.spmUnique' depends on axioms: [propext, Quot.sound]
+'C31.spmTurn' depends on axioms: [propext, Quot.sound]
+'C31.spmCoco' depends on axioms: [propext]
+'C31.spmDamping' depends on axioms: [propext, Quot.sound]
+'C31.spmCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmResidual' depends on axioms: [propext, Quot.sound]
+'C31.spmImplicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmImplicitBudget' does not depend on any axioms
+'C31.spmReflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmShadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmAffineShadow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmRelax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmADMM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmEnergy' depends on axioms: [propext, Quot.sound]
+'C31.spmFirstSweep' does not depend on any axioms
+'C31.spmJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmCorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmOpponents' depends on axioms: [propext, Quot.sound]
+'C31.spmSwitch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmExtra' depends on axioms: [propext, Quot.sound]
+'C31.spmCallCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmBestTurn' depends on axioms: [propext, Quot.sound]
+'C31.spmBadAnchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmPairBlocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmMetricRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.spmBilinear' depends on axioms: [propext, Quot.sound]
+'C31.spmTwoSweeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmAppend' depends on axioms: [propext]
+'C31.acmMode' does not depend on any axioms
+'C31.acmTwoModes' does not depend on any axioms
+'C31.acmInterior' does not depend on any axioms
+'C31.acmEnds' depends on axioms: [propext, Quot.sound]
+'C31.acmReciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmDegreeTwo' does not depend on any axioms
+'C31.acmAlternate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmOptimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmLinearFactor' depends on axioms: [propext, Quot.sound]
+'C31.acmTransient' does not depend on any axioms
+'C31.acmOneStep' does not depend on any axioms
+'C31.acmCycle' does not depend on any axioms
+'C31.acmEntered' does not depend on any axioms
+'C31.acmMargins' does not depend on any axioms
+'C31.acmAllLater' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmComplete' depends on axioms: [propext, Quot.sound]
+'C31.acmCertificate' depends on axioms: [propext, Quot.sound]
+'C31.acmBareModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmValueShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmBlend' depends on axioms: [propext, Quot.sound]
+'C31.acmSchedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmRecover' depends on axioms: [propext, Quot.sound]
+'C31.acmMidpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmDecay' depends on axioms: [propext, Quot.sound]
+'C31.acmBadCurvature' does not depend on any axioms
+'C31.acmThirteen' does not depend on any axioms
+'C31.acmEliminate' depends on axioms: [propext, Quot.sound]
+'C31.acmQuery' depends on axioms: [propext, Quot.sound]
+'C31.acmVariable' depends on axioms: [propext, Quot.sound]
+'C31.acmExactBoundary' depends on axioms: [propext, Quot.sound]
+'C31.acmThreeBounds' depends on axioms: [propext, Quot.sound]
+'C31.acmIntercept' depends on axioms: [propext, Quot.sound]
+'C31.acmOutside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmDisplacement' depends on axioms: [propext, Quot.sound]
+'C31.acmPotentialStep' depends on axioms: [propext]
+'C31.acmSlack' depends on axioms: [propext, Quot.sound]
+'C31.acmStepLength' depends on axioms: [propext, Quot.sound]
+'C31.acmHalf' depends on axioms: [propext, Quot.sound]
+'C31.acmLowerTest' depends on axioms: [propext, Quot.sound]
+'C31.acmRestartWork' does not depend on any axioms
+'C31.acmResetExample' does not depend on any axioms
+'C31.acmCurvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmCommonSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmRamp' does not depend on any axioms
+'C31.acmChainScale' depends on axioms: [propext]
+'C31.acmRoom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmOutputMatters' does not depend on any axioms
+'C31.acmQuantifiers' does not depend on any axioms
+'C31.acmLongTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmGeomRow' depends on axioms: [propext, Quot.sound]
+'C31.acmBoundary' does not depend on any axioms
+'C31.acmTailCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmFiveLinks' does not depend on any axioms
+'C31.acmRootBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmAccumulated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmCorner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmInnerExpansion' depends on axioms: [propext, Quot.sound]
+'C31.acmInnerRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmInfeasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmSingle' depends on axioms: [propext, Quot.sound]
+'C31.acmOppositeCenters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.acmIntegralPair' does not depend on any axioms
+'C31.acmFirstExact' depends on axioms: [propext, Quot.sound]
+'C31.vrNoise' depends on axioms: [propext, Quot.sound]
+'C31.vrFinite' depends on axioms: [propext, Quot.sound]
+'C31.vrShuffled' does not depend on any axioms
+'C31.vrBatches' does not depend on any axioms
+'C31.vrCenter' depends on axioms: [propext, Quot.sound]
+'C31.vrPaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.vrMoment' depends on axioms: [propext, Quot.sound]
+'C31.vrStale' does not depend on any axioms
+'C31.vrChain' depends on axioms: [propext, Quot.sound]
+'C31.vrHalve' depends on axioms: [propext, Quot.sound]
+'C31.vrBill' does not depend on any axioms
+'C31.vrMarkov' does not depend on any axioms
+'C31.vrReplace' depends on axioms: [propext, Quot.sound]
+'C31.vrPotStep' depends on axioms: [propext, Quot.sound]
+'C31.vrGapCoefficient' does not depend on any axioms
+'C31.vrUnused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.vrMartingale' depends on axioms: [propext, Quot.sound]
+'C31.vrConditional' does not depend on any axioms
+'C31.vrPrefixBound' depends on axioms: [propext, Quot.sound]
+'C31.vrPath' does not depend on any axioms
+'C31.vrPolar' depends on axioms: [propext, Quot.sound]
+'C31.vrUniform' depends on axioms: [propext, Quot.sound]
+'C31.vrMaximum' does not depend on any axioms
+'C31.vrWinner' does not depend on any axioms
+'C31.vrCharge' depends on axioms: [propext]
+'C31.vrClose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.vrEpochCost' does not depend on any axioms
+'C31.vrStepTest' does not depend on any axioms
+'C31.vrOracle' does not depend on any axioms
+'C31.vrCube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.vrRare' depends on axioms: [propext]
+'C31.vrThreeTrials' does not depend on any axioms
+'C31.peDual' depends on axioms: [propext, Quot.sound]
+'C31.peImpossible' depends on axioms: [propext, Quot.sound]
+'C31.peRepeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.peQuadratic' does not depend on any axioms
+'C31.pePairs' does not depend on any axioms
+'C31.peThree' does not depend on any axioms
+'C31.peWitness' depends on axioms: [propext, Quot.sound]
+'C31.peIndefinite' does not depend on any axioms
+'C31.peMixed' depends on axioms: [propext, Quot.sound]
+'C31.peExtremizers' does not depend on any axioms
+'C31.peHalfGrid' depends on axioms: [propext, Quot.sound]
+'C31.peScale' does not depend on any axioms
+'C31.peOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.peUnitFactor' does not depend on any axioms
+'C31.peOrder' does not depend on any axioms
+'C31.pePermutation' depends on axioms: [propext]
+'C31.peSecondGradient' depends on axioms: [propext, Quot.sound]
+'C31.peSeparate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.peAsymSteps' does not depend on any axioms
+'C31.peSpike' depends on axioms: [propext, Quot.sound]
+'C31.pePower' depends on axioms: [propext, Quot.sound]
+'C31.peInvert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.peSeven' does not depend on any axioms
+'C31.peExponent' does not depend on any axioms
+'C31.peInterruption' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.pePadding' depends on axioms: [propext, Quot.sound]
+'C31.peBetween' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.peRatio' does not depend on any axioms
+'C31.peRecords' does not depend on any axioms
+'C31.peOrderSymmetric' does not depend on any axioms
+'C31.peStrata' does not depend on any axioms
+'C31.pePairEight' does not depend on any axioms
+'C31.peRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.peOffDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C31.peRepair' depends on axioms: [propext, Quot.sound]
+'C31.peSeparation' depends on axioms: [propext, Quot.sound]

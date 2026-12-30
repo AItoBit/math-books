@@ -1,0 +1,491 @@
+{
+  "area": "ALGEBRA",
+  "cover": [
+    "Geometric",
+    "Representation Theory",
+    "Flags, sheaves and the geometry of convolution"
+  ],
+  "type": [16.4, 24.95, 11.1, 17.5],
+  "drawing": {
+    "paths": [
+      [
+        "gold",
+        2.4,
+        [
+          [284, 162],
+          [172, 248]
+        ]
+      ],
+      [
+        "pale",
+        2.4,
+        [
+          [284, 162],
+          [396, 248]
+        ]
+      ],
+      [
+        "pale",
+        2.4,
+        [
+          [172, 248],
+          [172, 334]
+        ]
+      ],
+      [
+        "gold",
+        2.4,
+        [
+          [172, 248],
+          [396, 334]
+        ]
+      ],
+      [
+        "pale",
+        2.4,
+        [
+          [396, 248],
+          [172, 334]
+        ]
+      ],
+      [
+        "pale",
+        2.4,
+        [
+          [396, 248],
+          [396, 334]
+        ]
+      ],
+      [
+        "pale",
+        2.4,
+        [
+          [172, 334],
+          [284, 420]
+        ]
+      ],
+      [
+        "gold",
+        2.4,
+        [
+          [396, 334],
+          [284, 420]
+        ]
+      ]
+    ],
+    "points": [
+      [284, 162, "gold", 6],
+      [172, 248, "gold", 6],
+      [396, 248, "pale", 6],
+      [172, 334, "pale", 6],
+      [396, 334, "gold", 6],
+      [284, 420, "gold", 6]
+    ],
+    "labels": [
+      [284, 135, "123"],
+      [136, 244, "213"],
+      [432, 244, "132"],
+      [136, 330, "231"],
+      [432, 330, "312"],
+      [284, 439, "321"]
+    ],
+    "caption": "A saturated chain in the Bruhat order of the six permutations"
+  },
+  "figures": {
+    "1": {
+      "caption": "**Figure 1 · Two orbits.** An ordered pair lies in one of two classes. The diagonal entries have a common score d. All six other entries have a common score e.",
+      "labels": [
+        [164, 33, "d"],
+        [222, 33, "e"],
+        [280, 33, "e"],
+        [164, 71, "e"],
+        [222, 71, "d"],
+        [280, 71, "e"],
+        [164, 109, "e"],
+        [222, 109, "e"],
+        [280, 109, "d"]
+      ],
+      "paths": [
+        [
+          [136, 15],
+          [123, 15],
+          [123, 127],
+          [136, 127]
+        ],
+        [
+          [308, 15],
+          [321, 15],
+          [321, 127],
+          [308, 127]
+        ]
+      ]
+    },
+    "3": {
+      "caption": "**Figure 3 · The middle flag.** Each pair of steps from i to k is recorded by a triple. Forgetting the middle entry groups paths with the same endpoints.",
+      "labels": [
+        [60, 109, "(i, j)"],
+        [222, 26, "(i, j, k)"],
+        [384, 109, "(j, k)"],
+        [107, 43, "first step"],
+        [337, 43, "last step"]
+      ],
+      "arrows": [
+        [171, 42, 90, 89],
+        [273, 42, 354, 89]
+      ]
+    },
+    "7": {
+      "caption": "**Figure 7 · A complete flag in dimension three.** A line is nested in a plane, which is nested in the ambient space. Choosing the plane and then the line gives the same flag data.",
+      "labels": [
+        [52, 78, "line"],
+        [222, 78, "plane"],
+        [392, 78, "space"],
+        [137, 48, "inclusion"],
+        [307, 48, "inclusion"]
+      ],
+      "arrows": [
+        [91, 78, 183, 78],
+        [261, 78, 353, 78]
+      ]
+    },
+    "11": {
+      "caption": "**Figure 11 · Bruhat order.** Read from left to right in increasing length. Each middle permutation of length one is covered by both permutations of length two.",
+      "labels": [
+        [45, 71, "123"],
+        [156, 27, "213"],
+        [156, 115, "132"],
+        [288, 27, "231"],
+        [288, 115, "312"],
+        [399, 71, "321"]
+      ],
+      "paths": [
+        [
+          [68, 61.88288288288288],
+          [133, 36.11711711711712]
+        ],
+        [
+          [68, 80.11711711711712],
+          [133, 105.88288288288288]
+        ],
+        [
+          [179, 27.0],
+          [265, 27.0]
+        ],
+        [
+          [179, 42.333333333333336],
+          [265, 99.66666666666667]
+        ],
+        [
+          [179, 99.66666666666667],
+          [265, 42.333333333333336]
+        ],
+        [
+          [179, 115.0],
+          [265, 115.0]
+        ],
+        [
+          [311, 36.11711711711712],
+          [376, 61.88288288288288]
+        ],
+        [
+          [311, 105.88288288288288],
+          [376, 80.11711711711712]
+        ]
+      ]
+    },
+    "13": {
+      "caption": "**Figure 13 · Remember the intersection line.** A pair remembers a plane U together with a line in its intersection with the reference plane. The choice of line varies over a projective line when the planes coincide.",
+      "labels": [
+        [60, 109, "U"],
+        [222, 26, "(line, U)"],
+        [384, 109, "line"],
+        [107, 43, "forget line"],
+        [337, 43, "forget plane"]
+      ],
+      "arrows": [
+        [171, 42, 90, 89],
+        [273, 42, 354, 89]
+      ]
+    },
+    "17": {
+      "caption": "**Figure 17 · Two reduced galleries.** Starting at the identity, the alternating products of length three reach the reverse permutation. Each step swaps adjacent positions.",
+      "labels": [
+        [44, 71, "123"],
+        [155, 26, "213"],
+        [289, 26, "231"],
+        [155, 116, "132"],
+        [289, 116, "312"],
+        [400, 71, "321"]
+      ],
+      "arrows": [
+        [70, 62, 131, 32],
+        [178, 26, 266, 26],
+        [311, 32, 375, 62],
+        [70, 80, 131, 110],
+        [178, 116, 266, 116],
+        [311, 110, 375, 80]
+      ]
+    },
+    "24": {
+      "caption": "**Figure 24 · An overlap test.** Local sections on two open sets restrict to their intersection. A global section supplies matching restrictions, and matching sections must glue uniquely.",
+      "labels": [
+        [52, 78, "global"],
+        [222, 78, "local pair"],
+        [392, 78, "overlap"],
+        [137, 48, "restrict"],
+        [307, 48, "difference"]
+      ],
+      "arrows": [
+        [91, 78, 183, 78],
+        [261, 78, 353, 78]
+      ]
+    },
+    "26": {
+      "caption": "**Figure 26 · A degree of a complex.** At the middle term the image from the left lies in the kernel on the right. Their quotient is the cohomology at that degree.",
+      "labels": [
+        [52, 78, "degree i−1"],
+        [222, 78, "degree i"],
+        [392, 78, "degree i+1"],
+        [137, 48, "d"],
+        [307, 48, "d"]
+      ],
+      "arrows": [
+        [91, 78, 183, 78],
+        [261, 78, 353, 78]
+      ]
+    },
+    "29": {
+      "caption": "**Figure 29 · A correspondence.** One can pull an object to the middle space and then push it to the other side. The support requirement on the second operation matters.",
+      "labels": [
+        [60, 109, "X"],
+        [222, 26, "Z"],
+        [384, 109, "Y"],
+        [107, 43, "p"],
+        [337, 43, "q"]
+      ],
+      "arrows": [
+        [171, 42, 90, 89],
+        [273, 42, 354, 89]
+      ]
+    },
+    "34": {
+      "caption": "**Figure 34 · The semismall inequality.** The stratum codimension is compared with twice the fiber dimension. A strict gap on every boundary stratum gives the small map inequality.",
+      "labels": [
+        [106, 48, "r"],
+        [226, 48, "r"],
+        [346, 48, "gap"],
+        [226, 112, "stratum codimension"]
+      ],
+      "paths": [
+        [
+          [46, 24],
+          [406, 24],
+          [406, 72],
+          [46, 72],
+          [46, 24]
+        ],
+        [
+          [166, 24],
+          [166, 72]
+        ],
+        [
+          [286, 24],
+          [286, 72]
+        ],
+        [
+          [46, 82],
+          [46, 90],
+          [406, 90],
+          [406, 82]
+        ]
+      ]
+    },
+    "43": {
+      "caption": "**Figure 43 · The kernel filtration.** Successive kernels remember how many Jordan blocks survive at the next height. Their dimensions grow, with weakly decreasing increments.",
+      "labels": [
+        [52, 78, "ker N"],
+        [222, 78, "ker N²"],
+        [392, 78, "ker N³"],
+        [137, 48, "include"],
+        [307, 48, "include"]
+      ],
+      "arrows": [
+        [91, 78, 183, 78],
+        [261, 78, 353, 78]
+      ]
+    },
+    "48": {
+      "caption": "**Figure 48 · The Springer space.** A pair of a nilpotent matrix and a flag it lowers can be projected either to the matrix or to the flag. The two fibers answer different questions.",
+      "labels": [
+        [60, 109, "matrix"],
+        [222, 26, "(matrix, flag)"],
+        [384, 109, "flag"],
+        [107, 43, "resolve"],
+        [337, 43, "bundle"]
+      ],
+      "arrows": [
+        [171, 42, 90, 89],
+        [273, 42, 354, 89]
+      ]
+    },
+    "49": {
+      "caption": "**Figure 49 · Two projective lines.** The families with fixed plane K and fixed line L meet at the flag (L,K). Each drawn oval represents a whole projective line.",
+      "labels": [
+        [102, 71, "H = K"],
+        [342, 71, "D = L"],
+        [222, 20, "(L,K)"]
+      ],
+      "paths": [
+        [
+          [222.0, 74.0],
+          [220.5, 82.8],
+          [215.9, 91.2],
+          [208.5, 99.0],
+          [198.6, 105.8],
+          [186.4, 111.4],
+          [172.6, 115.6],
+          [157.6, 118.1],
+          [142.0, 119.0],
+          [126.4, 118.1],
+          [111.4, 115.6],
+          [97.6, 111.4],
+          [85.4, 105.8],
+          [75.5, 99.0],
+          [68.1, 91.2],
+          [63.5, 82.8],
+          [62.0, 74.0],
+          [63.5, 65.2],
+          [68.1, 56.8],
+          [75.5, 49.0],
+          [85.4, 42.2],
+          [97.6, 36.6],
+          [111.4, 32.4],
+          [126.4, 29.9],
+          [142.0, 29.0],
+          [157.6, 29.9],
+          [172.6, 32.4],
+          [186.4, 36.6],
+          [198.6, 42.2],
+          [208.5, 49.0],
+          [215.9, 56.8],
+          [220.5, 65.2],
+          [222.0, 74.0]
+        ],
+        [
+          [382.0, 74.0],
+          [380.5, 82.8],
+          [375.9, 91.2],
+          [368.5, 99.0],
+          [358.6, 105.8],
+          [346.4, 111.4],
+          [332.6, 115.6],
+          [317.6, 118.1],
+          [302.0, 119.0],
+          [286.4, 118.1],
+          [271.4, 115.6],
+          [257.6, 111.4],
+          [245.4, 105.8],
+          [235.5, 99.0],
+          [228.1, 91.2],
+          [223.5, 82.8],
+          [222.0, 74.0],
+          [223.5, 65.2],
+          [228.1, 56.8],
+          [235.5, 49.0],
+          [245.4, 42.2],
+          [257.6, 36.6],
+          [271.4, 32.4],
+          [286.4, 29.9],
+          [302.0, 29.0],
+          [317.6, 29.9],
+          [332.6, 32.4],
+          [346.4, 36.6],
+          [358.6, 42.2],
+          [368.5, 49.0],
+          [375.9, 56.8],
+          [380.5, 65.2],
+          [382.0, 74.0]
+        ]
+      ],
+      "arrows": [
+        [222, 34, 222, 65]
+      ]
+    },
+    "51": {
+      "caption": "**Figure 51 · Removing corners.** The shape (2,1) admits two choices. Removing the lower box leaves a row and removing the upper right box leaves a column. Both paths end at one box.",
+      "labels": [
+        [38, 71, "(2,1)"],
+        [222, 24, "(2)"],
+        [222, 118, "(1,1)"],
+        [406, 71, "(1)"]
+      ],
+      "arrows": [
+        [68, 64, 191, 28],
+        [68, 78, 191, 114],
+        [253, 28, 377, 64],
+        [253, 114, 377, 78]
+      ]
+    },
+    "58": {
+      "caption": "**Figure 58 · Three projections.** Two adjacent pairs specify the cycles being composed. Keeping the two outside entries gives the output pair. All three flags lie over the same nilpotent element.",
+      "labels": [
+        [222, 22, "(F, G, H)"],
+        [60, 117, "(F, G)"],
+        [222, 117, "(F, H)"],
+        [384, 117, "(G, H)"]
+      ],
+      "arrows": [
+        [185, 37, 79, 99],
+        [222, 41, 222, 99],
+        [259, 37, 365, 99]
+      ]
+    },
+    "61": {
+      "caption": "**Figure 61 · A quiver morphism.** Changing bases at the two vertices gives a square. Commutativity relates the original matrix M to the new matrix F.",
+      "labels": [
+        [105, 23, "U"],
+        [339, 23, "V"],
+        [105, 119, "U"],
+        [339, 119, "V"],
+        [222, 44, "M"],
+        [52, 71, "g"],
+        [392, 71, "h"],
+        [222, 96, "F"]
+      ],
+      "arrows": [
+        [164, 23, 280, 23],
+        [105, 42, 105, 100],
+        [339, 42, 339, 100],
+        [164, 119, 280, 119]
+      ]
+    },
+    "64": {
+      "caption": "**Figure 64 · Two composable arrows.** Besides the two arrow ranks, record the rank of the composite. It measures how much of the first image survives the second arrow.",
+      "labels": [
+        [52, 78, "U"],
+        [222, 78, "V"],
+        [392, 78, "W"],
+        [137, 48, "A"],
+        [307, 48, "B"]
+      ],
+      "arrows": [
+        [91, 78, 183, 78],
+        [261, 78, 353, 78]
+      ]
+    },
+    "73": {
+      "caption": "**Figure 73 · An intermediate lattice.** A two-step modification retains an intermediate lattice. Forgetting it produces the total modification, while forgetting the last lattice recovers the first step.",
+      "labels": [
+        [60, 109, "L₁"],
+        [222, 26, "(L₁, L₂)"],
+        [384, 109, "L₂"],
+        [107, 43, "first step"],
+        [337, 43, "convolution"]
+      ],
+      "arrows": [
+        [171, 42, 90, 89],
+        [273, 42, 354, 89]
+      ]
+    }
+  }
+}

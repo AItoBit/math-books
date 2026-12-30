@@ -1,0 +1,38 @@
+{
+  "code": "C29",
+  "language": "en",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "chapters": 40,
+  "mathematical_proofs": 160,
+  "exercise_solutions": 40,
+  "checked_lean_theorems": 200,
+  "scope": "All numbered proofs and solutions. Excludes research context, references, and interpretations.",
+  "pdf_pages": 450,
+  "mathml_expressions": 1677,
+  "pdf_bookmarks": 47,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "libraries": {
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "verso": "6674cf83c82a2c260bf5827d44e58f26568f7cbe"
+  },
+  "sha256": {
+    "Audit.lean": "e1fe21939473fceb47ed5636b9728658ada42f733f54f2f5e61bdb04ef160901",
+    "audit.py": "c46d057efde22ee2f522c024bf602d6727990a4fec85e20825051704b6b45f5f",
+    "axioms.txt": "76f158159cc7836eac2e71a4fb7a517856125fa59501037f726afd3447935ed5",
+    "book.py": "90d34630dec2c2af6f805b91527b0d5c767f1987bdbd8a4114149a356954e71c",
+    "C29.epub": "ef84d25e5d5cffe57bd2bd2270e9d41553d0e03e5c646f6713707872254519a5",
+    "C29.html": "b4a59703c64291e1b1f2e89bd4e46944ffd6000fa00c10f575bf510e6b385d2b",
+    "C29.lean": "7cd2872930abdc911d56356843137fd77e57f0799dc1180440d068cdc9032385",
+    "C29.pdf": "dfd417708109d22dc4a4788bf2275d9230bf5608748ea0d276adefa5f71e024c",
+    "checks.txt": "47e39caf78d27a0d87841a73c2af9438da5167b0cf62261082289c3260340d2f",
+    "epubcheck.txt": "1b871a801b1773626c473f38741caef8c98ef34b42c5b60ec1c5109e2bdec171",
+    "proofs.json": "9ecb6d083211fdc52f5e996f31422ae5e783ea8d066d6cb55a795c5f0336c368",
+    "proofs.md": "050bc2352781247dab0700760d6234bc2b1b0718e8e00d518b1f7535586b17a3"
+  }
+}

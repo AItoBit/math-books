@@ -1,7 +1,7 @@
 {
-  "source_sha256": "2ab345e5dc198bea3a1f9514e61759448c5362eaa449bef9e8aebb41202bade8",
+  "source_sha256": "c3dd30177f2ef72950fdf3f1da7f72bca850e4e1ed07273fa46ea7496d79acff",
   "lean": "4.36.0",
-  "theorems": 13,
+  "theorems": 318,
   "dependencies": {
     "A12.positions": [
       "propext"
@@ -34,6 +34,1035 @@
       "propext"
     ],
     "A12.obstruction": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flCoset": [],
+    "A12.flAmbiguity": [],
+    "A12.flReadRow": [],
+    "A12.flRows": [],
+    "A12.flChartAssoc": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flChartInverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flShears": [],
+    "A12.flFlagCount": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flBothWays": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flMark": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flFalseTable": [],
+    "A12.flJoin": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flRankAdd": [
+      "propext"
+    ],
+    "A12.flRankRise": [
+      "propext"
+    ],
+    "A12.flLetter": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flRankExample": [],
+    "A12.flSwapFront": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flLookAhead": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flSwapLength": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flTwoRoutes": [],
+    "A12.flThreshold": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flBothLetters": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flSlack": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flIncomparable": [],
+    "A12.flTwoRows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flComplement": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flPlucker": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flSixCells": [],
+    "A12.flDetect": [],
+    "A12.flExceptional": [],
+    "A12.flUniqueLine": [],
+    "A12.flCorrection": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flVectors": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flAtOne": [
+      "propext"
+    ],
+    "A12.flAtOneProduct": [
+      "propext"
+    ],
+    "A12.flFiniteCounts": [],
+    "A12.flTotalAdd": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flTotalMul": [
+      "propext"
+    ],
+    "A12.flFubini": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flAssoc": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flRepeated": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flPanelSquares": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flEvaluate": [
+      "propext"
+    ],
+    "A12.flTwoRoots": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flPanelSplit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flMeetTest": [],
+    "A12.flJoinTest": [],
+    "A12.flWitnesses": [],
+    "A12.flBraidSupport": [],
+    "A12.flStepBasis": [
+      "propext"
+    ],
+    "A12.flStepTwice": [
+      "propext"
+    ],
+    "A12.flNoLoss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flPanelMass": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flIdempotent": [],
+    "A12.flFixed": [],
+    "A12.flCorner": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flFineTotals": [
+      "propext"
+    ],
+    "A12.flSignPanel": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flSignChain": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flSignNorm": [
+      "propext"
+    ],
+    "A12.flRankTwo": [
+      "propext"
+    ],
+    "A12.flBraid": [
+      "propext"
+    ],
+    "A12.flSymmetric": [
+      "propext"
+    ],
+    "A12.flZeroParameter": [
+      "propext"
+    ],
+    "A12.flKernelTest": [
+      "propext"
+    ],
+    "A12.flInverse": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flCompareSigns": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flReturn": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flStatic": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flKLdegree": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flFullPanels": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flPanelTest": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.flCorrectionUnique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shMatchExists": [],
+    "A12.shMatchUnique": [
+      "Quot.sound"
+    ],
+    "A12.shZeroJump": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shJumpClasses": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shComposeTurns": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shTurnFixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shLiftFails": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shDefect": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shShiftLaw": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shShiftPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shConeSquare": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shConeWrongSign": [],
+    "A12.shEliminate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shSignTorsion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shEulerTwo": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shDegrees": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shCenterDegrees": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shBallReflection": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shPunctureTest": [],
+    "A12.shBaseChange": [],
+    "A12.shFiberWeight": [],
+    "A12.shProjection": [
+      "propext"
+    ],
+    "A12.shSumSwap": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shTwice": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shDualShift": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shSmoothDual": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shScalarPair": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shEulerProduct": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shEulerLoss": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shRankOne": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shSpecialize": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shReflectBound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shPerverseDual": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shForceShift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shSmoothBounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shImageFactor": [],
+    "A12.shImageUnique": [
+      "Quot.sound"
+    ],
+    "A12.shStrictDual": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shExtraZero": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shBudget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shBudgetConverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shFiberPair": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shBlowup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shRemainder": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shSurfaceExtra": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shSwapLines": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shNoHalf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shRankOneCharts": [
+      "propext"
+    ],
+    "A12.shChartChange": [
+      "propext"
+    ],
+    "A12.shConeStrict": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shRectangular": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shEvenPowers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shFormImage": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shNoIntegralDual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shReducedForm": [],
+    "A12.shGalleryExists": [],
+    "A12.shGalleryInjective": [
+      "propext"
+    ],
+    "A12.shGallerySlack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shGalleryCount": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shClosedSquare": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shClosedStep": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shCleared": [
+      "propext"
+    ],
+    "A12.shParityKills": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shKLBound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shNearTop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shKLRecover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shTwoReadings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shAuxPlane": [],
+    "A12.shExceptionalCurve": [],
+    "A12.shLocalEquation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shChartInverse": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shRetract": [],
+    "A12.shNoRetraction": [],
+    "A12.shParityAtPoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.shWeakOnly": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprColumn": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprColumnOrder": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprSeven": [],
+    "A12.sprImpossible": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprTransfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprError": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprRemainder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprCrossing": [],
+    "A12.sprTarget": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprEnlarge": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprSquare": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprEqualSize": [],
+    "A12.sprTraceCriterion": [],
+    "A12.sprDrop": [
+      "propext"
+    ],
+    "A12.sprVanish": [
+      "propext"
+    ],
+    "A12.sprHalf": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprRotate": [],
+    "A12.sprAreaTest": [
+      "propext"
+    ],
+    "A12.sprDilation": [
+      "propext"
+    ],
+    "A12.sprBorelTest": [
+      "propext"
+    ],
+    "A12.sprRegularCount": [
+      "propext"
+    ],
+    "A12.sprSingle": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprConeChart": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprChartReturn": [
+      "propext"
+    ],
+    "A12.sprBranches": [],
+    "A12.sprNode": [
+      "propext"
+    ],
+    "A12.sprDifference": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprFive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprShearLaws": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprStillZero": [
+      "propext"
+    ],
+    "A12.sprComplement": [],
+    "A12.sprRowSwap": [],
+    "A12.sprTopCell": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprTwoRows": [],
+    "A12.sprHookStep": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprPolyTotal": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprEquality": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprRefine": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprStalkDegree": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprThreeStrata": [],
+    "A12.sprFirstLetter": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprCollision": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprSmall": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprRestrict": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprInterchange": [
+      "Quot.sound"
+    ],
+    "A12.sprRightOrder": [],
+    "A12.sprAtOne": [
+      "Quot.sound"
+    ],
+    "A12.sprCommuteSwap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprShift": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprExtendLaw": [],
+    "A12.sprExtendBraid": [
+      "propext"
+    ],
+    "A12.sprFixedImage": [],
+    "A12.sprSeparate": [],
+    "A12.sprReflections": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprNoConstant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprCycleSum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprBeforeBound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprAllPairs": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprFourLetters": [],
+    "A12.sprOpposite": [],
+    "A12.sprDegreeRule": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprDegreeAssoc": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprDualShift": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprRelUnit": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprSurfaceLaw": [],
+    "A12.sprValueProduct": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprSurfaceImage": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprHalfObstruction": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprSlice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprRootOperators": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprIsometry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.sprIndex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrSquare": [
+      "Quot.sound"
+    ],
+    "A12.qrCoordinates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrDifferent": [],
+    "A12.qrScalar": [
+      "propext"
+    ],
+    "A12.qrChart": [
+      "propext"
+    ],
+    "A12.qrPivot": [
+      "propext"
+    ],
+    "A12.qrQuadratic": [
+      "propext"
+    ],
+    "A12.qrJump": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrBalance": [
+      "propext"
+    ],
+    "A12.qrSmall": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrExample": [],
+    "A12.qrBorder": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrDecode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrEncode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrPlaneList": [],
+    "A12.qrForced": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrSuccessive": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrZeroClass": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrEuler": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrQuadraticForm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrCorrespondence": [],
+    "A12.qrCancelEmb": [
+      "Quot.sound"
+    ],
+    "A12.qrSubtest": [],
+    "A12.qrHallBasis": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrSerre": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrAllRelations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrTwistLaw": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrThreePowers": [],
+    "A12.qrGeometric": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrCoefficient": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrTwentySeven": [],
+    "A12.qrAtOne": [],
+    "A12.qrAxes": [
+      "propext"
+    ],
+    "A12.qrResidue": [],
+    "A12.qrReverseRank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrConormal": [
+      "propext"
+    ],
+    "A12.qrLoopCount": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrKill": [],
+    "A12.qrLoopOrder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.qrLoopSpecial": [],
+    "A12.saSplit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saEnlarge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saIndex": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saUniform": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saTwoInvariants": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saShellSizes": [
+      "propext"
+    ],
+    "A12.saInward": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saReach": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saTotal": [
+      "propext"
+    ],
+    "A12.saBinary": [],
+    "A12.saJordan": [
+      "propext"
+    ],
+    "A12.saRelevant": [],
+    "A12.saSubtract": [
+      "propext"
+    ],
+    "A12.saSeries": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saWrongSeries": [],
+    "A12.saMixed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saAllRelevant": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saRecursion": [],
+    "A12.saFourth": [],
+    "A12.saTooHigh": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saPieri": [
+      "propext"
+    ],
+    "A12.saPieriBoundary": [
+      "propext"
+    ],
+    "A12.saNewStrings": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saSixth": [],
+    "A12.saDualPair": [
+      "propext"
+    ],
+    "A12.saCentral": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saStdDual": [],
+    "A12.saOddExchange": [],
+    "A12.saFirstWeights": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saCompact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saComponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saCollision": [],
+    "A12.saTwoData": [],
+    "A12.saParity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saDescend": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saFirstObstruction": [],
+    "A12.saShort": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saTwoSquare": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saLeading": [
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saAsymptotic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saFourBlocks": [],
+    "A12.saNoMatch": [
+      "propext"
+    ],
+    "A12.saLoop": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A12.saAltThree": [
       "Quot.sound",
       "propext"
     ]

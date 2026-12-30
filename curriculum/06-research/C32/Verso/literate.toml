@@ -1,0 +1,8 @@
+landing_page = "MathBooks.Research.C32"
+docstrings_as_text = true
+show_imports = false
+hide_commands = ["namespace", "end", "open"]
+[metadata]
+title = "C32 · Semidefinite Programming and Sums of Squares"
+[modules."MathBooks.Research.C32"]
+title = "Semidefinite Programming and Sums of Squares"

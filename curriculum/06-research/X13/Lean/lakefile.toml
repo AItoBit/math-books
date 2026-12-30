@@ -1,0 +1,7 @@
+name = "x13-book"
+defaultTargets = ["X13"]
+
+[[lean_lib]]
+name = "X13"
+srcDir = ".."
+leanOptions = {doc.verso = true, warningAsError = true}

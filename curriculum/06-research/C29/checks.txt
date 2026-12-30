@@ -1,0 +1,606 @@
+C29.aWire (x : ℝ) : C29.aRelu x - C29.aRelu (-x) = x
+'C29.aWire' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aCompare (x y : ℝ) : y + C29.aRelu (x - y) = max x y
+'C29.aCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aGain (x y : ℝ) (h : x ≤ y) : 0 ≤ C29.aRelu y - C29.aRelu x ∧ C29.aRelu y - C29.aRelu x ≤ y - x
+'C29.aGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aScale (c x : ℝ) (hc : 0 ≤ c) : C29.aRelu (c * x) = c * C29.aRelu x
+'C29.aScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aCap (l u x : ℝ) (h : l ≤ u) : l + C29.aRelu (x - l) - C29.aRelu (x - u) = min u (max x l)
+'C29.aCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aAppend (P Q : List (ℝ × ℝ)) (x : ℝ) : C29.aBank (P ++ Q) x = C29.aBank P x + C29.aBank Q x
+'C29.aAppend' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aBefore (P : List (ℝ × ℝ)) (x : ℝ) (h : ∀ p ∈ P, x ≤ p.1) : C29.aBank P x = 0
+'C29.aBefore' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aAfter (P : List (ℝ × ℝ)) (x y : ℝ) (h : ∀ p ∈ P, p.1 ≤ x ∧ p.1 ≤ y) :
+  C29.aBank P y - C29.aBank P x = C29.aMass P * (y - x)
+'C29.aAfter' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aMid (P : List (ℝ × ℝ)) (l r : ℝ) (lr : l ≤ r) (h : ∀ p ∈ P, p.1 ≤ l ∨ r ≤ p.1) :
+  C29.aBank P l + C29.aBank P r = 2 * C29.aBank P ((l + r) / 2)
+'C29.aMid' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aReverse (c w t x : ℝ) (hw : 0 ≤ w) : c * C29.aRelu (w * (t - x)) = c * w * C29.aRelu (x - t) + c * w * (t - x)
+'C29.aReverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aProtected (f : ℝ → ℝ) (t u v x : ℝ) (hx : x ≤ t) : C29.aPatch f t u v x = f x
+'C29.aProtected' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aRepaired (f : ℝ → ℝ) (t u v : ℝ) (hu : t < u) : C29.aPatch f t u v u = v
+'C29.aRepaired' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aPrefix (f : ℝ → ℝ) (t x : ℝ) (D : List (ℝ × ℝ)) (ord : C29.aOrdered t D) (h : x ≤ t) : C29.aTrain f t D x = f x
+'C29.aPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aInterpolate (f : ℝ → ℝ) (t : ℝ) (D : List (ℝ × ℝ)) (ord : C29.aOrdered t D) (p : ℝ × ℝ) (hp : p ∈ D) :
+  C29.aTrain f t D p.1 = p.2
+'C29.aInterpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aWidth (f : ℝ → ℝ) (t : ℝ) (D : List (ℝ × ℝ)) :
+  ∃ P, P.length = D.length ∧ ∀ (x : ℝ), C29.aTrain f t D x = f x + C29.aBank P x
+'C29.aWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aBudget (l r : ℝ) (P : List (ℝ × ℝ)) : C29.aCount l r P ≤ P.length
+'C29.aBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aSplit (P : List (ℝ × ℝ)) (l m r : ℝ) (lm : l ≤ m) (mr : m ≤ r) :
+  C29.aCount l m P + C29.aCount m r P ≤ C29.aCount l r P
+'C29.aSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aClear (P : List (ℝ × ℝ)) (l r : ℝ) (h : C29.aCount l r P = 0) (p : ℝ × ℝ) : p ∈ P → p.1 ≤ l ∨ r ≤ p.1
+'C29.aClear' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aCharge (P : List (ℝ × ℝ)) (b m l r : ℝ) (lr : l ≤ r) (hl : C29.aModel P b m l < 1 / 2)
+  (hr : C29.aModel P b m r < 1 / 2) (hu : 1 / 2 < C29.aModel P b m ((l + r) / 2)) : 1 ≤ C29.aCount l r P
+'C29.aCharge' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aPeakCost (P : List (ℝ × ℝ)) (b m l r : ℝ) (f : ℝ → ℝ) (lr : l ≤ r) (hl : f l = 0) (hr : f r = 0)
+  (hu : f ((l + r) / 2) = 1) (h : ∀ (x : ℝ), l ≤ x → x ≤ r → |C29.aModel P b m x - f x| < 1 / 2) : 1 ≤ C29.aCount l r P
+'C29.aPeakCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aRising (x : ℝ) (lo : 0 ≤ x) (hi : x ≤ 1 / 2) : C29.aTent x = 2 * x
+'C29.aRising' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aFalling (x : ℝ) (hi : 1 / 2 ≤ x) : C29.aTent x = 2 * (1 - x)
+'C29.aFalling' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aTentRange (x : ℝ) (h : 0 ≤ x ∧ x ≤ 1) : 0 ≤ C29.aTent x ∧ C29.aTent x ≤ 1
+'C29.aTentRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aMirror (x : ℝ) (h : 0 ≤ x ∧ x ≤ 1) : C29.aTent (1 - x) = C29.aTent x
+'C29.aMirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aFoldRange (k : ℕ) (x : ℝ) (h : 0 ≤ x ∧ x ≤ 1) : 0 ≤ C29.aFold k x ∧ C29.aFold k x ≤ 1
+'C29.aFoldRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aErase (f : ℝ → ℝ) (l r t : ℝ) (h : C29.aGlide f l r) (u : 0 ≤ t ∧ t ≤ 1) :
+  C29.aTent (f (C29.aPath l r t)) = C29.aTent t
+'C29.aErase' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aHalves (f : ℝ → ℝ) (l r : ℝ) (h : C29.aGlide f l r) :
+  C29.aGlide (fun x => C29.aTent (f x)) l ((l + r) / 2) ∧ C29.aGlide (fun x => C29.aTent (f x)) ((l + r) / 2) r
+'C29.aHalves' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aLastFold (P : List (ℝ × ℝ)) (b m l r : ℝ) (f : ℝ → ℝ) (lr : l ≤ r) (g : C29.aGlide f l r)
+  (h : ∀ (x : ℝ), l ≤ x → x ≤ r → |C29.aModel P b m x - C29.aTent (f x)| < 1 / 2) : 1 ≤ C29.aCount l r P
+'C29.aLastFold' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aFoldCost (P : List (ℝ × ℝ)) (b m : ℝ) (k : ℕ) (l r : ℝ) (f : ℝ → ℝ) (lr : l ≤ r) (g : C29.aGlide f l r)
+  (h : ∀ (x : ℝ), l ≤ x → x ≤ r → |C29.aModel P b m x - C29.aFold (k + 1) (f x)| < 1 / 2) : 2 ^ k ≤ C29.aCount l r P
+'C29.aFoldCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aSeparation (P : List (ℝ × ℝ)) (b m : ℝ) (k : ℕ)
+  (h : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 → |C29.aModel P b m x - C29.aFold (k + 1) x| < 1 / 2) : 2 ^ k ≤ P.length
+'C29.aSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aSerial (L M : List C29.aStage) (x : ℝ) : C29.aEval (L ++ M) x = C29.aEval M (C29.aEval L x)
+'C29.aSerial' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aCellEval (x : ℝ) : C29.aBank C29.aCell x = C29.aTent x
+'C29.aCellEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aTowerEval (k : ℕ) (x : ℝ) : C29.aEval (C29.aTower k) x = C29.aFold k x
+'C29.aTowerEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aTowerSize (k : ℕ) :
+  (C29.aTower k).length = k ∧ C29.aGates (C29.aTower k) = 2 * k ∧ ∀ P ∈ C29.aTower k, List.length P = 2
+'C29.aTowerSize' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aSaving (P : C29.aStage) (b m : ℝ) (k : ℕ) (hk : 4 ≤ k)
+  (h : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 → |C29.aModel P b m x - C29.aEval (C29.aTower (k + 1)) x| < 1 / 2) :
+  C29.aGates (C29.aTower (k + 1)) < List.length P
+'C29.aSaving' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aGapBounds (x : ℝ) (h : 0 ≤ x ∧ x ≤ 1) : 0 ≤ C29.aGap x ∧ C29.aGap x ≤ 1 / 4
+'C29.aGapBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aRefine (x : ℝ) (h : 0 ≤ x ∧ x ≤ 1) : 4 * C29.aGap x = C29.aTent x + C29.aGap (C29.aTent x)
+'C29.aRefine' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aRemainder (k : ℕ) (x : ℝ) (h : 0 ≤ x ∧ x ≤ 1) : C29.aSq k x - x ^ 2 = (1 / 4) ^ k * C29.aGap (C29.aFold k x)
+'C29.aRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aSqError (k : ℕ) (x : ℝ) (h : 0 ≤ x ∧ x ≤ 1) : 0 ≤ C29.aSq k x - x ^ 2 ∧ C29.aSq k x - x ^ 2 ≤ (1 / 4) ^ (k + 1)
+'C29.aSqError' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aSharp (k : ℕ) : ∃ x, (0 ≤ x ∧ x ≤ 1) ∧ C29.aSq k x - x ^ 2 = (1 / 4) ^ (k + 1)
+'C29.aSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aDiffRange (x y : ℝ) (hx : 0 ≤ x ∧ x ≤ 1) (hy : 0 ≤ y ∧ y ≤ 1) :
+  C29.aDiff x y = |x - y| / 2 ∧ 0 ≤ C29.aDiff x y ∧ C29.aDiff x y ≤ 1 / 2
+'C29.aDiffRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aPolar (x y : ℝ) (hx : 0 ≤ x ∧ x ≤ 1) (hy : 0 ≤ y ∧ y ≤ 1) : ((x + y) / 2) ^ 2 - C29.aDiff x y ^ 2 = x * y
+'C29.aPolar' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aProductError (k : ℕ) (x y : ℝ) (hx : 0 ≤ x ∧ x ≤ 1) (hy : 0 ≤ y ∧ y ≤ 1) :
+  |C29.aProduct k x y - x * y| ≤ (1 / 4) ^ (k + 1)
+'C29.aProductError' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aProductZero (k : ℕ) (x : ℝ) (h : 0 ≤ x ∧ x ≤ 1) : C29.aProduct k x 0 = 0 ∧ C29.aProduct k 0 x = 0
+'C29.aProductZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aRescale (k : ℕ) (x y B : ℝ) (h : 0 < B) (hx : 0 ≤ x ∧ x ≤ B) (hy : 0 ≤ y ∧ y ≤ B) :
+  |B ^ 2 * C29.aProduct k (x / B) (y / B) - x * y| ≤ B ^ 2 * (1 / 4) ^ (k + 1)
+'C29.aRescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aRepair (z y : ℝ) (h : 0 ≤ y ∧ y ≤ 1) : (0 ≤ C29.aClip z ∧ C29.aClip z ≤ 1) ∧ |C29.aClip z - y| ≤ |z - y|
+'C29.aRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aStep (k : ℕ) (x v y : ℝ) (hx : 0 ≤ x ∧ x ≤ 1) (hv : 0 ≤ v ∧ v ≤ 1) (hy : 0 ≤ y ∧ y ≤ 1) :
+  |C29.aClip (C29.aProduct k x v) - x * y| ≤ (1 / 4) ^ (k + 1) + |v - y|
+'C29.aStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aInvariant (k : ℕ) (D : List ℝ) (h : ∀ x ∈ D, 0 ≤ x ∧ x ≤ 1) :
+  (0 ≤ C29.aExact D ∧ C29.aExact D ≤ 1) ∧ 0 ≤ C29.aApprox k D ∧ C29.aApprox k D ≤ 1
+'C29.aInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aMany (k : ℕ) (D : List ℝ) (h : ∀ x ∈ D, 0 ≤ x ∧ x ≤ 1) :
+  |C29.aApprox k D - C29.aExact D| ≤ ↑D.length * (1 / 4) ^ (k + 1)
+'C29.aMany' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.aSilent (k : ℕ) (D : List ℝ) (h : ∀ x ∈ D, 0 ≤ x ∧ x ≤ 1) (z : 0 ∈ D) : C29.aApprox k D = 0
+'C29.aSilent' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bAdj {m n : ℕ} (A : Fin m → Fin n → ℝ) (x : Fin n → ℝ) (y : Fin m → ℝ) :
+  C29.bDot (C29.bMv A x) y = C29.bDot x (C29.bMv (fun j i => A i j) y)
+'C29.bAdj' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bGate {m n : ℕ} (A : Fin m → Fin n → ℝ) (x : Fin n → ℝ) (g y : Fin m → ℝ) :
+  C29.bDot (fun i => g i * C29.bMv A x i) y = C29.bDot x (C29.bMv (fun j i => A i j) fun i => g i * y i)
+'C29.bGate' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bOuter {m n : ℕ} (D : Fin m → Fin n → ℝ) (x : Fin n → ℝ) (y : Fin m → ℝ) :
+  C29.bDot (C29.bMv D x) y = ∑ i, ∑ j, D i j * (y i * x j)
+'C29.bOuter' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bChain {n : ℕ} (L : List (Fin n → Fin n → ℝ)) (x y : Fin n → ℝ) :
+  C29.bDot (C29.bFwd L x) y = C29.bDot x (C29.bRev L y)
+'C29.bChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bMerge {m n : ℕ} (A B : Fin m → Fin n → ℝ) (x : Fin n → ℝ) (y : Fin m → ℝ) :
+  C29.bDot (fun i => C29.bMv A x i + C29.bMv B x i) y =
+    C29.bDot x fun j => C29.bMv (fun k i => A i k) y j + C29.bMv (fun k i => B i k) y j
+'C29.bMerge' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bJetStep (x u r t w d a : ℝ) :
+  (w + t * d) * C29.bJet x u r t + a = C29.bJet (w * x + a) (w * u + d * x) (w * r + d * u + t * d * r) t
+'C29.bJetStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bJetDepth (x u r p w d a : ℕ → ℝ) (t : ℝ) (h : p 0 = x 0) (hu : u 0 = 0) (hr : r 0 = 0)
+  (X : ∀ (k : ℕ), x (k + 1) = w k * x k + a k) (U : ∀ (k : ℕ), u (k + 1) = w k * u k + d k * x k)
+  (R : ∀ (k : ℕ), r (k + 1) = w k * r k + d k * u k + t * d k * r k)
+  (P : ∀ (k : ℕ), p (k + 1) = (w k + t * d k) * p k + a k) (k : ℕ) : p k = C29.bJet (x k) (u k) (r k) t
+'C29.bJetDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bBackSum (x u v w d : ℕ → ℝ) (start : u 0 = 0) (step : ∀ (k : ℕ), u (k + 1) = w k * u k + d k * x k) (N : ℕ)
+  (back : ∀ k < N, v k = w k * v (k + 1)) : u N * v N = ∑ k ∈ Finset.range N, d k * x k * v (k + 1)
+'C29.bBackSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bJetSquare (x u r t : ℝ) : C29.bJet x u r t ^ 2 = C29.bJet (x ^ 2) (2 * x * u) (2 * x * r + (u + t * r) ^ 2) t
+'C29.bJetSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bCentered (p q x u t r s : ℝ) (ht : t ≠ 0) (hp : p = C29.bJet x u r t) (hq : q = C29.bJet x u s (-t)) :
+  (p - q) / (2 * t) - u = t * (r - s) / 2
+'C29.bCentered' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bLine {m n : ℕ} (A : Fin m → Fin n → ℝ) (w v : Fin n → ℝ) (t : ℝ) (i : Fin m) :
+  C29.bMv A (fun j => w j + t * v j) i = C29.bMv A w i + t * C29.bMv A v i
+'C29.bLine' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bEnergy {n : ℕ} (r v : Fin n → ℝ) (t : ℝ) :
+  (C29.bQ fun i => r i + t * v i) = C29.bQ r + 2 * t * C29.bDot v r + t ^ 2 * C29.bQ v
+'C29.bEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bQuadratic {m n : ℕ} (A : Fin m → Fin n → ℝ) (r : Fin m → ℝ) (v : Fin n → ℝ) (t : ℝ) :
+  (C29.bQ fun i => r i + t * C29.bMv A v i) / 2 =
+    C29.bQ r / 2 + t * C29.bDot v (C29.bGrad A r) + t ^ 2 * C29.bQ (C29.bMv A v) / 2
+'C29.bQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bDrop {m n : ℕ} (A : Fin m → Fin n → ℝ) (r : Fin m → ℝ) (g : Fin n → ℝ) (hg : C29.bGrad A r = g) (h : ℝ)
+  (hh : 0 ≤ h) (hc : h * C29.bQ (C29.bMv A g) ≤ C29.bQ g) :
+  (C29.bQ fun i => r i + -h * C29.bMv A g i) ≤ C29.bQ r - h * C29.bQ g
+'C29.bDrop' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bLineSearch {n : ℕ} (r v : Fin n → ℝ) (s t : ℝ) (hs : C29.bDot v r + s * C29.bQ v = 0) :
+  ((C29.bQ fun i => r i + t * v i) - C29.bQ fun i => r i + s * v i) = (t - s) ^ 2 * C29.bQ v
+'C29.bLineSearch' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bBudget (E G : ℕ → ℝ) (h : ℝ) (N : ℕ) (drop : ∀ k < N, E (k + 1) ≤ E k - h * G k) :
+  E N + h * ∑ k ∈ Finset.range N, G k ≤ E 0
+'C29.bBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bSmall (E G : ℕ → ℝ) (h a : ℝ) (N : ℕ) (hh : 0 ≤ h) (he : 0 ≤ E N) (lt : E 0 < h * ↑N * a)
+  (drop : ∀ k < N, E (k + 1) ≤ E k - h * G k) : ∃ k < N, G k < a
+'C29.bSmall' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bRate (E G : ℕ → ℝ) (h μ : ℝ) (hh : 0 ≤ h) (hq : 0 ≤ 1 - h * μ) (N : ℕ)
+  (H : ∀ k < N, E (k + 1) ≤ E k - h * G k ∧ μ * E k ≤ G k) : E N ≤ (1 - h * μ) ^ N * E 0
+'C29.bRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bFloor (E : ℕ → ℝ) (q d a : ℝ) (hq : 0 ≤ q) (ha : q * a + d ≤ a) (N : ℕ) (H : ∀ k < N, E (k + 1) ≤ q * E k + d) :
+  E N ≤ a + q ^ N * (E 0 - a)
+'C29.bFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bInverse (E : ℕ → ℝ) (c : ℝ) (hc : 0 ≤ c) (pos : ∀ (i : ℕ), 0 < E i) (N : ℕ)
+  (H : ∀ k < N, E (k + 1) ≤ E k - c * E k ^ 2) : 1 / E 0 + ↑N * c ≤ 1 / E N
+'C29.bInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bNull {m n : ℕ} (A : Fin m → Fin n → ℝ) (u : Fin n → ℝ) (r : Fin m → ℝ) (hu : ∀ (i : Fin m), C29.bMv A u i = 0) :
+  C29.bDot u (C29.bGrad A r) = 0
+'C29.bNull' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bPersist {m n : ℕ} (A : Fin m → Fin n → ℝ) (u : Fin n → ℝ) (w : ℕ → Fin n → ℝ) (r : ℕ → Fin m → ℝ) (h : ℕ → ℝ)
+  (hu : ∀ (i : Fin m), C29.bMv A u i = 0) (H : ∀ (k : ℕ) (j : Fin n), w (k + 1) j = w k j - h k * C29.bGrad A (r k) j)
+  (N : ℕ) : C29.bDot u (w N) = C29.bDot u (w 0)
+'C29.bPersist' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bSame {m n : ℕ} (A : Fin m → Fin n → ℝ) (v w : Fin n → ℝ) (H : ∀ (i : Fin m), C29.bMv A v i = C29.bMv A w i)
+  (i : Fin m) : C29.bMv A (fun j => v j - w j) i = 0
+'C29.bSame' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bSelect {m n : ℕ} (A : Fin m → Fin n → ℝ) (v : Fin n → ℝ) (w : ℕ → Fin n → ℝ) (r : ℕ → Fin m → ℝ) (h : ℕ → ℝ)
+  (N : ℕ) (start : ∀ (j : Fin n), w 0 j = 0)
+  (H : ∀ (k : ℕ) (j : Fin n), w (k + 1) j = w k j - h k * C29.bGrad A (r k) j)
+  (fit : ∀ (i : Fin m), C29.bMv A v i = C29.bMv A (w N) i) : C29.bQ v = C29.bQ (w N) + C29.bQ fun j => v j - w N j
+'C29.bSelect' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bUnique {n : ℕ} (u v : Fin n → ℝ) (H : C29.bQ v = C29.bQ u + C29.bQ fun i => v i - u i) (h : C29.bQ v ≤ C29.bQ u) :
+  v = u
+'C29.bUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bRows {m n : ℕ} (A : Fin m → Fin n → ℝ) (r : Fin m → ℝ) (i : Fin m) : C29.bK A r i = ∑ j, C29.bDot (A i) (A j) * r j
+'C29.bRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bMode {m n : ℕ} (A : Fin m → Fin n → ℝ) (u r : Fin m → ℝ) (c : ℝ) (eig : ∀ (i : Fin m), C29.bK A u i = c * u i) :
+  C29.bDot u (C29.bK A r) = c * C29.bDot u r
+'C29.bMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bPositive {m n : ℕ} (A : Fin m → Fin n → ℝ) (r : Fin m → ℝ) : 0 ≤ C29.bDot (C29.bK A r) r
+'C29.bPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bFilter {m n : ℕ} (A : Fin m → Fin n → ℝ) (u : Fin m → ℝ) (r : ℕ → Fin m → ℝ) (h c : ℝ)
+  (eig : ∀ (i : Fin m), C29.bK A u i = c * u i) (H : ∀ (k : ℕ) (i : Fin m), r (k + 1) i = r k i - h * C29.bK A (r k) i)
+  (N : ℕ) : C29.bDot u (r N) = (1 - h * c) ^ N * C29.bDot u (r 0)
+'C29.bFilter' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bMotion (s p e : ℕ → ℝ) (q : ℝ) (hq : |q| ≤ 1) (h : p 0 = s 0) (S : ∀ (k : ℕ), s (k + 1) = q * s k)
+  (P : ∀ (k : ℕ), p (k + 1) = q * p k + e k) (N : ℕ) : |p N - s N| ≤ ∑ i ∈ Finset.range N, |e i|
+'C29.bMotion' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bBilinear {n : ℕ} (a b u v : Fin n → ℝ) (t : ℝ) :
+  (C29.bDot (fun i => a i + t * u i) fun i => b i + t * v i) =
+    C29.bDot a b + t * (C29.bDot u b + C29.bDot a v) + t ^ 2 * C29.bDot u v
+'C29.bBilinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bMixScore {n : ℕ} (a b : Fin n → ℝ) (s : ℝ) :
+  C29.bDot (C29.bMix a b s) (C29.bMix b a s) = C29.bDot a b - s * C29.bScale a b + s ^ 2 * C29.bDot a b
+'C29.bMixScore' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bMovingScale {n : ℕ} (a b : Fin n → ℝ) (s : ℝ) :
+  C29.bScale (C29.bMix a b s) (C29.bMix b a s) = (1 + s ^ 2) * C29.bScale a b - 4 * s * C29.bDot a b
+'C29.bMovingScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bImbalance {n : ℕ} (a b : Fin n → ℝ) (s : ℝ) :
+  C29.bBalance (C29.bMix a b s) (C29.bMix b a s) = (1 - s ^ 2) * C29.bBalance a b
+'C29.bImbalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bBalancePath {n : ℕ} (a b : ℕ → Fin n → ℝ) (s : ℕ → ℝ) (A : ∀ (k : ℕ), a (k + 1) = C29.bMix (a k) (b k) (s k))
+  (B : ∀ (k : ℕ), b (k + 1) = C29.bMix (b k) (a k) (s k)) (N : ℕ) :
+  C29.bBalance (a N) (b N) = C29.bBalance (a 0) (b 0) * ∏ k ∈ Finset.range N, (1 - s k ^ 2)
+'C29.bBalancePath' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bDiagonal (a b : ℕ → ℝ) (h : ℝ) (h0 : a 0 = b 0) (A : ∀ (i : ℕ), a (i + 1) = a i - h * (a i * b i - 1) * b i)
+  (B : ∀ (i : ℕ), b (i + 1) = b i - h * (a i * b i - 1) * a i) (k : ℕ) : a k = b k ∧ a (k + 1) = C29.bDiag h (a k)
+'C29.bDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bSafe (h x : ℝ) (p : 0 ≤ h) (q : h ≤ 1 / 2) (u : 0 ≤ x) (v : x ≤ 1) : x ≤ C29.bDiag h x ∧ C29.bDiag h x ≤ 1
+'C29.bSafe' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bBasin (x : ℕ → ℝ) (h : ℝ) (p : 0 ≤ h) (q : h ≤ 1 / 2) (u : 0 ≤ x 0) (v : x 0 ≤ 1)
+  (H : ∀ (i : ℕ), x (i + 1) = C29.bDiag h (x i)) (N : ℕ) : x 0 ≤ x N ∧ x N ≤ 1
+'C29.bBasin' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bSignal (x : ℕ → ℝ) (h : ℝ) (p : 0 ≤ h) (q : h ≤ 1 / 2) (u : 0 ≤ x 0) (v : x 0 ≤ 1)
+  (H : ∀ (i : ℕ), x (i + 1) = C29.bDiag h (x i)) (N : ℕ) : 1 - x N ≤ (1 - h * x 0) ^ N * (1 - x 0)
+'C29.bSignal' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bWrongSign (a b : ℕ → ℝ) (h : ℝ) (h0 : b 0 = -a 0) (A : ∀ (i : ℕ), a (i + 1) = a i - h * (a i * b i - 1) * b i)
+  (B : ∀ (i : ℕ), b (i + 1) = b i - h * (a i * b i - 1) * a i) (N : ℕ) : 1 ≤ (a N * b N - 1) ^ 2
+'C29.bWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bHomogeneous (L : List ℝ) (c : ℝ) : C29.bProduct (List.map (fun a => c * a) L) = c ^ L.length * C29.bProduct L
+'C29.bHomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bEuler (L : List ℝ) : (C29.bCoeff L).length = L.length ∧ C29.bPair L (C29.bCoeff L) = ↑L.length * C29.bProduct L
+'C29.bEuler' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bOneSite (L R : List ℝ) (a t : ℝ) :
+  C29.bProduct (L ++ (a + t) :: R) - C29.bProduct (L ++ a :: R) = t * C29.bProduct L * C29.bProduct R
+'C29.bOneSite' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bEqualSites (k : ℕ) (a : ℝ) : C29.bCoeff (List.replicate (k + 1) a) = List.replicate (k + 1) (a ^ k)
+'C29.bEqualSites' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bDead (L : List ℝ) :
+  C29.bCoeff (0 :: 0 :: L) = List.replicate (L.length + 2) 0 ∧ (C29.bProduct (0 :: 0 :: L) - 1) ^ 2 = 1
+'C29.bDead' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bMistake {n : ℕ} (w x : Fin n → ℝ) (B : ℝ) (score : C29.bDot x w ≤ 0) (size : C29.bQ x ≤ B) :
+  (C29.bQ fun j => w j + x j) ≤ C29.bQ w + B
+'C29.bMistake' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bMistakeCost {n : ℕ} (w x : ℕ → Fin n → ℝ) (B : ℝ) (start : ∀ (j : Fin n), w 0 j = 0)
+  (step : ∀ (i : ℕ), w (i + 1) = fun j => w i j + x i j) (N : ℕ)
+  (H : ∀ k < N, C29.bDot (x k) (w k) ≤ 0 ∧ C29.bQ (x k) ≤ B) : C29.bQ (w N) ≤ ↑N * B
+'C29.bMistakeCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bProgress {n : ℕ} (w x : ℕ → Fin n → ℝ) (u : Fin n → ℝ) (g : ℝ) (start : ∀ (j : Fin n), w 0 j = 0)
+  (step : ∀ (i : ℕ), w (i + 1) = fun j => w i j + x i j) (N : ℕ) (H : ∀ k < N, g ≤ C29.bDot (x k) u) :
+  ↑N * g ≤ C29.bDot (w N) u
+'C29.bProgress' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bMargin {n : ℕ} (w x : ℕ → Fin n → ℝ) (u : Fin n → ℝ) (B g : ℝ) (hg : 0 ≤ g) (hu : C29.bQ u = 1)
+  (start : ∀ (j : Fin n), w 0 j = 0) (step : ∀ (i : ℕ), w (i + 1) = fun j => w i j + x i j) (N : ℕ) (p : 0 < ↑N)
+  (H : ∀ k < N, C29.bDot (x k) (w k) ≤ 0 ∧ C29.bQ (x k) ≤ B) (M : ∀ k < N, g ≤ C29.bDot (x k) u) : ↑N * g ^ 2 ≤ B
+'C29.bMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.bWitness {m n : ℕ} (A : Fin m → Fin n → ℝ) (u : Fin n → ℝ) (a : Fin m → ℝ) (g : ℝ) (pos : ∀ (i : Fin m), 0 ≤ a i)
+  (mass : ∑ i, a i = 1) (zero : ∀ (j : Fin n), C29.bGrad A a j = 0) (margin : ∀ (i : Fin m), g ≤ C29.bMv A u i) : g ≤ 0
+'C29.bWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cMono {Ω : Type} [Fintype Ω] (w f g : Ω → ℝ) (hw : ∀ (i : Ω), 0 ≤ w i) (h : ∀ (i : Ω), f i ≤ g i) :
+  C29.cMean w f ≤ C29.cMean w g
+'C29.cMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cAffine {Ω : Type} [Fintype Ω] (w f : Ω → ℝ) (hw : C29.cLaw w) (a b : ℝ) :
+  (C29.cMean w fun i => a * f i + b) = a * C29.cMean w f + b
+'C29.cAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cSum {Ω I : Type} [Fintype Ω] [Fintype I] (w : Ω → ℝ) (X : I → Ω → ℝ) :
+  (C29.cMean w fun s => ∑ i, X i s) = ∑ i, C29.cMean w (X i)
+'C29.cSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cDiff {Ω : Type} [Fintype Ω] (w f g : Ω → ℝ) : (C29.cMean w fun i => f i - g i) = C29.cMean w f - C29.cMean w g
+'C29.cDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cSecond {Ω : Type} [Fintype Ω] (w d : Ω → ℝ) (hw : ∀ (s : Ω), 0 ≤ w s) (t : ℝ) (ht : 0 < t) :
+  t ^ 2 * C29.cBad w d t ≤ C29.cMean w fun s => d s ^ 2
+'C29.cSecond' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cUnitVariance {Ω : Type} [Fintype Ω] (w X : Ω → ℝ) (hw : C29.cLaw w) (μ : ℝ) (hμ : C29.cMean w X = μ)
+  (h : ∀ (s : Ω), 0 ≤ X s ∧ X s ≤ 1) : (C29.cMean w fun s => (X s - μ) ^ 2) ≤ 1 / 4
+'C29.cUnitVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cPairs {Ω I : Type} [Fintype Ω] [Fintype I] (w : Ω → ℝ) (D : I → Ω → ℝ) :
+  (C29.cMean w fun s => (∑ i, D i s) ^ 2) = ∑ i, ∑ j, C29.cMean w fun s => D i s * D j s
+'C29.cPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cAggregate {Ω I : Type} [Fintype Ω] [Fintype I] (w : Ω → ℝ) (D : I → Ω → ℝ) (v : ℝ)
+  (diag : ∀ (i : I), (C29.cMean w fun s => D i s ^ 2) ≤ v)
+  (off : ∀ (i j : I), i ≠ j → (C29.cMean w fun s => D i s * D j s) = 0) :
+  (C29.cMean w fun s => (∑ i, D i s) ^ 2) ≤ ↑(Fintype.card I) * v
+'C29.cAggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cMeanError {Ω I : Type} [Fintype Ω] [Fintype I] (w : Ω → ℝ) (D : I → Ω → ℝ) (n v : ℝ) (hn : 0 < n)
+  (size : ↑(Fintype.card I) = n) (diag : ∀ (i : I), (C29.cMean w fun s => D i s ^ 2) ≤ v)
+  (off : ∀ (i j : I), i ≠ j → (C29.cMean w fun s => D i s * D j s) = 0) :
+  (C29.cMean w fun s => C29.cAverage D n s ^ 2) ≤ v / n
+'C29.cMeanError' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cFixed {Ω I : Type} [Fintype Ω] [Fintype I] (w : Ω → ℝ) (X : I → Ω → ℝ) (hw : C29.cLaw w) (n μ t : ℝ) (hn : 0 < n)
+  (ht : 0 < t) (size : ↑(Fintype.card I) = n) (span : ∀ (i : I) (s : Ω), 0 ≤ X i s ∧ X i s ≤ 1)
+  (mean : ∀ (i : I), C29.cMean w (X i) = μ)
+  (off : ∀ (i j : I), i ≠ j → (C29.cMean w fun s => (X i s - μ) * (X j s - μ)) = 0) :
+  t ^ 2 * C29.cBad w (C29.cAverage (fun i s => X i s - μ) n) t ≤ 1 / (4 * n)
+'C29.cFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cEnvelope {Ω H : Type} [Fintype Ω] [Fintype H] (w : Ω → ℝ) (D : H → Ω → ℝ) (a : Ω → H) (hw : ∀ (s : Ω), 0 ≤ w s) :
+  (C29.cMean w fun s => D (a s) s ^ 2) ≤ ∑ h, C29.cMean w fun s => D h s ^ 2
+'C29.cEnvelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cSelection {Ω H : Type} [Fintype Ω] [Fintype H] (w : Ω → ℝ) (D : H → Ω → ℝ) (a : Ω → H) (hw : ∀ (s : Ω), 0 ≤ w s)
+  (q t : ℝ) (ht : 0 < t) (e : ∀ (h : H), (C29.cMean w fun s => D h s ^ 2) ≤ q) :
+  t ^ 2 * C29.cBad w (fun s => D (a s) s) t ≤ ↑(Fintype.card H) * q
+'C29.cSelection' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cCompare {H : Type} (A R : H → ℝ) (a b : H) (t η : ℝ) (fit : A a ≤ A b + η) (ha : |A a - R a| < t)
+  (hb : |A b - R b| < t) : R a - R b < 2 * t + η
+'C29.cCompare' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cERM {Ω H : Type} [Fintype Ω] [Fintype H] (w : Ω → ℝ) (hw : C29.cLaw w) (A : Ω → H → ℝ) (R : H → ℝ) (a b : Ω → H)
+  (η q t : ℝ) (ht : 0 < t) (fit : ∀ (s : Ω), A s (a s) ≤ A s (b s) + η)
+  (e : ∀ (h : H), (C29.cMean w fun s => (A s h - R h) ^ 2) ≤ q) :
+  (t ^ 2 * C29.cMean w fun s => if 2 * t + η ≤ R (a s) - R (b s) then 1 else 0) ≤ ↑(Fintype.card H) * q
+'C29.cERM' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cAdaptiveExample {Ω : Type} [Fintype Ω] [DecidableEq Ω] (w : Ω → ℝ) (hw : C29.cLaw w) (D : Ω → Ω → ℝ)
+  (hD : ∀ (i s : Ω), D i s = if i = s then 1 else 0) :
+  (∀ (i : Ω), (C29.cMean w fun s => D i s ^ 2) = w i) ∧ (C29.cMean w fun s => D s s ^ 2) = 1
+'C29.cAdaptiveExample' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cRiskMono {Ω : Type} [Fintype Ω] (w f : Ω → ℝ) (hw : ∀ (s : Ω), 0 ≤ w s) (t u : ℝ) (h : t ≤ u) :
+  C29.cRisk w f t ≤ C29.cRisk w f u
+'C29.cRiskMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cTransfer {Ω : Type} [Fintype Ω] (w f g : Ω → ℝ) (hw : ∀ (s : Ω), 0 ≤ w s) (t δ : ℝ)
+  (near : ∀ (s : Ω), |f s - g s| ≤ δ) : C29.cRisk w g t ≤ C29.cRisk w f (t + δ)
+'C29.cTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cReadError {I : Type} [Fintype I] (a b x : I → ℝ) (δ : ℝ) (hd : 0 ≤ δ)
+  (budget : (∑ i, (a i - b i) ^ 2) * ∑ i, x i ^ 2 ≤ δ ^ 2) : |C29.cRead a x - C29.cRead b x| ≤ δ
+'C29.cReadError' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cBridge {Ω : Type} [Fintype Ω] (w p f g : Ω → ℝ) (hw : C29.cLaw w) (hp : C29.cLaw p) (δ e : ℝ)
+  (near : ∀ (s : Ω), |f s - g s| ≤ δ) (cert : C29.cRisk w g δ ≤ C29.cRisk p g δ + e) :
+  C29.cRisk w f 0 ≤ C29.cRisk p f (2 * δ) + e
+'C29.cBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cBlindSpot :
+  ∃ w p f g,
+    C29.cLaw w ∧
+      C29.cLaw p ∧ f 0 = g 0 ∧ C29.cRisk w g 0 = 0 ∧ C29.cRisk p g 0 = 0 ∧ C29.cRisk p f 0 = 0 ∧ C29.cRisk w f 0 = 1
+'C29.cBlindSpot' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cDrawConst {Ω : Type} [Fintype Ω] (w : Ω → ℝ) (hw : C29.cLaw w) (n : ℕ) (c : ℝ) : (C29.cDraw w n fun x => c) = c
+'C29.cDrawConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cDrawMono {Ω : Type} [Fintype Ω] (w : Ω → ℝ) (hw : ∀ (s : Ω), 0 ≤ w s) (n : ℕ) (F G : List Ω → ℝ)
+  (h : ∀ (L : List Ω), F L ≤ G L) : C29.cDraw w n F ≤ C29.cDraw w n G
+'C29.cDrawMono' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cDrawScale {Ω : Type} [Fintype Ω] (w : Ω → ℝ) (n : ℕ) (a : ℝ) (F : List Ω → ℝ) :
+  (C29.cDraw w n fun L => a * F L) = a * C29.cDraw w n F
+'C29.cDrawScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cDrawSum {Ω I : Type} [Fintype Ω] [Fintype I] (w : Ω → ℝ) (n : ℕ) (F : I → List Ω → ℝ) :
+  (C29.cDraw w n fun L => ∑ i, F i L) = ∑ i, C29.cDraw w n (F i)
+'C29.cDrawSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cClean {Ω : Type} [Fintype Ω] (w f : Ω → ℝ) (hw : C29.cLaw w) (t : ℝ) (n : ℕ) :
+  C29.cDraw w n (C29.cPass f t) = (1 - C29.cRisk w f t) ^ n
+'C29.cClean' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cRiskRange {Ω : Type} [Fintype Ω] (w f : Ω → ℝ) (hw : C29.cLaw w) (t : ℝ) :
+  0 ≤ C29.cRisk w f t ∧ C29.cRisk w f t ≤ 1
+'C29.cRiskRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cBinary {Ω : Type} [Fintype Ω] (w f : Ω → ℝ) (t e : ℝ) (L : List Ω) :
+  C29.cAlarm w f t e L = 0 ∨ C29.cAlarm w f t e L = 1
+'C29.cBinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cFixedAlarm {Ω : Type} [Fintype Ω] (w f : Ω → ℝ) (hw : C29.cLaw w) (t e : ℝ) (he : e ≤ 1) (n : ℕ) :
+  C29.cDraw w n (C29.cAlarm w f t e) ≤ (1 - e) ^ n
+'C29.cFixedAlarm' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cBook {Ω H : Type} [Fintype Ω] [Fintype H] (w : Ω → ℝ) (hw : C29.cLaw w) (f : H → Ω → ℝ) (a : List Ω → H)
+  (e : H → ℝ) (he : ∀ (h : H), e h ≤ 1) (t : ℝ) (n : ℕ) :
+  (C29.cDraw w n fun L => C29.cAlarm w (f (a L)) t (e (a L)) L) ≤ ∑ h, (1 - e h) ^ n
+'C29.cBook' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cAllocate {Ω H : Type} [Fintype Ω] [Fintype H] (w : Ω → ℝ) (hw : C29.cLaw w) (f : H → Ω → ℝ) (a : List Ω → H)
+  (p e : H → ℝ) (hp : C29.cLaw p) (he : ∀ (h : H), e h ≤ 1) (t δ : ℝ) (n : ℕ)
+  (pay : ∀ (h : H), (1 - e h) ^ n ≤ δ * p h) : (C29.cDraw w n fun L => C29.cAlarm w (f (a L)) t (e (a L)) L) ≤ δ
+'C29.cAllocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cDrawAdd {Ω : Type} [Fintype Ω] (w : Ω → ℝ) (n : ℕ) (A B : List Ω → ℝ) :
+  (C29.cDraw w n fun L => A L + B L) = C29.cDraw w n A + C29.cDraw w n B
+'C29.cDrawAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cExchange {Ω : Type} [Fintype Ω] (w : Ω → ℝ) (n : ℕ) (U : Ω → List Ω → ℝ) :
+  (C29.cDraw w n fun L => C29.cMean w fun x => U x L) = C29.cMean w fun x => C29.cDraw w n (U x)
+'C29.cExchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cHead {Ω : Type} [Fintype Ω] (w : Ω → ℝ) (hw : C29.cLaw w) (U : Ω → Ω → ℝ) (β : ℝ)
+  (h : ∀ (x y : Ω), U x y ≤ U y y + β) : (C29.cMean w fun x => C29.cMean w (U x) - U x x) ≤ β
+'C29.cHead' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cTail {Ω : Type} [Fintype Ω] (w : Ω → ℝ) (hw : C29.cLaw w) (F : List Ω → Ω → ℝ) (β : ℝ) (h : C29.cStable F β)
+  (n : ℕ) (ih : ∀ (A : List Ω → Ω → ℝ), C29.cStable A β → (C29.cDraw w n fun L => C29.cTotal w (A L) L) ≤ ↑n * β) :
+  (C29.cMean w fun x => C29.cDraw w n fun L => C29.cTotal w (F (x :: L)) L) ≤ ↑n * β
+'C29.cTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cGap {Ω : Type} [Fintype Ω] (w : Ω → ℝ) (hw : C29.cLaw w) (F : List Ω → Ω → ℝ) (β : ℝ) (h : C29.cStable F β)
+  (n : ℕ) : (C29.cDraw w n fun L => C29.cTotal w (F L) L) ≤ ↑n * β
+'C29.cGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cJoin {Ω : Type} (y : Ω → ℝ) (a u : ℝ) (P L : List Ω) : C29.cRun y a u (P ++ L) = C29.cRun y a (C29.cRun y a u P) L
+'C29.cJoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cSuffix {Ω : Type} (y : Ω → ℝ) (a u v : ℝ) (L : List Ω) :
+  C29.cRun y a u L - C29.cRun y a v L = (1 - a) ^ L.length * (u - v)
+'C29.cSuffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cInfluence {Ω : Type} (y : Ω → ℝ) (a u : ℝ) (P L : List Ω) (x z : Ω) :
+  C29.cRun y a u (P ++ x :: L) - C29.cRun y a u (P ++ z :: L) = (1 - a) ^ L.length * a * (y x - y z)
+'C29.cInfluence' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cOnlineStable {Ω : Type} (y : Ω → ℝ) (a u : ℝ) (span : ∀ (s : Ω), 0 ≤ y s ∧ y s ≤ 1) (ha : 0 ≤ a ∧ a ≤ 1) :
+  C29.cStable (C29.cOnline y a u) a
+'C29.cOnlineStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cPlanned {Ω : Type} [Fintype Ω] (w y : Ω → ℝ) (hw : C29.cLaw w) (span : ∀ (s : Ω), 0 ≤ y s ∧ y s ≤ 1) (u : ℝ)
+  (n : ℕ) (hn : 0 < n) : (C29.cDraw w n fun L => C29.cTotal w (C29.cOnline y (1 / ↑n) u L) L) ≤ 1
+'C29.cPlanned' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cVoteMean {Ω H : Type} [Fintype Ω] [Fintype H] (w : Ω → ℝ) (p : H → ℝ) (m : H → Ω → ℝ) :
+  C29.cMean w (C29.cVote p m) = ∑ h, p h * C29.cMean w (m h)
+'C29.cVoteMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cVoteSquare {Ω H : Type} [Fintype Ω] [Fintype H] (w : Ω → ℝ) (p : H → ℝ) (m : H → Ω → ℝ) :
+  (C29.cMean w fun s => C29.cVote p m s ^ 2) = ∑ h, ∑ j, p h * p j * C29.cMean w fun s => m h s * m j s
+'C29.cVoteSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cTilt (a b z : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) : a ^ 2 * C29.cLoss 0 z ≤ (a - b * z) ^ 2
+'C29.cTilt' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cCantelli {Ω : Type} [Fintype Ω] (w M : Ω → ℝ) (hw : C29.cLaw w) (μ s : ℝ) (hm : C29.cMean w M = μ)
+  (hs : (C29.cMean w fun i => M i ^ 2) = s) (pm : 0 < μ) (ps : 0 < s) : s * C29.cRisk w M 0 ≤ s - μ ^ 2
+'C29.cCantelli' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cDisagreement {Ω : Type} [Fintype Ω] (w M : Ω → ℝ) (hw : C29.cLaw w) (μ d : ℝ) (hm : C29.cMean w M = μ)
+  (hd : (C29.cMean w fun i => M i ^ 2) = 1 - 2 * d) (pos : 0 < μ) (p : 0 < 1 - 2 * d) :
+  C29.cRisk w M 0 ≤ 1 - μ ^ 2 / (1 - 2 * d)
+'C29.cDisagreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cReweight {Ω : Type} [Fintype Ω] (w p r f : Ω → ℝ) (ratio : ∀ (i : Ω), p i = w i * r i) :
+  C29.cMean p f = C29.cMean w fun i => r i * f i
+'C29.cReweight' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cRelative {Ω : Type} [Fintype Ω] (w p f : Ω → ℝ) (B : ℝ) (order : ∀ (i : Ω), p i ≤ B * w i)
+  (pos : ∀ (i : Ω), 0 ≤ f i) : C29.cMean p f ≤ B * C29.cMean w f
+'C29.cRelative' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cShift {Ω : Type} [Fintype Ω] (w p f : Ω → ℝ) (hw : C29.cLaw w) (hp : C29.cLaw p)
+  (h : ∀ (i : Ω), 0 ≤ f i ∧ f i ≤ 1) : C29.cMean p f - C29.cMean w f ≤ C29.cTV w p
+'C29.cShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cWitness {Ω : Type} [Fintype Ω] (w p : Ω → ℝ) (hw : C29.cLaw w) (hp : C29.cLaw p) :
+  ∃ f, (∀ (i : Ω), 0 ≤ f i ∧ f i ≤ 1) ∧ C29.cMean p f - C29.cMean w f = C29.cTV w p
+'C29.cWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.cDeploy {Ω : Type} [Fintype Ω] (w p q f g : Ω → ℝ) (hw : C29.cLaw w) (hp : C29.cLaw p) (hq : C29.cLaw q) (δ e : ℝ)
+  (near : ∀ (i : Ω), |f i - g i| ≤ δ) (cert : C29.cRisk w g δ ≤ C29.cRisk q g δ + e) :
+  C29.cRisk p f 0 ≤ C29.cRisk q f (2 * δ) + e + C29.cTV w p
+'C29.cDeploy' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dMass {n : ℕ} (s : Fin n → ℝ) (hs : ∀ (j : Fin n), 0 ≤ s j) (h : 0 < ∑ j, s j) : C29.dRow (C29.dNormalize s)
+'C29.dMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dUnits {n : ℕ} (s : Fin n → ℝ) (c : ℝ) (hc : 0 < c) (hs : 0 < ∑ j, s j) (j : Fin n) :
+  C29.dNormalize (fun i => c * s i) j = C29.dNormalize s j
+'C29.dUnits' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dInterval {n : ℕ} (p x : Fin n → ℝ) (a b : ℝ) (hp : C29.dRow p) (hx : ∀ (j : Fin n), a ≤ x j ∧ x j ≤ b) :
+  a ≤ C29.dRead p x ∧ C29.dRead p x ≤ b
+'C29.dInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dValues {n : ℕ} (p x y : Fin n → ℝ) (d : ℝ) (hp : C29.dRow p) (h : ∀ (j : Fin n), |x j - y j| ≤ d) :
+  |C29.dRead p x - C29.dRead p y| ≤ d
+'C29.dValues' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dWeights {n : ℕ} (p q x : Fin n → ℝ) (c r : ℝ) (hp : ∑ j, p j = 1) (hq : ∑ j, q j = 1)
+  (h : ∀ (j : Fin n), |x j - c| ≤ r) : |C29.dRead p x - C29.dRead q x| ≤ r * ∑ j, |p j - q j|
+'C29.dWeights' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dCombine {m n : ℕ} (p : Fin m → ℝ) (A : Fin m → Fin n → ℝ) (x : Fin n → ℝ) :
+  (C29.dRead p fun i => C29.dRead (A i) x) = C29.dRead (C29.dRoute p A) x
+'C29.dCombine' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dRouteRow {m n : ℕ} (p : Fin m → ℝ) (A : Fin m → Fin n → ℝ) (hp : C29.dRow p) (ha : ∀ (i : Fin m), C29.dRow (A i)) :
+  C29.dRow (C29.dRoute p A)
+'C29.dRouteRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dCausal {n : ℕ} (p : Fin n → ℝ) (A : Fin n → Fin n → ℝ) (t : Fin n) (hp : ∀ (i : Fin n), t < i → p i = 0)
+  (ha : ∀ (i j : Fin n), i < j → A i j = 0) (j : Fin n) (hj : t < j) : C29.dRoute p A j = 0
+'C29.dCausal' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dDeepRead {n : ℕ} (A : ℕ → Fin n → Fin n → ℝ) (x : ℕ → Fin n → ℝ)
+  (H : ∀ (k : ℕ), x (k + 1) = fun i => C29.dRead (A k i) (x k)) (N : ℕ) (p : Fin n → ℝ) :
+  C29.dRead p (x N) = C29.dRead (C29.dPath A N p) (x 0)
+'C29.dDeepRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dCancel {n : ℕ} (a : ℝ) (r x : Fin n → ℝ) (p : Fin 2 → ℝ) (h : p 0 = a) (g : p 1 = -a) :
+  (∀ (j : Fin n), C29.dRoute p (fun x => r) j = 0) ∧ (C29.dRead p fun x_1 => C29.dRead r x) = 0
+'C29.dCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dOneSpread {n : ℕ} (p x : Fin n → ℝ) (D : ℝ) (hp : C29.dRow p) (h : ∀ (i j : Fin n), x i - x j ≤ D) (j : Fin n) :
+  C29.dRead p x - x j ≤ D
+'C29.dOneSpread' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dTwoSpread {n : ℕ} (p q x : Fin n → ℝ) (D : ℝ) (hp : C29.dRow p) (hq : C29.dRow q)
+  (h : ∀ (i j : Fin n), x i - x j ≤ D) : C29.dRead p x - C29.dRead q x ≤ D
+'C29.dTwoSpread' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dCommon {n : ℕ} (p q c x : Fin n → ℝ) (a D : ℝ) (ha : 0 ≤ a) (hp : C29.dRow p) (hq : C29.dRow q)
+  (h : ∀ (i j : Fin n), x i - x j ≤ D) :
+  C29.dRead (fun i => c i + a * p i) x - C29.dRead (fun i => c i + a * q i) x ≤ a * D
+'C29.dCommon' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dMixDepth {n : ℕ} (x c : ℕ → Fin n → ℝ) (p : ℕ → Fin n → Fin n → ℝ) (a D : ℝ) (ha : 0 ≤ a)
+  (hp : ∀ (k : ℕ) (i : Fin n), C29.dRow (p k i))
+  (H : ∀ (k : ℕ) (i : Fin n), x (k + 1) i = C29.dRead (fun j => c k j + a * p k i j) (x k))
+  (h : ∀ (i j : Fin n), x 0 i - x 0 j ≤ D) (N : ℕ) (i j : Fin n) : x N i - x N j ≤ a ^ N * D
+'C29.dMixDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dSharp (u v b : ℕ → ℝ) (a : ℝ) (U : ∀ (k : ℕ), u (k + 1) = b k + a * u k) (V : ∀ (k : ℕ), v (k + 1) = b k + a * v k)
+  (N : ℕ) : u N - v N = a ^ N * (u 0 - v 0)
+'C29.dSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dUpper (F : ℝ → ℝ) (h x y L : ℝ) (H : |F x - F y| ≤ L * |x - y|) :
+  |C29.dSkip F h x - C29.dSkip F h y| ≤ (1 + |h| * L) * |x - y|
+'C29.dUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dLower (F : ℝ → ℝ) (h x y L : ℝ) (H : |F x - F y| ≤ L * |x - y|) :
+  (1 - |h| * L) * |x - y| ≤ |C29.dSkip F h x - C29.dSkip F h y|
+'C29.dLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dNoCollision (F : ℕ → ℝ → ℝ) (x y h L : ℕ → ℝ) (init : x 0 ≠ y 0)
+  (X : ∀ (k : ℕ), x (k + 1) = C29.dSkip (F k) (h k) (x k)) (Y : ∀ (k : ℕ), y (k + 1) = C29.dSkip (F k) (h k) (y k))
+  (p : ∀ (k : ℕ), |h k| * L k < 1) (H : ∀ (k : ℕ), |F k (x k) - F k (y k)| ≤ L k * |x k - y k|) (N : ℕ) : x N ≠ y N
+'C29.dNoCollision' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dLocalError (F : ℝ → ℝ) (h x y L e : ℝ) (H : |F x - F y| ≤ L * |x - y|) :
+  |C29.dSkip F h x - (C29.dSkip F h y + e)| ≤ (1 + |h| * L) * |x - y| + |e|
+'C29.dLocalError' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dAccum (D : ℕ → ℝ) (q d : ℝ) (init : D 0 = 0) (hq : 0 ≤ q) (H : ∀ (k : ℕ), D (k + 1) ≤ q * D k + d) (N : ℕ) :
+  D N ≤ d * ∑ i ∈ Finset.range N, q ^ i
+'C29.dAccum' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dCentered {n : ℕ} (x : Fin n → ℝ) (m : ℝ) (h : ∑ i, x i = ↑n * m) : ∑ i, C29.dCenter x m i = 0
+'C29.dCentered' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dShift {n : ℕ} (x : Fin n → ℝ) (m b : ℝ) (h : ∑ i, x i = ↑n * m) :
+  ∑ i, (x i + b) = ↑n * (m + b) ∧ C29.dCenter (fun i => x i + b) (m + b) = C29.dCenter x m
+'C29.dShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dPrice {n : ℕ} (x : Fin n → ℝ) (m b : ℝ) (h : ∑ i, x i = ↑n * m) :
+  C29.dEnergy (C29.dCenter x b) = C29.dEnergy (C29.dCenter x m) + ↑n * (m - b) ^ 2
+'C29.dPrice' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dCenterBound {n : ℕ} (x y : Fin n → ℝ) (m l : ℝ) (hx : ∑ i, x i = ↑n * m) (hy : ∑ i, y i = ↑n * l) :
+  (C29.dEnergy fun i => C29.dCenter x m i - C29.dCenter y l i) ≤ C29.dEnergy fun i => x i - y i
+'C29.dCenterBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dPairs {n : ℕ} (x : Fin n → ℝ) (m : ℝ) (h : ∑ i, x i = ↑n * m) :
+  ∑ j, ∑ i, (x i - x j) ^ 2 = 2 * ↑n * C29.dEnergy (C29.dCenter x m)
+'C29.dPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dRadEnergy {n : ℕ} (x : Fin n → ℝ) (s e : ℝ) (hs : 0 < s) (H : s ^ 2 = C29.dEnergy x + e) :
+  C29.dEnergy (C29.dRad x s) = 1 - e / s ^ 2
+'C29.dRadEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dCross {n : ℕ} (x y : Fin n → ℝ) (s t : ℝ) (hs : 0 < s) (ht : 0 < t) :
+  C29.dDist x y - s * t * C29.dDist (C29.dRad x s) (C29.dRad y t) =
+    (1 - t / s) * C29.dEnergy x + (1 - s / t) * C29.dEnergy y
+'C29.dCross' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dSurplus {n : ℕ} (x y : Fin n → ℝ) (s t e : ℝ) (hs : 0 < s) (ht : 0 < t) (he : 0 ≤ e)
+  (X : s ^ 2 = C29.dEnergy x + e) (Y : t ^ 2 = C29.dEnergy y + e) :
+  s * t * C29.dDist (C29.dRad x s) (C29.dRad y t) ≤ C29.dDist x y
+'C29.dSurplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dStableRad {n : ℕ} (x y : Fin n → ℝ) (s t e : ℝ) (hs : 0 < s) (ht : 0 < t) (he : 0 ≤ e)
+  (X : s ^ 2 = C29.dEnergy x + e) (Y : t ^ 2 = C29.dEnergy y + e) :
+  e * C29.dDist (C29.dRad x s) (C29.dRad y t) ≤ C29.dDist x y
+'C29.dStableRad' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dLayerBound {n : ℕ} (x y : Fin n → ℝ) (m l s t e : ℝ) (hx : ∑ i, x i = ↑n * m) (hy : ∑ i, y i = ↑n * l) (hs : 0 < s)
+  (ht : 0 < t) (he : 0 ≤ e) (X : s ^ 2 = C29.dEnergy (C29.dCenter x m) + e)
+  (Y : t ^ 2 = C29.dEnergy (C29.dCenter y l) + e) :
+  e * C29.dDist (C29.dRad (C29.dCenter x m) s) (C29.dRad (C29.dCenter y l) t) ≤ C29.dDist x y
+'C29.dLayerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dTotals {n : ℕ} (s x : Fin n → ℝ) (h : 0 < ∑ i, s i) : C29.dRead (C29.dNormalize s) x = C29.dRead s x / ∑ i, s i
+'C29.dTotals' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dRescale (M N B C a b t : ℝ) (ha : 0 < a) (hb : 0 < b) (ht : 0 < t) (h : 0 < M + N) :
+  (t / a * (a * B) + t / b * (b * C)) / (t / a * (a * M) + t / b * (b * N)) = (B + C) / (M + N)
+'C29.dRescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dRunning (x a z : ℕ → ℝ) (ha : ∀ (k : ℕ), 0 < a k) (init : z 0 = 0)
+  (H : ∀ (k : ℕ), z (k + 1) = a (k + 1) / a k * z k + a (k + 1) * x k) (N : ℕ) : z N = a N * ∑ k ∈ Finset.range N, x k
+'C29.dRunning' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dOnline (x s a u v : ℕ → ℝ) (ha : ∀ (i : ℕ), 0 < a i) (hu : u 0 = 0) (hv : v 0 = 0)
+  (U : ∀ (k : ℕ), u (k + 1) = a (k + 1) / a k * u k + a (k + 1) * (s k * x k))
+  (V : ∀ (k : ℕ), v (k + 1) = a (k + 1) / a k * v k + a (k + 1) * s k) (N : ℕ) (p : 0 < ∑ i ∈ Finset.range N, s i) :
+  u N / v N = (∑ i ∈ Finset.range N, s i * x i) / ∑ i ∈ Finset.range N, s i
+'C29.dOnline' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dAverages (m n x y : ℝ) (hm : 0 < m) (hn : 0 < n) : (m * x + n * y) / (m + n) = (x + y) / 2 ↔ m = n ∨ x = y
+'C29.dAverages' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dFeatures {m n : ℕ} (K : Fin m → Fin n → ℝ) (q : Fin n → ℝ) (v : Fin m → ℝ) :
+  C29.dRead q (C29.dRoute v K) = ∑ i, v i * C29.dRead q (K i)
+'C29.dFeatures' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dTwoStates {m n : ℕ} (K : Fin m → Fin n → ℝ) (q : Fin n → ℝ) (v : Fin m → ℝ) (p : 0 < ∑ i, C29.dRead q (K i)) :
+  C29.dRead (C29.dNormalize fun i => C29.dRead q (K i)) v =
+    C29.dRead q (C29.dRoute v K) / C29.dRead q (C29.dRoute (fun x => 1) K)
+'C29.dTwoStates' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dMemory {n : ℕ} (z K : ℕ → Fin n → ℝ) (v : ℕ → ℝ) (init : ∀ (j : Fin n), z 0 j = 0)
+  (H : ∀ (k : ℕ) (j : Fin n), z (k + 1) j = z k j + v k * K k j) (q : Fin n → ℝ) (N : ℕ) :
+  C29.dRead q (z N) = ∑ k ∈ Finset.range N, v k * C29.dRead q (K k)
+'C29.dMemory' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dUnseen {m n : ℕ} (K : Fin m → Fin n → ℝ) (v u : Fin m → ℝ) (h : ∀ (j : Fin n), C29.dRoute u K j = 0)
+  (q : Fin n → ℝ) : ∑ i, (v i + u i) * C29.dRead q (K i) = ∑ i, v i * C29.dRead q (K i)
+'C29.dUnseen' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dRetrieve {m n : ℕ} (K : Fin m → Fin n → ℝ) (v : Fin m → ℝ) (q : Fin n → ℝ) (j : Fin m)
+  (matchKey : ∀ (i : Fin m), C29.dRead q (K i) = if j = i then 1 else 0) : C29.dRead q (C29.dRoute v K) = v j
+'C29.dRetrieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dSequential (p q : ℝ × ℝ) (z : ℝ) : C29.dApply (C29.dJoin p q) z = C29.dApply q (C29.dApply p z)
+'C29.dSequential' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dAssociative (p q r : ℝ × ℝ) : C29.dJoin (C29.dJoin p q) r = C29.dJoin p (C29.dJoin q r)
+'C29.dAssociative' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dPrefix (p : ℕ → ℝ × ℝ) (z : ℕ → ℝ) (H : ∀ (k : ℕ), z (k + 1) = C29.dApply (p k) (z k)) (N : ℕ) :
+  C29.dApply (C29.dSummary p N) (z 0) = z N
+'C29.dPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dMemoryProduct (a b x y : ℕ → ℝ) (X : ∀ (k : ℕ), x (k + 1) = a k * x k + b k)
+  (Y : ∀ (k : ℕ), y (k + 1) = a k * y k + b k) (N : ℕ) : x N - y N = (x 0 - y 0) * ∏ k ∈ Finset.range N, a k
+'C29.dMemoryProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dGateRange (a x z : ℕ → ℝ) (l u : ℝ) (g : ∀ (k : ℕ), 0 ≤ a k ∧ a k ≤ 1) (v : ∀ (k : ℕ), l ≤ x k ∧ x k ≤ u)
+  (start : l ≤ z 0 ∧ z 0 ≤ u) (H : ∀ (k : ℕ), z (k + 1) = a k * z k + (1 - a k) * x k) (N : ℕ) : l ≤ z N ∧ z N ≤ u
+'C29.dGateRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dCorrection {m n : ℕ} (A : Fin m → Fin n → ℝ) (r : Fin m → ℝ) (v : Fin n → ℝ) (h : ℝ) :
+  (C29.dEnergy fun i => r i - h * C29.dRead (A i) v) =
+    C29.dEnergy r - 2 * h * C29.dRead v (C29.dRoute r A) + h ^ 2 * ∑ i, C29.dRead (A i) v ^ 2
+'C29.dCorrection' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dContext {m n : ℕ} (A : Fin m → Fin n → ℝ) (r : Fin m → ℝ) (w q : Fin n → ℝ) (h : ℝ) :
+  C29.dRead q (C29.dAdapt A r w h) = C29.dRead q w + h * ∑ i, r i * C29.dRead q (A i)
+'C29.dContext' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dOrtho {m n : ℕ} (A : Fin m → Fin n → ℝ) (r : Fin m → ℝ) (w : Fin n → ℝ) (h : ℝ)
+  (H : ∀ (j i : Fin m), C29.dRead (A j) (A i) = if j = i then 1 else 0) (j : Fin m) :
+  C29.dRead (A j) (C29.dAdapt A r w h) = C29.dRead (A j) w + h * r j
+'C29.dOrtho' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dRepeat {m n : ℕ} (A : Fin m → Fin n → ℝ) (y : Fin m → ℝ) (r : ℕ → Fin m → ℝ) (w : ℕ → Fin n → ℝ) (h : ℝ)
+  (H : ∀ (j i : Fin m), C29.dRead (A j) (A i) = if j = i then 1 else 0)
+  (R : ∀ (k : ℕ) (j : Fin m), r k j = y j - C29.dRead (A j) (w k))
+  (W : ∀ (k : ℕ), w (k + 1) = C29.dAdapt A (r k) (w k) h) (N : ℕ) (j : Fin m) : r N j = (1 - h) ^ N * r 0 j
+'C29.dRepeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+C29.dBlind {m n : ℕ} (A : Fin m → Fin n → ℝ) (q : Fin n → ℝ) (r : ℕ → Fin m → ℝ) (w : ℕ → Fin n → ℝ) (h : ℕ → ℝ)
+  (H : ∀ (i : Fin m), C29.dRead q (A i) = 0) (W : ∀ (k : ℕ), w (k + 1) = C29.dAdapt A (r k) (w k) (h k)) (N : ℕ) :
+  C29.dRead q (w N) = C29.dRead q (w 0)
+'C29.dBlind' depends on axioms: [propext, Classical.choice, Quot.sound]

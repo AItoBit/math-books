@@ -1,0 +1,7 @@
+name = "c32-book"
+defaultTargets = ["C32"]
+
+[[lean_lib]]
+name = "C32"
+srcDir = ".."
+leanOptions = {doc.verso = true, warningAsError = true}

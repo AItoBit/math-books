@@ -1,186 +1,279 @@
-# F22 · Proof Mining
-
-Working draft. The English statements below include the assumptions. The Lean signatures use the variables declared in the linked source. Each numbered result is followed by its proof or solution and its complete code. Local steps are checked within the enclosing declaration.
-
-[PDF](F22.pdf) · [EPUB](F22.epub) · [Dependencies](axioms.txt)
-
-## Example 1.1 · A movable drop.
-
-For every b the delayed sequence falls, starts at one and has a permanent certificate at b plus one.
-
-Checked inline · 1. The last change · PDF code p. 5 · EPUB c1.xhtml · [F22.movable](F22.lean#L37)
-
-```lean
-theorem movable (b : Nat) :
-    Falling (delay b) ∧ delay b 0 = 1 ∧ Permanent (delay b) (b+1)
-```
-
-
-## Exercise 1.2 · The quantifier trap.
-
-Given any proposed bound b, produce a falling sequence starting at one for which no time at most b carries a permanent certificate. Allow the observer to inspect the entire sequence before selecting that time.
-
-Checked inline · 1. The last change · PDF code p. 5 · EPUB c1.xhtml · [F22.defeat](F22.lean#L52)
-
-```lean
-theorem defeat (b : Nat) :
-    ∃ f, Falling f ∧ f 0 = 1 ∧ ∀ n, n ≤ b → ¬ Permanent f n
-```
-
-- Checked inside [F22.defeat / h](F22.lean#L57) · `:= cert (b+1) (by omega)`
-
-## Lemma 2.1 · Two observations.
-
-For a falling sequence f, the window at n is quiet exactly when its endpoints have equal readings.
-
-Checked inline · 2. Trading a tail for a window · PDF code p. 7 · EPUB c2.xhtml · [F22.endpoints](F22.lean#L82)
-
-```lean
-theorem endpoints {f : Nat → Nat} (h : Falling f) (g : Nat → Nat)
-    (n : Nat) : Quiet f g n ↔ f (n + g n) = f n
-```
-
-
-## Theorem 2.2 · A budget for failed tests.
-
-Suppose f falls and its reading at a is at most b. For every duration rule g, some test with index at most b on the walk from a is quiet.
-
-Checked inline · 2. Trading a tail for a window · PDF code p. 7 · EPUB c2.xhtml · [F22.budget](F22.lean#L98)
-
-```lean
-theorem budget {f : Nat → Nat} (h : Falling f) (g : Nat → Nat)
-    (b a : Nat) (bound : f a ≤ b) :
-    ∃ k, k ≤ b ∧ Quiet f g (walk g a k)
-```
-
-- Checked inside [F22.budget / shift](F22.lean#L111) · `(j : Nat) : walk g (a + g a) j = walk g a (j+1)`
-
-## Exercise 2.3 · The price of a long test.
-
-Suppose every duration is at most L. Under the hypotheses of Theorem 2.2 give a quiet start between a and a plus b times L, including both ends.
-
-Checked inline · 2. Trading a tail for a window · PDF code p. 8 · EPUB c2.xhtml · [F22.elapsed](F22.lean#L126)
-
-```lean
-theorem elapsed {f g : Nat → Nat} (h : Falling f) (L b a : Nat)
-    (duration : ∀ n, g n ≤ L) (bound : f a ≤ b) :
-    ∃ n, a ≤ n ∧ n ≤ a + b * L ∧ Quiet f g n
-```
-
-- Checked inside [F22.elapsed / pos](F22.lean#L129) · `(k : Nat) : a ≤ walk g a k ∧ walk g a k ≤ a + k * L`
-
-## Theorem 3.1 · Safety of the unchecked return.
-
-For falling f, any rule g and any initial reading at most the fuel, the position returned by locate is quiet.
-
-Checked inline · 3. Extracting a program · PDF code p. 9 · EPUB c3.xhtml · [F22.safe](F22.lean#L156)
-
-```lean
-theorem safe {f : Nat → Nat} (h : Falling f) (g : Nat → Nat)
-    (a b : Nat) (bound : f a ≤ b) : Quiet f g (locate f g a b)
-```
-
-
-## Exercise 3.2 · A sharp failure.
-
-For each b, find a falling input starting at b plus one on which fuel b fails with unit durations. Show that the very next unit window succeeds.
-
-Checked inline · 3. Extracting a program · PDF code p. 10 · EPUB c3.xhtml · [F22.tight](F22.lean#L175)
-
-```lean
-theorem tight (b : Nat) :
-    ∃ f, Falling f ∧ f 0 = b+1 ∧ locate f (fun _ => 1) 0 b = b ∧
-      ¬ Quiet f (fun _ => 1) (locate f (fun _ => 1) 0 b) ∧
-      Quiet f (fun _ => 1) (b+1)
-```
-
-- Checked inside [F22.tight / h](F22.lean#L180) · `: Falling f`
-- Checked inside [F22.tight / run](F22.lean#L181) · `(r n : Nat) (e : n+r = b) : locate f (fun _ => 1) n r = b`
-
-## Lemma 4.1 · Recovering resolution.
-
-If natural numbers x and y have the same quotient on division by positive d, then x is strictly less than y plus d.
-
-Checked inline · 4. A coarser instrument · PDF code p. 11 · EPUB c4.xhtml · [F22.resolution](F22.lean#L209)
-
-```lean
-theorem resolution (x y d : Nat) (hd : 0 < d) (same : x/d = y/d) :
-    x < y + d
-```
-
-- Checked inside [F22.resolution / dx](F22.lean#L211) · `:= Nat.mod_add_div x d`
-- Checked inside [F22.resolution / dy](F22.lean#L212) · `:= Nat.mod_add_div y d`
-- Checked inside [F22.resolution / small](F22.lean#L213) · `:= Nat.mod_lt x hd`
-
-## Theorem 4.2 · Tolerance budget.
-
-Let f fall, let d be positive and begin the walk at a with any duration rule g. There is a test of index at most the quotient of f at a by d such that, for every point i of its window starting at n, the reading at n is strictly below the reading at i plus d.
-
-Checked inline · 4. A coarser instrument · PDF code p. 12 · EPUB c4.xhtml · [F22.tolerance](F22.lean#L223)
-
-```lean
-theorem tolerance {f : Nat → Nat} (h : Falling f) (g : Nat → Nat)
-    (a d : Nat) (hd : 0 < d) :
-    ∃ k, k ≤ f a / d ∧
-      ∀ i, walk g a k ≤ i → i ≤ walk g a k + g (walk g a k) →
-        f (walk g a k) < f i + d
-```
-
-- Checked inside [F22.tolerance / bins](F22.lean#L228) · `: Falling (fun i => f i / d)`
-
-## Exercise 4.3 · A false alarm.
-
-For every d greater than one, find two readings with a drop smaller than d that nevertheless cross a bin boundary. Explain why the search can therefore reject an acceptable pair of endpoints.
-
-Checked inline · 4. A coarser instrument · PDF code p. 12 · EPUB c4.xhtml · [F22.alarm](F22.lean#L242)
-
-```lean
-theorem alarm (d : Nat) (hd : 1 < d) :
-    ∃ x y : Nat, y < x ∧ x < y + d ∧ x/d ≠ y/d
-```
-
-
-## Counterexample 5.1 · Staggered failures.
-
-With unit durations, there are two falling sequences starting at one for which locate with fuel one returns zero and one respectively, yet the first sequence fails the test at the later start.
-
-Checked inline · 5. Making two clocks agree · PDF code p. 13 · EPUB c5.xhtml · [F22.staggered](F22.lean#L259)
-
-```lean
-theorem staggered :
-    ∃ f h : Nat → Nat, Falling f ∧ Falling h ∧ f 0 = 1 ∧ h 0 = 1 ∧
-      locate f (fun _ => 1) 0 1 = 0 ∧ locate h (fun _ => 1) 0 1 = 1 ∧
-      ¬ Quiet f (fun _ => 1) 1
-```
-
-
-## Lemma 5.2 · Splitting a certificate.
-
-For two falling sequences f and h, a quiet window for their sum is equivalent to a quiet window at the same start and duration for each separately.
-
-Checked inline · 5. Making two clocks agree · PDF code p. 14 · EPUB c5.xhtml · [F22.splitQuiet](F22.lean#L279)
-
-```lean
-theorem splitQuiet {f h : Nat → Nat} (hf : Falling f) (hh : Falling h)
-    (g : Nat → Nat) (n : Nat) :
-    Quiet (fun i => f i + h i) g n ↔ Quiet f g n ∧ Quiet h g n
-```
-
-- Checked inside [F22.splitQuiet / eq](F22.lean#L285) · `: f i + h i = f n + h n`
-- Checked inside [F22.splitQuiet / first](F22.lean#L287) · `:= hf n i lo`
-- Checked inside [F22.splitQuiet / second](F22.lean#L288) · `:= hh n i lo`
-
-## Exercise 5.3 · Two duration requests.
-
-Let falling f and h be given together with possibly different duration rules g and u. Start a walk at a, taking the larger requested duration at each step. Show that by index f at a plus h at a there is a common start at which each instrument passes its own test.
-
-Checked inline · 5. Making two clocks agree · PDF code p. 15 · EPUB c5.xhtml · [F22.synchronize](F22.lean#L300)
-
-```lean
-theorem synchronize {f h : Nat → Nat} (hf : Falling f) (hh : Falling h)
-    (g u : Nat → Nat) (a : Nat) :
-    let v := fun n => max (g n) (u n)
-    ∃ k, k ≤ f a + h a ∧ Quiet f g (walk v a k) ∧ Quiet h u (walk v a k)
-```
-
-- Checked inside [F22.synchronize / fall](F22.lean#L305) · `: Falling (fun i => f i + h i)`
+# F22 · Proof index
+
+All 271 named theorem and lemma bodies below occur in full in both reading editions, in Lean source order. Select a name for the code or the page number for the printed proof. The last column gives the file in the EPUB spine.
+
+Signatures use the local notation and variables of the linked section. The [Lean audit](axioms.txt) records the dependencies of each declaration. Text identity checks do not establish that all informal arguments have been formalized.
+
+| Lean 4 declaration and local hypotheses | PDF | EPUB |
+| --- | ---: | --- |
+| [F22.movable](F22.lean#L69)<br><code>theorem movable (b : Nat) : Falling (delay b) ∧ delay b 0 = 1 ∧ Permanent (delay b) (b+1)</code> | [12](F22.pdf#page=12) | `c1.xhtml` |
+| [F22.defeat](F22.lean#L86)<br><code>theorem defeat (b : Nat) : ∃ f, Falling f ∧ f 0 = 1 ∧ ∀ n, n ≤ b → ¬ Permanent f n</code> | [13](F22.pdf#page=13) | `c1.xhtml` |
+| [F22.eventual_aux](F22.lean#L108)<br><code>theorem eventual_aux (f : Nat → Nat) (fall : Falling f) (b a : Nat) (h : f a ≤ b) : ∃ n, a ≤ n ∧ Permanent f n</code> | [15](F22.pdf#page=15) | `c1.xhtml` |
+| [F22.eventual](F22.lean#L128)<br><code>theorem eventual (f : Nat → Nat) (fall : Falling f) (a : Nat) : ∃ n, a ≤ n ∧ Permanent f n</code> | [15](F22.pdf#page=15) | `c1.xhtml` |
+| [F22.same_log](F22.lean#L148)<br><code>theorem same_log (h : Nat) : ∃ f u, Falling f ∧ Falling u ∧ ∀ i, i ≤ h → f i = u i ∧ Permanent f i ∧ ¬ Permanent u i</code> | [17](F22.pdf#page=17) | `c1.xhtml` |
+| [F22.endpoints](F22.lean#L190)<br><code>theorem endpoints {f : Nat → Nat} (h : Falling f) (g : Nat → Nat) (n : Nat) : Quiet f g n ↔ f (n + g n) = f n</code> | [20](F22.pdf#page=20) | `c2.xhtml` |
+| [F22.budget](F22.lean#L206)<br><code>theorem budget {f : Nat → Nat} (h : Falling f) (g : Nat → Nat) (b a : Nat) (bound : f a ≤ b) : ∃ k, k ≤ b ∧ Quiet f g (walk g a k) := by induction b generalizing a with &#124; zero =&gt; refine ⟨0, Nat.le_refl _, (endpoints h g a).mpr ?_⟩ have := h a (a + g a) (by omega) omega &#124; succ b ih =&gt; by_cases e : f (a + g a) = f a · exact ⟨0, Nat.zero_le _, (endpoints h g a).mpr e⟩ have := h a (a + g a) (by omega) obtain ⟨k, hk, q⟩ := ih (a + g a) (by omega) have shift (j : Nat) : walk g (a + g a) j = walk g a (j+1)</code> | [21](F22.pdf#page=21) | `c2.xhtml` |
+| [F22.elapsed](F22.lean#L236)<br><code>theorem elapsed {f g : Nat → Nat} (h : Falling f) (L b a : Nat) (duration : ∀ n, g n ≤ L) (bound : f a ≤ b) : ∃ n, a ≤ n ∧ n ≤ a + b * L ∧ Quiet f g n := by have pos (k : Nat) : a ≤ walk g a k ∧ walk g a k ≤ a + k * L</code> | [23](F22.pdf#page=23) | `c2.xhtml` |
+| [F22.accelerated_trace](F22.lean#L266)<br><code>theorem accelerated_trace : walk growing 0 0 = 0 ∧ walk growing 0 1 = 1 ∧ walk growing 0 2 = 3 ∧ walk growing 0 3 = 7 ∧ walk growing 0 4 = 15 ∧ remaining 5 0 = 5 ∧ remaining 5 1 = 4 ∧ remaining 5 3 = 2 ∧ remaining 5 7 = 0 ∧ remaining 5 15 = 0</code> | [25](F22.pdf#page=25) | `c2.xhtml` |
+| [F22.earliest_remaining](F22.lean#L274)<br><code>theorem earliest_remaining (b n : Nat) : Quiet (remaining b) growing n ↔ b ≤ n</code> | [25](F22.pdf#page=25) | `c2.xhtml` |
+| [F22.first_walk_success](F22.lean#L285)<br><code>theorem first_walk_success : Quiet (remaining 5) growing (walk growing 0 3) ∧ ∀ k, k &lt; 3 → ¬ Quiet (remaining 5) growing (walk growing 0 k) := by constructor · exact (earliest_remaining _ _).mpr (by decide) · intro k hk rw [earliest_remaining] have e : k = 0 ∨ k = 1 ∨ k = 2</code> | [25](F22.pdf#page=25) | `c2.xhtml` |
+| [F22.walk_mono](F22.lean#L307)<br><code>theorem walk_mono (g : Nat → Nat) (a i j : Nat) (h : i ≤ j) : walk g a i ≤ walk g a j := by induction j with &#124; zero =&gt; have e : i = 0</code> | [27](F22.pdf#page=27) | `c2.xhtml` |
+| [F22.walk_bounds](F22.lean#L322)<br><code>theorem walk_bounds (g : Nat → Nat) (a i j : Nat) (h : i ≤ j) : a ≤ walk g a i ∧ walk g a i ≤ walk g a j ∧ walk g a i + g (walk g a i) ≤ walk g a (j+1)</code> | [27](F22.pdf#page=27) | `c2.xhtml` |
+| [F22.window_bound](F22.lean#L328)<br><code>theorem window_bound {f : Nat → Nat} (fall : Falling f) (g : Nat → Nat) (a b : Nat) (cap : f a ≤ b) : ∃ n, a ≤ n ∧ n ≤ walk g a b ∧ n + g n ≤ walk g a (b+1) ∧ Quiet f g n</code> | [27](F22.pdf#page=27) | `c2.xhtml` |
+| [F22.zero_duration](F22.lean#L344)<br><code>theorem zero_duration (f g : Nat → Nat) (a : Nat) (h : g a = 0) : Quiet f g a ∧ ∀ k, walk g a k = a := by constructor · intro i lo hi have e : i = a</code> | [28](F22.pdf#page=28) | `c2.xhtml` |
+| [F22.safe](F22.lean#L373)<br><code>theorem safe {f : Nat → Nat} (h : Falling f) (g : Nat → Nat) (a b : Nat) (bound : f a ≤ b) : Quiet f g (locate f g a b)</code> | [30](F22.pdf#page=30) | `c3.xhtml` |
+| [F22.tight](F22.lean#L394)<br><code>theorem tight (b : Nat) : ∃ f, Falling f ∧ f 0 = b+1 ∧ locate f (fun _ =&gt; 1) 0 b = b ∧ ¬ Quiet f (fun _ =&gt; 1) (locate f (fun _ =&gt; 1) 0 b) ∧ Quiet f (fun _ =&gt; 1) (b+1) := by let f := fun n : Nat =&gt; b+1-n have h : Falling f := by intro i j hij; unfold f; omega have run (r n : Nat) (e : n+r = b) : locate f (fun _ =&gt; 1) n r = b</code> | [31](F22.pdf#page=31) | `c3.xhtml` |
+| [F22.walk_restart](F22.lean#L432)<br><code>theorem walk_restart (g : Nat → Nat) (a k : Nat) : walk g (a+g a) k = walk g a (k+1)</code> | [33](F22.pdf#page=33) | `c3.xhtml` |
+| [F22.measured](F22.lean#L449)<br><code>theorem measured (f g : Nat → Nat) (a b : Nat) : failures f g a b ≤ b ∧ locate f g a b = walk g a (failures f g a b)</code> | [34](F22.pdf#page=34) | `c3.xhtml` |
+| [F22.remaining_credit](F22.lean#L473)<br><code>theorem remaining_credit {f : Nat → Nat} (fall : Falling f) (g : Nat → Nat) (a b : Nat) : f (locate f g a b) + failures f g a b ≤ f a</code> | [36](F22.pdf#page=36) | `c3.xhtml` |
+| [F22.saved_work](F22.lean#L496)<br><code>theorem saved_work (extra : Nat) : let f := remaining 4 let g := fun _ : Nat =&gt; 6 Falling f ∧ f 0 = 4 ∧ locate f g 0 (extra+1) = 6 ∧ f 6 = 0 ∧ failures f g 0 (extra+1) = 1 := by intro f g have dec : Falling f</code> | [37](F22.pdf#page=37) | `c3.xhtml` |
+| [F22.resolution](F22.lean#L524)<br><code>theorem resolution (x y d : Nat) (hd : 0 &lt; d) (same : x/d = y/d) : x &lt; y + d</code> | [39](F22.pdf#page=39) | `c4.xhtml` |
+| [F22.tolerance](F22.lean#L538)<br><code>theorem tolerance {f : Nat → Nat} (h : Falling f) (g : Nat → Nat) (a d : Nat) (hd : 0 &lt; d) : ∃ k, k ≤ f a / d ∧ ∀ i, walk g a k ≤ i → i ≤ walk g a k + g (walk g a k) → f (walk g a k) &lt; f i + d := by have bins : Falling (fun i =&gt; f i / d)</code> | [40](F22.pdf#page=40) | `c4.xhtml` |
+| [F22.alarm](F22.lean#L559)<br><code>theorem alarm (d : Nat) (hd : 1 &lt; d) : ∃ x y : Nat, y &lt; x ∧ x &lt; y + d ∧ x/d ≠ y/d</code> | [41](F22.pdf#page=41) | `c4.xhtml` |
+| [F22.accept_iff](F22.lean#L583)<br><code>theorem accept_iff {f : Nat → Nat} (fall : Falling f) (g : Nat → Nat) (n d : Nat) : Accept f g n d ↔ f n &lt; f (n+g n) + d</code> | [42](F22.pdf#page=42) | `c4.xhtml` |
+| [F22.direct_safe](F22.lean#L600)<br><code>theorem direct_safe {f : Nat → Nat} (fall : Falling f) (g : Nat → Nat) (d a b : Nat) (h : f a &lt; (b+1)*d) : Accept f g (direct f g d a b) d</code> | [43](F22.pdf#page=43) | `c4.xhtml` |
+| [F22.direct_quotient](F22.lean#L615)<br><code>theorem direct_quotient {f : Nat → Nat} (fall : Falling f) (g : Nat → Nat) (d a : Nat) (pos : 0 &lt; d) : Accept f g (direct f g d a (f a / d)) d</code> | [44](F22.pdf#page=44) | `c4.xhtml` |
+| [F22.two_programs](F22.lean#L638)<br><code>theorem two_programs : let g := fun _ : Nat =&gt; 1 direct smallDrop g 4 0 2 = 0 ∧ locate (fun i =&gt; smallDrop i / 4) g 0 2 = 1 ∧ Accept smallDrop g 0 4 ∧ Accept smallDrop g 1 4 := by intro g have fall : Falling smallDrop := by intro i j h unfold smallDrop split &lt;;&gt; split &lt;;&gt; omega have computed : locate (fun i =&gt; smallDrop i / 4) (fun _ =&gt; 1) 0 2 = 1</code> | [45](F22.pdf#page=45) | `c4.xhtml` |
+| [F22.no_width](F22.lean#L653)<br><code>theorem no_width (f g : Nat → Nat) (n : Nat) : ¬ Accept f g n 0</code> | [46](F22.pdf#page=46) | `c4.xhtml` |
+| [F22.staggered](F22.lean#L671)<br><code>theorem staggered : ∃ f h : Nat → Nat, Falling f ∧ Falling h ∧ f 0 = 1 ∧ h 0 = 1 ∧ locate f (fun _ =&gt; 1) 0 1 = 0 ∧ locate h (fun _ =&gt; 1) 0 1 = 1 ∧ ¬ Quiet f (fun _ =&gt; 1) 1</code> | [48](F22.pdf#page=48) | `c5.xhtml` |
+| [F22.splitQuiet](F22.lean#L691)<br><code>theorem splitQuiet {f h : Nat → Nat} (hf : Falling f) (hh : Falling h) (g : Nat → Nat) (n : Nat) : Quiet (fun i =&gt; f i + h i) g n ↔ Quiet f g n ∧ Quiet h g n</code> | [49](F22.pdf#page=49) | `c5.xhtml` |
+| [F22.synchronize](F22.lean#L714)<br><code>theorem synchronize {f h : Nat → Nat} (hf : Falling f) (hh : Falling h) (g u : Nat → Nat) (a : Nat) : let v := fun n =&gt; max (g n) (u n) ∃ k, k ≤ f a + h a ∧ Quiet f g (walk v a k) ∧ Quiet h u (walk v a k)</code> | [50](F22.pdf#page=50) | `c5.xhtml` |
+| [F22.sum_falls](F22.lean#L753)<br><code>theorem sum_falls (fs : List Record) (ok : Each Falling fs) : Falling (sumAt fs)</code> | [53](F22.pdf#page=53) | `c5.xhtml` |
+| [F22.sum_quiet](F22.lean#L760)<br><code>theorem sum_quiet (fs : List Record) (ok : Each Falling fs) (g : Record) (n : Nat) : Quiet (sumAt fs) g n ↔ Each (fun f =&gt; Quiet f g n) fs</code> | [53](F22.pdf#page=53) | `c5.xhtml` |
+| [F22.joint_search](F22.lean#L776)<br><code>theorem joint_search (fs : List Record) (ok : Each Falling fs) (g : Record) (a : Nat) : let b := sumAt fs a let n := locate (sumAt fs) g a b (a ≤ n ∧ n ≤ walk g a b) ∧ Each (fun f =&gt; Quiet f g n) fs</code> | [54](F22.pdf#page=54) | `c5.xhtml` |
+| [F22.compensation](F22.lean#L803)<br><code>theorem compensation : (∀ i, delay 0 i + rise i = 1) ∧ ¬ Falling rise ∧ ¬ Quiet (delay 0) (fun _ =&gt; 1) 0 ∧ ¬ Quiet rise (fun _ =&gt; 1) 0</code> | [55](F22.pdf#page=55) | `c5.xhtml` |
+| [F22.submit](F22.lean#L845)<br><code>theorem submit {X Y : Type} {R : X → Y → Prop} (a : UniformWitness R) : NoCounter R</code> | [59](F22.pdf#page=59) | `c6.xhtml` |
+| [F22.no_counter_iff](F22.lean#L850)<br><code>theorem no_counter_iff {X Y : Type} (R : X → Y → Prop) : NoCounter R ↔ UniformWitness R := by refine ⟨?_, submit⟩ intro win apply Classical.byContradiction intro no have bad : ∀ x, ∃ y, ¬ R x y</code> | [59](F22.pdf#page=59) | `c6.xhtml` |
+| [F22.uniform_offset](F22.lean#L875)<br><code>theorem uniform_offset (f : Record) : UniformWitness (offsetTest f) ↔ ∃ n, Permanent f n</code> | [61](F22.pdf#page=61) | `c6.xhtml` |
+| [F22.one_response](F22.lean#L887)<br><code>theorem one_response {f : Record} (fall : Falling f) (g : Record) (n : Nat) : offsetTest f n (g n) ↔ Quiet f g n</code> | [61](F22.pdf#page=61) | `c6.xhtml` |
+| [F22.respond](F22.lean#L902)<br><code>theorem respond {f : Record} (fall : Falling f) (b : Nat) (cap : f 0 ≤ b) (H : Record) : let n := locate f H 0 b n ≤ walk H 0 b ∧ offsetTest f n (H n)</code> | [62](F22.pdf#page=62) | `c6.xhtml` |
+| [F22.constant_test_trap](F22.lean#L921)<br><code>theorem constant_test_trap : (∀ y : Bool, ∃ x : Bool, x = y) ∧ ¬ NoCounter (fun x y : Bool =&gt; x = y)</code> | [63](F22.pdf#page=63) | `c6.xhtml` |
+| [F22.middle_matters](F22.lean#L939)<br><code>theorem middle_matters : offsetTest solitary 0 2 ∧ ¬ Quiet solitary (fun _ =&gt; 2) 0</code> | [64](F22.pdf#page=64) | `c6.xhtml` |
+| [F22.transport](F22.lean#L977)<br><code>theorem transport {X Y U V : Type} {A : X → Y → Prop} {B : U → V → Prop} (r : Reduction A B) (x : X) (h : Solves A x) : Solves B (r.forward x)</code> | [67](F22.pdf#page=67) | `c7.xhtml` |
+| [F22.return_failure](F22.lean#L982)<br><code>theorem return_failure {X Y U V : Type} {A : X → Y → Prop} {B : U → V → Prop} (r : Reduction A B) (x : X) (v : V) (h : ¬ B (r.forward x) v) : ¬ A x (r.back x v)</code> | [68](F22.pdf#page=68) | `c7.xhtml` |
+| [F22.cut_solution](F22.lean#L1012)<br><code>theorem cut_solution {X Y U V S T : Type} {A : X → Y → Prop} {B : U → V → Prop} {C : S → T → Prop} (r : Reduction A B) (s : Reduction B C) (x : X) (ok : Solves A x) : Solves C (s.forward (r.forward x))</code> | [69](F22.pdf#page=69) | `c7.xhtml` |
+| [F22.two_allowances](F22.lean#L1038)<br><code>theorem two_allowances : let r := composeReduction (allowance 3) (allowance 5) r.forward 3 = 11 ∧ r.back 3 11 = 3 ∧ deadline 3 (r.back 3 11) ∧ deadline (r.forward 3) 11</code> | [71](F22.pdf#page=71) | `c7.xhtml` |
+| [F22.wrong_back](F22.lean#L1052)<br><code>theorem wrong_back (d : Nat) : ∃ x v, deadline x 0 ∧ ¬ deadline ((allowance d).forward x) v</code> | [72](F22.pdf#page=72) | `c7.xhtml` |
+| [F22.cut_associates](F22.lean#L1066)<br><code>theorem cut_associates {X Y U V S T I J : Type} {A : X → Y → Prop} {B : U → V → Prop} {C : S → T → Prop} {D : I → J → Prop} (r : Reduction A B) (s : Reduction B C) (t : Reduction C D) (x : X) (j : J) : let l := composeReduction (composeReduction r s) t let k := composeReduction r (composeReduction s t) l.forward x = k.forward x ∧ l.back x j = k.back x j</code> | [73](F22.pdf#page=73) | `c7.xhtml` |
+| [F22.deadline_merge](F22.lean#L1104)<br><code>theorem deadline_merge : Merges deadline (fun _ y z =&gt; max y z)</code> | [76](F22.pdf#page=76) | `c8.xhtml` |
+| [F22.pick_merges](F22.lean#L1124)<br><code>theorem pick_merges {X Y : Type} (A : X → Y → Prop) (test : X → Y → Bool) (spec : ∀ x y, test x y = true ↔ A x y) : Merges A (pickQuestion test)</code> | [77](F22.pdf#page=77) | `c8.xhtml` |
+| [F22.defect_survives](F22.lean#L1136)<br><code>theorem defect_survives {X Y : Type} {A : X → Y → Prop} {m : X → Y → Y → Y} (ok : Merges A m) (x : X) (y z : Y) (bad : ¬ A x y ∨ ¬ A x z) : ¬ A x (m x y z)</code> | [77](F22.pdf#page=77) | `c8.xhtml` |
+| [F22.all_questions](F22.lean#L1158)<br><code>theorem all_questions {X Y : Type} {A : X → Y → Prop} {m : X → Y → Y → Y} (ok : Merges A m) (x : X) (d : Y) (ys : List Y) (good : A x (compress m x d ys)) : A x d ∧ ∀ y, y ∈ ys → A x y</code> | [79](F22.pdf#page=79) | `c8.xhtml` |
+| [F22.witness_needed](F22.lean#L1183)<br><code>theorem witness_needed : (¬ ∃ m : Bool → Bool → Bool, Merges (fun x y : Bool =&gt; x = y) (fun _ =&gt; m)) ∧ (∃ m, Merges (fun x y : Bool =&gt; x = y) m)</code> | [80](F22.pdf#page=80) | `c8.xhtml` |
+| [F22.offsets_need_order](F22.lean#L1202)<br><code>theorem offsets_need_order : ¬ Merges (offsetTest solitary) (fun _ y z =&gt; max y z)</code> | [81](F22.pdf#page=81) | `c8.xhtml` |
+| [F22.offsets_merge](F22.lean#L1208)<br><code>theorem offsets_merge {f : Record} (fall : Falling f) : Merges (offsetTest f) (fun _ y z =&gt; max y z)</code> | [81](F22.pdf#page=81) | `c8.xhtml` |
+| [F22.stable_if_decided](F22.lean#L1235)<br><code>theorem stable_if_decided (P : Prop) [Decidable P] : StableProp P</code> | [84](F22.pdf#page=84) | `c9.xhtml` |
+| [F22.stable_not](F22.lean#L1241)<br><code>theorem stable_not (P : Prop) : StableProp (¬ P)</code> | [84](F22.pdf#page=84) | `c9.xhtml` |
+| [F22.stable_all](F22.lean#L1244)<br><code>theorem stable_all {X : Type} (P : X → Prop) (h : ∀ x, StableProp (P x)) : StableProp (∀ x, P x)</code> | [84](F22.pdf#page=84) | `c9.xhtml` |
+| [F22.scan_bound](F22.lean#L1266)<br><code>theorem scan_bound (p : Nat → Bool) (b : Nat) : scan p b ≤ b</code> | [86](F22.pdf#page=86) | `c9.xhtml` |
+| [F22.scan_wins](F22.lean#L1273)<br><code>theorem scan_wins (p : Nat → Bool) (b i : Nat) (le : i ≤ b) (hit : p i = true) : p (scan p b) = true ∧ i ≤ scan p b := by induction b with &#124; zero =&gt; have e : i = 0 := by omega subst i exact ⟨hit, Nat.le_refl _⟩ &#124; succ b ih =&gt; rw [scan] split · exact ⟨by assumption, le⟩ · rename_i fail have ne : i ≠ b+1</code> | [86](F22.pdf#page=86) | `c9.xhtml` |
+| [F22.mined_disjunction](F22.lean#L1300)<br><code>theorem mined_disjunction (p : Nat → Bool) (b : Nat) (no : ¬ ∀ i, i ≤ b → p i ≠ true) : scan p b ≤ b ∧ p (scan p b) = true</code> | [87](F22.pdf#page=87) | `c9.xhtml` |
+| [F22.scan_examples](F22.lean#L1319)<br><code>theorem scan_examples : scan twoHits 3 = 0 ∧ scan twoHits 9 = 4 ∧ scan (fun _ =&gt; false) 3 = 0 ∧ twoHits 0 = true</code> | [88](F22.pdf#page=88) | `c9.xhtml` |
+| [F22.scan_verdict](F22.lean#L1323)<br><code>theorem scan_verdict (p : Nat → Bool) (b : Nat) : p (scan p b) = true ↔ ∃ i, i ≤ b ∧ p i = true</code> | [89](F22.pdf#page=89) | `c9.xhtml` |
+| [F22.quiet_bit](F22.lean#L1342)<br><code>theorem quiet_bit {f : Record} (h : Falling f) (g : Record) (a k : Nat) : isQuietAt f g a k = true ↔ Quiet f g (walk g a k)</code> | [90](F22.pdf#page=90) | `c9.xhtml` |
+| [F22.last_quiet](F22.lean#L1348)<br><code>theorem last_quiet {f : Record} (h : Falling f) (g : Record) (a b : Nat) (cap : f a ≤ b) : let k := scan (isQuietAt f g a) b k ≤ b ∧ Quiet f g (walk g a k) ∧ ∀ j, j ≤ b → Quiet f g (walk g a j) → j ≤ k</code> | [90](F22.pdf#page=90) | `c9.xhtml` |
+| [F22.skipped_address](F22.lean#L1378)<br><code>theorem skipped_address : (∀ n, detour 1 n ≤ detour 2 n) ∧ walk (detour 1) 0 2 = 101 ∧ walk (detour 2) 0 2 = 2</code> | [93](F22.pdf#page=93) | `c10.xhtml` |
+| [F22.prefix_in](F22.lean#L1409)<br><code>theorem prefix_in (g : Record) (i n : Nat) (h : i ≤ n) : g i ≤ envelope g n := by induction n with &#124; zero =&gt; have e : i = 0</code> | [95](F22.pdf#page=95) | `c10.xhtml` |
+| [F22.prefix_out](F22.lean#L1423)<br><code>theorem prefix_out (g : Record) (n b : Nat) (h : ∀ i, i ≤ n → g i ≤ b) : envelope g n ≤ b</code> | [95](F22.pdf#page=95) | `c10.xhtml` |
+| [F22.envelope_major](F22.lean#L1433)<br><code>theorem envelope_major (g : Record) : Major g (envelope g)</code> | [96](F22.pdf#page=96) | `c10.xhtml` |
+| [F22.envelope_least](F22.lean#L1438)<br><code>theorem envelope_least {g G : Record} (h : Major g G) (n : Nat) : envelope g n ≤ G n</code> | [96](F22.pdf#page=96) | `c10.xhtml` |
+| [F22.walk_major](F22.lean#L1452)<br><code>theorem walk_major {g G : Record} (h : Major g G) {a A i j : Nat} (start : a ≤ A) (steps : i ≤ j) : walk g a i ≤ walk G A j := by have same : ∀ k, walk g a k ≤ walk G A k</code> | [97](F22.pdf#page=97) | `c10.xhtml` |
+| [F22.detour_envelope](F22.lean#L1472)<br><code>theorem detour_envelope (n : Nat) : envelope (detour 2) (n+1) = 100 := by induction n with &#124; zero =&gt; rfl &#124; succ n ih =&gt; rw [envelope, ih] have h : detour 2 (n+1+1) = 0</code> | [98](F22.pdf#page=98) | `c10.xhtml` |
+| [F22.repaired_bound](F22.lean#L1484)<br><code>theorem repaired_bound : envelope (detour 2) 0 = 2 ∧ walk (envelope (detour 2)) 0 2 = 102 ∧ walk (envelope (detour 2)) 0 2 - walk (detour 2) 0 2 = 100</code> | [98](F22.pdf#page=98) | `c10.xhtml` |
+| [F22.fixed_envelope](F22.lean#L1498)<br><code>theorem fixed_envelope (g : Record) : (∀ n, envelope g n = g n) ↔ Nondecreasing g</code> | [99](F22.pdf#page=99) | `c10.xhtml` |
+| [F22.twice_envelope](F22.lean#L1509)<br><code>theorem twice_envelope (g : Record) (n : Nat) : envelope (envelope g) n = envelope g n</code> | [99](F22.pdf#page=99) | `c10.xhtml` |
+| [F22.opponent_falls](F22.lean#L1541)<br><code>theorem opponent_falls (g : Record) (a b : Nat) : Falling (adversary g a b)</code> | [102](F22.pdf#page=102) | `c11.xhtml` |
+| [F22.full_stock](F22.lean#L1550)<br><code>theorem full_stock (g : Record) (a b i : Nat) (h : i ≤ a) : adversary g a b i = b := by induction b generalizing a with &#124; zero =&gt; rfl &#124; succ b ih =&gt; simp only [adversary, ih (a+g a) (by omega)] have e : delay a i = 1</code> | [102](F22.pdf#page=102) | `c11.xhtml` |
+| [F22.rest_positive](F22.lean#L1569)<br><code>theorem rest_positive {g : Record} {a b : Nat} (h : PositiveRun g a (b+1)) : PositiveRun g (a+g a) b</code> | [103](F22.pdf#page=103) | `c11.xhtml` |
+| [F22.stock_at_test](F22.lean#L1575)<br><code>theorem stock_at_test (g : Record) (a b k : Nat) (pos : PositiveRun g a b) (hk : k ≤ b) : adversary g a b (walk g a k) = b-k := by induction b generalizing a k with &#124; zero =&gt; simp [adversary] &#124; succ b ih =&gt; cases k with &#124; zero =&gt; exact full_stock g a (b+1) a (Nat.le_refl _) &#124; succ k =&gt; have initial : 0 &lt; g a := pos 0 (by omega) have le : a+g a ≤ walk g (a+g a) k := walk_mono g (a+g a) 0 k (Nat.zero_le _) have gone : delay a (walk g (a+g a) k) = 0</code> | [104](F22.pdf#page=104) | `c11.xhtml` |
+| [F22.worst_case](F22.lean#L1603)<br><code>theorem worst_case (g : Record) (a b : Nat) (pos : PositiveRun g a b) : let f := adversary g a b (∀ k, k &lt; b → ¬ Quiet f g (walk g a k)) ∧ Quiet f g (walk g a b) := by intro f have fall : Falling f := opponent_falls g a b constructor · intro k hk q have e : f (walk g a (k+1)) = f (walk g a k) := (endpoints fall _ _).mp q unfold f at e rw [stock_at_test g a b (k+1) pos (by omega), stock_at_test g a b k pos (by omega)] at e omega · intro i lo _ have z : f (walk g a b) = 0</code> | [105](F22.pdf#page=105) | `c11.xhtml` |
+| [F22.growing_walk](F22.lean#L1637)<br><code>theorem growing_walk (k : Nat) : walk growing 0 k + 1 = 2^k</code> | [107](F22.pdf#page=107) | `c11.xhtml` |
+| [F22.final_drop](F22.lean#L1645)<br><code>theorem final_drop : let f := adversary growing 0 4 walk growing 0 4 = 15 ∧ f 7 = 1 ∧ (∀ i, i &lt; 8 → 0 &lt; f i) ∧ ∀ i, 8 ≤ i → f i = 0</code> | [107](F22.pdf#page=107) | `c11.xhtml` |
+| [F22.stopped_walk](F22.lean#L1669)<br><code>theorem stopped_walk (g : Record) (a b j : Nat) (le : j ≤ b) (pos : PositiveRun g a j) (stop : g (walk g a j) = 0) : (∀ f, Quiet f g (walk g a j)) ∧ ∃ f, Falling f ∧ f a ≤ b ∧ ∀ k, k &lt; j → ¬ Quiet f g (walk g a k)</code> | [108](F22.pdf#page=108) | `c11.xhtml` |
+| [F22.prefix_walk](F22.lean#L1699)<br><code>theorem prefix_walk {f u : Record} (g : Record) (a b : Nat) (h : PrefixAgree f u (walk g a b)) : WalkAgree f u g a b</code> | [111](F22.pdf#page=111) | `c12.xhtml` |
+| [F22.shift_log](F22.lean#L1703)<br><code>theorem shift_log {f u g : Record} {a b : Nat} (h : WalkAgree f u g a (b+1)) : WalkAgree f u g (a+g a) b</code> | [112](F22.pdf#page=112) | `c12.xhtml` |
+| [F22.same_execution](F22.lean#L1719)<br><code>theorem same_execution (f u g : Record) (a b : Nat) (h : WalkAgree f u g a b) : locate f g a b = locate u g a b ∧ failures f g a b = failures u g a b</code> | [113](F22.pdf#page=113) | `c12.xhtml` |
+| [F22.starts_later](F22.lean#L1738)<br><code>theorem starts_later (f g : Record) (a b : Nat) : a ≤ locate f g a b</code> | [114](F22.pdf#page=114) | `c12.xhtml` |
+| [F22.first_inside](F22.lean#L1745)<br><code>theorem first_inside (f g : Record) (a b : Nat) : a+g a ≤ reach g (locate f g a (b+1))</code> | [114](F22.pdf#page=114) | `c12.xhtml` |
+| [F22.observed_prefix](F22.lean#L1764)<br><code>theorem observed_prefix (f u g : Record) (a b : Nat) (h : PrefixAgree f u (reach g (locate f g a b))) : locate f g a b = locate u g a b</code> | [115](F22.pdf#page=115) | `c12.xhtml` |
+| [F22.start_is_short](F22.lean#L1790)<br><code>theorem start_is_short : let f : Record := fun _ =&gt; 1 let g : Record := fun _ =&gt; 1 Falling f ∧ Falling (delay 0) ∧ PrefixAgree f (delay 0) (locate f g 0 1) ∧ locate f g 0 1 = 0 ∧ locate (delay 0) g 0 1 = 1 := by intro f g refine ⟨fun _ _ _ =&gt; Nat.le_refl _, (movable 0).1, ?_, rfl, rfl⟩ intro i h change i ≤ 0 at h have e : i = 0</code> | [116](F22.pdf#page=116) | `c12.xhtml` |
+| [F22.estimator_obstruction](F22.lean#L1816)<br><code>theorem estimator_obstruction (E : Record → Nat) (locality : LocalAtOne E) : ∃ f, Falling f ∧ f 0 = 1 ∧ ¬ Permanent f (E f) := by obtain ⟨h, same⟩ := locality let n := E (fun _ =&gt; 1) let b := max h n have left : h ≤ b := Nat.le_max_left _ _ have right : n ≤ b := Nat.le_max_right _ _ have key : E (delay b) = n</code> | [118](F22.pdf#page=118) | `c12.xhtml` |
+| [F22.start_earlier](F22.lean#L1856)<br><code>theorem start_earlier {B : Event} {a d k : Nat} (le : a ≤ d) (h : Chain B d k) : Chain B a k</code> | [120](F22.pdf#page=120) | `c13.xhtml` |
+| [F22.chain_from_walk](F22.lean#L1878)<br><code>theorem chain_from_walk (B : Event) (g : Record) (a k : Nat) (allBad : ∀ t, t &lt; k → B (walk g a t) (reach g (walk g a t))) : Chain B a k</code> | [122](F22.pdf#page=122) | `c13.xhtml` |
+| [F22.from_cap](F22.lean#L1890)<br><code>theorem from_cap {B : Event} {b : Nat} (cap : Cap B b) (g : Record) (a : Nat) : ∃ k, k ≤ b ∧ walk g a k ≤ walk g a b ∧ ¬ B (walk g a k) (reach g (walk g a k)) := by apply Classical.byContradiction intro no apply cap apply start_earlier (Nat.zero_le a) apply chain_from_walk B g intro k hk apply Classical.byContradiction intro ok have le : k ≤ b</code> | [122](F22.pdf#page=122) | `c13.xhtml` |
+| [F22.chain_charge](F22.lean#L1915)<br><code>theorem chain_charge (B : Event) (P : Record) (down : Falling P) (pay : ∀ i j, i ≤ j → B i j → P j &lt; P i) (a k : Nat) (chain : Chain B a k) : k ≤ P a</code> | [124](F22.pdf#page=124) | `c13.xhtml` |
+| [F22.potential_cap](F22.lean#L1927)<br><code>theorem potential_cap (B : Event) (P : Record) (down : Falling P) (pay : ∀ i j, i ≤ j → B i j → P j &lt; P i) : Cap B (P 0)</code> | [124](F22.pdf#page=124) | `c13.xhtml` |
+| [F22.pad_chain](F22.lean#L1948)<br><code>theorem pad_chain (B : Event) (a k : Nat) : Chain (pad B) a k ↔ Spaced B a k</code> | [126](F22.pdf#page=126) | `c13.xhtml` |
+| [F22.spaced_bound](F22.lean#L1962)<br><code>theorem spaced_bound (B : Event) (b : Nat) (cap : ¬ Spaced B 0 (b+1)) (g : Record) (a : Nat) : let u := fun n =&gt; g n + 1 ∃ n, n ≤ walk u a b ∧ ¬ B n (reach g n) := by intro u have c : Cap (pad B) b := fun h =&gt; cap ((pad_chain B 0 _).mp h) obtain ⟨k, _, le, good⟩ := from_cap c u a refine ⟨_, le, ?_⟩ intro bad have eq : reach u (walk u a k) = reach g (walk u a k)+1</code> | [126](F22.pdf#page=126) | `c13.xhtml` |
+| [F22.singleton_disaster](F22.lean#L1986)<br><code>theorem singleton_disaster (B : Event) (t : Nat) (bad : B t t) (b : Nat) : ¬ Cap B b := by have many : ∀ k, Chain B t k</code> | [127](F22.pdf#page=127) | `c13.xhtml` |
+| [F22.local_global](F22.lean#L2017)<br><code>theorem local_global (u : Record) (h : ∀ i, u (i+1) ≤ u i) : Falling u := by intro i j le induction j with &#124; zero =&gt; have e : i = 0</code> | [130](F22.pdf#page=130) | `c14.xhtml` |
+| [F22.paid_falls](F22.lean#L2031)<br><code>theorem paid_falls {x r : Record} (h : Reserve x r) : Falling (paid x r) := local_global _ h.2</code> | [130](F22.pdf#page=130) | `c14.xhtml` |
+| [F22.net_strict](F22.lean#L2034)<br><code>theorem net_strict {x r : Record} (h : Reserve x r) {i j : Nat} (le : i ≤ j) (drop : x j &lt; x i) : paid x r j &lt; paid x r i</code> | [130](F22.pdf#page=130) | `c14.xhtml` |
+| [F22.stock_falls](F22.lean#L2056)<br><code>theorem stock_falls {x r : Record} (h : Reserve x r) : Falling (stock x r)</code> | [132](F22.pdf#page=132) | `c14.xhtml` |
+| [F22.price_change](F22.lean#L2061)<br><code>theorem price_change {x r : Record} (h : Reserve x r) (i j : Nat) (le : i ≤ j) (ne : x j ≠ x i) : stock x r j &lt; stock x r i</code> | [132](F22.pdf#page=132) | `c14.xhtml` |
+| [F22.excursion_cap](F22.lean#L2069)<br><code>theorem excursion_cap {x r : Record} (h : Reserve x r) : Cap (Excursion x) (stock x r 0)</code> | [132](F22.pdf#page=132) | `c14.xhtml` |
+| [F22.noise_bound](F22.lean#L2084)<br><code>theorem noise_bound {x r : Record} (h : Reserve x r) (g : Record) (a : Nat) : ∃ n, n ≤ walk g a (x 0 + 2*r 0) ∧ Quiet x g n</code> | [133](F22.pdf#page=133) | `c14.xhtml` |
+| [F22.pulse_balance](F22.lean#L2104)<br><code>theorem pulse_balance : Reserve solitary pulseReserve</code> | [134](F22.pdf#page=134) | `c14.xhtml` |
+| [F22.pulse_cost](F22.lean#L2113)<br><code>theorem pulse_cost : paid solitary pulseReserve 0 = 1 ∧ (∀ n, n ≤ 1 → ¬ Quiet solitary (fun _ =&gt; 1) n) ∧ Quiet solitary (fun _ =&gt; 1) 2</code> | [134](F22.pdf#page=134) | `c14.xhtml` |
+| [F22.unspent](F22.lean#L2133)<br><code>theorem unspent (x c : Record) (M : Nat) (inc : Nondecreasing c) (limit : ∀ i, c i ≤ M) (step : ∀ i, x (i+1) + c i ≤ x i + c (i+1)) : Reserve x (fun i =&gt; M - c i)</code> | [135](F22.pdf#page=135) | `c14.xhtml` |
+| [F22.hundredths](F22.lean#L2168)<br><code>theorem hundredths : [0,24,25,49,99,100].map (fun n : Nat =&gt; n/25) = [0,0,1,1,3,4] ∧ ¬ (100 &lt; 75 + 25)</code> | [138](F22.pdf#page=138) | `c15.xhtml` |
+| [F22.unused](F22.lean#L2186)<br><code>theorem unused {u : Record} (inc : Nondecreasing u) (H : Nat) : Falling (fun i =&gt; H - u i)</code> | [140](F22.pdf#page=140) | `c15.xhtml` |
+| [F22.grid_bound](F22.lean#L2199)<br><code>theorem grid_bound {X : Type} {R : X → X → Prop} {x : Nat → X} {u : Record} {H : Nat} (d : Grid R x u H) (g : Record) (a : Nat) : ∃ n, a ≤ n ∧ n ≤ walk g a (H-u a) ∧ Block R x n (reach g n)</code> | [140](F22.pdf#page=140) | `c15.xhtml` |
+| [F22.grid_uniform](F22.lean#L2228)<br><code>theorem grid_uniform {X : Type} {R : X → X → Prop} {x : Nat → X} {u : Record} {H : Nat} (d : Grid R x u H) (g : Record) (a : Nat) : ∃ n, n ≤ walk g a H ∧ Block R x n (reach g n)</code> | [141](F22.pdf#page=141) | `c15.xhtml` |
+| [F22.integer_grid](F22.lean#L2245)<br><code>theorem integer_grid (x : Record) (M w : Nat) (pos : 0 &lt; w) (inc : Nondecreasing x) (limit : ∀ i, x i ≤ M) : Grid (CloseUnits w) x (fun i =&gt; x i / w) (M/w)</code> | [142](F22.pdf#page=142) | `c15.xhtml` |
+| [F22.zero_bin](F22.lean#L2256)<br><code>theorem zero_bin (i : Nat) : ¬ CloseUnits 0 i i</code> | [143](F22.pdf#page=143) | `c15.xhtml` |
+| [F22.all_lengths](F22.lean#L2304)<br><code>theorem all_lengths {X : Type} (S : Scale X) (x : Nat → X) (k n : Nat) (h : ∀ d, Window S x k n (n+d)) : Tail S x k n</code> | [147](F22.pdf#page=147) | `c16.xhtml` |
+| [F22.finite_form](F22.lean#L2309)<br><code>theorem finite_form {X : Type} (S : Scale X) (x : Nat → X) : CauchyAt S x ↔ Metastable S x := by constructor · intro h k g obtain ⟨n, t⟩ := h k exact ⟨n, fun i j l _ r _ =&gt; t i j l r⟩ · intro h k apply Classical.byContradiction intro no have bad : ∀ n, ∃ d, ¬ Window S x k n (n+d)</code> | [147](F22.pdf#page=147) | `c16.xhtml` |
+| [F22.ignore_time](F22.lean#L2347)<br><code>theorem ignore_time {X : Type} {S : Scale X} {x : Nat → X} {M : Record} (m : Modulus S x M) : MetaRate S x (fun k _ =&gt; M k)</code> | [149](F22.pdf#page=149) | `c16.xhtml` |
+| [F22.all_delays](F22.lean#L2367)<br><code>theorem all_delays (b : Nat) : MetaRate (exactScale Nat) (delay b) (fun _ g =&gt; g 0)</code> | [150](F22.pdf#page=150) | `c16.xhtml` |
+| [F22.no_shared_tail](F22.lean#L2377)<br><code>theorem no_shared_tail (b : Nat) : ¬ Tail (exactScale Nat) (delay b) 0 b</code> | [150](F22.pdf#page=150) | `c16.xhtml` |
+| [F22.trivial_window](F22.lean#L2391)<br><code>theorem trivial_window {X : Type} (S : Scale X) (x : Nat → X) (k n : Nat) : Window S x k n n</code> | [151](F22.pdf#page=151) | `c16.xhtml` |
+| [F22.via_center](F22.lean#L2397)<br><code>theorem via_center {X : Type} (S : Scale X) (x : Nat → X) (p : X) (k n m : Nat) (h : ∀ i, n ≤ i → i ≤ m → S.near (k+1) (x i) p) : Window S x k n m</code> | [151](F22.pdf#page=151) | `c16.xhtml` |
+| [F22.restrict_window](F22.lean#L2420)<br><code>theorem restrict_window {X : Type} {S : Scale X} {x : Nat → X} {k n m a b : Nat} (w : Window S x k n m) (l : n ≤ a) (u : b ≤ m) : Window S x k a b</code> | [153](F22.pdf#page=153) | `c17.xhtml` |
+| [F22.finish_late](F22.lean#L2429)<br><code>theorem finish_late (a : Nat) (g : Record) (n : Nat) : reach (postpone a g) n = reach g (max a n)</code> | [154](F22.pdf#page=154) | `c17.xhtml` |
+| [F22.after_time](F22.lean#L2448)<br><code>theorem after_time {X : Type} {S : Scale X} {x : Nat → X} {F : Rate} (h : MetaRate S x F) (k : Nat) (g : Record) (a : Nat) : ∃ m, a ≤ m ∧ m ≤ lateBound F k g a ∧ Window S x k m (reach g m)</code> | [155](F22.pdf#page=155) | `c17.xhtml` |
+| [F22.meter_warmup](F22.lean#L2456)<br><code>theorem meter_warmup : lateBound (fun _ g =&gt; g 0) 0 (fun _ =&gt; 4) 5 = 9 ∧ ¬ Quiet (delay 8) (fun _ =&gt; 4) 5 ∧ Quiet (delay 8) (fun _ =&gt; 4) 9</code> | [155](F22.pdf#page=155) | `c17.xhtml` |
+| [F22.map_rate](F22.lean#L2479)<br><code>theorem map_rate {X Y : Type} {S : Scale X} {T : Scale Y} {f : X → Y} {u : Record} (c : UniformMap S T f u) {x : Nat → X} {F : Rate} (h : MetaRate S x F) : MetaRate T (fun n =&gt; f (x n)) (fun k g =&gt; F (u k) g)</code> | [156](F22.pdf#page=156) | `c17.xhtml` |
+| [F22.serial](F22.lean#L2495)<br><code>theorem serial {X Y Z : Type} {S : Scale X} {T : Scale Y} {U : Scale Z} {f : X → Y} {p : Y → Z} {u v : Record} (c : UniformMap S T f u) (d : UniformMap T U p v) : UniformMap S U (fun a =&gt; p (f a)) (fun k =&gt; u (v k))</code> | [157](F22.pdf#page=157) | `c17.xhtml` |
+| [F22.extra_cover](F22.lean#L2511)<br><code>theorem extra_cover (a n : Nat) (g : Record) : reach g (max a n) ≤ reach (patient a g) n</code> | [158](F22.pdf#page=158) | `c17.xhtml` |
+| [F22.shorter_bill](F22.lean#L2518)<br><code>theorem shorter_bill : MetaRate (exactScale Nat) (fun _ =&gt; 0) capricious ∧ capricious 0 (patient 0 (fun _ =&gt; 0)) &lt; capricious 0 (postpone 0 (fun _ =&gt; 0))</code> | [158](F22.pdf#page=158) | `c17.xhtml` |
+| [F22.fits_outer](F22.lean#L2547)<br><code>theorem fits_outer (G : Rate) (k : Nat) (g : Record) (n m : Nat) (u : m ≤ lateBound G k g n) : reach g m ≤ reach (outer G k g) n</code> | [161](F22.pdf#page=161) | `c18.xhtml` |
+| [F22.joint_window](F22.lean#L2564)<br><code>theorem joint_window {X Y : Type} {S : Scale X} {T : Scale Y} {x : Nat → X} {y : Nat → Y} {F G : Rate} (r : MetaRate S x F) (s : MetaRate T y G) (k : Nat) (g : Record) : ∃ m, m ≤ together F G k g ∧ Window S x k m (reach g m) ∧ Window T y k m (reach g m)</code> | [162](F22.pdf#page=162) | `c18.xhtml` |
+| [F22.pair_rate](F22.lean#L2591)<br><code>theorem pair_rate {X Y : Type} {S : Scale X} {T : Scale Y} {x : Nat → X} {y : Nat → Y} {F G : Rate} (r : MetaRate S x F) (s : MetaRate T y G) : MetaRate (pairScale S T) (fun n =&gt; (x n,y n)) (together F G)</code> | [163](F22.pdf#page=163) | `c18.xhtml` |
+| [F22.separate_success](F22.lean#L2608)<br><code>theorem separate_success : let g : Record := fun _ =&gt; 1 Quiet (delay 0) g 1 ∧ Quiet (delay 1) g 0 ∧ (∀ n, n ≤ 1 → ¬ (Quiet (delay 0) g n ∧ Quiet (delay 1) g n)) ∧ Quiet (delay 0) g 2 ∧ Quiet (delay 1) g 2</code> | [164](F22.pdf#page=164) | `c18.xhtml` |
+| [F22.one_tail](F22.lean#L2638)<br><code>theorem one_tail {X Y : Type} {S : Scale X} {T : Scale Y} {x : Nat → X} {y : Nat → Y} {M : Record} {G : Rate} (r : Modulus S x M) (s : MetaRate T y G) : MetaRate (pairScale S T) (fun n =&gt; (x n,y n)) (fun k g =&gt; lateBound G k g (M k))</code> | [165](F22.pdf#page=165) | `c18.xhtml` |
+| [F22.price_cauchy](F22.lean#L2680)<br><code>theorem price_cauchy {X : Type} {S : Scale X} {A : Tests X} {U R : Record} {x : Nat → X} (u : UniqueMod S A U) (r : EventuallyPass A x R) : Modulus S x (fun k =&gt; R (U k))</code> | [168](F22.pdf#page=168) | `c19.xhtml` |
+| [F22.price_limit](F22.lean#L2685)<br><code>theorem price_limit {X : Type} {S : Scale X} {A : Tests X} {U R : Record} {x : Nat → X} {p : X} (u : UniqueMod S A U) (r : EventuallyPass A x R) (sol : Exact A p) : ConvergesBy S x p (fun k =&gt; R (U k))</code> | [168](F22.pdf#page=168) | `c19.xhtml` |
+| [F22.only_solution](F22.lean#L2691)<br><code>theorem only_solution {X : Type} {S : Scale X} {A : Tests X} {U : Record} (sep : Separates S) (u : UniqueMod S A U) {p q : X} (s : Exact A p) (t : Exact A q) : p = q</code> | [169](F22.pdf#page=169) | `c19.xhtml` |
+| [F22.escape_exact](F22.lean#L2706)<br><code>theorem escape_exact (n : Nat) : Exact escaping n ↔ n = 0</code> | [170](F22.pdf#page=170) | `c19.xhtml` |
+| [F22.escape_nested](F22.lean#L2714)<br><code>theorem escape_nested (i j n : Nat) (le : i ≤ j) (h : escaping j n) : escaping i n</code> | [170](F22.pdf#page=170) | `c19.xhtml` |
+| [F22.escape_cost](F22.lean#L2719)<br><code>theorem escape_cost (U : Record) : ¬ UniqueMod (exactScale Nat) escaping U</code> | [170](F22.pdf#page=170) | `c19.xhtml` |
+| [F22.center_unique](F22.lean#L2735)<br><code>theorem center_unique {X : Type} {S : Scale X} {A : Tests X} (p : X) (V : Record) (c : ∀ k q, A (V k) q → S.near k q p) : UniqueMod S A (fun k =&gt; V (k+1))</code> | [171](F22.pdf#page=171) | `c19.xhtml` |
+| [F22.finite_unique](F22.lean#L2754)<br><code>theorem finite_unique {X : Type} {S : Scale X} {A : Tests X} {U : Record} {F : Rate} {x : Nat → X} (u : UniqueMod S A U) (r : PassRate A x F) : MetaRate S x (fun k g =&gt; F (U k) g)</code> | [172](F22.pdf#page=172) | `c19.xhtml` |
+| [F22.bounded_escape](F22.lean#L2762)<br><code>theorem bounded_escape (B : Nat) : UniqueMod (exactScale Nat) (fun l n =&gt; n ≤ B ∧ escaping l n) (fun _ =&gt; B)</code> | [172](F22.pdf#page=172) | `c19.xhtml` |
+| [F22.orbit_modulus](F22.lean#L2797)<br><code>theorem orbit_modulus {X : Type} {S : Scale X} {f : X → X} (base : BoundedScale S) (step : Contracting S f) (a : X) : Modulus S (orbit f a) (fun k =&gt; k)</code> | [175](F22.pdf#page=175) | `c20.xhtml` |
+| [F22.orbit_fixed](F22.lean#L2826)<br><code>theorem orbit_fixed {X : Type} {S : Scale X} {f : X → X} {a p : X} (sep : Separates S) (step : Contracting S f) (h : Tends S (orbit f a) p) : f p = p</code> | [176](F22.pdf#page=176) | `c20.xhtml` |
+| [F22.fixed_unique](F22.lean#L2843)<br><code>theorem fixed_unique {X : Type} {S : Scale X} {f : X → X} (base : BoundedScale S) (sep : Separates S) (step : Contracting S f) {p q : X} (hp : f p = p) (hq : f q = q) : p = q</code> | [177](F22.pdf#page=177) | `c20.xhtml` |
+| [F22.fixed_speed](F22.lean#L2855)<br><code>theorem fixed_speed {X : Type} {S : Scale X} {f : X → X} (base : BoundedScale S) (step : Contracting S f) (a p : X) (hp : f p = p) : ConvergesBy S (orbit f a) p (fun k =&gt; k)</code> | [178](F22.pdf#page=178) | `c20.xhtml` |
+| [F22.fixed_point](F22.lean#L2869)<br><code>theorem fixed_point {X : Type} {S : Scale X} {f : X → X} (base : BoundedScale S) (sep : Separates S) (complete : FastComplete S) (step : Contracting S f) (a : X) : ∃ p, f p = p ∧ (∀ q, f q = q → p = q) ∧ ConvergesBy S (orbit f a) p (fun k =&gt; k)</code> | [178](F22.pdf#page=178) | `c20.xhtml` |
+| [F22.approximate_fixed](F22.lean#L2890)<br><code>theorem approximate_fixed {X : Type} {S : Scale X} {f : X → X} (base : BoundedScale S) (step : Contracting S f) (a : X) : EventuallyPass (Residual S f) (orbit f a) (fun k =&gt; k)</code> | [179](F22.pdf#page=179) | `c20.xhtml` |
+| [F22.blind_limit](F22.lean#L2911)<br><code>theorem blind_limit : FastComplete blind ∧ BoundedScale blind ∧ Contracting blind (fun i =&gt; i) ∧ ¬ Separates blind ∧ ∃ a b : Nat, a ≠ b ∧ id a = a ∧ id b = b</code> | [180](F22.pdf#page=180) | `c20.xhtml` |
+| [F22.charge_block](F22.lean#L2950)<br><code>theorem charge_block {p : Nat → Prop} {P w : Record} (step : Descent p P w) (a t : Nat) (miss : ∀ i, a ≤ i → i &lt; a+t → ¬ p i) : P (a+t) + mass w a t ≤ P a</code> | [183](F22.pdf#page=183) | `c21.xhtml` |
+| [F22.descent_hit](F22.lean#L2972)<br><code>theorem descent_hit {p : Nat → Prop} {P w : Record} {D : Nat → Nat → Nat} (step : Descent p P w) (div : DivergesBy w D) (a B : Nat) (init : P a ≤ B) : ∃ i, a ≤ i ∧ i &lt; a + D a B ∧ p i</code> | [184](F22.pdf#page=184) | `c21.xhtml` |
+| [F22.many_hits](F22.lean#L2995)<br><code>theorem many_hits {X : Type} (A : Tests X) (x : Nat → X) (P w : Nat → Record) (B : Record) (D : Nat → Nat → Nat → Nat) (step : ∀ l, Descent (fun n =&gt; A l (x n)) (P l) (w l)) (div : ∀ l, DivergesBy (w l) (D l)) (init : ∀ l a, P l a ≤ B l) : HitBound A x (fun l a =&gt; a + D l a (B l))</code> | [185](F22.pdf#page=185) | `c21.xhtml` |
+| [F22.unit_mass](F22.lean#L3013)<br><code>theorem unit_mass (a t : Nat) : mass (fun _ =&gt; 1) a t = t</code> | [186](F22.pdf#page=186) | `c21.xhtml` |
+| [F22.unit_div](F22.lean#L3018)<br><code>theorem unit_div : DivergesBy (fun _ =&gt; 1) (fun _ B =&gt; B+1)</code> | [186](F22.pdf#page=186) | `c21.xhtml` |
+| [F22.length_needed](F22.lean#L3024)<br><code>theorem length_needed (B : Nat) : Descent (fun n =&gt; B ≤ n) (remaining B) (fun _ =&gt; 1) ∧ (∀ n, n &lt; B → ¬ B ≤ n) ∧ B ≤ B</code> | [187](F22.pdf#page=187) | `c21.xhtml` |
+| [F22.mass_split](F22.lean#L3041)<br><code>theorem mass_split (w : Record) (a t : Nat) : mass w 0 (a+t) = mass w 0 a + mass w a t</code> | [188](F22.pdf#page=188) | `c21.xhtml` |
+| [F22.shifted_mass](F22.lean#L3050)<br><code>theorem shifted_mass (w E : Record) (h : ∀ B, B &lt; mass w 0 (E B)) : DivergesBy w (fun a B =&gt; E (B + mass w 0 a)) := by intro a B let N := E (B + mass w 0 a) have v : B + mass w 0 a &lt; mass w 0 N := h _ have inc : mass w 0 N ≤ mass w 0 (a+N)</code> | [188](F22.pdf#page=188) | `c21.xhtml` |
+| [F22.fold_small](F22.lean#L3080)<br><code>theorem fold_small {m c t : Nat} (hc : c &lt; m+1) (ht : t &lt; m+1) (ne : t ≠ c) : foldColor m c t &lt; m</code> | [190](F22.pdf#page=190) | `c22.xhtml` |
+| [F22.fold_faithful](F22.lean#L3085)<br><code>theorem fold_faithful {m c u v : Nat} (a : u ≠ c) (b : v ≠ c) (e : foldColor m c u = foldColor m c v) : u = v</code> | [191](F22.pdf#page=191) | `c22.xhtml` |
+| [F22.collision](F22.lean#L3090)<br><code>theorem collision (m : Nat) (f : Record) (h : ∀ i, i ≤ m → f i &lt; m) : ∃ i j, i &lt; j ∧ j ≤ m ∧ f i = f j := by induction m generalizing f with &#124; zero =&gt; have := h 0 (Nat.le_refl _) omega &#124; succ m ih =&gt; by_cases dup : ∃ i, i ≤ m ∧ f i = f (m+1) · obtain ⟨i, le, e⟩ := dup exact ⟨i,m+1,by omega,Nat.le_refl _,e⟩ · have fresh : ∀ i, i ≤ m → f i ≠ f (m+1) := fun i l e =&gt; dup ⟨i,l,e⟩ let g := fun i =&gt; foldColor m (f (m+1)) (f i) have small : ∀ i, i ≤ m → g i &lt; m</code> | [191](F22.pdf#page=191) | `c22.xhtml` |
+| [F22.mate_spec](F22.lean#L3126)<br><code>theorem mate_spec (f : Record) (j : Nat) : matched f j = true ↔ ∃ i, i &lt; j ∧ f i = f j := by unfold matched rw [decide_eq_true_eq] constructor · exact fun h =&gt; ⟨_,h⟩ · rintro ⟨i,l,e⟩ let p := fun t =&gt; decide (f t = f j) have ok : p i = true</code> | [193](F22.pdf#page=193) | `c22.xhtml` |
+| [F22.pair_correct](F22.lean#L3144)<br><code>theorem pair_correct (m : Nat) (f : Record) (h : ∀ i, i ≤ m → f i &lt; m) : let p := findPair f m p.1 &lt; p.2 ∧ p.2 ≤ m ∧ f p.1 = f p.2</code> | [193](F22.pdf#page=193) | `c22.xhtml` |
+| [F22.injective_prefix](F22.lean#L3163)<br><code>theorem injective_prefix (m : Nat) : let f : Record := fun i =&gt; i (∀ i, i &lt; m → f i &lt; m) ∧ ¬ ∃ i j, i &lt; j ∧ j &lt; m ∧ f i = f j</code> | [194](F22.pdf#page=194) | `c22.xhtml` |
+| [F22.palette_check](F22.lean#L3181)<br><code>theorem palette_check : findPair palette 4 = (0,2) ∧ mate palette 0 = 0 ∧ matched palette 0 = false</code> | [195](F22.pdf#page=195) | `c22.xhtml` |
+| [F22.close_pair_spec](F22.lean#L3212)<br><code>theorem close_pair_spec {X : Type} {S : Scale X} (c : Codebook S) (k : Nat) (x : Nat → X) : let p := closePair c k x p.1 &lt; p.2 ∧ p.2 ≤ c.quota k ∧ S.near k (x p.1) (x p.2)</code> | [198](F22.pdf#page=198) | `c23.xhtml` |
+| [F22.quota_mod](F22.lean#L3220)<br><code>theorem quota_mod {X : Type} {S : Scale X} (c : Codebook S) : CollisionMod S c.quota</code> | [198](F22.pdf#page=198) | `c23.xhtml` |
+| [F22.radius_loss](F22.lean#L3249)<br><code>theorem radius_loss : 1 - 0 ≤ 1 ∧ 2 - 1 ≤ 1 ∧ ¬ 2 - 0 ≤ 1</code> | [199](F22.pdf#page=199) | `c23.xhtml` |
+| [F22.quotient_mod](F22.lean#L3263)<br><code>theorem quotient_mod {X Y : Type} {S : Scale X} {T : Scale Y} {f : X → Y} {u C : Record} (d : UniformMap S T f u) (onto : ∀ y, ∃ x, f x = y) (c : CollisionMod S C) : CollisionMod T (fun k =&gt; C (u k))</code> | [201](F22.pdf#page=201) | `c23.xhtml` |
+| [F22.infinite_exact](F22.lean#L3289)<br><code>theorem infinite_exact (C : Record) : ¬ CollisionMod (exactScale Nat) C</code> | [202](F22.pdf#page=202) | `c23.xhtml` |
+| [F22.schedule_step](F22.lean#L3318)<br><code>theorem schedule_step (H : Nat → Nat → Nat) (r : Record) (j : Nat) : schedule H r j + 1 ≤ schedule H r (j+1)</code> | [204](F22.pdf#page=204) | `c24.xhtml` |
+| [F22.schedule_mono](F22.lean#L3323)<br><code>theorem schedule_mono (H : Nat → Nat → Nat) (r : Record) : Nondecreasing (schedule H r)</code> | [205](F22.pdf#page=205) | `c24.xhtml` |
+| [F22.prepare](F22.lean#L3353)<br><code>theorem prepare {X : Type} {A : Tests X} {x : Nat → X} {H : Nat → Nat → Nat} (nest : Nested A) (hit : HitBound A x H) (r : Record) : ∃ t, Prepared A x r t (schedule H r) := by let b := schedule H r have atStage := fun j =&gt; hit (envelope r (b j)) (b j + 1) let t : Record := fun i =&gt; match i with &#124; 0 =&gt; 0 &#124; j+1 =&gt; Classical.choose (atStage j) have spec : ∀ j, b j + 1 ≤ t (j+1) ∧ t (j+1) ≤ b (j+1) ∧ A (envelope r (b j)) (x (t (j+1))) := by intro j have h := Classical.choose_spec (atStage j) exact ⟨h.1,Nat.le_trans h.2.1 (Nat.le_max_right _ _),h.2.2⟩ have bound : ∀ i, t i ≤ b i</code> | [206](F22.pdf#page=206) | `c24.xhtml` |
+| [F22.schedule_example](F22.lean#L3389)<br><code>theorem schedule_example : let b := schedule additiveHit growing b 0 = 0 ∧ b 1 = 2 ∧ b 2 = 6 ∧ b 3 = 14 ∧ b 4 = 30</code> | [207](F22.pdf#page=207) | `c24.xhtml` |
+| [F22.free_schedule](F22.lean#L3401)<br><code>theorem free_schedule (j : Nat) : schedule additiveHit (fun _ =&gt; 0) j = j := by have z : ∀ i, envelope (fun _ =&gt; 0) i = 0</code> | [208](F22.pdf#page=208) | `c24.xhtml` |
+| [F22.bundle_nested](F22.lean#L3423)<br><code>theorem bundle_nested {X : Type} (A : Tests X) : Nested (bundled A)</code> | [209](F22.pdf#page=209) | `c24.xhtml` |
+| [F22.alternate_hits](F22.lean#L3428)<br><code>theorem alternate_hits : HitBound contrary (fun i =&gt; i%2) (fun _ a =&gt; a+1) ∧ ¬ ∃ p, bundled contrary 1 p</code> | [210](F22.pdf#page=210) | `c24.xhtml` |
+| [F22.fejer_pair](F22.lean#L3478)<br><code>theorem fejer_pair {X : Type} {S : Scale X} {x : Nat → X} {A : Tests X} {χ : Control} {t b : Record} (h : Fejer S x A χ) (k : Nat) (g : Record) (ready : Prepared A x (demand χ k g) t b) (i j : Nat) (le : i &lt; j) (close : S.near (k+2) (x (t i)) (x (t j))) : Window S x k (t i) (reach g (t i))</code> | [213](F22.pdf#page=213) | `c25.xhtml` |
+| [F22.fejer_rate](F22.lean#L3502)<br><code>theorem fejer_rate {X : Type} {S : Scale X} {x : Nat → X} {A : Tests X} {χ : Control} {H : Nat → Nat → Nat} {C : Record} (nest : Nested A) (hit : HitBound A x H) (localEst : Fejer S x A χ) (cover : CollisionMod S C) : MetaRate S x (fejerRate C H χ)</code> | [215](F22.pdf#page=215) | `c25.xhtml` |
+| [F22.single_color](F22.lean#L3521)<br><code>theorem single_color (k : Nat) (g C : Record) (H : Nat → Nat → Nat) (χ : Control) (eq : C (k+2) = 1) : fejerRate C H χ k g = 0</code> | [216](F22.pdf#page=216) | `c25.xhtml` |
+| [F22.fejer_numbers](F22.lean#L3536)<br><code>theorem fejer_numbers : let χ : Control := fun _ _ d =&gt; d let C : Record := fun _ =&gt; 4 fejerRate C additiveHit χ 0 growing = 14 ∧ fejerRate C additiveHit χ 0 (fun _ =&gt; 0) = 3</code> | [217](F22.pdf#page=217) | `c25.xhtml` |
+| [F22.preserve_ball](F22.lean#L3562)<br><code>theorem preserve_ball {X : Type} {S : Scale X} {f : X → X} (tr : TransitiveScale S) (ne : Nonexpansive S f) (a p : X) (l n : Nat) (res : Residual S f l p) (inside : S.near l (orbit f a n) p) (i : Nat) (le : n ≤ i) : S.near l (orbit f a i) p := by induction i with &#124; zero =&gt; have e : n = 0</code> | [219](F22.pdf#page=219) | `c26.xhtml` |
+| [F22.residual_nested](F22.lean#L3586)<br><code>theorem residual_nested {X : Type} (S : Scale X) (f : X → X) : Nested (Residual S f) := fun _ _ _ le h =&gt; S.weaken le h</code> | [220](F22.pdf#page=220) | `c26.xhtml` |
+| [F22.ultrametric_fejer](F22.lean#L3591)<br><code>theorem ultrametric_fejer {X : Type} {S : Scale X} {f : X → X} (tr : TransitiveScale S) (ne : Nonexpansive S f) (a : X) : Fejer S (orbit f a) (Residual S f) fixedControl</code> | [221](F22.pdf#page=221) | `c26.xhtml` |
+| [F22.two_orbit_bounds](F22.lean#L3606)<br><code>theorem two_orbit_bounds {X : Type} {S : Scale X} {f : X → X} {a : X} {H : Nat → Nat → Nat} {C : Record} (tr : TransitiveScale S) (ne : Nonexpansive S f) (hit : HitBound (Residual S f) (orbit f a) H) (cover : CollisionMod S C) : MetaRate S (orbit f a) (fejerRate C H fixedControl) ∧ Modulus S (orbit f a) (fun k =&gt; H k 0)</code> | [222](F22.pdf#page=222) | `c26.xhtml` |
+| [F22.exact_laws](F22.lean#L3627)<br><code>theorem exact_laws {X : Type} (f : X → X) : TransitiveScale (exactScale X) ∧ Nonexpansive (exactScale X) f</code> | [223](F22.pdf#page=223) | `c26.xhtml` |
+| [F22.cycle_misses](F22.lean#L3631)<br><code>theorem cycle_misses (H : Nat → Nat → Nat) : ¬ HitBound (Residual (exactScale Bool) Bool.not) (orbit Bool.not true) H</code> | [223](F22.pdf#page=223) | `c26.xhtml` |
+| [F22.contraction_comparison](F22.lean#L3646)<br><code>theorem contraction_comparison {X : Type} {S : Scale X} {f : X → X} (base : BoundedScale S) (step : Contracting S f) (a : X) : Nonexpansive S f ∧ Modulus S (orbit f a) (fun k =&gt; k) ∧ MetaRate S (orbit f a) (fun k _ =&gt; k)</code> | [224](F22.pdf#page=224) | `c26.xhtml` |
+| [F22.digits_bounded](F22.lean#L3682)<br><code>theorem digits_bounded : BoundedScale digits</code> | [227](F22.pdf#page=227) | `c27.xhtml` |
+| [F22.digits_trans](F22.lean#L3686)<br><code>theorem digits_trans : TransitiveScale digits</code> | [227](F22.pdf#page=227) | `c27.xhtml` |
+| [F22.digits_separate](F22.lean#L3689)<br><code>theorem digits_separate : Separates digits</code> | [227](F22.pdf#page=227) | `c27.xhtml` |
+| [F22.stream_limit](F22.lean#L3707)<br><code>theorem stream_limit {x : Nat → Stream} {M : Record} (h : Modulus digits x M) : ConvergesBy digits x (diagonalStream x M) M</code> | [228](F22.pdf#page=228) | `c27.xhtml` |
+| [F22.digits_complete](F22.lean#L3715)<br><code>theorem digits_complete : FastComplete digits</code> | [229](F22.pdf#page=229) | `c27.xhtml` |
+| [F22.prepend_step](F22.lean#L3733)<br><code>theorem prepend_step (b : Bool) : Contracting digits (prepend b)</code> | [230](F22.pdf#page=230) | `c27.xhtml` |
+| [F22.prepend_fixed](F22.lean#L3739)<br><code>theorem prepend_fixed (b : Bool) : prepend b (fun _ =&gt; b) = (fun _ =&gt; b)</code> | [230](F22.pdf#page=230) | `c27.xhtml` |
+| [F22.prepend_limit](F22.lean#L3743)<br><code>theorem prepend_limit (b : Bool) (x : Stream) : ConvergesBy digits (orbit (prepend b) x) (fun _ =&gt; b) (fun k =&gt; k) ∧ ∀ p, prepend b p = p → (fun _ =&gt; b) = p</code> | [230](F22.pdf#page=230) | `c27.xhtml` |
+| [F22.next_false](F22.lean#L3760)<br><code>theorem next_false (n : Nat) : front n n = false</code> | [231](F22.pdf#page=231) | `c27.xhtml` |
+| [F22.optimal_digits](F22.lean#L3765)<br><code>theorem optimal_digits (n k : Nat) (l : n &lt; k) : ¬ digits.near k (front n) (fun _ =&gt; true) ∧ front n ≠ (fun _ =&gt; true) := by have bad : front n n ≠ true</code> | [231](F22.pdf#page=231) | `c27.xhtml` |
+| [F22.deletion_price](F22.lean#L3780)<br><code>theorem deletion_price : UniformMap digits digits deleteHead (fun k =&gt; k+1) ∧ ¬ Nonexpansive digits deleteHead := by constructor · intro k a b h i l exact h (i+1) (show i+1 &lt; k+1 by omega) · intro ne let a : Stream := fun _ =&gt; false let b := prepend false (fun _ =&gt; true) have e : digits.near 1 a b</code> | [232](F22.pdf#page=232) | `c27.xhtml` |
+| [F22.label_range](F22.lean#L3818)<br><code>theorem label_range (x : Stream) (k : Nat) : labelOf x k &lt; 2^k</code> | [234](F22.pdf#page=234) | `c28.xhtml` |
+| [F22.last_bit](F22.lean#L3826)<br><code>theorem last_bit {a b : Nat} {p q : Bool} (e : 2*a + bitVal p = 2*b + bitVal q) : a = b ∧ p = q</code> | [235](F22.pdf#page=235) | `c28.xhtml` |
+| [F22.label_exact](F22.lean#L3830)<br><code>theorem label_exact (x y : Stream) (k : Nat) : labelOf x k = labelOf y k ↔ AgreeDigits k x y</code> | [235](F22.pdf#page=235) | `c28.xhtml` |
+| [F22.stream_cover](F22.lean#L3868)<br><code>theorem stream_cover : CollisionMod digits (fun k =&gt; 2^k)</code> | [237](F22.pdf#page=237) | `c28.xhtml` |
+| [F22.stream_search](F22.lean#L3871)<br><code>theorem stream_search (x : Nat → Stream) (k : Nat) : let p := closePair streamBook k x p.1 &lt; p.2 ∧ p.2 ≤ 2^k ∧ AgreeDigits k (x p.1) (x p.2)</code> | [237](F22.pdf#page=237) | `c28.xhtml` |
+| [F22.prefix_fejer](F22.lean#L3886)<br><code>theorem prefix_fejer (x : Stream) : MetaRate digits (orbit (prepend true) x) (fejerRate (fun k =&gt; 2^k) instantHit fixedControl)</code> | [238](F22.pdf#page=238) | `c28.xhtml` |
+| [F22.price_one](F22.lean#L3896)<br><code>theorem price_one (g : Record) : fejerRate (fun k =&gt; 2^k) instantHit fixedControl 1 g = 8 := by change schedule instantHit (fun _ =&gt; 2) 7 = 8 have e : ∀ i, envelope (fun _ =&gt; 2) i = 2</code> | [238](F22.pdf#page=238) | `c28.xhtml` |
+| [F22.front_pair](F22.lean#L3914)<br><code>theorem front_pair : [0,1,2,3].map (fun i =&gt; labelOf (front i) 2) = [0,2,3,3] ∧ closePair streamBook 2 front = (3,4)</code> | [239](F22.pdf#page=239) | `c28.xhtml` |
+| [F22.complement_involution](F22.lean#L3928)<br><code>theorem complement_involution (x : Stream) : complementDigits (complementDigits x) = x</code> | [240](F22.pdf#page=240) | `c28.xhtml` |
+| [F22.complement_near](F22.lean#L3933)<br><code>theorem complement_near (k : Nat) (x y : Stream) : digits.near k (complementDigits x) (complementDigits y) ↔ digits.near k x y</code> | [240](F22.pdf#page=240) | `c28.xhtml` |
+| [F22.travel_together](F22.lean#L3961)<br><code>theorem travel_together {X : Type} {S : Scale X} {f : X → X} (ne : Nonexpansive S f) (x p : X) (n l : Nat) (h : S.near l (orbit f x n) p) (t : Nat) : S.near l (orbit f x (n+t)) (orbit f p t)</code> | [243](F22.pdf#page=243) | `c29.xhtml` |
+| [F22.travel_cost](F22.lean#L3969)<br><code>theorem travel_cost {X : Type} {S : Scale X} {f : X → X} (ne : Nonexpansive S f) (p : X) (l t : Nat) (h : Residual S f (l+t) p) : S.near l (orbit f p t) p := by induction t generalizing l with &#124; zero =&gt; exact S.self _ _ &#124; succ t ih =&gt; have e : Residual S f (l+1+t) p</code> | [243](F22.pdf#page=243) | `c29.xhtml` |
+| [F22.linear_fejer](F22.lean#L3995)<br><code>theorem linear_fejer {X : Type} {S : Scale X} {f : X → X} (ne : Nonexpansive S f) (x : X) : Fejer S (orbit f x) (Residual S f) linearControl := by intro k n d p h close i l u let t := i-n have e : i = n+t</code> | [244](F22.pdf#page=244) | `c29.xhtml` |
+| [F22.nonexpansive_bound](F22.lean#L4007)<br><code>theorem nonexpansive_bound {X : Type} {S : Scale X} {f : X → X} {x : X} {C : Record} {H : Nat → Nat → Nat} (ne : Nonexpansive S f) (hit : HitBound (Residual S f) (orbit f x) H) (cover : CollisionMod S C) : MetaRate S (orbit f x) (fejerRate C H linearControl)</code> | [245](F22.pdf#page=245) | `c29.xhtml` |
+| [F22.persistent_hit](F22.lean#L4024)<br><code>theorem persistent_hit {X : Type} {S : Scale X} {f : X → X} (ne : Nonexpansive S f) (x : X) (l n : Nat) (ok : Residual S f l (orbit f x n)) (i : Nat) (le : n ≤ i) : Residual S f l (orbit f x i)</code> | [246](F22.pdf#page=246) | `c29.xhtml` |
+| [F22.first_to_late](F22.lean#L4038)<br><code>theorem first_to_late {X : Type} {S : Scale X} {f : X → X} (ne : Nonexpansive S f) (x : X) (M : Record) (first : ∀ l, ∃ n, n ≤ M l ∧ Residual S f l (orbit f x n)) : HitBound (Residual S f) (orbit f x) (fun l a =&gt; max a (M l))</code> | [246](F22.pdf#page=246) | `c29.xhtml` |
+| [F22.capped_requests](F22.lean#L4055)<br><code>theorem capped_requests {X : Type} {S : Scale X} {f : X → X} (ne : Nonexpansive S f) (x : X) (M : Record) (first : ∀ l, ∃ n, n ≤ M l ∧ Residual S f l (orbit f x n)) (k D : Nat) (g : Record) (cap : ∀ i, g i ≤ D) : let n := M (k+2+D) Window S (orbit f x) k n (reach g n)</code> | [247](F22.pdf#page=247) | `c29.xhtml` |
+| [F22.balanced_chain](F22.lean#L4088)<br><code>theorem balanced_chain {X : Type} {S : Scale X} {x : Nat → X} (h l : Nat) (links : Links S x (l+h)) (n d : Nat) (len : d ≤ 2^h) : S.near l (x n) (x (n+d)) := by induction h generalizing l n d with &#124; zero =&gt; change d ≤ 1 at len rcases (show d = 0 ∨ d = 1 by omega) with e &#124; e · rw [e] exact S.self _ _ · rw [e] exact links n &#124; succ h ih =&gt; rw [Nat.pow_succ] at len let u := min d (2^h) let v := d-u have lu : u ≤ 2^h := by unfold u; omega have lv : v ≤ 2^h := by unfold v u; omega have e : n+d = n+u+v := by unfold v u; omega have w : Links S x (l+1+h)</code> | [251](F22.pdf#page=251) | `c30.xhtml` |
+| [F22.depth_spec](F22.lean#L4126)<br><code>theorem depth_spec (d : Nat) : d ≤ 2^(depth d) ∧ ∀ h : Nat, d ≤ 2^h → depth d ≤ h</code> | [253](F22.pdf#page=253) | `c30.xhtml` |
+| [F22.balanced_fejer](F22.lean#L4158)<br><code>theorem balanced_fejer {X : Type} {S : Scale X} {f : X → X} (ne : Nonexpansive S f) (x : X) : Fejer S (orbit f x) (Residual S f) logControl := by intro k n d p h close i l u have links : Links S (orbit f p) (k+2+depth d)</code> | [254](F22.pdf#page=254) | `c30.xhtml` |
+| [F22.logarithmic_bound](F22.lean#L4173)<br><code>theorem logarithmic_bound {X : Type} {S : Scale X} {f : X → X} {x : X} {C : Record} {H : Nat → Nat → Nat} (ne : Nonexpansive S f) (hit : HitBound (Residual S f) (orbit f x) H) (cover : CollisionMod S C) : MetaRate S (orbit f x) (fejerRate C H logControl)</code> | [255](F22.pdf#page=255) | `c30.xhtml` |
+| [F22.short_depths](F22.lean#L4188)<br><code>theorem short_depths : [0,1,2,3,4,5,6,7,8,9].map depth = [0,0,1,2,2,3,3,3,3,4]</code> | [256](F22.pdf#page=256) | `c30.xhtml` |
+| [F22.binary_power](F22.lean#L4191)<br><code>theorem binary_power (i j : Nat) (h : i ≤ j) : (2:Nat)^i ≤ 2^j</code> | [256](F22.pdf#page=256) | `c30.xhtml` |
+| [F22.depth_1024](F22.lean#L4204)<br><code>theorem depth_1024 : depth 1024 = 10 := by have upper := (depth_spec 1024).2 10 (by decide) have lower : ¬ depth 1024 ≤ 9</code> | [256](F22.pdf#page=256) | `c30.xhtml` |
+| [F22.depth_mono](F22.lean#L4221)<br><code>theorem depth_mono : Nondecreasing depth</code> | [257](F22.pdf#page=257) | `c30.xhtml` |
+| [F22.log_cap](F22.lean#L4225)<br><code>theorem log_cap (k n d D : Nat) (le : d ≤ D) : logControl k n d ≤ k+2+depth D</code> | [257](F22.pdf#page=257) | `c30.xhtml` |
+| [F22.total_next](F22.lean#L4251)<br><code>theorem total_next (n : Nat) (x : Record) : total (n+1) x = total n x + x n</code> | [260](F22.pdf#page=260) | `c31.xhtml` |
+| [F22.total_const](F22.lean#L4255)<br><code>theorem total_const (n b : Nat) : total n (fun _ =&gt; b) = n*b</code> | [260](F22.pdf#page=260) | `c31.xhtml` |
+| [F22.total_add](F22.lean#L4260)<br><code>theorem total_add (n : Nat) (x y : Record) : total n (fun i =&gt; x i + y i) = total n x + total n y</code> | [260](F22.pdf#page=260) | `c31.xhtml` |
+| [F22.interchange](F22.lean#L4272)<br><code>theorem interchange (a : Table) (N T : Nat) : total N (fun i =&gt; total T (a i)) = total T (fun j =&gt; total N (fun i =&gt; a i j)) := by induction N with &#124; zero =&gt; change 0 = total T (fun _ =&gt; 0) rw [total_const,Nat.mul_zero] &#124; succ N ih =&gt; rw [total_next,ih] have e : (fun j =&gt; total (N+1) (fun i =&gt; a i j)) = (fun j =&gt; total N (fun i =&gt; a i j) + a N j)</code> | [261](F22.pdf#page=261) | `c31.xhtml` |
+| [F22.total_order](F22.lean#L4298)<br><code>theorem total_order (n : Nat) (x y : Record) (le : ∀ i, i &lt; n → x i ≤ y i) : total n x ≤ total n y</code> | [262](F22.pdf#page=262) | `c31.xhtml` |
+| [F22.few_exceptions](F22.lean#L4306)<br><code>theorem few_exceptions (a : Table) (N T b q : Nat) (rows : ∀ i, i &lt; N → total T (a i) ≤ b) (room : N*b &lt; T*q) : ∃ j, j &lt; T ∧ total N (fun i =&gt; a i j) &lt; q</code> | [263](F22.pdf#page=263) | `c31.xhtml` |
+| [F22.notebook_totals](F22.lean#L4330)<br><code>theorem notebook_totals : [0,1,2,3].map (fun i =&gt; total 3 (notebook i)) = [1,1,1,1] ∧ [0,1,2].map (fun j =&gt; total 4 (fun i =&gt; notebook i j)) = [2,1,1]</code> | [264](F22.pdf#page=264) | `c31.xhtml` |
+| [F22.no_slack](F22.lean#L4336)<br><code>theorem no_slack : (∀ i, i &lt; 2 → total 2 (identityTable i) = 1) ∧ ∀ j, j &lt; 2 → total 2 (fun i =&gt; identityTable i j) = 1</code> | [264](F22.pdf#page=264) | `c31.xhtml` |
+| [F22.varied_prices](F22.lean#L4350)<br><code>theorem varied_prices (a : Table) (N T q : Nat) (b : Record) (rows : ∀ i, i &lt; N → total T (a i) ≤ b i) (room : total N b &lt; T*q) : ∃ j, j &lt; T ∧ total N (fun i =&gt; a i j) &lt; q</code> | [265](F22.pdf#page=265) | `c31.xhtml` |
+| [F22.flag_zero](F22.lean#L4386)<br><code>theorem flag_zero {f : Record} (h : Falling f) (g : Record) (n : Nat) : flag f g n = 0 ↔ Quiet f g n</code> | [268](F22.pdf#page=268) | `c32.xhtml` |
+| [F22.flag_cost](F22.lean#L4392)<br><code>theorem flag_cost {f : Record} (h : Falling f) (g : Record) (n : Nat) : flag f g n + f (reach g n) ≤ f n</code> | [268](F22.pdf#page=268) | `c32.xhtml` |
+| [F22.flag_sum](F22.lean#L4398)<br><code>theorem flag_sum {f : Record} (h : Falling f) (g : Record) (a T : Nat) : total T (fun j =&gt; flag f g (walk g a j)) + f (walk g a T) ≤ f a</code> | [268](F22.pdf#page=268) | `c32.xhtml` |
+| [F22.next_multiple](F22.lean#L4421)<br><code>theorem next_multiple (B q : Nat) (pos : 0 &lt; q) : B &lt; (B/q+1)*q</code> | [270](F22.pdf#page=270) | `c32.xhtml` |
+| [F22.risk_bound](F22.lean#L4431)<br><code>theorem risk_bound (x : Nat → Record) (N a q : Nat) (pos : 0 &lt; q) (fall : ∀ i, i &lt; N → Falling (x i)) (g : Record) : ∃ n, a ≤ n ∧ n ≤ walk g a (stockSum x N a / q) ∧ total N (fun i =&gt; flag (x i) g n) &lt; q := by let B := stockSum x N a let T := B/q+1 have rows : ∀ i, i &lt; N → total T (failTable x g a i) ≤ x i a</code> | [270](F22.pdf#page=270) | `c32.xhtml` |
+| [F22.risk_prices](F22.lean#L4447)<br><code>theorem risk_prices : walk growing 0 (10/3) = 7 ∧ walk growing 0 (10/1) = 1023</code> | [271](F22.pdf#page=271) | `c32.xhtml` |
+| [F22.unit_walk](F22.lean#L4466)<br><code>theorem unit_walk (j : Nat) : walk (fun _ =&gt; 1) 0 j = j</code> | [272](F22.pdf#page=272) | `c32.xhtml` |
+| [F22.realized](F22.lean#L4473)<br><code>theorem realized (i j : Nat) : failTable histories (fun _ =&gt; 1) 0 i j = notebook i j</code> | [272](F22.pdf#page=272) | `c32.xhtml` |
+| [F22.one_not_enough](F22.lean#L4484)<br><code>theorem one_not_enough (r : Nat) : ∃ i, i &lt; 4 ∧ i ≠ r ∧ notebook i 0 = 1</code> | [273](F22.pdf#page=273) | `c32.xhtml` |
+| [F22.worst_rows](F22.lean#L4498)<br><code>theorem worst_rows (N : Nat) : stockSum delay N 0 = N ∧ (∀ j, j &lt; N → ¬ Quiet (delay j) (fun _ =&gt; 1) j) ∧ ∀ i, i &lt; N → Quiet (delay i) (fun _ =&gt; 1) N</code> | [274](F22.pdf#page=274) | `c32.xhtml` |
+| [F22.listen_limit](F22.lean#L4548)<br><code>theorem listen_limit (x : Stream) (t : Dialogue) : listen x t ≤ ceiling t</code> | [278](F22.pdf#page=278) | `c33.xhtml` |
+| [F22.listen_local](F22.lean#L4555)<br><code>theorem listen_local (x y : Stream) (t : Dialogue) (h : AgreeDigits (horizon t) x y) : listen x t = listen y t</code> | [278](F22.pdf#page=278) | `c33.xhtml` |
+| [F22.substitute_run](F22.lean#L4578)<br><code>theorem substitute_run (x : Stream) (t : Dialogue) (f : Nat → Dialogue) : listen x (substitute f t) = listen x (f (listen x t))</code> | [279](F22.pdf#page=279) | `c33.xhtml` |
+| [F22.loose_tree](F22.lean#L4597)<br><code>theorem loose_tree (i B : Nat) : ceiling (unreachable i B) = B ∧ horizon (unreachable i B) = i+1 ∧ ∀ x, listen x (unreachable i B) = 0</code> | [280](F22.pdf#page=280) | `c33.xhtml` |
+| [F22.sharp_tree](F22.lean#L4615)<br><code>theorem sharp_tree : horizon displayedTree = 10 ∧ ceiling displayedTree = 7 ∧ listen (fun _ =&gt; false) displayedTree = 7 ∧ ∃ x y, AgreeDigits 9 x y ∧ listen x displayedTree = 1 ∧ listen y displayedTree = 4</code> | [281](F22.pdf#page=281) | `c33.xhtml` |
+| [F22.certificate_local](F22.lean#L4666)<br><code>theorem certificate_local (R : Stream → Nat → Prop) : LocalTest (certified R)</code> | [285](F22.pdf#page=285) | `c34.xhtml` |
+| [F22.certificate_grows](F22.lean#L4671)<br><code>theorem certificate_grows (R : Stream → Nat → Prop) : Persistent (certified R)</code> | [285](F22.pdf#page=285) | `c34.xhtml` |
+| [F22.uniform_certificate](F22.lean#L4676)<br><code>theorem uniform_certificate (fan : FanPrinciple) (R : Stream → Nat → Prop) (localData : ∀ x, ∃ m i, ∀ y, AgreeDigits m x y → R y i) : ∃ B, ∀ x, ∃ i, i ≤ B ∧ R x i := by have met : Meets (certified R)</code> | [285](F22.pdf#page=285) | `c34.xhtml` |
+| [F22.dialogue_certificate](F22.lean#L4697)<br><code>theorem dialogue_certificate (t : Dialogue) (R : Stream → Nat → Prop) (ok : ∀ x, R x (listen x t)) (x : Stream) : certified R x (max (ceiling t) (horizon t))</code> | [286](F22.pdf#page=286) | `c34.xhtml` |
+| [F22.bar_equivalence](F22.lean#L4719)<br><code>theorem bar_equivalence : FanPrinciple ↔ BoundedWitnesses := by constructor · exact fun h R d =&gt; uniform_certificate h R d · intro h P loc up met have data : ∀ x, ∃ m i, ∀ y, AgreeDigits m x y → P y i</code> | [287](F22.pdf#page=287) | `c34.xhtml` |
+| [F22.remote_bar](F22.lean#L4744)<br><code>theorem remote_bar : Persistent remoteTest ∧ Meets remoteTest ∧ ¬ (∃ n, ∀ x, remoteTest x n)</code> | [289](F22.pdf#page=289) | `c34.xhtml` |
+| [F22.assemble_objections](F22.lean#L4785)<br><code>theorem assemble_objections (R : Nat → Nat → Prop) (B : Nat) (bad : ∀ i, i ≤ B → ∃ j, ¬ R i j) : ∃ g : Record, ∀ i, i ≤ B → ¬ R i (g i)</code> | [292](F22.pdf#page=292) | `c35.xhtml` |
+| [F22.bounded_reply_iff](F22.lean#L4805)<br><code>theorem bounded_reply_iff (R : Nat → Nat → Prop) (B : Nat) : BoundedReply R B ↔ ∃ i, i ≤ B ∧ ∀ j, R i j := by constructor · intro h apply Classical.byContradiction intro no have bad : ∀ i, i ≤ B → ∃ j, ¬ R i j</code> | [292](F22.pdf#page=292) | `c35.xhtml` |
+| [F22.reply_price](F22.lean#L4836)<br><code>theorem reply_price (b : Nat) (g : Record) : ∃ i, i ≤ g 0 ∧ offsetTest (delay b) i (g i)</code> | [294](F22.pdf#page=294) | `c35.xhtml` |
+| [F22.price_cannot_vanish](F22.lean#L4843)<br><code>theorem price_cannot_vanish (B : Nat) : ¬ BoundedReply (offsetTest (delay B)) B</code> | [294](F22.pdf#page=294) | `c35.xhtml` |
+| [F22.limited_opposition](F22.lean#L4860)<br><code>theorem limited_opposition (R : Nat → Nat → Prop) (B D : Nat) (play : ∀ g : Record, (∀ i, g i ≤ D) → ∃ i, i ≤ B ∧ R i (g i)) : ∃ i, i ≤ B ∧ ∀ j, j ≤ D → R i j</code> | [295](F22.pdf#page=295) | `c35.xhtml` |
+| [F22.two_by_two](F22.lean#L4882)<br><code>theorem two_by_two : (∀ j : Nat, j ≤ 1 → ∃ i, i ≤ 1 ∧ i = j) ∧ ∃ g : Record, (∀ i, g i ≤ 1) ∧ ∀ i, i ≤ 1 → i ≠ g i</code> | [296](F22.pdf#page=296) | `c35.xhtml` |
+| [F22.recover_tail](F22.lean#L4910)<br><code>theorem recover_tail {X : Type} (S : Scale X) (x : Nat → X) (k B : Nat) : Tail S x k B ↔ CommonAt S x k B</code> | [298](F22.pdf#page=298) | `c36.xhtml` |
+| [F22.bounded_constants](F22.lean#L4925)<br><code>theorem bounded_constants {X : Type} {S : Scale X} {x : Nat → X} {F : Rate} (h : MetaRate S x F) (M : Record) (b : ∀ k d, F k (fun _ =&gt; d) ≤ M k) : Modulus S x M</code> | [299](F22.pdf#page=299) | `c36.xhtml` |
+| [F22.optimal_price](F22.lean#L4949)<br><code>theorem optimal_price (g : Record) (B : Nat) : Works g B ↔ ∃ n, n ≤ B ∧ reach g n ≤ B</code> | [301](F22.pdf#page=301) | `c36.xhtml` |
+| [F22.constant_price](F22.lean#L4970)<br><code>theorem constant_price (d B : Nat) : Works (fun _ =&gt; d) B ↔ d ≤ B</code> | [302](F22.pdf#page=302) | `c36.xhtml` |
+| [F22.cheap_second](F22.lean#L4982)<br><code>theorem cheap_second : Works expensiveStart 2 ∧ ¬ Works expensiveStart 1</code> | [302](F22.pdf#page=302) | `c36.xhtml` |
+| [F22.best_spec](F22.lean#L5004)<br><code>theorem best_spec (g : Record) (b : Nat) : (∃ i, i ≤ b ∧ reach g i = bestEnd g b) ∧ ∀ i, i ≤ b → bestEnd g b ≤ reach g i</code> | [303](F22.pdf#page=303) | `c36.xhtml` |
+| [F22.minimum_price](F22.lean#L5026)<br><code>theorem minimum_price (g : Record) : Works g (bestEnd g (g 0)) ∧ ∀ B, Works g B → bestEnd g (g 0) ≤ B</code> | [304](F22.pdf#page=304) | `c36.xhtml` |
+| [F22.wasteful_rate](F22.lean#L5051)<br><code>theorem wasteful_rate : let x : Record := fun _ =&gt; 1 let F : Rate := fun _ g =&gt; g 0 Modulus (exactScale Nat) x (fun _ =&gt; 0) ∧ MetaRate (exactScale Nat) x F ∧ ∀ B, ∃ d, B &lt; F 0 (fun _ =&gt; d)</code> | [305](F22.pdf#page=305) | `c36.xhtml` |

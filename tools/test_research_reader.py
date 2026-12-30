@@ -37,6 +37,71 @@ class ResearchTests(unittest.TestCase):
     def setUpClass(cls):
         cls.books = research.catalogue(ROOT)
 
+    def test_x4_mathml_and_index(self):
+        folder = ROOT / research.FOLDER / "X4"
+        source = (folder / "X4.lean").read_text(encoding="utf-8")
+        intro, *chapters = research.mathml_chapters(folder / "X4.html", source)
+        self.assertEqual(len(chapters), 39)
+        body = intro + "".join(chapters)
+        self.assertEqual(body.count("<math "), source.count("$" + chr(96)))
+        self.assertEqual(body.count("data:image/png;base64,"), 14)
+        links = re.findall(r'href="\.\./(\d+)/#(s\d+-\d+)"', chapters[-1])
+        self.assertTrue(links)
+        for chapter, anchor in links:
+            self.assertIn(f'id="{anchor}"', chapters[int(chapter)-1])
+
+    def test_c26_mathml_and_index(self):
+        folder = ROOT / research.FOLDER / "C26-sketches"
+        source = (folder / "C26.lean").read_text(encoding="utf-8")
+        intro, *chapters = research.mathml_chapters(folder / "C26.html", source)
+        self.assertEqual(len(chapters), 29)
+        body = intro + "".join(chapters)
+        self.assertEqual(body.count("<math "), source.count("$" + chr(96)))
+        self.assertEqual(body.count("data:image/png;base64,"), 14)
+        links = re.findall(r'href="\.\./(\d+)/#(s\d+-\d+)"', chapters[-1])
+        self.assertTrue(links)
+        for chapter, anchor in links:
+            self.assertIn(f'id="{anchor}"', chapters[int(chapter)-1])
+
+    def test_p15_mathml_and_index(self):
+        folder = ROOT / research.FOLDER / "P15"
+        source = (folder / "P15.lean").read_text(encoding="utf-8")
+        intro, *chapters = research.mathml_chapters(folder / "P15.html", source)
+        self.assertEqual(len(chapters), 39)
+        body = intro + "".join(chapters)
+        self.assertEqual(body.count("<math "), source.count("$" + chr(96)))
+        self.assertEqual(body.count("data:image/png;base64,"), 19)
+        links = re.findall(r'href="\.\./(\d+)/#(s\d+-\d+)"', chapters[-1])
+        self.assertTrue(links)
+        for chapter, anchor in links:
+            self.assertIn(f'id="{anchor}"', chapters[int(chapter)-1])
+
+    def test_x13_mathml_and_index(self):
+        folder = ROOT / research.FOLDER / "X13-learning-theory"
+        source = (folder / "X13.lean").read_text(encoding="utf-8")
+        intro, *chapters = research.mathml_chapters(folder / "X13.html", source)
+        self.assertEqual(len(chapters), 38)
+        body = intro + "".join(chapters)
+        self.assertEqual(body.count("<math "), source.count("$" + chr(96)))
+        self.assertEqual(body.count("data:image/png;base64,"), 25)
+        links = re.findall(r'href="\.\./(\d+)/#(s\d+-\d+)"', chapters[-1])
+        self.assertTrue(links)
+        for chapter, anchor in links:
+            self.assertIn(f'id="{anchor}"', chapters[int(chapter)-1])
+
+    def test_a28_mathml_and_index(self):
+        folder = ROOT / research.FOLDER / "A28"
+        source = (folder / "A28.lean").read_text(encoding="utf-8")
+        intro, *chapters = research.mathml_chapters(folder / "A28.html", source)
+        self.assertEqual(len(chapters), 35)
+        body = intro + "".join(chapters)
+        self.assertEqual(body.count("<math "), source.count("$" + chr(96)))
+        self.assertEqual(body.count("data:image/png;base64,"), 26)
+        links = re.findall(r'href="\.\./(\d+)/#(s\d+-\d+)"', chapters[-1])
+        self.assertTrue(links)
+        for chapter, anchor in links:
+            self.assertIn(f'id="{anchor}"', chapters[int(chapter)-1])
+
     def test_shelf_and_chapters(self):
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder)
@@ -84,7 +149,12 @@ class ResearchTests(unittest.TestCase):
                     if equations:
                         self.assertIn("katex/math.js", rendered)
                     found.extend((mode, html.unescape(tex)) for mode, tex in equations)
-                self.assertEqual(found, expected_math, code)
+                if code in research.MATHML_BOOKS:
+                    math_count = sum(page.joinpath("index.html").read_text(encoding="utf-8").count("<math ")
+                                     for page in pages)
+                    self.assertEqual(math_count, len(expected_math), code)
+                else:
+                    self.assertEqual(found, expected_math, code)
 
     def test_math_stays_separate_from_prose_and_lean(self):
         source = "/-!\n# 1. Test\n\n**Bound.** $\x60x < y\x60\n\n$$\x60a**b**c\x60\n-/"

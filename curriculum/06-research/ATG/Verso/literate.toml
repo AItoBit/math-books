@@ -1,0 +1,8 @@
+landing_page = "MathBooks.Research.ATG"
+docstrings_as_text = true
+show_imports = false
+hide_commands = ["namespace", "end", "open"]
+[metadata]
+title = "ATG · Arithmetic Tensor Geometry"
+[modules."MathBooks.Research.ATG"]
+title = "Arithmetic Tensor Geometry"

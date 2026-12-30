@@ -91,3 +91,34 @@ section	kind	statement	declarations
 4.12	solution	Both collections are inhabited and an exact list exists only outside the allowed class.	outsideList outside_exact outside_only
 4.13	lemma	Meeting the avoidance requests puts a generic branch outside the old collection.	BranchGeneric fresh_over
 4.13	theorem	A dense external cover gives a generic branch outside the collection through any prefix.	generic_outside
+5.1	definition	Fix the base of a cone and characterize compatibility by common extensions.	LocalDense Joint
+5.1	lemma	Global density restricts to any starting point.	global_local
+5.1	lemma	Strengthening the base preserves local density.	local_strengthen_base
+5.2	lemma	Globalize a local test by adding only incompatible conditions, in both directions.	EscapeSet escape_test
+5.3	lemma	Two members of one forcing filter are compatible.	filter_joint
+5.3	lemma	A filter through the original condition cannot use the incompatible part.	no_escape
+5.4	theorem	One forcing filter through the base meets a sequence of locally dense sets.	local_rasiowa
+5.5	exercise	Construct a filter containing an outside point and omitting a globally dense singleton.	PositiveCone outside_fails
+5.5	solution	The positive naturals witness failure of the enlarged test with two compatible with one.	outside_fails
+5.6	definition	Define the downward closure of a family and local predensity.	Refinements PredenseAt
+5.6	proposition	Predensity is local density of the downward closure.	predense_test
+5.7	lemma	For a forcing filter, hitting a downward closure is equivalent to hitting its generating set.	meets_refinements
+5.7	theorem	One forcing filter meets countably many predense families below a fixed base.	predense_filter
+5.8	exercise	Compare density and predensity at a point in a preorder.	dense_predense predense_only
+5.8	solution	Use a singleton on the usual natural order to separate the two properties.	predense_only
+5.9	definition	A dense map preserves and reflects order and its image refines each target.	DenseMap
+5.9	lemma	The trace of the upward closure of an image recovers the source filter.	LiftFamily recover_source
+5.10	proposition	The lift is inhabited, closed under weakening and directed.	lift_filter
+5.11	lemma	A translated test for refinement of a member of a dense set is dense.	PullTest pull_dense
+5.11	lemma	Interchange the source and target witnesses to transport hits.	pull_hit
+5.12	theorem	A lifted filter meets all the listed tests and contains the requested starting point.	lift_through
+5.13	exercise	Find two disjoint dense subsets of the reversed natural numbers.	twiceDual oddDual doubling_dense odd_test
+5.13	solution	The dense doubling map misses every odd number.	doubling_dense odd_test
+5.14	definition	Define the trace on the source and internal refinement at every member.	TraceFamily Inside
+5.14	proposition	The lift of the trace recovers the target filter exactly under internal refinement.	lift_trace
+5.15	theorem	Internal refinement supplies nonemptiness and common strengthenings in the trace.	trace_filter
+5.16	exercise	Use the successor map on the dual order to test whether image density suffices.	shiftDual shift_dense
+5.16	solution	The image is dense and the filter at zero has empty trace.	trace_empty
+5.17	lemma	Require an image below a target point or a condition incompatible with it.	ImageBelow image_request
+5.17	theorem	Hits on all the image requests imply refinement inside a filter.	hits_inside
+5.18	theorem	An external coding of the target produces a filter with a trace that lifts back to it.	coded_trace

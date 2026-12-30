@@ -2,21 +2,21 @@
   "code": "F9",
   "title": "Forcing",
   "status": "Chapter draft",
-  "pages": 45,
+  "pages": 64,
   "target": 510,
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "toolchain": "leanprover/lean4:v4.36.0",
   "sha256": {
-    "Forcing.lean": "a46cef7e5920ea417a07125ea8253c9ea9a2e8eb3d10cf28a11c3a38d24a6203",
-    "Forcing.pdf": "a9716e9a058b288bf226df9d9b1cd9d3ffa4cadba603298bd78aa7a1336e8a18",
-    "Forcing.epub": "f6dd484de908349efcdc9b9d46b4d6ba9a9f6ab0841ce90386272dd67622a246",
-    "index.html": "2ece9bef83170ee6ab935fc8deaa10035f316e1176878b8cb9ecd5bcf72a6a6d",
-    "Forcing.tex": "6178599686feaa7b1888406c5762fd648efbae5da635b30884d50a9ea547b7f9"
+    "Forcing.lean": "5f4dd4c6676fd8da05eec79ded53602b684c04d7d8083be67e0a8fe85edca2d6",
+    "Forcing.pdf": "af24eaf3d4f49fce488509a72706c36cb5b531cdf70a02befe1bb46ec78885f1",
+    "Forcing.epub": "0911cb3ae49437de9918d29019785d20ed8671de5dc2d8d20d9a87f9593fa45a",
+    "index.html": "f827c27d59d000370ad209eef5ec91278ccb006cd52bf57f5ad07b55a3895537",
+    "Forcing.tex": "f1045032c63455cfe341fe2bfdb2dcc8c3f3d924187f58daef71a6785317487e"
   },
   "coverage": {
     "scope": "Explicitly inventoried obligations in this draft",
-    "linked": 92,
-    "inventoried": 92,
+    "linked": 123,
+    "inventoried": 123,
     "independent_review": false,
     "whole_volume_percent": null
   },
@@ -880,13 +880,306 @@
         "generic_outside"
       ],
       "id": "F9.4.13.2"
+    },
+    {
+      "section": "5.1",
+      "kind": "definition",
+      "statement": "Fix the base of a cone and characterize compatibility by common extensions.",
+      "declarations": [
+        "LocalDense",
+        "Joint"
+      ],
+      "id": "F9.5.1.1"
+    },
+    {
+      "section": "5.1",
+      "kind": "lemma",
+      "statement": "Global density restricts to any starting point.",
+      "declarations": [
+        "global_local"
+      ],
+      "id": "F9.5.1.2"
+    },
+    {
+      "section": "5.1",
+      "kind": "lemma",
+      "statement": "Strengthening the base preserves local density.",
+      "declarations": [
+        "local_strengthen_base"
+      ],
+      "id": "F9.5.1.3"
+    },
+    {
+      "section": "5.2",
+      "kind": "lemma",
+      "statement": "Globalize a local test by adding only incompatible conditions, in both directions.",
+      "declarations": [
+        "EscapeSet",
+        "escape_test"
+      ],
+      "id": "F9.5.2.1"
+    },
+    {
+      "section": "5.3",
+      "kind": "lemma",
+      "statement": "Two members of one forcing filter are compatible.",
+      "declarations": [
+        "filter_joint"
+      ],
+      "id": "F9.5.3.1"
+    },
+    {
+      "section": "5.3",
+      "kind": "lemma",
+      "statement": "A filter through the original condition cannot use the incompatible part.",
+      "declarations": [
+        "no_escape"
+      ],
+      "id": "F9.5.3.2"
+    },
+    {
+      "section": "5.4",
+      "kind": "theorem",
+      "statement": "One forcing filter through the base meets a sequence of locally dense sets.",
+      "declarations": [
+        "local_rasiowa"
+      ],
+      "id": "F9.5.4.1"
+    },
+    {
+      "section": "5.5",
+      "kind": "exercise",
+      "statement": "Construct a filter containing an outside point and omitting a globally dense singleton.",
+      "declarations": [
+        "PositiveCone",
+        "outside_fails"
+      ],
+      "id": "F9.5.5.1"
+    },
+    {
+      "section": "5.5",
+      "kind": "solution",
+      "statement": "The positive naturals witness failure of the enlarged test with two compatible with one.",
+      "declarations": [
+        "outside_fails"
+      ],
+      "id": "F9.5.5.2"
+    },
+    {
+      "section": "5.6",
+      "kind": "definition",
+      "statement": "Define the downward closure of a family and local predensity.",
+      "declarations": [
+        "Refinements",
+        "PredenseAt"
+      ],
+      "id": "F9.5.6.1"
+    },
+    {
+      "section": "5.6",
+      "kind": "proposition",
+      "statement": "Predensity is local density of the downward closure.",
+      "declarations": [
+        "predense_test"
+      ],
+      "id": "F9.5.6.2"
+    },
+    {
+      "section": "5.7",
+      "kind": "lemma",
+      "statement": "For a forcing filter, hitting a downward closure is equivalent to hitting its generating set.",
+      "declarations": [
+        "meets_refinements"
+      ],
+      "id": "F9.5.7.1"
+    },
+    {
+      "section": "5.7",
+      "kind": "theorem",
+      "statement": "One forcing filter meets countably many predense families below a fixed base.",
+      "declarations": [
+        "predense_filter"
+      ],
+      "id": "F9.5.7.2"
+    },
+    {
+      "section": "5.8",
+      "kind": "exercise",
+      "statement": "Compare density and predensity at a point in a preorder.",
+      "declarations": [
+        "dense_predense",
+        "predense_only"
+      ],
+      "id": "F9.5.8.1"
+    },
+    {
+      "section": "5.8",
+      "kind": "solution",
+      "statement": "Use a singleton on the usual natural order to separate the two properties.",
+      "declarations": [
+        "predense_only"
+      ],
+      "id": "F9.5.8.2"
+    },
+    {
+      "section": "5.9",
+      "kind": "definition",
+      "statement": "A dense map preserves and reflects order and its image refines each target.",
+      "declarations": [
+        "DenseMap"
+      ],
+      "id": "F9.5.9.1"
+    },
+    {
+      "section": "5.9",
+      "kind": "lemma",
+      "statement": "The trace of the upward closure of an image recovers the source filter.",
+      "declarations": [
+        "LiftFamily",
+        "recover_source"
+      ],
+      "id": "F9.5.9.2"
+    },
+    {
+      "section": "5.10",
+      "kind": "proposition",
+      "statement": "The lift is inhabited, closed under weakening and directed.",
+      "declarations": [
+        "lift_filter"
+      ],
+      "id": "F9.5.10.1"
+    },
+    {
+      "section": "5.11",
+      "kind": "lemma",
+      "statement": "A translated test for refinement of a member of a dense set is dense.",
+      "declarations": [
+        "PullTest",
+        "pull_dense"
+      ],
+      "id": "F9.5.11.1"
+    },
+    {
+      "section": "5.11",
+      "kind": "lemma",
+      "statement": "Interchange the source and target witnesses to transport hits.",
+      "declarations": [
+        "pull_hit"
+      ],
+      "id": "F9.5.11.2"
+    },
+    {
+      "section": "5.12",
+      "kind": "theorem",
+      "statement": "A lifted filter meets all the listed tests and contains the requested starting point.",
+      "declarations": [
+        "lift_through"
+      ],
+      "id": "F9.5.12.1"
+    },
+    {
+      "section": "5.13",
+      "kind": "exercise",
+      "statement": "Find two disjoint dense subsets of the reversed natural numbers.",
+      "declarations": [
+        "twiceDual",
+        "oddDual",
+        "doubling_dense",
+        "odd_test"
+      ],
+      "id": "F9.5.13.1"
+    },
+    {
+      "section": "5.13",
+      "kind": "solution",
+      "statement": "The dense doubling map misses every odd number.",
+      "declarations": [
+        "doubling_dense",
+        "odd_test"
+      ],
+      "id": "F9.5.13.2"
+    },
+    {
+      "section": "5.14",
+      "kind": "definition",
+      "statement": "Define the trace on the source and internal refinement at every member.",
+      "declarations": [
+        "TraceFamily",
+        "Inside"
+      ],
+      "id": "F9.5.14.1"
+    },
+    {
+      "section": "5.14",
+      "kind": "proposition",
+      "statement": "The lift of the trace recovers the target filter exactly under internal refinement.",
+      "declarations": [
+        "lift_trace"
+      ],
+      "id": "F9.5.14.2"
+    },
+    {
+      "section": "5.15",
+      "kind": "theorem",
+      "statement": "Internal refinement supplies nonemptiness and common strengthenings in the trace.",
+      "declarations": [
+        "trace_filter"
+      ],
+      "id": "F9.5.15.1"
+    },
+    {
+      "section": "5.16",
+      "kind": "exercise",
+      "statement": "Use the successor map on the dual order to test whether image density suffices.",
+      "declarations": [
+        "shiftDual",
+        "shift_dense"
+      ],
+      "id": "F9.5.16.1"
+    },
+    {
+      "section": "5.16",
+      "kind": "solution",
+      "statement": "The image is dense and the filter at zero has empty trace.",
+      "declarations": [
+        "trace_empty"
+      ],
+      "id": "F9.5.16.2"
+    },
+    {
+      "section": "5.17",
+      "kind": "lemma",
+      "statement": "Require an image below a target point or a condition incompatible with it.",
+      "declarations": [
+        "ImageBelow",
+        "image_request"
+      ],
+      "id": "F9.5.17.1"
+    },
+    {
+      "section": "5.17",
+      "kind": "theorem",
+      "statement": "Hits on all the image requests imply refinement inside a filter.",
+      "declarations": [
+        "hits_inside"
+      ],
+      "id": "F9.5.17.2"
+    },
+    {
+      "section": "5.18",
+      "kind": "theorem",
+      "statement": "An external coding of the target produces a filter with a trace that lifts back to it.",
+      "declarations": [
+        "coded_trace"
+      ],
+      "id": "F9.5.18.1"
     }
   ],
   "sections": [
     {
       "number": "1.1",
       "title": "What a finite observation decides",
-      "page": 3,
+      "page": 4,
       "declarations": {
         "Condition": {
           "kind": "abbrev",
@@ -909,7 +1202,7 @@
     {
       "number": "1.2",
       "title": "Two futures for one observation",
-      "page": 4,
+      "page": 5,
       "declarations": {
         "window": {
           "kind": "def",
@@ -935,7 +1228,7 @@
     {
       "number": "1.3",
       "title": "Why the order points backwards",
-      "page": 5,
+      "page": 6,
       "declarations": {
         "Extends": {
           "kind": "def",
@@ -962,7 +1255,7 @@
     {
       "number": "1.4",
       "title": "Reading the order on cylinders",
-      "page": 6,
+      "page": 7,
       "declarations": {
         "restrict_fit": {
           "kind": "theorem",
@@ -980,7 +1273,7 @@
     {
       "number": "1.5",
       "title": "A branch through every condition",
-      "page": 7,
+      "page": 8,
       "declarations": {
         "fill": {
           "kind": "def",
@@ -1011,7 +1304,7 @@
     {
       "number": "1.6",
       "title": "The exact test for an atomic decision",
-      "page": 8,
+      "page": 9,
       "declarations": {
         "ForcesBit": {
           "kind": "def",
@@ -1029,7 +1322,7 @@
     {
       "number": "1.7",
       "title": "Splitting a condition",
-      "page": 9,
+      "page": 10,
       "declarations": {
         "persists": {
           "kind": "theorem",
@@ -1058,7 +1351,7 @@
     {
       "number": "1.8",
       "title": "Exercise. When do cylinders intersect?",
-      "page": 10,
+      "page": 11,
       "declarations": {
         "shared_prefix": {
           "kind": "theorem",
@@ -1086,7 +1379,7 @@
     {
       "number": "1.9",
       "title": "Exercise. Does failure force the opposite?",
-      "page": 11,
+      "page": 12,
       "declarations": {
         "undecided": {
           "kind": "theorem",
@@ -1107,7 +1400,7 @@
     {
       "number": "2.1",
       "title": "A finite response to any one request",
-      "page": 12,
+      "page": 13,
       "declarations": {
         "Requirement": {
           "kind": "abbrev",
@@ -1144,7 +1437,7 @@
     {
       "number": "2.2",
       "title": "Exercise. Two dense sets with empty intersection",
-      "page": 13,
+      "page": 14,
       "declarations": {
         "Ends": {
           "kind": "def",
@@ -1172,7 +1465,7 @@
     {
       "number": "2.3",
       "title": "A schedule that cannot stall",
-      "page": 14,
+      "page": 15,
       "declarations": {
         "padding_loses_hit": {
           "kind": "theorem",
@@ -1198,7 +1491,7 @@
     {
       "number": "2.4",
       "title": "The invariant across two stages",
-      "page": 15,
+      "page": 16,
       "declarations": {
         "step": {
           "kind": "theorem",
@@ -1221,7 +1514,7 @@
     {
       "number": "2.5",
       "title": "Reading the infinite branch",
-      "page": 16,
+      "page": 17,
       "declarations": {
         "limit": {
           "kind": "def",
@@ -1244,7 +1537,7 @@
     {
       "number": "2.6",
       "title": "The countable dense set lemma",
-      "page": 17,
+      "page": 18,
       "declarations": {
         "meet_countably": {
           "kind": "theorem",
@@ -1267,7 +1560,7 @@
     {
       "number": "2.7",
       "title": "Avoiding a prescribed branch",
-      "page": 18,
+      "page": 19,
       "declarations": {
         "Avoid": {
           "kind": "def",
@@ -1296,7 +1589,7 @@
     {
       "number": "2.8",
       "title": "Exercise. Escaping an entire catalogue",
-      "page": 19,
+      "page": 20,
       "declarations": {
         "escape": {
           "kind": "theorem",
@@ -1319,7 +1612,7 @@
     {
       "number": "2.9",
       "title": "A filter of observations",
-      "page": 20,
+      "page": 21,
       "declarations": {
         "IsFilter": {
           "kind": "def",
@@ -1337,7 +1630,7 @@
     {
       "number": "2.10",
       "title": "Exercise. A generic filter for a given list",
-      "page": 21,
+      "page": 22,
       "declarations": {
         "GenericFor": {
           "kind": "def",
@@ -1363,7 +1656,7 @@
     {
       "number": "3.1",
       "title": "Agreement before existence",
-      "page": 22,
+      "page": 23,
       "declarations": {
         "overlap": {
           "kind": "theorem",
@@ -1374,7 +1667,7 @@
     {
       "number": "3.2",
       "title": "Enough information for every bit",
-      "page": 23,
+      "page": 24,
       "declarations": {
         "UnboundedLength": {
           "kind": "def",
@@ -1400,7 +1693,7 @@
     {
       "number": "3.3",
       "title": "Reading with arbitrary witnesses",
-      "page": 24,
+      "page": 25,
       "declarations": {
         "recover": {
           "kind": "def",
@@ -1419,7 +1712,7 @@
     {
       "number": "3.4",
       "title": "The missing inclusion",
-      "page": 25,
+      "page": 26,
       "declarations": {
         "all_prefixes": {
           "kind": "theorem",
@@ -1450,7 +1743,7 @@
     {
       "number": "3.5",
       "title": "Exercise. A filter that stops",
-      "page": 26,
+      "page": 27,
       "declarations": {
         "Stopped": {
           "kind": "def",
@@ -1477,7 +1770,7 @@
     {
       "number": "3.6",
       "title": "Uniqueness without synchronized choices",
-      "page": 27,
+      "page": 28,
       "declarations": {
         "same_reading": {
           "kind": "theorem",
@@ -1498,7 +1791,7 @@
     {
       "number": "3.7",
       "title": "Exercise. What counts as a generic branch?",
-      "page": 28,
+      "page": 29,
       "declarations": {
         "transport_hit": {
           "kind": "theorem",
@@ -1521,7 +1814,7 @@
     {
       "number": "3.8",
       "title": "Reversing the convention in Mathlib",
-      "page": 29,
+      "page": 30,
       "declarations": {
         "DenseBelow": {
           "kind": "def",
@@ -1544,7 +1837,7 @@
     {
       "number": "3.9",
       "title": "From ideals to filters",
-      "page": 30,
+      "page": 31,
       "declarations": {
         "ForcingFilter": {
           "kind": "def",
@@ -1567,7 +1860,7 @@
     {
       "number": "3.10",
       "title": "The Rasiowa–Sikorski lemma",
-      "page": 31,
+      "page": 32,
       "declarations": {
         "rasiowa_sikorski": {
           "kind": "theorem",
@@ -1582,7 +1875,7 @@
     {
       "number": "4.1",
       "title": "Who gets to write the list?",
-      "page": 32,
+      "page": 33,
       "declarations": {
         "Meets": {
           "kind": "def",
@@ -1601,7 +1894,7 @@
     {
       "number": "4.2",
       "title": "What a blank entry requests",
-      "page": 33,
+      "page": 34,
       "declarations": {
         "Covers": {
           "kind": "def",
@@ -1628,7 +1921,7 @@
     {
       "number": "4.3",
       "title": "Screening preserves the construction",
-      "page": 34,
+      "page": 35,
       "declarations": {
         "screen_dense": {
           "kind": "theorem",
@@ -1643,7 +1936,7 @@
     {
       "number": "4.4",
       "title": "From a covering list to the family",
-      "page": 35,
+      "page": 36,
       "declarations": {
         "from_slots": {
           "kind": "theorem",
@@ -1662,7 +1955,7 @@
     {
       "number": "4.5",
       "title": "Exercise. When does the converse hold?",
-      "page": 36,
+      "page": 37,
       "declarations": {
         "to_slots": {
           "kind": "theorem",
@@ -1677,7 +1970,7 @@
     {
       "number": "4.6",
       "title": "Empty and repeated entries",
-      "page": 37,
+      "page": 38,
       "declarations": {
         "empty_family": {
           "kind": "theorem",
@@ -1700,7 +1993,7 @@
     {
       "number": "4.7",
       "title": "Countable codes need no first element",
-      "page": 38,
+      "page": 39,
       "declarations": {
         "holdings": {
           "kind": "def",
@@ -1721,7 +2014,7 @@
     {
       "number": "4.8",
       "title": "Genericity over interpreted codes",
-      "page": 39,
+      "page": 40,
       "declarations": {
         "generic_for_codes": {
           "kind": "theorem",
@@ -1744,7 +2037,7 @@
     {
       "number": "4.9",
       "title": "Exercise. The cost of an extra entry",
-      "page": 40,
+      "page": 41,
       "declarations": {
         "atZero": {
           "kind": "def",
@@ -1775,7 +2068,7 @@
     {
       "number": "4.10",
       "title": "A witness against the converse",
-      "page": 41,
+      "page": 42,
       "declarations": {
         "extra": {
           "kind": "def",
@@ -1794,7 +2087,7 @@
     {
       "number": "4.11",
       "title": "A diagonal test for internal lists",
-      "page": 42,
+      "page": 43,
       "declarations": {
         "ListsExactly": {
           "kind": "def",
@@ -1823,7 +2116,7 @@
     {
       "number": "4.12",
       "title": "Exercise. A collection with an outside list",
-      "page": 43,
+      "page": 44,
       "declarations": {
         "constants": {
           "kind": "def",
@@ -1857,7 +2150,7 @@
     {
       "number": "4.13",
       "title": "A generic branch escapes the old collection",
-      "page": 44,
+      "page": 45,
       "declarations": {
         "BranchGeneric": {
           "kind": "def",
@@ -1871,6 +2164,340 @@
           ]
         },
         "generic_outside": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.1",
+      "title": "A promise made below one condition",
+      "page": 46,
+      "declarations": {
+        "LocalDense": {
+          "kind": "def",
+          "axioms": []
+        },
+        "Joint": {
+          "kind": "def",
+          "axioms": []
+        },
+        "global_local": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "local_strengthen_base": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.2",
+      "title": "Making a local requirement global",
+      "page": 47,
+      "declarations": {
+        "EscapeSet": {
+          "kind": "def",
+          "axioms": []
+        },
+        "escape_test": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.3",
+      "title": "Why a filter cannot escape",
+      "page": 48,
+      "declarations": {
+        "filter_joint": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "no_escape": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.4",
+      "title": "Local Rasiowa–Sikorski",
+      "page": 49,
+      "declarations": {
+        "local_rasiowa": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.5",
+      "title": "Exercise. Outside is too large",
+      "page": 50,
+      "declarations": {
+        "PositiveCone": {
+          "kind": "def",
+          "axioms": []
+        },
+        "outside_fails": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.6",
+      "title": "Predensity",
+      "page": 51,
+      "declarations": {
+        "Refinements": {
+          "kind": "def",
+          "axioms": []
+        },
+        "PredenseAt": {
+          "kind": "def",
+          "axioms": []
+        },
+        "predense_test": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.7",
+      "title": "Countably many predense families",
+      "page": 52,
+      "declarations": {
+        "meets_refinements": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "predense_filter": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.8",
+      "title": "Exercise. The difference between the two tests",
+      "page": 53,
+      "declarations": {
+        "dense_predense": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "predense_only": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.9",
+      "title": "Changing the presentation",
+      "page": 54,
+      "declarations": {
+        "DenseMap": {
+          "kind": "def",
+          "axioms": []
+        },
+        "LiftFamily": {
+          "kind": "def",
+          "axioms": []
+        },
+        "recover_source": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.10",
+      "title": "Directedness survives lifting",
+      "page": 55,
+      "declarations": {
+        "lift_filter": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.11",
+      "title": "Moving a dense test",
+      "page": 56,
+      "declarations": {
+        "PullTest": {
+          "kind": "def",
+          "axioms": []
+        },
+        "pull_dense": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "pull_hit": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.12",
+      "title": "One filter for all the translated tests",
+      "page": 57,
+      "declarations": {
+        "lift_through": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.13",
+      "title": "Exercise. Failure of the direct inverse image",
+      "page": 58,
+      "declarations": {
+        "twiceDual": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "oddDual": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "doubling_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "odd_test": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.14",
+      "title": "A condition inside the filter",
+      "page": 59,
+      "declarations": {
+        "TraceFamily": {
+          "kind": "def",
+          "axioms": []
+        },
+        "Inside": {
+          "kind": "def",
+          "axioms": []
+        },
+        "lift_trace": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.15",
+      "title": "Directedness of the trace",
+      "page": 60,
+      "declarations": {
+        "trace_filter": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.16",
+      "title": "Exercise. A dense image can miss the filter",
+      "page": 61,
+      "declarations": {
+        "shiftDual": {
+          "kind": "def",
+          "axioms": [
+            "Quot.sound"
+          ]
+        },
+        "shift_dense": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "trace_empty": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "5.17",
+      "title": "A sufficient list of tests",
+      "page": 62,
+      "declarations": {
+        "ImageBelow": {
+          "kind": "def",
+          "axioms": []
+        },
+        "image_request": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "hits_inside": {
+          "kind": "theorem",
+          "axioms": []
+        }
+      }
+    },
+    {
+      "number": "5.18",
+      "title": "Recovering a filter on a countable target",
+      "page": 63,
+      "declarations": {
+        "coded_trace": {
           "kind": "theorem",
           "axioms": [
             "propext",

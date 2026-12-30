@@ -77,7 +77,7 @@ for names and generic models, and 3.1 for Cohen forcing.</p>
 <p><a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/Ideal.lean">Mathlib,
 Mathlib.Order.Ideal</a>. Compare the cofinal ideal construction with the duality argument in 3.10.</p>"""
     opening = ("<h1>Forcing</h1><p>" + SUBTITLE + "</p>"
-               "<p>F9 · Graduate foundations · Chapters 1 to 4 · Working draft</p>"
+               "<p>F9 · Graduate foundations · Chapters 1 to 5 · Working draft</p>"
                "<p>Background includes logic and elementary topology. Read the English proof first. "
                "The Lean 4 listings form a single module in reading order. "
                "Begin with <code>import Std</code>, <code>import Mathlib.Order.Ideal</code> and <code>namespace MathBooks.Forcing</code>, "
@@ -196,7 +196,7 @@ Working draft\quad / \quad Graduate foundations\hfill\thepage}\clearpage}
 \vspace{7mm}
 {\fontsize{44}{52}\selectfont\bfseries Forcing\par}
 {\Large\color{sea} Binary strings and countable dense sets\par}
-{\sffamily Chapters 1–4 \quad / \quad Working draft \quad / \quad English and Lean 4\par}
+{\sffamily Chapters 1–5 \quad / \quad Working draft \quad / \quad English and Lean 4\par}
 \vspace{4mm}
 {\Large\bfseries How much can a finite record tell us?\par}
 The first two bits of a sequence are 0 and 1. The next bit can still go either way. By keeping track of which decisions survive further observations, we can build a single infinite object that answers an entire list of requests.
@@ -214,7 +214,7 @@ The first two bits of a sequence are 0 and 1. The next bit can still go either w
 Sections 1.2 and 1.7 verify the example and the general splitting rule.}
 \end{center}
 {\large\bfseries Reading paths\par}
-This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Readers familiar with preorders can go directly to Sections 3.8–3.10 to study the order dual.\par
+This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves those tests between preorders. Readers familiar with preorders can go directly to Sections 3.8–3.10 to study the order dual.\par
 For each exercise, pause at the question before trying the hints. Compare your proof with the solution and then trace how the Lean proof uses each hypothesis. The stars indicate increasing difficulty on a six-point scale.\par Section 3.10 identifies the imported Mathlib result.
 {\large\bfseries Replaying the proofs\par}
 Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import Std} and \texttt{import Mathlib.Order.Ideal}, then open \texttt{namespace MathBooks.Forcing}. Read the code blocks in order and close with \texttt{end MathBooks.Forcing}.
@@ -226,7 +226,10 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
 """
     index, pages = [], []
     prev = ""
-    for n, d in enumerate(items, 3):
+    first = 4 if len(items) > 42 else 3
+    for n, d in enumerate(items, first):
+        if first == 4 and d["number"] == "4.1":
+            index.append(r"\endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\setlength\parskip{0pt}")
         num, title, chapter = d["number"], tex(d["title"]), tex(d["chapter"])
         if chapter != prev:
             index.append(r"\vspace{5pt}{\sffamily\bfseries\color{sea}" + chapter + r"}\par\vspace{3pt}")
@@ -258,6 +261,7 @@ The order points toward weaker information. In \texttt{Extends q p}, the stronge
 \textbf{Existence.} Sections 2.3–2.6 choose responses and read their limit. Section 2.7 explains why the family of requirements must be specified. Section 2.10 turns the branch into a filter.\par
 \textbf{Reconstruction.} Sections 3.1–3.4 use directedness, unbounded lengths and weakening separately. The stopped filter in 3.5 tests the length hypothesis. Sections 3.8–3.10 translate the order convention to Mathlib.\par
 \textbf{External lists.} Sections 4.2–4.5 distinguish coverage and accuracy. Section 4.8 encodes the requests and Section 4.13 combines existence with avoidance. For the limits of the model analogy, compare the diagonal argument in 4.11 with the two-branch example in 4.12.\par
+\textbf{Local tests.} Use 5.2 to turn a local request into a dense set, 5.6 to handle predense families and 5.11 to move a request along a dense embedding. The examples in 5.5 and 5.13 show why the two translations matter.\par
 {\large\bfseries Further reading\par}
 \href{https://karagila.org/files/Forcing-2023.pdf}{\textbf{Asaf Karagila, \emph{Lecture Notes: Forcing \& Symmetric Extensions}.}} Sections 2.1–2.2 address names and generic models. Section 3.1 places Cohen forcing in that setting. Our coordinate test does not yet interpret arbitrary formulas.\par
 \href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/Ideal.lean}{\textbf{Mathlib, \texttt{Mathlib.Order.Ideal}.}} The section on cofinal families supplies the ideal construction and the two membership results used in Section 3.10. Compare the direction of the inequalities before using the construction.
@@ -280,9 +284,9 @@ The order points toward weaker information. In \texttt{Extends q p}, the stronge
         from pypdf import PdfReader
         pdf = Path(work) / "Forcing.pdf"
         reader = PdfReader(str(pdf))
-        if len(reader.pages) != len(items) + 3:
+        if len(reader.pages) != len(items) + first:
             raise ValueError(f"Unexpected print pagination: {len(reader.pages)}")
-        for page, d in zip(reader.pages[2:], items):
+        for page, d in zip(reader.pages[first - 1:], items):
             if "".join(d["code"].split()) not in "".join(page.extract_text().split()):
                 raise ValueError(f"Check print listing {d['number']}")
         (OUT / pdf.name).write_bytes(pdf.read_bytes())
@@ -352,7 +356,7 @@ def check_links(items):
             raise ValueError(f"Unresolved reader anchor {target}")
     pdf = PdfReader(OUT / "Forcing.pdf")
     dest = pdf.named_destinations
-    for index, row in enumerate(items, 2):
+    for index, row in enumerate(items, len(pdf.pages) - len(items) - 1):
         number = row["number"]
         keys = ["sec" + number]
         if row["title"].startswith("Exercise."):
@@ -387,7 +391,7 @@ def export(items, deps):
                  sections=[dict(number=d["number"], title=d["title"], page=i,
                                 declarations={n: dict(kind=kinds[n], axioms=deps[n])
                                               for n in d["names"]})
-                           for i, d in enumerate(items, 3)])
+                           for i, d in enumerate(items, page_count - len(items))])
     (OUT / "audit.json").write_text(json.dumps(audit, indent=2, ensure_ascii=False) + "\n",
                                     encoding="utf-8")
     print(f"{audit['pages']} pages, {len(kinds)} declarations, "

@@ -24,7 +24,7 @@ Working draft\quad / \quad Graduate foundations\hfill\thepage}\clearpage}
 \vspace{7mm}
 {\fontsize{44}{52}\selectfont\bfseries Forcing\par}
 {\Large\color{sea} Binary strings and countable dense sets\par}
-{\sffamily Chapters 1–4 \quad / \quad Working draft \quad / \quad English and Lean 4\par}
+{\sffamily Chapters 1–5 \quad / \quad Working draft \quad / \quad English and Lean 4\par}
 \vspace{4mm}
 {\Large\bfseries How much can a finite record tell us?\par}
 The first two bits of a sequence are 0 and 1. The next bit can still go either way. By keeping track of which decisions survive further observations, we can build a single infinite object that answers an entire list of requests.
@@ -42,7 +42,7 @@ The first two bits of a sequence are 0 and 1. The next bit can still go either w
 Sections 1.2 and 1.7 verify the example and the general splitting rule.}
 \end{center}
 {\large\bfseries Reading paths\par}
-This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Readers familiar with preorders can go directly to Sections 3.8–3.10 to study the order dual.\par
+This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves those tests between preorders. Readers familiar with preorders can go directly to Sections 3.8–3.10 to study the order dual.\par
 For each exercise, pause at the question before trying the hints. Compare your proof with the solution and then trace how the Lean proof uses each hypothesis. The stars indicate increasing difficulty on a six-point scale.\par Section 3.10 identifies the imported Mathlib result.
 {\large\bfseries Replaying the proofs\par}
 Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import Std} and \texttt{import Mathlib.Order.Ideal}, then open \texttt{namespace MathBooks.Forcing}. Read the code blocks in order and close with \texttt{end MathBooks.Forcing}.
@@ -53,51 +53,71 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
 \begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
 
 \vspace{5pt}{\sffamily\bfseries\color{sea}1. Finite information}\par\vspace{3pt}
-\hyperlink{sec1.1}{\makebox[37pt][l]{1.1}What a finite observation decides\hfill 3}\par
-\hyperlink{sec1.2}{\makebox[37pt][l]{1.2}Two futures for one observation\hfill 4}\par
-\hyperlink{sec1.3}{\makebox[37pt][l]{1.3}Why the order points backwards\hfill 5}\par
-\hyperlink{sec1.4}{\makebox[37pt][l]{1.4}Reading the order on cylinders\hfill 6}\par
-\hyperlink{sec1.5}{\makebox[37pt][l]{1.5}A branch through every condition\hfill 7}\par
-\hyperlink{sec1.6}{\makebox[37pt][l]{1.6}The exact test for an atomic decision\hfill 8}\par
-\hyperlink{sec1.7}{\makebox[37pt][l]{1.7}Splitting a condition\hfill 9}\par
-\hyperlink{sec1.8}{\makebox[37pt][l]{1.8}Exercise. When do cylinders intersect?\hfill 10}\par
-\hyperlink{sec1.9}{\makebox[37pt][l]{1.9}Exercise. Does failure force the opposite?\hfill 11}\par
+\hyperlink{sec1.1}{\makebox[37pt][l]{1.1}What a finite observation decides\hfill 4}\par
+\hyperlink{sec1.2}{\makebox[37pt][l]{1.2}Two futures for one observation\hfill 5}\par
+\hyperlink{sec1.3}{\makebox[37pt][l]{1.3}Why the order points backwards\hfill 6}\par
+\hyperlink{sec1.4}{\makebox[37pt][l]{1.4}Reading the order on cylinders\hfill 7}\par
+\hyperlink{sec1.5}{\makebox[37pt][l]{1.5}A branch through every condition\hfill 8}\par
+\hyperlink{sec1.6}{\makebox[37pt][l]{1.6}The exact test for an atomic decision\hfill 9}\par
+\hyperlink{sec1.7}{\makebox[37pt][l]{1.7}Splitting a condition\hfill 10}\par
+\hyperlink{sec1.8}{\makebox[37pt][l]{1.8}Exercise. When do cylinders intersect?\hfill 11}\par
+\hyperlink{sec1.9}{\makebox[37pt][l]{1.9}Exercise. Does failure force the opposite?\hfill 12}\par
 \vspace{5pt}{\sffamily\bfseries\color{sea}2. Meeting countably many requests}\par\vspace{3pt}
-\hyperlink{sec2.1}{\makebox[37pt][l]{2.1}A finite response to any one request\hfill 12}\par
-\hyperlink{sec2.2}{\makebox[37pt][l]{2.2}Exercise. Two dense sets with empty intersection\hfill 13}\par
-\hyperlink{sec2.3}{\makebox[37pt][l]{2.3}A schedule that cannot stall\hfill 14}\par
-\hyperlink{sec2.4}{\makebox[37pt][l]{2.4}The invariant across two stages\hfill 15}\par
-\hyperlink{sec2.5}{\makebox[37pt][l]{2.5}Reading the infinite branch\hfill 16}\par
-\hyperlink{sec2.6}{\makebox[37pt][l]{2.6}The countable dense set lemma\hfill 17}\par
-\hyperlink{sec2.7}{\makebox[37pt][l]{2.7}Avoiding a prescribed branch\hfill 18}\par
-\hyperlink{sec2.8}{\makebox[37pt][l]{2.8}Exercise. Escaping an entire catalogue\hfill 19}\par
-\hyperlink{sec2.9}{\makebox[37pt][l]{2.9}A filter of observations\hfill 20}\par
-\hyperlink{sec2.10}{\makebox[37pt][l]{2.10}Exercise. A generic filter for a given list\hfill 21}\par
+\hyperlink{sec2.1}{\makebox[37pt][l]{2.1}A finite response to any one request\hfill 13}\par
+\hyperlink{sec2.2}{\makebox[37pt][l]{2.2}Exercise. Two dense sets with empty intersection\hfill 14}\par
+\hyperlink{sec2.3}{\makebox[37pt][l]{2.3}A schedule that cannot stall\hfill 15}\par
+\hyperlink{sec2.4}{\makebox[37pt][l]{2.4}The invariant across two stages\hfill 16}\par
+\hyperlink{sec2.5}{\makebox[37pt][l]{2.5}Reading the infinite branch\hfill 17}\par
+\hyperlink{sec2.6}{\makebox[37pt][l]{2.6}The countable dense set lemma\hfill 18}\par
+\hyperlink{sec2.7}{\makebox[37pt][l]{2.7}Avoiding a prescribed branch\hfill 19}\par
+\hyperlink{sec2.8}{\makebox[37pt][l]{2.8}Exercise. Escaping an entire catalogue\hfill 20}\par
+\hyperlink{sec2.9}{\makebox[37pt][l]{2.9}A filter of observations\hfill 21}\par
+\hyperlink{sec2.10}{\makebox[37pt][l]{2.10}Exercise. A generic filter for a given list\hfill 22}\par
 \vspace{5pt}{\sffamily\bfseries\color{sea}3. Recovering a branch from a filter}\par\vspace{3pt}
-\hyperlink{sec3.1}{\makebox[37pt][l]{3.1}Agreement before existence\hfill 22}\par
-\hyperlink{sec3.2}{\makebox[37pt][l]{3.2}Enough information for every bit\hfill 23}\par
-\hyperlink{sec3.3}{\makebox[37pt][l]{3.3}Reading with arbitrary witnesses\hfill 24}\par
-\hyperlink{sec3.4}{\makebox[37pt][l]{3.4}The missing inclusion\hfill 25}\par
-\hyperlink{sec3.5}{\makebox[37pt][l]{3.5}Exercise. A filter that stops\hfill 26}\par
-\hyperlink{sec3.6}{\makebox[37pt][l]{3.6}Uniqueness without synchronized choices\hfill 27}\par
-\hyperlink{sec3.7}{\makebox[37pt][l]{3.7}Exercise. What counts as a generic branch?\hfill 28}\par
-\hyperlink{sec3.8}{\makebox[37pt][l]{3.8}Reversing the convention in Mathlib\hfill 29}\par
-\hyperlink{sec3.9}{\makebox[37pt][l]{3.9}From ideals to filters\hfill 30}\par
-\hyperlink{sec3.10}{\makebox[37pt][l]{3.10}The Rasiowa–Sikorski lemma\hfill 31}\par
+\hyperlink{sec3.1}{\makebox[37pt][l]{3.1}Agreement before existence\hfill 23}\par
+\hyperlink{sec3.2}{\makebox[37pt][l]{3.2}Enough information for every bit\hfill 24}\par
+\hyperlink{sec3.3}{\makebox[37pt][l]{3.3}Reading with arbitrary witnesses\hfill 25}\par
+\hyperlink{sec3.4}{\makebox[37pt][l]{3.4}The missing inclusion\hfill 26}\par
+\hyperlink{sec3.5}{\makebox[37pt][l]{3.5}Exercise. A filter that stops\hfill 27}\par
+\hyperlink{sec3.6}{\makebox[37pt][l]{3.6}Uniqueness without synchronized choices\hfill 28}\par
+\hyperlink{sec3.7}{\makebox[37pt][l]{3.7}Exercise. What counts as a generic branch?\hfill 29}\par
+\hyperlink{sec3.8}{\makebox[37pt][l]{3.8}Reversing the convention in Mathlib\hfill 30}\par
+\hyperlink{sec3.9}{\makebox[37pt][l]{3.9}From ideals to filters\hfill 31}\par
+\hyperlink{sec3.10}{\makebox[37pt][l]{3.10}The Rasiowa–Sikorski lemma\hfill 32}\par
+\endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\setlength\parskip{0pt}
 \vspace{5pt}{\sffamily\bfseries\color{sea}4. External enumerations}\par\vspace{3pt}
-\hyperlink{sec4.1}{\makebox[37pt][l]{4.1}Who gets to write the list?\hfill 32}\par
-\hyperlink{sec4.2}{\makebox[37pt][l]{4.2}What a blank entry requests\hfill 33}\par
-\hyperlink{sec4.3}{\makebox[37pt][l]{4.3}Screening preserves the construction\hfill 34}\par
-\hyperlink{sec4.4}{\makebox[37pt][l]{4.4}From a covering list to the family\hfill 35}\par
-\hyperlink{sec4.5}{\makebox[37pt][l]{4.5}Exercise. When does the converse hold?\hfill 36}\par
-\hyperlink{sec4.6}{\makebox[37pt][l]{4.6}Empty and repeated entries\hfill 37}\par
-\hyperlink{sec4.7}{\makebox[37pt][l]{4.7}Countable codes need no first element\hfill 38}\par
-\hyperlink{sec4.8}{\makebox[37pt][l]{4.8}Genericity over interpreted codes\hfill 39}\par
-\hyperlink{sec4.9}{\makebox[37pt][l]{4.9}Exercise. The cost of an extra entry\hfill 40}\par
-\hyperlink{sec4.10}{\makebox[37pt][l]{4.10}A witness against the converse\hfill 41}\par
-\hyperlink{sec4.11}{\makebox[37pt][l]{4.11}A diagonal test for internal lists\hfill 42}\par
-\hyperlink{sec4.12}{\makebox[37pt][l]{4.12}Exercise. A collection with an outside list\hfill 43}\par
-\hyperlink{sec4.13}{\makebox[37pt][l]{4.13}A generic branch escapes the old collection\hfill 44}\par
+\hyperlink{sec4.1}{\makebox[37pt][l]{4.1}Who gets to write the list?\hfill 33}\par
+\hyperlink{sec4.2}{\makebox[37pt][l]{4.2}What a blank entry requests\hfill 34}\par
+\hyperlink{sec4.3}{\makebox[37pt][l]{4.3}Screening preserves the construction\hfill 35}\par
+\hyperlink{sec4.4}{\makebox[37pt][l]{4.4}From a covering list to the family\hfill 36}\par
+\hyperlink{sec4.5}{\makebox[37pt][l]{4.5}Exercise. When does the converse hold?\hfill 37}\par
+\hyperlink{sec4.6}{\makebox[37pt][l]{4.6}Empty and repeated entries\hfill 38}\par
+\hyperlink{sec4.7}{\makebox[37pt][l]{4.7}Countable codes need no first element\hfill 39}\par
+\hyperlink{sec4.8}{\makebox[37pt][l]{4.8}Genericity over interpreted codes\hfill 40}\par
+\hyperlink{sec4.9}{\makebox[37pt][l]{4.9}Exercise. The cost of an extra entry\hfill 41}\par
+\hyperlink{sec4.10}{\makebox[37pt][l]{4.10}A witness against the converse\hfill 42}\par
+\hyperlink{sec4.11}{\makebox[37pt][l]{4.11}A diagonal test for internal lists\hfill 43}\par
+\hyperlink{sec4.12}{\makebox[37pt][l]{4.12}Exercise. A collection with an outside list\hfill 44}\par
+\hyperlink{sec4.13}{\makebox[37pt][l]{4.13}A generic branch escapes the old collection\hfill 45}\par
+\vspace{5pt}{\sffamily\bfseries\color{sea}5. Local density and dense embeddings}\par\vspace{3pt}
+\hyperlink{sec5.1}{\makebox[37pt][l]{5.1}A promise made below one condition\hfill 46}\par
+\hyperlink{sec5.2}{\makebox[37pt][l]{5.2}Making a local requirement global\hfill 47}\par
+\hyperlink{sec5.3}{\makebox[37pt][l]{5.3}Why a filter cannot escape\hfill 48}\par
+\hyperlink{sec5.4}{\makebox[37pt][l]{5.4}Local Rasiowa–Sikorski\hfill 49}\par
+\hyperlink{sec5.5}{\makebox[37pt][l]{5.5}Exercise. Outside is too large\hfill 50}\par
+\hyperlink{sec5.6}{\makebox[37pt][l]{5.6}Predensity\hfill 51}\par
+\hyperlink{sec5.7}{\makebox[37pt][l]{5.7}Countably many predense families\hfill 52}\par
+\hyperlink{sec5.8}{\makebox[37pt][l]{5.8}Exercise. The difference between the two tests\hfill 53}\par
+\hyperlink{sec5.9}{\makebox[37pt][l]{5.9}Changing the presentation\hfill 54}\par
+\hyperlink{sec5.10}{\makebox[37pt][l]{5.10}Directedness survives lifting\hfill 55}\par
+\hyperlink{sec5.11}{\makebox[37pt][l]{5.11}Moving a dense test\hfill 56}\par
+\hyperlink{sec5.12}{\makebox[37pt][l]{5.12}One filter for all the translated tests\hfill 57}\par
+\hyperlink{sec5.13}{\makebox[37pt][l]{5.13}Exercise. Failure of the direct inverse image\hfill 58}\par
+\hyperlink{sec5.14}{\makebox[37pt][l]{5.14}A condition inside the filter\hfill 59}\par
+\hyperlink{sec5.15}{\makebox[37pt][l]{5.15}Directedness of the trace\hfill 60}\par
+\hyperlink{sec5.16}{\makebox[37pt][l]{5.16}Exercise. A dense image can miss the filter\hfill 61}\par
+\hyperlink{sec5.17}{\makebox[37pt][l]{5.17}A sufficient list of tests\hfill 62}\par
+\hyperlink{sec5.18}{\makebox[37pt][l]{5.18}Recovering a filter on a countable target\hfill 63}\par
 \endgroup\bottomline
 \hypertarget{sec1.1}{}\pdfbookmark[1]{1.1 What a finite observation decides}{s1.1}
 \topline{1. Finite information}
@@ -1227,6 +1247,469 @@ theorem generic_outside (p : Condition) {R : Set Requirement}
   exact ⟨x, hp, hg, fresh_over hg avoid⟩
 \end{Verbatim}
 \bottomline
+\hypertarget{sec5.1}{}\pdfbookmark[1]{5.1 A promise made below one condition}{s5.1}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.1}\quad A promise made below one condition\par}
+A condition p may already decide the first bit of a new branch. What use is a requirement that can only be met by changing that bit? We need a test that pays attention to our starting point. Throughout this chapter a smaller condition carries more information, as in \hyperlink{sec3.8}{Section 3.8}. The cone below p consists of all q with q ≤ p.\par
+A set U is \emph{dense below p} if every q in that cone has a stronger member of U. The witness need not be unique. Two conditions are \emph{compatible} if they have a common strengthening. The local hypothesis says nothing about a condition incompatible with p.\par
+\textbf{Lemma 5.1.} A globally dense set is dense below every p. Local density persists when the starting point is strengthened.\par
+\textbf{Proof.} In the first claim apply global density at q. For the second, if r is below q and q is below p, transitivity puts r below p. The witness supplied there already extends r. Lean discards one unused cone hypothesis in the first argument and composes two order proofs in the second. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def LocalDense (p : P) (U : Set P) : Prop :=
+  ∀ q, q ≤ p → ∃ r ∈ U, r ≤ q
+
+def Joint (p q : P) : Prop := ∃ r, r ≤ p ∧ r ≤ q
+
+theorem global_local {U : Set P} (d : DenseBelow U) (p : P) :
+    LocalDense p U := fun q _ => d q
+
+theorem local_strengthen_base {U : Set P} {p q : P}
+    (d : LocalDense p U) (h : q ≤ p) : LocalDense q U :=
+  fun _ hr => d _ (le_trans hr h)
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.2}{}\pdfbookmark[1]{5.2 Making a local requirement global}{s5.2}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.2}\quad Making a local requirement global\par}
+Simply adjoining every point outside the cone is dangerous. A point outside it may still be compatible with p. A filter through p could use that point to satisfy the enlarged request and give no witness in U. Instead adjoin only points incompatible with p. Write this enlarged set as the escape set.\par
+\textbf{Lemma 5.2.} The escape set is dense everywhere if and only if U is dense below p.\par
+\textbf{Proof.} Given any q compatible with p, choose a common strengthening t. Apply local density at t and follow the order back to q. If q is incompatible with p, q itself meets the enlarged request. Conversely start at q below p and use global density of the escape set. A witness r below q lies below p, so r witnesses its own compatibility with p. It must belong to U. The case split uses classical logic, while the reverse implication only uses the witness. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def EscapeSet (p : P) (U : Set P) : Set P :=
+  {q | q ∈ U ∨ ¬ Joint q p}
+
+theorem escape_test (p : P) (U : Set P) :
+    DenseBelow (EscapeSet p U) ↔ LocalDense p U := by
+  constructor
+  · intro d q hq
+    obtain ⟨r, hr, h⟩ := d q
+    exact ⟨r, Or.resolve_right hr
+      (fun bad => bad ⟨r, le_rfl, le_trans h hq⟩), h⟩
+  · intro d q
+    by_cases h : Joint q p
+    · obtain ⟨t, hq, hp⟩ := h
+      obtain ⟨r, hr, ht⟩ := d t hp
+      exact ⟨r, Or.inl hr, le_trans ht hq⟩
+    · exact ⟨q, Or.inr h, le_rfl⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.3}{}\pdfbookmark[1]{5.3 Why a filter cannot escape}{s5.3}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.3}\quad Why a filter cannot escape\par}
+A filter need only contain some member of a requested set. It need not contain the particular witness we used when proving density. We must therefore exclude every unwanted witness.\par
+\textbf{Lemma 5.3.} If a filter A contains p, then A meets the escape set exactly when A meets U.\par
+\textbf{Proof.} Let q in A meet the enlarged request. Directedness gives an r in A below both q and p. Forget membership of r. What remains proves compatibility, eliminating the extra alternative. Thus the same q meets U. The reverse implication uses the inclusion of U in its enlargement. □\par
+The definition of a hit in \hyperlink{sec4.1}{Section 4.1} uses a predicate for A and membership notation for U. Their types differ in the source, but a witness to the hit carries both pieces of evidence.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem filter_joint {A : P → Prop} (ha : ForcingFilter A)
+    {p q : P} (hp : A p) (hq : A q) : Joint p q := by
+  obtain ⟨r, _, rp, rq⟩ := ha.2.2 p q hp hq
+  exact ⟨r, rp, rq⟩
+
+theorem no_escape {A : P → Prop} (ha : ForcingFilter A)
+    {p : P} (hp : A p) (U : Set P) :
+    Meets A (EscapeSet p U) ↔ Meets A U := by
+  constructor
+  · rintro ⟨q, hq, h | h⟩
+    · exact ⟨q, hq, h⟩
+    · exact False.elim (h (filter_joint ha hq hp))
+  · rintro ⟨q, hq, h⟩
+    exact ⟨q, hq, Or.inl h⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.4}{}\pdfbookmark[1]{5.4 Local Rasiowa–Sikorski}{s5.4}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.4}\quad Local Rasiowa–Sikorski\par}
+\textbf{Theorem 5.4.} For a sequence of sets dense below p there is a single forcing filter through p meeting every set.\par
+\textbf{Proof.} Replace each set by its escape set. Lemma 5.2 gives a sequence of globally dense sets in the same preorder. Apply \hyperlink{sec3.10}{Section 3.10} with the original starting point p. For each index use Lemma 5.3 on the resulting filter. This gives the original requirements simultaneously. □\par
+Observe the order of the quantifiers. We construct one filter before asking for the index. The earlier theorem takes a sequence enumerated in the universe where we perform the construction. An assertion about a model's internal cardinals cannot replace that enumeration. Later we will need to specify the universe from which a list of dense sets is obtained.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem local_rasiowa (p : P) (U : Nat → Set P)
+    (hd : ∀ n, LocalDense p (U n)) :
+    ∃ A, ForcingFilter A ∧ A p ∧ ∀ n, Meets A (U n) := by
+  obtain ⟨A, ha, hp, hall⟩ :=
+    rasiowa_sikorski p (fun n => EscapeSet p (U n))
+      (fun n => (escape_test p (U n)).mpr (hd n))
+  exact ⟨A, ha, hp, fun n =>
+    (no_escape ha hp (U n)).mp (hall n)⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.5}{}\pdfbookmark[1]{5.5 Exercise. Outside is too large}{s5.5}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.5}\quad Exercise. Outside is too large\par}
+\textbf{Problem.} On the natural numbers in their usual order, take p equal to one, and U containing only zero. Find a forcing filter through p that meets the complement of the cone but misses U. Verify that U is even globally dense. {\small\color{sea}\hyperlink{sol5.5}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} Closure under weakening goes toward larger numbers.\par
+\textbf{Strategy.} Try all numbers at least one. Find the same common strengthening for every pair in this family.\par
+\hypertarget{sol5.5}{}\textbf{Solution.} Zero is below every natural number. The family of positive numbers contains one, is closed upward and admits one as a common strengthening. It contains two, which is outside the cone, but omits zero. Two is compatible with one, since one itself is below both. Adjoining the whole complement would let the filter pass the test for the wrong reason. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def PositiveCone (n : Nat) : Prop := 1 ≤ n
+
+theorem outside_fails :
+    DenseBelow ({0} : Set Nat) ∧ ForcingFilter PositiveCone ∧
+    PositiveCone 1 ∧ Meets PositiveCone {n | ¬ n ≤ 1} ∧
+    ¬ Meets PositiveCone {0} ∧ Joint (2 : Nat) 1 := by
+  have hf : ForcingFilter PositiveCone :=
+    ⟨⟨1, le_rfl⟩, fun _ _ h e => le_trans h e,
+      fun _ _ h k => ⟨1, le_rfl, h, k⟩⟩
+  refine ⟨fun n => ⟨0, rfl, Nat.zero_le n⟩, hf, le_rfl,
+    ⟨2, show 1 ≤ 2 by decide, show ¬ 2 ≤ 1 by decide⟩, ?_,
+    ⟨1, by decide, le_rfl⟩⟩
+  rintro ⟨n, hn, h⟩
+  have he : n = 0 := h
+  exact Nat.not_succ_le_zero 0 (he ▸ hn : 1 ≤ 0)
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.6}{}\pdfbookmark[1]{5.6 Predensity}{s5.6}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.6}\quad Predensity\par}
+For many arguments a refinement of a member of U suffices. Call the set of all such refinements its \emph{downward closure}. A family is \emph{predense below p} if every condition below p is compatible with at least one member of the family.\par
+\textbf{Proposition 5.6.} A family is predense below p exactly when its downward closure is dense below p.\par
+\textbf{Proof.} For each q below p choose a member u of the family compatible with q. A common strengthening r belongs to the downward closure and lies below q. Conversely a point r of the downward closure below q comes with some u above it in U. Use r as the joint witness for q and u. Only the order of the witnesses changes. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def Refinements (U : Set P) : Set P :=
+  {r | ∃ u ∈ U, r ≤ u}
+
+def PredenseAt (p : P) (U : Set P) : Prop :=
+  ∀ q, q ≤ p → ∃ u ∈ U, Joint q u
+
+theorem predense_test (p : P) (U : Set P) :
+    PredenseAt p U ↔ LocalDense p (Refinements U) := by
+  constructor
+  · intro h q hq
+    obtain ⟨u, hu, r, hr, e⟩ := h q hq
+    exact ⟨r, ⟨u, hu, e⟩, hr⟩
+  · intro h q hq
+    obtain ⟨r, ⟨u, hu, e⟩, hr⟩ := h q hq
+    exact ⟨u, hu, r, hr, e⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.7}{}\pdfbookmark[1]{5.7 Countably many predense families}{s5.7}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.7}\quad Countably many predense families\par}
+\textbf{Theorem 5.7.} A countable sequence of predense families below p can be met by a single filter containing p.\par
+\textbf{Proof.} Apply Proposition 5.6 to each family and invoke Theorem 5.4 on the downward closures. For a given index the filter contains a condition r below a member u of that family. Closure under weakening puts u itself into the filter. The converse observation is useful too. Every member of a family belongs to its downward closure by reflexivity. Hence meeting either version of a requirement is equivalent for filters. □\par
+Directedness prevented escape in \hyperlink{sec5.3}{Section 5.3}. Closure under weakening now allows us to move back from r to u. Inspecting the two Lean proofs explains why the definition of a filter needs both clauses.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem meets_refinements {A : P → Prop} (ha : ForcingFilter A)
+    (U : Set P) : Meets A (Refinements U) ↔ Meets A U := by
+  constructor
+  · rintro ⟨r, hr, u, hu, e⟩
+    exact ⟨u, ha.2.1 u r hr e, hu⟩
+  · rintro ⟨u, hu, e⟩
+    exact ⟨u, hu, u, e, le_rfl⟩
+
+theorem predense_filter (p : P) (U : Nat → Set P)
+    (hd : ∀ n, PredenseAt p (U n)) :
+    ∃ A, ForcingFilter A ∧ A p ∧ ∀ n, Meets A (U n) := by
+  obtain ⟨A, ha, hp, h⟩ :=
+    local_rasiowa p (fun n => Refinements (U n))
+      (fun n => (predense_test p (U n)).mp (hd n))
+  exact ⟨A, ha, hp, fun n =>
+    (meets_refinements ha (U n)).mp (h n)⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.8}{}\pdfbookmark[1]{5.8 Exercise. The difference between the two tests}{s5.8}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.8}\quad Exercise. The difference between the two tests\par}
+\textbf{Problem.} On the natural numbers with smaller conditions stronger, exhibit a set predense below one but not dense below one. Show that every dense family below any p is predense below p. {\small\color{sea}\hyperlink{sol5.8}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} A condition can be compatible with a strictly weaker condition.\par
+\textbf{Strategy.} Consider the singleton containing one. To refute density use zero as the condition to strengthen.\par
+\hypertarget{sol5.8}{}\textbf{Solution.} Every q below one is compatible with one, witnessed by q. But no member of the singleton lies below zero. For the general assertion let r in the dense family strengthen q. The point r lies below q and below itself, so it witnesses compatibility. Thus the implication holds and its converse fails even in a linear order. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem dense_predense {p : P} {U : Set P}
+    (h : LocalDense p U) : PredenseAt p U := by
+  intro q hq
+  obtain ⟨r, hr, e⟩ := h q hq
+  exact ⟨r, hr, r, e, le_rfl⟩
+
+theorem predense_only :
+    PredenseAt (1 : Nat) {1} ∧ ¬ LocalDense (1 : Nat) {1} := by
+  refine ⟨fun q hq => ⟨1, rfl, q, le_rfl, hq⟩, ?_⟩
+  intro h
+  obtain ⟨r, hr, hle⟩ := h 0 (Nat.zero_le _)
+  have he : r = 1 := hr
+  exact Nat.not_succ_le_zero 0 (he ▸ hle : 1 ≤ 0)
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.9}{}\pdfbookmark[1]{5.9 Changing the presentation}{s5.9}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.9}\quad Changing the presentation\par}
+Can a choice of simpler conditions leave every dense test available? Let j map a preorder Q into P. We require that j preserve and reflect the order and that every p in P have an image point below it. Call such a map a \emph{dense embedding} in the preorder sense. In a partial order, reflection would also let us recover equality from equality of images.\par
+For a family A in Q define its lift to P by taking all the weakenings of images of members of A. The image alone might omit a weaker point. This extra closure is essential.\par
+\textbf{Lemma 5.9.} Pulling the lift back to Q recovers any forcing filter A.\par
+\textbf{Proof.} If the image of q lies in the lift, there is some r in A with j r below j q. Reflection gives r below q. Weakening puts q into A. Conversely q itself provides the needed witness to membership of its image. Density of the image plays no role in this identity. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+variable {Q : Type} [Preorder Q]
+
+def DenseMap (j : Q → P) : Prop :=
+  (∀ a b, j a ≤ j b ↔ a ≤ b) ∧ ∀ p, ∃ a, j a ≤ p
+
+def LiftFamily (j : Q → P) (A : Q → Prop) (p : P) : Prop :=
+  ∃ q, A q ∧ j q ≤ p
+
+theorem recover_source {j : Q → P} (hj : DenseMap j)
+    {A : Q → Prop} (ha : ForcingFilter A) (q : Q) :
+    LiftFamily j A (j q) ↔ A q := by
+  constructor
+  · rintro ⟨r, hr, h⟩
+    exact ha.2.1 q r hr ((hj.1 r q).mp h)
+  · exact fun h => ⟨q, h, le_rfl⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.10}{}\pdfbookmark[1]{5.10 Directedness survives lifting}{s5.10}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.10}\quad Directedness survives lifting\par}
+\textbf{Proposition 5.10.} The lift of a forcing filter is a forcing filter.\par
+\textbf{Proof.} Map any member of A and use reflexivity. This proves nonemptiness. For weakening, retain the witness and compose inequalities. To handle directedness, choose witnesses a and b in A for p and q. Take a common strengthening c in A. Order preservation puts j c below both images and therefore below p and q. It belongs to the lift by reflexivity. □\par
+The proof isolates the exact use of each map property. Only preservation is used here. If we replaced the condition on the map by order preservation alone, this argument would survive but the recovery argument could fail.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem lift_filter {j : Q → P} (hj : DenseMap j)
+    {A : Q → Prop} (ha : ForcingFilter A) :
+    ForcingFilter (LiftFamily j A) := by
+  obtain ⟨a, h⟩ := ha.1
+  refine ⟨⟨j a, a, h, le_rfl⟩, ?_, ?_⟩
+  · rintro p q ⟨b, hb, e⟩ hqp
+    exact ⟨b, hb, le_trans e hqp⟩
+  · rintro p q ⟨b, hb, eb⟩ ⟨d, hd, ed⟩
+    obtain ⟨c, hc, cb, cd⟩ := ha.2.2 b d hb hd
+    exact ⟨j c, ⟨c, hc, le_rfl⟩,
+      le_trans ((hj.1 c b).mpr cb) eb,
+      le_trans ((hj.1 c d).mpr cd) ed⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.11}{}\pdfbookmark[1]{5.11 Moving a dense test}{s5.11}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.11}\quad Moving a dense test\par}
+A direct inverse image of a dense set may miss every point of Q. Instead ask for an image that refines some member of the target set. Call this translated test the pull test.\par
+\textbf{Lemma 5.11.} If U is dense in P, its pull test is dense in Q. A family meets the pull test exactly when its lift meets U.\par
+\textbf{Proof.} Given a in Q, strengthen j a to a member p of U. Use image density to choose b with j b below p. Reflection shows that b is below a. This proves density. A hit on the pull test gives a member b of the source family and a member p of U with j b below p. Interchange these two witnesses to obtain a hit by the lift. The interchange is reversible and requires no filter properties. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def PullTest (j : Q → P) (U : Set P) : Set Q :=
+  {b | ∃ p ∈ U, j b ≤ p}
+
+theorem pull_dense {j : Q → P} (hj : DenseMap j)
+    {U : Set P} (hu : DenseBelow U) :
+    DenseBelow (PullTest j U) := by
+  intro a
+  obtain ⟨p, hp, e⟩ := hu (j a)
+  obtain ⟨b, h⟩ := hj.2 p
+  exact ⟨b, ⟨p, hp, h⟩, (hj.1 b a).mp (le_trans h e)⟩
+
+omit [Preorder Q] in
+theorem pull_hit (j : Q → P) (A : Q → Prop) (U : Set P) :
+    Meets A (PullTest j U) ↔ Meets (LiftFamily j A) U := by
+  constructor
+  · rintro ⟨b, hb, p, hp, e⟩
+    exact ⟨p, ⟨b, hb, e⟩, hp⟩
+  · rintro ⟨p, ⟨b, hb, e⟩, hp⟩
+    exact ⟨b, hb, p, hp, e⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.12}{}\pdfbookmark[1]{5.12 One filter for all the translated tests}{s5.12}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.12}\quad One filter for all the translated tests\par}
+\textbf{Theorem 5.12.} Fix a dense embedding j from Q into P, a starting condition p in P and a sequence of dense sets in P. There exists a filter on Q whose lift contains p and meets every listed set. The lift is itself a filter.\par
+\textbf{Proof.} Start by choosing a with j a below p. Translate the sequence by Lemma 5.11 and apply \hyperlink{sec3.10}{Section 3.10} in Q at a. Call the resulting filter A. Its lift contains p by the initial choice. Proposition 5.10 gives the filter laws and the hit equivalence in Lemma 5.11 applies at every index. □\par
+The witnesses for different requirements can be unrelated. The same source filter supplies all of them. The proof uses the dense embedding to choose an initial point and to make each translated request dense, two logically separate steps.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem lift_through {j : Q → P} (hj : DenseMap j)
+    (p : P) (U : Nat → Set P) (hd : ∀ n, DenseBelow (U n)) :
+    ∃ A, ForcingFilter A ∧ ForcingFilter (LiftFamily j A) ∧
+      LiftFamily j A p ∧ ∀ n, Meets (LiftFamily j A) (U n) := by
+  obtain ⟨a, e⟩ := hj.2 p
+  obtain ⟨A, ha, h, hm⟩ := rasiowa_sikorski a
+    (fun n => PullTest j (U n)) (fun n => pull_dense hj (hd n))
+  exact ⟨A, ha, lift_filter hj ha, ⟨a, h, e⟩,
+    fun n => (pull_hit j A (U n)).mp (hm n)⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.13}{}\pdfbookmark[1]{5.13 Exercise. Failure of the direct inverse image}{s5.13}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.13}\quad Exercise. Failure of the direct inverse image\par}
+\textbf{Problem.} Order the natural numbers in reverse. Embed them by doubling. Prove that the image is dense and that the odd numbers are dense, but that the direct inverse image of the odd numbers is empty. {\small\color{sea}\hyperlink{sol5.13}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} Density in the reversed order asks for an arbitrarily large witness in the usual arithmetic order.\par
+\textbf{Strategy.} Starting at n, try the witnesses 2n and 2n+1. For the direct inverse image compare parity.\par
+\hypertarget{sol5.13}{}\textbf{Solution.} Doubling preserves and reflects ordinary order, hence also its reverse. Both proposed witnesses are at least n. The first is even and belongs to the image. The second is odd. Equality of an even and an odd natural number is impossible. The pull test from \hyperlink{sec5.11}{Section 5.11} still works. For example each positive even number refines the preceding odd number in this order. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def twiceDual (n : OrderDual Nat) : OrderDual Nat :=
+  OrderDual.toDual (2 * OrderDual.ofDual n)
+
+def oddDual : Set (OrderDual Nat) :=
+  {n | ∃ k : Nat, OrderDual.ofDual n = 2*k + 1}
+
+theorem doubling_dense : DenseMap twiceDual := by
+  constructor
+  · intro a b
+    change 2 * OrderDual.ofDual b ≤ 2 * OrderDual.ofDual a ↔
+      OrderDual.ofDual b ≤ OrderDual.ofDual a
+    omega
+  · intro p
+    refine ⟨p, ?_⟩
+    change OrderDual.ofDual p ≤ 2 * OrderDual.ofDual p
+    omega
+
+theorem odd_test : DenseBelow oddDual ∧
+    ∀ n, twiceDual n ∉ oddDual := by
+  constructor
+  · intro p
+    let n := OrderDual.ofDual p
+    refine ⟨OrderDual.toDual (2*n+1), ⟨n, rfl⟩, ?_⟩
+    change n ≤ 2*n+1
+    omega
+  · rintro n ⟨k, h⟩
+    change 2 * OrderDual.ofDual n = 2*k+1 at h
+    omega
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.14}{}\pdfbookmark[1]{5.14 A condition inside the filter}{s5.14}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.14}\quad A condition inside the filter\par}
+Let B be a forcing filter in P. Its trace on Q consists of the q for which j q belongs to B. Density of the range gives an image point below each member p of B. Will the point itself belong to B? The filter laws permit us to move upward from p. The direction we want here is downward.\par
+Say that the image is \emph{cofinal inside B toward stronger conditions} if every p in B has an image below it in B. We use the short predicate Inside for this property.\par
+\textbf{Proposition 5.14.} The lift of the trace equals B precisely when this internal refinement property holds.\par
+\textbf{Proof.} If the lift recovers B, membership of p in B gives a witness q to membership in the lift. The two parts of the witness are exactly the desired refinement. Conversely the internal refinement property puts every member of B in the lift. The opposite inclusion uses closure of B under weakening. The equivalence is pointwise and uses no choice of witnesses simultaneously. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def TraceFamily (j : Q → P) (B : P → Prop) (q : Q) : Prop :=
+  B (j q)
+
+def Inside (j : Q → P) (B : P → Prop) : Prop :=
+  ∀ p, B p → ∃ q, B (j q) ∧ j q ≤ p
+
+omit [Preorder Q] in
+theorem lift_trace (j : Q → P) {B : P → Prop}
+    (hb : ForcingFilter B) :
+    (∀ p, LiftFamily j (TraceFamily j B) p ↔ B p) ↔
+      Inside j B := by
+  constructor
+  · exact fun h p hp => (h p).mpr hp
+  · intro h p
+    constructor
+    · rintro ⟨q, hq, e⟩
+      exact hb.2.1 p (j q) hq e
+    · exact h p
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.15}{}\pdfbookmark[1]{5.15 Directedness of the trace}{s5.15}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.15}\quad Directedness of the trace\par}
+\textbf{Theorem 5.15.} For a dense embedding, internal refinement implies that the trace of B is a forcing filter in Q.\par
+\textbf{Proof.} Start at any member of B and refine internally. This proves nonemptiness. Preservation of the order and weakening in B give weakening of the trace. Now take two trace members a and b. Find a common strengthening p of their images inside B. Refine p internally once more to obtain j c in B. Reflection of order shows that c lies below both a and b, exactly as required. □\par
+In the formal proof the two uses of the same hypothesis are separated by the closure argument. The first use would suffice for a single point in the trace. Directedness needs a witness below the particular p supplied by the filter.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem trace_filter {j : Q → P} (hj : DenseMap j)
+    {B : P → Prop} (hb : ForcingFilter B) (h : Inside j B) :
+    ForcingFilter (TraceFamily j B) := by
+  obtain ⟨p, hp⟩ := hb.1
+  obtain ⟨a, ha, _⟩ := h p hp
+  refine ⟨⟨a, ha⟩, ?_, ?_⟩
+  · intro b c hc e
+    exact hb.2.1 (j b) (j c) hc ((hj.1 c b).mpr e)
+  · intro b c h₁ h₂
+    obtain ⟨r, hr, eb, ec⟩ := hb.2.2 (j b) (j c) h₁ h₂
+    obtain ⟨d, hd, e⟩ := h r hr
+    exact ⟨d, hd, (hj.1 d b).mp (le_trans e eb),
+      (hj.1 d c).mp (le_trans e ec)⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.16}{}\pdfbookmark[1]{5.16 Exercise. A dense image can miss the filter}{s5.16}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.16}\quad Exercise. A dense image can miss the filter\par}
+\textbf{Problem.} Produce a dense embedding and a forcing filter whose trace is empty. {\small\color{sea}\hyperlink{sol5.16}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} Use the filter containing only the weakest condition. Arrange that it is absent from the image.\par
+\textbf{Strategy.} Shift the reversed natural numbers by one. Reuse the filter at zero from \hyperlink{sec4.9}{Section 4.9}.\par
+\hypertarget{sol5.16}{}\textbf{Solution.} The successor function preserves and reflects both the ordinary and the reversed inequalities. Its value at n is stronger than n in the reversed order, so its image is dense. A successor can never equal zero. Thus the trace of the filter at zero has no members and, in particular, it cannot be a filter. This also explains why image density alone cannot prove the conclusion of Theorem 5.15. □\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def shiftDual (n : OrderDual Nat) : OrderDual Nat :=
+  OrderDual.toDual (OrderDual.ofDual n + 1)
+
+theorem shift_dense : DenseMap shiftDual := by
+  constructor
+  · intro a b
+    change OrderDual.ofDual b + 1 ≤ OrderDual.ofDual a + 1 ↔
+      OrderDual.ofDual b ≤ OrderDual.ofDual a
+    omega
+  · intro p
+    exact ⟨p, Nat.le_succ (OrderDual.ofDual p)⟩
+
+theorem trace_empty :
+    ForcingFilter atZero ∧ (∀ n, ¬ TraceFamily shiftDual atZero n) ∧
+    ¬ ForcingFilter (TraceFamily shiftDual atZero) := by
+  have empty (n : OrderDual Nat) : ¬ TraceFamily shiftDual atZero n :=
+    Nat.succ_ne_zero (OrderDual.ofDual n)
+  refine ⟨zero_generic.1, empty, ?_⟩
+  rintro ⟨⟨n, hn⟩, _⟩
+  exact empty n hn
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.17}{}\pdfbookmark[1]{5.17 A sufficient list of tests}{s5.17}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.17}\quad A sufficient list of tests\par}
+For each p ask for a point incompatible with p or an image point below p. This request is dense. At a compatible condition form a common strengthening and then refine it into the image. At an incompatible condition no change is necessary.\par
+\textbf{Theorem 5.17.} A filter meeting all these requests has the internal refinement property.\par
+\textbf{Proof.} For a member p of the filter take a hit on its request. The incompatible alternative is impossible because two filter members have a common strengthening. The other alternative gives exactly the desired image in the filter. □\par
+There is one request per target condition. When the target is uncountable the preceding countable existence theorem does not by itself provide all those hits.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def ImageBelow (j : Q → P) (p : P) : Set P :=
+  {r | r ≤ p ∧ ∃ q, j q = r}
+
+theorem image_request {j : Q → P} (hj : DenseMap j) (p : P) :
+    DenseBelow (EscapeSet p (ImageBelow j p)) := by
+  apply (escape_test p _).mpr
+  intro r hr
+  obtain ⟨q, hq⟩ := hj.2 r
+  exact ⟨j q, ⟨le_trans hq hr, q, rfl⟩, hq⟩
+
+omit [Preorder Q] in
+theorem hits_inside (j : Q → P) {B : P → Prop}
+    (hb : ForcingFilter B)
+    (hits : ∀ p, Meets B (EscapeSet p (ImageBelow j p))) :
+    Inside j B := by
+  intro p hp
+  obtain ⟨r, hr, h, q, e⟩ :=
+    (no_escape hb hp (ImageBelow j p)).mp (hits p)
+  exact ⟨q, e.symm ▸ hr, le_trans (le_of_eq e) h⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec5.18}{}\pdfbookmark[1]{5.18 Recovering a filter on a countable target}{s5.18}
+\topline{5. Local density and dense embeddings}
+{\Large\bfseries{\sffamily\color{sea} 5.18}\quad Recovering a filter on a countable target\par}
+\textbf{Theorem 5.18.} Suppose target conditions have a specified encoding by natural numbers. For a dense embedding and a starting point p, some forcing filter B contains p, has a filter as its trace, and is recovered by lifting that trace.\par
+\textbf{Proof.} Index the requests of \hyperlink{sec5.17}{Section 5.17} by the target conditions. Their density and the code theorem in \hyperlink{sec4.8}{Section 4.8} supply a single filter through p with all the required hits. Apply \hyperlink{sec5.17}{Section 5.17} to get internal refinement. The trace is a filter by \hyperlink{sec5.15}{Section 5.15}. \hyperlink{sec5.14}{Section 5.14} gives the final pointwise equivalence. □\par
+The encoding is external and concerns conditions. A separate list of formulas, names or subsets need not come with it. Neither direction of transport proves that such a list is available inside a model.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem coded_trace [Encodable P] {j : Q → P} (hj : DenseMap j)
+    (p : P) :
+    ∃ B, ForcingFilter B ∧ B p ∧ ForcingFilter (TraceFamily j B) ∧
+      ∀ r, LiftFamily j (TraceFamily j B) r ↔ B r := by
+  obtain ⟨B, hb, hp, hall⟩ :=
+    direct_for_codes (fun r => EscapeSet r (ImageBelow j r)) p
+      (image_request hj)
+  have h := hits_inside j hb hall
+  exact ⟨B, hb, hp, trace_filter hj hb h, (lift_trace j hb).mpr h⟩
+\end{Verbatim}
+\bottomline
 \topline{REFERENCES AND NOTATION}
 {\Large\bfseries Reading the formal arguments\par}
 {\large\bfseries Conventions\par}
@@ -1237,6 +1720,7 @@ The order points toward weaker information. In \texttt{Extends q p}, the stronge
 \textbf{Existence.} Sections 2.3–2.6 choose responses and read their limit. Section 2.7 explains why the family of requirements must be specified. Section 2.10 turns the branch into a filter.\par
 \textbf{Reconstruction.} Sections 3.1–3.4 use directedness, unbounded lengths and weakening separately. The stopped filter in 3.5 tests the length hypothesis. Sections 3.8–3.10 translate the order convention to Mathlib.\par
 \textbf{External lists.} Sections 4.2–4.5 distinguish coverage and accuracy. Section 4.8 encodes the requests and Section 4.13 combines existence with avoidance. For the limits of the model analogy, compare the diagonal argument in 4.11 with the two-branch example in 4.12.\par
+\textbf{Local tests.} Use 5.2 to turn a local request into a dense set, 5.6 to handle predense families and 5.11 to move a request along a dense embedding. The examples in 5.5 and 5.13 show why the two translations matter.\par
 {\large\bfseries Further reading\par}
 \href{https://karagila.org/files/Forcing-2023.pdf}{\textbf{Asaf Karagila, \emph{Lecture Notes: Forcing \& Symmetric Extensions}.}} Sections 2.1–2.2 address names and generic models. Section 3.1 places Cohen forcing in that setting. Our coordinate test does not yet interpret arbitrary formulas.\par
 \href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/Ideal.lean}{\textbf{Mathlib, \texttt{Mathlib.Order.Ideal}.}} The section on cofinal families supplies the ideal construction and the two membership results used in Section 3.10. Compare the direction of the inequalities before using the construction.

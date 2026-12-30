@@ -2,7 +2,7 @@
 
 ## Baseline and scope
 
-The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This is a draft with four opening chapters, not a result about the consistency of set theory. The separate F8 study edition is unchanged.
+The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This is a draft with five opening chapters, not a result about the consistency of set theory. The separate F8 study edition is unchanged.
 
 ## Proposed allocation
 
@@ -15,7 +15,7 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 | 2. Meeting countably many requests | 1 | Construct a branch and its filter | 22 |
 | 3. Recovering a branch from a filter | 1–2 | Prove representation and dualize the order | 22 |
 | 4. External enumerations | 3 | Separate the ambient count from the model's count | 24 |
-| 5. Dense embeddings | 3 | Transport filters along dense maps | 26 |
+| 5. Local density and dense embeddings | 3–4 | Transport filters along dense maps | 26 |
 | 6. Names and well-founded recursion | 4 | Build the hierarchy and evaluate names | 34 |
 | 7. Check names and the generic object | 6 | Recover the old universe and the generic filter | 24 |
 | 8. Atomic forcing | 5–7 | Organize the simultaneous induction | 34 |
@@ -48,8 +48,14 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 | 4.6–4.8 | Empty and repeated entries, encoded types, a second proof under density | empty_family, repeat_entry, empty_entry, roster_exact, generic_for_codes, direct_for_codes |
 | 4.9–4.10 | An extra positive entry breaks the converse in the dual natural order | positive_dense, zero_generic, extra_slot |
 | 4.11–4.13 | Diagonal obstruction, an external enumeration, escape from all named branches | diagonal_fresh, no_closed_listing, constant_closure, outside_exact, outside_only, fresh_over, generic_outside |
+| 5.1–5.4 | Globalize local requirements by excluding incompatible conditions | escape_test, no_escape, local_rasiowa |
+| 5.5–5.8 | Separate density and predensity and construct a filter meeting predense families | outside_fails, predense_test, predense_filter, predense_only |
+| 5.9–5.13 | Lift a filter and transfer dense tests without assuming openness | recover_source, lift_filter, pull_dense, pull_hit, lift_through, doubling_dense, odd_test |
+| 5.14–5.18 | Characterize internal refinement and recover a filter on an externally coded target | lift_trace, trace_filter, shift_dense, trace_empty, image_request, hits_inside, coded_trace |
 
-The ten exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9 and 4.12 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 92 tasks in the current text. The 124 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
+The fourteen exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13 and 5.16 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 123 tasks in the current text. The 165 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
+
+The last chapter uses its own explicit order arguments. Sections 5.1–5.8 only require a preorder. The counterexamples use the natural numbers with both order conventions. The existence result in 5.18 assumes an encoding for target conditions. It gives no enumeration of the power set of the preorder.
 
 ## Sources
 

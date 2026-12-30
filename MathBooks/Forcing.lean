@@ -1631,4 +1631,686 @@ theorem generic_outside (p : Condition) {R : Set Requirement}
     exact hh n
   exact ⟨x, hp, hg, fresh_over hg avoid⟩
 
+/-!
+## 5. Local density and dense embeddings
+
+### 5.1  A promise made below one condition
+
+A condition p may already decide the first bit of a new branch.
+What use is a requirement that can only be met by changing that
+bit? We need a test that pays attention to our starting point.
+Throughout this chapter a smaller condition carries more information,
+as in Section 3.8. The cone below p consists of all q with q ≤ p.
+
+A set U is *dense below p* if every q in that cone has a stronger
+member of U. The witness need not be unique. Two conditions
+are *compatible* if they have a common strengthening. The local
+hypothesis says nothing about a condition incompatible with p.
+
+**Lemma 5.1.** A globally dense set is dense below every p.
+Local density persists when the starting point is strengthened.
+
+**Proof.** In the first claim apply global density at q.
+For the second, if r is below q and q is below p, transitivity
+puts r below p. The witness supplied there already extends r.
+Lean discards one unused cone hypothesis in the first argument
+and composes two order proofs in the second. □
+-/
+
+def LocalDense (p : P) (U : Set P) : Prop :=
+  ∀ q, q ≤ p → ∃ r ∈ U, r ≤ q
+
+def Joint (p q : P) : Prop := ∃ r, r ≤ p ∧ r ≤ q
+
+theorem global_local {U : Set P} (d : DenseBelow U) (p : P) :
+    LocalDense p U := fun q _ => d q
+
+theorem local_strengthen_base {U : Set P} {p q : P}
+    (d : LocalDense p U) (h : q ≤ p) : LocalDense q U :=
+  fun _ hr => d _ (le_trans hr h)
+
+/-!
+### 5.2  Making a local requirement global
+
+Simply adjoining every point outside the cone is dangerous.
+A point outside it may still be compatible with p. A filter
+through p could use that point to satisfy the enlarged request
+and give no witness in U. Instead adjoin only points
+incompatible with p. Write this enlarged set as the escape set.
+
+**Lemma 5.2.** The escape set is dense everywhere if and only
+if U is dense below p.
+
+**Proof.** Given any q compatible with p, choose a common
+strengthening t. Apply local density at t and follow the
+order back to q. If q is incompatible with p, q itself meets
+the enlarged request. Conversely start at q below p and use
+global density of the escape set. A witness r below q lies
+below p, so r witnesses its own compatibility with p. It must
+belong to U. The case split uses classical logic, while the
+reverse implication only uses the witness. □
+-/
+
+def EscapeSet (p : P) (U : Set P) : Set P :=
+  {q | q ∈ U ∨ ¬ Joint q p}
+
+theorem escape_test (p : P) (U : Set P) :
+    DenseBelow (EscapeSet p U) ↔ LocalDense p U := by
+  constructor
+  · intro d q hq
+    obtain ⟨r, hr, h⟩ := d q
+    exact ⟨r, Or.resolve_right hr
+      (fun bad => bad ⟨r, le_rfl, le_trans h hq⟩), h⟩
+  · intro d q
+    by_cases h : Joint q p
+    · obtain ⟨t, hq, hp⟩ := h
+      obtain ⟨r, hr, ht⟩ := d t hp
+      exact ⟨r, Or.inl hr, le_trans ht hq⟩
+    · exact ⟨q, Or.inr h, le_rfl⟩
+
+/-!
+### 5.3  Why a filter cannot escape
+
+A filter need only contain some member of a requested set.
+It need not contain the particular witness we used when proving
+density. We must therefore exclude every unwanted witness.
+
+**Lemma 5.3.** If a filter A contains p, then A meets the
+escape set exactly when A meets U.
+
+**Proof.** Let q in A meet the enlarged request. Directedness
+gives an r in A below both q and p. Forget membership of r.
+What remains proves compatibility, eliminating the extra
+alternative. Thus the same q meets U. The reverse implication
+uses the inclusion of U in its enlargement. □
+
+The definition of a hit in Section 4.1 uses a predicate for A and
+membership notation for U. Their types differ in the source,
+but a witness to the hit carries both pieces of evidence.
+-/
+
+theorem filter_joint {A : P → Prop} (ha : ForcingFilter A)
+    {p q : P} (hp : A p) (hq : A q) : Joint p q := by
+  obtain ⟨r, _, rp, rq⟩ := ha.2.2 p q hp hq
+  exact ⟨r, rp, rq⟩
+
+theorem no_escape {A : P → Prop} (ha : ForcingFilter A)
+    {p : P} (hp : A p) (U : Set P) :
+    Meets A (EscapeSet p U) ↔ Meets A U := by
+  constructor
+  · rintro ⟨q, hq, h | h⟩
+    · exact ⟨q, hq, h⟩
+    · exact False.elim (h (filter_joint ha hq hp))
+  · rintro ⟨q, hq, h⟩
+    exact ⟨q, hq, Or.inl h⟩
+
+/-!
+### 5.4  Local Rasiowa–Sikorski
+
+**Theorem 5.4.** For a sequence of sets dense below p there
+is a single forcing filter through p meeting every set.
+
+**Proof.** Replace each set by its escape set. Lemma 5.2
+gives a sequence of globally dense sets in the same preorder.
+Apply Section 3.10 with the original starting point p.
+For each index use Lemma 5.3 on the resulting filter. This
+gives the original requirements simultaneously. □
+
+Observe the order of the quantifiers. We construct one filter
+before asking for the index. The earlier theorem takes a
+sequence enumerated in the universe where we perform the
+construction. An assertion about a model's internal cardinals
+cannot replace that enumeration. Later we will need to specify
+the universe from which a list of dense sets is obtained.
+-/
+
+theorem local_rasiowa (p : P) (U : Nat → Set P)
+    (hd : ∀ n, LocalDense p (U n)) :
+    ∃ A, ForcingFilter A ∧ A p ∧ ∀ n, Meets A (U n) := by
+  obtain ⟨A, ha, hp, hall⟩ :=
+    rasiowa_sikorski p (fun n => EscapeSet p (U n))
+      (fun n => (escape_test p (U n)).mpr (hd n))
+  exact ⟨A, ha, hp, fun n =>
+    (no_escape ha hp (U n)).mp (hall n)⟩
+
+/-!
+### 5.5  Exercise. Outside is too large
+
+**Problem.** On the natural numbers in their usual order,
+take p equal to one, and U containing only zero. Find a
+forcing filter through p that meets the complement of the cone
+but misses U. Verify that U is even globally dense.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Closure under weakening goes toward
+larger numbers.
+
+**Strategy.** Try all numbers at least one. Find the same
+common strengthening for every pair in this family.
+
+**Solution.** Zero is below every natural number. The family
+of positive numbers contains one, is closed upward and admits
+one as a common strengthening. It contains two, which is outside
+the cone, but omits zero. Two is compatible with one, since one
+itself is below both. Adjoining the whole complement would let
+the filter pass the test for the wrong reason. □
+-/
+
+def PositiveCone (n : Nat) : Prop := 1 ≤ n
+
+theorem outside_fails :
+    DenseBelow ({0} : Set Nat) ∧ ForcingFilter PositiveCone ∧
+    PositiveCone 1 ∧ Meets PositiveCone {n | ¬ n ≤ 1} ∧
+    ¬ Meets PositiveCone {0} ∧ Joint (2 : Nat) 1 := by
+  have hf : ForcingFilter PositiveCone :=
+    ⟨⟨1, le_rfl⟩, fun _ _ h e => le_trans h e,
+      fun _ _ h k => ⟨1, le_rfl, h, k⟩⟩
+  refine ⟨fun n => ⟨0, rfl, Nat.zero_le n⟩, hf, le_rfl,
+    ⟨2, show 1 ≤ 2 by decide, show ¬ 2 ≤ 1 by decide⟩, ?_,
+    ⟨1, by decide, le_rfl⟩⟩
+  rintro ⟨n, hn, h⟩
+  have he : n = 0 := h
+  exact Nat.not_succ_le_zero 0 (he ▸ hn : 1 ≤ 0)
+
+/-!
+### 5.6  Predensity
+
+For many arguments a refinement of a member of U suffices.
+Call the set of all such refinements its *downward closure*.
+A family is *predense below p* if every condition below p
+is compatible with at least one member of the family.
+
+**Proposition 5.6.** A family is predense below p exactly when
+its downward closure is dense below p.
+
+**Proof.** For each q below p choose a member u of the family
+compatible with q. A common strengthening r belongs to the
+downward closure and lies below q. Conversely a point r of the
+downward closure below q comes with some u above it in U.
+Use r as the joint witness for q and u. Only the order of
+the witnesses changes. □
+-/
+
+def Refinements (U : Set P) : Set P :=
+  {r | ∃ u ∈ U, r ≤ u}
+
+def PredenseAt (p : P) (U : Set P) : Prop :=
+  ∀ q, q ≤ p → ∃ u ∈ U, Joint q u
+
+theorem predense_test (p : P) (U : Set P) :
+    PredenseAt p U ↔ LocalDense p (Refinements U) := by
+  constructor
+  · intro h q hq
+    obtain ⟨u, hu, r, hr, e⟩ := h q hq
+    exact ⟨r, ⟨u, hu, e⟩, hr⟩
+  · intro h q hq
+    obtain ⟨r, ⟨u, hu, e⟩, hr⟩ := h q hq
+    exact ⟨u, hu, r, hr, e⟩
+
+/-!
+### 5.7  Countably many predense families
+
+**Theorem 5.7.** A countable sequence of predense families
+below p can be met by a single filter containing p.
+
+**Proof.** Apply Proposition 5.6 to each family and invoke
+Theorem 5.4 on the downward closures. For a given index the
+filter contains a condition r below a member u of that family.
+Closure under weakening puts u itself into the filter. The
+converse observation is useful too. Every member of a family
+belongs to its downward closure by reflexivity. Hence meeting
+either version of a requirement is equivalent for filters. □
+
+Directedness prevented escape in Section 5.3. Closure under
+weakening now allows us to move back from r to u. Inspecting
+the two Lean proofs explains why the definition of a filter
+needs both clauses.
+-/
+
+theorem meets_refinements {A : P → Prop} (ha : ForcingFilter A)
+    (U : Set P) : Meets A (Refinements U) ↔ Meets A U := by
+  constructor
+  · rintro ⟨r, hr, u, hu, e⟩
+    exact ⟨u, ha.2.1 u r hr e, hu⟩
+  · rintro ⟨u, hu, e⟩
+    exact ⟨u, hu, u, e, le_rfl⟩
+
+theorem predense_filter (p : P) (U : Nat → Set P)
+    (hd : ∀ n, PredenseAt p (U n)) :
+    ∃ A, ForcingFilter A ∧ A p ∧ ∀ n, Meets A (U n) := by
+  obtain ⟨A, ha, hp, h⟩ :=
+    local_rasiowa p (fun n => Refinements (U n))
+      (fun n => (predense_test p (U n)).mp (hd n))
+  exact ⟨A, ha, hp, fun n =>
+    (meets_refinements ha (U n)).mp (h n)⟩
+
+/-!
+### 5.8  Exercise. The difference between the two tests
+
+**Problem.** On the natural numbers with smaller conditions
+stronger, exhibit a set predense below one but not dense
+below one. Show that every dense family below any p is
+predense below p.
+
+**Difficulty.** ★★
+
+**Conceptual hint.** A condition can be compatible with a
+strictly weaker condition.
+
+**Strategy.** Consider the singleton containing one. To
+refute density use zero as the condition to strengthen.
+
+**Solution.** Every q below one is compatible with one,
+witnessed by q. But no member of the singleton lies below
+zero. For the general assertion let r in the dense family
+strengthen q. The point r lies below q and below itself,
+so it witnesses compatibility. Thus the implication holds
+and its converse fails even in a linear order. □
+-/
+
+theorem dense_predense {p : P} {U : Set P}
+    (h : LocalDense p U) : PredenseAt p U := by
+  intro q hq
+  obtain ⟨r, hr, e⟩ := h q hq
+  exact ⟨r, hr, r, e, le_rfl⟩
+
+theorem predense_only :
+    PredenseAt (1 : Nat) {1} ∧ ¬ LocalDense (1 : Nat) {1} := by
+  refine ⟨fun q hq => ⟨1, rfl, q, le_rfl, hq⟩, ?_⟩
+  intro h
+  obtain ⟨r, hr, hle⟩ := h 0 (Nat.zero_le _)
+  have he : r = 1 := hr
+  exact Nat.not_succ_le_zero 0 (he ▸ hle : 1 ≤ 0)
+
+/-!
+### 5.9  Changing the presentation
+
+Can a choice of simpler conditions leave every dense test
+available? Let j map a preorder Q into P. We require that
+j preserve and reflect the order and that every p in P have
+an image point below it. Call such a map a *dense embedding*
+in the preorder sense. In a partial order, reflection would
+also let us recover equality from equality of images.
+
+For a family A in Q define its lift to P by taking all the
+weakenings of images of members of A. The image alone might
+omit a weaker point. This extra closure is essential.
+
+**Lemma 5.9.** Pulling the lift back to Q recovers any
+forcing filter A.
+
+**Proof.** If the image of q lies in the lift, there is some
+r in A with j r below j q. Reflection gives r below q.
+Weakening puts q into A. Conversely q itself provides the
+needed witness to membership of its image. Density of the
+image plays no role in this identity. □
+-/
+
+variable {Q : Type} [Preorder Q]
+
+def DenseMap (j : Q → P) : Prop :=
+  (∀ a b, j a ≤ j b ↔ a ≤ b) ∧ ∀ p, ∃ a, j a ≤ p
+
+def LiftFamily (j : Q → P) (A : Q → Prop) (p : P) : Prop :=
+  ∃ q, A q ∧ j q ≤ p
+
+theorem recover_source {j : Q → P} (hj : DenseMap j)
+    {A : Q → Prop} (ha : ForcingFilter A) (q : Q) :
+    LiftFamily j A (j q) ↔ A q := by
+  constructor
+  · rintro ⟨r, hr, h⟩
+    exact ha.2.1 q r hr ((hj.1 r q).mp h)
+  · exact fun h => ⟨q, h, le_rfl⟩
+
+/-!
+### 5.10  Directedness survives lifting
+
+**Proposition 5.10.** The lift of a forcing filter is a
+forcing filter.
+
+**Proof.** Map any member of A and use reflexivity. This
+proves nonemptiness. For weakening, retain the witness and
+compose inequalities. To handle directedness, choose witnesses
+a and b in A for p and q. Take a common strengthening c in A.
+Order preservation puts j c below both images and therefore
+below p and q. It belongs to the lift by reflexivity. □
+
+The proof isolates the exact use of each map property.
+Only preservation is used here. If we replaced the condition
+on the map by order preservation alone, this argument would
+survive but the recovery argument could fail.
+-/
+
+theorem lift_filter {j : Q → P} (hj : DenseMap j)
+    {A : Q → Prop} (ha : ForcingFilter A) :
+    ForcingFilter (LiftFamily j A) := by
+  obtain ⟨a, h⟩ := ha.1
+  refine ⟨⟨j a, a, h, le_rfl⟩, ?_, ?_⟩
+  · rintro p q ⟨b, hb, e⟩ hqp
+    exact ⟨b, hb, le_trans e hqp⟩
+  · rintro p q ⟨b, hb, eb⟩ ⟨d, hd, ed⟩
+    obtain ⟨c, hc, cb, cd⟩ := ha.2.2 b d hb hd
+    exact ⟨j c, ⟨c, hc, le_rfl⟩,
+      le_trans ((hj.1 c b).mpr cb) eb,
+      le_trans ((hj.1 c d).mpr cd) ed⟩
+
+/-!
+### 5.11  Moving a dense test
+
+A direct inverse image of a dense set may miss every point
+of Q. Instead ask for an image that refines some member
+of the target set. Call this translated test the pull test.
+
+**Lemma 5.11.** If U is dense in P, its pull test is dense
+in Q. A family meets the pull test exactly when its lift
+meets U.
+
+**Proof.** Given a in Q, strengthen j a to a member p of U.
+Use image density to choose b with j b below p. Reflection
+shows that b is below a. This proves density. A hit on the
+pull test gives a member b of the source family and a member
+p of U with j b below p. Interchange these two witnesses to
+obtain a hit by the lift. The interchange is reversible and
+requires no filter properties. □
+-/
+
+def PullTest (j : Q → P) (U : Set P) : Set Q :=
+  {b | ∃ p ∈ U, j b ≤ p}
+
+theorem pull_dense {j : Q → P} (hj : DenseMap j)
+    {U : Set P} (hu : DenseBelow U) :
+    DenseBelow (PullTest j U) := by
+  intro a
+  obtain ⟨p, hp, e⟩ := hu (j a)
+  obtain ⟨b, h⟩ := hj.2 p
+  exact ⟨b, ⟨p, hp, h⟩, (hj.1 b a).mp (le_trans h e)⟩
+
+omit [Preorder Q] in
+theorem pull_hit (j : Q → P) (A : Q → Prop) (U : Set P) :
+    Meets A (PullTest j U) ↔ Meets (LiftFamily j A) U := by
+  constructor
+  · rintro ⟨b, hb, p, hp, e⟩
+    exact ⟨p, ⟨b, hb, e⟩, hp⟩
+  · rintro ⟨p, ⟨b, hb, e⟩, hp⟩
+    exact ⟨b, hb, p, hp, e⟩
+
+/-!
+### 5.12  One filter for all the translated tests
+
+**Theorem 5.12.** Fix a dense embedding j from Q into P,
+a starting condition p in P and a sequence of dense sets in P.
+There exists a filter on Q whose lift contains p and meets
+every listed set. The lift is itself a filter.
+
+**Proof.** Start by choosing a with j a below p. Translate
+the sequence by Lemma 5.11 and apply Section 3.10 in Q at a.
+Call the resulting filter A. Its lift contains p by the
+initial choice. Proposition 5.10 gives the filter laws and
+the hit equivalence in Lemma 5.11 applies at every index. □
+
+The witnesses for different requirements can be unrelated.
+The same source filter supplies all of them. The proof uses
+the dense embedding to choose an initial point and to make
+each translated request dense, two logically separate steps.
+-/
+
+theorem lift_through {j : Q → P} (hj : DenseMap j)
+    (p : P) (U : Nat → Set P) (hd : ∀ n, DenseBelow (U n)) :
+    ∃ A, ForcingFilter A ∧ ForcingFilter (LiftFamily j A) ∧
+      LiftFamily j A p ∧ ∀ n, Meets (LiftFamily j A) (U n) := by
+  obtain ⟨a, e⟩ := hj.2 p
+  obtain ⟨A, ha, h, hm⟩ := rasiowa_sikorski a
+    (fun n => PullTest j (U n)) (fun n => pull_dense hj (hd n))
+  exact ⟨A, ha, lift_filter hj ha, ⟨a, h, e⟩,
+    fun n => (pull_hit j A (U n)).mp (hm n)⟩
+
+/-!
+### 5.13  Exercise. Failure of the direct inverse image
+
+**Problem.** Order the natural numbers in reverse. Embed
+them by doubling. Prove that the image is dense and that
+the odd numbers are dense, but that the direct inverse image
+of the odd numbers is empty.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Density in the reversed order asks for
+an arbitrarily large witness in the usual arithmetic order.
+
+**Strategy.** Starting at n, try the witnesses 2n and 2n+1.
+For the direct inverse image compare parity.
+
+**Solution.** Doubling preserves and reflects ordinary order,
+hence also its reverse. Both proposed witnesses are at least
+n. The first is even and belongs to the image. The second is
+odd. Equality of an even and an odd natural number is
+impossible. The pull test from Section 5.11 still works.
+For example each positive even number refines the preceding
+odd number in this order. □
+-/
+
+def twiceDual (n : OrderDual Nat) : OrderDual Nat :=
+  OrderDual.toDual (2 * OrderDual.ofDual n)
+
+def oddDual : Set (OrderDual Nat) :=
+  {n | ∃ k : Nat, OrderDual.ofDual n = 2*k + 1}
+
+theorem doubling_dense : DenseMap twiceDual := by
+  constructor
+  · intro a b
+    change 2 * OrderDual.ofDual b ≤ 2 * OrderDual.ofDual a ↔
+      OrderDual.ofDual b ≤ OrderDual.ofDual a
+    omega
+  · intro p
+    refine ⟨p, ?_⟩
+    change OrderDual.ofDual p ≤ 2 * OrderDual.ofDual p
+    omega
+
+theorem odd_test : DenseBelow oddDual ∧
+    ∀ n, twiceDual n ∉ oddDual := by
+  constructor
+  · intro p
+    let n := OrderDual.ofDual p
+    refine ⟨OrderDual.toDual (2*n+1), ⟨n, rfl⟩, ?_⟩
+    change n ≤ 2*n+1
+    omega
+  · rintro n ⟨k, h⟩
+    change 2 * OrderDual.ofDual n = 2*k+1 at h
+    omega
+
+/-!
+### 5.14  A condition inside the filter
+
+Let B be a forcing filter in P. Its trace on Q consists of
+the q for which j q belongs to B. Density of the range gives
+an image point below each member p of B. Will the point itself
+belong to B? The filter laws permit us to move upward from p.
+The direction we want here is downward.
+
+Say that the image is *cofinal inside B toward stronger
+conditions* if every p in B has an image below it in B.
+We use the short predicate Inside for this property.
+
+**Proposition 5.14.** The lift of the trace equals B precisely
+when this internal refinement property holds.
+
+**Proof.** If the lift recovers B, membership of p in B gives
+a witness q to membership in the lift. The two parts of the
+witness are exactly the desired refinement. Conversely the
+internal refinement property puts every member of B in the
+lift. The opposite inclusion uses closure of B under weakening.
+The equivalence is pointwise and uses no choice of witnesses
+simultaneously. □
+-/
+
+def TraceFamily (j : Q → P) (B : P → Prop) (q : Q) : Prop :=
+  B (j q)
+
+def Inside (j : Q → P) (B : P → Prop) : Prop :=
+  ∀ p, B p → ∃ q, B (j q) ∧ j q ≤ p
+
+omit [Preorder Q] in
+theorem lift_trace (j : Q → P) {B : P → Prop}
+    (hb : ForcingFilter B) :
+    (∀ p, LiftFamily j (TraceFamily j B) p ↔ B p) ↔
+      Inside j B := by
+  constructor
+  · exact fun h p hp => (h p).mpr hp
+  · intro h p
+    constructor
+    · rintro ⟨q, hq, e⟩
+      exact hb.2.1 p (j q) hq e
+    · exact h p
+
+/-!
+### 5.15  Directedness of the trace
+
+**Theorem 5.15.** For a dense embedding, internal refinement
+implies that the trace of B is a forcing filter in Q.
+
+**Proof.** Start at any member of B and refine internally.
+This proves nonemptiness. Preservation of the order and
+weakening in B give weakening of the trace. Now take two
+trace members a and b. Find a common strengthening p of
+their images inside B. Refine p internally once more to
+obtain j c in B. Reflection of order shows that c lies
+below both a and b, exactly as required. □
+
+In the formal proof the two uses of the same hypothesis
+are separated by the closure argument. The first use would
+suffice for a single point in the trace. Directedness needs
+a witness below the particular p supplied by the filter.
+-/
+
+theorem trace_filter {j : Q → P} (hj : DenseMap j)
+    {B : P → Prop} (hb : ForcingFilter B) (h : Inside j B) :
+    ForcingFilter (TraceFamily j B) := by
+  obtain ⟨p, hp⟩ := hb.1
+  obtain ⟨a, ha, _⟩ := h p hp
+  refine ⟨⟨a, ha⟩, ?_, ?_⟩
+  · intro b c hc e
+    exact hb.2.1 (j b) (j c) hc ((hj.1 c b).mpr e)
+  · intro b c h₁ h₂
+    obtain ⟨r, hr, eb, ec⟩ := hb.2.2 (j b) (j c) h₁ h₂
+    obtain ⟨d, hd, e⟩ := h r hr
+    exact ⟨d, hd, (hj.1 d b).mp (le_trans e eb),
+      (hj.1 d c).mp (le_trans e ec)⟩
+
+/-!
+### 5.16  Exercise. A dense image can miss the filter
+
+**Problem.** Produce a dense embedding and a forcing filter
+whose trace is empty.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Use the filter containing only the
+weakest condition. Arrange that it is absent from the image.
+
+**Strategy.** Shift the reversed natural numbers by one.
+Reuse the filter at zero from Section 4.9.
+
+**Solution.** The successor function preserves and reflects
+both the ordinary and the reversed inequalities. Its value
+at n is stronger than n in the reversed order, so its image
+is dense. A successor can never equal zero. Thus the trace
+of the filter at zero has no members and, in particular, it
+cannot be a filter. This also explains why image density alone
+cannot prove the conclusion of Theorem 5.15. □
+-/
+
+def shiftDual (n : OrderDual Nat) : OrderDual Nat :=
+  OrderDual.toDual (OrderDual.ofDual n + 1)
+
+theorem shift_dense : DenseMap shiftDual := by
+  constructor
+  · intro a b
+    change OrderDual.ofDual b + 1 ≤ OrderDual.ofDual a + 1 ↔
+      OrderDual.ofDual b ≤ OrderDual.ofDual a
+    omega
+  · intro p
+    exact ⟨p, Nat.le_succ (OrderDual.ofDual p)⟩
+
+theorem trace_empty :
+    ForcingFilter atZero ∧ (∀ n, ¬ TraceFamily shiftDual atZero n) ∧
+    ¬ ForcingFilter (TraceFamily shiftDual atZero) := by
+  have empty (n : OrderDual Nat) : ¬ TraceFamily shiftDual atZero n :=
+    Nat.succ_ne_zero (OrderDual.ofDual n)
+  refine ⟨zero_generic.1, empty, ?_⟩
+  rintro ⟨⟨n, hn⟩, _⟩
+  exact empty n hn
+
+/-!
+### 5.17  A sufficient list of tests
+
+For each p ask for a point incompatible with p or an image
+point below p. This request is dense. At a compatible condition
+form a common strengthening and then refine it into the image.
+At an incompatible condition no change is necessary.
+
+**Theorem 5.17.** A filter meeting all these requests has the
+internal refinement property.
+
+**Proof.** For a member p of the filter take a hit on its
+request. The incompatible alternative is impossible because
+two filter members have a common strengthening. The other
+alternative gives exactly the desired image in the filter. □
+
+There is one request per target condition. When the target
+is uncountable the preceding countable existence theorem
+does not by itself provide all those hits.
+-/
+
+def ImageBelow (j : Q → P) (p : P) : Set P :=
+  {r | r ≤ p ∧ ∃ q, j q = r}
+
+theorem image_request {j : Q → P} (hj : DenseMap j) (p : P) :
+    DenseBelow (EscapeSet p (ImageBelow j p)) := by
+  apply (escape_test p _).mpr
+  intro r hr
+  obtain ⟨q, hq⟩ := hj.2 r
+  exact ⟨j q, ⟨le_trans hq hr, q, rfl⟩, hq⟩
+
+omit [Preorder Q] in
+theorem hits_inside (j : Q → P) {B : P → Prop}
+    (hb : ForcingFilter B)
+    (hits : ∀ p, Meets B (EscapeSet p (ImageBelow j p))) :
+    Inside j B := by
+  intro p hp
+  obtain ⟨r, hr, h, q, e⟩ :=
+    (no_escape hb hp (ImageBelow j p)).mp (hits p)
+  exact ⟨q, e.symm ▸ hr, le_trans (le_of_eq e) h⟩
+
+/-!
+### 5.18  Recovering a filter on a countable target
+
+**Theorem 5.18.** Suppose target conditions have a specified
+encoding by natural numbers. For a dense embedding and a
+starting point p, some forcing filter B contains p, has a
+filter as its trace, and is recovered by lifting that trace.
+
+**Proof.** Index the requests of Section 5.17 by the target
+conditions. Their density and the code theorem in Section 4.8
+supply a single filter through p with all the required hits.
+Apply Section 5.17 to get internal refinement. The trace is
+a filter by Section 5.15. Section 5.14 gives the final
+pointwise equivalence. □
+
+The encoding is external and concerns conditions. A separate
+list of formulas, names or subsets need not come with it.
+Neither direction of transport proves that such a list is
+available inside a model.
+-/
+
+theorem coded_trace [Encodable P] {j : Q → P} (hj : DenseMap j)
+    (p : P) :
+    ∃ B, ForcingFilter B ∧ B p ∧ ForcingFilter (TraceFamily j B) ∧
+      ∀ r, LiftFamily j (TraceFamily j B) r ↔ B r := by
+  obtain ⟨B, hb, hp, hall⟩ :=
+    direct_for_codes (fun r => EscapeSet r (ImageBelow j r)) p
+      (image_request hj)
+  have h := hits_inside j hb hall
+  exact ⟨B, hb, hp, trace_filter hj hb h, (lift_trace j hb).mpr h⟩
+
 end MathBooks.Forcing

@@ -2,7 +2,7 @@
 
 For each entry, open the numbered argument in [the book](../C26.lean). The second column names the inline theorem. In the third column, `Fit.plane` means `C26.Fit.plane` in [Fit.lean](C26Lab/Fit.lean). Names follow the same convention in every companion module.
 
-These 454 entries record an initial comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. Several entries explicitly record partial correspondence, and unnumbered obligations still require a complete inventory. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
+These 487 entries record an initial comparison of mathematical claims with their machine-checked counterparts. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. Several entries explicitly record partial correspondence, and unnumbered obligations still require a complete inventory. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
 
 The scalar results use Lean's standard algebraic interfaces. For instance a statement quantified over an ordered field applies to real arithmetic given those instances. This project does not construct the real numbers. Running [verify.py](verify.py) checks both sets of names, the order of statements and arguments, and axiom dependencies. Mathematical correspondence requires reading the hypotheses and the conclusion.
 
@@ -305,6 +305,39 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 21.2 | `rsMissPair` | `Coverage.restrict`, `Coverage.one_missing`, `Coverage.two_missing`, `Coverage.negative`, `Coverage.moments`, `Coverage.support_square`, `Coverage.sandwich` | Enumerating independent words gives exact marginal and joint miss counts. The second-moment and support inequalities yield both risk bounds after clearing the outcome count. |
 | 21.3 | `rsMissBudget` | `Coverage.rational_risk`, `Coverage.necessary` | Invert the fraction over an ordered field, then deduce the integer requirement from the actual missing-word count. The later logarithmic interpretation is separate. |
 | 21.4 | `rsSixLabels` | `Coverage.critical`, `Coverage.exactly`, `Coverage.six`, `Coverage.full_deal`, `Coverage.calibration`, `Coverage.repetition` | At the critical length the successful words are exactly the list generated without replacement. The full deal preserves every squared reading. Six letters give 720 successes and 45936 failures among 46656 words. |
+| 21.5 | `uniformFiniteBlock` | Inline only | Let every draw have the uniform law on a finite alphabet and let the draws be mutually independent. For a finite set of draw indices T and a set of labels A, the probability that all those draws land in A is (card(A)/r) raised to card(T). |
+| 21.6 | `uniformFiniteBlockReal` | Inline only | In the same model the real-valued probability of the block event is (card(A)/r) raised to card(T). |
+| 21.7 | `uniformBlockAfterHistory` | Inline only | Let P and T be disjoint finite sets of indices. The probability of a specified measurable history on P and of all the T draws landing in A is the probability of the history times (card(A)/r) raised to card(T). |
+| 21.8 | `uniformWindowAfterPrefix` | Inline only | For a prefix of length n, the probability of a measurable history and of remaining in A for the next k draws is the mass of the history times (card(A)/r) raised to k. |
+| 21.9 | `necessaryLogarithmicRows` | Inline only | Let r>1 and 0<δ<1. If r(1−1/r) raised to s is at most δ/(1−δ), then s is at least log(r(1−δ)/δ) divided by log(r/(r−1)). It is also at least (r−1) log(r(1−δ)/δ). |
+| 21.10 | `geometricWaiting_find` | Inline only | If the first draw outside A after a prefix of length n occurs at offset q, the sum of the indicators of staying in A for the next k draws is q+1. |
+| 21.11 | `geometricWaiting_never` | Inline only | If all subsequent draws belong to A, the waiting variable equals infinity. |
+| 21.12 | `geometricWaiting_average` | Inline only | For any measurable history of the first n draws, the integral of the waiting variable over that history is its probability times the reciprocal of 1−card(A)/r, with the extended nonnegative convention at zero. |
+| 21.13 | `geometricWaiting_measurable` | Inline only | If the draws are measurable and label singletons are measurable, the waiting variable is measurable. |
+| 21.14 | `geometricWaiting_eventual` | Inline only | If A has uniform mass strictly below one, almost surely a later draw lies outside A. |
+| 21.15 | `uniformCoverage_eventual` | Inline only | With independent uniform draws from a finite alphabet, almost surely some finite prefix contains every label. |
+| 21.16 | `geometricWaiting_factor` | Inline only | If j<r, the real value of the geometric factor 1/(1−j/r) is r/(r−j). |
+| 21.17 | `clockMeans_sum` | Inline only | Summing r/(r−j) over j from zero through r−1 gives r times the rth harmonic number. |
+| 21.18 | `clockMeans_bounds` | Inline only | For r≥1 the sum of the stage means lies between r log(r+1) and r(1+log r). At r=0 the sum and the scaled bounds are defined to be zero. |
+| 21.19 | `seenLabels_mono` | Inline only | The set of labels in a prefix is monotone in the prefix length. |
+| 21.20 | `seenLabels_step` | Inline only | Appending draw n to the prefix of length n inserts its label in the seen set. |
+| 21.21 | `clockHit_unique` | Inline only | Two prefix lengths that both satisfy the first-hit condition for j must be equal. |
+| 21.22 | `clockHit_card` | Inline only | At the first prefix length reaching j labels, the seen set has cardinality j. |
+| 21.23 | `clockTime_hit` | Inline only | If a prefix containing at least j labels exists, the defined clock time satisfies the first-hit condition. |
+| 21.24 | `clockTime_zero` | Inline only | The first prefix reaching zero distinct labels has length zero. |
+| 21.25 | `clockWait_eq` | Inline only | If n is the first hit of j and m is the first hit of j+1, the waiting variable starting at n with the labels already seen equals m−n. |
+| 21.26 | `seenLabels_prefix` | Inline only | If two paths agree at every index less than n, their seen sets agree at every prefix length m≤n. |
+| 21.27 | `clockHistory_prefix` | Inline only | For a length n and a set A of size j, the event of first reaching j at n with seen set A is the inverse image of a subset of the prefix tuple space. |
+| 21.28 | `clockHistory_disjoint` | Inline only | At a fixed stage j, different pairs of first-hit length and seen set have disjoint histories. |
+| 21.29 | `clockStage_on` | Inline only | On a specified history the stage variable equals the waiting variable for that history's prefix and seen set. |
+| 21.30 | `covered_hit` | Inline only | On any path with a finite covering prefix, each threshold j≤r is reached by some prefix. |
+| 21.31 | `clockHistory_measurable` | Inline only | With measurable draws on a finite alphabet with measurable singletons, each first-hit history is measurable. |
+| 21.32 | `clockStage_measurable` | Inline only | With measurable draws, the stage waiting variable is measurable. |
+| 21.33 | `clockStage_average` | Inline only | For stage j≤r, the nonnegative integral of the stage variable is the reciprocal of 1−j/r. We use the finite values for j<r. |
+| 21.34 | `clockStage_telescope` | Inline only | On a path with a finite covering prefix, summing the first j stage waits for j≤r yields the time of the first j-label hit. |
+| 21.35 | `coverageClock_aemeasurable` | Inline only | Under the stated measurable independent uniform draws, the first covering time is almost everywhere measurable as a nonnegative extended variable. |
+| 21.36 | `coverageClock_mean` | Inline only | For independent uniform draws from a finite alphabet with r labels, the expected first covering time is r times the rth harmonic number. |
+| 21.37 | `coverageClock_bounds` | Inline only | The mean time to cover r labels is at least r log(r+1) and at most r(1+log r). |
 | 22.1 | `rsTwoMaps` | `Leverage.columnBounds`, `Leverage.rowBounds`, `Leverage.safeWeight` | Use the given factorization, orthonormal basis, onto change of coordinates, pilot embedding and isometric transformed columns. Right compression has its own row event. |
 | 22.2 | `rsNormalize` | `Leverage.weightTotal`, `Leverage.zeroBudget`, `Leverage.probabilityLaw`, `Leverage.ratioBounds`, `Leverage.sampling` | Positive total score makes normalization legal. Zero weights cannot hide a positive score. The bound holds on the support. |
 | 22.3 | `rsNullRow` | `Dimension.kernel`, `Dimension.hiddenRow`, `Dimension.perpendicular`, `Dimension.adaptiveFailure`, `Dimension.noUniformSketch` | For fewer outputs than inputs elimination produces a nonzero kernel vector. Its positive energy contradicts a uniform relative error below one. The two-coordinate case has a direct witness. |

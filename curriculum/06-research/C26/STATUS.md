@@ -2,11 +2,11 @@
 
 [Randomized Numerical Linear Algebra](README.md) is a 350-page working edition for readers of C3 and P8. The local priority list and the research catalogue agree on all 120 listed codes, titles, prerequisites and page targets.
 
-[PR #89](https://github.com/AItoBit/math-books/pull/89) continues the sign-census edition. [PR #88](https://github.com/AItoBit/math-books/pull/88) is a separate alternative for the same catalogue paths. Review their differences before choosing a single edition.
+The sign-census edition merged from [PR #89](https://github.com/AItoBit/math-books/pull/89) is the canonical C26 manuscript in this directory. The edition from [PR #88](https://github.com/AItoBit/math-books/pull/88) is available alongside it as [Sketches, solvers and spectral estimates](../C26-sketches/). This review tracks the canonical manuscript.
 
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 454 numbered arguments with the formal statements in Chapters 1–60. Several of these proofs take mathematical facts as inputs. The table records remaining gaps in the numbered arguments. A complete inventory and review of the unnumbered arguments remain open.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 487 numbered arguments with the formal statements in Chapters 1–60. Several of these proofs take mathematical facts as inputs. The table records remaining gaps in the numbered arguments. A complete inventory and review of the unnumbered arguments remain open.
 
 The book proves the real fair-sign upper tail by Gaussian averaging and the lower tail by a recurrence for exact real moments. Both estimates hold on the same probability space. The companion also keeps a finite-average proof using an ordered field, an Archimedean property and the exponential laws.
 
@@ -51,7 +51,7 @@ Theorems 14.5–14.7 prove the scalar concentration and the simultaneous logarit
 
 The uniform law is normalized counting measure. The fixed-frame proof checks the real scaling, the mean-one reading and both inclusive tails. The quarter-net argument compares all directions on the same row sample. The product-measure proof checks measurability of the sampled row tuple and the uniform failure event, and bounds every fiber over the good first-stage set. Choosing the smaller deterministic row budget gives the final failure bound γ+(1−γ)β. The sharpened half-net budget uses 128/49 times the logarithm and keeps the same sign draw for every test.
 
-The print profile uses a 787.4-point page height at the established width, type sizes and line spacing to accommodate the matrix Chernoff chapter within the 350-page target.
+The print profile uses a 825.0-point page height at the established width, type sizes and line spacing to accommodate the added matrix Chernoff and coverage clock proofs within the 350-page target.
 
 ## Chapter 16 · Row deletion on the column space
 
@@ -126,11 +126,11 @@ The codes below preserve the earlier review labels. Each description distinguish
 | 19-A | Independent draws and the exact variance | Results 19.2–19.7 connect the actual sampled Gram to the marginal moments and integrate the squared loss. |
 | 19-B | Optimal law and spectral risk | Results 19.9–19.20 prove attainment, rank cases, the actual Euclidean norm comparison and Markov risk. |
 | 20-A | Matrix concentration | Results 20.1–20.53 establish the two analytic rates and the operator and range bounds for the independent common categorical law, with the matrix comparison proved in attributed support modules. Results 20.56–20.59 verify the weighted sampling law conditional on a pilot and bound its total failure probability. |
-| 21-A | Missing directions | Coverage enumerates independent words, relates counts to block energies and gives a risk sandwich and the exact critical-length law. The independent-clock interpretation remains external. |
+| 21-A | Missing directions | Coverage enumerates independent words, relates counts to block energies and gives a risk sandwich and the exact critical-length law. Results 21.5–21.37 give the actual draw law and the geometric waiting and coverage clock arguments. The real logarithmic sample bound uses an explicit expected-miss premise. The bridge from finite-time embedding risk to that real premise remains open in the inline development. |
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 454 inline and 1277 public companion declarations.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 487 inline and 1277 public companion declarations.
 - The rendered PDF has 350 pages against a target of 350 and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
 - The print profile preserves the existing type sizes. It uses the line spacing recorded in the C26 renderer profile to fit the full proofs into the 350-page edition.
@@ -163,4 +163,4 @@ These findings delimit the work still needed for an exact book-wide coverage fig
 
 ## Outstanding work
 
-Continue with the independent-clock argument in Chapter 21 and the other partial numbered correspondences. Extend the inventory of unnumbered proofs and compare revised Lean types and arguments against the prose before completing the editorial and formal audits.
+Continue in Chapter 21 by connecting the fixed-length risk of the balanced block embedding to the real expected-miss premise, then audit the remaining partial numbered correspondences. Extend the inventory of unnumbered proofs and compare revised Lean types and arguments against the prose before completing the editorial and formal audits.

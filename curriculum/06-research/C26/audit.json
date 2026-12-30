@@ -1,7 +1,7 @@
 {
-  "source_sha256": "d3c1958aa9e4ddb5595c2321ad656779b1f1d133dd6e0134c1a6758235cde48a",
+  "source_sha256": "0029a143493411147c960c7fd49b0faf18b66d2ae638b083a90f755a5c5fef90",
   "lean": "4.36.0",
-  "theorems": 454,
+  "theorems": 487,
   "dependencies": {
     "C26.cfLossPair": [
       "Classical.choice",
@@ -1414,6 +1414,171 @@
       "propext"
     ],
     "C26.rsSixLabels": [
+      "propext"
+    ],
+    "C26.uniformFiniteBlock": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.uniformFiniteBlockReal": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.uniformBlockAfterHistory": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.uniformWindowAfterPrefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.necessaryLogarithmicRows": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.geometricWaiting_find": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.geometricWaiting_never": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.geometricWaiting_average": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.geometricWaiting_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.geometricWaiting_eventual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.uniformCoverage_eventual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.geometricWaiting_factor": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockMeans_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockMeans_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.seenLabels_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.seenLabels_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockHit_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockHit_card": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockTime_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockTime_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockWait_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.seenLabels_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockHistory_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockHistory_disjoint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockStage_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.covered_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockHistory_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockStage_measurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockStage_average": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.clockStage_telescope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.coverageClock_aemeasurable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.coverageClock_mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.coverageClock_bounds": [
+      "Classical.choice",
+      "Quot.sound",
       "propext"
     ],
     "C26.rsTwoMaps": [

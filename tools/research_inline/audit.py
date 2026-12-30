@@ -29,6 +29,7 @@ def check(src):
             "Mathlib.Probability.Distributions.Bernoulli",
             "Mathlib.Analysis.CStarAlgebra.Matrix",
             "Mathlib.Probability.Moments.Variance",
+            "Mathlib.NumberTheory.Harmonic.Bounds",
             "Mathlib.Algebra.Order.Star.Real",
             "Mathlib.Analysis.SpecialFunctions.Exponential",
             "Mathlib.Analysis.Matrix.PosDef",

@@ -1,7 +1,7 @@
 {
-  "source_sha256": "0029a143493411147c960c7fd49b0faf18b66d2ae638b083a90f755a5c5fef90",
+  "source_sha256": "ca73ac3e5249f0c95172554e5c48ce9afc4a9c531d9bd92dacd4828c5422358a",
   "lean": "4.36.0",
-  "theorems": 487,
+  "theorems": 501,
   "dependencies": {
     "C26.cfLossPair": [
       "Classical.choice",
@@ -1950,6 +1950,21 @@
       "Quot.sound",
       "propext"
     ],
+    "C26.trReduction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trPairVariance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trZeroRelative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.trAmplify": [
       "Quot.sound",
       "propext"
@@ -1993,6 +2008,15 @@
       "Quot.sound",
       "propext"
     ],
+    "C26.trCrossover": [
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trOptimalSplit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.trSymmetry": [
       "Quot.sound",
       "propext"
@@ -2014,6 +2038,16 @@
       "propext"
     ],
     "C26.trQueryScales": [],
+    "C26.trCrossedMatrix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trCoreLaw": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.trEqualMass": [
       "propext"
     ],
@@ -2040,6 +2074,16 @@
       "propext"
     ],
     "C26.trBadRule": [],
+    "C26.trResidual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trFalsePositive": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.trPolyTest": [
       "Quot.sound",
       "propext"
@@ -2053,6 +2097,21 @@
       "propext"
     ],
     "C26.trLogBias": [
+      "propext"
+    ],
+    "C26.trBoundIff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trEightAllowance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trSignedLog": [
+      "Classical.choice",
+      "Quot.sound",
       "propext"
     ],
     "C26.trCongruence": [
@@ -2112,6 +2171,16 @@
       "propext"
     ],
     "C26.trHardCap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trRealAllocation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trCaps": [
       "Classical.choice",
       "Quot.sound",
       "propext"

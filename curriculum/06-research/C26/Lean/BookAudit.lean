@@ -437,6 +437,9 @@ public import C26
 #print axioms C26.trFourth
 #print axioms C26.trPositive
 #print axioms C26.trZeroMean
+#print axioms C26.trReduction
+#print axioms C26.trPairVariance
+#print axioms C26.trZeroRelative
 #print axioms C26.trAmplify
 #print axioms C26.trBudget
 #print axioms C26.trMedian
@@ -449,6 +452,8 @@ public import C26
 #print axioms C26.trHutch
 #print axioms C26.trBreakEven
 #print axioms C26.trBalance
+#print axioms C26.trCrossover
+#print axioms C26.trOptimalSplit
 #print axioms C26.trSymmetry
 #print axioms C26.trPaired
 #print axioms C26.trShare
@@ -457,6 +462,8 @@ public import C26
 #print axioms C26.trCoreFailure
 #print axioms C26.trRegimes
 #print axioms C26.trQueryScales
+#print axioms C26.trCrossedMatrix
+#print axioms C26.trCoreLaw
 #print axioms C26.trEqualMass
 #print axioms C26.trBiased
 #print axioms C26.trTwoNodes
@@ -465,10 +472,15 @@ public import C26
 #print axioms C26.trTwoErrors
 #print axioms C26.trOneStep
 #print axioms C26.trBadRule
+#print axioms C26.trResidual
+#print axioms C26.trFalsePositive
 #print axioms C26.trPolyTest
 #print axioms C26.trLogEight
 #print axioms C26.trCombine
 #print axioms C26.trLogBias
+#print axioms C26.trBoundIff
+#print axioms C26.trEightAllowance
+#print axioms C26.trSignedLog
 #print axioms C26.trCongruence
 #print axioms C26.trNoCommute
 #print axioms C26.trMixedNorm
@@ -489,3 +501,5 @@ public import C26
 #print axioms C26.trLate
 #print axioms C26.trAllocation
 #print axioms C26.trHardCap
+#print axioms C26.trRealAllocation
+#print axioms C26.trCaps

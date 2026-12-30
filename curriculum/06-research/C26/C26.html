@@ -9243,10 +9243,54 @@ def rfTiltDen (l m : Nat) := l*l+m</code></pre>
     simp only [trMass,List.sum_cons,Nat.add_mul,Nat.mul_add]
     omega</code></pre>
 <p><strong>Exercise 47.4 · An ill-conditioned question.</strong> For a symmetric matrix with zero diagonal and off-diagonal k, compare the trace and the error of a single sign measurement. Can a fixed relative tolerance express the typical uncertainty?</p>
-<p><strong>Solution.</strong> The trace is zero, yet every probe gives either 2k or −2k. A relative error requirement would force exact zero. One can instead specify an absolute tolerance scaled by a known norm. Even a tiny nonzero trace near cancellation can make a relative guarantee expensive.</p>
+<p><strong>Solution.</strong> The trace is zero, yet every probe gives either 2k or −2k. A relative error requirement would force exact zero. This happens for every probe when k is zero and for none when k is nonzero. One can instead specify an absolute tolerance scaled by a known norm. Even a tiny nonzero trace near cancellation can make a relative guarantee expensive.</p>
 <pre><code>theorem trZeroMean (k : Int) :
     trProbe 0 k 0 1 1 = 2*k ∧ trProbe 0 k 0 1 (-1) = -2*k := by
-  simp [trProbe]; omega</code></pre>
+  simp [trProbe]; omega
+
+def trSign (b : Bool) : ℤ := if b then -1 else 1
+
+def trReduce (z : Bool × Bool × Bool) : Bool × Bool :=
+  (z.1 ^^ z.2.1, z.1 ^^ z.2.2)</code></pre>
+<p><strong>Lemma 47.5 · Counting the fibres.</strong> Under the uniform law on triples of signs, reduction by the first sign gives each pair probability one quarter. Its two coordinates and their product give the three original pair products.</p>
+<p><strong>Proof.</strong> Encode plus one by false and minus one by true. Multiplication of signs becomes exclusive or. Given a reduced pair, choose the first bit freely. Taking its exclusive or with each output bit then forces the remaining bits uniquely. There are two preimages among eight equiprobable triples. Multiplying the two reduced signs cancels the square of the first sign. The finite check below counts each fibre and tests all three identities on every triple.</p>
+<pre><code>theorem trReduction :
+    (∀ p : Bool × Bool,
+      (Finset.univ.filter fun z =&gt; trReduce z = p).card = 2) ∧
+    ∀ z : Bool × Bool × Bool,
+      let p := trReduce z
+      trSign p.1 = trSign z.1 * trSign z.2.1 ∧
+      trSign p.2 = trSign z.1 * trSign z.2.2 ∧
+      trSign p.1 * trSign p.2 =
+        trSign z.2.1 * trSign z.2.2 := by
+  decide
+
+def trPairNoise (a b c d : Bool) : ℤ :=
+  2 * (trSign a * trSign b + trSign c * trSign d)</code></pre>
+<p><strong>Proposition 47.6 · The two noise laws.</strong> On the uniform cube of four signs the two-edge error in Exercise 47.2 has mean zero and variance eight. On the uniform cube of three signs with the fourth set to their product it has mean zero and variance sixteen.</p>
+<p><strong>Proof.</strong> Write the error as twice the sum of the first and last pair products. In the full cube each of the four possible pairs of products occurs four times. The linear sum cancels and the squared sum is eight times sixteen. In the constrained cube the two products agree. Four errors are four and four are minus four. Their squares sum to eight times sixteen again, now on eight outcomes. Division by each sample count gives the two variances because both means vanish. Lean sums the error functions on the original cubes before dividing.</p>
+<pre><code>theorem trPairVariance :
+    let full := (Finset.univ : Finset (Bool × Bool × Bool × Bool))
+    let dep := (Finset.univ : Finset (Bool × Bool × Bool))
+    let f := fun z : Bool × Bool × Bool × Bool =&gt;
+      trPairNoise z.1 z.2.1 z.2.2.1 z.2.2.2
+    let g := fun z : Bool × Bool × Bool =&gt;
+      trPairNoise z.1 z.2.1 z.2.2 (z.1 ^^ z.2.1 ^^ z.2.2)
+    full.card = 16 ∧ dep.card = 8 ∧
+    (∑ z ∈ full, f z) = 0 ∧ (∑ z ∈ dep, g z) = 0 ∧
+    (∑ z ∈ full, (f z)^2) = 16*8 ∧
+    (∑ z ∈ dep, (g z)^2) = 8*16 := by
+  decide</code></pre>
+<p><strong>Corollary 47.7 · A vanishing target.</strong> For the real two by two matrix of Exercise 47.4 every sign probe meets a relative tolerance exactly when k is zero.</p>
+<p><strong>Proof.</strong> Its diagonal sums to zero. Expanding the quadratic form gives twice k times the product of the signs. The product has magnitude one. Multiplying any tolerance by the absolute trace gives zero, so the error must vanish. The proof splits the two independent sign choices explicitly. No probability assumption is needed for this pointwise argument.</p>
+<pre><code>theorem trZeroRelative (k x y ε : ℝ)
+    (hx : x = 1 ∨ x = -1) (hy : y = 1 ∨ y = -1) :
+    let t : ℝ := 0 + 0
+    let q := x * (0*x + k*y) + y * (k*x + 0*y)
+    t = 0 ∧ (q = 2*k ∨ q = -2*k) ∧
+      (|q-t| ≤ ε * |t| ↔ k = 0) := by
+  rcases hx with rfl | rfl &lt;;&gt; rcases hy with rfl | rfl &lt;;&gt;
+    norm_num [abs_nonpos_iff] &lt;;&gt; ring_nf &lt;;&gt; simp</code></pre>
 <div class="end"><a href="#contents">Contents</a> &#183; <a href="#part48">Next &#8594;</a></div></section><section id="part48"><p class="meta">C26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>48. Confidence is a separate resource</h1>
 <p>The mean of m independent trace probes has the same expectation as one probe. Its variance is divided by m because the centered cross terms have expectation zero. For positive semidefinite A of trace τ greater than zero, Chapter 47 and Chebyshev give a probability at most 2 divided by mε² of exceeding absolute error ετ. What happens when the requested failure probability is a millionth?</p>
 <h2>Group the probes</h2>
@@ -9373,6 +9417,42 @@ def trComplement (a b d : Int) := a-2*b+d</code></pre>
   rw [Int.mul_left_comm k 4 k, Int.mul_left_comm k 8 u] at q
   rw [Int.mul_comm u k] at p
   omega</code></pre>
+<p><strong>Corollary 50.5 · The complete crossover test.</strong> For positive integer u, the linear count is no larger exactly for u at least two.</p>
+<p><strong>Proof.</strong> The forward direction only has to exclude one. At one the proposed cost exceeds the competing count by sixteen. The reverse implication is the inequality proved in Exercise 50.3. The four evaluated budgets certify both sides of the transition.</p>
+<pre><code>theorem trCrossover (u : ℕ) (hu : 0 &lt; u) :
+    (30*u+2 ≤ 16*(u*u) ↔ 2 ≤ u) ∧
+    30*1+2 = 32 ∧ 16*(1*1) = 16 ∧
+    30*2+2 = 62 ∧ 16*(2*2) = 64 := by
+  refine ⟨⟨?_, trBreakEven u⟩, by decide⟩
+  intro h
+  by_contra hn
+  have he : u = 1 := by omega
+  subst u
+  omega</code></pre>
+<p><strong>Proposition 50.6 · When the maximum is attained.</strong> For a positive integer u and nonnegative integer counts satisfying 4k+s = 8u, the unique maximizer of ks is k = u and s = 4u. This pair also has strictly positive counts.</p>
+<p><strong>Proof.</strong> Substitute 8u−4k for s in 4u²−ks. Completing the square gives 4(k−u)². Compute this difference over the integers so subtraction is exact. The previous inequality proves the bound, and equality forces the square to vanish. The constraint then determines s. Conversely the displayed pair uses 8u units and attains 4u². In Lean the cast back to natural numbers is safe because the products contain no subtractions.</p>
+<pre><code>theorem trOptimalSplit (k s u : ℕ) (hu : 0 &lt; u)
+    (h : 4*k+s = 8*u) :
+    4*(u:ℤ)^2 - (k:ℤ)*s = 4*((k:ℤ)-u)^2 ∧
+    0 &lt; 4*u ∧ 4*u+4*u = 8*u ∧ u*(4*u) = 4*u^2 ∧
+    k*s ≤ 4*u^2 ∧ (k*s = 4*u^2 ↔ k = u ∧ s = 4*u) := by
+  have he : (s:ℤ) = 8*u - 4*k := by omega
+  have gap : 4*(u:ℤ)^2 - (k:ℤ)*s = 4*((k:ℤ)-u)^2 := by
+    rw [he]
+    ring
+  refine ⟨gap, by omega, by omega, by ring, ?_, ?_⟩
+  · have hb := trBalance k s u (by omega)
+    rw [pow_two]
+    exact_mod_cast hb
+  · constructor
+    · intro heq
+      have hz : (k:ℤ)*s = 4*(u:ℤ)^2 := by exact_mod_cast heq
+      rw [hz, sub_self] at gap
+      have hz&#x27; : ((k:ℤ)-u)^2 = 0 := by omega
+      have hk := sub_eq_zero.mp (sq_eq_zero_iff.mp hz&#x27;)
+      omega
+    · rintro ⟨rfl, rfl⟩
+      ring</code></pre>
 <div class="end"><a href="#contents">Contents</a> &#183; <a href="#part51">Next &#8594;</a></div></section><section id="part51"><p class="meta">C26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>51. Exchange the pilot and the test</h1>
 <p>The first h columns in an independent sample played the role of pilot, and later columns were reserved for correction. These columns may have been identically distributed. Does the arbitrary order of exchangeable observations have to influence the estimate?</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 142" width="100%" role="img"><title>Figure 51 · A leave-one-out split. Each row shows a different choice of test column. The other two columns train that row’s approximation. Different rows reuse observations.</title><rect width="444" height="142" fill="#eaf5f3"/><path d="M69 18L155 18 M155 18L155 50 M155 50L69 50 M69 50L69 18 M179 55L265 55 M265 55L265 87 M265 87L179 87 M179 87L179 55 M289 92L375 92 M375 92L375 124 M375 124L289 124 M289 124L289 92" stroke="#00695f" stroke-width="1.6" fill="none"/><g font-family="sans-serif" font-size="14" fill="#132e41" text-anchor="middle"><text x="112" y="39">test</text><text x="112" y="76">train</text><text x="112" y="113">train</text><text x="222" y="39">train</text><text x="222" y="76">test</text><text x="222" y="113">train</text><text x="332" y="39">train</text><text x="332" y="76">train</text><text x="332" y="113">test</text></g></svg><p><strong>Figure 51 · A leave-one-out split.</strong> Each row shows a different choice of test column. The other two columns train that row’s approximation. Different rows reuse observations.</p>
@@ -9457,6 +9537,35 @@ def trComplement (a b d : Int) := a-2*b+d</code></pre>
     100*8+8*8 = 864 ∧ 100*8*8 = 6400 ∧
     864 &lt; 5000 ∧ 5000 &lt; 6400 := by
   decide</code></pre>
+<p><strong>Corollary 52.5 · Recovery at every coordinate.</strong> For a real vector w and scalar test readings x and y, the outer product of xw and yw is xy times the outer product of w with itself. Division by a nonzero core recovers this last matrix.</p>
+<p><strong>Proof.</strong> Fix any row i and column j. The entry is the product of wᵢx and wⱼy. Commuting the scalar factors gives xy times wᵢwⱼ. Equality of functions of the two indices now gives matrix equality, including zero coordinates. Only the recovery step uses cancellation. This is the role of the nonzero hypothesis in the second conjunct.</p>
+<pre><code>theorem trCrossedMatrix {ι : Type*} (w : ι → ℝ) (x y : ℝ) :
+    (fun i j =&gt; w i*x*(w j*y)) =
+      (fun i j =&gt; x*y*(w i*w j)) ∧
+    (x*y ≠ 0 → (fun i j =&gt; (w i*x*(w j*y))/(x*y)) =
+      (fun i j =&gt; w i*w j)) := by
+  have h (i j : ι) : w i*x*(w j*y) = x*y*(w i*w j) := by
+    ring
+  refine ⟨funext fun i =&gt; funext (h i), ?_⟩
+  intro hn
+  funext i j
+  rw [h, mul_div_cancel_left₀ _ hn]
+
+def trTestSum (p : Bool × Bool) : ℤ := trSign p.1 + trSign p.2</code></pre>
+<p><strong>Example 52.6 · The singular core event.</strong> For the independent plane tests of Exercise 52.2, the chance of a zero core is three quarters. Every entry of the resulting rank one approximation vanishes on this event.</p>
+<p><strong>Proof.</strong> Each of the sixteen ordered pairs of sign pairs has equal weight. Exactly twelve have a vanishing product of sums. The scalar pseudoinverse is the reciprocal away from zero and zero at zero, precisely the total inverse on real numbers in Lean. In the all-ones matrix both entries of each response equal its test sum. Thus the product of the two responses with the intervening inverse has zero in every position when the core vanishes.</p>
+<pre><code>theorem trCoreLaw :
+    let Ω := (Finset.univ : Finset ((Bool × Bool) × Bool × Bool))
+    let bad := Ω.filter fun z =&gt; trTestSum z.1 * trTestSum z.2 = 0
+    (bad.card : ℚ) / Ω.card = 3/4 ∧
+    ∀ x y : ℝ, x*y = 0 →
+      (fun _ _ : Fin 2 =&gt; x * (x*y)⁻¹ * y) =
+      (fun _ _ : Fin 2 =&gt; (0 : ℝ)) := by
+  constructor
+  · change ((12:ℕ) : ℚ) / ((16:ℕ) : ℚ) = 3/4
+    norm_num
+  · intro x y he
+    simp [he]</code></pre>
 <div class="end"><a href="#contents">Contents</a> &#183; <a href="#part53">Next &#8594;</a></div></section><section id="part53"><p class="meta">C26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>53. The measure seen by a vector</h1>
 <p>For a real symmetric matrix A with eigenpairs (λᵢ,uᵢ), put a unit point mass at each eigenvalue and divide the sum by n. Integration of a function f against this empirical spectral measure gives tr f(A) divided by n. The method of Chapter 46 extends to this measurement as soon as we can evaluate a quadratic form involving f(A). Often the only available operation still multiplies by A.</p>
 <h2>From a vector to weights</h2>
@@ -9530,7 +9639,31 @@ def trComplement (a b d : Int) := a-2*b+d</code></pre>
 <p><strong>Solution.</strong> Put all mass at the left endpoint one. This is a positive probability rule inside the interval, but its first moment is one. Test the first and second moments directly when assessing an implementation, especially after restarting or reducing precision. For k equal to one the degree two comparison measures a residual, not a required equality.</p>
 <pre><code>theorem trBadRule :
     (1 : Nat) ≤ 3 ∧ 1+0 = 1 ∧ 2*1 ≠ 1+3 := by
-  decide</code></pre>
+  decide
+noncomputable def trTwoNode (f : ℝ → ℝ) : ℝ :=
+  (f 1 + f 3) / 2
+
+noncomputable def trSingleNode (a : ℝ) (f : ℝ → ℝ) : ℝ := f a</code></pre>
+<p><strong>Lemma 54.5 · The first residual.</strong> In Exercise 54.3 the one-node error on the square function equals both the spectral variance and the squared norm of the first Lanczos residual.</p>
+<p><strong>Proof.</strong> The spectral average assigns weight one half to each endpoint. Its mean m is two. Evaluation at m gives four on the square function, one below the exact average five. Each endpoint has squared distance one from m. For a starting vector with coordinates x and y of equal squared weight, subtracting m times this vector from its image gives coordinates minus x and y. Their squared sum is one. The code defines both quadrature functionals before comparing them.</p>
+<pre><code>theorem trResidual (x y : ℝ) (hx : x^2 = 1/2) (hy : y^2 = 1/2) :
+    let m := trTwoNode id
+    let f := fun t : ℝ =&gt; t^2
+    m = 2 ∧ trTwoNode f = 5 ∧ trSingleNode m f = 4 ∧
+    trTwoNode f - trSingleNode m f =
+      trTwoNode (fun t =&gt; (t-m)^2) ∧
+    (x-m*x)^2 + (3*y-m*y)^2 = trTwoNode f - trSingleNode m f := by
+  norm_num [trTwoNode, trSingleNode]
+  nlinarith</code></pre>
+<p><strong>Counterexample 54.6 · A positive rule with the wrong mean.</strong> Evaluation at one is positive, normalized and supported in the allowed interval of Exercise 54.4. It fails on the identity function.</p>
+<p><strong>Proof.</strong> Evaluation sends every pointwise nonnegative function to its nonnegative value at one. The constant one is preserved and one belongs to the closed interval from one to three. The identity function has quadrature value one and spectral average two. These unequal numbers refute degree-one exactness.</p>
+<pre><code>theorem trFalsePositive :
+    trSingleNode 1 (fun _ =&gt; 1) = 1 ∧
+    (1:ℝ) ∈ Set.Icc (1:ℝ) 3 ∧
+    (∀ f : ℝ → ℝ, (∀ t, 0 ≤ f t) → 0 ≤ trSingleNode 1 f) ∧
+    trSingleNode 1 id ≠ trTwoNode id := by
+  refine ⟨rfl, ⟨le_rfl, by norm_num⟩, fun _ h =&gt; h 1, ?_⟩
+  norm_num [trSingleNode, trTwoNode]</code></pre>
 <div class="end"><a href="#contents">Contents</a> &#183; <a href="#part55">Next &#8594;</a></div></section><section id="part55"><p class="meta">C26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>55. The logarithm has two error budgets</h1>
 <p>A positive definite real symmetric matrix K has positive eigenvalues. Their product is its determinant. Taking a natural logarithm turns the product into a sum, which is the trace of log K defined by spectral calculus. Even a well-conditioned K can have determinant one. We aim first for an additive error on the logarithm.</p>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 444 142" width="100%" role="img"><title>Figure 55 · Two error budgets. The stochastic term concerns exact quadratic measurements. The quadrature term is controlled for each realized vector.</title><rect width="444" height="142" fill="#eaf5f3"/><path d="M171 42L90 89 M90 89L98.06208095796997 88.94660873537768 M90 89L94.04705785837167 82.02710084032532 M273 42L354 89 M354 89L349.9529421416283 82.02710084032532 M354 89L345.93791904203005 88.94660873537768" stroke="#00695f" stroke-width="1.6" fill="none"/><g font-family="sans-serif" font-size="14" fill="#132e41" text-anchor="middle"><text x="60" y="114">sampling</text><text x="222" y="31">total error</text><text x="384" y="114">quadrature</text><text x="107" y="48">probability</text><text x="337" y="48">polynomial</text></g></svg><p><strong>Figure 55 · Two error budgets.</strong> The stochastic term concerns exact quadratic measurements. The quadrature term is controlled for each realized vector.</p>
@@ -9569,7 +9702,46 @@ def trComplement (a b d : Int) := a-2*b+d</code></pre>
 <p><strong>Exercise 55.4 · A determinant of one.</strong> Use a diagonal matrix with entries four and one quarter. Compare exact sign measurements of its logarithm with the single-node Lanczos answer on those signs.</p>
 <p><strong>Solution.</strong> The exact sum of logarithms is zero. Every single-node compression is the arithmetic mean 17/8, so its estimate is twice the logarithm of 17/8, strictly positive. The approximation bias remains for every sample size. The integer checks use the diagonal entries in quarter units, whose product must be divided by sixteen.</p>
 <pre><code>theorem trLogBias : 16*1 = 4^2 ∧ 16+1 = 17 ∧ 17 &gt; 8 := by
-  decide</code></pre>
+  decide
+
+noncomputable def trLogTailMajorant (ρ : ℝ) (d : ℕ) :=
+  ρ^(d+1) / (((d:ℝ)+1) * (1-ρ))</code></pre>
+<p><strong>Theorem 55.5 · Passing from a tolerance to an integer test.</strong> Let p, q and d be natural numbers with p smaller than q and s a positive integer. At ratio p/q the real tail estimate is at most 1/s exactly when the test of Proposition 55.1 succeeds.</p>
+<p><strong>Proof.</strong> The ratio is below one and the denominator of the bound is positive. Multiply the inequality by this denominator and by s. Clear the power of q to obtain s times p to the power d+1 on the left. On the right the product of one minus p/q with q to the power d+1 is (q−p) times q to the power d. All multipliers are positive, so each step is reversible. The last cast uses p ≤ q to justify natural subtraction, also when p is zero.</p>
+<pre><code>theorem trBoundIff (p q d s : ℕ) (hp : p &lt; q) (hs : 0 &lt; s) :
+    trLogTailMajorant ((p:ℝ)/q) d ≤ 1/(s:ℝ) ↔ trTailTest p q d s := by
+  have hq : (0:ℝ) &lt; q := by exact_mod_cast (show 0 &lt; q by omega)
+  have hlt : (p:ℝ) &lt; q := by exact_mod_cast hp
+  have hpos : 0 &lt; 1 - (p:ℝ)/q :=
+    sub_pos.mpr ((div_lt_one hq).mpr hlt)
+  have hs&#x27; : (0:ℝ) &lt; s := by exact_mod_cast hs
+  unfold trLogTailMajorant trTailTest
+  rw [div_le_div_iff₀ (by positivity) hs&#x27;, one_mul, div_pow,
+    div_mul_eq_mul_div, div_le_iff₀ (by positivity),
+    pow_succ (q:ℝ)]
+  have he : ((d:ℝ)+1) * (1-(p:ℝ)/q) * ((q:ℝ)^d*q) =
+      ((d:ℝ)+1) * ((q:ℝ)-p) * (q:ℝ)^d := by
+    field_simp
+  rw [he, mul_comm _ (s:ℝ), ← Nat.cast_sub hp.le]
+  norm_cast</code></pre>
+<p><strong>Example 55.6 · Restoring the scale.</strong> For the half ratio in Exercise 55.2 the real degree-seven formula equals 1/1024. The full allowance for dimension 64 is 1/8.</p>
+<p><strong>Proof.</strong> The numerator is 1/256 and the denominator is eight times one half, or four. Multiply the quotient by 128 to include both approximations and the dimension. The formula bounds the error. It need not equal the actual error of the algorithm.</p>
+<pre><code>theorem trEightAllowance :
+    trLogTailMajorant (1/2) 7 = 1/1024 ∧
+    2*64*trLogTailMajorant (1/2) 7 = 1/8 := by
+  norm_num [trLogTailMajorant]</code></pre>
+<p><strong>Proposition 55.7 · Bias on every sign vector.</strong> In Exercise 55.4 every sign vector has zero exact logarithmic measurement and Rayleigh quotient 17/8 for the original matrix. The one-node answer is strictly positive.</p>
+<p><strong>Proof.</strong> The diagonal logarithms cancel because the logarithm of a reciprocal is the negative of the logarithm. Both weights in the unnormalized quadratic form are one. Dividing the sum of four and one quarter by the squared length two gives the Rayleigh quotient. This quotient exceeds one, so twice its logarithm is positive. These identities hold before averaging any probes.</p>
+<pre><code>theorem trSignedLog (x y : ℝ) (hx : x^2 = 1) (hy : y^2 = 1) :
+    Real.log 4 + Real.log (1/4) = 0 ∧
+    x^2*Real.log 4 + y^2*Real.log (1/4) = 0 ∧
+    (4*x^2 + (1/4)*y^2)/(x^2+y^2) = 17/8 ∧
+    0 &lt; 2 * Real.log (17/8) := by
+  have hz : Real.log 4 + Real.log (1/4) = 0 := by
+    rw [one_div, Real.log_inv, add_neg_cancel]
+  rw [hx, hy, one_mul, one_mul]
+  exact ⟨hz, hz, by norm_num, mul_pos (by norm_num)
+    (Real.log_pos (by norm_num))⟩</code></pre>
 <div class="end"><a href="#contents">Contents</a> &#183; <a href="#part56">Next &#8594;</a></div></section><section id="part56"><p class="meta">C26 &#183; RESEARCH MATHEMATICS &#183; WORKING DRAFT</p><h1>56. A preconditioner with a known determinant</h1>
 <p>Suppose K = I+A where A is positive semidefinite. We have built a positive semidefinite approximation B below A in the quadratic form order. Nyström approximation provides such a B in exact arithmetic. Put H = I+B and C = H to the power minus one half. We assume that the low rank representation lets us apply C and compute log det H cheaply.</p>
 <h2>An identity that does not need commutation</h2>
@@ -9770,7 +9942,41 @@ def trComplement (a b d : Int) := a-2*b+d</code></pre>
 <p><strong>Solution.</strong> Each uses four probes on average. Equal allocation uses at most four and adaptive allocation can require six. With a hard cap of four and a required mean of four both counts must equal four. This restriction changes the optimization problem before any analysis of variance begins.</p>
 <pre><code>theorem trHardCap (x y : Nat) (a : x ≤ 4) (b : y ≤ 4)
     (h : x+y = 8) : x = 4 ∧ y = 4 := by
-  omega</code></pre>
+  omega
+
+noncomputable def trRisk (x y : ℝ) := (1/x + 9/y)/2</code></pre>
+<p><strong>Theorem 60.5 · Exact optimal risk.</strong> On the positive real line, fix x+y = 8. The average risk of the two pilot outcomes is at least one, with equality only at (2,6). Equal allocation gives 5/4.</p>
+<p><strong>Proof.</strong> Write the average risk R as half of 1/x plus half of 9/y. Clear its excess over one with the strictly positive multiplier 16xy. This gives 8(y+9x)−16xy. Replace the first eight by x+y and expand to get (y−3x)². The square is nonnegative, and equality means y = 3x. Solving with the budget yields x = 2 and y = 6. Direct substitution evaluates the optimum and the equal split. The proof uses positivity both to clear the fractions and to transfer the lower bound.</p>
+<pre><code>theorem trRealAllocation (x y : ℝ) (hx : 0 &lt; x) (hy : 0 &lt; y)
+    (cost : x+y = 8) :
+    (trRisk x y-1)*(16*x*y) = (y-3*x)^2 ∧
+    1 ≤ trRisk x y ∧
+    (trRisk x y = 1 ↔ x = 2 ∧ y = 6) ∧
+    trRisk 4 4 = 5/4 ∧ trRisk 2 6 = 1 := by
+  have h : (trRisk x y - 1)*(16*x*y) = (y-3*x)^2 := by
+    unfold trRisk
+    field_simp
+    nlinarith [congrArg (fun z =&gt; z * (y+9*x)) cost]
+  have hp : 0 &lt; 16*x*y := by positivity
+  have hmin : 1 ≤ trRisk x y := by
+    apply sub_nonneg.mp
+    apply nonneg_of_mul_nonneg_left _ hp
+    rw [h]
+    exact sq_nonneg _
+  refine ⟨h, hmin, ?_, by norm_num [trRisk], by norm_num [trRisk]⟩
+  constructor
+  · intro he
+    rw [he, sub_self, zero_mul] at h
+    have e := sub_eq_zero.mp (sq_eq_zero_iff.mp h.symm)
+    exact ⟨by linarith, by linarith⟩
+  · rintro ⟨rfl, rfl⟩
+    norm_num [trRisk]</code></pre>
+<p><strong>Example 60.6 · The mean conceals a peak.</strong> Both allocations in Exercise 60.4 use four probes on average. Only the equal allocation meets the cap of four.</p>
+<p><strong>Proof.</strong> Average the two equally weighted counts in each case. The larger of four and four is four, whereas the larger of two and six is six. An average budget therefore permits a choice that a per-run bound excludes.</p>
+<pre><code>theorem trCaps :
+    ((4:ℝ)+4)/2 = 4 ∧ ((2:ℝ)+6)/2 = 4 ∧
+    max (4:ℕ) 4 ≤ 4 ∧ max (2:ℕ) 6 = 6 ∧ ¬ max (2:ℕ) 6 ≤ 4 := by
+  norm_num</code></pre>
 <h2>A seminar on adaptive evidence</h2>
 <p>Design a protocol for a sequence of regularized positive matrices in which the setup stage estimates an interval for the residual variance. Before drawing any correction probes specify whether the machine enforces a hard cap or an average budget. Use Chapter 57 to translate the upper end of the interval into a sufficient sample count. Count the cost and failure probability of producing that interval. If the count exceeds the cap, report an unresolved tolerance or switch to an exact fallback whose cost is feasible.</p>
 <p>Compare three policies using a common independent evaluation set. The first fixes the pilot width in advance. The second increases it until a one-sample test passes. The third stops earlier and allocates the remaining work to multiple probes. A per-stage confidence bound used repeatedly must be adjusted for all stages. If there are at most g potential checks, assigning each failure probability γ/g makes their union cost at most γ without assuming independence across stages. Track quadrature error separately. A table recording only empirical error and the number of final probes misses the work and uncertainty of making the decision.</p>

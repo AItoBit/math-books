@@ -6,7 +6,7 @@ The sign-census edition merged from [PR #89](https://github.com/AItoBit/math-boo
 
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 487 numbered arguments with the formal statements in Chapters 1–60. Several of these proofs take mathematical facts as inputs. The table records remaining gaps in the numbered arguments. A complete inventory and review of the unnumbered arguments remain open.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 501 numbered arguments with the formal statements in Chapters 1–60. Several of these proofs take mathematical facts as inputs. The table records remaining gaps in the numbered arguments. A complete inventory and review of the unnumbered arguments remain open.
 
 The book proves the real fair-sign upper tail by Gaussian averaging and the lower tail by a recurrence for exact real moments. Both estimates hold on the same probability space. The companion also keeps a finite-average proof using an ordered field, an Archimedean property and the exponential laws.
 
@@ -51,7 +51,7 @@ Theorems 14.5–14.7 prove the scalar concentration and the simultaneous logarit
 
 The uniform law is normalized counting measure. The fixed-frame proof checks the real scaling, the mean-one reading and both inclusive tails. The quarter-net argument compares all directions on the same row sample. The product-measure proof checks measurability of the sampled row tuple and the uniform failure event, and bounds every fiber over the good first-stage set. Choosing the smaller deterministic row budget gives the final failure bound γ+(1−γ)β. The sharpened half-net budget uses 128/49 times the logarithm and keeps the same sign draw for every test.
 
-The print profile uses a 825.0-point page height at the established width, type sizes and line spacing to accommodate the added matrix Chernoff and coverage clock proofs within the 350-page target.
+The print profile uses a 839.9-point page height at the established width, type sizes and line spacing to accommodate the added matrix Chernoff and coverage clock proofs within the 350-page target.
 
 ## Chapter 16 · Row deletion on the column space
 
@@ -130,7 +130,7 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 487 inline and 1277 public companion declarations.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 501 inline and 1277 public companion declarations.
 - The rendered PDF has 350 pages against a target of 350 and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
 - The print profile preserves the existing type sizes. It uses the line spacing recorded in the C26 renderer profile to fit the full proofs into the 350-page edition.
@@ -147,6 +147,10 @@ The codes below preserve the earlier review labels. Each description distinguish
 - The hyperbolic cosine comparison uses the pinned [Mathlib series proof](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Analysis/SpecialFunctions/Trigonometric/Series.lean), which establishes convergence and the factorial comparison.
 - The auxiliary integral uses [Mathlib's real Gaussian linear moment](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Probability/Distributions/Gaussian/Real.lean), changes the order by Tonelli, and invokes the checked square moment of Proposition 10.5.
 - The lower-tail recurrence uses the pinned [Bernoulli law and its integral formula](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Probability/Distributions/Bernoulli.lean) and the [convolution law for independent real sums](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Probability/Independence/Basic.lean). It uses exact second and fourth moments before applying the exponential bound and transferring it to a fixed subspace.
+
+## Exact calculations in Chapters 47–60
+
+The sign reduction in 47.5 counts both preimages of every output. The original cubes in 47.6 carry the two different variance calculations. Section 47.7 includes the zero-target exception. Sections 50.5–50.6 characterize the crossover and the optimal integer split. Sections 52.5–52.6 separate cancellation from the singular-core example. Sections 54.5–54.6 evaluate the one-node rules. Sections 55.5–55.7 justify the real rational test and show the bias for every sign pair. Sections 60.5–60.6 optimize the positive-real allocation and test the peak count. Each extension is linked to its earlier calculation in the companion table. These checks cover specific arguments and leave the general results below open.
 
 ## Obligations identified in Chapters 47–60
 

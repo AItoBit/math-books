@@ -1,6 +1,6 @@
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-0029a143493411147c960c7fd49b0faf18b66d2ae638b083a90f755a5c5fef90
-Checked declarations: 487
+ca73ac3e5249f0c95172554e5c48ce9afc4a9c531d9bd92dacd4828c5422358a
+Checked declarations: 501
 'C26.cfLossPair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.cfBudget' depends on axioms: [propext, Quot.sound]
 'C26.cfFifteen' does not depend on any axioms
@@ -436,6 +436,9 @@ Checked declarations: 487
 'C26.trFourth' depends on axioms: [propext]
 'C26.trPositive' depends on axioms: [propext, Quot.sound]
 'C26.trZeroMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.trReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.trPairVariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.trZeroRelative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.trAmplify' depends on axioms: [propext, Quot.sound]
 'C26.trBudget' depends on axioms: [propext]
 'C26.trMedian' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -448,6 +451,8 @@ Checked declarations: 487
 'C26.trHutch' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.trBreakEven' depends on axioms: [propext, Quot.sound]
 'C26.trBalance' depends on axioms: [propext, Quot.sound]
+'C26.trCrossover' depends on axioms: [propext, Quot.sound]
+'C26.trOptimalSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.trSymmetry' depends on axioms: [propext, Quot.sound]
 'C26.trPaired' does not depend on any axioms
 'C26.trShare' depends on axioms: [propext, Quot.sound]
@@ -456,6 +461,8 @@ Checked declarations: 487
 'C26.trCoreFailure' depends on axioms: [propext]
 'C26.trRegimes' depends on axioms: [propext, Quot.sound]
 'C26.trQueryScales' does not depend on any axioms
+'C26.trCrossedMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.trCoreLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.trEqualMass' depends on axioms: [propext]
 'C26.trBiased' does not depend on any axioms
 'C26.trTwoNodes' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -464,10 +471,15 @@ Checked declarations: 487
 'C26.trTwoErrors' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.trOneStep' depends on axioms: [propext]
 'C26.trBadRule' does not depend on any axioms
+'C26.trResidual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.trFalsePositive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.trPolyTest' depends on axioms: [propext, Quot.sound]
 'C26.trLogEight' depends on axioms: [propext]
 'C26.trCombine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.trLogBias' depends on axioms: [propext]
+'C26.trBoundIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.trEightAllowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.trSignedLog' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.trCongruence' depends on axioms: [propext]
 'C26.trNoCommute' does not depend on any axioms
 'C26.trMixedNorm' depends on axioms: [propext]
@@ -488,3 +500,5 @@ Checked declarations: 487
 'C26.trLate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'C26.trAllocation' depends on axioms: [propext, Quot.sound]
 'C26.trHardCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.trRealAllocation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C26.trCaps' depends on axioms: [propext, Classical.choice, Quot.sound]

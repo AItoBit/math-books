@@ -66,16 +66,19 @@ decidable equality of the variable numbers and no comparison
 of the assigned objects.
 -/
 
-def assign (v : Nat → X) (i : Nat) (x : X) (j : Nat) : X :=
+universe uF
+variable {Y : Type uF}
+
+def assign (v : Nat → Y) (i : Nat) (x : Y) (j : Nat) : Y :=
   if j = i then x else v j
 
-theorem assigned (v : Nat → X) (i : Nat) (x : X) :
-    assign v i x i = x := if_pos rfl
+theorem assigned (v : Nat → Y) (i : Nat) (x : Y) :
+    assign v i x i = x := by simp [assign]
 
-theorem unassigned (v : Nat → X) (x : X) {i j : Nat}
-    (h : j ≠ i) : assign v i x j = v j := if_neg h
+theorem unassigned (v : Nat → Y) (x : Y) {i j : Nat}
+    (h : j ≠ i) : assign v i x j = v j := by simp [assign, h]
 
-theorem shadow (v : Nat → X) (i : Nat) (x y : X) :
+theorem shadow (v : Nat → Y) (i : Nat) (x y : Y) :
     assign (assign v i x) i y = assign v i y := by
   funext j
   by_cases h : j = i
@@ -935,7 +938,7 @@ def Free (k : Nat) : Formula → Prop
   | .neg f => Free k f
   | .someAt i f => k ≠ i ∧ Free k f
 
-def Agrees (f : Formula) (a b : Nat → X) : Prop :=
+def Agrees (f : Formula) (a b : Nat → Y) : Prop :=
   ∀ k, Free k f → a k = b k
 
 theorem example_free (k : Nat) :
@@ -977,8 +980,8 @@ application of the original agreement now has its required
 hypothesis.
 -/
 
-theorem agree_under {a b : Nat → X} {i : Nat}
-    (h : Agrees (.someAt i f) a b) (x : X) :
+theorem agree_under {a b : Nat → Y} {i : Nat}
+    (h : Agrees (.someAt i f) a b) (x : Y) :
     Agrees f (assign a i x) (assign b i x) := by
   intro k hk
   by_cases e : k = i
@@ -987,7 +990,7 @@ theorem agree_under {a b : Nat → X} {i : Nat}
   · rw [unassigned _ _ e, unassigned _ _ e]
     exact h k ⟨e, hk⟩
 
-theorem agree_parts {a b : Nat → X}
+theorem agree_parts {a b : Nat → Y}
     (h : Agrees (.both f g) a b) :
     Agrees f a b ∧ Agrees g a b :=
   ⟨fun k hk => h k (Or.inl hk), fun k hk => h k (Or.inr hk)⟩
@@ -1248,8 +1251,8 @@ def pad (d : I) : List I → Nat → I
   | i :: _, 0 => i
   | _ :: is, n + 1 => pad d is n
 
-theorem cover_prefix (L : I → X) (d : I) (n : Nat)
-    (v : Nat → X) (h : ∀ i, v i ∈ Set.range L) :
+theorem cover_prefix (L : I → Y) (d : I) (n : Nat)
+    (v : Nat → Y) (h : ∀ i, v i ∈ Set.range L) :
     ∃ xs : List I, ∀ k < n, v k = L (pad d xs k) := by
   induction n generalizing v with
   | zero =>
@@ -1992,7 +1995,7 @@ entered the argument.
 abbrev Domain := Set ZFSet.{0}
 
 def TransitiveDomain (D : Domain) : Prop :=
-  TransitiveOn D (fun y x => y ∈ x)
+  ∀ x ∈ D, ∀ y, y ∈ x → y ∈ D
 
 omit [Preorder P] in
 theorem domain_transitive (closed : ClosedNames T) (A : P → Prop) :
@@ -2238,8 +2241,8 @@ contradiction from which the reverse inclusion follows.
 theorem empty_in_transitive (tr : TransitiveDomain M) (hx : x ∈ M) :
     (∅ : ZFSet.{0}) ∈ M := by
   revert hx
-  apply ZFSet.inductionOn
-    (p := fun z => z ∈ M → (∅ : ZFSet.{0}) ∈ M) x
+  refine ZFSet.inductionOn
+    (p := fun z => z ∈ M → (∅ : ZFSet.{0}) ∈ M) x ?_
   intro u ih hu
   rcases ZFSet.eq_empty_or_nonempty u with e | ⟨w, hw⟩
   · rw [← e]
@@ -3117,5 +3120,603 @@ theorem domain_separation (ha : ForcingFilter A)
     ⟨cutTree T t i f v, build t ht, rfl⟩, ?_⟩
   intro z _
   rw [cut_value ha good closed ht hv, ZFSet.mem_sep]
+
+/-!
+### 10.29  Representing a sequence of parameters
+
+The result of Section 10.28 starts from names. An observer
+working inside the value domain starts from sets. Given an
+assignment of sets with each entry in the value domain,
+can we choose one assignment of names that evaluates to it?
+
+Unfold membership at an arbitrary index k. It gives a name
+in T whose value is the required entry at k. Apply external
+choice to these existence proofs, indexed by k, to obtain
+a function v. The two parts of the witness specification
+give admissibility of v and equality of its value at each
+index with the prescribed entry. Function extensionality
+yields equality of assignments.
+
+The choices are made in the surrounding mathematics. This
+proof supplies neither a choice function inside the value
+domain nor an enumeration of all parameters. The latter
+would be a very different requirement from representing
+one given sequence.
+-/
+
+def ParametersIn (M : Domain) (a : Nat → ZFSet.{0}) : Prop :=
+  ∀ k, a k ∈ M
+
+omit [Preorder P] in
+theorem lift_parameters {a : Nat → ZFSet.{0}}
+    (ha : ParametersIn (valueDomain A T) a) :
+    ∃ v, OnDomain T v ∧ value A ∘ v = a := by
+  have witnesses : ∀ k, ∃ t ∈ T, value A t = a k := ha
+  let v := fun k => Classical.choose (witnesses k)
+  have spec : ∀ k, v k ∈ T ∧ value A (v k) = a k :=
+    fun k => Classical.choose_spec (witnesses k)
+  exact ⟨v, fun k => (spec k).1, funext fun k => (spec k).2⟩
+
+/-!
+### 10.30  Separation with parameters
+
+Call T *closed under cuts* when for every formula, index
+and admissible assignment the tree of Section 10.24 belongs
+to T for every source name in T. This is an external
+assumption about the availability of the indicated names.
+
+For a domain M, the *separation scheme* here asks for
+Section 10.28 at every formula, variable and assignment of
+parameters in M. The quantifiers over formulas and
+assignments are in our surrounding mathematics.
+
+**Theorem.** Assume closure under children and cuts. Every
+filter with uniform truth gives a value domain satisfying
+this scheme.
+
+**Proof.** Fix the formula, index and assignment of sets.
+Section 10.29 lifts those parameters to an admissible
+assignment v of names. Replace the given assignment by the
+evaluation of v. The cut closure assumption specializes
+to the formula, index and v, precisely the last hypothesis
+required in Section 10.28. Apply that result to obtain
+the requested separation property.
+-/
+
+def CutClosed (T : Set (NameTree P)) : Prop :=
+  ∀ (f : Formula) (i : Nat) (v : Nat → NameTree P), OnDomain T v →
+    ∀ t ∈ T, cutTree T t i f v ∈ T
+
+def SeparationScheme (M : Domain) : Prop :=
+  ∀ (f : Formula) (i : Nat) (a : Nat → ZFSet.{0}),
+    ParametersIn M a → Separates M f i a
+
+theorem separation_scheme (ha : ForcingFilter A)
+    (good : UniformTruth T A) (closed : ClosedNames T)
+    (build : CutClosed T) : SeparationScheme (valueDomain A T) := by
+  intro f i a adm
+  obtain ⟨v, hv, e⟩ := lift_parameters adm
+  rw [← e]
+  exact domain_separation ha good closed hv i f (build f i v hv)
+
+/-!
+### 10.31  Exercise. Reserve two indices
+
+**Problem.** The formula f tests a candidate by inserting
+it at i. Find two further indices j and k, all three
+pairwise distinct, such that neither j nor k is free in f.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** The chosen i need not occur in f.
+A bound on free variables alone could therefore select i.
+
+**Strategy.** Take the larger of the width and the successor
+of i. Use this maximum and its successor.
+
+**Solution.** Call the maximum j. Because it is at least
+the successor of i, it strictly exceeds i. Its successor k
+exceeds both previous indices. Also j and k are at least
+the width. Either of them occurring freely would contradict
+the strict bound of Section 9.29. The construction reserves
+an index for the input set and a separate index for the
+resulting subset.
+-/
+
+def FreshPair (f : Formula) (i j k : Nat) : Prop :=
+  i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ ¬ Free j f ∧ ¬ Free k f
+
+def firstFresh (f : Formula) (i : Nat) : Nat :=
+  max (width f) (i + 1)
+
+theorem fresh_pair (f : Formula) (i : Nat) :
+    FreshPair f i (firstFresh f i) (firstFresh f i + 1) := by
+  have b : width f ≤ firstFresh f i := le_max_left _ _
+  have u : i < firstFresh f i := le_max_right _ _
+  refine ⟨ne_of_lt u, ne_of_lt (Nat.lt_succ_of_lt u),
+    Nat.ne_of_lt (Nat.lt_succ_self _), ?_, ?_⟩
+  · intro h
+    exact Nat.not_lt_of_le b (free_lt h)
+  · intro h
+    exact Nat.not_lt_of_le (Nat.le_succ_of_le b) (free_lt h)
+
+/-!
+### 10.32  Which updates can the test see?
+
+Fix indices as in Section 10.31. Compare two assignments.
+The first starts at a, inserts x at j and y at k and then
+inserts the candidate z at i. The second inserts just z at i.
+These assignments agree for f.
+
+Indeed take a free index r of f. If r equals i, both
+assignments return z by their final update. Otherwise r
+differs from j because j is not free. It likewise differs
+from k. Remove the update at i on both sides, then remove
+the updates at k and j from the first side. The two
+expressions both read the original entry at r.
+
+The argument is independent of the kind of objects assigned.
+For use with sets, Section 9.25 now turns this agreement
+into equivalence of the two evaluations. The next calculation
+will use it under the three binders.
+-/
+
+theorem fresh_updates {i j k : Nat} (h : FreshPair f i j k)
+    (a : Nat → Y) (x y z : Y) :
+    Agrees f (assign (assign (assign a j x) k y) i z)
+      (assign a i z) := by
+  obtain ⟨_, _, _, nj, nk⟩ := h
+  intro r hr
+  by_cases e : r = i
+  · subst r
+    rw [assigned, assigned]
+  · have dj : r ≠ j := by
+      intro dr
+      subst r
+      exact nj hr
+    have dk : r ≠ k := by
+      intro dr
+      subst r
+      exact nk hr
+    rw [unassigned _ _ e, unassigned _ _ e, unassigned _ _ dk,
+      unassigned _ _ dj]
+
+/-!
+### 10.33  The membership comparison for a cut
+
+The source set occupies j and the proposed subset occupies
+k. Bind i universally around a biconditional. Membership
+of i in k is to be equivalent to membership of i in j
+together with f. Place the two outer binders in source,
+then subset, order in the full expression.
+
+To read the comparison after assigning x at j and y at k,
+choose a candidate z in M. Section 10.4 turns the two
+sides into an equivalence. The left atom tests z in y.
+Indeed the last update leaves k unchanged. On the right
+the first atom tests z in x because j differs from both
+later indices.
+
+The remaining conjunct is evaluated under all three
+updates. By Section 10.32 and Section 9.25 this is
+equivalent to evaluation at the original parameters with
+only z inserted at i. Substitution gives exactly the
+desired membership characterization for every z in M.
+-/
+
+def cutSpecF (i j k : Nat) (f : Formula) : Formula :=
+  everyF i (iffF (.member i k) (.both (.member i j) f))
+
+def separationF (i j k : Nat) (f : Formula) : Formula :=
+  everyF j (.someAt k (cutSpecF i j k f))
+
+theorem cut_spec_read (M : Domain) (a : Nat → ZFSet.{0})
+    {i j k : Nat} (h : FreshPair f i j k) (x y : ZFSet.{0}) :
+    evaluateFormula M (cutSpecF i j k f) (assign (assign a j x) k y) ↔
+      ∀ z ∈ M, z ∈ y ↔
+        z ∈ x ∧ evaluateFormula M f (assign a i z) := by
+  rw [cutSpecF, every_read]
+  apply forall_congr'
+  intro z
+  apply imp_congr_right
+  intro _
+  have sub := evaluation_agrees M (fresh_updates h a x y z)
+  obtain ⟨ij, ik, jk, _, _⟩ := h
+  rw [iff_read, evaluateFormula, evaluateFormula, evaluateFormula,
+    sub]
+  simp [assign, Ne.symm ij, Ne.symm ik, jk]
+
+/-!
+### 10.34  Exercise. Read the full instance
+
+**Problem.** Show that the formula obtained by binding j
+universally and k existentially in Section 10.33 evaluates
+to separation for the stated formula and assignment.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** The assignment may contain parameters
+at indices other than i, j and k. Keep them fixed.
+
+**Strategy.** Choose x in the outer universal clause. Compare
+the two existential assertions using the very same y.
+
+**Solution.** For each x in M, Section 9.40 interprets the
+outer binder by insertion at j. The existential clause then
+asks for y in M and updates the resulting assignment at k.
+For each fixed y, the assertion left to check is precisely
+the comparison of Section 10.33. Use its equivalence in
+both directions while retaining y and its domain proof.
+Quantifying over x proves the equivalence with the property
+of Section 10.28. In particular the subset witness may
+depend on x but is fixed before we test its members.
+-/
+
+theorem separation_read (M : Domain) (a : Nat → ZFSet.{0})
+    {i j k : Nat} (h : FreshPair f i j k) :
+    evaluateFormula M (separationF i j k f) a ↔ Separates M f i a := by
+  rw [separationF, every_read]
+  apply forall_congr'
+  intro x
+  apply imp_congr_right
+  intro _
+  rw [evaluateFormula]
+  exact exists_congr fun y => and_congr_right fun _ =>
+    cut_spec_read M a h x y
+
+/-!
+### 10.35  Forcing every separation instance
+
+**Theorem.** Suppose T is closed under children and cuts
+and admits uniform supply. Fix an admissible assignment v.
+For every formula f and variable i, each condition forces
+the corresponding instance with the two fresh indices of
+Section 10.31.
+
+**Proof.** Use the semantic criterion of Section 9.38. Take
+a filter B from that criterion. The two indices are fresh,
+so Section 10.34 reduces the required evaluation to
+separation in its value domain with parameters obtained by
+evaluating v. For each k the name v at k represents the
+corresponding parameter. Its membership in T follows from
+admissibility. Apply Section 10.30 using these parameters,
+the filter laws, uniform truth and the two closures.
+
+This is one external theorem with f as an argument. It does
+not add a quantifier over codes of formulas to the language.
+The construction of a family satisfying the hypotheses
+remains a separate issue.
+-/
+
+theorem forced_separation (closed : ClosedNames T)
+    (build : CutClosed T) (supply : UniformSupply T)
+    (hv : OnDomain T v) (p : P) (i : Nat) (f : Formula) :
+    forcesFormula T
+      (separationF i (firstFresh f i) (firstFresh f i + 1) f) v p := by
+  apply (uniform_semantics supply hv _ p).mpr
+  intro B gen good _
+  apply (separation_read _ _ (fresh_pair f i)).mpr
+  have adm : ParametersIn (valueDomain B T) (value B ∘ v) :=
+    fun k => ⟨v k, hv k, rfl⟩
+  exact separation_scheme gen.1 good closed build f i _ adm
+
+/-!
+### 10.36  Exercise. Capture changes the answer
+
+**Problem.** Show why the new source index must be fresh.
+Choose a formula and a candidate so that also updating a
+free parameter changes the candidate test itself.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Use an equality atom with one entry
+for the candidate and the other for the parameter.
+
+**Strategy.** Assign the empty set everywhere and then
+change just the parameter to its singleton.
+
+**Solution.** Let the test compare zero and one for
+equality. With the empty candidate inserted at zero and the
+original assignment, both entries are empty. If one first
+assigns the singleton of the empty set to index one and
+then inserts the same candidate, the test compares the
+empty set with its singleton. They differ because the
+singleton contains the empty set while the empty set has
+no members. The calculation works over any domain since
+the atom has no search binder. It isolates the failed step
+in Section 10.32 when one of the proposed fresh indices is
+in fact free.
+-/
+
+theorem capture_changes_test (M : Domain) :
+    let a : Nat → ZFSet.{0} := fun _ => ∅
+    let f := Formula.equal 0 1
+    evaluateFormula M f (assign a 0 ∅) ∧
+      ¬ evaluateFormula M f (assign (assign a 1 {∅}) 0 ∅) := by
+  refine ⟨rfl, ?_⟩
+  change ¬ (∅ : ZFSet.{0}) = {∅}
+  intro h
+  have u : (∅ : ZFSet.{0}) ∈ ({∅} : ZFSet.{0}) :=
+    ZFSet.mem_singleton.mpr rfl
+  rw [← h] at u
+  exact ZFSet.notMem_empty _ u
+
+/-!
+### 10.37  Testing inclusion inside the domain
+
+An internal power set must account for the subsets present
+in the domain. First isolate the subset test. Say that x
+is *contained in y inside M* if each z in M belonging to
+x also belongs to y.
+
+**Lemma.** For transitive M and x in M, internal containment
+is equivalent to ambient inclusion of x in y. There is no
+need to assume y in M for this particular comparison.
+
+**Proof.** Suppose internal containment holds and take any
+ambient z in x. Apply transitivity to x to place z in M.
+Now the internal test at z supplies membership in y.
+Conversely ambient inclusion gives membership in y for any
+z in x, so in particular for the ones in M.
+
+When this lemma is used with the quantifiers for power
+sets, the tested subset must first be chosen in the domain.
+Replacing its membership comparison by ambient inclusion
+does not remove that restriction on the choice of subset.
+-/
+
+def containedIn (M : Domain) (x y : ZFSet.{0}) : Prop :=
+  ∀ z ∈ M, z ∈ x → z ∈ y
+
+theorem contained_iff (tr : TransitiveDomain M) (hx : x ∈ M) :
+    containedIn M x y ↔ x ⊆ y := by
+  rw [ZFSet.subset_def]
+  constructor
+  · intro test z hz
+    exact test z (tr x hx z hz) hz
+  · intro sub z _ hz
+    exact sub hz
+
+/-!
+### 10.38  Exercise. Trim a candidate
+
+**Problem.** Given two names t and s in T, construct from
+the cut operation a name for the intersection of their
+values. Prove that the value of s is recovered when it
+is a subset of the value of t.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Use membership in the second set as
+the test on members of the first.
+
+**Strategy.** Use zero for the candidate, one for the
+parameter, and the constant assignment of s. Assume child
+closure and a filter with uniform truth.
+
+**Solution.** The assignment is admissible since s lies
+in T. By Section 10.27 membership of z in this cut asks
+for membership in the value of t together with the test
+at z. The variable at zero reads z and the one at one
+still reads the value of s. This is the membership rule
+for intersection, so extensionality gives equality. Under
+the subset hypothesis intersection with the larger set
+returns the smaller set. Applying this identity gives the
+second assertion.
+-/
+
+def trimTree (T : Set (NameTree P)) (t s : NameTree P) :=
+  cutTree T t 0 (.member 0 1) (fun _ => s)
+
+theorem trim_value (ha : ForcingFilter A)
+    (good : UniformTruth T A) (closed : ClosedNames T)
+    (ht : t ∈ T) (hs : s ∈ T) :
+    value A (trimTree T t s) = value A t ∩ value A s := by
+  have adm : OnDomain T (fun _ => s) := fun _ => hs
+  rw [trimTree, cut_value ha good closed ht adm]
+  apply ZFSet.ext
+  intro z
+  rw [ZFSet.mem_sep, ZFSet.mem_inter]
+  rfl
+
+theorem trim_subset (ha : ForcingFilter A)
+    (good : UniformTruth T A) (closed : ClosedNames T)
+    (ht : t ∈ T) (hs : s ∈ T) (h : value A s ⊆ value A t) :
+    value A (trimTree T t s) = value A s := by
+  rw [trim_value ha good closed ht hs]
+  exact ZFSet.inter_eq_right_of_subset h
+
+/-!
+### 10.39  Collecting the trimmed names
+
+Suppose L indexes T. For a fixed name t in T and condition p,
+construct a tree with one slot for each index j, all labelled
+p. In slot j place the cut from Section 10.38 formed with t
+and the name at j. In particular the indexing type here
+must be small enough to be the slot type of a name.
+
+**Forward inclusion.** For a filter with uniform truth and
+T closed under children, each member x of this tree's value
+is a subset of the value of t. Indeed, a selected slot
+identifies x with the value of its cut. The name placed
+at index j lies in the range by that very index. Thus the
+calculation of Section 10.38 applies, identifying x with
+the intersection of the two values. Membership in this
+intersection supplies membership in the first factor.
+
+No separate assumption that p is selected was needed for
+this inclusion. The initial membership witness already
+came from a selected slot.
+-/
+
+def powerTree (L : I → NameTree P) (p : P) (t : NameTree P) :=
+  guarded (fun _ : I => p)
+    (fun j => trimTree (Set.range L) t (L j))
+
+theorem power_forward (L : I → NameTree P) (ha : ForcingFilter A)
+    (good : UniformTruth (Set.range L) A)
+    (closed : ClosedNames (Set.range L)) (ht : t ∈ Set.range L)
+    (hx : x ∈ value A (powerTree L p t)) :
+    x ⊆ value A t := by
+  obtain ⟨j, _, e⟩ := (value_mem A _ x).mp hx
+  change I at j
+  change value A (trimTree (Set.range L) t (L j)) = x at e
+  rw [← e, trim_value ha good closed ht (show L j ∈ Set.range L
+    from ⟨j, rfl⟩), ZFSet.subset_def]
+  intro z hz
+  exact (ZFSet.mem_inter.mp hz).1
+
+/-!
+### 10.40  Which subsets are recovered?
+
+Fix the setting of Section 10.39 and now assume the outer
+label p belongs to the filter. Let x be an object of the
+value domain and a subset of the value of t. Its domain
+membership supplies a name s and an index j representing
+s in the family. Replace s by that indexed name and x by
+its value.
+
+The cut in slot j has exactly this value by the second
+calculation in Section 10.38. The index, the selection of p
+and the equality of values witness membership in the new
+tree's value. We did not need any enumeration of all
+ambient subsets.
+
+The *internal power set property* asks that each object x
+of M have a witness u in M such that for every z in M,
+membership of z in u is equivalent to internal containment
+of z in x. Membership of the witness itself in M remains
+to be checked.
+-/
+
+theorem power_reverse (L : I → NameTree P) (ha : ForcingFilter A)
+    (good : UniformTruth (Set.range L) A)
+    (closed : ClosedNames (Set.range L)) (ht : t ∈ Set.range L)
+    (hp : A p) (hx : x ∈ valueDomain A (Set.range L))
+    (sub : x ⊆ value A t) : x ∈ value A (powerTree L p t) := by
+  obtain ⟨s, ⟨j, rfl⟩, rfl⟩ := hx
+  apply (value_mem A _ _).mpr
+  have hj : L j ∈ Set.range L := ⟨j, rfl⟩
+  exact ⟨j, hp, trim_subset ha good closed ht hj sub⟩
+
+def PowersInside (M : Domain) : Prop :=
+  ∀ x ∈ M, ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z x
+
+/-!
+### 10.41  Exercise. Put the witness in the domain
+
+**Problem.** Complete the internal power set argument under
+closure of the indexed range under children and under the
+construction of Section 10.39. Assume a filter with uniform
+truth for this range.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** A single outer label works simultaneously
+for all the trimmed names.
+
+**Strategy.** Choose any member p of the filter. Use the
+internal containment lemma only after the subset candidate
+is known to belong to the value domain.
+
+**Solution.** Represent the input set by t. Construction
+closure gives the new tree at p in the range, hence its
+value is available as u. For z in the domain, transitivity
+from Section 10.1 gives the comparison of Section 10.37.
+The forward implication now follows from Section 10.39.
+The converse uses p in the filter and the hypothesis that
+z is in the domain, exactly as required in Section 10.40.
+-/
+
+def PowerClosed (L : I → NameTree P) : Prop :=
+  ∀ p : P, ∀ t ∈ Set.range L, powerTree L p t ∈ Set.range L
+
+theorem domain_powers (L : I → NameTree P) (ha : ForcingFilter A)
+    (good : UniformTruth (Set.range L) A)
+    (closed : ClosedNames (Set.range L)) (build : PowerClosed L) :
+    PowersInside (valueDomain A (Set.range L)) := by
+  obtain ⟨p, hp⟩ := ha.1
+  rintro _ ⟨t, ht, rfl⟩
+  refine ⟨value A (powerTree L p t),
+    ⟨powerTree L p t, build p t ht, rfl⟩, ?_⟩
+  intro z hz
+  rw [contained_iff (domain_transitive closed A) hz]
+  exact ⟨power_forward L ha good closed ht,
+    power_reverse L ha good closed ht hp hz⟩
+
+/-!
+### 10.42  The inner power set test
+
+Place the input at zero, its proposed power set at one and
+the candidate subset at two. To test inclusion bind three
+universally around the implication from membership in two
+to membership in zero. Section 9.40 interprets both the
+universal binder and the implication. Updating three leaves
+the two compared objects unchanged. The resulting property
+is internal containment of the candidate in the input.
+
+Next equate that test with membership of two in one using
+the biconditional of Section 10.4. Bind two universally.
+In each instance the chosen object now occupies two and
+the input and proposed power set stay in place. The
+assertion is exactly the required agreement on all
+candidate subsets of the domain. A candidate that fails
+the subset test must also fail the membership test.
+-/
+
+def subsetF : Formula := everyF 3 (arrowF (.member 3 2) (.member 3 0))
+
+def powerSpecF : Formula := everyF 2 (iffF (.member 2 1) subsetF)
+
+def powerF : Formula := everyF 0 (.someAt 1 powerSpecF)
+
+theorem subset_read (M : Domain) (a : Nat → ZFSet.{0}) :
+    evaluateFormula M subsetF a ↔ containedIn M (a 2) (a 0) := by
+  simp only [subsetF, every_read, arrow_read]
+  simp [evaluateFormula, assign, containedIn]
+
+theorem power_spec_read (M : Domain) (a : Nat → ZFSet.{0}) :
+    evaluateFormula M powerSpecF a ↔
+      ∀ z ∈ M, z ∈ a 1 ↔ containedIn M z (a 0) := by
+  simp only [powerSpecF, every_read, iff_read, subset_read]
+  simp [evaluateFormula, assign]
+
+/-!
+### 10.43  From the witness to forcing
+
+The full sentence quantifies universally over the input and
+then existentially over its proposed power set. Substitute
+the inner comparison of Section 10.42. For each x in M a
+single u in M must pass that comparison for all candidates.
+This gives the internal power set property of Section 10.40
+in both directions.
+
+Assume uniform supply for the indexed range, child closure
+and closure under the construction of Section 10.39. The
+semantic criterion of Section 9.38 reduces forcing of this
+sentence at an admissible assignment to truth in the
+specified filters. Each has the required filter laws and
+uniform truth. Section 10.41 therefore supplies the property,
+and our reading of the sentence gives evaluation.
+
+This argument neither identifies u with the entire ambient
+power set nor proves construction closure for a ground
+model. In particular the external list L used to define
+the tree would require justification in such an application.
+-/
+
+theorem power_read (M : Domain) (a : Nat → ZFSet.{0}) :
+    evaluateFormula M powerF a ↔ PowersInside M := by
+  rw [powerF, every_read]
+  simp [evaluateFormula, power_spec_read, assign, PowersInside]
+
+theorem forced_power (L : I → NameTree P)
+    (closed : ClosedNames (Set.range L)) (build : PowerClosed L)
+    (supply : UniformSupply (Set.range L))
+    (hv : OnDomain (Set.range L) v) (p : P) :
+    forcesFormula (Set.range L) powerF v p := by
+  apply (uniform_semantics supply hv _ p).mpr
+  intro B gen good _
+  exact (power_read _ _).mpr (domain_powers L gen.1 good closed build)
 
 end MathBooks.Forcing

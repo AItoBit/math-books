@@ -169,3 +169,35 @@ section	kind	statement	declarations
 10.27	theorem	For a uniformly truthful filter and admissible parameters the cut value is ambient separation by the interpreted test.	cut_value
 10.28	exercise	State internal separation for a fixed assignment and formula and find sufficient closure.	Separates domain_separation
 10.28	solution	Closure under cuts for the given parameters puts the representing subset in the value domain.	domain_separation
+10.29	definition	An assignment of parameters takes all its values in the given domain.	ParametersIn
+10.29	construction	External choice provides a single admissible assignment of names lifting any given sequence of values.	lift_parameters
+10.30	definition	Cut closure ranges over every formula, variable, admissible assignment and source name.	CutClosed
+10.30	definition	The external separation scheme asks for separation at every admissible sequence of set parameters.	SeparationScheme
+10.30	theorem	Closure under children and cuts gives the scheme for filters with uniform truth.	separation_scheme
+10.31	exercise	Find two fresh indices avoiding the candidate variable and every free index of the formula.	FreshPair firstFresh fresh_pair
+10.31	solution	The maximum of width and the next variable, together with its successor, meets both freshness requirements.	fresh_pair
+10.32	lemma	Two fresh updates followed by the candidate update agree for the test with just the candidate update.	fresh_updates
+10.33	definition	The cut membership formula puts the test inside the universal candidate binder.	cutSpecF
+10.33	definition	The full instance chooses a single subset after the source and before the candidates.	separationF
+10.33	proposition	The cut specification tests membership in the source together with the original formula at the candidate.	cut_spec_read
+10.34	exercise	Determine exactly what the separation formula evaluates to with two fresh binders.	separation_read
+10.34	solution	The outer binders give separation of every source at the indicated parameters.	separation_read
+10.35	theorem	Under child closure, cut closure and uniform supply every condition forces each fresh instance at admissible assignments.	forced_separation
+10.36	exercise	Find a test sensitive to capture of its parameter by the source binder.	capture_changes_test
+10.36	counterexample	For the empty candidate changing the equality parameter from the empty set to its singleton reverses evaluation.	capture_changes_test
+10.37	definition	Internal containment restricts inclusion tests to members of the chosen domain.	containedIn
+10.37	lemma	Transitivity and membership of the left operand suffice to identify internal containment with ambient inclusion.	contained_iff
+10.38	exercise	Construct the intersection of two named values by cutting and test the subset case.	trimTree trim_value trim_subset
+10.38	solution	Membership of the candidate in the constant parameter gives intersection under evaluation.	trim_value
+10.38	corollary	Trimming a subset against its superset preserves the subset value.	trim_subset
+10.39	construction	The proposed power witness collects the trimmed names under one label over an indexed range.	powerTree
+10.39	inclusion	Each member of the power witness is a subset of the input value.	power_forward
+10.40	converse	A selected outer label recovers every subset belonging to the value domain.	power_reverse
+10.40	definition	The internal power property compares membership and containment only over objects of the domain.	PowersInside
+10.41	exercise	Place the proposed witness in the value domain by specifying the needed construction closure.	PowerClosed domain_powers
+10.41	solution	The powered range closure and child closure give the internal power property at a uniformly truthful filter.	domain_powers
+10.42	definition	The power sentence compares membership with a bounded internal inclusion test.	subsetF powerSpecF powerF
+10.42	calculation	The implication under the last binder expresses internal containment.	subset_read
+10.42	calculation	The biconditional at all candidate objects expresses the inner power comparison.	power_spec_read
+10.43	proposition	The two outer binders recover the power property of the domain.	power_read
+10.43	theorem	With child closure, power construction closure and uniform supply, every condition forces the internal power sentence at admissible assignments.	forced_power

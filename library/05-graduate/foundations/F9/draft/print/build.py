@@ -248,7 +248,7 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
                          "Chapter 8 proves atomic truth. Chapter 9 treats formulas. Chapter 10 tests axioms."))
     index, pages = [], []
     prev = ""
-    breaks = {"4.1", "5.19", "7.1", "8.12", "9.1", "9.25", "10.1"}
+    breaks = {"4.1", "5.19", "7.1", "8.12", "9.1", "9.25", "10.1", "10.23"}
     first = 3 + sum(d["number"] in breaks for d in items)
     for n, d in enumerate(items, first):
         if d["number"] in breaks:

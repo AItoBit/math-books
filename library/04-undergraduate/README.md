@@ -4,6 +4,8 @@
 
 [Library](../README.md) · [Start a manuscript](../AUTHORING.md) · [Credits](../ATTRIBUTION.md)
 
+[Browse by years and semesters](../../curriculum/04-undergraduate/)
+
 ## [Foundations](foundations/)
 
 - [F1 · Proofs](foundations/F1/)

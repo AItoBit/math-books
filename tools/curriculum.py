@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+from functools import lru_cache
 from html import escape
 import json
 from pathlib import Path
@@ -64,6 +65,43 @@ def validate(volumes, paths):
             seen.add(code)
 
 
+def assign_terms(volumes, terms):
+    """Keep the original year and code, and verify prerequisite order within terms."""
+    expected = {(year, term) for year in range(1, 5) for term in (1, 2)}
+    degree = {code for code, v in volumes.items() if v["level"] == "undergraduate"}
+    seen = set()
+    for row in sorted(terms, key=lambda r: (r["year"], r["semester"])):
+        year, semester = int(row["year"]), int(row["semester"])
+        codes = row["sequence"].split()
+        if not codes or (year, semester) not in expected:
+            raise ValueError(f"Unknown, empty or repeated semester {year}/{semester}")
+        expected.remove((year, semester))
+        for code in codes:
+            if code not in degree or code in seen or volumes[code]["year"] != year:
+                raise ValueError(f"Invalid or repeated undergraduate placement for {code}")
+            for dep in volumes[code]["requires"]:
+                if dep in degree and dep not in seen:
+                    raise ValueError(f"{dep} must precede {code} in the semester plan")
+            volumes[code].update(semester=semester, order=len(seen))
+            seen.add(code)
+    if expected or degree != seen:
+        raise ValueError(f"Incomplete semester plan: {sorted(expected)}, {sorted(degree - seen)}")
+
+
+def graduate_steps(volumes):
+    """Group graduate topics by the longest chain of graduate prerequisites."""
+    @lru_cache(None)
+    def step(code):
+        v = volumes[code]
+        if v["level"] != "graduate":
+            return 0
+        return 1 + max((step(dep) for dep in v["requires"]), default=0)
+
+    for code, volume in volumes.items():
+        if volume["level"] == "graduate":
+            volume["step"] = step(code)
+
+
 def load(root, books):
     folder = root / "curriculum"
     volumes = {}
@@ -89,6 +127,8 @@ def load(root, books):
         if not p["sequence"]:
             raise ValueError(f"Empty path {p['id']}")
     validate(volumes, paths)
+    assign_terms(volumes, rows(folder / "04-undergraduate/semesters.csv", "year semester sequence"))
+    graduate_steps(volumes)
 
     available = {b["module"]: b["short"] for b in books}
     linked = set()
@@ -170,6 +210,8 @@ def model_theory_draft_links(site_root):
 
 
 def render(root, books, slug, base="../"):
+    from reader_catalog import PREVIEW_MODULES
+
     data = load(root, books)
     for group in ("volumes", "projects"):
         for record in data[group].values():
@@ -186,6 +228,17 @@ def render(root, books, slug, base="../"):
     site_root = base.removesuffix("read/") if base.endswith("/read/") else base + "../"
     import school_editions
     school_editions.add_links(root, data, site_root)
+    for module, path in PREVIEW_MODULES.items():
+        code = path.split("/")[0]
+        volume = data["volumes"][code]
+        key = f"preview-{code}"
+        links = {"Verso": f"{site_root}MathBooks/{module}/",
+                 "PDF": f"{site_root}previews/{path}.pdf",
+                 "EPUB": f"{site_root}previews/{path}.epub",
+                 "Lean": f"https://github.com/AItoBit/math-books/blob/main/MathBooks/{module}.lean"}
+        data["books"][key] = dict(title=volume["title"] + " · Chapter draft",
+                                  href=links["Verso"], editions=links)
+        volume["books"].append(key)
     for edition in graduate_editions(root, site_root):
         code = edition["code"]
         key = f"graduate-{code}"

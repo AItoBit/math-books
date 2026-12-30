@@ -1,5 +1,9 @@
 # Math Books
 
+**[Undergraduate by year and semester](curriculum/04-undergraduate/)** · **[Graduate by specialty](curriculum/05-graduate/)**
+
+Follow the [undergraduate plan](https://aitobit.github.io/math-books/read/curriculum/?level=undergraduate) or choose a [graduate specialty](https://aitobit.github.io/math-books/read/curriculum/?level=graduate). The Year folders below preserve the original course editions. A suggested semester can differ from a book's original placement.
+
 **[Browse all 34 books](https://aitobit.github.io/math-books/read/)** · [Read, PDF, EPUB and Verso](library/) · [Open Verso](https://aitobit.github.io/math-books/) · [Chapter index](CHAPTERS.md) · [Curriculum and reading paths](curriculum/)
 
 Search the library by book or chapter and filter by year. Choose a title for its contents, **Read** for its first chapter or **EPUB** for an offline copy. Each book’s contents link to the corresponding Verso chapter, Lean source line and PDF page.

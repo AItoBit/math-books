@@ -1,5 +1,18 @@
 # Undergraduate mathematics
 
+[Browse online](https://aitobit.github.io/math-books/read/curriculum/?level=undergraduate) · [Semester plan](semesters.csv) · [By subject](../../library/04-undergraduate/) · [Graduate specialties](../05-graduate/)
+
+Choose a year, then follow the topics in prerequisite order within each semester. The plan includes electives. A related edition can come from another course or cover several topics.
+
+| Study year | First semester | Second semester |
+| --- | --- | --- |
+| [Year 1](year-1/) | [Proofs and calculus](year-1/semester-1/) | [Linear algebra and probability](year-1/semester-2/) |
+| [Year 2](year-2/) | [Structures and analysis](year-2/semester-1/) | [Topology, equations and statistics](year-2/semester-2/) |
+| [Year 3](year-3/) | [Measure, geometry and optimization](year-3/semester-1/) | [Probability and special topics](year-3/semester-2/) |
+| [Year 4](year-4/) | [Advanced methods](year-4/semester-1/) | [Specialized applications](year-4/semester-2/) |
+
+## Editions and related courses
+
 The table follows the 54 titles in [volumes.csv](volumes.csv). The target is the page count of the requested edition. Available material includes 26 entries with an existing edition or related course and two chapter drafts. Each linked folder gives the edition title, files, and available formats.
 
 | Code | Title | Target pages | Available PDF pages | Status |

@@ -4,6 +4,8 @@
 
 [Library](../README.md) · [Start a manuscript](../AUTHORING.md) · [Credits](../ATTRIBUTION.md)
 
+[Browse by specialties and prerequisites](../../curriculum/05-graduate/)
+
 ## [Foundations](foundations/)
 
 - [F8 · Model Theory](foundations/F8/)

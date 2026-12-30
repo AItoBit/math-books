@@ -150,6 +150,15 @@ def graduate_shelf(editions):
             + "".join(articles) + '</section>')
 
 
+def staged_graduate_editions(out):
+    """Include a graduate card only once all its local editions are staged."""
+    for edition in curriculum.graduate_editions(ROOT, base=""):
+        targets = [out / url / "index.html" if url.endswith("/") else out / url
+                   for url in edition["links"].values()]
+        if all(path.is_file() for path in targets):
+            yield dict(edition, links={label: "../" + url for label, url in edition["links"].items()})
+
+
 def research_cards(research, base=""):
     cards = []
     for book in research:
@@ -221,10 +230,12 @@ def shelf(books, graduate, research=(), elementary=""):
 <div><h1>Mathematics library</h1>
 <p id="stats" role="status">{stats}</p>
 <nav class="catalogue-links" aria-label="Browse the collection">
+<a href="curriculum/?level=undergraduate">Undergraduate by semester</a>
+<a href="curriculum/?level=graduate">Graduate by specialty</a>
 <a href="curriculum/?view=books">All editions</a>
 <a href="editions/">Historical works and study editions</a>
 <a href="#undergraduate-previews">Undergraduate drafts</a>
-<a href="#graduate">Graduate books</a>
+{'<a href="#graduate">Graduate books</a>' if graduate else ''}
 <a href="curriculum/">Subjects and reading paths</a>
 <a href="research/">Research drafts</a>
 <a href="{REPO}/tree/main/library">Book folders ↗</a></nav></div>
@@ -507,7 +518,8 @@ def stage_shelf(out, volumes):
     plan = shelf_dir / "curriculum" / "index.html"
     write(plan, curriculum.render(ROOT, volumes, slug))
     research = research_reader.catalogue(ROOT)
-    write(shelf_dir / "index.html", shelf(volumes, curriculum.graduate_editions(ROOT), research, elementary_drafts(out)))
+    graduate = list(staged_graduate_editions(out))
+    write(shelf_dir / "index.html", shelf(volumes, graduate, research, elementary_drafts(out)))
     research_reader.stage(ROOT, out, research)
     LinkCheck(plan)
 

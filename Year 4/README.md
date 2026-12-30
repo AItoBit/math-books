@@ -1,5 +1,7 @@
 # Year 4
 
+[Year 4 study plan](../curriculum/04-undergraduate/year-4/) · [All undergraduate semesters](../curriculum/04-undergraduate/) · [Graduate specialties](../curriculum/05-graduate/)
+
 [All books](../README.md) · [Verso library](https://aitobit.github.io/math-books/)
 
 ## [Semester 2](Semester%202)

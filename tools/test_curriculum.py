@@ -5,8 +5,8 @@ from pathlib import Path
 import re
 import unittest
 
-from curriculum import ROOT, graduate_editions, load, model_theory_draft_links, render, validate
-from reader_catalog import catalogue, slug
+from curriculum import ROOT, assign_terms, graduate_editions, load, model_theory_draft_links, render, rows, validate
+from reader_catalog import PREVIEW_MODULES, catalogue, slug
 
 
 class CurriculumTests(unittest.TestCase):
@@ -21,6 +21,60 @@ class CurriculumTests(unittest.TestCase):
         self.assertEqual(sum(row["pages"] for row in self.data["volumes"].values()), 123439)
         self.assertIn("LinearAlgebra", self.data["volumes"]["A1"]["books"])
         self.assertIn("E05", self.data["volumes"]["C3"]["projects"])
+
+    def test_degree_and_graduate_placements(self):
+        from collections import Counter
+        from book_folders import study_pages, sync
+
+        topics = self.data["volumes"]
+        degree = [v for v in topics.values() if v["level"] == "undergraduate"]
+        graduate = [v for v in topics.values() if v["level"] == "graduate"]
+        self.assertEqual(Counter((v["year"], v["semester"]) for v in degree),
+                         {(1, 1): 4, (1, 2): 4, (2, 1): 9, (2, 2): 8,
+                          (3, 1): 9, (3, 2): 8, (4, 1): 6, (4, 2): 6})
+        self.assertEqual(Counter(v["code"][0] for v in graduate),
+                         dict(F=7, A=11, N=17, G=17, T=8, D=8, P=4, C=14))
+        for v in degree + graduate:
+            for dep in v["requires"]:
+                if topics[dep]["level"] == v["level"]:
+                    key = "order" if v["level"] == "undergraduate" else "step"
+                    self.assertLess(topics[dep][key], v[key], v["code"])
+        files = study_pages(self.data)
+        sync(files, root=ROOT / "curriculum")
+        listed = []
+        for path, body in files.items():
+            listed.extend(re.findall(r"^\| \[([A-Z]\d+) · ", body, re.M))
+            for dest in re.findall(r"\]\(([^)]+)\)", body):
+                if not dest.startswith("https://"):
+                    target = ROOT / "curriculum" / path.parent / dest
+                    if target.is_dir():
+                        target /= "README.md"
+                    self.assertTrue(target.is_file(), (path, dest))
+        self.assertCountEqual(listed, [v["code"] for v in degree + graduate])
+
+    def test_invalid_semester_plans(self):
+        plan = list(rows(ROOT / "curriculum/04-undergraduate/semesters.csv", "year semester sequence"))
+        for sequence in ["N1 F1 A1 D1", "F1 A1 A1 N1 D1", "F1 A1 N1 D1 F2", "F1 A1 N1", ""]:
+            with self.subTest(sequence=sequence), self.assertRaises(ValueError):
+                topics = {code: v.copy() for code, v in self.data["volumes"].items()}
+                assign_terms(topics, [dict(plan[0], sequence=sequence), *plan[1:]])
+
+    def test_degree_cards_require_staged_files(self):
+        import tempfile
+        from library import elementary_drafts, staged_graduate_editions
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(list(staged_graduate_editions(root)), [])
+            self.assertEqual(elementary_drafts(root), "")
+            for edition in graduate_editions(ROOT, base=""):
+                for url in edition["links"].values():
+                    target = root / url / "index.html" if url.endswith("/") else root / url
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.touch()
+            self.assertEqual(list(staged_graduate_editions(root)), graduate_editions(ROOT))
+            (root / "books/ModelTheory/ModelTheory.epub").unlink()
+            self.assertNotIn("F8", [v["code"] for v in staged_graduate_editions(root)])
 
     def test_all_editions_and_folders(self):
         from urllib.parse import urljoin
@@ -88,7 +142,13 @@ class CurriculumTests(unittest.TestCase):
             graduate_keys.add("graduate-F8-draft")
         from school_editions import books as school_books
         school_keys = {"school-" + code for code, _, _ in school_books(ROOT)}
-        self.assertEqual(links.keys(), {book["module"] for book in self.books} | graduate_keys | school_keys)
+        previews = {"preview-" + path.split("/")[0] for path in PREVIEW_MODULES.values()}
+        self.assertEqual(links.keys(), {book["module"] for book in self.books} | graduate_keys | school_keys | previews)
+        data = json.loads(payload)
+        self.assertEqual(data["volumes"]["F1"]["books"], ["preview-F1"])
+        self.assertEqual(links["preview-F2"]["editions"]["PDF"], "../../previews/F2/Logic.pdf")
+        self.assertEqual(data["volumes"]["N8"]["semester"], 1)
+        self.assertEqual(data["volumes"]["C12"]["step"], 2)
         for book in self.books:
             record = links[book["module"]]
             self.assertTrue(record["href"].startswith("../"))

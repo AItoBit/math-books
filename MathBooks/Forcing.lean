@@ -1,5 +1,8 @@
 import Std
 import Mathlib.Order.Ideal
+import Mathlib.Data.W.Basic
+import Mathlib.SetTheory.ZFC.PSet
+import Mathlib.SetTheory.ZFC.Basic
 
 set_option doc.verso.suggestions false
 set_option warningAsError true
@@ -2312,5 +2315,2802 @@ theorem coded_trace [Encodable P] {j : Q → P} (hj : DenseMap j)
       (image_request hj)
   have h := hits_inside j hb hall
   exact ⟨B, hb, hp, trace_filter hj hb h, (lift_trace j hb).mpr h⟩
+
+/-!
+### 5.19  What does a code describe?
+
+A list of external requests says nothing yet about how an
+internal description becomes one of those requests. We need
+two dictionaries. A condition code c represents a point j c.
+A request code i comes with a membership test M i c on
+condition codes. Write U i for the external set we intend
+it to represent.
+
+**Definition 5.19.** The membership test is exact along j
+when M i c holds precisely for the codes whose represented
+point lies in U i. The statement concerns the image of j.
+Points outside that image have no entry in this dictionary.
+
+**Lemma 5.19.** Under exactness the set of codes passing
+test i is the inverse image of U i.
+
+**Proof.** Test an arbitrary code. Membership on the left
+means that its membership test succeeds. Membership on the
+right means that its represented point belongs to U i.
+Exactness identifies the two assertions. □
+
+We are specifying a mathematical interface. A later model
+construction must establish each of these properties for
+the interpretation it actually uses.
+-/
+
+def ExactTests {C X J : Type} (j : C → X) (M : J → C → Prop)
+    (U : J → Set X) : Prop :=
+  ∀ i c, M i c ↔ j c ∈ U i
+
+theorem decoded_set {C X J : Type} {j : C → X}
+    {M : J → C → Prop} {U : J → Set X}
+    (hm : ExactTests j M U) (i : J) :
+    {c | M i c} = j ⁻¹' U i :=
+  Set.ext (hm i)
+
+/-!
+### 5.20  From an internal witness to an external one
+
+Suppose every external condition can be strengthened to a
+represented point. An internal search below that code can
+then give a witness below the original external condition.
+
+**Proposition 5.20.** Suppose j is a dense embedding and
+the membership tests are exact along j. If every code can
+be strengthened to a code passing test i, then U i is dense
+in the external order.
+
+**Proof.** Given p, choose a with j a below p. The internal
+density assertion provides b below a passing the test.
+Exactness puts j b in U i, and preservation of order puts
+j b below j a. Transitivity supplies the desired bound. □
+
+Only the forward implications about membership and order
+are needed here. We retain the full interface because the
+reverse argument will use the other implications.
+-/
+
+theorem dense_out {j : Q → P} (hj : DenseMap j)
+    {M : I → Q → Prop} {U : I → Set P}
+    (hm : ExactTests j M U) (i : I)
+    (h : DenseBelow {c | M i c}) : DenseBelow (U i) := by
+  intro p
+  obtain ⟨a, ha⟩ := hj.2 p
+  obtain ⟨b, hb, e⟩ := h a
+  exact ⟨j b, (hm i b).mp hb, le_trans ((hj.1 b a).mpr e) ha⟩
+
+/-!
+### 5.21  Which witnesses can be brought back?
+
+Section 5.13 shows that a dense image and a dense request
+can miss each other. The missing property concerns the
+witness chosen below a represented starting point.
+
+**Definition 5.21.** A request U has represented refinements
+if, for each a and each p in U below j a, one can find a
+represented point in U below p.
+
+**Lemma 5.21.** Every request closed under strengthening
+has represented refinements along a dense embedding.
+
+**Proof.** Start at p. Density of the image gives j b below
+p. Closure under strengthening keeps j b in U, so b is
+the required code. The starting point a no longer enters
+the proof. □
+
+Closure is sufficient. The more precise condition will
+also handle requests that lose some of their members on
+strengthening.
+-/
+
+def HasRepresentatives (j : Q → P) (U : Set P) : Prop :=
+  ∀ a p, p ∈ U → p ≤ j a → ∃ b, j b ∈ U ∧ j b ≤ p
+
+theorem representatives_closed {j : Q → P} (hj : DenseMap j)
+    {U : Set P} (h : ∀ p q, p ∈ U → q ≤ p → q ∈ U) :
+    HasRepresentatives j U := by
+  intro _ p hp _
+  obtain ⟨b, e⟩ := hj.2 p
+  exact ⟨b, h p (j b) hp e, e⟩
+
+/-!
+### 5.22  A two-way density test
+
+**Theorem 5.22.** Assume j is a dense embedding with exact
+membership tests. For any request having represented
+refinements, internal and external density are equivalent.
+
+**Proof.** The forward implication is Section 5.20. For the
+reverse implication fix code a. External density supplies p
+in U i below j a. Take a represented refinement j b that
+still lies in U i. Membership exactness now gives M i b.
+The inequalities j b below p and p below j a compose.
+Reflection of order gives b below a, finishing the search
+in the code order. □
+
+A surjection provides a special case. For any external
+witness take a preimage of that very witness. Reflexivity
+gives the refinement bound.
+-/
+
+theorem dense_iff_codes {j : Q → P} (hj : DenseMap j)
+    {M : I → Q → Prop} {U : I → Set P}
+    (hm : ExactTests j M U) (i : I)
+    (hr : HasRepresentatives j (U i)) :
+    DenseBelow {c | M i c} ↔ DenseBelow (U i) := by
+  refine ⟨dense_out hj hm i, ?_⟩
+  intro h a
+  obtain ⟨p, hp, e⟩ := h (j a)
+  obtain ⟨b, hb, f⟩ := hr a p hp e
+  exact ⟨b, (hm i b).mpr hb, (hj.1 b a).mp (le_trans f e)⟩
+
+omit [Preorder Q] in
+theorem representatives_onto {j : Q → P}
+    (hj : Function.Surjective j) (U : Set P) :
+    HasRepresentatives j U := by
+  intro _ p hp _
+  obtain ⟨b, rfl⟩ := hj p
+  exact ⟨b, hp, le_rfl⟩
+
+/-!
+### 5.23  Exercise. How much exactness is enough?
+
+**Problem.** The condition dictionary represents every
+point, and its order test is exact. Can a membership test
+which accepts too many codes still turn an empty external
+request into a dense internal one?
+
+**Difficulty.** ★★
+
+**Conceptual hint.** Try a dictionary with no ambiguity
+at all about conditions.
+
+**Strategy.** Use the identity on the natural numbers.
+Let the membership test accept everything. Check exactly
+which implication fails.
+
+**Solution.** Take a single request code. The identity
+preserves and reflects order, and any number represents
+itself. The test accepts the current code at every starting
+point. The external request is empty, so at zero there is
+no external witness. In particular acceptance at zero
+cannot imply genuine membership. Conversely, membership
+would imply acceptance vacuously. □
+-/
+
+theorem accepting_too_much :
+    DenseMap (id : Nat → Nat) ∧
+    DenseBelow {_n : Nat | True} ∧
+    ¬DenseBelow (∅ : Set Nat) ∧
+    ¬ExactTests (id : Nat → Nat) (fun _ : Unit => fun _ => True)
+      (fun _ => ∅) ∧
+    (∀ n : Nat, n ∈ (∅ : Set Nat) → True) := by
+  refine ⟨⟨fun _ _ => Iff.rfl, fun n => ⟨n, le_rfl⟩⟩,
+    fun n => ⟨n, trivial, le_rfl⟩, ?_, ?_, fun _ _ => trivial⟩
+  · intro h
+    obtain ⟨n, hn, _⟩ := h 0
+    exact hn
+  · intro h
+    exact (h () 0).mp trivial
+
+/-!
+### 5.24  A generic filter for the decoded requests
+
+**Theorem 5.24.** Let the request codes have an external
+encoding by natural numbers. Suppose j is a dense embedding
+and the tests are exact. Through any external p there is
+a forcing filter meeting U i whenever the code test for i
+is dense in the code order.
+
+**Proof.** Apply Section 4.8 to the externally indexed family
+of sets U. It gives a filter through p with a hit for each
+externally dense request. When a code test is dense, Section
+5.20 supplies the required external density. Use the hit for
+that same index. The filter is chosen before the index. □
+
+The order of conditions can be large. The countability
+hypothesis concerns the requests indexed by I. This argument
+does not construct an internal enumeration or a model of
+set theory.
+-/
+
+theorem generic_decoded [Encodable I] {j : Q → P}
+    (hj : DenseMap j) {M : I → Q → Prop} {U : I → Set P}
+    (hm : ExactTests j M U) (p : P) :
+    ∃ B, ForcingFilter B ∧ B p ∧
+      ∀ i, DenseBelow {c | M i c} → Meets B (U i) := by
+  obtain ⟨B,hB,hp,hits⟩ := generic_for_codes U p
+  exact ⟨B,hB,hp,fun i h => hits i (dense_out hj hm i h)⟩
+
+/-!
+### 5.25  Where the quantifiers range
+
+Let X be a collection of objects with a membership relation
+E. Read E a b as "a belongs to b". Fix a collection M of
+objects and a code d in M for the set of conditions.
+We also fix an order test R on objects. Conditions in the
+ambient preorder P have representatives j p in X.
+
+**Definition 5.25.** The domain is exact when the members
+of d are precisely the representatives. The order test is
+exact when R on representatives agrees in both directions
+with the given order on P. The collection M is transitive
+for E when it contains every member of each of its objects.
+
+**Lemma 5.25.** If the domain is exact, d belongs to M and
+M is transitive, then every representative belongs to M.
+
+**Proof.** The point p itself witnesses that j p is represented.
+Exactness puts j p in d. Apply transitivity at d. □
+
+Transitivity here concerns the collection M. We do not
+assume that the membership relation E is transitive.
+-/
+
+variable {X : Type}
+
+def ExactDomain (E : X → X → Prop) (d : X) (j : P → X) :=
+  ∀ a, E a d ↔ ∃ p, j p = a
+
+def ExactOrder (R : X → X → Prop) (j : P → X) :=
+  ∀ p q, R (j p) (j q) ↔ p ≤ q
+
+def TransitiveOn (M : Set X) (E : X → X → Prop) :=
+  ∀ b ∈ M, ∀ a, E a b → a ∈ M
+
+omit [Preorder P] in
+theorem represented_in {M : Set X} {E : X → X → Prop}
+    {d : X} {j : P → X} (ht : TransitiveOn M E)
+    (hd : d ∈ M) (hj : ExactDomain E d j) (p : P) :
+    j p ∈ M :=
+  ht d hd (j p) ((hj (j p)).mpr ⟨p, rfl⟩)
+
+/-!
+### 5.26  Reading a bounded search
+
+A request D may contain objects which are not conditions.
+Interpret it as the set of p for which j p belongs to D.
+Write "dense inside M" for this bounded assertion. For
+each a in M belonging to d, there is b in M belonging
+to both d and D with R b a.
+
+**Proposition 5.26.** Under domain and order exactness, if
+all representatives belong to M, density inside M implies
+external density of the interpreted request.
+
+**Proof.** Start at an external p. Its representative belongs
+to M by hypothesis and to d by domain exactness. Apply the
+bounded assertion. Its witness b belongs to d and so has
+the form j q. Substituting j q for b puts q in the request.
+The order test gives q below p. □
+
+The witness b was selected in M. The passage back to q
+uses the description of d, without needing a choice of one
+fixed inverse for j.
+-/
+
+def interpretRequest (E : X → X → Prop) (j : P → X)
+    (D : X) : Set P := {p | E (j p) D}
+
+def DenseInside (M : Set X) (E R : X → X → Prop)
+    (d D : X) : Prop :=
+  ∀ a ∈ M, E a d → ∃ b ∈ M, E b d ∧ E b D ∧ R b a
+
+theorem internal_to_dense {M : Set X} {E R : X → X → Prop}
+    {d D : X} {j : P → X} (hj : ExactDomain E d j)
+    (hr : ExactOrder R j) (ha : ∀ p, j p ∈ M)
+    (h : DenseInside M E R d D) :
+    DenseBelow (interpretRequest E j D) := by
+  intro p
+  have hp := (hj (j p)).mpr ⟨p, rfl⟩
+  obtain ⟨b, _, hb, hD, e⟩ := h (j p) (ha p) hp
+  obtain ⟨q, rfl⟩ := (hj b).mp hb
+  exact ⟨q, hD, (hr q p).mp e⟩
+
+/-!
+### 5.27  Bringing the witness inside
+
+**Theorem 5.27.** Suppose M is transitive, d lies in M
+and the domain and order tests are exact. A request D
+is dense inside M precisely when its interpretation is
+externally dense.
+
+**Proof.** Section 5.25 supplies all the representatives
+needed in Section 5.26. Conversely let a in M belong to d.
+Write a as j p and find q below p meeting the external
+request. The object j q belongs to M by Section 5.25.
+It belongs to d by domain exactness and to D by the
+definition of the request. Since q is below p, the order
+test gives R (j q) (j p). This supplies the bounded
+witness. □
+
+D need not itself belong to M for this equivalence of
+predicates. To speak of D as an available parameter of
+the structure we will require D in M. The relation R
+is supplied here. If it is defined by a formula, the
+accuracy of that formula requires its own argument.
+-/
+
+theorem dense_absolute {M : Set X} {E R : X → X → Prop}
+    {d : X} {j : P → X} (ht : TransitiveOn M E)
+    (hd : d ∈ M) (hj : ExactDomain E d j) (hr : ExactOrder R j)
+    (D : X) :
+    DenseInside M E R d D ↔ DenseBelow (interpretRequest E j D) := by
+  have ha := represented_in ht hd hj
+  refine ⟨internal_to_dense hj hr ha, ?_⟩
+  intro h a _ ha'
+  obtain ⟨p, rfl⟩ := (hj a).mp ha'
+  obtain ⟨q, he, hqp⟩ := h p
+  exact ⟨j q, ha q, (hj (j q)).mpr ⟨q, rfl⟩, he,
+    (hr q p).mpr hqp⟩
+
+/-!
+### 5.28  Exercise. A missing starting point
+
+**Problem.** Can a request look dense when a bounded
+search forgets one of the conditions? Use the two points
+zero and one, with zero stronger. Arrange for one to be
+the only point seen inside the collection.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Density tests every possible starting
+point. Removing a starting point removes an obligation.
+
+**Strategy.** Use four objects numbered zero through three.
+Let object two have members zero and one, and let three
+have just the member one. Omit zero from the collection.
+
+**Solution.** In the collection of objects one, two and
+three the only member of two is one. It witnesses its own
+extension into three. Outside the collection, zero has
+no extension in the singleton request. This collection
+fails transitivity at object two. The example uses an
+explicit relation on codes, with no assertion that these
+objects form a model of set theory. □
+-/
+
+def tinyMember (a b : Nat) : Prop :=
+  (b = 2 ∧ a < 2) ∨ (b = 3 ∧ a = 1)
+
+def visible : Set Nat := {a | 1 ≤ a ∧ a ≤ 3}
+
+theorem lost_start :
+    DenseInside visible tinyMember (· ≤ ·) 2 3 ∧
+    ¬DenseBelow (interpretRequest tinyMember
+      (fun p : Fin 2 => p.val) 3) ∧
+    ¬TransitiveOn visible tinyMember := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro a ha _
+    exact ⟨1, ⟨le_rfl, by decide⟩, Or.inl ⟨rfl, by decide⟩,
+      Or.inr ⟨rfl, rfl⟩, ha.1⟩
+  · intro h
+    obtain ⟨q, hq, e⟩ := h 0
+    have le : q.val ≤ 0 := e
+    have eq : q.val = 1 := (Or.resolve_left hq
+      (fun h => (by decide : (3 : Nat) ≠ 2) h.1)).2
+    rw [eq] at le
+    exact Nat.not_succ_le_zero 0 le
+  · intro h
+    have bad := h 2 (by decide : 1 ≤ 2 ∧ (2 : Nat) ≤ 3) 0
+      (Or.inl ⟨rfl, by decide⟩)
+    exact Nat.not_succ_le_zero 0 bad.1
+
+/-!
+### 5.29  One filter for all the available parameters
+
+**Theorem 5.29.** In the setting of Section 5.27 suppose
+there is an external encoding of the objects of M by
+natural numbers. Through each p there is a forcing filter
+which meets the interpretation of every D in M dense
+inside M.
+
+**Proof.** Use as indices pairs consisting of an object
+and evidence that it is in M. Section 4.8 supplies one
+filter through p meeting every externally dense request
+indexed this way. Given D in M, use the index consisting
+of D and this membership proof. Section 5.27 transfers
+the internal density hypothesis. The previously chosen
+filter therefore meets the desired request. □
+
+In the intended application M is a countable transitive
+ground structure. We have isolated the assumptions used
+by this existence proof. We have neither constructed such
+a model nor assumed that it contains its own enumeration.
+-/
+
+theorem generic_over_structure {M : Set X} [Encodable ↥M]
+    {E R : X → X → Prop} {d : X} {j : P → X}
+    (ht : TransitiveOn M E) (hd : d ∈ M)
+    (hj : ExactDomain E d j) (hr : ExactOrder R j) (p : P) :
+    ∃ B, ForcingFilter B ∧ B p ∧
+      ∀ D ∈ M, DenseInside M E R d D →
+        Meets B (interpretRequest E j D) := by
+  let V : ↥M → Set P := fun t => interpretRequest E j t.val
+  obtain ⟨B, hb, hp, hits⟩ := generic_for_codes V p
+  refine ⟨B, hb, hp, ?_⟩
+  intro D hD h
+  exact hits ⟨D, hD⟩ ((dense_absolute ht hd hj hr D).mp h)
+
+/-!
+## 6. Names and well-founded recursion
+
+### 6.1  A label on a door
+
+A condition p may or may not enter the filter G. Imagine
+a box with just one door, labelled p. Behind it is an
+empty box. Opening all the doors whose labels lie in G
+gives either an empty collection or a collection containing
+the empty collection. How do we describe that object before
+we have chosen G?
+
+First separate a collection from the way we display it.
+A *presentation* consists of an index type and, for each
+index, a presentation of one member. The empty presentation
+has no indices. The construction is inductive. Every child
+is built before its parent. We use Mathlib's type of
+pre-sets, written `PSet`. Index types here are small types
+in Lean's first universe. The collection of all such
+presentations lives one universe higher.
+
+**Example 6.1.** A presentation with one index displaying
+the empty set has the empty set as a member.
+
+**Proof.** Give the unique index. Its displayed value agrees
+with the empty presentation itself. The library lemma
+`PSet.Mem.mk` implements exactly this witness. □
+
+The import for pre-sets is `Mathlib.SetTheory.ZFC.PSet`.
+The labelled trees in Section 6.3 use `Mathlib.Data.W.Basic`.
+-/
+
+abbrev Display := PSet.{0}
+
+def oneDisplay : Display :=
+  PSet.mk Unit (fun _ => ∅)
+
+theorem one_has_empty : (∅ : Display) ∈ oneDisplay :=
+  PSet.Mem.mk (fun _ : Unit => (∅ : Display)) ()
+
+/-!
+### 6.2  Two labels may show the same member
+
+**Definition 6.2.** Presentations x and y are *equivalent*
+if every child of x has an equivalent child of y and every
+child of y has an equivalent child of x. The recursive
+comparisons descend to children. Membership of z in x
+means that z is equivalent to a child of x. These are
+the relations `PSet.Equiv` and `PSet.Mem` from Section 6.1.
+
+**Example 6.2.** Displaying the empty set twice produces
+a presentation equivalent to displaying it once.
+
+**Proof.** Match either Boolean index to the unique unit
+index. In the reverse direction choose the Boolean index
+false. Every matched pair consists of two empty sets, so
+reflexivity suffices. □
+
+This matching is allowed to reuse an index. Demanding
+a bijection here would make multiplicity visible and would
+change the meaning of a set. We will compare values by
+equivalence even when their chosen indices differ.
+-/
+
+def twiceDisplay : Display :=
+  PSet.mk Bool (fun _ => ∅)
+
+theorem repeat_empty : PSet.Equiv twiceDisplay oneDisplay := by
+  apply PSet.equiv_iff.mpr
+  exact ⟨fun _ => ⟨(), PSet.Equiv.rfl⟩,
+    fun _ => ⟨false, PSet.Equiv.rfl⟩⟩
+
+/-!
+### 6.3  A condition on each edge
+
+**Definition 6.3.** A *name* is a well-founded tree.
+A node has a small type I of outgoing edges, a labelling
+function from I to the conditions and a child name at
+each index. We call the label the guard of that child.
+A leaf has an empty index type. An index may code a pair
+of a proposed member and a condition, as in the usual
+description of a name by pairs.
+
+The tree constructor requires a child for each index.
+The library type `WType` packages this rule. The label of
+a node in that library must hold both I and the guard
+function. The dependent pair symbol in the code records
+that the domain of the function is exactly I.
+
+**Example 6.3.** A name can be built even when no condition
+exists. Choose the empty type of edges. Both required
+functions then exist by elimination from that type. No
+condition has to be chosen. □
+-/
+
+variable {C S : Type}
+
+abbrev Layout (C : Type) := Σ I : Type, I → C
+
+abbrev NameTree (C : Type) :=
+  WType (fun t : Layout C => t.1)
+
+def guarded (g : S → C) (child : S → NameTree C) :
+    NameTree C :=
+  WType.mk ⟨S, g⟩ child
+
+def leaf (C : Type) : NameTree C :=
+  guarded (S := Empty) Empty.elim Empty.elim
+
+theorem leaf_exists (C : Type) : Nonempty (NameTree C) :=
+  ⟨leaf C⟩
+
+/-!
+### 6.4  Evaluating a name
+
+Fix any predicate G on conditions. Read G p as "p has
+been selected". The recursion uses no order on conditions.
+The filter laws enter other questions, such as which guards
+can be selected together.
+
+**Definition 6.4.** Evaluate a node by retaining exactly
+the indices whose guards satisfy G. At each retained index
+display the recursively evaluated child. We keep the
+evidence of selection with the index in a subtype. That
+evidence is forgotten when we look up the child.
+
+**Lemma 6.4.** The value of a guarded family is presented
+by its selected indices and the values of the corresponding
+children.
+
+**Proof.** The elimination rule for well-founded trees gives
+a function of the label and the results for the children.
+At the current node form the selected subtype and restrict
+the function of child values to that subtype. Unfolding
+the constructor gives the stated equation directly. □
+
+The recursive calls only use children. Deciding selection
+by an algorithm is unnecessary. The subtype of selected
+indices can be formed for any proposition.
+-/
+
+def readName (G : C → Prop) : NameTree C → Display :=
+  WType.elim Display (fun t =>
+    PSet.mk {i : t.1.1 // G (t.1.2 i)}
+      (fun i => t.2 i.val))
+
+theorem read_guarded (G : C → Prop) (g : S → C)
+    (f : S → NameTree C) :
+    readName G (guarded g f) =
+      PSet.mk {i : S // G (g i)}
+        (fun i => readName G (f i.val)) :=
+  rfl
+
+/-!
+### 6.5  Reading a membership claim in both directions
+
+**Theorem 6.5.** A presentation x is a member of the value
+of a guarded family precisely when there is an edge i
+whose guard is selected and whose child value is equivalent
+to x.
+
+**Proof.** Expand the value by Section 6.4. A witness for
+membership is a selected index together with an equivalence.
+The index contains the original i and its selection proof.
+Unpack the pair to obtain the forward implication. Conversely
+assemble the pair from an index and the proof that its
+guard is selected. Keep the equivalence witness. □
+
+Notice the position of the existential quantifier. There
+need be no distinguished edge representing a member. Two
+different edges may even carry different guards and display
+equivalent values when both guards are selected.
+-/
+
+theorem mem_read (G : C → Prop) (g : S → C)
+    (f : S → NameTree C) (x : Display) :
+    x ∈ readName G (guarded g f) ↔
+      ∃ i, G (g i) ∧ PSet.Equiv x (readName G (f i)) := by
+  rw [read_guarded, PSet.mem_def]
+  constructor
+  · rintro ⟨⟨i, hi⟩, h⟩
+    exact ⟨i, hi, h⟩
+  · rintro ⟨i, hi, h⟩
+    exact ⟨⟨i, hi⟩, h⟩
+
+/-!
+### 6.6  When does a box stay empty?
+
+**Proposition 6.6.** A guarded family has value equivalent
+to the empty set if and only if every guard fails its test.
+In particular the leaf always has empty value.
+
+**Proof.** A selected edge supplies a member, namely its
+own child value. Transferring this member across an
+equivalence with the empty set would give a contradiction.
+For the converse, a member would have a selected edge by
+Section 6.5. No such edge exists. Both presentations have
+no members and are equivalent by extensionality, the
+principle that presentations with the same members are
+equivalent. A leaf has no edges to select. □
+-/
+
+theorem read_empty (G : C → Prop) (g : S → C)
+    (f : S → NameTree C) :
+    PSet.Equiv (readName G (guarded g f)) (∅ : Display) ↔
+      ∀ i, ¬G (g i) := by
+  constructor
+  · intro h i hi
+    have mem := (mem_read G g f (readName G (f i))).mpr
+      ⟨i, hi, PSet.Equiv.rfl⟩
+    exact PSet.notMem_empty _ ((PSet.Mem.congr_right h).mp mem)
+  · intro h
+    apply PSet.Mem.ext
+    intro x
+    constructor
+    · intro hx
+      obtain ⟨i, hi, _⟩ := (mem_read G g f x).mp hx
+      exact (h i hi).elim
+    · intro hx
+      exact (PSet.notMem_empty x hx).elim
+
+theorem leaf_value (G : C → Prop) :
+    PSet.Equiv (readName G (leaf C)) (∅ : Display) :=
+  (read_empty G _ _).mpr (fun i : Empty => i.elim)
+
+/-!
+### 6.7  Returning to the single door
+
+**Example 6.7.** Label one edge by c and put the leaf
+behind it. The empty set belongs to the evaluated name
+exactly when G selects c.
+
+**Proof.** By Section 6.5 a membership witness must give
+an index with a selected guard. The unique index is
+labelled c. Conversely if G selects c, take that unique
+index. Section 6.6 identifies the child value with the
+empty set. Reverse the equivalence to put the proposed
+member on the left. □
+
+The name exists before the selection is made. Its value
+records one answer about G. These objects will let us
+recognize a predicate by asking membership questions.
+-/
+
+def signal (c : C) : NameTree C :=
+  guarded (fun _ : Unit => c) (fun _ => leaf C)
+
+theorem signal_test (G : C → Prop) (c : C) :
+    (∅ : Display) ∈ readName G (signal c) ↔ G c := by
+  unfold signal
+  rw [mem_read]
+  constructor
+  · rintro ⟨_, h, _⟩
+    exact h
+  · intro h
+    exact ⟨(), h, (leaf_value G).symm⟩
+
+/-!
+### 6.8  Exercise. Reconstruct the predicate
+
+**Problem.** Suppose G and H give equivalent values to
+each single-door name on C. Prove that G and H select
+exactly the same elements of C. Is the converse true?
+
+**Difficulty.** ★★
+
+**Conceptual hint.** Equivalent presentations have the
+same members.
+
+**Strategy.** Test the empty set at the door labelled by
+the particular condition under consideration. For the
+reverse implication use equality of predicates.
+
+**Solution.** For each c the test in Section 6.7 gives
+G c. Transfer membership across the equivalence and use
+the same test for H. Each step is reversible. Pointwise
+logical equivalence gives equality of predicates by
+propositional and functional extensionality. Conversely
+equal predicates give identical readings, hence equivalent
+ones by reflexivity. □
+-/
+
+theorem signal_separates (G H : C → Prop) :
+    (∀ c, PSet.Equiv (readName G (signal c))
+      (readName H (signal c))) ↔ G = H := by
+  constructor
+  · intro h
+    funext c
+    apply propext
+    exact (signal_test G c).symm.trans
+      ((PSet.Mem.congr_right (h c)).trans (signal_test H c))
+  · rintro rfl c
+    exact PSet.Equiv.rfl
+
+/-!
+### 6.9  Exercise. A disjunction with two edges
+
+**Problem.** Give a single name whose value contains the
+empty set exactly when at least one of two conditions p
+and q is selected. Include the case p equals q.
+
+**Difficulty.** ★★
+
+**Conceptual hint.** The membership test asks for one
+edge, even when two edges have the same child.
+
+**Strategy.** Index the edges by booleans. Use the same
+child at both and split a proposed witness by its index.
+
+**Solution.** Label false by p and true by q. Both children
+are leaves. An incoming membership witness at false gives
+G p, and at true gives G q. For each of the two conclusions
+in the reverse direction choose its corresponding edge.
+The selected child has empty value by Section 6.6. Nothing
+in the argument requires the two labels to differ. □
+-/
+
+def eitherSignal (p q : C) : NameTree C :=
+  guarded (fun b : Bool => if b then q else p)
+    (fun _ => leaf C)
+
+theorem either_test (G : C → Prop) (p q : C) :
+    (∅ : Display) ∈ readName G (eitherSignal p q) ↔
+      G p ∨ G q := by
+  unfold eitherSignal
+  rw [mem_read]
+  constructor
+  · rintro ⟨b, hb, _⟩
+    cases b
+    · exact Or.inl hb
+    · exact Or.inr hb
+  · rintro (hp | hq)
+    · exact ⟨false, hp, (leaf_value G).symm⟩
+    · exact ⟨true, hq, (leaf_value G).symm⟩
+
+/-!
+### 6.10  What can be proved by induction on a name?
+
+Fix a property of names. A proof by *structural induction*
+may use the property at every immediate child in order
+to prove it at the current node. Since a leaf has no
+indices, the step at a leaf has no induction hypotheses.
+
+**Theorem 6.10.** If the property passes from every family
+of children to the guarded node they form, then every
+name has the property.
+
+**Proof.** Apply induction for the underlying well-founded
+tree. Its node label is a pair consisting of the index
+type and a guard function. Unpack the pair. For each
+index the induction rule supplies the property at the
+corresponding child. This is exactly the premise of the
+given step. □
+
+No bound on the number of children was used. In particular,
+a node may have one child for each natural number.
+-/
+
+theorem name_induction {A : NameTree C → Prop}
+    (step : ∀ (I : Type) (g : I → C) (f : I → NameTree C),
+      (∀ i, A (f i)) → A (guarded g f))
+    (t : NameTree C) : A t := by
+  induction t with
+  | mk label f ih =>
+    obtain ⟨I, g⟩ := label
+    exact step I g f ih
+
+/-!
+### 6.11  How many tests matter?
+
+Two selectors may disagree on most of the order and
+still give a particular name the same value. To make
+this precise we need to refer to all the guards used by
+the name, including those deep in the tree. We can do so
+without first collecting them into a list.
+
+**Definition 6.11.** Say that a tree *uses only* guards
+with property A if each edge leaving the root has that
+property and each of its child trees also uses only such
+guards. This is a recursively defined assertion. It does
+not require the set of guards to be finite.
+
+**Lemma 6.11.** A guarded family uses only guards with
+property A exactly when A holds at every root edge and
+the recursive assertion holds at every child. In particular
+a leaf uses only guards satisfying any prescribed property.
+
+**Proof.** At a constructor the recursion gives a pair of
+universal assertions, one for the immediate guards and the
+other for the recursive results. These are precisely the
+two tests. At a leaf each assertion is over an empty
+index type. □
+-/
+
+def usesOnly (A : C → Prop) : NameTree C → Prop :=
+  WType.elim Prop (fun t =>
+    (∀ i, A (t.1.2 i)) ∧ ∀ i, t.2 i)
+
+theorem uses_node (A : C → Prop) (g : S → C)
+    (f : S → NameTree C) :
+    usesOnly A (guarded g f) ↔
+      (∀ i, A (g i)) ∧ ∀ i, usesOnly A (f i) :=
+  Iff.rfl
+
+theorem uses_leaf (A : C → Prop) : usesOnly A (leaf C) :=
+  ⟨fun i => Empty.elim i, fun i => Empty.elim i⟩
+
+/-!
+### 6.12  Locality of evaluation
+
+**Theorem 6.12.** Let G and H be predicates on conditions.
+If they agree on every guard used by a name, its two
+values are equivalent.
+
+**Proof.** Induct on the name. At a node split the assumption
+using Section 6.11. The selectors agree on the immediate
+guards. The induction hypothesis applies separately at each
+child because the second half of the assumption supplies
+agreement throughout that child.
+
+Take any member of the value for G. Section 6.5 gives an
+index i selected by G and an equivalence with the value of
+child i. The same index is selected by H. Compose the
+given equivalence with the one from the induction hypothesis
+at i. These witnesses give membership for H. In the reverse
+direction use the reverse implication at the guard and
+symmetry at the child. Extensionality finishes the proof. □
+-/
+
+theorem read_local (G H : C → Prop) (t : NameTree C)
+    (h : usesOnly (fun c => G c ↔ H c) t) :
+    PSet.Equiv (readName G t) (readName H t) := by
+  revert h
+  induction t using name_induction with
+  | step I g f ih =>
+    intro h
+    obtain ⟨now, later⟩ := (uses_node _ _ _).mp h
+    apply PSet.Mem.ext
+    intro x
+    rw [mem_read, mem_read]
+    constructor
+    · rintro ⟨i, hi, e⟩
+      exact ⟨i, (now i).mp hi, e.trans (ih i (later i))⟩
+    · rintro ⟨i, hi, e⟩
+      exact ⟨i, (now i).mpr hi, e.trans (ih i (later i)).symm⟩
+
+/-!
+### 6.13  Exercise. A hidden difference
+
+**Problem.** Give a tree with two levels of guards on
+which two selectors disagree at a guard but produce
+equivalent values. Ask also whether this can happen for
+the one-edge tree of Section 6.7.
+
+**Difficulty.** ★★
+
+**Conceptual hint.** A recursive difference can become
+invisible at a higher level.
+
+**Strategy.** Put a guard rejected by both selectors above
+an edge where they disagree. For the one-edge tree, look
+for membership of the empty set.
+
+**Solution.** Take Boolean guards. The first selector rejects
+both values. The second selects only true. Put false at
+the root edge and true at the edge immediately beneath it.
+The test for agreement fails in the child. The root edge
+never opens, so both results are equivalent to the empty
+set by Section 6.6. For a single edge with guard c, equivalent
+values have the same members. Testing for the empty set
+and using Section 6.7 gives agreement at c. □
+-/
+
+def hidden : NameTree Bool :=
+  guarded (fun _ : Unit => false) (fun _ => signal true)
+
+theorem hidden_difference :
+    let G := fun _ : Bool => False
+    let H := fun b : Bool => b = true
+    ¬usesOnly (fun b => G b ↔ H b) hidden ∧
+      PSet.Equiv (readName G hidden) (readName H hidden) := by
+  refine ⟨fun h => ?_, ?_⟩
+  · exact (h.2 ()).1 () |>.mpr rfl
+  · unfold hidden
+    exact ((read_empty _ _ _).mpr (fun _ h => h)).trans
+      ((read_empty _ _ _).mpr (by simp)).symm
+
+theorem single_agreement (G H : C → Prop) (c : C)
+    (e : PSet.Equiv (readName G (signal c))
+      (readName H (signal c))) : G c ↔ H c := by
+  rw [← signal_test G c, ← signal_test H c]
+  exact PSet.Mem.congr_right e
+
+/-!
+### 6.14  Changing the guard language
+
+Consider a map j from the original conditions to a new
+set of labels. It might identify conditions. A translated
+tree keeps the same index at every node, even when two
+new labels coincide. This is why it is convenient to have
+separate data for an index and for its guard.
+
+**Definition 6.14.** Relabel a tree along j by replacing
+each guard c with j c and recursively relabelling each
+child.
+
+**Lemma 6.14.** At a node the new guard function is the
+composition of j with the old guard function. The child
+at each original index is the translation of the original
+child at that index.
+
+**Proof.** In the recursion, take the first component of
+the node label as the new index type. Compose its second
+component with j. Use the family of recursive results
+as the new family of children. The constructor equation
+then gives both claims. □
+-/
+
+variable {D : Type}
+
+def relabelName (j : C → D) : NameTree C → NameTree D :=
+  WType.elim (NameTree D) (fun t =>
+    guarded (j ∘ t.1.2) t.2)
+
+theorem relabel_node (j : C → D) (g : S → C)
+    (f : S → NameTree C) :
+    relabelName j (guarded g f) =
+      guarded (j ∘ g) (fun i => relabelName j (f i)) :=
+  rfl
+
+/-!
+### 6.15  Pulling the selector back
+
+**Theorem 6.15.** Evaluating the translated name under H
+gives a value equivalent to that of the original name
+under the predicate sending c to H applied to j c.
+No order or injectivity hypothesis is required.
+
+**Proof.** Use structural induction. A member on the
+translated side comes from an index i with H selecting
+the translated guard. By definition the original guard
+passes the pulled-back test. The child induction hypothesis
+turns the equivalence witnessing membership into the
+required equivalence on the original side. Thus the same
+index works. To reverse the implication, retain the
+original index and use the symmetric child equivalence.
+Extensionality proves the assertion. □
+
+In an application to an ordered map we may want the
+pulled-back predicate to be a filter. This is a separate
+question about orders. Section 5.15 illustrates where
+refinements inside the image enter that argument.
+-/
+
+theorem read_relabel (j : C → D) (H : D → Prop)
+    (t : NameTree C) :
+    PSet.Equiv (readName H (relabelName j t))
+      (readName (H ∘ j) t) := by
+  induction t using name_induction with
+  | step I g f ih =>
+    rw [relabel_node]
+    apply PSet.Mem.ext
+    intro x
+    rw [mem_read, mem_read]
+    constructor
+    · rintro ⟨i, hi, e⟩
+      exact ⟨i, hi, e.trans (ih i)⟩
+    · rintro ⟨i, hi, e⟩
+      exact ⟨i, hi, e.trans (ih i).symm⟩
+
+/-!
+### 6.16  One translation or two?
+
+Suppose a tree is first relabelled along j and then along
+k. Each edge has the same final guard as it would under the
+single composite. Can the two changes also produce exactly
+the same tree?
+
+**Proposition 6.16.** Relabelling twice gives the tree
+obtained by relabelling along the composite.
+
+**Proof.** Induct on the original tree. At a node both
+constructions retain its index type and assign the guard
+k applied to j of the original label. At each index the
+two new child trees are equal by induction. Function
+extensionality gives equality of the two child families.
+Applying the common node constructor proves equality of
+trees, a stronger conclusion than equivalence of readings. □
+-/
+
+theorem relabel_comp {E : Type} (j : C → D) (k : D → E)
+    (t : NameTree C) :
+    relabelName k (relabelName j t) =
+      relabelName (k ∘ j) t := by
+  induction t using name_induction with
+  | step I g f ih =>
+    rw [relabel_node, relabel_node, relabel_node]
+    exact congrArg (guarded (k ∘ j ∘ g)) (funext ih)
+
+/-!
+### 6.17  Transport with a local hypothesis
+
+**Corollary 6.17.** Suppose G on C and H on D give the same
+answer at each pair c and j c whenever c occurs in a given
+name. Then reading that name under G agrees up to equivalence
+with reading its translation under H.
+
+**Proof.** On the guards that occur, G agrees with the
+pullback of H. Locality identifies the original reading
+with the reading for this pullback. Section 6.15 identifies
+the translated reading with the same intermediate one.
+Reverse the latter equivalence and compose. □
+
+This gives a way to use the result even when a selector on
+the target is only known to agree with the source on the
+part of the order relevant to the calculation.
+-/
+
+theorem read_transport (j : C → D)
+    (G : C → Prop) (H : D → Prop) (t : NameTree C)
+    (h : usesOnly (fun c => G c ↔ H (j c)) t) :
+    PSet.Equiv (readName G t) (readName H (relabelName j t)) :=
+  (read_local G (H ∘ j) t h).trans (read_relabel j H t).symm
+
+/-!
+### 6.18  Adding a selected edge
+
+If a selector accepts more guards, must the old members
+remain? Start by keeping track of the child attached to
+each old selection.
+
+**Lemma 6.18.** Suppose H accepts every guard selected by
+G at the root of a given family. Assume also that each
+child selected there by G has equivalent readings under
+G and H. Then every member of the old value is a member
+of the new one.
+
+**Proof.** Choose the witnessing edge for a member of the
+old value. The first assumption makes it available under H.
+The witness includes an equivalence with the old child
+value. Compose it with the second assumption at the chosen
+edge. This gives the required witness under H. No condition
+was imposed on the old reading of any newly selected child. □
+-/
+
+theorem retain_members (G H : C → Prop) (g : S → C)
+    (f : S → NameTree C)
+    (more : ∀ i, G (g i) → H (g i))
+    (stable : ∀ i, G (g i) →
+      PSet.Equiv (readName G (f i)) (readName H (f i))) :
+    ∀ x : Display, x ∈ readName G (guarded g f) →
+      x ∈ readName H (guarded g f) := by
+  intro x hx
+  obtain ⟨i, hi, e⟩ := (mem_read G g f x).mp hx
+  exact (mem_read H g f x).mpr
+    ⟨i, more i hi, e.trans (stable i hi)⟩
+
+/-!
+### 6.19  A family with only leaves
+
+**Corollary 6.19.** If the children are all leaves, extending
+a selector preserves every member of the reading, regardless
+of the number of root edges.
+
+**Proof.** Each leaf evaluates to a presentation of the
+empty set under either selector. The old reading of that
+child is therefore equivalent to the new one by symmetry
+and transitivity. The extension hypothesis keeps all the
+old edges. Apply Lemma 6.18. □
+
+At this depth a selected guard can contribute only the
+empty set. The next exercise tests whether keeping an
+edge suffices when that edge leads to another decision.
+-/
+
+theorem retain_leaves (G H : C → Prop)
+    (more : ∀ c, G c → H c) (g : S → C) :
+    ∀ x : Display,
+      x ∈ readName G (guarded g (fun _ => leaf C)) →
+      x ∈ readName H (guarded g (fun _ => leaf C)) := by
+  apply retain_members G H g (fun _ => leaf C)
+  · exact fun i => more (g i)
+  · exact fun _ _ => (leaf_value G).trans (leaf_value H).symm
+
+/-!
+### 6.20  Exercise. Can a member disappear?
+
+**Problem.** Construct selectors G and H with every guard
+accepted by G also accepted by H. Give a name whose value
+under G contains the empty set and whose value under H
+does not. Identify which premise of Lemma 6.18 fails.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Selecting an extra edge can change
+an old child value.
+
+**Strategy.** Use the name from Section 6.13. This time
+keep its outer door open and change the inner test.
+
+**Solution.** Select just false for G and both Boolean
+values for H. The outer edge remains selected. Its child
+has a single guard true. Under G that child displays the
+empty set as its value, so the root value contains the
+empty set. Under H the same child has a member, the empty
+set. It cannot itself be equivalent to the empty set.
+Since the root has only this one edge, membership of the
+empty set at the root is lost. The child stability hypothesis
+fails. This example concerns arbitrary selectors. It assumes
+no filter laws. □
+-/
+
+theorem member_can_disappear :
+    let G := fun b : Bool => b = false
+    let H := fun _ : Bool => True
+    (∀ b, G b → H b) ∧
+      (∅ : Display) ∈ readName G hidden ∧
+      (∅ : Display) ∉ readName H hidden := by
+  refine ⟨fun _ _ => trivial, ?_, ?_⟩
+  · unfold hidden
+    rw [mem_read]
+    refine ⟨(), rfl, ?_⟩
+    unfold signal
+    exact ((read_empty _ _ _).mpr (by simp)).symm
+  · unfold hidden
+    rw [mem_read]
+    rintro ⟨i, _, e⟩
+    have mem := (signal_test (fun _ => True) true).mpr trivial
+    exact PSet.notMem_empty _ ((PSet.Mem.congr_right e).mpr mem)
+
+/-!
+### 6.21  Direct subnames and accessibility
+
+We now give names to the three pieces of data exposed by
+unpacking a tree. The *slots* are the indices of its root.
+Each slot has a label and leads to a child. In Lean, toSigma
+unpacks the root into its layout and its family of children.
+The layout itself contains the slot type and the labels.
+
+A *direct subname* is a child in some slot. This relation is
+well founded. Recall that a node is accessible if all its direct
+predecessors are accessible. By Section 6.10 suppose every
+indexed child is accessible. Any direct subname equals one
+of those children by definition. Substituting that equality proves
+accessibility at the parent, including the case of no slots.
+
+The point of naming the relation is that we will need to combine
+two descents in Chapter 8. Structural induction will supply the
+starting point for that argument.
+-/
+
+def slots (t : NameTree X) : Type := t.toSigma.1.1
+
+def labelAt (t : NameTree X) : slots t → X := t.toSigma.1.2
+
+def childAt (t : NameTree X) : slots t → NameTree X :=
+  t.toSigma.2
+
+def Subname (s t : NameTree X) : Prop :=
+  ∃ i : slots t, childAt t i = s
+
+theorem subname_wf (X : Type) :
+    WellFounded (Subname (X := X)) := by
+  constructor
+  intro t
+  induction t using name_induction with
+  | step J u f ih =>
+    constructor
+    rintro s ⟨i, rfl⟩
+    exact ih i
+
+/-!
+### 6.22  The set represented by a display
+
+Pass from the display in Section 6.4 to its equivalence class.
+The resulting *value* belongs to Mathlib's ZFSet. This quotient
+turns equivalence of displays into equality of sets. The operation
+mk takes a class and out chooses a representative of that class.
+
+Membership of z in a value amounts to an active slot whose
+child value equals z. Choose a representative w of z and unpack
+the root of the tree. Membership of classes reduces to membership
+of displays. Section 6.5 gives an active index and equivalence
+of w with the corresponding child display. Reverse that
+equivalence and pass to equality of classes. Conversely,
+given a slot and equality of classes, recover equivalence of
+their representatives and reverse it. These witnesses give
+the display membership required.
+-/
+
+def value (A : X → Prop) (t : NameTree X) : ZFSet.{0} :=
+  ZFSet.mk (readName A t)
+
+theorem value_mem (A : X → Prop) (t : NameTree X)
+    (z : ZFSet.{0}) :
+    z ∈ value A t ↔
+      ∃ i : slots t, A (labelAt t i) ∧ value A (childAt t i) = z := by
+  obtain ⟨w, rfl⟩ : ∃ w : Display, ZFSet.mk w = z :=
+    ⟨z.out, ZFSet.mk_out z⟩
+  cases t with
+  | mk u f =>
+    obtain ⟨J, g⟩ := u
+    change ZFSet.mk w ∈ ZFSet.mk (readName A (guarded g f)) ↔ _
+    rw [ZFSet.mk_mem_iff, mem_read]
+    constructor
+    · rintro ⟨i, hi, e⟩
+      exact ⟨i, hi, ZFSet.sound e.symm⟩
+    · rintro ⟨i, hi, e⟩
+      exact ⟨i, hi, (ZFSet.exact e).symm⟩
+
+/-!
+### 6.23  Uniqueness from membership alone
+
+Suppose someone proposes a second evaluator v. How much must we
+check to know it is the same function? It suffices that v obey
+the membership equivalence of Section 6.22 with v itself used on
+the children. This is a specification independent of the choice
+of the chosen implementation.
+
+Fix a tree and induct on its construction. Assume the two
+evaluators agree on each child. By extensionality, test an
+arbitrary z. A witness for membership in the proposed value
+gives a slot, an activity proof and an equality from the proposed
+child value to z. Reverse the induction equality at that slot
+and compose with the witness equality. This proves membership
+in the constructed value.
+
+For the opposite direction keep the same slot and compose the
+induction equality in its original direction. Extensionality of
+functions then gives equality of the two evaluators.
+-/
+
+theorem valuation_unique (A : X → Prop)
+    (v : NameTree X → ZFSet.{0})
+    (rule : ∀ t z, z ∈ v t ↔
+      ∃ i : slots t, A (labelAt t i) ∧ v (childAt t i) = z) :
+    v = value A := by
+  funext t
+  induction t using name_induction with
+  | step J u f ih =>
+    apply ZFSet.ext
+    intro z
+    rw [rule, value_mem]
+    constructor
+    · rintro ⟨i, hi, e⟩
+      exact ⟨i, hi, (ih i).symm.trans e⟩
+    · rintro ⟨i, hi, e⟩
+      exact ⟨i, hi, (ih i).trans e⟩
+
+/-!
+### 6.24  The leaf and the gate
+
+A *gate* with label p has just one slot, pointing to a
+specified child. We use the one-point type to describe that
+slot. The signal in Section 6.7 was the special case where
+the child is a leaf.
+
+The leaf always evaluates to the empty set. Section 6.6
+already identified its display up to equivalence. Passing
+to the quotient turns that proof into the needed equality.
+
+For a gate, membership of z says exactly that p is accepted
+and the child evaluates to z. In one direction forget the
+one-point index of the witness. In the other direction insert
+the unique index. This small rule will let us compute with
+nested names without unpacking a representative every time.
+-/
+
+def gate (p : X) (t : NameTree X) : NameTree X :=
+  guarded (fun _ : Unit => p) (fun _ => t)
+
+theorem blank_value (A : X → Prop) :
+    value A (leaf X) = ∅ :=
+  ZFSet.sound (leaf_value A)
+
+theorem gate_mem (A : X → Prop) (p : X) (t : NameTree X)
+    (z : ZFSet.{0}) :
+    z ∈ value A (gate p t) ↔ A p ∧ value A t = z := by
+  rw [value_mem]
+  constructor
+  · rintro ⟨_, hp, e⟩
+    exact ⟨hp, e⟩
+  · rintro ⟨hp, e⟩
+    exact ⟨(), hp, e⟩
+
+/-!
+### 6.25  Opening a gate
+
+If the guard p passes, the gate gives the singleton of the
+child value. For each candidate member use Section 6.24 and
+turn the equation around to match the membership test for a
+singleton. To go back, supply the known activity proof. If p
+fails, any member would supply the missing activity proof.
+Consequently the value is empty.
+
+A useful check on computations is that no active child can have
+the same value as its parent. Otherwise the active slot and the
+alleged equality would put the parent value in itself. We use
+the irreflexivity of membership for ZFSet here. This conclusion
+concerns values, whereas Section 6.21 proved well-foundedness of
+the original syntax.
+-/
+
+theorem gate_on {A : X → Prop} {p : X} (hp : A p)
+    (t : NameTree X) : value A (gate p t) = {value A t} := by
+  apply ZFSet.ext
+  intro z
+  rw [gate_mem, ZFSet.mem_singleton]
+  exact ⟨fun h => h.2.symm, fun h => ⟨hp, h.symm⟩⟩
+
+theorem gate_off {A : X → Prop} {p : X} (hp : ¬ A p)
+    (t : NameTree X) : value A (gate p t) = ∅ := by
+  apply (ZFSet.eq_empty _).mpr
+  intro z hz
+  exact hp ((gate_mem A p t z).mp hz).1
+
+theorem active_child_ne (A : X → Prop) (t : NameTree X)
+    (i : slots t) (hi : A (labelAt t i)) :
+    value A (childAt t i) ≠ value A t := by
+  intro e
+  exact ZFSet.mem_irrefl _ ((value_mem A t _).mpr ⟨i, hi, e⟩)
+
+/-!
+### 6.26  A commuting square for dense maps
+
+Now return to a dense map of preorders. Start with a source
+filter A and a source name. Along the first route, evaluate
+immediately. Along the second, lift the filter and relabel the
+name, then evaluate on the target. The two routes end at the
+same set.
+
+By Section 6.15 the second route evaluates the original tree
+against the pullback of the lifted filter. For each source
+condition, the recovery theorem of Chapter 5 identifies this
+pulled-back test with membership in A. Propositional and
+functional extensionality turn these pointwise equivalences
+into equality of the two predicates. Substitute to finish.
+
+Compare the loss of the odd test in Section 5.13. Here the
+tree begins on the source side. We only have to recover the
+answers at labels that came from that side.
+-/
+
+theorem lift_evaluation {j : Q → P} (h : DenseMap j)
+    {A : Q → Prop} (ha : ForcingFilter A) (t : NameTree Q) :
+    value (LiftFamily j A) (relabelName j t) = value A t := by
+  have hr := ZFSet.sound (read_relabel j (LiftFamily j A) t)
+  apply hr.trans
+  have e : LiftFamily j A ∘ j = A := by
+    funext c
+    exact propext (recover_source h ha c)
+  rw [e]
+  rfl
+
+/-!
+### 6.27  A member disappears
+
+Generalize Section 6.20 to arbitrary guards and set values. Consider a leaf behind an inner gate q, itself behind
+an outer gate p. Under A let p pass and q fail. The inner value
+is empty, so the empty set belongs to the outer value.
+
+Now let B accept q. If the empty set belonged to the new outer
+value, Section 6.24 would force the inner value to be empty.
+Yet this inner value is the singleton of the empty set by
+Section 6.25. Its member would then belong to the empty set, a
+contradiction. The argument works whatever B does at p.
+
+The difference occurs because the same slot can now contribute
+a different set. In Section 6.28 we make the change using two
+genuine filters ordered by inclusion.
+-/
+
+def nestedGate (p q : X) : NameTree X :=
+  gate p (gate q (leaf X))
+
+theorem lost_member {A B : X → Prop} {p q : X}
+    (hp : A p) (hq : ¬ A q) (bq : B q) :
+    (∅ : ZFSet.{0}) ∈ value A (nestedGate p q) ∧
+    (∅ : ZFSet.{0}) ∉ value B (nestedGate p q) := by
+  unfold nestedGate
+  constructor
+  · exact (gate_mem A p _ _).mpr ⟨hp, gate_off hq _⟩
+  · intro hz
+    have e := ((gate_mem B p _ _).mp hz).2
+    rw [gate_on bq, blank_value] at e
+    have hm : (∅ : ZFSet.{0}) ∈ ({∅} : ZFSet.{0}) :=
+      ZFSet.mem_singleton.mpr rfl
+    rw [e] at hm
+    exact ZFSet.notMem_empty _ hm
+
+/-!
+### 6.28  Exercise. Enlarging the filter
+
+**Problem.** On the reversed natural order exhibit two filters,
+one properly included in the other, and a name for which
+inclusion fails after evaluation.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Which label can be newly accepted without
+losing the outer gate of Section 6.27?
+
+**Strategy.** Start at zero and pass to all natural numbers.
+Check directedness in the reversed order.
+
+**Solution.** The zero filter from Chapter 4 is contained in the
+whole family and misses one. The whole family contains zero and
+is closed under weakening. The sum of two numbers is at least
+each in the ordinary order, hence refines both here. Use zero
+outside and one inside the nested name. Section 6.27 gives a
+member of the first value missing from the second. This refutes
+the proposed inclusion.
+-/
+
+theorem increasing_filters :
+    ForcingFilter atZero ∧ ForcingFilter (fun _ : OrderDual Nat => True) ∧
+    (∀ p, atZero p → (fun _ : OrderDual Nat => True) p) ∧
+    ¬ atZero (OrderDual.toDual 1) ∧
+    ∃ t : NameTree (OrderDual Nat),
+      ¬ value atZero t ⊆ value (fun _ => True) t := by
+  refine ⟨zero_generic.1, ⟨⟨OrderDual.toDual 0, trivial⟩, ?_, ?_⟩,
+    fun _ _ => trivial, Nat.succ_ne_zero 0, ?_⟩
+  · exact fun _ _ _ _ => trivial
+  · intro p q _ _
+    let a := OrderDual.ofDual p
+    let b := OrderDual.ofDual q
+    exact ⟨OrderDual.toDual (a + b), trivial,
+      Nat.le_add_right a b, Nat.le_add_left b a⟩
+  · let p := OrderDual.toDual (0 : Nat)
+    let q := OrderDual.toDual (1 : Nat)
+    have h := lost_member (A := atZero) (B := fun _ => True)
+      (p := p) (q := q) rfl (Nat.succ_ne_zero 0) trivial
+    exact ⟨nestedGate p q, fun sub => h.2 (sub h.1)⟩
+
+/-!
+## 7. Check names and the generic object
+
+### 7.1  Seeing the members of an old set
+
+Can a name return an already specified set? To build one we
+must see that set as a family of potential members. Mathlib
+uses *pre-sets*. A pre-set consists of an index type and one
+pre-set per index. Equivalent presentations represent the same
+set in the quotient ZFSet. The constructor mk passes to this
+quotient. The operation out chooses a representative.
+
+For a family f indexed by J, the members of its quotient set
+are exactly the sets represented by the entries of f. Choose a
+representative w for the candidate z and rewrite z as its class.
+Membership of the class of w amounts to pre-set membership.
+By definition this gives an index and an equivalence between w
+and that entry. Reverse the equivalence and pass to equality of
+classes. Conversely, equality of classes gives equivalence of
+representatives. Reverse it to witness membership.
+
+The orientation matters because our valuation rule places the
+family entry on the left side of the final equality.
+-/
+
+theorem family_mem (J : Type) (f : J → PSet.{0})
+    (z : ZFSet.{0}) :
+    z ∈ ZFSet.mk ⟨J, f⟩ ↔ ∃ i, ZFSet.mk (f i) = z := by
+  obtain ⟨w, rfl⟩ : ∃ w : PSet.{0}, ZFSet.mk w = z :=
+    ⟨z.out, ZFSet.mk_out z⟩
+  rw [ZFSet.mk_mem_iff, PSet.mem_def]
+  constructor
+  · rintro ⟨i, h⟩
+    exact ⟨i, ZFSet.sound h.symm⟩
+  · rintro ⟨i, h⟩
+    exact ⟨i, (ZFSet.exact h).symm⟩
+
+/-!
+### 7.2  One label throughout the tree
+
+Fix a label p. Keep the index type of each pre-set, turn every
+entry into a child recursively and give every slot label p.
+Call the resulting name the *constant tree* of the presentation.
+
+Suppose A accepts p. We prove by induction on the pre-set that
+the value of this tree is its quotient set. Compare members.
+A witness on the tree side gives an index and an equality of
+the child value to z. By the induction hypothesis the child value
+is the class of the corresponding entry. Use that equality in
+reverse to obtain the witness required by Section 7.1.
+
+Conversely, an index witnessing membership in the quotient is
+active because p passes. Compose the induction equality with
+the given equality to z. This supplies every part of the tree
+membership test. Extensionality completes the induction.
+-/
+
+def constantTree (p : X) : PSet.{0} → NameTree X
+  | ⟨J, f⟩ =>
+    guarded (fun _ : J => p) (fun i => constantTree p (f i))
+
+theorem constant_value {A : X → Prop} {p : X} (hp : A p)
+    (x : PSet.{0}) :
+    value A (constantTree p x) = ZFSet.mk x := by
+  induction x with
+  | mk J f ih =>
+    apply ZFSet.ext
+    intro z
+    rw [constantTree, value_mem, family_mem]
+    constructor
+    · rintro ⟨i, _, e⟩
+      exact ⟨i, (ih i).symm.trans e⟩
+    · rintro ⟨i, e⟩
+      exact ⟨i, hp, (ih i).trans e⟩
+
+/-!
+### 7.3  The check name
+
+The *check name* of x with guard p is the constant tree of the
+chosen representative of x. Under any predicate accepting p,
+Section 7.2 evaluates the tree to the class of the representative.
+That class is x. The calculation works for any representative
+whose class is x, even if the trees differ in shape.
+
+The check operation with a fixed guard is injective as a map
+to names. Given equal names, evaluate both with the predicate
+that accepts every label. Substituting the evaluation formula
+on both sides recovers equality of the original sets. We did
+not need to find a directed family accepting every label.
+
+Finally, under any single predicate accepting p, membership
+between two evaluated check names agrees with membership
+between the original sets. Replace the two values separately
+by the sets they represent.
+-/
+
+noncomputable def checkName (p : X) (x : ZFSet.{0}) :
+    NameTree X := constantTree p x.out
+
+theorem check_eval {A : X → Prop} {p : X} (hp : A p)
+    (x : ZFSet.{0}) : value A (checkName p x) = x := by
+  rw [checkName, constant_value hp, ZFSet.mk_out]
+
+theorem check_injective (p : X) :
+    Function.Injective (checkName p) := by
+  intro x y e
+  have h := congrArg (value (fun _ => True)) e
+  rwa [check_eval trivial, check_eval trivial] at h
+
+theorem check_mem {A : X → Prop} {p : X} (hp : A p)
+    (x y : ZFSet.{0}) :
+    value A (checkName p x) ∈ value A (checkName p y) ↔ x ∈ y := by
+  rw [check_eval hp, check_eval hp]
+
+/-!
+### 7.4  Exercise. A missing guard
+
+**Problem.** Suppose p is rejected. Evaluate the check name of
+an arbitrary x. Give a specific set for which the equation of
+Section 7.3 fails.
+
+**Difficulty.** ★★
+
+**Conceptual hint.** Look first at the labels of the root. How
+far down the tree must a membership witness travel?
+
+**Strategy.** Expose the chosen representative as an indexed
+family. For a counterexample use a set with a known member.
+
+**Solution.** Each slot at the root has label p. A member of
+the value would provide a proof of activity there, contradicting
+rejection of p. Thus the value is empty for every x. Take x to
+be the singleton of the empty set. Equality to the computed
+value would put the empty set in itself, since it is a member
+of that singleton. This is impossible.
+-/
+
+theorem check_inactive {A : X → Prop} {p : X} (hp : ¬ A p)
+    (x : ZFSet.{0}) : value A (checkName p x) = ∅ := by
+  unfold checkName
+  cases x.out with
+  | mk J f =>
+    rw [constantTree]
+    apply (ZFSet.eq_empty _).mpr
+    intro z h
+    obtain ⟨i, hi, _⟩ := (value_mem A _ z).mp h
+    exact hp hi
+
+theorem check_failure {A : X → Prop} {p : X} (hp : ¬ A p) :
+    value A (checkName p {∅}) ≠ ({∅} : ZFSet.{0}) := by
+  rw [check_inactive hp]
+  intro e
+  have h : (∅ : ZFSet.{0}) ∈ ({∅} : ZFSet.{0}) :=
+    ZFSet.mem_singleton.mpr rfl
+  rw [← e] at h
+  exact ZFSet.notMem_empty _ h
+
+/-!
+### 7.5  An alternative without a greatest condition
+
+If a preorder has a greatest element p, every filter accepts it.
+Indeed, choose a member q by nonemptiness and weaken along the
+inequality from q to p. This explains the usual choice of guard
+in the check name.
+
+There is another construction. For each original slot make a
+copy for every possible label, using the same recursively
+transformed child for all these copies. Assume only that A
+accepts some label p. We claim the value again represents the
+original pre-set.
+
+Induct on that pre-set. A witness has an original index and a
+label. Forget the label and use the child equality in reverse
+to obtain membership in the quotient. Conversely take an
+original index and pair it with the fixed accepted p. This
+copy is active. The induction hypothesis and the equation at
+the original index identify its value with the requested
+member. Apply extensionality.
+-/
+
+theorem greatest_active {A : P → Prop} (ha : ForcingFilter A)
+    {p : P} (top : ∀ q, q ≤ p) : A p := by
+  obtain ⟨q, hq⟩ := ha.1
+  exact ha.2.1 p q hq (top q)
+
+def everywhere (X : Type) : PSet.{0} → NameTree X
+  | ⟨J, f⟩ =>
+    guarded (S := J × X) Prod.snd
+      (fun i => everywhere X (f i.1))
+
+theorem everywhere_value {A : X → Prop} (h : ∃ p, A p)
+    (x : PSet.{0}) :
+    value A (everywhere X x) = ZFSet.mk x := by
+  obtain ⟨p, hp⟩ := h
+  induction x with
+  | mk J f ih =>
+    apply ZFSet.ext
+    intro z
+    rw [everywhere, value_mem, family_mem]
+    constructor
+    · rintro ⟨⟨i, _⟩, _, e⟩
+      exact ⟨i, (ih i).symm.trans e⟩
+    · rintro ⟨i, e⟩
+      exact ⟨(i, p), hp, (ih i).trans e⟩
+
+/-!
+### 7.6  A set selected by conditions
+
+Suppose each index i carries a proposed set, its *tag*, and a
+label deciding whether this index contributes. We want a name
+whose value consists of the tags of the active indices. Use
+one slot per index. Give it the deciding label and use the
+check name of its tag as child. All checks share a guard p.
+
+Assume that p passes. A member z comes from an active slot.
+By Section 7.3 its child evaluates to the tag. Reading this
+equality backwards and composing with the witness equation
+shows that the tag equals z. Conversely, an active index whose
+tag equals z gives the same slot. First evaluate its check
+name and then substitute the tag equality.
+
+The guard protecting the representation of the tag is separate
+from the label selecting the slot. The distinction will let
+us represent the filter itself.
+-/
+
+noncomputable def namedSelection (p : X) (u : I → X)
+    (tag : I → ZFSet.{0}) : NameTree X :=
+  guarded u (fun i => checkName p (tag i))
+
+theorem selection_mem {A : X → Prop} {p : X} (hp : A p)
+    (u : I → X) (tag : I → ZFSet.{0}) (z : ZFSet.{0}) :
+    z ∈ value A (namedSelection p u tag) ↔
+      ∃ i, A (u i) ∧ tag i = z := by
+  rw [value_mem]
+  constructor
+  · rintro ⟨i, hi, e⟩
+    exact ⟨i, hi, (check_eval hp (tag i)).symm.trans e⟩
+  · rintro ⟨i, hi, e⟩
+    exact ⟨i, hi, (check_eval hp (tag i)).trans e⟩
+
+/-!
+### 7.7  The canonical name for a family
+
+Use the label type itself as index type and label each slot
+by its own index. With a fixed map assigning set tags to labels,
+the resulting selection is the *generic name*. We want the
+value to answer membership questions about the interpreting
+family.
+
+Suppose the common guard passes and the tag map is injective.
+For any q, membership of its tag gives an accepted index a
+with the same tag by Section 7.6. Injectivity forces a to be
+q. Transferring acceptance along this equality proves that q
+passes. If q passes, simply choose q and use reflexivity of
+its tag equality.
+
+This rule works for arbitrary predicates. The word generic
+describes the intended application. Meeting dense sets will
+require a further argument in Section 7.9.
+-/
+
+noncomputable def genericName (p : X) (tag : X → ZFSet.{0}) :=
+  namedSelection p id tag
+
+theorem read_generic {A : X → Prop} {p : X} (hp : A p)
+    {tag : X → ZFSet.{0}} (inj : Function.Injective tag)
+    (q : X) : tag q ∈ value A (genericName p tag) ↔ A q := by
+  rw [genericName, selection_mem hp]
+  constructor
+  · rintro ⟨a, ha, e⟩
+    exact inj e ▸ (show A a from ha)
+  · exact fun h => ⟨q, h, rfl⟩
+
+/-!
+### 7.8  Exercise. Losing the identity of a condition
+
+**Problem.** Show how tag collisions can produce a false positive
+even for the zero filter. Then prove that with injective tags,
+two families accepting the common guard and yielding equal
+values agree everywhere.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Equality of tags and equality of indices
+play different roles in Section 7.7.
+
+**Strategy.** Give every index the empty tag. For the second
+part test the two values at the tag of an arbitrary q.
+
+**Solution.** Use zero as guard. The tag of one occurs because
+the accepted index zero has that very tag. But one fails the
+zero test. For injective tags rewrite acceptance in the first
+family as tag membership. Substitute the equality of the values
+and apply the reading rule for the second family. The resulting
+equivalence at each q gives equality of predicates by
+extensionality.
+-/
+
+theorem tag_collision :
+    ∃ t : OrderDual Nat → ZFSet.{0},
+      t (OrderDual.toDual 1) ∈ value atZero
+        (genericName (OrderDual.toDual 0) t) ∧
+      ¬ atZero (OrderDual.toDual 1) := by
+  refine ⟨fun _ => ∅, ?_, Nat.succ_ne_zero 0⟩
+  have h : atZero (OrderDual.toDual 0) := rfl
+  rw [genericName, selection_mem h]
+  exact ⟨OrderDual.toDual 0, h, rfl⟩
+
+theorem distinguish_filters {A B : X → Prop} {p : X}
+    (ha : A p) (hb : B p)
+    {tag : X → ZFSet.{0}} (inj : Function.Injective tag)
+    (e : value A (genericName p tag) =
+      value B (genericName p tag)) : A = B := by
+  funext q
+  apply propext
+  rw [← read_generic ha inj q, e, read_generic hb inj q]
+
+/-!
+### 7.9  Realizing the generic name
+
+Given a set z, its *decoded family* accepts q just when the
+tag of q belongs to z. Suppose the preorder has a greatest
+condition p and the tags are injective. For any externally
+encodable list of tests and starting condition r, we can
+simultaneously obtain a filter through r meeting every dense
+entry and recover that very filter by decoding its generic
+name evaluated with guard p.
+
+Use the coded existence result of Chapter 4 with the given
+list and r. Keep the resulting filter, its membership witness
+and all of its hits. Only the decoding equation remains.
+Evaluate the two predicates at an arbitrary q. Section 7.5
+gives acceptance of p. Section 7.7 now identifies tag
+membership with acceptance of q. Apply extensionality.
+
+The filter is constructed externally. There is still a separate
+question of which names belong to a particular ground model.
+-/
+
+def decodedFamily (tag : X → ZFSet.{0}) (z : ZFSet.{0}) :
+    X → Prop := fun q => tag q ∈ z
+
+theorem generic_realization [Encodable I] (p : P)
+    (top : ∀ q, q ≤ p) {tag : P → ZFSet.{0}}
+    (inj : Function.Injective tag) (V : I → Set P) (r : P) :
+    ∃ A, ForcingFilter A ∧ A r ∧
+      decodedFamily tag (value A (genericName p tag)) = A ∧
+      ∀ i, DenseBelow (V i) → Meets A (V i) := by
+  obtain ⟨A, ha, hr, hits⟩ := generic_for_codes V r
+  refine ⟨A, ha, hr, ?_, hits⟩
+  funext q
+  exact propext (read_generic (greatest_active ha top) inj q)
+
+/-!
+### 7.10  Building a supply of distinct tags
+
+Use the empty set for zero and the singleton of the preceding
+tag for each successor. These are nested singleton codes.
+We will use only their equality test.
+
+A successor tag has the preceding tag as a member by the
+singleton rule. Equality to the empty set would make that
+member an element of the empty set. Hence no successor tag
+is the zero tag.
+
+To show injectivity, induct on the first number and keep the
+second arbitrary. At zero, a second zero gives the goal and a
+successor contradicts the preceding observation after reversing
+the equality. At a successor, a second zero gives the same
+contradiction directly. For two successors, remove one singleton
+on each side using injectivity of the singleton operation. The
+induction hypothesis identifies the predecessors. Applying the
+successor operation to their equality finishes the argument.
+-/
+
+noncomputable def numeral : Nat → ZFSet.{0}
+  | 0 => ∅
+  | n + 1 => {numeral n}
+
+theorem numeral_nonzero (n : Nat) : numeral (n+1) ≠ ∅ := by
+  intro e
+  have h : numeral n ∈ numeral (n+1) := by
+    rw [numeral]
+    exact ZFSet.mem_singleton.mpr rfl
+  rw [e] at h
+  exact ZFSet.notMem_empty _ h
+
+theorem numeral_injective : Function.Injective numeral := by
+  intro a
+  induction a with
+  | zero =>
+    intro b h
+    cases b with
+    | zero => rfl
+    | succ b => exact False.elim (numeral_nonzero b h.symm)
+  | succ a ih =>
+    intro b h
+    cases b with
+    | zero => exact False.elim (numeral_nonzero a h)
+    | succ b =>
+      rw [numeral, numeral, ZFSet.singleton_inj] at h
+      exact congrArg Nat.succ (ih h)
+
+/-!
+### 7.11  From encodings to sets
+
+Suppose the conditions have an encoding by natural numbers
+with a decoder that returns each condition when applied to
+its code. Compose the encoding with the nested singletons of
+Section 7.10. This supplies a particular set tag for every
+condition.
+
+Equality of the resulting sets first gives equality of the
+natural numbers by injectivity of the numeral construction.
+The encoding is injective by its decoding law, as recorded
+in Mathlib. Applying this second injectivity gives equality
+of the conditions.
+
+Consequently, in a filter on an encodable preorder with a
+greatest condition, one may take this specific tag function
+in the generic name. Use the greatest condition as guard.
+Section 7.5 verifies the guard and Section 7.7 then reads
+acceptance from membership with no tag hypothesis left to
+discharge.
+-/
+
+noncomputable def codeTag [Encodable X] (q : X) :=
+  numeral (Encodable.encode q)
+
+theorem codeTag_injective [Encodable X] :
+    Function.Injective (codeTag (X := X)) := by
+  intro a b h
+  exact Encodable.encode_injective (numeral_injective h)
+
+theorem read_encoded [Encodable P] {A : P → Prop}
+    (ha : ForcingFilter A) {p : P} (top : ∀ q, q ≤ p) (q : P) :
+    codeTag q ∈ value A (genericName p codeTag) ↔ A q :=
+  read_generic (greatest_active ha top) codeTag_injective q
+
+/-!
+### 7.12  A name for the positions that are on
+
+We return to the binary strings of Chapter 1. We want the
+positions of the on switches as a set of numerals. A *bit slot*
+is a pair consisting of a position and a finite record, with
+evidence that the record forces true at that position. Use
+the record as its label, the numeral of the position as its
+tag and the empty record as the common guard.
+
+Suppose A accepts the empty record. A member equal to numeral n
+comes from some pair at position k with an accepted record.
+Section 7.6 gives equality of the two numerals. Injectivity
+gives equality of the positions, so the record forces true at
+n. Conversely, package any accepted record forcing true at n
+with n and the forcing proof. This gives an active index whose
+tag is exactly the required numeral.
+-/
+
+abbrev BitSlot := {s : Nat × Condition // ForcesBit s.2 s.1 true}
+
+noncomputable def onesName : NameTree Condition :=
+  namedSelection [] (fun s : BitSlot => s.val.2)
+    (fun s => numeral s.val.1)
+
+theorem ones_test {A : Condition → Prop} (h : A []) (n : Nat) :
+    numeral n ∈ value A onesName ↔
+      ∃ p, A p ∧ ForcesBit p n true := by
+  rw [onesName, selection_mem h]
+  constructor
+  · rintro ⟨⟨⟨k, p⟩, d⟩, hp, e⟩
+    have hk : k = n := numeral_injective e
+    subst k
+    exact ⟨p, hp, d⟩
+  · rintro ⟨p, hp, d⟩
+    exact ⟨⟨(n, p), d⟩, hp, rfl⟩
+
+/-!
+### 7.13  Reading a single bit
+
+Fix a branch x. Its observation through n is the list formed
+from its first n plus one coordinates. Looking up position i
+within that list returns the defining value at i. The list
+therefore fits x. Its length is n plus one, so it displays n.
+
+Evaluate the name from Section 7.12 using all records fitting
+x. The empty record fits, so the selection rule applies. A
+witness to membership of numeral n is a fitting record
+forcing true there. Apply the forcing assertion to x itself.
+
+Conversely, assume x is on there. Take the observation through
+n. By Section 1.9 some bit is forced at n since the observation
+is long enough. Its fit with x identifies this bit with the
+actual bit of x, which is true. Substituting gives the required
+record and forcing proof.
+-/
+
+def observe (x : Branch) (n : Nat) : Condition :=
+  List.ofFn (fun i : Fin (n+1) => x i.val)
+
+theorem observe_spec (x : Branch) (n : Nat) :
+    Fits x (observe x n) ∧ n < (observe x n).length := by
+  constructor
+  · intro i hi
+    simp only [observe, List.getElem_ofFn]
+  · simp [observe]
+
+theorem bit_read (x : Branch) (n : Nat) :
+    numeral n ∈ value (Fits x) onesName ↔ x n = true := by
+  rw [ones_test (fits_empty x)]
+  constructor
+  · rintro ⟨p, hp, h⟩
+    exact h x hp
+  · intro e
+    obtain ⟨hp, hl⟩ := observe_spec x n
+    obtain ⟨b, hb⟩ := (some_decision _ n).mpr hl
+    have h : b = true := (hb x hp).symm.trans e
+    exact ⟨observe x n, hp, h ▸ hb⟩
+
+/-!
+### 7.14  Exercise. A left inverse
+
+**Problem.** Recover a branch from its evaluated set of on
+positions. Deduce that equal values of the name on two branches
+force the branches to coincide.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Define the decoder even on sets that you
+do not know how to obtain from a branch.
+
+**Strategy.** At position n, decide membership of its numeral
+using classical logic. Compare the resulting bit with each of
+the two possible original bits.
+
+**Solution.** Assign true when the numeral belongs and false
+otherwise. By Section 7.13 a false bit gives a failed membership
+test and a true bit gives a successful one. In either case
+decoding returns the bit we began with. Function extensionality
+recovers the branch. To compare two branches, write the first
+as the decoding of its value, replace this value by the second
+one, then cancel decoding against evaluation again.
+-/
+
+noncomputable def decodeBits (z : ZFSet.{0}) : Branch := by
+  classical
+  exact fun n => decide (numeral n ∈ z)
+
+theorem read_back (x : Branch) :
+    decodeBits (value (Fits x) onesName) = x := by
+  funext n
+  cases h : x n <;> simp [decodeBits, bit_read, h]
+
+theorem different_sets {x y : Branch}
+    (h : value (Fits x) onesName = value (Fits y) onesName) :
+    x = y := by
+  rw [← read_back x, h, read_back y]
+
+/-!
+### 7.15  Exercise. Avoiding an arbitrary list of sets
+
+**Problem.** Through a prescribed finite record find a branch
+whose evaluated name differs from every set on a given sequence.
+Also identify the decoding for an unbounded filter of records.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** The listed sets may contain objects other
+than our tags. We need only an implication from equality.
+
+**Strategy.** Apply the escape theorem to the decoded list.
+For the filter use Section 3.4.
+
+**Solution.** Decode every listed set and choose a branch through
+the record missing all these branches. If its value equalled
+entry n, decoding would identify it with decoded entry n by
+Section 7.14, a contradiction. For the filter, Section 3.4 gives
+pointwise equivalence with fitting the recovered branch. Turn
+this into predicate equality, substitute in the evaluated name
+and apply the left inverse. Both arguments concern external
+families. Neither asserts that the list exhausts a universe of
+sets.
+-/
+
+theorem escape_sets (Z : Nat → ZFSet.{0}) (p : Condition) :
+    ∃ x, Fits x p ∧ ∀ n, value (Fits x) onesName ≠ Z n := by
+  obtain ⟨x, hp, fresh⟩ := escape (fun n => decodeBits (Z n)) p
+  refine ⟨x, hp, ?_⟩
+  intro n e
+  apply fresh n
+  rw [← e, read_back]
+
+theorem recover_ones (hg : IsFilter G) (h : UnboundedLength G) :
+    decodeBits (value G onesName) = recover h := by
+  have eq : G = Fits (recover h) := by
+    funext p
+    exact propext (recover_exact hg h p)
+  exact (congrArg (fun A => decodeBits (value A onesName)) eq).trans
+    (read_back _)
+
+/-!
+## 8. Atomic forcing
+
+### 8.1  What does a condition guarantee?
+
+So far we have evaluated a name only after choosing a family.
+We now ask what a condition can guarantee before that choice.
+There are two atomic questions. Does one name denote a member
+of another? Do two names denote the same set? The answer to
+each will call on the other at a simpler pair of names.
+
+A *pair* is ordered. Say that a pair descends from a given pair
+when we replace one coordinate by a direct child and optionally
+exchange the two resulting coordinates. These two choices give
+the four alternatives in the definition.
+
+Exchanging the output preserves descent. A left replacement
+without exchange becomes an exchanged left replacement.
+A right replacement behaves the same way. An exchange that
+was already present is cancelled, leaving the corresponding
+ordinary replacement. This observation will explain the last
+recursive call in Section 8.6.
+-/
+
+abbrev NamePair (X : Type) := NameTree X × NameTree X
+
+def Descends (v w : NamePair X) : Prop :=
+  (Subname v.1 w.1 ∧ v.2 = w.2) ∨
+  (v.1 = w.1 ∧ Subname v.2 w.2) ∨
+  (Subname v.1 w.2 ∧ v.2 = w.1) ∨
+  (v.1 = w.2 ∧ Subname v.2 w.1)
+
+theorem descends_swap {v w : NamePair X} (h : Descends v w) :
+    Descends v.swap w := by
+  rcases h with h | h | h | h
+  · exact Or.inr (Or.inr (Or.inr ⟨h.2, h.1⟩))
+  · exact Or.inr (Or.inr (Or.inl ⟨h.2, h.1⟩))
+  · exact Or.inr (Or.inl ⟨h.2, h.1⟩)
+  · exact Or.inl ⟨h.2, h.1⟩
+
+/-!
+### 8.2  The induction hypothesis must face both ways
+
+To establish termination, call two names *ready* if their
+pair is accessible for descent in both orientations. This
+strengthening lets us use an induction hypothesis even after
+the arguments of the next problem change places.
+
+Assume that every direct child of s is ready with t and that
+s is ready with each direct child of t. We first prove
+accessibility of the pair in the displayed order. Fix any
+predecessor. In the first two alternatives it has a new left
+or right child, so take the forward component of the respective
+hypothesis. In the third alternative the child of t is now on
+the left. Use the reverse component of readiness for s and
+that child. In the last alternative use the reverse component
+for a child of s and t.
+
+These are precisely the predecessor proofs required to construct
+an accessibility proof at the parent.
+-/
+
+def ReadyPair (s t : NameTree X) : Prop :=
+  Acc Descends (s, t) ∧ Acc Descends (t, s)
+
+theorem acc_pair (s t : NameTree X)
+    (left : ∀ a, Subname a s → ReadyPair a t)
+    (right : ∀ b, Subname b t → ReadyPair s b) :
+    Acc Descends (s, t) := by
+  constructor
+  rintro ⟨a, b⟩ h
+  change (Subname a s ∧ b = t) ∨
+    (a = s ∧ Subname b t) ∨
+    (Subname a t ∧ b = s) ∨
+    (a = t ∧ Subname b s) at h
+  rcases h with ⟨h, rfl⟩ | ⟨rfl, h⟩ | ⟨h, rfl⟩ | ⟨rfl, h⟩
+  · exact (left a h).1
+  · exact (right b h).1
+  · exact (right a h).2
+  · exact (left b h).2
+
+/-!
+### 8.3  Two nested inductions
+
+With the hypotheses of Section 8.2, we also obtain accessibility
+in reverse order. Apply the same result with the roles of the
+two names exchanged. A child of t now needs readiness with s.
+Exchange the two components of the old right hypothesis. Use
+the old left hypothesis in reverse for a child of s. Together
+the two conclusions give readiness.
+
+Now induct on s while keeping t arbitrary. The outer induction
+hypothesis gives readiness of every child of s with every
+second argument. Fix t and induct on it. The inner hypothesis
+gives readiness of s with every child of t. Apply the preceding
+step, specializing the outer hypothesis to this t.
+
+Every pair is therefore ready, and its first component of
+readiness supplies accessibility. This proves well-foundedness
+without assigning a finite height to the trees.
+-/
+
+theorem ready_step (s t : NameTree X)
+    (left : ∀ a, Subname a s → ReadyPair a t)
+    (right : ∀ b, Subname b t → ReadyPair s b) :
+    ReadyPair s t := by
+  refine ⟨acc_pair s t left right, acc_pair t s ?_ ?_⟩
+  · intro b h
+    exact And.symm (right b h)
+  · intro a h
+    exact And.symm (left a h)
+
+theorem pair_wf (X : Type) :
+    WellFounded (Descends (X := X)) := by
+  have aux : ∀ s t : NameTree X, ReadyPair s t := by
+    intro s
+    induction s using (subname_wf X).induction with
+    | h s left =>
+      intro t
+      induction t using (subname_wf X).induction with
+      | h t right =>
+        exact ready_step s t (fun a h => left a h t) right
+  constructor
+  rintro ⟨s, t⟩
+  exact (aux s t).1
+
+/-!
+### 8.4  Exercise. What must decrease?
+
+**Problem.** Show that allowing exchange alone as a recursive
+step destroys well-foundedness. Then justify the two ordinary
+child steps of Section 8.1.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Try exchanging the entries of a pair
+on the diagonal.
+
+**Strategy.** Use a leaf twice, even if the label type is
+empty. For the positive claims, supply the slot as witness of
+direct descent.
+
+**Solution.** The pair of two leaves equals its own exchange.
+Induct along the supposed well-founded relation. Any pair
+fixed by exchange is its own predecessor. Applying the induction
+hypothesis to that same pair and equality gives a contradiction.
+Use the leaf pair to finish. For an ordinary
+left step, the chosen slot witnesses that the new first entry
+is a child and the second entry stays equal to itself. This
+is the first alternative of descent. For an ordinary right
+step place reflexivity first and supply the slot in the second
+alternative.
+-/
+
+theorem exchange_only_fails (X : Type) :
+    ¬ WellFounded (fun v w : NamePair X => v = w.swap) := by
+  intro h
+  let a := leaf X
+  have loop : (a, a) = (a, a).swap := rfl
+  have bad : ∀ t : NamePair X, t = t.swap → False := by
+    intro t
+    induction t using h.induction with
+    | h u ih => exact fun e => ih u e e
+  exact bad (a, a) loop
+
+theorem child_left (s t : NameTree X) (i : slots s) :
+    Descends (childAt s i, t) (s, t) :=
+  Or.inl ⟨⟨i, rfl⟩, rfl⟩
+
+theorem child_right (s t : NameTree X) (i : slots t) :
+    Descends (s, childAt t i) (s, t) :=
+  Or.inr (Or.inl ⟨rfl, ⟨i, rfl⟩⟩)
+
+/-!
+### 8.5  Membership needs a dense supply of witnesses
+
+We will compute two predicates of a condition at each pair.
+In order, the answers concern membership and equality. Imagine
+that we already know these two predicates for every descending
+pair. The parameter called prev supplies those earlier answers.
+A use of prev must include a descent proof.
+
+Here is the proposed membership test at p for the pair s and t.
+Take any q stronger than or equal to p. We must be able to
+strengthen q to some r and find a slot i of t such that r
+is below its label and the equality answer at r identifies s
+with this child of t.
+
+The slot may depend on q. Only the comparison of s with the
+chosen child needs a recursive answer. Section 8.4 justifies
+this step on the right, and we take the second predicate at
+that pair. Section 8.16 will show why the strengthening to r
+matters even for a single slot.
+-/
+
+abbrev Answers (P : Type) := (P → Prop) × (P → Prop)
+
+def memberStep (w : NamePair P)
+    (prev : ∀ v, Descends v w → Answers P) (p : P) : Prop :=
+  ∀ q, q ≤ p → ∃ r, r ≤ q ∧ ∃ i : slots w.2,
+    r ≤ labelAt w.2 i ∧
+    (prev (w.1, childAt w.2 i) (child_right w.1 w.2 i)).2 r
+
+/-!
+### 8.6  Equality compares potential members
+
+To compare s with t at p, test each slot of s at every q
+below both p and the slot label. Require the child to be
+forced into t there. Impose the corresponding requirement from
+t to s as well. If the two bounds have no common refinement,
+that particular slot imposes no demand.
+
+For the first test use the membership answer at the pair
+consisting of a child of s and t. For the other direction
+take a right step and then exchange its result. Section 8.1
+licenses the exchange because we already descended.
+
+The two step functions now form one recursive operation. Use
+well-founded recursion on pairs from Section 8.3, returning
+the membership test first and the equality test second.
+This defines the two predicates simultaneously. Their
+relationship with evaluation will require a hypothesis on
+which dense tests the interpreting filter meets.
+-/
+
+def equalStep (w : NamePair P)
+    (prev : ∀ v, Descends v w → Answers P) (p : P) : Prop :=
+  (∀ i : slots w.1, ∀ q, q ≤ p → q ≤ labelAt w.1 i →
+    (prev (childAt w.1 i, w.2) (child_left w.1 w.2 i)).1 q) ∧
+  (∀ i : slots w.2, ∀ q, q ≤ p → q ≤ labelAt w.2 i →
+    (prev (childAt w.2 i, w.1)
+      (descends_swap (child_right w.1 w.2 i))).1 q)
+
+noncomputable def atomic (w : NamePair P) : Answers P :=
+  (pair_wf P).fix (C := fun _ => Answers P)
+    (fun u prev => (memberStep u prev, equalStep u prev)) w
+
+/-!
+### 8.7  Recovering the membership equation
+
+Write ForcedMem for the first answer evaluated at p and
+ForcedEq for the second. Throughout this chapter they refer
+to the recursive operation just defined. Equality of tree
+expressions and equality after evaluation at a particular
+family are separate questions.
+
+The membership equation states that every q below p admits
+an r below q together with a slot of the right tree whose
+label is weakened from r and whose child is forced equal
+to the left tree at r.
+
+To prove this equivalence unfold the first projection and
+the recursive operation. The defining equation of a
+well-founded fixed point replaces each call on a smaller
+pair by the fixed point at that pair. The first projection
+is now the step from Section 8.5. Its use of the second
+projection is exactly ForcedEq. Both sides therefore agree
+by definition after this one unfolding.
+-/
+
+noncomputable def ForcedMem (p : P) (s t : NameTree P) : Prop :=
+  (atomic (s, t)).1 p
+
+noncomputable def ForcedEq (p : P) (s t : NameTree P) : Prop :=
+  (atomic (s, t)).2 p
+
+theorem mem_clause (p : P) (s t : NameTree P) :
+    ForcedMem p s t ↔
+      ∀ q, q ≤ p → ∃ r, r ≤ q ∧ ∃ i : slots t,
+        r ≤ labelAt t i ∧ ForcedEq r s (childAt t i) := by
+  unfold ForcedMem atomic
+  rw [WellFounded.fix_eq]
+  rfl
+
+/-!
+### 8.8  Exercise. Symmetry before reflexivity
+
+**Problem.** Derive the equation for ForcedEq. Prove that
+forced equality is symmetric without first proving reflexivity.
+
+**Difficulty.** ★★
+
+**Conceptual hint.** The two directions of comparison are
+stored side by side.
+
+**Strategy.** Unfold the fixed point on the second projection
+only once. Compare the result after interchanging s and t.
+
+**Solution.** The fixed point equation turns its second
+projection into the test of Section 8.6. Each recursive first
+projection is forced membership of a child in the opposite
+tree. Thus the equation is a conjunction of two universal
+statements. After exchanging s and t the first statement
+becomes the second and the second becomes the first.
+Interchange the two proofs and fold the equation back up.
+There is no recursive appeal to symmetry.
+-/
+
+theorem eq_clause (p : P) (s t : NameTree P) :
+    ForcedEq p s t ↔
+      (∀ i : slots s, ∀ q, q ≤ p → q ≤ labelAt s i →
+        ForcedMem q (childAt s i) t) ∧
+      (∀ i : slots t, ∀ q, q ≤ p → q ≤ labelAt t i →
+        ForcedMem q (childAt t i) s) := by
+  unfold ForcedEq atomic
+  rw [WellFounded.fix_eq]
+  rfl
+
+theorem forced_symm {p : P} {s t : NameTree P}
+    (h : ForcedEq p s t) : ForcedEq p t s := by
+  rw [eq_clause] at h ⊢
+  exact h.symm
+
+/-!
+### 8.9  Information persists
+
+A stronger condition inherits both atomic assertions. Suppose
+first that p forces membership and q is below p. For any r
+below q, transitivity puts r below p. Ask the original
+membership clause for its answer at r. Its refinement, slot
+and equality proof are already the required witnesses at q.
+
+For forced equality, fix a slot on the left and a condition
+r below both q and its label. Compose its inequality to q
+with the bound of q by p. Keep the inequality to the slot
+label unchanged. The first half of the original equality
+clause now gives the required membership assertion. For a
+slot on the right repeat the same composition and use the
+second half.
+
+The proofs restrict the range of a universal quantifier.
+No induction on the pair is needed again here.
+-/
+
+theorem mem_persistent {p q : P} {s t : NameTree P}
+    (h : ForcedMem p s t) (e : q ≤ p) : ForcedMem q s t := by
+  rw [mem_clause] at h ⊢
+  exact fun r hr => h r (le_trans hr e)
+
+theorem eq_persistent {p q : P} {s t : NameTree P}
+    (h : ForcedEq p s t) (e : q ≤ p) : ForcedEq q s t := by
+  rw [eq_clause] at h ⊢
+  exact ⟨fun i r hr => h.1 i r (le_trans hr e),
+    fun i r hr => h.2 i r (le_trans hr e)⟩
+
+/-!
+### 8.10  Exercise. Is dense membership enough?
+
+**Problem.** Show that p forces membership exactly when the
+conditions forcing that membership are dense below p.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Density supplies an intermediate condition.
+The defining clause still asks for an actual slot.
+
+**Strategy.** Apply the membership clause at the intermediate
+condition to that very condition.
+
+**Solution.** Given q below p, find r below q forcing the
+membership by local density. Test the membership clause at
+r using reflexivity. It gives u below r and the required
+slot, label bound and forced equality. Transitivity places
+u below q. These witnesses prove the original assertion at p.
+Conversely, if p forces membership then every q below p does
+as well by Section 8.9. For density at q use q itself and
+reflexivity.
+-/
+
+theorem mem_closure {p : P} {s t : NameTree P}
+    (h : LocalDense p {q | ForcedMem q s t}) :
+    ForcedMem p s t := by
+  apply (mem_clause p s t).mpr
+  intro q hq
+  obtain ⟨r, hr, er⟩ := h q hq
+  obtain ⟨u, hu, i, hi, he⟩ :=
+    (mem_clause r s t).mp hr r le_rfl
+  exact ⟨u, le_trans hu er, i, hi, he⟩
+
+theorem mem_dense_iff (p : P) (s t : NameTree P) :
+    LocalDense p {q | ForcedMem q s t} ↔ ForcedMem p s t := by
+  refine ⟨mem_closure, ?_⟩
+  intro h q hq
+  exact ⟨q, mem_persistent h hq, le_rfl⟩
+
+/-!
+### 8.11  Dense equality suffices too
+
+Suppose conditions forcing equality of s and t are dense
+below p. Take a slot of s and q below p and its label.
+We need forced membership at q. Section 8.10 reduces this
+to finding such membership densely below q.
+
+Given r below q, first compose the inequalities to see that
+r lies below p. Choose u below r forcing equality. It is
+still below the original slot label by two applications of
+transitivity. Use the first half of the equality clause at
+u, testing it at u itself. This proves the required membership
+at a condition below r.
+
+For a slot of t perform the same refinement through r to u.
+This time use the second half of the equality clause with
+the inherited bound on the label of t. Membership closure
+again finishes the argument. Both halves give equality at p.
+-/
+
+theorem eq_closure {p : P} {s t : NameTree P}
+    (h : LocalDense p {q | ForcedEq q s t}) :
+    ForcedEq p s t := by
+  apply (eq_clause p s t).mpr
+  constructor
+  · intro i q hq hi
+    apply mem_closure
+    intro r hr
+    obtain ⟨u, hu, eu⟩ := h r (le_trans hr hq)
+    have hslot := (eq_clause u s t).mp hu
+    exact ⟨u, hslot.1 i u le_rfl
+      (le_trans eu (le_trans hr hi)), eu⟩
+  · intro i q hq hi
+    apply mem_closure
+    intro r hr
+    obtain ⟨u, hu, eu⟩ := h r (le_trans hr hq)
+    have hslot := (eq_clause u s t).mp hu
+    exact ⟨u, hslot.2 i u le_rfl
+      (le_trans eu (le_trans hr hi)), eu⟩
+
+/-!
+### 8.12  Reflexivity and the child rule
+
+Suppose p lies below the label of a slot of t and forces s
+equal to the child there. Then p forces s into t. For any
+q below p use q as its own refinement and retain the same
+slot. The label bound follows by transitivity and equality
+persists by Section 8.9.
+
+We can now prove forced reflexivity by induction on a single
+tree. Keep the condition arbitrary. For either half of the
+equality clause choose an index and a condition q below p
+and the slot label. By induction the child is forced equal
+to itself at q. The preceding argument puts it into the
+parent at q, discharging that half. Both halves use exactly
+the same witnesses.
+
+Finally take s to be the indicated child in the first
+argument and apply reflexivity at p. The label bound alone
+now gives forced membership of that child.
+-/
+
+theorem slot_witness {p : P} {s t : NameTree P}
+    (i : slots t) (active : p ≤ labelAt t i)
+    (he : ForcedEq p s (childAt t i)) : ForcedMem p s t := by
+  apply (mem_clause p s t).mpr
+  intro q hq
+  exact ⟨q, le_rfl, i, le_trans hq active,
+    eq_persistent he hq⟩
+
+theorem forced_refl (s : NameTree P) (p : P) :
+    ForcedEq p s s := by
+  induction s using name_induction generalizing p with
+  | step J u f ih =>
+    apply (eq_clause _ _ _).mpr
+    constructor
+    · exact fun i q _ h => slot_witness i h (ih i q)
+    · exact fun i q _ h => slot_witness i h (ih i q)
+
+theorem forced_child (t : NameTree P) (i : slots t)
+    {p : P} (h : p ≤ labelAt t i) : ForcedMem p (childAt t i) t :=
+  slot_witness i h (forced_refl _ _)
+
+/-!
+### 8.13  Exercise. When is a name forced empty?
+
+**Problem.** Rule out forced membership in the leaf. Then
+characterize forced equality to the leaf by incompatibility
+of labels with p.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** To activate a slot in the equality clause,
+one condition must satisfy two bounds.
+
+**Strategy.** Apply membership at p to p itself. For the
+converse equality proof consider each direction separately.
+
+**Solution.** A membership witness would supply a slot of the
+leaf, an element of the empty type. If equality with the leaf
+were forced and some label had a common refinement q with p,
+the first half of the equality clause would force a member of
+the leaf at q. This is impossible. Conversely, if every label
+is incompatible with p then any proposed two bounds in the
+first half contradict that hypothesis. The other half has no
+slots to test. Hence the equality is forced.
+-/
+
+theorem empty_target (p : P) (s : NameTree P) :
+    ¬ ForcedMem p s (leaf P) := by
+  intro h
+  obtain ⟨_, _, i, _, _⟩ :=
+    (mem_clause _ _ _).mp h p le_rfl
+  exact Empty.elim i
+
+theorem forced_empty_iff (p : P) (t : NameTree P) :
+    ForcedEq p t (leaf P) ↔
+      ∀ i : slots t, ¬ Joint p (labelAt t i) := by
+  rw [eq_clause]
+  constructor
+  · rintro ⟨h, _⟩ i ⟨q, hq, hi⟩
+    exact empty_target q _ (h i q hq hi)
+  · intro h
+    constructor
+    · exact fun i q hq hi => False.elim (h i ⟨q, hq, hi⟩)
+    · exact fun i => Empty.elim i
+
+/-!
+### 8.14  A gate under an active label
+
+A gate is forced empty at p precisely when p and the guard
+are incompatible. Section 8.13 quantifies over one slot in
+this case. To pass from the universal statement to the
+guard test, use that slot. In reverse ignore the slot number.
+
+Now assume p lies below the guard a. Forced membership of s
+in the gate on t is equivalent to forced equality of s and
+t at p. In the forward direction choose any q below p. The
+membership clause gives a refinement r forcing equality with
+the only child, namely t. These equalities are dense below
+p, so Section 8.11 brings equality back to p.
+
+In reverse, the guard bound and the forced equality are
+exactly what the slot witness argument of Section 8.12
+requires.
+-/
+
+theorem gate_empty_iff (p a : P) (s : NameTree P) :
+    ForcedEq p (gate a s) (leaf P) ↔ ¬ Joint p a := by
+  rw [forced_empty_iff]
+  exact ⟨fun h => h (), fun h _ => h⟩
+
+theorem gate_mem_iff (p a : P) (s t : NameTree P)
+    (ha : p ≤ a) : ForcedMem p s (gate a t) ↔ ForcedEq p s t := by
+  constructor
+  · intro h
+    apply eq_closure
+    intro q hq
+    obtain ⟨r, hr, _, _, he⟩ := (mem_clause _ _ _).mp h q hq
+    exact ⟨r, he, hr⟩
+  · exact fun h => slot_witness (t := gate a t) () ha h
+
+/-!
+### 8.15  Exercise. Cancel two active gates
+
+**Problem.** Suppose p is below both guards. Prove that
+forced equality of the gates at p is equivalent to forced
+equality of their children there.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Use membership in the opposite gate to
+compare two children.
+
+**Strategy.** For necessity test a slot already at p. For
+sufficiency work at the arbitrary q supplied by the equality
+clause.
+
+**Solution.** Test the left slot at p. Its child is forced
+into the right gate. The active right guard and Section 8.14
+give equality of the children. Conversely, at q below p the
+right guard is still active and equality persists. Apply the
+gate membership rule to put the left child into the right
+gate. For the reverse comparison use the inherited left
+guard bound and persist the symmetric equality. These are
+the two halves of the gate equality clause.
+-/
+
+theorem active_gates_iff (p a b : P) (s t : NameTree P)
+    (ha : p ≤ a) (hb : p ≤ b) :
+    ForcedEq p (gate a s) (gate b t) ↔ ForcedEq p s t := by
+  rw [eq_clause]
+  constructor
+  · intro h
+    exact (gate_mem_iff p b s t hb).mp (h.1 () p le_rfl ha)
+  · intro he
+    constructor
+    · intro _ q hq _
+      exact (gate_mem_iff q b s t (le_trans hq hb)).mpr
+        (eq_persistent he hq)
+    · intro _ q hq _
+      exact (gate_mem_iff q a t s (le_trans hq ha)).mpr
+        (eq_persistent (forced_symm he) hq)
+
+/-!
+### 8.16  A reachable guard
+
+What if we want to put t into its own gate when p does not
+yet lie below the guard? Say the guard is *reachable below*
+p if every q below p has a common refinement with the guard.
+Then p forces t into the gate exactly when the guard is
+reachable below p.
+
+In the forward direction, test membership at q. A refinement
+r must be below q and the label of the unique slot. Those
+two inequalities alone supply the joint refinement.
+
+Conversely, choose a joint refinement r of the given q and
+the guard. The sole slot has child t. The last part of the
+membership witness consequently asks for forced equality of
+t with itself at r. Section 8.12 supplies it. We never
+needed the guard bound to hold at p itself.
+-/
+
+def ReachableBelow (p a : P) : Prop :=
+  ∀ q, q ≤ p → Joint q a
+
+theorem gate_self_iff (p a : P) (t : NameTree P) :
+    ForcedMem p t (gate a t) ↔ ReachableBelow p a := by
+  rw [mem_clause]
+  constructor
+  · intro h q hq
+    obtain ⟨r, hr, _, e, _⟩ := h q hq
+    exact ⟨r, hr, e⟩
+  · intro h q hq
+    obtain ⟨r, hr, e⟩ := h q hq
+    exact ⟨r, hr, (), e, forced_refl t r⟩
+
+/-!
+### 8.17  Exercise. A filter that reads the wrong answer
+
+**Problem.** Find a condition forcing a membership assertion
+and a filter containing that condition whose evaluation
+violates the assertion.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Consider the filter that stops at zero
+in the reversed natural order.
+
+**Strategy.** Use one as guard. Compare reachability below
+zero with actual acceptance of the guard.
+
+**Solution.** Any n in the reversed order can be strengthened
+to its successor, which also lies below one. Thus one is
+reachable below zero, even though zero itself is not below
+one. By Section 8.16 zero forces the leaf into its gate
+guarded by one. The zero filter contains zero but rejects
+one. Membership after evaluation of the gate would require
+acceptance of one, a contradiction. This identifies a
+missing requirement on the interpreting family.
+-/
+
+theorem delayed_guard :
+    ReachableBelow (OrderDual.toDual (0 : Nat))
+      (OrderDual.toDual 1) ∧
+    ¬ OrderDual.toDual (0 : Nat) ≤ OrderDual.toDual 1 := by
+  constructor
+  · intro q _
+    let n := OrderDual.ofDual q
+    exact ⟨OrderDual.toDual (n + 1), Nat.le_succ n,
+      Nat.succ_pos n⟩
+  · exact Nat.not_succ_le_zero 0
+
+theorem insufficient_filter :
+    ∃ (s t : NameTree (OrderDual Nat)) (p : OrderDual Nat),
+      ForcingFilter atZero ∧ atZero p ∧ ForcedMem p s t ∧
+      value atZero s ∉ value atZero t := by
+  let a := OrderDual.toDual (1 : Nat)
+  let s := leaf (OrderDual Nat)
+  refine ⟨s, gate a s, OrderDual.toDual 0, zero_generic.1,
+    rfl, (gate_self_iff _ _ _).mpr delayed_guard.1, ?_⟩
+  intro h
+  have ha := ((gate_mem atZero a s _).mp h).1
+  exact Nat.succ_ne_zero 0 ha
+
+/-!
+### 8.18  The test a filter needs
+
+For names s and t let their *match set* consist of r below
+some label of t and forcing equality of s to the child there.
+The membership clause at p is equivalent to local density
+of this set below p. Indeed, given q below p, group the slot,
+bound and equality for the witness r into a proof of set
+membership. Keep the bound of r by q separately. In reverse
+unpack this membership to recover the same data in clause
+order.
+
+The match set is open in the order sense that all stronger
+conditions stay in it. Suppose r is in the set and q is
+below r. Retain the witnessing index, use transitivity for
+the label inequality and persistence for the forced equality.
+The same slot therefore witnesses membership at q.
+-/
+
+def MatchSet (s t : NameTree P) : Set P :=
+  {r | ∃ i : slots t, r ≤ labelAt t i ∧ ForcedEq r s (childAt t i)}
+
+theorem match_dense (p : P) (s t : NameTree P) :
+    ForcedMem p s t ↔ LocalDense p (MatchSet s t) := by
+  rw [mem_clause]
+  constructor
+  · intro h q hq
+    obtain ⟨r, hr, w⟩ := h q hq
+    exact ⟨r, w, hr⟩
+  · intro h q hq
+    obtain ⟨r, w, hr⟩ := h q hq
+    exact ⟨r, hr, w⟩
+
+theorem match_open {s t : NameTree P} {r q : P}
+    (h : r ∈ MatchSet s t) (e : q ≤ r) : q ∈ MatchSet s t := by
+  obtain ⟨i, hi, he⟩ := h
+  exact ⟨i, le_trans e hi, eq_persistent he e⟩
+
+/-!
+### 8.19  Recovering a slot inside the filter
+
+Suppose p belongs to a filter A and forces s into t. Require
+A to meet the escape test for p and the match set whenever
+that test is dense. This is a single explicit condition on A.
+
+By Section 8.18 the match set is dense below p, so Section 5.2
+makes its escape test dense everywhere. The hypothesis gives
+a hit. Since A contains p, Section 5.3 rules out an incompatible
+hit and leaves a member r in the match set itself. Unpack
+its slot, the inequality to its label and the forced equality.
+Weaken r in the filter to obtain acceptance of the label.
+Keep r as a witness inside A to the equality assertion.
+
+This is the precise point at which a request to the filter
+enters the calculation. Turning that forced equality into
+equality of values requires an induction on smaller pairs.
+-/
+
+theorem realize_match {A : P → Prop} (ha : ForcingFilter A)
+    {p : P} (hp : A p) {s t : NameTree P} (h : ForcedMem p s t)
+    (hit : DenseBelow (EscapeSet p (MatchSet s t)) →
+      Meets A (EscapeSet p (MatchSet s t))) :
+    ∃ i : slots t, A (labelAt t i) ∧
+      ∃ r, A r ∧ ForcedEq r s (childAt t i) := by
+  have d := (match_dense p s t).mp h
+  obtain ⟨r, hr, i, hi, he⟩ :=
+    (no_escape ha hp _).mp (hit ((escape_test _ _).mpr d))
+  exact ⟨i, ha.2.1 _ r hr hi, r, hr, he⟩
 
 end MathBooks.Forcing

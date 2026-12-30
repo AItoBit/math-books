@@ -2,7 +2,7 @@
 
 ## Baseline and scope
 
-The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This is a draft with five opening chapters, not a result about the consistency of set theory. The separate F8 study edition is unchanged.
+The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 8.19. Questions of relative consistency remain open in the manuscript. The separate F8 study edition is unchanged.
 
 ## Proposed allocation
 
@@ -16,7 +16,7 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 | 3. Recovering a branch from a filter | 1–2 | Prove representation and dualize the order | 22 |
 | 4. External enumerations | 3 | Separate the ambient count from the model's count | 24 |
 | 5. Local density and dense embeddings | 3–4 | Transport filters along dense maps | 26 |
-| 6. Names and well-founded recursion | 4 | Build the hierarchy and evaluate names | 34 |
+| 6. Names and well-founded recursion | 4–5 | Build the hierarchy and evaluate names | 34 |
 | 7. Check names and the generic object | 6 | Recover the old universe and the generic filter | 24 |
 | 8. Atomic forcing | 5–7 | Organize the simultaneous induction | 34 |
 | 9. Formulas and the forcing theorem | 8 | Relate truth and forcing with precise hypotheses | 42 |
@@ -52,13 +52,38 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 | 5.5–5.8 | Separate density and predensity and construct a filter meeting predense families | outside_fails, predense_test, predense_filter, predense_only |
 | 5.9–5.13 | Lift a filter and transfer dense tests without assuming openness | recover_source, lift_filter, pull_dense, pull_hit, lift_through, doubling_dense, odd_test |
 | 5.14–5.18 | Characterize internal refinement and recover a filter on an externally coded target | lift_trace, trace_filter, shift_dense, trace_empty, image_request, hits_inside, coded_trace |
+| 5.19–5.24 | Distinguish exact membership tests from access to representatives | decoded_set, dense_out, representatives_closed, dense_iff_codes, accepting_too_much, generic_decoded |
+| 5.25–5.29 | Transfer bounded density across a transitive collection, then use an outside encoding | represented_in, internal_to_dense, dense_absolute, lost_start, generic_over_structure |
+| 6.1–6.4 | Present sets by indexed families and evaluate guarded trees | one_has_empty, repeat_empty, leaf_exists, read_guarded |
+| 6.5–6.7 | Read a membership witness, test for an empty value and recover a guard | mem_read, read_empty, leaf_value, signal_test |
+| 6.8–6.10 | Recover a predicate, realize a disjunction and prove induction on names | signal_separates, either_test, name_induction |
+| 6.11–6.13 | Determine which guard tests control a value and how a rejected edge can hide disagreement | usesOnly, uses_node, uses_leaf, read_local, hidden_difference, single_agreement |
+| 6.14–6.17 | Relabel a tree and transport a selector in the opposite direction | relabelName, relabel_node, read_relabel, relabel_comp, read_transport |
+| 6.18–6.20 | Test the role of child stability when the selector grows | retain_members, retain_leaves, member_can_disappear |
+| 6.21–6.25 | Pass to the quotient of displays and prove uniqueness of set evaluation | subname_wf, value_mem, valuation_unique, gate_mem, active_child_ne |
+| 6.26–6.28 | Compare lifting with evaluation and test monotonicity on genuine filters | lift_evaluation, lost_member, increasing_filters |
+| 7.1–7.5 | Recover checks or evaluate an alternative without a greatest guard | family_mem, constant_value, check_eval, check_failure, everywhere_value |
+| 7.6–7.9 | Recover a tagged filter and test the injection hypothesis | selection_mem, read_generic, tag_collision, distinguish_filters, generic_realization |
+| 7.10–7.15 | Encode conditions and decode branches from their on positions | numeral_injective, read_encoded, ones_test, bit_read, read_back, escape_sets, recover_ones |
+| 8.1–8.4 | Induct on both orientations of a pair of names | descends_swap, acc_pair, ready_step, pair_wf, exchange_only_fails |
+| 8.5–8.9 | Define both atomic predicates at once, prove symmetry and persistence | atomic, mem_clause, eq_clause, forced_symm, mem_persistent, eq_persistent |
+| 8.10–8.15 | Prove closure, reflexivity, emptiness and cancellation for active gates | mem_dense_iff, eq_closure, forced_refl, forced_empty_iff, active_gates_iff |
+| 8.16–8.19 | Exhibit a failure for an arbitrary filter and locate the dense test for a slot | gate_self_iff, insufficient_filter, match_dense, match_open, realize_match |
 
-The fourteen exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13 and 5.16 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 123 tasks in the current text. The 165 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
+The thirty-one exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15 and 8.17 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 278 tasks in the current text. The 317 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
 
-The last chapter uses its own explicit order arguments. Sections 5.1–5.8 only require a preorder. The counterexamples use the natural numbers with both order conventions. The existence result in 5.18 assumes an encoding for target conditions. It gives no enumeration of the power set of the preorder.
+Chapter 5 uses explicit order arguments. Sections 5.1–5.8 only require a preorder. The counterexamples use the natural numbers with both order conventions. The existence result in 5.18 assumes an encoding for target conditions. It gives no enumeration of the power set of the preorder.
+
+## Scope and next result
+
+The value in 6.22 is the equivalence class of the display in 6.4. The trees have small slot types. The equations for these external sets leave the internal hierarchy of names open. Section 7.15 concerns an external list. Section 8.19 requires one dense escape test and obtains a slot with an equality forced in the filter. To obtain equality of values next, use pair induction over a collection closed under children and hypotheses on the corresponding family of tests. Prove the reverse truth implication separately.
 
 ## Sources
 
+- [Mathlib, ZFSet](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/Basic.lean) supplies the quotient, membership and singleton lemmas for 6.22–7.15.
+
+- [Mathlib, W types](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/W/Basic.lean) supplies the dependent family of children and the recursion used in 6.4 and 6.10.
+- [Mathlib, pre-sets](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/PSet.lean) defines equivalence of presentations, membership and extensionality, used in 6.1–6.9.
 - [Mathlib, Order.Ideal](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/Ideal.lean) supplies the opposite order convention and cofinal ideal lemma in 3.10. The argument for strings in Chapter 2 explicitly constructs the branch.
 - [Asaf Karagila, Lecture Notes on Forcing and Symmetric Extensions](https://karagila.org/files/Forcing-2023.pdf) provides context on names and on Cohen forcing in Sections 2 and 3.
 - [Catalogue attribution](../../../library/ATTRIBUTION.md) covers the title, prerequisites and reading metadata. The exposition and exercises in this draft are original.

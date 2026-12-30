@@ -297,7 +297,7 @@ if __name__ == "__main__":
     BOOKS.update(year4.books())
     sampling_imports = re.findall(r"^(?:public )?import (Mathlib[\w.]*)",
                                   year4.source("SamplingTechniques").read_text(encoding="utf-8"), re.M)
-    modules = sorted({"Mathlib.Order.Ideal"} | set(sampling_imports) | set(year4.dependencies()) | set(third_year.dependencies())
+    modules = sorted({"Mathlib.Order.Ideal", "Mathlib.Data.W.Basic", "Mathlib.SetTheory.ZFC.Basic"} | set(sampling_imports) | set(year4.dependencies()) | set(third_year.dependencies())
                      | set(algebraic_topology.dependencies())
                      | set(year2.dependencies()) | set(functional_analysis.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())

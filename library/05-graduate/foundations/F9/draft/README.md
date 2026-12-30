@@ -2,13 +2,14 @@
 
 [Working edition](../../../../../curriculum/05-graduate/F9-forcing/) · [Literate manuscript](../../../../../MathBooks/Forcing.lean) · [Axiom checks](proofs/Audit.lean)
 
-The authoritative English chapters and Lean proofs are together in the literate module. Edit that file once. The declaration map in the edition records the exact section, page and axiom dependencies for each entry. The current five chapters include fourteen problems with hints and complete solutions.
+The authoritative English chapters and Lean proofs are together in the literate module. Edit that file once. The declaration map in the edition records the exact section, page and axiom dependencies for each entry. The current eight chapters include thirty-one problems with hints and complete solutions.
 
 ## Reproduce the draft
 
 Run from the root with the pinned Lean toolchain. The generator needs Python 3, pypdf, DejaVu fonts, Tectonic 0.17 and Pandoc 3.
 
 ```sh
+lake exe cache get Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
 python3 library/05-graduate/foundations/F9/draft/print/build.py
 python3 tools/book_folders.py --check
 python3 tools/test_curriculum.py
@@ -19,10 +20,6 @@ Keep [the obligation ledger](obligations.tsv) in sync with each section, includi
 
 ## Continue here
 
-Chapters 1–5 have 107 theorem declarations and 58 definitions or abbreviations. This counts declarations in the opening text only. The proof of the countable dense set lemma selects extensions by classical choice. The chapter makes no model-existence assumption.
+Chapters 1–8 span 139 pages with 278 inventoried tasks, 207 theorems and 110 other declarations. The last result is the slot witness in 8.19. Use the induction of 8.3 to prove atomic soundness for names in a collection closed under children. Specify the dense tests the filter must meet. Prove the reverse truth implication separately. Chapter 5 works under explicit hypotheses and does not establish that a transitive model exists.
 
-Next, construct the interface for the coded ground structure. Check how a code represents a condition and when membership in a coded subset agrees with the ambient interpretation. The last result of Chapter 5 uses the assumption that the conditions admit an external encoding.
-
-The family in Chapter 4 lives in the ambient universe. Before Chapter 6 give the precise bridge from interpreted model codes to external sets. Separate the absoluteness of the order and membership tests from the availability of an enumeration outside the model. The pair of constant branches in Section 4.12 is a small example of closure and does not construct a model of set theory.
-
-Review the [edition record](../../../../../curriculum/05-graduate/F9-forcing/STATUS.md) before extending the manuscript. Update the contents, title page, chapter boundaries, digital navigation and proposed page budget when adding a chapter.
+See the [dependency map](../../../../../curriculum/05-graduate/F9-forcing/STATUS.md) and [author review](../../../../../curriculum/05-graduate/F9-forcing/REVIEW.md). Keep the edition in draft until its full mathematics, external review, formats and site are ready.

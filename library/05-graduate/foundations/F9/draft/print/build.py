@@ -19,8 +19,8 @@ MODULE = ROOT / "MathBooks/Forcing.lean"
 SOURCE = MODULE.read_text(encoding="utf-8")
 AUDIT = DRAFT / "proofs/Audit.lean"
 BOOK = "Forcing"
-SUBTITLE = "Binary strings and countable dense sets"
-PATTERN = r"^(?:noncomputable )?(abbrev|def|theorem) (\w+)"
+SUBTITLE = "From finite observations to names"
+PATTERN = r"^(?:noncomputable )?(abbrev|def|structure|theorem) (\w+)"
 
 
 def sections():
@@ -64,6 +64,17 @@ def markup(items):
             if para.startswith("**Solution.**"):
                 anchor = f' id="solution-{num}"'
             body.append(f"<div{anchor}><p>{text}</p></div>" if anchor else f"<p>{text}</p>")
+        if num == "6.26":
+            body.append("""<figure><svg xmlns="http://www.w3.org/2000/svg" width="370" height="132"
+viewBox="0 0 370 132" role="img" aria-label="Evaluate in the source or lift the filter and relabel the name before evaluating in the target">
+<rect width="370" height="132" fill="#edf4f3"/>
+<path d="M66 28 H294 m-7 -4 l7 4 -7 4 M151 106 H294 m-7 -4 l7 4 -7 4 M42 43 V85 m-4 -7 l4 7 4 -7 M321 43 V85 m-4 -7 l4 7 4 -7" stroke="#006157" stroke-width="2" fill="none"/>
+<g fill="#142e40" font-family="sans-serif" font-size="15" text-anchor="middle">
+<text x="39" y="33">(A, t)</text><text x="321" y="33">z</text>
+<text x="77" y="111">(lift A, relabel t)</text><text x="321" y="111">z</text>
+<text x="178" y="21">evaluate</text><text x="222" y="99">evaluate</text>
+<text x="111" y="68">change labels</text><text x="282" y="68">identity</text>
+</g></svg><figcaption>Figure 2. Both paths give the same set z.</figcaption></figure>""")
         body.append(f'<pre><code>{escape(row["code"])}</code></pre></section>')
     return "\n".join(body), "\n".join(toc)
 
@@ -71,16 +82,18 @@ def markup(items):
 def digital(items):
     body, toc = markup(items)
     body += """<h2>Further reading</h2>
+<p>Chapter 6 uses <a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/W/Basic.lean">W types</a> for structural recursion and <a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/PSet.lean">pre-sets</a> to interpret membership up to extensional equivalence.</p>
 <p><a href="https://karagila.org/files/Forcing-2023.pdf">Asaf Karagila,
 Lecture Notes: Forcing &amp; Symmetric Extensions</a>. See sections 2.1 and 2.2
 for names and generic models, and 3.1 for Cohen forcing.</p>
 <p><a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/Ideal.lean">Mathlib,
-Mathlib.Order.Ideal</a>. Compare the cofinal ideal construction with the duality argument in 3.10.</p>"""
+Mathlib.Order.Ideal</a>. Compare the cofinal ideal construction with the duality argument in 3.10.</p>
+<p><a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/Basic.lean">Mathlib, Mathlib.SetTheory.ZFC.Basic</a>. See the quotient and membership lemmas used in 6.22 and 7.1.</p>"""
     opening = ("<h1>Forcing</h1><p>" + SUBTITLE + "</p>"
-               "<p>F9 · Graduate foundations · Chapters 1 to 5 · Working draft</p>"
+               "<p>F9 · Graduate foundations · Chapters 1 to 8 · Working draft</p>"
                "<p>Background includes logic and elementary topology. Read the English proof first. "
                "The Lean 4 listings form a single module in reading order. "
-               "Begin with <code>import Std</code>, <code>import Mathlib.Order.Ideal</code> and <code>namespace MathBooks.Forcing</code>, "
+               "Begin with <code>import Std</code>, <code>import Mathlib.Order.Ideal</code>, <code>import Mathlib.Data.W.Basic</code>, <code>import Mathlib.SetTheory.ZFC.PSet</code>, <code>import Mathlib.SetTheory.ZFC.Basic</code> and <code>namespace MathBooks.Forcing</code>, "
                "then close with <code>end MathBooks.Forcing</code>.</p>")
     opening += """<figure><svg xmlns="http://www.w3.org/2000/svg" width="300" height="115"
 viewBox="0 0 300 115" role="img" aria-label="Prefix 01 splits into 010 and 011">
@@ -174,7 +187,7 @@ def typeset(items):
 \usepackage[paperwidth=204mm,paperheight=269mm,inner=19mm,outer=17mm,top=15mm,bottom=14mm]{geometry}
 \usepackage{fontspec,xcolor,fancyvrb}
 \usepackage[unicode,hidelinks]{hyperref}
-\hypersetup{pdftitle={Forcing — Binary strings and countable dense sets},pdfauthor={AItoBit}}
+\hypersetup{pdftitle={Forcing — From finite observations to names},pdfauthor={AItoBit}}
 \setmainfont{DejaVu Serif}
 \setsansfont{DejaVu Sans}
 \setmonofont[Ligatures=NoCommon]{DejaVu Sans Mono}
@@ -195,8 +208,8 @@ Working draft\quad / \quad Graduate foundations\hfill\thepage}\clearpage}
 \topline{GRADUATE FOUNDATIONS}
 \vspace{7mm}
 {\fontsize{44}{52}\selectfont\bfseries Forcing\par}
-{\Large\color{sea} Binary strings and countable dense sets\par}
-{\sffamily Chapters 1–5 \quad / \quad Working draft \quad / \quad English and Lean 4\par}
+{\Large\color{sea} From finite observations to names\par}
+{\sffamily Chapters 1–8 \quad / \quad Working draft \quad / \quad English and Lean 4\par}
 \vspace{4mm}
 {\Large\bfseries How much can a finite record tell us?\par}
 The first two bits of a sequence are 0 and 1. The next bit can still go either way. By keeping track of which decisions survive further observations, we can build a single infinite object that answers an entire list of requests.
@@ -214,10 +227,10 @@ The first two bits of a sequence are 0 and 1. The next bit can still go either w
 Sections 1.2 and 1.7 verify the example and the general splitting rule.}
 \end{center}
 {\large\bfseries Reading paths\par}
-This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves those tests between preorders. Readers familiar with preorders can go directly to Sections 3.8–3.10 to study the order dual.\par
-For each exercise, pause at the question before trying the hints. Compare your proof with the solution and then trace how the Lean proof uses each hypothesis. The stars indicate increasing difficulty on a six-point scale.\par Section 3.10 identifies the imported Mathlib result.
+This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves tests between orders. Chapters 6 and 7 evaluate names. Chapter 8 defines atomic forcing.\par
+For each exercise, pause at the question before trying the hints. Compare your proof with the solution and then trace how the Lean proof uses each hypothesis. The stars indicate increasing difficulty on a six-point scale.\par
 {\large\bfseries Replaying the proofs\par}
-Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import Std} and \texttt{import Mathlib.Order.Ideal}, then open \texttt{namespace MathBooks.Forcing}. Read the code blocks in order and close with \texttt{end MathBooks.Forcing}.
+Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import Std}, \texttt{import Mathlib.Order.Ideal}, \texttt{import Mathlib.Data.W.Basic}, \texttt{import Mathlib.SetTheory.ZFC.PSet} and \texttt{import Mathlib.SetTheory.ZFC.Basic}, then open \texttt{namespace MathBooks.Forcing}. Read the code blocks in order and close with \texttt{end MathBooks.Forcing}.
 \bottomline
 \hypertarget{contents}{}\pdfbookmark[0]{Contents}{toc}
 \topline{CHAPTERS AND EXERCISES}
@@ -226,10 +239,11 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
 """
     index, pages = [], []
     prev = ""
-    first = 4 if len(items) > 42 else 3
+    breaks = {"4.1", "5.19", "7.1"}
+    first = 3 + sum(d["number"] in breaks for d in items)
     for n, d in enumerate(items, first):
-        if first == 4 and d["number"] == "4.1":
-            index.append(r"\endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\setlength\parskip{0pt}")
+        if d["number"] in breaks:
+            index.append(r"\endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}")
         num, title, chapter = d["number"], tex(d["title"]), tex(d["chapter"])
         if chapter != prev:
             index.append(r"\vspace{5pt}{\sffamily\bfseries\color{sea}" + chapter + r"}\par\vspace{3pt}")
@@ -246,6 +260,25 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
             if para.startswith("**Solution.**"):
                 text = rf"\hypertarget{{sol{num}}}{{}}" + text
             pages.append(text + r"\par")
+        if num == "6.26":
+            pages.append(r"""\begin{center}\small\sffamily\color{sea}
+\setlength{\unitlength}{1pt}
+\begin{picture}(300,82)
+\put(24,62){\makebox(0,0){(A, t)}}
+\put(46,62){\vector(1,0){212}}
+\put(151,72){\makebox(0,0){evaluate}}
+\put(275,62){\makebox(0,0){z}}
+\put(24,52){\vector(0,-1){32}}
+\put(32,32){change labels}
+\put(275,52){\vector(0,-1){32}}
+\put(220,32){identity}
+\put(0,6){(lift A, relabel t)}
+\put(96,10){\vector(1,0){162}}
+\put(177,19){\makebox(0,0){evaluate}}
+\put(275,10){\makebox(0,0){z}}
+\end{picture}\\
+Figure 2. Both paths give the same set z.
+\end{center}""")
         pages.append(r"{\sffamily\small\bfseries\color{sea} LEAN 4\par}")
         size = r"\footnotesize" if len(d["code"].splitlines()) > 21 else r"\small"
         pages += [r"\begin{Verbatim}[fontsize=" + size + r",frame=leftline,framesep=7pt,"
@@ -256,15 +289,18 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
 {\large\bfseries Conventions\par}
 An index starts at zero. A natural number is written \texttt{Nat}, a bit \texttt{Bool}, a finite record \texttt{Condition} and an infinite record \texttt{Branch}. The notation \texttt{p[i]?} denotes optional lookup. In \texttt{p[i]}, Lean checks a proof that the index is in range.\par
 The order points toward weaker information. In \texttt{Extends q p}, the stronger condition comes first. The expression \texttt{Fits x p} says that branch x agrees with the finite observations p. When reading \texttt{Hits x U}, look for one fitting prefix in U.\par
-{\large\bfseries Four proof routes\par}
+{\large\bfseries Proof routes\par}
 \textbf{Decisions.} Sections 1.4 and 1.5 give restriction and tail completion. These lead to the test in 1.6 and the incompatible extensions in 1.7.\par
 \textbf{Existence.} Sections 2.3–2.6 choose responses and read their limit. Section 2.7 explains why the family of requirements must be specified. Section 2.10 turns the branch into a filter.\par
 \textbf{Reconstruction.} Sections 3.1–3.4 use directedness, unbounded lengths and weakening separately. The stopped filter in 3.5 tests the length hypothesis. Sections 3.8–3.10 translate the order convention to Mathlib.\par
 \textbf{External lists.} Sections 4.2–4.5 distinguish coverage and accuracy. Section 4.8 encodes the requests and Section 4.13 combines existence with avoidance. For the limits of the model analogy, compare the diagonal argument in 4.11 with the two-branch example in 4.12.\par
-\textbf{Local tests.} Use 5.2 to turn a local request into a dense set, 5.6 to handle predense families and 5.11 to move a request along a dense embedding. The examples in 5.5 and 5.13 show why the two translations matter.\par
+\textbf{Local tests.} Use 5.2 to lift a local request, 5.6 for predensity and 5.11 for changing the order. The bounded quantifiers of 5.25–5.29 need separate interpretation.\par
+\textbf{Names.} Follow the display in 6.4 to its quotient in 6.22. Read the branch in 7.13. Compare 8.17 with 8.19 to see why the filter needs to meet an extra test.\par
 {\large\bfseries Further reading\par}
+\href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/W/Basic.lean}{\textbf{Mathlib, W types.}} The tree eliminator used in Section 6.4 recurses on children. \href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/PSet.lean}{\textbf{Mathlib, pre-sets.}} Compare the equivalence test with membership and extensionality in Sections 6.2 and 6.6.\par
 \href{https://karagila.org/files/Forcing-2023.pdf}{\textbf{Asaf Karagila, \emph{Lecture Notes: Forcing \& Symmetric Extensions}.}} Sections 2.1–2.2 address names and generic models. Section 3.1 places Cohen forcing in that setting. Our coordinate test does not yet interpret arbitrary formulas.\par
-\href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/Ideal.lean}{\textbf{Mathlib, \texttt{Mathlib.Order.Ideal}.}} The section on cofinal families supplies the ideal construction and the two membership results used in Section 3.10. Compare the direction of the inequalities before using the construction.
+\href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Order/Ideal.lean}{\textbf{Mathlib, \texttt{Mathlib.Order.Ideal}.}} The section on cofinal families supplies the ideal construction and the two membership results used in Section 3.10. \par
+\href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/Basic.lean}{\textbf{Mathlib, \texttt{Mathlib.SetTheory.ZFC.Basic}.}} See 6.22 for quotient membership and 7.1 for the presentation of a family.
 \bottomline
 \end{document}
 """

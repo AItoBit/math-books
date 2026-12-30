@@ -895,3 +895,79 @@ section	kind	statement	declarations
 13.24	theorem	One countable maximal antichain of atoms indexes simultaneous readings of all admitted names.	countable_readings
 13.24	proposition	The canonical compatibility filter realizes every column of its own row.	countable_readings
 13.24	proposition	A generic filter for the enlarged catalogue realizes one accepted row uniformly across the entire name domain.	countable_readings
+14.1	definition	The product selector requires acceptance of both coordinates.	boxFilter
+14.1	proposition	The coordinatewise product of two forcing filters is a forcing filter.	box_filter
+14.2	definition	Left acceptance means that some companion on the right gives an accepted pair.	leftTrace
+14.2	definition	Right acceptance means that some companion on the left gives an accepted pair.	rightTrace
+14.2	proposition	The left trace of a filter inherits nonemptiness, weakening and directedness.	left_filter
+14.3	exercise	Project the filter laws to the second coordinate without choosing a global default.	right_filter
+14.3	solution	Retain the first companion for weakening and use the new companion from the common refinement for directedness.	right_filter
+14.4	theorem	A product order filter is the product of its traces by directedness followed by weakening.	box_recovery
+14.5	exercise	Determine whether the factors of an equality of products of filters are unique.	box_traces box_unique
+14.5	lemma	Nonemptiness of the factors recovers each factor as the corresponding trace.	box_traces
+14.5	solution	Equal product selectors have equal left factors and equal right factors under the filter hypotheses.	box_unique
+14.6	definition	A left cylinder restricts only the first entry.	leftCylinder
+14.6	definition	A right cylinder restricts only the second entry.	rightCylinder
+14.6	lemma	Left density lifts to a dense cylinder by keeping the second coordinate.	left_dense
+14.6	lemma	Right density lifts to a dense cylinder by keeping the first coordinate.	right_dense
+14.7	exercise	Find sufficient catalogue requirements for genericity of the two projections.	generic_traces
+14.7	solution	Hits on the listed cylinders supply genericity of both projected filters.	generic_traces
+14.8	definition	The section after a first selector contains the second entries with an accepted first witness.	afterFirst
+14.8	lemma	Product hits and hits on the corresponding section are equivalent for arbitrary selectors.	box_section
+14.8	corollary	A filter hits a product request exactly when its right trace hits the section after its left trace.	trace_section
+14.9	definition	A first request at a right point collects first entries with a response below that point.	firstRequest
+14.9	proposition	Product density is equivalent to density of every first request.	first_dense_iff
+14.10	exercise	Test section density and construct a failure for the section of a dense request.	section_dense_iff empty_section
+14.10	solution	Hits on all first requests characterize density of the section after the selector.	section_dense_iff
+14.10	counterexample	The product request requiring zero on the left is dense but fails the section density test after the principal filter at one.	empty_section
+14.11	definition	The first catalogue records every first request arising from a dense product entry.	firstFamily
+14.11	definition	The second catalogue records sections of the dense entries after selecting the first filter.	secondFamily
+14.11	lemma	A filter generic for the first catalogue makes the required sections dense.	prepared_section
+14.12	theorem	Two successive generic choices give genericity for the original product catalogue.	two_stage
+14.12	theorem	Product genericity gives genericity of the second trace for the sections after the first trace.	second_of_product
+14.13	definition	The enlarged product catalogue also lists the cylinders of first requests.	expandedFamily
+14.13	theorem	Genericity for the enlargement is equivalent to genericity of both traces in their specified order.	factor_generic
+14.14	exercise	Supply the two filters through a prescribed pair using encodable indices and right conditions.	staged_supply
+14.14	solution	Encode the first requests by pairs and the section requests by the original index type.	staged_supply
+14.15	definition	The disagreement request on the square consists of incompatible pairs.	apartPairs
+14.15	proposition	Density of incompatible pairs is equivalent to absence of atoms in the factor.	apart_dense_iff
+14.16	exercise	Show why individually generic copies of one filter can miss a dense product request.	diagonal_misses diagonal_counterexample
+14.16	lemma	The repeated product of any filter misses every incompatible pair.	diagonal_misses
+14.16	solution	An individually generic filter through a base can fail joint genericity in its square on an atomless order.	diagonal_counterexample
+14.17	definition	The local list preorder compares by extension and uses strict extension for strict comparison.	stemPreorder
+14.17	example	The incompatible children of each binary stem realize the diagonal counterexample for any sequence of one-coordinate requests.	stems_diagonal
+14.18	construction	Freeze a first selector by restricting slots and retaining their second guards recursively.	freezeFirst
+14.18	lemma	Freezing a guarded node yields the restricted guarded node with transformed children.	freeze_node
+14.19	theorem	Reading after freezing yields a display equivalent to direct product evaluation.	read_in_stages
+14.20	exercise	Identify the value produced in stages and that of a lifted first-coordinate name.	value_in_stages trace_lift_left
+14.20	solution	Successive evaluation by the two traces has the value under the original product filter.	value_in_stages
+14.20	lemma	Pairing every first guard with an accepted second entry pulls the product filter back to its left trace.	trace_lift_left
+14.20	solution	Lifting with an accepted companion preserves the value under the left trace.	trace_lift_left
+14.21	definition	Stronger first points preserve the availability of second points.	OpensMore
+14.21	definition	The restricted iteration order consists of legal pairs in the product.	StepOrder
+14.21	definition	The live order contains second points available at some accepted first point.	Live
+14.21	lemma	A live choice becomes available below each accepted first point at an accepted refinement.	sync_live
+14.22	definition	Binding tests first acceptance together with equality to an accepted live value.	bindStage
+14.22	lemma	Nonemptiness of the second filter gives an accepted legal pair.	bind_inhabited
+14.22	lemma	Binding respects weakening between legal pairs by passing to the live second entry of the weaker pair.	bind_weaken
+14.23	exercise	Prove directedness when a second choice may require a further first refinement.	bind_filter
+14.23	solution	Refine both coordinates and synchronize availability before binding them into a common refinement.	bind_filter
+14.24	definition	A prior request records the first values of legal responses below a given second threshold.	priorRequest
+14.24	lemma	Density on legal pairs gives local density of the prior request where the threshold is available.	prior_local
+14.24	corollary	The escape enlargement makes each of these local requests globally dense.	prior_global
+14.25	exercise	Derive density in the live order from hits on the prior escape requests.	live_dense
+14.25	definition	The live section records second points represented in the request with an accepted first entry.	liveSection
+14.25	solution	At an accepted availability witness the filter cannot escape, and the response gives a live refinement.	live_dense
+14.26	proposition	Binding hits a legal request exactly when the live filter hits the corresponding live section.	live_hit
+14.26	proposition	The first filter is the upward closure of first coordinates of accepted legal pairs.	bind_cofinal
+14.27	theorem	Encodings of indices and legal pairs supply a first filter making all required live sections dense.	prepare_live
+14.28	exercise	Produce both stages through a legal pair and prove genericity for an indexed family.	staged_iteration
+14.28	solution	The selected first filter makes the prescribed second entry live and prepares the dense sections for the second construction.	staged_iteration
+14.29	definition	The Boolean cell rule permits the whole cell or a singleton containing the first cell.	cellChoices
+14.29	lemma	The Boolean availability rule persists under inclusion refinements.	cell_opens
+14.29	example	A singleton is live at a principal singleton filter exactly for the matching bit.	live_points
+14.29	lemma	A Boolean singleton cannot be the whole cell since the opposite bit is missing.	live_points
+14.30	exercise	Find a dense family of equal pairs and test the crossed singleton pair.	chosen_dense crossed_pair
+14.30	definition	The distinguished legal family consists of two equal singleton coordinates.	chosenPairs
+14.30	solution	Choosing a point of the first cell produces a legal equal singleton refinement of any legal pair.	chosen_dense
+14.30	counterexample	Pairing the false singleton with the true singleton violates the availability rule.	crossed_pair

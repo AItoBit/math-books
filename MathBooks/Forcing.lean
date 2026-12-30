@@ -16310,4 +16310,1267 @@ theorem countable_readings {b : P} (top : ∀ p, p ≤ b)
       read_settled top closed (shrink_family gen sub) ht tags hit
         (atom_settles (atoms a ha) b t)⟩
 
+/-!
+## 14. Products and iterations
+
+### 14.1  Two observations at once
+
+Suppose two observers refine their records independently.
+A request can involve both records. Does meeting every
+request on each side suffice to coordinate them? We begin
+with what can be reconstructed before discussing genericity.
+
+Use the product preorder. One pair strengthens another
+when both coordinates do. The *product* of selectors F
+and G accepts a pair precisely when F accepts the first
+entry and G accepts the second.
+
+**Proposition 14.1.** The product of two forcing filters
+is a forcing filter.
+
+**Proof.** Pair any accepted point of F with any accepted
+point of G. For weakening, apply the corresponding rule
+to the two coordinate comparisons. For directedness,
+start from two accepted pairs. Obtain a common accepted
+strengthening of their first entries in F and of their
+second entries in G. The pair of these witnesses lies
+in the product and refines both original pairs. □
+-/
+
+def boxFilter (F : P → Prop) (G : Q → Prop) (z : P × Q) : Prop :=
+  F z.1 ∧ G z.2
+
+theorem box_filter {F : P → Prop} {G : Q → Prop}
+    (f : ForcingFilter F) (g : ForcingFilter G) :
+    ForcingFilter (boxFilter F G) := by
+  obtain ⟨p, hp⟩ := f.1
+  obtain ⟨q, hq⟩ := g.1
+  refine ⟨⟨(p,q), hp, hq⟩, ?_, ?_⟩
+  · intro x y h e
+    exact ⟨f.2.1 _ _ h.1 e.1, g.2.1 _ _ h.2 e.2⟩
+  · intro x y h k
+    obtain ⟨a, ha, ax, ay⟩ := f.2.2 _ _ h.1 k.1
+    obtain ⟨b, hb, bx, by'⟩ := g.2.2 _ _ h.2 k.2
+    exact ⟨(a,b), ⟨ha,hb⟩, ⟨ax,bx⟩, ⟨ay,by'⟩⟩
+
+/-!
+### 14.2  The left projection
+
+The *left trace* of H accepts p if H accepts some pair
+with first coordinate p. The *right trace* uses a
+specified second coordinate. The omitted coordinate
+can depend on the point under consideration.
+
+**Proposition 14.2.** The left trace of a forcing filter
+on the product is a filter on the first order.
+
+**Proof.** An accepted pair supplies a first coordinate
+and the witness to its acceptance. If b is accepted
+with companion r, and b strengthens a, keep r unchanged.
+Weakening in H gives the pair with entries a and r.
+
+For directedness suppose a and b have companions r and
+s. Directedness in H supplies an accepted z below the
+two pairs. Its first coordinate strengthens a and b.
+The second coordinate of z witnesses acceptance of its
+first coordinate. We never needed the two original
+companions to have been equal. □
+-/
+
+def leftTrace (H : P × Q → Prop) (p : P) : Prop := ∃ q, H (p,q)
+
+def rightTrace (H : P × Q → Prop) (q : Q) : Prop := ∃ p, H (p,q)
+
+theorem left_filter {H : P × Q → Prop} (h : ForcingFilter H) :
+    ForcingFilter (leftTrace H) := by
+  obtain ⟨⟨p,q⟩, hit⟩ := h.1
+  refine ⟨⟨p, q, hit⟩, ?_, ?_⟩
+  · rintro a b ⟨r, hr⟩ ba
+    exact ⟨r, h.2.1 (a,r) (b,r) hr ⟨ba,le_rfl⟩⟩
+  · rintro a b ⟨r, hr⟩ ⟨s, hs⟩
+    obtain ⟨z, hz, za, zb⟩ := h.2.2 _ _ hr hs
+    exact ⟨z.1, ⟨z.2,hz⟩, za.1, zb.1⟩
+
+/-!
+### 14.3  Exercise. The other projection
+
+**Problem.** Prove that the right trace of a product
+order filter is a forcing filter. Give the witnesses
+without choosing a preferred element of the first order.
+
+**Difficulty.** ★★
+
+**Conceptual hint.** Use the accepted pair already
+supplied by nonemptiness. Its first coordinate can
+witness membership for its second coordinate.
+
+**Strategy.** In the weakening step hold the first
+coordinate fixed. In the directedness step let that
+coordinate change.
+
+**Solution.** Project an accepted pair to its second
+coordinate. If b has a companion r and strengthens a,
+the pair with first coordinate r and second coordinate b
+strengthens the one with entries r and a. The latter is
+therefore accepted. Given two members with possibly
+different companions, take a common accepted refinement
+of the pairs. Its second coordinate refines the given
+members. Its first witnesses that this new member
+belongs to the trace. □
+-/
+
+theorem right_filter {H : P × Q → Prop} (h : ForcingFilter H) :
+    ForcingFilter (rightTrace H) := by
+  obtain ⟨⟨p,q⟩, hit⟩ := h.1
+  refine ⟨⟨q, p, hit⟩, ?_, ?_⟩
+  · rintro a b ⟨r, hr⟩ ba
+    exact ⟨r, h.2.1 (r,a) (r,b) hr ⟨le_rfl,ba⟩⟩
+  · rintro a b ⟨r, hr⟩ ⟨s, hs⟩
+    obtain ⟨z, hz, za, zb⟩ := h.2.2 _ _ hr hs
+    exact ⟨z.2, ⟨z.1,hz⟩, za.2, zb.2⟩
+
+/-!
+### 14.4  Reassembling the rectangle
+
+**Theorem 14.4.** Every forcing filter on a product
+is exactly the product of its two traces.
+
+**Proof.** Fix a pair z. If it is accepted, each of its
+entries witnesses membership of the other in the
+corresponding trace. Conversely suppose the first
+entry has a companion q and the second has a companion p.
+Directedness gives an accepted w below the two resulting
+pairs. Take the first comparison from the refinement of
+the pair with companion q, and the second comparison from
+the refinement of the pair with companion p. They say
+that w strengthens z. Weaken to z. □
+
+It is tempting to conclude as soon as the two companions
+are available. The step requiring directedness is where
+we make their information coexist. The final weakening
+is a separate step, since the common refinement may be
+strictly stronger than the pair we wanted.
+
+In Lean, function extensionality reduces equality of
+the selectors to equality at an arbitrary z. Propositional
+extensionality then leaves the two implications above.
+-/
+
+theorem box_recovery {H : P × Q → Prop} (h : ForcingFilter H) :
+    H = boxFilter (leftTrace H) (rightTrace H) := by
+  funext z
+  apply propext
+  constructor
+  · exact fun hz => ⟨⟨z.2,hz⟩, ⟨z.1,hz⟩⟩
+  · rintro ⟨⟨q, hq⟩, ⟨p, hp⟩⟩
+    obtain ⟨w, hw, u, v⟩ := h.2.2 _ _ hq hp
+    exact h.2.1 z w hw ⟨u.1,v.2⟩
+
+/-!
+### 14.5  Exercise. Uniqueness of the factors
+
+**Problem.** Show that two products of forcing filters
+are equal only if their respective factors are equal.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Recover a factor by discarding
+the other coordinate. Locate the use of nonemptiness.
+
+**Strategy.** Compute both traces of a product before
+using the proposed equality of products.
+
+**Solution.** A witness to the left trace has its first
+coordinate in F. Conversely combine any member of F
+with one fixed member of G. This recovers F. For the
+right trace take the second coordinate of a witness,
+and in reverse pair any member of G with one fixed
+member of F. This recovers G. Rewrite the first product
+as the second in both computations. Each factor is now
+equal to the same trace as its counterpart. □
+-/
+
+theorem box_traces {F : P → Prop} {G : Q → Prop}
+    (f : ForcingFilter F) (g : ForcingFilter G) :
+    leftTrace (boxFilter F G) = F ∧ rightTrace (boxFilter F G) = G := by
+  obtain ⟨p, hp⟩ := f.1
+  obtain ⟨q, hq⟩ := g.1
+  constructor
+  · funext a
+    exact propext ⟨fun ⟨_,h⟩ => h.1, fun ha => ⟨q,ha,hq⟩⟩
+  · funext b
+    exact propext ⟨fun ⟨_,h⟩ => h.2, fun hb => ⟨p,hp,hb⟩⟩
+
+theorem box_unique {F F' : P → Prop} {G G' : Q → Prop}
+    (f : ForcingFilter F) (g : ForcingFilter G)
+    (u : ForcingFilter F') (v : ForcingFilter G')
+    (e : boxFilter F G = boxFilter F' G') : F = F' ∧ G = G' := by
+  have a := box_traces f g
+  rw [e] at a
+  have b := box_traces u v
+  exact ⟨a.1.symm.trans b.1, a.2.symm.trans b.2⟩
+
+/-!
+### 14.6  Lifting a request
+
+A *left cylinder* over U contains all pairs whose first
+coordinate belongs to U. A *right cylinder* over V
+contains all pairs whose second coordinate belongs to V.
+The free coordinate ranges over the entire other order.
+
+**Lemma 14.6.** A dense request in either factor has
+a dense cylinder.
+
+**Proof.** Given a pair with coordinates p and q, apply
+density of U at p and obtain a in U below p. The pair
+with coordinates a and q belongs to the left cylinder.
+Its first comparison comes from density and its second
+from reflexivity. For V apply density at q to obtain b
+below q, and take the pair with entries p and b. Now
+reflexivity supplies the first comparison. □
+
+The point at which density is tested already supplies
+the free entry. There is no auxiliary assumption that
+the other order has a greatest condition.
+-/
+
+def leftCylinder (Q : Type) (U : Set P) : Set (P × Q) :=
+  {z | z.1 ∈ U}
+
+def rightCylinder (P : Type) (V : Set Q) : Set (P × Q) :=
+  {z | z.2 ∈ V}
+
+theorem left_dense (Q : Type) [Preorder Q] {U : Set P}
+    (d : DenseBelow U) : DenseBelow (leftCylinder Q U) := by
+  rintro ⟨p,q⟩
+  obtain ⟨a, ha, ap⟩ := d p
+  exact ⟨(a,q), ha, ap, le_rfl⟩
+
+theorem right_dense (P : Type) [Preorder P] {V : Set Q}
+    (d : DenseBelow V) : DenseBelow (rightCylinder P V) := by
+  rintro ⟨p,q⟩
+  obtain ⟨b, hb, bq⟩ := d q
+  exact ⟨(p,b), hb, le_rfl, bq⟩
+
+/-!
+### 14.7  Exercise. Projecting genericity
+
+**Problem.** Suppose H is generic for a catalogue W
+on the product. If W contains the left cylinders of
+every request in S and the right cylinders of every
+request in T, prove genericity of the traces for the
+respective catalogues.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** A catalogue may contain requests
+that are not dense. Only dense entries require hits.
+
+**Strategy.** Take a dense entry on one side and invoke
+Section 14.6 before projecting the witness.
+
+**Solution.** The traces are filters by Section 14.2
+and Section 14.3. For a dense member of S its left
+cylinder is dense and listed, so H accepts a pair in
+it. Its first entry belongs to the request and its
+second witnesses acceptance in the left trace. For a
+dense member of T use the right cylinder and project
+to the second entry, retaining the first as witness. □
+-/
+
+theorem generic_traces {H : P × Q → Prop} {W : Set (Set (P × Q))}
+    {S : Set (Set P)} {T : Set (Set Q)} (gen : RelativeGeneric H W)
+    (l : ∀ U ∈ S, leftCylinder Q U ∈ W)
+    (r : ∀ V ∈ T, rightCylinder P V ∈ W) :
+    RelativeGeneric (leftTrace H) S ∧ RelativeGeneric (rightTrace H) T := by
+  constructor
+  · refine ⟨left_filter gen.1, ?_⟩
+    intro U hu dense
+    obtain ⟨⟨p,q⟩, h, k⟩ := gen.2 _ (l U hu) (left_dense Q dense)
+    exact ⟨p, ⟨q,h⟩, k⟩
+  · refine ⟨right_filter gen.1, ?_⟩
+    intro V hv dense
+    obtain ⟨⟨p,q⟩, h, k⟩ := gen.2 _ (r V hv) (right_dense P dense)
+    exact ⟨q, ⟨p,h⟩, k⟩
+
+/-!
+### 14.8  The section left for the second observer
+
+For a product request U and a selector F, collect every
+q for which some p accepted by F forms a pair in U
+with q. Call this set the *section after F*. The witness
+p can vary with q.
+
+**Lemma 14.8.** The product of F and G meets U exactly
+when G meets this section. For a product filter H one
+may use its two traces in this test.
+
+**Proof.** A hit by the product supplies an accepted
+second entry, with the accepted first entry as witness
+in the section. Given a hit by G, unpack its witness
+in the section and form the pair in U. Its coordinates
+pass their respective tests. For H, rewrite the hit
+using Section 14.4 before applying the equivalence. □
+
+The first calculation uses no order. The second uses
+the filter assumptions solely to reassemble H.
+-/
+
+def afterFirst (F : P → Prop) (U : Set (P × Q)) : Set Q :=
+  {q | ∃ p, F p ∧ (p,q) ∈ U}
+
+omit [Preorder P] [Preorder Q] in
+theorem box_section (F : P → Prop) (G : Q → Prop) (U : Set (P × Q)) :
+    Meets (boxFilter F G) U ↔ Meets G (afterFirst F U) := by
+  constructor
+  · rintro ⟨⟨p,q⟩, ⟨hp,hq⟩, hit⟩
+    exact ⟨q, hq, p, hp, hit⟩
+  · rintro ⟨q, hq, p, hp, hit⟩
+    exact ⟨(p,q), ⟨hp,hq⟩, hit⟩
+
+theorem trace_section {H : P × Q → Prop} (h : ForcingFilter H)
+    (U : Set (P × Q)) :
+    Meets H U ↔ Meets (rightTrace H) (afterFirst (leftTrace H) U) := by
+  exact (congrArg (fun K => Meets K U) (box_recovery h)).to_iff.trans
+    (box_section _ _ _)
+
+/-!
+### 14.9  What should the first observer arrange?
+
+Fix a proposed starting point q on the right. Ask the
+left side for a p such that some r below q pairs with p
+in U. Denote the resulting request by `firstRequest U q`.
+It makes sense before either filter has been chosen.
+
+**Proposition 14.9.** U is dense in the product exactly
+when all these first requests are dense on the left.
+
+**Proof.** Fix q and then p. By product density choose
+a pair with entries a and b in U refining the starting
+pair. Its first entry a strengthens p. The entry b
+strengthens q and puts a in the requested set.
+
+Conversely, given the starting pair, apply density of
+the first request for q at p. The witness a below p
+comes with a suitable b below q. The two comparisons
+are precisely those required of a product refinement,
+and the pair belongs to U. □
+
+This test has one parameter for every possible starting
+point on the right. Section 14.14 will account for that
+extra indexing cost.
+-/
+
+def firstRequest (U : Set (P × Q)) (q : Q) : Set P :=
+  {p | ∃ r, r ≤ q ∧ (p,r) ∈ U}
+
+theorem first_dense_iff (U : Set (P × Q)) :
+    DenseBelow U ↔ ∀ q, DenseBelow (firstRequest U q) := by
+  constructor
+  · intro d q p
+    obtain ⟨⟨a,b⟩, hit, ap, bq⟩ := d (p,q)
+    exact ⟨a, ⟨b,bq,hit⟩, ap⟩
+  · rintro d ⟨p,q⟩
+    obtain ⟨a, ⟨b,bq,hit⟩, ap⟩ := d q p
+    exact ⟨(a,b), hit, ap, bq⟩
+
+/-!
+### 14.10  Exercise. When the section is empty
+
+**Problem.** Characterize density of the section after
+F using the first requests. Exhibit a dense product set
+whose section after a principal filter fails density.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** In the definition of section density,
+look first at the witness on the left.
+
+**Strategy.** Use ordinary natural numbers. Force the
+first entry to zero and choose a filter that omits it.
+
+**Solution.** For each q a section point r below q
+comes with an accepted p pairing with r in U. This is
+a hit on the first request. Conversely such a hit supplies
+r below q in the section. In the example replace the
+first entry by zero and keep the second. This proves
+density. A section witness above one would have to
+equal zero. Already the density test at zero fails. □
+-/
+
+omit [Preorder P] in
+theorem section_dense_iff (F : P → Prop) (U : Set (P × Q)) :
+    DenseBelow (afterFirst F U) ↔ ∀ q, Meets F (firstRequest U q) := by
+  constructor
+  · intro d q
+    obtain ⟨r, ⟨p, hp, hit⟩, rq⟩ := d q
+    exact ⟨p, hp, r, rq, hit⟩
+  · intro h q
+    obtain ⟨p, hp, r, rq, hit⟩ := h q
+    exact ⟨r, ⟨p,hp,hit⟩, rq⟩
+
+theorem empty_section :
+    ∃ U : Set (Nat × Nat), DenseBelow U ∧
+      ¬ DenseBelow (afterFirst (fixedAbove 1) U) := by
+  refine ⟨{z | z.1 = 0}, ?_, ?_⟩
+  · rintro ⟨p,q⟩
+    exact ⟨(0,q), rfl, Nat.zero_le _, le_rfl⟩
+  · intro d
+    obtain ⟨q, ⟨p, hp, hit⟩, _⟩ := d 0
+    have e : p = 0 := hit
+    have ge : 1 ≤ p := hp
+    rw [e] at ge
+    exact Nat.not_succ_le_zero 0 ge
+
+/-!
+### 14.11  Two successive catalogues
+
+Given a family W on the product, form its *first
+catalogue* by taking the requests in Section 14.9 for
+each dense U in W and every starting point on the right.
+After F has been chosen, its *second catalogue* consists
+of the sections after F of the same dense entries of W.
+
+**Lemma 14.11.** If F is generic for the first catalogue,
+then the section after F of each dense U in W is dense
+in the second order.
+
+**Proof.** By Section 14.10 it suffices to hit the
+first request for every q. Fix q. The witnesses U
+and q put the request in the first catalogue. Its
+density follows from Section 14.9. Apply the assumed
+genericity to obtain a hit. □
+
+The density test used to form either catalogue is
+performed in the original product. In particular we
+have proved a property of the members of the second
+catalogue using information known before G is chosen.
+-/
+
+def firstFamily (W : Set (Set (P × Q))) : Set (Set P) :=
+  {D | ∃ U ∈ W, DenseBelow U ∧ ∃ q, D = firstRequest U q}
+
+def secondFamily (F : P → Prop) (W : Set (Set (P × Q))) : Set (Set Q) :=
+  {D | ∃ U ∈ W, DenseBelow U ∧ D = afterFirst F U}
+
+theorem prepared_section {W : Set (Set (P × Q))} {F : P → Prop}
+    (gen : RelativeGeneric F (firstFamily W)) {U : Set (P × Q)}
+    (hu : U ∈ W) (d : DenseBelow U) : DenseBelow (afterFirst F U) := by
+  refine (section_dense_iff F U).mpr ?_
+  intro q
+  exact gen.2 _ ⟨U,hu,d,q,rfl⟩ ((first_dense_iff U).mp d q)
+
+/-!
+### 14.12  From staged choices to joint genericity
+
+**Theorem 14.12.** Suppose F is generic for the first
+catalogue and G for the second catalogue after F.
+Their product is generic for W. Conversely a filter
+generic for W has right trace generic for the second
+catalogue after its left trace.
+
+**Proof.** Use Section 14.1 for the filter property.
+Given a dense U in W, its section belongs to the second
+catalogue and is dense by Section 14.11. A hit by G
+gives a product hit by Section 14.8.
+
+Conversely, an entry of the second catalogue comes from
+a dense U in W. A hit on U already yields a hit by
+the right trace on that entry by Section 14.8. The
+right trace is a filter by Section 14.3. We needed no
+new density argument for the section in this direction. □
+-/
+
+theorem two_stage {W : Set (Set (P × Q))} {F : P → Prop} {G : Q → Prop}
+    (first : RelativeGeneric F (firstFamily W))
+    (second : RelativeGeneric G (secondFamily F W)) :
+    RelativeGeneric (boxFilter F G) W := by
+  refine ⟨box_filter first.1 second.1, ?_⟩
+  intro U hu d
+  have dense := prepared_section first hu d
+  exact (box_section F G U).mpr (second.2 _ ⟨U,hu,d,rfl⟩ dense)
+
+theorem second_of_product {W : Set (Set (P × Q))}
+    {H : P × Q → Prop} (h : RelativeGeneric H W) :
+    RelativeGeneric (rightTrace H) (secondFamily (leftTrace H) W) := by
+  refine ⟨right_filter h.1, ?_⟩
+  rintro _ ⟨U,hu,d,rfl⟩ _
+  exact (trace_section h.1 U).mp (h.2 _ hu d)
+
+/-!
+### 14.13  An exact factorization criterion
+
+Enlarge W by the left cylinders of its first catalogue.
+
+**Theorem 14.13.** For a product order filter H,
+genericity for the enlargement is equivalent to first
+and second catalogue genericity of the traces in order.
+
+**Proof.** Project the hits on dense left cylinders as
+in Section 14.7. Restrict to W and use Section 14.12
+for the second trace. Conversely reconstruct H by
+Section 14.4. Theorem 14.12 handles W. A new cylinder
+comes from a dense product request and a right starting
+point. Its base is dense by Section 14.9. Pair a left
+hit on that base with any right trace member. □
+-/
+
+def expandedFamily (W : Set (Set (P × Q))) : Set (Set (P × Q)) :=
+  {U | U ∈ W ∨ ∃ D ∈ firstFamily W, U = leftCylinder Q D}
+
+theorem factor_generic (W : Set (Set (P × Q))) (H : P × Q → Prop)
+    (h : ForcingFilter H) :
+    RelativeGeneric H (expandedFamily W) ↔
+      RelativeGeneric (leftTrace H) (firstFamily W) ∧
+      RelativeGeneric (rightTrace H) (secondFamily (leftTrace H) W) := by
+  constructor
+  · intro gen
+    refine ⟨⟨left_filter h, ?_⟩, second_of_product
+      (shrink_family gen (fun _ hu => Or.inl hu))⟩
+    intro D hd d
+    obtain ⟨⟨p,q⟩, hit, k⟩ :=
+      gen.2 _ (Or.inr ⟨D,hd,rfl⟩) (left_dense Q d)
+    exact ⟨p, ⟨q,hit⟩, k⟩
+  · rintro ⟨f,g⟩
+    refine ⟨h, ?_⟩
+    rw [box_recovery h]
+    rintro U (hu | ⟨D,hd,rfl⟩) d
+    · exact (two_stage f g).2 U hu d
+    · obtain ⟨q,hq⟩ := g.1.1
+      obtain ⟨V,hv,dv,b,rfl⟩ := hd
+      obtain ⟨p,hp,hD⟩ :=
+        f.2 _ ⟨V,hv,dv,b,rfl⟩ ((first_dense_iff V).mp dv b)
+      exact ⟨(p,q), ⟨hp,hq⟩, hD⟩
+
+/-!
+### 14.14  Exercise. Building both factors
+
+**Problem.** Let V be a family of product requests with
+encodable indices. Assume the right order is encodable.
+Construct the two filters of Section 14.12 through any
+prescribed starting pair.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** Only the first schedule has to
+anticipate all possible right starting points.
+
+**Strategy.** Apply Section 4.8 twice. Encode pairs
+for the first pass, and reuse the indices for the second.
+
+**Solution.** For each index and right point request
+the set in Section 14.9. Section 4.8 gives F through p
+meeting all dense entries, hence generic for the first
+catalogue. Now request the sections after F of all
+indexed sets. The same construction through q gives
+G meeting every dense entry of the second catalogue.
+Apply Section 14.12. □
+-/
+
+theorem staged_supply [Encodable I] [Encodable Q]
+    (V : I → Set (P × Q)) (p : P) (q : Q) :
+    ∃ F G, F p ∧ G q ∧ RelativeGeneric F (firstFamily (holdings V)) ∧
+      RelativeGeneric G (secondFamily F (holdings V)) ∧
+      RelativeGeneric (boxFilter F G) (holdings V) := by
+  let R := fun z : I × Q => firstRequest (V z.1) z.2
+  obtain ⟨F, f, hp, hits⟩ := generic_for_codes R p
+  have left : RelativeGeneric F (firstFamily (holdings V)) := by
+    refine ⟨f, ?_⟩
+    rintro D ⟨_, ⟨i,rfl⟩, _, r, rfl⟩ d
+    exact hits (i,r) d
+  obtain ⟨G, g, hq, meets⟩ :=
+    generic_for_codes (fun i => afterFirst F (V i)) q
+  have right : RelativeGeneric G (secondFamily F (holdings V)) := by
+    refine ⟨g, ?_⟩
+    rintro _ ⟨_, ⟨i,rfl⟩, _, rfl⟩ d
+    exact meets i d
+  exact ⟨F,G,hp,hq,left,right,two_stage left right⟩
+
+/-!
+### 14.15  Testing whether the coordinates disagree
+
+Take the same preorder on both sides. Consider the
+request consisting of pairs with no joint strengthening
+in the original order.
+
+**Proposition 14.15.** This request is dense in the
+product exactly when the original order has no atoms.
+
+**Proof.** At the pair with both entries a, density
+would give incompatible extensions of a. This contradicts
+atomicity of a.
+
+Conversely take a pair with entries p and q. If they
+are incompatible the pair already works. Otherwise
+choose a common refinement r. By assumption there
+is no atom below r. At the root of that cone use
+Section 13.16 to choose incompatible children. The
+first strengthens p through r and the second strengthens
+q through r. They form a valid response. □
+
+Incompatibility here concerns two points of one order.
+The request asks whether they could have arisen in
+the same filter.
+-/
+
+def apartPairs (P : Type) [Preorder P] : Set (P × P) :=
+  {z | ¬ Joint z.1 z.2}
+
+theorem apart_dense_iff : DenseBelow (apartPairs P) ↔
+    ∀ a : P, ¬ IsForcingAtom a := by
+  constructor
+  · intro dense a atom
+    obtain ⟨⟨u,v⟩, bad, ua, va⟩ := dense (a,a)
+    exact bad (atom u ua v va)
+  · rintro noneBelow ⟨p,q⟩
+    by_cases h : Joint p q
+    · obtain ⟨r,rp,rq⟩ := h
+      obtain ⟨f, low, bad⟩ :=
+        fork_exists r (fun a _ => noneBelow a) ⟨r,le_rfl⟩
+      exact ⟨((f false).val,(f true).val), bad,
+        le_trans (low false) rp, le_trans (low true) rq⟩
+    · exact ⟨(p,q), h, le_rfl⟩
+
+/-!
+### 14.16  Exercise. Reusing the first filter
+
+**Problem.** In an order without atoms, start from p
+and any externally coded family with encodable index
+type. Find a filter through p generic for that family
+whose product with itself fails genericity for the
+single request of Section 14.15.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Two accepted members of the same
+filter have a common refinement.
+
+**Strategy.** First rule out a hit by any repeated
+filter. Then construct one with the prescribed
+individual genericity.
+
+**Solution.** If a pair in the product met the request,
+its two entries would be incompatible, contradicting
+directedness in the common filter. Section 4.8 supplies
+the filter through p and makes it generic for the
+specified family. The extra product request is dense
+by Section 14.15. Genericity for its singleton family
+would give the impossible hit. □
+-/
+
+theorem diagonal_misses {F : P → Prop} (f : ForcingFilter F) :
+    ¬ Meets (boxFilter F F) (apartPairs P) := by
+  rintro ⟨⟨p,q⟩, ⟨hp,hq⟩, bad⟩
+  exact bad (filter_joint f hp hq)
+
+theorem diagonal_counterexample [Encodable I] (V : I → Set P)
+    (p : P) (noneBelow : ∀ a : P, ¬ IsForcingAtom a) :
+    ∃ F, F p ∧ RelativeGeneric F (holdings V) ∧
+      ¬ RelativeGeneric (boxFilter F F) {apartPairs P} := by
+  obtain ⟨F,f,hp,hits⟩ := generic_for_codes V p
+  refine ⟨F,hp,⟨f,?_⟩,?_⟩
+  · rintro _ ⟨i,rfl⟩ d
+    exact hits i d
+  · intro g
+    exact diagonal_misses f
+      (g.2 _ (Set.mem_singleton _) (apart_dense_iff.mpr noneBelow))
+
+/-!
+### 14.17  A concrete failure for binary strings
+
+**Example 14.17.** Give the finite Boolean lists their
+extension preorder. For any prescribed starting string
+and sequence of requests on strings, the failure in
+Section 14.16 occurs.
+
+**Proof.** Use the reflexivity and transitivity proofs
+of Section 1.3. In the preorder record we also specify
+the strict comparison as extension without reverse
+extension. This keeps the list comparison convention
+local to the construction.
+
+For each string s, its children obtained by adjoining
+false and true both extend it. If s were an atom they
+would have a common extension. This contradicts the
+splitting theorem of Section 1.7. We can therefore apply
+Section 14.16 with the natural numbers as indices. □
+
+The obstruction uses the same filter on the two sides.
+It leaves intact the construction of suitable coordinated
+filters in Section 14.14.
+-/
+
+abbrev stemPreorder : Preorder Condition where
+  le := Extends
+  lt := fun s t => Extends s t ∧ ¬ Extends t s
+  lt_iff_le_not_ge := fun _ _ => Iff.rfl
+  le_refl := extends_self
+  le_trans := fun _ _ _ a b => extends_trans a b
+
+theorem stems_diagonal (V : Nat → Set Condition) (p : Condition) :
+    let _ := stemPreorder
+    ∃ F, F p ∧ RelativeGeneric F (holdings V) ∧
+      ¬ RelativeGeneric (boxFilter F F) {apartPairs Condition} := by
+  let ord := stemPreorder
+  apply diagonal_counterexample V p
+  intro s atom
+  exact split s (atom _ (child s false).1 _ (child s true).1)
+
+/-!
+### 14.18  Turning a product name into a name on the right
+
+A product name is a tree as in Section 6.3 with a pair
+on each edge. Given the first selector F, can we do
+part of the work before we know the second selector?
+
+**Construction 14.18.** At a node with slots indexed by
+I, keep the slots whose first labels pass F. The new
+index is a pair consisting of the old index and proof
+of that test. Label its edge with the old second label.
+For the child use the recursively transformed old child.
+This defines a name for the second order.
+
+**Verification.** Apply the recursion to a guarded node.
+Its label gives the original slot type and the pairs of
+conditions. The recursive results supply its new children.
+The displayed node equation follows by unfolding that
+single step. □
+
+An edge surviving this operation still has to pass the
+second selector. We have made no attempt to choose a
+representative for an eventual set value.
+-/
+
+def freezeFirst (F : P → Prop) : NameTree (P × Q) → NameTree Q :=
+  WType.elim (NameTree Q) fun u =>
+    guarded (S := {i : u.1.1 // F (u.1.2 i).1})
+      (fun i => (u.1.2 i.val).2) (fun i => u.2 i.val)
+
+omit [Preorder P] [Preorder Q] in
+theorem freeze_node (F : P → Prop) (g : I → P × Q)
+    (f : I → NameTree (P × Q)) :
+    freezeFirst F (guarded g f) =
+      guarded (S := {i : I // F (g i).1})
+        (fun i => (g i.val).2) (fun i => freezeFirst F (f i.val)) := by
+  rfl
+
+/-!
+### 14.19  Two readings of the same name
+
+**Theorem 14.19.** Reading the transformed name with
+G yields a display equivalent to reading the original
+name with the product selector. F and G can be arbitrary.
+
+**Proof.** Use name induction from Section 6.10 and test
+membership of an arbitrary display x. By Section 6.5,
+a witness on the transformed side supplies an old slot
+i, proof that its first label passes F, and proof that
+its second label passes G. Combine the two tests and
+compose the equivalence for x with the child induction
+hypothesis. This gives membership on the product side.
+
+Conversely split a successful product test. The first
+part promotes i to a retained slot and the second
+passes its guard. Compose with the reverse equivalence
+on the child. Extensionality of displays finishes the
+induction. □
+-/
+
+omit [Preorder P] [Preorder Q] in
+theorem read_in_stages (F : P → Prop) (G : Q → Prop)
+    (t : NameTree (P × Q)) :
+    PSet.Equiv (readName G (freezeFirst F t))
+      (readName (boxFilter F G) t) := by
+  induction t using name_induction with
+  | step I g f ih =>
+    rw [freeze_node]
+    apply PSet.Mem.ext
+    intro x
+    rw [mem_read, mem_read]
+    constructor
+    · rintro ⟨⟨i,hp⟩, hq, e⟩
+      exact ⟨i, ⟨hp,hq⟩, e.trans (ih i)⟩
+    · rintro ⟨i, ⟨hp,hq⟩, e⟩
+      exact ⟨⟨i,hp⟩, hq, e.trans (ih i).symm⟩
+
+/-!
+### 14.20  Exercise. Values and a fixed companion
+
+**Problem.** For a product filter H express a name's
+value by successive evaluation. Then lift a first-coordinate
+name by pairing every label with one fixed member of the
+right trace. Identify the resulting value.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Equivalent displays give equal sets.
+
+**Strategy.** Use Section 14.4 twice, first on the
+selector and then at a single pair.
+
+**Solution.** Apply the quotient map to Section 14.19
+for the traces. Their product equals H. For the lift,
+acceptance of the pair implies left acceptance. Conversely
+left acceptance combines with the fixed right hit by
+Section 14.4. The pulled-back selector is therefore the
+left trace. Section 6.15 and quotient soundness give
+the value under that trace. □
+-/
+
+theorem value_in_stages {H : P × Q → Prop} (h : ForcingFilter H)
+    (t : NameTree (P × Q)) :
+    value (rightTrace H) (freezeFirst (leftTrace H) t) = value H t := by
+  calc
+    _ = value (boxFilter (leftTrace H) (rightTrace H)) t :=
+      ZFSet.sound (read_in_stages _ _ t)
+    _ = value H t := congrArg (fun K => value K t) (box_recovery h).symm
+
+theorem trace_lift_left {H : P × Q → Prop} (h : ForcingFilter H)
+    {q : Q} (hq : rightTrace H q) (t : NameTree P) :
+    value H (relabelName (fun p => (p,q)) t) = value (leftTrace H) t := by
+  have eq : H ∘ (fun p => (p,q)) = leftTrace H := by
+    funext p
+    apply propext
+    refine ⟨fun hp => ⟨q,hp⟩, fun hp => ?_⟩
+    change H (p,q)
+    exact (congrFun (box_recovery h) (p,q)).mpr ⟨hp,hq⟩
+  apply ZFSet.sound
+  have e := read_relabel (fun p : P => (p,q)) H t
+  rw [eq] at e
+  exact e
+
+/-!
+### 14.21  When the first choice changes the second order
+
+We now study a restricted two-step iteration. The first
+order is P. Each p makes available a subset K of the
+fixed order Q, with comparisons inherited from Q. A
+stronger p must preserve all previously available choices.
+It may make more choices available. A legal condition
+is a pair whose second entry is available at its first.
+Use the inherited product order on legal pairs.
+
+After selecting F the *live order* consists of choices
+available at some accepted point. Its elements carry
+proofs of availability.
+
+**Lemma 14.21.** If F is a filter, a live choice can be
+made available at an accepted refinement of any accepted p.
+
+**Proof.** Take an accepted a witnessing availability.
+Refine p and a jointly in F. The comparison with a
+preserves the choice there. The comparison with p
+gives the required refinement. □
+
+This construction keeps the comparisons in Q fixed.
+Theories in which even the comparison relation depends
+on a name require further arguments.
+-/
+
+def OpensMore (K : P → Set Q) : Prop :=
+  ∀ p r, r ≤ p → K p ⊆ K r
+
+abbrev StepOrder (K : P → Set Q) := {z : P × Q // z.2 ∈ K z.1}
+
+abbrev Live (K : P → Set Q) (F : P → Prop) :=
+  {q : Q // ∃ p, F p ∧ q ∈ K p}
+
+omit [Preorder Q] in
+theorem sync_live {K : P → Set Q} {F : P → Prop}
+    (mono : OpensMore K) (f : ForcingFilter F)
+    (q : Live K F) {p : P} (hp : F p) :
+    ∃ r, F r ∧ r ≤ p ∧ q.val ∈ K r := by
+  obtain ⟨a, ha, on⟩ := q.property
+  obtain ⟨r, hr, rp, ra⟩ := f.2.2 _ _ hp ha
+  exact ⟨r, hr, rp, mono a r ra on⟩
+
+/-!
+### 14.22  Binding the two filters
+
+For F on P and G on its live order, accept a legal
+pair when F accepts its first entry and some member
+of G has its second value. Denote the result by
+`bindStage F G`.
+
+**Lemma 14.22.** Nonemptiness of the second filter gives
+an accepted pair. If both selectors are filters, the
+bound selector respects weakening.
+
+**Proof.** Take an accepted live point and unpack its
+witness of availability to form the pair. For weakening
+from v to u, weaken the first hit to the first coordinate
+of u. Legality of u now makes its second coordinate live.
+The old second hit refines that coordinate by the
+comparison of the pairs. Weaken within G. □
+-/
+
+def bindStage {K : P → Set Q} (F : P → Prop) (G : Live K F → Prop)
+    (z : StepOrder K) : Prop :=
+  F z.val.1 ∧ ∃ q, G q ∧ q.val = z.val.2
+
+omit [Preorder P] in
+theorem bind_inhabited {K : P → Set Q} {F : P → Prop}
+    {G : Live K F → Prop} (g : ForcingFilter G) :
+    ∃ z, bindStage F G z := by
+  obtain ⟨q,hq⟩ := g.1
+  obtain ⟨p,hp,on⟩ := q.property
+  exact ⟨⟨(p,q.val),on⟩,hp,q,hq,rfl⟩
+
+theorem bind_weaken {K : P → Set Q} {F : P → Prop}
+    {G : Live K F → Prop} (f : ForcingFilter F) (g : ForcingFilter G)
+    (u v : StepOrder K) (hit : bindStage F G v) (vu : v ≤ u) :
+    bindStage F G u := by
+  obtain ⟨h,q,hq,e⟩ := hit
+  have hp := f.2.1 _ _ h vu.1
+  let r : Live K F := ⟨u.val.2, u.val.1, hp, u.property⟩
+  have qr : q ≤ r := by
+    change q.val ≤ u.val.2
+    rw [e]
+    exact vu.2
+  exact ⟨hp,r,g.2.1 r q hq qr,rfl⟩
+
+/-!
+### 14.23  Exercise. The missing comparison
+
+**Problem.** Prove that binding the two filters under
+the assumption of Section 14.21 produces a filter.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Two independently chosen common
+refinements may fail to give evidence of legality.
+
+**Strategy.** Keep the refined second choice fixed
+and improve the first condition a second time.
+
+**Solution.** Section 14.22 supplies nonemptiness and
+weakening. For two accepted pairs refine their first
+entries jointly to a in F, and their live witnesses
+jointly to b in G. Apply Section 14.21 to a and b.
+The resulting first entry p makes b available. Thus the
+pair is legal and accepted. Its first comparisons follow
+through a. Its second comparisons follow by replacing
+the original entries with their equal live witnesses. □
+-/
+
+theorem bind_filter {K : P → Set Q} {F : P → Prop}
+    {G : Live K F → Prop} (mono : OpensMore K)
+    (f : ForcingFilter F) (g : ForcingFilter G) :
+    ForcingFilter (bindStage F G) := by
+  refine ⟨bind_inhabited g, bind_weaken f g, ?_⟩
+  rintro u v ⟨hu,q,hq,eq⟩ ⟨hv,r,hr,er⟩
+  obtain ⟨a,ha,au,av⟩ := f.2.2 _ _ hu hv
+  obtain ⟨b,hb,bq,br⟩ := g.2.2 _ _ hq hr
+  obtain ⟨p,hp,pa,on⟩ := sync_live mono f b ha
+  have bu : b.val ≤ u.val.2 := by rw [← eq]; exact bq
+  have bv : b.val ≤ v.val.2 := by rw [← er]; exact br
+  exact ⟨⟨(p,b.val),on⟩, ⟨hp,b,hb,rfl⟩,
+    ⟨le_trans pa au,bu⟩, ⟨le_trans pa av,bv⟩⟩
+
+/-!
+### 14.24  Preparing a request near a legal pair
+
+For a request U on legal pairs and a second value q,
+ask for first coordinates of members of U whose second
+entries strengthen q. We must account for where q
+became available.
+
+**Lemma 14.24.** If U is dense and x is legal, this
+first request for the second entry of x is dense below
+the first entry of x. Its escape set at that first
+entry is dense everywhere.
+
+**Proof.** Take r below the first entry. The second
+entry of x remains available at r. Refine the legal
+pair so obtained into U. Its new first entry strengthens
+r, and the same member of U certifies the request
+because its second entry strengthens the original one.
+This proves local density. Apply Section 5.2 to get
+the global claim. □
+
+By adding the escape alternative we can prepare a test
+even for a point the first filter might never accept.
+-/
+
+def priorRequest {K : P → Set Q} (U : Set (StepOrder K)) (q : Q) :
+    Set P := {p | ∃ z ∈ U, z.val.1 = p ∧ z.val.2 ≤ q}
+
+theorem prior_local {K : P → Set Q} (mono : OpensMore K)
+    {U : Set (StepOrder K)} (d : DenseBelow U) (x : StepOrder K) :
+    LocalDense x.val.1 (priorRequest U x.val.2) := by
+  intro r rx
+  let y : StepOrder K := ⟨(r,x.val.2), mono _ _ rx x.property⟩
+  obtain ⟨z,hz,zy⟩ := d y
+  exact ⟨z.val.1, ⟨z,hz,rfl,zy.2⟩, zy.1⟩
+
+theorem prior_global {K : P → Set Q} (mono : OpensMore K)
+    {U : Set (StepOrder K)} (d : DenseBelow U) (x : StepOrder K) :
+    DenseBelow (EscapeSet x.val.1 (priorRequest U x.val.2)) :=
+  (escape_test _ _).mpr (prior_local mono d x)
+
+/-!
+### 14.25  Exercise. Density in the live order
+
+**Problem.** A live point belongs to the section of U
+when its value occurs in a member of U with accepted
+first coordinate. Prove density of this section if F
+is a filter meeting all the escape requests in
+Section 14.24 for U.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Being live supplies a place where
+the escape alternative is impossible.
+
+**Strategy.** Form the legal pair at that place and
+use Section 5.3. Rebuild a live point from the response.
+
+**Solution.** For live q choose an accepted a making
+its value available. The escape request at that pair
+gives a hit on the original first request by Section 5.3.
+It supplies z in U whose first coordinate equals the
+accepted hit and whose second strengthens q. Legality
+of z and acceptance of its first coordinate certify
+that its second is live. This point belongs to the
+section with witness z. □
+-/
+
+def liveSection {K : P → Set Q} (F : P → Prop)
+    (U : Set (StepOrder K)) : Set (Live K F) :=
+  {q | ∃ z ∈ U, F z.val.1 ∧ z.val.2 = q.val}
+
+theorem live_dense {K : P → Set Q} {F : P → Prop}
+    (f : ForcingFilter F) (U : Set (StepOrder K))
+    (hits : ∀ x : StepOrder K,
+      Meets F (EscapeSet x.val.1 (priorRequest U x.val.2))) :
+    DenseBelow (liveSection F U) := by
+  intro q
+  obtain ⟨a,ha,on⟩ := q.property
+  let x : StepOrder K := ⟨(a,q.val),on⟩
+  obtain ⟨p,hp,z,hz,e,zq⟩ :=
+    (no_escape f ha (priorRequest U q.val)).mp (hits x)
+  have active : F z.val.1 := e.symm ▸ hp
+  let r : Live K F := ⟨z.val.2, z.val.1, active, z.property⟩
+  exact ⟨r, ⟨z,hz,active,rfl⟩, zq⟩
+
+/-!
+### 14.26  What can be recovered after binding?
+
+**Proposition 14.26.** The bound selector hits U exactly
+when G hits its live section. For filters under the
+availability hypothesis, F accepts p exactly when an
+accepted legal pair has first coordinate below p.
+
+**Proof.** In a bound hit, retain the accepted live point
+and the legal pair. Reverse the equality of second
+values to witness section membership. A section hit
+supplies the same data in reverse.
+
+For the other test, given an accepted p take any member
+of G. Section 14.21 finds an accepted first entry
+below p making that member available. Bind the two.
+Conversely weaken the first hit of the accepted pair
+to p. □
+
+The last recovery formula explicitly permits a first
+entry strictly below the requested one.
+-/
+
+omit [Preorder P] [Preorder Q] in
+theorem live_hit {K : P → Set Q} (F : P → Prop) (G : Live K F → Prop)
+    (U : Set (StepOrder K)) :
+    Meets (bindStage F G) U ↔ Meets G (liveSection F U) := by
+  constructor
+  · rintro ⟨z,⟨hp,q,hq,e⟩,hz⟩
+    exact ⟨q,hq,z,hz,hp,e.symm⟩
+  · rintro ⟨q,hq,z,hz,hp,e⟩
+    exact ⟨z,⟨hp,q,hq,e.symm⟩,hz⟩
+
+theorem bind_cofinal {K : P → Set Q} {F : P → Prop}
+    {G : Live K F → Prop} (mono : OpensMore K)
+    (f : ForcingFilter F) (g : ForcingFilter G) (p : P) :
+    F p ↔ ∃ z, bindStage F G z ∧ z.val.1 ≤ p := by
+  constructor
+  · intro hp
+    obtain ⟨q,hq⟩ := g.1
+    obtain ⟨r,hr,rp,on⟩ := sync_live mono f q hp
+    exact ⟨⟨(r,q.val),on⟩, ⟨hr,q,hq,rfl⟩, rp⟩
+  · rintro ⟨z,hz,hp⟩
+    exact f.2.1 _ _ hz.1 hp
+
+/-!
+### 14.27  A first filter that prepares every section
+
+**Theorem 14.27.** Suppose availability persists under
+strengthening. Let the legal pairs and the indices of
+the requests V be encodable. Given any p there is a
+first filter through p such that every dense indexed
+request has dense live section.
+
+**Proof.** Use a pair of codes, one for an index i and
+one for a legal pair x. Its interpretation is the
+escape request of Section 14.24 at x for the ith set.
+Apply Section 4.8 to obtain one F through p meeting
+the dense interpretations.
+
+Now fix i with a dense request. To apply Section 14.25
+we must supply a hit for each x. Its interpretation is
+dense by Section 14.24, so the pair of codes supplies
+the hit. This proves the claim without choosing any
+live elements in advance. □
+
+No enumeration of the resulting filter occurs in this
+construction. We schedule the tests while only the
+original legal pairs are known.
+-/
+
+theorem prepare_live {K : P → Set Q} [Encodable I]
+    [Encodable (StepOrder K)] (mono : OpensMore K)
+    (V : I → Set (StepOrder K)) (p : P) :
+    ∃ F, ForcingFilter F ∧ F p ∧
+      ∀ i, DenseBelow (V i) → DenseBelow (liveSection F (V i)) := by
+  let R := fun z : I × StepOrder K =>
+    EscapeSet z.2.val.1 (priorRequest (V z.1) z.2.val.2)
+  obtain ⟨F, f, hp, hits⟩ := generic_for_codes R p
+  refine ⟨F,f,hp,?_⟩
+  intro i d
+  apply live_dense f
+  intro x
+  exact hits (i,x) (prior_global mono d x)
+
+/-!
+### 14.28  Exercise. A full two-step construction
+
+**Problem.** Assume the hypotheses of Section 14.27
+and prescribe a legal pair x. Produce a first filter
+and a filter on its live order whose binding contains
+x and is generic for the indexed requests.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** The starting point of the second
+construction depends on a fact about the first filter.
+
+**Strategy.** Use Section 14.27 at the first entry of
+x. Then reinterpret the original indices on the live
+order and invoke Section 4.8.
+
+**Solution.** Choose the prepared F. Its first hit makes
+the second entry of x live by legality. Start G there
+using the live sections as requests. The two starting
+hits give acceptance of x. Section 14.23 gives a filter.
+Each dense indexed request has dense live section, so G
+hits it. Section 14.26 converts this to the required
+bound hit. □
+-/
+
+theorem staged_iteration {K : P → Set Q} [Encodable I]
+    [Encodable (StepOrder K)] (mono : OpensMore K)
+    (V : I → Set (StepOrder K)) (x : StepOrder K) :
+    ∃ F, ForcingFilter F ∧ ∃ G : Live K F → Prop, ForcingFilter G ∧
+      bindStage F G x ∧ RelativeGeneric (bindStage F G) (holdings V) := by
+  obtain ⟨F,f,hp,dense⟩ := prepare_live mono V x.val.1
+  let q : Live K F := ⟨x.val.2,x.val.1,hp,x.property⟩
+  obtain ⟨G,g,hq,hits⟩ :=
+    generic_for_codes (fun i => liveSection F (V i)) q
+  refine ⟨F,f,G,g,⟨hp,q,hq,rfl⟩,bind_filter mono f g,?_⟩
+  rintro _ ⟨i,rfl⟩ d
+  exact (live_hit F G _).mpr (hits i (dense i d))
+
+/-!
+### 14.29  A choice revealed by a Boolean cell
+
+Return to the nonempty sets of Boolean values from
+Section 9.46. Allow the whole cell as a second choice
+everywhere. Also allow a singleton when the first
+cell lies inside that singleton.
+
+**Example 14.29.** This rule persists, and for the
+principal filter generated by the singleton of b,
+the singleton of c is live exactly when b equals c.
+
+**Proof.** Under refinement the whole cell stays
+available and containment persists by transitivity.
+A singleton cannot equal the whole cell since the
+opposite bit would belong to it. In the remaining
+case an accepted p lies inside a singleton of a
+and contains b. Hence b equals a. Equality of the
+second singleton with that of a gives c equal to a.
+Conversely use the singleton of b itself at equality. □
+-/
+
+def cellChoices (p : Cell) : Set Cell :=
+  {q | q = whole ∨ ∃ b, p ≤ point b ∧ q = point b}
+
+theorem cell_opens : OpensMore cellChoices := by
+  rintro p r rp q (e | ⟨b,h,e⟩)
+  · exact Or.inl e
+  · exact Or.inr ⟨b,le_trans rp h,e⟩
+
+theorem live_points (b c : Bool) :
+    (∃ p, fixedAbove (point b) p ∧ point c ∈ cellChoices p) ↔ b = c := by
+  constructor
+  · rintro ⟨p,hp,e | ⟨a,pa,eq⟩⟩
+    · have h : (!c) ∈ (point c).val := by
+        rw [e]
+        exact Set.mem_univ _
+      have bad : (!c) = c := h
+      cases c <;> contradiction
+    · have u : b = a := pa (hp (show b ∈ (point b).val from rfl))
+      have v : c ∈ (point a).val := by rw [← eq]; exact rfl
+      exact u.trans (show c = a from v).symm
+  · rintro rfl
+    exact ⟨point b, le_rfl, Or.inr ⟨b,le_rfl,rfl⟩⟩
+
+/-!
+### 14.30  Exercise. Which pairs can be forced together?
+
+**Problem.** In Section 14.29 show that equal singleton
+pairs form a dense family of legal pairs. Can false
+on the left occur with true on the right as singletons?
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Pick a point of the first cell.
+
+**Strategy.** Use the two alternatives for the second
+cell to check that the same point belongs there.
+
+**Solution.** Choose b in the first cell. Its singleton
+refines that cell. If the second cell is whole it
+also contains b. Otherwise the first cell lies inside
+the second, so the comparison follows by transitivity.
+The equal singleton pair is legal by reflexivity.
+For the crossed pair, the first singleton would make
+the opposite singleton live in its principal filter.
+Section 14.29 would identify false and true. □
+-/
+
+def chosenPairs : Set (StepOrder cellChoices) :=
+  {x | ∃ b, x.val = (point b,point b)}
+
+theorem chosen_dense : DenseBelow chosenPairs := by
+  rintro ⟨⟨p,q⟩, allowed⟩
+  obtain ⟨b,hb⟩ := p.property
+  have bp : point b ≤ p := by
+    intro c hc
+    rwa [show c = b from hc]
+  have bq : point b ≤ q := by
+    rcases allowed with e | ⟨a,pa,e⟩
+    · change q = whole at e
+      rw [e]
+      exact Set.subset_univ _
+    · change q = point a at e
+      rw [e]
+      exact le_trans bp pa
+  exact ⟨⟨(point b,point b), Or.inr ⟨b,le_rfl,rfl⟩⟩,
+    ⟨b,rfl⟩, bp,bq⟩
+
+theorem crossed_pair (x : StepOrder cellChoices)
+    (e : x.val.1 = point false) : x.val.2 ≠ point true := by
+  intro k
+  have bad := (live_points false true).mp ⟨x.val.1,
+    (show point false ≤ x.val.1 by rw [e]), k ▸ x.property⟩
+  exact Bool.false_ne_true bad
+
 end MathBooks.Forcing

@@ -1,10 +1,10 @@
 # F9 · Forcing
 
-**Chapter draft** · Graduate foundations · 415 of 510 target pages
+**Chapter draft** · Graduate foundations · 446 of 510 target pages
 
 [PDF](Forcing.pdf) · [LaTeX](Forcing.tex) · [EPUB](Forcing.epub) · [Web reader source](index.html) · [Literate Lean 4 for Verso](../../../MathBooks/Forcing.lean) · [Declaration map and axioms](audit.json) · [Scope and roadmap](STATUS.md) · [Review record](REVIEW.md)
 
-These thirteen chapters lead from finite binary strings to Cohen forcing, bounds on the possible values of names and the simultaneous reading of sequences. They start from the bits fixed by a finite observation, construct a branch meeting countably many dense sets and turn the branch into a filter. The examples distinguish a decision from failure to decide, and a filter meeting each set from a condition in their intersection.
+These fourteen chapters lead from finite binary strings to the forcing theorem, Cohen reals, countable closure and two-stage constructions. They start from the bits fixed by a finite observation, construct a branch meeting countably many dense sets and turn the branch into a filter. The examples distinguish a decision from failure to decide, and a filter meeting each set from a condition in their intersection.
 
 1. **Finite information** covers cylinders, persistence, the coordinate test, splitting and compatibility.
 2. **Meeting countably many requests** covers successive extensions, the limit branch, avoidance and genericity relative to a prescribed list.
@@ -19,5 +19,6 @@ These thirteen chapters lead from finite binary strings to Cohen forcing, bounds
 11. **Cohen forcing** compares initial segments with bounded partial records. It recovers a branch from a total filter, identifies the values of the two names for its on positions and constructs a filter meeting prescribed dense requirements while avoiding an external list of candidate sets.
 12. **Chain conditions** compares maximality and predensity, constructs antichains inside dense families, transports countability across dense maps and derives a uniform countable cover for sequences of names with admitted check values. The last result is an external obstruction to cofinality with explicit hypotheses.
 13. **Closed forcing** separates meeting a schedule from belonging to an intersection, obtains a common decision below a given point and uses a binary tree to prove density of atoms under countable closure and the countable chain condition. It gives a countable family of readings across the whole specified domain of names.
+14. **Products and iterations** recovers a filter from its two traces, proves a genericity criterion using sections, exhibits failure for two copies of one Cohen filter and factors evaluation of names. A restricted two-step construction lets the first filter determine which second conditions become available under a fixed comparison relation.
 
 The [authoring directory](../../../library/05-graduate/foundations/F9/draft/) gives build instructions. The bounded interpretation in Chapter 5 and the calculations in Chapters 6–10 take place in the external universe. The fixed-condition criteria require a closed collection of names with enough generic filters. Section 9.14 uses formula-specific preparation. The simultaneous construction in Section 9.37 assumes an externally indexed closed family with a default index and encodings of both index and condition types. The internal hierarchy and the preservation of the remaining axioms remain open. Deployment follows integration into the main branch.

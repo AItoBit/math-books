@@ -74,7 +74,7 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
 
 ## Graduate curriculum previews
 
- * [Forcing — chapters 1–13](MathBooks/Forcing/) · [Read](books/Forcing/) · [PDF](books/Forcing/Forcing.pdf) · [EPUB](books/Forcing/Forcing.epub) · [Lean source](books/Forcing/Forcing.lean)
+ * [Forcing — chapters 1–14](MathBooks/Forcing/) · [Read](books/Forcing/) · [PDF](books/Forcing/Forcing.pdf) · [EPUB](books/Forcing/Forcing.epub) · [Lean source](books/Forcing/Forcing.lean)
  * [Model Theory](MathBooks/ModelTheory/) — Relational embeddings, elementarity, back-and-forth, and satisfaction in arbitrary signatures, with [PDF](books/ModelTheory.pdf) and [EPUB](books/ModelTheory.epub)
  * [Model Theory — course and proof companion](MathBooks/ModelTheoryCourse/) — [read online](books/ModelTheory/), [450-page PDF](books/ModelTheory/ModelTheory.pdf), [EPUB](books/ModelTheory/ModelTheory.epub) and [Lean source](books/ModelTheory/ModelTheory.lean)
 

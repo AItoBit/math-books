@@ -1,5 +1,7 @@
 # Year 1
 
+[Year 1 study plan](../curriculum/04-undergraduate/year-1/) · [All undergraduate semesters](../curriculum/04-undergraduate/) · [Graduate specialties](../curriculum/05-graduate/)
+
 [All years](../README.md) · [Verso library](https://aitobit.github.io/math-books/)
 
 ## [Semester 1](Semester%201)

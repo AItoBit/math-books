@@ -23,6 +23,10 @@ button[aria-pressed=true]{background:var(--accent);color:var(--paper)}
 select{padding:.25rem .4rem;font-family:Arial,sans-serif;line-height:1.35}label{color:var(--muted);font-size:.84rem;font-weight:600;min-width:0}
 input,select{height:2.85rem;font-size:1rem;width:100%;display:block;margin-top:.35em;font-weight:400}
 #filters{display:grid;grid-template-columns:1.1fr 1fr 1.25fr;gap:.8em}
+#terms{display:grid;grid-template-columns:1fr 1fr;gap:.8em;margin-top:.8em}
+.routes{display:flex;flex-wrap:wrap;gap:.5em 1.4em;font-weight:600}
+#result h2{margin:0;background:var(--tint);padding:.65em;font-size:1.32rem}
+#hint{color:var(--muted);font-size:.92rem;margin:.75em 0 0}
 #pick{max-width:500px}
 .bar{font-size:.93rem;color:var(--muted);padding:1em 0}
 #clear,.link{background:transparent;border:0;text-decoration:underline;color:var(--accent);padding:.12em}
@@ -53,6 +57,8 @@ article{grid-template-columns:3.3em 1fr;gap:.35rem}aside{grid-column:2}nav butto
 <main>
 <h1>What to read next</h1>
 <p id="intro">Explore the curriculum by subject or follow a reading path. Links to Math Books identify related material. A link does not imply full coverage of a topic.</p>
+<div class="routes"><a href="?level=undergraduate">Undergraduate by semester</a>
+<a href="?level=graduate">Graduate by specialty</a></div>
 <noscript>To search, enable JavaScript. The <a href="https://github.com/AItoBit/math-books/tree/main/curriculum">CSV tables</a> can also be read directly.</noscript>
 <nav aria-label="View">
 <button data-view="topics" aria-pressed="true">All topics</button>
@@ -63,8 +69,13 @@ article{grid-template-columns:3.3em 1fr;gap:.35rem}aside{grid-column:2}nav butto
 <div id="filters">
 <label id="search-label">Search<input type="search" id="search" placeholder="Title or code, e.g. A1"></label>
 <label id="level-label">Entry level<select id="level"><option value="">All levels</option></select></label>
-<label>Shelf<select id="shelf"><option value="">All subjects</option></select></label>
+<label><span id="shelf-label">Subject</span><select id="shelf"><option value="">All subjects</option></select></label>
 </div>
+<div id="terms" hidden>
+<label>Year<select id="year"><option value="">All years</option></select></label>
+<label>Semester<select id="semester"><option value="">Both semesters</option></select></label>
+</div>
+<p id="hint" hidden></p>
 <label id="pick" hidden>Reading path<select id="path"></select></label>
 <div class="bar"><span id="stats" role="status"></span><button id="clear">Reset view</button></div>
 <section id="result" aria-label="Selection"></section>
@@ -88,7 +99,19 @@ for (const [code, book] of Object.entries(research)) {
 const draftLabel = book => "Research draft · " + book.pages + " / " + book.target + " pages";
 const topics = Object.values(volumes);
 for (const level of levels) $("level").add(new Option(label(level), level));
-for (const [code, name] of Object.entries(shelves)) $("shelf").add(new Option(code+" · "+name, code));
+for (const n of [1, 2, 3, 4]) $("year").add(new Option("Year "+n, n));
+for (const n of [1, 2]) $("semester").add(new Option("Semester "+n, n));
+function subjects() {
+  const level = $("level").value;
+  const current = $("shelf").value;
+  const graduate = level === "graduate";
+  $("shelf-label").textContent = graduate ? "Specialty" : "Subject";
+  $("shelf").replaceChildren(new Option(graduate ? "All specialties" : "All subjects", ""));
+  for (const [code, name] of Object.entries(shelves)) {
+    if (level && view !== "projects" && !topics.some(v => v.level === level && v.code.startsWith(code))) continue;
+    $("shelf").add(new Option(code+" · "+name, code, false, current === code));
+  }
+}
 for (const p of paths) $("path").add(new Option(p.title, p.id));
 const create = (tag, text, parent) => {
   const el = document.createElement(tag);
@@ -131,7 +154,7 @@ function formats(parent, book) {
   }
 }
 function topic(v) {
-  const year = v.year ? " · Year " + v.year : "";
+  const year = v.year ? " · Year " + v.year + " · Semester " + v.semester : v.step ? " · Step " + v.step : "";
   const [body, side] = row(v.code, v.title, label(v.level) + year + " · " + shelves[v.code[0]]);
   create("small", "Direct prerequisites: " + (v.requires.join(", ") || "none"), body);
   const order = readingOrder(v);
@@ -159,16 +182,26 @@ function topic(v) {
 }
 let view = "topics";
 function show() {
+  const l = $("level").value, s = $("shelf").value;
+  const degree = l === "undergraduate" && (view === "topics" || view === "books");
+  $("terms").hidden = !degree;
+  if (!degree) $("year").value = $("semester").value = "";
+  $("hint").hidden = !degree && !(l === "graduate" && view === "topics");
+  $("hint").textContent = degree
+    ? "Filters use the recommended semester. A related book may have been published in a different year."
+    : "Step 1 assumes only undergraduate topics. Later steps build on earlier graduate topics, including those in other specialties.";
   const url = new URL(location.href);
   url.search = "";
   if (view !== "topics") url.searchParams.set("view", view);
-  for (const id of view === "paths" ? ["path"] : ["search", "level", "shelf"]) {
+  for (const id of view === "paths" ? ["path"] : ["search", "level", "shelf", "year", "semester"]) {
     if ($(id).value) url.searchParams.set(id, $(id).value);
   }
   try { history.replaceState(null, "", url); } catch {}
   $("result").replaceChildren();
   const q = $("search").value.trim().toLowerCase();
-  const l = $("level").value, s = $("shelf").value;
+  const selected = v => (!l || v.level === l) && v.code.startsWith(s) &&
+    (!$("year").value || v.year === Number($("year").value)) &&
+    (!$("semester").value || v.semester === Number($("semester").value));
   const codeQuery = /^[a-z][0-9]+$/.test(q);
   const matches = (title, ids) => !q || ids.includes(q.toUpperCase()) ||
     (!codeQuery && title.toLowerCase().includes(q));
@@ -192,35 +225,50 @@ function show() {
     message = $("result").childElementCount+" book ideas · Proposals for future writing";
   } else if (view === "books") {
     for (const [key, book] of Object.entries(books)) {
-      const codes = topics.filter(v => v.books.includes(key) && (!l || v.level === l) && v.code.startsWith(s)).map(v => v.code);
+      const codes = topics.filter(v => v.books.includes(key) && selected(v)).map(v => v.code);
       if (!codes.length || !matches(book.title, codes)) continue;
       const [, side] = row(codes[0], book.title, research[key] ? draftLabel(book) : "Related topics: "+codes.join(", "));
       formats(side, book);
     }
     message = $("result").childElementCount+" available books";
   } else {
-    const items = topics.filter(v => (!l || l === v.level) && v.code.startsWith(s) && matches(v.title, [v.code]));
-    items.forEach(topic);
+    const items = topics.filter(v => selected(v) && matches(v.title, [v.code]));
+    if (degree) items.sort((a,b) => a.order - b.order);
+    if (l === "graduate") {
+      const keys = Object.keys(shelves);
+      items.sort((a,b) => keys.indexOf(a.code[0]) - keys.indexOf(b.code[0]) || a.step - b.step);
+    }
+    let previous = "";
+    for (const v of items) {
+      const heading = degree ? "Year "+v.year+" · Semester "+v.semester :
+        l === "graduate" ? shelves[v.code[0]] : "";
+      if (heading !== previous) create("h2", heading, $("result"));
+      previous = heading;
+      topic(v);
+    }
     message = items.length+" topics · "+items.filter(v => v.books.length).length+" with local reading";
   }
   $("stats").textContent = message;
   if (!$("result").childElementCount) create("p", "No matches. Try a broader selection.", $("result"));
 }
 function switchView(next, initial = false) {
+  const retain = !initial && next !== view && [next, view].every(v => v === "topics" || v === "books");
   view = next;
   for (const btn of document.querySelectorAll("[data-view]"))
     btn.setAttribute("aria-pressed", String(btn.dataset.view === next));
   $("filters").hidden = next === "paths";
   $("pick").hidden = next !== "paths";
   $("level-label").hidden = false;
-  $("search").value = $("level").value = $("shelf").value = "";
+  if (!retain) $("search").value = $("level").value = $("shelf").value = $("year").value = $("semester").value = "";
+  subjects();
   $("path").selectedIndex = 0;
   if (initial) {
     const params = new URLSearchParams(location.search);
-    for (const id of ["search", "level", "shelf", "path"]) {
+    for (const id of ["search", "level", "shelf", "year", "semester", "path"]) {
       const value = params.get(id);
       if (value && (id === "search" || [...$(id).options].some(o => o.value === value))) {
         $(id).value = value;
+        if (id === "level") subjects();
       }
     }
   }
@@ -229,7 +277,8 @@ function switchView(next, initial = false) {
 for (const btn of document.querySelectorAll("[data-view]")) btn.onclick = () => switchView(btn.dataset.view);
 $("clear").onclick = () => switchView(view);
 $("search").oninput = show;
-for (const key of ["level","shelf","path"]) $(key).onchange = show;
+$("level").onchange = () => { subjects(); show(); };
+for (const key of ["shelf","year","semester","path"]) $(key).onchange = show;
 const requested = new URLSearchParams(location.search).get("view");
 switchView(["books", "paths", "projects"].includes(requested) ? requested : "topics", true);
 </script>

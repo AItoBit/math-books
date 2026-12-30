@@ -1,5 +1,7 @@
 # Year 2
 
+[Year 2 study plan](../curriculum/04-undergraduate/year-2/) · [All undergraduate semesters](../curriculum/04-undergraduate/) · [Graduate specialties](../curriculum/05-graduate/)
+
 The six courses contain **130 lessons, 653 named proofs and 398 pages**. Each lesson states its scope. The print and web editions share the same proofs, worked examples and solved exercises.
 
 [All books](../README.md) · [How to verify](https://aitobit.github.io/math-books/MathBooks/Verification/) · [Proof index](../Verification.md)

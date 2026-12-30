@@ -1,5 +1,11 @@
 # Mathematics curriculum
 
+**[Undergraduate · four years and eight semesters](04-undergraduate/)** · **[Graduate · eight specialties](05-graduate/)**
+
+The [semester plan](04-undergraduate/semesters.csv) orders the undergraduate codes within the year assigned in the catalogue. It includes electives. Prerequisites can come earlier in the same semester. In graduate study, the subject letter selects the specialty and the longest chain of graduate prerequisites determines the step. The first step assumes only prior levels. These indexes link to the original topic folders and editions.
+
+After editing a catalogue or the semester plan, run `python tools/book_folders.py --write`, `python tools/book_folders.py --check` and `python tools/test_curriculum.py`. Keep the original module names and publication paths.
+
 [Open the existing library](https://aitobit.github.io/math-books/read/) · [Local book mappings](library.csv) · [14 reading paths](paths.csv) · [72 book ideas](projects.csv)
 
 The curriculum is a subject index. It separates the 302 topics in the reference plan from books that can be opened here. Several local books can serve one topic, and a single book can contribute to several topics. A match indicates related reading only.

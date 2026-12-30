@@ -1,5 +1,7 @@
 # Third-year mathematics
 
+[Year 3 study plan](../curriculum/04-undergraduate/year-3/) · [All undergraduate semesters](../curriculum/04-undergraduate/) · [Graduate specialties](../curriculum/05-graduate/)
+
 These nine English volumes span eight courses. Topology continues from general spaces to loops, surfaces and coverings. Across both semesters there are 168 chapters, 1410 named Lean results, 293 exercises and 164 workshops. Each exercise and workshop has a hint and a worked solution.
 
 Choose [Semester 1](Semester%201) or [Semester 2](Semester%202) for chapter links. On each chapter page the footer takes you to the scope note, the declaration index and the verification instructions. The online [proof index](https://aitobit.github.io/math-books/verification/) lists the axioms reported by Lean for each result.

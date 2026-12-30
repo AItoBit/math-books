@@ -1,0 +1,42 @@
+{
+  "publisher": "school-v1",
+  "code": "S4",
+  "title": "Big Numbers",
+  "status": "draft",
+  "language": "en",
+  "prerequisites": [
+    "S3"
+  ],
+  "target_pdf_pages": 200,
+  "pdf_pages": 200,
+  "chapters": 20,
+  "exercises": 80,
+  "solutions": 80,
+  "arguments": 160,
+  "figures": 20,
+  "checked_declarations": 185,
+  "references": 0,
+  "epub_mathml": 97,
+  "epub_links": 422,
+  "sha256": {
+    "S4.lean": "124a11b3414b94d8b0f7da79cbead5c83f4daaba776021342784ae2e4d9a986a",
+    "S4.pdf": "45d15195c88307fb861a8d3a651cca89c3be5a355035847f4b43d825795c56aa",
+    "S4.epub": "43860de842d2b2452d6efb3edc64709dd4c5ec2a3deb8d147aeb0fc10af0205d",
+    "S4.html": "edfdfca25bc464443f4914ab529ea62ebef59b4101f7308c38edbd05009f4850",
+    "proofs.md": "0c31dc0352931aa3b8f9ea05861dbe8a605106baf7ce3b05b1a538beb8cb2d98",
+    "axioms.txt": "c033a48aa5714e7c65a8c51af29ca86476a6cc270e7354a76b49debd801ae638",
+    "coverage.md": "8993ce0b8682867cf2b9159c5bead112219901368a59b9522d41eee214e5ed97",
+    "audit.py": "a3ee0a20468a5abf31dd8a42562cd058ff03524fc3a69a7bad58b1576aaa418a",
+    "layout.tex": "9716126a57d4e6e72dfff3f363c286ecbf1ab13af2443c036969b9fd92c4f38e",
+    "figures.py": "7eda6c67ad17b6e24b2baa9758f7a10ea9b7f6b5b67a2782b64ad0605081443f",
+    "artA.py": "ae11412aeee823531b52c3beff70ae7e866e529a9d60395e06b2ac30ff5ba36d",
+    "artB.py": "5a28bb52706b8ee7cdc9ab8265cda61780d3efcd05dca85f8774a51d072d30a3",
+    "artC.py": "13522986443cd079406cc1e04c90d377e1e89edd0e9bddcc5e0084e825755a9c",
+    "artD.py": "8792b38fafae3dd1340cd3b35c21f8dd234c04d6f14f7852f65d22a43fc61c89",
+    "reader.css": "b9c710fd814cabbc9cf1d94e9397f0ebc5df4e47861be8f9586bae0671517b04",
+    "reading.py": "fd4d719de21719b4d485d22896b2529099e1580777a81d81b620c58b33799f93",
+    "place.html": "3426402dd0a7f7cbac520792249d82a39933e9906338a26c61c2d05b54f06526",
+    "publish.py": "7f5bfc1063bbcddbaf3b1c151a78100f67cc3f1db50efd0563dde7bebb08d0b2",
+    "jacket.py": "59ac3a9d1a31aa3803ab34d958af18889315ef5c0a380463d092cd26a49637a0"
+  }
+}

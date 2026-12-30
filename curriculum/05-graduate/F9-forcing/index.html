@@ -20,7 +20,7 @@ font:.95rem/1.55 monospace}code{font-size:.92em}
 button,input{font:inherit;border:1px solid #599086;padding:.4em .65em;border-radius:.2em}
 button{cursor:pointer}input{width:100%;box-sizing:border-box}
 section{padding:.3rem 0 1.2rem}
-</style></head><body><header><h1>Forcing</h1><p>From finite observations to a Cohen real</p><p>F9 · Graduate foundations · Chapters 1 to 11 · Working draft</p><p>Background includes logic and elementary topology. Read the English proof first. The Lean 4 listings form a single module in reading order. Begin with <code>import Std</code>, <code>import Mathlib.Order.Ideal</code>, <code>import Mathlib.Data.W.Basic</code>, <code>import Mathlib.SetTheory.ZFC.PSet</code>, <code>import Mathlib.SetTheory.ZFC.Basic</code> and <code>namespace MathBooks.Forcing</code>, then close with <code>end MathBooks.Forcing</code>.</p><figure><svg xmlns="http://www.w3.org/2000/svg" width="300" height="115"
+</style></head><body><header><h1>Forcing</h1><p>Cohen reals and the countable chain condition</p><p>F9 · Graduate foundations · Chapters 1 to 12 · Working draft</p><p>Background includes logic and elementary topology. Read the English proof first. The Lean 4 listings form a single module in reading order. Begin with <code>import Std</code>, <code>import Mathlib.Order.Ideal</code>, <code>import Mathlib.Data.W.Basic</code>, <code>import Mathlib.SetTheory.ZFC.PSet</code>, <code>import Mathlib.SetTheory.ZFC.Basic</code> and <code>namespace MathBooks.Forcing</code>, then close with <code>end MathBooks.Forcing</code>.</p><figure><svg xmlns="http://www.w3.org/2000/svg" width="300" height="115"
 viewBox="0 0 300 115" role="img" aria-label="Prefix 01 splits into 010 and 011">
 <rect width="300" height="115" fill="#edf4f3"/>
 <path d="M150 36 L68 75 M150 36 L232 75" stroke="#006157" stroke-width="2" fill="none"/>
@@ -384,7 +384,38 @@ viewBox="0 0 300 115" role="img" aria-label="Prefix 01 splits into 010 and 011">
 <a href="#s11.23">11.23  Exercise. Equality of the two real names</a>
 <a href="#s11.24">11.24  Separating two branches</a>
 <a href="#s11.25">11.25  Meeting and then excluding</a>
-<a href="#s11.26">11.26  A real outside a prescribed list</a></nav><details><summary>Lean declaration index</summary><input type="search" aria-label="Filter declarations" placeholder="Find a declaration" /><nav id="registry" aria-label="Lean declarations"><a href="#s1.1">1.1 · Condition</a><a href="#s1.1">1.1 · Branch</a><a href="#s1.1">1.1 · Fits</a><a href="#s1.1">1.1 · fits_empty</a><a href="#s1.2">1.2 · window</a><a href="#s1.2">1.2 · window_fits</a><a href="#s1.2">1.2 · third_switch</a><a href="#s1.2">1.2 · different_futures</a><a href="#s1.3">1.3 · Extends</a><a href="#s1.3">1.3 · extends_self</a><a href="#s1.3">1.3 · extends_trans</a><a href="#s1.3">1.3 · extends_antisymm</a><a href="#s1.4">1.4 · restrict_fit</a><a href="#s1.4">1.4 · strict_example</a><a href="#s1.5">1.5 · fill</a><a href="#s1.5">1.5 · fill_fits</a><a href="#s1.5">1.5 · fill_outside</a><a href="#s1.5">1.5 · two_answers</a><a href="#s1.6">1.6 · ForcesBit</a><a href="#s1.6">1.6 · bit_test</a><a href="#s1.7">1.7 · persists</a><a href="#s1.7">1.7 · Compatible</a><a href="#s1.7">1.7 · child</a><a href="#s1.7">1.7 · split</a><a href="#s1.8">1.8 · shared_prefix</a><a href="#s1.8">1.8 · comparable</a><a href="#s1.8">1.8 · cylinder_test</a><a href="#s1.9">1.9 · undecided</a><a href="#s1.9">1.9 · some_decision</a><a href="#s2.1">2.1 · Requirement</a><a href="#s2.1">2.1 · Dense</a><a href="#s2.1">2.1 · Hits</a><a href="#s2.1">2.1 · room</a><a href="#s2.1">2.1 · room_spec</a><a href="#s2.1">2.1 · decisions_dense</a><a href="#s2.2">2.2 · Ends</a><a href="#s2.2">2.2 · ends_dense</a><a href="#s2.2">2.2 · disjoint_ends</a><a href="#s2.2">2.2 · hits_both</a><a href="#s2.3">2.3 · padding_loses_hit</a><a href="#s2.3">2.3 · respond</a><a href="#s2.3">2.3 · play</a><a href="#s2.4">2.4 · step</a><a href="#s2.4">2.4 · later</a><a href="#s2.5">2.5 · limit</a><a href="#s2.5">2.5 · limit_fits</a><a href="#s2.6">2.6 · meet_countably</a><a href="#s2.6">2.6 · unique_limit</a><a href="#s2.7">2.7 · Avoid</a><a href="#s2.7">2.7 · avoid_dense</a><a href="#s2.7">2.7 · avoid_persists</a><a href="#s2.7">2.7 · no_absolute_generic</a><a href="#s2.8">2.8 · escape</a><a href="#s2.8">2.8 · no_enumeration</a><a href="#s2.9">2.9 · IsFilter</a><a href="#s2.9">2.9 · branch_filter</a><a href="#s2.10">2.10 · GenericFor</a><a href="#s2.10">2.10 · generic_through</a><a href="#s2.10">2.10 · filter_cannot_split</a><a href="#s3.1">3.1 · overlap</a><a href="#s3.2">3.2 · UnboundedLength</a><a href="#s3.2">3.2 · Long</a><a href="#s3.2">3.2 · long_dense</a><a href="#s3.2">3.2 · length_criterion</a><a href="#s3.3">3.3 · recover</a><a href="#s3.3">3.3 · recover_fits</a><a href="#s3.4">3.4 · all_prefixes</a><a href="#s3.4">3.4 · recover_exact</a><a href="#s3.4">3.4 · positivePart</a><a href="#s3.4">3.4 · missing_empty</a><a href="#s3.5">3.5 · Stopped</a><a href="#s3.5">3.5 · stopped_filter</a><a href="#s3.5">3.5 · stopped_bounded</a><a href="#s3.5">3.5 · stopped_ambiguous</a><a href="#s3.6">3.6 · same_reading</a><a href="#s3.6">3.6 · representation</a><a href="#s3.7">3.7 · transport_hit</a><a href="#s3.7">3.7 · transport_generic</a><a href="#s3.8">3.8 · DenseBelow</a><a href="#s3.8">3.8 · asCofinal</a><a href="#s3.8">3.8 · dual_dense</a><a href="#s3.9">3.9 · ForcingFilter</a><a href="#s3.9">3.9 · accepts</a><a href="#s3.9">3.9 · ideal_filter</a><a href="#s3.10">3.10 · rasiowa_sikorski</a><a href="#s4.1">4.1 · Meets</a><a href="#s4.1">4.1 · RelativeGeneric</a><a href="#s4.1">4.1 · shrink_family</a><a href="#s4.2">4.2 · Covers</a><a href="#s4.2">4.2 · Accurate</a><a href="#s4.2">4.2 · screen</a><a href="#s4.2">4.2 · screen_blank</a><a href="#s4.2">4.2 · screen_entry</a><a href="#s4.3">4.3 · screen_dense</a><a href="#s4.4">4.4 · from_slots</a><a href="#s4.4">4.4 · generic_from_cover</a><a href="#s4.5">4.5 · to_slots</a><a href="#s4.6">4.6 · empty_family</a><a href="#s4.6">4.6 · repeat_entry</a><a href="#s4.6">4.6 · empty_entry</a><a href="#s4.7">4.7 · holdings</a><a href="#s4.7">4.7 · roster</a><a href="#s4.7">4.7 · roster_exact</a><a href="#s4.8">4.8 · generic_for_codes</a><a href="#s4.8">4.8 · direct_for_codes</a><a href="#s4.9">4.9 · atZero</a><a href="#s4.9">4.9 · positive</a><a href="#s4.9">4.9 · positive_dense</a><a href="#s4.9">4.9 · zero_generic</a><a href="#s4.10">4.10 · extra</a><a href="#s4.10">4.10 · extra_slot</a><a href="#s4.11">4.11 · ListsExactly</a><a href="#s4.11">4.11 · diagonal</a><a href="#s4.11">4.11 · diagonal_fresh</a><a href="#s4.11">4.11 · no_closed_listing</a><a href="#s4.12">4.12 · constants</a><a href="#s4.12">4.12 · internalLists</a><a href="#s4.12">4.12 · outsideList</a><a href="#s4.12">4.12 · constant_closure</a><a href="#s4.12">4.12 · outside_exact</a><a href="#s4.12">4.12 · outside_only</a><a href="#s4.13">4.13 · BranchGeneric</a><a href="#s4.13">4.13 · fresh_over</a><a href="#s4.13">4.13 · generic_outside</a><a href="#s5.1">5.1 · LocalDense</a><a href="#s5.1">5.1 · Joint</a><a href="#s5.1">5.1 · global_local</a><a href="#s5.1">5.1 · local_strengthen_base</a><a href="#s5.2">5.2 · EscapeSet</a><a href="#s5.2">5.2 · escape_test</a><a href="#s5.3">5.3 · filter_joint</a><a href="#s5.3">5.3 · no_escape</a><a href="#s5.4">5.4 · local_rasiowa</a><a href="#s5.5">5.5 · PositiveCone</a><a href="#s5.5">5.5 · outside_fails</a><a href="#s5.6">5.6 · Refinements</a><a href="#s5.6">5.6 · PredenseAt</a><a href="#s5.6">5.6 · predense_test</a><a href="#s5.7">5.7 · meets_refinements</a><a href="#s5.7">5.7 · predense_filter</a><a href="#s5.8">5.8 · dense_predense</a><a href="#s5.8">5.8 · predense_only</a><a href="#s5.9">5.9 · DenseMap</a><a href="#s5.9">5.9 · LiftFamily</a><a href="#s5.9">5.9 · recover_source</a><a href="#s5.10">5.10 · lift_filter</a><a href="#s5.11">5.11 · PullTest</a><a href="#s5.11">5.11 · pull_dense</a><a href="#s5.11">5.11 · pull_hit</a><a href="#s5.12">5.12 · lift_through</a><a href="#s5.13">5.13 · twiceDual</a><a href="#s5.13">5.13 · oddDual</a><a href="#s5.13">5.13 · doubling_dense</a><a href="#s5.13">5.13 · odd_test</a><a href="#s5.14">5.14 · TraceFamily</a><a href="#s5.14">5.14 · Inside</a><a href="#s5.14">5.14 · lift_trace</a><a href="#s5.15">5.15 · trace_filter</a><a href="#s5.16">5.16 · shiftDual</a><a href="#s5.16">5.16 · shift_dense</a><a href="#s5.16">5.16 · trace_empty</a><a href="#s5.17">5.17 · ImageBelow</a><a href="#s5.17">5.17 · image_request</a><a href="#s5.17">5.17 · hits_inside</a><a href="#s5.18">5.18 · coded_trace</a><a href="#s5.19">5.19 · ExactTests</a><a href="#s5.19">5.19 · decoded_set</a><a href="#s5.20">5.20 · dense_out</a><a href="#s5.21">5.21 · HasRepresentatives</a><a href="#s5.21">5.21 · representatives_closed</a><a href="#s5.22">5.22 · dense_iff_codes</a><a href="#s5.22">5.22 · representatives_onto</a><a href="#s5.23">5.23 · accepting_too_much</a><a href="#s5.24">5.24 · generic_decoded</a><a href="#s5.25">5.25 · ExactDomain</a><a href="#s5.25">5.25 · ExactOrder</a><a href="#s5.25">5.25 · TransitiveOn</a><a href="#s5.25">5.25 · represented_in</a><a href="#s5.26">5.26 · interpretRequest</a><a href="#s5.26">5.26 · DenseInside</a><a href="#s5.26">5.26 · internal_to_dense</a><a href="#s5.27">5.27 · dense_absolute</a><a href="#s5.28">5.28 · tinyMember</a><a href="#s5.28">5.28 · visible</a><a href="#s5.28">5.28 · lost_start</a><a href="#s5.29">5.29 · generic_over_structure</a><a href="#s6.1">6.1 · Display</a><a href="#s6.1">6.1 · oneDisplay</a><a href="#s6.1">6.1 · one_has_empty</a><a href="#s6.2">6.2 · twiceDisplay</a><a href="#s6.2">6.2 · repeat_empty</a><a href="#s6.3">6.3 · Layout</a><a href="#s6.3">6.3 · NameTree</a><a href="#s6.3">6.3 · guarded</a><a href="#s6.3">6.3 · leaf</a><a href="#s6.3">6.3 · leaf_exists</a><a href="#s6.4">6.4 · readName</a><a href="#s6.4">6.4 · read_guarded</a><a href="#s6.5">6.5 · mem_read</a><a href="#s6.6">6.6 · read_empty</a><a href="#s6.6">6.6 · leaf_value</a><a href="#s6.7">6.7 · signal</a><a href="#s6.7">6.7 · signal_test</a><a href="#s6.8">6.8 · signal_separates</a><a href="#s6.9">6.9 · eitherSignal</a><a href="#s6.9">6.9 · either_test</a><a href="#s6.10">6.10 · name_induction</a><a href="#s6.11">6.11 · usesOnly</a><a href="#s6.11">6.11 · uses_node</a><a href="#s6.11">6.11 · uses_leaf</a><a href="#s6.12">6.12 · read_local</a><a href="#s6.13">6.13 · hidden</a><a href="#s6.13">6.13 · hidden_difference</a><a href="#s6.13">6.13 · single_agreement</a><a href="#s6.14">6.14 · relabelName</a><a href="#s6.14">6.14 · relabel_node</a><a href="#s6.15">6.15 · read_relabel</a><a href="#s6.16">6.16 · relabel_comp</a><a href="#s6.17">6.17 · read_transport</a><a href="#s6.18">6.18 · retain_members</a><a href="#s6.19">6.19 · retain_leaves</a><a href="#s6.20">6.20 · member_can_disappear</a><a href="#s6.21">6.21 · slots</a><a href="#s6.21">6.21 · labelAt</a><a href="#s6.21">6.21 · childAt</a><a href="#s6.21">6.21 · Subname</a><a href="#s6.21">6.21 · subname_wf</a><a href="#s6.22">6.22 · value</a><a href="#s6.22">6.22 · value_mem</a><a href="#s6.23">6.23 · valuation_unique</a><a href="#s6.24">6.24 · gate</a><a href="#s6.24">6.24 · blank_value</a><a href="#s6.24">6.24 · gate_mem</a><a href="#s6.25">6.25 · gate_on</a><a href="#s6.25">6.25 · gate_off</a><a href="#s6.25">6.25 · active_child_ne</a><a href="#s6.26">6.26 · lift_evaluation</a><a href="#s6.27">6.27 · nestedGate</a><a href="#s6.27">6.27 · lost_member</a><a href="#s6.28">6.28 · increasing_filters</a><a href="#s7.1">7.1 · family_mem</a><a href="#s7.2">7.2 · constantTree</a><a href="#s7.2">7.2 · constant_value</a><a href="#s7.3">7.3 · checkName</a><a href="#s7.3">7.3 · check_eval</a><a href="#s7.3">7.3 · check_injective</a><a href="#s7.3">7.3 · check_mem</a><a href="#s7.4">7.4 · check_inactive</a><a href="#s7.4">7.4 · check_failure</a><a href="#s7.5">7.5 · greatest_active</a><a href="#s7.5">7.5 · everywhere</a><a href="#s7.5">7.5 · everywhere_value</a><a href="#s7.6">7.6 · namedSelection</a><a href="#s7.6">7.6 · selection_mem</a><a href="#s7.7">7.7 · genericName</a><a href="#s7.7">7.7 · read_generic</a><a href="#s7.8">7.8 · tag_collision</a><a href="#s7.8">7.8 · distinguish_filters</a><a href="#s7.9">7.9 · decodedFamily</a><a href="#s7.9">7.9 · generic_realization</a><a href="#s7.10">7.10 · numeral</a><a href="#s7.10">7.10 · numeral_nonzero</a><a href="#s7.10">7.10 · numeral_injective</a><a href="#s7.11">7.11 · codeTag</a><a href="#s7.11">7.11 · codeTag_injective</a><a href="#s7.11">7.11 · read_encoded</a><a href="#s7.12">7.12 · BitSlot</a><a href="#s7.12">7.12 · onesName</a><a href="#s7.12">7.12 · ones_test</a><a href="#s7.13">7.13 · observe</a><a href="#s7.13">7.13 · observe_spec</a><a href="#s7.13">7.13 · bit_read</a><a href="#s7.14">7.14 · decodeBits</a><a href="#s7.14">7.14 · read_back</a><a href="#s7.14">7.14 · different_sets</a><a href="#s7.15">7.15 · escape_sets</a><a href="#s7.15">7.15 · recover_ones</a><a href="#s8.1">8.1 · NamePair</a><a href="#s8.1">8.1 · Descends</a><a href="#s8.1">8.1 · descends_swap</a><a href="#s8.2">8.2 · ReadyPair</a><a href="#s8.2">8.2 · acc_pair</a><a href="#s8.3">8.3 · ready_step</a><a href="#s8.3">8.3 · pair_wf</a><a href="#s8.4">8.4 · exchange_only_fails</a><a href="#s8.4">8.4 · child_left</a><a href="#s8.4">8.4 · child_right</a><a href="#s8.5">8.5 · Answers</a><a href="#s8.5">8.5 · memberStep</a><a href="#s8.6">8.6 · equalStep</a><a href="#s8.6">8.6 · atomic</a><a href="#s8.7">8.7 · ForcedMem</a><a href="#s8.7">8.7 · ForcedEq</a><a href="#s8.7">8.7 · mem_clause</a><a href="#s8.8">8.8 · eq_clause</a><a href="#s8.8">8.8 · forced_symm</a><a href="#s8.9">8.9 · mem_persistent</a><a href="#s8.9">8.9 · eq_persistent</a><a href="#s8.10">8.10 · mem_closure</a><a href="#s8.10">8.10 · mem_dense_iff</a><a href="#s8.11">8.11 · eq_closure</a><a href="#s8.12">8.12 · slot_witness</a><a href="#s8.12">8.12 · forced_refl</a><a href="#s8.12">8.12 · forced_child</a><a href="#s8.13">8.13 · empty_target</a><a href="#s8.13">8.13 · forced_empty_iff</a><a href="#s8.14">8.14 · gate_empty_iff</a><a href="#s8.14">8.14 · gate_mem_iff</a><a href="#s8.15">8.15 · active_gates_iff</a><a href="#s8.16">8.16 · ReachableBelow</a><a href="#s8.16">8.16 · gate_self_iff</a><a href="#s8.17">8.17 · delayed_guard</a><a href="#s8.17">8.17 · insufficient_filter</a><a href="#s8.18">8.18 · MatchSet</a><a href="#s8.18">8.18 · match_dense</a><a href="#s8.18">8.18 · match_open</a><a href="#s8.19">8.19 · realize_match</a><a href="#s8.20">8.20 · ClosedNames</a><a href="#s8.20">8.20 · MemTruth</a><a href="#s8.20">8.20 · EqTruth</a><a href="#s8.20">8.20 · BothTruth</a><a href="#s8.21">8.21 · persistent_failure</a><a href="#s8.22">8.22 · CounterSlot</a><a href="#s8.22">8.22 · counter_excludes</a><a href="#s8.23">8.23 · EqualityTest</a><a href="#s8.23">8.23 · absence_of_counter</a><a href="#s8.23">8.23 · equality_test_dense</a><a href="#s8.24">8.24 · AtomicTests</a><a href="#s8.24">8.24 · selected_match</a><a href="#s8.25">8.25 · membership_sound</a><a href="#s8.26">8.26 · membership_truth</a><a href="#s8.27">8.27 · inclusion_sound</a><a href="#s8.27">8.27 · equality_sound</a><a href="#s8.28">8.28 · exclude_counter</a><a href="#s8.29">8.29 · equality_truth</a><a href="#s8.30">8.30 · truth_step</a><a href="#s8.31">8.31 · atomic_truth</a><a href="#s8.32">8.32 · atomicRoster</a><a href="#s8.32">8.32 · roster_tests</a><a href="#s8.33">8.33 · EnoughFilters</a><a href="#s8.33">8.33 · encoded_filters</a><a href="#s8.34">8.34 · semantic_density</a><a href="#s8.35">8.35 · mem_semantics</a><a href="#s8.36">8.36 · eq_semantics</a><a href="#s8.37">8.37 · forced_trans</a><a href="#s8.38">8.38 · replace_member</a><a href="#s8.38">8.38 · replace_container</a><a href="#s8.39">8.39 · no_self_forcing</a><a href="#s8.39">8.39 · no_cycle</a><a href="#s8.40">8.40 · twoNames</a><a href="#s8.40">8.40 · two_closed</a><a href="#s8.41">8.41 · reach_semantics</a><a href="#s8.42">8.42 · missed_request</a><a href="#s9.1">9.1 · Formula</a><a href="#s9.1">9.1 · exampleFormula</a><a href="#s9.2">9.2 · assign</a><a href="#s9.2">9.2 · assigned</a><a href="#s9.2">9.2 · unassigned</a><a href="#s9.2">9.2 · shadow</a><a href="#s9.3">9.3 · evaluateFormula</a><a href="#s9.3">9.3 · example_read</a><a href="#s9.4">9.4 · valueDomain</a><a href="#s9.4">9.4 · OnDomain</a><a href="#s9.4">9.4 · assign_domain</a><a href="#s9.4">9.4 · value_assign</a><a href="#s9.5">9.5 · TrueAt</a><a href="#s9.5">9.5 · exists_read</a><a href="#s9.6">9.6 · Refutes</a><a href="#s9.6">9.6 · forcesFormula</a><a href="#s9.7">9.7 · formula_persistent</a><a href="#s9.8">9.8 · decideTest</a><a href="#s9.8">9.8 · decide_dense</a><a href="#s9.9">9.9 · WitnessSet</a><a href="#s9.9">9.9 · Prepared</a><a href="#s9.10">9.10 · FormulaTruth</a><a href="#s9.10">9.10 · both_truth</a><a href="#s9.11">9.11 · neg_truth</a><a href="#s9.12">9.12 · existential_sound</a><a href="#s9.13">9.13 · existential_truth</a><a href="#s9.14">9.14 · formula_truth</a><a href="#s9.15">9.15 · Visits</a><a href="#s9.15">9.15 · numbered</a><a href="#s9.15">9.15 · visits_numbered</a><a href="#s9.16">9.16 · binderRequests</a><a href="#s9.16">9.16 · formulaRoster</a><a href="#s9.17">9.17 · visits_split</a><a href="#s9.17">9.17 · binder_prepared</a><a href="#s9.18">9.18 · visits_prepare</a><a href="#s9.19">9.19 · ReadyThrough</a><a href="#s9.19">9.19 · supply_prepared</a><a href="#s9.20">9.20 · local_compose</a><a href="#s9.20">9.20 · refutation_closed</a><a href="#s9.21">9.21 · formula_closure</a><a href="#s9.22">9.22 · formula_semantics</a><a href="#s9.23">9.23 · Free</a><a href="#s9.23">9.23 · Agrees</a><a href="#s9.23">9.23 · example_free</a><a href="#s9.24">9.24 · agree_under</a><a href="#s9.24">9.24 · agree_parts</a><a href="#s9.25">9.25 · evaluation_agrees</a><a href="#s9.26">9.26 · forcing_agrees</a><a href="#s9.27">9.27 · truth_agrees</a><a href="#s9.28">9.28 · shadow_forcing</a><a href="#s9.28">9.28 · free_matters</a><a href="#s9.29">9.29 · width</a><a href="#s9.29">9.29 · free_lt</a><a href="#s9.30">9.30 · pad</a><a href="#s9.30">9.30 · cover_prefix</a><a href="#s9.31">9.31 · represent_assignment</a><a href="#s9.31">9.31 · pad_example</a><a href="#s9.32">9.32 · Token</a><a href="#s9.32">9.32 · assemble</a><a href="#s9.32">9.32 · script</a><a href="#s9.33">9.33 · script_stack</a><a href="#s9.33">9.33 · parseScript</a><a href="#s9.33">9.33 · parse_script</a><a href="#s9.34">9.34 · sample_script</a><a href="#s9.34">9.34 · script_injective</a><a href="#s9.35">9.35 · Query</a><a href="#s9.35">9.35 · allRequests</a><a href="#s9.35">9.35 · all_prepared</a><a href="#s9.36">9.36 · UniformTruth</a><a href="#s9.36">9.36 · uniform_of_visits</a><a href="#s9.37">9.37 · UniformSupply</a><a href="#s9.37">9.37 · uniform_supply</a><a href="#s9.38">9.38 · uniform_semantics</a><a href="#s9.39">9.39 · eitherF</a><a href="#s9.39">9.39 · arrowF</a><a href="#s9.39">9.39 · everyF</a><a href="#s9.39">9.39 · either_read</a><a href="#s9.40">9.40 · arrow_read</a><a href="#s9.40">9.40 · every_read</a><a href="#s9.41">9.41 · force_double_neg</a><a href="#s9.42">9.42 · force_arrow</a><a href="#s9.43">9.43 · force_every</a><a href="#s9.44">9.44 · force_either</a><a href="#s9.45">9.45 · excluded_middle_forced</a><a href="#s9.45">9.45 · gateAssignment</a><a href="#s9.45">9.45 · split_gate</a><a href="#s9.46">9.46 · Cell</a><a href="#s9.46">9.46 · whole</a><a href="#s9.46">9.46 · point</a><a href="#s9.46">9.46 · point_apart</a><a href="#s9.46">9.46 · undecided_either</a><a href="#s10.1">10.1 · Domain</a><a href="#s10.1">10.1 · TransitiveDomain</a><a href="#s10.1">10.1 · domain_transitive</a><a href="#s10.2">10.2 · SameMembers</a><a href="#s10.2">10.2 · internal_ext</a><a href="#s10.3">10.3 · hiddenDomain</a><a href="#s10.3">10.3 · hidden_members</a><a href="#s10.4">10.4 · iffF</a><a href="#s10.4">10.4 · sameF</a><a href="#s10.4">10.4 · iff_read</a><a href="#s10.4">10.4 · same_read</a><a href="#s10.5">10.5 · extensionalityF</a><a href="#s10.5">10.5 · extensionality_read</a><a href="#s10.5">10.5 · extensionality_holds</a><a href="#s10.6">10.6 · forced_extensionality</a><a href="#s10.6">10.6 · forced_ext_encoded</a><a href="#s10.7">10.7 · empty_in_transitive</a><a href="#s10.7">10.7 · no_names</a><a href="#s10.8">10.8 · emptyF</a><a href="#s10.8">10.8 · empty_read</a><a href="#s10.8">10.8 · empty_iff</a><a href="#s10.9">10.9 · forced_empty_set</a><a href="#s10.9">10.9 · empty_not_valid</a><a href="#s10.10">10.10 · MinimalIn</a><a href="#s10.10">10.10 · internal_foundation</a><a href="#s10.11">10.11 · hasEntryF</a><a href="#s10.11">10.11 · minimalF</a><a href="#s10.11">10.11 · has_entry_read</a><a href="#s10.11">10.11 · minimal_read</a><a href="#s10.12">10.12 · foundationF</a><a href="#s10.12">10.12 · foundation_read</a><a href="#s10.12">10.12 · foundation_holds</a><a href="#s10.12">10.12 · forced_foundation</a><a href="#s10.13">10.13 · PairsInside</a><a href="#s10.13">10.13 · singleton_domain</a><a href="#s10.13">10.13 · only_leaf</a><a href="#s10.14">10.14 · pairTree</a><a href="#s10.14">10.14 · pair_value</a><a href="#s10.15">10.15 · PairClosed</a><a href="#s10.15">10.15 · domain_pairs</a><a href="#s10.15">10.15 · diagonal_pair</a><a href="#s10.16">10.16 · pairSpecF</a><a href="#s10.16">10.16 · pairingF</a><a href="#s10.16">10.16 · pair_spec_read</a><a href="#s10.16">10.16 · pairing_read</a><a href="#s10.17">10.17 · forced_pairing</a><a href="#s10.17">10.17 · leaf_fails_pairing</a><a href="#s10.18">10.18 · PathSlot</a><a href="#s10.18">10.18 · unionTree</a><a href="#s10.18">10.18 · union_forward</a><a href="#s10.19">10.19 · union_reverse</a><a href="#s10.19">10.19 · union_value</a><a href="#s10.20">10.20 · UnionsInside</a><a href="#s10.20">10.20 · domain_unions</a><a href="#s10.21">10.21 · inUnionF</a><a href="#s10.21">10.21 · unionSpecF</a><a href="#s10.21">10.21 · unionF</a><a href="#s10.21">10.21 · in_union_read</a><a href="#s10.21">10.21 · union_spec_read</a><a href="#s10.22">10.22 · union_read</a><a href="#s10.22">10.22 · forced_union</a><a href="#s10.23">10.23 · two_gates_union</a><a href="#s10.23">10.23 · missing_inner</a><a href="#s10.23a">10.23a · awayFromOrigin</a><a href="#s10.23a">10.23a · no_joint_label</a><a href="#s10.23b">10.23b · flattened_gates</a><a href="#s10.23c">10.23c · evaluated_gates</a><a href="#s10.23d">10.23d · flat_counterexample</a><a href="#s10.23e">10.23e · gate_filter_iff</a><a href="#s10.23f">10.23f · union_filter_iff</a><a href="#s10.23f">10.23f · rejected_gate_test</a><a href="#s10.24">10.24 · CutSlot</a><a href="#s10.24">10.24 · cutTree</a><a href="#s10.25">10.25 · cut_forward</a><a href="#s10.26">10.26 · cut_reverse</a><a href="#s10.27">10.27 · cut_value</a><a href="#s10.28">10.28 · Separates</a><a href="#s10.28">10.28 · domain_separation</a><a href="#s10.29">10.29 · ParametersIn</a><a href="#s10.29">10.29 · lift_parameters</a><a href="#s10.30">10.30 · CutClosed</a><a href="#s10.30">10.30 · SeparationScheme</a><a href="#s10.30">10.30 · separation_scheme</a><a href="#s10.31">10.31 · FreshPair</a><a href="#s10.31">10.31 · firstFresh</a><a href="#s10.31">10.31 · fresh_pair</a><a href="#s10.32">10.32 · fresh_updates</a><a href="#s10.33">10.33 · cutSpecF</a><a href="#s10.33">10.33 · separationF</a><a href="#s10.33">10.33 · cut_spec_read</a><a href="#s10.34">10.34 · separation_read</a><a href="#s10.35">10.35 · forced_separation</a><a href="#s10.36">10.36 · capture_changes_test</a><a href="#s10.37">10.37 · containedIn</a><a href="#s10.37">10.37 · contained_iff</a><a href="#s10.38">10.38 · trimTree</a><a href="#s10.38">10.38 · trim_value</a><a href="#s10.38">10.38 · trim_subset</a><a href="#s10.39">10.39 · powerTree</a><a href="#s10.39">10.39 · power_forward</a><a href="#s10.40">10.40 · power_reverse</a><a href="#s10.40">10.40 · PowersInside</a><a href="#s10.41">10.41 · PowerClosed</a><a href="#s10.41">10.41 · domain_powers</a><a href="#s10.42">10.42 · subsetF</a><a href="#s10.42">10.42 · powerSpecF</a><a href="#s10.42">10.42 · powerF</a><a href="#s10.42">10.42 · subset_read</a><a href="#s10.42">10.42 · power_spec_read</a><a href="#s10.43">10.43 · power_read</a><a href="#s10.43">10.43 · forced_power</a><a href="#s10.44">10.44 · finiteOrd</a><a href="#s10.44">10.44 · finiteOrd_step</a><a href="#s10.45">10.45 · finiteOrd_mem</a><a href="#s10.46">10.46 · finiteOrd_injective</a><a href="#s10.46">10.46 · finiteOrd_order</a><a href="#s10.47">10.47 · finitePart</a><a href="#s10.47">10.47 · finitePart_transitive</a><a href="#s10.47">10.47 · finitePart_values</a><a href="#s10.48">10.48 · InductiveObject</a><a href="#s10.48">10.48 · contains_ordinals</a><a href="#s10.48">10.48 · finitePart_fails</a><a href="#s10.49">10.49 · collectOrd</a><a href="#s10.49">10.49 · collectOrd_mem</a><a href="#s10.50">10.50 · collectOrd_inductive</a><a href="#s10.50">10.50 · collectOrd_least</a><a href="#s10.51">10.51 · collectOrd_off</a><a href="#s10.51">10.51 · collectOrd_iff</a><a href="#s10.52">10.52 · IsNext</a><a href="#s10.52">10.52 · next_iff</a><a href="#s10.53">10.53 · HasZero</a><a href="#s10.53">10.53 · HasSteps</a><a href="#s10.53">10.53 · zero_iff</a><a href="#s10.54">10.54 · steps_iff</a><a href="#s10.54">10.54 · internal_inductive</a><a href="#s10.55">10.55 · zeroInF</a><a href="#s10.55">10.55 · nextF</a><a href="#s10.55">10.55 · zero_in_read</a><a href="#s10.55">10.55 · next_read</a><a href="#s10.56">10.56 · stepsF</a><a href="#s10.56">10.56 · infinityF</a><a href="#s10.56">10.56 · steps_read</a><a href="#s10.56">10.56 · infinity_read</a><a href="#s10.57">10.57 · infinity_iff</a><a href="#s10.57">10.57 · finitePart_refutes</a><a href="#s10.58">10.58 · forces_infinity</a><a href="#s10.58">10.58 · infinity_from_top</a><a href="#s10.59">10.59 · Relates</a><a href="#s10.59">10.59 · SingleOn</a><a href="#s10.59">10.59 · IsImage</a><a href="#s10.60">10.60 · image_unique</a><a href="#s10.60">10.60 · image_empty</a><a href="#s10.61">10.61 · diagonal_read</a><a href="#s10.61">10.61 · diagonal_image</a><a href="#s10.62">10.62 · OutputSlot</a><a href="#s10.62">10.62 · pickOutput</a><a href="#s10.62">10.62 · picked</a><a href="#s10.63">10.63 · outputTree</a><a href="#s10.63">10.63 · selected_output</a><a href="#s10.64">10.64 · output_forward</a><a href="#s10.65">10.65 · output_slot</a><a href="#s10.66">10.66 · output_reverse</a><a href="#s10.67">10.67 · output_image</a><a href="#s10.68">10.68 · OutputClosed</a><a href="#s10.68">10.68 · ReplacementScheme</a><a href="#s10.68">10.68 · replacement_scheme</a><a href="#s10.69">10.69 · output_identity</a><a href="#s10.70">10.70 · Collects</a><a href="#s10.70">10.70 · image_collects</a><a href="#s10.71">10.71 · output_collects</a><a href="#s10.72">10.72 · collected_image</a><a href="#s10.72">10.72 · output_via_collection</a><a href="#s10.73">10.73 · allOutputs</a><a href="#s10.73">10.73 · all_relations</a><a href="#s10.73">10.73 · all_not_single</a><a href="#s10.74">10.74 · small_collection</a><a href="#s10.74">10.74 · no_all_image</a><a href="#s10.75">10.75 · collection_in_domain</a><a href="#s10.76">10.76 · swap_assign</a><a href="#s10.76">10.76 · ignore_fresh</a><a href="#s10.77">10.77 · Spare</a><a href="#s10.77">10.77 · spare_indices</a><a href="#s10.77">10.77 · relates_fresh</a><a href="#s10.78">10.78 · compareF</a><a href="#s10.78">10.78 · compare_read</a><a href="#s10.79">10.79 · saveF</a><a href="#s10.79">10.79 · save_read</a><a href="#s10.80">10.80 · atMostF</a><a href="#s10.80">10.80 · AtMost</a><a href="#s10.80">10.80 · at_most_read</a><a href="#s10.81">10.81 · singleF</a><a href="#s10.81">10.81 · single_at_read</a><a href="#s10.82">10.82 · single_read</a><a href="#s10.83">10.83 · reachesF</a><a href="#s10.83">10.83 · reaches_test</a><a href="#s10.84">10.84 · reaches_read</a><a href="#s10.85">10.85 · imageF</a><a href="#s10.85">10.85 · image_test_read</a><a href="#s10.86">10.86 · image_read</a><a href="#s10.87">10.87 · replaceF</a><a href="#s10.87">10.87 · replace_read</a><a href="#s10.88">10.88 · forced_replacement</a><a href="#s10.89">10.89 · forced_replacement_encoded</a><a href="#s10.90">10.90 · InhabitedBlocks</a><a href="#s10.90">10.90 · SeparateBlocks</a><a href="#s10.90">10.90 · Transversal</a><a href="#s10.90">10.90 · BlockChoice</a><a href="#s10.91">10.91 · empty_blocks</a><a href="#s10.91">10.91 · singleton_choice</a><a href="#s10.92">10.92 · overlapFamily</a><a href="#s10.92">10.92 · overlap_blocks</a><a href="#s10.92">10.92 · singleton_forced_in</a><a href="#s10.93">10.93 · overlap_obstruction</a><a href="#s10.94">10.94 · FirstIn</a><a href="#s10.94">10.94 · first_in_exists</a><a href="#s10.94">10.94 · first_in_unique</a><a href="#s10.95">10.95 · FirstRange</a><a href="#s10.95">10.95 · first_range_transversal</a><a href="#s10.96">10.96 · repeat_first</a><a href="#s10.96">10.96 · constant_range</a><a href="#s10.97">10.97 · missBefore</a><a href="#s10.97">10.97 · miss_read</a><a href="#s10.98">10.98 · firstTest</a><a href="#s10.98">10.98 · searchEnv</a><a href="#s10.98">10.98 · search_on</a><a href="#s10.98">10.98 · first_test_read</a><a href="#s10.99">10.99 · SearchSlot</a><a href="#s10.99">10.99 · selectTree</a><a href="#s10.99">10.99 · select_forward</a><a href="#s10.100">10.100 · value_index</a><a href="#s10.100">10.100 · select_value</a><a href="#s10.101">10.101 · blocks_covered</a><a href="#s10.101">10.101 · select_transversal</a><a href="#s10.102">10.102 · SearchClosed</a><a href="#s10.102">10.102 · domain_choice</a><a href="#s10.103">10.103 · blank_select</a><a href="#s10.104">10.104 · inhabitedF</a><a href="#s10.104">10.104 · inhabited_read</a><a href="#s10.105">10.105 · disjointF</a><a href="#s10.105">10.105 · disjoint_read</a><a href="#s10.106">10.106 · oneHitF</a><a href="#s10.106">10.106 · one_hit_read</a><a href="#s10.107">10.107 · transversalF</a><a href="#s10.107">10.107 · transversal_read</a><a href="#s10.108">10.108 · choiceF</a><a href="#s10.108">10.108 · choice_read</a><a href="#s10.109">10.109 · forced_choice</a><a href="#s10.110">10.110 · leaf_forces_choice</a><a href="#s11.1">11.1 · PartialBits</a><a href="#s11.1">11.1 · BoundedBits</a><a href="#s11.1">11.1 · RefinesBits</a><a href="#s11.1">11.1 · ReadsBits</a><a href="#s11.1">11.1 · refines_trans</a><a href="#s11.1">11.1 · read_weaker</a><a href="#s11.2">11.2 · refines_order</a><a href="#s11.2">11.2 · resolveBits</a><a href="#s11.2">11.2 · resolve_reads</a><a href="#s11.3">11.3 · bits_test</a><a href="#s11.3">11.3 · bits_cylinder</a><a href="#s11.4">11.4 · asBits</a><a href="#s11.4">11.4 · as_bits_bounded</a><a href="#s11.4">11.4 · as_bits_read</a><a href="#s11.5">11.5 · as_bits_reflect</a><a href="#s11.6">11.6 · loneBit</a><a href="#s11.6">11.6 · lone_bound</a><a href="#s11.6">11.6 · gap_at_zero</a><a href="#s11.7">11.7 · initial_refinement</a><a href="#s11.7">11.7 · as_bits_dense</a><a href="#s11.8">11.8 · JointBits</a><a href="#s11.8">11.8 · joint_bits_iff</a><a href="#s11.8">11.8 · joint_initial</a><a href="#s11.9">11.9 · sameBits</a><a href="#s11.9">11.9 · preferLeft</a><a href="#s11.9">11.9 · merge_bits</a><a href="#s11.10">11.10 · merge_bound</a><a href="#s11.10">11.10 · joint_bit_test</a><a href="#s11.10">11.10 · opposite_lone</a><a href="#s11.11">11.11 · merge_least</a><a href="#s11.11">11.11 · merge_symmetric</a><a href="#s11.12">11.12 · BitsDense</a><a href="#s11.12">11.12 · BitsHit</a><a href="#s11.12">11.12 · toStems</a><a href="#s11.12">11.12 · to_stems_dense</a><a href="#s11.13">11.13 · to_stems_hit</a><a href="#s11.13">11.13 · bits_meet</a><a href="#s11.14">11.14 · freeZero</a><a href="#s11.14">11.14 · direct_pull_fails</a><a href="#s11.15">11.15 · RecordFilter</a><a href="#s11.15">11.15 · bounded_weaker</a><a href="#s11.16">11.16 · recordsOf</a><a href="#s11.16">11.16 · records_filter</a><a href="#s11.17">11.17 · recordsDecide</a><a href="#s11.17">11.17 · records_decide_dense</a><a href="#s11.17">11.17 · TotalRecords</a><a href="#s11.17">11.17 · records_total</a><a href="#s11.18">11.18 · records_agree</a><a href="#s11.18">11.18 · realized_coordinate</a><a href="#s11.18">11.18 · records_realized</a><a href="#s11.19">11.19 · covers_initial</a><a href="#s11.20">11.20 · record_recovery</a><a href="#s11.21">11.21 · records_injective</a><a href="#s11.21">11.21 · records_representation</a><a href="#s11.22">11.22 · lone_read</a><a href="#s11.22">11.22 · cohenName</a><a href="#s11.22">11.22 · cohen_mem</a><a href="#s11.23">11.23 · cohen_eq_ones</a><a href="#s11.23">11.23 · cohen_decode</a><a href="#s11.24">11.24 · excludesBranch</a><a href="#s11.24">11.24 · excludes_dense</a><a href="#s11.24">11.24 · excludes_hit</a><a href="#s11.25">11.25 · precededBy</a><a href="#s11.25">11.25 · preceded_dense</a><a href="#s11.25">11.25 · preceded_hit</a><a href="#s11.26">11.26 · cohen_escape</a></nav></details><h2>1. Finite information</h2>
+<a href="#s11.26">11.26  A real outside a prescribed list</a>
+<strong>12. Chain conditions</strong>
+<a href="#s12.1">12.1  What does maximal mean?</a>
+<a href="#s12.2">12.2  Exercise. Inserting a missed condition</a>
+<a href="#s12.3">12.3  Predensity and the downward closure</a>
+<a href="#s12.4">12.4  How a filter picks an alternative</a>
+<a href="#s12.5">12.5  Exercise. Missing a maximal antichain</a>
+<a href="#s12.6">12.6  Two maximal antichains in one order</a>
+<a href="#s12.7">12.7  Exercise. Maximality and size</a>
+<a href="#s12.8">12.8  Chains of antichains</a>
+<a href="#s12.9">12.9  Extending a prescribed selection</a>
+<a href="#s12.10">12.10  Exercise. Thinning a dense family</a>
+<a href="#s12.11">12.11  Localizing the construction</a>
+<a href="#s12.12">12.12  Exercise. One alternative below a base</a>
+<a href="#s12.13">12.13  The countable chain condition</a>
+<a href="#s12.14">12.14  A countable dense range suffices</a>
+<a href="#s12.15">12.15  Transporting compatibility</a>
+<a href="#s12.16">12.16  Exercise. Countability back to the source</a>
+<a href="#s12.17">12.17  Countability forward to the target</a>
+<a href="#s12.18">12.18  Exercise. Countable alternatives for Cohen forcing</a>
+<a href="#s12.19">12.19  An order with too many alternatives</a>
+<a href="#s12.20">12.20  Exercise. No countable dense list</a>
+<a href="#s12.21">12.21  Counting possible answers</a>
+<a href="#s12.22">12.22  Exercise. Start with the conditions instead</a>
+<a href="#s12.23">12.23  When a name is decided as a check value</a>
+<a href="#s12.24">12.24  Exercise. Which values are being counted?</a>
+<a href="#s12.25">12.25  Countably many admitted check values</a>
+<a href="#s12.26">12.26  Encoding a countable family of countable types</a>
+<a href="#s12.27">12.27  Exercise. Forgetting the index</a>
+<a href="#s12.28">12.28  One cover before the filter is chosen</a>
+<a href="#s12.29">12.29  Exercise. A point missed in every filter</a>
+<a href="#s12.30">12.30  A uniform obstruction to cofinality</a></nav><details><summary>Lean declaration index</summary><input type="search" aria-label="Filter declarations" placeholder="Find a declaration" /><nav id="registry" aria-label="Lean declarations"><a href="#s1.1">1.1 · Condition</a><a href="#s1.1">1.1 · Branch</a><a href="#s1.1">1.1 · Fits</a><a href="#s1.1">1.1 · fits_empty</a><a href="#s1.2">1.2 · window</a><a href="#s1.2">1.2 · window_fits</a><a href="#s1.2">1.2 · third_switch</a><a href="#s1.2">1.2 · different_futures</a><a href="#s1.3">1.3 · Extends</a><a href="#s1.3">1.3 · extends_self</a><a href="#s1.3">1.3 · extends_trans</a><a href="#s1.3">1.3 · extends_antisymm</a><a href="#s1.4">1.4 · restrict_fit</a><a href="#s1.4">1.4 · strict_example</a><a href="#s1.5">1.5 · fill</a><a href="#s1.5">1.5 · fill_fits</a><a href="#s1.5">1.5 · fill_outside</a><a href="#s1.5">1.5 · two_answers</a><a href="#s1.6">1.6 · ForcesBit</a><a href="#s1.6">1.6 · bit_test</a><a href="#s1.7">1.7 · persists</a><a href="#s1.7">1.7 · Compatible</a><a href="#s1.7">1.7 · child</a><a href="#s1.7">1.7 · split</a><a href="#s1.8">1.8 · shared_prefix</a><a href="#s1.8">1.8 · comparable</a><a href="#s1.8">1.8 · cylinder_test</a><a href="#s1.9">1.9 · undecided</a><a href="#s1.9">1.9 · some_decision</a><a href="#s2.1">2.1 · Requirement</a><a href="#s2.1">2.1 · Dense</a><a href="#s2.1">2.1 · Hits</a><a href="#s2.1">2.1 · room</a><a href="#s2.1">2.1 · room_spec</a><a href="#s2.1">2.1 · decisions_dense</a><a href="#s2.2">2.2 · Ends</a><a href="#s2.2">2.2 · ends_dense</a><a href="#s2.2">2.2 · disjoint_ends</a><a href="#s2.2">2.2 · hits_both</a><a href="#s2.3">2.3 · padding_loses_hit</a><a href="#s2.3">2.3 · respond</a><a href="#s2.3">2.3 · play</a><a href="#s2.4">2.4 · step</a><a href="#s2.4">2.4 · later</a><a href="#s2.5">2.5 · limit</a><a href="#s2.5">2.5 · limit_fits</a><a href="#s2.6">2.6 · meet_countably</a><a href="#s2.6">2.6 · unique_limit</a><a href="#s2.7">2.7 · Avoid</a><a href="#s2.7">2.7 · avoid_dense</a><a href="#s2.7">2.7 · avoid_persists</a><a href="#s2.7">2.7 · no_absolute_generic</a><a href="#s2.8">2.8 · escape</a><a href="#s2.8">2.8 · no_enumeration</a><a href="#s2.9">2.9 · IsFilter</a><a href="#s2.9">2.9 · branch_filter</a><a href="#s2.10">2.10 · GenericFor</a><a href="#s2.10">2.10 · generic_through</a><a href="#s2.10">2.10 · filter_cannot_split</a><a href="#s3.1">3.1 · overlap</a><a href="#s3.2">3.2 · UnboundedLength</a><a href="#s3.2">3.2 · Long</a><a href="#s3.2">3.2 · long_dense</a><a href="#s3.2">3.2 · length_criterion</a><a href="#s3.3">3.3 · recover</a><a href="#s3.3">3.3 · recover_fits</a><a href="#s3.4">3.4 · all_prefixes</a><a href="#s3.4">3.4 · recover_exact</a><a href="#s3.4">3.4 · positivePart</a><a href="#s3.4">3.4 · missing_empty</a><a href="#s3.5">3.5 · Stopped</a><a href="#s3.5">3.5 · stopped_filter</a><a href="#s3.5">3.5 · stopped_bounded</a><a href="#s3.5">3.5 · stopped_ambiguous</a><a href="#s3.6">3.6 · same_reading</a><a href="#s3.6">3.6 · representation</a><a href="#s3.7">3.7 · transport_hit</a><a href="#s3.7">3.7 · transport_generic</a><a href="#s3.8">3.8 · DenseBelow</a><a href="#s3.8">3.8 · asCofinal</a><a href="#s3.8">3.8 · dual_dense</a><a href="#s3.9">3.9 · ForcingFilter</a><a href="#s3.9">3.9 · accepts</a><a href="#s3.9">3.9 · ideal_filter</a><a href="#s3.10">3.10 · rasiowa_sikorski</a><a href="#s4.1">4.1 · Meets</a><a href="#s4.1">4.1 · RelativeGeneric</a><a href="#s4.1">4.1 · shrink_family</a><a href="#s4.2">4.2 · Covers</a><a href="#s4.2">4.2 · Accurate</a><a href="#s4.2">4.2 · screen</a><a href="#s4.2">4.2 · screen_blank</a><a href="#s4.2">4.2 · screen_entry</a><a href="#s4.3">4.3 · screen_dense</a><a href="#s4.4">4.4 · from_slots</a><a href="#s4.4">4.4 · generic_from_cover</a><a href="#s4.5">4.5 · to_slots</a><a href="#s4.6">4.6 · empty_family</a><a href="#s4.6">4.6 · repeat_entry</a><a href="#s4.6">4.6 · empty_entry</a><a href="#s4.7">4.7 · holdings</a><a href="#s4.7">4.7 · roster</a><a href="#s4.7">4.7 · roster_exact</a><a href="#s4.8">4.8 · generic_for_codes</a><a href="#s4.8">4.8 · direct_for_codes</a><a href="#s4.9">4.9 · atZero</a><a href="#s4.9">4.9 · positive</a><a href="#s4.9">4.9 · positive_dense</a><a href="#s4.9">4.9 · zero_generic</a><a href="#s4.10">4.10 · extra</a><a href="#s4.10">4.10 · extra_slot</a><a href="#s4.11">4.11 · ListsExactly</a><a href="#s4.11">4.11 · diagonal</a><a href="#s4.11">4.11 · diagonal_fresh</a><a href="#s4.11">4.11 · no_closed_listing</a><a href="#s4.12">4.12 · constants</a><a href="#s4.12">4.12 · internalLists</a><a href="#s4.12">4.12 · outsideList</a><a href="#s4.12">4.12 · constant_closure</a><a href="#s4.12">4.12 · outside_exact</a><a href="#s4.12">4.12 · outside_only</a><a href="#s4.13">4.13 · BranchGeneric</a><a href="#s4.13">4.13 · fresh_over</a><a href="#s4.13">4.13 · generic_outside</a><a href="#s5.1">5.1 · LocalDense</a><a href="#s5.1">5.1 · Joint</a><a href="#s5.1">5.1 · global_local</a><a href="#s5.1">5.1 · local_strengthen_base</a><a href="#s5.2">5.2 · EscapeSet</a><a href="#s5.2">5.2 · escape_test</a><a href="#s5.3">5.3 · filter_joint</a><a href="#s5.3">5.3 · no_escape</a><a href="#s5.4">5.4 · local_rasiowa</a><a href="#s5.5">5.5 · PositiveCone</a><a href="#s5.5">5.5 · outside_fails</a><a href="#s5.6">5.6 · Refinements</a><a href="#s5.6">5.6 · PredenseAt</a><a href="#s5.6">5.6 · predense_test</a><a href="#s5.7">5.7 · meets_refinements</a><a href="#s5.7">5.7 · predense_filter</a><a href="#s5.8">5.8 · dense_predense</a><a href="#s5.8">5.8 · predense_only</a><a href="#s5.9">5.9 · DenseMap</a><a href="#s5.9">5.9 · LiftFamily</a><a href="#s5.9">5.9 · recover_source</a><a href="#s5.10">5.10 · lift_filter</a><a href="#s5.11">5.11 · PullTest</a><a href="#s5.11">5.11 · pull_dense</a><a href="#s5.11">5.11 · pull_hit</a><a href="#s5.12">5.12 · lift_through</a><a href="#s5.13">5.13 · twiceDual</a><a href="#s5.13">5.13 · oddDual</a><a href="#s5.13">5.13 · doubling_dense</a><a href="#s5.13">5.13 · odd_test</a><a href="#s5.14">5.14 · TraceFamily</a><a href="#s5.14">5.14 · Inside</a><a href="#s5.14">5.14 · lift_trace</a><a href="#s5.15">5.15 · trace_filter</a><a href="#s5.16">5.16 · shiftDual</a><a href="#s5.16">5.16 · shift_dense</a><a href="#s5.16">5.16 · trace_empty</a><a href="#s5.17">5.17 · ImageBelow</a><a href="#s5.17">5.17 · image_request</a><a href="#s5.17">5.17 · hits_inside</a><a href="#s5.18">5.18 · coded_trace</a><a href="#s5.19">5.19 · ExactTests</a><a href="#s5.19">5.19 · decoded_set</a><a href="#s5.20">5.20 · dense_out</a><a href="#s5.21">5.21 · HasRepresentatives</a><a href="#s5.21">5.21 · representatives_closed</a><a href="#s5.22">5.22 · dense_iff_codes</a><a href="#s5.22">5.22 · representatives_onto</a><a href="#s5.23">5.23 · accepting_too_much</a><a href="#s5.24">5.24 · generic_decoded</a><a href="#s5.25">5.25 · ExactDomain</a><a href="#s5.25">5.25 · ExactOrder</a><a href="#s5.25">5.25 · TransitiveOn</a><a href="#s5.25">5.25 · represented_in</a><a href="#s5.26">5.26 · interpretRequest</a><a href="#s5.26">5.26 · DenseInside</a><a href="#s5.26">5.26 · internal_to_dense</a><a href="#s5.27">5.27 · dense_absolute</a><a href="#s5.28">5.28 · tinyMember</a><a href="#s5.28">5.28 · visible</a><a href="#s5.28">5.28 · lost_start</a><a href="#s5.29">5.29 · generic_over_structure</a><a href="#s6.1">6.1 · Display</a><a href="#s6.1">6.1 · oneDisplay</a><a href="#s6.1">6.1 · one_has_empty</a><a href="#s6.2">6.2 · twiceDisplay</a><a href="#s6.2">6.2 · repeat_empty</a><a href="#s6.3">6.3 · Layout</a><a href="#s6.3">6.3 · NameTree</a><a href="#s6.3">6.3 · guarded</a><a href="#s6.3">6.3 · leaf</a><a href="#s6.3">6.3 · leaf_exists</a><a href="#s6.4">6.4 · readName</a><a href="#s6.4">6.4 · read_guarded</a><a href="#s6.5">6.5 · mem_read</a><a href="#s6.6">6.6 · read_empty</a><a href="#s6.6">6.6 · leaf_value</a><a href="#s6.7">6.7 · signal</a><a href="#s6.7">6.7 · signal_test</a><a href="#s6.8">6.8 · signal_separates</a><a href="#s6.9">6.9 · eitherSignal</a><a href="#s6.9">6.9 · either_test</a><a href="#s6.10">6.10 · name_induction</a><a href="#s6.11">6.11 · usesOnly</a><a href="#s6.11">6.11 · uses_node</a><a href="#s6.11">6.11 · uses_leaf</a><a href="#s6.12">6.12 · read_local</a><a href="#s6.13">6.13 · hidden</a><a href="#s6.13">6.13 · hidden_difference</a><a href="#s6.13">6.13 · single_agreement</a><a href="#s6.14">6.14 · relabelName</a><a href="#s6.14">6.14 · relabel_node</a><a href="#s6.15">6.15 · read_relabel</a><a href="#s6.16">6.16 · relabel_comp</a><a href="#s6.17">6.17 · read_transport</a><a href="#s6.18">6.18 · retain_members</a><a href="#s6.19">6.19 · retain_leaves</a><a href="#s6.20">6.20 · member_can_disappear</a><a href="#s6.21">6.21 · slots</a><a href="#s6.21">6.21 · labelAt</a><a href="#s6.21">6.21 · childAt</a><a href="#s6.21">6.21 · Subname</a><a href="#s6.21">6.21 · subname_wf</a><a href="#s6.22">6.22 · value</a><a href="#s6.22">6.22 · value_mem</a><a href="#s6.23">6.23 · valuation_unique</a><a href="#s6.24">6.24 · gate</a><a href="#s6.24">6.24 · blank_value</a><a href="#s6.24">6.24 · gate_mem</a><a href="#s6.25">6.25 · gate_on</a><a href="#s6.25">6.25 · gate_off</a><a href="#s6.25">6.25 · active_child_ne</a><a href="#s6.26">6.26 · lift_evaluation</a><a href="#s6.27">6.27 · nestedGate</a><a href="#s6.27">6.27 · lost_member</a><a href="#s6.28">6.28 · increasing_filters</a><a href="#s7.1">7.1 · family_mem</a><a href="#s7.2">7.2 · constantTree</a><a href="#s7.2">7.2 · constant_value</a><a href="#s7.3">7.3 · checkName</a><a href="#s7.3">7.3 · check_eval</a><a href="#s7.3">7.3 · check_injective</a><a href="#s7.3">7.3 · check_mem</a><a href="#s7.4">7.4 · check_inactive</a><a href="#s7.4">7.4 · check_failure</a><a href="#s7.5">7.5 · greatest_active</a><a href="#s7.5">7.5 · everywhere</a><a href="#s7.5">7.5 · everywhere_value</a><a href="#s7.6">7.6 · namedSelection</a><a href="#s7.6">7.6 · selection_mem</a><a href="#s7.7">7.7 · genericName</a><a href="#s7.7">7.7 · read_generic</a><a href="#s7.8">7.8 · tag_collision</a><a href="#s7.8">7.8 · distinguish_filters</a><a href="#s7.9">7.9 · decodedFamily</a><a href="#s7.9">7.9 · generic_realization</a><a href="#s7.10">7.10 · numeral</a><a href="#s7.10">7.10 · numeral_nonzero</a><a href="#s7.10">7.10 · numeral_injective</a><a href="#s7.11">7.11 · codeTag</a><a href="#s7.11">7.11 · codeTag_injective</a><a href="#s7.11">7.11 · read_encoded</a><a href="#s7.12">7.12 · BitSlot</a><a href="#s7.12">7.12 · onesName</a><a href="#s7.12">7.12 · ones_test</a><a href="#s7.13">7.13 · observe</a><a href="#s7.13">7.13 · observe_spec</a><a href="#s7.13">7.13 · bit_read</a><a href="#s7.14">7.14 · decodeBits</a><a href="#s7.14">7.14 · read_back</a><a href="#s7.14">7.14 · different_sets</a><a href="#s7.15">7.15 · escape_sets</a><a href="#s7.15">7.15 · recover_ones</a><a href="#s8.1">8.1 · NamePair</a><a href="#s8.1">8.1 · Descends</a><a href="#s8.1">8.1 · descends_swap</a><a href="#s8.2">8.2 · ReadyPair</a><a href="#s8.2">8.2 · acc_pair</a><a href="#s8.3">8.3 · ready_step</a><a href="#s8.3">8.3 · pair_wf</a><a href="#s8.4">8.4 · exchange_only_fails</a><a href="#s8.4">8.4 · child_left</a><a href="#s8.4">8.4 · child_right</a><a href="#s8.5">8.5 · Answers</a><a href="#s8.5">8.5 · memberStep</a><a href="#s8.6">8.6 · equalStep</a><a href="#s8.6">8.6 · atomic</a><a href="#s8.7">8.7 · ForcedMem</a><a href="#s8.7">8.7 · ForcedEq</a><a href="#s8.7">8.7 · mem_clause</a><a href="#s8.8">8.8 · eq_clause</a><a href="#s8.8">8.8 · forced_symm</a><a href="#s8.9">8.9 · mem_persistent</a><a href="#s8.9">8.9 · eq_persistent</a><a href="#s8.10">8.10 · mem_closure</a><a href="#s8.10">8.10 · mem_dense_iff</a><a href="#s8.11">8.11 · eq_closure</a><a href="#s8.12">8.12 · slot_witness</a><a href="#s8.12">8.12 · forced_refl</a><a href="#s8.12">8.12 · forced_child</a><a href="#s8.13">8.13 · empty_target</a><a href="#s8.13">8.13 · forced_empty_iff</a><a href="#s8.14">8.14 · gate_empty_iff</a><a href="#s8.14">8.14 · gate_mem_iff</a><a href="#s8.15">8.15 · active_gates_iff</a><a href="#s8.16">8.16 · ReachableBelow</a><a href="#s8.16">8.16 · gate_self_iff</a><a href="#s8.17">8.17 · delayed_guard</a><a href="#s8.17">8.17 · insufficient_filter</a><a href="#s8.18">8.18 · MatchSet</a><a href="#s8.18">8.18 · match_dense</a><a href="#s8.18">8.18 · match_open</a><a href="#s8.19">8.19 · realize_match</a><a href="#s8.20">8.20 · ClosedNames</a><a href="#s8.20">8.20 · MemTruth</a><a href="#s8.20">8.20 · EqTruth</a><a href="#s8.20">8.20 · BothTruth</a><a href="#s8.21">8.21 · persistent_failure</a><a href="#s8.22">8.22 · CounterSlot</a><a href="#s8.22">8.22 · counter_excludes</a><a href="#s8.23">8.23 · EqualityTest</a><a href="#s8.23">8.23 · absence_of_counter</a><a href="#s8.23">8.23 · equality_test_dense</a><a href="#s8.24">8.24 · AtomicTests</a><a href="#s8.24">8.24 · selected_match</a><a href="#s8.25">8.25 · membership_sound</a><a href="#s8.26">8.26 · membership_truth</a><a href="#s8.27">8.27 · inclusion_sound</a><a href="#s8.27">8.27 · equality_sound</a><a href="#s8.28">8.28 · exclude_counter</a><a href="#s8.29">8.29 · equality_truth</a><a href="#s8.30">8.30 · truth_step</a><a href="#s8.31">8.31 · atomic_truth</a><a href="#s8.32">8.32 · atomicRoster</a><a href="#s8.32">8.32 · roster_tests</a><a href="#s8.33">8.33 · EnoughFilters</a><a href="#s8.33">8.33 · encoded_filters</a><a href="#s8.34">8.34 · semantic_density</a><a href="#s8.35">8.35 · mem_semantics</a><a href="#s8.36">8.36 · eq_semantics</a><a href="#s8.37">8.37 · forced_trans</a><a href="#s8.38">8.38 · replace_member</a><a href="#s8.38">8.38 · replace_container</a><a href="#s8.39">8.39 · no_self_forcing</a><a href="#s8.39">8.39 · no_cycle</a><a href="#s8.40">8.40 · twoNames</a><a href="#s8.40">8.40 · two_closed</a><a href="#s8.41">8.41 · reach_semantics</a><a href="#s8.42">8.42 · missed_request</a><a href="#s9.1">9.1 · Formula</a><a href="#s9.1">9.1 · exampleFormula</a><a href="#s9.2">9.2 · assign</a><a href="#s9.2">9.2 · assigned</a><a href="#s9.2">9.2 · unassigned</a><a href="#s9.2">9.2 · shadow</a><a href="#s9.3">9.3 · evaluateFormula</a><a href="#s9.3">9.3 · example_read</a><a href="#s9.4">9.4 · valueDomain</a><a href="#s9.4">9.4 · OnDomain</a><a href="#s9.4">9.4 · assign_domain</a><a href="#s9.4">9.4 · value_assign</a><a href="#s9.5">9.5 · TrueAt</a><a href="#s9.5">9.5 · exists_read</a><a href="#s9.6">9.6 · Refutes</a><a href="#s9.6">9.6 · forcesFormula</a><a href="#s9.7">9.7 · formula_persistent</a><a href="#s9.8">9.8 · decideTest</a><a href="#s9.8">9.8 · decide_dense</a><a href="#s9.9">9.9 · WitnessSet</a><a href="#s9.9">9.9 · Prepared</a><a href="#s9.10">9.10 · FormulaTruth</a><a href="#s9.10">9.10 · both_truth</a><a href="#s9.11">9.11 · neg_truth</a><a href="#s9.12">9.12 · existential_sound</a><a href="#s9.13">9.13 · existential_truth</a><a href="#s9.14">9.14 · formula_truth</a><a href="#s9.15">9.15 · Visits</a><a href="#s9.15">9.15 · numbered</a><a href="#s9.15">9.15 · visits_numbered</a><a href="#s9.16">9.16 · binderRequests</a><a href="#s9.16">9.16 · formulaRoster</a><a href="#s9.17">9.17 · visits_split</a><a href="#s9.17">9.17 · binder_prepared</a><a href="#s9.18">9.18 · visits_prepare</a><a href="#s9.19">9.19 · ReadyThrough</a><a href="#s9.19">9.19 · supply_prepared</a><a href="#s9.20">9.20 · local_compose</a><a href="#s9.20">9.20 · refutation_closed</a><a href="#s9.21">9.21 · formula_closure</a><a href="#s9.22">9.22 · formula_semantics</a><a href="#s9.23">9.23 · Free</a><a href="#s9.23">9.23 · Agrees</a><a href="#s9.23">9.23 · example_free</a><a href="#s9.24">9.24 · agree_under</a><a href="#s9.24">9.24 · agree_parts</a><a href="#s9.25">9.25 · evaluation_agrees</a><a href="#s9.26">9.26 · forcing_agrees</a><a href="#s9.27">9.27 · truth_agrees</a><a href="#s9.28">9.28 · shadow_forcing</a><a href="#s9.28">9.28 · free_matters</a><a href="#s9.29">9.29 · width</a><a href="#s9.29">9.29 · free_lt</a><a href="#s9.30">9.30 · pad</a><a href="#s9.30">9.30 · cover_prefix</a><a href="#s9.31">9.31 · represent_assignment</a><a href="#s9.31">9.31 · pad_example</a><a href="#s9.32">9.32 · Token</a><a href="#s9.32">9.32 · assemble</a><a href="#s9.32">9.32 · script</a><a href="#s9.33">9.33 · script_stack</a><a href="#s9.33">9.33 · parseScript</a><a href="#s9.33">9.33 · parse_script</a><a href="#s9.34">9.34 · sample_script</a><a href="#s9.34">9.34 · script_injective</a><a href="#s9.35">9.35 · Query</a><a href="#s9.35">9.35 · allRequests</a><a href="#s9.35">9.35 · all_prepared</a><a href="#s9.36">9.36 · UniformTruth</a><a href="#s9.36">9.36 · uniform_of_visits</a><a href="#s9.37">9.37 · UniformSupply</a><a href="#s9.37">9.37 · uniform_supply</a><a href="#s9.38">9.38 · uniform_semantics</a><a href="#s9.39">9.39 · eitherF</a><a href="#s9.39">9.39 · arrowF</a><a href="#s9.39">9.39 · everyF</a><a href="#s9.39">9.39 · either_read</a><a href="#s9.40">9.40 · arrow_read</a><a href="#s9.40">9.40 · every_read</a><a href="#s9.41">9.41 · force_double_neg</a><a href="#s9.42">9.42 · force_arrow</a><a href="#s9.43">9.43 · force_every</a><a href="#s9.44">9.44 · force_either</a><a href="#s9.45">9.45 · excluded_middle_forced</a><a href="#s9.45">9.45 · gateAssignment</a><a href="#s9.45">9.45 · split_gate</a><a href="#s9.46">9.46 · Cell</a><a href="#s9.46">9.46 · whole</a><a href="#s9.46">9.46 · point</a><a href="#s9.46">9.46 · point_apart</a><a href="#s9.46">9.46 · undecided_either</a><a href="#s10.1">10.1 · Domain</a><a href="#s10.1">10.1 · TransitiveDomain</a><a href="#s10.1">10.1 · domain_transitive</a><a href="#s10.2">10.2 · SameMembers</a><a href="#s10.2">10.2 · internal_ext</a><a href="#s10.3">10.3 · hiddenDomain</a><a href="#s10.3">10.3 · hidden_members</a><a href="#s10.4">10.4 · iffF</a><a href="#s10.4">10.4 · sameF</a><a href="#s10.4">10.4 · iff_read</a><a href="#s10.4">10.4 · same_read</a><a href="#s10.5">10.5 · extensionalityF</a><a href="#s10.5">10.5 · extensionality_read</a><a href="#s10.5">10.5 · extensionality_holds</a><a href="#s10.6">10.6 · forced_extensionality</a><a href="#s10.6">10.6 · forced_ext_encoded</a><a href="#s10.7">10.7 · empty_in_transitive</a><a href="#s10.7">10.7 · no_names</a><a href="#s10.8">10.8 · emptyF</a><a href="#s10.8">10.8 · empty_read</a><a href="#s10.8">10.8 · empty_iff</a><a href="#s10.9">10.9 · forced_empty_set</a><a href="#s10.9">10.9 · empty_not_valid</a><a href="#s10.10">10.10 · MinimalIn</a><a href="#s10.10">10.10 · internal_foundation</a><a href="#s10.11">10.11 · hasEntryF</a><a href="#s10.11">10.11 · minimalF</a><a href="#s10.11">10.11 · has_entry_read</a><a href="#s10.11">10.11 · minimal_read</a><a href="#s10.12">10.12 · foundationF</a><a href="#s10.12">10.12 · foundation_read</a><a href="#s10.12">10.12 · foundation_holds</a><a href="#s10.12">10.12 · forced_foundation</a><a href="#s10.13">10.13 · PairsInside</a><a href="#s10.13">10.13 · singleton_domain</a><a href="#s10.13">10.13 · only_leaf</a><a href="#s10.14">10.14 · pairTree</a><a href="#s10.14">10.14 · pair_value</a><a href="#s10.15">10.15 · PairClosed</a><a href="#s10.15">10.15 · domain_pairs</a><a href="#s10.15">10.15 · diagonal_pair</a><a href="#s10.16">10.16 · pairSpecF</a><a href="#s10.16">10.16 · pairingF</a><a href="#s10.16">10.16 · pair_spec_read</a><a href="#s10.16">10.16 · pairing_read</a><a href="#s10.17">10.17 · forced_pairing</a><a href="#s10.17">10.17 · leaf_fails_pairing</a><a href="#s10.18">10.18 · PathSlot</a><a href="#s10.18">10.18 · unionTree</a><a href="#s10.18">10.18 · union_forward</a><a href="#s10.19">10.19 · union_reverse</a><a href="#s10.19">10.19 · union_value</a><a href="#s10.20">10.20 · UnionsInside</a><a href="#s10.20">10.20 · domain_unions</a><a href="#s10.21">10.21 · inUnionF</a><a href="#s10.21">10.21 · unionSpecF</a><a href="#s10.21">10.21 · unionF</a><a href="#s10.21">10.21 · in_union_read</a><a href="#s10.21">10.21 · union_spec_read</a><a href="#s10.22">10.22 · union_read</a><a href="#s10.22">10.22 · forced_union</a><a href="#s10.23">10.23 · two_gates_union</a><a href="#s10.23">10.23 · missing_inner</a><a href="#s10.23a">10.23a · awayFromOrigin</a><a href="#s10.23a">10.23a · no_joint_label</a><a href="#s10.23b">10.23b · flattened_gates</a><a href="#s10.23c">10.23c · evaluated_gates</a><a href="#s10.23d">10.23d · flat_counterexample</a><a href="#s10.23e">10.23e · gate_filter_iff</a><a href="#s10.23f">10.23f · union_filter_iff</a><a href="#s10.23f">10.23f · rejected_gate_test</a><a href="#s10.24">10.24 · CutSlot</a><a href="#s10.24">10.24 · cutTree</a><a href="#s10.25">10.25 · cut_forward</a><a href="#s10.26">10.26 · cut_reverse</a><a href="#s10.27">10.27 · cut_value</a><a href="#s10.28">10.28 · Separates</a><a href="#s10.28">10.28 · domain_separation</a><a href="#s10.29">10.29 · ParametersIn</a><a href="#s10.29">10.29 · lift_parameters</a><a href="#s10.30">10.30 · CutClosed</a><a href="#s10.30">10.30 · SeparationScheme</a><a href="#s10.30">10.30 · separation_scheme</a><a href="#s10.31">10.31 · FreshPair</a><a href="#s10.31">10.31 · firstFresh</a><a href="#s10.31">10.31 · fresh_pair</a><a href="#s10.32">10.32 · fresh_updates</a><a href="#s10.33">10.33 · cutSpecF</a><a href="#s10.33">10.33 · separationF</a><a href="#s10.33">10.33 · cut_spec_read</a><a href="#s10.34">10.34 · separation_read</a><a href="#s10.35">10.35 · forced_separation</a><a href="#s10.36">10.36 · capture_changes_test</a><a href="#s10.37">10.37 · containedIn</a><a href="#s10.37">10.37 · contained_iff</a><a href="#s10.38">10.38 · trimTree</a><a href="#s10.38">10.38 · trim_value</a><a href="#s10.38">10.38 · trim_subset</a><a href="#s10.39">10.39 · powerTree</a><a href="#s10.39">10.39 · power_forward</a><a href="#s10.40">10.40 · power_reverse</a><a href="#s10.40">10.40 · PowersInside</a><a href="#s10.41">10.41 · PowerClosed</a><a href="#s10.41">10.41 · domain_powers</a><a href="#s10.42">10.42 · subsetF</a><a href="#s10.42">10.42 · powerSpecF</a><a href="#s10.42">10.42 · powerF</a><a href="#s10.42">10.42 · subset_read</a><a href="#s10.42">10.42 · power_spec_read</a><a href="#s10.43">10.43 · power_read</a><a href="#s10.43">10.43 · forced_power</a><a href="#s10.44">10.44 · finiteOrd</a><a href="#s10.44">10.44 · finiteOrd_step</a><a href="#s10.45">10.45 · finiteOrd_mem</a><a href="#s10.46">10.46 · finiteOrd_injective</a><a href="#s10.46">10.46 · finiteOrd_order</a><a href="#s10.47">10.47 · finitePart</a><a href="#s10.47">10.47 · finitePart_transitive</a><a href="#s10.47">10.47 · finitePart_values</a><a href="#s10.48">10.48 · InductiveObject</a><a href="#s10.48">10.48 · contains_ordinals</a><a href="#s10.48">10.48 · finitePart_fails</a><a href="#s10.49">10.49 · collectOrd</a><a href="#s10.49">10.49 · collectOrd_mem</a><a href="#s10.50">10.50 · collectOrd_inductive</a><a href="#s10.50">10.50 · collectOrd_least</a><a href="#s10.51">10.51 · collectOrd_off</a><a href="#s10.51">10.51 · collectOrd_iff</a><a href="#s10.52">10.52 · IsNext</a><a href="#s10.52">10.52 · next_iff</a><a href="#s10.53">10.53 · HasZero</a><a href="#s10.53">10.53 · HasSteps</a><a href="#s10.53">10.53 · zero_iff</a><a href="#s10.54">10.54 · steps_iff</a><a href="#s10.54">10.54 · internal_inductive</a><a href="#s10.55">10.55 · zeroInF</a><a href="#s10.55">10.55 · nextF</a><a href="#s10.55">10.55 · zero_in_read</a><a href="#s10.55">10.55 · next_read</a><a href="#s10.56">10.56 · stepsF</a><a href="#s10.56">10.56 · infinityF</a><a href="#s10.56">10.56 · steps_read</a><a href="#s10.56">10.56 · infinity_read</a><a href="#s10.57">10.57 · infinity_iff</a><a href="#s10.57">10.57 · finitePart_refutes</a><a href="#s10.58">10.58 · forces_infinity</a><a href="#s10.58">10.58 · infinity_from_top</a><a href="#s10.59">10.59 · Relates</a><a href="#s10.59">10.59 · SingleOn</a><a href="#s10.59">10.59 · IsImage</a><a href="#s10.60">10.60 · image_unique</a><a href="#s10.60">10.60 · image_empty</a><a href="#s10.61">10.61 · diagonal_read</a><a href="#s10.61">10.61 · diagonal_image</a><a href="#s10.62">10.62 · OutputSlot</a><a href="#s10.62">10.62 · pickOutput</a><a href="#s10.62">10.62 · picked</a><a href="#s10.63">10.63 · outputTree</a><a href="#s10.63">10.63 · selected_output</a><a href="#s10.64">10.64 · output_forward</a><a href="#s10.65">10.65 · output_slot</a><a href="#s10.66">10.66 · output_reverse</a><a href="#s10.67">10.67 · output_image</a><a href="#s10.68">10.68 · OutputClosed</a><a href="#s10.68">10.68 · ReplacementScheme</a><a href="#s10.68">10.68 · replacement_scheme</a><a href="#s10.69">10.69 · output_identity</a><a href="#s10.70">10.70 · Collects</a><a href="#s10.70">10.70 · image_collects</a><a href="#s10.71">10.71 · output_collects</a><a href="#s10.72">10.72 · collected_image</a><a href="#s10.72">10.72 · output_via_collection</a><a href="#s10.73">10.73 · allOutputs</a><a href="#s10.73">10.73 · all_relations</a><a href="#s10.73">10.73 · all_not_single</a><a href="#s10.74">10.74 · small_collection</a><a href="#s10.74">10.74 · no_all_image</a><a href="#s10.75">10.75 · collection_in_domain</a><a href="#s10.76">10.76 · swap_assign</a><a href="#s10.76">10.76 · ignore_fresh</a><a href="#s10.77">10.77 · Spare</a><a href="#s10.77">10.77 · spare_indices</a><a href="#s10.77">10.77 · relates_fresh</a><a href="#s10.78">10.78 · compareF</a><a href="#s10.78">10.78 · compare_read</a><a href="#s10.79">10.79 · saveF</a><a href="#s10.79">10.79 · save_read</a><a href="#s10.80">10.80 · atMostF</a><a href="#s10.80">10.80 · AtMost</a><a href="#s10.80">10.80 · at_most_read</a><a href="#s10.81">10.81 · singleF</a><a href="#s10.81">10.81 · single_at_read</a><a href="#s10.82">10.82 · single_read</a><a href="#s10.83">10.83 · reachesF</a><a href="#s10.83">10.83 · reaches_test</a><a href="#s10.84">10.84 · reaches_read</a><a href="#s10.85">10.85 · imageF</a><a href="#s10.85">10.85 · image_test_read</a><a href="#s10.86">10.86 · image_read</a><a href="#s10.87">10.87 · replaceF</a><a href="#s10.87">10.87 · replace_read</a><a href="#s10.88">10.88 · forced_replacement</a><a href="#s10.89">10.89 · forced_replacement_encoded</a><a href="#s10.90">10.90 · InhabitedBlocks</a><a href="#s10.90">10.90 · SeparateBlocks</a><a href="#s10.90">10.90 · Transversal</a><a href="#s10.90">10.90 · BlockChoice</a><a href="#s10.91">10.91 · empty_blocks</a><a href="#s10.91">10.91 · singleton_choice</a><a href="#s10.92">10.92 · overlapFamily</a><a href="#s10.92">10.92 · overlap_blocks</a><a href="#s10.92">10.92 · singleton_forced_in</a><a href="#s10.93">10.93 · overlap_obstruction</a><a href="#s10.94">10.94 · FirstIn</a><a href="#s10.94">10.94 · first_in_exists</a><a href="#s10.94">10.94 · first_in_unique</a><a href="#s10.95">10.95 · FirstRange</a><a href="#s10.95">10.95 · first_range_transversal</a><a href="#s10.96">10.96 · repeat_first</a><a href="#s10.96">10.96 · constant_range</a><a href="#s10.97">10.97 · missBefore</a><a href="#s10.97">10.97 · miss_read</a><a href="#s10.98">10.98 · firstTest</a><a href="#s10.98">10.98 · searchEnv</a><a href="#s10.98">10.98 · search_on</a><a href="#s10.98">10.98 · first_test_read</a><a href="#s10.99">10.99 · SearchSlot</a><a href="#s10.99">10.99 · selectTree</a><a href="#s10.99">10.99 · select_forward</a><a href="#s10.100">10.100 · value_index</a><a href="#s10.100">10.100 · select_value</a><a href="#s10.101">10.101 · blocks_covered</a><a href="#s10.101">10.101 · select_transversal</a><a href="#s10.102">10.102 · SearchClosed</a><a href="#s10.102">10.102 · domain_choice</a><a href="#s10.103">10.103 · blank_select</a><a href="#s10.104">10.104 · inhabitedF</a><a href="#s10.104">10.104 · inhabited_read</a><a href="#s10.105">10.105 · disjointF</a><a href="#s10.105">10.105 · disjoint_read</a><a href="#s10.106">10.106 · oneHitF</a><a href="#s10.106">10.106 · one_hit_read</a><a href="#s10.107">10.107 · transversalF</a><a href="#s10.107">10.107 · transversal_read</a><a href="#s10.108">10.108 · choiceF</a><a href="#s10.108">10.108 · choice_read</a><a href="#s10.109">10.109 · forced_choice</a><a href="#s10.110">10.110 · leaf_forces_choice</a><a href="#s11.1">11.1 · PartialBits</a><a href="#s11.1">11.1 · BoundedBits</a><a href="#s11.1">11.1 · RefinesBits</a><a href="#s11.1">11.1 · ReadsBits</a><a href="#s11.1">11.1 · refines_trans</a><a href="#s11.1">11.1 · read_weaker</a><a href="#s11.2">11.2 · refines_order</a><a href="#s11.2">11.2 · resolveBits</a><a href="#s11.2">11.2 · resolve_reads</a><a href="#s11.3">11.3 · bits_test</a><a href="#s11.3">11.3 · bits_cylinder</a><a href="#s11.4">11.4 · asBits</a><a href="#s11.4">11.4 · as_bits_bounded</a><a href="#s11.4">11.4 · as_bits_read</a><a href="#s11.5">11.5 · as_bits_reflect</a><a href="#s11.6">11.6 · loneBit</a><a href="#s11.6">11.6 · lone_bound</a><a href="#s11.6">11.6 · gap_at_zero</a><a href="#s11.7">11.7 · initial_refinement</a><a href="#s11.7">11.7 · as_bits_dense</a><a href="#s11.8">11.8 · JointBits</a><a href="#s11.8">11.8 · joint_bits_iff</a><a href="#s11.8">11.8 · joint_initial</a><a href="#s11.9">11.9 · sameBits</a><a href="#s11.9">11.9 · preferLeft</a><a href="#s11.9">11.9 · merge_bits</a><a href="#s11.10">11.10 · merge_bound</a><a href="#s11.10">11.10 · joint_bit_test</a><a href="#s11.10">11.10 · opposite_lone</a><a href="#s11.11">11.11 · merge_least</a><a href="#s11.11">11.11 · merge_symmetric</a><a href="#s11.12">11.12 · BitsDense</a><a href="#s11.12">11.12 · BitsHit</a><a href="#s11.12">11.12 · toStems</a><a href="#s11.12">11.12 · to_stems_dense</a><a href="#s11.13">11.13 · to_stems_hit</a><a href="#s11.13">11.13 · bits_meet</a><a href="#s11.14">11.14 · freeZero</a><a href="#s11.14">11.14 · direct_pull_fails</a><a href="#s11.15">11.15 · RecordFilter</a><a href="#s11.15">11.15 · bounded_weaker</a><a href="#s11.16">11.16 · recordsOf</a><a href="#s11.16">11.16 · records_filter</a><a href="#s11.17">11.17 · recordsDecide</a><a href="#s11.17">11.17 · records_decide_dense</a><a href="#s11.17">11.17 · TotalRecords</a><a href="#s11.17">11.17 · records_total</a><a href="#s11.18">11.18 · records_agree</a><a href="#s11.18">11.18 · realized_coordinate</a><a href="#s11.18">11.18 · records_realized</a><a href="#s11.19">11.19 · covers_initial</a><a href="#s11.20">11.20 · record_recovery</a><a href="#s11.21">11.21 · records_injective</a><a href="#s11.21">11.21 · records_representation</a><a href="#s11.22">11.22 · lone_read</a><a href="#s11.22">11.22 · cohenName</a><a href="#s11.22">11.22 · cohen_mem</a><a href="#s11.23">11.23 · cohen_eq_ones</a><a href="#s11.23">11.23 · cohen_decode</a><a href="#s11.24">11.24 · excludesBranch</a><a href="#s11.24">11.24 · excludes_dense</a><a href="#s11.24">11.24 · excludes_hit</a><a href="#s11.25">11.25 · precededBy</a><a href="#s11.25">11.25 · preceded_dense</a><a href="#s11.25">11.25 · preceded_hit</a><a href="#s11.26">11.26 · cohen_escape</a><a href="#s12.1">12.1 · ApartFamily</a><a href="#s12.1">12.1 · MaximalApart</a><a href="#s12.1">12.1 · PredenseEverywhere</a><a href="#s12.1">12.1 · maximal_of_predense</a><a href="#s12.2">12.2 · insert_apart</a><a href="#s12.2">12.2 · maximal_iff_predense</a><a href="#s12.3">12.3 · predense_global</a><a href="#s12.3">12.3 · predense_local_iff</a><a href="#s12.4">12.4 · maximal_hit</a><a href="#s12.5">12.5 · one_maximal</a><a href="#s12.5">12.5 · maximal_missed</a><a href="#s12.6">12.6 · cells_maximal</a><a href="#s12.6">12.6 · whole_maximal</a><a href="#s12.7">12.7 · cells_distinct</a><a href="#s12.7">12.7 · maximal_not_largest</a><a href="#s12.8">12.8 · Candidates</a><a href="#s12.8">12.8 · chain_candidate</a><a href="#s12.9">12.9 · extend_inside</a><a href="#s12.10">12.10 · maximal_in_dense</a><a href="#s12.10">12.10 · thin_dense</a><a href="#s12.11">12.11 · thin_local</a><a href="#s12.12">12.12 · local_unique_hit</a><a href="#s12.13">12.13 · HasCCC</a><a href="#s12.13">12.13 · ccc_countable</a><a href="#s12.13">12.13 · ccc_thin</a><a href="#s12.14">12.14 · ccc_dense_range</a><a href="#s12.15">12.15 · map_joint_iff</a><a href="#s12.15">12.15 · map_apart</a><a href="#s12.16">12.16 · ccc_source</a><a href="#s12.17">12.17 · ccc_target</a><a href="#s12.18">12.18 · ccc_change</a><a href="#s12.18">12.18 · joint_separated</a><a href="#s12.19">12.19 · BranchCell</a><a href="#s12.19">12.19 · branchPoint</a><a href="#s12.19">12.19 · branch_points</a><a href="#s12.19">12.19 · branches_not_countable</a><a href="#s12.20">12.20 · branch_cells_fail_ccc</a><a href="#s12.20">12.20 · no_dense_list</a><a href="#s12.21">12.21 · ConsistentLabels</a><a href="#s12.21">12.21 · Offers</a><a href="#s12.21">12.21 · count_offers</a><a href="#s12.22">12.22 · thin_offers</a><a href="#s12.23">12.23 · checkDecision</a><a href="#s12.23">12.23 · check_labels</a><a href="#s12.24">12.24 · offered_iff_value</a><a href="#s12.25">12.25 · CandidateValues</a><a href="#s12.25">12.25 · count_candidates</a><a href="#s12.26">12.26 · count_dependent_pairs</a><a href="#s12.27">12.27 · AllCandidates</a><a href="#s12.27">12.27 · count_all_candidates</a><a href="#s12.28">12.28 · candidate_cover</a><a href="#s12.29">12.29 · no_cover_of_uncountable</a><a href="#s12.30">12.30 · NoSmallCofinal</a><a href="#s12.30">12.30 · uniform_cofinal_gap</a></nav></details><h2>1. Finite information</h2>
 <section id="s1.1"><h3>1.1  What a finite observation decides</h3>
 <p>Imagine an infinite row of switches behind a screen. A window shows two switches, off and then on. Could the third switch be on? Could it be off? Both answers fit the observation. The point of a forcing condition is to record precisely the commitments already made.</p>
 <p>A <i>branch</i> is a function from the natural numbers to the two truth values, false for off and true for on. Positions start at zero. A <i>condition</i> is a finite list of those values. A branch fits a condition when the two agree at every position strictly below the length of the list. We call the set of fitting branches its <i>cylinder</i>. Here a set can be given by its membership predicate.</p>
@@ -7466,7 +7497,673 @@ theorem preceded_hit {U : PartialBits → Prop} {x y : Branch}
     exact ⟨g, ⟨bg, r⟩, visit⟩
   · intro i e
     apply (preceded_hit (meet i)).2
-    rw [← e, cohen_decode]</code></pre><a href="#contents">Back to contents</a></section><h2>Further reading</h2>
+    rw [← e, cohen_decode]</code></pre><a href="#contents">Back to contents</a></section>
+<h2>12. Chain conditions</h2>
+<section id="s12.1"><h3>12.1  What does maximal mean?</h3>
+<p>A filter choosing a branch can pass through at most one of two incompatible conditions. To organize many possible outcomes, collect conditions with the property that no two distinct members can share a strengthening. Such a family is called an <i>antichain</i> in forcing. Throughout this chapter incompatibility refers to the absence of a common strengthening. The order need only be a preorder.</p>
+<p>An antichain U is <i>maximal</i> when every antichain V containing U is already contained in U. It is <i>predense everywhere</i> when every condition has a common strengthening with some member of U.</p>
+<p><b>Lemma 12.1.</b> A predense antichain is maximal.</p>
+<p><b>Proof.</b> Let V be a larger antichain in the sense of inclusion. Pick p in V. Predensity gives a compatible a in U. By inclusion a also belongs to V. Two compatible members of V must be equal. Hence p equals a and belongs to U. This proves the reverse inclusion. □</p>
+<p>The witness for predensity was allowed to be weaker or stronger than p or incomparable with it. Only a common strengthening was needed.</p>
+<pre><code>def ApartFamily (U : Set P) : Prop :=
+  ∀ a ∈ U, ∀ b ∈ U, Joint a b → a = b
+
+def MaximalApart (U : Set P) : Prop :=
+  ApartFamily U ∧ ∀ V, U ⊆ V → ApartFamily V → V ⊆ U
+
+def PredenseEverywhere (U : Set P) : Prop :=
+  ∀ p : P, ∃ a ∈ U, Joint p a
+
+theorem maximal_of_predense {U : Set P}
+    (anti : ApartFamily U) (pred : PredenseEverywhere U) :
+    MaximalApart U := by
+  refine ⟨anti, ?_⟩
+  intro V sub apart p hp
+  obtain ⟨a, ha, joint⟩ := pred p
+  have e := apart p hp a (sub ha) joint
+  rwa [e]</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.2"><h3>12.2  Exercise. Inserting a missed condition</h3>
+<p><b>Problem.</b> Prove that a family is a maximal antichain exactly when it is an antichain predense everywhere. <a href="#solution-12.2">See solution</a></p>
+<p><b>Difficulty.</b> ★★★</p>
+<p><b>Conceptual hint.</b> Failure of predensity gives a condition you can attempt to insert.</p>
+<p><b>Strategy.</b> Check all pairs after insertion. Then apply maximality to the enlarged family.</p>
+<div id="solution-12.2"><p><b>Solution.</b> Suppose p is incompatible with every member of U. In the enlarged family a pair of old members satisfies the antichain test. Two occurrences of p are equal. A mixed pair cannot have a common strengthening, in either order, since interchanging the two comparisons preserves the witness.</p></div>
+<p>For maximal U, failure of predensity at q would give just this situation. The enlarged family must then lie in U, so q belongs to U. But q is compatible with itself by reflexivity. This contradicts the failure at q. <a href="#s12.1">Section 12.1</a> gives the converse. □</p>
+<pre><code>theorem insert_apart {U : Set P} (anti : ApartFamily U)
+    (miss : ∀ a ∈ U, ¬ Joint p a) :
+    ApartFamily (insert p U) := by
+  rintro a (rfl | ha) b (rfl | hb) joint
+  · rfl
+  · exact False.elim (miss b hb joint)
+  · obtain ⟨q, qa, qp⟩ := joint
+    exact False.elim (miss a ha ⟨q, qp, qa⟩)
+  · exact anti a ha b hb joint
+
+theorem maximal_iff_predense (U : Set P) :
+    MaximalApart U ↔ ApartFamily U ∧ PredenseEverywhere U := by
+  constructor
+  · intro h
+    refine ⟨h.1, ?_⟩
+    intro q
+    by_contra miss
+    have alone : ∀ a ∈ U, ¬ Joint q a :=
+      fun a ha joint =&gt; miss ⟨a, ha, joint⟩
+    have sub : U ⊆ insert q U := fun _ ha =&gt; Or.inr ha
+    have hq := h.2 _ sub (insert_apart h.1 alone) (Set.mem_insert q U)
+    exact miss ⟨q, hq, q, le_rfl, le_rfl⟩
+  · exact fun h =&gt; maximal_of_predense h.1 h.2</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.3"><h3>12.3  Predensity and the downward closure</h3>
+<p>There are two convenient ways of recognizing the second condition of <a href="#s12.2">Section 12.2</a> in earlier language. Recall that the family of refinements of U contains each condition below some element of U.</p>
+<p><b>Proposition 12.3.</b> A family is predense everywhere exactly when its family of refinements is dense. It is also equivalent to predensity below each base condition in the sense of Chapter 5.</p>
+<p><b>Proof.</b> For a given q choose a compatible a in U and a common strengthening r. The comparison with a puts r in the family of refinements. The comparison with q establishes the required progress below q. Conversely take such an r below q. Its membership in the family of refinements supplies a in U above r. Use r to witness compatibility of q and a.</p>
+<p>For the local characterization apply global predensity at the condition currently under consideration, ignoring the upper bound. In reverse use each q as its own base and apply the local assertion at q by reflexivity. □</p>
+<pre><code>theorem predense_global (U : Set P) :
+    PredenseEverywhere U ↔ DenseBelow (Refinements U) := by
+  constructor
+  · intro h q
+    obtain ⟨a, ha, r, rq, ra⟩ := h q
+    exact ⟨r, ⟨a, ha, ra⟩, rq⟩
+  · intro h q
+    obtain ⟨r, ⟨a, ha, ra⟩, rq⟩ := h q
+    exact ⟨a, ha, r, rq, ra⟩
+
+theorem predense_local_iff (U : Set P) :
+    PredenseEverywhere U ↔ ∀ q : P, PredenseAt q U :=
+  ⟨fun h _ r _ =&gt; h r, fun h q =&gt; h q q le_rfl⟩</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.4"><h3>12.4  How a filter picks an alternative</h3>
+<p><b>Theorem 12.4.</b> Let U be a maximal antichain. Suppose a filter is generic for a catalogue containing the family of refinements of U. Then exactly one member of U is accepted by the filter.</p>
+<p><b>Proof.</b> <a href="#s12.2">Section 12.2</a> gives predensity. <a href="#s12.3">Section 12.3</a> turns the family of refinements into a dense request already present in the catalogue. Relative genericity therefore supplies a hit. By the weakening argument of Chapter 5 this gives an accepted member a of U.</p>
+<p>Suppose another member b of U is accepted. Filter directedness gives an accepted common strengthening of b and a. Forgetting its acceptance leaves a witness of compatibility. Since U is an antichain, b equals a. This proves uniqueness. □</p>
+<p>Existence uses the catalogue hypothesis. Uniqueness uses just the antichain property and directedness. To see how an existence argument can fail, consider an order where even a singleton is maximal.</p>
+<pre><code>theorem maximal_hit {U : Set P} {S : Set (Set P)}
+    (maxi : MaximalApart U) (inList : Refinements U ∈ S)
+    (gen : RelativeGeneric A S) :
+    ∃! a, a ∈ U ∧ A a := by
+  have pred := ((maximal_iff_predense U).mp maxi).2
+  have visit := gen.2 _ inList ((predense_global U).mp pred)
+  obtain ⟨a, ha, au⟩ := (meets_refinements gen.1 U).mp visit
+  refine ⟨a, ⟨au, ha⟩, ?_⟩
+  rintro b ⟨bu, hb⟩
+  exact maxi.1 b bu a au (filter_joint gen.1 hb ha)</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.5"><h3>12.5  Exercise. Missing a maximal antichain</h3>
+<p><b>Problem.</b> In the ordinary natural number order let the singleton of one be U. Show that U is a maximal antichain but fails density. Find a forcing filter which misses it. <a href="#solution-12.5">See solution</a></p>
+<p><b>Difficulty.</b> ★★★</p>
+<p><b>Conceptual hint.</b> The condition zero is stronger than every natural number. Predensity allows zero as a joint witness.</p>
+<p><b>Strategy.</b> Try the upper set starting at two as a filter. Check its least member.</p>
+<div id="solution-12.5"><p><b>Solution.</b> Two elements of U both equal one. Every q has zero as a common strengthening with one. Thus <a href="#s12.1">Section 12.1</a> applies. Density would give local density below one, already contradicted in <a href="#s5.8">Section 5.8</a>.</p></div>
+<p>Take all naturals at least two. This includes two and is closed under weakening by transitivity. For two accepted naturals, two itself is an accepted common strengthening. To meet U the filter would have to accept one, which would require two to be at most one. □</p>
+<pre><code>theorem one_maximal :
+    MaximalApart ({1} : Set Nat) ∧ ¬ DenseBelow ({1} : Set Nat) := by
+  constructor
+  · apply maximal_of_predense
+    · intro a ha b hb _
+      have ea : a = 1 := ha
+      have eb : b = 1 := hb
+      exact ea.trans eb.symm
+    · intro q
+      exact ⟨1, rfl, 0, Nat.zero_le _, Nat.zero_le _⟩
+  · exact fun h =&gt; predense_only.2 (global_local h 1)
+
+theorem maximal_missed :
+    ForcingFilter (fun n : Nat =&gt; 2 ≤ n) ∧
+      ¬ Meets (fun n : Nat =&gt; 2 ≤ n) {1} := by
+  constructor
+  · refine ⟨⟨2, le_rfl⟩, fun _ _ h e =&gt; le_trans h e, ?_⟩
+    exact fun _ _ h k =&gt; ⟨2, le_rfl, h, k⟩
+  · rintro ⟨q, hq, inOne⟩
+    have e : q = 1 := inOne
+    rw [e] at hq
+    exact Nat.not_succ_le_self 1 hq</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.6"><h3>12.6  Two maximal antichains in one order</h3>
+<p>Return to the nonempty sets of Boolean values ordered by inclusion from Chapter 9. There is a condition for each singleton and a condition for the whole space. We will compare two families in this one order.</p>
+<p><b>Example 12.6.</b> Both the family of singleton points and the family whose only member is the whole space are maximal antichains.</p>
+<p><b>Proof.</b> For two compatible singleton points, take an element of their nonempty common strengthening. It equals each point label by inclusion, so the labels and hence the points agree. For predensity choose an element b of the given nonempty condition. Its singleton is itself a common strengthening with that condition. This proves maximality by <a href="#s12.1">Section 12.1</a>.</p>
+<p>In the second family all members equal the whole space. Every condition strengthens the whole space by inclusion, so we can use the condition itself for the joint witness. Apply <a href="#s12.1">Section 12.1</a> again. □</p>
+<p>In the second calculation the whole space is an element of a family of conditions. Keeping those two levels distinct prevents a misleading size comparison.</p>
+<pre><code>theorem cells_maximal : MaximalApart (Set.range point) := by
+  apply maximal_of_predense
+  · rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ ⟨r, hr, kr⟩
+    obtain ⟨c, hc⟩ := r.property
+    have u : c = a := hr hc
+    have v : c = b := kr hc
+    exact congrArg point (u.symm.trans v)
+  · intro q
+    obtain ⟨b, hb⟩ := q.property
+    refine ⟨point b, ⟨b, rfl⟩, point b, ?_, le_rfl⟩
+    intro c hc
+    have e : c = b := hc
+    rwa [e]
+
+theorem whole_maximal : MaximalApart ({whole} : Set Cell) := by
+  apply maximal_of_predense
+  · intro a ha b hb _
+    have ea : a = whole := ha
+    have eb : b = whole := hb
+    exact ea.trans eb.symm
+  · intro q
+    exact ⟨whole, rfl, q, le_rfl, Set.subset_univ _⟩</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.7"><h3>12.7  Exercise. Maximality and size</h3>
+<p><b>Problem.</b> Show that mapping every singleton point to the whole space loses information. Prove that no injection from the first antichain of <a href="#s12.6">Section 12.6</a> to the second exists. <a href="#solution-12.7">See solution</a></p>
+<p><b>Difficulty.</b> ★★</p>
+<p><b>Conceptual hint.</b> We compare families of conditions, so the codomain of the second map has exactly one member.</p>
+<p><b>Strategy.</b> Use the incompatibility of the two points to distinguish the domain elements. Compare the values of any proposed map by their underlying conditions.</p>
+<div id="solution-12.7"><p><b>Solution.</b> If the two singleton points were equal, reflexivity would witness their compatibility, contrary to the two-point example in Chapter 9. Thus they also give distinct elements of the first family. The constant map identifies them. More generally, every map to the singleton family sends each of the two points to a member with underlying condition the whole space. Subtype extensionality makes the images equal. Injectivity would force the original points to coincide. □</p></div>
+<pre><code>theorem cells_distinct : point false ≠ point true := by
+  intro e
+  apply point_apart
+  rw [e]
+  exact ⟨_, le_rfl, le_rfl⟩
+
+theorem maximal_not_largest :
+    ¬ Function.Injective (fun _ : Set.range point =&gt; whole) ∧
+      ¬ ∃ e : Set.range point → ({whole} : Set Cell), Function.Injective e := by
+  let a : Set.range point := ⟨point false, false, rfl⟩
+  let b : Set.range point := ⟨point true, true, rfl⟩
+  have ne : a ≠ b := fun h =&gt; cells_distinct (congrArg Subtype.val h)
+  constructor
+  · exact fun h =&gt; ne (h (show (fun _ : Set.range point =&gt; whole) a =
+        (fun _ : Set.range point =&gt; whole) b from rfl))
+  · rintro ⟨e, inj⟩
+    apply ne
+    apply inj
+    apply Subtype.ext
+    have f : (e a).val = whole := (e a).property
+    have g : (e b).val = whole := (e b).property
+    exact f.trans g.symm</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.8"><h3>12.8  Chains of antichains</h3>
+<p>A dense family of conditions may list many redundant possibilities. We want to retain an incompatible selection while leaving every condition compatible with some selected member.</p>
+<p>For a fixed family U take as <i>candidates</i> the antichains contained in U. Order candidates by inclusion. Here a <i>chain</i> is a collection of candidates such that every two are comparable by inclusion. Conditions inside one candidate and candidates inside one chain are therefore subject to quite different tests.</p>
+<p><b>Lemma 12.8.</b> The union of any chain of candidates is an upper bound which is itself a candidate.</p>
+<p><b>Proof.</b> Each element of the union lies in some candidate and hence in U. Given compatible a and b in the union, obtain candidates V and W containing them respectively. If V lies in W, both elements lie in W and are equal. Otherwise W lies in V and the same conclusion follows there. Thus the union is an antichain. Every member of a candidate in the chain belongs to the union with that candidate as witness. This proves the upper bound. The proof also accepts the empty chain. □</p>
+<pre><code>def Candidates (U : Set P) : Set (Set P) :=
+  {V | V ⊆ U ∧ ApartFamily V}
+
+theorem chain_candidate {U : Set P} {c : Set (Set P)}
+    (sub : c ⊆ Candidates U) (chain : IsChain (· ⊆ ·) c) :
+    ⋃₀ c ∈ Candidates U ∧ ∀ V ∈ c, V ⊆ ⋃₀ c := by
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · intro p hp
+    obtain ⟨V, hv, pv⟩ := Set.mem_sUnion.mp hp
+    exact (sub hv).1 pv
+  · intro a ha b hb joint
+    obtain ⟨V, hv, av⟩ := Set.mem_sUnion.mp ha
+    obtain ⟨W, hw, bw⟩ := Set.mem_sUnion.mp hb
+    rcases chain.total hv hw with vw | wv
+    · exact (sub hw).2 a (vw av) b bw joint
+    · exact (sub hv).2 a av b (wv bw) joint
+  · intro V hv p hp
+    exact Set.mem_sUnion.mpr ⟨V, hv, hp⟩</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.9"><h3>12.9  Extending a prescribed selection</h3>
+<p><b>Theorem 12.9.</b> If the antichain V lies in U there is an antichain W between them such that each member of U is compatible with a member of W.</p>
+<p><b>Proof.</b> We use the inclusion form of Zorn&#x27;s lemma. For a family of sets with an upper bound in the family for each nonempty chain, any specified member lies in a maximal one. Apply this to the candidates of <a href="#s12.8">Section 12.8</a>, starting at V. The union calculation supplies the required bound. Obtain W containing V which is an antichain in U and is maximal among such candidates.</p>
+<p>Suppose some p in U misses W in the sense that it is incompatible with every member of W. Insert p as in <a href="#s12.2">Section 12.2</a>. The enlarged family remains in U and is still an antichain. By maximality it is contained in W. Then p belongs to W and is compatible with itself, contrary to the choice of p. □</p>
+<p>This use of Zorn&#x27;s lemma takes place in the ambient theory. It makes no claim that W belongs to a separately specified domain of sets.</p>
+<pre><code>theorem extend_inside {U V : Set P} (sub : V ⊆ U) (apart : ApartFamily V) :
+    ∃ W, V ⊆ W ∧ W ⊆ U ∧ ApartFamily W ∧
+      ∀ p ∈ U, ∃ a ∈ W, Joint p a := by
+  have bound : ∀ c ⊆ Candidates U, IsChain (· ⊆ ·) c → c.Nonempty →
+      ∃ B ∈ Candidates U, ∀ D ∈ c, D ⊆ B :=
+    fun c h t _ =&gt; ⟨⋃₀ c, chain_candidate h t⟩
+  obtain ⟨W, vw, h, maximal⟩ :=
+    zorn_subset_nonempty (Candidates U) bound V ⟨sub, apart⟩
+  refine ⟨W, vw, h.1, h.2, ?_⟩
+  intro p hp
+  by_contra miss
+  have alone : ∀ a ∈ W, ¬ Joint p a :=
+    fun a ha j =&gt; miss ⟨a, ha, j⟩
+  have ok : insert p W ∈ Candidates U := by
+    refine ⟨?_, insert_apart h.2 alone⟩
+    rintro a (rfl | ha)
+    · exact hp
+    · exact h.1 ha
+  have le : W ⊆ insert p W := fun _ ha =&gt; Or.inr ha
+  exact miss ⟨p, maximal ok le (Set.mem_insert p W), p, le_rfl, le_rfl⟩</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.10"><h3>12.10  Exercise. Thinning a dense family</h3>
+<p><b>Problem.</b> Suppose U is dense and V is an antichain in U. Extend V to an antichain inside U which is maximal in the whole order. Deduce the result when no initial selection is given. <a href="#solution-12.10">See solution</a></p>
+<p><b>Difficulty.</b> ★★★</p>
+<p><b>Conceptual hint.</b> Maximality inside U is only an intermediate step. Reach U from an arbitrary condition.</p>
+<p><b>Strategy.</b> Use <a href="#s12.9">Section 12.9</a>. Record the two comparisons when passing from compatibility with a refinement to compatibility with the starting point.</p>
+<div id="solution-12.10"><p><b>Solution.</b> Take W as in <a href="#s12.9">Section 12.9</a>. Starting at p choose q in U below p by density. Take a in W and r below both q and a. By transitivity r is also below p. Thus W is predense everywhere, and since it is an antichain <a href="#s12.1">Section 12.1</a> makes it maximal. For the unseeded assertion start at the empty family. Its antichain test cannot have a first input, and the family is contained in U. Discard its inclusion in W from the conclusion. □</p></div>
+<pre><code>theorem maximal_in_dense {U V : Set P} (dense : DenseBelow U)
+    (sub : V ⊆ U) (apart : ApartFamily V) :
+    ∃ W, V ⊆ W ∧ W ⊆ U ∧ MaximalApart W := by
+  obtain ⟨W, vw, wu, anti, reach⟩ := extend_inside sub apart
+  refine ⟨W, vw, wu, maximal_of_predense anti ?_⟩
+  intro p
+  obtain ⟨q, hq, qp⟩ := dense p
+  obtain ⟨a, ha, r, rq, ra⟩ := reach q hq
+  exact ⟨a, ha, r, le_trans rq qp, ra⟩
+
+theorem thin_dense {U : Set P} (dense : DenseBelow U) :
+    ∃ W, W ⊆ U ∧ MaximalApart W := by
+  have vac : ApartFamily (∅ : Set P) :=
+    fun _ h =&gt; False.elim h
+  obtain ⟨W, _, sub, maxW⟩ := maximal_in_dense dense (Set.empty_subset U) vac
+  exact ⟨W, sub, maxW⟩</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.11"><h3>12.11  Localizing the construction</h3>
+<p>Suppose U supplies refinements only for conditions below a fixed p. We want each selected alternative to strengthen p as well as belong to U.</p>
+<p><b>Lemma 12.11.</b> If U is dense below p, it contains an antichain W whose members are below p and which is predense at p.</p>
+<p><b>Proof.</b> Restrict U to those members below p and apply <a href="#s12.9">Section 12.9</a> to the restricted family starting at the empty antichain. The two inclusions we need for members of W are the two parts of belonging to the restricted family.</p>
+<p>Now take q below p. Local density gives r in U below q. Transitivity gives r below p, so r belongs to the restricted family. By the choice of W some a in W has a common strengthening t with r. Since t is below r and r is below q, we have t below q. Its other comparison with a is unchanged. This witnesses predensity at p. □</p>
+<p>No assertion about a condition incompatible with p was needed.</p>
+<pre><code>theorem thin_local {U : Set P} (d : LocalDense p U) :
+    ∃ W, W ⊆ U ∧ (∀ a ∈ W, a ≤ p) ∧ ApartFamily W ∧ PredenseAt p W := by
+  let V := {q ∈ U | q ≤ p}
+  have vac : ApartFamily (∅ : Set P) :=
+    fun _ h =&gt; False.elim h
+  obtain ⟨W, _, sub, anti, reach⟩ := extend_inside (Set.empty_subset V) vac
+  refine ⟨W, fun _ h =&gt; (sub h).1, fun _ h =&gt; (sub h).2, anti, ?_⟩
+  intro q qp
+  obtain ⟨r, hr, rq⟩ := d q qp
+  obtain ⟨a, ha, t, tr, ta⟩ := reach r ⟨hr, le_trans rq qp⟩
+  exact ⟨a, ha, t, le_trans tr rq, ta⟩</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.12"><h3>12.12  Exercise. One alternative below a base</h3>
+<p><b>Problem.</b> Suppose U is an antichain predense at p. A relatively generic filter accepts p and its catalogue includes the escape request for p and the refinements of U. Show that exactly one member of U is accepted. <a href="#solution-12.12">See solution</a></p>
+<p><b>Difficulty.</b> ★★★★</p>
+<p><b>Conceptual hint.</b> Acceptance of p rules out the incompatible alternative in the escape request.</p>
+<p><b>Strategy.</b> Convert local predensity to local density of the refinements. Apply the escape test of Chapter 5 and then use weakening.</p>
+<div id="solution-12.12"><p><b>Solution.</b> By the predensity test the refinements are dense below p. The escape test makes the listed request dense globally. Relative genericity supplies a hit. Since p is accepted, directedness excludes escape by incompatibility. Thus the filter meets the refinements, and by weakening it meets U. For any two accepted members of U the filter gives a common strengthening. The antichain test identifies them, proving uniqueness. □</p></div>
+<pre><code>theorem local_unique_hit {U : Set P} {S : Set (Set P)}
+    (anti : ApartFamily U) (pred : PredenseAt p U)
+    (gen : RelativeGeneric A S) (hp : A p)
+    (listed : EscapeSet p (Refinements U) ∈ S) :
+    ∃! a, a ∈ U ∧ A a := by
+  have d := (predense_test p U).mp pred
+  have visit := gen.2 _ listed ((escape_test p (Refinements U)).mpr d)
+  have meet := (no_escape gen.1 hp _).mp visit
+  obtain ⟨a, ha, au⟩ := (meets_refinements gen.1 U).mp meet
+  refine ⟨a, ⟨au, ha⟩, ?_⟩
+  rintro b ⟨bu, hb⟩
+  exact anti _ bu _ au (filter_joint gen.1 hb ha)</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.13"><h3>12.13  The countable chain condition</h3>
+<p>Recall that a type is <i>countable</i> if there exists an injection from it into the natural numbers. A set is viewed here as the type of its elements. This convention includes finite sets and requires no default element. We use Mathlib&#x27;s Countable class.</p>
+<p>An order has the <i>countable chain condition</i>, often abbreviated ccc, when every forcing antichain is countable. Despite the historical name, the definition quantifies over mutually incompatible alternatives.</p>
+<p><b>Example.</b> A countable order has the ccc. The map from an element of an antichain to its underlying condition is injective by subtype extensionality. An injection into a countable type makes the source countable by composition with a numbering.</p>
+<p><b>Corollary 12.13.</b> In an order with the ccc each dense family contains a countable maximal antichain.</p>
+<p><b>Proof.</b> Thin the family by <a href="#s12.10">Section 12.10</a>. Apply the ccc to the antichain part of the resulting maximality statement. Keep both its inclusion in the original dense family and its maximality. □</p>
+<pre><code>def HasCCC (P : Type) [Preorder P] : Prop :=
+  ∀ U : Set P, ApartFamily U → Countable U
+
+theorem ccc_countable [Countable P] : HasCCC P := by
+  intro U _
+  exact (show Function.Injective (fun a : U =&gt; (a : P)) from
+    fun _ _ h =&gt; Subtype.ext h).countable
+
+theorem ccc_thin (ccc : HasCCC P) {U : Set P} (d : DenseBelow U) :
+    ∃ W, W ⊆ U ∧ MaximalApart W ∧ Countable W := by
+  obtain ⟨W, sub, maxi⟩ := thin_dense d
+  exact ⟨W, sub, maxi, ccc W maxi.1⟩</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.14"><h3>12.14  A countable dense range suffices</h3>
+<p>The countability of the entire order is more information than the preceding argument needs. Suppose we have a list of conditions indexed by a countable type, with some listed condition below each given one. Repeated entries are allowed.</p>
+<p><b>Theorem 12.14.</b> An order with such a dense range has the ccc.</p>
+<p><b>Proof.</b> Fix an antichain U. For every member u of U choose an index whose listed condition lies below u. This gives a function from the type of members of U to the index type. The associated comparison is the specification of the chosen index.</p>
+<p>Suppose two members receive equal indices. Replacing one index by the other puts the same listed condition below both members. They are compatible. The antichain property gives equality of their underlying conditions. Subtype extensionality identifies the members of U. We have constructed the required injection into a countable type. □</p>
+<p>This is a use of external choice. The injection need not be computable from a presentation of U.</p>
+<pre><code>theorem ccc_dense_range [Countable I]
+    (j : I → P) (dense : ∀ p, ∃ i, j i ≤ p) : HasCCC P := by
+  intro U anti
+  let tag (u : U) := Classical.choose (dense u.val)
+  have spec (u : U) : j (tag u) ≤ u.val := Classical.choose_spec (dense u.val)
+  have inj : Function.Injective tag := by
+    intro u v e
+    apply Subtype.ext
+    have le := spec u
+    rw [e] at le
+    exact anti _ u.property _ v.property ⟨_, le, spec v⟩
+  exact inj.countable</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.15"><h3>12.15  Transporting compatibility</h3>
+<p>Consider a dense map j as in <a href="#s5.9">Section 5.9</a>. It preserves and reflects the comparison of two source conditions, and every target condition has a member of its range below it.</p>
+<p><b>Lemma 12.15.</b> Two images are compatible exactly when the original conditions are compatible. The image of an antichain is an antichain.</p>
+<p><b>Proof.</b> For a common strengthening p of the images, choose q with image below p. By transitivity its image strengthens both images. Reflect these two comparisons to obtain a source witness. In the reverse direction apply j to the source witness and preserve both comparisons.</p>
+<p>Now take compatible members of the image of an antichain. Choose source representatives belonging to the antichain. By the first part they are compatible, so they coincide. Applying j to this equality proves equality of the image members. □</p>
+<p>Reflection needed the density clause because the original target witness need not have been an image.</p>
+<pre><code>theorem map_joint_iff {j : Q → P} (d : DenseMap j) (a b : Q) :
+    Joint (j a) (j b) ↔ Joint a b := by
+  constructor
+  · rintro ⟨p, pa, pb⟩
+    obtain ⟨q, qp⟩ := d.2 p
+    exact ⟨q, (d.1 _ _).mp (le_trans qp pa),
+      (d.1 _ _).mp (le_trans qp pb)⟩
+  · rintro ⟨q, qa, qb⟩
+    exact ⟨j q, (d.1 _ _).mpr qa, (d.1 _ _).mpr qb⟩
+
+theorem map_apart {j : Q → P} (d : DenseMap j)
+    {U : Set Q} (anti : ApartFamily U) : ApartFamily (j &#x27;&#x27; U) := by
+  rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ joint
+  exact congrArg j (anti a ha b hb ((map_joint_iff d a b).mp joint))</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.16"><h3>12.16  Exercise. Countability back to the source</h3>
+<p><b>Problem.</b> Suppose j is a dense map from Q to P and P has the ccc. Prove that Q has the ccc without adding an injectivity hypothesis on j. <a href="#solution-12.16">See solution</a></p>
+<p><b>Difficulty.</b> ★★★★</p>
+<p><b>Conceptual hint.</b> It suffices to prove injectivity on one antichain at a time.</p>
+<p><b>Strategy.</b> Give the codomain of the restricted map as the type of members of the image. Test equality of two images by compatibility.</p>
+<div id="solution-12.16"><p><b>Solution.</b> Take an antichain U in Q. Its image is an antichain by <a href="#s12.15">Section 12.15</a> and hence is countable in P. Send each member of U to its image with the original member as evidence of image membership. Equality in the new codomain gives equality of the underlying images. They are therefore compatible by reflexivity. Reflect compatibility by <a href="#s12.15">Section 12.15</a>. The source antichain gives equality, lifted to the subtype by extensionality. This is the desired injection into a countable type. □</p></div>
+<pre><code>theorem ccc_source {j : Q → P} (d : DenseMap j) (ccc : HasCCC P) :
+    HasCCC Q := by
+  intro U anti
+  have count := ccc _ (map_apart d anti)
+  let send : U → (j &#x27;&#x27; U) := fun a =&gt; ⟨j a, a, a.property, rfl⟩
+  have inj : Function.Injective send := by
+    intro a b e
+    have eq : j a = j b := congrArg Subtype.val e
+    apply Subtype.ext
+    apply anti _ a.property _ b.property
+    apply (map_joint_iff d _ _).mp
+    rw [eq]
+    exact ⟨_, le_rfl, le_rfl⟩
+  exact inj.countable</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.17"><h3>12.17  Countability forward to the target</h3>
+<p><b>Theorem 12.17.</b> Suppose j is a dense map from Q to P and Q has the ccc. Then P has the ccc.</p>
+<p><b>Proof.</b> For each member u of a target antichain U choose a source condition whose image is below u. Suppose the choices for a and b are compatible. By <a href="#s12.15">Section 12.15</a> their images are compatible. A common strengthening remains below a and b by the two choice comparisons. Thus a and b coincide in U.</p>
+<p>The range of the choices is an antichain. Indeed, take representatives for two compatible choices. By the preceding implication the representatives coincide, so the choices are equal. Apply the ccc in Q to this range.</p>
+<p>Finally map U into the range by the chosen function. Equal choices are compatible by reflexivity. Our first implication identifies the inputs, so the map is injective. This proves countability of U. □</p>
+<pre><code>theorem ccc_target {j : Q → P} (d : DenseMap j) (ccc : HasCCC Q) :
+    HasCCC P := by
+  intro U anti
+  let pick (u : U) := Classical.choose (d.2 u.val)
+  have spec (u : U) : j (pick u) ≤ u.val := Classical.choose_spec (d.2 u.val)
+  have recover (a b : U) (joint : Joint (pick a) (pick b)) : a = b := by
+    obtain ⟨r, ra, rb⟩ := (map_joint_iff d _ _).mpr joint
+    exact Subtype.ext (anti _ a.property _ b.property
+      ⟨r, le_trans ra (spec a), le_trans rb (spec b)⟩)
+  have apart : ApartFamily (Set.range pick) := by
+    rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ joint
+    exact congrArg pick (recover a b joint)
+  have count := ccc _ apart
+  let send : U → Set.range pick := fun a =&gt; ⟨pick a, a, rfl⟩
+  have inj : Function.Injective send := by
+    intro a b e
+    apply recover
+    rw [show pick a = pick b from congrArg Subtype.val e]
+    exact ⟨_, le_rfl, le_rfl⟩
+  exact inj.countable</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.18"><h3>12.18  Exercise. Countable alternatives for Cohen forcing</h3>
+<p><b>Problem.</b> Summarize the two directions of transfer for a dense map. Apply the underlying idea directly to a family of bounded partial records whose distinct members are incompatible. <a href="#solution-12.18">See solution</a></p>
+<p><b>Difficulty.</b> ★★★★</p>
+<p><b>Conceptual hint.</b> The type of all optional functions in Chapter 11 contains unbounded records. Use the given bound for each member of the family.</p>
+<p><b>Strategy.</b> Choose refining lists from <a href="#s11.7">Section 11.7</a>. A shared list gives a joint witness in the sense of <a href="#s11.8">Section 11.8</a>.</p>
+<div id="solution-12.18"><p><b>Solution.</b> <a href="#s12.17">Section 12.17</a> takes the ccc to the target, and <a href="#s12.16">Section 12.16</a> brings it back. For the record family choose, for each member, a list whose record refines it. If two lists chosen this way agree, the corresponding list record is bounded and refines both inputs. They coincide by incompatibility of distinct members. Thus the family injects into lists of Boolean values, a countable type, proving the claim. □</p></div>
+<pre><code>theorem ccc_change {j : Q → P} (d : DenseMap j) :
+    HasCCC Q ↔ HasCCC P := ⟨ccc_target d, ccc_source d⟩
+
+theorem joint_separated {U : Set PartialBits}
+    (bounded : ∀ f ∈ U, BoundedBits f)
+    (anti : ∀ f ∈ U, ∀ g ∈ U, JointBits f g → f = g) : Countable U := by
+  let pick (u : U) := Classical.choose (as_bits_dense (bounded _ u.property))
+  have spec (u : U) : RefinesBits (asBits (pick u)) u.val :=
+    Classical.choose_spec (as_bits_dense (bounded _ u.property))
+  have inj : Function.Injective pick := by
+    intro a b eq
+    apply Subtype.ext
+    have h := spec a
+    rw [eq] at h
+    exact anti _ a.property _ b.property
+      ⟨_, as_bits_bounded (pick b), h, spec b⟩
+  exact inj.countable</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.19"><h3>12.19  An order with too many alternatives</h3>
+<p>Take all nonempty sets of branches, ordered by inclusion. For each branch x there is a singleton condition with x as its distinguished element. This repeats the idea of <a href="#s12.6">Section 12.6</a> with a different set of points.</p>
+<p><b>Lemma 12.19.</b> The singleton conditions form an antichain. The type of branches is uncountable.</p>
+<p><b>Proof.</b> If the singletons of x and y have a common strengthening, take a branch b from it. Both inclusions hold, so b equals x and b equals y. Hence x equals y and their singleton conditions agree.</p>
+<p>For the second assertion suppose branches were countable. This type is inhabited, for example by the branch constantly false. The enumeration theorem for inhabited countable types would give a surjection from the naturals onto the branches. <a href="#s2.8">Section 2.8</a> excludes exactly this surjection. □</p>
+<p>We still need to relate the size of the type of branches to the size of the antichain. An image description alone would not justify equality of sizes.</p>
+<pre><code>abbrev BranchCell := {s : Set Branch // s.Nonempty}
+
+def branchPoint (x : Branch) : BranchCell := ⟨{x}, x, rfl⟩
+
+theorem branch_points : ApartFamily (Set.range branchPoint) := by
+  rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ ⟨r, rx, ry⟩
+  obtain ⟨b, hb⟩ := r.property
+  have e : b = x := rx hb
+  have f : b = y := ry hb
+  exact congrArg branchPoint (e.symm.trans f)
+
+theorem branches_not_countable : ¬ Countable Branch := by
+  intro h
+  obtain ⟨s, onto⟩ := exists_surjective_nat Branch
+  exact no_enumeration s onto</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.20"><h3>12.20  Exercise. No countable dense list</h3>
+<p><b>Problem.</b> Show that the order of <a href="#s12.19">Section 12.19</a> fails the ccc and deduce that there is no sequence of conditions dense in it. <a href="#solution-12.20">See solution</a></p>
+<p><b>Difficulty.</b> ★★★</p>
+<p><b>Conceptual hint.</b> A singleton retains its generating point, even after it is placed in the range of the singleton map.</p>
+<p><b>Strategy.</b> Convert a hypothetical ccc into countability of the family of singletons. Build an injection into that family and use <a href="#s12.14">Section 12.14</a>.</p>
+<div id="solution-12.20"><p><b>Solution.</b> Under the ccc, <a href="#s12.19">Section 12.19</a> makes the range of the singleton map countable. Send each branch to its singleton viewed as a member of this range. Equal images have equal underlying conditions. The first branch belongs to its own singleton and hence to the second singleton, forcing equality of the branches. This injection contradicts uncountability from <a href="#s12.19">Section 12.19</a>. A dense sequence would give the ccc by <a href="#s12.14">Section 12.14</a> with natural indices and hence the same contradiction. □</p></div>
+<pre><code>theorem branch_cells_fail_ccc : ¬ HasCCC BranchCell := by
+  intro h
+  have count := h _ branch_points
+  let send : Branch → Set.range branchPoint := fun x =&gt; ⟨_, x, rfl⟩
+  have inj : Function.Injective send := by
+    intro x y e
+    have eq : branchPoint x = branchPoint y := congrArg Subtype.val e
+    have mem : x ∈ (branchPoint x).val := rfl
+    rw [eq] at mem
+    exact mem
+  exact branches_not_countable inj.countable
+
+theorem no_dense_list (s : Nat → BranchCell) :
+    ¬ ∀ p, ∃ i, s i ≤ p :=
+  fun dense =&gt; branch_cells_fail_ccc (ccc_dense_range s dense)</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.21"><h3>12.21  Counting possible answers</h3>
+<p>Suppose a condition can offer a label. All we require of this relation is <i>consistency</i>: labels offered by compatible conditions must coincide. An <i>offered</i> label is one that some condition offers. There is no density assumption on conditions offering labels.</p>
+<p><b>Lemma 12.21.</b> Under the ccc the set of offered labels is countable.</p>
+<p><b>Proof.</b> Choose one offering condition per offered label. If two chosen conditions are compatible, consistency identifies the two labels. This makes the range of the choices an antichain. Indeed, compatible members arise from equal labels, so the choices agree. The ccc counts this range.</p>
+<p>Map each label into that range by its choice. If two choices agree, they are compatible by reflexivity. The first observation identifies the labels. Hence the map is injective and its source is countable. □</p>
+<p>The label type may live in a larger universe than the conditions. The proof only counts the labels actually offered.</p>
+<pre><code>def ConsistentLabels (D : P → Y → Prop) : Prop :=
+  ∀ p q x y, D p x → D q y → Joint p q → x = y
+
+def Offers (D : P → Y → Prop) : Set Y :=
+  {x | ∃ p, D p x}
+
+theorem count_offers (ccc : HasCCC P) {D : P → Y → Prop}
+    (ok : ConsistentLabels D) : Countable (Offers D) := by
+  let pick (x : Offers D) := Classical.choose (show ∃ p, D p x.val from x.property)
+  have spec (x : Offers D) : D (pick x) x.val :=
+    Classical.choose_spec (show ∃ p, D p x.val from x.property)
+  have recover (x y : Offers D) (h : Joint (pick x) (pick y)) : x = y :=
+    Subtype.ext (ok _ _ _ _ (spec x) (spec y) h)
+  have apart : ApartFamily (Set.range pick) := by
+    rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ h
+    exact congrArg pick (recover x y h)
+  have small := ccc _ apart
+  let send : Offers D → Set.range pick := fun x =&gt; ⟨_, x, rfl⟩
+  have inj : Function.Injective send := by
+    intro x y e
+    apply recover
+    rw [show pick x = pick y from congrArg Subtype.val e]
+    exact ⟨_, le_rfl, le_rfl⟩
+  exact inj.countable</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.22"><h3>12.22  Exercise. Start with the conditions instead</h3>
+<p><b>Problem.</b> Obtain a countable antichain of offering conditions with a label function whose range is exactly the set of offered labels. Use consistency and the ccc. <a href="#solution-12.22">See solution</a></p>
+<p><b>Difficulty.</b> ★★★★</p>
+<p><b>Conceptual hint.</b> Work inside the family of conditions making some offer. It may fail density.</p>
+<p><b>Strategy.</b> Use <a href="#s12.9">Section 12.9</a> with the empty seed. Choose labels only after thinning. Compare a given offer with a compatible retained one.</p>
+<div id="solution-12.22"><p><b>Solution.</b> Thin the offering family to an antichain W compatible with every member of that family. The ccc counts W. For each of its members choose a label it offers. Every value of this function is offered by its input. Conversely, for a given offer at p take a compatible member of W. Consistency equates its chosen label with the given one. This proves range equality, including the case of no offers. □</p></div>
+<pre><code>theorem thin_offers (ccc : HasCCC P) {D : P → Y → Prop}
+    (ok : ConsistentLabels D) :
+    ∃ W : Set P, ApartFamily W ∧ Countable W ∧
+      ∃ read : W → Y, (∀ a, D a.val (read a)) ∧ Set.range read = Offers D := by
+  let U := {p | ∃ x, D p x}
+  have vac : ApartFamily (∅ : Set P) := fun _ h =&gt; False.elim h
+  obtain ⟨W, _, sub, apart, cover⟩ := extend_inside (Set.empty_subset U) vac
+  have gives (a : W) : ∃ x, D a.val x := sub a.property
+  let read (a : W) := Classical.choose (gives a)
+  have spec (a : W) : D a.val (read a) := Classical.choose_spec (gives a)
+  refine ⟨W, apart, ccc _ apart, read, spec, ?_⟩
+  ext x
+  constructor
+  · rintro ⟨a, rfl⟩
+    exact ⟨_, spec a⟩
+  · rintro ⟨p, hp⟩
+    obtain ⟨a, ha, joint⟩ := cover p ⟨x, hp⟩
+    exact ⟨⟨a, ha⟩, (ok p a x _ hp (spec ⟨a, ha⟩) joint).symm⟩</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.23"><h3>12.23  When a name is decided as a check value</h3>
+<p>Fix a greatest condition b and a name t in a family T closed under children. Assume that through every condition there is a filter generic for the atomic tests of T. Say that q offers z if the check name for z with guard b belongs to T and q forces t equal to that check name.</p>
+<p><b>Proposition 12.23.</b> These labels are consistent.</p>
+<p><b>Proof.</b> Given offers of x and y at compatible conditions p and q, choose a common strengthening r. Choose an atomic generic filter through r. Weakening puts p and q in it. The greatest condition b belongs to it as well.</p>
+<p>By atomic truth the value of t equals that of the check name for x, and also that of the check name for y. The admission clauses ensure that both comparisons fall within the scope of the truth theorem. Evaluate the check names using acceptance of b. The two equalities with the same value of t give x equal to y. □</p>
+<pre><code>def checkDecision (T : Set (NameTree P)) (b : P) (t : NameTree P)
+    (q : P) (z : ZFSet.{0}) : Prop :=
+  checkName b z ∈ T ∧ ForcedEq q t (checkName b z)
+
+theorem check_labels {b : P} (top : ∀ q, q ≤ b)
+    (closed : ClosedNames T) (enough : EnoughFilters T) (ht : t ∈ T) :
+    ConsistentLabels (checkDecision T b t) := by
+  rintro p q x y ⟨hx, fx⟩ ⟨hy, fy⟩ ⟨r, rp, rq⟩
+  obtain ⟨B, gen, hr⟩ := enough r
+  have hp := gen.1.2.1 p r hr rp
+  have hq := gen.1.2.1 q r hr rq
+  have hb := greatest_active gen.1 top
+  have ex := (atomic_truth closed gen ht hx).2.mp ⟨p, hp, fx⟩
+  have ey := (atomic_truth closed gen ht hy).2.mp ⟨q, hq, fy⟩
+  rw [check_eval hb] at ex ey
+  exact ex.symm.trans ey</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.24"><h3>12.24  Exercise. Which values are being counted?</h3>
+<p><b>Problem.</b> Under the hypotheses of <a href="#s12.23">Section 12.23</a>, characterize the offered labels exactly using values of t in atomic generic filters. Track the admission condition in both directions. <a href="#solution-12.24">See solution</a></p>
+<p><b>Difficulty.</b> ★★★</p>
+<p><b>Conceptual hint.</b> Equality to a proposed check value involves both the check name and the given name.</p>
+<p><b>Strategy.</b> Use existence of filters for the direction starting at a condition and the truth lemma in reverse for the direction starting at a filter.</p>
+<div id="solution-12.24"><p><b>Solution.</b> A label z offered at p has its check name admitted. Choose an atomic generic filter through p. Atomic truth and the active greatest guard show that the value of t is z. Conversely suppose the check name is admitted and t takes value z at such a filter. The check name also takes value z. The reverse direction of atomic truth gives an accepted condition forcing equality. With admission this supplies an offer, even after forgetting acceptance. □</p></div>
+<pre><code>theorem offered_iff_value {b : P} (top : ∀ q, q ≤ b)
+    (closed : ClosedNames T) (enough : EnoughFilters T) (ht : t ∈ T)
+    (z : ZFSet.{0}) :
+    z ∈ Offers (checkDecision T b t) ↔
+      checkName b z ∈ T ∧
+        ∃ B, RelativeGeneric B (AtomicTests T) ∧ value B t = z := by
+  constructor
+  · rintro ⟨p, hz, eq⟩
+    obtain ⟨B, gen, hp⟩ := enough p
+    have e := (atomic_truth closed gen ht hz).2.mp ⟨p, hp, eq⟩
+    exact ⟨hz, B, gen, e.trans (check_eval (greatest_active gen.1 top) z)⟩
+  · rintro ⟨hz, B, gen, e⟩
+    have c := check_eval (greatest_active gen.1 top) z
+    obtain ⟨p, _, eq⟩ := (atomic_truth closed gen ht hz).2.mpr (e.trans c.symm)
+    exact ⟨p, hz, eq⟩</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.25"><h3>12.25  Countably many admitted check values</h3>
+<p>Call z a <i>candidate value</i> of t when the check name for z is admitted and some filter generic for the atomic tests of T gives t the value z. This definition mentions no particular deciding condition.</p>
+<p><b>Theorem 12.25.</b> Suppose b is greatest, T contains t and is closed under children, and the order has the ccc. Assume the supply of atomic generic filters through each condition. Then the candidate values of t form a countable set.</p>
+<p><b>Proof.</b> Test an arbitrary z for membership in the set of offers of <a href="#s12.23">Section 12.23</a> and in the candidate set. <a href="#s12.24">Section 12.24</a> identifies the two tests. By extensionality the sets agree. Substitute the offer description. The consistency theorem of <a href="#s12.23">Section 12.23</a> and the abstract counting lemma of <a href="#s12.21">Section 12.21</a> give the result. □</p>
+<p>It matters that the check name for the candidate is present. <a href="#s11.26">Section 11.26</a> was concerned with a new real. The present theorem gives no reason for the check name of such a real to lie in the originally specified family.</p>
+<pre><code>def CandidateValues (T : Set (NameTree P)) (b : P) (t : NameTree P) :
+    Set ZFSet.{0} :=
+  {z | checkName b z ∈ T ∧
+    ∃ B, RelativeGeneric B (AtomicTests T) ∧ value B t = z}
+
+theorem count_candidates {b : P} (top : ∀ q, q ≤ b) (ccc : HasCCC P)
+    (closed : ClosedNames T) (enough : EnoughFilters T) (ht : t ∈ T) :
+    Countable (CandidateValues T b t) := by
+  have eq : Offers (checkDecision T b t) = CandidateValues T b t := by
+    ext z
+    exact offered_iff_value top closed enough ht z
+  rw [← eq]
+  exact count_offers ccc (check_labels top closed enough ht)</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.26"><h3>12.26  Encoding a countable family of countable types</h3>
+<p>Suppose the type C at index i is countable for every natural number i. We consider pairs consisting of i and a member of its associated type. The type of the second entry depends on the first.</p>
+<p><b>Lemma 12.26.</b> This dependent sum is countable.</p>
+<p><b>Proof.</b> For each i take the existence of an injection from its type into the natural numbers. Use classical choice to select such a code at every index. Encode the pair by the natural number pairing function applied to i and to the chosen code of its second component.</p>
+<p>Suppose two resulting numbers are equal. The pairing function test gives equality of the indices and equality of the two component codes. Substitute the index equality first. The two components now belong to the same type and use the same injection. Cancel it to obtain equality of the components and hence of the pairs. The resulting injection proves countability. □</p>
+<p>The dependency explains the order of the final two cancellations. For separate indices the component types might not even agree.</p>
+<pre><code>theorem count_dependent_pairs (C : Nat → Type uF)
+    (small : ∀ i, Countable (C i)) : Countable (Σ i, C i) := by
+  have maps (i : Nat) : ∃ f : C i → Nat, Function.Injective f := by
+    have h := small i
+    exact Countable.exists_injective_nat (C i)
+  let code (i : Nat) := Classical.choose (maps i)
+  have one (i : Nat) : Function.Injective (code i) :=
+    Classical.choose_spec (maps i)
+  let send (d : Σ i, C i) := Nat.pair d.1 (code d.1 d.2)
+  have inj : Function.Injective send := by
+    rintro ⟨i, a⟩ ⟨j, b⟩ eq
+    change Nat.pair i (code i a) = Nat.pair j (code j b) at eq
+    obtain ⟨rfl, e⟩ := Nat.pair_eq_pair.mp eq
+    rw [one i e]
+  exact inj.countable</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.27"><h3>12.27  Exercise. Forgetting the index</h3>
+<p><b>Problem.</b> Keep the assumptions of <a href="#s12.25">Section 12.25</a> and replace t by a sequence s of admitted names. Show that all their candidate values together form a countable set. <a href="#solution-12.27">See solution</a></p>
+<p><b>Difficulty.</b> ★★★</p>
+<p><b>Conceptual hint.</b> A set can be a candidate for more than one index. It is harmless for a counting map to list a value several times.</p>
+<p><b>Strategy.</b> Apply <a href="#s12.26">Section 12.26</a> to the candidate types and map each pair to the underlying set.</p>
+<div id="solution-12.27"><p><b>Solution.</b> For each i, <a href="#s12.25">Section 12.25</a> counts the candidate values of the name at i. By <a href="#s12.26">Section 12.26</a> the pairs of an index and a candidate at that index form a countable type. Forget the index and retain the value. It belongs to the combined set because the discarded index is a witness. This map is surjective. A member of the combined set comes with some index and candidate membership, and these give a preimage. Surjectivity from the countable type proves the assertion. □</p></div>
+<pre><code>def AllCandidates (T : Set (NameTree P)) (b : P)
+    (s : Nat → NameTree P) : Set ZFSet.{0} :=
+  {z | ∃ i, z ∈ CandidateValues T b (s i)}
+
+theorem count_all_candidates {b : P} (top : ∀ q, q ≤ b) (ccc : HasCCC P)
+    (closed : ClosedNames T) (enough : EnoughFilters T)
+    {s : Nat → NameTree P} (hs : OnDomain T s) :
+    Countable (AllCandidates T b s) := by
+  let C := fun i =&gt; ↥(CandidateValues T b (s i))
+  have small : ∀ i, Countable (C i) :=
+    fun i =&gt; count_candidates top ccc closed enough (hs i)
+  have pairs := count_dependent_pairs C small
+  let send : (Σ i, C i) → AllCandidates T b s :=
+    fun d =&gt; ⟨d.2.val, d.1, d.2.property⟩
+  have onto : Function.Surjective send := by
+    rintro ⟨z, i, hz⟩
+    exact ⟨⟨i, z, hz⟩, rfl⟩
+  exact onto.countable</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.28"><h3>12.28  One cover before the filter is chosen</h3>
+<p><b>Corollary 12.28.</b> Suppose b is greatest, T is closed under children, the order has the ccc and the atomic generic filters for T reach every condition. Given a sequence s of admitted names, there exists a single countable set C with the following property.</p>
+<p>For every filter generic for the atomic tests and every index i, the value of the name at i belongs to C whenever the check name of that value is admitted.</p>
+<p><b>Proof.</b> Choose for C the combined candidate set of <a href="#s12.27">Section 12.27</a>. Its countability has already been proved. Fix a filter and an index for which the stated admission holds. Use that very index in the union of candidate sets. To witness realizability use the given filter, its genericity and the reflexive equation for the value. This supplies all clauses of candidate membership. □</p>
+<p>The order of the quantifiers matters. The set C comes before the filter and the coordinate. Its definition already ranges over the relevant filters. No claim of membership of C in a ground model has been made.</p>
+<pre><code>theorem candidate_cover {b : P} (top : ∀ q, q ≤ b) (ccc : HasCCC P)
+    (closed : ClosedNames T) (enough : EnoughFilters T)
+    {s : Nat → NameTree P} (hs : OnDomain T s) :
+    ∃ C : Set ZFSet.{0}, Countable C ∧
+      ∀ B, RelativeGeneric B (AtomicTests T) → ∀ i,
+        checkName b (value B (s i)) ∈ T → value B (s i) ∈ C := by
+  refine ⟨AllCandidates T b s, count_all_candidates top ccc closed enough hs, ?_⟩
+  exact fun B gen i admitted =&gt; ⟨i, admitted, B, gen, rfl⟩</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.29"><h3>12.29  Exercise. A point missed in every filter</h3>
+<p><b>Problem.</b> Under the hypotheses of <a href="#s12.28">Section 12.28</a> let Z be externally uncountable with all its check names admitted. Find a single z in Z missed by every entry of s in every relevant filter. <a href="#solution-12.29">See solution</a></p>
+<p><b>Difficulty.</b> ★★★★</p>
+<p><b>Conceptual hint.</b> Choose z before introducing the filter. Compare Z with the uniform cover.</p>
+<p><b>Strategy.</b> If no point lies outside C, inject Z into C by the identity on underlying sets.</p>
+<div id="solution-12.29"><p><b>Solution.</b> Take C from <a href="#s12.28">Section 12.28</a>. If there is no point in Z outside C, classical logic gives inclusion. An element of Z can then be viewed in C. Equal images have equal underlying sets, so this is injective. Countability of C contradicts uncountability of Z. Take z in the difference. If any entry in any relevant filter equalled z, substitute this equality. Its check name is admitted by hypothesis on Z. The cover would put z in C, a contradiction. □</p></div>
+<pre><code>theorem no_cover_of_uncountable {b : P} (top : ∀ q, q ≤ b) (ccc : HasCCC P)
+    (closed : ClosedNames T) (enough : EnoughFilters T)
+    {s : Nat → NameTree P} (hs : OnDomain T s)
+    {Z : Set ZFSet.{0}} (large : ¬ Countable Z)
+    (admitZ : ∀ z ∈ Z, checkName b z ∈ T) :
+    ∃ z ∈ Z, ∀ B, RelativeGeneric B (AtomicTests T) →
+      ∀ i, value B (s i) ≠ z := by
+  obtain ⟨C, small, cover⟩ := candidate_cover top ccc closed enough hs
+  have outside : ∃ z ∈ Z, z ∉ C := by
+    by_contra miss
+    have sub : Z ⊆ C := fun z hz =&gt; Classical.byContradiction
+      (fun h =&gt; miss ⟨z, hz, h⟩)
+    let incl : Z → C := fun z =&gt; ⟨z.val, sub z.property⟩
+    have inj : Function.Injective incl :=
+      fun _ _ e =&gt; Subtype.ext (congrArg (fun w : C =&gt; w.val) e)
+    exact large inj.countable
+  obtain ⟨z, hz, bad⟩ := outside
+  refine ⟨z, hz, ?_⟩
+  rintro B gen i rfl
+  exact bad (cover B gen i (admitZ _ hz))</code></pre><a href="#contents">Back to contents</a></section>
+<section id="s12.30"><h3>12.30  A uniform obstruction to cofinality</h3>
+<p>For a relation R on Z call a subset cofinal if every z in Z is related by R to some member of the subset. Assume each countable subset misses some z in this test. We use this negative formulation directly.</p>
+<p><b>Theorem 12.30.</b> Keep the hypotheses of <a href="#s12.28">Section 12.28</a> and suppose all check names of elements of Z are admitted. Then a single z in Z fails to be related to any value in Z of any coordinate in any relevant filter.</p>
+<p><b>Proof.</b> Intersect the cover C with Z. Projection to C is injective since it preserves the underlying set, so this intersection is countable. It is a subset of Z. Choose z by the assumed failure of cofinality. Every evaluated entry in Z has its check name admitted. <a href="#s12.28">Section 12.28</a> puts it in C as well. Hence the chosen z fails the relation test against that entry. □</p>
+<p>Both the sequence of names and the size assumption are external. A proof for arbitrary internally named sequences would also have to produce the coordinates and carry out the counting argument inside the model.</p>
+<pre><code>def NoSmallCofinal (Z : Set ZFSet.{0})
+    (R : ZFSet.{0} → ZFSet.{0} → Prop) : Prop :=
+  ∀ C : Set ZFSet.{0}, Countable C → C ⊆ Z →
+    ∃ z ∈ Z, ∀ c ∈ C, ¬ R z c
+
+theorem uniform_cofinal_gap {b : P} (top : ∀ q, q ≤ b) (ccc : HasCCC P)
+    (closed : ClosedNames T) (enough : EnoughFilters T)
+    {s : Nat → NameTree P} (hs : OnDomain T s)
+    {Z : Set ZFSet.{0}} {R : ZFSet.{0} → ZFSet.{0} → Prop}
+    (large : NoSmallCofinal Z R)
+    (admitZ : ∀ z ∈ Z, checkName b z ∈ T) :
+    ∃ z ∈ Z, ∀ B, RelativeGeneric B (AtomicTests T) →
+      ∀ i, value B (s i) ∈ Z → ¬ R z (value B (s i)) := by
+  obtain ⟨C, small, cover⟩ := candidate_cover top ccc closed enough hs
+  let incl : ↥(C ∩ Z) → C := fun a =&gt; ⟨a.val, a.property.1⟩
+  have inj : Function.Injective incl :=
+    fun _ _ e =&gt; Subtype.ext (congrArg (fun w : C =&gt; w.val) e)
+  obtain ⟨z, hz, gap⟩ := large (C ∩ Z) inj.countable (fun _ h =&gt; h.2)
+  exact ⟨z, hz, fun B gen i h =&gt;
+    gap _ ⟨cover B gen i (admitZ _ h), h⟩⟩</code></pre><a href="#contents">Back to contents</a></section><h2>Further reading</h2>
 <p>Chapter 6 uses <a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/W/Basic.lean">W types</a> for structural recursion and <a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/PSet.lean">pre-sets</a> to interpret membership up to extensional equivalence.</p>
 <p><a href="https://karagila.org/files/Forcing-2023.pdf">Asaf Karagila,
 Lecture Notes: Forcing &amp; Symmetric Extensions</a>. See sections 2.1 and 2.2

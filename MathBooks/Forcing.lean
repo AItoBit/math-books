@@ -13950,4 +13950,1376 @@ theorem cohen_escape {U : Nat → PartialBits → Prop}
     apply (preceded_hit (meet i)).2
     rw [← e, cohen_decode]
 
+/-!
+## 12. Chain conditions
+
+### 12.1  What does maximal mean?
+
+A filter choosing a branch can pass through at most
+one of two incompatible conditions. To organize many
+possible outcomes, collect conditions with the property
+that no two distinct members can share a strengthening.
+Such a family is called an *antichain* in forcing.
+Throughout this chapter incompatibility refers to the
+absence of a common strengthening. The order need
+only be a preorder.
+
+An antichain U is *maximal* when every antichain V
+containing U is already contained in U. It is
+*predense everywhere* when every condition has a
+common strengthening with some member of U.
+
+**Lemma 12.1.** A predense antichain is maximal.
+
+**Proof.** Let V be a larger antichain in the sense of
+inclusion. Pick p in V. Predensity gives a compatible
+a in U. By inclusion a also belongs to V. Two compatible
+members of V must be equal. Hence p equals a and
+belongs to U. This proves the reverse inclusion. □
+
+The witness for predensity was allowed to be weaker or
+stronger than p or incomparable with it. Only a common
+strengthening was needed.
+-/
+
+def ApartFamily (U : Set P) : Prop :=
+  ∀ a ∈ U, ∀ b ∈ U, Joint a b → a = b
+
+def MaximalApart (U : Set P) : Prop :=
+  ApartFamily U ∧ ∀ V, U ⊆ V → ApartFamily V → V ⊆ U
+
+def PredenseEverywhere (U : Set P) : Prop :=
+  ∀ p : P, ∃ a ∈ U, Joint p a
+
+theorem maximal_of_predense {U : Set P}
+    (anti : ApartFamily U) (pred : PredenseEverywhere U) :
+    MaximalApart U := by
+  refine ⟨anti, ?_⟩
+  intro V sub apart p hp
+  obtain ⟨a, ha, joint⟩ := pred p
+  have e := apart p hp a (sub ha) joint
+  rwa [e]
+
+/-!
+### 12.2  Exercise. Inserting a missed condition
+
+**Problem.** Prove that a family is a maximal antichain
+exactly when it is an antichain predense everywhere.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Failure of predensity gives
+a condition you can attempt to insert.
+
+**Strategy.** Check all pairs after insertion. Then
+apply maximality to the enlarged family.
+
+**Solution.** Suppose p is incompatible with every
+member of U. In the enlarged family a pair of old
+members satisfies the antichain test. Two occurrences
+of p are equal. A mixed pair cannot have a common
+strengthening, in either order, since interchanging
+the two comparisons preserves the witness.
+
+For maximal U, failure of predensity at q would give
+just this situation. The enlarged family must then
+lie in U, so q belongs to U. But q is compatible with
+itself by reflexivity. This contradicts the failure
+at q. Section 12.1 gives the converse. □
+-/
+
+theorem insert_apart {U : Set P} (anti : ApartFamily U)
+    (miss : ∀ a ∈ U, ¬ Joint p a) :
+    ApartFamily (insert p U) := by
+  rintro a (rfl | ha) b (rfl | hb) joint
+  · rfl
+  · exact False.elim (miss b hb joint)
+  · obtain ⟨q, qa, qp⟩ := joint
+    exact False.elim (miss a ha ⟨q, qp, qa⟩)
+  · exact anti a ha b hb joint
+
+theorem maximal_iff_predense (U : Set P) :
+    MaximalApart U ↔ ApartFamily U ∧ PredenseEverywhere U := by
+  constructor
+  · intro h
+    refine ⟨h.1, ?_⟩
+    intro q
+    by_contra miss
+    have alone : ∀ a ∈ U, ¬ Joint q a :=
+      fun a ha joint => miss ⟨a, ha, joint⟩
+    have sub : U ⊆ insert q U := fun _ ha => Or.inr ha
+    have hq := h.2 _ sub (insert_apart h.1 alone) (Set.mem_insert q U)
+    exact miss ⟨q, hq, q, le_rfl, le_rfl⟩
+  · exact fun h => maximal_of_predense h.1 h.2
+
+/-!
+### 12.3  Predensity and the downward closure
+
+There are two convenient ways of recognizing the second
+condition of Section 12.2 in earlier language. Recall
+that the family of refinements of U contains each
+condition below some element of U.
+
+**Proposition 12.3.** A family is predense everywhere
+exactly when its family of refinements is dense. It
+is also equivalent to predensity below each base
+condition in the sense of Chapter 5.
+
+**Proof.** For a given q choose a compatible a in U
+and a common strengthening r. The comparison with a
+puts r in the family of refinements. The comparison
+with q establishes the required progress below q.
+Conversely take such an r below q. Its membership
+in the family of refinements supplies a in U above r.
+Use r to witness compatibility of q and a.
+
+For the local characterization apply global predensity
+at the condition currently under consideration, ignoring
+the upper bound. In reverse use each q as its own base
+and apply the local assertion at q by reflexivity. □
+-/
+
+theorem predense_global (U : Set P) :
+    PredenseEverywhere U ↔ DenseBelow (Refinements U) := by
+  constructor
+  · intro h q
+    obtain ⟨a, ha, r, rq, ra⟩ := h q
+    exact ⟨r, ⟨a, ha, ra⟩, rq⟩
+  · intro h q
+    obtain ⟨r, ⟨a, ha, ra⟩, rq⟩ := h q
+    exact ⟨a, ha, r, rq, ra⟩
+
+theorem predense_local_iff (U : Set P) :
+    PredenseEverywhere U ↔ ∀ q : P, PredenseAt q U :=
+  ⟨fun h _ r _ => h r, fun h q => h q q le_rfl⟩
+
+/-!
+### 12.4  How a filter picks an alternative
+
+**Theorem 12.4.** Let U be a maximal antichain. Suppose
+a filter is generic for a catalogue containing the
+family of refinements of U. Then exactly one member of
+U is accepted by the filter.
+
+**Proof.** Section 12.2 gives predensity. Section 12.3
+turns the family of refinements into a dense request
+already present in the catalogue. Relative genericity
+therefore supplies a hit. By the weakening argument
+of Chapter 5 this gives an accepted member a of U.
+
+Suppose another member b of U is accepted. Filter
+directedness gives an accepted common strengthening
+of b and a. Forgetting its acceptance leaves a witness
+of compatibility. Since U is an antichain, b equals a.
+This proves uniqueness. □
+
+Existence uses the catalogue hypothesis. Uniqueness
+uses just the antichain property and directedness. To
+see how an existence argument can fail, consider an
+order where even a singleton is maximal.
+-/
+
+theorem maximal_hit {U : Set P} {S : Set (Set P)}
+    (maxi : MaximalApart U) (inList : Refinements U ∈ S)
+    (gen : RelativeGeneric A S) :
+    ∃! a, a ∈ U ∧ A a := by
+  have pred := ((maximal_iff_predense U).mp maxi).2
+  have visit := gen.2 _ inList ((predense_global U).mp pred)
+  obtain ⟨a, ha, au⟩ := (meets_refinements gen.1 U).mp visit
+  refine ⟨a, ⟨au, ha⟩, ?_⟩
+  rintro b ⟨bu, hb⟩
+  exact maxi.1 b bu a au (filter_joint gen.1 hb ha)
+
+/-!
+### 12.5  Exercise. Missing a maximal antichain
+
+**Problem.** In the ordinary natural number order let
+the singleton of one be U. Show that U is a maximal
+antichain but fails density. Find a forcing filter
+which misses it.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** The condition zero is stronger
+than every natural number. Predensity allows zero as
+a joint witness.
+
+**Strategy.** Try the upper set starting at two as
+a filter. Check its least member.
+
+**Solution.** Two elements of U both equal one. Every
+q has zero as a common strengthening with one. Thus
+Section 12.1 applies. Density would give local density
+below one, already contradicted in Section 5.8.
+
+Take all naturals at least two. This includes two
+and is closed under weakening by transitivity. For
+two accepted naturals, two itself is an accepted
+common strengthening. To meet U the filter would
+have to accept one, which would require two to be
+at most one. □
+-/
+
+theorem one_maximal :
+    MaximalApart ({1} : Set Nat) ∧ ¬ DenseBelow ({1} : Set Nat) := by
+  constructor
+  · apply maximal_of_predense
+    · intro a ha b hb _
+      have ea : a = 1 := ha
+      have eb : b = 1 := hb
+      exact ea.trans eb.symm
+    · intro q
+      exact ⟨1, rfl, 0, Nat.zero_le _, Nat.zero_le _⟩
+  · exact fun h => predense_only.2 (global_local h 1)
+
+theorem maximal_missed :
+    ForcingFilter (fun n : Nat => 2 ≤ n) ∧
+      ¬ Meets (fun n : Nat => 2 ≤ n) {1} := by
+  constructor
+  · refine ⟨⟨2, le_rfl⟩, fun _ _ h e => le_trans h e, ?_⟩
+    exact fun _ _ h k => ⟨2, le_rfl, h, k⟩
+  · rintro ⟨q, hq, inOne⟩
+    have e : q = 1 := inOne
+    rw [e] at hq
+    exact Nat.not_succ_le_self 1 hq
+
+/-!
+### 12.6  Two maximal antichains in one order
+
+Return to the nonempty sets of Boolean values ordered by
+inclusion from Chapter 9. There is a condition for each
+singleton and a condition for the whole space. We will
+compare two families in this one order.
+
+**Example 12.6.** Both the family of singleton points
+and the family whose only member is the whole space
+are maximal antichains.
+
+**Proof.** For two compatible singleton points, take
+an element of their nonempty common strengthening.
+It equals each point label by inclusion, so the labels
+and hence the points agree. For predensity choose an
+element b of the given nonempty condition. Its singleton
+is itself a common strengthening with that condition.
+This proves maximality by Section 12.1.
+
+In the second family all members equal the whole space.
+Every condition strengthens the whole space by inclusion,
+so we can use the condition itself for the joint
+witness. Apply Section 12.1 again. □
+
+In the second calculation the whole space is an
+element of a family of conditions. Keeping those two
+levels distinct prevents a misleading size comparison.
+-/
+
+theorem cells_maximal : MaximalApart (Set.range point) := by
+  apply maximal_of_predense
+  · rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ ⟨r, hr, kr⟩
+    obtain ⟨c, hc⟩ := r.property
+    have u : c = a := hr hc
+    have v : c = b := kr hc
+    exact congrArg point (u.symm.trans v)
+  · intro q
+    obtain ⟨b, hb⟩ := q.property
+    refine ⟨point b, ⟨b, rfl⟩, point b, ?_, le_rfl⟩
+    intro c hc
+    have e : c = b := hc
+    rwa [e]
+
+theorem whole_maximal : MaximalApart ({whole} : Set Cell) := by
+  apply maximal_of_predense
+  · intro a ha b hb _
+    have ea : a = whole := ha
+    have eb : b = whole := hb
+    exact ea.trans eb.symm
+  · intro q
+    exact ⟨whole, rfl, q, le_rfl, Set.subset_univ _⟩
+
+/-!
+### 12.7  Exercise. Maximality and size
+
+**Problem.** Show that mapping every singleton point
+to the whole space loses information. Prove that no
+injection from the first antichain of Section 12.6
+to the second exists.
+
+**Difficulty.** ★★
+
+**Conceptual hint.** We compare families of conditions,
+so the codomain of the second map has exactly one
+member.
+
+**Strategy.** Use the incompatibility of the two points
+to distinguish the domain elements. Compare the values
+of any proposed map by their underlying conditions.
+
+**Solution.** If the two singleton points were equal,
+reflexivity would witness their compatibility, contrary
+to the two-point example in Chapter 9. Thus they also
+give distinct elements of the first family. The constant
+map identifies them. More generally, every map to the
+singleton family sends each of the two points to a
+member with underlying condition the whole space.
+Subtype extensionality makes the images equal. Injectivity
+would force the original points to coincide. □
+-/
+
+theorem cells_distinct : point false ≠ point true := by
+  intro e
+  apply point_apart
+  rw [e]
+  exact ⟨_, le_rfl, le_rfl⟩
+
+theorem maximal_not_largest :
+    ¬ Function.Injective (fun _ : Set.range point => whole) ∧
+      ¬ ∃ e : Set.range point → ({whole} : Set Cell), Function.Injective e := by
+  let a : Set.range point := ⟨point false, false, rfl⟩
+  let b : Set.range point := ⟨point true, true, rfl⟩
+  have ne : a ≠ b := fun h => cells_distinct (congrArg Subtype.val h)
+  constructor
+  · exact fun h => ne (h (show (fun _ : Set.range point => whole) a =
+        (fun _ : Set.range point => whole) b from rfl))
+  · rintro ⟨e, inj⟩
+    apply ne
+    apply inj
+    apply Subtype.ext
+    have f : (e a).val = whole := (e a).property
+    have g : (e b).val = whole := (e b).property
+    exact f.trans g.symm
+
+/-!
+### 12.8  Chains of antichains
+
+A dense family of conditions may list many redundant
+possibilities. We want to retain an incompatible
+selection while leaving every condition compatible
+with some selected member.
+
+For a fixed family U take as *candidates* the antichains
+contained in U. Order candidates by inclusion. Here a
+*chain* is a collection of candidates such that every
+two are comparable by inclusion. Conditions inside one
+candidate and candidates inside one chain are therefore
+subject to quite different tests.
+
+**Lemma 12.8.** The union of any chain of candidates
+is an upper bound which is itself a candidate.
+
+**Proof.** Each element of the union lies in some
+candidate and hence in U. Given compatible a and b
+in the union, obtain candidates V and W containing
+them respectively. If V lies in W, both elements lie
+in W and are equal. Otherwise W lies in V and the
+same conclusion follows there. Thus the union is an
+antichain. Every member of a candidate in the chain
+belongs to the union with that candidate as witness.
+This proves the upper bound. The proof also accepts
+the empty chain. □
+-/
+
+def Candidates (U : Set P) : Set (Set P) :=
+  {V | V ⊆ U ∧ ApartFamily V}
+
+theorem chain_candidate {U : Set P} {c : Set (Set P)}
+    (sub : c ⊆ Candidates U) (chain : IsChain (· ⊆ ·) c) :
+    ⋃₀ c ∈ Candidates U ∧ ∀ V ∈ c, V ⊆ ⋃₀ c := by
+  refine ⟨⟨?_, ?_⟩, ?_⟩
+  · intro p hp
+    obtain ⟨V, hv, pv⟩ := Set.mem_sUnion.mp hp
+    exact (sub hv).1 pv
+  · intro a ha b hb joint
+    obtain ⟨V, hv, av⟩ := Set.mem_sUnion.mp ha
+    obtain ⟨W, hw, bw⟩ := Set.mem_sUnion.mp hb
+    rcases chain.total hv hw with vw | wv
+    · exact (sub hw).2 a (vw av) b bw joint
+    · exact (sub hv).2 a av b (wv bw) joint
+  · intro V hv p hp
+    exact Set.mem_sUnion.mpr ⟨V, hv, hp⟩
+
+/-!
+### 12.9  Extending a prescribed selection
+
+**Theorem 12.9.** If the antichain V lies in U there
+is an antichain W between them such that each member
+of U is compatible with a member of W.
+
+**Proof.** We use the inclusion form of Zorn's lemma.
+For a family of sets with an upper bound in the family
+for each nonempty chain, any specified member lies in
+a maximal one. Apply this to the candidates of
+Section 12.8, starting at V. The union calculation
+supplies the required bound. Obtain W containing V
+which is an antichain in U and is maximal among such
+candidates.
+
+Suppose some p in U misses W in the sense that it is
+incompatible with every member of W. Insert p as in
+Section 12.2. The enlarged family remains in U and is
+still an antichain. By maximality it is contained in W.
+Then p belongs to W and is compatible with itself,
+contrary to the choice of p. □
+
+This use of Zorn's lemma takes place in the ambient
+theory. It makes no claim that W belongs to a separately
+specified domain of sets.
+-/
+
+theorem extend_inside {U V : Set P} (sub : V ⊆ U) (apart : ApartFamily V) :
+    ∃ W, V ⊆ W ∧ W ⊆ U ∧ ApartFamily W ∧
+      ∀ p ∈ U, ∃ a ∈ W, Joint p a := by
+  have bound : ∀ c ⊆ Candidates U, IsChain (· ⊆ ·) c → c.Nonempty →
+      ∃ B ∈ Candidates U, ∀ D ∈ c, D ⊆ B :=
+    fun c h t _ => ⟨⋃₀ c, chain_candidate h t⟩
+  obtain ⟨W, vw, h, maximal⟩ :=
+    zorn_subset_nonempty (Candidates U) bound V ⟨sub, apart⟩
+  refine ⟨W, vw, h.1, h.2, ?_⟩
+  intro p hp
+  by_contra miss
+  have alone : ∀ a ∈ W, ¬ Joint p a :=
+    fun a ha j => miss ⟨a, ha, j⟩
+  have ok : insert p W ∈ Candidates U := by
+    refine ⟨?_, insert_apart h.2 alone⟩
+    rintro a (rfl | ha)
+    · exact hp
+    · exact h.1 ha
+  have le : W ⊆ insert p W := fun _ ha => Or.inr ha
+  exact miss ⟨p, maximal ok le (Set.mem_insert p W), p, le_rfl, le_rfl⟩
+
+/-!
+### 12.10  Exercise. Thinning a dense family
+
+**Problem.** Suppose U is dense and V is an antichain
+in U. Extend V to an antichain inside U which is
+maximal in the whole order. Deduce the result when
+no initial selection is given.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Maximality inside U is only an
+intermediate step. Reach U from an arbitrary condition.
+
+**Strategy.** Use Section 12.9. Record the two
+comparisons when passing from compatibility with a
+refinement to compatibility with the starting point.
+
+**Solution.** Take W as in Section 12.9. Starting at
+p choose q in U below p by density. Take a in W
+and r below both q and a. By transitivity r is also
+below p. Thus W is predense everywhere, and since
+it is an antichain Section 12.1 makes it maximal.
+For the unseeded assertion start at the empty family.
+Its antichain test cannot have a first input, and the
+family is contained in U. Discard its inclusion in W
+from the conclusion. □
+-/
+
+theorem maximal_in_dense {U V : Set P} (dense : DenseBelow U)
+    (sub : V ⊆ U) (apart : ApartFamily V) :
+    ∃ W, V ⊆ W ∧ W ⊆ U ∧ MaximalApart W := by
+  obtain ⟨W, vw, wu, anti, reach⟩ := extend_inside sub apart
+  refine ⟨W, vw, wu, maximal_of_predense anti ?_⟩
+  intro p
+  obtain ⟨q, hq, qp⟩ := dense p
+  obtain ⟨a, ha, r, rq, ra⟩ := reach q hq
+  exact ⟨a, ha, r, le_trans rq qp, ra⟩
+
+theorem thin_dense {U : Set P} (dense : DenseBelow U) :
+    ∃ W, W ⊆ U ∧ MaximalApart W := by
+  have vac : ApartFamily (∅ : Set P) :=
+    fun _ h => False.elim h
+  obtain ⟨W, _, sub, maxW⟩ := maximal_in_dense dense (Set.empty_subset U) vac
+  exact ⟨W, sub, maxW⟩
+
+/-!
+### 12.11  Localizing the construction
+
+Suppose U supplies refinements only for conditions
+below a fixed p. We want each selected alternative to
+strengthen p as well as belong to U.
+
+**Lemma 12.11.** If U is dense below p, it contains
+an antichain W whose members are below p and which is
+predense at p.
+
+**Proof.** Restrict U to those members below p and
+apply Section 12.9 to the restricted family starting
+at the empty antichain. The two inclusions we need
+for members of W are the two parts of belonging to
+the restricted family.
+
+Now take q below p. Local density gives r in U below q.
+Transitivity gives r below p, so r belongs to the
+restricted family. By the choice of W some a in W has
+a common strengthening t with r. Since t is below r
+and r is below q, we have t below q. Its other
+comparison with a is unchanged. This witnesses
+predensity at p. □
+
+No assertion about a condition incompatible with p
+was needed.
+-/
+
+theorem thin_local {U : Set P} (d : LocalDense p U) :
+    ∃ W, W ⊆ U ∧ (∀ a ∈ W, a ≤ p) ∧ ApartFamily W ∧ PredenseAt p W := by
+  let V := {q ∈ U | q ≤ p}
+  have vac : ApartFamily (∅ : Set P) :=
+    fun _ h => False.elim h
+  obtain ⟨W, _, sub, anti, reach⟩ := extend_inside (Set.empty_subset V) vac
+  refine ⟨W, fun _ h => (sub h).1, fun _ h => (sub h).2, anti, ?_⟩
+  intro q qp
+  obtain ⟨r, hr, rq⟩ := d q qp
+  obtain ⟨a, ha, t, tr, ta⟩ := reach r ⟨hr, le_trans rq qp⟩
+  exact ⟨a, ha, t, le_trans tr rq, ta⟩
+
+/-!
+### 12.12  Exercise. One alternative below a base
+
+**Problem.** Suppose U is an antichain predense at p.
+A relatively generic filter accepts p and its catalogue
+includes the escape request for p and the refinements
+of U. Show that exactly one member of U is accepted.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Acceptance of p rules out the
+incompatible alternative in the escape request.
+
+**Strategy.** Convert local predensity to local density
+of the refinements. Apply the escape test of Chapter 5
+and then use weakening.
+
+**Solution.** By the predensity test the refinements
+are dense below p. The escape test makes the listed
+request dense globally. Relative genericity supplies
+a hit. Since p is accepted, directedness excludes
+escape by incompatibility. Thus the filter meets the
+refinements, and by weakening it meets U. For any two
+accepted members of U the filter gives a common
+strengthening. The antichain test identifies them,
+proving uniqueness. □
+-/
+
+theorem local_unique_hit {U : Set P} {S : Set (Set P)}
+    (anti : ApartFamily U) (pred : PredenseAt p U)
+    (gen : RelativeGeneric A S) (hp : A p)
+    (listed : EscapeSet p (Refinements U) ∈ S) :
+    ∃! a, a ∈ U ∧ A a := by
+  have d := (predense_test p U).mp pred
+  have visit := gen.2 _ listed ((escape_test p (Refinements U)).mpr d)
+  have meet := (no_escape gen.1 hp _).mp visit
+  obtain ⟨a, ha, au⟩ := (meets_refinements gen.1 U).mp meet
+  refine ⟨a, ⟨au, ha⟩, ?_⟩
+  rintro b ⟨bu, hb⟩
+  exact anti _ bu _ au (filter_joint gen.1 hb ha)
+
+/-!
+### 12.13  The countable chain condition
+
+Recall that a type is *countable* if there exists an
+injection from it into the natural numbers. A set is
+viewed here as the type of its elements. This convention
+includes finite sets and requires no default element.
+We use Mathlib's Countable class.
+
+An order has the *countable chain condition*, often
+abbreviated ccc, when every forcing antichain is
+countable. Despite the historical name, the definition
+quantifies over mutually incompatible alternatives.
+
+**Example.** A countable order has the ccc. The map
+from an element of an antichain to its underlying
+condition is injective by subtype extensionality.
+An injection into a countable type makes the source
+countable by composition with a numbering.
+
+**Corollary 12.13.** In an order with the ccc each
+dense family contains a countable maximal antichain.
+
+**Proof.** Thin the family by Section 12.10. Apply
+the ccc to the antichain part of the resulting
+maximality statement. Keep both its inclusion in the
+original dense family and its maximality. □
+-/
+
+def HasCCC (P : Type) [Preorder P] : Prop :=
+  ∀ U : Set P, ApartFamily U → Countable U
+
+theorem ccc_countable [Countable P] : HasCCC P := by
+  intro U _
+  exact (show Function.Injective (fun a : U => (a : P)) from
+    fun _ _ h => Subtype.ext h).countable
+
+theorem ccc_thin (ccc : HasCCC P) {U : Set P} (d : DenseBelow U) :
+    ∃ W, W ⊆ U ∧ MaximalApart W ∧ Countable W := by
+  obtain ⟨W, sub, maxi⟩ := thin_dense d
+  exact ⟨W, sub, maxi, ccc W maxi.1⟩
+
+/-!
+### 12.14  A countable dense range suffices
+
+The countability of the entire order is more information
+than the preceding argument needs. Suppose we have a
+list of conditions indexed by a countable type, with
+some listed condition below each given one. Repeated
+entries are allowed.
+
+**Theorem 12.14.** An order with such a dense range
+has the ccc.
+
+**Proof.** Fix an antichain U. For every member u of
+U choose an index whose listed condition lies below u.
+This gives a function from the type of members of U
+to the index type. The associated comparison is the
+specification of the chosen index.
+
+Suppose two members receive equal indices. Replacing
+one index by the other puts the same listed condition
+below both members. They are compatible. The antichain
+property gives equality of their underlying conditions.
+Subtype extensionality identifies the members of U.
+We have constructed the required injection into a
+countable type. □
+
+This is a use of external choice. The injection need
+not be computable from a presentation of U.
+-/
+
+theorem ccc_dense_range [Countable I]
+    (j : I → P) (dense : ∀ p, ∃ i, j i ≤ p) : HasCCC P := by
+  intro U anti
+  let tag (u : U) := Classical.choose (dense u.val)
+  have spec (u : U) : j (tag u) ≤ u.val := Classical.choose_spec (dense u.val)
+  have inj : Function.Injective tag := by
+    intro u v e
+    apply Subtype.ext
+    have le := spec u
+    rw [e] at le
+    exact anti _ u.property _ v.property ⟨_, le, spec v⟩
+  exact inj.countable
+
+/-!
+### 12.15  Transporting compatibility
+
+Consider a dense map j as in Section 5.9. It preserves
+and reflects the comparison of two source conditions,
+and every target condition has a member of its range
+below it.
+
+**Lemma 12.15.** Two images are compatible exactly
+when the original conditions are compatible. The image
+of an antichain is an antichain.
+
+**Proof.** For a common strengthening p of the images,
+choose q with image below p. By transitivity its image
+strengthens both images. Reflect these two comparisons
+to obtain a source witness. In the reverse direction
+apply j to the source witness and preserve both
+comparisons.
+
+Now take compatible members of the image of an
+antichain. Choose source representatives belonging to
+the antichain. By the first part they are compatible,
+so they coincide. Applying j to this equality proves
+equality of the image members. □
+
+Reflection needed the density clause because the
+original target witness need not have been an image.
+-/
+
+theorem map_joint_iff {j : Q → P} (d : DenseMap j) (a b : Q) :
+    Joint (j a) (j b) ↔ Joint a b := by
+  constructor
+  · rintro ⟨p, pa, pb⟩
+    obtain ⟨q, qp⟩ := d.2 p
+    exact ⟨q, (d.1 _ _).mp (le_trans qp pa),
+      (d.1 _ _).mp (le_trans qp pb)⟩
+  · rintro ⟨q, qa, qb⟩
+    exact ⟨j q, (d.1 _ _).mpr qa, (d.1 _ _).mpr qb⟩
+
+theorem map_apart {j : Q → P} (d : DenseMap j)
+    {U : Set Q} (anti : ApartFamily U) : ApartFamily (j '' U) := by
+  rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩ joint
+  exact congrArg j (anti a ha b hb ((map_joint_iff d a b).mp joint))
+
+/-!
+### 12.16  Exercise. Countability back to the source
+
+**Problem.** Suppose j is a dense map from Q to P and
+P has the ccc. Prove that Q has the ccc without adding
+an injectivity hypothesis on j.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** It suffices to prove injectivity
+on one antichain at a time.
+
+**Strategy.** Give the codomain of the restricted map
+as the type of members of the image. Test equality of
+two images by compatibility.
+
+**Solution.** Take an antichain U in Q. Its image is
+an antichain by Section 12.15 and hence is countable
+in P. Send each member of U to its image with the
+original member as evidence of image membership.
+Equality in the new codomain gives equality of the
+underlying images. They are therefore compatible by
+reflexivity. Reflect compatibility by Section 12.15.
+The source antichain gives equality, lifted to the
+subtype by extensionality. This is the desired injection
+into a countable type. □
+-/
+
+theorem ccc_source {j : Q → P} (d : DenseMap j) (ccc : HasCCC P) :
+    HasCCC Q := by
+  intro U anti
+  have count := ccc _ (map_apart d anti)
+  let send : U → (j '' U) := fun a => ⟨j a, a, a.property, rfl⟩
+  have inj : Function.Injective send := by
+    intro a b e
+    have eq : j a = j b := congrArg Subtype.val e
+    apply Subtype.ext
+    apply anti _ a.property _ b.property
+    apply (map_joint_iff d _ _).mp
+    rw [eq]
+    exact ⟨_, le_rfl, le_rfl⟩
+  exact inj.countable
+
+/-!
+### 12.17  Countability forward to the target
+
+**Theorem 12.17.** Suppose j is a dense map from Q to
+P and Q has the ccc. Then P has the ccc.
+
+**Proof.** For each member u of a target antichain U
+choose a source condition whose image is below u.
+Suppose the choices for a and b are compatible.
+By Section 12.15 their images are compatible. A common
+strengthening remains below a and b by the two choice
+comparisons. Thus a and b coincide in U.
+
+The range of the choices is an antichain. Indeed, take
+representatives for two compatible choices. By the
+preceding implication the representatives coincide, so
+the choices are equal. Apply the ccc in Q to this range.
+
+Finally map U into the range by the chosen function.
+Equal choices are compatible by reflexivity. Our first
+implication identifies the inputs, so the map is
+injective. This proves countability of U. □
+-/
+
+theorem ccc_target {j : Q → P} (d : DenseMap j) (ccc : HasCCC Q) :
+    HasCCC P := by
+  intro U anti
+  let pick (u : U) := Classical.choose (d.2 u.val)
+  have spec (u : U) : j (pick u) ≤ u.val := Classical.choose_spec (d.2 u.val)
+  have recover (a b : U) (joint : Joint (pick a) (pick b)) : a = b := by
+    obtain ⟨r, ra, rb⟩ := (map_joint_iff d _ _).mpr joint
+    exact Subtype.ext (anti _ a.property _ b.property
+      ⟨r, le_trans ra (spec a), le_trans rb (spec b)⟩)
+  have apart : ApartFamily (Set.range pick) := by
+    rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ joint
+    exact congrArg pick (recover a b joint)
+  have count := ccc _ apart
+  let send : U → Set.range pick := fun a => ⟨pick a, a, rfl⟩
+  have inj : Function.Injective send := by
+    intro a b e
+    apply recover
+    rw [show pick a = pick b from congrArg Subtype.val e]
+    exact ⟨_, le_rfl, le_rfl⟩
+  exact inj.countable
+
+/-!
+### 12.18  Exercise. Countable alternatives for Cohen forcing
+
+**Problem.** Summarize the two directions of transfer
+for a dense map. Apply the underlying idea directly to
+a family of bounded partial records whose distinct
+members are incompatible.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** The type of all optional functions
+in Chapter 11 contains unbounded records. Use the
+given bound for each member of the family.
+
+**Strategy.** Choose refining lists from Section 11.7.
+A shared list gives a joint witness in the sense of
+Section 11.8.
+
+**Solution.** Section 12.17 takes the ccc to the
+target, and Section 12.16 brings it back. For the
+record family choose, for each member, a list whose
+record refines it. If two lists chosen this way agree,
+the corresponding list record is bounded and refines
+both inputs. They coincide by incompatibility of
+distinct members. Thus the family injects into lists
+of Boolean values, a countable type, proving the
+claim. □
+-/
+
+theorem ccc_change {j : Q → P} (d : DenseMap j) :
+    HasCCC Q ↔ HasCCC P := ⟨ccc_target d, ccc_source d⟩
+
+theorem joint_separated {U : Set PartialBits}
+    (bounded : ∀ f ∈ U, BoundedBits f)
+    (anti : ∀ f ∈ U, ∀ g ∈ U, JointBits f g → f = g) : Countable U := by
+  let pick (u : U) := Classical.choose (as_bits_dense (bounded _ u.property))
+  have spec (u : U) : RefinesBits (asBits (pick u)) u.val :=
+    Classical.choose_spec (as_bits_dense (bounded _ u.property))
+  have inj : Function.Injective pick := by
+    intro a b eq
+    apply Subtype.ext
+    have h := spec a
+    rw [eq] at h
+    exact anti _ a.property _ b.property
+      ⟨_, as_bits_bounded (pick b), h, spec b⟩
+  exact inj.countable
+
+/-!
+### 12.19  An order with too many alternatives
+
+Take all nonempty sets of branches, ordered by inclusion.
+For each branch x there is a singleton condition with x
+as its distinguished element. This repeats the idea
+of Section 12.6 with a different set of points.
+
+**Lemma 12.19.** The singleton conditions form an
+antichain. The type of branches is uncountable.
+
+**Proof.** If the singletons of x and y have a common
+strengthening, take a branch b from it. Both inclusions
+hold, so b equals x and b equals y. Hence x equals y
+and their singleton conditions agree.
+
+For the second assertion suppose branches were countable.
+This type is inhabited, for example by the branch
+constantly false. The enumeration theorem for inhabited
+countable types would give a surjection from the naturals
+onto the branches. Section 2.8 excludes exactly this
+surjection. □
+
+We still need to relate the size of the type of branches
+to the size of the antichain. An image description
+alone would not justify equality of sizes.
+-/
+
+abbrev BranchCell := {s : Set Branch // s.Nonempty}
+
+def branchPoint (x : Branch) : BranchCell := ⟨{x}, x, rfl⟩
+
+theorem branch_points : ApartFamily (Set.range branchPoint) := by
+  rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ ⟨r, rx, ry⟩
+  obtain ⟨b, hb⟩ := r.property
+  have e : b = x := rx hb
+  have f : b = y := ry hb
+  exact congrArg branchPoint (e.symm.trans f)
+
+theorem branches_not_countable : ¬ Countable Branch := by
+  intro h
+  obtain ⟨s, onto⟩ := exists_surjective_nat Branch
+  exact no_enumeration s onto
+
+/-!
+### 12.20  Exercise. No countable dense list
+
+**Problem.** Show that the order of Section 12.19
+fails the ccc and deduce that there is no sequence of
+conditions dense in it.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** A singleton retains its generating
+point, even after it is placed in the range of the
+singleton map.
+
+**Strategy.** Convert a hypothetical ccc into
+countability of the family of singletons. Build an
+injection into that family and use Section 12.14.
+
+**Solution.** Under the ccc, Section 12.19 makes the
+range of the singleton map countable. Send each branch
+to its singleton viewed as a member of this range.
+Equal images have equal underlying conditions. The
+first branch belongs to its own singleton and hence
+to the second singleton, forcing equality of the
+branches. This injection contradicts uncountability
+from Section 12.19. A dense sequence would give the
+ccc by Section 12.14 with natural indices and hence
+the same contradiction. □
+-/
+
+theorem branch_cells_fail_ccc : ¬ HasCCC BranchCell := by
+  intro h
+  have count := h _ branch_points
+  let send : Branch → Set.range branchPoint := fun x => ⟨_, x, rfl⟩
+  have inj : Function.Injective send := by
+    intro x y e
+    have eq : branchPoint x = branchPoint y := congrArg Subtype.val e
+    have mem : x ∈ (branchPoint x).val := rfl
+    rw [eq] at mem
+    exact mem
+  exact branches_not_countable inj.countable
+
+theorem no_dense_list (s : Nat → BranchCell) :
+    ¬ ∀ p, ∃ i, s i ≤ p :=
+  fun dense => branch_cells_fail_ccc (ccc_dense_range s dense)
+
+/-!
+### 12.21  Counting possible answers
+
+Suppose a condition can offer a label. All we require
+of this relation is *consistency*: labels offered by
+compatible conditions must coincide. An *offered* label
+is one that some condition offers. There is no density
+assumption on conditions offering labels.
+
+**Lemma 12.21.** Under the ccc the set of offered
+labels is countable.
+
+**Proof.** Choose one offering condition per offered
+label. If two chosen conditions are compatible,
+consistency identifies the two labels. This makes the
+range of the choices an antichain. Indeed, compatible
+members arise from equal labels, so the choices agree.
+The ccc counts this range.
+
+Map each label into that range by its choice. If two
+choices agree, they are compatible by reflexivity.
+The first observation identifies the labels. Hence the
+map is injective and its source is countable. □
+
+The label type may live in a larger universe than the
+conditions. The proof only counts the labels actually
+offered.
+-/
+
+def ConsistentLabels (D : P → Y → Prop) : Prop :=
+  ∀ p q x y, D p x → D q y → Joint p q → x = y
+
+def Offers (D : P → Y → Prop) : Set Y :=
+  {x | ∃ p, D p x}
+
+theorem count_offers (ccc : HasCCC P) {D : P → Y → Prop}
+    (ok : ConsistentLabels D) : Countable (Offers D) := by
+  let pick (x : Offers D) := Classical.choose (show ∃ p, D p x.val from x.property)
+  have spec (x : Offers D) : D (pick x) x.val :=
+    Classical.choose_spec (show ∃ p, D p x.val from x.property)
+  have recover (x y : Offers D) (h : Joint (pick x) (pick y)) : x = y :=
+    Subtype.ext (ok _ _ _ _ (spec x) (spec y) h)
+  have apart : ApartFamily (Set.range pick) := by
+    rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ h
+    exact congrArg pick (recover x y h)
+  have small := ccc _ apart
+  let send : Offers D → Set.range pick := fun x => ⟨_, x, rfl⟩
+  have inj : Function.Injective send := by
+    intro x y e
+    apply recover
+    rw [show pick x = pick y from congrArg Subtype.val e]
+    exact ⟨_, le_rfl, le_rfl⟩
+  exact inj.countable
+
+/-!
+### 12.22  Exercise. Start with the conditions instead
+
+**Problem.** Obtain a countable antichain of offering
+conditions with a label function whose range is exactly
+the set of offered labels. Use consistency and the ccc.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Work inside the family of
+conditions making some offer. It may fail density.
+
+**Strategy.** Use Section 12.9 with the empty seed.
+Choose labels only after thinning. Compare a given
+offer with a compatible retained one.
+
+**Solution.** Thin the offering family to an antichain
+W compatible with every member of that family. The ccc
+counts W. For each of its members choose a label it
+offers. Every value of this function is offered by its
+input. Conversely, for a given offer at p take a
+compatible member of W. Consistency equates its chosen
+label with the given one. This proves range equality,
+including the case of no offers. □
+-/
+
+theorem thin_offers (ccc : HasCCC P) {D : P → Y → Prop}
+    (ok : ConsistentLabels D) :
+    ∃ W : Set P, ApartFamily W ∧ Countable W ∧
+      ∃ read : W → Y, (∀ a, D a.val (read a)) ∧ Set.range read = Offers D := by
+  let U := {p | ∃ x, D p x}
+  have vac : ApartFamily (∅ : Set P) := fun _ h => False.elim h
+  obtain ⟨W, _, sub, apart, cover⟩ := extend_inside (Set.empty_subset U) vac
+  have gives (a : W) : ∃ x, D a.val x := sub a.property
+  let read (a : W) := Classical.choose (gives a)
+  have spec (a : W) : D a.val (read a) := Classical.choose_spec (gives a)
+  refine ⟨W, apart, ccc _ apart, read, spec, ?_⟩
+  ext x
+  constructor
+  · rintro ⟨a, rfl⟩
+    exact ⟨_, spec a⟩
+  · rintro ⟨p, hp⟩
+    obtain ⟨a, ha, joint⟩ := cover p ⟨x, hp⟩
+    exact ⟨⟨a, ha⟩, (ok p a x _ hp (spec ⟨a, ha⟩) joint).symm⟩
+
+/-!
+### 12.23  When a name is decided as a check value
+
+Fix a greatest condition b and a name t in a family T
+closed under children. Assume that through every
+condition there is a filter generic for the atomic
+tests of T. Say that q offers z if the check name
+for z with guard b belongs to T and q forces t equal
+to that check name.
+
+**Proposition 12.23.** These labels are consistent.
+
+**Proof.** Given offers of x and y at compatible
+conditions p and q, choose a common strengthening r.
+Choose an atomic generic filter through r. Weakening
+puts p and q in it. The greatest condition b belongs
+to it as well.
+
+By atomic truth the value of t equals that of the
+check name for x, and also that of the check name for
+y. The admission clauses ensure that both comparisons
+fall within the scope of the truth theorem. Evaluate
+the check names using acceptance of b. The two
+equalities with the same value of t give x equal to y.
+□
+-/
+
+def checkDecision (T : Set (NameTree P)) (b : P) (t : NameTree P)
+    (q : P) (z : ZFSet.{0}) : Prop :=
+  checkName b z ∈ T ∧ ForcedEq q t (checkName b z)
+
+theorem check_labels {b : P} (top : ∀ q, q ≤ b)
+    (closed : ClosedNames T) (enough : EnoughFilters T) (ht : t ∈ T) :
+    ConsistentLabels (checkDecision T b t) := by
+  rintro p q x y ⟨hx, fx⟩ ⟨hy, fy⟩ ⟨r, rp, rq⟩
+  obtain ⟨B, gen, hr⟩ := enough r
+  have hp := gen.1.2.1 p r hr rp
+  have hq := gen.1.2.1 q r hr rq
+  have hb := greatest_active gen.1 top
+  have ex := (atomic_truth closed gen ht hx).2.mp ⟨p, hp, fx⟩
+  have ey := (atomic_truth closed gen ht hy).2.mp ⟨q, hq, fy⟩
+  rw [check_eval hb] at ex ey
+  exact ex.symm.trans ey
+
+/-!
+### 12.24  Exercise. Which values are being counted?
+
+**Problem.** Under the hypotheses of Section 12.23,
+characterize the offered labels exactly using values
+of t in atomic generic filters. Track the admission
+condition in both directions.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** Equality to a proposed check
+value involves both the check name and the given name.
+
+**Strategy.** Use existence of filters for the direction
+starting at a condition and the truth lemma in reverse
+for the direction starting at a filter.
+
+**Solution.** A label z offered at p has its check
+name admitted. Choose an atomic generic filter through
+p. Atomic truth and the active greatest guard show
+that the value of t is z. Conversely suppose the check
+name is admitted and t takes value z at such a filter.
+The check name also takes value z. The reverse direction
+of atomic truth gives an accepted condition forcing
+equality. With admission this supplies an offer, even
+after forgetting acceptance. □
+-/
+
+theorem offered_iff_value {b : P} (top : ∀ q, q ≤ b)
+    (closed : ClosedNames T) (enough : EnoughFilters T) (ht : t ∈ T)
+    (z : ZFSet.{0}) :
+    z ∈ Offers (checkDecision T b t) ↔
+      checkName b z ∈ T ∧
+        ∃ B, RelativeGeneric B (AtomicTests T) ∧ value B t = z := by
+  constructor
+  · rintro ⟨p, hz, eq⟩
+    obtain ⟨B, gen, hp⟩ := enough p
+    have e := (atomic_truth closed gen ht hz).2.mp ⟨p, hp, eq⟩
+    exact ⟨hz, B, gen, e.trans (check_eval (greatest_active gen.1 top) z)⟩
+  · rintro ⟨hz, B, gen, e⟩
+    have c := check_eval (greatest_active gen.1 top) z
+    obtain ⟨p, _, eq⟩ := (atomic_truth closed gen ht hz).2.mpr (e.trans c.symm)
+    exact ⟨p, hz, eq⟩
+
+/-!
+### 12.25  Countably many admitted check values
+
+Call z a *candidate value* of t when the check name
+for z is admitted and some filter generic for the
+atomic tests of T gives t the value z. This definition
+mentions no particular deciding condition.
+
+**Theorem 12.25.** Suppose b is greatest, T contains
+t and is closed under children, and the order has the
+ccc. Assume the supply of atomic generic filters through
+each condition. Then the candidate values of t form
+a countable set.
+
+**Proof.** Test an arbitrary z for membership in the
+set of offers of Section 12.23 and in the candidate
+set. Section 12.24 identifies the two tests. By
+extensionality the sets agree. Substitute the offer
+description. The consistency theorem of Section 12.23
+and the abstract counting lemma of Section 12.21 give
+the result. □
+
+It matters that the check name for the candidate is
+present. Section 11.26 was concerned with a new real.
+The present theorem gives no reason for the check name
+of such a real to lie in the originally specified
+family.
+-/
+
+def CandidateValues (T : Set (NameTree P)) (b : P) (t : NameTree P) :
+    Set ZFSet.{0} :=
+  {z | checkName b z ∈ T ∧
+    ∃ B, RelativeGeneric B (AtomicTests T) ∧ value B t = z}
+
+theorem count_candidates {b : P} (top : ∀ q, q ≤ b) (ccc : HasCCC P)
+    (closed : ClosedNames T) (enough : EnoughFilters T) (ht : t ∈ T) :
+    Countable (CandidateValues T b t) := by
+  have eq : Offers (checkDecision T b t) = CandidateValues T b t := by
+    ext z
+    exact offered_iff_value top closed enough ht z
+  rw [← eq]
+  exact count_offers ccc (check_labels top closed enough ht)
+
+/-!
+### 12.26  Encoding a countable family of countable types
+
+Suppose the type C at index i is countable for every
+natural number i. We consider pairs consisting of i
+and a member of its associated type. The type of the
+second entry depends on the first.
+
+**Lemma 12.26.** This dependent sum is countable.
+
+**Proof.** For each i take the existence of an injection
+from its type into the natural numbers. Use classical
+choice to select such a code at every index. Encode
+the pair by the natural number pairing function applied
+to i and to the chosen code of its second component.
+
+Suppose two resulting numbers are equal. The pairing
+function test gives equality of the indices and equality
+of the two component codes. Substitute the index equality
+first. The two components now belong to the same type
+and use the same injection. Cancel it to obtain equality
+of the components and hence of the pairs. The resulting
+injection proves countability. □
+
+The dependency explains the order of the final two
+cancellations. For separate indices the component types
+might not even agree.
+-/
+
+theorem count_dependent_pairs (C : Nat → Type uF)
+    (small : ∀ i, Countable (C i)) : Countable (Σ i, C i) := by
+  have maps (i : Nat) : ∃ f : C i → Nat, Function.Injective f := by
+    have h := small i
+    exact Countable.exists_injective_nat (C i)
+  let code (i : Nat) := Classical.choose (maps i)
+  have one (i : Nat) : Function.Injective (code i) :=
+    Classical.choose_spec (maps i)
+  let send (d : Σ i, C i) := Nat.pair d.1 (code d.1 d.2)
+  have inj : Function.Injective send := by
+    rintro ⟨i, a⟩ ⟨j, b⟩ eq
+    change Nat.pair i (code i a) = Nat.pair j (code j b) at eq
+    obtain ⟨rfl, e⟩ := Nat.pair_eq_pair.mp eq
+    rw [one i e]
+  exact inj.countable
+
+/-!
+### 12.27  Exercise. Forgetting the index
+
+**Problem.** Keep the assumptions of Section 12.25 and
+replace t by a sequence s of admitted names. Show that
+all their candidate values together form a countable
+set.
+
+**Difficulty.** ★★★
+
+**Conceptual hint.** A set can be a candidate for more
+than one index. It is harmless for a counting map to
+list a value several times.
+
+**Strategy.** Apply Section 12.26 to the candidate types
+and map each pair to the underlying set.
+
+**Solution.** For each i, Section 12.25 counts the
+candidate values of the name at i. By Section 12.26 the
+pairs of an index and a candidate at that index form
+a countable type. Forget the index and retain the value.
+It belongs to the combined set because the discarded
+index is a witness. This map is surjective. A member of
+the combined set comes with some index and candidate
+membership, and these give a preimage. Surjectivity
+from the countable type proves the assertion. □
+-/
+
+def AllCandidates (T : Set (NameTree P)) (b : P)
+    (s : Nat → NameTree P) : Set ZFSet.{0} :=
+  {z | ∃ i, z ∈ CandidateValues T b (s i)}
+
+theorem count_all_candidates {b : P} (top : ∀ q, q ≤ b) (ccc : HasCCC P)
+    (closed : ClosedNames T) (enough : EnoughFilters T)
+    {s : Nat → NameTree P} (hs : OnDomain T s) :
+    Countable (AllCandidates T b s) := by
+  let C := fun i => ↥(CandidateValues T b (s i))
+  have small : ∀ i, Countable (C i) :=
+    fun i => count_candidates top ccc closed enough (hs i)
+  have pairs := count_dependent_pairs C small
+  let send : (Σ i, C i) → AllCandidates T b s :=
+    fun d => ⟨d.2.val, d.1, d.2.property⟩
+  have onto : Function.Surjective send := by
+    rintro ⟨z, i, hz⟩
+    exact ⟨⟨i, z, hz⟩, rfl⟩
+  exact onto.countable
+
+/-!
+### 12.28  One cover before the filter is chosen
+
+**Corollary 12.28.** Suppose b is greatest, T is closed
+under children, the order has the ccc and the atomic
+generic filters for T reach every condition. Given a
+sequence s of admitted names, there exists a single
+countable set C with the following property.
+
+For every filter generic for the atomic tests and every
+index i, the value of the name at i belongs to C
+whenever the check name of that value is admitted.
+
+**Proof.** Choose for C the combined candidate set
+of Section 12.27. Its countability has already been
+proved. Fix a filter and an index for which the stated
+admission holds. Use that very index in the union of
+candidate sets. To witness realizability use the
+given filter, its genericity and the reflexive equation
+for the value. This supplies all clauses of candidate
+membership. □
+
+The order of the quantifiers matters. The set C
+comes before the filter and the coordinate. Its
+definition already ranges over the relevant filters.
+No claim of membership of C in a ground model has
+been made.
+-/
+
+theorem candidate_cover {b : P} (top : ∀ q, q ≤ b) (ccc : HasCCC P)
+    (closed : ClosedNames T) (enough : EnoughFilters T)
+    {s : Nat → NameTree P} (hs : OnDomain T s) :
+    ∃ C : Set ZFSet.{0}, Countable C ∧
+      ∀ B, RelativeGeneric B (AtomicTests T) → ∀ i,
+        checkName b (value B (s i)) ∈ T → value B (s i) ∈ C := by
+  refine ⟨AllCandidates T b s, count_all_candidates top ccc closed enough hs, ?_⟩
+  exact fun B gen i admitted => ⟨i, admitted, B, gen, rfl⟩
+
+/-!
+### 12.29  Exercise. A point missed in every filter
+
+**Problem.** Under the hypotheses of Section 12.28
+let Z be externally uncountable with all its check
+names admitted. Find a single z in Z missed by every
+entry of s in every relevant filter.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Choose z before introducing the
+filter. Compare Z with the uniform cover.
+
+**Strategy.** If no point lies outside C, inject Z into
+C by the identity on underlying sets.
+
+**Solution.** Take C from Section 12.28. If there is no
+point in Z outside C, classical logic gives inclusion.
+An element of Z can then be viewed in C. Equal images
+have equal underlying sets, so this is injective.
+Countability of C contradicts uncountability of Z.
+Take z in the difference. If any entry in any relevant
+filter equalled z, substitute this equality. Its check
+name is admitted by hypothesis on Z. The cover would
+put z in C, a contradiction. □
+-/
+
+theorem no_cover_of_uncountable {b : P} (top : ∀ q, q ≤ b) (ccc : HasCCC P)
+    (closed : ClosedNames T) (enough : EnoughFilters T)
+    {s : Nat → NameTree P} (hs : OnDomain T s)
+    {Z : Set ZFSet.{0}} (large : ¬ Countable Z)
+    (admitZ : ∀ z ∈ Z, checkName b z ∈ T) :
+    ∃ z ∈ Z, ∀ B, RelativeGeneric B (AtomicTests T) →
+      ∀ i, value B (s i) ≠ z := by
+  obtain ⟨C, small, cover⟩ := candidate_cover top ccc closed enough hs
+  have outside : ∃ z ∈ Z, z ∉ C := by
+    by_contra miss
+    have sub : Z ⊆ C := fun z hz => Classical.byContradiction
+      (fun h => miss ⟨z, hz, h⟩)
+    let incl : Z → C := fun z => ⟨z.val, sub z.property⟩
+    have inj : Function.Injective incl :=
+      fun _ _ e => Subtype.ext (congrArg (fun w : C => w.val) e)
+    exact large inj.countable
+  obtain ⟨z, hz, bad⟩ := outside
+  refine ⟨z, hz, ?_⟩
+  rintro B gen i rfl
+  exact bad (cover B gen i (admitZ _ hz))
+
+/-!
+### 12.30  A uniform obstruction to cofinality
+
+For a relation R on Z call a subset cofinal if every
+z in Z is related by R to some member of the subset.
+Assume each countable subset misses some z in this
+test. We use this negative formulation directly.
+
+**Theorem 12.30.** Keep the hypotheses of Section 12.28
+and suppose all check names of elements of Z are admitted.
+Then a single z in Z fails to be related to any value
+in Z of any coordinate in any relevant filter.
+
+**Proof.** Intersect the cover C with Z. Projection
+to C is injective since it preserves the underlying
+set, so this intersection is countable. It is a subset
+of Z. Choose z by the assumed failure of cofinality.
+Every evaluated entry in Z has its check name admitted.
+Section 12.28 puts it in C as well. Hence the chosen z
+fails the relation test against that entry. □
+
+Both the sequence of names and the size assumption
+are external. A proof for arbitrary internally named
+sequences would also have to produce the coordinates
+and carry out the counting argument inside the model.
+-/
+
+def NoSmallCofinal (Z : Set ZFSet.{0})
+    (R : ZFSet.{0} → ZFSet.{0} → Prop) : Prop :=
+  ∀ C : Set ZFSet.{0}, Countable C → C ⊆ Z →
+    ∃ z ∈ Z, ∀ c ∈ C, ¬ R z c
+
+theorem uniform_cofinal_gap {b : P} (top : ∀ q, q ≤ b) (ccc : HasCCC P)
+    (closed : ClosedNames T) (enough : EnoughFilters T)
+    {s : Nat → NameTree P} (hs : OnDomain T s)
+    {Z : Set ZFSet.{0}} {R : ZFSet.{0} → ZFSet.{0} → Prop}
+    (large : NoSmallCofinal Z R)
+    (admitZ : ∀ z ∈ Z, checkName b z ∈ T) :
+    ∃ z ∈ Z, ∀ B, RelativeGeneric B (AtomicTests T) →
+      ∀ i, value B (s i) ∈ Z → ¬ R z (value B (s i)) := by
+  obtain ⟨C, small, cover⟩ := candidate_cover top ccc closed enough hs
+  let incl : ↥(C ∩ Z) → C := fun a => ⟨a.val, a.property.1⟩
+  have inj : Function.Injective incl :=
+    fun _ _ e => Subtype.ext (congrArg (fun w : C => w.val) e)
+  obtain ⟨z, hz, gap⟩ := large (C ∩ Z) inj.countable (fun _ h => h.2)
+  exact ⟨z, hz, fun B gen i h =>
+    gap _ ⟨cover B gen i (admitZ _ h), h⟩⟩
+
 end MathBooks.Forcing

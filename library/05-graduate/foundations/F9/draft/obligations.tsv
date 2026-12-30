@@ -765,3 +765,70 @@ section	kind	statement	declarations
 11.25	lemma	The combined requirement is dense whenever the original family is dense.	preceded_dense
 11.25	lemma	A hit on the combined requirement gives an original hit and a distinct branch.	preceded_hit
 11.26	theorem	Through any bounded record obtain a total filter hitting a prescribed dense sequence whose evaluated real misses a prescribed sequence of sets.	cohen_escape
+12.1	definition	An antichain identifies any two of its members that have a joint strengthening.	ApartFamily
+12.1	definition	An antichain is maximal if it is inclusion-maximal among antichains.	MaximalApart
+12.1	definition	Every condition is compatible with some member of the predense family.	PredenseEverywhere
+12.1	lemma	Predensity makes an antichain maximal.	maximal_of_predense
+12.2	exercise	Prove the maximal antichain criterion by adjoining an incompatible point.	insert_apart maximal_iff_predense
+12.2	lemma	Inserting a point incompatible with the entire antichain preserves the antichain property.	insert_apart
+12.2	solution	Maximality is equivalent to being both an antichain and predense everywhere.	maximal_iff_predense
+12.3	proposition	Global predensity is density of the family of refinements.	predense_global
+12.3	proposition	Predensity at all bases is equivalent to global predensity.	predense_local_iff
+12.4	theorem	A relatively generic filter accepting a hit on the listed refinements picks exactly one member of a maximal antichain.	maximal_hit
+12.5	exercise	Distinguish maximality from density and from being met by every filter.	one_maximal maximal_missed
+12.5	counterexample	The singleton of one is a maximal antichain in the natural order but fails density.	one_maximal
+12.5	solution	The upper set starting at two is a filter missing the singleton of one.	maximal_missed
+12.6	example	The two singleton point conditions form a maximal antichain in the Boolean cell order.	cells_maximal
+12.6	example	The singleton family containing the whole space is a maximal antichain in the same order.	whole_maximal
+12.7	exercise	Compare the sizes of two maximal antichains on Boolean cells.	maximal_not_largest
+12.7	lemma	The two singleton points are different by incompatibility.	cells_distinct
+12.7	solution	The constant map and every map into the singleton family identify two distinct inputs.	maximal_not_largest
+12.8	definition	Candidates for thinning are antichains contained in the given family.	Candidates
+12.8	lemma	The union of an inclusion chain of candidates is a candidate bounding each member.	chain_candidate
+12.9	theorem	Extend a prescribed antichain within a family to one compatible with each member of that family.	extend_inside
+12.10	exercise	Complete a seed inside a dense family and deduce the unseeded version.	maximal_in_dense thin_dense
+12.10	solution	A compatible alternative for a refinement gives one for the original condition.	maximal_in_dense
+12.10	corollary	Every dense family contains a maximal antichain by starting with the empty seed.	thin_dense
+12.11	lemma	Local density gives an antichain below the base that is predense there.	thin_local
+12.12	exercise	Prove uniqueness and existence of a selected local alternative.	local_unique_hit
+12.12	solution	Acceptance of the base eliminates the incompatible escape case and directedness ensures uniqueness.	local_unique_hit
+12.13	definition	The countable chain condition requires countability of each forcing antichain.	HasCCC
+12.13	example	A countable order satisfies the countable chain condition.	ccc_countable
+12.13	corollary	In a ccc order any dense family contains a countable maximal antichain.	ccc_thin
+12.14	theorem	Choosing a stronger point from a countable dense range injects each antichain into the index type.	ccc_dense_range
+12.15	lemma	A dense map preserves and reflects compatibility.	map_joint_iff
+12.15	lemma	The image of a forcing antichain under a dense map is an antichain.	map_apart
+12.16	exercise	Transfer the countable chain condition to the source without assuming global injectivity.	ccc_source
+12.16	solution	Inject each source antichain into its image by reflecting compatibility.	ccc_source
+12.17	theorem	Choosing a source refinement for each target alternative transfers the ccc to the target.	ccc_target
+12.18	exercise	Compare the two transfer results and count incompatible bounded partial records.	ccc_change joint_separated
+12.18	corollary	The countable chain condition is invariant under the given dense maps.	ccc_change
+12.18	solution	The family of bounded records injects into lists when distinct records are incompatible.	joint_separated
+12.19	definition	Use nonempty sets of binary branches as conditions.	BranchCell
+12.19	definition	The point condition at a branch contains only that branch.	branchPoint
+12.19	lemma	Singleton conditions for branches form a forcing antichain.	branch_points
+12.19	lemma	The binary branch type is uncountable by the earlier escape theorem.	branches_not_countable
+12.20	exercise	Use the order of nonempty branch sets to refute the ccc and existence of a dense sequence.	branch_cells_fail_ccc no_dense_list
+12.20	solution	Injectivity of singleton formation contradicts countability of the antichain.	branch_cells_fail_ccc
+12.20	corollary	A dense sequence of nonempty sets of branches would imply the ccc.	no_dense_list
+12.21	definition	Labels on compatible conditions must agree.	ConsistentLabels
+12.21	definition	A label is offered if some condition provides it.	Offers
+12.21	lemma	The ccc bounds the set of all labels offered by a consistent relation.	count_offers
+12.22	exercise	Represent the set of offers as the range of a labelling on a countable antichain.	thin_offers
+12.22	alternative	Thin the conditions first and then select their labels.	thin_offers
+12.22	solution	Consistency preserves the full range even without density of the offering conditions.	thin_offers
+12.23	definition	A check decision requires an admitted check name and a forced equality to it.	checkDecision
+12.23	proposition	Atomic truth in a filter through a joint strengthening identifies two offered check values.	check_labels
+12.24	exercise	Characterize the exact set of possible check values under a greatest guard.	offered_iff_value
+12.24	solution	An admitted check value is offered exactly when some relevant filter realizes it.	offered_iff_value
+12.25	definition	Require check-name admission and realization in an atomic generic filter.	CandidateValues
+12.25	theorem	Under the stated filter supply and closure conditions each admitted name has only countably many candidate values in a ccc order.	count_candidates
+12.26	lemma	A dependent sum of countable types over the naturals is countable by pairing codes.	count_dependent_pairs
+12.27	definition	Collect the candidates realized at some coordinate of a sequence of names.	AllCandidates
+12.27	exercise	Obtain a single countable set of candidates for all coordinates.	count_all_candidates
+12.27	solution	The dependent sum maps onto the combined set by forgetting the coordinate.	count_all_candidates
+12.28	corollary	A single countable cover works for all atomic generic filters and all entries whose evaluated check names are admitted.	candidate_cover
+12.29	exercise	Find a common omitted point of an externally uncountable family with admitted check names.	no_cover_of_uncountable
+12.29	solution	A point outside the countable cover is missed simultaneously in every filter.	no_cover_of_uncountable
+12.30	definition	Every countable subset misses a point in the stated relation test for cofinality.	NoSmallCofinal
+12.30	theorem	Intersecting the uniform cover with the target gives one cofinality obstruction valid for all filters.	uniform_cofinal_gap

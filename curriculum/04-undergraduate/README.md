@@ -5,7 +5,7 @@ The table follows the 54 titles in [volumes.csv](volumes.csv). The target is the
 | Code | Title | Target pages | Available PDF pages | Status |
 | --- | --- | ---: | ---: | --- |
 | [F1](F1/) | Proofs | 363 | 4 | Chapter draft |
-| [F2](F2/) | Logic | 400 | 2 | Chapter draft |
+| [F2](F2/) | Logic | 400 | 10 | Chapter draft |
 | F3 | Set Theory | 350 | — | Pending |
 | F4 | Formal Mathematics | 367 | — | Pending |
 | F5 | Computability | 400 | — | Pending |

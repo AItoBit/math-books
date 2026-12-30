@@ -211,7 +211,8 @@ summary::marker { font-size: .85em }
 .lean code { font-size: .92rem }
 .copy { position: absolute; top: .68rem; right: .95rem; color: var(--teal); font: 550 .85rem/1.5 var(--ui) }
 .prose .math { font: inherit }
-.prose math[display="block"] { max-width: 100%; overflow-x: auto; margin-block: .9em }
+.prose math { max-width: 100%; overflow-x: auto }
+.prose math[display="block"] { margin-block: .9em }
 .math .katex { font-size: 1.05em; max-width: 100%; overflow-wrap: normal }
 .math.display { display: block; overflow: auto }
 .math.inline .katex { display: inline-block; vertical-align: middle; overflow: auto hidden; padding-block: .1em }

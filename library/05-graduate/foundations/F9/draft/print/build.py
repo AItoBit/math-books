@@ -3,6 +3,7 @@ from pathlib import Path
 from hashlib import sha256
 from html import escape
 from xml.etree import ElementTree as ET
+import argparse
 import csv
 import json
 import os
@@ -20,12 +21,12 @@ SOURCE = MODULE.read_text(encoding="utf-8")
 AUDIT = DRAFT / "proofs/Audit.lean"
 BOOK = "Forcing"
 SUBTITLE = "From finite observations to atomic truth"
-PATTERN = r"^(?:noncomputable )?(abbrev|def|structure|theorem) (\w+)"
+PATTERN = r"^(?:noncomputable )?(abbrev|def|inductive|structure|theorem) (\w+)"
 
 
-def sections():
+def sections(source=SOURCE):
     chapter = ""
-    for doc, code in re.findall(r"/-!\n(.*?)\n-/\n(.*?)(?=/-!|end MathBooks.Forcing)", SOURCE, re.S):
+    for doc, code in re.findall(r"/-!\n(.*?)\n-/\n(.*?)(?=/-!|end MathBooks.Forcing)", source, re.S):
         head, text = doc.split("### ", 1)
         if "## " in head:
             chapter = head.split("## ")[1].strip()
@@ -79,7 +80,9 @@ viewBox="0 0 370 132" role="img" aria-label="Evaluate in the source or lift the 
     return "\n".join(body), "\n".join(toc)
 
 
-def digital(items):
+def digital(items, *, preview=False):
+    last = items[-1]["number"].split(".")[0]
+    state = "Unverified continuation" if preview else "Working draft"
     body, toc = markup(items)
     body += """<h2>Further reading</h2>
 <p>Chapter 6 uses <a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/W/Basic.lean">W types</a> for structural recursion and <a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/PSet.lean">pre-sets</a> to interpret membership up to extensional equivalence.</p>
@@ -90,7 +93,7 @@ for names and generic models, and 3.1 for Cohen forcing.</p>
 Mathlib.Order.Ideal</a>. Compare the cofinal ideal construction with the duality argument in 3.10.</p>
 <p><a href="https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/Basic.lean">Mathlib, Mathlib.SetTheory.ZFC.Basic</a>. See the quotient and membership lemmas used in 6.22 and 7.1.</p>"""
     opening = ("<h1>Forcing</h1><p>" + SUBTITLE + "</p>"
-               "<p>F9 · Graduate foundations · Chapters 1 to 8 · Working draft</p>"
+               f"<p>F9 · Graduate foundations · Chapters 1 to {last} · {state}</p>"
                "<p>Background includes logic and elementary topology. Read the English proof first. "
                "The Lean 4 listings form a single module in reading order. "
                "Begin with <code>import Std</code>, <code>import Mathlib.Order.Ideal</code>, <code>import Mathlib.Data.W.Basic</code>, <code>import Mathlib.SetTheory.ZFC.PSet</code>, <code>import Mathlib.SetTheory.ZFC.Basic</code> and <code>namespace MathBooks.Forcing</code>, "
@@ -182,7 +185,7 @@ def tex(s):
     return re.sub(r"`([^`]+)`", r"\\texttt{\1}", safe)
 
 
-def typeset(items):
+def typeset(items, *, preview=False):
     head = r"""\documentclass[11pt]{article}
 \usepackage[paperwidth=204mm,paperheight=269mm,inner=19mm,outer=17mm,top=15mm,bottom=14mm]{geometry}
 \usepackage{fontspec,xcolor,fancyvrb}
@@ -237,9 +240,15 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
 {\Large\bfseries Contents\par}
 \begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
 """
+    if preview:
+        head = (head.replace("Working draft", "Unverified continuation")
+                .replace("From finite observations to atomic truth", SUBTITLE)
+                .replace("Chapters 1–8", "Chapters 1–" + items[-1]["number"].split(".")[0])
+                .replace("Chapter 8 proves the atomic truth lemma.",
+                         "Chapter 8 proves atomic truth. Chapter 9 treats formulas. Chapter 10 tests axioms."))
     index, pages = [], []
     prev = ""
-    breaks = {"4.1", "5.19", "7.1", "8.12"}
+    breaks = {"4.1", "5.19", "7.1", "8.12", "9.1", "9.25", "10.1"}
     first = 3 + sum(d["number"] in breaks for d in items)
     for n, d in enumerate(items, first):
         if d["number"] in breaks:
@@ -354,9 +363,12 @@ def evidence(items):
     return deps
 
 
-def inventory(items, deps):
+def inventory(items, deps, *, preview=False):
     with (DRAFT / "obligations.tsv").open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream, delimiter="\t"))
+    if preview:
+        with (DRAFT / "pending.tsv").open(encoding="utf-8", newline="") as stream:
+            rows.extend(csv.DictReader(stream, delimiter="\t"))
     scope = {item["number"]: set(item["names"]) for item in items}
     counts = {}
     seen = set()
@@ -434,6 +446,39 @@ def export(items, deps):
           f"{list(kinds.values()).count('theorem')} theorems")
 
 
+def preview_chapters():
+    """Typeset the pending text without changing the registered edition or its evidence."""
+    global OUT, SUBTITLE
+    OUT = ROOT / ".lake/build/Forcing-preview"
+    OUT.mkdir(exist_ok=True, parents=True)
+    SUBTITLE = "From finite observations to axioms in a value domain"
+    draft = (DRAFT / "proofs/Continuation.lean").read_text(encoding="utf-8")
+    stem, end, rest = SOURCE.rpartition("end MathBooks.Forcing")
+    if not end or rest.strip() or "/-!" not in draft:
+        raise ValueError("Check the boundary between the two manuscripts")
+    combined = stem.rstrip() + "\n\n" + draft[draft.index("/-!"):]
+    units = list(sections(combined))
+    names = [name for unit in units for name in unit["names"]]
+    if names != [n for _, n in re.findall(PATTERN, combined, re.M)] or len(set(names)) != len(names):
+        raise ValueError("Check declaration boundaries and names")
+    if re.search(r"\b(sorry|sorryAx|admit|axiom|native_decide)\b", combined):
+        raise ValueError("Unexpected proof dependency")
+    rows = inventory(units, names, preview=True)
+    checks = "".join(f"#print axioms MathBooks.Forcing.{name}\n" for name in names)
+    (OUT / "Check.lean").write_text(combined + "\n" + checks, encoding="utf-8")
+    digital(units, preview=True)
+    pages = typeset(units, preview=True)
+    check_links(units)
+    print(f"Preview only. {pages} pages, {len(units)} sections, {len(rows)} ledger entries, "
+          f"{len(names)} declaration names. No Lean verification is implied.")
+
+
 if __name__ == "__main__":
-    lessons = list(sections())
-    export(lessons, evidence(lessons))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--preview", action="store_true",
+                        help="include pending chapters in a separate, unverified local proof copy")
+    if parser.parse_args().preview:
+        preview_chapters()
+    else:
+        lessons = list(sections())
+        export(lessons, evidence(lessons))

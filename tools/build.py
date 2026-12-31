@@ -390,6 +390,7 @@ if __name__ == "__main__":
     library.build(OUT, BOOKS)
     import measure_companion_site
     measure_companion_site.stage(ROOT, OUT)
+    measure_companion_site.stage_calculus(ROOT, OUT)
     check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
     verify_first_semester_listings(OUT)
     check_linear.check_downloads(OUT)

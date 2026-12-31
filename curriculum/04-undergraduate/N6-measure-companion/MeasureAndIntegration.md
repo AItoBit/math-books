@@ -136,3 +136,127 @@ Each declaration in the companion is compiled against the repository's pinned Le
 For further study, compare the hypotheses of the declarations with their mathematical explanations. In particular, distinguish a measurable set from an arbitrary subset and a pointwise inequality from an almost-everywhere inequality. The next steps in a full course are product measures, convergence theorems and the Radon–Nikodym theorem.
 
 **Reference.** Duc-Tam Nguyen, *Math 3.0, Volume N6: Measure*, version 0.1.93, 2026, CC BY-NC-SA 4.0. For formal statements and their dependencies, consult the Mathlib measure theory and Bochner integration libraries.
+
+# Appendix: checked Lean declarations
+
+The full executable source is provided with the edition.
+
+## cover_estimate
+
+~~~lean
+theorem cover_estimate {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    (s : ℕ → Set X) (A : Set X) (h : A ⊆ ⋃ n, s n) :
+    μ A ≤ ∑' n, μ (s n) :=
+  (measure_mono h).trans (measure_iUnion_le s)
+~~~
+
+## disjoint_union
+
+~~~lean
+theorem disjoint_union {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    {A B : Set X} (h : Disjoint A B) (hB : MeasurableSet B) :
+    μ (A ∪ B) = μ A + μ B :=
+  measure_union h hB
+~~~
+
+## subtract_subset
+
+~~~lean
+theorem subtract_subset {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    {A B : Set X} (h : B ⊆ A) (hB : MeasurableSet B) (hf : μ B ≠ ⊤) :
+    μ (A \ B) = μ A - μ B :=
+  measure_sdiff h hB.nullMeasurableSet hf
+~~~
+
+## restricted_test
+
+~~~lean
+theorem restricted_test {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    (A B : Set X) (hB : MeasurableSet B) :
+    (μ.restrict A) B = μ (B ∩ A) :=
+  Measure.restrict_apply hB
+~~~
+
+## pushforward_test
+
+~~~lean
+theorem pushforward_test {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    (μ : Measure X) {f : X → Y} (hf : Measurable f)
+    {B : Set Y} (hB : MeasurableSet B) :
+    (μ.map f) B = μ (f ⁻¹' B) :=
+  Measure.map_apply hf hB
+~~~
+
+## integral_sum
+
+~~~lean
+theorem integral_sum {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {f g : X → ℝ} (hf : Integrable f μ) (hg : Integrable g μ) :
+    (∫ x, f x + g x ∂μ) = (∫ x, f x ∂μ) + ∫ x, g x ∂μ :=
+  integral_add hf hg
+~~~
+
+## integral_difference
+
+~~~lean
+theorem integral_difference {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {f g : X → ℝ} (hf : Integrable f μ) (hg : Integrable g μ) :
+    (∫ x, f x - g x ∂μ) = (∫ x, f x ∂μ) - ∫ x, g x ∂μ :=
+  integral_sub hf hg
+~~~
+
+## integral_error
+
+~~~lean
+theorem integral_error {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {f g : X → ℝ} (hf : Integrable f μ) (hg : Integrable g μ) :
+    |(∫ x, f x ∂μ) - ∫ x, g x ∂μ| ≤ ∫ x, |f x - g x| ∂μ := by
+  rw [← integral_sub hf hg]
+  simpa only [Real.norm_eq_abs] using norm_integral_le_integral_norm (fun x => f x - g x)
+~~~
+
+## integral_scale
+
+~~~lean
+theorem integral_scale {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    (f : X → ℝ) (c : ℝ) :
+    (∫ x, c * f x ∂μ) = c * ∫ x, f x ∂μ :=
+  integral_const_mul c f
+~~~
+
+## integral_order
+
+~~~lean
+theorem integral_order {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {f g : X → ℝ} (hf : Integrable f μ) (hg : Integrable g μ)
+    (h : ∀ᵐ x ∂μ, f x ≤ g x) :
+    (∫ x, f x ∂μ) ≤ ∫ x, g x ∂μ :=
+  integral_mono_ae hf hg h
+~~~
+
+## integral_agree
+
+~~~lean
+theorem integral_agree {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {f g : X → ℝ} (h : f =ᵐ[μ] g) :
+    (∫ x, f x ∂μ) = ∫ x, g x ∂μ :=
+  integral_congr_ae h
+~~~
+
+## integral_absolute
+
+~~~lean
+theorem integral_absolute {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    (f : X → ℝ) : |∫ x, f x ∂μ| ≤ ∫ x, |f x| ∂μ := by
+  simpa only [Real.norm_eq_abs] using norm_integral_le_integral_norm f
+~~~
+
+## null_cover
+
+~~~lean
+theorem null_cover {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    (s : ℕ → Set X) (A : Set X) (h : A ⊆ ⋃ n, s n)
+    (hz : ∀ n, μ (s n) = 0) : μ A = 0 := by
+  apply le_antisymm _ bot_le
+  simpa [hz] using cover_estimate μ s A h
+~~~

@@ -1,3 +1,4 @@
+import MathBooks.Studies.CalculusProofCompanion
 import MathBooks.Studies.MeasureIntegrationCompanion
 import MathBooks.Elementary.S1
 import MathBooks.UndergraduateLogic
@@ -199,4 +200,6 @@ a declaration index. The scope notes give the hypotheses and limits of each form
 
 
  * [Measure and Integration · A proof companion](MathBooks/Studies/MeasureIntegrationCompanion/) — checked measure and integral estimates
+
+ * [Calculus · A proof companion](MathBooks/Studies/CalculusProofCompanion/) — derivative rules and interval integrals
 -/

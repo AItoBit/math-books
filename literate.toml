@@ -78,6 +78,7 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.ModelTheoryCourse",
   "MathBooks.Forcing",
   "MathBooks.Studies.MeasureIntegrationCompanion",
+  "MathBooks.Studies.CalculusProofCompanion",
 ]
 
 [modules."MathBooks"]
@@ -277,3 +278,6 @@ title = "Algorithms — Undergraduate study edition"
 
 [modules."MathBooks.Studies.MeasureIntegrationCompanion"]
 title = "Measure and Integration · A proof companion"
+
+[modules."MathBooks.Studies.CalculusProofCompanion"]
+title = "Calculus · A proof companion"

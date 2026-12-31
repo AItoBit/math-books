@@ -12,9 +12,10 @@ open Set MeasureTheory
 namespace MathBooks.MeasureIntegrationCompanion
 
 
-/-!
 
--/
+
+
+
 
 /-!
 # Measure and Integration
@@ -24,11 +25,6 @@ This short graduate study edition develops the estimates that make measure and i
 
 The motivating source is Duc-Tam Nguyen, *Math 3.0, Volume N6: Measure*, version 0.1.93 (2026), licensed CC BY-NC-SA 4.0. This companion is an independently written adaptation distributed under the same license. The selection and proofs below cover elementary measure and integral estimates. Product integration, Radon–Nikodym derivatives and differentiation of measures remain outside the formal scope of this edition.
 -/
-
-theorem cover_estimate {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    (s : ℕ → Set X) (A : Set X) (h : A ⊆ ⋃ n, s n) :
-    μ A ≤ ∑' n, μ (s n) :=
-  (measure_mono h).trans (measure_iUnion_le s)
 
 /-!
 # Covers and upper bounds
@@ -44,10 +40,10 @@ The sets need not be disjoint or measurable for this inequality. A point in two 
 **Solution.** Transitivity gives $`\mu(A)\leq\varepsilon`. The formal result is `cover_estimate`.
 -/
 
-theorem disjoint_union {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    {A B : Set X} (h : Disjoint A B) (hB : MeasurableSet B) :
-    μ (A ∪ B) = μ A + μ B :=
-  measure_union h hB
+theorem cover_estimate {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    (s : ℕ → Set X) (A : Set X) (h : A ⊆ ⋃ n, s n) :
+    μ A ≤ ∑' n, μ (s n) :=
+  (measure_mono h).trans (measure_iUnion_le s)
 
 /-!
 # Disjoint pieces
@@ -61,10 +57,10 @@ When two measurable pieces do not overlap, their measures add. In a measure spac
 **Solution.** If $`A=B` has positive finite measure, the sum is twice the measure of the union. The disjointness assumption prevents this duplication. The formal identity is `disjoint_union`.
 -/
 
-theorem subtract_subset {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    {A B : Set X} (h : B ⊆ A) (hB : MeasurableSet B) (hf : μ B ≠ ⊤) :
-    μ (A \ B) = μ A - μ B :=
-  measure_sdiff h hB.nullMeasurableSet hf
+theorem disjoint_union {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    {A B : Set X} (h : Disjoint A B) (hB : MeasurableSet B) :
+    μ (A ∪ B) = μ A + μ B :=
+  measure_union h hB
 
 /-!
 # Removing a subset
@@ -80,10 +76,10 @@ The finiteness hypothesis matters when working with extended values. Subtracting
 **Solution.** The removed interval has measure one and the original interval has measure four. The remainder has measure three. The corresponding declaration is `subtract_subset`.
 -/
 
-theorem restricted_test {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    (A B : Set X) (hB : MeasurableSet B) :
-    (μ.restrict A) B = μ (B ∩ A) :=
-  Measure.restrict_apply hB
+theorem subtract_subset {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    {A B : Set X} (h : B ⊆ A) (hB : MeasurableSet B) (hf : μ B ≠ ⊤) :
+    μ (A \ B) = μ A - μ B :=
+  measure_sdiff h hB.nullMeasurableSet hf
 
 /-!
 # Restricting observations
@@ -99,11 +95,10 @@ The test set is part of the input. This makes restriction useful when a local ar
 **Solution.** The intersection is $`[1,2]`, of length one. The formal statement is `restricted_test`.
 -/
 
-theorem pushforward_test {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
-    (μ : Measure X) {f : X → Y} (hf : Measurable f)
-    {B : Set Y} (hB : MeasurableSet B) :
-    (μ.map f) B = μ (f ⁻¹' B) :=
-  Measure.map_apply hf hB
+theorem restricted_test {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    (A B : Set X) (hB : MeasurableSet B) :
+    (μ.restrict A) B = μ (B ∩ A) :=
+  Measure.restrict_apply hB
 
 /-!
 # Transporting a measure
@@ -119,10 +114,11 @@ A target event is measured by finding all source points that produce it. No inve
 **Solution.** Its preimage is all of $`X`, so its mass is $`\mu(X)`. A measurable set omitting $`y` has empty preimage and mass zero. The formal test is `pushforward_test`.
 -/
 
-theorem integral_sum {X : Type*} [MeasurableSpace X] {μ : Measure X}
-    {f g : X → ℝ} (hf : Integrable f μ) (hg : Integrable g μ) :
-    (∫ x, f x + g x ∂μ) = (∫ x, f x ∂μ) + ∫ x, g x ∂μ :=
-  integral_add hf hg
+theorem pushforward_test {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y]
+    (μ : Measure X) {f : X → Y} (hf : Measurable f)
+    {B : Set Y} (hB : MeasurableSet B) :
+    (μ.map f) B = μ (f ⁻¹' B) :=
+  Measure.map_apply hf hB
 
 /-!
 # Adding integrable functions
@@ -138,16 +134,10 @@ Integrability ensures that the two terms are finite real integrals in the usual 
 **Solution.** It is four, by linearity. The checked declaration is `integral_sum`.
 -/
 
-theorem integral_difference {X : Type*} [MeasurableSpace X] {μ : Measure X}
+theorem integral_sum {X : Type*} [MeasurableSpace X] {μ : Measure X}
     {f g : X → ℝ} (hf : Integrable f μ) (hg : Integrable g μ) :
-    (∫ x, f x - g x ∂μ) = (∫ x, f x ∂μ) - ∫ x, g x ∂μ :=
-  integral_sub hf hg
-
-theorem integral_error {X : Type*} [MeasurableSpace X] {μ : Measure X}
-    {f g : X → ℝ} (hf : Integrable f μ) (hg : Integrable g μ) :
-    |(∫ x, f x ∂μ) - ∫ x, g x ∂μ| ≤ ∫ x, |f x - g x| ∂μ := by
-  rw [← integral_sub hf hg]
-  simpa only [Real.norm_eq_abs] using norm_integral_le_integral_norm (fun x => f x - g x)
+    (∫ x, f x + g x ∂μ) = (∫ x, f x ∂μ) + ∫ x, g x ∂μ :=
+  integral_add hf hg
 
 /-!
 # Differences and error
@@ -163,10 +153,16 @@ This turns an error in a function into a bound on an error in its integral.
 **Solution.** Integrating the constant bound over a set of length one gives an error of at most $`0.01`.
 -/
 
-theorem integral_scale {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    (f : X → ℝ) (c : ℝ) :
-    (∫ x, c * f x ∂μ) = c * ∫ x, f x ∂μ :=
-  integral_const_mul c f
+theorem integral_difference {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {f g : X → ℝ} (hf : Integrable f μ) (hg : Integrable g μ) :
+    (∫ x, f x - g x ∂μ) = (∫ x, f x ∂μ) - ∫ x, g x ∂μ :=
+  integral_sub hf hg
+
+theorem integral_error {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {f g : X → ℝ} (hf : Integrable f μ) (hg : Integrable g μ) :
+    |(∫ x, f x ∂μ) - ∫ x, g x ∂μ| ≤ ∫ x, |f x - g x| ∂μ := by
+  rw [← integral_sub hf hg]
+  simpa only [Real.norm_eq_abs] using norm_integral_le_integral_norm (fun x => f x - g x)
 
 /-!
 # Scaling
@@ -182,16 +178,10 @@ For a negative constant, the positive and negative parts exchange roles. For zer
 **Solution.** The answer is $`-6` by the scalar identity.
 -/
 
-theorem integral_order {X : Type*} [MeasurableSpace X] {μ : Measure X}
-    {f g : X → ℝ} (hf : Integrable f μ) (hg : Integrable g μ)
-    (h : ∀ᵐ x ∂μ, f x ≤ g x) :
-    (∫ x, f x ∂μ) ≤ ∫ x, g x ∂μ :=
-  integral_mono_ae hf hg h
-
-theorem integral_agree {X : Type*} [MeasurableSpace X] {μ : Measure X}
-    {f g : X → ℝ} (h : f =ᵐ[μ] g) :
-    (∫ x, f x ∂μ) = ∫ x, g x ∂μ :=
-  integral_congr_ae h
+theorem integral_scale {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    (f : X → ℝ) (c : ℝ) :
+    (∫ x, c * f x ∂μ) = c * ∫ x, f x ∂μ :=
+  integral_const_mul c f
 
 /-!
 # Order and null sets
@@ -205,9 +195,16 @@ Integral inequalities only need to hold almost everywhere. If integrable functio
 **Solution.** A singleton has Lebesgue measure zero. The functions agree almost everywhere, so their integrals agree by `integral_agree`.
 -/
 
-theorem integral_absolute {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    (f : X → ℝ) : |∫ x, f x ∂μ| ≤ ∫ x, |f x| ∂μ := by
-  simpa only [Real.norm_eq_abs] using norm_integral_le_integral_norm f
+theorem integral_order {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {f g : X → ℝ} (hf : Integrable f μ) (hg : Integrable g μ)
+    (h : ∀ᵐ x ∂μ, f x ≤ g x) :
+    (∫ x, f x ∂μ) ≤ ∫ x, g x ∂μ :=
+  integral_mono_ae hf hg h
+
+theorem integral_agree {X : Type*} [MeasurableSpace X] {μ : Measure X}
+    {f g : X → ℝ} (h : f =ᵐ[μ] g) :
+    (∫ x, f x ∂μ) = ∫ x, g x ∂μ :=
+  integral_congr_ae h
 
 /-!
 # Absolute values
@@ -221,11 +218,9 @@ For a real integrable function, the absolute value of the integral is bounded by
 **Solution.** Yes. On $`[0,2]` take $`f=1` on $`[0,1]` and $`f=-1` on $`(1,2]`. Its integral is zero and the integral of its absolute value is two.
 -/
 
-theorem null_cover {X : Type*} [MeasurableSpace X] (μ : Measure X)
-    (s : ℕ → Set X) (A : Set X) (h : A ⊆ ⋃ n, s n)
-    (hz : ∀ n, μ (s n) = 0) : μ A = 0 := by
-  apply le_antisymm _ bot_le
-  simpa [hz] using cover_estimate μ s A h
+theorem integral_absolute {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    (f : X → ℝ) : |∫ x, f x ∂μ| ≤ ∫ x, |f x| ∂μ := by
+  simpa only [Real.norm_eq_abs] using norm_integral_le_integral_norm f
 
 /-!
 # Null covers
@@ -238,6 +233,12 @@ A countable union of null sets is null. Any subset of that union has outer measu
 
 **Solution.** Yes. Take the union of their exceptional null sets. Countable subadditivity makes that union null.
 -/
+
+theorem null_cover {X : Type*} [MeasurableSpace X] (μ : Measure X)
+    (s : ℕ → Set X) (A : Set X) (h : A ⊆ ⋃ n, s n)
+    (hz : ∀ n, μ (s n) = 0) : μ A = 0 := by
+  apply le_antisymm _ bot_le
+  simpa [hz] using cover_estimate μ s A h
 
 /-!
 # Reading the formal proofs

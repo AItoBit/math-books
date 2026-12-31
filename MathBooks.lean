@@ -50,6 +50,8 @@ import MathBooks.ClassicalMechanics
 import MathBooks.Cryptography
 import MathBooks.CombinatorialOptimization
 
+import MathBooks.AlgorithmsStudy
+
 /-!
 # Math Books
 

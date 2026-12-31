@@ -59,7 +59,7 @@ The table follows [volumes.csv](volumes.csv). Targets describe the planned volum
 | D4 | Probabilistic Method | 400 | — | Pending |
 | D5 | Coding Theory | 350 | — | Pending |
 | D11 | Olympiad Combinatorics | 350 | — | Pending |
-| D12 | Algorithms | 450 | — | Pending |
+| [D12](D12/) | Algorithms | 450 | 8 | Chapter draft |
 | [P1](P1/) | Probability | 450 | 62 | Related material |
 | [P2](P2/) | Statistics | 450 | 256 | Existing edition |
 | [P3](P3/) | Probability Theory | 466 | 286 | Existing edition |

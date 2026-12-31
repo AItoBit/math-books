@@ -124,6 +124,60 @@ theorem interpret_subst {Γ Δ : List Ty} (s : Sub Γ Δ) {A : Ty}
       change interpret (extendEnv d a) (rename (fun w => .there w) (s v)) = e v
       exact (interpret_rename (fun w => .there w) (s v) d (extendEnv d a)
         (fun _ => rfl)).trans (h v)
+/-!
+## 6. Beta reduction and compositional meaning
+
+A beta redex applies a lambda abstraction to an argument. Its contractum replaces the bound variable in the body with that argument. To compare their meanings, let the original environment interpret the argument to a value a. Interpretation of the application evaluates the body in the environment extended by a. The substitution theorem yields the same value for the contractum. Its pointwise hypothesis is verified by inspecting a variable. The newest variable becomes the argument, while each older variable keeps its former interpretation.
+
+Reduction can also take place inside an application or underneath a lambda. Under a lambda, compare the two functions at an arbitrary argument. Under an application, replace the meaning of the changed operand using the induction hypothesis. Chaining steps preserves meaning by transitivity.
+-/
+theorem beta_sound {Γ : List Ty} {A B : Ty} (body : Term (A :: Γ) B)
+    (arg : Term Γ A) (env : Env Γ) :
+    interpret env (.app (.lam body) arg) = interpret env (betaBody body arg) := by
+  change interpret (extendEnv env (interpret env arg)) body =
+    interpret env (substTerm (singleSub arg) body)
+  symm
+  apply interpret_subst
+  intro T v
+  cases v with
+  | here => rfl
+  | there v => rfl
+
+inductive Step : {Γ : List Ty} → {A : Ty} → Term Γ A → Term Γ A → Prop where
+  | beta {Γ A B} (b : Term (A :: Γ) B) (a : Term Γ A) :
+      Step (.app (.lam b) a) (betaBody b a)
+  | left {Γ A B} {f g : Term Γ (.arr A B)} (a : Term Γ A) :
+      Step f g → Step (.app f a) (.app g a)
+  | right {Γ A B} (f : Term Γ (.arr A B)) {a b : Term Γ A} :
+      Step a b → Step (.app f a) (.app f b)
+  | under {Γ A B} {s t : Term (A :: Γ) B} :
+      Step s t → Step (.lam s) (.lam t)
+
+theorem step_sound {Γ : List Ty} {A : Ty} {s t : Term Γ A}
+    (h : Step s t) (env : Env Γ) : interpret env s = interpret env t := by
+  induction h with
+  | beta b a => exact beta_sound b a env
+  | left a _ ih => exact congrFun (ih env) (interpret env a)
+  | right f _ ih => exact congrArg (interpret env f) (ih env)
+  | under _ ih => exact funext (fun a => ih (extendEnv env a))
+
+inductive Steps {Γ : List Ty} {A : Ty} : Term Γ A → Term Γ A → Prop where
+  | refl (a : Term Γ A) : Steps a a
+  | cons {a b c : Term Γ A} : Step a b → Steps b c → Steps a c
+
+theorem steps_sound {Γ : List Ty} {A : Ty} {s t : Term Γ A}
+    (h : Steps s t) (env : Env Γ) : interpret env s = interpret env t := by
+  induction h with
+  | refl _ => rfl
+  | cons h _ ih => exact (step_sound h env).trans ih
+
+/-!
+**Exercise 6.1.** Exhibit a one-step reduction of the identity applied to any well-typed argument. The body of the identity is the newest variable. Substituting for it gives the argument itself.
+-/
+theorem identity_reduces {Γ : List Ty} {A : Ty} (a : Term Γ A) :
+    Step (.app (.lam (.var .here)) a) a :=
+  Step.beta (.var .here) a
+
 end EditionF7
 
 /-!

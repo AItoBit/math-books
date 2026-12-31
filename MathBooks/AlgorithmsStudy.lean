@@ -23,7 +23,7 @@ selection. See https://creativecommons.org/licenses/by-nc-sa/4.0/ .
 To insert a natural number into an ordered list, compare it with the
 first element. If it is no larger, place it at the front. Otherwise retain
 the first element and insert into the remaining list. For example, inserting
-3 into [1, 4, 7] first keeps 1 and then places 3 before 4.
+3 into `[1, 4, 7]` first keeps 1 and then places 3 before 4.
 
 Two separate properties describe sorting. The output must be ordered, and
 it must be a permutation of the input. Membership alone would not ensure
@@ -128,10 +128,10 @@ theorem sort_contains (x : Nat) (xs : List Nat) :
 /-!
 Try the following exercises.
 
-1. Insert 2 into [1, 2, 5]. Explain why both copies of 2 remain.
+1. Insert 2 into `[1, 2, 5]`. Explain why both copies of 2 remain.
 2. Prove that sorting preserves length using A3.
 3. Explain why equal membership and equal length alone do not characterize
-   permutations. The lists [1, 1, 2] and [1, 2, 2] are a counterexample.
+   permutations. The lists `[1, 1, 2]` and `[1, 2, 2]` are a counterexample.
 
 For exercise 2, apply the length equality of a permutation. For exercise 3,
 count the occurrences of 1 in the two lists.
@@ -146,7 +146,7 @@ example : ¬ ([1, 1, 2] : List Nat).Perm [1, 2, 2] := by decide
 ## 2. Binary search on a monotone predicate
 
 Suppose a Boolean predicate is false up to some boundary and true from
-that boundary onward. Search the half-open interval [lo, hi). If the
+that boundary onward. Search the half-open interval `[lo, hi)`. If the
 midpoint satisfies the predicate, retain the left interval. Otherwise
 discard the midpoint and everything to its left. The result may equal
 hi, which represents the absence of a satisfying index in the interval.
@@ -217,7 +217,7 @@ termination_by hi - lo
 decreasing_by all_goals dsimp [mid] at *; omega
 
 /-!
-For example, searching [0, 10) for the first index at least 6 returns
+For example, searching `[0, 10)` for the first index at least 6 returns
 6. Searching for an index at least 12 returns the upper endpoint 10.
 The endpoint is a sentinel and need not satisfy the predicate.
 

@@ -80,12 +80,12 @@ sync(here / "C26StdKernel.lean",
      + "namespace C26.StdKernel\n\n" + "\n\n".join(kernel)
      + "\n\nend C26.StdKernel\n")
 kinds = "Theorem|Lemma|Proposition|Exercise|Example|Counterexample|Corollary"
-label = re.compile(r"^\*\*(" + kinds + r") (\d+)\.(\d+) · (.+?[.?])\*\* (.+)$", re.M)
+label = re.compile(r"^\*\*(" + kinds + r") (\d+)\.(\d+) · (.+?[.?](?: ★{1,5})?)\*\* (.+)$", re.M)
 proof = re.compile(r"^\*\*(Proof|Solution)\.\*\* ", re.M)
 events = sorted((m.start(), k, m) for k, regex in enumerate([label, proof, public])
                 for m in regex.finditer(raw))
 ids = [(ch, n) for ch in range(1, 61)
-       for n in range(1, {10: 10, 11: 12, 12: 14, 13: 28, 14: 15, 15: 32, 16: 21, 17: 21, 18: 32, 19: 22, 20: 61, 21: 38, 23: 6, 47: 8, 50: 7, 52: 7, 54: 7, 55: 8, 60: 7}.get(ch, 5))]
+       for n in range(1, {1: 13, 2: 16, 3: 16, 4: 16, 5: 16, 6: 17, 7: 12, 8: 8, 9: 8, 10: 16, 11: 17, 12: 14, 13: 33, 14: 15, 15: 32, 16: 21, 17: 22, 18: 32, 19: 24, 20: 63, 21: 71, 22: 17, 23: 11, 24: 9, 33: 46, 34: 24, 35: 38, 36: 37, 37: 19, 46: 10, 47: 44, 48: 20, 49: 32, 50: 64, 51: 12, 52: 7, 53: 8, 54: 7, 55: 8, 56: 6, 58: 10, 59: 7, 60: 7}.get(ch, 5))]
 check(len(events) == 3*len(ids), f"Expected {len(ids)} numbered arguments")
 numbered = {}
 for j, item in enumerate(ids):

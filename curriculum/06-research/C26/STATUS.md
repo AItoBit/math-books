@@ -2,11 +2,15 @@
 
 [Randomized Numerical Linear Algebra](README.md) is a 350-page working edition for readers of C3 and P8. The local priority list and the research catalogue agree on all 120 listed codes, titles, prerequisites and page targets.
 
-The sign-census edition merged from [PR #89](https://github.com/AItoBit/math-books/pull/89) is the canonical C26 manuscript in this directory. The edition from [PR #88](https://github.com/AItoBit/math-books/pull/88) is available alongside it as [Sketches, solvers and spectral estimates](../C26-sketches/). This review tracks the canonical manuscript.
+This draft extends the sign census in [PR #89](https://github.com/AItoBit/math-books/pull/89) and the coverage calculation in [PR #112](https://github.com/AItoBit/math-books/pull/112). The edition from [PR #88](https://github.com/AItoBit/math-books/pull/88) is available alongside it as [Sketches, solvers and spectral estimates](../C26-sketches/). This review tracks the canonical manuscript.
+
+## Reading the verification records
+
+The formal checks cover 950 inline theorems and 1,277 public companion theorems. Separate reports record axiom dependencies of [205 book definitions](Lean/definitions.json) and [428 companion definitions](Lean/lab-definitions.json). The [first reading](Lean/background.tsv) distinguishes established implications, definitions, examples and outstanding claims. Each row gives the source location and the reason for its classification.
 
 ## What the audit establishes
 
-Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 501 numbered arguments with the formal statements in Chapters 1–60. Several of these proofs take mathematical facts as inputs. The table records remaining gaps in the numbered arguments. A complete inventory and review of the unnumbered arguments remain open.
+Every numbered result has a written argument, an inline Lean statement and a compiled proof. The [index](proofs.md) gives the locations in the source and editions. The [companion table](Lean/Correspondence.md) compares 950 numbered arguments with the formal statements in Chapters 1–60. Several of these proofs take mathematical facts as inputs. The table records scope and points to further arguments where an early proof established only a special case. Each unnumbered passage has a first reading. A review of individual claims and their assumptions remains open.
 
 The book proves the real fair-sign upper tail by Gaussian averaging and the lower tail by a recurrence for exact real moments. Both estimates hold on the same probability space. The companion also keeps a finite-average proof using an ordered field, an Archimedean property and the exponential laws.
 
@@ -51,7 +55,7 @@ Theorems 14.5–14.7 prove the scalar concentration and the simultaneous logarit
 
 The uniform law is normalized counting measure. The fixed-frame proof checks the real scaling, the mean-one reading and both inclusive tails. The quarter-net argument compares all directions on the same row sample. The product-measure proof checks measurability of the sampled row tuple and the uniform failure event, and bounds every fiber over the good first-stage set. Choosing the smaller deterministic row budget gives the final failure bound γ+(1−γ)β. The sharpened half-net budget uses 128/49 times the logarithm and keeps the same sign draw for every test.
 
-The print profile uses a 839.9-point page height at the established width, type sizes and line spacing to accommodate the added matrix Chernoff and coverage clock proofs within the 350-page target.
+The 11 by 17 inch layout uses separate margins for prose and Lean listings. The print source and code share the page, so a long proof may continue across a page turn.
 
 ## Chapter 16 · Row deletion on the column space
 
@@ -87,7 +91,7 @@ Results 20.49–20.53 prove the real matrix comparison from the attributed [comp
 
 * **Fitting and refinement.** The [pooled-fit experiment](Experiment/pooled_fit.py) checks short words with rational weights. Proposition 23.5 applies the Mathlib strong law to first-row indicators. It proves four simultaneous limits, including the pooled fit and the average of local fits. For the gradient test in Exercise 27.2, Ridge.strict_reading gives an actual sketch of distortion 24/25 with two indistinguishable readings on opposite sides of the threshold. Numerical error bounds and sampling concentration remain inputs.
 * **Projection costs and range finding.** Projection.inexact proves the search inequality from separate leading, tail and mixed bounds. The probability of obtaining all three requires further work. Range.minimizers characterizes all first-axis spectral minimizers in a diagonal family. General factorization arguments use supplied frames and factors.
-* **Residual moments.** Tails.mean_minimum uses full row rank and a radial moment recurrence. The Gaussian rank, rotational law and density calculations and their connection to the conditional expectation model remain open in the formalization. A separate sign example gives an exact worst-case input without those assumptions.
+* **Residual moments.** Sections 33.5–33.45 prove the inverse moment by two routes and identify the least norm right inverse. The argument includes the full row rank event, frozen-row integration, product law and actual range projection. A divergent factor need not imply a divergent projection error.
 * **Krylov methods.** Powers.history constructs the polynomial sample in the saved history. Powers.projected bounds the squared residual for every unit input given a singular system, the right inverse on all leading coordinates, an operator bound, the retained frame and the stated exponential laws. Truncation in Chapter 37 uses supplied singular bases.
 
 * **Rank and trace.** Truncation treats the small spectral problem and the angle bound under a gap. Its Frobenius comparison needs a right frame for each competitor. Columns establishes minimality given a symmetric generalized inverse. A Gaussian expectation estimate is still an input.
@@ -126,14 +130,22 @@ The codes below preserve the earlier review labels. Each description distinguish
 | 19-A | Independent draws and the exact variance | Results 19.2–19.7 connect the actual sampled Gram to the marginal moments and integrate the squared loss. |
 | 19-B | Optimal law and spectral risk | Results 19.9–19.20 prove attainment, rank cases, the actual Euclidean norm comparison and Markov risk. |
 | 20-A | Matrix concentration | Results 20.1–20.53 establish the two analytic rates and the operator and range bounds for the independent common categorical law, with the matrix comparison proved in attributed support modules. Results 20.56–20.59 verify the weighted sampling law conditional on a pilot and bound its total failure probability. |
-| 21-A | Missing directions | Coverage enumerates independent words, relates counts to block energies and gives a risk sandwich and the exact critical-length law. Results 21.5–21.37 give the actual draw law and the geometric waiting and coverage clock arguments. The real logarithmic sample bound uses an explicit expected-miss premise. The bridge from finite-time embedding risk to that real premise remains open in the inline development. |
+| 21-A | Missing directions | Coverage enumerates independent words, relates counts to block energies and gives a risk sandwich and the exact critical-length law. Results 21.5–21.37 give the actual draw law and the geometric waiting and coverage clock arguments. Results 21.38–21.52 derive the expected-miss bound from fixed-time risk. Results 21.53–21.70 cover rescaling, the Gram matrix, the projection from individual rows to labels, the deadline event and a necessary logarithmic budget. |
+
+## From the row experiment to the risk bound
+
+Take at least two directions and a positive number of copies of each. The draws are independent, uniform and made with replacement. Forgetting the copy number preserves independence. Each projected label has as many preimages as every other. Theorem 21.70 uses the same exceptional event before and after projection. This matters because the missing coordinate can depend on the outcome.
+
+The risk parameter lies strictly between zero and one. The lower embedding inequality must hold for all vectors on each good outcome, with distortion strictly below one. When the rank is at least the square of the risk odds, the sample size is at least one quarter of the rank times its natural logarithm. A sample can cover all coordinates and still distort lengths.
+
+The [background passage table](Lean/Chapter21.tsv) locates the chapter's eight definitional passages, its figure and 26 further passages. It records an author's comparison. A paragraph may contain several mathematical claims. The manuscript contains 3,293 indexed passages. Of these, 764 paragraphs and 20 figures lie outside the numbered arguments and headings.
 
 ## Reproduction and checks
 
-- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 501 inline and 1277 public companion declarations.
+- Lean 4.36.0 built the book and companion modules. The audit allowed only standard axiom dependencies for 950 inline and 1277 public companion declarations.
 - The rendered PDF has 350 pages against a target of 350 and 423 internal links. The renderer compared the complete text and code in the illustrated PDF, EPUB and HTML with the canonical Verso source. EPUBCheck 5.4.0 reported no errors or warnings.
 - The [XeLaTeX export](Latex/README.md) produced a second typesetting with the same page count, text, outline and link destinations. This is a fixed-layout export. Author changes in the Verso source.
-- The print profile preserves the existing type sizes. It uses the line spacing recorded in the C26 renderer profile to fit the full proofs into the 350-page edition.
+- The profile sets body text at about 11.55 points and code at about 8.53 points. A rendering check at 288 dpi found visible ink for all 15,553 underscores in the extracted text.
 - The manifest records SHA-256 hashes of the primary editions. The companion audit includes a separate hash for each module.
 
 ## Chapter 12 proof dependencies
@@ -152,14 +164,23 @@ The codes below preserve the earlier review labels. Each description distinguish
 
 The sign reduction in 47.5 counts both preimages of every output. The original cubes in 47.6 carry the two different variance calculations. Section 47.7 includes the zero-target exception. Sections 50.5–50.6 characterize the crossover and the optimal integer split. Sections 52.5–52.6 separate cancellation from the singular-core example. Sections 54.5–54.6 evaluate the one-node rules. Sections 55.5–55.7 justify the real rational test and show the bias for every sign pair. Sections 60.5–60.6 optimize the positive-real allocation and test the peak count. Each extension is linked to its earlier calculation in the companion table. These checks cover specific arguments and leave the general results below open.
 
-## Obligations identified in Chapters 47–60
+The follow-up arguments in 48.5, 49.5–49.6, 51.5, 53.5–53.7, 56.5, 58.5–58.6 and 59.5–59.6 revisit the ordering test, finite noise laws, rank loss, moment examples, a determinant calculation and control variates. The scope of each proof is in the numbered table.
+
+## From one random reading to a budget
+
+[Chapter 47](Lean/Chapter47.tsv) derives the real sign variance on the whole cube, transfers the first two moments of a quadratic reading to laws with four-wise uniform marginals, and tests three-wise independence by counterexample. The Gaussian calculation uses independent standard normal coordinates in an orthonormal eigenbasis. The diagonal contribution accounts for the difference between the two variances.
+
+[Chapter 48](Lean/Chapter48.tsv) counts witnesses to a failed median and bounds the cost of each witness using independence. The shared choice of approximate inverse in 48.19 explains why individual guarantees alone do not control the median. [Chapter 49](Lean/Chapter49.tsv) splits the trace, charges for the columns and bounds the squared error of fresh sign corrections for a fixed pilot. The argument for a random pilot identifies the conditional quantities needed from the joint law.
+
+[Chapter 50](Lean/Chapter50.tsv) derives a trace budget in two stages. The first converts a mean residual bound into an accuracy guarantee. The second uses a trial vector and two mixed moments to estimate the benefit of one more column. Theorem 50.23 assumes the resulting conditional step and derives decay of the mean. Sections 50.24–50.48 construct that process. Sections 50.49–50.59 handle joint measurability, variance and oracle accounting. Sections 50.60–50.63 also give the spectral estimate, including the empty tail.
+
+## Obligations identified in Chapters 51–60
 
 The numbered comparisons through Chapter 60 record what the integer checks, finite censuses and auxiliary theorems establish. The following unnumbered obligations remain candidates for formalization.
 
 | Chapters | Outstanding arguments |
 | --- | --- |
-| 47–49 | General sign and Gaussian trace variance, the balanced constrained signs, Chebyshev amplification and the shared-response example, projector trace decomposition, conditional unbiasedness and variance. |
-| 50–53 | The Gaussian pilot residual, the combination of conditional moments, leave-one-out symmetrization and covariance, rectangular trace and exact recovery, the joint Gaussian rank assertion, spectral measures and finite-support interpolation. |
+| 51–53 | Leave-one-out symmetrization and covariance, rectangular trace and exact recovery, the joint Gaussian rank assertion, spectral measures and finite-support interpolation. |
 | 54–57 | The Lanczos invariant-space and odd-degree arguments, positive quadrature, logarithm approximation and bias, the preconditioner determinant and trace inequalities, and the real single-probe certificate. |
 | 58–60 | Explicit matrix and sign laws behind the exact censuses, control variates with a fitted coefficient, and sample-mean risks under pilot-dependent budgets. |
 
@@ -167,4 +188,12 @@ These findings delimit the work still needed for an exact book-wide coverage fig
 
 ## Outstanding work
 
-Continue in Chapter 21 by connecting the fixed-length risk of the balanced block embedding to the real expected-miss premise, then audit the remaining partial numbered correspondences. Extend the inventory of unnumbered proofs and compare revised Lean types and arguments against the prose before completing the editorial and formal audits.
+The [paragraph index](Lean/passages.tsv) records 3,293 passages. Read the [784 first-pass notes](Lean/background.tsv) alongside the manuscript. Among these, 94 passages have partial support. One poses a research question about data-dependent selection. Review each assumption against the full argument, especially where a formal proof establishes only a special case. All 173 exercises have two explicit hints and a worked solution.
+
+The index now locates the block Krylov argument in Chapter 36. Sections 36.25–34 construct the trial vector and bound the whole-history projection in singular coordinates. A bound for extracting individual singular vectors is outside their scope.
+
+The [reference list](Lean/references.json) records the metadata for 25 sources. A citation requires a separate check that the theorem applies under the hypotheses used here.
+
+## Rank-constrained approximation and sampling
+
+Sections 37.5–18 compare the optimum in the sampled output space with a feasible map of rank at most the budget. The Gaussian result concerns expected squared Frobenius error. Its measurable list must span a space containing the sampled images almost surely. Sections 58.7–9 prove the change-of-basis result and one event comparison. The full frequency calculation requires a separate argument.

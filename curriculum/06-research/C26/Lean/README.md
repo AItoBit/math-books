@@ -1,6 +1,6 @@
 # C26 · Lean 4 formalization
 
-The project checks 501 [book declarations](../C26.lean) and 1277 public companion theorems with Lean 4.36.0 and the pinned Mathlib measure interface. Companion modules use Std. The verifier extracts the shared enumerations and inequalities directly from the printed source in Chapters 11–13 and checks the generated `C26StdKernel.lean` before building. This lets the companion use the exact statements and proof bodies without importing Mathlib instances from the book. The [correspondence table](Correspondence.md) explains where to look for all 501 numbered arguments. Partial correspondences and the inventory of unnumbered results still need work before claiming full formal coverage.
+The project checks 950 [book declarations](../C26.lean) and 1277 public companion theorems with Lean 4.36.0 and the pinned Mathlib measure interface. Companion modules use Std. The verifier extracts the shared enumerations and inequalities directly from the printed source in Chapters 11–13 and checks the generated `C26StdKernel.lean` before building. This lets the companion use the exact statements and proof bodies without importing Mathlib instances from the book. The [correspondence table](Correspondence.md) explains where to look for all 950 numbered arguments. The unnumbered passages are under separate mathematical review. A full semantic review of the book remains open.
 
 | Chapters | Modules | Main question |
 | --- | --- | --- |
@@ -56,7 +56,7 @@ In [CoreSketch.tilted](C26Lab/CoreSketch.lean), the expression for a pure outsid
 
 ## Verify
 
-Keep this directory next to the book source. Run `lake exe cache get Mathlib.Probability.Distributions.Gaussian.Multivariate Mathlib.Probability.StrongLaw Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar Mathlib.Analysis.InnerProductSpace.Rayleigh Mathlib.Analysis.InnerProductSpace.Positive Mathlib.Analysis.Normed.Module.Normalize Mathlib.Tactic.FunProp Mathlib.Analysis.SpecialFunctions.Integrals.Basic` and then `python verify.py` here with Python 3.10 or newer. The script rebuilds the modules, checks the order of the statements, arguments and inline proofs, and compares both fresh axiom reports with the recorded dependencies. It checks the names in the comparison table. Reading the mathematical statements is still necessary to assess coverage. Use `python verify.py --write` to regenerate the audit files after a reviewed change to the companion sources.
+Keep this directory next to the book source. Run `lake exe cache get Mathlib.Algebra.BigOperators.Field Mathlib.Algebra.Order.BigOperators.Group.Finset Mathlib.Analysis.Real.Sqrt Mathlib.Data.Fintype.BigOperators Mathlib.MeasureTheory.Integral.Bochner.Basic Mathlib.Tactic.ByContra Mathlib.Probability.Independence.Integration Mathlib.Probability.Distributions.Gaussian.Multivariate Mathlib.Probability.StrongLaw Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar Mathlib.Analysis.InnerProductSpace.Rayleigh Mathlib.Analysis.InnerProductSpace.Positive Mathlib.Analysis.Normed.Module.Normalize Mathlib.Tactic.FunProp Mathlib.Analysis.SpecialFunctions.Integrals.Basic` and then `python verify.py` here with Python 3.10 or newer. The script rebuilds the modules, checks the order of the statements, arguments and inline proofs, and compares both fresh axiom reports with the recorded dependencies. It checks the names in the comparison table. Reading the mathematical statements is still necessary to assess coverage. Use `python verify.py --write` to regenerate the audit files after a reviewed change to the companion sources.
 
 To inspect the Lean reports directly, run the following commands.
 
@@ -92,3 +92,9 @@ example :
 The supplemental report lists public theorems in source order. The dependencies of private helpers are included transitively. The audit checks for the standard Lean axioms and detects unfinished proofs through their dependencies. All statements must be read with their actual hypotheses.
 
 The matrix Chernoff proof uses the attributed [Golden–Thompson support modules](../ATLAS/README.md). Lake builds them from the book directory, and the book audit checks their axiom dependencies through the real transfer theorem.
+
+## Checking the unnumbered arguments
+
+Find the paragraph in [passages.tsv](passages.tsv). Match its first column to the row in [background.tsv](background.tsv). The row gives the declaration names, the scope of the comparison and the original text. The 94 rows labelled **partial** require further work. See the [counts](passages.json) and [sources](references.json).
+
+The [book](definitions.json) and [companion](lab-definitions.json) definition checks are separate from the theorem reports. After building the modules, run `lake env lean LabDefinitions.lean` for the [companion queries](LabDefinitions.lean).

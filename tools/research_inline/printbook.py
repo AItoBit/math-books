@@ -17,7 +17,10 @@ for name,where in [('Serif','artifacts/lora/Lora_400Regular'),('Title','artifact
     path=str(root/(where+'.ttf'))
     cm[name]=ReadFont(path).getBestCmap()
     pm.registerFont(TTFont(name,path))
-W=566.93
+W=profile.get("page_width", 566.93)
+measure=profile.get("paragraph_width", 445)
+inset=profile.get("body_inset", 60)
+figure_inset=profile.get("figure_inset", 60)
 H=profile.get("page_height", 748.35)
 # Compact profiles use the same geometry for print links and text checks.
 compact = bool(profile) or code == "F25"
@@ -112,7 +115,7 @@ def styled(t):
     line=[]; x=0
     for w,f,s,c in words:
         advance=width(w,f,s)
-        if x+advance>445 and line:
+        if x+advance>measure and line:
             yield line
             x=0;line=[]
         line.append((x,w,f,s,c))
@@ -121,16 +124,16 @@ def styled(t):
 
 def pages(title,blocks):
     rows=[]
-    for l in wrap(title,'Title',22,445):
+    for l in wrap(title,'Title',22,measure):
         rows.append(('title',l,29))
     rows.append(('gap','',10))
     for kind,t in blocks:
         if kind=='code':
             for line in t.splitlines():
-                assert width(line,'Mono',mono)<(478 if long_book else 449), line
+                assert width(line,'Mono',mono)<profile.get("listing_width",478 if long_book else 449), line
                 rows.append((kind,line,code_lead if line else 6.5))
         elif kind=='head':
-            for l in wrap(t,'Bold',17 if compact else 14,442):
+            for l in wrap(t,'Bold',17 if compact else 14,measure-3):
                 rows.append((kind,l,25 if compact else 20))
         else:
             figure=diagrams.drawing(t)
@@ -205,13 +208,14 @@ def cover():
     if profile:
         palette = dict(gold=gold, pale=pale, muted='#578C93', paper=paper)
         cover_art = profile["drawing"]
+        shift = (W - 566.93) / 2
         for color, weight, points in cover_art["paths"]:
             for a, b in zip(points, points[1:]):
-                rule(*a, *b, palette[color], weight)
+                rule(a[0]+shift,a[1],b[0]+shift,b[1],palette[color],weight)
         for x,y,color,radius in cover_art.get("points", []):
-            dot(x,y,palette[color],radius)
+            dot(x+shift,y,palette[color],radius)
         for x,y,t in cover_art.get("labels", []):
-            name(x,y,t)
+            name(x+shift,y,t)
         caption = cover_art["caption"]
     elif code=='F22':
         pts=[(65,397),(138,350),(211,303),(284,303),(357,256),(430,209),(503,209)]
@@ -290,6 +294,25 @@ def cover():
     printtext(W-49,45,'LEAN 4     +     VERSO','Bold',10,paper,True)
     C.showPage()
 
+def save_pdf(c):
+    """Use UTF-16BE destinations for astral symbols in Lean listings."""
+    from reportlab.pdfbase import ttfonts
+    from unittest.mock import patch
+    original = ttfonts.makeToUnicodeCMap
+
+    def unicode_map(name, subset):
+        cmap = original(name, subset)
+        for i, value in enumerate(subset):
+            if value > 0xFFFF:
+                words = chr(value).encode("utf-16-be").hex().upper()
+                source = f"<{i:02X}> <{value:04X}>"
+                destination = f"<{i:02X}> <{words}>"
+                cmap = cmap.replace(source, destination)
+                assert destination in cmap
+        return cmap
+    with patch.object(ttfonts, "makeToUnicodeCMap", unicode_map):
+        c.save()
+
 def render(chapters):
     global C
     course=[pages(t,b) for t,b in chapters]
@@ -328,30 +351,32 @@ def render(chapters):
             page(title,f'{code}     /     WORKING DRAFT',None if k else title,2+j//contents_size)
             y=H-70
             for kind,t,h in rows:
-                if kind=='title':printtext(60,y-12,t,'Title',22)
-                elif kind=='head':printtext(60,y-5,t,'Bold',17 if compact else 14,teal)
+                if kind=='title':printtext(inset,y-12,t,'Title',22)
+                elif kind=='head':printtext(inset,y-5,t,'Bold',17 if compact else 14,teal)
                 elif kind=='figure':
                     labels,arrows=t
                     C.setFillColor(HexColor(light))
-                    C.rect(60,y-142,444,142,fill=1,stroke=0)
+                    C.rect(figure_inset,y-142,444,142,fill=1,stroke=0)
                     # Compact profiles already include their arrowheads.
                     segments = arrows if compact else diagrams.lines(arrows)
                     for x1,y1,x2,y2 in segments:
-                        rule(60+x1,y-y1,60+x2,y-y2,teal,1.6)
+                        rule(figure_inset+x1,y-y1,figure_inset+x2,y-y2,teal,1.6)
                     for x,d,label in labels:
-                        printtext(60+x-width(label,'Bold',14)/2,y-d-5,label,'Bold',14)
+                        printtext(figure_inset+x-width(label,'Bold',14)/2,y-d-5,label,'Bold',14)
                 elif kind=='text':
-                    for x,w,ft,sz,col in t:printtext(60+x,y-5,w,ft,sz,col)
+                    for x,w,ft,sz,col in t:printtext(inset+x,y-5,w,ft,sz,col)
                 elif kind=='url':
                     url,t = t
-                    printtext(60,y-3,t,'Sans',10,teal)
-                    C.linkURL(url,(60,y-7,60+width(t,'Sans',10),y+8),relative=int(compact),thickness=0)
+                    printtext(inset,y-3,t,'Sans',10,teal)
+                    C.linkURL(url,(inset,y-7,inset+width(t,'Sans',10),y+8),relative=int(compact),thickness=0)
                 elif kind=='code':
-                    C.setFillColor(HexColor(light));pad=39 if long_book else 52
-                    C.rect(pad,y-h+5,W-2*pad,h+.2,fill=1,stroke=0)
-                    printtext(46 if long_book else 61,y-6 if compact else y-4,t,'Mono',mono,style(t))
+                    C.setFillColor(HexColor(light));pad=profile.get("listing_inset", 39 if long_book else 52)
+                    # Leave room for descenders and underscores on the preceding line.
+                    top = profile.get("code_background_offset", 5)
+                    C.rect(pad,y-h+top,W-2*pad,h+.2,fill=1,stroke=0)
+                    printtext(profile.get("listing_inset", 39) + 7 if long_book else 61,y-6 if compact else y-4,t,'Mono',mono,style(t))
                 y-=h
             C.showPage()
-    C.save()
+    save_pdf(C)
     assert not symbols, symbols
     return starts, start-1

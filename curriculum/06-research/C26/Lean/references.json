@@ -1,0 +1,155 @@
+[
+  {
+    "url": "https://arxiv.org/abs/1411.4357",
+    "title": "Sketching as a Tool for Numerical Linear Algebra",
+    "authors": "David P. Woodruff",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/1308.3280",
+    "title": "Lower bounds for oblivious subspace embeddings",
+    "authors": "Jelani Nelson, Huy L. Nguyen",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/1011.1595",
+    "title": "Improved analysis of the subsampled randomized Hadamard transform",
+    "authors": "Joel A. Tropp",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/1204.0062",
+    "title": "Improved matrix algorithms via the Subsampled Randomized Hadamard Transform",
+    "authors": "Christos Boutsidis, Alex Gittens",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://doi.org/10.1007/s10208-011-9099-z",
+    "title": "User-Friendly Tail Bounds for Sums of Random Matrices",
+    "authors": "Joel A. Tropp",
+    "evidence": "Publisher citation, Foundations of Computational Mathematics 12 (2012), 389–434",
+    "corroboration": "https://link.springer.com/article/10.1007/s10208-011-9099-z"
+  },
+  {
+    "url": "https://arxiv.org/abs/1109.3843",
+    "title": "Fast approximation of matrix coherence and statistical leverage",
+    "authors": "Petros Drineas, Malik Magdon-Ismail, Michael W. Mahoney, David P. Woodruff",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/1207.6365",
+    "title": "Low Rank Approximation and Regression in Input Sparsity Time",
+    "authors": "Kenneth L. Clarkson, David P. Woodruff",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/2406.03468",
+    "title": "Fast randomized least-squares solvers can be just as accurate and stable as classical direct solvers",
+    "authors": "Ethan N. Epperly, Maike Meier, Yuji Nakatsukasa",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/1511.07263",
+    "title": "Input Sparsity Time Low-Rank Approximation via Ridge Leverage Score Sampling",
+    "authors": "Michael B. Cohen, Cameron Musco, Christopher Musco",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/1410.6801",
+    "title": "Dimensionality Reduction for k-Means Clustering and Low Rank Approximation",
+    "authors": "Michael B. Cohen, Sam Elder, Cameron Musco, Christopher Musco, Madalina Persu",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/0909.4061",
+    "title": "Finding structure with randomness: Probabilistic algorithms for constructing approximate matrix decompositions",
+    "authors": "Nathan Halko, Per-Gunnar Martinsson, Joel A. Tropp",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/1504.05477",
+    "title": "Randomized Block Krylov Methods for Stronger and Faster Approximate Singular Value Decomposition",
+    "authors": "Cameron Musco, Christopher Musco",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/1706.05736",
+    "title": "Fixed-Rank Approximation of a Positive-Semidefinite Matrix from Streaming Data",
+    "authors": "Joel A. Tropp, Alp Yurtsever, Madeleine Udell, Volkan Cevher",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/2110.02820",
+    "title": "Randomized Nyström Preconditioning",
+    "authors": "Zachary Frangella, Joel A. Tropp, Madeleine Udell",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/1609.00048",
+    "title": "Practical sketching algorithms for low-rank matrix approximation",
+    "authors": "Joel A. Tropp, Alp Yurtsever, Madeleine Udell, Volkan Cevher",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/1902.08651",
+    "title": "Streaming Low-Rank Matrix Approximation with an Application to Scientific Simulation",
+    "authors": "Joel A. Tropp, Alp Yurtsever, Madeleine Udell, Volkan Cevher",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/2010.09649",
+    "title": "Hutch++: Optimal Stochastic Trace Estimation",
+    "authors": "Raphael A. Meyer, Cameron Musco, Christopher Musco, David P. Woodruff",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/2111.00664",
+    "title": "Optimal Sketching for Trace Estimation",
+    "authors": "Shuli Jiang, Hai Pham, David P. Woodruff, Qiuyi (Richard) Zhang",
+    "evidence": "arXiv abstract and author record",
+    "corroboration": "https://arxiv.org/pdf/2111.00664#page=5",
+    "checked_statement": "Theorem 1.1 on p. 5 restates Theorem 3.1 for PSD inputs, relative error and a nonadaptive matrix-vector query count of order √log(1/δ)/ε + log(1/δ)."
+  },
+  {
+    "url": "https://arxiv.org/abs/2301.07825",
+    "title": "XTrace: Making the most of every sample in stochastic trace estimation",
+    "authors": "Ethan N. Epperly, Joel A. Tropp, Robert J. Webber",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/2005.10009",
+    "title": "On randomized trace estimates for indefinite matrices with an application to determinants",
+    "authors": "Alice Cortinovis, Daniel Kressner",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/2105.06595",
+    "title": "Analysis of stochastic Lanczos quadrature for spectrum approximation",
+    "authors": "Tyler Chen, Thomas Trogdon, Shashanka Ubaru",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/2601.05778",
+    "title": "Detecting when one probe vector is enough for preconditioned log-determinant approximation",
+    "authors": "Alice Cortinovis, Daniele Toni",
+    "evidence": "arXiv abstract and author record"
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.18422",
+    "title": "Block leverage score homogenizers for parallel, optimal-dimension subspace embeddings",
+    "authors": "Mariana Martínez Aguilar, Laura Grigori",
+    "evidence": "Indexed arXiv record and paper metadata"
+  },
+  {
+    "url": "https://arxiv.org/abs/2606.20195",
+    "title": "Randomized Sketching is Robust to Low-Precision Rounding on GPUs",
+    "authors": "Aryaman Jeendgar, Clément Flint, Hartwig Anzt",
+    "evidence": "Indexed arXiv record and author publication list"
+  },
+  {
+    "url": "https://arxiv.org/abs/2512.02316",
+    "title": "Two Variations on the XTrace Algorithm",
+    "authors": "Eric Hallman",
+    "evidence": "arXiv abstract and author record"
+  }
+]

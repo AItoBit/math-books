@@ -283,6 +283,42 @@ def proof_directory(source, book):
             f'<ul>{rows}</ul></details>')
 
 
+def c26_support_indexes(out):
+    """Provide the parent directories linked by Verso's module breadcrumbs."""
+    from library import LinkCheck, write
+
+    modules = out / "MathBooks/Research/C26Support"
+    if not modules.is_dir():
+        return
+    created = []
+    # Some segments are namespaces only. A complete module already has a page.
+    for folder in [modules, *sorted(p for p in modules.rglob("*") if p.is_dir())]:
+        page_path = folder / "index.html"
+        if page_path.exists():
+            continue
+        children = sorted(p for p in folder.iterdir() if p.is_dir())
+        if not children:
+            raise FileNotFoundError(f"Missing support module in {folder}")
+        title = escape(".".join(folder.relative_to(modules.parent).parts))
+        links = "".join(f'<li><a href="{escape(p.name)}/">{escape(p.name)}</a></li>'
+                        for p in children)
+        home = "../" * len(folder.relative_to(out).parts)
+        write(page_path, f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · C26</title>
+<style>body{{margin:7vh auto;padding:1.25rem;max-width:48rem;font:18px/1.6 system-ui;
+color:#142e40;overflow-wrap:anywhere}}a{{color:#006e62}}h1{{font-size:1.6rem}}
+li{{margin:1rem 0}}nav{{display:flex;flex-wrap:wrap;gap:1.2rem}}</style></head>
+<body><main><nav><a href="{home}read/research/c26/">Read C26</a>
+<a href="{home}MathBooks/Research/C26/">Open Verso</a></nav>
+<h1>{title}</h1><p>Supporting modules for the Golden–Thompson inequality in Chapter 20.</p>
+<ul>{links}</ul></main></body></html>''')
+        created.append(page_path)
+    for result in created:
+        LinkCheck(result)
+
+
 def stage(root, out, books):
     from library import LinkCheck, edition_link, jacket, page, research_cards, write
     from reader_art import cover
@@ -414,3 +450,4 @@ def stage(root, out, books):
     write(index, page("Research drafts", "Working editions from the research mathematics catalogue.",
                       body, "library", depth=1))
     LinkCheck(index)
+    c26_support_indexes(out)

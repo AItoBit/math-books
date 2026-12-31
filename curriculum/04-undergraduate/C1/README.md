@@ -13,9 +13,11 @@ The PDF and Lean files are snapshots of [the repository edition](../../../Year%2
 
 ## December 2026 study edition
 
-**Numerical Analysis · Algorithms and Certificates** develops twelve chapters and 24 solved exercises in English. Its 22 print pages and Verso text come from the same literate Lean module. Lean 4.36.0 checks 47 theorem declarations, including every exercise solution. The axiom audit allows only the standard foundational axioms.
+**Numerical Analysis · Algorithms and Certificates** develops twelve chapters and 34 solved exercises in English. Its 35 print pages and Verso text come from the same literate Lean module. Lean 4.36.0 checks 69 theorem declarations, including every exercise solution. The axiom audit allows only the standard foundational axioms.
 
-The study edition covers rounding, nonlinear equations, interpolation, uniform approximation, Fourier recombination, differentiation and quadrature, direct and iterative solves, eigenvalue iterations, one-step methods, multistep recurrences and stiffness. The formal scope includes the models and estimates stated in the book. Further work includes a full floating-point format, general interpolation convergence, FFT complexity, general smooth quadrature error, and the general Dahlquist theorems.
+The study edition covers rounding, nonlinear equations, interpolation, uniform approximation, Fourier recombination, differentiation and quadrature, direct and iterative solves, eigenvalue iterations, one-step methods, multistep recurrences and stiffness.
+
+The expanded chapters prove convergence of exact bisection, Lagrange reproduction on finite grids, the radix-two butterfly count, and an error bound and convergence theorem from uniform bounds on linear state-transition powers and local defects. They also establish a two-step root criterion, BDF2 zero stability and cubic consistency, and the half-plane stability and order restriction of theta methods. Further work includes a full floating-point format, the general Runge phenomenon, smooth-function quadrature error, and the general Dahlquist theorems.
 
 - [PDF](NumericalError.pdf)
 - [EPUB](NumericalError.epub)

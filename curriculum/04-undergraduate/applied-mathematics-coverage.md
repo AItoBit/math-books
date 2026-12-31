@@ -4,7 +4,7 @@ The December 2026 editions contain original English chapters and solved exercise
 
 | Code | Edition | Chapters | Solved exercises | Theorems | PDF pages |
 | --- | --- | ---: | ---: | ---: | ---: |
-| C1 | [Numerical Analysis](C1/) | 12 | 24 | 47 | 22 |
+| C1 | [Numerical Analysis](C1/) | 12 | 34 | 69 | 35 |
 | C3 | [Numerical Linear Algebra](C3/) | 13 | 26 | 39 | 16 |
 | C4 | [Optimization](C4/) | 12 | 24 | 36 | 12 |
 | C5 | [Data Analysis](C5/) | 12 | 24 | 36 | 12 |

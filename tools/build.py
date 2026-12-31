@@ -387,6 +387,9 @@ if __name__ == "__main__":
                     "--out", str(OUT / "read/editions")], cwd=ROOT, check=True)
     import school_editions
     school_editions.stage(ROOT, OUT)
+    import editions_2026
+    editions_2026.stage(OUT)
+    subprocess.run([sys.executable, str(ROOT / "tools/check_editions_2026.py")], cwd=ROOT, check=True)
     library.build(OUT, BOOKS)
     check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
     verify_first_semester_listings(OUT)

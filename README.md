@@ -1,5 +1,7 @@
 # Math Books
 
+[2026 formal study editions](https://aitobit.github.io/math-books/read/editions-2026/) · Verso, PDF, EPUB and Lean sources
+
 **[Undergraduate by year and semester](curriculum/04-undergraduate/)** · **[Graduate by specialty](curriculum/05-graduate/)**
 
 Follow the [undergraduate plan](https://aitobit.github.io/math-books/read/curriculum/?level=undergraduate) or choose a [graduate specialty](https://aitobit.github.io/math-books/read/curriculum/?level=graduate). The Year folders below preserve the original course editions. A suggested semester can differ from a book's original placement.

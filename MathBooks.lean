@@ -1,3 +1,14 @@
+import MathBooks.Editions2026.F1
+import MathBooks.Editions2026.F2
+import MathBooks.Editions2026.F3
+import MathBooks.Editions2026.F4
+import MathBooks.Editions2026.F5
+import MathBooks.Editions2026.F6
+import MathBooks.Editions2026.F7
+import MathBooks.Editions2026.F8
+import MathBooks.Editions2026.F9
+import MathBooks.Editions2026.F13
+import MathBooks.Editions2026.F14
 import MathBooks.Elementary.S1
 import MathBooks.UndergraduateLogic
 import MathBooks.ProbabilityFoundations
@@ -195,5 +206,10 @@ a declaration index. The scope notes give the hypotheses and limits of each form
 ## Research · Foundations
 
  * [History of Modern Mathematics](MathBooks/Research/F15/) — 33 solved laboratories with [400-page sourcebook](books/F15.pdf), [EPUB](books/F15.epub) and [Lean 4](books/F15.lean)
+
+
+## 2026 formal study editions
+
+[Browse the working editions](https://aitobit.github.io/math-books/read/editions-2026/). Each volume links its Verso source, PDF and EPUB and states the limits of its formal coverage.
 
 -/

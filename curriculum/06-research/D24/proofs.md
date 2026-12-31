@@ -1,0 +1,33 @@
+# D24 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| D24.Formula.nodes_pos | [L63](D24.lean#L63) |
+| D24.Formula.depth_lt_nodes | [L66](D24.lean#L66) |
+| D24.Formula.double_neg | [L73](D24.lean#L73) |
+| D24.Formula.deMorgan | [L77](D24.lean#L77) |
+| D24.Formula.negation_depth_gap | [L81](D24.lean#L81) |
+| D24.Formula.eval_agree | [L103](D24.lean#L103) |
+| D24.Formula.vars_le_nodes | [L125](D24.lean#L125) |
+| D24.unused_variables | [L130](D24.lean#L130) |
+| D24.execute_length | [L161](D24.lean#L161) |
+| D24.execute_append | [L167](D24.lean#L167) |
+| D24.sample_output | [L175](D24.lean#L175) |
+| D24.missing_wire | [L179](D24.lean#L179) |
+| D24.empty_unsatisfied | [L210](D24.lean#L210) |
+| D24.append_sat | [L213](D24.lean#L213) |
+| D24.cons_sat | [L217](D24.lean#L217) |
+| D24.excluded_middle_clause | [L221](D24.lean#L221) |
+| D24.resolution_sound | [L237](D24.lean#L237) |
+| D24.complementary_units | [L254](D24.lean#L254) |
+| D24.derivation_sound | [L281](D24.lean#L281) |
+| D24.refutation | [L288](D24.lean#L288) |
+| D24.tree_count | [L298](D24.lean#L298) |
+| D24.lines_pos | [L304](D24.lean#L304) |
+| D24.four_leaf_count | [L308](D24.lean#L308) |
+| D24.example_unsat | [L341](D24.lean#L341) |
+| D24.example_lines | [L344](D24.lean#L344) |
+| D24.circuit_true_false | [L346](D24.lean#L346) |
+| D24.bitStrings_length | [L367](D24.lean#L367) |
+| D24.bitStrings_cover | [L374](D24.lean#L374) |
+| D24.eight_assignments | [L396](D24.lean#L396) |

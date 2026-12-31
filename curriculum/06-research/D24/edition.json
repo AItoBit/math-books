@@ -1,0 +1,14 @@
+{
+  "code": "D24",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 16,
+  "chapters": 8,
+  "checked_declarations": 29,
+  "sha256": {
+    "D24.lean": "630344b5a7ecca1eeec879e848389bade9c21505b8edf812a35fead22b4b3830",
+    "D24.pdf": "60b0f702ca49707a5a1486ae9118bf679f8472a9d0440d365c08f4facd6fda7d",
+    "D24.epub": "f293e07d6dfc5bc1dbdbc72b06745f05e90570c0bb4c39923730ce661c233a1d",
+    "D24.html": "1969fa08dbaf7570814f0baea48bc3c0591cb6ebba5334a6d6481bc5475b8849"
+  }
+}

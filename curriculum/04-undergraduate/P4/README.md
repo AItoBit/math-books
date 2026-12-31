@@ -10,3 +10,10 @@ Existing edition: **Stochastic Processes**, 59 PDF pages.
 - [EPUB](https://aitobit.github.io/math-books/read/stochastic-processes/StochasticProcesses.epub)
 
 The PDF and Lean files are snapshots of [the repository edition](../../../Year%204/Semester%202/StochasticProcesses.pdf). The Verso and EPUB links point to the public edition maintained by the site build.
+
+## 2026 undergraduate draft
+
+- [Verso](https://aitobit.github.io/math-books/MathBooks/StochasticProcessesFoundations/)
+- [PDF](StochasticProcessesFoundations-Draft.pdf)
+- [EPUB](StochasticProcessesFoundations-Draft.epub)
+- [Lean 4 source](../../../MathBooks/StochasticProcessesFoundations.lean)

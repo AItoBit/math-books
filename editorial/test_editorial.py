@@ -20,7 +20,7 @@ class EditorialTests(unittest.TestCase):
         c = catalogue()
         self.assertEqual(c.items["A1"]["target"], 560)
         self.assertIn("A1.rankNullity", c.items["A1.lean.rankNullity"]["needs"])
-        self.assertEqual(c.summary()["counts"]["Volume"], 302)
+        self.assertEqual(c.summary()["counts"]["Volume"], 303)
         self.assertEqual(c.summary()["counts"]["Exercise"], 804)
         self.assertEqual(c.items["A1.lean.rowReplace"]["chapter"], 4)
         self.assertEqual(c.items["C.strictGrowth"]["needs"], ["C.pointInjective", "C.noEncoding"])

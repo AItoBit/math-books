@@ -388,6 +388,8 @@ if __name__ == "__main__":
     import school_editions
     school_editions.stage(ROOT, OUT)
     library.build(OUT, BOOKS)
+    import measure_companion_site
+    measure_companion_site.stage(ROOT, OUT)
     check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
     verify_first_semester_listings(OUT)
     check_linear.check_downloads(OUT)

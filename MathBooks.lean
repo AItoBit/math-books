@@ -1,3 +1,4 @@
+import MathBooks.MeasureIntegrationCompanion
 import MathBooks.Elementary.S1
 import MathBooks.UndergraduateLogic
 import MathBooks.ProbabilityFoundations
@@ -196,4 +197,6 @@ a declaration index. The scope notes give the hypotheses and limits of each form
 
  * [History of Modern Mathematics](MathBooks/Research/F15/) — 33 solved laboratories with [400-page sourcebook](books/F15.pdf), [EPUB](books/F15.epub) and [Lean 4](books/F15.lean)
 
+
+ * [Measure and Integration · A proof companion](MathBooks/MeasureIntegrationCompanion/) — checked measure and integral estimates
 -/

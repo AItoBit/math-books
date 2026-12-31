@@ -100,6 +100,9 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.ModelTheory",
   "MathBooks.ModelTheoryCourse",
   "MathBooks.Forcing",
+  "MathBooks.Studies.MeasureIntegrationCompanion",
+  "MathBooks.Studies.CalculusProofCompanion",
+  "MathBooks.Studies.MultivariableCalculusCompanion",
 ]
 
 [modules."MathBooks"]
@@ -340,4 +343,13 @@ title = "Symplectic Geometry · G16 study edition"
 
 [modules."MathBooks.Graduate.G17"]
 title = "Geometric Group Theory · G17 study edition"
+
+[modules."MathBooks.Studies.MeasureIntegrationCompanion"]
+title = "Measure and Integration · A proof companion"
+
+[modules."MathBooks.Studies.CalculusProofCompanion"]
+title = "Calculus · A proof companion"
+
+[modules."MathBooks.Studies.MultivariableCalculusCompanion"]
+title = "Multivariable Calculus · A proof companion"
 

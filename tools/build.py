@@ -397,6 +397,11 @@ if __name__ == "__main__":
                     "--out", str(OUT / "read/editions")], cwd=ROOT, check=True)
     import school_editions
     school_editions.stage(ROOT, OUT)
+    # Curriculum link validation requires companion readers to exist first.
+    import measure_companion_site
+    measure_companion_site.stage(ROOT, OUT)
+    measure_companion_site.stage_calculus(ROOT, OUT)
+    measure_companion_site.stage_multivariable(ROOT, OUT)
     library.build(OUT, BOOKS)
     check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
     verify_first_semester_listings(OUT)
@@ -408,4 +413,5 @@ if __name__ == "__main__":
     for book in ["ElementaryNumberStudy","AlgebraicNumberStudy","AnalyticNumberStudy","EllipticCurvesStudy","LocalFieldsStudy","RationalApproximation","ArithmeticTranscendence","DiophantineMethods"]:
         shutil.copyfile(ROOT / "MathBooks" / (book + ".lean"), destination / (book + ".lean"))
     print(f"Serve {OUT} over HTTP to read the books.")
+
 

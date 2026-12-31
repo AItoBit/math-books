@@ -34,11 +34,15 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.Verification",
   "MathBooks.Proofs",
   "MathBooks.UndergraduateLogic",
-  "MathBooks.ProbabilisticMethodEdition",
-  "MathBooks.OlympiadCombinatoricsEdition",
-  "MathBooks.CodingTheoryEdition",
+  "MathBooks.InformationTheory",
+  "MathBooks.StochasticCalculus",
+  "MathBooks.MathematicalStatistics",
+  "MathBooks.HighDimensionalProbability",
   "MathBooks.CombinatoricsEdition",
   "MathBooks.GraphTheoryEdition",
+  "MathBooks.ProbabilisticMethodEdition",
+  "MathBooks.CodingTheoryEdition",
+  "MathBooks.OlympiadCombinatoricsEdition",
   "MathBooks.AlgorithmsStudy",
   "MathBooks.NumericalError",
   "MathBooks.NumericalLinearAlgebraCertificates",
@@ -224,20 +228,32 @@ title = "Cryptography — Study draft"
 [modules."MathBooks.CombinatorialOptimization"]
 title = "Combinatorial Optimization — Study draft"
 
-[modules."MathBooks.GraphTheoryEdition"]
-title = "Graph Theory — Undergraduate study edition"
+[modules."MathBooks.InformationTheory"]
+title = "Information Theory · Draft"
 
-[modules."MathBooks.AlgorithmsStudy"]
-title = "Algorithms — Undergraduate study draft"
+[modules."MathBooks.StochasticCalculus"]
+title = "Stochastic Calculus · Draft"
+
+[modules."MathBooks.MathematicalStatistics"]
+title = "Mathematical Statistics · Draft"
+
+[modules."MathBooks.HighDimensionalProbability"]
+title = "High-Dimensional Probability · Draft"
 
 [modules."MathBooks.CombinatoricsEdition"]
 title = "Combinatorics — Undergraduate study edition"
 
-[modules."MathBooks.CodingTheoryEdition"]
-title = "Coding Theory — Undergraduate study edition"
+[modules."MathBooks.GraphTheoryEdition"]
+title = "Graph Theory — Undergraduate study edition"
 
 [modules."MathBooks.ProbabilisticMethodEdition"]
 title = "Probabilistic Method — Undergraduate study edition"
 
+[modules."MathBooks.CodingTheoryEdition"]
+title = "Coding Theory — Undergraduate study edition"
+
 [modules."MathBooks.OlympiadCombinatoricsEdition"]
 title = "Olympiad Combinatorics — Undergraduate study edition"
+
+[modules."MathBooks.AlgorithmsStudy"]
+title = "Algorithms — Undergraduate study edition"

@@ -12,5 +12,4 @@ Choose a specialty. Follow the prerequisite links across subjects as needed.
 - [Geometry and topology](geometry-and-topology/) · 17 topics
 - [Number theory](number-theory/) · 8 topics
 - [Discrete mathematics](discrete-mathematics/) · 8 topics
-- [Probability and statistics](probability-and-statistics/) · 4 topics
 - [Computation and applications](computation-and-applications/) · 14 topics

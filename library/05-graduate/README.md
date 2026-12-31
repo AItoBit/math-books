@@ -92,13 +92,6 @@
 - [D15 · Randomized Algorithms](discrete-mathematics/D15/)
 - [D16 · Pseudorandomness](discrete-mathematics/D16/)
 
-## [Probability and statistics](probability-and-statistics/)
-
-- [P5 · Information Theory](probability-and-statistics/P5/)
-- [P6 · Stochastic Calculus](probability-and-statistics/P6/)
-- [P7 · Mathematical Statistics](probability-and-statistics/P7/)
-- [P8 · High-Dimensional Probability](probability-and-statistics/P8/)
-
 ## [Computation and applications](computation-and-applications/)
 
 - [C7 · Combinatorial Optimization](computation-and-applications/C7/)

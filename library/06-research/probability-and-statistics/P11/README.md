@@ -8,7 +8,7 @@
 
 ## Prerequisites
 
-- [P6 · Stochastic Calculus](../../../05-graduate/probability-and-statistics/P6/)
+- [P6 · Stochastic Calculus](../../../04-undergraduate/probability-and-statistics/P6/)
 - [N11 · Elliptic Equations](../../../05-graduate/analysis/N11/)
 
 This is a planned topic. No published book is linked yet.

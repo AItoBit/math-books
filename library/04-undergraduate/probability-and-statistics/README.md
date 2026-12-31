@@ -10,3 +10,7 @@
 - [P2 · Statistics](P2/)
 - [P3 · Probability Theory](P3/)
 - [P4 · Stochastic Processes](P4/)
+- [P5 · Information Theory](P5/)
+- [P6 · Stochastic Calculus](P6/)
+- [P7 · Mathematical Statistics](P7/)
+- [P8 · High-Dimensional Probability](P8/)

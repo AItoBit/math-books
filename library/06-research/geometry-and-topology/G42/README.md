@@ -9,7 +9,7 @@
 ## Prerequisites
 
 - [G26 · Convex Geometry](../../../05-graduate/geometry-and-topology/G26/)
-- [P8 · High-Dimensional Probability](../../../05-graduate/probability-and-statistics/P8/)
+- [P8 · High-Dimensional Probability](../../../04-undergraduate/probability-and-statistics/P8/)
 
 This is a planned topic. No published book is linked yet.
 

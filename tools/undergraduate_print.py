@@ -43,6 +43,7 @@ def manuscript(source: Path) -> tuple[str, str]:
     for index, chunk in enumerate(chunks):
         if index % 2:
             prose = re.sub(r"^# .+\n", "", chunk, count=1) if index == 1 else chunk
+            prose = re.sub(r"\{lit\}(?=`)", "", prose)
             output.append(re.sub(r"^## ", "# ", prose, flags=re.MULTILINE).strip())
             continue
 

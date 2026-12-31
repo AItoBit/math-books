@@ -1,5 +1,9 @@
 import MathBooks.Elementary.S1
 import MathBooks.UndergraduateLogic
+import MathBooks.InformationTheory
+import MathBooks.StochasticCalculus
+import MathBooks.MathematicalStatistics
+import MathBooks.HighDimensionalProbability
 import MathBooks.ModelTheory
 import MathBooks.ModelTheoryCourse
 import MathBooks.Forcing
@@ -50,12 +54,17 @@ import MathBooks.ClassicalMechanics
 import MathBooks.Cryptography
 import MathBooks.CombinatorialOptimization
 
-import MathBooks.AlgorithmsStudy
-import MathBooks.GraphTheoryEdition
 import MathBooks.CombinatoricsEdition
-import MathBooks.CodingTheoryEdition
-import MathBooks.OlympiadCombinatoricsEdition
+
+import MathBooks.GraphTheoryEdition
+
 import MathBooks.ProbabilisticMethodEdition
+
+import MathBooks.CodingTheoryEdition
+
+import MathBooks.OlympiadCombinatoricsEdition
+
+import MathBooks.AlgorithmsStudy
 
 /-!
 # Math Books
@@ -82,6 +91,10 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
 
  * Proofs (F1), chapter 1 · [Verso](MathBooks/Proofs/) · [EPUB](previews/F1/Proofs-Chapter-1.epub) · [PDF](previews/F1/Proofs-Chapter-1.pdf)
  * Logic (F2), chapter 1 · [Verso](MathBooks/UndergraduateLogic/) · [EPUB](previews/F2/Logic.epub) · [PDF](previews/F2/Logic.pdf)
+ * Information Theory (P5) · [Verso](MathBooks/InformationTheory/) · [EPUB](previews/P5/InformationTheory-Draft.epub) · [PDF](previews/P5/InformationTheory-Draft.pdf)
+ * Stochastic Calculus (P6) · [Verso](MathBooks/StochasticCalculus/) · [EPUB](previews/P6/StochasticCalculus-Draft.epub) · [PDF](previews/P6/StochasticCalculus-Draft.pdf)
+ * Mathematical Statistics (P7) · [Verso](MathBooks/MathematicalStatistics/) · [EPUB](previews/P7/MathematicalStatistics-Draft.epub) · [PDF](previews/P7/MathematicalStatistics-Draft.pdf)
+ * High-Dimensional Probability (P8) · [Verso](MathBooks/HighDimensionalProbability/) · [EPUB](previews/P8/HighDimensionalProbability-Draft.epub) · [PDF](previews/P8/HighDimensionalProbability-Draft.pdf)
 
  * Numerical Analysis (C1), study draft · [Verso](MathBooks/NumericalError/) · [PDF](previews/C1/NumericalError.pdf) · [EPUB](previews/C1/NumericalError.epub)
  * Numerical Linear Algebra (C3), study draft · [Verso](MathBooks/NumericalLinearAlgebraCertificates/) · [PDF](previews/C3/NumericalLinearAlgebraCertificates.pdf) · [EPUB](previews/C3/NumericalLinearAlgebraCertificates.epub)

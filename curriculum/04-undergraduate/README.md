@@ -70,7 +70,7 @@ The table follows [volumes.csv](volumes.csv). Targets describe the planned volum
 | [P6](P6/) | Stochastic Calculus | 450 | 3 | Chapter draft |
 | [P7](P7/) | Mathematical Statistics | 452 | 3 | Chapter draft |
 | [P8](P8/) | High-Dimensional Probability | 400 | 3 | Chapter draft |
-| [C1](C1/) | Numerical Analysis | 400 | 70 | Existing edition, plus 2-page study draft |
+| [C1](C1/) | Numerical Analysis | 400 | 70 | Existing edition, plus 22-page study edition |
 | [C3](C3/) | Numerical Linear Algebra | 400 | 20 | Existing edition, plus 3-page study draft |
 | [C4](C4/) | Optimization | 450 | 55 | Related material, plus 3-page study draft |
 | [C5](C5/) | Data Analysis | 400 | 3 | Study draft |

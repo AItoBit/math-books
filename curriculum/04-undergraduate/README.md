@@ -13,6 +13,8 @@ Choose a year, then follow the topics in prerequisite order within each semester
 
 ## Editions and related courses
 
+[Chapters, exercise solutions, theorem counts, and print lengths for the applied mathematics study editions](applied-mathematics-coverage.md).
+
 [Probability and statistics coverage for P1–P8](probability-coverage.md).
 
 The table follows [volumes.csv](volumes.csv). Targets describe the planned volumes. The available material includes existing editions, related courses and study drafts. Each linked folder lists its edition files and formats.
@@ -71,10 +73,10 @@ The table follows [volumes.csv](volumes.csv). Targets describe the planned volum
 | [P7](P7/) | Mathematical Statistics | 452 | 3 | Chapter draft |
 | [P8](P8/) | High-Dimensional Probability | 400 | 3 | Chapter draft |
 | [C1](C1/) | Numerical Analysis | 400 | 70 | Existing edition, plus 22-page study edition |
-| [C3](C3/) | Numerical Linear Algebra | 400 | 20 | Existing edition, plus 3-page study draft |
-| [C4](C4/) | Optimization | 450 | 55 | Related material, plus 3-page study draft |
-| [C5](C5/) | Data Analysis | 400 | 3 | Study draft |
-| [C6](C6/) | Signal Processing | 350 | 4 | Study draft |
-| [C8](C8/) | Classical Mechanics | 400 | 5 | Study draft |
-| [C9](C9/) | Cryptography | 518 | 9 | Study draft |
-| [C11](C11/) | Combinatorial Optimization | 450 | 4 | Undergraduate study draft for C7 |
+| [C3](C3/) | Numerical Linear Algebra | 400 | 20 | Existing edition, plus 16-page study edition |
+| [C4](C4/) | Optimization | 450 | 55 | Related material, plus 12-page study edition |
+| [C5](C5/) | Data Analysis | 400 | 12 | Study edition |
+| [C6](C6/) | Signal Processing | 350 | 10 | Study edition |
+| [C8](C8/) | Classical Mechanics | 400 | 11 | Study edition |
+| [C9](C9/) | Cryptography | 518 | 15 | Study edition |
+| [C11](C11/) | Combinatorial Optimization | 450 | 12 | Undergraduate study edition for C7 |

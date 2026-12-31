@@ -105,13 +105,13 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
  * High-Dimensional Probability (P8) · [Verso](MathBooks/HighDimensionalProbability/) · [EPUB](previews/P8/HighDimensionalProbability-Draft.epub) · [PDF](previews/P8/HighDimensionalProbability-Draft.pdf)
 
  * Numerical Analysis (C1), 12-chapter study edition · [Verso](MathBooks/NumericalError/) · [PDF](previews/C1/NumericalError.pdf) · [EPUB](previews/C1/NumericalError.epub)
- * Numerical Linear Algebra (C3), study draft · [Verso](MathBooks/NumericalLinearAlgebraCertificates/) · [PDF](previews/C3/NumericalLinearAlgebraCertificates.pdf) · [EPUB](previews/C3/NumericalLinearAlgebraCertificates.epub)
- * Optimization (C4), study draft · [Verso](MathBooks/ConvexOptimization/) · [PDF](previews/C4/ConvexOptimization.pdf) · [EPUB](previews/C4/ConvexOptimization.epub)
- * Data Analysis (C5), study draft · [Verso](MathBooks/DataAnalysis/) · [PDF](previews/C5/DataAnalysis.pdf) · [EPUB](previews/C5/DataAnalysis.epub)
- * Signal Processing (C6), study draft · [Verso](MathBooks/SignalProcessing/) · [PDF](previews/C6/SignalProcessing.pdf) · [EPUB](previews/C6/SignalProcessing.epub)
- * Classical Mechanics (C8), study draft · [Verso](MathBooks/ClassicalMechanics/) · [PDF](previews/C8/ClassicalMechanics.pdf) · [EPUB](previews/C8/ClassicalMechanics.epub)
- * Cryptography (C9), study draft · [Verso](MathBooks/Cryptography/) · [PDF](previews/C9/Cryptography.pdf) · [EPUB](previews/C9/Cryptography.epub)
- * Combinatorial Optimization (C11), study draft · [Verso](MathBooks/CombinatorialOptimization/) · [PDF](previews/C11/CombinatorialOptimization.pdf) · [EPUB](previews/C11/CombinatorialOptimization.epub)
+ * Numerical Linear Algebra (C3), 13-chapter study edition · [Verso](MathBooks/NumericalLinearAlgebraCertificates/) · [PDF](previews/C3/NumericalLinearAlgebraCertificates.pdf) · [EPUB](previews/C3/NumericalLinearAlgebraCertificates.epub)
+ * Optimization (C4), 12-chapter study edition · [Verso](MathBooks/ConvexOptimization/) · [PDF](previews/C4/ConvexOptimization.pdf) · [EPUB](previews/C4/ConvexOptimization.epub)
+ * Data Analysis (C5), 12-chapter study edition · [Verso](MathBooks/DataAnalysis/) · [PDF](previews/C5/DataAnalysis.pdf) · [EPUB](previews/C5/DataAnalysis.epub)
+ * Signal Processing (C6), 10-chapter study edition · [Verso](MathBooks/SignalProcessing/) · [PDF](previews/C6/SignalProcessing.pdf) · [EPUB](previews/C6/SignalProcessing.epub)
+ * Classical Mechanics (C8), 11-chapter study edition · [Verso](MathBooks/ClassicalMechanics/) · [PDF](previews/C8/ClassicalMechanics.pdf) · [EPUB](previews/C8/ClassicalMechanics.epub)
+ * Cryptography (C9), 11-chapter study edition · [Verso](MathBooks/Cryptography/) · [PDF](previews/C9/Cryptography.pdf) · [EPUB](previews/C9/Cryptography.epub)
+ * Combinatorial Optimization (C11), 12-chapter study edition · [Verso](MathBooks/CombinatorialOptimization/) · [PDF](previews/C11/CombinatorialOptimization.pdf) · [EPUB](previews/C11/CombinatorialOptimization.epub)
 
 ## Elementary curriculum previews
 

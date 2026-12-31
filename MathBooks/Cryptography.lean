@@ -3,21 +3,25 @@ import Std
 namespace MathBooks.Cryptography
 
 /-!
-# Cryptography · Correctness and security interfaces
+# Cryptography · Correctness, Security Models, and Protocol Interfaces
 
-Undergraduate, year four. December 2026 study edition for Lean 4.36.0.
+December 2026 · AItoBit Mathematics Series · Undergraduate
 
-This original C9 companion develops six small models used to state and check
-cryptographic guarantees. The prerequisites are functions, finite probability,
-and elementary propositional logic. Read Chapters 1 and 2 for confidentiality,
-then Chapters 3 and 4 for verification and transcript properties. Chapter 5
-connects verification to protocol state. Each chapter pairs an English
-argument with a Lean declaration, including the exercises.
+What claim does a cryptographic interface make, and what must its caller
+prove to use that claim safely? This book develops that question through
+one-bit finite probability, conceptual public-key interfaces, signed
+application data, exact simulations, and protocol state. Each chapter
+pairs written mathematics and exercises with checked declarations.
 
-A recurring question is what the conclusion actually promises. A successful
-round trip is a statement about values. Equal ciphertext probabilities are
-a statement about observations. Acceptance by a protocol is a statement about
-an entire policy, including the surrounding state.
+Prerequisites are functions, elementary finite probability, basic
+propositional logic and the language of groups. Chapters 1–4 discuss
+correctness and symmetric interfaces. Chapters 5–9 cover public-key
+operations and transcript models. Chapters 10–11 connect those guarantees
+to application state and standardized encapsulation interfaces.
+
+The implementation models are functional contracts and defensive
+application interfaces. An abstract proof applies to a concrete library
+only after its behavior is shown to meet the model's assumptions.
 -/
 
 /-!
@@ -72,6 +76,16 @@ theorem decoders_agree_on_image {M C : Type} (scheme : Reversible M C)
   rw [scheme.roundTrip, correct]
 
 /-!
+**Exercise C9.1.E2.** Verify the round-trip property when two reversible
+layers are composed. Solution. Decrypting runs the inner inverse after
+the outer inverse. Apply the round-trip field of the composed structure.
+-/
+theorem composed_round_trip {M C W : Type} (inner : Reversible M C)
+    (outer : Reversible C W) (m : M) :
+    (inner.compose outer).decrypt ((inner.compose outer).encrypt m)=m :=
+  (inner.compose outer).roundTrip m
+
+/-!
 ## 2. A finite perfect-secrecy model
 
 Imagine encrypting one bit by adding a fresh fair key bit modulo two. For
@@ -123,8 +137,197 @@ theorem equal_ciphertext_counts (left right ciphertext : Bool) :
     (matchingKeys left ciphertext).length = (matchingKeys right ciphertext).length := by
   rw [matchingKeys_length, matchingKeys_length]
 
+
 /-!
-## 3. Correctness of signature verification
+**Exercise C9.2.E2.** Check the ciphertext for a false message and
+a true key. Solution. Exclusive OR on these inputs evaluates to true.
+-/
+theorem pad_false_true : pad false true = true := rfl
+
+/-!
+## 3. Authenticated encryption and context
+
+An application may authenticate information that remains outside the
+ciphertext. Such information is called associated data. A receiver must
+supply the same context to the authenticated open operation. Our
+interface states that honest sealing and opening with identical context
+recover the message. An application can add an authorization predicate
+to require that the context denotes an operation the recipient permits.
+-/
+structure ContextCipher (A M C : Type) where
+  sealMessage : A → M → C
+  openMessage : A → C → Option M
+  correct : ∀ a m, openMessage a (sealMessage a m) = some m
+
+def guardedOpen {A M C : Type} (cipher : ContextCipher A M C)
+    (allowed : A → Bool) (context : A) (payload : C) : Option M :=
+  if allowed context then cipher.openMessage context payload else none
+
+/-!
+**Exercise 3A.** Show an honestly sealed message opens when context
+policy passes. Solution. Use the true branch of the policy check and
+then apply the cipher's round-trip equation with that same context.
+-/
+theorem guarded_round_trip {A M C : Type} (cipher : ContextCipher A M C)
+    (allowed : A → Bool) (a : A) (m : M) (permit : allowed a = true) :
+    guardedOpen cipher allowed a (cipher.sealMessage a m)=some m := by
+  simp [guardedOpen,permit,cipher.correct]
+
+/-!
+**Exercise 3B.** Show rejection when the context policy fails.
+Solution. The false branch is none for every payload.
+-/
+theorem guarded_context_rejection {A M C : Type} (cipher : ContextCipher A M C)
+    (allowed : A → Bool) (a : A) (payload : C) (deny : allowed a = false) :
+    guardedOpen cipher allowed a payload=none := by
+  simp [guardedOpen,deny]
+
+/-!
+## 4. Message authentication and application purpose
+
+A fixed-key authentication interface produces a tag and verifies it
+against a message. An application can bind a purpose to that message
+before tagging. This is a way to make the application-level inputs
+distinct. In this chapter the purpose and the body are a typed pair.
+Uniformly encoding this pair into bytes is then an implementation
+obligation, separate from the functional tag correctness promise.
+-/
+structure TagInterface (M T : Type) where
+  tag : M → T
+  verifies : M → T → Prop
+  correct : ∀ m, verifies m (tag m)
+
+def authenticateFor {P M T : Type} (mac : TagInterface (P × M) T)
+    (purpose : P) (message : M) : T := mac.tag (purpose,message)
+
+/-!
+**Exercise 4A.** Verify a tag made for a designated purpose and message.
+Solution. The pair is an ordinary input to the authentication interface,
+so its correctness field applies immediately.
+-/
+theorem verifies_purpose_tag {P M T : Type} (mac : TagInterface (P × M) T)
+    (purpose : P) (message : M) :
+    mac.verifies (purpose,message) (authenticateFor mac purpose message) :=
+  mac.correct (purpose,message)
+
+/-!
+**Exercise 4B.** Once purpose and message have been paired, prove
+equality of two inputs forces equality of the purposes.
+Solution. Apply the first projection to the equality of pairs.
+-/
+theorem paired_purpose_bound {P M : Type} {a b : P} {x y : M}
+    (same : (a,x)=(b,y)) : a=b := congrArg Prod.fst same
+
+/-!
+## 5. Public-key encryption as a correctness contract
+
+A public-key encryption system exposes an operation for encryption and
+keeps the inverse operation tied to the corresponding private key. The
+public entry point may use randomness. A functional specification
+requires every valid encryption using a matching context to decode to its
+message. Here the matching context is fixed in the structure. This is a
+small integration model for schemes exposed by an established library.
+-/
+structure PublicEncryption (R M C : Type) where
+  encrypt : R → M → C
+  decrypt : C → Option M
+  correct : ∀ r m, decrypt (encrypt r m) = some m
+
+/-!
+**Exercise 5A.** Show that two valid encryptions of the same input can
+be used interchangeably when the application only reads the decrypted
+message. Solution. Rewrite both decryptions to some of that message.
+-/
+theorem public_decryption_agreement {R M C : Type} (scheme : PublicEncryption R M C)
+    (r₁ r₂ : R) (m : M) :
+    scheme.decrypt (scheme.encrypt r₁ m) = scheme.decrypt (scheme.encrypt r₂ m) := by
+  rw [scheme.correct,scheme.correct]
+
+/-!
+**Exercise 5B.** Show the decoder returns the same application value
+when both sides apply a fixed postprocessing map to the recovered message.
+Solution. First use the correctness equation and then map over some.
+-/
+theorem public_decryption_postmap {R M C W : Type} (scheme : PublicEncryption R M C)
+    (f : M → W) (r : R) (m : M) :
+    (scheme.decrypt (scheme.encrypt r m)).map f = some (f m) := by
+  rw [scheme.correct]
+  rfl
+
+/-!
+## 6. Key agreement as commuting actions
+
+Functional agreement means two prescribed computations arrive at the
+same shared value. A useful abstract model has a base value and actions
+chosen independently by the parties. If the actions commute, applying
+both to the base gives the same result in either order. The model captures
+an algebraic correctness argument for Diffie–Hellman-style interfaces.
+It does not specify their computational security assumptions.
+-/
+structure AgreementAction (S V : Type) where
+  base : V
+  act : S → V → V
+  commute : ∀ a b v, act a (act b v) = act b (act a v)
+
+/-!
+**Exercise 6A.** Verify the agreement with shared base.
+Solution. Apply the commuting law to that base.
+-/
+theorem commuting_share_agreement {S V : Type} (model : AgreementAction S V) (a b : S) :
+    model.act a (model.act b model.base)=model.act b (model.act a model.base) :=
+  model.commute a b model.base
+
+/-!
+**Exercise 6B.** Both parties apply the same deterministic encoding
+to the agreed value. Prove their encoded values agree.
+Solution. Apply congruence of the encoding function to agreement.
+-/
+theorem agreement_encoding {S V W : Type} (model : AgreementAction S V)
+    (encode : V → W) (a b : S) :
+    encode (model.act a (model.act b model.base)) =
+      encode (model.act b (model.act a model.base)) :=
+  congrArg encode (commuting_share_agreement model a b)
+
+/-!
+## 7. Validated elements and serialization
+
+Cryptographic libraries often receive bytes from a communication
+boundary and return typed objects only after parsing and validation.
+For a group-element API, a typed point can be encoded for transport.
+Its decoder can be partial, using an option type to make malformed
+inputs explicit. A correctness contract requires that genuine encodings
+round-trip. Any security property of a concrete point implementation
+is a separate obligation of its verified library.
+-/
+structure ValidatedEncoding (P B : Type) where
+  encode : P → B
+  parse : B → Option P
+  roundTrip : ∀ p, parse (encode p) = some p
+
+/-!
+**Exercise 7A.** Show genuine encodings of two different typed
+points cannot be equal. Solution. Apply the parser to the assumed
+equality, then use the two round trips and injectivity of some.
+-/
+theorem validated_encoding_injective {P B : Type} (codec : ValidatedEncoding P B)
+    {p q : P} (same : codec.encode p=codec.encode q) : p=q := by
+  have parsed := congrArg codec.parse same
+  rw [codec.roundTrip,codec.roundTrip] at parsed
+  exact Option.some.inj parsed
+
+/-!
+**Exercise 7B.** Parse a genuine encoding, then encode the parsed
+value again. Solution. The round-trip equation makes the parse
+some of the original point, so mapping the encoder returns the
+original bytes in some.
+-/
+theorem reencode_valid_point {P B : Type} (codec : ValidatedEncoding P B) (p : P) :
+    (codec.parse (codec.encode p)).map codec.encode = some (codec.encode p) := by
+  rw [codec.roundTrip]
+  rfl
+
+/-!
+## 8. Correctness of signature verification
 
 A signing interface returns a signature for a message. The verification
 predicate relates a message to a proposed signature under a fixed key.
@@ -143,7 +346,7 @@ def authorized {M S : Type} (signer : SigningInterface M S)
   policy message ∧ signer.verify message signature
 
 /-!
-**C9.3.1. Authorized genuine output.** A genuine signature on a message
+**C9.8.1. Authorized genuine output.** A genuine signature on a message
 allowed by policy satisfies both conjuncts. The first is a premise and
 the second is the signer’s correctness field. No signing algorithm or
 inference about who controls a key is required for this implication.
@@ -154,7 +357,7 @@ theorem authorized_signed {M S : Type} (signer : SigningInterface M S)
   ⟨allowed, signer.verifies_signed message⟩
 
 /-!
-**Exercise C9.3.E1.** A review narrows the allowed messages. Prove an
+**Exercise C9.8.E1.** A review narrows the allowed messages. Prove an
 acceptance under the narrowed policy also passes the original policy.
 Hint. Only the policy conjunct changes. Solution. Apply the implication
 from the new policy to the old one and keep the verification evidence.
@@ -167,7 +370,15 @@ theorem authorized_of_stricter_policy {M S : Type} (signer : SigningInterface M 
   ⟨implies message accepted.1, accepted.2⟩
 
 /-!
-## 4. Exact simulation of finite transcripts
+**Exercise C9.8.E2.** Recover the signature-verification component
+from an authorized outcome. Solution. Take the second conjunct.
+-/
+theorem verifies_if_authorized {M S : Type} (signer : SigningInterface M S)
+    (policy : M → Prop) (m : M) (s : S) (h : authorized signer policy m s) :
+    signer.verify m s := h.2
+
+/-!
+## 9. Exact simulation of finite transcripts
 
 An observation may disclose a transcript, such as a challenge and a reply.
 An exact simulator for a finite model can map each honest random seed to a
@@ -190,7 +401,7 @@ structure ExactSimulation (R S T : Type) where
   preserves : ∀ r, simulated (forward r) = honest r
 
 /-!
-**C9.4.1. Reverse observation equality.** Apply forward preservation to
+**C9.9.1. Reverse observation equality.** Apply forward preservation to
 the honest seed obtained from the simulated seed. The right inverse law
 then identifies the simulated seed on the left. Reverse the resulting
 equality to match the statement.
@@ -203,7 +414,7 @@ theorem ExactSimulation.preserves_backward {R S T : Type}
   exact same.symm
 
 /-!
-**C9.4.2. Fiber correspondence.** Restrict both seed maps to seeds that
+**C9.9.2. Fiber correspondence.** Restrict both seed maps to seeds that
 produce T₀. Forward preservation shows that the image of an honest seed
 still produces T₀. Reverse observation equality gives the converse.
 The two inverse laws restrict to these maps. Lean uses subtypes to pair a
@@ -224,7 +435,7 @@ theorem ExactSimulation.fiber_bijection {R S T : Type}
     exact Subtype.ext (model.rightInverse s.val)
 
 /-!
-**Exercise C9.4.E1.** Construct an exact simulation for an observation that
+**Exercise C9.9.E1.** Construct an exact simulation for an observation that
 returns its seed bit. Hint. Keep both seed maps equal to the identity.
 Solution. Both compositions reduce to the identity and the two
 observations are definitionally equal. This is a minimal example of the
@@ -240,7 +451,15 @@ def bitSimulation : ExactSimulation Bool Bool Bool where
   preserves _ := rfl
 
 /-!
-## 5. Acceptance and freshness in a protocol
+**Exercise C9.9.E2.** Show that the identity simulator always
+produces the same transcript as the original bit observation.
+Solution. Both functions are the identity in this example.
+-/
+theorem bit_simulation_observation (bit : Bool) :
+    bitSimulation.honest bit = bitSimulation.simulated bit := rfl
+
+/-!
+## 10. Acceptance and freshness in a protocol
 
 For the final model, the receiver keeps a predicate identifying values
 already seen. A verification result and a fresh value are the two
@@ -256,7 +475,7 @@ def record {N : Type} (seen : N → Prop) (value : N) (candidate : N) : Prop :=
   candidate = value ∨ seen candidate
 
 /-!
-**C9.5.1. Previously seen values stay seen.** If a candidate belonged
+**C9.10.1. Previously seen values stay seen.** If a candidate belonged
 to the old state, it belongs to the extended state via the right
 disjunct. This monotonicity lets a longer sequence retain the guarantee
 of a single step.
@@ -266,7 +485,7 @@ theorem seen_after_record {N : Type} (seen : N → Prop) (value candidate : N)
   Or.inr wasSeen
 
 /-!
-**C9.5.2. Rejection after recording.** In the new state, the inserted
+**C9.10.2. Rejection after recording.** In the new state, the inserted
 value is seen by the left disjunct and reflexivity. An acceptance would
 assert the negation of this fact. Apply that negation to the membership
 proof to derive a contradiction.
@@ -277,7 +496,7 @@ theorem rejects_recorded {N : Type} (seen : N → Prop) (value : N) (valid : Pro
   exact accepted.2 (Or.inl rfl)
 
 /-!
-**Exercise C9.5.E1.** Prove that recording one value leaves a distinct,
+**Exercise C9.10.E1.** Prove that recording one value leaves a distinct,
 previously fresh candidate fresh. Hint. Eliminate the two disjuncts of
 membership in the new state. Solution. The left disjunct contradicts
 distinctness and the right contradicts prior freshness.
@@ -291,17 +510,16 @@ theorem fresh_after_record_other {N : Type} (seen : N → Prop) (value candidate
   · exact fresh wasSeen
 
 /-!
-The conclusions in these chapters are reusable at different boundaries.
-Reversibility establishes value recovery. A finite observation model
-specifies exactly what distributions are compared. A verifier exposes
-a predicate for application policies to combine with context and state.
-When reading a larger verification proof, identify where each of those
-conclusions is used and which assumptions justify its application.
+**Exercise C9.10.E2.** Show that a verified operation can be
+accepted when its value is fresh. Solution. Pair the verification
+fact with the assumption of freshness.
 -/
-
+theorem accepts_fresh_verified {N : Type} (seen : N → Prop) (n : N)
+    (valid : Prop) (verification : valid) (fresh : ¬seen n) :
+    Accepts seen n valid := ⟨verification,fresh⟩
 
 /-!
-## 6. Key-encapsulation correctness
+## 11. Key-encapsulation correctness
 
 A key-encapsulation mechanism establishes shared key material.
 Encapsulation returns a ciphertext and a key. The recipient uses a
@@ -321,7 +539,7 @@ structure EncapsulationInterface (R C K : Type) where
   agrees : ∀ coins, decapsulate (encapsulate coins).1 = (encapsulate coins).2
 
 /-!
-**C9.6.1. Agreement survives shared deterministic processing.** If the
+**C9.11.1. Agreement survives shared deterministic processing.** If the
 sender and recipient apply the same deterministic function to identical
 key material, the derived values are identical. Apply that function
 to the correctness equality. This statement concerns functional
@@ -334,7 +552,7 @@ theorem derive_agrees {R C K D : Type} (kem : EncapsulationInterface R C K)
   congrArg derive (kem.agrees coins)
 
 /-!
-**Exercise C9.6.E1.** Suppose each party computes two outputs from the
+**Exercise C9.11.E1.** Suppose each party computes two outputs from the
 shared input. Can the two pairs be proved equal at once? Solution.
 Use the previous theorem with the function returning the pair.
 -/
@@ -344,5 +562,26 @@ theorem two_derivations_agree {R C K D E : Type} (kem : EncapsulationInterface R
       second (kem.decapsulate (kem.encapsulate coins).1)) =
     (first (kem.encapsulate coins).2, second (kem.encapsulate coins).2) :=
   derive_agrees kem (fun key => (first key, second key)) coins
+
+
+/-!
+**Exercise C9.11.E2.** Specialize agreement to a derivation that
+returns its input unchanged. Solution. The statement reduces to
+the key agreement field of the encapsulation interface.
+-/
+theorem encapsulated_key_agreement {R C K : Type} (kem : EncapsulationInterface R C K)
+    (coins : R) :
+    kem.decapsulate (kem.encapsulate coins).1=(kem.encapsulate coins).2 :=
+  kem.agrees coins
+
+/-!
+## Further study
+
+For a security model and engineering usage guidance, consult the
+specification and validation documentation of the selected library and
+the governing protocol. NIST's [key encapsulation guidance](https://csrc.nist.gov/pubs/sp/800/227/final)
+describes the role of encapsulation in secure communications. The checked
+chapters here are interface, correctness, and finite-model exercises.
+-/
 
 end MathBooks.Cryptography

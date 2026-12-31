@@ -12,6 +12,9 @@ PROBABILITY_DRAFTS = ("InformationTheory", "StochasticCalculus",
                       "MathematicalStatistics", "HighDimensionalProbability",
                       "ProbabilityFoundations", "StatisticsFoundations",
                       "ProbabilityTheoryFoundations", "StochasticProcessesFoundations")
+APPLIED_MATHEMATICS = ("NumericalError", "NumericalLinearAlgebraCertificates",
+                       "ConvexOptimization", "DataAnalysis", "SignalProcessing",
+                       "CombinatorialOptimization", "ClassicalMechanics", "Cryptography")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -19,7 +22,7 @@ def declarations(text):
     code = re.sub(r"/-.*?-/|--[^\n]*", "", text, flags=re.S)
     if re.search(r"\b(sorry|admit|sorryAx|axiom|unsafe|native_decide|opaque|example)\b", code):
         raise ValueError("Incomplete or unindexed declaration")
-    names = re.findall(r"^(?:noncomputable )?(?:theorem|lemma|def) (\w+)", code, re.M)
+    names = re.findall(r"^(?:noncomputable )?(?:theorem|lemma|def) (\w+(?:\.\w+)*)", code, re.M)
     if not names or len(set(names)) != len(names):
         raise ValueError("Empty or ambiguous index")
     return names
@@ -61,5 +64,5 @@ def replay(source=SOURCE, namespace="Historical.Cantor", report="axioms.json"):
 
 if __name__ == "__main__":
     replay()
-    for module in PROBABILITY_DRAFTS:
+    for module in PROBABILITY_DRAFTS + APPLIED_MATHEMATICS:
         replay(ROOT / "MathBooks" / f"{module}.lean", f"MathBooks.{module}", f"{module}-axioms.json")

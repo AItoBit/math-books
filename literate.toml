@@ -34,6 +34,7 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.Verification",
   "MathBooks.Proofs",
   "MathBooks.UndergraduateLogic",
+  "MathBooks.CodingTheoryEdition",
   "MathBooks.CombinatoricsEdition",
   "MathBooks.GraphTheoryEdition",
   "MathBooks.AlgorithmsStudy",
@@ -229,3 +230,6 @@ title = "Algorithms — Undergraduate study draft"
 
 [modules."MathBooks.CombinatoricsEdition"]
 title = "Combinatorics — Undergraduate study edition"
+
+[modules."MathBooks.CodingTheoryEdition"]
+title = "Coding Theory — Undergraduate study edition"

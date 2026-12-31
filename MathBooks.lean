@@ -84,7 +84,7 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
  * Mathematical Statistics (P7) · [Verso](MathBooks/MathematicalStatistics/) · [EPUB](previews/P7/MathematicalStatistics-Draft.epub) · [PDF](previews/P7/MathematicalStatistics-Draft.pdf)
  * High-Dimensional Probability (P8) · [Verso](MathBooks/HighDimensionalProbability/) · [EPUB](previews/P8/HighDimensionalProbability-Draft.epub) · [PDF](previews/P8/HighDimensionalProbability-Draft.pdf)
 
- * Numerical Analysis (C1), study draft · [Verso](MathBooks/NumericalError/) · [PDF](previews/C1/NumericalError.pdf) · [EPUB](previews/C1/NumericalError.epub)
+ * Numerical Analysis (C1), 12-chapter study edition · [Verso](MathBooks/NumericalError/) · [PDF](previews/C1/NumericalError.pdf) · [EPUB](previews/C1/NumericalError.epub)
  * Numerical Linear Algebra (C3), study draft · [Verso](MathBooks/NumericalLinearAlgebraCertificates/) · [PDF](previews/C3/NumericalLinearAlgebraCertificates.pdf) · [EPUB](previews/C3/NumericalLinearAlgebraCertificates.epub)
  * Optimization (C4), study draft · [Verso](MathBooks/ConvexOptimization/) · [PDF](previews/C4/ConvexOptimization.pdf) · [EPUB](previews/C4/ConvexOptimization.epub)
  * Data Analysis (C5), study draft · [Verso](MathBooks/DataAnalysis/) · [PDF](previews/C5/DataAnalysis.pdf) · [EPUB](previews/C5/DataAnalysis.epub)

@@ -17,6 +17,14 @@ GRADUATE_MODULES = {
 PREVIEW_MODULES = {
     "Proofs": "F1/Proofs-Chapter-1",
     "UndergraduateLogic": "F2/Logic",
+    "NumericalError": "C1/NumericalError",
+    "NumericalLinearAlgebraCertificates": "C3/NumericalLinearAlgebraCertificates",
+    "ConvexOptimization": "C4/ConvexOptimization",
+    "DataAnalysis": "C5/DataAnalysis",
+    "SignalProcessing": "C6/SignalProcessing",
+    "ClassicalMechanics": "C8/ClassicalMechanics",
+    "Cryptography": "C9/Cryptography",
+    "CombinatorialOptimization": "C11/CombinatorialOptimization",
 }
 
 

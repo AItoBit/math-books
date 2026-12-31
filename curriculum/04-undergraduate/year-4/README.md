@@ -10,4 +10,4 @@ Commutative Algebra · Lie Algebras · Fourier Analysis · Riemann Surfaces · S
 
 ## [Semester 2](semester-2/)
 
-Partial Differential Equations · Algebraic Varieties · Algebraic Number Theory · Signal Processing · Coding Theory · Cryptography
+Partial Differential Equations · Algebraic Varieties · Algebraic Number Theory · Signal Processing · Coding Theory · Cryptography · Combinatorial Optimization

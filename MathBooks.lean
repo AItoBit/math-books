@@ -41,6 +41,14 @@ import MathBooks.ComplexAnalysis
 import MathBooks.MeasureIntegration
 import MathBooks.SmoothManifolds
 import MathBooks.StochasticProcesses
+import MathBooks.NumericalError
+import MathBooks.NumericalLinearAlgebraCertificates
+import MathBooks.ConvexOptimization
+import MathBooks.DataAnalysis
+import MathBooks.SignalProcessing
+import MathBooks.ClassicalMechanics
+import MathBooks.Cryptography
+import MathBooks.CombinatorialOptimization
 
 /-!
 # Math Books
@@ -67,6 +75,15 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
 
  * Proofs (F1), chapter 1 · [Verso](MathBooks/Proofs/) · [EPUB](previews/F1/Proofs-Chapter-1.epub) · [PDF](previews/F1/Proofs-Chapter-1.pdf)
  * Logic (F2), chapter 1 · [Verso](MathBooks/UndergraduateLogic/) · [EPUB](previews/F2/Logic.epub) · [PDF](previews/F2/Logic.pdf)
+
+ * Numerical Analysis (C1), study draft · [Verso](MathBooks/NumericalError/) · [PDF](previews/C1/NumericalError.pdf) · [EPUB](previews/C1/NumericalError.epub)
+ * Numerical Linear Algebra (C3), study draft · [Verso](MathBooks/NumericalLinearAlgebraCertificates/) · [PDF](previews/C3/NumericalLinearAlgebraCertificates.pdf) · [EPUB](previews/C3/NumericalLinearAlgebraCertificates.epub)
+ * Optimization (C4), study draft · [Verso](MathBooks/ConvexOptimization/) · [PDF](previews/C4/ConvexOptimization.pdf) · [EPUB](previews/C4/ConvexOptimization.epub)
+ * Data Analysis (C5), study draft · [Verso](MathBooks/DataAnalysis/) · [PDF](previews/C5/DataAnalysis.pdf) · [EPUB](previews/C5/DataAnalysis.epub)
+ * Signal Processing (C6), study draft · [Verso](MathBooks/SignalProcessing/) · [PDF](previews/C6/SignalProcessing.pdf) · [EPUB](previews/C6/SignalProcessing.epub)
+ * Classical Mechanics (C8), study draft · [Verso](MathBooks/ClassicalMechanics/) · [PDF](previews/C8/ClassicalMechanics.pdf) · [EPUB](previews/C8/ClassicalMechanics.epub)
+ * Cryptography (C9), study draft · [Verso](MathBooks/Cryptography/) · [PDF](previews/C9/Cryptography.pdf) · [EPUB](previews/C9/Cryptography.epub)
+ * Combinatorial Optimization (C11), study draft · [Verso](MathBooks/CombinatorialOptimization/) · [PDF](previews/C11/CombinatorialOptimization.pdf) · [EPUB](previews/C11/CombinatorialOptimization.epub)
 
 ## Elementary curriculum previews
 

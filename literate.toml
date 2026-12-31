@@ -34,6 +34,14 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.Verification",
   "MathBooks.Proofs",
   "MathBooks.UndergraduateLogic",
+  "MathBooks.NumericalError",
+  "MathBooks.NumericalLinearAlgebraCertificates",
+  "MathBooks.ConvexOptimization",
+  "MathBooks.DataAnalysis",
+  "MathBooks.SignalProcessing",
+  "MathBooks.ClassicalMechanics",
+  "MathBooks.Cryptography",
+  "MathBooks.CombinatorialOptimization",
   "MathBooks.Probability",
   "MathBooks.Topology",
   "MathBooks.Loops",
@@ -185,3 +193,27 @@ title = "Logic"
 
 [modules."MathBooks.Elementary.S1"]
 title = "Numbers to 100 — Draft"
+
+[modules."MathBooks.NumericalError"]
+title = "Numerical Analysis — Study draft"
+
+[modules."MathBooks.NumericalLinearAlgebraCertificates"]
+title = "Numerical Linear Algebra — Study draft"
+
+[modules."MathBooks.ConvexOptimization"]
+title = "Optimization — Study draft"
+
+[modules."MathBooks.DataAnalysis"]
+title = "Data Analysis — Study draft"
+
+[modules."MathBooks.SignalProcessing"]
+title = "Signal Processing — Study draft"
+
+[modules."MathBooks.ClassicalMechanics"]
+title = "Classical Mechanics — Study draft"
+
+[modules."MathBooks.Cryptography"]
+title = "Cryptography — Study draft"
+
+[modules."MathBooks.CombinatorialOptimization"]
+title = "Combinatorial Optimization — Study draft"

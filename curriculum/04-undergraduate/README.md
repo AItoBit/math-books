@@ -13,7 +13,7 @@ Choose a year, then follow the topics in prerequisite order within each semester
 
 ## Editions and related courses
 
-The table follows the 54 titles in [volumes.csv](volumes.csv). The target is the page count of the requested edition. Available material includes 26 entries with an existing edition or related course and two chapter drafts. Each linked folder gives the edition title, files, and available formats.
+The table follows [volumes.csv](volumes.csv). Targets describe the planned volumes. The available material includes existing editions, related courses and study drafts. Each linked folder lists its edition files and formats.
 
 | Code | Title | Target pages | Available PDF pages | Status |
 | --- | --- | ---: | ---: | --- |
@@ -64,10 +64,11 @@ The table follows the 54 titles in [volumes.csv](volumes.csv). The target is the
 | [P2](P2/) | Statistics | 450 | 256 | Existing edition |
 | [P3](P3/) | Probability Theory | 466 | 286 | Existing edition |
 | [P4](P4/) | Stochastic Processes | 455 | 59 | Existing edition |
-| [C1](C1/) | Numerical Analysis | 400 | 70 | Existing edition |
-| [C3](C3/) | Numerical Linear Algebra | 400 | 20 | Existing edition |
-| [C4](C4/) | Optimization | 450 | 55 | Related material |
-| C5 | Data Analysis | 400 | — | Pending |
-| C6 | Signal Processing | 350 | — | Pending |
-| C8 | Classical Mechanics | 400 | — | Pending |
-| C9 | Cryptography | 518 | — | Pending |
+| [C1](C1/) | Numerical Analysis | 400 | 70 | Existing edition, plus 2-page study draft |
+| [C3](C3/) | Numerical Linear Algebra | 400 | 20 | Existing edition, plus 3-page study draft |
+| [C4](C4/) | Optimization | 450 | 55 | Related material, plus 3-page study draft |
+| [C5](C5/) | Data Analysis | 400 | 3 | Study draft |
+| [C6](C6/) | Signal Processing | 350 | 4 | Study draft |
+| [C8](C8/) | Classical Mechanics | 400 | 5 | Study draft |
+| [C9](C9/) | Cryptography | 518 | 9 | Study draft |
+| [C11](C11/) | Combinatorial Optimization | 450 | 4 | Undergraduate study draft for C7 |

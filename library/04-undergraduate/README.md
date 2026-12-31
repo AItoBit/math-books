@@ -83,3 +83,4 @@
 - [C6 · Signal Processing](computation-and-applications/C6/)
 - [C8 · Classical Mechanics](computation-and-applications/C8/)
 - [C9 · Cryptography](computation-and-applications/C9/)
+- [C11 · Combinatorial Optimization](computation-and-applications/C11/)

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics" />
+  <title>Rational Approximation</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Rational Approximation</h1>
+<p class="author">AItoBit Mathematics</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#rational-approximation"
+id="toc-rational-approximation">Rational Approximation</a>
+<ul>
+<li><a href="#distances-between-fractions"
+id="toc-distances-between-fractions">1. Distances between
+fractions</a></li>
+<li><a href="#error-under-rescaling" id="toc-error-under-rescaling">2.
+Error under rescaling</a></li>
+<li><a href="#pigeonholes-and-precision"
+id="toc-pigeonholes-and-precision">3. Pigeonholes and precision</a>
+<ul>
+<li><a href="#exercises-and-solutions"
+id="toc-exercises-and-solutions">Exercises and solutions</a></li>
+</ul></li>
+<li><a href="#recurrence-identities" id="toc-recurrence-identities">4.
+Recurrence identities</a>
+<ul>
+<li><a href="#further-reading" id="toc-further-reading">Further
+reading</a></li>
+</ul></li>
+<li><a href="#the-pigeonhole-argument-in-detail"
+id="toc-the-pigeonhole-argument-in-detail">5. The pigeonhole argument in
+detail</a>
+<ul>
+<li><a href="#worked-example" id="toc-worked-example">Worked
+example</a></li>
+<li><a href="#problems-with-solutions"
+id="toc-problems-with-solutions">Problems with solutions</a></li>
+</ul></li>
+<li><a href="#continued-fractions-as-a-sequence-of-transformations"
+id="toc-continued-fractions-as-a-sequence-of-transformations">6.
+Continued fractions as a sequence of transformations</a>
+<ul>
+<li><a href="#problem-with-solution"
+id="toc-problem-with-solution">Problem with solution</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="rational-approximation">Rational Approximation</h1>
+<h2 id="distances-between-fractions">1. Distances between fractions</h2>
+<p>A rational approximation has two costs. Its error measures proximity
+to the target, while its denominator measures the size of the
+representation. Two fractions with distinct values cannot be arbitrarily
+close once their positive denominators are fixed. The integer cross
+difference is the reason.</p>
+<p>This study edition develops a selection of foundational results in
+Lean 4. The advanced results of the wider subject are described in the
+companion volumes. The source and its verification status accompany the
+edition.</p>
+<pre class="lean"><code>/-- The value of an integer fraction, interpreted in the reals. -/
+noncomputable def fraction (a b : ℤ) : ℝ := (a : ℝ) / (b : ℝ)
+
+theorem cross_difference (a b c d : ℤ) (hb : b ≠ 0) (hd : d ≠ 0) :
+    fraction a b - fraction c d =
+      ((a : ℝ) * d - (c : ℝ) * b) / ((b : ℝ) * d) := by
+  have hb&#39; : (b : ℝ) ≠ 0 := by exact_mod_cast hb
+  have hd&#39; : (d : ℝ) ≠ 0 := by exact_mod_cast hd
+  unfold fraction
+  field_simp</code></pre>
+<p>The common denominator in the preceding identity need not be reduced.
+For positive denominators the absolute value of the numerator is at
+least one whenever it is nonzero. This gives a useful separation
+estimate.</p>
+<pre class="lean"><code>theorem integer_gap (z : ℤ) (hz : z ≠ 0) : (1 : ℝ) ≤ |(z : ℝ)| := by
+  have h : (1 : ℤ) ≤ |z| := by
+    have hp : 0 &lt; |z| := abs_pos.mpr hz
+    omega
+  exact_mod_cast h
+
+theorem fraction_gap (a b c d : ℤ) (hb : 0 &lt; b) (hd : 0 &lt; d)
+    (hne : a * d - c * b ≠ 0) :
+    1 / ((b : ℝ) * d) ≤ |fraction a b - fraction c d| := by
+  rw [cross_difference a b c d (ne_of_gt hb) (ne_of_gt hd), abs_div]
+  have hp : 0 &lt; (b : ℝ) * d := mul_pos (by exact_mod_cast hb) (by exact_mod_cast hd)
+  rw [abs_of_pos hp]
+  apply (div_le_div_iff_of_pos_right hp).2
+  exact_mod_cast integer_gap (a * d - c * b) hne</code></pre>
+<p>For example, the fractions 5/7 and 3/4 differ by 1/28. Their cross
+difference has absolute value one, so the estimate is attained. The
+hypothesis about the cross difference is essential because equal
+fractions can be written with different numerators and denominators.</p>
+<h2 id="error-under-rescaling">2. Error under rescaling</h2>
+<p>Multiplication by a common denominator converts a rational error into
+a distance from an integer. This change of scale is the starting point
+of many pigeonhole arguments.</p>
+<pre class="lean"><code>theorem scaled_error (x : ℝ) (a b : ℤ) (hb : (b : ℝ) ≠ 0) :
+    |x - fraction a b| * |(b : ℝ)| = |x * b - a| := by
+  rw [← abs_mul]
+  congr 1
+  unfold fraction
+  field_simp
+
+theorem error_translation (x y : ℝ) (a b : ℤ) (h : x = y) :
+    |x - fraction a b| = |y - fraction a b| := by rw [h]
+
+theorem approximation_shift (x : ℝ) (a b k : ℤ) (hb : (b : ℝ) ≠ 0) :
+    (x + k) - fraction (a + k * b) b = x - fraction a b := by
+  unfold fraction
+  push_cast
+  field_simp
+  ring</code></pre>
+<p>A shift by an integer changes the numerator by a multiple of the
+denominator. Hence any approximation to x gives one of the same error to
+x+k. This reduces many questions to the unit interval.</p>
+<h2 id="pigeonholes-and-precision">3. Pigeonholes and precision</h2>
+<p>Dirichlet’s principle gives a denominator bounded by N with distance
+to an integer at most 1/(N+1). The theorem below uses Mathlib’s verified
+implementation of the pigeonhole proof. The next statement translates
+that conclusion into a bound for a fraction. The import is recorded in
+the source, so the dependence on Mathlib is visible.</p>
+<pre class="lean"><code>theorem dirichlet_scale (x : ℝ) {a b : ℤ} (hb : 0 &lt; b)
+    {e : ℝ} (h : |x * b - a| ≤ e) :
+    |x - fraction a b| ≤ e / (b : ℝ) := by
+  have hb&#39; : (0 : ℝ) &lt; b := by exact_mod_cast hb
+  apply (le_div_iff₀ hb&#39;).2
+  rw [← abs_of_pos hb&#39;, scaled_error x a b (ne_of_gt hb&#39;)]
+  exact h
+
+theorem dirichlet_integer (x : ℝ) {n : ℕ} (hn : 0 &lt; n) :
+    ∃ j k : ℤ, 0 &lt; k ∧ k ≤ n ∧ |(k : ℝ) * x - j| ≤ 1 / (n + 1) :=
+  Real.exists_int_int_abs_mul_sub_le x hn
+
+theorem dirichlet_rational (x : ℝ) {n : ℕ} (hn : 0 &lt; n) :
+    ∃ q : ℚ, |x - q| ≤ 1 / ((n + 1) * q.den) ∧ q.den ≤ n :=
+  Real.exists_rat_abs_sub_le_and_den_le x hn</code></pre>
+<p>For irrational x the approximants with error below the reciprocal
+square of their reduced denominator form an infinite set. The next
+statement uses the verified Mathlib theorem. Legendre’s criterion
+recognizes sufficiently good approximants as convergents.</p>
+<pre class="lean"><code>theorem infinite_approximants {x : ℝ} (hx : Irrational x) :
+    {q : ℚ | |x - q| &lt; 1 / (q.den : ℝ)^2}.Infinite :=
+  Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational hx
+
+theorem legendre_criterion {x : ℝ} {q : ℚ}
+    (h : |x - q| &lt; 1 / (2 * (q.den : ℝ)^2)) :
+    ∃ n, q = Real.convergent x n :=
+  Real.exists_rat_eq_convergent h
+
+theorem example_gap : |fraction 5 7 - fraction 3 4| = (1 : ℝ) / 28 := by
+  norm_num [fraction]</code></pre>
+<h3 id="exercises-and-solutions">Exercises and solutions</h3>
+<ol type="1">
+<li>Show that the error is invariant under integral translation. The
+proof is the identity <code>approximation_shift</code>, followed by
+applying absolute value.</li>
+<li>Show that the fractions 8/11 and 3/4 are separated by 1/44. Their
+cross difference is -1. Direct evaluation gives the bound.</li>
+<li>Explain why the gap estimate cannot hold for 2/4 and 1/2. Their
+cross difference vanishes and their values agree.</li>
+</ol>
+<pre class="lean"><code>theorem exercise_gap : |fraction 8 11 - fraction 3 4| = (1 : ℝ) / 44 := by
+  norm_num [fraction]
+
+theorem exercise_equal : fraction 2 4 = fraction 1 2 := by
+  norm_num [fraction]</code></pre>
+<h2 id="recurrence-identities">4. Recurrence identities</h2>
+<p>A continued fraction step replaces a pair of fractions by a new pair.
+The determinant of their numerator and denominator columns changes sign.
+This algebraic invariant explains why neighboring convergents are close
+and why their numerator and denominator cannot share a factor larger
+than one. Here we verify the determinant recurrence for integer
+data.</p>
+<pre class="lean"><code>def step (a p q r s : ℤ) : ℤ × ℤ := (a * p + r, a * q + s)
+
+theorem determinant_step (a p q r s : ℤ) :
+    (step a p q r s).1 * q - p * (step a p q r s).2 = r * q - p * s := by
+  unfold step
+  ring
+
+theorem determinant_neighbor (a p q r s : ℤ) :
+    p * (step a p q r s).2 - (step a p q r s).1 * q = p * s - r * q := by
+  unfold step
+  ring
+
+theorem neighbor_error (p q r s : ℝ) (hq : q ≠ 0) (hs : s ≠ 0) :
+    p / q - r / s = (p * s - r * q) / (q * s) := by
+  field_simp</code></pre>
+<p>If the determinant is one in absolute value, the last identity gives
+an exact distance. This does not by itself prove that the fractions are
+convergents of a particular real number. That conclusion requires the
+continued fraction construction and its ordering properties.</p>
+<h3 id="further-reading">Further reading</h3>
+<p>Mathlib’s
+<code>Mathlib.NumberTheory.DiophantineApproximation.Basic</code>
+contains the full Dirichlet and Legendre statements. The source volume
+used for the subject selection is Duc-Tam Nguyen, <em>Math 3.0, Volume
+T8: Diophantine Approximation</em>, version 0.1.93 (2026), licensed CC
+BY-NC-SA 4.0. This independent study edition uses newly written
+exposition and proofs. See the accompanying license and coverage
+report.</p>
+<h2 id="the-pigeonhole-argument-in-detail">5. The pigeonhole argument in
+detail</h2>
+<p>Let x be real and let N be a positive integer. Place the N+1
+fractional parts of 0, x, 2x, …, Nx around a circle of circumference
+one. Divide the circle into N+1 arcs of equal length. Two points need
+not occupy the same arc, so this observation alone does not give the
+desired bound. A more direct argument uses N+1 points on the circle and
+sorts them in cyclic order. The N+1 gaps, including the wraparound gap,
+sum to one. At least one gap is at most 1/(N+1).</p>
+<p>Choose the two indices at the ends of that gap. Their difference has
+absolute value between 1 and N. Taking the positive difference k, the
+displacement between the corresponding multiples of x is an integer plus
+or minus the gap. Thus there is an integer j with |kx-j| ≤ 1/(N+1). If
+two points coincide, the gap is zero and the same conclusion follows
+immediately. Sorting the fractional parts on the unit interval instead
+leads to the same argument with the last gap split at the endpoints.</p>
+<p>Divide by k to obtain an error at most 1/((N+1)k) for j/k. If j/k
+reduces to a/b, then b divides k. Since b ≤ k, replacing k by b weakens
+the bound and preserves it. This gives the rational form of Dirichlet’s
+theorem. The Lean declaration <code>dirichlet_rational</code> uses
+Mathlib’s verified proof of this theorem.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>For x = √2 and N = 5, take k = 5 and j = 7. The distance |5√2-7| is
+about 0.0711, below 1/6. Dividing by 5 gives an error about 0.0142. The
+exact error follows by multiplying √2-7/5 by √2+7/5, which yields
+1/25.</p>
+<h3 id="problems-with-solutions">Problems with solutions</h3>
+<ol type="1">
+<li>Why is k positive? The selected indices are distinct, and their
+positive difference is at most N. Taking the absolute difference changes
+the sign of the integer displacement if necessary.</li>
+<li>What happens when x is an integer? All fractional parts are zero.
+Choosing k=1 and j=x gives error zero.</li>
+<li>Why is the reduced denominator no larger than k? Reduction divides
+both numerator and denominator by their positive greatest common
+divisor. The resulting denominator is a positive divisor of k.</li>
+</ol>
+<h2 id="continued-fractions-as-a-sequence-of-transformations">6.
+Continued fractions as a sequence of transformations</h2>
+<p>For a noninteger x, write x=a₀+u with a₀=floor(x) and 0&lt;u&lt;1.
+Replace u by the reciprocal of a number greater than one. Iterating this
+procedure gives x=[a₀;a₁,a₂,…]. For a rational number the Euclidean
+algorithm terminates. For an irrational number no iterate can be an
+integer, since reversing the transformations would express the original
+value as a rational number.</p>
+<p>For a finite list of partial quotients define p₋₁=1, q₋₁=0, p₀=a₀ and
+q₀=1. For n≥1 set pₙ=aₙpₙ₋₁+pₙ₋₂ and similarly for q. The determinant
+pₙqₙ₋₁-pₙ₋₁qₙ alternates between -1 and 1. Indeed substituting the
+recurrence gives the negative of the previous determinant. The initial
+determinant p₀q₋₁-p₋₁q₀ is -1. This also proves that pₙ and qₙ are
+coprime. A common divisor would divide both terms of the determinant and
+hence divide one.</p>
+<p>For example, [1;2,2,2] produces the fractions 1, 3/2, 7/5 and 17/12.
+The last two differ by 1/60. In general the distance between adjacent
+convergents equals 1/(qₙqₙ₋₁) when both denominators are positive. The
+theorem <code>determinant_step</code> checks the algebraic
+recurrence.</p>
+<p>A stronger recognition result is Legendre’s criterion. If a reduced
+rational q satisfies |x-q|&lt;1/(2 den(q)²), then q occurs among the
+convergents of x. The Lean declaration <code>legendre_criterion</code>
+invokes the corresponding Mathlib theorem. This criterion is sufficient.
+Its converse with the same constant need not hold for every
+convergent.</p>
+<h3 id="problem-with-solution">Problem with solution</h3>
+<p>Compute [2;3,4]. First [2;3]=7/3. Appending 4 gives
+(4·7+2)/(4·3+1)=30/13. The determinant 30·3-7·13=-1 shows that the last
+two values differ by 1/39.</p>
+</body>
+</html>

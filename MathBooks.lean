@@ -1,6 +1,38 @@
-import MathBooks.Studies.MultivariableCalculusCompanion
-import MathBooks.Studies.CalculusProofCompanion
 import MathBooks.Studies.MeasureIntegrationCompanion
+import MathBooks.Studies.CalculusProofCompanion
+import MathBooks.Studies.MultivariableCalculusCompanion
+import MathBooks.ElementaryNumberStudy
+import MathBooks.AlgebraicNumberStudy
+import MathBooks.AnalyticNumberStudy
+import MathBooks.EllipticCurvesStudy
+import MathBooks.LocalFieldsStudy
+import MathBooks.RationalApproximation
+import MathBooks.ArithmeticTranscendence
+import MathBooks.DiophantineMethods
+import MathBooks.Graduate.G2
+import MathBooks.Graduate.G3
+import MathBooks.Graduate.G4
+import MathBooks.Graduate.G5
+import MathBooks.Graduate.G6
+import MathBooks.Graduate.G7
+import MathBooks.Graduate.G8
+import MathBooks.Graduate.G9
+import MathBooks.Graduate.G12
+import MathBooks.Graduate.G13
+import MathBooks.Graduate.G14
+import MathBooks.Graduate.G16
+import MathBooks.Graduate.G17
+import MathBooks.Editions2026.F1
+import MathBooks.Editions2026.F2
+import MathBooks.Editions2026.F3
+import MathBooks.Editions2026.F4
+import MathBooks.Editions2026.F5
+import MathBooks.Editions2026.F6
+import MathBooks.Editions2026.F7
+import MathBooks.Editions2026.F8
+import MathBooks.Editions2026.F9
+import MathBooks.Editions2026.F13
+import MathBooks.Editions2026.F14
 import MathBooks.Elementary.S1
 import MathBooks.UndergraduateLogic
 import MathBooks.ProbabilityFoundations
@@ -75,6 +107,8 @@ import MathBooks.AlgorithmsStudy
 
 /-!
 # Math Books
+
+[Geometry study editions](https://aitobit.github.io/math-books/geometry-editions/) · Verso, PDF, EPUB and Lean. These are introductory pilots.
 
 Choose a title to open its Verso edition. The chapter links open the
 corresponding pages of each book. Hover over a live tactic for its proof state.
@@ -200,9 +234,15 @@ a declaration index. The scope notes give the hypotheses and limits of each form
  * [History of Modern Mathematics](MathBooks/Research/F15/) — 33 solved laboratories with [400-page sourcebook](books/F15.pdf), [EPUB](books/F15.epub) and [Lean 4](books/F15.lean)
 
 
- * [Measure and Integration · A proof companion](MathBooks/Studies/MeasureIntegrationCompanion/) — checked measure and integral estimates
+## 2026 formal study editions
 
- * [Calculus · A proof companion](MathBooks/Studies/CalculusProofCompanion/) — derivative rules and interval integrals
+[Browse the working editions](https://aitobit.github.io/math-books/read/editions-2026/). Each volume links its Verso source, PDF and EPUB and states the limits of its formal coverage.
 
- * [Multivariable Calculus · A proof companion](MathBooks/Studies/MultivariableCalculusCompanion/) — planar paths and derivatives
+
+## Proof companions
+
+ * [Calculus](MathBooks/Studies/CalculusProofCompanion/) — derivative rules and interval integrals
+ * [Multivariable Calculus](MathBooks/Studies/MultivariableCalculusCompanion/) — planar paths and derivatives
+ * [Measure and Integration](MathBooks/Studies/MeasureIntegrationCompanion/) — measure and integral estimates
+
 -/

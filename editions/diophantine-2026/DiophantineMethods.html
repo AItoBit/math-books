@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics" />
+  <title>Diophantine Methods</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Diophantine Methods</h1>
+<p class="author">AItoBit Mathematics</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#diophantine-methods"
+id="toc-diophantine-methods">Diophantine Methods</a>
+<ul>
+<li><a href="#linear-forms-and-independent-constraints"
+id="toc-linear-forms-and-independent-constraints">1. Linear forms and
+independent constraints</a></li>
+<li><a href="#homogeneous-equations" id="toc-homogeneous-equations">2.
+Homogeneous equations</a></li>
+<li><a href="#bounds-and-finite-searches"
+id="toc-bounds-and-finite-searches">3. Bounds and finite
+searches</a></li>
+<li><a href="#approximation-events" id="toc-approximation-events">4.
+Approximation events</a>
+<ul>
+<li><a href="#exercises-and-solutions"
+id="toc-exercises-and-solutions">Exercises and solutions</a></li>
+<li><a href="#scope-and-references" id="toc-scope-and-references">Scope
+and references</a></li>
+</ul></li>
+<li><a href="#two-forms-and-a-determinant"
+id="toc-two-forms-and-a-determinant">5. Two forms and a determinant</a>
+<ul>
+<li><a href="#worked-example" id="toc-worked-example">Worked
+example</a></li>
+<li><a href="#problems-with-solutions"
+id="toc-problems-with-solutions">Problems with solutions</a></li>
+</ul></li>
+<li><a href="#homogeneous-equations-and-normalization"
+id="toc-homogeneous-equations-and-normalization">6. Homogeneous
+equations and normalization</a>
+<ul>
+<li><a href="#worked-example-1" id="toc-worked-example-1">Worked
+example</a></li>
+<li><a href="#problems-with-solutions-1"
+id="toc-problems-with-solutions-1">Problems with solutions</a></li>
+</ul></li>
+<li><a href="#approximation-events-and-infinite-occurrence"
+id="toc-approximation-events-and-infinite-occurrence">7. Approximation
+events and infinite occurrence</a>
+<ul>
+<li><a href="#problems-with-solutions-2"
+id="toc-problems-with-solutions-2">Problems with solutions</a></li>
+</ul></li>
+<li><a href="#the-boundary-of-this-development"
+id="toc-the-boundary-of-this-development">8. The boundary of this
+development</a></li>
+</ul></li>
+</ul>
+</nav>
+<pre class="lean"><code>open RationalApproximation</code></pre>
+<h1 id="diophantine-methods">Diophantine Methods</h1>
+<h2 id="linear-forms-and-independent-constraints">1. Linear forms and
+independent constraints</h2>
+<p>A system of linear forms sends a vector to its measured coordinates.
+When the coefficients and inputs are integers, each coordinate is an
+integer. Small values of all forms can therefore contradict a nonzero
+integer determinant. We begin with two forms in two variables, where the
+determinant calculation can be seen directly.</p>
+<pre class="lean"><code>/-- A linear form on a pair of integers. -/
+def form (a b x y : ℤ) : ℤ := a*x + b*y
+
+theorem eliminate_x (a b c d x y : ℤ) :
+    a * form c d x y - c * form a b x y = (a*d-c*b)*y := by
+  unfold form
+  ring
+
+theorem eliminate_y (a b c d x y : ℤ) :
+    d * form a b x y - b * form c d x y = (a*d-c*b)*x := by
+  unfold form
+  ring
+
+theorem independent_forms (a b c d x y : ℤ) (h : a*d-c*b ≠ 0)
+    (h₁ : form a b x y = 0) (h₂ : form c d x y = 0) : x = 0 ∧ y = 0 := by
+  have hx := eliminate_y a b c d x y
+  have hy := eliminate_x a b c d x y
+  rw [h₁, h₂] at hx hy
+  simp only [mul_zero, sub_self] at hx hy
+  exact ⟨(mul_eq_zero.mp hx.symm).resolve_left h,
+    (mul_eq_zero.mp hy.symm).resolve_left h⟩</code></pre>
+<p>A nonzero determinant is enough for the homogeneous system to have
+only the zero solution. If the determinant vanishes, a nonzero solution
+may exist. For example, the forms x+y and 2x+2y vanish at (1,-1).</p>
+<h2 id="homogeneous-equations">2. Homogeneous equations</h2>
+<p>A polynomial in two variables is homogeneous of degree n if rescaling
+both variables by t rescales its value by t to the n. This observation
+explains why rational approximation can be connected to integer
+solutions of equations in two variables.</p>
+<pre class="lean"><code>def binaryQuadratic (a b c x y : ℤ) : ℤ := a*x^2 + b*x*y + c*y^2
+
+theorem quadratic_homogeneous (a b c x y t : ℤ) :
+    binaryQuadratic a b c (t*x) (t*y) = t^2 * binaryQuadratic a b c x y := by
+  unfold binaryQuadratic
+  ring
+
+theorem quadratic_specialize (a b c x : ℤ) :
+    binaryQuadratic a b c x 1 = a*x^2 + b*x + c := by
+  simp [binaryQuadratic]
+
+theorem quadratic_swap (a b c x y : ℤ) :
+    binaryQuadratic a b c x y = binaryQuadratic c b a y x := by
+  unfold binaryQuadratic
+  ring</code></pre>
+<p>The equation x² - 2y² = 1 has the solution (3,2). Scaling that pair
+by 2 gives (6,4), which solves the equation with right side 4. Scaling
+does not preserve the original right side.</p>
+<h2 id="bounds-and-finite-searches">3. Bounds and finite searches</h2>
+<p>An explicit bound on integer coordinates turns a search into a finite
+problem. A bound on the number of solutions alone need not supply such a
+coordinate bound. This distinction matters in the study of Thue and
+S-unit equations.</p>
+<pre class="lean"><code>theorem pell_example : binaryQuadratic 1 0 (-2) 3 2 = 1 := by
+  norm_num [binaryQuadratic]
+
+theorem pell_scaled : binaryQuadratic 1 0 (-2) 6 4 = 4 := by
+  norm_num [binaryQuadratic]
+
+theorem product_difference (x y : ℝ) (h : x + y = 1) :
+    x*y = x*(1-x) := by rw [show y = 1-x by linarith]
+
+theorem unit_equation_bound (x y : ℝ) (h : x+y=1) : x*y ≤ 1/4 := by
+  nlinarith [sq_nonneg (x-y)]</code></pre>
+<p>The inequality uses (x-y)² ≥ 0. Equality occurs at x=y=1/2. No
+integrality or unit assumption is used, so this is a real-variable bound
+and cannot establish the S-unit theorem.</p>
+<h2 id="approximation-events">4. Approximation events</h2>
+<p>In metric approximation one studies which targets belong to
+infinitely many intervals centered at rationals. For a fixed center,
+reducing the radius produces a nested family. The following elementary
+implications are useful when comparing approximation functions.</p>
+<pre class="lean"><code>/-- Membership in an open interval of radius r about c. -/
+def near (x c r : ℝ) : Prop := |x-c| &lt; r
+
+theorem near_mono (x c r s : ℝ) (h : near x c r) (hrs : r ≤ s) :
+    near x c s := lt_of_lt_of_le h hrs
+
+theorem near_iff (x c r : ℝ) : near x c r ↔ c-r &lt; x ∧ x &lt; c+r := by
+  unfold near
+  rw [abs_lt]
+  constructor &lt;;&gt; intro h &lt;;&gt; constructor &lt;;&gt; linarith
+
+theorem infinitely_often_mono (P Q : ℕ → Prop) (h : ∀ n, P n → Q n)
+    (hp : ∀ N, ∃ n ≥ N, P n) : ∀ N, ∃ n ≥ N, Q n := by
+  intro N
+  obtain ⟨n, hn, hpn⟩ := hp N
+  exact ⟨n, hn, h n hpn⟩</code></pre>
+<p>The quantifier order in the last statement is important. For each
+threshold N a witness beyond N is required. A single witness does not
+establish infinitely many occurrences.</p>
+<h3 id="exercises-and-solutions">Exercises and solutions</h3>
+<ol type="1">
+<li>Eliminate x from x+2y and 3x+7y. The combination of the second form
+minus three times the first equals y.</li>
+<li>Show that scaling a quadratic by -2 multiplies its value by 4. Apply
+<code>quadratic_homogeneous</code> and evaluate the square.</li>
+<li>Prove that a point in a smaller interval lies in a larger one. Apply
+<code>near_mono</code> with the inequality between radii.</li>
+</ol>
+<pre class="lean"><code>theorem exercise_eliminate (x y : ℤ) :
+    form 3 7 x y - 3 * form 1 2 x y = y := by
+  unfold form
+  ring
+
+theorem exercise_scale (a b c x y : ℤ) :
+    binaryQuadratic a b c (-2*x) (-2*y) = 4 * binaryQuadratic a b c x y := by
+  rw [quadratic_homogeneous]
+  norm_num</code></pre>
+<h3 id="scope-and-references">Scope and references</h3>
+<p>The proofs here establish elementary determinant, scaling and
+interval facts. Roth’s theorem, Schmidt’s subspace theorem, general Thue
+and S-unit finiteness, and the Duffin–Schaeffer theorem are not
+formalized in this volume. Their statements require additional
+hypotheses and substantial developments.</p>
+<p>Subject selection draws on Duc-Tam Nguyen, <em>Math 3.0, Volume T8:
+Diophantine Approximation</em>, version 0.1.93 (2026), CC BY-NC-SA 4.0.
+The exposition and proofs here were newly written.</p>
+<h2 id="two-forms-and-a-determinant">5. Two forms and a determinant</h2>
+<p>Consider L₁(x,y)=ax+by and L₂(x,y)=cx+dy. Multiplying the second
+equation by a and subtracting c times the first gives aL₂-cL₁=(ad-cb)y.
+Similarly dL₁-bL₂=(ad-cb)x. If ad-cb is nonzero, both coordinates are
+determined by the two values. In particular, if both values vanish, both
+coordinates vanish. The Lean proofs <code>eliminate_x</code>,
+<code>eliminate_y</code> and <code>independent_forms</code> verify these
+statements over the integers.</p>
+<p>If all coefficients and coordinates are integers, each form value is
+an integer. A value of absolute magnitude less than one must be zero.
+Thus if both forms have absolute value less than one, and their
+determinant is nonzero, the only possible integer point is the origin.
+This is a simple two-dimensional instance of the principle that
+arithmetic discreteness restricts small values of linear forms.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Take L₁=x+2y and L₂=3x+7y. The determinant is 7-6=1. Then L₂-3L₁=y
+and 7L₁-2L₂=x. At the point (2,-1), the two values are 0 and -1. The
+identities recover y=-1 and x=2.</p>
+<h3 id="problems-with-solutions">Problems with solutions</h3>
+<ol type="1">
+<li>For L₁=x+y and L₂=2x+2y, the determinant is zero. Every pair (t,-t)
+has both values zero.</li>
+<li>For L₁=2x+y and L₂=x+y, the determinant is one. The inverse
+relations are x=L₁-L₂ and y=2L₂-L₁.</li>
+<li>If the determinant is two, can both form values be one? This depends
+on the coefficients. For L₁=2x and L₂=y, L₁=1 is impossible for integer
+x.</li>
+</ol>
+<h2 id="homogeneous-equations-and-normalization">6. Homogeneous
+equations and normalization</h2>
+<p>A binary quadratic Q(x,y)=ax²+bxy+cy² satisfies Q(tx,ty)=t²Q(x,y).
+For y nonzero, division by y² yields Q(x,y)/y²=a(x/y)²+b(x/y)+c. This
+transforms a relation between integers into a relation about a rational
+point on a curve.</p>
+<p>The equation Q(x,y)=m behaves differently from Q(x,y)=0 under
+scaling. For nonzero m, scaling by t changes the right side to t²m. For
+a homogeneous equation of degree n the multiplier becomes tⁿ. This
+distinction explains why a primitive solution is often the natural
+object of study for equations with zero right side.</p>
+<h3 id="worked-example-1">Worked example</h3>
+<p>For Q=x²-2y², the pair (3,2) has Q=1. Multiplying both coordinates by
+2 gives Q(6,4)=4. The quotient x/y stays 3/2, while the integer value of
+Q changes. The proof <code>quadratic_homogeneous</code> checks the
+scaling identity for every choice of integer coefficients.</p>
+<h3 id="problems-with-solutions-1">Problems with solutions</h3>
+<ol type="1">
+<li>Compute Q(7,5) for Q=x²-2y². The result is -1.</li>
+<li>Show that swapping x and y swaps the leading and trailing
+coefficients. Expand both sides and use commutativity of products.</li>
+<li>Find the value at (9,6). This is three times (3,2), so the value is
+3²·1=9.</li>
+</ol>
+<h2 id="approximation-events-and-infinite-occurrence">7. Approximation
+events and infinite occurrence</h2>
+<p>Fix a rational center c and a positive radius r. The condition
+|x-c|&lt;r is equivalent to c-r&lt;x&lt;c+r. Enlarging r can only add
+points. If a family of events Pₙ is contained term by term in Qₙ, every
+x in infinitely many Pₙ is also in infinitely many Qₙ. The proof chooses
+a witness beyond each threshold and uses inclusion. The declarations
+<code>near_iff</code>, <code>near_mono</code> and
+<code>infinitely_often_mono</code> formalize these observations.</p>
+<p>For a sequence of events Eₙ, the limsup is the set of points that
+belong to infinitely many events. It can be written as the intersection
+over N of the unions over n≥N of Eₙ. This form is useful because each
+union can be estimated by a sum of measures.</p>
+<p>For example, if the sum of the measures is finite, the measure of the
+tail union tends to zero. The limsup is contained in every tail union,
+so it has measure zero. This argument gives the convergence direction of
+the first Borel–Cantelli lemma. The divergent case needs additional
+information and is central to metric approximation.</p>
+<h3 id="problems-with-solutions-2">Problems with solutions</h3>
+<ol type="1">
+<li>Show that |x-2|&lt;1/2 describes (3/2,5/2). Apply the two
+inequalities in the definition of absolute value.</li>
+<li>Does infinitely many occurrences of Q imply infinitely many
+occurrences of P when P is contained in Q? No. Let P always be false and
+Q always true.</li>
+<li>Why does divergence of a sum of measures alone not prove full
+measure of the limsup? All events can equal the same interval of length
+one half. Their sum diverges, while the limsup remains that
+interval.</li>
+</ol>
+<h2 id="the-boundary-of-this-development">8. The boundary of this
+development</h2>
+<p>Roth’s theorem controls exceptionally good rational approximations to
+an algebraic irrational. Schmidt’s subspace theorem gives a
+higher-dimensional conclusion about solutions to inequalities for linear
+forms. Thue and S-unit finiteness results use related arithmetic ideas.
+The Duffin–Schaeffer theorem characterizes almost-everywhere rational
+approximation through a divergent sum involving reduced fractions.</p>
+<p>The preceding elementary identities explain some notation used in
+these results. They do not prove these deep theorems. In particular, a
+two-by-two determinant identity does not supply the quantitative
+estimates or hypotheses of the subspace theorem.</p>
+</body>
+</html>

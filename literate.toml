@@ -13,6 +13,27 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
 
 [order_children]
 "MathBooks" = [
+  "MathBooks.ElementaryNumberStudy",
+  "MathBooks.AlgebraicNumberStudy",
+  "MathBooks.AnalyticNumberStudy",
+  "MathBooks.EllipticCurvesStudy",
+  "MathBooks.LocalFieldsStudy",
+  "MathBooks.RationalApproximation",
+  "MathBooks.ArithmeticTranscendence",
+  "MathBooks.DiophantineMethods",
+  "MathBooks.Graduate.G2",
+  "MathBooks.Graduate.G3",
+  "MathBooks.Graduate.G4",
+  "MathBooks.Graduate.G5",
+  "MathBooks.Graduate.G6",
+  "MathBooks.Graduate.G7",
+  "MathBooks.Graduate.G8",
+  "MathBooks.Graduate.G9",
+  "MathBooks.Graduate.G12",
+  "MathBooks.Graduate.G13",
+  "MathBooks.Graduate.G14",
+  "MathBooks.Graduate.G16",
+  "MathBooks.Graduate.G17",
   "MathBooks.Elementary.S1",
   "MathBooks.Research.F15",
   "MathBooks.Discrete",
@@ -276,6 +297,45 @@ title = "Olympiad Combinatorics — Undergraduate study edition"
 
 [modules."MathBooks.AlgorithmsStudy"]
 title = "Algorithms — Undergraduate study edition"
+
+[modules."MathBooks.Graduate.G2"]
+title = "Classical Geometry · G2 study edition"
+
+[modules."MathBooks.Graduate.G3"]
+title = "Curves and Surfaces · G3 study edition"
+
+[modules."MathBooks.Graduate.G4"]
+title = "Manifolds · G4 study edition"
+
+[modules."MathBooks.Graduate.G5"]
+title = "Algebraic Topology · G5 study edition"
+
+[modules."MathBooks.Graduate.G6"]
+title = "Riemann Surfaces · G6 study edition"
+
+[modules."MathBooks.Graduate.G7"]
+title = "Algebraic Varieties · G7 study edition"
+
+[modules."MathBooks.Graduate.G8"]
+title = "Riemannian Geometry · G8 study edition"
+
+[modules."MathBooks.Graduate.G9"]
+title = "Differential Topology · G9 study edition"
+
+[modules."MathBooks.Graduate.G12"]
+title = "Lie Groups · G12 study edition"
+
+[modules."MathBooks.Graduate.G13"]
+title = "Schemes · G13 study edition"
+
+[modules."MathBooks.Graduate.G14"]
+title = "Cohomology of Schemes · G14 study edition"
+
+[modules."MathBooks.Graduate.G16"]
+title = "Symplectic Geometry · G16 study edition"
+
+[modules."MathBooks.Graduate.G17"]
+title = "Geometric Group Theory · G17 study edition"
 
 [modules."MathBooks.Studies.MeasureIntegrationCompanion"]
 title = "Measure and Integration · A proof companion"

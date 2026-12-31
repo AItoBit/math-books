@@ -1,5 +1,9 @@
 # Math Books
 
+[Geometry study editions](https://aitobit.github.io/math-books/geometry-editions/) · Introductory pilots with Verso, PDF, EPUB and Lean sources.
+
+[2026 formal study editions](https://aitobit.github.io/math-books/read/editions-2026/) · Verso, PDF, EPUB and Lean sources
+
 **[Undergraduate by year and semester](curriculum/04-undergraduate/)** · **[Graduate by specialty](curriculum/05-graduate/)**
 
 Follow the [undergraduate plan](https://aitobit.github.io/math-books/read/curriculum/?level=undergraduate) or choose a [graduate specialty](https://aitobit.github.io/math-books/read/curriculum/?level=graduate). The Year folders below preserve the original course editions. A suggested semester can differ from a book's original placement.
@@ -260,3 +264,9 @@ python3 tools/build.py
 ~~~
 
 For a quick check with the pinned Lean release, run `lean -Ddoc.verso=true MathBooks/LinearOptimization.lean`. The online lesson downloads include all earlier lessons so that every file has the definitions and proofs it uses.
+
+## Number theory study drafts · 2026
+
+[Open the reading editions](https://aitobit.github.io/math-books/read/diophantine-2026/)
+
+These independent drafts contain selected Lean proofs. The coverage and attribution are recorded in [the edition guide](editions/diophantine-2026/README.md).

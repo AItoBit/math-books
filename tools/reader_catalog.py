@@ -5,6 +5,14 @@ from pathlib import Path
 import re
 
 
+# Independent study editions have their own downloadable reader pages.
+STUDY_MODULES = (
+    "ElementaryNumberStudy", "AlgebraicNumberStudy", "AnalyticNumberStudy",
+    "EllipticCurvesStudy", "LocalFieldsStudy", "RationalApproximation",
+    "ArithmeticTranscendence", "DiophantineMethods",
+)
+
+
 # Graduate books have their own curriculum entries and no undergraduate semester.
 GRADUATE_MODULES = {
     "ModelTheory": "F8-model-theory",
@@ -313,6 +321,12 @@ def catalogue(root: Path) -> list[dict]:
         preview = root / "curriculum" / "04-undergraduate" / path
         if module not in sources or not all(preview.with_suffix(ext).is_file() for ext in (".pdf", ".epub")):
             raise ValueError(f"Incomplete undergraduate preview {module}")
+        sources.remove(module)
+    for module in STUDY_MODULES:
+        folder = root / "editions" / "diophantine-2026"
+        if module not in sources or not all((folder / (module + ext)).is_file()
+                                            for ext in (".pdf", ".epub", ".html")):
+            raise ValueError(f"Incomplete number theory study edition {module}")
         sources.remove(module)
     if sorted(modules) != sorted(sources):
         raise ValueError("Each Lean volume needs exactly one linked README entry")

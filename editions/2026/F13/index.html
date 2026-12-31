@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-01-01" />
+  <title>Proof Systems and Their Interpretations</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<nav><a href="../index.html">All editions</a> · <a href="F13.pdf">PDF</a> · <a href="F13.epub">EPUB</a> · <a href="F13.lean">Lean source</a> · <a href="../../../MathBooks/Editions2026/F13/">Verso</a></nav>
+<header id="title-block-header">
+<h1 class="title">Proof Systems and Their Interpretations</h1>
+<p class="date">2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#proof-systems-and-their-interpretations"
+id="toc-proof-systems-and-their-interpretations">Proof Systems and Their
+Interpretations</a>
+<ul>
+<li><a href="#syntax-and-interpretation"
+id="toc-syntax-and-interpretation">1. Syntax and interpretation</a></li>
+<li><a href="#soundness-of-derivations"
+id="toc-soundness-of-derivations">2. Soundness of derivations</a></li>
+<li><a href="#weakening" id="toc-weakening">3. Weakening</a></li>
+<li><a href="#cut-and-composition" id="toc-cut-and-composition">4. Cut
+and composition</a></li>
+<li><a href="#scope-and-further-study"
+id="toc-scope-and-further-study">Scope and further study</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="proof-systems-and-their-interpretations">Proof Systems and Their
+Interpretations</h1>
+<p>F13 · Proof Theory · AItoBit Mathematics Series · 2026 working
+edition</p>
+<p>This original English study edition follows selected ideas from
+Duc-Tam Nguyen, <em>Math 3.0, Volume F13: Proof Theory</em>, version
+0.1.85. The explanations and examples in this edition have been
+rewritten and the scope is recorded below. The reference text and this
+adaptation are distributed under <a
+href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
+4.0</a>.</p>
+<p>The edition text is CC BY-NC-SA 4.0. Repository code is distributed
+under GPL-3.0; imported libraries retain their own licenses.</p>
+<p>The executable listings use Lean 4.36.0 and the repository’s pinned
+Mathlib. Read the mathematical statements first, then inspect their
+types and proofs. Imported results retain their original hypotheses. The
+edition is a working study text with selected formal results.</p>
+<pre class="lean"><code>import Std
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option warningAsError true</code></pre>
+<pre class="lean"><code>namespace EditionF13</code></pre>
+<h2 id="syntax-and-interpretation">1. Syntax and interpretation</h2>
+<p>A formula is an atom, bottom or an implication. A valuation
+interprets atoms as propositions and implication as a function between
+proofs. A proof tree records assumption leaves, implication introduction
+and implication elimination. Contexts are lists, so membership records
+which assumptions can be used.</p>
+<pre class="lean"><code>inductive Formula where
+  | atom : Nat → Formula
+  | bottom : Formula
+  | impl : Formula → Formula → Formula
+  deriving DecidableEq
+def truth (v : Nat → Prop) : Formula → Prop
+  | .atom n =&gt; v n
+  | .bottom =&gt; False
+  | .impl a b =&gt; truth v a → truth v b
+inductive Proof : List Formula → Formula → Prop where
+  | assumption {Γ p} : p ∈ Γ → Proof Γ p
+  | intro {Γ p q} : Proof (p :: Γ) q → Proof Γ (.impl p q)
+  | apply {Γ p q} : Proof Γ (.impl p q) → Proof Γ p → Proof Γ q</code></pre>
+<h2 id="soundness-of-derivations">2. Soundness of derivations</h2>
+<p>Soundness is proved by induction on a proof tree. An assumption leaf
+is true by the context hypothesis. For introduction, extend the
+valuation hypothesis with the assumed antecedent. For elimination, apply
+the interpreted implication to the interpreted premise. The proof
+establishes the relation between these specific syntactic rules and
+their interpretation.</p>
+<pre class="lean"><code>theorem sound {Γ : List Formula} {p : Formula} (d : Proof Γ p)
+    (v : Nat → Prop) (h : ∀ q ∈ Γ, truth v q) : truth v p := by
+  induction d with
+  | assumption hp =&gt; exact h _ hp
+  | intro d ih =&gt;
+    intro hp
+    apply ih
+    intro q hq
+    rcases List.mem_cons.mp hq with e | e
+    · subst q; exact hp
+    · exact h q e
+  | apply d e ih₁ ih₂ =&gt; exact (ih₁ h) (ih₂ h)</code></pre>
+<h2 id="weakening">3. Weakening</h2>
+<p>A proof can be transported to a context containing all its
+assumptions. Introduction extends both contexts with the same formula.
+The proof of membership splits between the new head and the old tail.
+The elimination case transports both subproofs. Lists may contain
+repeated assumptions, which does not affect the inclusion argument.</p>
+<pre class="lean"><code>theorem weaken {Γ Δ : List Formula} {p : Formula} (d : Proof Γ p)
+    (h : ∀ q ∈ Γ, q ∈ Δ) : Proof Δ p := by
+  induction d generalizing Δ with
+  | assumption hp =&gt; exact .assumption (h _ hp)
+  | intro d ih =&gt;
+    apply Proof.intro
+    apply ih
+    intro q hq
+    rcases List.mem_cons.mp hq with e | e
+    · exact List.mem_cons.mpr (Or.inl e)
+    · exact List.mem_cons.mpr (Or.inr (h q e))
+  | apply d e ih₁ ih₂ =&gt; exact .apply (ih₁ h) (ih₂ h)</code></pre>
+<h2 id="cut-and-composition">4. Cut and composition</h2>
+<p>An identity proof assumes its antecedent and immediately returns it.
+Cut in this presentation is derived by introducing an implication and
+applying it to a proof of the antecedent. Composition uses weakening to
+move two implications into the extended context. This derived cut rule
+is not a cut-elimination theorem for a sequent calculus.</p>
+<pre class="lean"><code>theorem identity (Γ : List Formula) (p : Formula) : Proof Γ (.impl p p) :=
+  .intro (.assumption (List.mem_cons_self ..))
+theorem cut {Γ : List Formula} {p q : Formula} (a : Proof Γ p)
+    (b : Proof (p :: Γ) q) : Proof Γ q :=
+  .apply (.intro b) a
+theorem modus_ponens {Γ : List Formula} {p q : Formula}
+    (h : Proof Γ (.impl p q)) (hp : Proof Γ p) : Proof Γ q := .apply h hp
+theorem compose {Γ : List Formula} {p q r : Formula}
+    (h : Proof Γ (.impl p q)) (k : Proof Γ (.impl q r)) :
+    Proof Γ (.impl p r) := by
+  apply Proof.intro
+  have emb : ∀ a ∈ Γ, a ∈ p :: Γ := fun _ ha =&gt; List.mem_cons.mpr (Or.inr ha)
+  exact .apply (weaken k emb) (.apply (weaken h emb) (.assumption (List.mem_cons_self ..)))
+theorem sound_closed {p : Formula} (h : Proof [] p) (v : Nat → Prop) :
+    truth v p := sound h v (by simp)
+end EditionF13</code></pre>
+<h2 id="scope-and-further-study">Scope and further study</h2>
+<p>The proof system is a small natural deduction calculus. Gentzen
+consistency, ordinal analysis, cut elimination and arithmetic
+incompleteness remain outside the checked scope.</p>
+<p>For the reference text, see the attached Math 3.0 volume identified
+on the title page. The Lean source is the authoritative checked text for
+this edition.</p>
+</body>
+</html>

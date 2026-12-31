@@ -12,6 +12,6 @@
 - [G5 · Algebraic Topology](../../../04-undergraduate/geometry-and-topology/G5/)
 - [N7 · Functional Analysis](../../../04-undergraduate/analysis/N7/)
 
-This is a planned topic. No published book is linked yet.
+An introductory study pilot is available in [chapters](draft/chapters/01.md), [PDF](draft/print/G17.pdf) and [EPUB](draft/G17.epub). Full formalization remains in progress.
 
 Start a draft from the repository root with `python library/start.py G17`.

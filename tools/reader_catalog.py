@@ -17,6 +17,7 @@ GRADUATE_MODULES = {
 PREVIEW_MODULES = {
     "Proofs": "F1/Proofs-Chapter-1",
     "UndergraduateLogic": "F2/Logic",
+    "CombinatoricsEdition": "D2/CombinatoricsEdition",
     "GraphTheoryEdition": "D3/GraphTheoryEdition",
     "AlgorithmsStudy": "D12/AlgorithmsStudy",
     "NumericalError": "C1/NumericalError",

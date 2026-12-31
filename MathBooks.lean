@@ -52,6 +52,7 @@ import MathBooks.CombinatorialOptimization
 
 import MathBooks.AlgorithmsStudy
 import MathBooks.GraphTheoryEdition
+import MathBooks.CombinatoricsEdition
 
 /-!
 # Math Books

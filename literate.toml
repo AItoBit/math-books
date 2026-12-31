@@ -34,6 +34,8 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.Verification",
   "MathBooks.Proofs",
   "MathBooks.UndergraduateLogic",
+  "MathBooks.GraphTheoryEdition",
+  "MathBooks.AlgorithmsStudy",
   "MathBooks.NumericalError",
   "MathBooks.NumericalLinearAlgebraCertificates",
   "MathBooks.ConvexOptimization",
@@ -217,3 +219,9 @@ title = "Cryptography — Study draft"
 
 [modules."MathBooks.CombinatorialOptimization"]
 title = "Combinatorial Optimization — Study draft"
+
+[modules."MathBooks.GraphTheoryEdition"]
+title = "Graph Theory — Undergraduate study edition"
+
+[modules."MathBooks.AlgorithmsStudy"]
+title = "Algorithms — Undergraduate study draft"

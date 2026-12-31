@@ -1,3 +1,4 @@
+import MathBooks.GroupsStudy2026
 import MathBooks.Elementary.S1
 import MathBooks.UndergraduateLogic
 import MathBooks.ProbabilityFoundations

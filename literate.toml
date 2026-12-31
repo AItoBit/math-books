@@ -13,6 +13,7 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
 
 [order_children]
 "MathBooks" = [
+  "MathBooks.GroupsStudy2026",
   "MathBooks.Elementary.S1",
   "MathBooks.Research.F15",
   "MathBooks.Discrete",
@@ -273,3 +274,6 @@ title = "Olympiad Combinatorics — Undergraduate study edition"
 
 [modules."MathBooks.AlgorithmsStudy"]
 title = "Algorithms — Undergraduate study edition"
+
+[modules."MathBooks.GroupsStudy2026"]
+title = "Groups — Study edition 2026"

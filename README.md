@@ -260,3 +260,7 @@ python3 tools/build.py
 ~~~
 
 For a quick check with the pinned Lean release, run `lean -Ddoc.verso=true MathBooks/LinearOptimization.lean`. The online lesson downloads include all earlier lessons so that every file has the definitions and proofs it uses.
+
+## Groups · 2026 study edition
+
+The selective [study draft](https://aitobit.github.io/math-books/editions/groups-2026/) contains 38 checked declarations. Open the [Verso source view](https://aitobit.github.io/math-books/MathBooks/GroupsStudy2026/), [PDF](https://aitobit.github.io/math-books/editions/groups-2026/GroupsStudy2026.pdf) or [EPUB](https://aitobit.github.io/math-books/editions/groups-2026/GroupsStudy2026.epub). The source volume’s remaining material is listed in the [scope notes](editions/groups-2026/README.md).

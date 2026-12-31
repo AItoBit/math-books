@@ -18,3 +18,7 @@ Each link opens a published book. Coverage varies by edition.
 - **Abstract Algebra** · [Read](https://aitobit.github.io/math-books/read/abstract-algebra/) · [PDF](https://aitobit.github.io/math-books/books/AbstractAlgebra.pdf) · [EPUB](https://aitobit.github.io/math-books/read/abstract-algebra/AbstractAlgebra.epub) · [Verso](https://aitobit.github.io/math-books/MathBooks/AbstractAlgebra/)
 
 Start a draft from the repository root with `python library/start.py A3`.
+
+## Study draft in development
+
+[Groups: a study edition in Lean 4](../../../../editions/groups-2026/README.md) contains selected checked results, with [PDF](https://aitobit.github.io/math-books/editions/groups-2026/GroupsStudy2026.pdf), [EPUB](https://aitobit.github.io/math-books/editions/groups-2026/GroupsStudy2026.epub) and [Verso](https://aitobit.github.io/math-books/MathBooks/GroupsStudy2026/). Full coverage remains in development.

@@ -1,3 +1,5 @@
+import MathBooks.LinearAlgebraStudy2026
+import MathBooks.GroupsStudy2026
 import MathBooks.Studies.MeasureIntegrationCompanion
 import MathBooks.Studies.CalculusProofCompanion
 import MathBooks.Studies.MultivariableCalculusCompanion
@@ -246,3 +248,5 @@ a declaration index. The scope notes give the hypotheses and limits of each form
  * [Measure and Integration](MathBooks/Studies/MeasureIntegrationCompanion/) — measure and integral estimates
 
 -/
+
+

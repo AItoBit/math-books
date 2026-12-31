@@ -51,7 +51,7 @@ def catalog():
         rows.append("")
     if sorted(covered) != sorted(f.stem for f in (ROOT / "MathBooks").glob("*.lean")
                                  if f.stem != "Verification" and f.stem not in GRADUATE_MODULES and f.stem not in PREVIEW_MODULES
-                                 and f.stem not in STUDY_MODULES):
+                                 and f.stem not in STUDY_MODULES and f.stem not in {"GroupsStudy2026", "LinearAlgebraStudy2026"}):
         raise ValueError("Check that every Verso book has one row in the main README")
     rows.extend(["", "## Number theory study drafts (2026)", "",
                  "Selected Lean results. The source volumes are not fully formalized.", ""])
@@ -66,3 +66,4 @@ def catalog():
 
 if __name__ == "__main__":
     (ROOT / "CHAPTERS.md").write_text(catalog(), encoding="utf-8")
+

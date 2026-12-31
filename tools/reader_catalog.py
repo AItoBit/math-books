@@ -308,7 +308,10 @@ def catalogue(root: Path) -> list[dict]:
     readme = (root / "README.md").read_text(encoding="utf-8")
     entries = _ENTRY.findall(readme)
     modules = [entry[1] for entry in entries]
-    sources = {p.stem for p in (root / "MathBooks").glob("*.lean")} - {"Verification"}
+    # These selective companions have their own readers in editions/.
+    sources = {p.stem for p in (root / "MathBooks").glob("*.lean")} - {
+        "Verification", "GroupsStudy2026", "LinearAlgebraStudy2026"
+    }
     for module, directory in GRADUATE_MODULES.items():
         folder = root / "curriculum" / "05-graduate" / directory
         stem = "ModelTheory" if module == "ModelTheoryCourse" else module
@@ -342,3 +345,4 @@ def catalogue(root: Path) -> list[dict]:
             "chapters": chapters, "pages": pages, "lines": lines,
         })
     return books
+

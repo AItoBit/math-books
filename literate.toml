@@ -13,6 +13,8 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
 
 [order_children]
 "MathBooks" = [
+  "MathBooks.LinearAlgebraStudy2026",
+  "MathBooks.GroupsStudy2026",
   "MathBooks.ElementaryNumberStudy",
   "MathBooks.AlgebraicNumberStudy",
   "MathBooks.AnalyticNumberStudy",
@@ -298,6 +300,11 @@ title = "Olympiad Combinatorics — Undergraduate study edition"
 [modules."MathBooks.AlgorithmsStudy"]
 title = "Algorithms — Undergraduate study edition"
 
+[modules."MathBooks.GroupsStudy2026"]
+title = "Groups — Study edition 2026"
+
+[modules."MathBooks.LinearAlgebraStudy2026"]
+title = "Linear algebra through checked problems"
 [modules."MathBooks.Graduate.G2"]
 title = "Classical Geometry · G2 study edition"
 
@@ -345,3 +352,4 @@ title = "Calculus · A proof companion"
 
 [modules."MathBooks.Studies.MultivariableCalculusCompanion"]
 title = "Multivariable Calculus · A proof companion"
+

@@ -297,7 +297,7 @@ if __name__ == "__main__":
     BOOKS.update(year4.books())
     sampling_imports = re.findall(r"^(?:public )?import (Mathlib[\w.]*)",
                                   year4.source("SamplingTechniques").read_text(encoding="utf-8"), re.M)
-    modules = sorted({"Mathlib.Order.Ideal", "Mathlib.Data.W.Basic", "Mathlib.SetTheory.ZFC.Basic"} | set(sampling_imports) | set(year4.dependencies()) | set(third_year.dependencies())
+    modules = sorted({"Mathlib.LinearAlgebra.Matrix.ToLin", "Mathlib.LinearAlgebra.Matrix.Determinant.Basic", "Mathlib.LinearAlgebra.Eigenspace.Basic", "Mathlib.Analysis.InnerProductSpace.Projection.Basic", "Mathlib.Analysis.InnerProductSpace.Spectrum", "Mathlib.Analysis.InnerProductSpace.SingularValues", "Mathlib.GroupTheory.Sylow", "Mathlib.GroupTheory.Solvable", "Mathlib.GroupTheory.SemidirectProduct", "Mathlib.GroupTheory.FreeGroup.Basic", "Mathlib.GroupTheory.Perm.Sign", "Mathlib.Tactic.Group", "Mathlib.Order.Ideal", "Mathlib.Data.W.Basic", "Mathlib.SetTheory.ZFC.Basic"} | set(sampling_imports) | set(year4.dependencies()) | set(third_year.dependencies())
                      | set(algebraic_topology.dependencies())
                      | set(year2.dependencies()) | set(functional_analysis.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
@@ -343,6 +343,8 @@ if __name__ == "__main__":
                            env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
         subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    shutil.copytree(ROOT / 'editions/linear-algebra-2026', OUT / 'editions/linear-algebra-2026', dirs_exist_ok=True)
+    shutil.copytree(ROOT / 'editions/groups-2026', OUT / 'editions/groups-2026', dirs_exist_ok=True)
     numbers = ROOT / "curriculum/01-elementary/S1"
     verso_source = ROOT / "MathBooks/Elementary/S1.lean"
     if (numbers / "NumbersTo100.lean").read_bytes() != verso_source.read_bytes():
@@ -411,3 +413,5 @@ if __name__ == "__main__":
     for book in ["ElementaryNumberStudy","AlgebraicNumberStudy","AnalyticNumberStudy","EllipticCurvesStudy","LocalFieldsStudy","RationalApproximation","ArithmeticTranscendence","DiophantineMethods"]:
         shutil.copyfile(ROOT / "MathBooks" / (book + ".lean"), destination / (book + ".lean"))
     print(f"Serve {OUT} over HTTP to read the books.")
+
+

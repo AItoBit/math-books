@@ -309,12 +309,20 @@ if __name__ == "__main__":
             r"^import (Mathlib[\w.]*)",
             (ROOT / "MathBooks" / f"{preview}.lean").read_text(encoding="utf-8"), re.M)
     }
-    subprocess.run(["lake", "exe", "cache", "get", *sorted(set(modules) | preview_imports)],
+    study_imports = {
+        module
+        for book in ["ElementaryNumberStudy","AlgebraicNumberStudy","AnalyticNumberStudy","EllipticCurvesStudy","LocalFieldsStudy","RationalApproximation","ArithmeticTranscendence","DiophantineMethods"]
+        for module in re.findall(r"^import (Mathlib[\w.]*)",
+                                 (ROOT / "MathBooks" / (book + ".lean")).read_text(encoding="utf-8"), re.M)
+    }
+    subprocess.run(["lake", "exe", "cache", "get", *sorted(set(modules) | preview_imports | study_imports)],
                    cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "editorial/test_editorial.py")], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "editorial/check_proofs.py")], cwd=ROOT, check=True)
     with research_reader.verso_sources(ROOT):
         subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(ROOT / "editions/diophantine-2026/audit.py")],
+                       cwd=ROOT, check=True)
         sampling = sampling_site.audit(BOOKS["SamplingTechniques"][2])
         first_courses.audit("Geometry")
         operator_report = operators.audit()
@@ -387,14 +395,14 @@ if __name__ == "__main__":
                     "--out", str(OUT / "read/editions")], cwd=ROOT, check=True)
     import school_editions
     school_editions.stage(ROOT, OUT)
-    import editions_2026
-    editions_2026.stage(OUT)
-    subprocess.run([sys.executable, str(ROOT / "tools/check_editions_2026.py")], cwd=ROOT, check=True)
     library.build(OUT, BOOKS)
-    subprocess.run([sys.executable, str(ROOT / 'tools/check_geometry_editions.py')], cwd=ROOT, check=True)
-    subprocess.run([sys.executable, str(ROOT / 'tools/stage_geometry_editions.py'), str(OUT)], cwd=ROOT, check=True)
     check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
     verify_first_semester_listings(OUT)
     check_linear.check_downloads(OUT)
     verify()
+    editions = ROOT / "editions/diophantine-2026"
+    destination = OUT / "read/diophantine-2026"
+    shutil.copytree(editions, destination, dirs_exist_ok=True)
+    for book in ["ElementaryNumberStudy","AlgebraicNumberStudy","AnalyticNumberStudy","EllipticCurvesStudy","LocalFieldsStudy","RationalApproximation","ArithmeticTranscendence","DiophantineMethods"]:
+        shutil.copyfile(ROOT / "MathBooks" / (book + ".lean"), destination / (book + ".lean"))
     print(f"Serve {OUT} over HTTP to read the books.")

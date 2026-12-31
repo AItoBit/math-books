@@ -264,3 +264,9 @@ python3 tools/build.py
 ~~~
 
 For a quick check with the pinned Lean release, run `lean -Ddoc.verso=true MathBooks/LinearOptimization.lean`. The online lesson downloads include all earlier lessons so that every file has the definitions and proofs it uses.
+
+## Number theory study drafts · 2026
+
+[Open the reading editions](https://aitobit.github.io/math-books/read/diophantine-2026/)
+
+These independent drafts contain selected Lean proofs. The coverage and attribution are recorded in [the edition guide](editions/diophantine-2026/README.md).

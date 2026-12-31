@@ -13,6 +13,14 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
 
 [order_children]
 "MathBooks" = [
+  "MathBooks.ElementaryNumberStudy",
+  "MathBooks.AlgebraicNumberStudy",
+  "MathBooks.AnalyticNumberStudy",
+  "MathBooks.EllipticCurvesStudy",
+  "MathBooks.LocalFieldsStudy",
+  "MathBooks.RationalApproximation",
+  "MathBooks.ArithmeticTranscendence",
+  "MathBooks.DiophantineMethods",
   "MathBooks.Graduate.G2",
   "MathBooks.Graduate.G3",
   "MathBooks.Graduate.G4",

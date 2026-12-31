@@ -9,7 +9,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 SOURCE = HERE / "historical/cantor1891/Diagonal.lean"
 PROBABILITY_DRAFTS = ("InformationTheory", "StochasticCalculus",
-                      "MathematicalStatistics", "HighDimensionalProbability")
+                      "MathematicalStatistics", "HighDimensionalProbability",
+                      "ProbabilityFoundations", "StatisticsFoundations",
+                      "ProbabilityTheoryFoundations", "StochasticProcessesFoundations")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 

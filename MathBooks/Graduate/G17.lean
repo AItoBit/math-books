@@ -129,7 +129,7 @@ theorem value_inverseWord (f : A → G) (inv : A → A)
   induction w with
   | nil => simp [inverseWord, value]
   | cons a w ih =>
-    rw [inverseWord, value_append, ih, value_cons, mul_inv_rev]
+    rw [inverseWord, value_append, ih, value_cons f a w, mul_inv_rev]
     simp [value, hi]
 
 theorem represented_inverse (f : A → G) (inv : A → A)

@@ -366,7 +366,7 @@ basis functions at a fixed node i. Every term with index j ≠ i vanishes.
 The remaining term is the prescribed value at i. This argument applies
 to polynomial and trigonometric cardinal bases alike.
 -/
-theorem cardinal_interpolation {I : Type} [Fintype I] [DecidableEq I]
+theorem cardinal_interpolation {I : Type*} [Fintype I] [DecidableEq I]
     (basis : I → I → ℝ) (values : I → ℝ)
     (cardinal : ∀ i j, basis j i = if j = i then 1 else 0) (i : I) :
     (∑ j, values j * basis j i) = values i := by
@@ -429,7 +429,7 @@ theorem lagrange_basis_cardinal {I : Type*} [Fintype I] [DecidableEq I]
     lagrangeBasis nodes j (nodes i) = if j = i then 1 else 0 := by
   by_cases same : j = i
   · subst j
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     unfold lagrangeBasis
     apply Finset.prod_eq_one
     intro k hk
@@ -437,7 +437,7 @@ theorem lagrange_basis_cardinal {I : Type*} [Fintype I] [DecidableEq I]
     have denom : nodes i - nodes k ≠ 0 :=
       sub_ne_zero.mpr (fun equal => different (distinct equal.symm))
     exact div_self denom
-  · rw [if_neg same]
+  · rw [ite_eq_right same]
     unfold lagrangeBasis
     apply Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨Ne.symm same, Finset.mem_univ _⟩)
     simp
@@ -1019,7 +1019,7 @@ theorem linear_defect_expansion {E : Type*} [AddCommGroup E] [Module ℝ E]
   | succ n ih =>
     rw [step n, ih, map_add, map_sum, Finset.sum_range_succ]
     have first : A ((A ^ n) (x 0)) = (A ^ (n + 1)) (x 0) := by
-      rw [pow_succ', Module.End.mul_apply]
+      rw [pow_succ', mul_apply_eq_comp]
     have old :
         (∑ j ∈ Finset.range n, A ((A ^ (n - 1 - j)) (d j))) =
         ∑ j ∈ Finset.range n, (A ^ (n + 1 - 1 - j)) (d j) := by
@@ -1027,7 +1027,7 @@ theorem linear_defect_expansion {E : Type*} [AddCommGroup E] [Module ℝ E]
       intro j hj
       have index : j < n := Finset.mem_range.mp hj
       have exponent : n + 1 - 1 - j = (n - 1 - j) + 1 := by omega
-      rw [exponent, pow_succ', Module.End.mul_apply]
+      rw [exponent, pow_succ', mul_apply_eq_comp]
     rw [first, old]
     simp [add_assoc]
 

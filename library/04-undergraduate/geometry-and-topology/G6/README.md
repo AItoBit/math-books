@@ -12,6 +12,6 @@
 - [G4 · Manifolds](../G4/)
 - [G5 · Algebraic Topology](../G5/)
 
-This is a planned topic. No published book is linked yet.
+An introductory study pilot is available in [chapters](draft/chapters/01.md), [PDF](draft/print/G6.pdf) and [EPUB](draft/G6.epub). Full formalization remains in progress.
 
 Start a draft from the repository root with `python library/start.py G6`.

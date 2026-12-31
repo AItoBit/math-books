@@ -1,3 +1,16 @@
+import MathBooks.Graduate.G2
+import MathBooks.Graduate.G3
+import MathBooks.Graduate.G4
+import MathBooks.Graduate.G5
+import MathBooks.Graduate.G6
+import MathBooks.Graduate.G7
+import MathBooks.Graduate.G8
+import MathBooks.Graduate.G9
+import MathBooks.Graduate.G12
+import MathBooks.Graduate.G13
+import MathBooks.Graduate.G14
+import MathBooks.Graduate.G16
+import MathBooks.Graduate.G17
 import MathBooks.Editions2026.F1
 import MathBooks.Editions2026.F2
 import MathBooks.Editions2026.F3
@@ -83,6 +96,8 @@ import MathBooks.AlgorithmsStudy
 
 /-!
 # Math Books
+
+[Geometry study editions](https://aitobit.github.io/math-books/geometry-editions/) · Verso, PDF, EPUB and Lean. These are introductory pilots.
 
 Choose a title to open its Verso edition. The chapter links open the
 corresponding pages of each book. Hover over a live tactic for its proof state.

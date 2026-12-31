@@ -1,5 +1,7 @@
 # Math Books
 
+[Geometry study editions](https://aitobit.github.io/math-books/geometry-editions/) · Introductory pilots with Verso, PDF, EPUB and Lean sources.
+
 [2026 formal study editions](https://aitobit.github.io/math-books/read/editions-2026/) · Verso, PDF, EPUB and Lean sources
 
 **[Undergraduate by year and semester](curriculum/04-undergraduate/)** · **[Graduate by specialty](curriculum/05-graduate/)**

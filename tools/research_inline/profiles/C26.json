@@ -7,15 +7,15 @@
   ],
   "type": [
     15.1,
-    18.14,
+    18.18,
     11.15,
-    13.3
+    13.32
   ],
   "code_background_offset": 3.55,
   "page_width": 1035.2941176470588,
-  "page_height": 1505.8823529411764,
-  "paragraph_width": 879.2941176470588,
-  "body_inset": 78,
+  "page_height": 1600.0,
+  "paragraph_width": 867.2941176470588,
+  "body_inset": 84,
   "listing_inset": 177.6470588235294,
   "listing_width": 666,
   "figure_inset": 295.6470588235294,

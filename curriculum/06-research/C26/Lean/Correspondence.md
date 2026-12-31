@@ -2,7 +2,7 @@
 
 For each entry, open the numbered argument in [the book](../C26.lean). The second column names the inline theorem. In the third column, `Fit.plane` means `C26.Fit.plane` in [Fit.lean](C26Lab/Fit.lean). Names follow the same convention in every companion module.
 
-These 900 draft entries connect mathematical claims with the inline statements checked by Lean 4.36.0. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. The scope column records inputs and limitations. The links do not certify all surrounding prose. Unnumbered arguments require separate review. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
+These 950 draft entries connect mathematical claims with the inline statements checked by Lean 4.36.0. Some use explicit inputs such as a factorization, moment bounds or a tail estimate. A check of the consequence leaves the derivation of such inputs separate. The table covers every numbered argument. The scope column records inputs and limitations. The links do not certify all surrounding prose. Unnumbered arguments require separate review. The finite sign [supplement](C26Lab/Formalization.lean) also treats parts of Chapters 46–48.
 
 The scalar results use Lean's standard algebraic interfaces. For instance a statement quantified over an ordered field applies to real arithmetic given those instances. This project does not construct the real numbers. Running [verify.py](verify.py) checks both sets of names, the order of statements and arguments, and axiom dependencies. Mathematical correspondence requires reading the hypotheses and the conclusion.
 
@@ -17,6 +17,9 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 1.7 | `cfDecode` | Inline only | The target has magnitude one. Exact fit at zero optimum and strict success below loss two use separate implications. |
 | 1.8 | `cfPositiveMistake` | Inline only | This numerical witness refutes the converse from correct sign to small loss. |
 | 1.9 | `cfFallback` | Inline only | The same conditional probability q is used on every miss. The mean is constant and the worst sign determines the optimum. |
+| 1.10 | `cfOppositeReadings` | Inline only | One symmetric constant matrix and two specified sign vectors give cancelling errors of arbitrarily large magnitude. |
+| 1.11 | `cfStoredBasis` | Inline only | The tags distinguish dense arrays. The count excludes padding and assumes full storage of the square core. |
+| 1.12 | `cfBlockStorage` | Inline only | The difference is in bytes at eight bytes per scalar. The theorem evaluates storage for the two specified shapes. |
 | 2.1 | `cfPythagoras` | `Fit.plane`, `Fit.pythagoras`, `Fit.projection`, `Fit.minimum`, `Fit.prediction`, `Fit.normal_iff`, `Fit.solution_set` | The plane identity extends to finite vectors. Projection uses a supplied factorization with orthonormal columns and onto coefficient map. The normal equation characterization works independently of that factorization. |
 | 2.2 | `cfResolved` | `Fit.basis`, `Fit.resolved`, `Fit.coefficient_gap`, `Fit.coefficient_optimum` | The two columns along and across (3,4) resolve each response into its fitted and residual parts. Clearing denominators precedes optimization. |
 | 2.3 | `cfUnavoidable` | `Fit.example_triangle`, `Fit.example_values`, `Fit.example_optimum` | The optimum coefficient is two and the squared residual is 25. The theorem tests optimality against every coefficient. |
@@ -30,6 +33,8 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 2.11 | `cfNullCost` | Inline only | Active means perpendicular to the kernel. A competing preimage differs by a kernel vector, so its excess cost is a square. |
 | 2.12 | `cfUniqueActive` | Inline only | The shortest fit is unique even if several coefficients give the fitted point. |
 | 2.13 | `cfRetain` | Inline only | The retained family consists of actual images of input basis vectors. Selection precedes the orthonormal change of coordinates. |
+| 2.14 | `cfHundredInputs` | Inline only | The factorization has surjective coefficient projection and isometric synthesis. Rank-nullity gives 98 free coordinates at fixed prediction. |
+| 2.15 | `cfDecoderGap` | Inline only | An arbitrary function of the prediction returns the same point on the two inputs. The triangle bound allows even the zero kernel vector. |
 | 3.1 | `cfPredict` | `Scale.predict`, `Scale.activeScale` | The lower scale is positive. The coordinate proof adds the assumed per-coordinate inequalities. For a finite real design, see 3.5–3.10 for the construction of these coordinates. |
 | 3.2 | `cfRoundedGram` | `Scale.exactFile`, `Scale.nearestOne`, `Scale.gramRounds`, `Scale.hundredth` | Nearest-grid comparison ranges over all integers. The perturbation is strictly inside the rounding cell. Ties need no convention. |
 | 3.3 | `cfArea` | `Scale.gramArea` | Expand the Gram determinant as a polynomial in four entries. |
@@ -89,6 +94,8 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 6.12 | `cfStopFromLower` | Inline only | The lower certificate is uniform in the reference. Its inequality survives multiplication by a nonnegative scalar. |
 | 6.13 | `cfStalledFit` | Inline only | A repeated coefficient gives zero step size with an arbitrarily large loss gap for the two-row design. |
 | 6.14 | `cfAdditiveRatio` | Inline only | A small but positive optimum makes the fixed additive allowance arbitrarily expensive in relative terms. |
+| 6.15 | `cfLossUnits` | Inline only | The square comparison requires both norms and the multiplier to be nonnegative and includes a vanishing reference norm. |
+| 6.16 | `cfResidualBudget` | Inline only | For 0 ≤ e < 1 the quantified implication is equivalent to e ≤ 21/221. The reverse test has optimal reference norm one. |
 | 7.1 | `cfAngle` | `Transfer.metric`, `Transfer.pairing`, `Transfer.polar`, `Transfer.sharp_transfer`, `Transfer.budget`, `Transfer.ratio` | Derive the angle inequality for original and compressed minimizers from the augmented embedding. The final loss comparison is stated with denominators cleared. |
 | 7.2 | `cfPrecision` | `Transfer.precision`, `Transfer.sizes` | Compare the squared cutoffs for loss factor 101/100 and a common inverse-square size law. |
 | 7.3 | `cfMetric` | `Transfer.extremal_metric`, `Transfer.numeric_gram`, `Transfer.numeric_fit`, `Transfer.sharpness`, `Transfer.real_root` | The perturbation norm, a triangular sketch and the attaining fit are explicit. The optional symmetric root takes a scalar with square ten. |
@@ -127,6 +134,8 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 10.11 | `cfTiltGap` | Inline only | The change of variable is positive throughout the open domain of the tilt, allowing the logarithm law. |
 | 10.12 | `cfTiltOptimal` | Inline only | The log inequality has equality only at one in the transformed variable. This determines the unique minimizing tilt. |
 | 10.13 | `cfBothTilts` | Inline only | The two optimized objectives have opposite tilts. The rate in each tail is the negative of its minimum. |
+| 10.14 | `cfRateScales` | Inline only | The two rates and the logarithm magnitudes are bounded on 0 < e ≤ 1/2 using the earlier integral estimates. |
+| 10.15 | `cfRateLoss` | Inline only | An admissible pair of approximate logarithms erases both rates for each positive error budget. The perturbations need not be outputs of a fixed rounding rule. |
 | 11.1 | `cfPairsFormula` | `Locations.precisely`, `Locations.twice`, `Locations.same_ray`, `Locations.no_pairs`, `Locations.shared_draw`, `Locations.matched` | The inline list has exact membership, no duplicates and the required length. The companion uses that same list on a shared probability space. A bound on paired failures requires a joint lower estimate within each block. |
 | 11.2 | `cfSimplex` | `Tilt.seven_tenths`, `Locations.simplex`, `Locations.pair_threshold` | The direct exponential proof certifies risk at most 1/100 for 101 labels at 448 rows, given each fixed-pair tail estimate and the exponential laws. The Gaussian estimate is proved separately in 11.8–11.9. |
 | 11.3 | `cfMargin` | `Locations.neighbor` | The strict comparison in the book is over an ordered ring. The companion gives the approximate nearest-neighbor guarantee on a simultaneous distance event, allowing a subsequent choice of query within the file. |
@@ -138,6 +147,11 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 11.9 | `cfGaussianPairs` | Inline only | Exact for fixed labelled points. Reverse differences and equal labels are handled in the event equality. The enumeration and measure union bound yield the full factor N(N−1). |
 | 11.10 | `cfGaussianPairBudget` | Inline only | Exact. Exponentiate the logarithmic row threshold and cancel the reciprocal exponential. |
 | 11.11 | `cfGaussianPairsExist` | Inline only | Exact. If every outcome failed, the failure event would have measure one, contradicting δ<1. |
+| 11.12 | `cfEnergyRows` | Inline only | Dividing each row by the square root of the positive count gives exactly the normalized energy. |
+| 11.13 | `cfWholeLine` | Inline only | Multiplication by any signed real rescales both energies by the same nonnegative square. Zero is included. |
+| 11.14 | `cfLineBudget` | Inline only | Arbitrary families covered by r fixed lines reduce to r tests. The left side uses outer measure when the event is not known measurable. |
+| 11.15 | `cfQueryOnly` | Inline only | A fixed query and N candidates use N differences. Selection after observing the sketch requires a different simultaneous event. |
+| 11.16 | `cfWrongTie` | Inline only | The diagonal linear map preserves the band on the whole plane. The specified strict-win rule returns the other candidate at equality. |
 | 12.1 | `cfPacking` | `Nets.extend`, `Nets.packing` | The integer estimate is exact. The companion obtains a covering list by extending separated lists. Disjoint-ball volume comparison is an input of this companion result and is separately proved by 12.5. |
 | 12.2 | `cfAbsorb` | `Nets.split_error`, `Nets.absorb`, `Nets.capture`, `Nets.quarter` | A two-term expansion of the actual matrix form and a cover lead to the norm estimate. Attainment on a unit vector and two bilinear bounds are supplied. Existence of the extreme eigenvector is external. |
 | 12.3 | `cfAugmentedCount` | `Nets.row_count`, `Nets.response` | With at most nine to the thirteenth power tests, a common one-direction bound and exponential laws imply risk at most 1/64 with 5287 rows. The dimension and the single-direction law are inputs. Theorem 12.12 proves the Gaussian estimate over a whole fixed subspace. |
@@ -621,6 +635,11 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 35.30 | `rfNoMoment` | Inline only | Vanishing of the positive moment forces almost sure vanishing of the nonnegative reading. |
 | 35.31 | `rfGaussianCapture` | Inline only | The zero tail scale yields almost sure capture for the Gaussian construction without division by the scale. |
 | 35.32 | `rfGaussianScaled` | Inline only | A positive tail bound gives the normalized moment and mean estimate for the actual draw. |
+| 35.33 | `rfTailSupport` | Inline only | The support of positive powers after k leading values is bounded by the excess rank. Extra slots contribute zero. |
+| 35.34 | `rfRankTail` | Inline only | The positive first trailing singular value normalizes the tail. Each retained positive power is at most one. |
+| 35.35 | `rfOrderZero` | Inline only | The order-zero sum includes the zero entry with exponent zero, which prevents the positive-order support argument. |
+| 35.36 | `rfGaussianRank` | Inline only | The Gaussian power estimate uses ordered actual singular values, a positive scale and a nonempty trailing block. |
+| 35.37 | `rfRankPasses` | Inline only | The least admissible pass count is tested against the bound from the preceding corollary for the stated dimensions. |
 | 36.1 | `rfAtOne` | `Powers.endpoint`, `Powers.parity`, `Powers.odd`, `Powers.invariant`, `Powers.bounded`, `Powers.history` | The polynomial recurrence yields the endpoint, parity, the odd factorization, the interval bound and membership of each filtered sample combination in the actual block history. Sections 36.5–10 also prove the trigonometric formula and exact degree. |
 | 36.2 | `rfLeakRoot` | `Powers.increasing`, `Powers.ratio`, `Powers.small`, `Powers.growth`, `Powers.ratio_bound`, `Powers.cancellation`, `Powers.projected`, `Powers.root`, `Powers.fraction` | The squared projection bound holds for every unit input under the stated exponential laws, a singular system, a padded right inverse on all leading rows, a tail operator bound and a basis containing the history. The rational root comparison is exact. Section 36.34 derives the bound for the full history in singular coordinates. Rank truncation is separate. |
 | 36.3 | `rfFilter` | `Powers.five`, `Powers.quotient_example` | The six recurrence values, fifth power, endpoint and worked comparison of the two normalized leakage ratios are exact in an ordered field. |
@@ -661,6 +680,20 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 37.2 | `rfSeparateMax` | `Truncation.upper`, `Truncation.lower`, `Truncation.interlace`, `Truncation.spectral`, `Truncation.displayed_gram`, `Truncation.displayed_best`, `Truncation.exhibit`, `Truncation.separate_maxima` | A dimension argument transfers any rank factorization error bound to the compressed tail using supplied spectral coordinates. The example verifies the small optimum, squared losses on every input and unit witnesses attaining the separate maxima. |
 | 37.3 | `rfScore` | `Truncation.exact_tail`, `Truncation.score`, `Truncation.budget` | The exact matrix energy identity and both directions of the budget comparison hold for any orthonormal frames. A selected spectral frame identifies the score with the leading energy. No floating point tolerance is modeled. |
 | 37.4 | `rfBudgetChoice` | `Truncation.affordable` | For each natural prefix length of the displayed list, the energy test succeeds exactly from three onward. The residual amounts at two, three and four are verified. |
+| 37.5 | `rfLowestWeights` | Inline only | Moving a fixed amount of weight to the lower entries gives a lower bound. A nonnegative threshold permits excess total mass. |
+| 37.6 | `rfTestMass` | Inline only | Expansion in a complete right singular basis and Bessel bound the weights from an orthonormal test family. |
+| 37.7 | `rfPartialEnergy` | Inline only | Partial orthonormal systems bound the full squared singular sum. Equality holds for every complete orthonormal basis. |
+| 37.8 | `rfShortLower` | Inline only | The kernel dimension of any feasible map supplies enough orthonormal directions for the lower bound on the residual. |
+| 37.9 | `rfShortBest` | Inline only | Prescribing basis images constructs one optimum. The rank and exact error follow without uniqueness or a strict gap. |
+| 37.10 | `rfSplitShort` | Inline only | Subspace inclusion preserves rank and orthogonal projection splits the lifted error into two squared Frobenius costs. |
+| 37.11 | `rfBestInSpace` | Inline only | For a budget smaller than input dimension the projected problem admits an optimizer. The comparison covers every admissible ambient competitor. |
+| 37.12 | `rfShortSpace` | Inline only | If the range budget covers all of S, projection is optimal even against competitors with unrestricted rank into S. |
+| 37.13 | `rfShortTrial` | Inline only | The right inverse yields an actual rank-limited competitor with the exact leakage cost. The trailing images alone must be pairwise orthogonal. |
+| 37.14 | `rfFitMinimum` | Inline only | The infimum over admissible coefficients is attained. The proof handles budgets at least the input dimension and the zero comparator. |
+| 37.15 | `rfLiftFit` | Inline only | Lifting through the column map onto its range allows fixed coefficients across rank changes. Both rank inequalities use dimension of images. |
+| 37.16 | `rfFitLaw` | Inline only | Strict sublevels are open by a fixed feasible trial near each list. Integrability uses the constant bound on the optimum. |
+| 37.17 | `rfGaussianFit` | Inline only | The enlarged list must be measurable and include the sampled span almost surely. No measurable singular vector selection is assumed. |
+| 37.18 | `rfGaussianShort` | Inline only | Coordinate evaluation followed by A gives a measurable sample list. Its span is the required space even with dependent columns. |
 | 38.1 | `rfMissMass` | `Truncation.centered`, `Truncation.forward_center`, `Truncation.adjoint_center`, `Truncation.eigen`, `Truncation.covariance_denominator`, `Truncation.lower_score`, `Truncation.trace`, `Truncation.unit_interval`, `Truncation.misplaced` | The two centered actions, covariance eigenvector law, explained energy bound, projector weights and mass equality are proved in matrix coordinates. The spectral basis and the mean equation are supplied. |
 | 38.2 | `rfGap` | `Truncation.fraction`, `Truncation.weighted`, `Truncation.angles`, `Truncation.bills`, `Truncation.gap`, `Truncation.recover_mass` | The reconstruction excess equals the missed head bill less the tail gain, and bounds the missing mass times the gap. Dividing requires a positive gap. The angle identity uses supplied squared singular values of the overlap matrix. |
 | 38.3 | `rfNearTie` | `Truncation.zero_mean`, `Truncation.gram_pair`, `Truncation.pair_loss`, `Truncation.orthogonal_answers`, `Truncation.relative_tie` | The three-row construction takes two scales with the specified squares. It verifies centering, the diagonal Gram operator, the loss of any line, orthogonal witnesses, equality in the gap estimate and the exact relative factor. |
@@ -697,6 +730,11 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 46.2 | `trTrade` | `Probes.samples`, `Probes.equal_polynomials`, `Probes.spectrum` | Keep both antipodal signs in the census. The two spectra agree even though the exact sampler changes. |
 | 46.3 | `trBlind` | `Probes.blind`, `Probes.complement` | Evaluate all four signs and identify the complementary direction. |
 | 46.4 | `trSkew` | `Trace.decompose`, `Trace.skew_vanishes`, `Trace.trace_sym`, `Trace.recover_entry`, `Trace.visible_iff`, `Trace.isotropic_trace`, `Trace.sign_trace` | For a commutative ring with a half, equality on every quadratic probe is equivalent to equality of symmetric parts. Unbiasedness needs only linear averaging and the identity second moment. |
+| 46.5 | `trAxisCensus` | Inline only | Uniform sampling of one coordinate scaled by the square root of the count has identity second moment despite dependence. |
+| 46.6 | `trAxisSpread` | Inline only | Diagonal readings give the exact coordinate-sampling variance. Off-diagonal entries do not enter these readings. |
+| 46.7 | `trAxisNeedle` | Inline only | Only the distinguished coordinate can report a nonzero diagonal entry. The zero-amplitude case is allowed. |
+| 46.8 | `trFittedBlind` | Inline only | The one-vector fit is a projection. The residual annihilates the fitted sign vector even when its trace is positive. |
+| 46.9 | `trFittedFresh` | Inline only | At a fixed observed sign vector the second probe law must supply the required second moments. Unconditional isotropy alone is insufficient. |
 | 47.1 | `trThree` | Inline only | Completed by 47.5. Two preimages per output, with all three pair products checked. |
 | 47.2 | `trFourth` | Inline only | Completed by 47.6. The original fair cubes give zero first sums and second sums equal to eight and sixteen times their respective sizes. |
 | 47.3 | `trPositive` | Inline only | Exact. The sum-of-squares recursion is on natural units. The proof expands the square of the total by induction and applies one nonnegative cross-term comparison. The nearby paragraph about nonnegative real eigenvalues is a separate obligation. |
@@ -737,6 +775,9 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 47.38 | `trSparseRowLaw` | Inline only | Four-way fairness suffices for the centered second moment of the quadratic reading. The mean is the trace. |
 | 47.39 | `trSparseFourth` | Inline only | Rearranging the centered second moment gives the fourth moment of the original linear reading. |
 | 47.40 | `trSparseZero` | Inline only | Nonnegative summands vanish individually. The criterion includes empty support as well as a single active coordinate. |
+| 47.41 | `trUpperFourth` | Inline only | The symmetric entrywise square table counts strict upper pairs once. Its two triangles explain the coefficient six. |
+| 47.42 | `trTiltStep` | Inline only | All real tilts lie in the interior of the Gaussian integrability set. The differentiation theorem applies for every natural power. |
+| 47.43 | `trNormalRowMean` | Inline only | Equal weights under the product normal law give mean one, variance 2/m and its square root as standard deviation. |
 | 48.1 | `trAmplify` | Inline only | Exact for the integer identity behind the fourfold slack. The probabilistic result still needs the majoritarian subset bound under independence and group failure probabilities. Median.reciprocal gives the same denominator factorization. |
 | 48.2 | `trBudget` | Inline only | Exact for the stated natural-number budget and reciprocal comparison. The group-level probability depends on the separate amplification argument and on the preceding sign variance estimate. |
 | 48.3 | `trMedian` | Inline only | Exact for the three-point integer interval lemma. Its disjunction encodes the endpoint constraints for each possible good pair. Median.robustness supplies a general deterministic proof for a sorted split at the middle element. |
@@ -855,6 +896,12 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 51.3 | `trShare` | Inline only | Exact for the accounting inequality conditional on r ≤ m. The claims about reconstructing a leave-one-out projector and the corresponding readings from stored products are separate. |
 | 51.4 | `trRankLoss` | Inline only | See 51.5. Dimension of the actual image span for each indexed deletion in the real plane. |
 | 51.5 | `trDeletedRanks` | Inline only | Dimension of the actual image span for each indexed deletion in the real plane. |
+| 51.6 | `trLeaveScatter` | Inline only | The difference between average squared error and squared error of the average is empirical spread for each observation. |
+| 51.7 | `trLeaveRisk` | Inline only | The integrated identity requires measurable readings and integrable squared errors. The splits may share data. |
+| 51.8 | `trLeaveCommon` | Inline only | The common diagonal and off-diagonal raw error moments determine the square of the average in expectation. Centering is needed for covariances. |
+| 51.9 | `trLeaveEndpoints` | Inline only | The cross-moment bounds apply with at least two readings. The equality tests use the sum and the pairwise differences. |
+| 51.10 | `trPlaneProjection` | Inline only | Sign coordinates in the plane give the symmetric squared projection formula under exchange of pilot and omitted vector. |
+| 51.11 | `trPlaneAll` | Inline only | The enumeration uses all sixteen ordered sign pairs. Both readings agree, so averaging need not reduce variance. |
 | 52.1 | `trOuterEntry` | Inline only | Completed by 52.5. Full outer product at arbitrary indices with division restricted to nonzero core. |
 | 52.2 | `trCoreFailure` | Inline only | Completed by 52.6. Exact product-space probability and entrywise zero approximation with scalar pseudoinverse. |
 | 52.3 | `trRegimes` | Inline only | Exact for nonnegative integer u and v. The exposition's asymptotic scaling with real parameters is a separate comparison. |
@@ -896,6 +943,9 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 58.4 | `trDiagonalCheck` | Inline only | See 58.6. Every real sign vector, both coordinate masses and normalized centered second moment. |
 | 58.5 | `trAxisLaw` | Inline only | Explicit quadratic contributions and uniform pair averages for both variance calculations. |
 | 58.6 | `trDiagonalLaw` | Inline only | Every real sign vector, both coordinate masses and normalized centered second moment. |
+| 58.7 | `trSameLength` | Inline only | Equal lengths give an orthogonal reflection exchanging the update directions. Gaussian invariance yields equality of the image laws. |
+| 58.8 | `trAlignedExperiment` | Inline only | Both update directions have squared length fourteen. Every aligned sign reading is eighteen, and the original all-positive reading is forty. |
+| 58.9 | `trFortyContrast` | Inline only | Each string has mass one sixteenth. One witness suffices to separate the two probabilities without assuming the complete census. |
 | 59.1 | `trCorrect` | Inline only | Exact cleared pointwise identity for integers, including exact cancellation at one. The prose states a real-control interpretation. Port the algebra over the ordered-real model and show that the control is the squared projection with expectation fourteen. |
 | 59.2 | `trFitted` | Inline only | See 59.5. Fitted and independent probability spaces, exact masses and both expected values, including conditional cancellation for any fixed coefficient. |
 | 59.3 | `trComplete` | Inline only | Exact for the cleared integer binomial identity. To support the minimization above it, prove the real identity, positivity of the scaling factor, and attainment at c/v after establishing the variance expansion. |

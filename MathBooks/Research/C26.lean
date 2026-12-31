@@ -58,6 +58,12 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import Mathlib.RingTheory.Polynomial.Chebyshev
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Topology.DenseEmbedding
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.Tactic.ByContra
 public import MathBooks.Research.C26Support.GoldenThompsonInequality
 
 set_option doc.verso true
@@ -80,7 +86,7 @@ A least squares fit may depend on just one row out of a million. If we can affor
 
 Consider a single column with n entries. In the first problem every entry is one and every response is zero. In the second problem replace the last entry and its response by n. The fitted scalar changes from zero to n² divided by n²+n−1. Most of the observations have not changed. An algorithm allowed to look only at a small uniform sample may return exactly the same answer on these two problems. Ask first what information it was allowed to read. Then ask how much confidence its output deserves.
 
-There is a different risk when the only operation available is multiplication by a matrix. Suppose we estimate its trace from a few random vectors. A small error in an average can coexist with a large error in one contribution. If we use the same contributions to select a subspace and to validate it, an apparently perfect answer may result from an unintended dependence. Chapters 45–52 examine this problem and several ways of exploiting, or avoiding, dependence.
+There is a different risk when the only operation available is multiplication by a matrix. Suppose we estimate its trace from a few random vectors. A small error in an average can coexist with a large error in one contribution. If we use the same contributions to select a subspace and to validate it, an apparently perfect answer may result from an unintended dependence. Chapters 45–52 examine this problem and several ways of exploiting, or avoiding, dependence. Example 1.10 calculates two opposite errors on the same matrix.
 
 ## Audience and conventions
 
@@ -92,9 +98,9 @@ We work over the reals unless otherwise stated. A data matrix normally has n row
 
 **Regression and solvers.** Use Chapters 1–7 to identify the quantity to preserve, Chapters 8–15 for embeddings and Chapters 16–30 for sampling and preconditioning. Compare the number of matrix entries read with the size of the smaller system actually solved. Write down both passes over the data when a method first estimates sampling probabilities.
 
-**Spectra and operators.** Read Chapters 31–45 for the transition from range finding to Krylov methods, low-rank reconstruction and independent validation. Then read Chapters 46–57 for trace and log-determinant estimation. A vector of n entries, a basis of k such vectors and a k by k core matrix have very different storage costs even if they arise from the same number of operator calls.
+**Spectra and operators.** Read Chapters 31–45 for the transition from range finding to Krylov methods, low-rank reconstruction and independent validation. Then read Chapters 46–57 for trace and log-determinant estimation. A vector of n entries, a basis of k such vectors and a k by k core matrix have very different storage costs even if they arise from the same number of operator calls. Proposition 1.11 counts the entries for dense storage.
 
-**Research seminar.** Choose a fixed matrix from the final experiments. Predict which change of basis alters the distribution of a sign probe but leaves a Gaussian test unchanged. Derive a bound before measuring its slack. The last part includes a reproducible comparison and a reading guide to recent work. We distinguish proven bounds from a proposed experimental protocol.
+**Research seminar.** Choose a fixed matrix from the final experiments. Predict which change of basis alters the distribution of a sign probe but leaves a Gaussian test unchanged. Derive a bound before measuring its slack. The last part includes a reproducible comparison and a reading guide to recent work. We distinguish proven bounds from a proposed experimental protocol. Exercise 58.8 keeps the length of the update fixed when the coordinates change.
 
 ## Reading the formal work
 
@@ -351,6 +357,75 @@ theorem cfFallback (q : ℝ) (hq : q ∈ Set.Icc (0 : ℝ) 1) :
     norm_num
 
 /-!
+The opening examples compare the cost of a measurement with the error of an individual reading.
+-/
+
+section
+
+
+noncomputable def cfTwinRead (b x y : ℝ) := x * (b*x + b*y) + y * (b*x + b*y)
+
+/-!
+## What does one reading cost?
+
+**Example 1.10 · Opposite errors in the same average.** Let b be positive and consider the two by two matrix with all four entries b. Use the sign vectors (1,1) and (1,−1). The two quadratic readings have absolute error 2b each, yet their average equals the trace. The discrepancy can be made arbitrarily large.
+
+**Proof.** On input (x,y) both outputs are b times the sum of the entries. Taking the dot product gives the quadratic reading. The two sums of entries are two and zero, so the readings are 4b and zero. The trace is 2b. Subtract the trace and the errors are 2b and −2b. For any proposed bound M take b equal to the absolute value of M plus one. □
+-/
+
+theorem cfOppositeReadings (M : ℝ) :
+    ∃ b : ℝ, 0 < b ∧ M < 2*b ∧
+      |cfTwinRead b 1 1 - 2*b| = 2*b ∧
+      |cfTwinRead b 1 (-1) - 2*b| = 2*b ∧
+      (cfTwinRead b 1 1 + cfTwinRead b 1 (-1))/2 = 2*b := by
+  let b := |M|+1
+  have pos : 0 < b := by unfold b; positivity
+  have lo : M < 2*b := by unfold b; linarith [le_abs_self M,abs_nonneg M]
+  refine ⟨b,pos,lo,?_,?_,?_⟩
+  · rw [show cfTwinRead b 1 1 - 2*b = 2*b by unfold cfTwinRead; ring,
+      abs_of_pos (by positivity)]
+  · rw [show cfTwinRead b 1 (-1) - 2*b = -(2*b) by unfold cfTwinRead; ring,
+      abs_neg,abs_of_pos (by positivity)]
+  · unfold cfTwinRead
+    ring
+
+
+abbrev cfDenseSlots (n k : Nat) := (Fin n × Fin k) ⊕ (Fin k × Fin k)
+
+/-!
+**Proposition 1.11 · A storage count in scalar entries.** Store an n by k basis array and a full k by k core simultaneously. Counting one scalar per entry requires k times (n + k) slots. When k is positive the two arrays together exceed a single length n work vector, even at k equal to one. The count excludes indices, padding, compressed symmetric storage and other work arrays.
+
+**Proof.** Tag each address by the array that contains it. A basis address has n row choices and k column choices. A core address has k choices for each. The disjoint union therefore has n times k plus k squared elements. Factor k. For positive k the basis by itself has at least n addresses and the core contributes at least one more. □
+-/
+
+theorem cfStoredBasis (n k : Nat) :
+    Fintype.card (cfDenseSlots n k) = k*(n+k) ∧
+    (0 < k → n < Fintype.card (cfDenseSlots n k)) := by
+  simp only [cfDenseSlots,Fintype.card_sum,Fintype.card_prod,Fintype.card_fin]
+  constructor
+  · ring
+  · intro hk
+    have rows : n ≤ n*k := by simpa using Nat.mul_le_mul_left n hk
+    exact lt_of_le_of_lt rows (Nat.lt_add_of_pos_right (Nat.mul_pos hk hk))
+
+/-!
+
+**Exercise 1.12 · ★ · One block call.** A device accepts one block of k vectors in a call. With n equal to 4096 and k equal to 64, how many scalar slots do the basis and the dense core occupy? Compare with a single work vector. At eight bytes per scalar, report the difference in bytes.
+
+**First hint.** The number of calls does not enter the address count. **Second hint.** Keep the product factored until you subtract the vector length.
+
+**Solution.** The two arrays occupy 64 times 4160 or 266240 scalar slots. Subtracting 4096 leaves 262144 additional slots. The difference is 2097152 bytes. One call can therefore carry a substantial storage cost. □
+-/
+
+theorem cfBlockStorage :
+    Fintype.card (cfDenseSlots 4096 64) = 266240 ∧
+    (Fintype.card (cfDenseSlots 4096 64) - 4096)*8 = 2097152 := by
+  rw [(cfStoredBasis 4096 64).1]
+  decide
+
+end
+
+/-!
 # 2. The choice of a coordinate system
 
 A compressed least squares problem should keep track of a distance to a subspace. Before introducing random matrices it helps to separate two questions. Which point of the subspace is closest to the data? How accurately can we recover its coordinates in the original columns?
@@ -450,7 +525,7 @@ variable {X Y : Type}
 
 ## Constructing the coordinates
 
-Before compressing the data, ask what could be kept without loss. If a design has a hundred columns but their span is a plane, two coordinates describe every prediction. They will not describe every coefficient vector. This distinction is why our first construction uses the dimension of the range.
+Before compressing the data, ask what could be kept without loss. If a design has a hundred columns but their span is a plane, two coordinates describe every prediction. They will not describe every coefficient vector. This distinction is why our first construction uses the dimension of the range. Example 2.14 describes all coefficients that give one prediction.
 
 Write S for the range of a real linear map A. Given an orthonormal basis b of S, let Q take a coordinate vector to the vector it represents in the ambient output space. Let R take x to the coordinates of Ax in S. The adjoint of a map Q is the map Q∗ satisfying ⟪Q∗u,v⟫ = ⟪u,Qv⟫ for all u and v. For real matrices in orthonormal bases it is the transpose.
 -/
@@ -750,6 +825,76 @@ theorem cfRetain {X Y ι : Type}
     rw [eq]
     exact ⟨b j,rfl⟩
   exact (Submodule.mem_span_range_iff_exists_fun ℝ).mp hw
+
+end
+
+/-!
+Apply the preceding coordinate construction to the design matrix at the start of this chapter.
+-/
+
+section
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+
+/-!
+
+## Which quantity is identifiable?
+
+**Example 2.14 · One hundred coefficients, two coordinates.** Let A be a linear map between finite-dimensional real inner product spaces. Assume its domain has dimension one hundred and its range has dimension two. Predictions factor through a surjective coordinate map into a Euclidean plane followed by a linear isometry. Each fiber over an attainable prediction is a translate of a space of dimension ninety-eight. In particular every coefficient vector has a different representative with the same prediction.
+
+**Proof.** Use the thin factorization of Corollary 2.6. Replace the dimension of the range in the coordinate space by two. Rank plus nullity is one hundred, so the kernel has dimension ninety-eight. For any x and y the two predictions agree precisely when y minus x lies in the kernel. Thus a fiber is obtained by adding every kernel vector to x. The kernel has positive dimension. Choose a nonzero vector in it and add it to x. Cancellation shows the new vector differs from x, while linearity gives the same prediction. □
+-/
+
+theorem cfHundredInputs (A : X →ₗ[ℝ] Y) (hundred : Module.finrank ℝ X = 100)
+    (plane : Module.finrank ℝ A.range = 2) :
+    (∃ (Q : EuclideanSpace ℝ (Fin 2) →ₗᵢ[ℝ] Y)
+       (R : X →ₗ[ℝ] EuclideanSpace ℝ (Fin 2)),
+       Function.Surjective R ∧ ∀ x, Q (R x) = A x) ∧
+    Module.finrank ℝ A.ker = 98 ∧
+    (∀ x y, A y = A x ↔ y - x ∈ A.ker) ∧
+    ∀ x, ∃ y, y ≠ x ∧ A y = A x := by
+  have thin := cfThin A
+  rw [plane] at thin
+  have dim : Module.finrank ℝ A.ker = 98 := by
+    have d := A.finrank_range_add_finrank_ker
+    omega
+  refine ⟨thin,dim,?_,?_⟩
+  · intro x y
+    rw [LinearMap.mem_ker,map_sub,sub_eq_zero]
+  · have h : 0 < Module.finrank ℝ A.ker := by omega
+    have : Nontrivial A.ker := Module.finrank_pos_iff.mp h
+    obtain ⟨v,hv⟩ := exists_ne (0 : A.ker)
+    intro x
+    refine ⟨x + v,?_,?_⟩
+    · intro e
+      apply hv
+      apply Subtype.ext
+      exact add_left_cancel (e.trans (add_zero x).symm)
+    · rw [map_add,show A (v : X) = 0 from v.property,add_zero]
+
+/-!
+
+**Exercise 2.15 · ★★ · What can any decoder recover?** Suppose A has a nonzero kernel vector v. An arbitrary decoder receives only the prediction. Show that on the two coefficient vectors x and x + v its largest recovery error is at least half the length of v. Does the argument require the decoder to be linear?
+
+**First hint.** Compare the inputs received by the decoder. **Second hint.** Insert the common output into the distance between the two coefficient vectors.
+
+**Solution.** Both predictions equal A applied to x, hence both reconstructions are the same point z. The distance between x and x + v is the length of v. By the triangle inequality it is at most the sum of the distances from z to these two inputs. The sum is at most twice their maximum. Divide by two. The decoder was an arbitrary function and the estimate even holds for v equal to zero. □
+-/
+
+omit [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y] in
+theorem cfDecoderGap (A : X →ₗ[ℝ] Y) (g : Y → X)
+    (x v : X) (zero : A v = 0) :
+    ‖v‖ / 2 ≤ max ‖g (A x) - x‖ ‖g (A (x+v)) - (x+v)‖ := by
+  rw [map_add,zero,add_zero]
+  let z := g (A x)
+  have h := dist_triangle (x+v) z x
+  rw [dist_eq_norm,add_sub_cancel_left,dist_comm (x+v),dist_eq_norm,
+    dist_eq_norm] at h
+  change ‖v‖ / 2 ≤ max ‖z-x‖ ‖z-(x+v)‖
+  linarith only [h,le_max_left ‖z-x‖ ‖z-(x+v)‖,le_max_right ‖z-x‖ ‖z-(x+v)‖]
 
 end
 
@@ -2277,7 +2422,7 @@ F(x̂) ≤ ((1+ε)/(1−ε)) F(x⋆).
 
 We used the embedding event twice without paying two failure probabilities, because both residuals belong to the same fixed space. When the optimum is zero, the comparison forces the returned loss to vanish. If S is injective on the column space, it also preserves the null space of A after left multiplication. A consistent system then has exactly the same solution set after sketching.
 
-It is often the square root of the loss that a specification names as the residual tolerance. A request for residual norm at most 1+ρ times optimum means a squared loss factor of (1+ρ)². For instance, a residual factor 11/10 permits a loss factor 121/100. Compare the factors at the level of the loss before choosing the sketch size.
+It is often the square root of the loss that a specification names as the residual tolerance. A request for residual norm at most 1+ρ times optimum means a squared loss factor of (1+ρ)². For instance, a residual factor 11/10 permits a loss factor 121/100. Compare the factors at the level of the loss before choosing the sketch size. Exercise 6.16 finds the exact threshold for this comparison.
 -/
 
 def cfBand (p q f g : Nat) :=
@@ -2586,6 +2731,65 @@ theorem cfAdditiveRatio (η K : ℝ) (he : 0 < η) (hk : 0 < K) :
 end
 
 /-!
+The threshold in the transfer argument depends on whether the specification concerns a norm or its square.
+-/
+
+section
+
+/-!
+
+## A specification in norm units
+
+**Lemma 6.15 · Converting a tolerance in both directions.** Suppose the achieved and reference residual norms u and v are nonnegative, and the requested factor c is nonnegative. Then u is at most c times v exactly when the squared loss is at most c squared times the reference loss.
+
+**Proof.** Both sides of the comparison are nonnegative. Squaring preserves their order, and conversely square is strictly increasing on that half-line. The square of the product is the product of the squares. There is no division by the optimum. If the reference loss vanishes the only admissible residual has norm zero. □
+-/
+
+theorem cfLossUnits (u v c : ℝ) (hu : 0 ≤ u) (hv : 0 ≤ v) (hc : 0 ≤ c) :
+    (u ≤ c*v ↔ u^2 ≤ c^2 * v^2) ∧ (v = 0 → (u ≤ c*v ↔ u = 0)) := by
+  constructor
+  · rw [← mul_pow]
+    exact ⟨fun h => pow_le_pow_left₀ hu h 2,
+      fun h => le_of_sq_le_sq h (mul_nonneg hc hv)⟩
+  · rintro rfl
+    rw [mul_zero]
+    exact ⟨fun h => le_antisymm h hu,fun h => h.le⟩
+
+/-!
+
+**Exercise 6.16 · ★★ · A ten percent residual budget.** An earlier comparison bounds the achieved squared loss times 1 − e by the reference squared loss times 1 + e, where e lies between zero and one, excluding one. Find the largest e that guarantees a residual factor of 11/10 by this comparison alone. Show sharpness even if the reference norm is fixed at one.
+
+**First hint.** Use Lemma 6.15 before solving for e. **Second hint.** At a value above the cutoff take the positive square root of the largest allowed squared loss.
+
+**Solution.** The factor on squared losses must be at most 121/100. Multiplying by the positive denominator gives 100 + 100e at most 121 − 121e, or e at most 21/221. For this range multiply the last comparison by the nonnegative reference loss. Cancel the positive factor 1 − e and apply Lemma 6.15. Above the cutoff set the reference norm to one and take the achieved norm to be the square root of (1 + e)/(1 − e). It meets the comparison with equality but its square exceeds 121/100. This is sharpness for the stated comparison alone. □
+-/
+
+theorem cfResidualBudget (e : ℝ) (he : 0 ≤ e) (cap : e < 1) :
+    (∀ u v : ℝ, 0 ≤ u → 0 ≤ v → (1-e)*u^2 ≤ (1+e)*v^2 →
+      u ≤ 11/10*v) ↔ e ≤ 21/221 := by
+  have pos : 0 < 1-e := sub_pos.mpr cap
+  constructor
+  · intro test
+    let x := (1+e)/(1-e)
+    have hx : 0 ≤ x := div_nonneg (by linarith) pos.le
+    have pay : (1-e)*x = 1+e := mul_div_cancel₀ _ pos.ne'
+    have h := test (Real.sqrt x) 1 (Real.sqrt_nonneg _) zero_le_one
+      (by rw [Real.sq_sqrt hx,pay,one_pow,mul_one])
+    have sq := pow_le_pow_left₀ (Real.sqrt_nonneg x) h 2
+    rw [Real.sq_sqrt hx] at sq
+    have bound := mul_le_mul_of_nonneg_left sq pos.le
+    rw [pay] at bound
+    linarith
+  · intro bound u v hu hv cmp
+    apply (cfLossUnits u v (11/10) hu hv (by norm_num)).1.mpr
+    apply (mul_le_mul_iff_right₀ pos).mp
+    have c : 1+e ≤ (1-e)*(11/10)^2 := by linarith
+    exact cmp.trans ((mul_le_mul_of_nonneg_right c (sq_nonneg v)).trans_eq
+      (mul_assoc _ _ _))
+
+end
+
+/-!
 # 7. The angle that improves the loss bound
 
 Chapter 6 bounded two distortions separately. The optimality equations tie the two residuals together. Retaining this constraint improves the guaranteed excess loss factor from first order to second order in ε. Proposition 7.10 gives explicit constants for the comparison.
@@ -2883,7 +3087,7 @@ Expanding Z² gives the diagonal sum ‖x‖² plus twice a sum over unordered p
 
 The fourth moment sees more patterns. Any index occurring an odd number of times makes the corresponding term have zero expectation under independent fair signs. Among ordered quadruples, one surviving type has all indices equal. Another type uses each of two distinct indices twice, in six possible orders. Thus
 
-E Z⁴ = Σ xᵢ⁴ + 6 Σᵢ<ⱼ xᵢ²xⱼ² = 3‖x‖⁴ − 2 Σ xᵢ⁴.
+E Z⁴ = Σ xᵢ⁴ + 6 Σᵢ<ⱼ xᵢ²xⱼ² = 3‖x‖⁴ − 2 Σ xᵢ⁴. The pair sum in this formula is derived in Corollary 47.41.
 
 Fairness and independence on every subset of at most four coordinates in a row suffice. Corollary 47.39 gives the calculation for a finite generator with weighted seeds. Subtracting the square of E Z² gives variance of Z² at most 2‖x‖⁴. The exact variance vanishes on a single coordinate axis, which every sign sketch preserves deterministically.
 
@@ -3221,7 +3425,7 @@ theorem cfTilts (p q : Int) (h : 0 < p) (k : p < q) :
 /-!
 ## Simplify using integrals
 
-Use natural logarithms. Substitution into the upper tail bound gives exp of −m/2 times the positive quantity ε−log(1+ε). For the lower tail that positive quantity is −ε−log(1−ε). These differences can lose significant digits in numerical work for small ε. Instead write each as the integral from zero to ε of t/(1+t) and t/(1−t), respectively. On this interval the first integrand is at least t/2 and the second at least t. The integrals are at least ε²/4 and ε²/2. Consequently
+Use natural logarithms. Substitution into the upper tail bound gives exp of −m/2 times the positive quantity ε−log(1+ε). For the lower tail that positive quantity is −ε−log(1−ε). The differences are small compared with the logarithms. Counterexample 10.15 quantifies the possible loss under relative input errors. Instead write each as the integral from zero to ε of t/(1+t) and t/(1−t), respectively. On this interval the first integrand is at least t/2 and the second at least t. The integrals are at least ε²/4 and ε²/2. Consequently
 
 Pr( |‖Sx‖²−1| ≥ ε ) ≤ 2 exp(−mε²/8).
 
@@ -3260,7 +3464,7 @@ This proof is a useful way to audit a reported row budget. The Tilt module start
 
 ## A variance check on the exponent
 
-For a standard normal Z, completing the square gives E exp(tZ) = exp(t²/2). Its second and fourth derivatives at zero are one and three. These derivatives give the corresponding moments of Z, as proved in Lemma 47.24 and Theorem 47.25. Thus Z² has mean one and variance 3−1 = 2. Independence gives variance 2/m for Y/m, so its root mean square deviation from one is √(2/m). The exponential bound becomes informative at the same scale when the failure probability is a fixed small constant. This comparison does not prove a lower bound on the number of rows required by other distributions.
+For a standard normal Z, completing the square gives E exp(tZ) = exp(t²/2). Its second and fourth derivatives at zero are one and three. These derivatives give the corresponding moments of Z, as proved in Lemma 47.24 and Theorem 47.25. Thus Z² has mean one and variance 3−1 = 2. Independence gives variance 2/m for Y/m, so its root mean square deviation from one is √(2/m). The exponential bound becomes informative at the same scale when the failure probability is a fixed small constant. This comparison does not prove a lower bound on the number of rows required by other distributions. Lemma 47.42 and Exercise 47.43 justify differentiation and the variance calculation for an average.
 
 **Exercise 10.4 · Spend a factor of four. ★** If ε is halved, find a row multiplier that keeps the exponent unchanged. Does the same multiplier work for the direct variance bound of Chapter 9?
 
@@ -3677,6 +3881,73 @@ theorem cfBothTilts (ε : ℝ) (he : 0 < ε) (lt : ε < 1) :
 end
 
 /-!
+The two exact tail rates are positive. How much precision can their evaluation demand?
+-/
+
+section
+
+/-!
+
+## When a small error erases the rate
+
+**Proposition 10.14 · Two scales in the same subtraction.** Let zero be less than e and let e be at most one half. The positive rate e − log(1 + e) lies between e squared over four and e squared. The other positive rate −e − log(1 − e) lies between e squared over two and twice e squared. Meanwhile log(1 + e) is at least e over two and the magnitude of log(1 − e) is at least e.
+
+**Proof.** The lower rate bounds follow from the integrals in Lemma 10.7. For positive x, applying the upper bound log y at most y − 1 to the reciprocal of x gives log x at least 1 − 1/x. This puts the two rates below e squared divided by 1 + e and by 1 − e respectively. The first denominator is at least one. The second is at least one half. Subtract the first upper bound from e and use e at most one half. The second logarithm bound follows from nonnegativity of the second rate. □
+-/
+
+theorem cfRateScales (e : ℝ) (he : 0 < e) (cap : e ≤ 1/2) :
+    (e^2/4 ≤ e-Real.log (1+e) ∧ e-Real.log (1+e) ≤ e^2) ∧
+    (e^2/2 ≤ -e-Real.log (1-e) ∧ -e-Real.log (1-e) ≤ 2*e^2) ∧
+      e/2 ≤ Real.log (1+e) ∧ e ≤ -Real.log (1-e) := by
+  obtain ⟨hl,hr⟩ := cfGaussianRates e he.le (by linarith)
+  have plus : 0 < 1+e := by linarith
+  have minus : 0 < 1-e := by linarith
+  have up : e-Real.log (1+e) ≤ e^2 := by
+    calc
+      _ ≤ e - (1 - (1+e)⁻¹) :=
+        sub_le_sub_left (Real.one_sub_inv_le_log_of_pos plus) _
+      _ = e^2/(1+e) := by field_simp; ring
+      _ ≤ _ := (div_le_iff₀ plus).mpr (by nlinarith [mul_nonneg (sq_nonneg e) he.le])
+  have down : -e-Real.log (1-e) ≤ 2*e^2 := by
+    calc
+      _ ≤ -e - (1 - (1-e)⁻¹) :=
+        sub_le_sub_left (Real.one_sub_inv_le_log_of_pos minus) _
+      _ = e^2/(1-e) := by field_simp; ring
+      _ ≤ _ := (div_le_iff₀ minus).mpr (by
+        nlinarith [mul_le_mul_of_nonneg_left cap (sq_nonneg e)])
+  exact ⟨⟨hl,up⟩,⟨hr,down⟩,by nlinarith,by nlinarith⟩
+
+/-!
+
+**Counterexample 10.15 · A relative error model for the logarithms.** Given any positive relative error budget d, there exists a positive e at most one half and a pair of approximate logarithms, each within that relative error, for which both computed rates vanish although the true rates are strictly positive. This is a worst case statement about permitted errors. It predicts no particular library's rounding behavior.
+
+**Proof.** Take e to be the smaller of one half and d over two. For the approximations use e and −e. Their absolute errors are exactly the two positive rates. By Proposition 10.14 they are at most e squared and twice e squared. The logarithm magnitudes are at least e over two and e, so the two relative errors are at most twice e and hence at most d. Subtraction of the approximate values gives zero in both cases. □
+-/
+
+theorem cfRateLoss (d : ℝ) (hd : 0 < d) :
+    ∃ e a b : ℝ, 0 < e ∧ e ≤ 1/2 ∧
+      |a-Real.log (1+e)| ≤ d*|Real.log (1+e)| ∧
+      |b-Real.log (1-e)| ≤ d*|Real.log (1-e)| ∧
+      0 < e-Real.log (1+e) ∧ 0 < -e-Real.log (1-e) ∧
+      e-a = 0 ∧ -e-b = 0 := by
+  let e := min (1/2 : ℝ) (d/2)
+  have pos : 0 < e := lt_min (by norm_num) (by linarith)
+  have small : e ≤ d/2 := min_le_right _ _
+  have cap : e ≤ 1/2 := min_le_left _ _
+  obtain ⟨⟨lo,up⟩,⟨low,down⟩,pl,mi⟩ := cfRateScales e pos cap
+  have h : 0 < e-Real.log (1+e) := lt_of_lt_of_le (by positivity) lo
+  have g : 0 < -e-Real.log (1-e) := lt_of_lt_of_le (by positivity) low
+  refine ⟨e,e,-e,pos,cap,?_,?_,h,g,sub_self _,sub_self _⟩
+  · rw [abs_of_pos h,abs_of_pos (show 0 < Real.log (1+e) by linarith)]
+    nlinarith only [up,mul_le_mul_of_nonneg_right small pos.le,
+      mul_le_mul_of_nonneg_left pl hd.le]
+  · rw [abs_of_pos g,abs_of_neg (show Real.log (1-e) < 0 by linarith)]
+    nlinarith only [down,mul_le_mul_of_nonneg_right small pos.le,
+      mul_le_mul_of_nonneg_left mi hd.le]
+
+end
+
+/-!
 # 11. How many lengths must survive?
 
 A data set contains N fixed vectors in a high-dimensional space. We would like all pairwise distances after sketching to remain close to their original values. Dependence between these distances might seem to demand a joint distribution calculation. A sufficiently sharp estimate for one predetermined direction already gives a useful result.
@@ -3687,7 +3958,7 @@ Normalize each nonzero pair difference before drawing the sketch. Repeated locat
 
 N(N−1) exp(−mε²/8).
 
-For N at least two, Corollary 11.10 gives the sufficient row budget m ≥ 8ε⁻² log(N(N−1)/δ). This is the Johnson–Lindenstrauss guarantee in squared-distance form. Even when N is exponential in a parameter k, the row budget for fixed ε and δ grows only linearly in k. The conclusion is meaningful as a dimension reduction when m is smaller than n. If N is zero or one there are no pairs to test. If the data contain many collinear differences, the count can be made much smaller by identifying proportional vectors.
+For N at least two, Corollary 11.10 gives the sufficient row budget m ≥ 8ε⁻² log(N(N−1)/δ). This is the Johnson–Lindenstrauss guarantee in squared-distance form. Even when N is exponential in a parameter k, the row budget for fixed ε and δ grows only linearly in k. The conclusion is meaningful as a dimension reduction when m is smaller than n. If N is zero or one there are no pairs to test. If the data contain many collinear differences, the count can be made much smaller by identifying proportional vectors. Theorem 11.14 counts representatives directly.
 
 Proposition 11.5 proves the finite union bound used here. All tests use the same draw, so their failure events belong to one probability space. Corollary 11.6 explains how a count of tests turns a per-direction tail estimate into a bound for the full list.
 -/
@@ -3764,9 +4035,9 @@ Include a fixed query y and a fixed collection of candidates among the locations
 
 (1−ε)‖z−y‖² ≤ ‖Sz−Sy‖² ≤ ‖Sx−Sy‖² ≤ (1+ε)‖x−y‖².
 
-This is the two-sided comparison of Chapter 6 in a different feasible set. The sharper angle argument in Chapter 7 used an orthogonality condition. There is no such condition for a general discrete search. For a query included before the draw, only the differences involving that query need to be tested. The full pairwise event also permits the user to choose any of the original locations as the query after sketching.
+This is the two-sided comparison of Chapter 6 in a different feasible set. The sharper angle argument in Chapter 7 used an orthogonality condition. There is no such condition for a general discrete search. For a query included before the draw, only the differences involving that query need to be tested. The full pairwise event also permits the user to choose any of the original locations as the query after sketching. Corollary 11.15 gives the fixed-query bound.
 
-For an exact identification theorem suppose the nearest original point is unique. A sufficient margin is that the second smallest squared distance times 1−ε exceed the smallest squared distance times 1+ε. Equality of the two bounds permits a tie in the sketch and an arbitrary tie rule could return the wrong label.
+For an exact identification theorem suppose the nearest original point is unique. A sufficient margin is that the second smallest squared distance times 1−ε exceed the smallest squared distance times 1+ε. Equality of the two bounds permits a tie in the sketch and an arbitrary tie rule could return the wrong label. Counterexample 11.16 constructs a tie even with a band on the whole plane.
 
 **Lemma 11.3 · A margin preserves order.** Let f and g be original squared distances and u and v their sketched squared distances. Fix 0 ≤ ε < 1. Suppose u ≤ (1+ε)f, (1−ε)g ≤ v and (1+ε)f < (1−ε)g. Then u < v. For identifying a unique nearest candidate, use the smallest original squared distance for f and apply the lemma to each competing candidate as g.
 
@@ -3895,7 +4166,7 @@ theorem cfPairFailure {Ω : Type*} [MeasurableSpace Ω]
 /-!
 ## From directions to the simultaneous event
 
-For a direction v and a draw of the unscaled Gaussian rows, define its sketch energy E(v) as the sum of the squared row inner products divided by the number m of rows. For the matrix with each row divided by √m, this is the squared norm of the image of v. We will work directly with this energy.
+For a direction v and a draw of the unscaled Gaussian rows, define its sketch energy E(v) as the sum of the squared row inner products divided by the number m of rows. For the matrix with each row divided by √m, this is the squared norm of the image of v. We will work directly with this energy. Lemma 11.12 checks the normalization at the level of individual rows.
 -/
 
 noncomputable def cfSketchEnergy {Ω : Type*} {m d : Nat}
@@ -4095,6 +4366,156 @@ theorem cfGaussianPairsExist {Ω : Type*} [MeasurableSpace Ω]
     exact absent ⟨i,j,hi,hj,hbad⟩
   rw [Set.eq_univ_of_forall every, measure_univ] at hF
   exact (lt_irrefl _ hF)
+
+/-!
+We return to the role of the query. A fixed list of directions suffices if it represents all the required differences.
+-/
+
+section
+
+open ContinuousLinearMap
+
+variable {Ω : Type*} {m d : Nat}
+
+/-!
+
+## Counting directions and fixing the query
+
+**Lemma 11.12 · Row units.** Divide each inner product by the square root of the positive row count m, then sum the squares. The result is the sketch energy defined in this chapter.
+
+**Proof.** Each squared denominator is m since m is nonnegative. Distribute division by m over the finite sum. A positive row count makes the normalization a division by a nonzero number. □
+-/
+
+theorem cfEnergyRows (hm : 0 < m)
+    (row : Fin m → Ω → EuclideanSpace ℝ (Fin d))
+    (v : EuclideanSpace ℝ (Fin d)) (ω : Ω) :
+    (∑ i, (innerSL ℝ v (row i ω) / Real.sqrt (m : ℝ))^2) =
+      cfSketchEnergy row v ω := by
+  have pos : 0 < (m : ℝ) := by exact_mod_cast hm
+  simp only [cfSketchEnergy,div_pow,Real.sq_sqrt pos.le,Finset.sum_div]
+
+/-!
+
+**Lemma 11.13 · One representative covers the whole line.** Fix a realization of all rows. If the relative squared error bound holds at v, it holds at every real multiple of v, including zero and negative multiples.
+
+**Proof.** Every inner product acquires the factor c. Both energies therefore acquire the factor c squared, as does their absolute difference. Multiply the original inequality by that nonnegative number. No cancellation of c is necessary. □
+-/
+
+theorem cfWholeLine (row : Fin m → Ω → EuclideanSpace ℝ (Fin d))
+    (v : EuclideanSpace ℝ (Fin d)) (ω : Ω) (e c : ℝ)
+    (h : |cfSketchEnergy row v ω - ‖v‖^2| ≤ e*‖v‖^2) :
+    |cfSketchEnergy row (c • v) ω - ‖c • v‖^2| ≤ e*‖c • v‖^2 := by
+  have scale : cfSketchEnergy row (c • v) ω = c^2 * cfSketchEnergy row v ω := by
+    simp only [cfSketchEnergy,map_smul,smul_apply,smul_eq_mul,mul_pow,
+      ← Finset.mul_sum,mul_div_assoc]
+  rw [scale,norm_smul,Real.norm_eq_abs,mul_pow,sq_abs,← mul_sub,abs_mul,
+      abs_of_nonneg (sq_nonneg c),mul_left_comm e]
+  exact mul_le_mul_of_nonneg_left h (sq_nonneg c)
+
+/-!
+
+**Theorem 11.14 · A risk bound by the number of tested lines.** Take any family of vectors, possibly infinite, each of which is a multiple of one of r fixed representatives. For the Gaussian rows of Lemma 11.8, the probability of any relative squared error exceeding e is at most 2r exp(−me²/8) for zero less than e less than one. For an uncountable test family the measure on the left may be read as outer measure.
+
+**Proof.** If the estimate holds on every representative, Lemma 11.13 gives it everywhere in the family. Hence the bad event is contained in the finite union of the representative failures. Lemma 11.8 bounds the measure of each by twice the exponential. Sum these bounds. Neither distinctness nor independence of the tested directions is required. □
+-/
+
+theorem cfLineBudget [MeasurableSpace Ω] {μ : Measure Ω}
+    {I : Type*} {r : Nat} (hm : 0 < m)
+    (row : Fin m → Ω → EuclideanSpace ℝ (Fin d))
+    (meas : ∀ i, Measurable (row i))
+    (independent : iIndepFun row μ)
+    (law : ∀ i, HasLaw (row i) (stdGaussian _) μ)
+    (v : I → EuclideanSpace ℝ (Fin d))
+    (u : Fin r → EuclideanSpace ℝ (Fin d))
+    (cover : ∀ i, ∃ j, ∃ c : ℝ, v i = c • u j)
+    (e : ℝ) (he : 0 < e) (hlt : e < 1) :
+    μ {ω | ∃ i, e*‖v i‖^2 <
+        |cfSketchEnergy row (v i) ω - ‖v i‖^2|} ≤
+      (r : ENNReal) * (2 * ENNReal.ofReal (Real.exp (-(m:ℝ)*e^2/8))) := by
+  let fail := fun j => {ω | e*‖u j‖^2 <
+    |cfSketchEnergy row (u j) ω - ‖u j‖^2|}
+  refine (measure_mono (t := ⋃ j, fail j) ?_).trans ?_
+  · rintro ω ⟨i,bad⟩
+    obtain ⟨j,c,eq⟩ := cover i
+    apply Set.mem_iUnion.mpr
+    refine ⟨j,?_⟩
+    change e*‖u j‖^2 < |cfSketchEnergy row (u j) ω - ‖u j‖^2|
+    apply lt_of_not_ge
+    intro safe
+    rw [eq] at bad
+    exact bad.not_ge (cfWholeLine row (u j) ω e c safe)
+  · refine (measure_iUnion_fintype_le μ fail).trans ?_
+    refine (Finset.sum_le_sum (s := Finset.univ) fun j _ =>
+      cfGaussianRelative hm row meas independent law (u j) e he hlt).trans_eq ?_
+    rw [Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+
+/-!
+
+**Corollary 11.15 · A query chosen before sampling.** For one fixed query and N fixed candidates, the same failure bound holds with r equal to N for the distances from that query alone.
+
+**Proof.** Take the N differences as representatives. Each is its own multiple with coefficient one, even when the query equals a candidate. Theorem 11.14 applies. This argument does not select the query after the rows are known. □
+-/
+
+theorem cfQueryOnly [MeasurableSpace Ω] {μ : Measure Ω}
+    {N : Nat} (hm : 0 < m)
+    (row : Fin m → Ω → EuclideanSpace ℝ (Fin d))
+    (meas : ∀ i, Measurable (row i))
+    (independent : iIndepFun row μ)
+    (law : ∀ i, HasLaw (row i) (stdGaussian _) μ)
+    (v : Fin N → EuclideanSpace ℝ (Fin d))
+    (y : EuclideanSpace ℝ (Fin d))
+    (e : ℝ) (he : 0 < e) (hlt : e < 1) :
+    μ {ω | ∃ i, e*‖v i-y‖^2 <
+        |cfSketchEnergy row (v i-y) ω - ‖v i-y‖^2|} ≤
+      (N : ENNReal) * (2 * ENNReal.ofReal (Real.exp (-(m:ℝ)*e^2/8))) :=
+  cfLineBudget hm row meas independent law (fun i => v i-y)
+    (fun i => v i-y) (fun i => ⟨i,1,(one_smul ℝ _).symm⟩) e he hlt
+
+end
+
+section
+
+
+noncomputable def cfFirstWins (a b : ℝ) : Bool := decide (a < b)
+
+noncomputable def cfPlanarCost (u : ℝ × ℝ) := u.1^2 + u.2^2
+
+/-!
+## A borderline margin
+
+**Counterexample 11.16 · A tie for an actual linear map.** Use the origin as query. The two candidates are (1,0) and (0,2). There is a linear map of the real plane that preserves the squared length of every vector to relative tolerance three fifths and for which the rule “take the first candidate only on a strict win” changes its answer. The two margin endpoints in Lemma 11.3 coincide.
+
+**Proof.** Multiply the first coordinate by the square root of 8/5 and the second by the square root of 2/5. Squared length in these coordinates is the sum of the two squared entries. The new sum is a weighted sum with both weights between 2/5 and 8/5. This checks the band even on the difference between the candidates. The original costs are one and four, so the first candidate wins. The two new costs both equal 8/5, which is the upper endpoint for the first and the lower endpoint for the second. The stated rule chooses the second. □
+-/
+
+theorem cfWrongTie :
+    ∃ S : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ),
+      (∀ u, (1-3/5)*cfPlanarCost u ≤ cfPlanarCost (S u) ∧
+        cfPlanarCost (S u) ≤ (1+3/5)*cfPlanarCost u) ∧
+      let x : ℝ × ℝ := (1,0)
+      let y : ℝ × ℝ := (0,2)
+      (1+3/5)*cfPlanarCost x = (1-3/5)*cfPlanarCost y ∧
+      cfPlanarCost (S x) = cfPlanarCost (S y) ∧
+      cfFirstWins (cfPlanarCost x) (cfPlanarCost y) = true ∧
+      cfFirstWins (cfPlanarCost (S x)) (cfPlanarCost (S y)) = false := by
+  let S : (ℝ × ℝ) →ₗ[ℝ] (ℝ × ℝ) :=
+    { toFun := fun u => (Real.sqrt (8/5) * u.1, Real.sqrt (2/5) * u.2)
+      map_add' := by intro u v; simp [mul_add]
+      map_smul' := by intro c u; simp [mul_left_comm] }
+  have eq (u : ℝ × ℝ) : cfPlanarCost (S u) = (8/5)*u.1^2 + (2/5)*u.2^2 := by
+    change (Real.sqrt (8/5)*u.1)^2 + (Real.sqrt (2/5)*u.2)^2 = _
+    rw [mul_pow,mul_pow,Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 8/5),
+      Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2/5)]
+  refine ⟨S,?_,?_⟩
+  · intro u
+    rw [eq]
+    unfold cfPlanarCost
+    constructor <;> linarith only [sq_nonneg u.1,sq_nonneg u.2]
+  · intro x y
+    rw [eq,eq]
+    norm_num [cfFirstWins,cfPlanarCost,x,y]
+
+end
 
 /-!
 # 12. From a finite net to an entire sphere
@@ -20212,6 +20633,179 @@ theorem rfGaussianScaled (A : X →L[ℝ] Y) (q : Nat)
 end
 
 /-!
+We now count the terms that actually contribute to the power bound.
+-/
+
+section
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+
+/-!
+
+## Counting the nonzero terms
+
+**Lemma 35.33 · How many terms can contribute?** Use zero-based indices for the singular values of a finite-dimensional real linear map A of rank ρ. Skip the first k entries and read the next m, extending by zeros if necessary. The entry at offset i is positive exactly when i is less than ρ−k, with subtraction in the natural numbers. At every positive integer order h the normalized tail over the m slots is unchanged if we stop at the smaller of m and ρ−k.
+
+**Proof.** The positive singular values occupy the initial segment ending just before ρ. Subtracting k gives the first assertion, including the case ρ ≤ k. In the sum over all m offsets, an omitted term has offset at least ρ−k and hence zero numerator. Its exponent is positive, so adding it changes nothing. □
+-/
+
+theorem rfTailSupport (A : X →ₗ[ℝ] Y) (k m h : Nat)
+    (hh : 0 < h) (σ : ℝ) :
+    let r := Module.finrank ℝ A.range - k
+    (∀ i : Nat, 0 < A.singularValues (k+i) ↔ i < r) ∧
+    rfNormalizedTail (fun i : Fin m => A.singularValues (k+i.val)) σ h =
+      ∑ i ∈ Finset.range (min m r), (A.singularValues (k+i) / σ)^(2*h) := by
+  intro r
+  constructor
+  · intro i
+    rw [A.singularValues_pos_iff_lt_finrank_range]
+    unfold r
+    omega
+  · unfold rfNormalizedTail
+    have e := Fin.sum_univ_eq_sum_range
+      (fun i => (A.singularValues (k+i) / σ)^(2*h)) m
+    refine e.trans ?_
+    symm
+    apply Finset.sum_subset (Finset.range_mono (Nat.min_le_left m r))
+    intro i hi out
+    rw [Finset.mem_range] at hi out
+    have hz : Module.finrank ℝ A.range ≤ k+i := by unfold r at out; omega
+    rw [A.singularValues_eq_zero_iff_le_finrank_range.mpr hz,
+      zero_div,zero_pow (by omega)]
+
+/-!
+
+**Theorem 35.34 · Rank in place of storage.** Let σ be the first retained tail value, the singular value at index k. Suppose it is positive, m is nonzero and h is a positive integer. The normalized tail is between one and the smaller of m and ρ−k. The upper bound by ρ−k is independent of the number of padded zeros.
+
+**Proof.** By Lemma 35.33 the shorter sum starts at offset zero because k is below the rank. The first quotient is one and all remaining powers are nonnegative. On the other hand singular values are nonincreasing, so every quotient is at most one. The sum cannot exceed its number of terms. □
+-/
+
+theorem rfRankTail (A : X →ₗ[ℝ] Y) (k m h : Nat)
+    (pos : 0 < A.singularValues k) (hm : 0 < m) (hh : 0 < h) :
+    let r := Module.finrank ℝ A.range - k
+    let s := rfNormalizedTail (fun i : Fin m => A.singularValues (k+i.val))
+      (A.singularValues k) h
+    1 ≤ s ∧ s ≤ (min m r : Nat) ∧ s ≤ r := by
+  intro r s
+  have hr : 0 < r := Nat.sub_pos_of_lt
+    (A.singularValues_pos_iff_lt_finrank_range.mp pos)
+  let f := fun i => A.singularValues (k+i) / A.singularValues k
+  have e : s = ∑ i ∈ Finset.range (min m r), (f i)^(2*h) :=
+    (rfTailSupport A k m h hh _).2
+  have lo (i) : 0 ≤ f i := div_nonneg (A.singularValues_nonneg _) pos.le
+  have hi (i) : f i ≤ 1 := (div_le_one pos).mpr
+    (A.singularValues_antitone (Nat.le_add_right k i))
+  have cap : s ≤ (min m r : Nat) := by
+    rw [e]
+    calc
+      _ ≤ ∑ _i ∈ Finset.range (min m r), (1:ℝ) :=
+        Finset.sum_le_sum (fun i _ => pow_le_one₀ (lo i) (hi i))
+      _ = _ := by simp
+  refine ⟨?_,cap,cap.trans (by exact_mod_cast Nat.min_le_right m r)⟩
+  have hz : f 0 = 1 := div_self pos.ne'
+  rw [e]
+  have z : 0 ∈ Finset.range (min m r) := Finset.mem_range.mpr (lt_min hm hr)
+  simpa only [hz,one_pow] using
+    (Finset.single_le_sum (f := fun i => (f i)^(2*h))
+      (fun i _ => pow_nonneg (lo i) _) z)
+
+/-!
+
+**Counterexample 35.35 · Why exclude order zero?** A tail with values one and zero has one positive entry. Normalize at one. Its order-zero sum is two, while its order-one sum is one.
+
+**Proof.** Both zeroth powers are one, even for the zero entry. At order one we sum the squares and the second term vanishes. □
+-/
+
+theorem rfOrderZero :
+    let s := fun i : Fin 2 => if i = 0 then (1:ℝ) else 0
+    rfNormalizedTail s 1 0 = 2 ∧ rfNormalizedTail s 1 1 = 1 := by
+  norm_num [rfNormalizedTail,Fin.sum_univ_two]
+
+end
+
+section
+
+open ContinuousLinearMap
+open scoped InnerProductSpace
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+    [MeasurableSpace X] [BorelSpace X]
+    [MeasurableSpace Y] [BorelSpace Y]
+    {n m : Nat}
+
+/-!
+
+**Corollary 35.36 · An estimate using only rank and scale.** Take the Gaussian experiment of Theorem 35.29 with k = n+1, p ≥ 2 and a nonempty trailing block. Use the actual ordered singular values beyond the first k as the trailing lengths. If the first of them has positive value σ and A has rank ρ, the expected spectral error is at most σ times the 2h-th root of 1 + k(ρ−k)/(p−1), where h = 2q+1.
+
+**Proof.** The singular values at trailing positions do not exceed σ by monotonicity. Apply Corollary 35.32 at this scale. Theorem 35.34 bounds the normalized tail at order h by ρ−k. The coefficient k/(p−1) is nonnegative, as is the reciprocal exponent, so the replacement preserves the upper bound. □
+-/
+
+theorem rfGaussianRank (A : X →L[ℝ] Y) (q : Nat)
+    (b : OrthonormalBasis (Fin (n+1) ⊕ Fin m) ℝ X) (s : Fin m → ℝ)
+    (eig : ∀ i, adjoint A (A (b (Sum.inr i))) = (s i)^2 • b (Sum.inr i))
+    (orth : ∀ i j, i ≠ j → ⟪A (b (Sum.inr i)),A (b (Sum.inr j))⟫_ℝ = 0)
+    (size : ∀ i, ‖A (b (Sum.inr i))‖ = s i)
+    (order : ∀ i, s i = A.toLinearMap.singularValues (n+1+i.val))
+    (pos : 0 < A.toLinearMap.singularValues (n+1)) (hm : 0 < m)
+    (p : Nat) (hp : 1 < p) :
+    let h := 2*q+1
+    let μ := Measure.pi fun _ : Fin (n+1+p) => stdGaussian X
+    let w := ((n:ℝ)+1)/(p-1:ℝ)
+    let σ := A.toLinearMap.singularValues (n+1)
+    let r := Module.finrank ℝ A.toLinearMap.range - (n+1)
+    let F := fun Ω : Fin (n+1+p) → X => ‖(rfSampleComplement (rfFiltered A q) Ω).comp A‖
+    (∫ Ω, F Ω ∂μ) ≤ σ * (1 + (r:ℝ) * w)^(((2*h:Nat):ℝ)⁻¹) := by
+  intro h μ w σ r F
+  have hi (i) : s i ≤ σ := by
+    rw [order]
+    exact A.toLinearMap.singularValues_antitone (Nat.le_add_right _ _)
+  have hp' : (1:ℝ) < p := by exact_mod_cast hp
+  have hw : 0 ≤ w := div_nonneg (by positivity) (sub_nonneg.mpr hp'.le)
+  have lo (i) : 0 ≤ s i := (norm_nonneg _).trans_eq (size i)
+  have hh : 0 < h := Nat.succ_pos _
+  have small : rfNormalizedTail s σ h ≤ (r:ℝ) := by
+    rw [funext order]
+    exact (rfRankTail A.toLinearMap (n+1) m h pos hm hh).2.2
+  have lower := (rfTailContracts s σ pos lo hi (h := h) (g := h) le_rfl).1
+  refine (rfGaussianScaled A q b s eig orth size pos hi p hp).trans ?_
+  apply mul_le_mul_of_nonneg_left _ pos.le
+  exact Real.rpow_le_rpow (by positivity)
+    (add_le_add_right (mul_le_mul_of_nonneg_right small hw) _) (by positivity)
+
+/-!
+
+**Exercise 35.37 · Choosing the number of passes. ★★** Suppose k = 6, ρ = 21 and p = 4. With only the information in Corollary 35.36, find the least q for which its factor is at most two. Count all block products including extraction.
+
+**First hint.** Raise the target to an integer power before comparing. Keep k and ρ−k in separate factors. **Second hint.** At q = 0 the comparison is with four. At q = 1 it is with sixty-four.
+
+**Solution.** The expression under the root is 1 + 6·15/3 = 31. Its square root exceeds two. Its sixth root is below two since 31 < 64. One round therefore suffices and is necessary for this certificate. The initial block, two products in that round and the final extraction cost four products in total. □
+-/
+
+theorem rfRankPasses :
+    let f : ℝ := 1 + (21-6) * (6/(4-1))
+    f = 31 ∧ (∀ q : Nat, f ≤ 2^(2*(2*q+1)) ↔ 1 ≤ q) ∧
+      (2*1+2 : Nat) = 4 := by
+  intro f
+  have val : f = 31 := by norm_num [f]
+  refine ⟨val,?_,rfl⟩
+  intro q
+  cases q with
+  | zero => norm_num [f]
+  | succ q =>
+    refine iff_of_true ?_ (Nat.succ_pos _)
+    calc
+      f ≤ (2:ℝ)^6 := by norm_num [f]
+      _ ≤ _ := pow_le_pow_right₀ (by norm_num) (by omega)
+
+end
+
+/-!
 # 36. Keeping the Krylov history
 
 Power iteration keeps the last block. Suppose instead that we keep every block through round q. The resulting space K is the span of AΩ, (AAᵀ)AΩ and all subsequent powers through q. We may now analyze the output using any polynomial of degree at most q applied to AAᵀ before AΩ. No such polynomial has to be chosen in the implementation. The span already contains its output.
@@ -21251,7 +21845,7 @@ Take a basis Q with r columns, r ≥ k, and let B = QᵀA. Let Bₖ be its trunc
 
 ‖(I−P)A‖² in Frobenius norm + ‖B−Bₖ‖² in Frobenius norm.
 
-The second term is the sum of the squared singular values of B after k. Chapter 31 gives this orthogonal splitting for every candidate QC. Since Q is injective, the rank restriction on QC is exactly the same restriction on C. The Eckart–Young theorem in Frobenius norm now proves optimality among all such candidates. If the sample has rank less than k, there is no further truncation error and any missing singular triples can be assigned zero coefficients.
+The second term is the sum of the squared singular values of B after k. Chapter 31 gives this orthogonal splitting for every candidate QC. Since Q is injective, the rank restriction on QC is exactly the same restriction on C. The Eckart–Young theorem in Frobenius norm now proves optimality among all such candidates. If the sample has rank less than k, there is no further truncation error and any missing singular triples can be assigned zero coefficients. Theorems 37.9 and 37.11 give the minimizers. Corollary 37.12 covers the smaller space.
 
 Let Aₖ denote an optimal rank k truncation of A. The candidate PAₖ has columns in the sampled space and rank at most k. Its residual is A−Aₖ plus (I−P)Aₖ. These two terms have orthogonal right supports, so their Frobenius inner product vanishes. We conclude that the squared error of X is at most T plus the squared norm of (I−P)Aₖ in Frobenius norm. This last term measures how poorly the range captures just the leading part.
 -/
@@ -21273,7 +21867,7 @@ theorem rfCompare (miss tail alt t leak : Nat) (h : tail ≤ alt)
 /-!
 ## A sharper trial matrix
 
-When the range contains the original sample AΩ, Chapter 32 offers a second candidate. Use the matrix YHV₁ᵀ. Its rank is at most k because H has k columns. Its squared Frobenius error is exactly T + ‖Σ₂ZH‖² in Frobenius norm. Thus the entire Gaussian bound from Chapter 33 holds for QBₖ itself. This argument also works if the basis covers a larger Krylov space containing that original sample. One may use the simpler trial in the proof even when the implementation chose a larger space.
+When the range contains the original sample AΩ, Chapter 32 offers a second candidate. Use the matrix YHV₁ᵀ. Its rank is at most k because H has k columns. Its squared Frobenius error is exactly T + ‖Σ₂ZH‖² in Frobenius norm. Thus the entire Gaussian bound from Chapter 33 holds for QBₖ itself. This argument also works if the basis covers a larger Krylov space containing that original sample. One may use the simpler trial in the proof even when the implementation chose a larger space. Theorem 37.17 controls the optimal value for any measurable list spanning such an enlarged space almost surely.
 
 For spectral norm a basic alternative uses the orthogonality of output errors in the range splitting for X. For every unit input the squared residual is at most the squared spectral projection error plus the square of the next singular value of B. The latter is at most σₖ₊₁² because Qᵀ is a contraction and QᵀAₖ is an admissible low rank approximation. The two maxima can occur on different input vectors. This reasoning permits a factor near √2 even when the projection compares well with the optimal rank k residual. It cannot establish an arbitrarily sharp spectral guarantee by itself.
 
@@ -21330,6 +21924,649 @@ theorem rfBudgetChoice :
     81+64+30 < 200 ∧ 81+64+25+30 = 200 ∧
     81+64+25+9+21 = 200 := by
   decide
+
+/-!
+To justify the optimality and the expectation claims we need both the full singular value comparison and a measurable minimum.
+-/
+
+section
+
+open scoped InnerProductSpace
+
+/-!
+
+## A lower bound against every short competitor
+
+**Lemma 37.5 · Placing a fixed amount of weight.** Suppose a finite set S of indices contains the entries of a list a below a nonnegative threshold c, with ties distributed arbitrarily. Thus a is at most c inside S and at least c outside it. Give each index a weight between zero and one. If the total weight is at least the size of S, then the weighted sum of a is at least the sum of a over S.
+
+**Proof.** Subtract c from every entry. On S multiplication by a weight at most one can only raise a nonpositive entry. Outside S each weighted entry is nonnegative. Now restore the offset. On the weighted side this adds at least as much as it adds on the side indexed by S. □
+-/
+
+theorem rfLowestWeights {I : Type} [Fintype I] (S : Finset I)
+    (a w : I → ℝ) (c : ℝ) (hc : 0 ≤ c)
+    (below : ∀ i ∈ S, a i ≤ c) (above : ∀ i ∉ S, c ≤ a i)
+    (lo : ∀ i, 0 ≤ w i) (hi : ∀ i, w i ≤ 1)
+    (mass : (S.card : ℝ) ≤ ∑ i, w i) :
+    ∑ i ∈ S, a i ≤ ∑ i, a i * w i := by
+  classical
+  have shift : ∑ i ∈ S, (a i - c) ≤ ∑ i, (a i - c) * w i := by
+    calc
+      _ ≤ ∑ i ∈ S, (a i - c) * w i := by
+        apply Finset.sum_le_sum
+        intro i h
+        nlinarith [mul_nonneg (sub_nonneg.mpr (below i h)) (sub_nonneg.mpr (hi i))]
+      _ ≤ _ := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ S)
+        (fun i _ h => mul_nonneg (sub_nonneg.mpr (above i h)) (lo i))
+  simp only [sub_mul,Finset.sum_sub_distrib,Finset.sum_const,nsmul_eq_mul,
+    ← Finset.mul_sum] at shift
+  nlinarith [mul_le_mul_of_nonneg_left mass hc]
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+
+/-!
+
+**Proposition 37.6 · Energy on a family of test vectors.** Fix an orthonormal family u of m inputs. For each right singular axis of A sum the squares of its inner products with the members of u. Each resulting weight belongs to the unit interval, the weights sum to m, and weighting the squared singular values gives the sum of the squared lengths of the images of u under A.
+
+**Proof.** Bessel bounds each weight by the squared length of its axis, which is one. Interchanging the two finite sums and using the complete right singular basis gives one for each member of u. The energy identity follows by summing Theorem 3.6 over u and reversing the order once more. □
+-/
+
+theorem rfTestMass (A : X →ₗ[ℝ] Y) {J : Type} [Fintype J]
+    (u : J → X) (hu : Orthonormal ℝ u) :
+    let v := cfRightBasis A
+    let w := fun i => ∑ j, ⟪v i,u j⟫_ℝ^2
+    (∀ i, 0 ≤ w i) ∧ (∀ i, w i ≤ 1) ∧
+    (∑ i, w i) = (Fintype.card J : ℝ) ∧
+    ∑ j, ‖A (u j)‖^2 = ∑ i, A.singularValues (Fin.val i) ^ 2 * w i := by
+  intro v w
+  refine ⟨fun i => Finset.sum_nonneg (fun _ _ => sq_nonneg _),?_,?_,?_⟩
+  · intro i
+    have e := hu.sum_inner_products_le (s := Finset.univ) (v i)
+    simpa only [w,Real.norm_eq_abs,sq_abs,real_inner_comm (u _),
+      v.norm_eq_one,one_pow] using e
+  · unfold w
+    rw [Finset.sum_comm]
+    simp_rw [v.sum_sq_inner_right,hu.norm_eq_one,one_pow]
+    simp
+  · simp_rw [cfImageEnergy A]
+    rw [Finset.sum_comm]
+    simp only [w,v,Finset.mul_sum]
+
+end
+
+section
+
+open scoped InnerProductSpace
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+
+
+noncomputable def rfTotalSq (A : X →ₗ[ℝ] Y) :=
+  ∑ i : Fin (Module.finrank ℝ X), A.singularValues i ^ 2
+
+/-!
+**Lemma 37.7 · A partial frame can only lower the energy.** The squared Frobenius norm is the sum of all squared singular values, including zeros up to the input dimension. The sum of squared lengths on an orthonormal family is at most this norm squared. On a complete orthonormal basis equality holds.
+
+**Proof.** Each squared singular value in Proposition 37.6 is multiplied by a number between zero and one. For a complete basis Parseval makes each weight one. Thus this formula agrees with summing squared column lengths in any orthonormal coordinates. □
+-/
+
+theorem rfPartialEnergy (A : X →ₗ[ℝ] Y) {J : Type} [Fintype J] :
+    (∀ u : J → X, Orthonormal ℝ u → ∑ j, ‖A (u j)‖^2 ≤ rfTotalSq A) ∧
+    ∀ b : OrthonormalBasis J ℝ X, ∑ j, ‖A (b j)‖^2 = rfTotalSq A := by
+  constructor
+  · intro u hu
+    obtain ⟨_,cap,_,e⟩ := rfTestMass A u hu
+    rw [e]
+    exact Finset.sum_le_sum (fun i _ =>
+      mul_le_of_le_one_right (sq_nonneg _) (cap i))
+  · intro b
+    rw [(rfTestMass A b b.orthonormal).2.2.2]
+    simp only [b.sum_sq_inner_left,(cfRightBasis A).norm_eq_one,one_pow,mul_one,
+      rfTotalSq]
+
+/-!
+
+**Theorem 37.8 · A lower bound for every rank constraint.** Let k be smaller than the input dimension d. For any map C with rank at most k the squared Frobenius error of approximating A by C is at least the sum of the squared singular values of A from zero-based index k through index d−1. No rank or gap condition on A is required.
+
+**Proof.** Choose an orthonormal basis of the kernel of C inside the input space. By rank and nullity this family has at least d−k members. On this family A−C agrees with A. Apply Proposition 37.6 to A. The weights have total mass at least d−k and each is at most one. Use Lemma 37.5 at the squared singular value with index k. This bounds the energy on the family below by the required tail. Lemma 37.7 applied to A−C bounds the same energy above by the full error. □
+-/
+
+theorem rfShortLower (A C : X →ₗ[ℝ] Y) (k : Fin (Module.finrank ℝ X))
+    (short : Module.finrank ℝ C.range ≤ k.val) :
+    ∑ i ∈ Finset.Ici k, A.singularValues i ^ 2 ≤ rfTotalSq (A-C) := by
+  let J := Fin (Module.finrank ℝ C.ker)
+  let b := stdOrthonormalBasis ℝ C.ker
+  let u := fun j : J => (b j : X)
+  have hu : Orthonormal ℝ u := by
+    rw [orthonormal_iff_ite]
+    intro i j
+    exact (orthonormal_iff_ite.mp b.orthonormal) i j
+  let w := fun i => ∑ j, ⟪cfRightBasis A i,u j⟫_ℝ^2
+  obtain ⟨lo,hi,total,energy⟩ := rfTestMass A u hu
+  have dimension : ((Finset.Ici k).card : ℝ) ≤ ∑ i, w i := by
+    change ((Finset.Ici k).card : ℝ) ≤
+      ∑ i, ∑ j, ⟪cfRightBasis A i,u j⟫_ℝ^2
+    rw [total]
+    have rn := C.finrank_range_add_finrank_ker
+    have d : (Finset.Ici k).card ≤ Fintype.card J := by
+      rw [Fin.card_Ici]
+      unfold J
+      rw [Fintype.card_fin]
+      omega
+    exact_mod_cast d
+  calc
+    _ ≤ ∑ i, A.singularValues (Fin.val i)^2 * w i := by
+      apply rfLowestWeights (Finset.Ici k)
+        (fun i => A.singularValues i ^ 2) w (A.singularValues k ^ 2)
+        (sq_nonneg _) _ _ lo hi dimension
+      · intro i h
+        have ge : k ≤ i := Finset.mem_Ici.mp h
+        exact pow_le_pow_left₀ (A.singularValues_nonneg i)
+          (A.singularValues_antitone ge) 2
+      · intro i h
+        have lt : i < k := lt_of_not_ge (mt Finset.mem_Ici.mpr h)
+        exact pow_le_pow_left₀ (A.singularValues_nonneg k)
+          (A.singularValues_antitone lt.le) 2
+    _ = ∑ j, ‖A (u j)‖^2 := energy.symm
+    _ = ∑ j, ‖(A-C) (u j)‖^2 := by
+      apply Finset.sum_congr rfl
+      intro j _
+      have kill : C (u j) = 0 := (b j).property
+      rw [LinearMap.sub_apply,kill,sub_zero]
+    _ ≤ _ := (rfPartialEnergy (A-C)).1 u hu
+
+end
+
+section
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+
+/-!
+
+## Attaining the bound
+
+**Theorem 37.9 · Truncation attains the lower bound.** For k smaller than the input dimension, choose a right singular basis of A in decreasing singular value order. There is a map C agreeing with A on the first k axes and vanishing on the remaining axes. Its rank is at most k, its squared Frobenius error is exactly the tail in Theorem 37.8 and no competitor of rank at most k improves on it.
+
+**Proof.** Prescribe the images of the basis vectors as stated. This determines a linear map. Its range lies in the span of the first k images, even if some of those images vanish. Evaluate the residual on the complete basis using Lemma 37.7. The first k terms are zero. Each remaining term is the square of its singular value. Finally apply Theorem 37.8 to any competitor. The construction chooses one minimizer and does not claim uniqueness at a repeated singular value. □
+-/
+
+theorem rfShortBest (A : X →ₗ[ℝ] Y) (k : Fin (Module.finrank ℝ X)) :
+    ∃ C : X →ₗ[ℝ] Y, Module.finrank ℝ C.range ≤ k.val ∧
+      (∀ i, C (cfRightBasis A i) =
+        if i < k then A (cfRightBasis A i) else 0) ∧
+      rfTotalSq (A-C) = ∑ i ∈ Finset.Ici k, A.singularValues i ^ 2 ∧
+      ∀ D : X →ₗ[ℝ] Y, Module.finrank ℝ D.range ≤ k.val →
+        rfTotalSq (A-C) ≤ rfTotalSq (A-D) := by
+  let v := cfRightBasis A
+  let f := fun i => if i < k then A (v i) else 0
+  let C := v.toBasis.constr ℝ f
+  have axes (i) : C (v i) = f i := v.toBasis.constr_basis ℝ f i
+  have short : Module.finrank ℝ C.range ≤ k.val := by
+    let u := fun j : Fin k.val => A (v (Fin.castLE k.isLt.le j))
+    have sub : C.range ≤ Submodule.span ℝ (Set.range u) := by
+      unfold C
+      rw [Module.Basis.constr_range]
+      apply Submodule.span_le.mpr
+      rintro _ ⟨i,rfl⟩
+      unfold f
+      split
+      · rename_i h
+        apply Submodule.subset_span
+        exact ⟨⟨i.val,h⟩,rfl⟩
+      · exact Submodule.zero_mem _
+    exact (Submodule.finrank_mono sub).trans
+      ((finrank_range_le_card (R := ℝ) u).trans (by rw [Fintype.card_fin]))
+  have cost : rfTotalSq (A-C) = ∑ i ∈ Finset.Ici k, A.singularValues i ^ 2 := by
+    rw [← (rfPartialEnergy (A-C)).2 v]
+    have same : Finset.Ici k = Finset.univ.filter (fun i => k ≤ i) := by
+      ext i
+      simp
+    rw [same,Finset.sum_filter]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [LinearMap.sub_apply,axes]
+    by_cases h : i < k
+    · simp [f,h,not_le.mpr h]
+    · have le := le_of_not_gt h
+      simp only [f,h,ite_false,le,ite_true,sub_zero]
+      rw [show ‖A (v i)‖ = A.singularValues i from (cfSingularAxes A).2.2 i]
+  exact ⟨C,short,axes,cost,fun D hd => cost.trans_le (rfShortLower A D k hd)⟩
+
+end
+
+section
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+
+/-!
+
+## Compression and lifting
+
+**Lemma 37.10 · A coordinate-free small problem.** Regard the sampled subspace S as a Euclidean space in its own right. Write J for the inclusion of S into the output space, P for orthogonal projection in that space and B for the map PA with codomain restricted to S. For every map C into S, the rank of JC equals the rank of C. Moreover the squared Frobenius error of JC as an approximation to A is the sum of the squared Frobenius norms of A−PA and B−C.
+
+**Proof.** Inclusion is a linear isomorphism between the range of C and its image, preserving dimension. Choose a complete orthonormal input basis. On each basis vector Lemma 2.8 gives two squared distances. The second can be measured in S itself since the norm on S is inherited. Sum the identities and apply Lemma 37.7 to all three maps. □
+-/
+
+theorem rfSplitShort (S : Submodule ℝ Y) (A : X →ₗ[ℝ] Y) (C : X →ₗ[ℝ] S) :
+    let B := S.orthogonalProjectionOnto.toLinearMap.comp A
+    Module.finrank ℝ (S.subtype.comp C).range = Module.finrank ℝ C.range ∧
+    rfTotalSq (A - S.subtype.comp C) =
+      rfTotalSq (A - S.subtype.comp B) + rfTotalSq (B-C) := by
+  intro B
+  constructor
+  · rw [LinearMap.range_comp,Submodule.finrank_map_subtype_eq]
+  · let b := stdOrthonormalBasis ℝ X
+    rw [← (rfPartialEnergy (A - S.subtype.comp C)).2 b,
+      ← (rfPartialEnergy (A - S.subtype.comp B)).2 b,
+      ← (rfPartialEnergy (B-C)).2 b,← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl
+    intro i _
+    have sep := cfProjectionGap S (A (b i)) (C (b i)) (C (b i)).property
+    rw [norm_sub_rev (C (b i) : Y) (S.starProjection (A (b i)))] at sep
+    exact sep
+
+/-!
+
+**Theorem 37.11 · The minimum inside the sampled space.** For k smaller than the input dimension and any sampled space S there exists a rank at most k map into S whose lift minimizes squared Frobenius error among all maps of rank at most k taking values in S. The minimum equals the projection loss plus the squared singular tail of B. The dimension of S may be smaller than k.
+
+**Proof.** Use Theorem 37.9 for B. Lift its minimizer to the full output space. By Lemma 37.10 the lift preserves rank and has the displayed error. Given any competing map D, restrict its codomain to S. Lifting this restriction recovers D, so its rank is unchanged too. Compare the two maps in S by Theorem 37.9 and add the common projection loss. □
+-/
+
+theorem rfBestInSpace (S : Submodule ℝ Y) (A : X →ₗ[ℝ] Y)
+    (k : Fin (Module.finrank ℝ X)) :
+    let B := S.orthogonalProjectionOnto.toLinearMap.comp A
+    ∃ C : X →ₗ[ℝ] S, Module.finrank ℝ (S.subtype.comp C).range ≤ k.val ∧
+      rfTotalSq (A - S.subtype.comp C) =
+        rfTotalSq (A - S.subtype.comp B) +
+          ∑ i ∈ Finset.Ici k, B.singularValues i ^ 2 ∧
+      ∀ D : X →ₗ[ℝ] Y, D.range ≤ S → Module.finrank ℝ D.range ≤ k.val →
+        rfTotalSq (A - S.subtype.comp C) ≤ rfTotalSq (A-D) := by
+  intro B
+  obtain ⟨C,rank,_,cost,best⟩ := rfShortBest B k
+  obtain ⟨lift,split⟩ := rfSplitShort S A C
+  refine ⟨C,lift.trans_le rank,split.trans (congrArg (_ + ·) cost),?_⟩
+  intro D inside small
+  let E := D.codRestrict S (fun x => inside ⟨x,rfl⟩)
+  have eq : S.subtype.comp E = D := rfl
+  obtain ⟨same,price⟩ := rfSplitShort S A E
+  rw [eq] at same price
+  rw [price,split]
+  exact add_le_add le_rfl (best E (same.symm.trans_le small))
+
+/-!
+
+**Corollary 37.12 · A sample narrower than the budget.** If S has dimension at most k, the projected map PA is admissible and optimal. No second singular value calculation is necessary.
+
+**Proof.** Its range lies in S, so its dimension is at most k. For any competitor taking values in S, restrict its codomain and apply Lemma 37.10. Dropping the nonnegative second summand gives the lower bound. This works even without restricting the competitor's rank. □
+-/
+
+theorem rfShortSpace (S : Submodule ℝ Y) (A : X →ₗ[ℝ] Y)
+    (k : Nat) (room : Module.finrank ℝ S ≤ k) :
+    let B := S.orthogonalProjectionOnto.toLinearMap.comp A
+    let P := S.subtype.comp B
+    P.range ≤ S ∧ Module.finrank ℝ P.range ≤ k ∧
+      ∀ D : X →ₗ[ℝ] Y, D.range ≤ S → rfTotalSq (A-P) ≤ rfTotalSq (A-D) := by
+  intro B P
+  have inside : P.range ≤ S := by
+    rintro _ ⟨x,rfl⟩
+    exact (B x).property
+  refine ⟨inside,(Submodule.finrank_mono inside).trans room,?_⟩
+  intro D sub
+  let E := D.codRestrict S (fun x => sub ⟨x,rfl⟩)
+  have eq : S.subtype.comp E = D := rfl
+  have split := (rfSplitShort S A E).2
+  rw [eq] at split
+  rw [split]
+  exact le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+
+end
+
+section
+
+open scoped InnerProductSpace
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+    {n m l : Nat}
+
+/-!
+
+## A trial with an exact price
+
+**Proposition 37.13 · Spend only the leading columns.** Write k = n + 1 and split an orthonormal input basis b into k leading and m trailing axes. Suppose the trailing images are pairwise orthogonal with squared lengths sᵢ². Let H be any right inverse of the leading sample block. There is a map of rank at most k taking values in the sampled span whose squared Frobenius error equals the sum of the sᵢ² plus the leakage from Chapter 33. In particular, no rank assumption on the trailing block is needed.
+
+**Proof.** Write yᵢ for the trailing images and Zᵢ for the trailing rows of the sample. Send leading axis j to its target image plus the sum of the vectors yᵢ weighted by the inner products of Hⱼ and Zᵢ. Send the remaining axes to zero and extend linearly. Proposition 33.32 puts each of the k prescribed leading images in the sampled span. Every output lies in their span, so the trial has rank at most k. On each leading axis the residual is the negative of the added vector. Lemma 33.33 computes its squared length by orthogonality. Sum first over the leading axes and then interchange the two finite sums to obtain exactly the leakage. The trailing residuals are the original images, which contribute their full squared lengths. Apply Lemma 37.7 to finish. □
+-/
+
+theorem rfShortTrial (A : X →ₗ[ℝ] Y)
+    (b : OrthonormalBasis (Fin (n+1) ⊕ Fin m) ℝ X)
+    (s : Fin m → ℝ)
+    (orth : ∀ i j, i ≠ j →
+      ⟪A (b (Sum.inr i)),A (b (Sum.inr j))⟫_ℝ = 0)
+    (size : ∀ i, ‖A (b (Sum.inr i))‖^2 = (s i)^2)
+    (Ω : Fin l → X)
+    (H : Fin (n+1) → EuclideanSpace ℝ (Fin l))
+    (right : rfIsRight (rfBlocks b Ω).1 H) :
+    ∃ D : X →ₗ[ℝ] Y, Module.finrank ℝ D.range ≤ n+1 ∧
+      D.range ≤ Submodule.span ℝ (Set.range fun t => A (Ω t)) ∧
+      rfTotalSq (A-D) = (∑ i, (s i)^2) + rfLeak s H (rfBlocks b Ω).2 := by
+  let y := fun i => A (b (Sum.inr i))
+  let Z := (rfBlocks b Ω).2
+  let u := fun j => A (b (Sum.inl j)) + ∑ i, ⟪H j,Z i⟫_ℝ • y i
+  let f : Fin (n+1) ⊕ Fin m → Y := Sum.elim u (fun _ => 0)
+  let D := b.toBasis.constr ℝ f
+  have axes (i) : D (b i) = f i := b.toBasis.constr_basis ℝ f i
+  have sub : D.range ≤ Submodule.span ℝ (Set.range u) := by
+    unfold D
+    rw [Module.Basis.constr_range]
+    apply Submodule.span_le.mpr
+    rintro _ ⟨i,rfl⟩
+    cases i with
+    | inl j => exact Submodule.subset_span (Set.mem_range_self j)
+    | inr i => exact Submodule.zero_mem _
+  refine ⟨D,(Submodule.finrank_mono sub).trans
+    ((finrank_range_le_card (R := ℝ) u).trans (by rw [Fintype.card_fin])),
+    sub.trans (Submodule.span_le.mpr ?_),?_⟩
+  · rintro _ ⟨j,rfl⟩
+    exact rfCancel A b Ω H right j
+  · have front (j) : ‖(A-D) (b (Sum.inl j))‖^2 =
+        ∑ i, (s i)^2 * ⟪H j,Z i⟫_ℝ^2 := by
+      rw [LinearMap.sub_apply,axes]
+      change ‖A (b (Sum.inl j)) - u j‖^2 = _
+      unfold u
+      rw [show ∀ x v : Y, x - (x+v) = -v from fun x v => by abel,norm_neg]
+      exact rfOrthogonalSum y s (fun i => ⟪H j,Z i⟫_ℝ) orth size
+    have back (i) : ‖(A-D) (b (Sum.inr i))‖^2 = (s i)^2 := by
+      rw [LinearMap.sub_apply,axes,show f (Sum.inr i) = 0 from rfl,sub_zero]
+      exact size i
+    rw [← (rfPartialEnergy (A-D)).2 b,Fintype.sum_sum_type,add_comm]
+    refine congrArg₂ (· + ·) (Finset.sum_congr rfl fun i _ => back i) ?_
+    simp_rw [front]
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun i _ => (Finset.mul_sum _ _ _).symm
+
+end
+
+section
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+    {l : Nat}
+
+
+noncomputable def rfFitPrice (A : X →ₗ[ℝ] Y) (k : Nat) (S : Submodule ℝ Y) :=
+  sInf {c : ℝ | ∃ D : X →ₗ[ℝ] Y, D.range ≤ S ∧
+    Module.finrank ℝ D.range ≤ k ∧ rfTotalSq (A-D) = c}
+
+/-!
+## A minimum with moving constraints
+
+Fix a target A and a budget k. For a subspace S use the infimum of all squared errors attainable by a map into S of rank at most k. Keeping the space as an argument lets us compare a sample and an enlarged search space without choosing a basis for either one.
+
+**Theorem 37.14 · Attainment for every budget.** The infimum is a minimum, including when k vanishes or exceeds the input dimension. It lies between zero and the squared Frobenius norm of A.
+
+**Proof.** For k less than the input dimension use Theorem 37.11. Otherwise every map on this input has rank within the budget. The projection of A onto S wins because every competitor pays its projection cost and an additional squared norm by Lemma 37.10. Either way the minimizing map supplies a least element, which equals the infimum. Its cost is a sum of squares. Comparing with the zero map gives the upper bound. □
+-/
+
+theorem rfFitMinimum (A : X →ₗ[ℝ] Y) (k : Nat) (S : Submodule ℝ Y) :
+    (∃ D : X →ₗ[ℝ] Y, D.range ≤ S ∧ Module.finrank ℝ D.range ≤ k ∧
+      rfTotalSq (A-D) = rfFitPrice A k S) ∧
+    (∀ D : X →ₗ[ℝ] Y, D.range ≤ S → Module.finrank ℝ D.range ≤ k →
+      rfFitPrice A k S ≤ rfTotalSq (A-D)) ∧
+    0 ≤ rfFitPrice A k S ∧ rfFitPrice A k S ≤ rfTotalSq A := by
+  have att : ∃ C : X →ₗ[ℝ] Y, C.range ≤ S ∧ Module.finrank ℝ C.range ≤ k ∧
+      ∀ D : X →ₗ[ℝ] Y, D.range ≤ S → Module.finrank ℝ D.range ≤ k →
+        rfTotalSq (A-C) ≤ rfTotalSq (A-D) := by
+    by_cases h : k < Module.finrank ℝ X
+    · obtain ⟨C,r,_,best⟩ := rfBestInSpace S A ⟨k,h⟩
+      refine ⟨S.subtype.comp C,?_,r,best⟩
+      rintro _ ⟨x,rfl⟩
+      exact (C x).property
+    let B := S.orthogonalProjectionOnto.toLinearMap.comp A
+    let P := S.subtype.comp B
+    refine ⟨P,?_,P.finrank_range_le.trans (le_of_not_gt h),?_⟩
+    · rintro _ ⟨x,rfl⟩
+      exact (B x).property
+    intro D sub _
+    let E := D.codRestrict S (fun x => sub ⟨x,rfl⟩)
+    have eq : S.subtype.comp E = D := rfl
+    have split := (rfSplitShort S A E).2
+    rw [eq] at split
+    rw [split]
+    exact le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => sq_nonneg _)
+  obtain ⟨C,sub,r,best⟩ := att
+  have eq : rfFitPrice A k S = rfTotalSq (A-C) := by
+    refine IsLeast.csInf_eq ⟨⟨C,sub,r,rfl⟩,?_⟩
+    rintro _ ⟨D,s,t,rfl⟩
+    exact best D s t
+  rw [eq]
+  refine ⟨⟨C,sub,r,rfl⟩,best,Finset.sum_nonneg fun _ _ => sq_nonneg _,?_⟩
+  simpa only [sub_zero] using best 0 (by simp)
+    (by rw [LinearMap.range_zero,finrank_bot]; exact Nat.zero_le _)
+
+/-!
+
+**Lemma 37.15 · Keep coefficients fixed when columns move.** Let z be a list of output vectors. Every map D into their span factors through the column map for z with a coefficient map of rank at most the rank of D. If we change z and keep this coefficient map, the new output map still meets the original rank budget and takes its values in the new span.
+
+**Proof.** Regard the column map as a surjection onto its range. Choose a linear right inverse there, for example by choosing lifts of a basis. Restrict D to this codomain and compose it with the right inverse. The resulting map C lifts D. Its range is a linear image of the range of D, so its dimension cannot increase. For any new columns w the range of their column map composed with C is the image of the range of C, also of no larger dimension, and lies in the span of w. This allows linearly dependent columns in both lists. □
+-/
+
+omit [FiniteDimensional ℝ Y] in
+theorem rfLiftFit (z : Fin l → Y) (D : X →ₗ[ℝ] Y)
+    (sub : D.range ≤ Submodule.span ℝ (Set.range z)) :
+    ∃ C : X →ₗ[ℝ] (Fin l → ℝ), (Fintype.linearCombination ℝ z).comp C = D ∧
+      Module.finrank ℝ C.range ≤ Module.finrank ℝ D.range ∧
+      ∀ w : Fin l → Y,
+        let F := (Fintype.linearCombination ℝ w).comp C
+        F.range ≤ Submodule.span ℝ (Set.range w) ∧
+          Module.finrank ℝ F.range ≤ Module.finrank ℝ C.range := by
+  let L := Fintype.linearCombination ℝ z
+  rw [← Fintype.range_linearCombination] at sub
+  let E := D.codRestrict L.range (fun x => sub ⟨x,rfl⟩)
+  obtain ⟨R,right⟩ := L.rangeRestrict.exists_rightInverse_of_surjective
+    L.range_rangeRestrict
+  refine ⟨R.comp E,?_,?_,?_⟩
+  · ext x
+    exact congrArg Subtype.val (LinearMap.congr_fun right (E x))
+  · have eq : L.range.subtype.comp E = D := rfl
+    have same : Module.finrank ℝ D.range = Module.finrank ℝ E.range := by
+      rw [← eq,LinearMap.range_comp,Submodule.finrank_map_subtype_eq]
+    rw [same,LinearMap.range_comp]
+    exact Submodule.finrank_map_le _ _
+  · intro w F
+    constructor
+    · rw [← Fintype.range_linearCombination]
+      rintro _ ⟨x,rfl⟩
+      exact ⟨(R.comp E) x,rfl⟩
+    · unfold F
+      rw [LinearMap.range_comp]
+      exact Submodule.finrank_map_le _ _
+
+end
+
+section
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+    {l : Nat}
+
+
+noncomputable def rfColumnPrice (A : X →ₗ[ℝ] Y) (k : Nat) (z : Fin l → Y) :=
+  rfFitPrice A k (Submodule.span ℝ (Set.range z))
+
+/-!
+**Theorem 37.16 · A measurable optimal value through rank changes.** For fixed A and k the minimum squared error in the span of a list z is upper semicontinuous in z. It is measurable for the Borel structure and integrable under any probability distribution of the list.
+
+**Proof.** Fix a threshold t and a list z at which the minimum is strictly less than t. Theorem 37.14 gives a minimizer. Lift it by Lemma 37.15 and keep its coefficients fixed. Evaluate the residual for new columns on an orthonormal basis. Its squared error is continuous in these columns, being a finite sum of squared norms of affine functions. Since at z this cost is less than t, it stays below t on a neighborhood. By Lemma 37.15 the competitor is feasible throughout that neighborhood, so the minimum stays below t there as well. This proves openness of every strict sublevel set and hence Borel measurability. The uniform bounds in Theorem 37.14 give integrability. This proof never chooses a measurable family of singular vectors. □
+-/
+
+theorem rfFitLaw [MeasurableSpace Y] [BorelSpace Y]
+    (A : X →ₗ[ℝ] Y) (k : Nat) (μ : Measure (Fin l → Y))
+    [IsProbabilityMeasure μ] :
+    UpperSemicontinuous (rfColumnPrice A k (l := l)) ∧
+    Measurable (rfColumnPrice A k (l := l)) ∧
+    Integrable (rfColumnPrice A k) μ := by
+  have up : UpperSemicontinuous (rfColumnPrice A k (l := l)) := by
+    rw [upperSemicontinuous_iff_isOpen_preimage]
+    intro t
+    apply isOpen_iff_mem_nhds.mpr
+    intro z hz
+    obtain ⟨D,s,r,pay⟩ :=
+      (rfFitMinimum A k (Submodule.span ℝ (Set.range z))).1
+    obtain ⟨C,eq,short,feas⟩ := rfLiftFit z D s
+    let F := fun w : Fin l → Y => (Fintype.linearCombination ℝ w).comp C
+    let cost := fun w => rfTotalSq (A-F w)
+    have cont : Continuous cost := by
+      let b := stdOrthonormalBasis ℝ X
+      have price (w) : cost w =
+          ∑ i, ‖A (b i) - ∑ j, C (b i) j • w j‖^2 := by
+        unfold cost
+        rw [← (rfPartialEnergy (A-F w)).2 b]
+        simp only [F,LinearMap.sub_apply,LinearMap.comp_apply,
+          Fintype.linearCombination_apply]
+      rw [funext price]
+      fun_prop
+    have low : cost z < t := by
+      change rfTotalSq (A-(Fintype.linearCombination ℝ z).comp C) < t
+      rw [eq,pay]
+      exact hz
+    have mem : cost ⁻¹' Set.Iio t ∈ nhds z :=
+      (isOpen_Iio.preimage cont).mem_nhds low
+    refine Filter.mem_of_superset mem ?_
+    intro w hw
+    obtain ⟨sub,rank⟩ := feas w
+    exact lt_of_le_of_lt ((rfFitMinimum A k _).2.1 (F w) sub
+      (rank.trans (short.trans r))) (show cost w < t from hw)
+  refine ⟨up,up.measurable,?_⟩
+  apply (integrable_const (μ := μ) (rfTotalSq A)).mono'
+    up.measurable.aestronglyMeasurable
+  apply ae_of_all
+  intro z
+  have bounds := (rfFitMinimum A k (Submodule.span ℝ (Set.range z))).2.2
+  unfold rfColumnPrice
+  rw [Real.norm_eq_abs,abs_of_nonneg bounds.1]
+  exact bounds.2
+
+end
+
+section
+
+open scoped InnerProductSpace
+
+variable {X Y : Type}
+    [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+    [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+    [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+    [MeasurableSpace X] [BorelSpace X]
+    [MeasurableSpace Y] [BorelSpace Y]
+    {n m r : Nat}
+
+/-!
+
+## The Gaussian estimate after truncation
+
+**Theorem 37.17 · An enlarged space and a fixed rank budget.** Split a fixed orthonormal basis into k = n + 1 leading vectors and m trailing vectors. Suppose the trailing images under A are pairwise orthogonal and have squared lengths sᵢ² with sum T. Draw k + p independent standard Gaussian input vectors, where p exceeds one. A measurable list W of output vectors may depend on all these draws. Assume its span almost surely contains the sampled images. The minimum squared Frobenius error at rank at most k inside this span is integrable. Its expectation is at most (1 + k/(p − 1))T.
+
+**Proof.** By Theorem 37.16 the optimum is integrable under the law of W, hence also when evaluated on the original draws. In the chosen basis Theorem 33.30 gives the leading and trailing blocks their product Gaussian law. In its first marginal, Theorem 33.23 supplies a right inverse almost surely. Intersect this event with the event of span inclusion. The trial of Proposition 37.13 is feasible on this intersection and its cost is exactly T plus leakage. By Theorem 37.14 the minimum cannot be larger. Theorem 33.26 makes that leakage integrable with mean kT/(p − 1). Pull back by the block map, integrate the inequality and add T. The argument uses no independence between W and the trial. In particular W may reuse every sampled image. □
+-/
+
+theorem rfGaussianFit (A : X →ₗ[ℝ] Y)
+    (b : OrthonormalBasis (Fin (n+1) ⊕ Fin m) ℝ X)
+    (s : Fin m → ℝ)
+    (orth : ∀ i j, i ≠ j →
+      ⟪A (b (Sum.inr i)),A (b (Sum.inr j))⟫_ℝ = 0)
+    (size : ∀ i, ‖A (b (Sum.inr i))‖^2 = (s i)^2)
+    (p : Nat) (hp : 1 < p)
+    (W : (Fin (n+1+p) → X) → Fin r → Y) (mw : Measurable W)
+    (inside : ∀ᵐ Ω ∂Measure.pi (fun _ : Fin (n+1+p) => stdGaussian X),
+      Submodule.span ℝ (Set.range fun t => A (Ω t)) ≤
+        Submodule.span ℝ (Set.range (W Ω))) :
+    let μ := Measure.pi fun _ : Fin (n+1+p) => stdGaussian X
+    Integrable (rfColumnPrice A (n+1) ∘ W) μ ∧
+    (∫ Ω, rfColumnPrice A (n+1) (W Ω) ∂μ) ≤
+      (1+((n : ℝ)+1)/(p-1 : ℝ)) * (∑ i, (s i)^2) := by
+  intro μ
+  have : IsProbabilityMeasure (μ.map W) :=
+    (Measure.isProbabilityMeasure_map_iff mw.aemeasurable).mpr inferInstance
+  have hi := (rfFitLaw A (n+1) (μ.map W)).2.2.comp_measurable mw
+  let E := EuclideanSpace ℝ (Fin (n+1+p))
+  let γ := stdGaussian E
+  let ν := Measure.pi fun _ : Fin (n+1) => γ
+  let ξ := Measure.pi fun _ : Fin m => γ
+  let U := rfBlocks b (l := n+1+p)
+  let D := fun q : (Fin (n+1) → E) × (Fin m → E) =>
+    rfLeak s (rfInverse q.1) q.2
+  let T := ∑ i, (s i)^2
+  have dim : Module.finrank ℝ E = n+1+p := finrank_euclideanSpace_fin
+  have joint : MeasurePreserving U μ (ν.prod ξ) := rfBlocksLaw b (n+1+p)
+  have leading : MeasurePreserving (fun Ω => (U Ω).1) μ ν :=
+    measurePreserving_fst.comp joint
+  have right : ∀ᵐ Ω ∂μ,
+      rfIsRight (U Ω).1 (rfInverse (U Ω).1) :=
+    leading.quasiMeasurePreserving.tendsto_ae.eventually
+      ((rfInverseLaw n p dim).2.1.mono fun _ h => h.1)
+  have mean := rfLeakLaw s n p dim
+  have hd : Integrable D (ν.prod ξ) := mean.1.mpr (Or.inr hp)
+  have pull : Integrable (D ∘ U) μ :=
+    joint.integrable_comp_of_integrable hd
+  have bound : ∀ᵐ Ω ∂μ,
+      rfColumnPrice A (n+1) (W Ω) ≤ T + (D ∘ U) Ω := by
+    filter_upwards [right,inside] with Ω h sub
+    obtain ⟨C,rank,span,price⟩ :=
+      rfShortTrial A b s orth size Ω (rfInverse (U Ω).1) h
+    exact ((rfFitMinimum A (n+1) _).2.1 C (span.trans sub) rank).trans_eq price
+  have hc : Integrable (fun _ => T) μ := integrable_const _
+  refine ⟨hi,(integral_mono_ae hi (hc.add pull) bound).trans_eq ?_⟩
+  change (∫ Ω, T + (D ∘ U) Ω ∂μ) = _
+  rw [integral_add hc pull, integral_const, probReal_univ, one_smul,
+    joint.hasLaw.integral_comp hd.aestronglyMeasurable, mean.2 hp]
+  unfold T
+  ring
+
+/-!
+
+**Exercise 37.18 · ★★ · Return only k directions.** Deduce the estimate of Theorem 37.17 for the space spanned by the sampled images themselves. Justify why no condition on their linear independence occurs.
+
+**First hint.** Use the sampled images as the list W. **Second hint.** A linear map on a finite dimensional normed input space is continuous.
+
+**Solution.** Each entry is a continuous coordinate evaluation followed by the continuous map A, so the whole list is measurable. The two spans now coincide on every sample. Apply Theorem 37.17. Neither the lifting lemma nor the choice of a minimizing map requires the entries of W to form a basis. □
+-/
+
+theorem rfGaussianShort (A : X →ₗ[ℝ] Y)
+    (b : OrthonormalBasis (Fin (n+1) ⊕ Fin m) ℝ X)
+    (s : Fin m → ℝ)
+    (orth : ∀ i j, i ≠ j →
+      ⟪A (b (Sum.inr i)),A (b (Sum.inr j))⟫_ℝ = 0)
+    (size : ∀ i, ‖A (b (Sum.inr i))‖^2 = (s i)^2)
+    (p : Nat) (hp : 1 < p) :
+    let μ := Measure.pi fun _ : Fin (n+1+p) => stdGaussian X
+    let W := fun Ω : Fin (n+1+p) → X => fun t => A (Ω t)
+    Integrable (rfColumnPrice A (n+1) ∘ W) μ ∧
+    (∫ Ω, rfColumnPrice A (n+1) (W Ω) ∂μ) ≤
+      (1+((n : ℝ)+1)/(p-1 : ℝ)) * (∑ i, (s i)^2) := by
+  intro μ W
+  have mw : Measurable W := measurable_pi_iff.mpr fun t =>
+    A.continuous_of_finiteDimensional.measurable.comp (measurable_pi_apply t)
+  exact rfGaussianFit A b s orth size p hp W mw (ae_of_all _ fun _ => le_rfl)
+
+end
 
 /-!
 # 38. Principal components and ambiguous directions
@@ -22159,6 +23396,199 @@ There is also a direct route to unbiasedness. Expand the reading as a double sum
 theorem trSkew (b x y : Int) : b*x*y - b*y*x = 0 := by
   rw [Int.mul_assoc,Int.mul_assoc,Int.mul_comm x y]
   omega
+
+/-!
+A probe can have identity second moment even when its entries are strongly dependent.
+-/
+
+section
+variable {ι : Type} [Fintype ι] [DecidableEq ι]
+
+
+noncomputable def trAxisSample (i j : ι) : ℝ :=
+  if j = i then Real.sqrt (Fintype.card ι : ℝ) else 0
+
+/-!
+## A census of the coordinate probes
+
+**Proposition 46.5 · A dependent isotropic probe.** In a nonempty finite coordinate set of size n, select i uniformly. Let the ith probe have entry √n at i and zero elsewhere. Its mean outer product is the identity. Its quadratic reading on a real square matrix A is n times the selected diagonal entry, and the mean reading is the trace.
+
+**Proof.** Two different coordinates cannot both be active in one probe. The square at a fixed coordinate has one contribution n among the n choices. In the quadratic reading only the term with both indices equal to the selected coordinate survives. Sum the resulting n times the diagonal entry over the choices and divide by n. Positivity of n justifies both divisions. The calculation does not use symmetry of A.
+-/
+
+theorem trAxisCensus [Nonempty ι] (A : ι → ι → ℝ) :
+    let n := (Fintype.card ι : ℝ)
+    let z := trAxisSample (ι := ι)
+    let q := fun i => ∑ j, ∑ k, z i j * A j k * z i k
+    (∀ a b, (∑ i, z i a * z i b) / n = if a = b then 1 else 0) ∧
+    (∀ i, q i = n * A i i) ∧ (∑ i, q i) / n = ∑ i, A i i := by
+  intro n z q
+  have pos : 0 < n := by unfold n; positivity
+  have sq : Real.sqrt n * Real.sqrt n = n :=
+    Real.mul_self_sqrt pos.le
+  have one (i) : q i = n * A i i := by
+    change (∑ j, ∑ k, trAxisSample i j * A j k * trAxisSample i k) = _
+    simp only [trAxisSample,ite_mul,mul_ite,zero_mul,mul_zero,
+      Finset.sum_ite_eq',Finset.mem_univ,ite_true]
+    change Real.sqrt n * A i i * Real.sqrt n = _
+    rw [mul_right_comm,sq]
+  refine ⟨?_,one,?_⟩
+  · intro a b
+    change (∑ i, trAxisSample i a * trAxisSample i b) / n = _
+    simp only [trAxisSample,ite_mul,zero_mul,Finset.sum_ite_eq,
+      Finset.mem_univ,ite_true]
+    by_cases h : a = b
+    · subst b
+      simp only [ite_true]
+      exact (congrArg (fun x => x / n) sq).trans (div_self pos.ne')
+    · simp [h,Ne.symm h]
+  · simp_rw [one]
+    rw [← Finset.mul_sum,mul_div_cancel_left₀ _ pos.ne']
+
+/-!
+
+**Theorem 46.6 · A variance formula from the diagonal.** The variance of the coordinate reading is n times the sum of the squared diagonal entries less the square of the trace. In particular every matrix with the same diagonal has the same coordinate variance.
+
+**Proof.** Write T for the trace. At index i the centered reading is n times the ith diagonal entry minus T. Squaring and summing gives three terms. The first is n² times the sum of squares. The mixed term sums to minus twice nT², and the constant term contributes nT². Divide by the number n of equally likely indices. Each use of a diagonal entry comes from Proposition 46.5.
+-/
+
+theorem trAxisSpread [Nonempty ι] (A : ι → ι → ℝ) :
+    let n := (Fintype.card ι : ℝ)
+    let T := ∑ i, A i i
+    let q := fun i => ∑ j, ∑ k, trAxisSample i j * A j k * trAxisSample i k
+    (∑ i, (q i - T)^2) / n = n * (∑ i, (A i i)^2) - T^2 := by
+  intro n T q
+  have pos : 0 < n := by unfold n; positivity
+  have term (i : ι) :
+      (q i - T)^2 = n^2 * (A i i)^2 - (2*n*T) * A i i + T^2 := by
+    have readout : q i = n * A i i := (trAxisCensus A).2.1 i
+    rw [readout]
+    ring
+  simp_rw [term]
+  rw [Finset.sum_add_distrib,Finset.sum_sub_distrib,
+    ← Finset.mul_sum,← Finset.mul_sum,Finset.sum_const,
+    Finset.card_univ,nsmul_eq_mul]
+  change (n^2 * (∑ i, (A i i)^2) - 2*n*T*T + n*T^2) / n = _
+  apply (div_eq_iff pos.ne').mpr
+  ring
+
+/-!
+
+**Exercise 46.7 · When almost every observation vanishes. ★★** Suppose a single diagonal entry at j is b and all other diagonal entries vanish. The off-diagonal entries are arbitrary. Determine the readings and their variance for any nonempty dimension, including dimension one.
+
+**First hint.** Use the exact value of a probe before computing its mean. **Second hint.** Only one term survives in each diagonal sum of Theorem 46.6.
+
+**Solution.** The reading is nb at j and zero elsewhere. The trace is b, while the sum of the squared diagonal entries is b². Hence the variance is (n−1)b². In dimension one the only possible reading equals the trace. Increasing dimension at fixed nonzero b increases the variance even though the mean is unchanged.
+-/
+
+theorem trAxisNeedle [Nonempty ι] (A : ι → ι → ℝ) (j : ι) (b : ℝ)
+    (diag : ∀ i, A i i = if i = j then b else 0) :
+    let n := (Fintype.card ι : ℝ)
+    let q := fun i => ∑ a, ∑ c, trAxisSample i a * A a c * trAxisSample i c
+    (∀ i, q i = if i = j then n*b else 0) ∧
+    (∑ i, q i) / n = b ∧ (∑ i, (q i - b)^2) / n = (n-1)*b^2 := by
+  intro n q
+  have diagSum : ∑ i, A i i = b := by simp [diag]
+  have squares : ∑ i, (A i i)^2 = b^2 := by simp [diag,ite_pow]
+  refine ⟨?_,(trAxisCensus A).2.2.trans diagSum,?_⟩
+  · intro i
+    have readout : q i = n * A i i := (trAxisCensus A).2.1 i
+    rw [readout,diag,mul_ite,mul_zero]
+  · have h := trAxisSpread A
+    dsimp only at h
+    rw [diagSum,squares] at h
+    exact h.trans (by unfold n; ring)
+
+end
+
+section
+variable {ι : Type} [Fintype ι] [DecidableEq ι]
+
+
+noncomputable def trFittedSign (z : ι → ℝ) (i j : ι) : ℝ :=
+  (if i = j then 1 else 0) - z i * z j / (Fintype.card ι : ℝ)
+
+/-!
+## A sign vector used twice
+
+**Counterexample 46.8 · A whole missing trace.** In any positive dimension n fix a vector z with every coordinate equal to one or minus one. Put P = zzᵀ/n and B = I−P. Then P is symmetric and idempotent. The complementary matrix B kills z, so the reused sign has reading zero. Yet the trace of B is n−1. For n greater than one the two quantities differ for every possible initial sign vector.
+
+**Proof.** The sum of the coordinate squares of z is n. The inner sum in a product of two entries of P contributes exactly that factor, canceling one of the two denominators. Symmetry follows by commuting two scalars. Each entry of Pz is the corresponding entry of z. Subtracting from the identity gives Bz equal to zero. On the diagonal of B each entry is one minus 1/n. Adding n such terms proves the trace claim. All of these equalities hold after fixing the observed vector, with no averaging.
+-/
+
+theorem trFittedBlind [Nonempty ι] (z : ι → ℝ) (hz : ∀ i, (z i)^2 = 1) :
+    let n := (Fintype.card ι : ℝ)
+    let P := fun i j => z i * z j / n
+    let B := trFittedSign z
+    (∀ i j, P i j = P j i) ∧
+    (∀ i k, (∑ j, P i j * P j k) = P i k) ∧
+    (∀ i, (∑ j, B i j * z j) = 0) ∧
+    (∑ i, z i * (∑ j, B i j * z j)) = 0 ∧
+    (∑ i, B i i) = n - 1 := by
+  intro n P B
+  have pos : 0 < n := by unfold n; positivity
+  have kill (i) : (∑ j, B i j * z j) = 0 := by
+    have term (j) : B i j * z j = (if i = j then z j else 0) - z i / n := by
+      change ((if i = j then (1:ℝ) else 0) - z i * z j / n) * z j = _
+      rw [sub_mul,ite_mul,one_mul,zero_mul,div_mul_eq_mul_div,
+        mul_assoc,← sq,hz,mul_one]
+    simp_rw [term]
+    rw [Finset.sum_sub_distrib,Finset.sum_ite_eq,ite_eq_left (Finset.mem_univ _),
+      Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+    change z i - n * (z i / n) = 0
+    field_simp
+    ring
+  refine ⟨?_,?_,kill,?_,?_⟩
+  · intro i j
+    simp only [P,mul_comm (z i) (z j)]
+  · intro i k
+    have reduce (j) : P i j * P j k = (z i * z k / n) / n := by
+      unfold P
+      calc
+        _ = z i * z k * (z j)^2 / n / n := by ring
+        _ = _ := by rw [hz,mul_one]
+    simp_rw [reduce]
+    rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+    change n * ((z i * z k / n) / n) = z i * z k / n
+    exact mul_div_cancel₀ _ pos.ne'
+  · simp [kill]
+  · have entry (i) : B i i = 1 - 1 / n := by
+      change (if i = i then (1:ℝ) else 0) - z i * z i / n = _
+      rw [ite_eq_left rfl,← sq,hz]
+    simp_rw [entry]
+    rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+    change n * (1 - 1/n) = n - 1
+    rw [mul_sub,mul_one,mul_div_cancel₀ _ pos.ne']
+
+/-!
+
+**Exercise 46.9 · Which part of freshness is needed? ★★★** Keep the observed sign vector z fixed. Let a second probe w be drawn from a finite law with weights p. Assume that after observing z the second moments of w are still the identity. Show that its conditional mean reading on B is n−1. Would a statement about the marginal distribution alone justify this step?
+
+**First hint.** Use the second moments inside the average after the matrix is fixed. **Second hint.** Exchange the finite sum over outcomes with both coordinate sums. For the last question consider setting the second sign equal to the first.
+
+**Solution.** In the average of each term wᵢBᵢⱼwⱼ, the fitted entry is constant. The remaining weighted pair moment is one for i equal to j and zero otherwise. The result is the sum of the diagonal entries, hence n−1 by Counterexample 46.8. The moment condition already supplies every averaging identity used in the proof. If the second fair sign vector copies the first, it still has fair marginal law on the whole cube, yet its reading always vanishes. For n greater than one the marginal law cannot suffice.
+-/
+
+theorem trFittedFresh [Nonempty ι] (z : ι → ℝ) (hz : ∀ i, (z i)^2 = 1)
+    {Ω : Type} [Fintype Ω] (p : Ω → ℝ) (w : Ω → ι → ℝ)
+    (after : ∀ i j, (∑ a, p a * w a i * w a j) =
+      if i = j then 1 else 0) :
+    (∑ a, p a * (∑ i, w a i * (∑ j, trFittedSign z i j * w a j))) =
+      (Fintype.card ι : ℝ) - 1 := by
+  rw [← (trFittedBlind z hz).2.2.2.2]
+  simp only [Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [Finset.sum_comm]
+  have term (j) : (∑ a, p a * (w a i * (trFittedSign z i j * w a j))) =
+      trFittedSign z i j * (if i = j then 1 else 0) := by
+    rw [← after i j,Finset.mul_sum]
+    exact Finset.sum_congr rfl fun a _ => by ring
+  simp_rw [term]
+  simp [mul_ite]
+
+end
 
 /-!
 # 47. The price of an off-diagonal entry
@@ -23386,6 +24816,89 @@ theorem trSparseZero (w : Ω → ℝ) (x : Ω → ι → Bool)
     rcases all i j lt with hi|hj
     · simp [f,hi]
     · simp [f,hj]
+
+end
+
+/-!
+We can now finish the moment computations from Chapters 8 and 10 using the same measurement formulas.
+-/
+
+section
+
+variable {ι Ω : Type} [LinearOrder ι] [Fintype ι] [Fintype Ω]
+
+/-!
+
+## Recovering the row calculation of Chapter 8
+
+**Corollary 47.41 · Why each unordered pair carries six.** For a list of real coordinates a and a weighted sign law passing the four-way test, the fourth moment of the signed sum equals the sum of fourth powers plus six times the sum of products of squared coordinates over strictly increasing pairs.
+
+**Proof.** Write t for the sum of squares and d for the sum of fourth powers. Form the symmetric table whose entry at i and j is the square of the product of those two coordinates. The full sum is t squared. Its diagonal contributes d. The two triangles contribute the same amount P, so t squared equals d plus 2P. Corollary 47.39 gives the fourth moment as three times t squared minus twice d. Substitution leaves d plus 6P. Each unordered pair enters P once, even if the two numerical coordinates happen to be equal. □
+-/
+
+theorem trUpperFourth (w : Ω → ℝ) (x : Ω → ι → Bool)
+    (fair : trFourFair w x) (a : ι → ℝ) :
+    (∑ o, w o * (∑ i, a i * trCoordinate (x o) i)^4) =
+      (∑ i, (a i)^4) + 6 * ∑ p ∈ trUpper ι, (a p.1)^2 * (a p.2)^2 := by
+  obtain ⟨_,energy,diag⟩ := trOuterMass a
+  have split := trSplitTable (fun i j => (a i * a j)^2)
+    (fun i j => by rw [mul_comm (a i)])
+  rw [energy,diag] at split
+  simp only [mul_pow] at split
+  rw [trSparseFourth w x fair a]
+  linarith only [split]
+
+end
+
+section
+
+/-!
+
+## Checking a Gaussian row calculation
+
+**Lemma 47.42 · Differentiation at every real tilt.** For a standard normal random variable and any natural number n, the derivative of the integral of the nth power times the exponential tilt is the corresponding integral with exponent n + 1. This holds at every real tilt, including zero.
+
+**Proof.** Completing the square gives exponential integrability for every real parameter. Thus every point belongs to the interior of the integrability set. The differentiation theorem for exponentially tilted moments applies there. To see the role of the neighborhood, fix t and take a difference quotient with increment of magnitude less than one. The mean value theorem bounds its absolute integrand by the absolute value of the variable to power n + 1 times the sum of the exponentials with parameters t − 1 and t + 1. Each polynomial factor can be absorbed by one more unit of exponential decay on either half-line. This gives an integrable majorant. The pointwise derivative supplies the extra factor. The Lean proof uses the real differentiation theorem with its full interior hypothesis. □
+-/
+
+theorem trTiltStep (n : ℕ) (t : ℝ) :
+    HasDerivAt (fun u : ℝ =>
+      ∫ x, x^n * Real.exp (u*x) ∂gaussianReal 0 1)
+      (∫ x, x^(n+1) * Real.exp (t*x) ∂gaussianReal 0 1) t := by
+  have full : t ∈ interior
+      (integrableExpSet (fun x : ℝ => x) (gaussianReal 0 1)) := by simp
+  exact hasDerivAt_integral_pow_mul_exp_real full n
+
+/-!
+
+**Exercise 47.43 · ★★★ · Averaging squared Gaussian coordinates.** Under the product law of m standard normals, with m positive, find the mean and variance of the average of their squares. Relate the answer to Chapter 10.
+
+**First hint.** Use the same weight for each coordinate in Theorem 47.27. **Second hint.** The variance formula sums the squares of the weights. Keep the two powers of m until after the summation.
+
+**Solution.** Give each coordinate weight 1/m. The sum of the weights is one. The sum of their squares is m divided by m squared, or 1/m. By Theorem 47.27 the mean is one and the variance is 2/m. This also gives the square root of 2/m as the standard deviation. The positive row count justifies both cancellations. □
+-/
+
+theorem trNormalRowMean (m : ℕ) (hm : 0 < m) :
+    let μ := Measure.pi (fun _ : Fin m => gaussianReal 0 1)
+    let T := fun x : Fin m → ℝ => (∑ i, (x i)^2) / (m : ℝ)
+    (∫ x, T x ∂μ) = 1 ∧ variance T μ = 2/(m : ℝ) ∧
+      Real.sqrt (variance T μ) = Real.sqrt (2/(m : ℝ)) := by
+  intro μ T
+  have mp : 0 < (m : ℝ) := by exact_mod_cast hm
+  let a := fun _ : Fin m => (m : ℝ)⁻¹
+  have eq : T = fun x : Fin m → ℝ => ∑ i, a i * (x i)^2 := by
+    funext x
+    unfold T a
+    rw [← Finset.mul_sum,div_eq_inv_mul]
+  have first : (∑ i, a i) = 1 := by
+    simp [a,mp.ne']
+  have second : 2 * (∑ i, a i ^ 2) = 2 / (m : ℝ) := by
+    simp only [a,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+    field_simp
+  have law := trGaussianSpectrum a
+  rw [eq]
+  have result := law.2.trans second
+  exact ⟨law.1.trans first,result,congrArg Real.sqrt result⟩
 
 end
 
@@ -27686,6 +29199,288 @@ theorem trDeletedRanks :
   exact finrank_span_singleton (by simp)
 
 /-!
+Fix the readings before taking any averages. The distinction between variation across splits and variation across trials will matter.
+-/
+
+section
+variable {ι : Type} [Fintype ι] [Nonempty ι]
+
+/-!
+
+## A common error and a within-sample spread
+
+**Theorem 51.6 · Averaging all the held-out readings.** Fix the observed data. Write yᵢ for the reading obtained by reserving column i, and a for the average of these readings. For any target t the mean square error of a uniformly selected reading equals the squared error of a plus the average squared distance of the readings from a. Averaging cannot increase the error under this comparison, even if the readings use almost all the same data.
+
+**Proof.** In each deviation from t insert and subtract a. On squaring, the mixed terms sum to zero because the sum of the deviations from a is zero. The squared error of a occurs once per index. Divide by the positive count. The other term is an average of squares and is nonnegative. This calculation holds on each data set. In particular it requires no covariance assumption on the held-out readings.
+-/
+
+theorem trLeaveScatter (y : ι → ℝ) (t : ℝ) :
+    let m := (Fintype.card ι : ℝ)
+    let a := (∑ i, y i) / m
+    (∑ i, (y i - t)^2) / m =
+      (a - t)^2 + (∑ i, (y i - a)^2) / m ∧
+    (a - t)^2 ≤ (∑ i, (y i - t)^2) / m := by
+  intro m a
+  have pos : 0 < m := by unfold m; positivity
+  have zero : ∑ i, (y i - a) = 0 := by
+    rw [Finset.sum_sub_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+    change (∑ i, y i) - m * ((∑ i, y i) / m) = 0
+    rw [mul_div_cancel₀ _ pos.ne',sub_self]
+  have term (i : ι) : (y i - t)^2 =
+      (a-t)^2 + (y i - a)^2 + (2*(a-t)) * (y i - a) := by ring
+  have eq : (∑ i, (y i - t)^2) / m =
+      (a - t)^2 + (∑ i, (y i - a)^2) / m := by
+    simp_rw [term]
+    rw [Finset.sum_add_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+      zero,mul_zero,add_zero,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,
+      add_div,mul_div_cancel_left₀ _ pos.ne']
+  refine ⟨eq,?_⟩
+  rw [eq]
+  exact le_add_of_nonneg_right (div_nonneg
+    (Finset.sum_nonneg fun i _ => sq_nonneg _) pos.le)
+
+end
+
+section
+
+open MeasureTheory
+
+variable {ι Ω : Type} [Fintype ι] [Nonempty ι] [MeasurableSpace Ω]
+variable {μ : Measure Ω}
+
+/-!
+
+**Corollary 51.7 · The risk of using every split.** Let the readings now be functions on a probability space. Suppose every reading is measurable up to null sets and has integrable squared error about t. Then the squared error of the average is integrable and its expectation is at most the average of the individual risks. This comparison still holds if the individual readings are biased.
+
+**Proof.** The average of the squared errors is integrable by finite summation. Theorem 51.6 gives a pointwise upper bound on the squared error of the average. That error is measurable up to a null set if the readings are measurable up to null sets, which we require explicitly. Nonnegativity and the integrable upper bound give integrability. Integrate the comparison and exchange the finite sum and the integral. The right side is the risk of choosing one split uniformly and independently of the observations. □
+-/
+
+theorem trLeaveRisk (y : ι → Ω → ℝ) (t : ℝ)
+    (meas : ∀ i, AEStronglyMeasurable (y i) μ)
+    (finite : ∀ i, Integrable (fun ω => (y i ω - t)^2) μ) :
+    let m := (Fintype.card ι : ℝ)
+    let a := fun ω => (∑ i, y i ω) / m
+    Integrable (fun ω => (a ω - t)^2) μ ∧
+    (∫ ω, (a ω - t)^2 ∂μ) ≤ (∑ i, ∫ ω, (y i ω - t)^2 ∂μ) / m := by
+  intro m a
+  let V := fun ω => (∑ i, (y i ω - t)^2) / m
+  have iv : Integrable V μ :=
+    (integrable_finsetSum _ (fun i _ => finite i)).div_const _
+  have small (ω) : (a ω - t)^2 ≤ V ω :=
+    (trLeaveScatter (fun i => y i ω) t).2
+  have ma : AEStronglyMeasurable a μ :=
+    ((Finset.aestronglyMeasurable_fun_sum Finset.univ
+      (fun i _ => meas i)).aemeasurable.div_const m).aestronglyMeasurable
+  have good : Integrable (fun ω => (a ω - t)^2) μ := by
+    refine iv.mono' ((ma.sub aestronglyMeasurable_const).pow 2) ?_
+    apply Filter.Eventually.of_forall
+    intro ω
+    rw [Real.norm_of_nonneg (sq_nonneg _)]
+    exact small ω
+  refine ⟨good,(integral_mono good iv small).trans_eq ?_⟩
+  unfold V
+  rw [integral_div,integral_finsetSum _ (fun i _ => finite i)]
+
+end
+
+section
+
+open MeasureTheory
+
+variable {ι Ω : Type} [Fintype ι] [Nonempty ι] [MeasurableSpace Ω]
+variable {μ : Measure Ω}
+
+/-!
+
+**Theorem 51.8 · A common covariance survives averaging.** On a probability space write Xᵢ for the error of reading i about the target. Suppose every product XᵢXⱼ is integrable. Let its mean be v on the diagonal and c off the diagonal. Then the mean square of the average error is (v+(m−1)c)/m, where m is the number of readings. For centered errors this is the variance of the average, with v the common variance and c the common covariance.
+
+**Proof.** Expand the square of the sum into ordered pairs. The product integrability hypothesis justifies integrating all terms, including the off-diagonal ones. In a fixed row put c in every position and add v−c at the diagonal. This yields mc+v−c per row. Summing m identical totals and dividing by m² gives the formula. When there is one observation, c drops out. No independence of the errors is required. □
+-/
+
+theorem trLeaveCommon (X : ι → Ω → ℝ) (v c : ℝ)
+    (finite : ∀ i j, Integrable (fun ω => X i ω * X j ω) μ)
+    (diag : ∀ i, (∫ ω, X i ω * X i ω ∂μ) = v)
+    (cross : ∀ i j, i ≠ j → (∫ ω, X i ω * X j ω ∂μ) = c) :
+    let m := (Fintype.card ι : ℝ)
+    let e := fun ω => (∑ i, X i ω) / m
+    Integrable (fun ω => (e ω)^2) μ ∧
+    (∫ ω, (e ω)^2 ∂μ) = (v + (m-1)*c)/m := by
+  classical
+  intro m e
+  have pos : 0 < m := by unfold m; positivity
+  have row (i) : Integrable (fun ω => ∑ j, X i ω * X j ω) μ :=
+    integrable_finsetSum _ (fun j _ => finite i j)
+  have expand : (fun ω => (e ω)^2) =
+      fun ω => (∑ i, ∑ j, X i ω * X j ω) / m^2 := by
+    funext ω
+    unfold e
+    rw [div_pow,sq (∑ i, X i ω),Finset.sum_mul]
+    simp only [Finset.mul_sum]
+  have entry (i j) : (∫ ω, X i ω * X j ω ∂μ) =
+      c + (if i = j then v-c else 0) := by
+    by_cases h : i = j
+    · subst j
+      rw [diag,ite_eq_left rfl]
+      ring
+    · rw [cross i j h,ite_eq_right h,add_zero]
+  have total (i) : (∫ ω, ∑ j, X i ω * X j ω ∂μ) = v+(m-1)*c := by
+    rw [integral_finsetSum _ (fun j _ => finite i j)]
+    simp_rw [entry]
+    rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,
+      nsmul_eq_mul,Finset.sum_ite_eq,ite_eq_left (Finset.mem_univ _)]
+    unfold m
+    ring
+  change Integrable (fun ω => (e ω)^2) μ ∧
+    (∫ ω, (fun x => (e x)^2) ω ∂μ) = _
+  rw [expand]
+  refine ⟨(integrable_finsetSum _ (fun i _ => row i)).div_const _,?_⟩
+  rw [integral_div,integral_finsetSum _ (fun i _ => row i)]
+  simp_rw [total]
+  rw [Finset.sum_const,Finset.card_univ,nsmul_eq_mul]
+  change m * (v + (m-1)*c) / m^2 = _
+  field_simp
+
+/-!
+
+**Exercise 51.9 · Which common cross moments are possible? ★★★** In the setting of Theorem 51.8 with at least two readings, prove that c lies between −v/(m−1) and v. Identify exactly when the mean squared error of the average equals v and when it vanishes. Do not divide by v.
+
+**First hint.** One inequality concerns the sum of all errors. The other concerns the difference between two of them. **Second hint.** Integrate the square of a difference and then use the exact mean square from Theorem 51.8.
+
+**Solution.** Pick distinct indices i and j. The squared difference is nonnegative, so integrating gives 0 ≤ 2v−2c. The mean square of the average is nonnegative as well. After multiplication by m the latter inequality reads 0 ≤ v+(m−1)c. Solving these inequalities gives the claimed bounds because m−1 is positive. Equality of the average risk to v reduces to (m−1)(v−c) = 0, whereas zero risk means v+(m−1)c = 0. Both conclusions allow v = 0. □
+-/
+
+theorem trLeaveEndpoints (X : ι → Ω → ℝ) (v c : ℝ)
+    (many : 1 < Fintype.card ι)
+    (finite : ∀ i j, Integrable (fun ω => X i ω * X j ω) μ)
+    (diag : ∀ i, (∫ ω, X i ω * X i ω ∂μ) = v)
+    (cross : ∀ i j, i ≠ j → (∫ ω, X i ω * X j ω ∂μ) = c) :
+    let m := (Fintype.card ι : ℝ)
+    let e := fun ω => (∑ i, X i ω) / m
+    let r := ∫ ω, (e ω)^2 ∂μ
+    (-v)/(m-1) ≤ c ∧ c ≤ v ∧
+      (r = v ↔ c = v) ∧ (r = 0 ↔ c = -v/(m-1)) := by
+  intro m e r
+  have large : 1 < m := by unfold m; exact_mod_cast many
+  have pos : 0 < m := by linarith
+  have h : 0 < m-1 := by linarith
+  obtain ⟨i,j,ne⟩ := Fintype.one_lt_card_iff.mp many
+  have upper : c ≤ v := by
+    have left : Integrable (fun ω => X i ω * X j ω + X j ω * X i ω) μ :=
+      (finite i j).add (finite j i)
+    have right : Integrable (fun ω => X i ω * X i ω + X j ω * X j ω) μ :=
+      (finite i i).add (finite j j)
+    have order (ω) : X i ω * X j ω + X j ω * X i ω ≤
+        X i ω * X i ω + X j ω * X j ω := by
+      nlinarith [sq_nonneg (X i ω - X j ω)]
+    have nonneg := integral_mono left right order
+    rw [integral_add (finite i i) (finite j j),integral_add (finite i j) (finite j i),
+      diag,diag,cross i j ne,cross j i ne.symm] at nonneg
+    linarith
+  have eq : r = (v+(m-1)*c)/m := (trLeaveCommon X v c finite diag cross).2
+  have mass := (eq_div_iff pos.ne').mp eq
+  have rn : 0 ≤ r := integral_nonneg (fun _ => sq_nonneg _)
+  refine ⟨(div_le_iff₀ h).mpr ?_,upper,?_,?_⟩
+  · nlinarith [mul_nonneg rn pos.le]
+  · constructor
+    · intro same
+      apply (mul_left_cancel₀ h.ne' : (m-1)*c = (m-1)*v → c = v)
+      rw [same] at mass
+      linarith
+    · intro same
+      rw [same] at mass
+      apply (mul_right_cancel₀ pos.ne' : r*m = v*m → r = v)
+      linarith
+  · rw [eq_div_iff h.ne']
+    constructor
+    · intro zero
+      rw [zero] at mass
+      linarith
+    · intro zero
+      apply (mul_right_cancel₀ pos.ne' : r*m = 0*m → r = 0)
+      linarith
+
+end
+
+section
+
+
+noncomputable def trPlaneReader (a b x y : ℝ) :=
+  let c := (a*x + b*y)/2
+  1 + ((x-c*a)^2 + (y-c*b)^2)
+
+/-!
+## The two-dimensional experiment from first principles
+
+**Lemma 51.10 · Projecting a sign onto the other sign.** Use the identity on the plane. Write (a,b) for the pilot and (x,y) for the omitted vector. Each has squared length two. Set d = ax+by. The single held-out estimate is 3−d²/2. Swapping the vectors leaves it unchanged.
+
+**Proof.** The trace on the pilot line is one. The orthogonal projection of the omitted vector on that line has coefficient d/2. Indeed the remainder has inner product d−(d/2)·2 with the pilot, which is zero. Its squared length is 2−d²+d²/2. Add the exact trace contribution. The dot product is symmetric, so the two leave-one-out estimates agree for every realization. □
+-/
+
+theorem trPlaneProjection (a b x y : ℝ) (p : a^2+b^2 = 2)
+    (q : x^2+y^2 = 2) :
+    let d := a*x+b*y
+    a*(x-d/2*a)+b*(y-d/2*b) = 0 ∧
+    trPlaneReader a b x y = 3 - d^2/2 ∧
+    trPlaneReader a b x y = trPlaneReader x y a b := by
+  intro d
+  have formula (u v r s : ℝ) (hu : u^2+v^2 = 2) (hr : r^2+s^2 = 2) :
+      trPlaneReader u v r s = 3-(u*r+v*s)^2/2 := by
+    unfold trPlaneReader
+    calc
+      _ = 1 + (r^2 + s^2) - (u*r+v*s)^2 +
+          (u*r+v*s)^2/4 * (u^2+v^2) := by ring
+      _ = _ := by rw [hu,hr]; ring
+  refine ⟨?_,formula a b x y p q,?_⟩
+  · calc
+      _ = d - d/2*(a^2+b^2) := by unfold d; ring
+      _ = 0 := by rw [p]; ring
+  · rw [formula a b x y p q,formula x y a b q p]
+    ring
+
+
+noncomputable def trBitValue (s : Bool) : ℝ := if s then 1 else -1
+
+noncomputable def trPlaneBits (u v : Bool × Bool) :=
+  trPlaneReader (trBitValue u.1) (trBitValue u.2)
+    (trBitValue v.1) (trBitValue v.2)
+
+open scoped Classical in
+set_option maxHeartbeats 1200000 in
+
+/-!
+**Exercise 51.11 · All sixteen pairs. ★★** Draw two independent uniform sign vectors in the plane. Using the projected lengths in Lemma 51.10, prove that the two estimates always agree, their common value has mean two and variance one, and their average has the very same variance. Compute the frequencies of both possible values.
+
+**First hint.** With the pilot fixed, list the four possible second vectors, including the negative pilot. **Second hint.** The two parallel vectors have squared dot product four. The other two have squared dot product zero.
+
+**Solution.** In each row two vectors give reading one and two give reading three. Across four rows this makes eight copies of each. The total is thirty-two, and every squared error about two is one. Interchanging the vectors gives the same row entry in the transposed position. Averaging the two estimates therefore leaves every squared error unchanged. Their empirical spread is zero on every outcome. □
+-/
+
+theorem trPlaneAll :
+    let f := trPlaneBits
+    (∀ u v, f u v = f v u ∧ (f u v = 1 ∨ f u v = 3)) ∧
+    (∑ u, ∑ v, (if f u v = 1 then 1 else 0 : ℕ)) = 8 ∧
+    (∑ u, ∑ v, (if f u v = 3 then 1 else 0 : ℕ)) = 8 ∧
+    (∑ u, ∑ v, f u v)/16 = 2 ∧
+    (∑ u, ∑ v, (f u v - 2)^2)/16 = 1 ∧
+    (∑ u, ∑ v, ((f u v + f v u)/2 - 2)^2)/16 = 1 := by
+  intro f
+  have table (u v : Bool × Bool) :
+      f u v = if (u.1 == u.2) = (v.1 == v.2) then 1 else 3 := by
+    rcases u with ⟨a,b⟩
+    rcases v with ⟨c,d⟩
+    cases a <;> cases b <;> cases c <;> cases d <;>
+      norm_num [f,trPlaneBits,trBitValue,trPlaneReader]
+  constructor
+  · intro u v
+    by_cases h : (u.1 == u.2) = (v.1 == v.2)
+    · simp [table,h]
+    · simp [table,h,Ne.symm h]
+  · simp only [Fintype.sum_prod_type,Fintype.sum_bool,table]
+    norm_num
+
+end
+
+/-!
 # 52. All questions in one batch
 
 A single matrix call may require a distributed synchronization. In such a system it matters whether the entire query block can be specified before seeing any response. We distinguish a nonadaptive list of questions from an estimator that is linear in the returned answers. The list can be fixed while the computation performed on its answers is nonlinear.
@@ -28538,6 +30333,138 @@ theorem trDiagonalLaw :
     rw [ha,hb,hc,hd]
     norm_num
   · norm_num [trCoordinateMean]
+
+/-!
+The next comparison isolates a change of basis by preserving the length of the rank-one update.
+-/
+
+section
+
+open scoped InnerProductSpace
+
+
+noncomputable def trRankOneRead {E : Type} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] (u z : E) := ‖z‖^2 + ⟪u,z⟫_ℝ^2
+
+/-!
+## A controlled change of coordinates
+
+**Theorem 58.7 · Keep the spectrum fixed.** For a vector u in a real Euclidean space use the quadratic reading given by the squared norm of the probe plus the square of its inner product with u. Replacing u by any v of equal length gives an orthogonally equivalent reading. In particular the entire distribution under a standard Gaussian probe is unchanged.
+
+**Proof.** Reflect in the hyperplane perpendicular to u − v. This sends u to v because the difference of the two squared norms is zero. When the difference vector vanishes, use the identity. The resulting isometry R preserves norms and inner products, so reading the new form at Rz gives the old form at z. The standard Gaussian law is invariant under R. Taking the image measure by the new continuous quadratic form gives equality of the two reading laws. □
+-/
+
+theorem trSameLength {E : Type} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E]
+    (u v : E) (h : ‖u‖ = ‖v‖) :
+    (∃ R : E ≃ₗᵢ[ℝ] E, R u = v ∧
+      ∀ z, trRankOneRead v (R z) = trRankOneRead u z) ∧
+    (stdGaussian E).map (trRankOneRead u) =
+      (stdGaussian E).map (trRankOneRead v) := by
+  obtain ⟨R,hr⟩ : ∃ R : E ≃ₗᵢ[ℝ] E, R u = v :=
+    ⟨_,Submodule.reflection_sub h⟩
+  have eq (z : E) : trRankOneRead v (R z) = trRankOneRead u z := by
+    unfold trRankOneRead
+    rw [← hr,R.norm_map,R.inner_map_map]
+  refine ⟨⟨R,hr,eq⟩,?_⟩
+  have mc : Continuous (trRankOneRead v) := by unfold trRankOneRead; fun_prop
+  have comp : trRankOneRead v ∘ R = trRankOneRead u := funext eq
+  rw [← comp,← Measure.map_map mc.measurable R.continuous.measurable,
+    stdGaussian_map]
+
+
+noncomputable def trCensusVector : EuclideanSpace ℝ (Fin 4) :=
+  WithLp.toLp 2 ![3,2,1,0]
+
+noncomputable def trAlignedVector : EuclideanSpace ℝ (Fin 4) :=
+  WithLp.toLp 2 ![Real.sqrt 14,0,0,0]
+
+/-!
+**Exercise 58.8 · ★★★ · Change just the basis.** Replace the original update vector (3,2,1,0) by the first axis vector multiplied by the square root of fourteen. Check equality of the two Gaussian laws. Show that every sign vector gives eighteen in the new basis and that the old sign census is different.
+
+**First hint.** Compare squared lengths before comparing the estimators. Using a unit vector would change the trace as in Exercise 58.4. **Second hint.** For the new update only the first sign appears in the second square. For the old update try the all-positive signs.
+
+**Solution.** Both squared lengths are fourteen. Apply Theorem 58.7. For any sign vector the identity part contributes four. The new inner product squared is fourteen times the first squared sign, hence fourteen. The all-positive old reading is four plus six squared, or forty. This tuple has positive weight on the finite uniform sign cube. Therefore the original distribution gives positive mass to a value the new one never takes. The calculation separates basis effects from a change in the eigenvalues. □
+-/
+
+theorem trAlignedExperiment :
+    (stdGaussian _).map (trRankOneRead trCensusVector) =
+      (stdGaussian _).map (trRankOneRead trAlignedVector) ∧
+    (∀ z : EuclideanSpace ℝ (Fin 4), (∀ i, (z i)^2 = 1) →
+      trRankOneRead trAlignedVector z = 18) ∧
+    ∃ z : EuclideanSpace ℝ (Fin 4), (∀ i, (z i)^2 = 1) ∧
+      trRankOneRead trCensusVector z = 40 := by
+  have sq : (Real.sqrt 14)^2 = 14 := Real.sq_sqrt (by norm_num)
+  have length : ‖trCensusVector‖ = ‖trAlignedVector‖ := by
+    rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _),
+        EuclideanSpace.real_norm_sq_eq,EuclideanSpace.real_norm_sq_eq]
+    norm_num [trCensusVector,trAlignedVector,Fin.sum_univ_succ,sq]
+  refine ⟨(trSameLength _ _ length).2,?_,?_⟩
+  · intro z hz
+    have mass : ‖z‖^2 = 4 := by
+      rw [EuclideanSpace.real_norm_sq_eq]
+      norm_num [hz]
+    unfold trRankOneRead
+    rw [mass,PiLp.inner_apply]
+    norm_num [Fin.sum_univ_succ,trAlignedVector,Real.inner_apply,mul_pow,sq,hz]
+  · let z : EuclideanSpace ℝ (Fin 4) := WithLp.toLp 2 (fun _ => 1)
+    refine ⟨z,fun i => by simp [z],?_⟩
+    rw [trRankOneRead,EuclideanSpace.real_norm_sq_eq,PiLp.inner_apply]
+    norm_num [Fin.sum_univ_succ,trCensusVector,z,Real.inner_apply]
+
+end
+
+section
+
+
+noncomputable def trFortyMass (u : EuclideanSpace ℝ (Fin 4)) : ℝ :=
+  let event := Finset.univ.filter fun z : Fin 4 → Bool =>
+    trRankOneRead u (WithLp.toLp 2 (trCoordinate z)) = 40
+  (event.card : ℝ) / (Fintype.card (Fin 4 → Bool) : ℝ)
+
+/-!
+**Corollary 58.9 · A separating event.** Under the uniform law on the sixteen sign strings, the probability of observing forty is at least one sixteenth before alignment and zero afterwards.
+
+**Proof.** Encode plus by false and minus by true. Each component has square one. After alignment Exercise 58.8 makes every reading eighteen. Before alignment the all-false string has inner product six with the update vector, so its reading is forty. Thus the first event contains at least one string and the second contains none. Divide the two counts by sixteen. The bound only uses one witness. □
+-/
+
+theorem trFortyContrast :
+    1/16 ≤ trFortyMass trCensusVector ∧ trFortyMass trAlignedVector = 0 := by
+  have count : (Fintype.card (Fin 4 → Bool) : ℝ) = 16 := by
+    norm_num [Fintype.card_fun]
+  unfold trFortyMass
+  dsimp only
+  rw [count]
+  constructor
+  · have full : trRankOneRead trCensusVector
+        (WithLp.toLp 2 (trCoordinate fun _ => false)) = 40 := by
+      rw [trRankOneRead,EuclideanSpace.real_norm_sq_eq,PiLp.inner_apply]
+      norm_num [trCoordinate,Fin.sum_univ_succ,trCensusVector,Real.inner_apply]
+    apply div_le_div_of_nonneg_right _ (by norm_num)
+    have pos := Finset.card_pos.mpr (show
+        (Finset.univ.filter fun z : Fin 4 → Bool =>
+          trRankOneRead trCensusVector (WithLp.toLp 2 (trCoordinate z)) =
+            40).Nonempty from
+      ⟨fun _ => false,Finset.mem_filter.mpr ⟨Finset.mem_univ _,full⟩⟩)
+    exact_mod_cast (show 1 ≤ _ from pos)
+  · have none : (Finset.univ.filter fun z : Fin 4 → Bool =>
+        trRankOneRead trAlignedVector (WithLp.toLp 2 (trCoordinate z)) =
+          40) = ∅ := by
+      apply Finset.eq_empty_iff_forall_notMem.mpr
+      intro z hz
+      have unit (i : Fin 4) :
+          ((WithLp.toLp 2 (trCoordinate z) : EuclideanSpace ℝ (Fin 4)) i)^2 = 1 := by
+        change (trCoordinate z i)^2 = 1
+        unfold trCoordinate
+        split <;> norm_num
+      have h := (Finset.mem_filter.mp hz).2
+      rw [trAlignedExperiment.2.1 _ unit] at h
+      norm_num at h
+    rw [none]
+    norm_num
+
+end
 
 /-!
 # 59. A control variate can beat deflation

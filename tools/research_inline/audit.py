@@ -69,6 +69,12 @@ def check(src):
             "Mathlib.RingTheory.Polynomial.Chebyshev",
             "Mathlib.Tactic.NormNum",
             "Mathlib.Topology.DenseEmbedding",
+            "Mathlib.Algebra.BigOperators.Field",
+            "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+            "Mathlib.Analysis.Real.Sqrt",
+            "Mathlib.Data.Fintype.BigOperators",
+            "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+            "Mathlib.Tactic.ByContra",
             "MathBooks.Research.C26Support.GoldenThompsonInequality",
         ]
     assert re.findall(r"^(?:public )?import (.*)$", code, re.M) == imports

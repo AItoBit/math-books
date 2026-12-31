@@ -1,5 +1,5 @@
 {
-  "source_sha256": "805f990868bc5928fb4ef56da06ac71ba29e69758668e2e1698338821cbfecb2",
+  "source_sha256": "0b2ed28af341a93e051b17df10b5cc8ff065d917ae629529f81e0572d9db770d",
   "dependencies": {
     "C26.cfLoss": [
       "propext"
@@ -14,6 +14,12 @@
       "Quot.sound",
       "propext"
     ],
+    "C26.cfTwinRead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfDenseSlots": [],
     "C26.cfTwo": [
       "propext"
     ],
@@ -77,6 +83,16 @@
     ],
     "C26.cfPairs": [],
     "C26.cfSketchEnergy": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfFirstWins": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.cfPlanarCost": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -438,6 +454,21 @@
       "propext"
     ],
     "C26.rfExtract": [],
+    "C26.rfTotalSq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rfFitPrice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.rfColumnPrice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.rfMassGap": [],
     "C26.rfSymForm": [],
     "C26.rfDiscard": [],
@@ -450,6 +481,16 @@
     "C26.rfOutside": [],
     "C26.rfCap": [],
     "C26.trProbe": [],
+    "C26.trAxisSample": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trFittedSign": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.trErr3": [],
     "C26.trMass": [],
     "C26.trSign": [],
@@ -633,6 +674,21 @@
       "Quot.sound",
       "propext"
     ],
+    "C26.trPlaneReader": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trBitValue": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trPlaneBits": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "C26.trOuter": [],
     "C26.trTestSum": [],
     "C26.trMoment": [],
@@ -695,6 +751,26 @@
       "propext"
     ],
     "C26.trCoordinateMean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trRankOneRead": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trCensusVector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trAlignedVector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "C26.trFortyMass": [
       "Classical.choice",
       "Quot.sound",
       "propext"

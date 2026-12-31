@@ -21,5 +21,5 @@ Step 1 starts from undergraduate prerequisites. Each later step depends on an ea
 
 | Topic | Direct prerequisites | Related reading |
 | --- | --- | --- |
-| [D8 · Additive Combinatorics](../../../library/05-graduate/discrete-mathematics/D8/) | [D7](../../../library/05-graduate/discrete-mathematics/D7/) · [N8](../../../library/04-undergraduate/analysis/N8/) · [N16](../../../library/05-graduate/analysis/N16/) · [A3](../../../library/04-undergraduate/algebra/A3/) · [P5](../../../library/05-graduate/probability-and-statistics/P5/) | — |
+| [D8 · Additive Combinatorics](../../../library/05-graduate/discrete-mathematics/D8/) | [D7](../../../library/05-graduate/discrete-mathematics/D7/) · [N8](../../../library/04-undergraduate/analysis/N8/) · [N16](../../../library/05-graduate/analysis/N16/) · [A3](../../../library/04-undergraduate/algebra/A3/) · [P5](../../../library/04-undergraduate/probability-and-statistics/P5/) | — |
 | [D16 · Pseudorandomness](../../../library/05-graduate/discrete-mathematics/D16/) | [D5](../../../library/04-undergraduate/discrete-mathematics/D5/) · [D14](../../../library/05-graduate/discrete-mathematics/D14/) | — |

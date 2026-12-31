@@ -12,7 +12,7 @@
 - [N8 · Fourier Analysis](../../../04-undergraduate/analysis/N8/)
 - [N16 · Ergodic Theory](../../analysis/N16/)
 - [A3 · Groups](../../../04-undergraduate/algebra/A3/)
-- [P5 · Information Theory](../../probability-and-statistics/P5/)
+- [P5 · Information Theory](../../../04-undergraduate/probability-and-statistics/P5/)
 
 This is a planned topic. No published book is linked yet.
 

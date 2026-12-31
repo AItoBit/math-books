@@ -17,6 +17,10 @@ GRADUATE_MODULES = {
 PREVIEW_MODULES = {
     "Proofs": "F1/Proofs-Chapter-1",
     "UndergraduateLogic": "F2/Logic",
+    "InformationTheory": "P5/InformationTheory-Draft",
+    "StochasticCalculus": "P6/StochasticCalculus-Draft",
+    "MathematicalStatistics": "P7/MathematicalStatistics-Draft",
+    "HighDimensionalProbability": "P8/HighDimensionalProbability-Draft",
     "NumericalError": "C1/NumericalError",
     "NumericalLinearAlgebraCertificates": "C3/NumericalLinearAlgebraCertificates",
     "ConvexOptimization": "C4/ConvexOptimization",

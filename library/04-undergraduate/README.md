@@ -73,6 +73,10 @@
 - [P2 · Statistics](probability-and-statistics/P2/)
 - [P3 · Probability Theory](probability-and-statistics/P3/)
 - [P4 · Stochastic Processes](probability-and-statistics/P4/)
+- [P5 · Information Theory](probability-and-statistics/P5/)
+- [P6 · Stochastic Calculus](probability-and-statistics/P6/)
+- [P7 · Mathematical Statistics](probability-and-statistics/P7/)
+- [P8 · High-Dimensional Probability](probability-and-statistics/P8/)
 
 ## [Computation and applications](computation-and-applications/)
 

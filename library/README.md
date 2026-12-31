@@ -10,7 +10,7 @@ Browse 34 books and 709 chapters. Read opens the contents. PDF follows the print
 
 ## Browse 303 topics
 
-[Elementary school (8)](01-elementary/) | [Middle school (6)](02-middle/) | [High school (11)](03-high/) | [Undergraduate (55)](04-undergraduate/) | [Graduate (86)](05-graduate/) | [Research (137)](06-research/)
+[Elementary school (8)](01-elementary/) | [Middle school (6)](02-middle/) | [High school (11)](03-high/) | [Undergraduate (59)](04-undergraduate/) | [Graduate (82)](05-graduate/) | [Research (137)](06-research/)
 
 Topics and proposals have working folders. Only published books appear below.
 

@@ -58,6 +58,18 @@ import MathBooks.ClassicalMechanics
 import MathBooks.Cryptography
 import MathBooks.CombinatorialOptimization
 
+import MathBooks.CombinatoricsEdition
+
+import MathBooks.GraphTheoryEdition
+
+import MathBooks.ProbabilisticMethodEdition
+
+import MathBooks.CodingTheoryEdition
+
+import MathBooks.OlympiadCombinatoricsEdition
+
+import MathBooks.AlgorithmsStudy
+
 /-!
 # Math Books
 

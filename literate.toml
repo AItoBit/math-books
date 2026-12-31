@@ -42,6 +42,12 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.StochasticCalculus",
   "MathBooks.MathematicalStatistics",
   "MathBooks.HighDimensionalProbability",
+  "MathBooks.CombinatoricsEdition",
+  "MathBooks.GraphTheoryEdition",
+  "MathBooks.ProbabilisticMethodEdition",
+  "MathBooks.CodingTheoryEdition",
+  "MathBooks.OlympiadCombinatoricsEdition",
+  "MathBooks.AlgorithmsStudy",
   "MathBooks.NumericalError",
   "MathBooks.NumericalLinearAlgebraCertificates",
   "MathBooks.ConvexOptimization",
@@ -249,3 +255,21 @@ title = "Probability Theory · Draft"
 
 [modules."MathBooks.StochasticProcessesFoundations"]
 title = "Stochastic Processes · Draft"
+
+[modules."MathBooks.CombinatoricsEdition"]
+title = "Combinatorics — Undergraduate study edition"
+
+[modules."MathBooks.GraphTheoryEdition"]
+title = "Graph Theory — Undergraduate study edition"
+
+[modules."MathBooks.ProbabilisticMethodEdition"]
+title = "Probabilistic Method — Undergraduate study edition"
+
+[modules."MathBooks.CodingTheoryEdition"]
+title = "Coding Theory — Undergraduate study edition"
+
+[modules."MathBooks.OlympiadCombinatoricsEdition"]
+title = "Olympiad Combinatorics — Undergraduate study edition"
+
+[modules."MathBooks.AlgorithmsStudy"]
+title = "Algorithms — Undergraduate study edition"

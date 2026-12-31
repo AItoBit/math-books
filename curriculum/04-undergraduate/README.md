@@ -56,12 +56,12 @@ The table follows [volumes.csv](volumes.csv). Targets describe the planned volum
 | T2 | Algebraic Number Theory | 450 | — | Pending |
 | T4 | Elliptic Curves | 400 | — | Pending |
 | [D1](D1/) | Discrete Mathematics | 450 | 310 | Existing edition |
-| D2 | Combinatorics | 400 | — | Pending |
-| D3 | Graph Theory | 400 | — | Pending |
-| D4 | Probabilistic Method | 400 | — | Pending |
-| D5 | Coding Theory | 350 | — | Pending |
-| D11 | Olympiad Combinatorics | 350 | — | Pending |
-| D12 | Algorithms | 450 | — | Pending |
+| [D2](D2/) | Combinatorics | 400 | 6 | Chapter draft |
+| [D3](D3/) | Graph Theory | 400 | 11 | Chapter draft |
+| [D4](D4/) | Probabilistic Method | 400 | 4 | Chapter draft |
+| [D5](D5/) | Coding Theory | 350 | 5 | Chapter draft |
+| [D11](D11/) | Olympiad Combinatorics | 350 | 4 | Chapter draft |
+| [D12](D12/) | Algorithms | 450 | 8 | Chapter draft |
 | [P1](P1/) | Probability | 450 | 62 | Related material |
 | [P2](P2/) | Statistics | 450 | 256 | Existing edition |
 | [P3](P3/) | Probability Theory | 466 | 286 | Existing edition |

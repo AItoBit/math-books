@@ -36,7 +36,7 @@ and matched statement by statement.
 ## Attribution
 
 Adapted in subject and scope from Duc-Tam Nguyen, *Math 3.0, Volume A3:
-Groups*, version 0.1.93 (2026-12-30), supplied as A3-groups.pdf.
+Groups*, version 0.1.89 (2026-12-31), supplied as A3-groups.pdf.
 The original is licensed CC BY-NC-SA 4.0. This newly written study
 edition is also offered under
 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

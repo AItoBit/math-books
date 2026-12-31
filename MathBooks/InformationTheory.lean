@@ -34,7 +34,7 @@ theorem surprise_mul {p q : ℝ} (hp : 0 < p) (hq : 0 < q) :
   ring
 
 /-!
-**Proposition 1.2.** An event with probability in the interval (0, 1] has
+**Proposition 1.2.** An event with probability greater than zero and at most one has
 nonnegative surprisal. Since log is increasing, its value at the probability
 is at most log 1, which equals zero. Negating reverses the inequality.
 -/
@@ -57,7 +57,7 @@ For the second assertion, check the sign of each weight and each surprisal.
 
 **Solution.** The complement of the complement is the original parameter.
 Expansion therefore swaps the two terms in the entropy sum. For the second
-assertion both probabilities belong to (0, 1]. Each weighted term is a product
+assertion both probabilities are positive and at most one. Each weighted term is a product
 of nonnegative numbers by Proposition 1.2, so the sum is nonnegative.
 -/
 

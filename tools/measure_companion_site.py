@@ -10,7 +10,7 @@ def stage(root: Path, out: Path) -> None:
     for name in ("index.html", "MeasureAndIntegration.pdf", "MeasureAndIntegration.epub",
                  "MeasureAndIntegration.md"):
         shutil.copyfile(folder / name, target / name)
-    shutil.copyfile(root / "MathBooks/MeasureIntegrationCompanion.lean",
+    shutil.copyfile(root / "MathBooks/Studies/MeasureIntegrationCompanion.lean",
                     target / "MeasureIntegrationCompanion.lean")
     if (target / "MeasureAndIntegration.pdf").read_bytes()[:5] != b"%PDF-":
         raise ValueError("Invalid companion PDF")

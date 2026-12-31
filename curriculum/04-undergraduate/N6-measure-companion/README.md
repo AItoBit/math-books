@@ -2,7 +2,7 @@
 
 An independently written study companion to N6, with 12 checked Lean declarations and worked exercises. This short edition covers basic measure and real integral estimates. Product integration, Radon–Nikodym derivatives and differentiation of measures remain outside its scope.
 
-[PDF](MeasureAndIntegration.pdf) · [EPUB](MeasureAndIntegration.epub) · [Markdown](MeasureAndIntegration.md) · [Lean and Verso source](../../../MathBooks/MeasureIntegrationCompanion.lean) · [Web reader](https://aitobit.github.io/math-books/read/measure-integration-companion/)
+[PDF](MeasureAndIntegration.pdf) · [EPUB](MeasureAndIntegration.epub) · [Markdown](MeasureAndIntegration.md) · [Lean and Verso source](../../../MathBooks/Studies/MeasureIntegrationCompanion.lean) · [Web reader](https://aitobit.github.io/math-books/read/measure-integration-companion/)
 
 ## Attribution
 

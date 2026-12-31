@@ -77,7 +77,7 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.ModelTheory",
   "MathBooks.ModelTheoryCourse",
   "MathBooks.Forcing",
-  "MathBooks.MeasureIntegrationCompanion",
+  "MathBooks.Studies.MeasureIntegrationCompanion",
 ]
 
 [modules."MathBooks"]
@@ -275,5 +275,5 @@ title = "Olympiad Combinatorics — Undergraduate study edition"
 [modules."MathBooks.AlgorithmsStudy"]
 title = "Algorithms — Undergraduate study edition"
 
-[modules."MathBooks.MeasureIntegrationCompanion"]
+[modules."MathBooks.Studies.MeasureIntegrationCompanion"]
 title = "Measure and Integration · A proof companion"

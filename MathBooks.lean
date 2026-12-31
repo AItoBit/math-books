@@ -1,3 +1,6 @@
+import MathBooks.Studies.MeasureIntegrationCompanion
+import MathBooks.Studies.CalculusProofCompanion
+import MathBooks.Studies.MultivariableCalculusCompanion
 import MathBooks.ElementaryNumberStudy
 import MathBooks.AlgebraicNumberStudy
 import MathBooks.AnalyticNumberStudy
@@ -234,5 +237,12 @@ a declaration index. The scope notes give the hypotheses and limits of each form
 ## 2026 formal study editions
 
 [Browse the working editions](https://aitobit.github.io/math-books/read/editions-2026/). Each volume links its Verso source, PDF and EPUB and states the limits of its formal coverage.
+
+
+## Proof companions
+
+ * [Calculus](MathBooks/Studies/CalculusProofCompanion/) — derivative rules and interval integrals
+ * [Multivariable Calculus](MathBooks/Studies/MultivariableCalculusCompanion/) — planar paths and derivatives
+ * [Measure and Integration](MathBooks/Studies/MeasureIntegrationCompanion/) — measure and integral estimates
 
 -/

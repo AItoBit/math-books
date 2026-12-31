@@ -31,7 +31,7 @@ theorem offline_fixed_point {a b : ℝ} (h : 0 < a + b) :
     offlineUpdate a b (a / (a + b)) = a / (a + b) := by
   unfold offlineUpdate
   field_simp [h.ne']
-  <;> ring
+  ring
 
 /-!
 ## 2. Compare different initial distributions

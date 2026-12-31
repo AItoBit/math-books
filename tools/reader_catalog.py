@@ -17,6 +17,8 @@ GRADUATE_MODULES = {
 PREVIEW_MODULES = {
     "Proofs": "F1/Proofs-Chapter-1",
     "UndergraduateLogic": "F2/Logic",
+    "ProbabilisticMethodEdition": "D4/ProbabilisticMethodEdition",
+    "OlympiadCombinatoricsEdition": "D11/OlympiadCombinatoricsEdition",
     "CodingTheoryEdition": "D5/CodingTheoryEdition",
     "CombinatoricsEdition": "D2/CombinatoricsEdition",
     "GraphTheoryEdition": "D3/GraphTheoryEdition",

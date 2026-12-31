@@ -34,6 +34,8 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.Verification",
   "MathBooks.Proofs",
   "MathBooks.UndergraduateLogic",
+  "MathBooks.ProbabilisticMethodEdition",
+  "MathBooks.OlympiadCombinatoricsEdition",
   "MathBooks.CodingTheoryEdition",
   "MathBooks.CombinatoricsEdition",
   "MathBooks.GraphTheoryEdition",
@@ -233,3 +235,9 @@ title = "Combinatorics — Undergraduate study edition"
 
 [modules."MathBooks.CodingTheoryEdition"]
 title = "Coding Theory — Undergraduate study edition"
+
+[modules."MathBooks.ProbabilisticMethodEdition"]
+title = "Probabilistic Method — Undergraduate study edition"
+
+[modules."MathBooks.OlympiadCombinatoricsEdition"]
+title = "Olympiad Combinatorics — Undergraduate study edition"

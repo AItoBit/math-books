@@ -54,6 +54,8 @@ import MathBooks.AlgorithmsStudy
 import MathBooks.GraphTheoryEdition
 import MathBooks.CombinatoricsEdition
 import MathBooks.CodingTheoryEdition
+import MathBooks.OlympiadCombinatoricsEdition
+import MathBooks.ProbabilisticMethodEdition
 
 /-!
 # Math Books

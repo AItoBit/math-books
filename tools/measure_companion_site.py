@@ -25,3 +25,15 @@ def stage_calculus(root: Path, out: Path) -> None:
                     target / "CalculusProofCompanion.lean")
     if (target / "Calculus.pdf").read_bytes()[:5] != b"%PDF-":
         raise ValueError("Invalid calculus companion PDF")
+
+def stage_multivariable(root: Path, out: Path) -> None:
+    folder = root / "curriculum/04-undergraduate/N2-multivariable-companion"
+    target = out / "read/multivariable-calculus-companion"
+    target.mkdir(parents=True, exist_ok=True)
+    for name in ("index.html", "MultivariableCalculus.pdf", "MultivariableCalculus.epub",
+                 "MultivariableCalculus.md"):
+        shutil.copyfile(folder / name, target / name)
+    shutil.copyfile(root / "MathBooks/Studies/MultivariableCalculusCompanion.lean",
+                    target / "MultivariableCalculusCompanion.lean")
+    if (target / "MultivariableCalculus.pdf").read_bytes()[:5] != b"%PDF-":
+        raise ValueError("Invalid multivariable companion PDF")

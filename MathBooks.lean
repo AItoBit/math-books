@@ -51,6 +51,7 @@ import MathBooks.Cryptography
 import MathBooks.CombinatorialOptimization
 
 import MathBooks.AlgorithmsStudy
+import MathBooks.GraphTheoryEdition
 
 /-!
 # Math Books

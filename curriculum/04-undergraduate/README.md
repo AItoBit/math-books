@@ -55,7 +55,7 @@ The table follows [volumes.csv](volumes.csv). Targets describe the planned volum
 | T4 | Elliptic Curves | 400 | — | Pending |
 | [D1](D1/) | Discrete Mathematics | 450 | 310 | Existing edition |
 | D2 | Combinatorics | 400 | — | Pending |
-| D3 | Graph Theory | 400 | — | Pending |
+| [D3](D3/) | Graph Theory | 400 | 11 | Chapter draft |
 | D4 | Probabilistic Method | 400 | — | Pending |
 | D5 | Coding Theory | 350 | — | Pending |
 | D11 | Olympiad Combinatorics | 350 | — | Pending |

@@ -13,6 +13,8 @@ Choose a year, then follow the topics in prerequisite order within each semester
 
 ## Editions and related courses
 
+[Probability and statistics coverage for P1–P8](probability-coverage.md).
+
 The table follows [volumes.csv](volumes.csv). Targets describe the planned volumes. The available material includes existing editions, related courses and study drafts. Each linked folder lists its edition files and formats.
 
 | Code | Title | Target pages | Available PDF pages | Status |
@@ -64,6 +66,10 @@ The table follows [volumes.csv](volumes.csv). Targets describe the planned volum
 | [P2](P2/) | Statistics | 450 | 256 | Existing edition |
 | [P3](P3/) | Probability Theory | 466 | 286 | Existing edition |
 | [P4](P4/) | Stochastic Processes | 455 | 59 | Existing edition |
+| [P5](P5/) | Information Theory | 475 | 3 | Chapter draft |
+| [P6](P6/) | Stochastic Calculus | 450 | 3 | Chapter draft |
+| [P7](P7/) | Mathematical Statistics | 452 | 3 | Chapter draft |
+| [P8](P8/) | High-Dimensional Probability | 400 | 3 | Chapter draft |
 | [C1](C1/) | Numerical Analysis | 400 | 70 | Existing edition, plus 2-page study draft |
 | [C3](C3/) | Numerical Linear Algebra | 400 | 20 | Existing edition, plus 3-page study draft |
 | [C4](C4/) | Optimization | 450 | 55 | Related material, plus 3-page study draft |

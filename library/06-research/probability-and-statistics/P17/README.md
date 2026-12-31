@@ -9,7 +9,7 @@
 ## Prerequisites
 
 - [P4 · Stochastic Processes](../../../04-undergraduate/probability-and-statistics/P4/)
-- [P7 · Mathematical Statistics](../../../05-graduate/probability-and-statistics/P7/)
+- [P7 · Mathematical Statistics](../../../04-undergraduate/probability-and-statistics/P7/)
 
 This is a planned topic. No published book is linked yet.
 

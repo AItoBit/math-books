@@ -302,7 +302,15 @@ if __name__ == "__main__":
                      | set(year2.dependencies()) | set(functional_analysis.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
-    subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
+    preview_imports = {
+        module
+        for preview in PREVIEW_MODULES
+        for module in re.findall(
+            r"^import (Mathlib[\w.]*)",
+            (ROOT / "MathBooks" / f"{preview}.lean").read_text(encoding="utf-8"), re.M)
+    }
+    subprocess.run(["lake", "exe", "cache", "get", *sorted(set(modules) | preview_imports)],
+                   cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "editorial/test_editorial.py")], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "editorial/check_proofs.py")], cwd=ROOT, check=True)
     with research_reader.verso_sources(ROOT):

@@ -8,7 +8,7 @@
 
 ## Prerequisites
 
-- [P8 · High-Dimensional Probability](../../probability-and-statistics/P8/)
+- [P8 · High-Dimensional Probability](../../../04-undergraduate/probability-and-statistics/P8/)
 - [C5 · Data Analysis](../../../04-undergraduate/computation-and-applications/C5/)
 
 This is a planned topic. No published book is linked yet.

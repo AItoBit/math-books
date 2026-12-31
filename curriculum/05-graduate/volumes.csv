@@ -67,10 +67,6 @@ D13,"Posets, Lattices and Matroids",,400,D2 D3
 D14,Computational Complexity,,482,F5 D4 D12
 D15,Randomized Algorithms,,400,D4 D12 P4
 D16,Pseudorandomness,,400,D5 D14
-P5,Information Theory,,475,P1 N3
-P6,Stochastic Calculus,,450,P4 N7
-P7,Mathematical Statistics,,452,P2 P8
-P8,High-Dimensional Probability,,400,P3 N7
 C7,Combinatorial Optimization,,450,C4 D3 D12
 C10,Numerical PDE,,450,N11 C3
 C12,Mathematics of Machine Learning,,450,P8 C5

@@ -9,7 +9,7 @@
 ## Prerequisites
 
 - [C23 · Mathematical Biology](../../../05-graduate/computation-and-applications/C23/)
-- [P6 · Stochastic Calculus](../../../05-graduate/probability-and-statistics/P6/)
+- [P6 · Stochastic Calculus](../../../04-undergraduate/probability-and-statistics/P6/)
 
 This is a planned topic. No published book is linked yet.
 

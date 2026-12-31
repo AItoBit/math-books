@@ -34,6 +34,10 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.Verification",
   "MathBooks.Proofs",
   "MathBooks.UndergraduateLogic",
+  "MathBooks.InformationTheory",
+  "MathBooks.StochasticCalculus",
+  "MathBooks.MathematicalStatistics",
+  "MathBooks.HighDimensionalProbability",
   "MathBooks.NumericalError",
   "MathBooks.NumericalLinearAlgebraCertificates",
   "MathBooks.ConvexOptimization",
@@ -217,3 +221,15 @@ title = "Cryptography — Study draft"
 
 [modules."MathBooks.CombinatorialOptimization"]
 title = "Combinatorial Optimization — Study draft"
+
+[modules."MathBooks.InformationTheory"]
+title = "Information Theory · Draft"
+
+[modules."MathBooks.StochasticCalculus"]
+title = "Stochastic Calculus · Draft"
+
+[modules."MathBooks.MathematicalStatistics"]
+title = "Mathematical Statistics · Draft"
+
+[modules."MathBooks.HighDimensionalProbability"]
+title = "High-Dimensional Probability · Draft"

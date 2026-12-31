@@ -11,7 +11,7 @@
 - [A7 · Commutative Algebra](../../algebra/A7/)
 - [G1 · Topology](../G1/)
 
-This is a planned topic. No published book is linked yet.
+An introductory study pilot is available in [chapters](draft/chapters/01.md), [PDF](draft/print/G7.pdf) and [EPUB](draft/G7.epub). Full formalization remains in progress.
 
 ## Related proposals
 

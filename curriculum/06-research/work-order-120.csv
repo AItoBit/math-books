@@ -1,0 +1,121 @@
+priority,code,title,prerequisites,target_pages,main_pdf,status
+1,C26,Randomized Numerical Linear Algebra,C3 P8,350,yes,existing PDF in main; scope and proof review required
+2,C31,First-Order Methods,C17 P3,400,yes,existing PDF in main; scope and proof review required
+3,P9,Random Matrices,P8 N5,400,yes,existing PDF in main; scope and proof review required
+4,P15,High-Dimensional Statistics,P7,450,yes,existing PDF in main; scope and proof review required
+5,C29,Theory of Deep Learning,C12,450,yes,existing PDF in main; scope and proof review required
+6,C28,Scientific Machine Learning,C10 C12,400,yes,existing PDF in main; scope and proof review required
+7,X13,Mathematics and Machine Learning,F24 C12 D7,400,yes,existing PDF in main; scope and proof review required
+8,A28,Tensor Rank,A9 G7 D14,350,yes,existing PDF in main; scope and proof review required
+9,C32,Semidefinite Programming and Sums of Squares,C17 C7 G7,400,yes,existing PDF in main; scope and proof review required
+10,C33,Integer Programming,C7,400,yes,existing PDF in main; scope and proof review required
+11,C37,Reinforcement Learning,C24 C12,400,yes,existing PDF in main; scope and proof review required
+12,N21,Optimal Transport,N17 P3 G8,400,yes,existing PDF in main; scope and proof review required
+13,P16,Causal Inference,P7,400,yes,existing PDF in main; scope and proof review required
+14,P18,Distribution-Free Inference,P7,350,yes,existing PDF in main; scope and proof review required
+15,P17,Bayesian Nonparametrics,P4 P7,400,yes,existing PDF in main; scope and proof review required
+16,C30,Topological Data Analysis,G5 C5 P3,400,yes,existing PDF in main; scope and proof review required
+17,C27,Uncertainty Quantification,C10 C13,400,yes,existing PDF in main; scope and proof review required
+18,C35,Model Uncertainty and Rough Volatility,C22 N21,400,yes,existing PDF in main; scope and proof review required
+19,N35,Mean Field Games,N21 P6,400,yes,existing PDF in main; scope and proof review required
+20,C34,Mechanism Design,C21 C7,400,yes,existing PDF in main; scope and proof review required
+21,D24,Circuit and Proof Complexity,D9 D14,400,yes,new draft; 16 pages; expansion required
+22,D26,Fine-Grained Complexity,D14 D15,350,no,no canonical PDF found in main
+23,D22,Spectral Graph Theory and Expanders,D16,400,no,no canonical PDF found in main
+24,D25,Probabilistically Checkable Proofs,D9 D16,400,no,no canonical PDF found in main
+25,P19,Modern Coding Theory,P5 D5,400,no,no canonical PDF found in main
+26,C38,Quantum Computation,C14 D5 D14,450,no,no canonical PDF found in main
+27,D10,Structural Graph Theory,D7 G5,400,no,no canonical PDF found in main
+28,D18,Random Graphs,D7 P4,400,no,no canonical PDF found in main
+29,P14,Mixing Times,P4 D3,350,no,no canonical PDF found in main
+30,D17,Ramsey Theory,D7,350,no,no canonical PDF found in main
+31,D19,Designs and Decompositions,D5 D7,350,no,no canonical PDF found in main
+32,D20,Linear Extensions and Order Dimension,D13 D15,350,no,no canonical PDF found in main
+33,D23,Incidence Geometry and the Polynomial Method,D7 G5,350,no,no canonical PDF found in main
+34,D21,Higher-Order Fourier Analysis,D8,400,no,no canonical PDF found in main
+35,N43,Ergodic Ramsey Theory,N16,400,no,no canonical PDF found in main
+36,T9,Sieve Methods,T3,400,no,no canonical PDF found in main
+37,T19,The Circle Method,T3 N13,400,no,no canonical PDF found in main
+38,T18,The Riemann Zeta Function,T3 P9,400,no,no canonical PDF found in main
+39,T20,Arithmetic Statistics,T16 P1,400,no,no canonical PDF found in main
+40,G43,Set-Theoretic Topology,F9 G27,350,no,no canonical PDF found in main
+41,C25,Finite Element Exterior Calculus,C10 G4,400,no,no canonical PDF found in main
+42,N40,Inverse Problems,N19 N24,400,no,no canonical PDF found in main
+43,N18,Nonlinear Dispersive and Wave Equations,N22,450,no,no canonical PDF found in main
+44,N30,Mathematical Fluid Dynamics,N22,450,no,no canonical PDF found in main
+45,N31,Kinetic Theory,N22 P3,400,no,no canonical PDF found in main
+46,C44,Geophysical Fluid Dynamics,C20 N22,400,no,no canonical PDF found in main
+47,C42,Electromagnetic Waves and Photonics,C18 N19,400,no,no canonical PDF found in main
+48,C41,Mathematics of Materials,C18 N17,400,no,no canonical PDF found in main
+49,C43,Celestial Mechanics,C20 G16,400,no,no canonical PDF found in main
+50,C36,Mathematics of Evolution,C23 P6,400,no,no canonical PDF found in main
+51,P11,Stochastic PDE,P6 N11,400,no,no canonical PDF found in main
+52,P10,Percolation and Lattice Models,P4 N5,400,no,no canonical PDF found in main
+53,P12,Schramm-Loewner Evolution and Liouville Quantum Gravity,P6 P10,400,no,no canonical PDF found in main
+54,P13,Interacting Particles and KPZ Universality,P4 P9,400,no,no canonical PDF found in main
+55,C16,Quantum Field Theory,C19 G11 G12,450,no,no canonical PDF found in main
+56,C39,Quantum Many-Body Systems,C19 N14,450,no,no canonical PDF found in main
+57,N47,Random and Quasi-Periodic Schrödinger Operators,N12 N16,400,no,no canonical PDF found in main
+58,N48,Quantum Chaos and Scattering Resonances,N19 N27,400,no,no canonical PDF found in main
+59,C40,Black Hole Stability,C15 N18,450,no,no canonical PDF found in main
+60,X15,Vertex Algebras and Moonshine,T7 A8 C16,400,no,no canonical PDF found in main
+61,N32,Nonlinear Elliptic and Parabolic Regularity,N13 N17,400,no,no canonical PDF found in main
+62,N33,Free Boundary Problems,N20 N32,400,no,no canonical PDF found in main
+63,N34,Minimal Surfaces and Min-Max Theory,N17 N20 G8,400,no,no canonical PDF found in main
+64,G44,Minimal Surfaces and Scalar Curvature,G8 N20,400,no,no canonical PDF found in main
+65,G20,Geometric Flows,G8 N11,450,no,no canonical PDF found in main
+66,G41,Comparison Geometry,N21,450,no,no canonical PDF found in main
+67,G42,Asymptotic Convex Geometry,G26 P8,400,no,no canonical PDF found in main
+68,N46,Asymptotic Geometric Analysis,P8 N20,400,no,no canonical PDF found in main
+69,N52,Harmonic Measure and Rectifiability,N20 N29,400,no,no canonical PDF found in main
+70,N36,"Restriction, Kakeya and Decoupling",N13,450,no,no canonical PDF found in main
+71,N37,Pointwise Convergence and Time-Frequency Analysis,N13 N16,400,no,no canonical PDF found in main
+72,N39,Rational Approximation,N23 N29,350,no,no canonical PDF found in main
+73,N38,Painlevé Equations and Riemann-Hilbert Problems,N25,400,no,no canonical PDF found in main
+74,N41,Holomorphic Dynamics,N10 N29,400,no,no canonical PDF found in main
+75,N42,Smooth Ergodic Theory and Rigidity,N27 G12,400,no,no canonical PDF found in main
+76,X8,Homogeneous Dynamics,N16 G12 T8,400,no,no canonical PDF found in main
+77,G30,Lattices and Rigidity,G8 G17 A11 X8,450,no,no canonical PDF found in main
+78,N51,Amenability and Property (T),N26,350,no,no canonical PDF found in main
+79,N44,Classification of C*-Algebras,N14,400,no,no canonical PDF found in main
+80,N45,Von Neumann Algebras and Rigidity,N14 N16,400,no,no canonical PDF found in main
+81,T12,Galois Representations,T4 T6 T7 G19,450,no,no canonical PDF found in main
+82,T13,Rational Points,T10 T12,450,no,no canonical PDF found in main
+83,T14,p-adic Hodge Theory,T12,450,no,no canonical PDF found in main
+84,T15,Iwasawa Theory,T12 T16,400,no,no canonical PDF found in main
+85,T17,Automorphic L-Functions,T11,450,no,no canonical PDF found in main
+86,T21,Heights and Unlikely Intersections,T8 T10,400,no,no canonical PDF found in main
+87,T22,Transcendence and Periods,T8 G14,400,no,no canonical PDF found in main
+88,X3,The Langlands Program,T11 T12,500,no,no canonical PDF found in main
+89,X14,Arithmetic Quantum Chaos,N48 T11 X8,400,no,no canonical PDF found in main
+90,A27,The Homological Conjectures,A16 T14,400,no,no canonical PDF found in main
+91,N50,Pluripotential Theory and Complex Monge-Ampère Equations,N15 G15,400,no,no canonical PDF found in main
+92,G22,Birational Geometry,G14 G15,400,no,no canonical PDF found in main
+93,G40,K-Stability,G22,400,no,no canonical PDF found in main
+94,G23,Stacks and Moduli,G14 A11,450,no,no canonical PDF found in main
+95,G37,Hodge Theory,G14 G15,450,no,no canonical PDF found in main
+96,G38,Enumerative Geometry,G23,400,no,no canonical PDF found in main
+97,G39,Tropical Geometry,G14 G26,400,no,no canonical PDF found in main
+98,A30,Cluster Algebras,A19 G7,400,no,no canonical PDF found in main
+99,X9,Motives,G19 A13,400,no,no canonical PDF found in main
+100,X11,Combinatorial Hodge Theory,D13 G15 A12,400,no,no canonical PDF found in main
+101,A32,Derived Categories,G14,400,no,no canonical PDF found in main
+102,A29,Noncommutative Projective Geometry,A18 G14,400,no,no canonical PDF found in main
+103,N49,Noncommutative Geometry,N14 N28,400,no,no canonical PDF found in main
+104,A31,Quantum Groups,A11 A20,450,no,no canonical PDF found in main
+105,G31,Hyperbolic 3-Manifolds,G6 G18,450,no,no canonical PDF found in main
+106,G33,Diffeomorphism Groups,G17 G28,400,no,no canonical PDF found in main
+107,G21,Gauge Theory,G11 G18 N11,450,no,no canonical PDF found in main
+108,G32,Knot Homology,G21 A10,400,no,no canonical PDF found in main
+109,G36,Floer Theory,G9 G16 N11,450,no,no canonical PDF found in main
+110,G34,Homotopy Groups of Spheres,G10 G11,450,no,no canonical PDF found in main
+111,G35,Equivariant Homotopy Theory,G34,400,no,no canonical PDF found in main
+112,X1,Higher Categories,G10,450,no,no canonical PDF found in main
+113,A33,Trace Methods,A13 X1,400,no,no canonical PDF found in main
+114,X10,Chromatic Homotopy Theory,X1 G11,400,no,no canonical PDF found in main
+115,X6,Condensed Mathematics,A10 N7 G13,400,no,no canonical PDF found in main
+116,X2,Derived Algebraic Geometry,X1 G23,400,no,no canonical PDF found in main
+117,X5,Mirror Symmetry,G15 G16 G23,450,no,no canonical PDF found in main
+118,X7,Topological Field Theory,X1 G18 C16 F25,400,no,no canonical PDF found in main
+119,X12,Quantum Topology,X7 A12 G21,400,yes,existing PDF in main; scope and proof review required
+120,X4,Geometric Langlands,X2 X3 A12,450,yes,existing PDF in main; scope and proof review required

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-01-01" />
+  <title>Proofs by Construction</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<nav><a href="../index.html">All editions</a> · <a href="F1.pdf">PDF</a> · <a href="F1.epub">EPUB</a> · <a href="F1.lean">Lean source</a> · <a href="../../../MathBooks/Editions2026/F1/">Verso</a></nav>
+<header id="title-block-header">
+<h1 class="title">Proofs by Construction</h1>
+<p class="date">2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#proofs-by-construction"
+id="toc-proofs-by-construction">Proofs by Construction</a>
+<ul>
+<li><a href="#implications-as-instructions"
+id="toc-implications-as-instructions">1. Implications as
+instructions</a></li>
+<li><a href="#functions-and-witnesses"
+id="toc-functions-and-witnesses">2. Functions and witnesses</a></li>
+<li><a href="#induction-on-a-construction"
+id="toc-induction-on-a-construction">3. Induction on a
+construction</a></li>
+<li><a href="#cases-and-relations" id="toc-cases-and-relations">4. Cases
+and relations</a></li>
+<li><a href="#arithmetic-with-witnesses"
+id="toc-arithmetic-with-witnesses">5. Arithmetic with witnesses</a></li>
+<li><a href="#scope-and-further-study"
+id="toc-scope-and-further-study">Scope and further study</a></li>
+<li><a href="#repository-material"
+id="toc-repository-material">Repository material</a></li>
+<li><a href="#appendix-proofs" id="toc-appendix-proofs">Appendix ·
+Proofs</a></li>
+</ul></li>
+<li><a href="#proofs" id="toc-proofs">Proofs</a>
+<ul>
+<li><a href="#what-follows-from-what" id="toc-what-follows-from-what">1.
+What follows from what?</a>
+<ul>
+<li><a href="#following-a-chain" id="toc-following-a-chain">Following a
+chain</a></li>
+<li><a href="#testing-the-converse"
+id="toc-testing-the-converse">Testing the converse</a></li>
+<li><a href="#contraposition"
+id="toc-contraposition">Contraposition</a></li>
+<li><a href="#building-a-conjunction"
+id="toc-building-a-conjunction">Building a conjunction</a></li>
+<li><a href="#arguing-by-cases" id="toc-arguing-by-cases">Arguing by
+cases</a></li>
+<li><a href="#exercises-and-solutions"
+id="toc-exercises-and-solutions">Exercises and solutions</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="proofs-by-construction">Proofs by Construction</h1>
+<p>F1 · Proofs · AItoBit Mathematics Series · 2026 working edition</p>
+<p>This original English study edition follows selected ideas from
+Duc-Tam Nguyen, <em>Math 3.0, Volume F1: Proofs</em>, version 0.1.93.
+The explanations and examples in this edition have been rewritten and
+the scope is recorded below. The reference text and this adaptation are
+distributed under <a
+href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
+4.0</a>.</p>
+<p>The edition text is CC BY-NC-SA 4.0. Repository code is distributed
+under GPL-3.0; imported libraries retain their own licenses.</p>
+<p>The executable listings use Lean 4.36.0 and the repository’s pinned
+Mathlib. Read the mathematical statements first, then inspect their
+types and proofs. Imported results retain their original hypotheses. The
+edition is a working study text with selected formal results.</p>
+<pre class="lean"><code>import Std
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option warningAsError true</code></pre>
+<pre class="lean"><code>namespace EditionF1</code></pre>
+<h2 id="implications-as-instructions">1. Implications as
+instructions</h2>
+<p>A proof of an implication accepts evidence for its premise and
+returns evidence for its conclusion. If a library card gives borrowing
+rights and borrowing rights permit renewal, a card is enough for
+renewal. The converse needs another argument. The function chain records
+the two steps in the order they are used. Contraposition instead takes a
+refutation of the conclusion and turns it into a refutation of the
+premise.</p>
+<pre class="lean"><code>theorem chain {P Q R : Prop} (h : P → Q) (k : Q → R) : P → R :=
+  fun p =&gt; k (h p)
+theorem contrapose {P Q : Prop} (h : P → Q) : ¬ Q → ¬ P :=
+  fun nq p =&gt; nq (h p)
+theorem witness {α : Type} {P Q : α → Prop}
+    (h : ∀ x, P x → Q x) : (∃ x, P x) → ∃ x, Q x :=
+  fun ⟨x, hx⟩ =&gt; ⟨x, h x hx⟩</code></pre>
+<h2 id="functions-and-witnesses">2. Functions and witnesses</h2>
+<p>To show that a composite is injective, begin with equal outputs.
+Cancel the outer function using its injectivity, then cancel the inner
+function. An existential statement carries a witness together with its
+property. The witness theorem keeps the same element while changing the
+property proved about it.</p>
+<pre class="lean"><code>theorem compose_injective {α β γ : Type} {f : α → β} {g : β → γ}
+    (hf : Function.Injective f) (hg : Function.Injective g) :
+    Function.Injective (g ∘ f) :=
+  fun _ _ h =&gt; hf (hg h)</code></pre>
+<h2 id="induction-on-a-construction">3. Induction on a construction</h2>
+<p>Define doubling by starting at zero and adding two at each successor.
+The closed expression n + n satisfies the same recurrence. Induction
+compares the two constructions at zero and at a successor. In the
+successor case the induction hypothesis replaces the recursive call with
+the expression already understood.</p>
+<pre class="lean"><code>def double : Nat → Nat
+  | 0 =&gt; 0
+  | n + 1 =&gt; double n + 2
+theorem double_eq (n : Nat) : double n = n + n := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt; simp only [double, ih]; omega</code></pre>
+<h2 id="cases-and-relations">4. Cases and relations</h2>
+<p>A proof of a disjunction gives one of two cases. If the left case
+implies the desired right case, both branches end at the same
+conclusion. For a function f, the relation f x = f y is transitive
+because equality is transitive. It can identify distinct inputs, so it
+need not be ordinary equality.</p>
+<pre class="lean"><code>theorem cases_imp {P Q : Prop} (h : P ∨ Q) (p : P → Q) : Q := by
+  cases h with
+  | inl hp =&gt; exact p hp
+  | inr hq =&gt; exact hq
+theorem forall_comp {α β γ : Type} (f : α → β) (g : β → γ)
+    (p : γ → Prop) (h : ∀ x, p (g (f x))) : ∀ x, p ((g ∘ f) x) := h
+theorem kernel_trans {α β : Type} (f : α → β) {x y z : α}
+    (h : f x = f y) (k : f y = f z) : f x = f z := h.trans k</code></pre>
+<h2 id="arithmetic-with-witnesses">5. Arithmetic with witnesses</h2>
+<p>Write an even number as twice a natural number. If a = 2i and b = 2j,
+then i + j witnesses that a + b is even. The proof separates extracting
+witnesses from checking their arithmetic. Equal remainders also compose
+transitively, including the convention Lean uses for remainder modulo
+zero.</p>
+<pre class="lean"><code>theorem even_add (a b : Nat) (ha : ∃ k, a = 2*k) (hb : ∃ k, b = 2*k) :
+    ∃ k, a+b = 2*k := by
+  obtain ⟨i, hi⟩ := ha
+  obtain ⟨j, hj⟩ := hb
+  exact ⟨i+j, by omega⟩
+theorem remainder_unique (a b q r s : Nat)
+    (h : a = b*q+r) (k : a = b*q+s) : r = s := by omega
+theorem congruence_trans (a b c m : Nat) (h : a % m = b % m)
+    (k : b % m = c % m) : a % m = c % m := h.trans k
+theorem induction_step_example (n : Nat) : n ≤ double n := by
+  rw [double_eq]
+  omega
+end EditionF1</code></pre>
+<h2 id="scope-and-further-study">Scope and further study</h2>
+<p>The edition covers selected elementary proof patterns, functions and
+arithmetic. The source chapters on rational numbers, full cardinality
+theory and prime factorization are not formalized here.</p>
+<p>For the reference text, see the attached Math 3.0 volume identified
+on the title page. The Lean source is the authoritative checked text for
+this edition.</p>
+<h2 id="repository-material">Repository material</h2>
+<p>The PDF and EPUB include the existing checked repository material as
+an appendix. Its source is maintained separately and retains the
+repository license.</p>
+<ul>
+<li><a
+href="https://github.com/AItoBit/math-books/blob/main/MathBooks/Proofs.lean">Proofs</a></li>
+</ul>
+<h2 id="appendix-proofs">Appendix · Proofs</h2>
+<p>Existing repository material, included for reference under
+GPL-3.0.</p>
+<h1 id="proofs">Proofs</h1>
+<h2 id="what-follows-from-what">1. What follows from what?</h2>
+<p>An implication describes what evidence is sufficient for a
+conclusion. Suppose a library lets anyone with a valid card borrow a
+book. If Mira has a valid card, the rule gives her permission to borrow.
+If all we know is that Mira can borrow, the rule alone gives no evidence
+that she has a card. A separate rule might give staff permission to
+borrow.</p>
+<p>We will make this distinction exact. The letters <code>P</code>,
+<code>Q</code>, and <code>R</code> stand for arbitrary propositions. A
+hypothesis such as <code>hp : P</code> stands for a proof of
+<code>P</code>. A hypothesis of type <code>P → Q</code> can turn any
+proof of <code>P</code> into a proof of <code>Q</code>.</p>
+<pre class="lean"><code>import Std
+
+set_option doc.verso.suggestions false
+set_option warningAsError true
+
+namespace MathBooks.Proofs</code></pre>
+<h3 id="following-a-chain">Following a chain</h3>
+<p>Assume <code>P → Q</code> and <code>Q → R</code>. To prove
+<code>P → R</code>, begin by assuming <code>P</code>. The first
+implication yields <code>Q</code>, and the second yields <code>R</code>.
+The proof of <code>R</code> uses only the two fixed implications and the
+temporary assumption of <code>P</code>. Discharging that temporary
+assumption establishes <code>P → R</code>.</p>
+<p>In Lean, <code>intro</code> names the temporary evidence. The
+expression <code>hpq hp</code> applies the first implication, and
+<code>hqr hq</code> applies the second. Use <code>exact</code> when an
+expression already has the type of the goal.</p>
+<pre class="lean"><code>theorem implication_chain {P Q R : Prop} (hpq : P → Q) (hqr : Q → R) :
+    P → R := by
+  intro hp
+  have hq : Q := hpq hp
+  exact hqr hq</code></pre>
+<h3 id="testing-the-converse">Testing the converse</h3>
+<p>To disprove the general inference from <code>P → Q</code> to
+<code>Q → P</code>, choose <code>P</code> to be false and <code>Q</code>
+to be true. A proof of <code>False → True</code> returns the canonical
+proof of <code>True</code> for every input. But the proposed reverse
+implication would turn that canonical proof into a proof of
+<code>False</code>. Hence there can be no rule that reverses every
+implication.</p>
+<p>Counterexamples to rules about propositions are often easiest to find
+by first making the desired conclusion fail, then checking the
+hypotheses. Here a failed converse requires <code>Q</code> to hold and
+<code>P</code> to fail.</p>
+<pre class="lean"><code>theorem not_every_implication_reverses :
+    ¬ (∀ P Q : Prop, (P → Q) → (Q → P)) := by
+  intro reverse
+  have forward : False → True := fun _ =&gt; True.intro
+  exact reverse False True forward True.intro</code></pre>
+<h3 id="contraposition">Contraposition</h3>
+<p>Suppose that every valid card grants borrowing permission and that
+Mira does not have permission to borrow. If she had a card, the rule
+would give the very permission that is ruled out. Therefore she has no
+valid card.</p>
+<p>Lean reads <code>¬ Q</code> as <code>Q → False</code>. The proof
+below is a second application of implication chaining, where
+<code>R</code> is <code>False</code>.</p>
+<pre class="lean"><code>theorem contrapositive {P Q : Prop} (hpq : P → Q) (hnq : ¬ Q) : ¬ P :=
+  implication_chain hpq hnq</code></pre>
+<h3 id="building-a-conjunction">Building a conjunction</h3>
+<p>Mira needs both permission to borrow and a confirmed reservation to
+collect a book. A valid card gives permission, and a reservation email
+confirms the reservation. Assume that she has a card and a reservation
+email. Extract the two pieces of evidence from that conjunction and
+apply the appropriate rule to each. Pair the resulting proofs to obtain
+both collection requirements.</p>
+<p>The projections <code>.1</code> and <code>.2</code> select the two
+components of <code>And</code>. The constructor <code>And.intro</code>
+takes one proof for each required component.</p>
+<pre class="lean"><code>theorem conjunction_map {P Q R S : Prop} (hpr : P → R) (hqs : Q → S) :
+    P ∧ Q → R ∧ S := by
+  intro h
+  exact And.intro (hpr h.1) (hqs h.2)</code></pre>
+<h3 id="arguing-by-cases">Arguing by cases</h3>
+<p>Suppose a book may be collected by showing either a confirmation code
+or an ID. The confirmation route requires a database lookup, and the ID
+route requires an identity check. Both routes end at the same
+conclusion: the request can be verified.</p>
+<p>A proof of <code>P ∨ Q</code> comes from one of two constructors.
+With <code>cases</code>, Lean asks for a proof of the goal for each
+constructor. If we are in the left case, we apply the implication from
+<code>P</code>. If we are in the right case, we apply the implication
+from <code>Q</code>.</p>
+<pre class="lean"><code>theorem disjunction_elim {P Q R : Prop} (hp : P → R) (hq : Q → R) :
+    P ∨ Q → R := by
+  intro h
+  cases h with
+  | inl hp&#39; =&gt; exact hp hp&#39;
+  | inr hq&#39; =&gt; exact hq hq&#39;</code></pre>
+<h3 id="exercises-and-solutions">Exercises and solutions</h3>
+<p><strong>Exercise 1.</strong> Assume <code>P → Q</code> and
+<code>P → R</code>. Prove that <code>P → Q ∧ R</code>. Which evidence
+can be used twice?</p>
+<p><strong>Solution.</strong> Assume <code>P</code>, use its proof in
+both implications, and pair the proofs of <code>Q</code> and
+<code>R</code>. The same evidence of <code>P</code> is available
+throughout the proof.</p>
+<pre class="lean"><code>theorem exercise_common_hypothesis {P Q R : Prop} (hpq : P → Q) (hpr : P → R) :
+    P → Q ∧ R := by
+  intro hp
+  exact And.intro (hpq hp) (hpr hp)</code></pre>
+<p><strong>Exercise 2.</strong> Assume <code>P → R</code> and
+<code>Q → R</code>. Show that if <code>R</code> is false, both
+<code>P</code> and <code>Q</code> are false.</p>
+<p><strong>Solution.</strong> Apply contraposition separately to each
+implication using the same proof of <code>¬ R</code>. Join the two
+resulting negations.</p>
+<pre class="lean"><code>theorem exercise_two_impossible_routes {P Q R : Prop}
+    (hpr : P → R) (hqr : Q → R) (hnr : ¬ R) : ¬ P ∧ ¬ Q :=
+  And.intro (contrapositive hpr hnr) (contrapositive hqr hnr)</code></pre>
+<p><strong>Exercise 3.</strong> Prove
+<code>P ∧ (Q ∨ R) → (P ∧ Q) ∨ (P ∧ R)</code>.</p>
+<p><strong>Solution.</strong> Keep the proof of <code>P</code> in both
+cases. If <code>Q</code> holds, pair it with <code>P</code> and select
+the left disjunct. If <code>R</code> holds, pair it with <code>P</code>
+and select the right disjunct.</p>
+<pre class="lean"><code>theorem exercise_distribute_conjunction {P Q R : Prop} :
+    P ∧ (Q ∨ R) → (P ∧ Q) ∨ (P ∧ R) := by
+  intro h
+  cases h.2 with
+  | inl hq =&gt; exact Or.inl (And.intro h.1 hq)
+  | inr hr =&gt; exact Or.inr (And.intro h.1 hr)
+
+end MathBooks.Proofs</code></pre>
+</body>
+</html>

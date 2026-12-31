@@ -1,5 +1,9 @@
 # Math Books
 
+[Geometry study editions](https://aitobit.github.io/math-books/geometry-editions/) · Introductory pilots with Verso, PDF, EPUB and Lean sources.
+
+[2026 formal study editions](https://aitobit.github.io/math-books/read/editions-2026/) · Verso, PDF, EPUB and Lean sources
+
 **[Undergraduate by year and semester](curriculum/04-undergraduate/)** · **[Graduate by specialty](curriculum/05-graduate/)**
 
 Follow the [undergraduate plan](https://aitobit.github.io/math-books/read/curriculum/?level=undergraduate) or choose a [graduate specialty](https://aitobit.github.io/math-books/read/curriculum/?level=graduate). The Year folders below preserve the original course editions. A suggested semester can differ from a book's original placement.
@@ -268,3 +272,9 @@ The selective [study draft](https://aitobit.github.io/math-books/editions/groups
 ## Linear algebra · 2026 study companion
 
 The existing course remains available. A new [selective study companion](https://aitobit.github.io/math-books/editions/linear-algebra-2026/) contains 35 checked theorems and a spectral basis construction. Open [Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebraStudy2026/), [PDF](https://aitobit.github.io/math-books/editions/linear-algebra-2026/LinearAlgebraStudy2026.pdf) or [EPUB](https://aitobit.github.io/math-books/editions/linear-algebra-2026/LinearAlgebraStudy2026.epub). Full A1 correspondence remains in development.
+## Number theory study drafts · 2026
+
+[Open the reading editions](https://aitobit.github.io/math-books/read/diophantine-2026/)
+
+These independent drafts contain selected Lean proofs. The coverage and attribution are recorded in [the edition guide](editions/diophantine-2026/README.md).
+

@@ -1,0 +1,6 @@
+name = "d24-formalization"
+defaultTargets = ["D24"]
+
+[[lean_lib]]
+name = "D24"
+srcDir = ".."

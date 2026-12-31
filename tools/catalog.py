@@ -6,6 +6,7 @@ import re
 from reader_catalog import GRADUATE_MODULES, PREVIEW_MODULES, slug
 
 ROOT = Path(__file__).resolve().parents[1]
+STUDY_MODULES = ["ElementaryNumberStudy","AlgebraicNumberStudy","AnalyticNumberStudy","EllipticCurvesStudy","LocalFieldsStudy","RationalApproximation","ArithmeticTranscendence","DiophantineMethods"]
 SITE = "https://aitobit.github.io/math-books/"
 PAGES = SITE + "MathBooks/"
 READER = SITE + "read/"
@@ -49,10 +50,20 @@ def catalog():
             raise ValueError(f"No chapters found in {module}")
         rows.append("")
     if sorted(covered) != sorted(f.stem for f in (ROOT / "MathBooks").glob("*.lean")
-                                 if f.stem not in {"Verification", "GroupsStudy2026", "LinearAlgebraStudy2026"} and f.stem not in GRADUATE_MODULES and f.stem not in PREVIEW_MODULES):
+                                 if f.stem != "Verification" and f.stem not in GRADUATE_MODULES and f.stem not in PREVIEW_MODULES
+                                 and f.stem not in STUDY_MODULES and f.stem not in {"GroupsStudy2026", "LinearAlgebraStudy2026"}):
         raise ValueError("Check that every Verso book has one row in the main README")
+    rows.extend(["", "## Number theory study drafts (2026)", "",
+                 "Selected Lean results. The source volumes are not fully formalized.", ""])
+    for module, title in zip(STUDY_MODULES, ["Elementary Number Theory","Algebraic Number Theory","Analytic Number Theory","Elliptic Curves","Local Fields","Rational Approximation","Arithmetic of Transcendence","Diophantine Methods"]):
+        base = f"{READER}diophantine-2026/{module}"
+        rows.extend([f"- **{title}** · [HTML]({base}.html) · [PDF]({base}.pdf) · "
+                     f"[EPUB]({base}.epub) · [Verso]({PAGES}{module}/) · "
+                     f"[Lean source](MathBooks/{module}.lean)"])
+    rows.append("")
     return "\n".join(rows)
 
 
 if __name__ == "__main__":
     (ROOT / "CHAPTERS.md").write_text(catalog(), encoding="utf-8")
+

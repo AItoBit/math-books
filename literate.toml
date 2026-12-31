@@ -34,6 +34,10 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.Verification",
   "MathBooks.Proofs",
   "MathBooks.UndergraduateLogic",
+  "MathBooks.ProbabilityFoundations",
+  "MathBooks.StatisticsFoundations",
+  "MathBooks.ProbabilityTheoryFoundations",
+  "MathBooks.StochasticProcessesFoundations",
   "MathBooks.InformationTheory",
   "MathBooks.StochasticCalculus",
   "MathBooks.MathematicalStatistics",
@@ -205,7 +209,7 @@ title = "Logic"
 title = "Numbers to 100 — Draft"
 
 [modules."MathBooks.NumericalError"]
-title = "Numerical Analysis — Study draft"
+title = "Numerical Analysis — Algorithms and Certificates"
 
 [modules."MathBooks.NumericalLinearAlgebraCertificates"]
 title = "Numerical Linear Algebra — Study draft"
@@ -239,6 +243,18 @@ title = "Mathematical Statistics · Draft"
 
 [modules."MathBooks.HighDimensionalProbability"]
 title = "High-Dimensional Probability · Draft"
+
+[modules."MathBooks.ProbabilityFoundations"]
+title = "Probability · Draft"
+
+[modules."MathBooks.StatisticsFoundations"]
+title = "Statistics · Draft"
+
+[modules."MathBooks.ProbabilityTheoryFoundations"]
+title = "Probability Theory · Draft"
+
+[modules."MathBooks.StochasticProcessesFoundations"]
+title = "Stochastic Processes · Draft"
 
 [modules."MathBooks.CombinatoricsEdition"]
 title = "Combinatorics — Undergraduate study edition"

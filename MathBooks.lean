@@ -1,5 +1,9 @@
 import MathBooks.Elementary.S1
 import MathBooks.UndergraduateLogic
+import MathBooks.ProbabilityFoundations
+import MathBooks.StatisticsFoundations
+import MathBooks.ProbabilityTheoryFoundations
+import MathBooks.StochasticProcessesFoundations
 import MathBooks.InformationTheory
 import MathBooks.StochasticCalculus
 import MathBooks.MathematicalStatistics
@@ -91,12 +95,16 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
 
  * Proofs (F1), chapter 1 · [Verso](MathBooks/Proofs/) · [EPUB](previews/F1/Proofs-Chapter-1.epub) · [PDF](previews/F1/Proofs-Chapter-1.pdf)
  * Logic (F2), chapter 1 · [Verso](MathBooks/UndergraduateLogic/) · [EPUB](previews/F2/Logic.epub) · [PDF](previews/F2/Logic.pdf)
+ * Probability (P1) · [Verso](MathBooks/ProbabilityFoundations/) · [EPUB](previews/P1/ProbabilityFoundations-Draft.epub) · [PDF](previews/P1/ProbabilityFoundations-Draft.pdf)
+ * Statistics (P2) · [Verso](MathBooks/StatisticsFoundations/) · [EPUB](previews/P2/StatisticsFoundations-Draft.epub) · [PDF](previews/P2/StatisticsFoundations-Draft.pdf)
+ * Probability Theory (P3) · [Verso](MathBooks/ProbabilityTheoryFoundations/) · [EPUB](previews/P3/ProbabilityTheoryFoundations-Draft.epub) · [PDF](previews/P3/ProbabilityTheoryFoundations-Draft.pdf)
+ * Stochastic Processes (P4) · [Verso](MathBooks/StochasticProcessesFoundations/) · [EPUB](previews/P4/StochasticProcessesFoundations-Draft.epub) · [PDF](previews/P4/StochasticProcessesFoundations-Draft.pdf)
  * Information Theory (P5) · [Verso](MathBooks/InformationTheory/) · [EPUB](previews/P5/InformationTheory-Draft.epub) · [PDF](previews/P5/InformationTheory-Draft.pdf)
  * Stochastic Calculus (P6) · [Verso](MathBooks/StochasticCalculus/) · [EPUB](previews/P6/StochasticCalculus-Draft.epub) · [PDF](previews/P6/StochasticCalculus-Draft.pdf)
  * Mathematical Statistics (P7) · [Verso](MathBooks/MathematicalStatistics/) · [EPUB](previews/P7/MathematicalStatistics-Draft.epub) · [PDF](previews/P7/MathematicalStatistics-Draft.pdf)
  * High-Dimensional Probability (P8) · [Verso](MathBooks/HighDimensionalProbability/) · [EPUB](previews/P8/HighDimensionalProbability-Draft.epub) · [PDF](previews/P8/HighDimensionalProbability-Draft.pdf)
 
- * Numerical Analysis (C1), study draft · [Verso](MathBooks/NumericalError/) · [PDF](previews/C1/NumericalError.pdf) · [EPUB](previews/C1/NumericalError.epub)
+ * Numerical Analysis (C1), 12-chapter study edition · [Verso](MathBooks/NumericalError/) · [PDF](previews/C1/NumericalError.pdf) · [EPUB](previews/C1/NumericalError.epub)
  * Numerical Linear Algebra (C3), study draft · [Verso](MathBooks/NumericalLinearAlgebraCertificates/) · [PDF](previews/C3/NumericalLinearAlgebraCertificates.pdf) · [EPUB](previews/C3/NumericalLinearAlgebraCertificates.epub)
  * Optimization (C4), study draft · [Verso](MathBooks/ConvexOptimization/) · [PDF](previews/C4/ConvexOptimization.pdf) · [EPUB](previews/C4/ConvexOptimization.epub)
  * Data Analysis (C5), study draft · [Verso](MathBooks/DataAnalysis/) · [PDF](previews/C5/DataAnalysis.pdf) · [EPUB](previews/C5/DataAnalysis.epub)

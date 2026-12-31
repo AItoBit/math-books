@@ -17,6 +17,10 @@ GRADUATE_MODULES = {
 PREVIEW_MODULES = {
     "Proofs": "F1/Proofs-Chapter-1",
     "UndergraduateLogic": "F2/Logic",
+    "ProbabilityFoundations": "P1/ProbabilityFoundations-Draft",
+    "StatisticsFoundations": "P2/StatisticsFoundations-Draft",
+    "ProbabilityTheoryFoundations": "P3/ProbabilityTheoryFoundations-Draft",
+    "StochasticProcessesFoundations": "P4/StochasticProcessesFoundations-Draft",
     "InformationTheory": "P5/InformationTheory-Draft",
     "StochasticCalculus": "P6/StochasticCalculus-Draft",
     "MathematicalStatistics": "P7/MathematicalStatistics-Draft",

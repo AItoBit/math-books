@@ -13,3 +13,4 @@
 - [C6 · Signal Processing](C6/)
 - [C8 · Classical Mechanics](C8/)
 - [C9 · Cryptography](C9/)
+- [C11 · Combinatorial Optimization](C11/)

@@ -53,3 +53,4 @@ C5,Data Analysis,3,400,P2 C3 C4 D3
 C6,Signal Processing,4,350,N8 C3 P1 C4
 C8,Classical Mechanics,4,400,N4 G4
 C9,Cryptography,4,518,T4 P1
+C11,Combinatorial Optimization,4,450,C4 D3 D12

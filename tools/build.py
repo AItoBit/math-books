@@ -391,6 +391,8 @@ if __name__ == "__main__":
     editions_2026.stage(OUT)
     subprocess.run([sys.executable, str(ROOT / "tools/check_editions_2026.py")], cwd=ROOT, check=True)
     library.build(OUT, BOOKS)
+    subprocess.run([sys.executable, str(ROOT / 'tools/check_geometry_editions.py')], cwd=ROOT, check=True)
+    subprocess.run([sys.executable, str(ROOT / 'tools/stage_geometry_editions.py'), str(OUT)], cwd=ROOT, check=True)
     check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
     verify_first_semester_listings(OUT)
     check_linear.check_downloads(OUT)

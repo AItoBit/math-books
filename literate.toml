@@ -206,25 +206,25 @@ title = "Numbers to 100 — Draft"
 title = "Numerical Analysis — Algorithms and Certificates"
 
 [modules."MathBooks.NumericalLinearAlgebraCertificates"]
-title = "Numerical Linear Algebra — Study draft"
+title = "Numerical Linear Algebra — Computation and Error Certificates"
 
 [modules."MathBooks.ConvexOptimization"]
-title = "Optimization — Study draft"
+title = "Optimization — Models, Algorithms, and Certificates"
 
 [modules."MathBooks.DataAnalysis"]
-title = "Data Analysis — Study draft"
+title = "Data Analysis — Models, Losses, and Validation"
 
 [modules."MathBooks.SignalProcessing"]
-title = "Signal Processing — Study draft"
+title = "Signal Processing — Discrete Models and Reconstruction"
 
 [modules."MathBooks.ClassicalMechanics"]
-title = "Classical Mechanics — Study draft"
+title = "Classical Mechanics — Motion, Symmetry, and Hamiltonian Models"
 
 [modules."MathBooks.Cryptography"]
-title = "Cryptography — Study draft"
+title = "Cryptography — Correctness, Security Models, and Protocol Interfaces"
 
 [modules."MathBooks.CombinatorialOptimization"]
-title = "Combinatorial Optimization — Study draft"
+title = "Combinatorial Optimization — Feasibility, Bounds, and Discrete Certificates"
 
 [modules."MathBooks.InformationTheory"]
 title = "Information Theory · Draft"

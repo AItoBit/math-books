@@ -1,3 +1,11 @@
+import MathBooks.ElementaryNumberStudy
+import MathBooks.AlgebraicNumberStudy
+import MathBooks.AnalyticNumberStudy
+import MathBooks.EllipticCurvesStudy
+import MathBooks.LocalFieldsStudy
+import MathBooks.RationalApproximation
+import MathBooks.ArithmeticTranscendence
+import MathBooks.DiophantineMethods
 import MathBooks.Graduate.G2
 import MathBooks.Graduate.G3
 import MathBooks.Graduate.G4

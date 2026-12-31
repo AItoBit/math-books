@@ -264,3 +264,7 @@ For a quick check with the pinned Lean release, run `lean -Ddoc.verso=true MathB
 ## Groups · 2026 study edition
 
 The selective [study draft](https://aitobit.github.io/math-books/editions/groups-2026/) contains 38 checked declarations. Open the [Verso source view](https://aitobit.github.io/math-books/MathBooks/GroupsStudy2026/), [PDF](https://aitobit.github.io/math-books/editions/groups-2026/GroupsStudy2026.pdf) or [EPUB](https://aitobit.github.io/math-books/editions/groups-2026/GroupsStudy2026.epub). The source volume’s remaining material is listed in the [scope notes](editions/groups-2026/README.md).
+
+## Linear algebra · 2026 study companion
+
+The existing course remains available. A new [selective study companion](https://aitobit.github.io/math-books/editions/linear-algebra-2026/) contains 35 checked theorems and a spectral basis construction. Open [Verso](https://aitobit.github.io/math-books/MathBooks/LinearAlgebraStudy2026/), [PDF](https://aitobit.github.io/math-books/editions/linear-algebra-2026/LinearAlgebraStudy2026.pdf) or [EPUB](https://aitobit.github.io/math-books/editions/linear-algebra-2026/LinearAlgebraStudy2026.epub). Full A1 correspondence remains in development.

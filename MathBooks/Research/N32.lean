@@ -121,7 +121,7 @@ theorem initial_lower (u : Nat → Int) (h : Convex u) (hs : 0 ≤ slope u 0)
 theorem exercise_initial (u : Nat → Int) (h : Convex u)
     (hs : u 0 ≤ u 1) (n : Nat) : u 0 ≤ u n := by
   apply initial_lower u h _ n
-  unfold slope
+  change 0 ≤ u 1 - u 0
   omega
 
 /-!
@@ -139,6 +139,7 @@ theorem convex_shift (u : Nat → Int) (c : Int) (h : Convex u) :
     Convex (fun i => u i+c) := by
   intro n
   have q := h n
+  change 2 * (u (n+1) + c) ≤ (u n + c) + (u (n+2) + c)
   omega
 theorem exercise_shift (u : Nat → Int) (c : Int) (_h : Convex u) (n : Nat) :
     slope (fun i => u i+c) n = slope u n := slope_shift _ _ _

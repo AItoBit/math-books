@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 100 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 101 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -60,7 +60,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N42 | [Smooth Ergodic Theory and Rigidity](N42/) | 400 | 15 | [PDF](N42/N42.pdf) | [EPUB](N42/N42.epub) | [Lean 4](N42/N42.lean) | [18](N42/axioms.txt) |
 | N43 | [Ergodic Ramsey Theory](N43/) | 400 | 14 | [PDF](N43/N43.pdf) | [EPUB](N43/N43.epub) | [Lean 4](N43/N43.lean) | [25](N43/axioms.txt) |
 | N44 | [Classification of C*-Algebras](N44/) | 400 | 12 | [PDF](N44/N44.pdf) | [EPUB](N44/N44.epub) | [Lean 4](N44/N44.lean) | [11](N44/axioms.txt) |
-| N45 | Von Neumann Algebras and Rigidity | 400 | — | — | — | — | — |
+| N45 | [Von Neumann Algebras and Rigidity](N45/) | 400 | 10 | [PDF](N45/N45.pdf) | [EPUB](N45/N45.epub) | [Lean 4](N45/N45.lean) | [9](N45/axioms.txt) |
 | N46 | [Asymptotic Geometric Analysis](N46/) | 400 | 16 | [PDF](N46/N46.pdf) | [EPUB](N46/N46.epub) | [Lean 4](N46/N46.lean) | [26](N46/axioms.txt) |
 | N47 | [Random and Quasi-Periodic Schrödinger Operators](N47/) | 400 | 12 | [PDF](N47/N47.pdf) | [EPUB](N47/N47.epub) | [Lean 4](N47/N47.lean) | [19](N47/axioms.txt) |
 | N48 | [Quantum Chaos and Scattering Resonances](N48/) | 400 | 12 | [PDF](N48/N48.pdf) | [EPUB](N48/N48.epub) | [Lean 4](N48/N48.lean) | [21](N48/axioms.txt) |

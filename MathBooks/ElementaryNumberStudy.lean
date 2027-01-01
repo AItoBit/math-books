@@ -3,6 +3,8 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 
+import Mathlib.Tactic.LinearCombination
+
 set_option warningAsError true
 namespace ElementaryNumberStudy
 
@@ -128,3 +130,95 @@ cancellation fails. The obstruction is the common divisor 3.
 These arguments are explanatory prose. The displayed Lean declarations
 cover the divisibility certificates and power identities in Sections 1–3.
 -/
+
+/-!
+# Congruences with explicit certificates
+
+This supplement develops the Chinese remainder construction for two
+coprime moduli supplied with a Bezout certificate. It also gives a
+linear congruence witness and a simple square-root lifting identity.
+The certificates make the hypotheses and the resulting witnesses
+available to the kernel.
+-/
+
+namespace ElementaryNumberStudy
+
+def CertCong (m a b : ℤ) : Prop := m ∣ a-b
+
+theorem certCong_refl (m a : ℤ) : CertCong m a a := by
+  simp [CertCong]
+
+theorem certCong_symm {m a b : ℤ} (h : CertCong m a b) :
+    CertCong m b a := by
+  rcases h with ⟨k, hk⟩
+  exact ⟨-k, by linear_combination -hk⟩
+
+theorem certCong_trans {m a b c : ℤ} (h : CertCong m a b)
+    (g : CertCong m b c) : CertCong m a c := by
+  rcases h with ⟨k, hk⟩
+  rcases g with ⟨l, hl⟩
+  exact ⟨k+l, by linear_combination hk+hl⟩
+
+theorem certCong_add {m a b c d : ℤ} (h : CertCong m a b)
+    (g : CertCong m c d) : CertCong m (a+c) (b+d) := by
+  rcases h with ⟨k, hk⟩
+  rcases g with ⟨l, hl⟩
+  exact ⟨k+l, by linear_combination hk+hl⟩
+
+theorem certCong_mul {m a b c d : ℤ} (h : CertCong m a b)
+    (g : CertCong m c d) : CertCong m (a*c) (b*d) := by
+  rcases h with ⟨k, hk⟩
+  rcases g with ⟨l, hl⟩
+  exact ⟨k*c+b*l, by linear_combination c*hk+b*hl⟩
+
+/-!
+**Existence and uniqueness**
+
+Given integers u and v with m u + n v = 1, the value
+a + m u (b-a) has the prescribed residues modulo m and n.
+Any two solutions differ by a multiple of the product.
+-/
+
+theorem certCRT_exists (m n u v a b : ℤ) (h : m*u+n*v=1) :
+    ∃ x : ℤ, CertCong m x a ∧ CertCong n x b := by
+  refine ⟨a+m*u*(b-a), ?_, ?_⟩
+  · exact ⟨u*(b-a), by ring⟩
+  · refine ⟨(a-b)*v, ?_⟩
+    linear_combination (b-a)*h
+
+theorem certCRT_unique (m n u v x y : ℤ) (h : m*u+n*v=1)
+    (hm : CertCong m x y) (hn : CertCong n x y) :
+    CertCong (m*n) x y := by
+  rcases hm with ⟨k, hk⟩
+  rcases hn with ⟨l, hl⟩
+  refine ⟨u*l+v*k, ?_⟩
+  linear_combination (m*u)*hl + (n*v)*hk - (x-y)*h
+
+theorem certLinear_solve (a m d u v b : ℤ) (h : a*u+m*v=d)
+    (hb : d ∣ b) : ∃ x : ℤ, CertCong m (a*x) b := by
+  rcases hb with ⟨k, hk⟩
+  refine ⟨u*k, -v*k, ?_⟩
+  rw [hk, ← h]
+  ring
+
+/-!
+**Lifting a square root**
+
+If x²-D = m c and 2 x u + m v = 1, the corrected value
+x-m c u is a root modulo m². This identity supplies one step
+of lifting. Iteration and convergence require further arguments.
+-/
+
+theorem certSquare_lift (D x m c u v : ℤ) (hc : x^2-D=m*c)
+    (hu : 2*x*u+m*v=1) : (m^2) ∣ ((x-m*c*u)^2-D) := by
+  refine ⟨c*v+c^2*u^2, ?_⟩
+  have he : 1-2*x*u=m*v := by linarith
+  calc
+    (x-m*c*u)^2-D = (x^2-D)-2*x*m*c*u+m^2*c^2*u^2 := by ring
+    _ = m*c*(1-2*x*u)+m^2*c^2*u^2 := by rw [hc]; ring
+    _ = m^2*(c*v+c^2*u^2) := by rw [he]; ring
+
+theorem certSquare_example : (25 : ℤ) ∣ ((2-5*1*(-1))^2+1) := by
+  norm_num
+
+end ElementaryNumberStudy

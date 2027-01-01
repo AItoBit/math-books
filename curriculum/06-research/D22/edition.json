@@ -1,0 +1,14 @@
+{
+  "code": "D22",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 18,
+  "chapters": 16,
+  "checked_declarations": 33,
+  "sha256": {
+    "D22.lean": "e76b62aef0d573e6fcb6fbaef63d6a4e309c054dd2f8399d850f64080901a427",
+    "D22.pdf": "54a545131f0818b9ac0da9af530da31dc9a5afdab91532747ce0761d2ce7265a",
+    "D22.epub": "fe24b0ae5701171c8ee4c2c22ae780fbf5737f6e82475e9fd76d4a560acf0df3",
+    "D22.html": "dd3bd4c3c958555c446f44ea24c37edbb39377abd2828325a919ccef67aa5025"
+  }
+}

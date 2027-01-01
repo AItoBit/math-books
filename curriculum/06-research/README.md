@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 42 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 43 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -104,7 +104,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | D19 | Designs and Decompositions | 350 | — | — | — | — | — |
 | D20 | Linear Extensions and Order Dimension | 350 | — | — | — | — | — |
 | D21 | Higher-Order Fourier Analysis | 400 | — | — | — | — | — |
-| D22 | Spectral Graph Theory and Expanders | 400 | — | — | — | — | — |
+| D22 | [Spectral Graph Theory and Expanders](D22/) | 400 | 18 | [PDF](D22/D22.pdf) | [EPUB](D22/D22.epub) | [Lean 4](D22/D22.lean) | [33](D22/axioms.txt) |
 | D23 | Incidence Geometry and the Polynomial Method | 350 | — | — | — | — | — |
 | D24 | [Circuit and Proof Complexity](D24/) | 400 | 16 | [PDF](D24/D24.pdf) | [EPUB](D24/D24.epub) | [Lean 4](D24/D24.lean) | [29](D24/axioms.txt) |
 | D25 | [Probabilistically Checkable Proofs](D25/) | 400 | 15 | [PDF](D25/D25.pdf) | [EPUB](D25/D25.epub) | [Lean 4](D25/D25.lean) | [26](D25/axioms.txt) |

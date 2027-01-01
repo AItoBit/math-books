@@ -1,0 +1,14 @@
+{
+  "code": "G44",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 21,
+  "sha256": {
+    "G44.lean": "971225eb48a83986470343ccd2d6d8529ffc38372d5ba70b7e43b4ae3807c576",
+    "G44.pdf": "1ac1afb5496a67cbbde33bb6d5c4d952d591455e0711fc59baa26c3060118ad7",
+    "G44.epub": "9323b9c133fb314cce18da9d68bff1ea04c336085d907c5447111d2b40540198",
+    "G44.html": "b176c754c779610a635d3e9d2d34ce7359db3b7c1cbf33be436614926c130680"
+  }
+}

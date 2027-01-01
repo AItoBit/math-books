@@ -103,6 +103,26 @@ def fit_print_budget():
                         break
             raise ValueError(f"Unexpected print pagination: {len(reader.pages)}")""",
     )
+    source = replace_once(
+        source,
+        '        size = r"\\footnotesize" if len(d["code"].splitlines()) > 21 else r"\\small"',
+        '''        code = d["code"]
+        if num == "16.44":
+            code = code.replace(
+                "      (search_omit_iff truth closed ht (search_member_is_listed truth closed ht hJ yes)).mpr",
+                "      (search_omit_iff truth closed ht\\n"
+                "        (search_member_is_listed truth closed ht hJ yes)).mpr",
+            ).replace(
+                "      apply (search_unavoidable_iff truth closed ht (search_member_is_listed truth closed ht eq hz)).mpr",
+                "      apply (search_unavoidable_iff truth closed ht\\n"
+                "        (search_member_is_listed truth closed ht eq hz)).mpr",
+            )
+            if len(code.splitlines()) != len(d["code"].splitlines()) + 2:
+                raise ValueError("Check both print line breaks in Section 16.44")
+        size = r"\\footnotesize" if len(d["code"].splitlines()) > 21 else r"\\small"''',
+    )
+    source = replace_once(source, '                  d["code"], r"\\end{Verbatim}"]',
+                          '                  code, r"\\end{Verbatim}"]')
     generator.write_text(source, encoding="utf-8")
     print(f"Selected {len(spreads)} facing spreads for the added sections: {spreads}",
           flush=True)

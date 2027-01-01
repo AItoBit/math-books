@@ -1,4 +1,4 @@
-name: Render the Forcing stability continuation
+name: Recheck the Forcing print line breaks
 
 on:
   push:
@@ -73,42 +73,12 @@ jobs:
             library/05-graduate/foundations/F9/draft/proofs/Audit.lean
             library/05-graduate/foundations/F9/draft/print/build.py
           if-no-files-found: error
-      - name: Generate the native Verso review site
+      - name: Match the unchanged source and digital editions to the verified Verso run
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          config = Path("literate.toml")
-          original = config.read_text(encoding="utf-8")
-          start = original.split("[order_children]", 1)[0].rstrip()
-          config.write_text(
-              start + '\n\n[order_children]\n"MathBooks" = ["MathBooks.Forcing"]\n'
-              + '\n[modules."MathBooks.Forcing"]\ntitle = "Forcing"\n',
-              encoding="utf-8",
-          )
-          Path("MathBooks.lean").write_text(
-              "import MathBooks.Forcing\n\n/-!\n# Forcing review edition\n-/\n",
-              encoding="utf-8",
-          )
-          PY
-          lake build :literateHtml
-          python3 - <<'PY'
-          from pathlib import Path
-          import sys
-          sys.path.insert(0, "tools")
-          from graduate import verify_listings
-          edition = Path("curriculum/05-graduate/F9-forcing")
-          html = Path(".lake/build/literate-html/MathBooks/Forcing/index.html")
-          source = Path("MathBooks/Forcing.lean")
-          verify_listings(source.read_text(encoding="utf-8"),
-                          html.read_text(encoding="utf-8"), edition, "Forcing")
-          print("The native Verso listings match the compiled source, reader and EPUB.")
-          PY
-      - name: Store the native Verso review site
-        uses: actions/upload-artifact@v4
-        with:
-          name: forcing-verso-review
-          path: .lake/build/literate-html/
-          if-no-files-found: error
+          echo '21948fad5d4b10e946f86286457b4f4a5b27681bdf73b7b805fccef31a097e87  MathBooks/Forcing.lean' | sha256sum --check
+          echo '4b62624711a9cdbc05d39563d5b2f01089ce03823040e0d93f265c95c02d4e79  curriculum/05-graduate/F9-forcing/Forcing.epub' | sha256sum --check
+          echo 'abb9fa06c74e5f9cd0590c9d5fed1da215297fc5f15d9529c84a864e51a3bae5  curriculum/05-graduate/F9-forcing/index.html' | sha256sum --check
+
   review-files:
     needs: checkpoint
     runs-on: ubuntu-latest
@@ -164,6 +134,12 @@ jobs:
               pages = sorted({12, 13, 509} | {n for row in plans for n in
                               ([row["page"], row["page"] + 1] if row["number"] in starts
                                else [row["page"], row["listing_page"]])})
+              changed = next(row["listing_page"] for row in plans if row["number"] == "16.44")
+              page = pdf[changed - 1]
+              margins = [word[2] for word in page.get_text("words", clip=pymupdf.INFINITE_RECT())]
+              if not margins or max(margins) > page.rect.width - 39:
+                  raise SystemExit(f"Text exceeds the print margin on page {changed}: {max(margins)}")
+              print(f"Print line breaks fit on page {changed}.")
               for i in range(0, len(pages), 4):
                   gallery = Image.new("RGB", (1100, 1570), "#edf0f3")
                   captions = ImageDraw.Draw(gallery)

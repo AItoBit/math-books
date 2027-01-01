@@ -1,0 +1,10 @@
+Checked declarations: 8
+Source SHA256: fb759b013b6580f743d9a164c4deb40b44b6a39c0f9795f710d521c72c79424c
+'N51.card_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.mean_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.mean_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.mean_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.average_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.average_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.average_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.average_distance' depends on axioms: [propext, Classical.choice, Quot.sound]

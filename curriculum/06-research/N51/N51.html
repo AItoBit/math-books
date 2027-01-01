@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Amenability and Property (T)</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Amenability and Property (T)</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#amenability-and-property-t" id="toc-amenability-and-property-t">Amenability and Property
+(T)</a></li>
+<li><a href="#uniform-means" id="toc-uniform-means">1. Uniform
+means</a></li>
+<li><a href="#translation-invariance" id="toc-translation-invariance">2.
+Translation invariance</a></li>
+<li><a href="#averaging-a-representation" id="toc-averaging-a-representation">3. Averaging a
+representation</a></li>
+<li><a href="#projection-onto-invariants" id="toc-projection-onto-invariants">4. Projection onto
+invariants</a></li>
+<li><a href="#quantitative-approximation" id="toc-quantitative-approximation">5. Quantitative
+approximation</a></li>
+<li><a href="#scope" id="toc-scope">6. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Algebra.Group.Action.Pi
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+open scoped BigOperators
+noncomputable section
+namespace N51</code></pre>
+<h1 id="amenability-and-property-t">Amenability and Property (T)</h1>
+<p>A study edition on averaging over finite groups, 2026</p>
+<p>Averaging over a finite group produces invariant vectors and
+quantitative bounds on their distance from almost invariant vectors.
+This finite case illustrates two of the mechanisms behind amenability
+and property (T). The general locally compact and infinite discrete
+group theories remain open in this draft.</p>
+<h1 id="uniform-means">1. Uniform means</h1>
+<p>A function on a finite group can be averaged by giving every element
+the same weight. The identity element ensures the cardinality is
+positive.</p>
+<p>Exercise 1. Define the mean and evaluate constants.</p>
+<pre class="lean"><code>variable {G : Type} [Group G] [Fintype G]
+
+def mean (f : G → ℝ) : ℝ := (Fintype.card G : ℝ)⁻¹ * ∑ g, f g
+
+theorem card_positive : (0 : ℝ) &lt; Fintype.card G := by
+  exact_mod_cast (Fintype.card_pos : 0 &lt; Fintype.card G)
+
+theorem mean_constant (a : ℝ) : mean (G := G) (fun _ =&gt; a) = a := by
+  unfold mean
+  simp [ne_of_gt (card_positive (G := G)), ← mul_assoc]</code></pre>
+<h1 id="translation-invariance">2. Translation invariance</h1>
+<p>Multiplication on the left permutes the elements of the group. A sum
+over the permuted group is unchanged.</p>
+<p>Exercise 2. Prove invariance of the mean.</p>
+<pre class="lean"><code>theorem mean_translate (f : G → ℝ) (h : G) :
+    mean (fun g =&gt; f (h*g)) = mean f := by
+  unfold mean
+  have he : (∑ g : G, f (h*g)) = ∑ g : G, f g :=
+    Equiv.sum_comp (Equiv.mulLeft h) f
+  rw [he]
+
+theorem mean_nonnegative (f : G → ℝ) (h : ∀ g, 0 ≤ f g) :
+    0 ≤ mean f := by
+  unfold mean
+  exact mul_nonneg (inv_nonneg.mpr (le_of_lt (card_positive (G := G))))
+    (Finset.sum_nonneg fun g _ =&gt; h g)</code></pre>
+<h1 id="averaging-a-representation">3. Averaging a representation</h1>
+<p>Let a group act by linear equivalences on a real vector space.
+Averaging the orbit of a vector yields an invariant vector. This
+calculation needs no norm or completeness assumption.</p>
+<p>Exercise 3. Prove invariance of the averaged vector.</p>
+<pre class="lean"><code>variable {E : Type} [AddCommGroup E] [Module ℝ E]
+
+def average (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) : E :=
+  (Fintype.card G : ℝ)⁻¹ • ∑ g : G, ρ g x
+
+theorem average_invariant (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) (h : G) :
+    ρ h (average ρ x) = average ρ x := by
+  have he : (∑ g : G, ρ (h*g) x) = ∑ g : G, ρ g x :=
+    Equiv.sum_comp (Equiv.mulLeft h) (fun g =&gt; ρ g x)
+  unfold average
+  rw [map_smul, map_sum]
+  congr 1
+  simpa only [map_mul, mul_apply_eq_comp] using he</code></pre>
+<h1 id="projection-onto-invariants">4. Projection onto invariants</h1>
+<p>An invariant vector is unchanged by averaging. Together with
+translation invariance, this implies that averaging twice has the same
+effect as averaging once.</p>
+<p>Exercise 4. Prove the projection identities.</p>
+<pre class="lean"><code>theorem average_fixed (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E)
+    (hx : ∀ g, ρ g x = x) : average ρ x = x := by
+  unfold average
+  simp only [hx, Finset.sum_const, Finset.card_univ]
+  rw [← Nat.cast_smul_eq_nsmul ℝ, smul_smul,
+      inv_mul_cancel₀ (ne_of_gt (card_positive (G := G))), one_smul]
+
+theorem average_idempotent (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) :
+    average ρ (average ρ x) = average ρ x :=
+  average_fixed ρ _ (average_invariant ρ x)</code></pre>
+<h1 id="quantitative-approximation">5. Quantitative approximation</h1>
+<p>Assume now that the vector space has a norm. If every group translate
+of x is within ε of x, then the averaged invariant vector is also within
+ε of x. The triangle inequality controls the average of the
+displacements.</p>
+<p>Exercise 5. Bound the displacement from the invariant vector.</p>
+<pre class="lean"><code>theorem average_distance {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) (ε : ℝ)
+    (hx : ∀ g, ‖x - ρ g x‖ ≤ ε) : ‖x - average ρ x‖ ≤ ε := by
+  have hc : (0 : ℝ) &lt; Fintype.card G := card_positive
+  have he : x - average ρ x =
+      (Fintype.card G : ℝ)⁻¹ • ∑ g : G, (x - ρ g x) := by
+    unfold average
+    rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+      smul_sub, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul,
+      inv_mul_cancel₀ (ne_of_gt hc), one_smul]
+  have hs : ‖∑ g : G, (x - ρ g x)‖ ≤ (Fintype.card G : ℝ) * ε := by
+    calc
+      _ ≤ ∑ g : G, ‖x - ρ g x‖ := norm_sum_le _ _
+      _ ≤ ∑ _g : G, ε := Finset.sum_le_sum fun g _ =&gt; hx g
+      _ = _ := by simp
+  rw [he, norm_smul, Real.norm_eq_abs,
+      abs_of_nonneg (inv_nonneg.mpr (le_of_lt hc))]
+  calc
+    _ ≤ (Fintype.card G : ℝ)⁻¹ * ((Fintype.card G : ℝ) * ε) :=
+      mul_le_mul_of_nonneg_left hs (inv_nonneg.mpr (le_of_lt hc))
+    _ = ε := by field_simp</code></pre>
+<h1 id="scope">6. Scope</h1>
+<p>For a finite group, the whole group is a finite averaging set. The
+resulting invariant vector provides a simple quantitative illustration
+of the role of averaging. Property (T) for an infinite group requires a
+fixed finite or compact test set that controls all unitary
+representations. The finite-group argument alone does not establish that
+general statement.</p>
+<pre class="lean"><code>end N51</code></pre>
+</body>
+</html>

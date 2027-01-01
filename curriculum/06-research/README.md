@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 134 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 135 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -142,7 +142,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | C43 | [Celestial Mechanics](C43/) | 400 | 12 | [PDF](C43/C43.pdf) | [EPUB](C43/C43.epub) | [Lean 4](C43/C43.lean) | [21](C43/axioms.txt) |
 | C44 | [Geophysical Fluid Dynamics](C44/) | 400 | 12 | [PDF](C44/C44.pdf) | [EPUB](C44/C44.epub) | [Lean 4](C44/C44.lean) | [21](C44/axioms.txt) |
 | X1 | [Higher Categories](X1/) | 450 | 6 | [PDF](X1/X1.pdf) | [EPUB](X1/X1.epub) | [Lean 4](X1/X1.lean) | [5](X1/axioms.txt) |
-| X2 | Derived Algebraic Geometry | 400 | — | — | — | — | — |
+| X2 | [Derived Algebraic Geometry](X2/) | 400 | 6 | [PDF](X2/X2.pdf) | [EPUB](X2/X2.epub) | [Lean 4](X2/X2.lean) | [9](X2/axioms.txt) |
 | X3 | [The Langlands Program](X3/) | 500 | 7 | [PDF](X3/X3.pdf) | [EPUB](X3/X3.epub) | [Lean 4](X3/X3.lean) | [7](X3/axioms.txt) |
 | X4 | [Geometric Langlands](X4/) | 450 | 450 | [PDF](X4/X4.pdf) | [EPUB](X4/X4.epub) | [Lean 4](X4/X4.lean) | [37](X4/axioms.txt) |
 | X5 | Mirror Symmetry | 450 | — | — | — | — | — |

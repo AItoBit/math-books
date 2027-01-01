@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Derived Algebraic Geometry</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Derived Algebraic Geometry</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#derived-algebraic-geometry" id="toc-derived-algebraic-geometry">Derived Algebraic Geometry</a></li>
+<li><a href="#first-order-coordinates" id="toc-first-order-coordinates">1. First-order coordinates</a></li>
+<li><a href="#units-and-coefficients" id="toc-units-and-coefficients">2.
+Units and coefficients</a></li>
+<li><a href="#projection" id="toc-projection">3. Projection</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Algebra.Ring.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace X2</code></pre>
+<h1 id="derived-algebraic-geometry">Derived Algebraic Geometry</h1>
+<p>A study edition on square-zero extensions, 2026</p>
+<p>Infinitesimal extensions are a basic ingredient in the study of
+deformation problems. The dual numbers describe a first-order extension
+with a square-zero direction. This edition verifies the arithmetic of
+that extension. Derived rings and geometric stacks require further
+structure.</p>
+<pre class="lean"><code>variable {R : Type*} [CommRing R]</code></pre>
+<h1 id="first-order-coordinates">1. First-order coordinates</h1>
+<p>A pair consists of a base coefficient and an infinitesimal
+coefficient. Multiplication discards the product of two infinitesimal
+terms.</p>
+<p>Exercise 1. Define multiplication and verify associativity.</p>
+<pre class="lean"><code>def times (x y : R × R) : R × R :=
+  (x.1*y.1, x.1*y.2 + x.2*y.1)
+
+theorem times_assoc (x y z : R × R) :
+    times (times x y) z = times x (times y z) := by
+  apply Prod.ext &lt;;&gt; dsimp [times] &lt;;&gt; ring
+
+theorem times_comm (x y : R × R) : times x y = times y x := by
+  apply Prod.ext &lt;;&gt; dsimp [times] &lt;;&gt; ring
+
+def epsilon : R × R := (0, 1)
+
+theorem epsilon_square : times (epsilon : R × R) epsilon = (0, 0) := by
+  apply Prod.ext &lt;;&gt; simp [times, epsilon]</code></pre>
+<h1 id="units-and-coefficients">2. Units and coefficients</h1>
+<p>Multiplying by the pair one and zero leaves both coefficients
+unchanged. A pure infinitesimal has zero base coefficient.</p>
+<p>Exercise 2. Prove the identity and pure-product rules.</p>
+<pre class="lean"><code>theorem times_one (x : R × R) : times x (1, 0) = x := by
+  cases x
+  simp [times]
+
+theorem pure_product (a b : R) : times (0, a) (0, b) = (0, 0) := by
+  simp [times]
+
+theorem scalar_product (a b c d : R) :
+    times (a, b) (c, d) = (a*c, a*d+b*c) := rfl</code></pre>
+<h1 id="projection">3. Projection</h1>
+<p>Taking the first coordinate respects multiplication. The second
+coordinate satisfies the product rule relative to the first-coordinate
+projection.</p>
+<p>Exercise 3. Recover both coordinate equations.</p>
+<pre class="lean"><code>theorem base_product (x y : R × R) :
+    (times x y).1 = x.1*y.1 := rfl
+
+theorem infinitesimal_product (x y : R × R) :
+    (times x y).2 = x.1*y.2 + x.2*y.1 := rfl
+
+theorem scalar_associativity (a b c : R) :
+    times (a, 0) (times (b, 0) (0, c)) =
+      times (times (a, 0) (b, 0)) (0, c) := by
+  exact (times_assoc _ _ _).symm</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>These formulas model ordinary square-zero extensions. Derived
+algebraic geometry also uses homotopical information that is absent from
+this pair construction.</p>
+<pre class="lean"><code>end X2</code></pre>
+</body>
+</html>

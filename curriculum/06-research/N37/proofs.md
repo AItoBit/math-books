@@ -46,3 +46,4 @@
 | N37.stft_tendsto | [L704](N37.lean#L704) |
 | N37.two_point_coefficients | [L732](N37.lean#L732) |
 | N37.alternating_frequency | [L742](N37.lean#L742) |
+| N37.stft_norm_bound | [L777](N37.lean#L777) |

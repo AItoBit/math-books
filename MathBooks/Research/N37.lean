@@ -758,4 +758,33 @@ theorem alternating_frequency (z : ℂ) :
   have h0 : (0 : ℂ) = z := tendsto_nhds_unique tendsto_const_nhds ho
   exact (by norm_num : (2 : ℂ) ≠ 0) (h2.trans h0.symm)
 
+/-!
+# 31. A uniform finite-cycle bound
+
+The short-time Fourier transform is a finite sum of products. The
+triangle inequality therefore gives a bound independent of the
+frequency and time coordinates. This is the basic estimate used when
+one later studies families of windows or changing cycle lengths.
+
+Exercise 31. Bound the magnitude of a coefficient by the sum of the
+pointwise products of the signal and window magnitudes.
+
+Solution. Apply the triangle inequality to the defining sum. The
+standard additive character has norm one, and conjugation preserves
+the complex norm, so each summand has norm
+`‖f x‖ * ‖g (x-a)‖`. Summing these identities gives the estimate.
+-/
+theorem stft_norm_bound {N : ℕ} [NeZero N] (f g : Signal N) (a k : ZMod N) :
+    ‖stft f g a k‖ ≤ ∑ x, ‖f x‖ * ‖g (x-a)‖ := by
+  calc
+    ‖stft f g a k‖ =
+        ‖∑ x, ZMod.stdAddChar (-(x*k)) * f x * star (g (x-a))‖ := by
+          rfl
+    _ ≤ ∑ x, ‖ZMod.stdAddChar (-(x*k)) * f x * star (g (x-a))‖ :=
+      norm_sum_le _ _
+    _ = ∑ x, ‖f x‖ * ‖g (x-a)‖ := by
+      apply Finset.sum_congr rfl
+      intro x hx
+      simp [norm_mul, norm_star]
+
 end N37

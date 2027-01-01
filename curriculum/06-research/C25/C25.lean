@@ -30,7 +30,7 @@ Exercise 1. A constant function has zero difference.
 def diff (a b : Int) : Int := b - a
 theorem diff_self (a : Int) : diff a a = 0 := by simp [diff]
 theorem diff_reverse (a b : Int) : diff b a = -(diff a b) := by
-  simp [diff]
+  simp [diff] <;> omega
 theorem exercise_constant (a : Int) : diff a a = 0 := diff_self a
 
 /-!
@@ -187,7 +187,7 @@ theorem closed_add_exact (a b c x y z : Int) (h : Closed a b c) :
   unfold Closed at *
   rw [boundary_add]
   have e := d_squared_triangle x y z
-  rw [h, e]
+  rw [h, e] <;> decide
 theorem exercise_add_exact (a b c x y z : Int) (h : Closed a b c) :
     Closed (a + diff x y) (b + diff y z) (c + diff x z) :=
   closed_add_exact _ _ _ _ _ _ h

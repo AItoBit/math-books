@@ -54,12 +54,19 @@ representation</a></li>
 invariants</a></li>
 <li><a href="#quantitative-approximation" id="toc-quantitative-approximation">5. Quantitative
 approximation</a></li>
-<li><a href="#scope" id="toc-scope">6. Scope</a></li>
+<li><a href="#linearity-of-the-scalar-mean" id="toc-linearity-of-the-scalar-mean">6. Linearity of the scalar
+mean</a></li>
+<li><a href="#bounds-for-the-mean" id="toc-bounds-for-the-mean">7.
+Bounds for the mean</a></li>
+<li><a href="#scope" id="toc-scope">8. Scope</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Algebra.Group.Action.Pi
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
 
 set_option warningAsError true
 set_option linter.unusedSimpArgs false
@@ -169,7 +176,49 @@ displacements.</p>
     _ ≤ (Fintype.card G : ℝ)⁻¹ * ((Fintype.card G : ℝ) * ε) :=
       mul_le_mul_of_nonneg_left hs (inv_nonneg.mpr (le_of_lt hc))
     _ = ε := by field_simp</code></pre>
-<h1 id="scope">6. Scope</h1>
+<h1 id="linearity-of-the-scalar-mean">6. Linearity of the scalar
+mean</h1>
+<p>Uniform averaging respects addition and scaling. These identities
+make the mean a linear functional on real-valued functions.</p>
+<p>Exercise 6. Prove the two linearity laws by distributing finite
+sums.</p>
+<pre class="lean"><code>omit [Group G] in
+theorem mean_add (f h : G → ℝ) :
+    mean (fun g =&gt; f g + h g) = mean f + mean h := by
+  simp [mean, Finset.sum_add_distrib, mul_add]
+
+omit [Group G] in
+theorem mean_scale (a : ℝ) (f : G → ℝ) :
+    mean (fun g =&gt; a * f g) = a * mean f := by
+  unfold mean
+  rw [← Finset.mul_sum]
+  ring</code></pre>
+<h1 id="bounds-for-the-mean">7. Bounds for the mean</h1>
+<p>A pointwise upper bound passes to the mean. Applying this to absolute
+values gives a bound for the signed mean as well.</p>
+<p>Exercise 7. Control the absolute value by the mean of absolute
+values.</p>
+<pre class="lean"><code>theorem mean_le (f : G → ℝ) (a : ℝ) (h : ∀ g, f g ≤ a) : mean f ≤ a := by
+  have hn := mean_nonnegative (fun g =&gt; a - f g) (fun g =&gt; sub_nonneg.mpr (h g))
+  have he : mean (fun g =&gt; a - f g) = a - mean f := by
+    have eq : (fun g =&gt; a - f g) = (fun g =&gt; a + (-1) * f g) := by
+      funext g
+      ring
+    rw [eq, mean_add, mean_constant, mean_scale]
+    ring
+  rw [he] at hn
+  linarith
+
+theorem abs_mean_le (f : G → ℝ) : |mean f| ≤ mean (fun g =&gt; |f g|) := by
+  unfold mean
+  rw [abs_mul, abs_of_nonneg (inv_nonneg.mpr (le_of_lt (card_positive (G := G))))]
+  exact mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs _ _)
+    (inv_nonneg.mpr (le_of_lt (card_positive (G := G))))
+
+theorem mean_bound (f : G → ℝ) (a : ℝ) (h : ∀ g, |f g| ≤ a) :
+    |mean f| ≤ a :=
+  (abs_mean_le f).trans (mean_le _ a h)</code></pre>
+<h1 id="scope">8. Scope</h1>
 <p>For a finite group, the whole group is a finite averaging set. The
 resulting invariant vector provides a simple quantitative illustration
 of the role of averaging. Property (T) for an infinite group requires a

@@ -2,7 +2,7 @@
 
 [PDF](N51.pdf) · [EPUB](N51.epub) · [Verso source](N51.lean) · [HTML](N51.html) · [Proof index](proofs.md)
 
-English research study draft with 6 chapters, 8 checked declarations and 8 PDF pages. The study constructs invariant averages of finite-group representations and bounds distance to the invariant average. The infinite-group theory remains open. The catalogue target is 350 pages. Independent review remains open.
+English research study draft with 8 chapters, 13 checked declarations and 10 PDF pages. The study constructs invariant averages of finite-group representations, bounds distance to the invariant average and proves scalar mean bounds. The infinite-group theory remains open. The catalogue target is 350 pages. Independent review remains open.
 
 ## Rebuild
 

@@ -46,7 +46,7 @@ theorem futaki_numerator (d : Data K) (h : d.a₀ ≠ 0) :
     futaki d * d.a₀ = d.b₀*d.a₁ - d.b₁*d.a₀ := by
   exact div_mul_cancel₀ _ h
 
-section Ordered
+section
 
 variable [LinearOrder K] [IsStrictOrderedRing K]
 

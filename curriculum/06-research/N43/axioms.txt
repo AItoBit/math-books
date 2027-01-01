@@ -1,0 +1,27 @@
+Checked declarations: 25
+Source SHA256: 8ce7321f83f86e4226ed32702f8ce5247eb5cef052654e84490bda6eae6063ef
+'N43.orbit_zero' does not depend on any axioms
+'N43.orbit_step' does not depend on any axioms
+'N43.exercise_orbit' does not depend on any axioms
+'N43.orbit_add' does not depend on any axioms
+'N43.exercise_concat' does not depend on any axioms
+'N43.orbit_multiple' depends on axioms: [propext]
+'N43.exercise_period' does not depend on any axioms
+'N43.orbit_shift' does not depend on any axioms
+'N43.exercise_shift' does not depend on any axioms
+'N43.orbit_progression' depends on axioms: [propext]
+'N43.color_progression' depends on axioms: [propext]
+'N43.exercise_progression' does not depend on any axioms
+'N43.late_return' depends on axioms: [propext]
+'N43.exercise_late' depends on axioms: [propext]
+'N43.return_set' depends on axioms: [propext]
+'N43.exercise_set' depends on axioms: [propext]
+'N43.multiple_periodic' depends on axioms: [propext]
+'N43.exercise_multiple' depends on axioms: [propext]
+'N43.advance_equal' does not depend on any axioms
+'N43.exercise_advance' does not depend on any axioms
+'N43.swap_periodic' does not depend on any axioms
+'N43.exercise_swap_many' depends on axioms: [propext]
+'N43.observation_return' depends on axioms: [propext]
+'N43.exercise_observation' depends on axioms: [propext]
+'N43.exercise_recurrence' depends on axioms: [propext]

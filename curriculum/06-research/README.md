@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 50 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 51 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -58,7 +58,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N40 | Inverse Problems | 400 | — | — | — | — | — |
 | N41 | Holomorphic Dynamics | 400 | — | — | — | — | — |
 | N42 | Smooth Ergodic Theory and Rigidity | 400 | — | — | — | — | — |
-| N43 | Ergodic Ramsey Theory | 400 | — | — | — | — | — |
+| N43 | [Ergodic Ramsey Theory](N43/) | 400 | 14 | [PDF](N43/N43.pdf) | [EPUB](N43/N43.epub) | [Lean 4](N43/N43.lean) | [25](N43/axioms.txt) |
 | N44 | Classification of C*-Algebras | 400 | — | — | — | — | — |
 | N45 | Von Neumann Algebras and Rigidity | 400 | — | — | — | — | — |
 | N46 | Asymptotic Geometric Analysis | 400 | — | — | — | — | — |

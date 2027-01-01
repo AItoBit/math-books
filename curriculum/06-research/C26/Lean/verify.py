@@ -28,6 +28,14 @@ def source(path):
     return raw, code
 
 
+def predicate(text, label):
+    blocks = re.findall(r"(?ms)^def " + label + r"\b(.*?)(?=\n\s*\n)", text)
+    check(len(blocks) == 1, "Missing or duplicate predicate " + label)
+    signature, separator, expression = blocks[0].partition(":=")
+    check(separator, "Missing predicate definition " + label)
+    return signature.strip().removesuffix(": Prop").split(), expression.split()
+
+
 def run(*args):
     p = subprocess.run(args, cwd=here, text=True, capture_output=True, encoding="utf-8")
     if p.returncode:
@@ -61,7 +69,10 @@ def audit(unit, names):
 
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("--write", action="store_true", help="refresh checked reports after source edits")
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument("--index-only", action="store_true",
+                  help="check the source and proof index without building Lean")
+mode.add_argument("--write", action="store_true", help="refresh checked reports after source edits")
 options = parser.parse_args()
 meta = json.loads((book / "audit.json").read_text(encoding="utf-8"))
 volume = book / "C26.lean"
@@ -119,12 +130,46 @@ index = (here / "Correspondence.md").read_text(encoding="utf-8")
 rows = re.findall(r"^\| (\d+\.\d+) \| ([^|]+) \| ([^|]+) \|", index, re.M)
 expected = [f"{ch}.{n}" for ch, n in ids]
 check([r[0] for r in rows] == expected, "Review set or order changed")
+# Standalone files have separate axiom checks. Bind each reference to its
+# actual item so an unrelated but syntactically valid link cannot pass.
+standalone = {
+    "48.4": ("C26SharedEvidence", "sharedMedian_event rare_probability"),
+    "49.2": ("C26SharedEvidence", "full_mean deflated_mean full_variance deflated_variance"),
+    "53.1": ("C26MomentCertificates", "repeated_mass diagonal_form"),
+    "53.2": ("C26Normalization", "normalized_mean normalization_bias"),
+    "53.4": ("C26MomentCertificates", "same_affine matching_first_different_second no_single_node"),
+    "57.1": ("ProbeThreshold", "probes_up"),
+    "57.2": ("ProbeThreshold", "variance_down one_iff two_iff boundary least_at_boundary"),
+    "58.3": ("C26DeflationCensus", "coordinate_variance original_variance variance_ratio"),
+    "58.4": ("C26DeflationCensus", "diagonal_sign_constant diagonal_coordinate_mean diagonal_coordinate_variance"),
+}
+check(standalone.keys() <= numbered.keys(), "Unknown standalone item")
 for num, name, extras in rows:
     check(numbered[num] == name.strip(chr(96)), "Inline link at " + num)
+    if num in standalone:
+        module, required = standalone[num]
+        check(re.fullmatch(r"\[[^\[\]]+\]\(" + re.escape(module + ".lean") + r"\)", extras),
+              "Wrong standalone reference at " + num)
+        _, body = source(here / (module + ".lean"))
+        namespace = prefix + module.removeprefix("C26")
+        check(re.findall(r"^namespace (.*)$", body, re.M) == [namespace],
+              "Wrong standalone namespace at " + num)
+        missing = set(required.split()) - set(public.findall(body))
+        check(not missing, f"Missing standalone results at {num}: {sorted(missing)}")
+        if module == "ProbeThreshold":
+            # Keep the Std-only model aligned with the printed predicate.
+            check(predicate(code, "trAdequate") == predicate(body, "adequate"),
+                  "Probe certificate differs from Chapter 57")
+        continue
     check(extras == "Inline only" or re.fullmatch(r"`[\w.]+`(?:, `[\w.]+`)*", extras),
           "Unparsed companion reference at " + num)
     for extra in re.findall(chr(96) + r"([\w.]+)" + chr(96), extras):
         check(prefix + extra in supp, "Unknown companion theorem " + extra)
+if options.index_only:
+    print(f"Checked {len(rows)} index entries including {len(standalone)} standalone references. "
+          "Lean compilation and axiom checks are separate.")
+    raise SystemExit(0)
+
 print(run("lake", "build").strip(), flush=True)
 _, actual = audit("C26", inline)
 check(actual == meta["dependencies"], "Changed book dependencies")

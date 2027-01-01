@@ -71,7 +71,7 @@ Exercise 3. One of three observations fails the parity test.
 theorem count_complement {α : Type} (p : α → Bool) (xs : List α) :
     count p xs + count (fun x => !(p x)) xs = xs.length := by
   induction xs with
-  | nil => exact Nat.le_refl _
+  | nil => rfl
   | cons a xs ih =>
     cases h : p a <;> simp [count, h] at * <;> omega
 
@@ -91,7 +91,7 @@ theorem count_union {α : Type} (p q : α → Bool) (xs : List α) :
     count (fun x => p x || q x) xs + count (fun x => p x && q x) xs =
       count p xs + count q xs := by
   induction xs with
-  | nil => exact Nat.le_refl _
+  | nil => rfl
   | cons a xs ih =>
     cases hp : p a <;> cases hq : q a <;>
       simp [count, hp, hq] at * <;> omega
@@ -111,7 +111,7 @@ theorem count_mono {α : Type} (p q : α → Bool)
     (h : ∀ a, p a = true → q a = true) (xs : List α) :
     count p xs ≤ count q xs := by
   induction xs with
-  | nil => rfl
+  | nil => exact Nat.le_refl _
   | cons a xs ih =>
     cases hp : p a with
     | false =>

@@ -1,0 +1,34 @@
+name: Lean 4.37.1 compatibility
+on:
+  push:
+    branches: [lean-4371-compatibility]
+    paths:
+      - "lean-toolchain"
+      - "lakefile.toml"
+      - ".github/workflows/test-lean-4371.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v6
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+      - name: Resolve dependencies
+        run: |
+          lake update
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          s = base64.b64encode(Path("lake-manifest.json").read_bytes()).decode()
+          print("BEGIN_NEW_MANIFEST")
+          for i in range(0, len(s), 100):
+              print(s[i:i+100])
+          print("END_NEW_MANIFEST")
+          PY
+      - name: Build all books and reading site
+        run: python3 tools/build.py

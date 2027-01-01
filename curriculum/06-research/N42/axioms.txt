@@ -1,0 +1,16 @@
+Checked declarations: 14
+Source SHA256: f23233c074b8ac8c34a13ac69ddc0329ee2daa4fac3b3489d9cfd531a53768fc
+'N42.sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.sum_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.sum_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.sum_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.sum_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.sum_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.average_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.average_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.periodic_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.periodic_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.reflection_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.reflection_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.constant_sum' depends on axioms: [propext, Classical.choice, Quot.sound]

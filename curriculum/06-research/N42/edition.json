@@ -1,0 +1,14 @@
+{
+  "code": "N42",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 14,
+  "sha256": {
+    "N42.lean": "f23233c074b8ac8c34a13ac69ddc0329ee2daa4fac3b3489d9cfd531a53768fc",
+    "N42.pdf": "f1a85adde9e623b4a8a97e99e6bd16f539210661e1891e26bc53f52ee04d3f55",
+    "N42.epub": "23db3c5e3d2d8452a9738b2d1a14ced0629ea1b80626a9231c1cd800c9c4198f",
+    "N42.html": "c9bdc8142ad50ed0065ab2cc0c37bf1ac1cb64cfc2637d494c8820f984a660f6"
+  }
+}

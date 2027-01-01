@@ -1,8 +1,9 @@
+import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic
 
 /-!
-# Linear algebra: coordinates and linear systems
+# Linear algebra: coordinates, systems and matrices
 
 This chapter develops coordinate calculations, spans and Euclidean geometry.
 It follows the subject order of Chapter 1 of Duc-Tam Nguyen, Math 3.0,
@@ -325,5 +326,81 @@ theorem elimination_step (a b c d : ℝ) :
     (2*a+4*b) - 2*(a+2*b) = 0 ∧
     (2*c+4*d) - 2*(c+2*d) = 0 := by
   constructor <;> ring
+
+
+/-!
+## 8. Matrices and composition
+
+A matrix sends a coordinate vector to a linear combination of its
+columns. Multiplying two matrices describes composition in the same
+order as the associated functions. Transposition exchanges the
+roles of row and column.
+-/
+
+open scoped Matrix
+
+theorem matrix_composition {m n p : Type*} [Fintype n] [Fintype p]
+    (A : Matrix m n ℝ) (B : Matrix n p ℝ) (x : p → ℝ) :
+    A.mulVec (B.mulVec x) = (A*B).mulVec x :=
+  Matrix.mulVec_mulVec x A B
+
+theorem transpose_product {m n p : Type*} [Fintype n]
+    (A : Matrix m n ℝ) (B : Matrix n p ℝ) :
+    (A*B).transpose = B.transpose * A.transpose :=
+  Matrix.transpose_mul A B
+
+theorem gram_symmetric {m n : Type*} [Fintype m] (A : Matrix m n ℝ) :
+    (A.transpose * A).transpose = A.transpose * A := by
+  rw [Matrix.transpose_mul, Matrix.transpose_transpose]
+
+theorem inverse_product {n : Type*} [Fintype n] [DecidableEq n]
+    (A B C D : Matrix n n ℝ)
+    (hAC : A*C = 1) (hCA : C*A = 1)
+    (hBD : B*D = 1) (hDB : D*B = 1) :
+    (A*B)*(D*C) = 1 ∧ (D*C)*(A*B) = 1 := by
+  constructor
+  · calc
+      (A*B)*(D*C) = A*((B*D)*C) := by simp only [mul_assoc]
+      _ = 1 := by rw [hBD, one_mul, hAC]
+  · calc
+      (D*C)*(A*B) = D*((C*A)*B) := by simp only [mul_assoc]
+      _ = 1 := by rw [hCA, one_mul, hDB]
+
+/-!
+## 9. Two by two calculations
+
+For small examples the entries can be checked directly. In the
+singular example the first column of a hypothetical inverse would
+satisfy two incompatible equations.
+-/
+
+def matrix2 (a b c d : ℝ) : Matrix (Fin 2) (Fin 2) ℝ :=
+  !![a, b; c, d]
+
+theorem exercise_3_2a :
+    matrix2 3 1 5 2 * matrix2 2 (-1) (-5) 3 = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [matrix2, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply]
+
+theorem exercise_3_2b : ¬ ∃ B : Matrix (Fin 2) (Fin 2) ℝ,
+    matrix2 2 4 1 2 * B = 1 := by
+  rintro ⟨B, h⟩
+  have h00 := congrFun (congrFun h 0) 0
+  have h10 := congrFun (congrFun h 1) 0
+  norm_num [matrix2, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] at h00 h10
+  linarith
+
+theorem nilpotent_example : matrix2 0 1 0 0 ^ 2 = 0 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [pow_two, matrix2, Matrix.mul_apply, Fin.sum_univ_two]
+
+theorem projection_example :
+    matrix2 (1/2) (1/2) (1/2) (1/2) ^ 2 =
+      matrix2 (1/2) (1/2) (1/2) (1/2) := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [pow_two, matrix2, Matrix.mul_apply, Fin.sum_univ_two]
 
 end AItoBit.VectorChapter2026

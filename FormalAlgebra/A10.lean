@@ -13,26 +13,9 @@ Editorial reading guide by AItoBit Mathematics Series. Formal source by Duc-Tam 
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch01ChainComplexes.lean) · 17 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on complexes, their cohomology and homotopies. It covers:
-
-* cochain complexes, their cohomology and the abelian category of complexes;
-* epimorphisms and exactness by covers, the five lemma and the snake lemma;
-* homotopies, their action on cohomology and on composites, the homotopy category and additive
-  functors;
-* quasi-isomorphisms and the shift;
-* the Hom complex and the total complex of a double complex.
-
-Not stated here: the Euler characteristic, descent along a cover, the three by three lemma, an
-acyclic complex that is not contractible, exact functors on complexes, truncations, the
-cohomology of the Hom complex, the tensor product of complexes and its adjunction, the signs of
-shifts, and the lemmas on acyclic rows. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Homology.HomologicalComplexAbelian
 import Mathlib.Algebra.Homology.HomotopyCategory
 import Mathlib.Algebra.Homology.HomotopyCategory.HomComplex
@@ -194,23 +177,9 @@ end Math3.A10
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch02LongExactSequences.lean) · 7 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on the long exact cohomology sequence and the cone. It covers:
-
-* the long exact sequence of a short exact sequence of complexes and its naturality;
-* the cone of a morphism of complexes, and that the cone decides quasi-isomorphisms;
-* the rotation of the cone, and the exact sequence of homotopy classes into the cone triangle.
-
-Not stated here: the connecting morphism on cocycles, the Bockstein sequence, the exact
-sequence of the cone and its connecting morphism, contractible cones, the cone and the quotient,
-the sign of the triangle, degreewise split sequences, the cylinder, the Mayer-Vietoris
-sequence, the sequence of a triple and filtered colimits. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Homology.HomologySequenceLemmas
 import Mathlib.Algebra.Homology.HomotopyCategory.Acyclic
 import Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated
@@ -304,26 +273,9 @@ end Math3.A10
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch03Resolutions.lean) · 11 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on projective and injective objects and resolutions. It covers:
-
-* projective and injective objects, enough of them, and resolutions;
-* adjoints of exact functors, and lifting through an exact sequence;
-* the comparison theorem and the uniqueness of resolutions up to homotopy;
-* Grothendieck categories and their injectives;
-* the projective dimension.
-
-Not stated here: the opening example over a ring of three elements, the independence of the
-choice, the horseshoe lemma, injective sheaves and the lack of projective sheaves, the pushout of
-a mono, resolutions of complexes and maps into complexes of injectives, Schanuel's lemma,
-syzygies and the test by one resolution, minimal free resolutions, essential extensions and
-injective hulls, and minimal injective resolutions. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives
 import Mathlib.CategoryTheory.Abelian.Injective.Resolution
 import Mathlib.CategoryTheory.Abelian.Projective.Dimension
@@ -430,25 +382,9 @@ end Math3.A10
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch04DerivedFunctors.lean) · 8 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on right and left derived functors and sheaf cohomology. It covers:
-
-* the right and the left derived functors, and their vanishing on injective objects;
-* the Mittag-Leffler condition;
-* sheaf cohomology, flasque sheaves and flasque kernels;
-* the Mayer-Vietoris sequence for two open sets.
-
-Not stated here: the long exact sequence of derived functors, delta functors, effaceable
-functors and universality, acyclic objects and dimension shifting, acyclic resolutions,
-composition with an exact functor, the derived functors of the limit of a tower and the Milnor
-sequence, the pullback of classes, local vanishing, the acyclicity of flasque sheaves, closed
-subsets, finite spaces, the interval and the circle. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.CategoryTheory.Abelian.LeftDerived
 import Mathlib.CategoryTheory.Abelian.RightDerived
 import Mathlib.CategoryTheory.CofilteredSystem
@@ -541,25 +477,9 @@ end Math3.A10
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch05ExtTor.lean) · 5 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on the functors Ext and Tor. It covers:
-
-* the functor Tor and flatness by injectivity on ideals;
-* the functor Ext and the projective dimension by the vanishing of Ext;
-* the class of an extension and its naturality.
-
-Not stated here: the balance of Tor and of Ext, Tor of abelian groups, Ext over a principal
-ideal domain, the extension of the rationals by the integers, the class by a resolution, the
-bijection between extensions and Ext, the Baer sum, Yoneda extensions and the Yoneda product,
-the Koszul complex, the global dimension, Auslander's test, polynomial rings and Morita
-invariance, graded resolutions and Hilbert's syzygy theorem, the Künneth theorem and the
-universal coefficients. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 import Mathlib.Algebra.Category.ModuleCat.Projective
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
@@ -631,28 +551,9 @@ end Math3.A10
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch06GroupCohomology.lean) · 9 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on the cohomology and the homology of groups. It covers:
-
-* group cohomology and group homology, and the bar resolution;
-* the first homology group with trivial coefficients;
-* the cohomology of a finite cyclic group;
-* the Schur-Zassenhaus theorem, in the existence part;
-* Shapiro's lemma;
-* Hilbert's Theorem 90.
-
-Not stated here: crossed homomorphisms and the augmentation ideal, free groups, complements and
-the first cohomology group, extensions and the second cohomology group, the mean value over the
-group and the order that kills, coinduced modules, restriction and corestriction, Sylow
-subgroups, the cup product and its rules, the cohomology ring of a cyclic group, profinite
-groups and discrete modules, the additive group of a field, Kummer and Artin-Schreier theory,
-crossed products and the Brauer group, and cyclic algebras. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.GroupTheory.SchurZassenhaus
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.FiniteCyclic
@@ -740,25 +641,9 @@ end Math3.A10
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch07LieHochschild.lean) · 2 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on the cohomology of Lie algebras and of associative algebras. It
-covers:
-
-* the universal property of the enveloping algebra;
-* abelian extensions of Lie algebras and their two-cocycles.
-
-Not stated here: the theorem of Poincare, Birkhoff and Witt, Lie algebra cohomology as Ext and
-the Chevalley-Eilenberg resolution, the first cohomology group and derivations, the Casimir
-element and Whitehead's lemmas, complete reducibility, Hochschild cohomology and its relation
-to Ext, separable algebras, square zero extensions, deformations and the obstruction class,
-Wedderburn's principal theorem, the theorem of Hochschild, Kostant and Rosenberg, the dual
-numbers, and the theorem of Levi. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Lie.Extension
 import Mathlib.Algebra.Lie.UniversalEnveloping
 import Math3.Core
@@ -800,22 +685,9 @@ end Math3.A10
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch08SpectralSequences.lean) · 2 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on spectral sequences. It covers:
-
-* spectral sequences, their pages, differentials and morphisms.
-
-Not stated here: cycles and boundaries inside the first page, the limit in the first quadrant,
-exact couples and the derived couple, explicit pages, filtered complexes over a field,
-convergence, edge morphisms, the comparison theorem, the five-term exact sequence, two rows
-and two columns, extension problems, and spectral sequences with products. The handbook gives
-the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Homology.SpectralSequence.Basic
 import Math3.Core
 
@@ -842,23 +714,9 @@ end Math3.A10
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch09DoubleFiltered.lean) · 2 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on the spectral sequences of filtered complexes and of double
-complexes. It covers:
-
-* filtered complexes of modules.
-
-Not stated here: the spectral sequence of a filtered complex, the first differential, the
-agreement with the exact couple, bounded filtrations and filtrations that are bounded below, the
-comparison of filtered complexes, the two spectral sequences of a double complex, staircases,
-pages from ranks, exact lines in a half plane, resolutions in each degree, change of rings, the
-Kunneth spectral sequence, and the half plane of $\mathbb{Z}/4$. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Category.ModuleCat.Basic
 import Mathlib.Algebra.Homology.HomologicalComplex
 import Math3.Core
@@ -893,22 +751,9 @@ end Math3.A10
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch10GrothendieckSpectralSequence.lean) · 1 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on the Grothendieck spectral sequence and its uses. It covers:
-
-* the inflation-restriction sequence in degree one.
-
-Not stated here: hyperderived functors and Cartan-Eilenberg resolutions, the two spectral
-sequences of a complex, the Grothendieck spectral sequence and its low corner, the spectral
-sequence of Lyndon, Hochschild and Serre, coprime orders, the transgression, Hopf's formula,
-the Leray spectral sequence, Cech cohomology and its comparison with derived functors, and
-Brauer groups in a tower. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Math3.Core
 
@@ -936,26 +781,9 @@ end Math3.A10
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch11TriangulatedCategories.lean) · 12 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on triangulated categories. It covers:
-
-* triangulated categories and the octahedral axiom;
-* the composites in a distinguished triangle, the long exact sequences, the third object, and
-  monomorphisms in a distinguished triangle;
-* the homotopy category as a triangulated category;
-* homological functors, and adjoints of triangulated functors;
-* localizations and the calculus of fractions;
-* triangulated subcategories and the calculus of fractions of a Verdier quotient.
-
-Not stated here: compact objects and generators, the Grothendieck group, the universal property
-and the kernel of the Verdier quotient, functorial cones, Brown representability, and homotopy
-colimits. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Homology.HomotopyCategory.Triangulated
 import Mathlib.CategoryTheory.Localization.CalculusOfFractions
 import Mathlib.CategoryTheory.Triangulated.Adjunction
@@ -1091,28 +919,9 @@ end Math3.A10
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch12DerivedCategories.lean) · 10 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on derived categories. It covers:
-
-* the derived category, the morphisms as roofs, and homotopic morphisms;
-* the triangulated structure and the triangle of a short exact sequence;
-* morphisms out of K-projective and into K-injective complexes, and bounded below complexes of
-  injective objects;
-* the abelian category in degree $0$, and Ext as morphisms of the derived category;
-* K-injective and K-projective complexes, and t-structures.
-
-Not stated here: direct sums in the derived category of modules, small resolutions over a
-Noetherian ring, the closure properties of K-projective complexes, resolutions without bounds,
-sheaves and Grothendieck categories, hereditary rings and their complexes, the class of a
-complex with two cohomology groups, the heart of a t-structure, the tilted t-structure, perfect
-complexes, cells, direct summands, compact objects, and rings of finite global dimension. The
-handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic
 import Mathlib.Algebra.Homology.DerivedCategory.Fractions
 import Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful
@@ -1228,24 +1037,9 @@ end Math3.A10
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch13TotalDerivedFunctors.lean) · 2 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on total derived functors. It covers:
-
-* total derived functors by their universal property;
-* the existence of the total right derived functor on bounded below complexes, as a triangulated
-  functor, for a category with enough injective objects.
-
-Not stated here: adapted classes and the general existence theorem, the four adapted classes,
-the derived functor of a composite and its spectral sequence, derived Hom and the derived tensor
-product, K-projective complexes and flatness, the derived adjunctions, perfect complexes and
-their duals, base change and the projection formula, sheaves, tilting modules and complexes,
-Rickard's theorem, and dg enhancements. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus
 import Mathlib.CategoryTheory.Functor.Derived.RightDerived
 import Math3.Core

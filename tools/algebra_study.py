@@ -11,7 +11,7 @@ import struct
 import textwrap
 
 BOOKS = [
-    ("A1", "LinearAlgebraVectors2026", "Linear algebra · Vectors and systems, chapters 1–2 draft"),
+    ("A1", "LinearAlgebraVectors2026", "Linear algebra · Vectors, systems and matrices, chapters 1–3 draft"),
     ("A2", "AdvancedLinearStudy2026", "Advanced linear algebra"),
     ("A4", "RingsStudy2026", "Rings and quotients"),
     ("A5", "GaloisStudy2026", "Galois theory through fixed fields"),

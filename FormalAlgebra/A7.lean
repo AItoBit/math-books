@@ -13,17 +13,9 @@ Editorial reading guide by AItoBit Mathematics Series. Formal source by Duc-Tam 
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A7/Ch01PrimeSpectrum.lean) · 27 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 1 of A7 Commutative Algebra. The prime spectrum is Mathlib's
-`PrimeSpectrum A`. A point `p` of it holds the prime ideal `p.asIdeal`. The closed set `V(I)` is
-`PrimeSpectrum.zeroLocus I`, the open set `D(f)` is `PrimeSpectrum.basicOpen f`, and the ideal
-`I(Y)` is `PrimeSpectrum.vanishingIdeal Y`.
-
-All the labelled statements of the chapter are stated here. The parts of the statements that are
-not stated are named in the docstring of each declaration.
-
-```text
+```
 import Mathlib.RingTheory.Ideal.Height
 import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 import Mathlib.RingTheory.KrullDimension.PID
@@ -451,17 +443,9 @@ end Math3.A7
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A7/Ch02Localization.lean) · 26 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 2 of A7 Commutative Algebra. The ring `S⁻¹A` is Mathlib's
-`Localization S` for a submonoid `S` of `A`, and the fraction `a / s` is `Localization.mk a s`. The
-module `S⁻¹M` is `LocalizedModule S M`. The ring `A_p` is `Localization.AtPrime p`, that is, the
-localization at the submonoid `p.primeCompl`.
-
-The proposition that Fitting ideals count local generators is stated in the module of Chapter 12
-(`flt_fitting_generators`), where the Fitting ideals are defined.
-
-```text
+```
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.Algebra.Module.LocalizedModule.Exact
 import Mathlib.Algebra.Module.SpanRankOperations
@@ -916,16 +900,9 @@ end Math3.A7
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A7/Ch03NoetherianArtinian.lean) · 16 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 3 of A7 Commutative Algebra. A Noetherian ring is Mathlib's
-`IsNoetherianRing A` and an Artinian ring is `IsArtinianRing A`. The length of a module `M` over
-`A` is `Module.length A M`, a natural number or `⊤`. The maximal ideals of `A` are the points of
-the type `MaximalSpectrum A`, which is finite for an Artinian ring.
-
-All numbered definitions and statements of the chapter are stated here.
-
-```text
+```
 import Mathlib.RingTheory.HopkinsLevitzki
 import Mathlib.RingTheory.LocalRing.Length
 import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
@@ -1286,16 +1263,9 @@ end Math3.A7
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A7/Ch04PrimaryDecomposition.lean) · 27 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 4 of A7 Commutative Algebra. A primary ideal is Mathlib's
-`Ideal.IsPrimary`, and an ideal `q` is `p`-primary when `q.IsPrimary` and `q.radical = p`. The
-quotient `(q : x)` is `q.colon {x}`. A primary decomposition of an ideal `I` is a finite set `t` of
-primary ideals whose intersection `t.inf id` is `I`.
-
-All numbered definitions and statements of the chapter are stated here.
-
-```text
+```
 import Mathlib.Algebra.DualNumber
 import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 import Mathlib.RingTheory.Ideal.AssociatedPrime.Localization
@@ -2402,16 +2372,9 @@ end Math3.A7
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A7/Ch05IntegralExtensions.lean) · 30 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 5 of A7 Commutative Algebra. An extension of rings `A ⊆ B` is an
-`A`-algebra `B` with an injective map `A → B` (`FaithfulSMul A B`). Where the injectivity is not
-needed it is left out. For an ideal `q` of `B` the ideal `q ∩ A` is `q.under A`. An element is
-integral if Mathlib's `IsIntegral` holds, and the integral closure is `integralClosure A B`.
-
-All the statements of the chapter with a label are stated here.
-
-```text
+```
 import Mathlib.Algebra.QuadraticAlgebra.Int
 import Mathlib.FieldTheory.Finite.GaloisField
 import Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient
@@ -3286,17 +3249,9 @@ end Math3.A7
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A7/Ch06Nullstellensatz.lean) · 22 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 6 of A7 Commutative Algebra. The polynomial ring `k[x₁, …, xₙ]` is
-`MvPolynomial (Fin n) k`, the set `V(J)` of the common zeros of an ideal is Mathlib's
-`MvPolynomial.zeroLocus k J`, and the ideal `I(X)` of the polynomials that vanish on `X` is
-`MvPolynomial.vanishingIdeal k X`. The transcendence degree is Mathlib's cardinal number
-`Algebra.trdeg`.
-
-All numbered definitions and statements of the chapter are stated here.
-
-```text
+```
 import Mathlib.Algebra.Algebra.ZMod
 import Mathlib.Algebra.MvPolynomial.Funext
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
@@ -4628,15 +4583,9 @@ end Math3.A7
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A7/Ch07PrincipalIdealTheorem.lean) · 12 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 7 of A7 Commutative Algebra. The height of an ideal is Mathlib's
-`Ideal.height`, which agrees with the height of a prime of Chapter 1. A prime that is minimal over
-an ideal `I` is an element of Mathlib's set `Ideal.minimalPrimes I`.
-
-All numbered definitions and statements of the chapter are stated here.
-
-```text
+```
 import Mathlib.Algebra.Module.SpanRankOperations
 import Mathlib.Algebra.MvPolynomial.Expand
 import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
@@ -5284,15 +5233,9 @@ end Math3.A7
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A7/Ch08Completion.lean) · 24 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 8 of A7 Commutative Algebra. The completion `M̂` of a module `M` at an
-ideal `I` is Mathlib's `AdicCompletion I M`, the module of the compatible families in the quotients
-`M / I^n M`. The submodule `I^n M` is `I ^ n • ⊤`. A filtration is Mathlib's `Ideal.Filtration`.
-
-All the statements of the chapter with a label are stated here.
-
-```text
+```
 import Mathlib.Dynamics.Newton
 import Mathlib.NumberTheory.Padics.RingHoms
 import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
@@ -6063,17 +6006,9 @@ end Math3.A7
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A7/Ch09HilbertSamuel.lean) · 33 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 9 of A7 Commutative Algebra. A graded ring is Mathlib's `GradedRing` for a
-family of additive subgroups with index in `ℕ`. The associated graded ring of an ideal is a quotient
-of the Rees algebra, as in Chapter 8. A length is `Module.length`, as a natural number. A
-Hilbert-Samuel polynomial has rational coefficients. Its degree is an element of `WithBot ℕ`, and
-the zero polynomial has the degree `⊥`.
-
-All the statements of the chapter with a label are stated here.
-
-```text
+```
 import Mathlib.Algebra.Group.ForwardDiff
 import Mathlib.Algebra.Module.GradedModule
 import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
@@ -8838,17 +8773,9 @@ end Math3.A7
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A7/Ch10ValuationsDedekind.lean) · 32 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 10 of A7 Commutative Algebra. A valuation ring of a field `K` is Mathlib's
-`ValuationSubring K`, a discrete valuation ring is `IsDiscreteValuationRing`, a Dedekind domain is
-`IsDedekindDomain`, and a fractional ideal is `FractionalIdeal`. A valuation of the book is
-`DedeValuation`, which is Mathlib's `AddValuation` with values in an ordered abelian group with the
-element `∞` added.
-
-All the statements of the chapter with a label are stated here.
-
-```text
+```
 import Mathlib.Algebra.Order.Hom.Monoid
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Data.Int.WithZero
@@ -10986,16 +10913,9 @@ end Math3.A7
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A7/Ch11RegularLocalRings.lean) · 21 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 11 of A7 Commutative Algebra. The cotangent space of a local ring is
-Mathlib's `IsLocalRing.CotangentSpace`, a regular local ring is `IsRegularLocalRing`, and a regular
-ring is `IsRegularRing`. The dimension theorem and the multiplicity come from Chapter 9, the
-completion from Chapter 8 and the points of affine space from Chapter 6.
-
-All the statements of the chapter with a label are stated here.
-
-```text
+```
 import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.Algebra.MvPolynomial.PDeriv
 import Mathlib.Algebra.Polynomial.Inductions
@@ -12970,18 +12890,9 @@ end Math3.A7
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A7/Ch12Flatness.lean) · 24 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 12 of A7 Commutative Algebra. A flat module is Mathlib's `Module.Flat`, a
-faithfully flat module is `Module.FaithfullyFlat`, and a faithfully flat ring map is
-`RingHom.FaithfullyFlat`. The Fitting ideals of a finitely generated module are defined here from a
-list of generators, and the proposition of Chapter 2 on these ideals is stated here too. The
-dimension formula uses Chapter 7, the completion comes from Chapter 8, and Hilbert polynomials come
-from Chapter 9.
-
-All the statements of the chapter with a label are stated here.
-
-```text
+```
 import Mathlib.Algebra.Colimit.Module
 import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Mathlib.LinearAlgebra.FreeModule.PID
@@ -14723,18 +14634,9 @@ end Math3.A7
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A7/Ch13GroebnerBases.lean) · 21 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 13 of A7 Commutative Algebra. A polynomial in `P = k[x₁, …, xₙ]` is an
-element of `MvPolynomial σ k`, where `σ` is the set of the variables, and a monomial is given by its
-exponent, a function `σ →₀ ℕ`. A monomial order of the book is `GrobOrder`. It is the same as
-Mathlib's `MonomialOrder` when there are finitely many variables, by `GrobOrder.toMonomialOrder` and
-`grobOrderOf`, and the other statements use `MonomialOrder`. The division algorithm `grobDiv` is the
-one of the book, and a Gröbner basis is `GrobBasis`.
-
-All the statements of the chapter with a label are stated here.
-
-```text
+```
 import Mathlib.Algebra.MvPolynomial.Equiv
 import Mathlib.Algebra.MvPolynomial.Variables
 import Mathlib.Data.Finsupp.MonomialOrder

@@ -13,17 +13,9 @@ Editorial reading guide by AItoBit Mathematics Series. Formal source by Duc-Tam 
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A9/Ch01LieAlgebras.lean) · 20 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 1 of A9 Lie Algebras. A Lie algebra over `k` is Mathlib's pair of
-classes `LieRing L` and `LieAlgebra k L`, and the bracket is `⁅x, y⁆`. Subalgebras, ideals,
-homomorphisms, derivations and modules are Mathlib's `LieSubalgebra`, `LieIdeal`, `LieHom`,
-`LieDerivation` and `LieModule`.
-
-The labelled statements that are not stated here have a reason in the handbook. The parts of the
-statements that are not stated are named in the docstring of each declaration.
-
-```text
+```
 import Mathlib.Algebra.Lie.Abelian
 import Mathlib.Algebra.Lie.Classical
 import Mathlib.Algebra.Lie.AdjointAction.Derivation
@@ -280,17 +272,9 @@ end Math3.A9
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A9/Ch02Sl2Representations.lean) · 6 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 2 of A9 Lie Algebras. A module over `sl₂` is a Lie module `M` over a
-Lie algebra `L` with an `sl₂` triple `h`, `e`, `f` in `L`, Mathlib's `IsSl2Triple h e f`. The
-action of `x` on `v` is the bracket `⁅x, v⁆`, and the operator of `x` on `M` is
-`LieModule.toEnd K L M x`.
-
-The labelled statements that are not stated here have a reason in the handbook. The parts of the
-statements that are not stated are named in the docstring of each declaration.
-
-```text
+```
 import Mathlib.Algebra.Lie.Sl2
 import Mathlib.Algebra.Lie.Weights.Basic
 import Math3.Core
@@ -385,17 +369,9 @@ end Math3.A9
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A9/Ch03NilpotentSolvable.lean) · 16 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 3 of A9 Lie Algebras. The derived series is Mathlib's
-`LieAlgebra.derivedSeries`, the lower central series is `LieModule.lowerCentralSeries`, the
-radical is `LieAlgebra.radical`, and solvable and nilpotent algebras are the classes
-`LieAlgebra.IsSolvable` and `LieRing.IsNilpotent`.
-
-The labelled statements that are not stated here have a reason in the handbook. The parts of the
-statements that are not stated are named in the docstring of each declaration.
-
-```text
+```
 import Mathlib.Algebra.Lie.Engel
 import Mathlib.Algebra.Lie.LieTheorem
 import Mathlib.Algebra.Lie.Semisimple.Basic
@@ -566,17 +542,9 @@ end Math3.A9
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A9/Ch04KillingForm.lean) · 15 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 4 of A9 Lie Algebras. The trace form of a module `M` is Mathlib's
-`LieModule.traceForm k L M`, and the Killing form is `killingForm k L`. The radical of the Killing
-form is the ideal `LieIdeal.killingCompl k L ⊤`, and Mathlib's class `LieAlgebra.IsKilling k L`
-says that this ideal is `0`.
-
-The labelled statements that are not stated here have a reason in the handbook. The parts of the
-statements that are not stated are named in the docstring of each declaration.
-
-```text
+```
 import Mathlib.Algebra.Lie.CartanCriterion
 import Mathlib.Algebra.Lie.Derivation.Killing
 import Mathlib.Algebra.Lie.Killing
@@ -767,16 +735,9 @@ end Math3.A9
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A9/Ch05SemisimpleStructure.lean) · 2 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 5 of A9 Lie Algebras. A semisimple element is an element `x` whose
-adjoint map `ad x` is a semisimple operator, which over `ℂ` means a diagonalizable operator. The
-Casimir element of a nondegenerate form `β` is built from a basis `b` of `L` and the dual basis
-`β.dualBasis hβ b`.
-
-The labelled statements that are not stated here have a reason in the handbook.
-
-```text
+```
 import Mathlib.Algebra.Lie.Semisimple.Basic
 import Mathlib.LinearAlgebra.BilinearForm.Properties
 import Mathlib.LinearAlgebra.Semisimple
@@ -816,26 +777,9 @@ end Math3.A9
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A9/Ch06RootSpaces.lean) · 19 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 6 of A9 Lie Algebras. The book works over `ℂ` with a maximal toral
-subalgebra `H` of a semisimple Lie algebra `L`. Mathlib works over a field `K` of characteristic
-`0` with a Cartan subalgebra `H` of a Lie algebra `L` whose Killing form is nondegenerate
-(`LieAlgebra.IsKilling K L`), and asks that `H` acts on `L` by triangularizable operators
-(`LieModule.IsTriangularizable K H L`), which holds over `ℂ`. In this setting `H` is abelian and
-acts on `L` by semisimple operators, so `H` is toral, and the Cartan subalgebras are exactly the
-maximal toral subalgebras. The statements of the root space decomposition below are made in
-Mathlib's setting.
-
-Mathlib's root space `rootSpace H α` is the generalized weight space of `α`. Since every `ad h`
-with `h ∈ H` is semisimple, it is the weight space `L_α` of the book. A root is a weight
-`α : Weight K H L` with `α.IsNonZero`, and Mathlib's finite set of roots is `H.root`. The element
-`t_α` of the book is `(cartanEquivDual H).symm α`.
-
-The labelled statements that are not stated here have a reason in the handbook. The parts of the
-statements that are not stated are named in the docstring of each declaration.
-
-```text
+```
 import Mathlib.Algebra.Lie.Weights.RootSystem
 import Math3.Core
 
@@ -1054,21 +998,9 @@ end Math3.A9
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A9/Ch07RootSystems.lean) · 17 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 7 of A9 Lie Algebras. The book works with a finite set `Φ` of vectors
-in a Euclidean space `E`. Mathlib works with a root pairing `P : RootPairing ι R M N` over a field
-`R`: a family of roots `P.root i` in `M` and coroots `P.coroot i` in a space `N` in perfect
-pairing with `M`, such that the reflection `x ↦ x - ⟨x, α^∨⟩ α` of each root keeps the roots.
-The number `⟨β, α⟩ = 2(β, α)/(α, α)` of the book is `P.pairing j i` for `β = P.root j` and
-`α = P.root i`, and `P.pairingIn ℤ j i` is the same number as an integer when `P` is
-crystallographic. The roots of a root pairing are never `0`, and a root pairing keeps its roots
-under the reflections by its definition.
-
-The labelled statements that are not stated here have a reason in the handbook. The parts of the
-statements that are not stated are named in the docstring of each declaration.
-
-```text
+```
 import Mathlib.Algebra.Lie.Weights.IsSimple
 import Mathlib.LinearAlgebra.RootSystem.BaseExists
 import Mathlib.LinearAlgebra.RootSystem.Chain
@@ -1243,17 +1175,9 @@ end Math3.A9
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A9/Ch08WeylGroup.lean) · 6 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 8 of A9 Lie Algebras, for a root pairing `P : RootPairing ι R M N` as in
-Chapter 7. Mathlib's Weyl group `P.weylGroup` is the subgroup of the automorphisms `Aut P` of the
-root pairing that is generated by the reflections `RootPairing.Equiv.reflection P i`. An element
-`w` acts on `M` by `w • x`, and it permutes the indices of the roots by `P.weylGroupToPerm w`.
-
-The labelled statements that are not stated here have a reason in the handbook. The parts of the
-statements that are not stated are named in the docstring of each declaration.
-
-```text
+```
 import Mathlib.LinearAlgebra.RootSystem.Base
 import Mathlib.LinearAlgebra.RootSystem.WeylGroup
 import Math3.Core
@@ -1324,20 +1248,9 @@ end Math3.A9
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A9/Ch09DynkinDiagrams.lean) · 8 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 9 of A9 Lie Algebras, for a root pairing `P : RootPairing ι R M N` as
-in Chapter 7 with a base `b : P.Base`. The simple roots are the `P.root i` with `i ∈ b.support`.
-Mathlib's Cartan matrix `b.cartanMatrix` has the entries `b.cartanMatrix i j = ⟨α_i, α_j⟩`, the
-value of `α_i` at the coroot of `α_j`, as in the book.
-
-Mathlib's Lie algebra `Matrix.ToLieAlgebra R A` of an integer matrix `A` uses the relations
-`[h_i, e_j] = A i j e_j`, so the book's algebra `L(C)` is `Matrix.ToLieAlgebra ℂ Cᵀ`.
-
-The labelled statements that are not stated here have a reason in the handbook. The parts of the
-statements that are not stated are named in the docstring of each declaration.
-
-```text
+```
 import Mathlib.Algebra.Lie.SerreConstruction
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
@@ -1441,21 +1354,9 @@ end Math3.A9
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A9/Ch10EnvelopingAlgebras.lean) · 10 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 10 of A9 Lie Algebras, for a Lie algebra `L` over a field `k`. The
-universal enveloping algebra is Mathlib's `UniversalEnvelopingAlgebra k L`, with the map
-`UniversalEnvelopingAlgebra.ι k : L →ₗ⁅k⁆ U(L)`. The free Lie algebra is Mathlib's
-`FreeLieAlgebra k X`, which Mathlib builds as the book does, as the quotient of the free
-nonassociative algebra by the relations of a Lie algebra.
-
-An associative algebra `A` is a Lie algebra with the bracket `ab - ba` through Mathlib's
-`LieRing.ofAssociativeRing`, which is a local instance here.
-
-The labelled statements that are not stated here have a reason in the handbook. The parts of the
-statements that are not stated are named in the docstring of each declaration.
-
-```text
+```
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Algebra.Lie.Free
@@ -1568,22 +1469,9 @@ end Math3.A9
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A9/Ch11HighestWeight.lean) · 7 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 11 of A9 Lie Algebras. The weight lattice, the fundamental weights,
-the dominant weights and the partition function are stated for a root pairing
-`P : RootPairing ι R M N` as in Chapter 7, with a base `b : P.Base`. For the root system of a
-semisimple Lie algebra, `M` is the dual `H^*` of the Cartan subalgebra, and
-`⟨λ, α_i⟩ = P.coroot' i λ` is the value of `λ` at the coroot of `α_i`.
-
-The Borel subalgebra and the highest weight vectors are stated in Mathlib's setting of
-Chapter 6, for a Cartan subalgebra `H` of a Lie algebra `L` with a nondegenerate Killing form,
-and a base `b` of Mathlib's root system `LieAlgebra.IsKilling.rootSystem H`.
-
-The labelled statements that are not stated here have a reason in the handbook. The parts of the
-statements that are not stated are named in the docstring of each declaration.
-
-```text
+```
 import Mathlib.Algebra.Lie.Weights.RootSystem
 import Mathlib.LinearAlgebra.RootSystem.Base
 import Math3.Core
@@ -1675,20 +1563,9 @@ end Math3.A9
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A9/Ch12WeylCharacter.lean) · 4 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 12 of A9 Lie Algebras. The group ring `ℤ[Λ]`, the Weyl vector and the
-Weyl denominator are stated for a root pairing `P : RootPairing ι R M N` with a base `b`, as in
-Chapter 11. The group ring of an additive group `G` is Mathlib's `AddMonoidAlgebra ℤ G`, in which
-`e^μ` is `AddMonoidAlgebra.single μ 1`.
-
-The formal character is stated in Mathlib's setting of Chapter 6, for a Cartan subalgebra `H`,
-as an element of the group ring `ℤ[H^*]` of the dual of `H`, which contains `ℤ[Λ]`.
-
-The labelled statements that are not stated here have a reason in the handbook. The parts of the
-statements that are not stated are named in the docstring of each declaration.
-
-```text
+```
 import Mathlib.Algebra.MonoidAlgebra.Defs
 import Math3.A9.Ch11HighestWeight
 

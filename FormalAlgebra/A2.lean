@@ -13,25 +13,9 @@ Editorial reading guide by AItoBit Mathematics Series. Formal source by Duc-Tam 
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch01VectorSpaces.lean) · 22 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 1 of the volume A2.
-
-* The field `ℤ/nℤ`, the inverse modulo `n` by the extended Euclidean algorithm, the
-  characteristic of a field and the prime field.
-* Independent families and bases, chains and Zorn's lemma, the existence of bases and the
-  invariance of dimension, and two spaces with no countable basis.
-* The space of linear maps, the free property of a basis and the dimension of `Hom(V, W)`.
-* Restriction of scalars, the degree of an extension, the tower law and the size of a finite
-  field.
-
-The algorithm for the reduced row echelon form and the count of the subspaces of `F^n` over a
-finite field are not stated here.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Algebra.RestrictScalars
 import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Data.Finsupp.Encodable
@@ -362,22 +346,9 @@ end Math3.A2
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch02Quotients.lean) · 18 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 2 of the volume A2.
-
-* Cosets of a subspace, equal cosets, and the operations on cosets.
-* The quotient space and the quotient map, a basis and the dimension of a quotient.
-* Maps out of a quotient and the three isomorphism theorems, and the subspaces of a quotient.
-* Codimension, and the polynomials modulo a polynomial `p`.
-* Exact sequences, the splitting of a short exact sequence, and the dimensions in it.
-
-The normal form modulo a subspace, which needs the reduced row echelon form, is not stated here.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Exact.Basic
 import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
@@ -632,24 +603,9 @@ end Math3.A2
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch03Duality.lean) · 22 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 3 of the volume A2.
-
-* Linear functionals and the dual space, the dual basis and the expansions in it.
-* The evaluation map into the double dual: it is one to one, it is onto in finite dimension, and
-  it is not onto in infinite dimension.
-* Annihilators, their dimension, and the match of the subspaces of `V` and of `V*`.
-* The dual map, its matrix, its rules, its kernel and its rank, and row rank equals column rank.
-* Hyperplanes as kernels of functionals, the Lagrange basis and Lagrange interpolation.
-
-The dual basis of a basis of `F^n` by row reduction, the uniqueness of the trace and the
-algorithm for the Lagrange basis are not stated here.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.LinearAlgebra.Dimension.ErdosKaplansky
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.Lagrange
@@ -915,26 +871,9 @@ end Math3.A2
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch04Invariant.lean) · 16 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 4 of the volume A2.
-
-* Direct sums of a family of subspaces, the tests for a direct sum, and the external direct sum.
-* Complements and projections, and the match of projections with pairs of complements.
-* Invariant subspaces, invariant lines, restrictions, sums and intersections.
-* The quotient operator, the determinant of a block triangular matrix and the factors of the
-  characteristic polynomial.
-* Commuting operators keep the kernel, the image and the eigenspaces of each other.
-
-The block form of the matrix of an operator, the flags and the triangularization, the
-orthogonal projections, the families of projections, the invariant subspace of a vector, the
-common eigenvector and the simultaneous triangularization and diagonalization are not stated
-here.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Module.Submodule.Invariant
 import Mathlib.LinearAlgebra.DFinsupp
 import Mathlib.LinearAlgebra.Eigenspace.Basic
@@ -1170,29 +1109,9 @@ end Math3.A2
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch05Polynomials.lean) · 19 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 5 of the volume A2.
-
-* Division with remainder, the greatest common divisor, Bezout's identity, Euclid's lemma and
-  the unique factorization of polynomials over a field.
-* The polynomial of an operator, its rules, the kernels of polynomials in `T` and the action of
-  `p(T)` on an eigenvector.
-* The polynomials that kill an operator, the minimal polynomial and its roots, and nilpotent
-  operators.
-* The Cayley-Hamilton theorem for matrices and operators.
-* The kernel of a product of two coprime polynomials in `T`.
-* Repeated roots and the greatest common divisor of a polynomial and its derivative.
-* Semisimple operators.
-
-The algorithms of the chapter, the spectral mapping theorem, the minimal polynomial from the
-vectors of a basis, the primary decomposition, the test for diagonalizability and its
-corollary, and the Jordan-Chevalley decomposition are not stated here.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.FieldTheory.Minpoly.Field
@@ -1483,30 +1402,9 @@ end Math3.A2
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch06Jordan.lean) · 13 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 6 of the volume A2.
-
-* Generalized eigenvectors and generalized eigenspaces.
-* The chain of the kernels of the powers of an operator, and where it stops.
-* A generalized eigenspace is invariant, `T - λ` is nilpotent on it and `T - μ` is invertible on
-  it for `μ ≠ λ`, and it is not zero exactly for an eigenvalue `λ`.
-* Jordan chains, Jordan blocks, Jordan matrices and Jordan forms, and real Jordan blocks.
-* Each nilpotent operator has a chain basis.
-* Over an algebraically closed field each operator has a Jordan form, and each complex square
-  matrix is similar to a Jordan matrix.
-* The number of blocks of each size and eigenvalue is given by the ranks of the powers of
-  `T - λ`, so the Jordan form is unique up to the order of its blocks.
-
-The decomposition into generalized eigenspaces, the independence of a chain, dot diagrams,
-parts 1 to 3 of the existence theorem, the similarity test, the nilpotent classes, the perturbed
-block, the powers and the exponential of a block, the stability test, the determinant of an
-exponential and the real Jordan form theorem are not stated here.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.DirectSum.Module
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Basic.Real.Basic
@@ -2292,30 +2190,9 @@ end Math3.A2
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch07Rational.lean) · 12 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 7 of the volume A2.
-
-* The module `V_T` of an operator, and the dictionary between modules and operators: the
-  submodules are the invariant subspaces, the module maps are the maps that commute with the
-  operators, the polynomials that kill `V_T` are the multiples of `m_T`, and the submodule of a
-  vector is its cyclic subspace.
-* Cyclic subspaces, cyclic operators and companion matrices.
-* The Smith form, the invariant factors, the rational canonical form and the elementary divisors.
-* Similar matrices have equivalent characteristic matrices and the same invariant factors.
-* The invariant factors, the similarity of two matrices and the minimal polynomial do not change
-  when the field gets larger.
-
-The basis of a cyclic subspace and its companion matrix, the characteristic polynomial of a
-companion matrix, the gcds of the minors, the existence and the uniqueness of the Smith form,
-the Smith form of a companion matrix, the presentation of `V_A`, the existence and the uniqueness
-of the rational canonical form, the similarity test, the test for a cyclic operator, the
-elementary divisor form and the Jordan form from the elementary divisors are not stated here.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Module.PID
 import Mathlib.Algebra.Polynomial.FieldDivision
 import Mathlib.Algebra.Polynomial.Module.AEval
@@ -2917,29 +2794,9 @@ end Math3.A2
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch08Complex.lean) · 16 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 8 of the volume A2.
-
-* Hermitian inner products, with their link to Mathlib's `InnerProductSpace ℂ`, and the
-  conjugate transpose of a complex matrix.
-* The Cauchy-Schwarz inequality with its case of equality, the polarization identity and
-  Bessel's inequality.
-* The Riesz representation of a linear functional, and the existence and the uniqueness of the
-  adjoint.
-* Unitary operators and matrices, and three tests for a unitary operator.
-* Self-adjoint operators and Hermitian matrices: the values `⟨v, Tv⟩` and the eigenvalues are
-  real, and eigenvectors for different eigenvalues are orthogonal.
-* The discrete Fourier transform.
-
-The case of equality in Bessel's inequality, the formula for the Riesz vector in an orthonormal
-basis, the tests for a unitary operator by orthonormal bases and by the columns of a matrix, and
-the unitarity of the Fourier matrix are not stated here.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.InnerProductSpace.LinearMap
@@ -3202,30 +3059,9 @@ end Math3.A2
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch09Spectral.lean) · 15 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 9 of the volume A2.
-
-* Schur forms of a complex matrix.
-* Normal operators and normal matrices, the norm test for a normal operator, and the kernel, the
-  eigenvectors and the orthogonality of the eigenvectors of a normal operator.
-* Schur's theorem, for operators and for matrices, by induction on the dimension.
-* A normal upper triangular matrix is diagonal, and the complex spectral theorem, for operators
-  and for matrices.
-* Positive and positive definite operators, with their link to Mathlib's
-  `LinearMap.IsPositive`, and square roots.
-* Positive operators have eigenvalues at least `0`, `R^* R` is positive, and a positive square
-  root `R` of `T` gives `T = R^* R`.
-* Polar decompositions.
-
-The real normal form, commuting normal operators, the existence and the uniqueness of the
-positive square root, the existence of the polar decomposition and the singular value
-decomposition are not stated here.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Dual
@@ -3665,26 +3501,9 @@ end Math3.A2
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch10Forms.lean) · 15 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 10 of the volume A2.
-
-* Bilinear forms, symmetric and skew-symmetric forms, the matrix of a form in a basis, congruent
-  matrices, the radical and nondegenerate forms.
-* Orthogonal bases for a symmetric form when `1 + 1 ≠ 0`.
-* Quadratic forms over a field, with their link to Mathlib's `QuadraticForm`, and polarization.
-* The signature of a real symmetric form, and Sylvester's law of inertia for a real quadratic
-  form.
-* Alternating forms and symplectic bases.
-* Hermitian forms.
-
-The matrix form of the theorem on orthogonal bases, the real classification up to congruence,
-the existence of symplectic bases and Sylvester's law for Hermitian forms are not stated here.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.CharP.Invertible
 import Mathlib.Basic.Complex.Basic
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
@@ -3901,29 +3720,9 @@ end Math3.A2
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch11Tensor.lean) · 22 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 11 of the volume A2.
-
-* Bilinear maps and their values on pairs of basis vectors.
-* The tensor product by its universal property, its existence, pure tensors, sums of pure
-  tensors, the basis `e_i ⊗ f_j` and the dimension, and the rank of a tensor.
-* The isomorphisms of commutativity, associativity, unit and distributivity, and the tensor
-  product of two linear maps.
-* The Kronecker product of matrices with its rules, its determinant and the vec identity, and
-  the Kronecker product as the matrix of `S ⊗ T`.
-* Linear maps as tensors, the contraction and the trace as a contraction.
-* The complexification of a real vector space.
-* Strassen's identity for `2 × 2` matrices.
-
-The tensor rank as a matrix rank, the eigenvalues of a Kronecker product, the Sylvester equation,
-the vectors and bases of a complexification, the plane of a complex eigenvalue, the exponent of
-matrix multiplication and its bound by the rank are not stated here.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.LinearAlgebra.Contraction
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
@@ -4201,30 +4000,9 @@ end Math3.A2
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch12Exterior.lean) · 13 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 12 of the volume A2.
-
-* Multilinear maps and alternating maps, with the rules for alternating maps.
-* The alternating forms of `n` vectors in `F^n`, as multiples of the determinant.
-* The exterior power `Λ^k V` by its universal property, its basis `e_S` and its dimension
-  `C(n, k)`.
-* The exterior powers of a linear map, and the determinant as the action on the top power, with
-  the rules of the determinant.
-* The exterior algebra, decomposable `k`-vectors, and the vanishing of the wedge of dependent
-  vectors.
-* The symmetric power.
-
-The construction of `Λ^k V` as a quotient, the coordinates of a wedge, the compound matrix, the
-Cauchy-Binet formula, the wedge product of a `k`-vector and an `l`-vector with its rules, the
-wedge test for a span, the wedge of a subspace, Plücker coordinates and relations, the inner
-product of `k`-vectors, the volume from a wedge, the Hodge star, the basis of a symmetric power
-and the splitting of the tensor square are not stated here.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
 import Mathlib.LinearAlgebra.TensorPower.Symmetric
@@ -4387,27 +4165,9 @@ end Math3.A2
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch13MatrixAnalysis.lean) · 16 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 13 of the volume A2.
-
-* Norms, the operator norm and its rules, and the formula for the operator norm of the norm
-  `‖·‖_∞`.
-* The spectral radius, the bound `ρ(A) ≤ ‖A‖`, Gelfand's formula and the Neumann series.
-* The matrices near an invertible matrix.
-* The Gershgorin discs, the Gershgorin theorem and the diagonally dominant matrices.
-* Irreducible and primitive matrices, the theorem of Perron and Frobenius and the bounds of
-  Collatz and Wielandt.
-
-The formulas for `‖A‖_1` and `‖A‖_2`, the norm near the spectral radius, the test `A^k → 0`,
-the perturbation of a linear system, the backward error, the second part of the Gershgorin
-theorem, the theorem of Bauer and Fike, the min-max theorems, the positive power `(I + A)^(n - 1)`
-of an irreducible matrix and the rate of a Markov chain are not stated here.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.Complex.Order
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
@@ -5093,24 +4853,9 @@ end Math3.A2
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch14Numerical.lean) · 6 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 14 of the volume A2.
-
-* The bound `γ_n` for a product of rounding factors.
-* Hessenberg matrices, and the identity of a QR step.
-* Krylov subspaces, and the eigenvalues of the Arnoldi matrix when the Arnoldi method stops.
-
-The machine epsilon, the rounding error of an inner product, backward stability and the
-stability of Householder QR depend on the rounding model of the hardware, and the book gives them
-no Lean form. The growth factor, the reduction to Hessenberg form, the other parts of the QR step
-and of the Arnoldi relation, the optimality of conjugate gradients and the randomized range
-finder are not stated here.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic

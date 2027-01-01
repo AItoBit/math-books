@@ -13,18 +13,9 @@ Editorial reading guide by AItoBit Mathematics Series. Formal source by Duc-Tam 
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A4/Ch01RingsIdeals.lean) · 31 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 1 of A4 Rings. A ring of the book is a type with `Ring R` in
-Mathlib, and a commutative ring is a type with `CommRing R`. The book words each notion with
-elements and sets. This file gives the book form as a predicate and proves that it agrees
-with the notion of Mathlib: `IsUnit`, `IsNilpotent`, `IsIdempotentElem`, `Subring`,
-`Set.center`, `RingHom`, `RingHom.ker`, `RingEquiv` and `Ideal`.
-
-An ideal of the book is two-sided. For a commutative ring this is `Ideal R` of Mathlib. For the
-matrix ring, the two-sided ideals are `TwoSidedIdeal (Matrix _ _ F)`.
-
-```text
+```
 import Mathlib.Data.Matrix.Basis
 import Mathlib.Data.ZMod.Units
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
@@ -418,14 +409,9 @@ end Math3.A4
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A4/Ch02QuotientRings.lean) · 20 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 2 of A4 Rings. The quotient ring `R/I` of the book is `R ⧸ I` of
-Mathlib, and the quotient map `a ↦ a + I` is `Ideal.Quotient.mk I`. Most results are stated
-for a commutative ring, where an ideal of the book is `Ideal R` of Mathlib. The ring
-`F[x]/(f)` of the book, with the class `α` of `x`, is `AdjoinRoot f` with `AdjoinRoot.root f`.
-
-```text
+```
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.RingTheory.AdjoinRoot
@@ -724,16 +710,9 @@ end Math3.A4
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A4/Ch03DomainsFractions.lean) · 30 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 3 of A4 Rings. A domain of the book is a commutative ring with
-`IsDomain`. The ring `ℤ[√d]` of the book is `ℤ√d` (`Zsqrtd d`) of Mathlib, the pairs `(a, b)`
-read as `a + b√d`; its conjugate is `star` and its norm is `Zsqrtd.norm`. The field of fractions
-`Frac R` is `FractionRing R`, and the class `a/b` is `algebraMap a / algebraMap b`. The
-Frobenius map is `frobenius R p`. The local ring `ℤ_(p)` is the localization of `ℤ` at the
-prime ideal `(p)`.
-
-```text
+```
 import Mathlib.Algebra.CharP.Reduced
 import Mathlib.Data.Nat.Choose.Dvd
 import Mathlib.FieldTheory.Finite.Basic
@@ -1196,17 +1175,9 @@ end Math3.A4
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A4/Ch04FactorizationDomains.lean) · 27 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 4 of A4 Rings. Associates are `Associated` of Mathlib, an irreducible
-element is `Irreducible`, a prime element is `Prime`, a PID is `IsPrincipalIdealRing` with
-`IsDomain`, and a UFD is `UniqueFactorizationMonoid`. The book form of each notion is a
-predicate here, with a proof that it agrees with Mathlib.
-
-The ring `ℤ[√-5]` is `ℤ√(-5)` and the Gaussian integers `ℤ[i]` are `GaussianInt`, with the
-norm `Zsqrtd.norm`.
-
-```text
+```
 import Mathlib.NumberTheory.SumTwoSquares
 import Mathlib.NumberTheory.Zsqrtd.QuadraticReciprocity
 import Mathlib.RingTheory.Noetherian.Defs
@@ -1794,14 +1765,9 @@ end Math3.A4
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A4/Ch05PolynomialRings.lean) · 23 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 5 of A4 Rings. The ring `R[x]` is `Polynomial R`, written `R[X]`,
-and `R[x₁, …, xₙ]` is `MvPolynomial (Fin n) R`. The content of a polynomial over a GCD domain
-is `Polynomial.content`, and a primitive polynomial is `Polynomial.IsPrimitive`. The field of
-fractions of `R` is any field `K` with `IsFractionRing R K`.
-
-```text
+```
 import Mathlib.Algebra.MvPolynomial.NoZeroDivisors
 import Mathlib.RingTheory.MvPolynomial.Ideal
 import Mathlib.RingTheory.Polynomial.GaussLemma
@@ -2262,18 +2228,9 @@ end Math3.A4
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A4/Ch06Irreducibility.lean) · 11 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 6 of A4 Rings: the root test in degree 2 and 3, reduction modulo a
-prime, the Eisenstein criterion, the shift `x ↦ x + a`, the cyclotomic polynomial `Φ_p`, and the
-polynomial `x⁴ + 1`.
-
-The count of irreducible polynomials over `𝔽_p` (the product formula for `x^{p^n} - x`, the sum
-`∑ d N_p(d) = p^n` and its bounds), the degree pattern of a factorization modulo `p`, the bound
-on the coefficients of a factor, the degrees of the factors of `Φ_n` modulo `q`, and the roots
-of `x⁴ + 1` modulo `p` are not stated here.
-
-```text
+```
 import Mathlib.Algebra.Polynomial.SpecificDegree
 import Mathlib.NumberTheory.LegendreSymbol.Basic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
@@ -2563,13 +2520,9 @@ end Math3.A4
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A4/Ch07ChineseRemainderRings.lean) · 11 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 7 of A4 Rings. Coprime ideals are `I ⊔ J = ⊤`, which is
-`IsCoprime I J` of Mathlib. The theorem itself is `Ideal.quotientInfRingEquivPiQuotient`, and the
-version for integers is `ZMod.prodEquivPi`. Lagrange interpolation is `Lagrange.interpolate`.
-
-```text
+```
 import Mathlib.Algebra.Group.Pi.Units
 import Mathlib.Data.ZMod.QuotientRing
 import Mathlib.LinearAlgebra.Lagrange
@@ -2820,16 +2773,9 @@ end Math3.A4
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A4/Ch08Modules.lean) · 38 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 8 of A4 Rings. A module is `Module R M` of Mathlib over an abelian group,
-a homomorphism is `M →ₗ[R] N`, a submodule is `Submodule R M` and the quotient is `M ⧸ N`. A free
-module is `Module.Free R M`, and the splitting lemma is `Function.Exact.split_tfae`.
-
-The statements `prop:modh-hom-cyclic`, `prop:modh-operator-presentation` and
-`prop:modh-quotient-order` are not stated here.
-
-```text
+```
 import Mathlib.Algebra.Exact.Basic
 import Mathlib.Algebra.Module.Projective
 import Mathlib.Algebra.Module.Torsion.Basic
@@ -3289,22 +3235,9 @@ end Math3.A4
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A4/Ch09PidModules.lean) · 8 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 9 of A4 Rings. A submodule of `R^n` over a principal ideal domain is
-free by `Submodule.nonempty_basis_of_pid`, and a finitely generated torsion-free module is free by
-`Module.free_of_finite_type_torsion_free'`. The splitting `R/(d) ≅ ⊕ R/(p_i^{e_i})` comes from the
-Chinese remainder theorem `Ideal.quotientInfRingEquivPiQuotient`.
-
-The existence of the Smith normal form with the divisibility chain, the invariant factor form of
-the structure theorem, the uniqueness statements and the counts are not stated here: Mathlib does
-not have the Smith normal form of a matrix with `d_1 ∣ d_2 ∣ ⋯`. These are `thm:snf-smith`,
-`prop:snf-minors`, `prop:snf-stacked`, `cor:snf-quotient-of-stacked`, `thm:snf-structure`,
-`prop:snf-annihilator`, `def:snf-elementary-divisors`, `thm:snf-elementary`,
-`thm:snf-uniqueness`, `cor:snf-torsion-split`, `prop:snf-generators`, `cor:snf-cyclic-test`,
-`cor:snf-abelian-groups` and `prop:snf-sublattice-count`.
-
-```text
+```
 import Mathlib.LinearAlgebra.FreeModule.PID
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
@@ -3459,23 +3392,9 @@ end Math3.A4
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A4/Ch10CanonicalForms.lean) · 6 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 10 of A4 Rings. The module `V_T` of an operator is Mathlib's
-`Module.AEval' T`, as in A2 (`Math3.A2.RcfModule`). Its submodules are the invariant subspaces by
-`Module.AEval.mapSubmodule`, and its annihilator is the ideal of the minimal polynomial. The
-classes of `1, x, …, x^{k-1}` in `F[x]/(d)` are the power basis `AdjoinRoot.powerBasis'`.
-
-The presentation of `V_A` by `xI - A`, the rational and Jordan canonical forms with their
-uniqueness, the similarity test, the change of field, the block counts, the Cayley-Hamilton
-theorem from the invariant factors, the test for diagonalizability and the classes over a finite
-field are not stated here: they need the invariant factor form of the structure theorem, which
-Chapter 9 does not state. These are `thm:canf-presentation`, `def:canf-operator-presentation`,
-`thm:canf-rational`, `thm:canf-similarity`, `prop:canf-field-extension`, `thm:canf-jordan`,
-`prop:canf-block-count`, `thm:canf-cayley-hamilton`, `cor:canf-char-min`,
-`prop:canf-diagonalizable` and `prop:canf-classes-gl2`.
-
-```text
+```
 import Mathlib.Algebra.Module.Submodule.Invariant
 import Mathlib.Algebra.Module.Torsion.Basic
 import Mathlib.Algebra.Polynomial.Module.AEval
@@ -3653,20 +3572,9 @@ end Math3.A4
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A4/Ch11NoetherianRings.lean) · 29 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 11 of A4 Rings. The three conditions on a Noetherian module are
-`monotone_stabilizes_iff_noetherian`, `set_has_maximal_iff_noetherian` and `isNoetherian_def`.
-The Hilbert basis theorem is `Polynomial.isNoetherianRing`, the membership test for a monomial
-ideal is `MvPolynomial.mem_ideal_span_monomial_image`, Dickson's lemma is the well quasi-order of
-`ℕ^n`, and the Lasker-Noether theorem is `Submodule.isLasker`.
-
-The standard monomials of a monomial ideal, the ideal of leading monomials, the irreducible
-components of a variety and the primary ideals of `ℤ` are not stated here. These are
-`prop:noeth-standard-basis`, `prop:noeth-leading-terms`, `prop:noeth-components` and
-`prop:noeth-primary-z`.
-
-```text
+```
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import Mathlib.Order.WellQuasiOrder
 import Mathlib.RingTheory.AdjoinRoot

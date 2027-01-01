@@ -13,27 +13,9 @@ Editorial reading guide by AItoBit Mathematics Series. Formal source by Duc-Tam 
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch01ModulesOverRings.lean) · 20 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves results of Chapter 1 of the volume A6.
-
-* Left and right modules, the opposite ring, bimodules and modules over `ℤ/n`.
-* Modules over `k[x, y]`, over a group algebra and over the Weyl algebra.
-* The endomorphism ring, `End_R(R) ≅ Rᵐᵒᵖ` and `End_R(R^n) ≅ M_n(Rᵐᵒᵖ)`.
-* Direct summands and idempotents.
-* Representations of quivers, and the counts for one arrow.
-* Invariant basis number: matrices, division rings, commutative rings, and a ring `R ≅ R^2`.
-
-Not stated here: parts 2 and 3 of `prop:lmod-commuting-pairs`, the converse direction of
-`prop:lmod-group-action`, the path algebra and `prop:lmod-quiver-modules` (Mathlib has no path
-algebra of a quiver), the direct sum splitting of `prop:lmod-two-vertex`, the loops of the
-algorithms `alg:lmod-submodules` and `alg:lmod-commutant`, and the vector space of countable
-dimension of `prop:lmod-no-ibn`.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Module.ZMod
 import Mathlib.Algebra.MvPolynomial.Basic
 import Mathlib.Algebra.Module.LinearMap.End
@@ -458,25 +440,9 @@ end Math3.A6
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch02ExactSequences.lean) · 13 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves results of Chapter 2 of the volume A6.
-
-* Commutative squares, the short five lemma and the five lemma.
-* The snake lemma and the formula for its connecting map.
-* Short exact sequences over a division ring split. Extensions of modules.
-* The index of a map, and the orders in a short exact sequence of finite modules.
-* Chain complexes, homology and the long exact sequence of homology.
-
-Not stated here: the long alternating product of `lem:exsq-alternating-product` (only the
-short exact case is stated), the exactness of the snake sequence at `ker a`, `ker b`,
-`coker b` and `coker c`, the search steps of the algorithm `alg:exsq-snake`, and the five rows
-of the chapter that the sort marks as not now.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Exact.Basic
 import Mathlib.Algebra.FiveLemma
 import Mathlib.Algebra.Module.SnakeLemma
@@ -780,26 +746,9 @@ end Math3.A6
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch03ProjectiveModules.lean) · 11 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves results of Chapter 3 of the volume A6.
-
-* Maps out of a free module lift. Projective modules and their equivalent forms.
-* Direct sums of projective modules, and the summands `3R` and `4R` of `R = Z/6`.
-* Finitely generated projective modules over a principal ideal domain are free.
-* Idempotent matrices: the summand `R^n e`, and the trace of an idempotent over a field.
-* Stably free modules, projective resolutions, and the free resolution of a cokernel over a
-  principal ideal domain.
-
-Not stated here: the bound `F = R^n` for a module with `n` generators in
-`thm:proj-equivalent`, parts 1 and 3 of `thm:proj-idempotent`, the conjugacy part of
-`prop:proj-trace-rank`, the steps of the algorithms `alg:proj-idempotent` and
-`alg:proj-resolution`, and the rows of the chapter that the sort marks as not now.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Module.Projective
 import Mathlib.Algebra.DirectSum.Module
 import Mathlib.LinearAlgebra.FreeModule.PID
@@ -1073,26 +1022,9 @@ end Math3.A6
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch04PIDModules.lean) · 5 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves results of Chapter 4 of the volume A6.
-
-* The Hermite normal form of an integer matrix.
-* Linear systems: the change of variables by invertible matrices `P` and `Q`.
-* Chip firing on a graph and the critical group.
-* A module killed by a product of pairwise coprime polynomials splits into its parts.
-* Linear recurrences: the space of solutions splits along the factors of the polynomial.
-* In the ideal `(x, y)` of `k[x, y]` any two elements are linearly dependent.
-
-Not stated here: parts 2 and 3 of `thm:pidm-integer-systems` (the solutions from the Smith
-normal form), parts 2 and 3 of `thm:pidm-recurrence`, the facts that `(x, y)` is not free, is
-indecomposable and is not a direct sum of cyclic modules, and the rows of the chapter that the
-sort marks as not now.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Quotient.Defs
@@ -1242,26 +1174,9 @@ end Math3.A6
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch05TensorModules.lean) · 19 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves results of Chapter 5 of the volume A6.
-
-* Balanced maps, the tensor product and its universal property, the module and bimodule
-  structures, and the units `R ⊗ N ≅ N` and `M ⊗ R ≅ M`.
-* The groups `Z/m ⊗ Z/n ≅ Z/gcd(m, n)` and `Q ⊗ T = 0` for a torsion group `T`.
-* `R/I ⊗ M ≅ M/IM`, right exactness, direct sums and free modules.
-* Extension of scalars, algebras, the tensor product of algebras, matrix algebras and
-  `C ⊗_R C ≅ C × C`.
-
-Not stated here: the tensor product over a noncommutative ring (Mathlib builds `M ⊗[R] N` over
-a commutative ring), item 2 of `thm:tnsm-universal`, item 2 of `prop:tnsm-bimodule`, the merge
-of the gcds into invariant factors in `alg:tnsm-groups`, and the rows of the chapter that the
-sort marks as not now.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.LinearAlgebra.TensorProduct.Quotient
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.LinearAlgebra.TensorProduct.Pi
@@ -1620,25 +1535,9 @@ end Math3.A6
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch06HomAdjunction.lean) · 13 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves results of Chapter 6 of the volume A6.
-
-* `Hom(R/I, N)`, Hom out of sums and into products, and the left exactness of Hom.
-* Projective modules by the functor `Hom(P, -)`.
-* Dual modules, the double dual, and `M* ⊗ N ≅ Hom(M, N)` for finite projective `M`.
-* The tensor-hom adjunction, extension of scalars, induced modules and Frobenius reciprocity.
-* Tensoring is right exact and keeps direct sums.
-
-Not stated here: part 2 of `prop:hadj-cyclic-hom`, sums and products of families with more
-than two members in `prop:hadj-sums-products`, part 3 of `prop:hadj-double-dual`, the
-bimodule form and the naturality of `thm:hadj-adjunction`, parts 1 and 2 of
-`prop:hadj-left-adjoint`, and the rows of the chapter that the sort marks as not now.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Exact.Basic
 import Mathlib.Algebra.Module.Projective
 import Mathlib.LinearAlgebra.Isomorphisms
@@ -1854,25 +1753,9 @@ end Math3.A6
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch07InjectiveFlat.lean) · 18 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves results of Chapter 7 of the volume A6.
-
-* Injective modules, Baer's criterion, divisible modules and the Prüfer groups.
-* Character modules and the embedding of each module in an injective module.
-* Flat modules: projective modules are flat, flat means torsion free over a PID, and the
-  character module test of Lambek.
-* Localized modules, localization as a tensor product, exactness, and local to global tests.
-
-Not stated here: part 2 of `prop:injf-injective-forms`, the splitting `B = j(E) ⊕ ker r` of
-part 3, parts 2 and 3 of `prop:injf-prufer`, part 1 of `thm:injf-enough-injectives`, the
-right module structure of `def:injf-character-module` over a ring that is not commutative,
-and the rows of the chapter that the sort marks as not now.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 import Mathlib.Algebra.Category.ModuleCat.Injective
 import Mathlib.Algebra.Module.CharacterModule
@@ -2231,26 +2114,9 @@ end Math3.A6
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch08TensorAlgebras.lean) · 17 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves results of Chapter 8 of the volume A6.
-
-* Tensor powers of free modules, the tensor algebra, the free algebra and the universal
-  property of the tensor algebra.
-* The symmetric algebra and polynomial rings, the exterior algebra and its basis.
-* Determinants, the adjugate, Cayley-Hamilton, and onto endomorphisms of finitely generated
-  modules.
-* Fitting ideals, Clifford algebras and the quaternions.
-
-Not stated here: the formula on the top exterior power in `prop:talg-det-top`, the rank of
-`S^k(M)` in `thm:talg-polynomials`, the ranks of `Λ^k(M)` in `thm:talg-exterior-basis`, the
-basis of products `e_S` in `thm:talg-clifford-dimension`, and the rows of the chapter that the
-sort marks as not now.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.QuaternionBasis
 import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
 import Mathlib.LinearAlgebra.CliffordAlgebra.Equivs
@@ -2445,22 +2311,9 @@ end Math3.A6
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch09LengthKrullSchmidt.lean) · 17 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves results of Chapter 9 of the volume A6.
-
-* Artinian and Noetherian modules, and the chain conditions on a ring.
-* Composition series, the Jordan-Hölder theorem, and the length of a module.
-* Fitting's lemma, indecomposable modules and local rings.
-
-Not stated here: part 2 of `thm:flen-jordan-holder` on strict chains, the chain bound of
-`prop:flen-vector-space`, the nilpotent and invertible parts in `thm:flen-fitting`, the rank
-loop of `alg:flen-fitting`, and the rows of the chapter that the sort marks as not now.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Module.Opposite
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Matrix.ToLin
@@ -2688,23 +2541,9 @@ end Math3.A6
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch10SemisimpleModules.lean) · 18 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves results of Chapter 10 of the volume A6.
-
-* Simple modules, Schur's lemma, and simple modules over matrix rings.
-* Semisimple modules, complements, isotypic components and the socle.
-* Semisimple operators, the group algebra of a cyclic group, and semisimple rings.
-
-Not stated here: the column module of `prop:ssm-matrix-simple`, the choice of the summands in
-`lem:ssm-complement`, the converse of `thm:ssm-cyclic-group` and its part 3, the formula for
-`M_S` in `prop:ssm-isotypic`, the finite count in `cor:ssm-ring-finite`, and the rows of the
-chapter that the sort marks as not now.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Semisimple
 import Mathlib.RepresentationTheory.AlgebraRepresentation.Basic
@@ -2965,26 +2804,9 @@ end Math3.A6
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch11ArtinWedderburn.lean) · 12 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves results of Chapter 11 of the volume A6.
-
-* Minimal left ideals, simple rings, and the ideals of matrix rings.
-* Wedderburn's theorem and the Artin-Wedderburn theorem, and the form over an algebraically
-  closed field.
-* Semisimple rings by nilpotent ideals, the group algebra `ℂ[G]`, and commutative semisimple
-  rings.
-
-Not stated here: right Artinian and the column module in `thm:artw-matrix-simple`, `R ≅ L^n`
-in `lem:artw-minimal-semisimple`, the uniqueness parts of `thm:artw-wedderburn`,
-`thm:artw-artin-wedderburn` and `thm:artw-commutative`, the count `r` and the class sums in
-`thm:artw-sum-of-squares`, the converse in `thm:artw-no-nilpotent`, part 3 of
-`thm:artw-commutative`, and the rows of the chapter that the sort marks as not now.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Matrix.Ideal
@@ -3143,24 +2965,9 @@ end Math3.A6
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch12JacobsonRadical.lean) · 15 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves results of Chapter 12 of the volume A6.
-
-* The Jacobson radical, its test by left inverses, and the radical of a quotient.
-* Nil and nilpotent ideals, Nakayama's lemma, and generators modulo the radical.
-* The radical of an Artinian ring, the Hopkins-Levitzki theorem, and lifting idempotents.
-
-Not stated here: conditions 2, 4 and 5 of `thm:jrad-characterizations` and the right ideals,
-part 2 of `prop:jrad-unit-criterion`, the count `d` in `prop:jrad-minimal-generators`, local
-rings that are not commutative in `prop:jrad-minimal-generators` and `prop:jrad-local-free`,
-the length `|A|` in `lem:jrad-semisimple-chains`, the iteration in
-`thm:jrad-lifting-idempotents`, and the rows of the chapter that the sort marks as not now.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Module.Projective
 import Mathlib.RingTheory.Artinian.Module
 import Mathlib.RingTheory.Artinian.Ring
@@ -3408,22 +3215,9 @@ end Math3.A6
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch13CentralSimpleAlgebras.lean) · 10 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves results of Chapter 13 of the volume A6.
-
-* Quaternion algebras `(a, b)_k`, their maps, conjugation and norm, and the product in
-  coordinates.
-* Central simple algebras, commuting images, centralizers and Brauer equivalence.
-* Wedderburn's little theorem and splitting fields.
-
-Not stated here: parts 2 and 3 of `prop:csa-quaternion-norm`, the inverse step of
-`alg:csa-quaternion`, and the rows of the chapter that the sort marks as not now.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Algebra.Subalgebra.Basic
 import Mathlib.Algebra.BrauerGroup.Defs
 import Mathlib.Algebra.Central.Defs
@@ -3577,21 +3371,9 @@ end Math3.A6
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch14MoritaEquivalence.lean) · 6 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves results of Chapter 14 of the volume A6.
-
-* Modules over a matrix ring, Morita equivalence, and what an equivalence keeps.
-* Generators and progenerators, the module `Re`, and basic rings.
-
-Not stated here: the explicit maps of `thm:mrt-matrix` and its parts on submodules, parts 2 to 5
-of `thm:mrt-keeps`, parts 2 and 3 of `prop:mrt-full-idempotent`, and the rows of the chapter
-that the sort marks as not now.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Category.ModuleCat.EpiMono
 import Mathlib.Algebra.Module.Projective
 import Mathlib.CategoryTheory.Functor.EpiMono

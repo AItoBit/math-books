@@ -13,23 +13,9 @@ Editorial reading guide by AItoBit Mathematics Series. Formal source by Duc-Tam 
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch01FieldExtensions.lean) · 29 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on field extensions and their degree. It covers:
-
-* extensions, subfields, intermediate fields and adjunction;
-* algebraic and transcendental elements and the minimal polynomial;
-* the structure of a simple algebraic extension and its degree;
-* the norm and the trace;
-* the degree of a tower, of a compositum, and the field of algebraic elements.
-
-Not stated here: the identification of the matrix of multiplication with a companion matrix.
-The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.FieldTheory.AlgebraicClosure
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
@@ -373,25 +359,9 @@ end Math3.A5
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch02SplittingFields.lean) · 19 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on splitting fields. It covers:
-
-* split polynomials and the splitting of a product;
-* the existence and the uniqueness of splitting fields;
-* the extension of an embedding to a simple extension;
-* the automorphisms of an extension and their action on the roots;
-* symmetric polynomials, the fundamental theorem and Newton's identities;
-* the resultant.
-
-Not stated here: the bound $n!$ on the degree of a splitting field, the automorphism group of
-$\mathbb{Q}(\sqrt[3]{2}, \omega)$, symmetric functions of the roots, and the resultant that gives
-the polynomial of a sum of two roots. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.FieldTheory.PolynomialGaloisGroup
 import Mathlib.FieldTheory.SplittingField.Construction
@@ -680,22 +650,9 @@ end Math3.A5
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch03RulerCompass.lean) · 9 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on ruler and compass. It covers:
-
-* constructible numbers and towers of quadratic extensions;
-* the cubics of $\cos 20^\circ$ and of $\cos(2\pi/7)$, and the value of $\cos 72^\circ$;
-* the degree of a root of unity of prime power order, and Fermat primes.
-
-Not stated here: the theorems that link constructible numbers to towers of square roots, and so
-Wantzel's theorem, the cube, the trisection, the squaring of the circle and the polygons. The
-handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Polynomial.SpecificDegree
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.FieldTheory.Relrank
@@ -920,25 +877,9 @@ end Math3.A5
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch04SeparabilityNormality.lean) · 23 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on separable and normal extensions. It covers:
-
-* the formal derivative, its rules and multiple roots;
-* separable polynomials, elements and extensions, and the case of characteristic 0;
-* the form of an inseparable polynomial in characteristic $p$;
-* perfect fields and separability in a tower;
-* normal extensions, splitting fields and the normal closure;
-* the count of embeddings, the separable degree and the bound on automorphisms;
-* the primitive element theorem.
-
-Not stated here: the extension $\mathbb{F}_p(s, t) / \mathbb{F}_p(s^p, t^p)$ with no primitive
-element. The handbook gives the reason.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.FieldTheory.Perfect
 import Mathlib.FieldTheory.PrimitiveElement
@@ -1213,25 +1154,9 @@ end Math3.A5
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch05FiniteFields.lean) · 14 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on finite fields. It covers:
-
-* finite fields and the roots of $x^q - x$;
-* the existence and the uniqueness of the field with $p^n$ elements;
-* generators of the multiplicative group and the discrete logarithm;
-* the subfields of a finite field;
-* the Frobenius automorphism and the Galois group of a finite field;
-* the factorization of $x^{p^n} - x$ and Rabin's test;
-* linear feedback shift registers.
-
-Not stated here: the conjugates of an element and its minimal polynomial, and the period of a
-shift register. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Squarefree.Basic
 import Mathlib.FieldTheory.Finite.Extension
 import Mathlib.FieldTheory.Finite.GaloisField
@@ -1523,25 +1448,9 @@ end Math3.A5
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch06FundamentalTheorem.lean) · 15 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on the fundamental theorem of Galois theory. It covers:
-
-* the Galois group of an extension and of a polynomial, and its action on the roots;
-* fixed fields, characters, Dedekind's theorem and Artin's theorem;
-* Galois extensions and their characterizations;
-* minimal polynomials as products over orbits;
-* the fundamental theorem and conjugate fields;
-* the fundamental theorem of algebra.
-
-Not stated here: the three worked examples with $V_4$, $S_3$ and $D_4$, the theorem on
-constructible numbers and 2-groups, and the Galois groups of composite fields. The handbook
-gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.FieldTheory.PolynomialGaloisGroup
@@ -1842,25 +1751,9 @@ end Math3.A5
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch07Cyclotomic.lean) · 12 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on cyclotomic extensions. It covers:
-
-* roots of unity and the cyclic group they form;
-* cyclotomic fields and cyclotomic polynomials, the product formula and integer coefficients;
-* the irreducibility of $\Phi_n$ and the Galois group of $\mathbb{Q}(\zeta_n)$;
-* Gauss periods and abelian extensions;
-* cyclotomic polynomials modulo a prime and primes congruent to 1 modulo $n$.
-
-Not stated here: the coefficients of $\Phi_{105}$, composites and intersections of cyclotomic
-fields, the subfields given by Gauss periods, the periods of 17, the Gauss-Wantzel theorem, the
-quadratic subfield, quadratic fields inside cyclotomic fields, and the Kronecker-Weber theorem.
-The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.FieldTheory.Galois.Abelian
 import Mathlib.NumberTheory.Cyclotomic.Gal
 import Mathlib.NumberTheory.PrimesCongruentOne
@@ -2070,23 +1963,9 @@ end Math3.A5
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch08Radicals.lean) · 13 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on solution by radicals. It covers:
-
-* Cardano's formula, radical extensions and solvability by radicals;
-* pure equations and Kummer extensions, Lagrange resolvents and cyclic extensions;
-* the norm and the trace by conjugates, Hilbert's Theorem 90 and the rational points of the
-  circle;
-* the cubic and the quartic by resolvents.
-
-Not stated here: the Galois group of $x^5 - 2$, Artin-Schreier extensions, the normal closure of
-a radical extension, and Galois's criterion. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Basic.Complex.Basic
 import Mathlib.FieldTheory.KummerExtension
 import Mathlib.NumberTheory.PythagoreanTriples
@@ -2539,28 +2418,9 @@ end Math3.A5
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch09Quintic.lean) · 10 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on the quintic. It covers:
-
-* the general polynomial;
-* the three real roots of $x^5 - 4x + 2$ and its Galois group $S_5$;
-* complex conjugation in the Galois group, and a $p$-cycle with a transposition;
-* polynomials of prime degree with exactly two nonreal roots;
-* transitive subgroups, Tschirnhaus transformations and Bring's form.
-
-The proofs about $x^5 - 4x + 2$ follow the file `Archive/Wiedijk100Theorems/AbelRuffini.lean`
-of Mathlib, by Thomas Browning.
-
-Not stated here: the Galois group of the general polynomial, the Abel-Ruffini theorem for the
-general polynomial, the construction of polynomials with group $S_p$, the transitive subgroups of
-$S_5$, solvable quintics, and the criterion of Galois for degree 5. The handbook gives the
-reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.Calculus.LocalExtr.Polynomial
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.FieldTheory.AbelRuffini
@@ -2908,24 +2768,9 @@ end Math3.A5
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch10ComputingGaloisGroups.lean) · 6 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on computing Galois groups. It covers:
-
-* the discriminant of a polynomial and its formula by the derivative, with the cubic case;
-* the discriminant and the alternating group;
-* the resolvent cubic of a quartic and resolvent polynomials.
-
-Not stated here: the group of a cubic, the transitive subgroups of $S_4$, the group of a quartic,
-telling $C_4$ from $D_4$, Dedekind's theorem, the reduction of $x^4 + 1$, Chebotarev's density
-theorem and the density of a pattern, the rational roots of resolvents, the solvable transitive
-groups of degree 5, the sextic resolvent, abelian groups over $\mathbb{Q}$ and Hilbert's
-irreducibility theorem. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.FieldTheory.Galois.Basic
 import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.RingTheory.MvPolynomial.Basic
@@ -3166,24 +3011,9 @@ end Math3.A5
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch11AlgebraicClosure.lean) · 23 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on algebraically closed fields and transcendence. It covers:
-
-* algebraically closed fields and the four equivalent forms of the definition;
-* the algebraic closure, its existence and its uniqueness up to isomorphism;
-* the subfields of the algebraic closure of $\mathbb{F}_p$;
-* the countability of the algebraic numbers and Liouville's theorem;
-* algebraic independence, transcendence bases and the transcendence degree;
-* the classification of algebraically closed fields;
-* rational functions, Lüroth's theorem and the rational parametrization of the circle.
-
-Not stated here: the transcendence of $e$ and $\pi$. The handbook gives the reason.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.AlgebraicCard
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.Real.Cardinality
@@ -3709,25 +3539,9 @@ end Math3.A5
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch12InfiniteGalois.lean) · 10 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on Galois groups of infinite extensions. It covers:
-
-* the profinite integers, inverse limits and profinite groups;
-* the finite Galois pieces of a Galois extension and the Galois group as an inverse limit;
-* the extension of embeddings to automorphisms;
-* the Krull topology and its open and closed subgroups;
-* the fundamental theorem of infinite Galois theory.
-
-Not stated here: the algebraic closure of a finite field built as a union, its Galois group, the
-profinite integers as a product of the $\ell$-adic integers, the Galois groups of the cyclotomic
-towers, the field of the square roots of the primes and its subgroups of index 2. The handbook
-gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Data.ZMod.Basic
 import Mathlib.FieldTheory.Galois.GaloisClosure
 import Mathlib.FieldTheory.Galois.Infinite

@@ -13,19 +13,9 @@ Editorial reading guide by AItoBit Mathematics Series. Formal source by Duc-Tam 
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch01Vectors.lean) · 24 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-The statements of Chapter 1 of A1 Linear Algebra. A vector with `n` entries is a function
-`Fin n → ℝ` (`Math3.A1.Vec n`). The dot product is `dotProduct` of Mathlib, written `u ⬝ᵥ v`,
-and the cross product is `crossProduct` of Mathlib, written `u ⨯₃ v`.
-
-Mathlib puts the sup norm on `Fin n → ℝ`, which is not the length of the book. So the book has
-its own `Math3.A1.length v := √(v ⬝ᵥ v)`, and `length_eq_norm` proves that it is the norm of the
-same vector in `EuclideanSpace ℝ (Fin n)`. The proofs of Cauchy-Schwarz, of the triangle
-inequality and of the angle go through that bridge to the theorems of Mathlib on inner product
-spaces.
-
-```text
+```
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
 import Mathlib.LinearAlgebra.CrossProduct
@@ -367,25 +357,9 @@ end Math3.A1
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch02Systems.lean) · 24 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 2 of the volume A1. A system of `m`
-equations in `n` unknowns over a field `K` is a matrix `A : Matrix (Fin m) (Fin n) K` and a
-right side `b : Fin m → K`; its solutions are the vectors `x` with `A *ᵥ x = b`.
-
-* `RowOp` is a row operation and `RowOp.apply` applies it. An operation gives a row-equivalent
-  matrix, in the sense of Mathlib's `Matrix.RowEquivalent`.
-* `rref` computes a reduced echelon form by Gauss-Jordan elimination. It is a function one can
-  run with `#eval`. Its result satisfies Mathlib's `Matrix.IsReducedRowEchelon` and is
-  row-equivalent to the input, and it is the only such matrix.
-* `pivotRank` counts the pivots of `rref A`, and it agrees with Mathlib's `Matrix.rank`.
-* The rest are the statements of the chapter on solution sets, and the operation counts of
-  elimination.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.LinearAlgebra.Matrix.Echelon.Pivot
 import Mathlib.LinearAlgebra.Matrix.ElementaryRowOperations
 import Mathlib.LinearAlgebra.Matrix.Swap
@@ -1254,26 +1228,9 @@ end Math3.A1
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch03Matrices.lean) · 23 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 3 of the volume A1. An `m × n` matrix over a
-field `K` is `A : Matrix (Fin m) (Fin n) K`, and its map is `x ↦ A *ᵥ x`.
-
-* The product: the column `j` of `A * B` is `A` times the column `j` of `B`, and the product is
-  the composition of the maps. The rules of the product are those of Mathlib.
-* Inverses: `IsInverse A B` says `A * B = 1` and `B * A = 1`. For square matrices one side is
-  enough.
-* Elementary matrices are the matrices `RowOp.toMatrix` of Chapter 2. `invertible_tfae` gives
-  four equivalent forms of invertibility, one of them a product of elementary matrices.
-* The transpose and symmetric matrices, and the product by blocks.
-* `IsLU A L U` is an LU factorization. `exists_isLU` builds one by elimination when no pivot is
-  zero, and `isLU_unique` shows that it is unique for an invertible matrix.
-* Permutation matrices, and the powers of the adjacency matrix of a graph, which count walks.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Permutation
 import Mathlib.LinearAlgebra.Matrix.Symmetric
@@ -1820,31 +1777,9 @@ end Math3.A1
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch04Spaces.lean) · 18 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 4 of the volume A1.
-
-* `RealVectorSpace V` is the definition of the book: a set with an addition and a scalar
-  multiple by real numbers that obey the eight rules of Chapter 1, in the order of the book.
-  `RealVectorSpace.toModule` turns it into a Mathlib `Module ℝ V`, and
-  `RealVectorSpace.ofModule` turns a module back into the eight rules. The first consequences
-  (one zero, one negative, `0 v = 0`, `c 0 = 0`, `(-1) v = -v`) follow from the eight rules alone.
-* `IsSubspace K S` says that the set `S` is the carrier of a Mathlib submodule. The subspace test
-  turns this into three conditions: `0 ∈ S`, and `S` is closed under sums and multiples.
-* `spanOf K w` is the set of the combinations of the vectors `w i`. It is `Submodule.span`, the
-  smallest subspace that holds the vectors.
-* `columnSpace A` and `nullSpace A` are the span of the columns and the kernel of `mulVecLin`.
-* `FieldRules F` lists the rules of a field, and each Mathlib field obeys them.
-* `subspaceSum U W` is the set of the sums `u + w`, which is `U ⊔ W`. The intersection is
-  `U ⊓ W`. `IsDirectSum U W` says that each vector of `U + W` splits in one way only, and the
-  criterion says that this holds when `U ⊓ W = ⊥`.
-* Over the field `ZMod 2`, the Hamming code is the null space of a `3 × 7` matrix whose columns
-  are the seven nonzero vectors of `(ZMod 2)³`. One error shows up as the column at its place.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Module.Submodule.Lattice
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.LinearAlgebra.Matrix.ToLin
@@ -2205,29 +2140,9 @@ end Math3.A1
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch05Dimension.lean) · 21 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 5 of the volume A1.
-
-* `LinIndep K v` says that only the trivial combination of the list `v` gives zero. It is
-  Mathlib's `LinearIndependent` for a list indexed by `Fin n`.
-* `exchange` is the exchange lemma: an independent list inside the span of `n` vectors has at
-  most `n` vectors. The proof goes through Mathlib's `finrank`.
-* `IsBasis K v` says that `v` is independent and spans the space. Two bases have the same length
-  (`dimension_well_defined`), and that length is `dim K V`, which is Mathlib's `Module.finrank`.
-* `IsFiniteDim K V` says that a finite list spans `V`; it is Mathlib's `Module.Finite`.
-* `coords b x` lists the coordinates of `x` in the basis `b`.
-* `rowSpace A` and `leftNullSpace A` complete the four subspaces of a matrix. The row space and
-  the column space have the same dimension (`row_rank_eq_column_rank`).
-* `stdBasis K n` is the list of the vectors `e i` of `K^n`.
-* The dimension of a sum, the subspace bound and the count of `n` vectors in an `n`-dimensional
-  space are Mathlib's results in the words of the book.
-* `oddtown` is the Oddtown theorem of the exercises, proved by independence over `ZMod 2`.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Matrix.Rank
@@ -2582,32 +2497,9 @@ end Math3.A1
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch06LinearMaps.lean) · 31 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 6 of the volume A1.
-
-* `IsLinear K T` says that a function `T : V → W` keeps sums and scalar multiples. Such a
-  function is a Mathlib `LinearMap`, and from then on the module works with `V →ₗ[K] W`.
-* `kernel T` and `image T` are the sets of the book. They are the carriers of `LinearMap.ker T`
-  and `LinearMap.range T`, so they are subspaces, and `T` is injective when the kernel is `{0}`.
-* `nullity T` and `rankOf T` are the dimensions of the kernel and the image. The rank-nullity
-  theorem says that they add up to the dimension of `V`.
-* `matrixOf T` is the matrix of a linear map `Kⁿ → Kᵐ`, column by column, and it equals
-  `LinearMap.toMatrix' T`. `matrixIn b c T` is the matrix in the bases `b` and `c`, and it equals
-  `LinearMap.toMatrix b c T`. The matrix of a composition is the product.
-* `changeOfBasis b b'` holds the coordinates of the new basis `b'` in the old basis `b`. The
-  matrices of one operator in two bases are similar, and `Similar` is an equivalence relation
-  that keeps the trace and the rank.
-* `IsIsomorphism T` says that `T` is bijective. Spaces of finite dimension are isomorphic exactly
-  when they have the same dimension. The invertible matrix theorem lists seven equivalent
-  statements for a square matrix.
-* `homog v` gives homogeneous coordinates, and `affineMatrix A t` is the matrix of the affine map
-  `v ↦ A v + t`. In Lean the extra coordinate has the index `Sum.inr ()`.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Data.Matrix.Block
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
@@ -3042,26 +2934,9 @@ end Math3.A1
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch07Determinants.lean) · 25 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 7 of the volume A1. A square matrix over a
-field `K` is `A : Matrix (Fin n) (Fin n) K`, and its determinant is Mathlib's `Matrix.det`.
-
-* The axioms: `IsDetLike f` says that `f` is linear in each row, is zero when two rows are equal,
-  and takes the value 1 at `I`. `isDetLike_iff` shows that `Matrix.det` is the only such function.
-* Elimination: `RowOp.detFactor` is the factor by which one row operation multiplies the
-  determinant, and `det_eq_of_rowOps` computes `det A` from the pivots of an echelon form.
-* The sign of a permutation is `(-1)` to the number of its `inversions`, and the determinant is
-  the sum over all permutations of the signed products.
-* Cofactors: `minor` and `cofactor`, the expansion along any row or column, and the recursive
-  algorithm `cofactorDet`, which gives `Matrix.det`.
-* The product rule, the adjugate, Cramer's rule, and the volume: the map `x ↦ A x` multiplies the
-  volume of each set by `|det A|`.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Permutation
@@ -3474,30 +3349,9 @@ end Math3.A1
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch08Eigenvalues.lean) · 29 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 8 of the volume A1. A square matrix over a
-field `K` is `A : Matrix (Fin n) (Fin n) K`, and vectors are functions `Fin n → K`.
-
-* `IsEigenvector A v` and `IsEigenvalue A c` are the notions of the book. They agree with
-  Mathlib's `Module.End.HasEigenvector` and `Module.End.HasEigenvalue` for the map of `A`.
-* `charPoly A` is `det (X I - A)`, which equals Mathlib's `Matrix.charpoly`. Its roots are the
-  eigenvalues, its coefficients are signed sums of principal minors, and similar matrices share
-  it. `traceOf A` is the sum of the diagonal entries.
-* `eigenspace A c` is the null space of `A - c I`. Eigenvectors for distinct eigenvalues are
-  independent, and so are bases of distinct eigenspaces put together.
-* `IsDiagonalizable A` says `A = P D P⁻¹` with `D` diagonal. The criterion: a basis of
-  eigenvectors, or eigenspaces whose dimensions add up to `n`. `algMult` and `geomMult` are the
-  two multiplicities, and the geometric one is at most the algebraic one.
-* Complex eigenvalues: the trace and the determinant are their sum and product, they come in
-  conjugate pairs for a real matrix, and a `2 × 2` real matrix has a real form.
-* Recurrences `u (k + 1) = A u k` and two-term recurrences, the Rayleigh quotient `eigRayleigh A x`,
-  and the convergence of the power method.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
@@ -4335,29 +4189,9 @@ end Math3.A1
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch09MarkovGraphsOdes.lean) · 25 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 9 of the volume A1. Square matrices are
-`Matrix (Fin n) (Fin n) ℝ`; complex eigenvalues of a real matrix `A` are the eigenvalues of
-`A.map (↑)`, its copy over `ℂ`.
-
-* `IsProbVector x` and `IsMarkovMatrix P`: probability vectors and stochastic matrices, the
-  latter Mathlib's `Matrix.colStochastic`. A stochastic matrix has the eigenvalue 1 and
-  no eigenvalue of size more than 1. A stochastic matrix with positive entries has one steady
-  state, and its chain converges to it (Perron). The Google matrix `pageRankMatrix M α`.
-* `graphIncidence o` and `graphLaplacian G`: the incidence matrix of an oriented graph and the
-  Laplacian `D - A`, which is Mathlib's `SimpleGraph.lapMatrix`. `L = BᵀB`, the quadratic form of
-  `L`, and the null space of `L` from the connected components.
-* `IsOdeSolution A x` says `x' = A x`. The scalar equation, solutions from eigenvectors, the
-  rotation-scaling system, the matrix exponential `matrixExp A`, which is Mathlib's
-  `NormedSpace.exp`, and the solution `e^(tA) x₀` of `x' = A x`.
-* `IsStableOde A` and `IsStableIter A`: stability of `x' = A x` and of `u (k + 1) = A u k`, read
-  off from the eigenvalues, and the trace and determinant test for `2 × 2` systems.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 import Mathlib.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.SpecialFunctions.Exponential
@@ -5400,33 +5234,9 @@ end Math3.A1
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch10Orthogonality.lean) · 34 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 10 of the volume A1.
-
-* `IsInnerProduct ip` lists the rules of an inner product on a real vector space. Mathlib's
-  `InnerProductSpace ℝ V` obeys them, and each inner product gives a Mathlib
-  `InnerProductSpace.Core`. From then on the module works in a Mathlib inner product space `V`,
-  where `⟪u, v⟫_ℝ` is the inner product and `‖v‖` the length.
-* `IsOrthogonalSet`, `IsOrthonormalList` and `IsOrthonormalBasis` are the lists of the book. They
-  are Mathlib's `Orthonormal` and `OrthonormalBasis`.
-* `orthComplement W` is the complement `W^⊥`, the set of Mathlib's `Wᗮ`. On `ℝ^n` with the dot
-  product, `dotComplement W` is the complement and `IsDotProjection` the projection; the
-  statements about all of `ℝ^n` use `EuclideanSpace ℝ (Fin n)`, which is `ℝ^n` with the dot
-  product.
-* `IsOrthProjection W b p` says that `p` is the orthogonal projection of `b` on `W`.
-  `projMatrix A` is the projection matrix `A (Aᵀ A)⁻¹ Aᵀ`.
-* `gsVec`, `gsQ` and `gsR` follow the Gram-Schmidt algorithm of the book: the vectors `v j`,
-  the unit vectors `q j` and the numbers `r i j`. They agree with Mathlib's `gramSchmidt` and
-  `gramSchmidtNormed`. `qrQ A` and `qrR A` are the factors of the QR factorization that the
-  process gives on the columns of `A`.
-* `IsOrthogonalMatrix Q` says `Qᵀ Q = I`, which is membership in Mathlib's `orthogonalGroup`.
-  `householder v` is the Householder reflection `I - 2 v vᵀ / (vᵀ v)`.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -6361,31 +6171,9 @@ end Math3.A1
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch11LeastSquares.lean) · 19 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 11 of the volume A1. A matrix is
-`A : Mat m n`, a vector is `Vec n`, and lengths are the `length` of Chapter 1.
-
-* `residual A b x` is `b - A x`, and `IsLeastSquares A b x̂` says that the residual of `x̂` is as
-  short as possible. The projection `colProj A b` of `b` on the column space is Mathlib's
-  `Submodule.starProjection` in `EuclideanSpace ℝ (Fin m)`.
-* The least squares solutions are the solutions of the `normalEquations`, `Aᵀ A x = Aᵀ b`. They
-  always exist, they differ by vectors of `N(A)`, and they are unique when the columns of `A` are
-  independent. The matrix `Aᵀ A` has the null space and the rank of `A`.
-* `det (Aᵀ A)` is the square of the product of the diagonal of `R` in `A = Q R`.
-* Fitting: the regression line `IsRegressionLine t y c d` and its formulas with the means, and the
-  unique polynomial fit with the matrix `polyMatrix d t`.
-* QR: the least squares solution solves `R x̂ = Qᵀ b`.
-* Approximation of functions: the sample times `sampleTime N k = 2πk/N`, the sampled cosines and
-  sines `cosVec N j` and `sinVec N j`, their orthogonality, the discrete Fourier coefficients
-  `fourierA` and `fourierB`, and the best trigonometric polynomial `trigPoly n a b`.
-* Conditioning: `stretchMax A` and `stretchMin A` are the largest and least values of
-  `‖A x‖ / ‖x‖`, `condNumber A` is their ratio, and it bounds the change of the solution.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.InnerProductSpace.Projection.Basic
 import Mathlib.Analysis.Normed.Module.FiniteDimension
@@ -7176,33 +6964,9 @@ end Math3.A1
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch12Symmetric.lean) · 14 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 12 of the volume A1. A real `n × n` matrix
-is `A : Matrix (Fin n) (Fin n) ℝ`, and it is symmetric when `A.IsSymm` (`Aᵀ = A`, the notion
-`IsSymmetric` of Chapter 3). An orthogonal matrix is a member of Mathlib's
-`Matrix.orthogonalGroup`, that is `Qᵀ Q = I`, and the columns of `Q` are `Q.col k`.
-
-* The eigenvalues of a real symmetric matrix are real, with real eigenvectors, and eigenvectors
-  for different eigenvalues are orthogonal.
-* `IsSpectralDecomp A Q d` says `A = Q Λ Qᵀ` with `Q` orthogonal and `Λ = diagonal d`. A real
-  matrix has one exactly when it is symmetric (from `Matrix.IsHermitian.spectral_theorem`), and
-  then `A` is the sum of the rank one matrices `d k • q_k q_kᵀ`.
-* `quadForm A` is the quadratic form `xᵀ A x`, and in the coordinates `y = Qᵀ x` it is a sum of
-  squares `∑ λ_k y_k²`.
-* `IsPosDef` and `IsPosSemidef` are positive definite and semidefinite matrices; they agree with
-  `Matrix.PosDef` and `Matrix.PosSemidef`. The five tests (energy, eigenvalues, `Rᵀ R`, leading
-  minors, pivots) are equivalent. The pivots are those of `elimStep` of Chapter 3, and the step
-  from one size to the next is the Schur complement.
-* `IsCholesky A L` is a Cholesky factorization `A = L Lᵀ`. It exists exactly for positive
-  definite matrices, and it is unique (by the uniqueness of LU of Chapter 3).
-* `rayleighQuot A x` is the Rayleigh quotient, which lies between the least and the greatest
-  eigenvalue.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.Matrix.Spectrum
 import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.LinearAlgebra.QuadraticForm.Basic
@@ -7796,29 +7560,9 @@ end Math3.A1
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch13Svd.lean) · 15 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 13 of the volume A1. A real `m × n` matrix
-is `A : Mat m n`, and an orthogonal matrix is `IsOrthogonalMatrix Q` (`Qᵀ Q = I`) of Chapter 10.
-The book numbers singular values from `1`; here the index starts at `0`, so `σ₁` of the book is
-`svdValue A 0`.
-
-* `svdValue A k` is the singular value `√λ_k`, with `λ₀ ≥ λ₁ ≥ ⋯` the eigenvalues of `AᵀA`. It
-  agrees with `LinearMap.singularValues` of Mathlib.
-* `svdSigma m n s` is the `m × n` matrix `Σ` with `s i` on the diagonal, and `IsSVD A U s V r`
-  says `A = U Σ Vᵀ` with `U`, `V` orthogonal and `s₀ ≥ ⋯ ≥ s_{r-1} > 0` the nonzero entries.
-  Every matrix has one, with `s = svdValue A` and `r = rank A`, and every SVD has these values.
-* `specNorm A` and `frobNorm A` are the spectral and the Frobenius norm. They agree with the
-  norms of Mathlib on matrices, and they are `σ₁` and `√(σ₁² + ⋯ + σ_p²)`.
-* `svdPinv U s V` is the pseudoinverse `V Σ⁺ Uᵀ`, which gives the shortest least squares
-  solution.
-* `svdTrunc U s V k` is the truncated sum `A_k`. The Eckart-Young theorem says it is a best
-  approximation of rank `k`, and the Weyl inequality for singular values follows.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.Analysis.InnerProductSpace.SingularValues
 import Mathlib.Analysis.Matrix.Normed
@@ -8908,32 +8652,9 @@ end Math3.A1
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch14DataPca.lean) · 13 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This module states and proves the results of Chapter 14 of the volume A1. A data matrix with `N`
-samples and `d` features is `X : Mat N d`, and its row `X i : Vec d` is the sample `x_i`.
-
-* `dataMean X` is the mean of the rows, and `dataCentred X` is the centred data `X - 1 mᵀ`. Its
-  rows add up to `0`, and it is the product `(I - (1/N) 1 1ᵀ) X` with the centring matrix.
-* `sampleCov X` is the sample covariance matrix `X_cᵀ X_c / (N - 1)`. It is positive
-  semidefinite, `wᵀ S w` is the variance of the data along `w`, and its trace is the total
-  variance.
-* `IsPrincipalDirections X w l` says that `w 0, ..., w (d-1)` are orthonormal eigenvectors of `S`
-  with the decreasing eigenvalues `l`. They always exist. The variance along a unit vector is
-  largest along the principal directions. `pcaScores X w` is the matrix of the scores, and
-  `pcaShare` and `pcaShareFirst` are the shares of the total variance.
-* The SVD of the centred data gives the principal directions, the variances `σ_k² / (N - 1)` and
-  the scores `U Σ`. Chapter 13 is not imported: the SVD is the hypothesis
-  `X_c = U * pcaSigma N σ * Wᵀ` with orthogonal `U` and `W`.
-* `pcaSpan w k`, the span of the first `k` principal directions, is the subspace of dimension `k`
-  nearest to the centred points, with the distance `Metric.infDist` of
-  `EuclideanSpace ℝ (Fin d)`. The proof uses the inequality of Ky Fan in place of the theorem of
-  Eckart and Young. The best affine subspace with a given direction passes through the mean.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Math3.A1.Ch10Orthogonality
 import Math3.A1.Ch11LeastSquares
 import Math3.A1.Ch12Symmetric

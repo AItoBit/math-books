@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 83 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 87 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -46,7 +46,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N18 | [Nonlinear Dispersive and Wave Equations](N18/) | 450 | 12 | [PDF](N18/N18.pdf) | [EPUB](N18/N18.epub) | [Lean 4](N18/N18.lean) | [22](N18/axioms.txt) |
 | N21 | [Optimal Transport](N21/) | 400 | 48 | [PDF](N21/N21.pdf) | [EPUB](N21/N21.epub) | [Lean 4](N21/N21.lean) | [67](N21/axioms.txt) |
 | N30 | [Mathematical Fluid Dynamics](N30/) | 450 | 12 | [PDF](N30/N30.pdf) | [EPUB](N30/N30.epub) | [Lean 4](N30/N30.lean) | [19](N30/axioms.txt) |
-| N31 | [Kinetic Theory](N31/) | 400 | 12 | [PDF](N31/N31.pdf) | [EPUB](N31/N31.epub) | [Lean 4](N31/N31.lean) | [20](N31/axioms.txt) |
+| N31 | [Kinetic Theory](N31/) | 400 | 14 | [PDF](N31/N31.pdf) | [EPUB](N31/N31.epub) | [Lean 4](N31/N31.lean) | [59](N31/axioms.txt) |
 | N32 | [Nonlinear Elliptic and Parabolic Regularity](N32/) | 400 | 12 | [PDF](N32/N32.pdf) | [EPUB](N32/N32.epub) | [Lean 4](N32/N32.lean) | [21](N32/axioms.txt) |
 | N33 | [Free Boundary Problems](N33/) | 400 | 12 | [PDF](N33/N33.pdf) | [EPUB](N33/N33.epub) | [Lean 4](N33/N33.lean) | [23](N33/axioms.txt) |
 | N34 | [Minimal Surfaces and Min-Max Theory](N34/) | 400 | 12 | [PDF](N34/N34.pdf) | [EPUB](N34/N34.epub) | [Lean 4](N34/N34.lean) | [22](N34/axioms.txt) |
@@ -61,14 +61,14 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N43 | [Ergodic Ramsey Theory](N43/) | 400 | 14 | [PDF](N43/N43.pdf) | [EPUB](N43/N43.epub) | [Lean 4](N43/N43.lean) | [25](N43/axioms.txt) |
 | N44 | Classification of C*-Algebras | 400 | — | — | — | — | — |
 | N45 | Von Neumann Algebras and Rigidity | 400 | — | — | — | — | — |
-| N46 | Asymptotic Geometric Analysis | 400 | — | — | — | — | — |
+| N46 | [Asymptotic Geometric Analysis](N46/) | 400 | 12 | [PDF](N46/N46.pdf) | [EPUB](N46/N46.epub) | [Lean 4](N46/N46.lean) | [20](N46/axioms.txt) |
 | N47 | [Random and Quasi-Periodic Schrödinger Operators](N47/) | 400 | 12 | [PDF](N47/N47.pdf) | [EPUB](N47/N47.epub) | [Lean 4](N47/N47.lean) | [19](N47/axioms.txt) |
 | N48 | [Quantum Chaos and Scattering Resonances](N48/) | 400 | 12 | [PDF](N48/N48.pdf) | [EPUB](N48/N48.epub) | [Lean 4](N48/N48.lean) | [21](N48/axioms.txt) |
 | N49 | Noncommutative Geometry | 400 | — | — | — | — | — |
 | N50 | Pluripotential Theory and Complex Monge-Ampère Equations | 400 | — | — | — | — | — |
 | N51 | Amenability and Property (T) | 350 | — | — | — | — | — |
 | N52 | Harmonic Measure and Rectifiability | 400 | — | — | — | — | — |
-| G20 | Geometric Flows | 450 | — | — | — | — | — |
+| G20 | [Geometric Flows](G20/) | 450 | 25 | [PDF](G20/G20.pdf) | [EPUB](G20/G20.epub) | [Lean 4](G20/G20.lean) | [44](G20/axioms.txt) |
 | G21 | Gauge Theory | 450 | — | — | — | — | — |
 | G22 | Birational Geometry | 400 | — | — | — | — | — |
 | G23 | Stacks and Moduli | 450 | — | — | — | — | — |
@@ -83,8 +83,8 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | G38 | Enumerative Geometry | 400 | — | — | — | — | — |
 | G39 | Tropical Geometry | 400 | — | — | — | — | — |
 | G40 | K-Stability | 400 | — | — | — | — | — |
-| G41 | Comparison Geometry | 450 | — | — | — | — | — |
-| G42 | Asymptotic Convex Geometry | 400 | — | — | — | — | — |
+| G41 | [Comparison Geometry](G41/) | 450 | 18 | [PDF](G41/G41.pdf) | [EPUB](G41/G41.epub) | [Lean 4](G41/G41.lean) | [30](G41/axioms.txt) |
+| G42 | [Asymptotic Convex Geometry](G42/) | 400 | 22 | [PDF](G42/G42.pdf) | [EPUB](G42/G42.epub) | [Lean 4](G42/G42.lean) | [38](G42/axioms.txt) |
 | G43 | [Set-Theoretic Topology](G43/) | 350 | 14 | [PDF](G43/G43.pdf) | [EPUB](G43/G43.epub) | [Lean 4](G43/G43.lean) | [27](G43/axioms.txt) |
 | G44 | [Minimal Surfaces and Scalar Curvature](G44/) | 400 | 12 | [PDF](G44/G44.pdf) | [EPUB](G44/G44.epub) | [Lean 4](G44/G44.lean) | [21](G44/axioms.txt) |
 | T9 | [Sieve Methods](T9/) | 400 | 15 | [PDF](T9/T9.pdf) | [EPUB](T9/T9.epub) | [Lean 4](T9/T9.lean) | [26](T9/axioms.txt) |

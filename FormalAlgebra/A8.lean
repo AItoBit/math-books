@@ -13,24 +13,9 @@ Editorial reading guide by AItoBit Mathematics Series. Formal source by Duc-Tam 
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch01RepresentationsModules.lean) · 19 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on representations and their modules. It covers:
-
-* representations, permutation and regular representations;
-* intertwining maps, subrepresentations, kernels and images, irreducible representations;
-* representations as modules over the group algebra, abelian groups and the center;
-* the dual, the tensor product, and Hom as a tensor product;
-* invariant vectors and intertwining maps as invariants;
-* linear characters, the abelianization, and the sign and standard representations.
-
-Not stated here: the irreducibility of the representation of $S_3$ on the plane of the triangle.
-The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.GroupTheory.Abelianization.Defs
 import Mathlib.GroupTheory.Perm.Sign
@@ -322,24 +307,9 @@ end Math3.A8
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch02Maschke.lean) · 11 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on complete reducibility. It covers:
-
-* completely reducible representations and Maschke's theorem;
-* the semisimplicity of the group algebra;
-* the averaging element and the dimension of the invariants;
-* invariant inner products, unitary representations and orthogonal complements;
-* the diagonalizability of each `ρ g`, and the Fourier transform on a finite group.
-
-Not stated here: the converse of Maschke's theorem, multiplicities as dimensions of spaces of
-intertwining maps, and the decomposition of the regular representation. The handbook gives the
-reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import Mathlib.FieldTheory.Separable
@@ -497,27 +467,9 @@ end Math3.A8
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch03CharactersOrthogonality.lean) · 12 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on characters. It covers:
-
-* the character of a representation and its basic properties;
-* the characters of sums, duals, tensor products and spaces of linear maps;
-* class functions and their inner product;
-* the orthogonality relations, the dimension of the intertwining maps and the irreducibility
-  test;
-* the inner product with the regular character;
-* the central character and virtual characters.
-
-Not stated here: symmetric and exterior squares, multiplicities, the fact that the character
-determines the representation, the basis of irreducible characters, the count of irreducible
-characters, Fourier inversion, class sums, central idempotents, and the irreducibility of virtual
-characters. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Algebra.DirectSum.LinearMap
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
@@ -795,24 +747,9 @@ end Math3.A8
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch04CharacterTables.lean) · 7 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on character tables. It covers:
-
-* the character table of a group;
-* the kernel of a character and the kernel of its representation;
-* the lift of a character from a quotient;
-* class algebra constants and the count of commuting pairs.
-
-Not stated here: column orthogonality, the bijection of lifted characters, normal subgroups,
-simplicity, the center and the derived subgroup read from the table, direct products, the
-tables of `D4`, `Q8` and `A5`, and the class constants from the table. The handbook gives the
-reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.GroupTheory.GroupAction.CardCommute
 import Mathlib.GroupTheory.QuotientGroup.Defs
 import Math3.A8.Ch03CharactersOrthogonality
@@ -944,25 +881,9 @@ end Math3.A8
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch05InductionReciprocity.lean) · 10 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on restriction and induction. It covers:
-
-* the restriction of a representation and the induced class function;
-* Frobenius reciprocity and the induction of a product;
-* permutation characters, the rank of an action and doubly transitive actions;
-* the norm of a permutation character;
-* induced representations as spaces of functions.
-
-Not stated here: the character of an induced representation, induction in steps, the induction
-of the trivial character, the constituents of induced characters, doubly transitive actions and
-irreducibility, degrees and abelian subgroups, and the theorems of Artin and Brauer. The handbook
-gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.GroupTheory.GroupAction.Quotient
 import Mathlib.RepresentationTheory.FiniteIndex
 import Mathlib.Tactic.Group
@@ -1129,25 +1050,9 @@ end Math3.A8
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch06MackeyTheory.lean) · 7 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on Mackey theory and Clifford theory. It covers:
-
-* double cosets and conjugate representations;
-* the inertia group of a character of a normal subgroup;
-* the Borel subgroup of `GL₂`, the Steinberg character, the principal series and cuspidal
-  representations.
-
-Not stated here: the size of a double coset, the Mackey formula, intertwining numbers, Mackey's
-irreducibility criterion and its form for normal subgroups, Clifford's theorem and the Clifford
-correspondence, restriction to a subgroup of index two, the little group method, the affine
-group, the two double cosets of `GL₂`, the values of the Steinberg character, the principal series
-and the irreducible characters of `GL₂`. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.GroupTheory.DoubleCoset
 import Mathlib.LinearAlgebra.Matrix.Adjugate
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
@@ -1269,24 +1174,9 @@ end Math3.A8
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch07BurnsidePaqb.lean) · 8 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on algebraic integers and Burnside's theorem. It covers:
-
-* algebraic integers, the module test and the ring of algebraic integers;
-* rational algebraic integers and the integrality of character values;
-* groups of order `p ^ 2`;
-* Frobenius groups.
-
-Not stated here: the integrality of central characters, the divisibility of the order by the
-degrees, groups of order `p ^ 3`, sums over primitive roots, the lemmas on Galois averages and on
-averages of roots of unity, Burnside's class lemma, prime power classes, Burnside's `p^a q^b`
-theorem and Frobenius's theorem on the kernel. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 import Mathlib.Algebra.GCDMonoid.Nat
 import Mathlib.Analysis.Complex.Basic
@@ -1406,24 +1296,9 @@ end Math3.A8
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch08SymmetricGroup.lean) · 7 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on the characters of the symmetric group. It covers:
-
-* the order of a centralizer in `S_n`;
-* Young diagrams, Young subgroups, tabloids and the Young permutation modules;
-* the dominance order.
-
-Not stated here: the number of the irreducible characters of `S_n`, dominance and conjugation, the
-lemma on rows and columns, the double cosets of Young subgroups, the common constituent of
-`ξ^λ` and `εξ^{λ'}`, the list of the irreducible characters, the trivial, sign and standard
-characters, the triangular form of the permutation characters, their inner products, the
-integrality of the characters and the characters of `A_n`. The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Combinatorics.Enumerative.Partition.Basic
 import Mathlib.Data.Multiset.Sort
 import Mathlib.GroupTheory.Perm.Centralizer
@@ -1578,24 +1453,9 @@ end Math3.A8
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch09YoungTableaux.lean) · 9 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on Young tableaux and the Specht modules. It covers:
-
-* Young tableaux, standard tableaux, row groups and column groups;
-* polytabloids and the Specht modules;
-* Kostka numbers, hook lengths and border strips.
-
-Not stated here: the action on polytabloids, the submodule theorem, the irreducibility of the
-Specht modules, rational representations, dominance for tabloids, the Garnir relations, the
-standard basis, the degree of `χ^λ`, the branching rule, the sum of the squares, Young's rule, the
-hook length formula, the Murnaghan-Nakayama rule and the characters at an `n`-cycle. The handbook
-gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Logic.Relation
 import Math3.A8.Ch08SymmetricGroup
@@ -1713,24 +1573,9 @@ end Math3.A8
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch10FrobeniusSchur.lean) · 5 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on real, complex and quaternionic representations. It covers:
-
-* the real, complex and quaternionic types of an irreducible representation;
-* the Frobenius-Schur indicator;
-* real elements and real classes;
-* the Schur index.
-
-Not stated here: real characters and self-duality, the invariant forms, real forms and
-quaternionic structures, the indicator theorem, the count of square roots, the involutions of
-`S_n`, the count of real classes, groups of odd order and the real group algebra. The handbook
-gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Math3.A8.Ch03CharactersOrthogonality
 import Math3.Core
@@ -1788,24 +1633,9 @@ end Math3.A8
 
 [Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch11ModularRepresentations.lean) · 5 book-linked declarations.
 
-Source orientation by Duc-Tam Nguyen, Apache 2.0.
+Formal source by Duc-Tam Nguyen, Apache 2.0.
 
-This file states the chapter on representations in characteristic `p`. It covers:
-
-* `p`-regular elements and classes;
-* Brauer characters and the reduction of a representation modulo `p`;
-* the blocks of a group algebra.
-
-Not stated here: the modules of `C_p` in characteristic `p`, groups of order a power of `p`,
-Brauer's count of simple modules, the Brauer character of a reduction, the theorem of Brauer and
-Nesbitt, the basis of Brauer characters, the decomposition matrix, the small decomposition
-matrices, the coprime case, the Cartan matrix, Brauer reciprocity and the blocks of defect zero.
-The handbook gives the reasons.
-
-Each declaration that carries a statement of the book quotes it in its docstring and has the
-attribute `@[book "<label>"]` with the label of the book.
-
-```text
+```
 import Mathlib.Algebra.MonoidAlgebra.Defs
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Charpoly.Basic

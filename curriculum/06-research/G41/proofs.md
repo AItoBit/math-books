@@ -1,0 +1,34 @@
+# G41 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| G41.flat_zero | [L49](G41.lean#L49) |
+| G41.flat_deriv | [L50](G41.lean#L50) |
+| G41.spherical_zero | [L64](G41.lean#L64) |
+| G41.spherical_deriv | [L65](G41.lean#L65) |
+| G41.spherical_pi | [L67](G41.lean#L67) |
+| G41.hyperbolic_zero | [L80](G41.lean#L80) |
+| G41.hyperbolic_deriv | [L81](G41.lean#L81) |
+| G41.hyperbolic_initial | [L83](G41.lean#L83) |
+| G41.spherical_second | [L95](G41.lean#L95) |
+| G41.spherical_energy | [L99](G41.lean#L99) |
+| G41.hyperbolic_second | [L113](G41.lean#L113) |
+| G41.hyperbolic_energy | [L117](G41.lean#L117) |
+| G41.energy_deriv | [L134](G41.lean#L134) |
+| G41.energy_velocity | [L150](G41.lean#L150) |
+| G41.energy_separation | [L156](G41.lean#L156) |
+| G41.zero_energy | [L171](G41.lean#L171) |
+| G41.flat_energy | [L174](G41.lean#L174) |
+| G41.wronskian_deriv | [L189](G41.lean#L189) |
+| G41.equal_curvature_wronskian | [L199](G41.lean#L199) |
+| G41.wronskian_sign | [L216](G41.lean#L216) |
+| G41.ratio_deriv | [L230](G41.lean#L230) |
+| G41.ratio_sign | [L237](G41.lean#L237) |
+| G41.model_zero | [L253](G41.lean#L253) |
+| G41.model_deriv | [L256](G41.lean#L256) |
+| G41.model_initial | [L263](G41.lean#L263) |
+| G41.model_zero_at | [L276](G41.lean#L276) |
+| G41.model_positive | [L283](G41.lean#L283) |
+| G41.radius_order | [L303](G41.lean#L303) |
+| G41.wronskian_nonneg | [L322](G41.lean#L322) |
+| G41.ratio_antitone | [L358](G41.lean#L358) |

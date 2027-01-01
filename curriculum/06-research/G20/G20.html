@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Geometric Flows</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Geometric Flows</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#geometric-flows" id="toc-geometric-flows">Geometric
+Flows</a></li>
+<li><a href="#time-dependent-scales" id="toc-time-dependent-scales">1.
+Time-dependent scales</a></li>
+<li><a href="#the-evolution-equation" id="toc-the-evolution-equation">2.
+The evolution equation</a></li>
+<li><a href="#positivity-and-the-interval-of-existence" id="toc-positivity-and-the-interval-of-existence">3. Positivity and the
+interval of existence</a></li>
+<li><a href="#ordering-in-time" id="toc-ordering-in-time">4. Ordering in
+time</a></li>
+<li><a href="#curvature-under-scaling" id="toc-curvature-under-scaling">5. Curvature under scaling</a></li>
+<li><a href="#scalar-curvature-evolution" id="toc-scalar-curvature-evolution">6. Scalar curvature
+evolution</a></li>
+<li><a href="#restarting-a-solution" id="toc-restarting-a-solution">7.
+Restarting a solution</a></li>
+<li><a href="#changing-units" id="toc-changing-units">8. Changing
+units</a></li>
+<li><a href="#normalized-time" id="toc-normalized-time">9. Normalized
+time</a></li>
+<li><a href="#a-two-point-heat-equation" id="toc-a-two-point-heat-equation">10. A two-point heat
+equation</a></li>
+<li><a href="#dissipation" id="toc-dissipation">11. Dissipation</a></li>
+<li><a href="#the-mean-and-the-fluctuation" id="toc-the-mean-and-the-fluctuation">12. The mean and the
+fluctuation</a></li>
+<li><a href="#energy-decomposition" id="toc-energy-decomposition">13.
+Energy decomposition</a></li>
+<li><a href="#discrete-time-steps" id="toc-discrete-time-steps">14.
+Discrete time steps</a></li>
+<li><a href="#stability-of-the-step" id="toc-stability-of-the-step">15.
+Stability of the step</a></li>
+<li><a href="#the-midpoint-step" id="toc-the-midpoint-step">16. The
+midpoint step</a></li>
+<li><a href="#reading-a-certificate" id="toc-reading-a-certificate">17.
+Reading a certificate</a></li>
+<li><a href="#an-exact-heat-solution" id="toc-an-exact-heat-solution">18. An exact heat solution</a></li>
+<li><a href="#verifying-the-equation" id="toc-verifying-the-equation">19. Verifying the equation</a></li>
+<li><a href="#conservation-along-the-solution" id="toc-conservation-along-the-solution">20. Conservation along the
+solution</a></li>
+<li><a href="#energy-decay" id="toc-energy-decay">21. Energy
+decay</a></li>
+<li><a href="#restarting-the-heat-solution" id="toc-restarting-the-heat-solution">22. Restarting the heat
+solution</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Tactic
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unreachableTactic false
+
+noncomputable section
+
+namespace G20</code></pre>
+<h1 id="geometric-flows">Geometric Flows</h1>
+<p>A study edition on evolution equations · 2026</p>
+<p>A geometric flow changes a metric or another geometric object with
+time. The simplest examples already display smoothing, singularity
+formation and the importance of choosing a scale. This edition develops
+exact scalar models for heat evolution and round Ricci flow. The
+geometric reduction is explained in prose. The general tensor equations
+and existence theory remain outside the checked scope of this draft.</p>
+<p>The exercises are accompanied by Lean declarations. The code checks
+the scalar identities under the hypotheses stated in each theorem.</p>
+<h1 id="time-dependent-scales">1. Time-dependent scales</h1>
+<p>On a round sphere a metric can be written as a positive multiple of a
+fixed round metric. The multiplier controls squared lengths. A linear
+function of time is therefore a natural candidate for an explicit flow.
+Here the dimension is represented by a real number so that the algebra
+can be used with any dimension after casting.</p>
+<p>Exercise 1. Evaluate the scale at the initial time.</p>
+<pre class="lean"><code>def scale (a b t : ℝ) : ℝ := a - b*t
+
+theorem scale_initial (a b : ℝ) : scale a b 0 = a := by
+  simp [scale]
+
+theorem scale_at (a b : ℝ) : scale a b 1 = a-b := by
+  simp [scale]</code></pre>
+<h1 id="the-evolution-equation">2. The evolution equation</h1>
+<p>For a round metric of sectional curvature one, the Ricci tensor is (n
+- 1) times the metric at unit scale. Under a spatially constant
+rescaling the Ricci tensor as a covariant tensor stays unchanged. The
+Ricci flow equation then gives a constant derivative for the scale. We
+prove that derivative identity for the scalar function.</p>
+<p>Exercise 2. Differentiate the scale with respect to time.</p>
+<pre class="lean"><code>theorem scale_deriv (a b t : ℝ) : HasDerivAt (scale a b) (-b) t := by
+  have hd := (hasDerivAt_const t a).sub
+    ((hasDerivAt_const t b).mul (hasDerivAt_id t))
+  convert hd using 1 &lt;;&gt; first | (funext x; rfl) | (simp &lt;;&gt; ring)
+
+theorem ricci_scale_deriv (a n t : ℝ) :
+    HasDerivAt (scale a (2*(n-1))) (-2*(n-1)) t := by
+  convert scale_deriv a (2*(n-1)) t using 1 &lt;;&gt; ring</code></pre>
+<h1 id="positivity-and-the-interval-of-existence">3. Positivity and the
+interval of existence</h1>
+<p>A positive multiplier preserves positive definiteness. When b is
+positive, the scale vanishes at a/b. Before that time the numerator of
+the scale is positive. At the endpoint the scalar expression still
+exists, but it no longer defines a Riemannian metric.</p>
+<p>Exercise 3. Show positivity before extinction.</p>
+<pre class="lean"><code>theorem scale_positive (a b t : ℝ) (hb : 0 &lt; b) (ht : t &lt; a/b) :
+    0 &lt; scale a b t := by
+  have h := (lt_div_iff₀ hb).mp ht
+  unfold scale
+  linarith
+
+theorem scale_extinction (a b : ℝ) (hb : b ≠ 0) : scale a b (a/b) = 0 := by
+  unfold scale
+  field_simp &lt;;&gt; ring</code></pre>
+<h1 id="ordering-in-time">4. Ordering in time</h1>
+<p>A positive rate of decrease makes the scale strictly decreasing. For
+b equal to zero it is stationary. A negative rate instead yields an
+expanding solution. The sign of n - 1 distinguishes these cases in the
+round model.</p>
+<p>Exercise 4. Compare the scales at two ordered times.</p>
+<pre class="lean"><code>theorem scale_decreases (a b s t : ℝ) (hb : 0 &lt; b) (hst : s &lt; t) :
+    scale a b t &lt; scale a b s := by
+  have h := mul_lt_mul_of_pos_left hst hb
+  unfold scale
+  linarith
+
+theorem scale_stationary (a t : ℝ) : scale a 0 t = a := by
+  simp [scale]</code></pre>
+<h1 id="curvature-under-scaling">5. Curvature under scaling</h1>
+<p>For the round model the sectional curvature is the reciprocal of the
+scale. Its scalar curvature is n(n - 1) divided by the scale. As the
+scale approaches zero from above, the curvature increases when n exceeds
+one. We establish the algebraic comparison.</p>
+<p>Exercise 5. Compare reciprocal scales.</p>
+<pre class="lean"><code>def curvature (a : ℝ) : ℝ := a⁻¹
+
+theorem curvature_increases (a b : ℝ) (ha : 0 &lt; a) (hab : a &lt; b) :
+    curvature b &lt; curvature a := by
+  unfold curvature
+  simpa only [one_div] using one_div_lt_one_div_of_lt ha hab
+
+theorem curvature_scale (a : ℝ) (ha : a ≠ 0) : curvature a * a = 1 := by
+  unfold curvature
+  field_simp</code></pre>
+<h1 id="scalar-curvature-evolution">6. Scalar curvature evolution</h1>
+<p>In the round model the scalar curvature is c/a. Differentiating this
+quantity along a linear scale gives c b/a². With c = n(n-1) and b =
+2(n-1), this agrees with the constant-curvature specialization of the
+scalar curvature evolution equation.</p>
+<p>Exercise 6. Differentiate the reciprocal scale.</p>
+<pre class="lean"><code>theorem curvature_deriv (a b t : ℝ) (h : scale a b t ≠ 0) :
+    HasDerivAt (fun s =&gt; curvature (scale a b s))
+      (b / (scale a b t)^2) t := by
+  have hd := (scale_deriv a b t).inv h
+  convert hd using 1 &lt;;&gt; first | (funext x; rfl) | (simp [curvature] &lt;;&gt; ring)
+
+theorem scalar_comparison (c a b : ℝ) :
+    c * b / a^2 = b * (c / a^2) := by
+  ring</code></pre>
+<h1 id="restarting-a-solution">7. Restarting a solution</h1>
+<p>A flow can be restarted at an intermediate time. The new initial
+scale is the old scale at that time, and the same rate applies. The
+algebra expresses the semigroup law for translations in time.</p>
+<p>Exercise 7. Prove the restart identity.</p>
+<pre class="lean"><code>theorem scale_restart (a b s t : ℝ) :
+    scale (scale a b s) b t = scale a b (s+t) := by
+  unfold scale
+  ring
+
+theorem restart_initial (a b s : ℝ) :
+    scale (scale a b s) b 0 = scale a b s := scale_initial _ _</code></pre>
+<h1 id="changing-units">8. Changing units</h1>
+<p>Multiplying both the initial scale and the time variable by the same
+positive constant gives the parabolic scaling of the round solution. The
+identity itself holds for all real multipliers.</p>
+<p>Exercise 8. Verify the scaling law.</p>
+<pre class="lean"><code>theorem parabolic_scaling (a b t k : ℝ) :
+    scale (k*a) b (k*t) = k * scale a b t := by
+  unfold scale
+  ring
+
+theorem scaling_preserves_positive (a k : ℝ) (ha : 0 &lt; a) (hk : 0 &lt; k) :
+    0 &lt; k*a := mul_pos hk ha</code></pre>
+<h1 id="normalized-time">9. Normalized time</h1>
+<p>A normalized time coordinate can place extinction at one. If the
+initial scale is positive, write the physical time as u a/b.
+Substitution yields a(1-u). This separates the shape of the scale curve
+from its units.</p>
+<p>Exercise 9. Substitute normalized time.</p>
+<pre class="lean"><code>theorem normalized_scale (a b u : ℝ) (hb : b ≠ 0) :
+    scale a b (u*a/b) = a*(1-u) := by
+  unfold scale
+  field_simp &lt;;&gt; ring
+
+theorem normalized_positive (a u : ℝ) (ha : 0 &lt; a) (hu : u &lt; 1) :
+    0 &lt; a*(1-u) := mul_pos ha (by linarith)</code></pre>
+<h1 id="a-two-point-heat-equation">10. A two-point heat equation</h1>
+<p>For a finite graph the heat equation is a system of ordinary
+differential equations. On two vertices with one edge the derivative at
+each vertex is the difference of the other value and its own. The sum is
+conserved and the difference decays at rate two.</p>
+<p>Exercise 10. Compute the derivative of the sum.</p>
+<pre class="lean"><code>theorem heat_sum (u v : ℝ → ℝ) (t : ℝ)
+    (hu : HasDerivAt u (v t - u t) t)
+    (hv : HasDerivAt v (u t - v t) t) :
+    HasDerivAt (fun s =&gt; u s + v s) 0 t := by
+  convert hu.add hv using 1 &lt;;&gt; first | (funext x; rfl) | ring
+
+theorem heat_difference (u v : ℝ → ℝ) (t : ℝ)
+    (hu : HasDerivAt u (v t - u t) t)
+    (hv : HasDerivAt v (u t - v t) t) :
+    HasDerivAt (fun s =&gt; u s - v s) (-2*(u t-v t)) t := by
+  convert hu.sub hv using 1 &lt;;&gt; first | (funext x; rfl) | ring</code></pre>
+<h1 id="dissipation">11. Dissipation</h1>
+<p>The squared difference is a convenient energy for the two-point
+system. Its derivative is nonpositive. This is the finite-dimensional
+counterpart of energy dissipation in the heat equation.</p>
+<p>Exercise 11. Compute the energy derivative.</p>
+<pre class="lean"><code>theorem heat_energy (u v : ℝ → ℝ) (t : ℝ)
+    (hu : HasDerivAt u (v t - u t) t)
+    (hv : HasDerivAt v (u t - v t) t) :
+    HasDerivAt (fun s =&gt; (u s-v s)^2) (-4*(u t-v t)^2) t := by
+  have hd := (heat_difference u v t hu hv).pow 2
+  convert hd using 1 &lt;;&gt; first | (funext x; rfl) | ring
+
+theorem energy_dissipates (d : ℝ) : -4*d^2 ≤ 0 := by
+  have h := sq_nonneg d
+  linarith</code></pre>
+<h1 id="the-mean-and-the-fluctuation">12. The mean and the
+fluctuation</h1>
+<p>The mean is half the conserved sum. Subtracting the mean from each
+value gives opposite fluctuations. This decomposition separates the
+stationary direction from the decaying direction.</p>
+<p>Exercise 12. Recover the first value from the mean and
+difference.</p>
+<pre class="lean"><code>def mean (a b : ℝ) : ℝ := (a+b)/2
+
+theorem mean_reconstruction (a b : ℝ) :
+    mean a b + (a-b)/2 = a := by
+  unfold mean
+  ring
+
+theorem mean_fluctuations (a b : ℝ) :
+    (a-mean a b) + (b-mean a b) = 0 := by
+  unfold mean
+  ring
+
+theorem mean_deriv (u v : ℝ → ℝ) (t : ℝ)
+    (hu : HasDerivAt u (v t - u t) t)
+    (hv : HasDerivAt v (u t - v t) t) :
+    HasDerivAt (fun s =&gt; mean (u s) (v s)) 0 t := by
+  convert (heat_sum u v t hu hv).div_const 2 using 1 &lt;;&gt;
+    simp [mean]</code></pre>
+<h1 id="energy-decomposition">13. Energy decomposition</h1>
+<p>For two values, the sum of their squares splits into a mean part and
+a fluctuation part. The identity gives a direct check on the
+normalization of the energy.</p>
+<p>Exercise 13. Expand the two squares.</p>
+<pre class="lean"><code>theorem energy_decomposition (a b : ℝ) :
+    a^2+b^2 = 2*(mean a b)^2 + (a-b)^2/2 := by
+  unfold mean
+  ring
+
+theorem fluctuation_zero (a b : ℝ) (h : a = b) : (a-b)^2 = 0 := by
+  simp [h]</code></pre>
+<h1 id="discrete-time-steps">14. Discrete time steps</h1>
+<p>An explicit heat step transfers a fraction of the difference from one
+vertex to the other. The total is preserved. The difference is
+multiplied by one minus twice the step size. This gives an elementary
+stability criterion for the two-vertex system.</p>
+<p>Exercise 14. Compute the difference after one step.</p>
+<pre class="lean"><code>def step (h a b : ℝ) : ℝ := a + h*(b-a)
+
+theorem step_sum (h a b : ℝ) :
+    step h a b + step h b a = a+b := by
+  unfold step
+  ring
+
+theorem step_difference (h a b : ℝ) :
+    step h a b - step h b a = (1-2*h)*(a-b) := by
+  unfold step
+  ring</code></pre>
+<h1 id="stability-of-the-step">15. Stability of the step</h1>
+<p>The energy after a step is multiplied by the square of the
+amplification factor. For a step size between zero and one this factor
+is at most one. At the endpoints the energy is unchanged.</p>
+<p>Exercise 15. Establish the energy identity.</p>
+<pre class="lean"><code>theorem step_energy (h a b : ℝ) :
+    (step h a b - step h b a)^2 = (1-2*h)^2*(a-b)^2 := by
+  rw [step_difference]
+  ring
+
+theorem step_energy_bound (h a b : ℝ) (h0 : 0 ≤ h) (h1 : h ≤ 1) :
+    (step h a b - step h b a)^2 ≤ (a-b)^2 := by
+  rw [step_energy]
+  have hp : 0 ≤ h*(1-h) := mul_nonneg h0 (by linarith)
+  have hc : (1-2*h)^2 ≤ 1 := by nlinarith
+  have hh := mul_le_mul_of_nonneg_right hc (sq_nonneg (a-b))
+  simpa using hh</code></pre>
+<h1 id="the-midpoint-step">16. The midpoint step</h1>
+<p>At half a step both values become the mean. This exceptional case
+removes the fluctuation in one iteration. Smaller steps retain its sign,
+while larger stable steps can reverse it.</p>
+<p>Exercise 16. Compute the midpoint step.</p>
+<pre class="lean"><code>theorem midpoint_step (a b : ℝ) : step (1/2) a b = mean a b := by
+  unfold step mean
+  ring
+
+theorem midpoint_equal (a b : ℝ) : step (1/2) a b = step (1/2) b a := by
+  rw [midpoint_step, midpoint_step]
+  unfold mean
+  ring</code></pre>
+<h1 id="reading-a-certificate">17. Reading a certificate</h1>
+<p>The preceding identities establish claims about real scalar functions
+and a two-vertex graph. The round Ricci flow discussion uses the
+standard geometric reduction as a hypothesis. A full formalization would
+construct the sphere metric and its Ricci tensor, prove the scaling law,
+and connect the scalar solution to the tensor equation. General
+short-time existence and singularity analysis also remain to be
+developed.</p>
+<p>Exercise 17. Combine positivity and curvature comparison.</p>
+<pre class="lean"><code>theorem curvature_before_extinction (a b s t : ℝ)
+    (hb : 0 &lt; b) (hs : s &lt; t) (ht : t &lt; a/b) :
+    curvature (scale a b s) &lt; curvature (scale a b t) := by
+  exact curvature_increases _ _ (scale_positive a b t hb ht)
+    (scale_decreases a b s t hb hs)</code></pre>
+<h1 id="an-exact-heat-solution">18. An exact heat solution</h1>
+<p>The two-point heat system can be solved by separating the conserved
+mean from the decaying difference. For initial values a and b, the first
+value is the mean plus half the initial difference multiplied by the
+exponential of minus twice time. The second value is obtained by
+exchanging the initial values.</p>
+<p>Exercise 18. Check the initial values.</p>
+<pre class="lean"><code>def heatU (a b t : ℝ) : ℝ := mean a b + (a-b)/2 * Real.exp (-2*t)
+
+theorem heat_initial (a b : ℝ) : heatU a b 0 = a := by
+  simp [heatU, mean]
+  ring
+
+theorem heat_initial_other (a b : ℝ) : heatU b a 0 = b := heat_initial b a</code></pre>
+<h1 id="verifying-the-equation">19. Verifying the equation</h1>
+<p>Differentiating the exponential factor gives minus twice the factor.
+The difference of the two values has precisely the same expression as
+the resulting derivative. This verifies the evolution equation for all
+real times.</p>
+<p>Exercise 19. Differentiate the exponential factor.</p>
+<pre class="lean"><code>theorem decay_deriv (t : ℝ) :
+    HasDerivAt (fun s =&gt; Real.exp (-2*s)) (Real.exp (-2*t)*(-2)) t := by
+  have hd := (Real.hasDerivAt_exp (-2*t)).comp t
+    ((hasDerivAt_id t).const_mul (-2 : ℝ))
+  convert hd using 1 &lt;;&gt; first | (funext x; rfl) | simp
+
+theorem heat_exact (a b t : ℝ) :
+    HasDerivAt (heatU a b) (heatU b a t - heatU a b t) t := by
+  have hd := (hasDerivAt_const t (mean a b)).add
+    ((decay_deriv t).const_mul ((a-b)/2))
+  convert hd using 1 &lt;;&gt; first | (funext x; rfl) |
+    (simp [heatU, mean] &lt;;&gt; ring)
+
+theorem heat_exact_other (a b t : ℝ) :
+    HasDerivAt (heatU b a) (heatU a b t - heatU b a t) t :=
+  heat_exact b a t</code></pre>
+<h1 id="conservation-along-the-solution">20. Conservation along the
+solution</h1>
+<p>The exponential terms cancel in the sum of the two values. The
+difference retains only the decaying part. These identities are useful
+for checking numerical simulations of the flow.</p>
+<p>Exercise 20. Recover the conserved sum.</p>
+<pre class="lean"><code>theorem heat_exact_sum (a b t : ℝ) :
+    heatU a b t + heatU b a t = a+b := by
+  unfold heatU mean
+  ring
+
+theorem heat_exact_difference (a b t : ℝ) :
+    heatU a b t - heatU b a t = (a-b)*Real.exp (-2*t) := by
+  unfold heatU mean
+  ring</code></pre>
+<h1 id="energy-decay">21. Energy decay</h1>
+<p>The squared difference is multiplied by the square of the exponential
+factor. For nonnegative time this factor is at most one. The identity
+gives an explicit bound on the loss of energy.</p>
+<p>Exercise 21. Establish the decay bound.</p>
+<pre class="lean"><code>theorem heat_exact_energy (a b t : ℝ) :
+    (heatU a b t - heatU b a t)^2 = (a-b)^2 * Real.exp (-2*t)^2 := by
+  rw [heat_exact_difference]
+  ring
+
+theorem heat_exact_energy_bound (a b t : ℝ) (ht : 0 ≤ t) :
+    (heatU a b t - heatU b a t)^2 ≤ (a-b)^2 := by
+  have he : Real.exp (-2*t) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+  have he&#39; : 0 ≤ Real.exp (-2*t) := le_of_lt (Real.exp_pos _)
+  have hs : Real.exp (-2*t)^2 ≤ 1 := by nlinarith
+  rw [heat_exact_energy]
+  simpa using mul_le_mul_of_nonneg_left hs (sq_nonneg (a-b))</code></pre>
+<h1 id="restarting-the-heat-solution">22. Restarting the heat
+solution</h1>
+<p>After evolving to time s, one can take the resulting pair as new
+initial data. The sum and difference identities show that the same
+exponential evolution resumes at the new origin.</p>
+<p>Exercise 22. Verify the restart identity.</p>
+<pre class="lean"><code>theorem heat_restart (a b s t : ℝ) :
+    heatU (heatU a b s) (heatU b a s) t = heatU a b (s+t) := by
+  unfold heatU mean
+  rw [show (-2 : ℝ)*(s+t) = -2*s + -2*t by ring, Real.exp_add]
+  ring
+
+end G20</code></pre>
+</body>
+</html>

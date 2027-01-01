@@ -1,0 +1,14 @@
+{
+  "code": "G42",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 22,
+  "chapters": 20,
+  "checked_declarations": 38,
+  "sha256": {
+    "G42.lean": "6abbd26296afd242fd2e2237c19490fcb36e182fed96e5188c6d306cf90dcbfb",
+    "G42.pdf": "552f09123a6434f54921b6926f02c54db45c9dee0ba98b2e5cd25a1ef91f5f64",
+    "G42.epub": "ca4cd2f48f0e6cba5ff742efb4052c3829e8bc70ba12a5b586affaf456d8bee1",
+    "G42.html": "9d17a7ad359bc9741522290e44293ee547d44836f9e3233dfaf057a2b0787699"
+  }
+}

@@ -161,7 +161,7 @@ theorem total_split (u : Nat → Int) (m n : Nat) :
 theorem shared_face (a b c : Int) : (a-b) + (b-c) = a-c := by omega
 
 theorem exercise_split (u : Nat → Int) :
-    total u 5 = total u 2 + total (fun i => u (2+i)) 3 := total_split _ _ _
+    total u 5 = total u 2 + total (fun i => u (2+i)) 3 := total_split u 2 3
 
 /-!
 # 8. Multiple time steps

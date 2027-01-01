@@ -19,4 +19,8 @@
 | N38.common_difference | [L246](N38.lean#L246) |
 | N38.jump_at_one | [L262](N38.lean#L262) |
 | N38.jump_at_neg_one | [L265](N38.lean#L265) |
-| N38.zero_jump | [L281](N38.lean#L281) |
+| N38.inside_recovered | [L280](N38.lean#L280) |
+| N38.inside_unique | [L296](N38.lean#L296) |
+| N38.jump_linear | [L313](N38.lean#L313) |
+| N38.field_neg | [L331](N38.lean#L331) |
+| N38.zero_jump | [L352](N38.lean#L352) |

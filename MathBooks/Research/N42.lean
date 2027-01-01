@@ -274,7 +274,66 @@ theorem hilbert_mean {E : Type} [NormedAddCommGroup E]
   exact T.tendsto_birkhoffAverage_orthogonalProjection hT x
 
 /-!
-# 13. Scope
+# 13. Cohomologous observables
+
+Adding a coboundary to an observable changes its orbit sum by
+an endpoint difference. Thus two observables in the same
+cohomology class have explicitly related time averages.
+
+Exercise 13. Compute the difference of the orbit sums.
+
+Solution. Use linearity of the sum and the telescoping identity.
+-/
+theorem sum_coboundary {X : Type} (f : X → X) (φ ψ : X → ℝ)
+    (n : ℕ) (x : X) :
+    orbitSum f (fun y => φ y + coboundary f ψ y) n x =
+      orbitSum f φ n x + ψ (f^[n] x) - ψ x := by
+  rw [sum_add, telescope]
+  ring
+
+/-!
+# 14. Stability of averages under bounded coboundaries
+
+For a positive length, the difference between the two averages
+is controlled by twice the bound on the transfer function,
+divided by the length.
+
+Exercise 14. Prove the quantitative stability estimate.
+
+Solution. Expand the average of the sum, cancel the original
+average and apply the endpoint bound.
+-/
+theorem average_coboundary_error {X : Type} (f : X → X) (φ ψ : X → ℝ)
+    (M : ℝ) (h : ∀ x, |ψ x| ≤ M) (n : ℕ) (hn : 0 < n) (x : X) :
+    |average f (fun y => φ y + coboundary f ψ y) n x - average f φ n x|
+      ≤ 2*M / (n : ℝ) := by
+  have he : average f (fun y => φ y + coboundary f ψ y) n x - average f φ n x =
+      average f (coboundary f ψ) n x := by
+    unfold average
+    rw [sum_add]
+    ring
+  rw [he]
+  exact average_bound f ψ M h n hn x
+
+/-!
+# 15. Equal averages over a periodic orbit
+
+The endpoint difference vanishes on a periodic orbit. Consequently
+adding a coboundary leaves every period average unchanged.
+
+Exercise 15. Establish exact equality for a periodic point.
+
+Solution. Substitute the endpoint identity and the return hypothesis.
+-/
+theorem periodic_average_invariant {X : Type} (f : X → X) (φ ψ : X → ℝ)
+    (n : ℕ) (x : X) (h : f^[n] x = x) :
+    average f (fun y => φ y + coboundary f ψ y) n x = average f φ n x := by
+  unfold average
+  rw [sum_coboundary, h]
+  ring
+
+/-!
+# 16. Scope
 
 The endpoint estimate explains why bounded coboundaries have
 small time averages. Birkhoff's theorem for general integrable
@@ -283,7 +342,7 @@ a measure-theoretic argument. Smooth rigidity introduces further
 geometric assumptions. Neither conclusion follows from the
 algebraic identities alone.
 
-Exercise 13. Check a constant observable.
+Exercise 16. Check a constant observable.
 -/
 theorem constant_sum {X : Type} (f : X → X) (a : ℝ) (n : ℕ) (x : X) :
     orbitSum f (fun _ => a) n x = n*a := by

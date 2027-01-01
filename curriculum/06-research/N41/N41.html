@@ -69,6 +69,13 @@ critical point</a></li>
 parameters</a></li>
 <li><a href="#further-work" id="toc-further-work">13. Further
 work</a></li>
+<li><a href="#composition-of-orbit-segments" id="toc-composition-of-orbit-segments">14. Composition of orbit
+segments</a></li>
+<li><a href="#escape-implies-divergence-of-the-modulus" id="toc-escape-implies-divergence-of-the-modulus">15. Escape implies
+divergence of the modulus</a></li>
+<li><a href="#escape-after-a-finite-prefix" id="toc-escape-after-a-finite-prefix">16. Escape after a finite
+prefix</a></li>
+<li><a href="#scope" id="toc-scope">17. Scope</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Complex.Basic
@@ -252,8 +259,45 @@ the parameter varies.</p>
 <p>Exercise 13. Check the critical orbit at parameter zero.</p>
 <pre class="lean"><code>theorem zero_critical_orbit (n : ℕ) : orbit 0 0 n = 0 := by
   apply orbit_fixed
-  norm_num [step]
-
-end N41</code></pre>
+  norm_num [step]</code></pre>
+<h1 id="composition-of-orbit-segments">14. Composition of orbit
+segments</h1>
+<p>An orbit can be resumed from any iterate. The sum of the two
+iteration counts gives the same endpoint as two successive segments.</p>
+<p>Exercise 14. Prove the composition rule.</p>
+<pre class="lean"><code>theorem orbit_add (c z : ℂ) (m n : ℕ) :
+    orbit c z (m+n) = orbit c (orbit c z n) m := by
+  exact Function.iterate_add_apply (step c) m n z</code></pre>
+<h1 id="escape-implies-divergence-of-the-modulus">15. Escape implies
+divergence of the modulus</h1>
+<p>The linear lower bound from Section 9 holds at every iteration. For
+each real threshold, choose a natural number above it. All later
+iterates then exceed the threshold.</p>
+<p>Exercise 15. Prove convergence to infinity in the order sense.</p>
+<pre class="lean"><code>theorem escape_tendsto (c z : ℂ) (h3 : 3 &lt; ‖z‖) (hc : ‖c‖ &lt; ‖z‖) :
+    Filter.Tendsto (fun n =&gt; ‖orbit c z n‖) Filter.atTop Filter.atTop := by
+  apply Filter.tendsto_atTop.2
+  intro R
+  obtain ⟨N, hN⟩ := exists_nat_gt R
+  filter_upwards [Filter.eventually_ge_atTop N] with n hn
+  have hn&#39; : (N : ℝ) ≤ n := by exact_mod_cast hn
+  have h := orbit_growth c z h3 hc n
+  have hz := norm_nonneg z
+  linarith</code></pre>
+<h1 id="escape-after-a-finite-prefix">16. Escape after a finite
+prefix</h1>
+<p>The same escape test can be applied after an initial orbit segment.
+Composition identifies the restarted orbit with the original orbit at
+the shifted times.</p>
+<p>Exercise 16. Transfer the lower bound to the tail.</p>
+<pre class="lean"><code>theorem tail_growth (c z : ℂ) (m : ℕ)
+    (h3 : 3 &lt; ‖orbit c z m‖) (hc : ‖c‖ &lt; ‖orbit c z m‖) (n : ℕ) :
+    ‖orbit c z m‖ + (n : ℝ) ≤ ‖orbit c z (n+m)‖ := by
+  rw [orbit_add]
+  exact orbit_growth c (orbit c z m) h3 hc n</code></pre>
+<h1 id="scope">17. Scope</h1>
+<p>These criteria are sufficient for escape. They do not characterize
+the Julia set or give a complete description of parameter space.</p>
+<pre class="lean"><code>end N41</code></pre>
 </body>
 </html>

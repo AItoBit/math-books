@@ -2,7 +2,7 @@
 
 [PDF](N41.pdf) · [EPUB](N41.epub) · [Verso source](N41.lean) · [HTML](N41.html) · [Proof index](proofs.md)
 
-English research study draft with 13 chapters, 20 checked declarations and 15 PDF pages. The study develops quadratic iteration, fixed points, multipliers and an escape criterion. Global Julia-set theory remains open. The catalogue target is 400 pages. Independent review remains open.
+English research study draft with 17 chapters, 23 checked declarations and 19 PDF pages. The study develops quadratic iteration, fixed points, multipliers and an escape criterion. New sections prove orbit composition, escape to infinity and a tail growth bound. Global Julia-set theory remains open. The catalogue target is 400 pages. Independent review remains open.
 
 ## Rebuild
 

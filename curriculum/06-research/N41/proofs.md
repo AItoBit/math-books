@@ -22,3 +22,6 @@
 | N41.minus_one_cycle | [L233](N41.lean#L233) |
 | N41.minus_one_not_fixed | [L236](N41.lean#L236) |
 | N41.zero_critical_orbit | [L250](N41.lean#L250) |
+| N41.orbit_add | [L263](N41.lean#L263) |
+| N41.escape_tendsto | [L276](N41.lean#L276) |
+| N41.tail_growth | [L296](N41.lean#L296) |

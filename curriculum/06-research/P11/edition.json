@@ -1,0 +1,14 @@
+{
+  "code": "P11",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 19,
+  "sha256": {
+    "P11.lean": "34857764d843f706f0c7fb19e95d313d7afa41fc8542ddc3d875ae1d3920c846",
+    "P11.pdf": "335bfe3dedb375b68284461204639ad85b04cf2ee8099e2f9c4f71f4190dc4f4",
+    "P11.epub": "94d81efe2a899fa915a70bc69131d3bcf7ae33d4730c4947b49581ec363e63ec",
+    "P11.html": "4ed9ef5ceec673857aec695cc1bb38538f183912c19a2075de18e4dd51071e22"
+  }
+}

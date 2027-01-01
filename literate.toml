@@ -15,6 +15,15 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
 "MathBooks" = [
   "MathBooks.LinearAlgebraStudy2026",
   "MathBooks.GroupsStudy2026",
+  "MathBooks.AdvancedLinearStudy2026",
+  "MathBooks.RingsStudy2026",
+  "MathBooks.GaloisStudy2026",
+  "MathBooks.ModulesStudy2026",
+  "MathBooks.CommutativeAlgebraStudy2026",
+  "MathBooks.RepresentationsStudy2026",
+  "MathBooks.LieStudy2026",
+  "MathBooks.HomologicalStudy2026",
+  "MathBooks.FiniteGroupsStudy2026",
   "MathBooks.ElementaryNumberStudy",
   "MathBooks.AlgebraicNumberStudy",
   "MathBooks.AnalyticNumberStudy",
@@ -353,3 +362,30 @@ title = "Calculus · A proof companion"
 [modules."MathBooks.Studies.MultivariableCalculusCompanion"]
 title = "Multivariable Calculus · A proof companion"
 
+
+[modules."MathBooks.AdvancedLinearStudy2026"]
+title = "A2 · Advanced linear algebra — selective study edition"
+
+[modules."MathBooks.RingsStudy2026"]
+title = "A4 · Rings and quotients — selective study edition"
+
+[modules."MathBooks.GaloisStudy2026"]
+title = "A5 · Galois theory through fixed fields — selective study edition"
+
+[modules."MathBooks.ModulesStudy2026"]
+title = "A6 · Modules, maps and presentations — selective study edition"
+
+[modules."MathBooks.CommutativeAlgebraStudy2026"]
+title = "A7 · Ideals and radical membership — selective study edition"
+
+[modules."MathBooks.RepresentationsStudy2026"]
+title = "A8 · Representations of finite groups — selective study edition"
+
+[modules."MathBooks.LieStudy2026"]
+title = "A9 · Lie algebras and brackets — selective study edition"
+
+[modules."MathBooks.HomologicalStudy2026"]
+title = "A10 · Exact sequences and homology — selective study edition"
+
+[modules."MathBooks.FiniteGroupsStudy2026"]
+title = "A15 · Finite groups and Sylow subgroups — selective study edition"

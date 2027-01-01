@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 79 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 80 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -48,7 +48,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N30 | [Mathematical Fluid Dynamics](N30/) | 450 | 12 | [PDF](N30/N30.pdf) | [EPUB](N30/N30.epub) | [Lean 4](N30/N30.lean) | [19](N30/axioms.txt) |
 | N31 | [Kinetic Theory](N31/) | 400 | 12 | [PDF](N31/N31.pdf) | [EPUB](N31/N31.epub) | [Lean 4](N31/N31.lean) | [20](N31/axioms.txt) |
 | N32 | Nonlinear Elliptic and Parabolic Regularity | 400 | — | — | — | — | — |
-| N33 | Free Boundary Problems | 400 | — | — | — | — | — |
+| N33 | [Free Boundary Problems](N33/) | 400 | 12 | [PDF](N33/N33.pdf) | [EPUB](N33/N33.epub) | [Lean 4](N33/N33.lean) | [23](N33/axioms.txt) |
 | N34 | Minimal Surfaces and Min-Max Theory | 400 | — | — | — | — | — |
 | N35 | [Mean Field Games](N35/) | 400 | 50 | [PDF](N35/N35.pdf) | [EPUB](N35/N35.epub) | [Lean 4](N35/N35.lean) | [88](N35/axioms.txt) |
 | N36 | Restriction, Kakeya and Decoupling | 450 | — | — | — | — | — |

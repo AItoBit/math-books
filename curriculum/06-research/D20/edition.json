@@ -1,0 +1,14 @@
+{
+  "code": "D20",
+  "status": "draft",
+  "target_pdf_pages": 350,
+  "pdf_pages": 15,
+  "chapters": 13,
+  "checked_declarations": 26,
+  "sha256": {
+    "D20.lean": "2ca012aea6a03f4c3b22945867a995688f1f69f0ce322d3e602e25c308ee9627",
+    "D20.pdf": "212910fecb6eb750084420f37feedc8e4e6a3342870418b54dd8f99e1ecc9707",
+    "D20.epub": "b48d68e25d1abfd08f985b46cd87a6babf07e248f1bcefa7b3bce917963d034c",
+    "D20.html": "18b138597cb7c54b2a42ef565cf5337a0b2400bb054480b1c7e996c0c4681072"
+  }
+}

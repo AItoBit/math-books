@@ -1,0 +1,22 @@
+name: Check publisher toolchains
+on:
+  push:
+    branches: [research-publisher-toolchain]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          paths = [p for p in Path("curriculum/06-research").glob("*/publish.py")
+                   if 'ELAN_TOOLCHAIN=(ROOT.parents[2] / "lean-toolchain")' in p.read_text()]
+          assert len(paths) == 48
+          for p in paths:
+              compile(p.read_text(), str(p), "exec")
+              assert (p.resolve().parents[3] / "lean-toolchain").is_file()
+          print("Checked", len(paths), "publishers")
+          PY

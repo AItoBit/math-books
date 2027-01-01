@@ -36,7 +36,7 @@ theorem exercise_count : count (fun n : Nat => n % 2 == 0) [1, 2, 4] = 2 := by d
 theorem count_bound {α : Type} (p : α → Bool) (xs : List α) :
     count p xs ≤ xs.length := by
   induction xs with
-  | nil => rfl
+  | nil => exact Nat.le_refl _
   | cons a xs ih =>
     cases h : p a <;> simp [count, h] <;> omega
 
@@ -71,7 +71,7 @@ Exercise 3. One of three observations fails the parity test.
 theorem count_complement {α : Type} (p : α → Bool) (xs : List α) :
     count p xs + count (fun x => !(p x)) xs = xs.length := by
   induction xs with
-  | nil => rfl
+  | nil => exact Nat.le_refl _
   | cons a xs ih =>
     cases h : p a <;> simp [count, h] at * <;> omega
 
@@ -91,7 +91,7 @@ theorem count_union {α : Type} (p q : α → Bool) (xs : List α) :
     count (fun x => p x || q x) xs + count (fun x => p x && q x) xs =
       count p xs + count q xs := by
   induction xs with
-  | nil => rfl
+  | nil => exact Nat.le_refl _
   | cons a xs ih =>
     cases hp : p a <;> cases hq : q a <;>
       simp [count, hp, hq] at * <;> omega
@@ -174,7 +174,7 @@ theorem repeat_ratio (a b : Nat) : SameRatio a b (2*a) (2*b) := by
   rw [Nat.mul_left_comm a 2 b]
   rw [Nat.mul_assoc]
 
-theorem exercise_ratio : SameRatio 2 3 4 6 := by decide
+theorem exercise_ratio : SameRatio 2 3 4 6 := by unfold SameRatio; decide
 
 /-!
 # 9. Residue classes

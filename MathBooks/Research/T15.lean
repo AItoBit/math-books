@@ -1,5 +1,5 @@
 import Mathlib.Algebra.Ring.Subring.Basic
-import Mathlib.RingTheory.Ideal.Kernel
+import Mathlib.RingTheory.Ideal.Basic
 import Mathlib.Tactic
 
 set_option warningAsError true

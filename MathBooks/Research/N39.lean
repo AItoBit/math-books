@@ -1,3 +1,4 @@
+import Mathlib.NumberTheory.DiophantineApproximation.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
@@ -211,7 +212,72 @@ theorem example_spacing :
   norm_num [value]
 
 /-!
-# 10. Scope
+# 10. Dirichlet approximation
+
+The pigeonhole principle gives a rational approximation with a
+controlled denominator. Mathlib supplies the pigeonhole argument.
+Here we derive the familiar strict inverse-square estimate from
+its quantitative form. The denominator of a rational is positive
+and the fraction is in lowest terms.
+
+Exercise 10. Establish the strict estimate.
+-/
+theorem dirichlet_square (x : ℝ) (n : ℕ) (hn : 0 < n) :
+    ∃ q : ℚ, q.den ≤ n ∧ |x - (q : ℝ)| < 1 / (q.den : ℝ)^2 := by
+  obtain ⟨q, hq, hqn⟩ := Real.exists_rat_abs_sub_le_and_den_le x hn
+  refine ⟨q, hqn, lt_of_le_of_lt hq ?_⟩
+  have hd : (0 : ℝ) < q.den := by exact_mod_cast q.den_pos
+  have hdn : (q.den : ℝ) ≤ n := by exact_mod_cast hqn
+  apply one_div_lt_one_div_of_lt (by positivity)
+  nlinarith [mul_le_mul_of_nonneg_right hdn (le_of_lt hd)]
+
+/-!
+# 11. Simultaneous approximation
+
+For several real numbers a single denominator can approximate
+all coordinates at once. The price is a denominator bound that
+grows with the dimension. The following statement uses the
+simultaneous pigeonhole theorem from Mathlib.
+
+Exercise 11. Specialize the bound to two coordinates.
+-/
+theorem simultaneous_pair (x : Fin 2 → ℝ) (n : ℕ) (hn : 0 < n) :
+    ∃ (j : Fin 2 → ℤ) (k : ℕ), 0 < k ∧ k ≤ n^2 ∧
+      ∀ i, |(k : ℝ) * x i - (j i : ℝ)| < 1 / (n : ℝ) := by
+  exact Real.exists_pi_nat_abs_mul_sub_lt x hn
+
+/-!
+# 12. Irrationality and infinitely many approximants
+
+The inverse-square condition distinguishes irrational numbers
+from rational numbers when it holds for infinitely many reduced
+fractions. For a rational number only finitely many reduced
+fractions satisfy the strict inequality. Mathlib establishes both
+directions of this characterization.
+
+Exercise 12. Obtain infinitude from irrationality and recover
+irrationality from infinitude.
+-/
+theorem good_approximants_infinite (x : ℝ) (hx : Irrational x) :
+    {q : ℚ | |x - (q : ℝ)| < 1 / (q.den : ℝ)^2}.Infinite := by
+  exact Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational hx
+
+theorem irrational_of_good_approximants (x : ℝ)
+    (h : {q : ℚ | |x - (q : ℝ)| < 1 / (q.den : ℝ)^2}.Infinite) :
+    Irrational x := by
+  exact (Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational x).mp h
+
+/-!
+# 13. Further reading
+
+The determinant and mediant arguments explain local relationships
+between approximants. Dirichlet's theorem gives existence with a
+denominator bound. The imported results in Sections 10–12 are from
+Mathlib's Diophantine approximation development. The relation
+between a sufficiently good approximant and a continued-fraction
+convergent is Legendre's theorem.
+
+# 14. Scope
 
 The determinant calculation controls the spacing of adjacent
 approximants once their denominators are known. Connecting the

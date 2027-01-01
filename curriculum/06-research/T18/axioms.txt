@@ -1,0 +1,21 @@
+Checked declarations: 19
+Source SHA256: 251f1336095aae58770e115b3f74c62c552ae71d837b0e2ce40d49d5bfeaeae2
+'T18.sum_add' depends on axioms: [propext, Quot.sound]
+'T18.exercise_sum' does not depend on any axioms
+'T18.telescope' depends on axioms: [propext, Quot.sound]
+'T18.exercise_telescope' does not depend on any axioms
+'T18.geometric_sum' depends on axioms: [propext]
+'T18.exercise_geometric' does not depend on any axioms
+'T18.geometric_identity' depends on axioms: [propext, Quot.sound]
+'T18.exercise_identity' depends on axioms: [propext, Quot.sound]
+'T18.sum_scale' depends on axioms: [propext]
+'T18.exercise_scale' depends on axioms: [propext]
+'T18.sum_split' depends on axioms: [propext, Quot.sound]
+'T18.exercise_split' depends on axioms: [propext, Quot.sound]
+'T18.shifted_geometric' depends on axioms: [propext]
+'T18.exercise_shift' does not depend on any axioms
+'T18.remainder' depends on axioms: [propext, Quot.sound]
+'T18.exercise_remainder' depends on axioms: [propext, Quot.sound]
+'T18.two_factors' depends on axioms: [propext]
+'T18.exercise_factors' depends on axioms: [propext]
+'T18.exercise_empty' depends on axioms: [propext]

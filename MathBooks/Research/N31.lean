@@ -209,6 +209,19 @@ def energy (a : Velocity) : Int := a.1 ^ 2 + a.2 ^ 2
 
 def pairEnergy (a b : Velocity) : Int := energy a + energy b
 
+def sumX : List Velocity → Int
+  | [] => 0
+  | a :: xs => a.1 + sumX xs
+
+def sumY : List Velocity → Int
+  | [] => 0
+  | a :: xs => a.2 + sumY xs
+
+def sumE : List Velocity → Int
+  | [] => 0
+  | a :: xs => energy a + sumE xs
+
+
 theorem energy_collision (a b : Velocity) :
     pairEnergy (collide a b).1 (collide a b).2 = pairEnergy a b := by
   simp only [pairEnergy, energy, collide]

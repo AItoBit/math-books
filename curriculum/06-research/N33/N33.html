@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Free Boundary Problems</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Free Boundary Problems</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#free-boundary-problems" id="toc-free-boundary-problems">Free Boundary Problems</a></li>
+<li><a href="#jumps" id="toc-jumps">1. Jumps</a></li>
+<li><a href="#composition-of-jumps" id="toc-composition-of-jumps">2.
+Composition of jumps</a></li>
+<li><a href="#the-jump-condition" id="toc-the-jump-condition">3. The
+jump condition</a></li>
+<li><a href="#constant-states" id="toc-constant-states">4. Constant
+states</a></li>
+<li><a href="#uniqueness-of-speed" id="toc-uniqueness-of-speed">5.
+Uniqueness of speed</a></li>
+<li><a href="#changing-reference-values" id="toc-changing-reference-values">6. Changing reference values</a></li>
+<li><a href="#reversing-the-interface" id="toc-reversing-the-interface">7. Reversing the interface</a></li>
+<li><a href="#scaling-the-conserved-quantity" id="toc-scaling-the-conserved-quantity">8. Scaling the conserved
+quantity</a></li>
+<li><a href="#two-conservation-laws" id="toc-two-conservation-laws">9.
+Two conservation laws</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+import Lean
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace N33</code></pre>
+<h1 id="free-boundary-problems">Free Boundary Problems</h1>
+<p>Research study draft · 2026</p>
+<p>A moving interface can separate two states with different densities
+and fluxes. Conservation imposes a jump condition on the speed of the
+interface. This draft proves algebraic identities for that condition
+over integer data. Free-boundary regularity and existence require
+further analysis.</p>
+<h1 id="jumps">1. Jumps</h1>
+<p>The jump of a quantity is its value on the right minus its value on
+the left. The orientation fixes the sign convention.</p>
+<p>Exercise 1. Compute a jump.</p>
+<pre class="lean"><code>def jump (left right : Int) : Int := right-left
+theorem jump_self (a : Int) : jump a a = 0 := by simp [jump]
+theorem jump_reverse (a b : Int) : jump b a = -(jump a b) := by
+  simp [jump] &lt;;&gt; omega
+theorem exercise_jump : jump 2 7 = 5 := by decide</code></pre>
+<h1 id="composition-of-jumps">2. Composition of jumps</h1>
+<p>Two consecutive changes add to the total change. This identity also
+explains cancellation at an intermediate interface.</p>
+<p>Exercise 2. Combine two jumps.</p>
+<pre class="lean"><code>theorem jump_add (a b c : Int) : jump a b + jump b c = jump a c := by
+  simp [jump] &lt;;&gt; omega
+theorem exercise_chain : jump 1 4 + jump 4 9 = 8 := by decide</code></pre>
+<h1 id="the-jump-condition">3. The jump condition</h1>
+<p>For a conservation law with a moving discontinuity, the
+Rankine–Hugoniot condition equates speed times the state jump to the
+flux jump. Here all quantities are integer-valued.</p>
+<p>Exercise 3. Check a compatible interface.</p>
+<pre class="lean"><code>def Compatible (s ul ur fl fr : Int) : Prop :=
+  s * jump ul ur = jump fl fr
+theorem exercise_compatible : Compatible 2 1 4 3 9 := by
+  unfold Compatible jump
+  decide
+theorem stationary (ul ur fl fr : Int) (h : fl = fr) :
+    Compatible 0 ul ur fl fr := by
+  unfold Compatible jump
+  rw [h]
+  simp</code></pre>
+<h1 id="constant-states">4. Constant states</h1>
+<p>If the state has no jump, the flux must also have no jump for a
+compatible interface. The speed then drops out.</p>
+<p>Exercise 4. Test equal states and equal fluxes.</p>
+<pre class="lean"><code>theorem no_state_jump (s u fl fr : Int) (h : Compatible s u u fl fr) : fl = fr := by
+  unfold Compatible jump at h
+  simp at h
+  omega
+theorem equal_both (s u f : Int) : Compatible s u u f f := by
+  simp [Compatible, jump]
+theorem exercise_equal (s : Int) : Compatible s 3 3 4 4 := equal_both _ _ _</code></pre>
+<h1 id="uniqueness-of-speed">5. Uniqueness of speed</h1>
+<p>When the state jump is nonzero, at most one speed satisfies the
+condition. This follows by cancellation in the integers.</p>
+<p>Exercise 5. Compare two compatible speeds.</p>
+<pre class="lean"><code>theorem speed_unique (s t ul ur fl fr : Int)
+    (hn : jump ul ur ≠ 0) (hs : Compatible s ul ur fl fr)
+    (ht : Compatible t ul ur fl fr) : s = t := by
+  unfold Compatible at hs ht
+  have e : s * jump ul ur = t * jump ul ur := hs.trans ht.symm
+  have z : (s-t) * jump ul ur = 0 := by
+    simp [Int.sub_mul, e]
+  rcases Int.mul_eq_zero.mp z with q | q
+  · omega
+  · exact (hn q).elim
+theorem exercise_speed : (2 : Int) = 2 := speed_unique 2 2 1 4 3 9
+  (by decide) (by unfold Compatible jump; decide) (by unfold Compatible jump; decide)</code></pre>
+<h1 id="changing-reference-values">6. Changing reference values</h1>
+<p>Adding the same constant to both states leaves their jump unchanged.
+The analogous statement holds for fluxes.</p>
+<p>Exercise 6. Shift the reference state.</p>
+<pre class="lean"><code>theorem jump_shift (a b c : Int) : jump (a+c) (b+c) = jump a b := by
+  simp [jump] &lt;;&gt; omega
+theorem compatible_shift (s ul ur fl fr a b : Int) (h : Compatible s ul ur fl fr) :
+    Compatible s (ul+a) (ur+a) (fl+b) (fr+b) := by
+  unfold Compatible at *
+  rw [jump_shift, jump_shift]
+  exact h
+theorem exercise_shift (a b c : Int) : jump (a+c) (b+c) = jump a b := jump_shift _ _ _</code></pre>
+<h1 id="reversing-the-interface">7. Reversing the interface</h1>
+<p>Exchanging left and right changes the sign of both jumps. The same
+speed remains compatible with the reversed data.</p>
+<p>Exercise 7. Reverse a compatible interface.</p>
+<pre class="lean"><code>theorem compatible_reverse (s ul ur fl fr : Int) (h : Compatible s ul ur fl fr) :
+    Compatible s ur ul fr fl := by
+  unfold Compatible at *
+  rw [jump_reverse ul ur, jump_reverse fl fr]
+  simp [Int.mul_neg, h]
+theorem exercise_reverse : Compatible 2 4 1 9 3 := by
+  exact compatible_reverse 2 1 4 3 9 exercise_compatible</code></pre>
+<h1 id="scaling-the-conserved-quantity">8. Scaling the conserved
+quantity</h1>
+<p>Multiplying both state and flux by the same coefficient multiplies
+their jumps by that coefficient.</p>
+<p>Exercise 8. Scale a compatible interface.</p>
+<pre class="lean"><code>theorem jump_scale (k a b : Int) : jump (k*a) (k*b) = k * jump a b := by
+  simp [jump, Int.mul_sub] &lt;;&gt; grind
+theorem compatible_scale (s ul ur fl fr k : Int) (h : Compatible s ul ur fl fr) :
+    Compatible s (k*ul) (k*ur) (k*fl) (k*fr) := by
+  unfold Compatible at *
+  rw [jump_scale, jump_scale]
+  grind
+theorem exercise_scale : Compatible 2 2 8 6 18 :=
+  compatible_scale 2 1 4 3 9 2 exercise_compatible</code></pre>
+<h1 id="two-conservation-laws">9. Two conservation laws</h1>
+<p>A common interface speed must satisfy every conserved component. If
+one component has a nonzero state jump, it determines the speed uniquely
+for the whole system.</p>
+<p>Exercise 9. Compare candidate speeds from one component.</p>
+<pre class="lean"><code>theorem common_speed (s t u0 u1 f0 f1 v0 v1 g0 g1 : Int)
+    (hn : jump u0 u1 ≠ 0)
+    (h : Compatible s u0 u1 f0 f1) (k : Compatible t u0 u1 f0 f1)
+    (_hs : Compatible s v0 v1 g0 g1) (_ht : Compatible t v0 v1 g0 g1) :
+    s = t := speed_unique _ _ _ _ _ _ hn h k
+theorem exercise_common (s t : Int) (h : Compatible s 1 4 3 9)
+    (k : Compatible t 1 4 3 9) : s = t :=
+  speed_unique _ _ _ _ _ _ (by decide) h k</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>The jump relation is necessary for a weak conservation law across a
+moving interface. It does not by itself select admissible solutions or
+establish regularity.</p>
+<p>Exercise 10. A compatible nonzero jump determines a unique speed.</p>
+<pre class="lean"><code>theorem exercise_unique (s t ul ur fl fr : Int) (hn : jump ul ur ≠ 0)
+    (h : Compatible s ul ur fl fr) (k : Compatible t ul ur fl fr) : s = t :=
+  speed_unique _ _ _ _ _ _ hn h k
+
+end N33</code></pre>
+</body>
+</html>

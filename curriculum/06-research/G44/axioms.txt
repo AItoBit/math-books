@@ -1,0 +1,23 @@
+Checked declarations: 21
+Source SHA256: 971225eb48a83986470343ccd2d6d8529ffc38372d5ba70b7e43b4ae3807c576
+'G44.exercise_tetra' does not depend on any axioms
+'G44.tetra_incidence' does not depend on any axioms
+'G44.exercise_incidence' does not depend on any axioms
+'G44.chi_vertex' depends on axioms: [propext, Quot.sound]
+'G44.exercise_chi' depends on axioms: [propext, Quot.sound]
+'G44.exercise_degrees' does not depend on any axioms
+'G44.defect_sum' depends on axioms: [propext, Quot.sound]
+'G44.exercise_defect' does not depend on any axioms
+'G44.gauss_bonnet' depends on axioms: [propext, Quot.sound]
+'G44.exercise_gauss' does not depend on any axioms
+'G44.sum_append' depends on axioms: [propext, Quot.sound]
+'G44.defects_append' depends on axioms: [propext, Quot.sound]
+'G44.exercise_join' does not depend on any axioms
+'G44.flat_defect' does not depend on any axioms
+'G44.degree_five' does not depend on any axioms
+'G44.degree_seven' does not depend on any axioms
+'G44.defect_sign' depends on axioms: [propext, Quot.sound]
+'G44.exercise_sign' depends on axioms: [propext, Quot.sound]
+'G44.sphere_defect' depends on axioms: [propext, Quot.sound]
+'G44.exercise_sphere' does not depend on any axioms
+'G44.exercise_euler' depends on axioms: [propext, Quot.sound]

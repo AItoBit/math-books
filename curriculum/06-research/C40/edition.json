@@ -1,0 +1,14 @@
+{
+  "code": "C40",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 21,
+  "sha256": {
+    "C40.lean": "5d7d1aeec93417fd3269e47cbf76a269f9a707024b8063e92b6051b3edd0b13f",
+    "C40.pdf": "29ed4d0ca0ac5dd11fcec2dab8e151b18eaf188a363644d25db4fc05671c5076",
+    "C40.epub": "27692a451ee7090d0e52975236d0ff8c313379fd0548685e2cde9f47890f3c5d",
+    "C40.html": "d4ce1925f1e62672153c3f7e1e7eacf3a42d2f0a1a8b896603db1c9bd9db4b02"
+  }
+}

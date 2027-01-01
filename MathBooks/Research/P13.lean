@@ -142,7 +142,7 @@ theorem height_total (xs : List Bool) :
   induction xs with
   | nil => rfl
   | cons b bs ih =>
-    simp only [height, total, List.length_cons, Nat.cast_add, Nat.cast_succ, ih, slope]
+    simp only [height, total, List.length_cons, ih, slope]
     omega
 
 /-!

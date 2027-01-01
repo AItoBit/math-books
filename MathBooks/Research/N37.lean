@@ -24,7 +24,10 @@ Time-frequency analysis studies changes of a signal under
 translations and modulations. On a finite cyclic group these
 operations have exact algebraic identities. This draft proves
 the commutation law and the effect of modulation on Fourier
-coordinates. The limit results below concern a fixed finite cycle.
+coordinates. The discrete limit results concern a fixed finite cycle of positive
+length N. We also give two results on Fourier integrals, where
+domination replaces finiteness. The final chapters return to the
+cycle and use a movable window to see where a frequency occurs.
 -/
 
 /-!
@@ -35,6 +38,8 @@ by a residue changes the time origin. Translation composes by
 addition of the shifts.
 
 Exercise 1. Prove the translation law.
+
+Solution. At x, translation by zero returns f(x). Applying shifts by b and then a returns f((x−a)−b). Since (x−a)−b = x−(a+b), the two signals agree at every coordinate.
 -/
 abbrev Signal (N : ℕ) := ZMod N → ℂ
 
@@ -60,6 +65,8 @@ character. The character converts addition of arguments into
 multiplication of phases.
 
 Exercise 2. Prove the modulation law.
+
+Solution. Write χ for the character. The multiplier at x is χ(ax)χ(bx) = χ((a+b)x). At zero frequency the multiplier is χ(0) = 1, so the signal is unchanged.
 -/
 def modulate {N : ℕ} [NeZero N] (b : ZMod N) (f : Signal N) : Signal N :=
   fun x => ZMod.stdAddChar (b*x) * f x
@@ -82,6 +89,8 @@ commutator is a scalar phase depending on the two shifts.
 The following identity fixes the sign convention used here.
 
 Exercise 3. Calculate the phase in the commutation law.
+
+Solution. Translation after modulation gives phase χ(b(x−a)), whereas modulation after translation gives χ(bx). Multiply the former by χ(ba) and use ba+b(x−a) = bx. This argument also applies at a zero of the signal, where division would be invalid.
 -/
 theorem modulation_translation {N : ℕ} [NeZero N]
     (a b : ZMod N) (f : Signal N) (x : ZMod N) :
@@ -99,6 +108,8 @@ A negative shift reverses a translation. A negative modulation
 reverses modulation because their phases multiply to one.
 
 Exercise 4. Establish the inverse laws.
+
+Solution. Combine the two translation parameters as a+(−a) and the two frequencies as b+(−b). Both vanish. Now apply the zero-parameter identities from Exercises 1 and 2.
 -/
 theorem shift_inverse {N : ℕ} (a : ZMod N) (f : Signal N) :
     shift a (shift (-a) f) = f := by
@@ -117,6 +128,8 @@ frequencies. We use the counting-measure convention of the
 bundled cyclic transform.
 
 Exercise 5. Derive the Fourier modulation formula.
+
+Solution. At index j, multiply the Fourier phase χ(−jk) by the modulation phase χ(bj). Their product equals χ(−j(k−b)). Every summand is now the one at frequency k−b in the original transform, with no change of normalization.
 -/
 theorem fourier_modulate {N : ℕ} [NeZero N] (b k : ZMod N) (f : Signal N) :
     ZMod.dft (modulate b f) k = ZMod.dft f (k-b) := by
@@ -134,6 +147,8 @@ frequency. Applying two modulations gives the same shift as
 their sum.
 
 Exercise 6. Compare the two orders of the shifts.
+
+Solution. Twice applying Exercise 5 gives the coordinate (k−a)−b. Reversing the modulations gives (k−b)−a. Both equal k−(a+b), by commutativity of addition. This concerns two modulations. Interchanging a translation and a modulation introduces the phase found in Exercise 3.
 -/
 theorem fourier_twice {N : ℕ} [NeZero N] (a b k : ZMod N) (f : Signal N) :
     ZMod.dft (modulate a (modulate b f)) k = ZMod.dft f (k-(a+b)) := by
@@ -148,9 +163,15 @@ This permits superposition of components in a time-frequency
 representation.
 
 Exercise 7. Verify additivity and scalar linearity.
+
+Solution. Translation simply evaluates each summand or scalar multiple at x−a. Modulation multiplies the value at x by χ(bx). Distribute this factor across a sum, or commute it past a complex scalar. Equality at each x gives equality of the signals.
 -/
 theorem shift_add {N : ℕ} (a : ZMod N) (f g : Signal N) :
     shift a (f+g) = shift a f + shift a g := by
+  rfl
+
+theorem shift_smul {N : ℕ} (a : ZMod N) (c : ℂ) (f : Signal N) :
+    shift a (c • f) = c • shift a f := by
   rfl
 
 theorem modulate_add {N : ℕ} [NeZero N] (b : ZMod N) (f g : Signal N) :
@@ -172,6 +193,8 @@ values. After modulation it becomes the coefficient at the
 opposite frequency.
 
 Exercise 8. Evaluate the zero coefficient.
+
+Solution. At k = 0 every Fourier phase is one, so the coefficient sums the samples. For the modulated signal, Exercise 5 identifies this sum with the original coefficient at 0−b = −b.
 -/
 theorem modulated_sum {N : ℕ} [NeZero N] (b : ZMod N) (f : Signal N) :
     ZMod.dft (modulate b f) 0 = ZMod.dft f (-b) := by
@@ -185,6 +208,8 @@ pointwise convergence of the Fourier transforms. The sum in
 each coefficient is finite, so limits pass through it.
 
 Exercise 9. Prove continuity of each Fourier coefficient.
+
+Solution. Fix k. At each residue j, multiplication by the fixed phase χ(−jk) preserves convergence. Add these limits over the cycle. Formally, the empty sum is constantly zero, and adjoining a new index uses the sum rule for two limits. This proves the finite sum rule needed here.
 -/
 theorem finite_sum_tendsto {ι : Type*} [DecidableEq ι] (s : Finset ι)
     (f : ι → ℕ → ℂ) (g : ι → ℂ)
@@ -214,6 +239,8 @@ therefore survives modulation. This statement makes no claim
 about a modulation frequency that varies with the sequence.
 
 Exercise 10. Pass a limit through a fixed phase.
+
+Solution. Fix x and multiply the convergent sequence of values at x by the constant χ(bx). The limit is χ(bx) times the limiting value at x, which is exactly the modulation of the limiting signal.
 -/
 theorem modulate_tendsto {N : ℕ} [NeZero N] (b : ZMod N)
     (f : ℕ → Signal N) (g : Signal N)
@@ -231,6 +258,8 @@ needed. For example, on a four-point cycle, shifting by one moves the
 value at residue zero to residue one.
 
 Exercise 11. Show that translation preserves pointwise convergence.
+
+Solution. Fix an output coordinate x. The input coordinate x−a is constant along the sequence, so apply the given convergence there. Its limit is the shifted limiting signal evaluated at x.
 -/
 theorem shift_tendsto {N : ℕ} (a : ZMod N)
     (f : ℕ → Signal N) (g : Signal N)
@@ -246,6 +275,8 @@ limits. The argument applies independently at each residue. This is
 useful when a signal is represented as a sum of components.
 
 Exercise 12. Prove the limit law for addition of signals.
+
+Solution. At each x take the two scalar convergence hypotheses at that same x. The addition rule gives the limit of their sum, which is the value of the sum of the limiting signals at x.
 -/
 theorem signal_add_tendsto {N : ℕ}
     (f h : ℕ → Signal N) (g k : Signal N)
@@ -263,6 +294,8 @@ number. A sequence of changing scalars can also be handled by the
 product law for limits.
 
 Exercise 13. Establish the fixed-scalar case.
+
+Solution. Regard c as a constant sequence converging to c. At each residue use the product limit law with the convergent sequence of samples. The result is c times the limiting sample, even when c is zero.
 -/
 theorem signal_smul_tendsto {N : ℕ} (c : ℂ)
     (f : ℕ → Signal N) (g : Signal N)
@@ -278,6 +311,8 @@ coefficient is evaluated. Combining the coefficient limit with this
 identity gives a second way to compute the limit of modulated data.
 
 Exercise 14. Identify the limit at a frequency after modulation.
+
+Solution. Use Exercise 5 on each signal to replace the modulated coefficient at k by the original coefficient at k−b. Exercise 9 applies at that fixed coordinate. Another use of Exercise 5 identifies the resulting limit.
 -/
 theorem modulated_fourier_tendsto {N : ℕ} [NeZero N]
     (b k : ZMod N) (f : ℕ → Signal N) (g : Signal N)
@@ -294,6 +329,8 @@ the sum of the frequencies. The coefficient limit therefore samples
 the original transform at the translated frequency.
 
 Exercise 15. Derive the limit formula for two modulations.
+
+Solution. Collapse the two modulations using Exercise 6. The coefficient is evaluated at k−(a+b) throughout the sequence. Apply Exercise 9 there and rewrite the limiting coefficient using the same two-modulation identity.
 -/
 theorem twice_modulated_fourier_tendsto {N : ℕ} [NeZero N]
     (a b k : ZMod N) (f : ℕ → Signal N) (g : Signal N)
@@ -309,7 +346,7 @@ The Fourier transform preserves superposition. This follows by distributing
 the character over addition and then splitting the finite sum. For a scalar
 multiple the scalar can be taken outside the sum.
 
-Exercise 11. Prove both identities using the defining sum.
+Exercise 16. Prove both identities using the defining sum.
 
 Solution. Distribute the character over f(j)+g(j), then use the finite sum addition law. For scalar multiplication, commute the scalar past the character and factor it out of the sum.
 -/
@@ -456,16 +493,233 @@ theorem shifted_fourier_tendsto {N : ℕ} [NeZero N]
         atTop (𝓝 (ZMod.stdAddChar (-(a*k)) * ZMod.dft g k)))
 
 /-!
-# 22. Scope and further questions
+# 22. The short-time Fourier transform
 
-The finite-cycle chapters use sums to pass limits. The integral chapters
-use dominated convergence and unit-norm phases on measure spaces.
-Time-frequency analysis also studies windows, localization and estimates
-uniform in scale. These require additional hypotheses and remain pending.
+A window selects a neighborhood of a time coordinate. For a finite
+cyclic signal, multiply the signal by the conjugate of the translated
+window and take its discrete Fourier coefficient. The convention here
+uses counting measure and an unnormalized transform.
 
-Exercise 16. Explain why the frequency shift in Exercise 14 is fixed
-throughout the limit. The proof uses the same coordinate k-b for
-every term of the sequence.
+Exercise 22. Show that the transform is additive in the signal.
+
+Solution. At x, write the summand as the product of the Fourier phase,
+the signal sample and the conjugate window value. Only the signal
+sample changes when f is replaced by f+h. Distributivity splits this
+term into the summands for f and h. Add over x to obtain the identity.
 -/
+
+def stft {N : ℕ} [NeZero N] (f g : Signal N) (a k : ZMod N) : ℂ :=
+  ∑ x, ZMod.stdAddChar (-(x*k)) * f x * star (g (x-a))
+
+theorem stft_add {N : ℕ} [NeZero N] (f h g : Signal N) (a k : ZMod N) :
+    stft (f+h) g a k = stft f g a k + stft h g a k := by
+  simp only [stft, Pi.add_apply, mul_add, add_mul, Finset.sum_add_distrib]
+
+/-!
+# 23. Scaling a signal
+
+Scaling the signal scales every time-frequency coefficient by the
+same complex number.
+
+Exercise 23. Prove linearity under scalar multiplication.
+
+Solution. In every summand replace the signal sample by c times that
+sample. Commute c past the phase. It is independent of x, so collecting
+it outside the sum leaves c times the original coefficient. In particular
+a purely imaginary scalar keeps its sign in this slot.
+-/
+theorem stft_smul {N : ℕ} [NeZero N] (c : ℂ) (f g : Signal N) (a k : ZMod N) :
+    stft (c • f) g a k = c * stft f g a k := by
+  simp only [stft, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro x hx
+  ring
+
+/-!
+# 24. Modulation and frequency localization
+
+Modulating the signal shifts the frequency coordinate of its
+short-time transform. The time coordinate and the window stay fixed.
+
+Exercise 24. Prove the modulation formula.
+
+Solution. Combine the two additive characters and simplify their
+arguments using −xk+bx = −x(k−b). The conjugate window has no
+frequency parameter, so the same window and time position remain in
+every term. A positive modulation moves a peak at zero to b.
+-/
+theorem stft_modulate {N : ℕ} [NeZero N] (b : ZMod N) (f g : Signal N) (a k : ZMod N) :
+    stft (modulate b f) g a k = stft f g a (k-b) := by
+  unfold stft modulate
+  apply Finset.sum_congr rfl
+  intro x hx
+  have he : -(x*k) + b*x = -(x*(k-b)) := by ring
+  rw [← mul_assoc (ZMod.stdAddChar (-(x*k))) (ZMod.stdAddChar (b*x)),
+    ← AddChar.map_add_eq_mul, he]
+
+/-!
+# 25. The zero window
+
+A zero window gives zero at every time-frequency coordinate.
+
+Exercise 25. Evaluate the transform with a zero window.
+
+Solution. At every residue the conjugate of the shifted window is the
+conjugate of zero. Every summand is zero. Thus knowledge of all
+coefficients alone cannot identify the signal for an arbitrary window.
+-/
+theorem stft_zero_window {N : ℕ} [NeZero N] (f : Signal N) (a k : ZMod N) :
+    stft f 0 a k = 0 := by
+  simp [stft]
+
+/-!
+# 26. Scaling a window
+
+The conjugation in the definition makes the transform conjugate
+linear in the window. In particular, scaling the window by c scales
+the coefficient by the conjugate of c.
+
+Exercise 26. Prove the window scaling law.
+
+Solution. Conjugate the product, commute the conjugate scalar to
+the front, and factor it out of the sum. Taking c equal to the imaginary
+unit multiplies the coefficient by its negative, in contrast to signal
+scaling. For additivity use conjugation of a sum term by term.
+-/
+theorem stft_window_add {N : ℕ} [NeZero N] (f g h : Signal N) (a k : ZMod N) :
+    stft f (g+h) a k = stft f g a k + stft f h a k := by
+  simp only [stft, Pi.add_apply, star_add, mul_add, Finset.sum_add_distrib]
+
+theorem stft_window_smul {N : ℕ} [NeZero N] (c : ℂ) (f g : Signal N) (a k : ZMod N) :
+    stft f (c • g) a k = star c * stft f g a k := by
+  simp only [stft, Pi.smul_apply, smul_eq_mul, star_mul, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro x hx
+  ring
+
+/-!
+# 27. Composing frequency shifts
+
+The order of two fixed shifts does not affect the resulting frequency
+coordinate on a cyclic group.
+
+Exercise 27. Verify the coordinate identity used in the two-modulation
+formula.
+
+Solution. Expand subtraction as addition of negatives and use
+associativity and commutativity. Applying Exercise 24 twice
+gives the frequency (k−a)−b, so the identity turns the two
+modulations into one shift by a+b without moving the window.
+-/
+theorem frequency_shift_compose {N : ℕ} (k a b : ZMod N) :
+    k - a - b = k - (a+b) := by
+  abel
+
+theorem stft_twice {N : ℕ} [NeZero N] (a b t k : ZMod N) (f g : Signal N) :
+    stft (modulate a (modulate b f)) g t k = stft f g t (k-(a+b)) := by
+  rw [stft_modulate, stft_modulate, frequency_shift_compose]
+
+/-!
+# 28. Translating a windowed signal
+
+A translated signal moves through a fixed window. Its transform has
+both a change of time coordinate and a phase. The safest way to find
+their signs is to translate the entire windowed product.
+
+Exercise 28. Express the transform of a signal translated by b in
+terms of its original coefficients. Check the formula at frequency zero.
+
+Solution. Write the coefficient as a discrete Fourier transform of
+the signal multiplied by the conjugate translated window. Evaluating
+that product with window position a−b at x−b uses the window sample
+at (x−b)−(a−b) = x−a. The product is therefore exactly the one for
+the translated signal at position a. Exercise 20 contributes the phase
+χ(−bk). At zero frequency this phase is one, leaving only the change
+from a to a−b.
+-/
+theorem stft_dft {N : ℕ} [NeZero N] (f g : Signal N) (a k : ZMod N) :
+    stft f g a k = ZMod.dft (fun x => f x * star (g (x-a))) k := by
+  simp only [stft, ZMod.dft_apply, smul_eq_mul, mul_assoc]
+
+theorem stft_shift {N : ℕ} [NeZero N] (b : ZMod N) (f g : Signal N) (a k : ZMod N) :
+    stft (shift b f) g a k = ZMod.stdAddChar (-(b*k)) * stft f g (a-b) k := by
+  have move : (fun x => shift b f x * star (g (x-a))) =
+      shift b (fun x => f x * star (g (x-(a-b)))) := by
+    funext x
+    simp only [shift, show x - b - (a-b) = x-a by abel]
+  rw [stft_dft, stft_dft, move, fourier_shift]
+
+/-!
+# 29. Limits with a fixed window
+
+At a fixed time position the window is a list of multipliers. This
+lets us pass from sample convergence to convergence of the local
+Fourier coefficients using just the finite sum argument of Chapter 9.
+
+Exercise 29. For a pointwise convergent sequence of signals prove
+convergence of each coefficient with a fixed window and time position.
+
+Solution. At x multiply the convergent sequence of signal values by
+the constant conjugate window sample at x−a. The resulting windowed
+signals converge pointwise. Take their Fourier coefficient at k by the rule
+from Exercise 9. The product identity of Exercise 28 gives the desired
+short-time coefficients on both sides.
+-/
+theorem stft_tendsto {N : ℕ} [NeZero N] (f : ℕ → Signal N) (u g : Signal N)
+    (h : ∀ x, Tendsto (fun n => f n x) atTop (𝓝 (u x))) (a k : ZMod N) :
+    Tendsto (fun n => stft (f n) g a k) atTop (𝓝 (stft u g a k)) := by
+  simp only [stft_dft]
+  exact fourier_tendsto (fun n x => f n x * star (g (x-a)))
+    (fun x => u x * star (g (x-a))) (fun x => (h x).mul tendsto_const_nhds) k
+
+/-!
+# 30. Scope and further questions
+
+The discrete proofs work at fixed cycle length. The integral chapters
+use dominated convergence and unit-norm phases on measure spaces.
+Bounds uniform over changing scales and convergence of infinite
+Fourier series require further arguments.
+
+Exercise 30. Explain the fixed frequency in Exercise 14. What goes
+wrong if a convergent sequence is observed at alternating frequencies?
+
+Solution. Exercise 14 always selects the same coefficient k−b. On
+the two-point cycle take the constant signal with value one at both
+points, repeated at every stage. Its coefficient at zero is two.
+At one the two phases are opposite and the coefficient vanishes.
+Reading first one and then the other alternately produces a sequence
+with two distinct subsequential limits. The underlying signal itself
+has never changed.
+-/
+
+
+theorem two_point_coefficients :
+    ZMod.dft (fun _ : ZMod 2 => (1 : ℂ)) 0 = 2 ∧
+    ZMod.dft (fun _ : ZMod 2 => (1 : ℂ)) 1 = 0 := by
+  have delta : ZMod.dft (fun j : ZMod 2 => if j = 0 then (1 : ℂ) else 0) =
+      fun _ => (1 : ℂ) := by
+    funext k
+    simp [ZMod.dft_apply, smul_eq_mul, mul_ite]
+  rw [← delta, ZMod.dft_dft]
+  simp
+
+theorem alternating_frequency (z : ℂ) :
+    ¬ Tendsto (fun n : ℕ =>
+        ZMod.dft (fun _ : ZMod 2 => (1 : ℂ)) (if n % 2 = 0 then 0 else 1))
+      atTop (𝓝 z) := by
+  intro h
+  have even : Tendsto (fun n : ℕ => 2*n) atTop atTop :=
+    tendsto_atTop_mono (fun n => show n ≤ 2*n by omega) tendsto_id
+  have odd : Tendsto (fun n : ℕ => 2*n+1) atTop atTop :=
+    tendsto_atTop_mono (fun n => show n ≤ 2*n+1 by omega) tendsto_id
+  have he : Tendsto (fun _ : ℕ => (2 : ℂ)) atTop (𝓝 z) := by
+    simpa only [Function.comp_def, show ∀ n : ℕ, 2*n % 2 = 0 by intro n; omega,
+      if_true, two_point_coefficients.1] using h.comp even
+  have ho : Tendsto (fun _ : ℕ => (0 : ℂ)) atTop (𝓝 z) := by
+    simpa only [Function.comp_def, show ∀ n : ℕ, (2*n+1) % 2 ≠ 0 by intro n; omega,
+      if_false, two_point_coefficients.2] using h.comp odd
+  have h2 : (2 : ℂ) = z := tendsto_nhds_unique tendsto_const_nhds he
+  have h0 : (0 : ℂ) = z := tendsto_nhds_unique tendsto_const_nhds ho
+  exact (by norm_num : (2 : ℂ) ≠ 0) (h2.trans h0.symm)
 
 end N37

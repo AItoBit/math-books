@@ -1,0 +1,14 @@
+Checked declarations: 12
+Source SHA256: 24e13d9193c4f1ff1a377240e4e715a35ba523b3593b1e7aa8b572178de60ea8
+'G39.value_left' depends on axioms: [propext]
+'G39.value_right' depends on axioms: [propext]
+'G39.value_le_left' depends on axioms: [propext]
+'G39.value_le_right' depends on axioms: [propext]
+'G39.tie_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G39.value_translate' depends on axioms: [propext, Quot.sound]
+'G39.tie_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G39.value_shift_coefficients' depends on axioms: [propext, Quot.sound]
+'G39.value_mono' depends on axioms: [propext]
+'G39.value_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G39.tie_parameter' depends on axioms: [propext]
+'G39.tie_decompose' depends on axioms: [propext, Quot.sound]

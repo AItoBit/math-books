@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Von Neumann Algebras and Rigidity</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Von Neumann Algebras and Rigidity</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#von-neumann-algebras-and-rigidity" id="toc-von-neumann-algebras-and-rigidity">Von Neumann Algebras and
+Rigidity</a></li>
+<li><a href="#commutants" id="toc-commutants">1. Commutants</a></li>
+<li><a href="#reversing-inclusions" id="toc-reversing-inclusions">2.
+Reversing inclusions</a></li>
+<li><a href="#the-double-commutant" id="toc-the-double-commutant">3. The
+double commutant</a></li>
+<li><a href="#commutative-algebras" id="toc-commutative-algebras">4.
+Commutative algebras</a></li>
+<li><a href="#projection-membership" id="toc-projection-membership">5.
+Projection membership</a></li>
+<li><a href="#idempotents" id="toc-idempotents">6. Idempotents</a></li>
+<li><a href="#a-maximal-abelian-criterion" id="toc-a-maximal-abelian-criterion">7. A maximal abelian
+criterion</a></li>
+<li><a href="#scope" id="toc-scope">8. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Analysis.VonNeumannAlgebra.Basic
+import Mathlib.Algebra.Star.StarProjection
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+open ContinuousLinearMap
+noncomputable section
+namespace N45</code></pre>
+<h1 id="von-neumann-algebras-and-rigidity">Von Neumann Algebras and
+Rigidity</h1>
+<p>A study edition on commutants and projections, 2026</p>
+<p>A concrete von Neumann algebra is a star subalgebra of bounded
+operators on a Hilbert space that equals its double commutant. The
+commutant records operators commuting with every element of the algebra.
+This edition develops elementary consequences of the double-commutant
+definition and a projection criterion. Rigidity of inclusions and
+actions remains outside the draft.</p>
+<pre class="lean"><code>variable {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H]
+variable (S T : VonNeumannAlgebra H)</code></pre>
+<h1 id="commutants">1. Commutants</h1>
+<p>An operator belongs to the commutant when it commutes with every
+element of the given algebra. Multiplication here is composition of
+bounded operators.</p>
+<p>Exercise 1. Unpack membership in the commutant.</p>
+<pre class="lean"><code>theorem mem_commutant (z : H →L[ℂ] H) :
+    z ∈ S.commutant ↔ ∀ g ∈ S, g*z = z*g :=
+  VonNeumannAlgebra.mem_commutant_iff</code></pre>
+<h1 id="reversing-inclusions">2. Reversing inclusions</h1>
+<p>A larger algebra imposes more commutation requirements. Every
+operator commuting with the larger algebra therefore commutes with the
+smaller one.</p>
+<p>Exercise 2. Prove antitonicity.</p>
+<pre class="lean"><code>theorem commutant_antitone (h : S ≤ T) : T.commutant ≤ S.commutant := by
+  intro z hz
+  apply (VonNeumannAlgebra.mem_commutant_iff).2
+  intro g hg
+  exact (VonNeumannAlgebra.mem_commutant_iff.mp hz) g (h hg)</code></pre>
+<h1 id="the-double-commutant">3. The double commutant</h1>
+<p>The defining condition says that taking the commutant twice recovers
+the original algebra. A third application therefore returns the first
+commutant.</p>
+<p>Exercise 3. Prove the triple-commutant identity.</p>
+<pre class="lean"><code>theorem double_commutant : S.commutant.commutant = S :=
+  VonNeumannAlgebra.commutant_commutant S
+
+theorem triple_commutant : S.commutant.commutant.commutant = S.commutant := by
+  rw [double_commutant]</code></pre>
+<h1 id="commutative-algebras">4. Commutative algebras</h1>
+<p>If all pairs of elements of an algebra commute, every element of the
+algebra lies in its commutant. This gives one direction of the equality
+that characterizes a maximal abelian von Neumann algebra.</p>
+<p>Exercise 4. Prove the inclusion.</p>
+<pre class="lean"><code>theorem abelian_le_commutant
+    (h : ∀ a ∈ S, ∀ b ∈ S, a*b=b*a) : S ≤ S.commutant := by
+  intro z hz
+  apply (VonNeumannAlgebra.mem_commutant_iff).2
+  intro g hg
+  exact h g hg z hz
+
+theorem commutant_eq_of_maximal
+    (h : ∀ a ∈ S, ∀ b ∈ S, a*b=b*a) (hm : S.commutant ≤ S) :
+    S.commutant = S :=
+  le_antisymm hm (abelian_le_commutant S h)</code></pre>
+<h1 id="projection-membership">5. Projection membership</h1>
+<p>For a self-adjoint idempotent, membership in the algebra can be
+tested through invariance of its range under all operators in the
+commutant. This formulation is useful for translating operator
+identities into statements about subspaces.</p>
+<p>Exercise 5. Apply the range-invariance criterion.</p>
+<pre class="lean"><code>theorem projection_membership {e : H →L[ℂ] H} (he : IsStarProjection e) :
+    e ∈ S ↔ ∀ y ∈ S.commutant, e.range ∈ Module.End.invtSubmodule y :=
+  VonNeumannAlgebra.IsStarProjection.mem_iff he S</code></pre>
+<h1 id="idempotents">6. Idempotents</h1>
+<p>For an idempotent without the self-adjointness assumption, both its
+range and kernel enter the criterion. This records the extra information
+needed for a general idempotent.</p>
+<p>Exercise 6. State the two invariance conditions.</p>
+<pre class="lean"><code>theorem idempotent_membership {e : H →L[ℂ] H} (he : IsIdempotentElem e) :
+    e ∈ S ↔ ∀ y ∈ S.commutant,
+      e.range ∈ Module.End.invtSubmodule y ∧
+      e.ker ∈ Module.End.invtSubmodule y :=
+  VonNeumannAlgebra.IsIdempotentElem.mem_iff he S</code></pre>
+<h1 id="a-maximal-abelian-criterion">7. A maximal abelian criterion</h1>
+<p>An abelian algebra equal to its commutant is maximal among abelian
+von Neumann algebras. Any larger abelian algebra commutes with the
+original one and must lie in its commutant.</p>
+<p>Exercise 7. Establish the maximality implication.</p>
+<pre class="lean"><code>theorem maximal_abelian
+    (he : S.commutant = S) (hle : S ≤ T)
+    (ht : ∀ a ∈ T, ∀ b ∈ T, a*b=b*a) : T = S := by
+  apply le_antisymm _ hle
+  intro z hz
+  rw [← he]
+  apply (VonNeumannAlgebra.mem_commutant_iff).2
+  intro g hg
+  exact ht g (hle hg) z hz</code></pre>
+<h1 id="scope">8. Scope</h1>
+<p>These arguments use the concrete double-commutant definition. The
+classification of factors and rigidity of embeddings require additional
+notions of trace, type and representation. They remain open in this
+study edition.</p>
+<pre class="lean"><code>end N45</code></pre>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Kinetic Theory</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Kinetic Theory</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#kinetic-theory" id="toc-kinetic-theory">Kinetic
+Theory</a></li>
+<li><a href="#velocities-and-moments" id="toc-velocities-and-moments">1.
+Velocities and moments</a></li>
+<li><a href="#a-collision" id="toc-a-collision">2. A collision</a></li>
+<li><a href="#momentum" id="toc-momentum">3. Momentum</a></li>
+<li><a href="#energy" id="toc-energy">4. Energy</a></li>
+<li><a href="#collision-invariants" id="toc-collision-invariants">5.
+Collision invariants</a></li>
+<li><a href="#combining-invariants" id="toc-combining-invariants">6.
+Combining invariants</a></li>
+<li><a href="#population-totals" id="toc-population-totals">7.
+Population totals</a></li>
+<li><a href="#local-collisions-and-global-totals" id="toc-local-collisions-and-global-totals">8. Local collisions and
+global totals</a></li>
+<li><a href="#repeated-collisions" id="toc-repeated-collisions">9.
+Repeated collisions</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace N31</code></pre>
+<h1 id="kinetic-theory">Kinetic Theory</h1>
+<p>Research study draft · 2026</p>
+<p>Kinetic models describe distributions of particle velocities. This
+draft treats finite populations and collision invariants in a simple
+integer velocity model. Continuous collision operators, entropy
+production and hydrodynamic limits need further development.</p>
+<h1 id="velocities-and-moments">1. Velocities and moments</h1>
+<p>In two dimensions a velocity has two components. Its squared speed
+gives twice the kinetic energy in units of unit mass.</p>
+<p>Exercise 1. Compute the squared speed of a 3–4 velocity.</p>
+<pre class="lean"><code>abbrev Vel := Int × Int
+def speedSq (v : Vel) : Int := v.1*v.1 + v.2*v.2
+theorem exercise_speed : speedSq (3,4) = 25 := by decide</code></pre>
+<h1 id="a-collision">2. A collision</h1>
+<p>Consider a collision that exchanges the horizontal components of two
+velocities. The vertical components stay with their original particles.
+This is one particular elastic collision.</p>
+<p>Exercise 2. Exchange the horizontal components.</p>
+<pre class="lean"><code>def collide (v w : Vel) : Vel × Vel := ((w.1,v.2), (v.1,w.2))
+theorem collide_twice (v w : Vel) :
+    collide (collide v w).1 (collide v w).2 = (v,w) := by
+  cases v
+  cases w
+  rfl
+theorem exercise_collision : collide (1,2) (3,4) = ((3,2),(1,4)) := rfl</code></pre>
+<h1 id="momentum">3. Momentum</h1>
+<p>The sum of the two velocities is the total momentum for equal unit
+masses. The collision preserves each component.</p>
+<p>Exercise 3. Check conservation of the horizontal component.</p>
+<pre class="lean"><code>def momentum (v w : Vel) : Vel := (v.1+w.1, v.2+w.2)
+theorem momentum_collision (v w : Vel) :
+    momentum (collide v w).1 (collide v w).2 = momentum v w := by
+  cases v
+  cases w
+  simp [momentum, collide, Int.add_comm]
+theorem exercise_momentum (v w : Vel) :
+    (momentum (collide v w).1 (collide v w).2).1 = (momentum v w).1 :=
+  congrArg Prod.fst (momentum_collision v w)</code></pre>
+<h1 id="energy">4. Energy</h1>
+<p>The squared speeds are also conserved in total, since exchanging one
+component merely exchanges two terms in their sum.</p>
+<p>Exercise 4. Verify the total energy of a collision.</p>
+<pre class="lean"><code>theorem energy_collision (v w : Vel) :
+    speedSq (collide v w).1 + speedSq (collide v w).2 =
+      speedSq v + speedSq w := by
+  simp [speedSq, collide] &lt;;&gt; omega
+theorem exercise_energy :
+    speedSq (collide (1,2) (3,4)).1 + speedSq (collide (1,2) (3,4)).2 = 30 := by
+  decide</code></pre>
+<h1 id="collision-invariants">5. Collision invariants</h1>
+<p>An observable is a collision invariant when its sum over the two
+particles is unchanged by the collision. Momentum components and squared
+speed give examples.</p>
+<p>Exercise 5. Establish the horizontal invariant.</p>
+<pre class="lean"><code>def Invariant (q : Vel → Int) : Prop :=
+  ∀ v w, q (collide v w).1 + q (collide v w).2 = q v + q w
+theorem speed_invariant : Invariant speedSq := energy_collision
+theorem horizontal_invariant : Invariant (fun v =&gt; v.1) :=
+  fun v w =&gt; congrArg Prod.fst (momentum_collision v w)
+theorem exercise_vertical : Invariant (fun v =&gt; v.2) :=
+  fun v w =&gt; congrArg Prod.snd (momentum_collision v w)</code></pre>
+<h1 id="combining-invariants">6. Combining invariants</h1>
+<p>Sums and scalar multiples of invariants remain invariant. This allows
+conserved quantities to be combined.</p>
+<p>Exercise 6. A constant observable is invariant.</p>
+<pre class="lean"><code>theorem invariant_const (k : Int) : Invariant (fun _ =&gt; k) :=
+  fun _ _ =&gt; rfl
+theorem invariant_add (a b : Vel → Int) (ha : Invariant a) (hb : Invariant b) :
+    Invariant (fun v =&gt; a v + b v) := by
+  intro v w
+  have x := ha v w
+  have y := hb v w
+  simp only at *
+  omega
+theorem exercise_sum_invariant :
+    Invariant (fun v =&gt; speedSq v + v.1) :=
+  invariant_add _ _ speed_invariant horizontal_invariant</code></pre>
+<h1 id="population-totals">7. Population totals</h1>
+<p>A finite population is a list of velocities. The total of an
+observable counts each particle once, including repeated velocities.</p>
+<p>Exercise 7. Sum the squared speeds of two particles.</p>
+<pre class="lean"><code>def aggregate (q : Vel → Int) : List Vel → Int
+  | [] =&gt; 0
+  | v :: vs =&gt; q v + aggregate q vs
+theorem exercise_aggregate : aggregate speedSq [(1,0),(0,2)] = 5 := by decide
+
+theorem aggregate_append (q : Vel → Int) (vs ws : List Vel) :
+    aggregate q (vs ++ ws) = aggregate q vs + aggregate q ws := by
+  induction vs with
+  | nil =&gt; simp [aggregate]
+  | cons v vs ih =&gt;
+    simp only [List.cons_append, aggregate, ih]
+    omega</code></pre>
+<h1 id="local-collisions-and-global-totals">8. Local collisions and
+global totals</h1>
+<p>Replacing two particles inside a population preserves every collision
+invariant. The particles outside the pair are unchanged.</p>
+<p>Exercise 8. Check a collision at the front of a population.</p>
+<pre class="lean"><code>theorem collision_total (q : Vel → Int) (h : Invariant q)
+    (v w : Vel) (tail : List Vel) :
+    aggregate q ((collide v w).1 :: (collide v w).2 :: tail) =
+      aggregate q (v :: w :: tail) := by
+  simp only [aggregate]
+  have e := h v w
+  omega
+
+theorem collision_in_context (q : Vel → Int) (h : Invariant q)
+    (pre post : List Vel) (v w : Vel) :
+    aggregate q (pre ++ (collide v w).1 :: (collide v w).2 :: post) =
+      aggregate q (pre ++ v :: w :: post) := by
+  rw [aggregate_append, aggregate_append, collision_total q h]</code></pre>
+<h1 id="repeated-collisions">9. Repeated collisions</h1>
+<p>A sequence of pair replacements preserves the same total at every
+step. The proof uses transitivity of equality.</p>
+<p>Exercise 9. Two collisions at the same pair restore the
+population.</p>
+<pre class="lean"><code>theorem exercise_pair (v w : Vel) (tail : List Vel) :
+    (collide (collide v w).1 (collide v w).2).1 ::
+      (collide (collide v w).1 (collide v w).2).2 :: tail = v :: w :: tail := by
+  rw [collide_twice]
+
+theorem two_collisions (q : Vel → Int) (h : Invariant q)
+    (a b c d : Vel) (tail : List Vel) :
+    aggregate q ((collide a b).1 :: (collide a b).2 ::
+      (collide c d).1 :: (collide c d).2 :: tail) =
+      aggregate q (a :: b :: c :: d :: tail) := by
+  simp only [aggregate]
+  have e := h a b
+  have f := h c d
+  omega</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>This collision rule illustrates conservation in a finite model.
+General elastic scattering admits more directions and continuous
+velocity distributions. A kinetic equation requires a collision kernel
+and a treatment of entropy.</p>
+<p>Exercise 10. The total squared speed is unchanged by a pair
+replacement.</p>
+<pre class="lean"><code>theorem exercise_population_energy (v w : Vel) (tail : List Vel) :
+    aggregate speedSq ((collide v w).1 :: (collide v w).2 :: tail) =
+      aggregate speedSq (v :: w :: tail) :=
+  collision_total speedSq speed_invariant v w tail
+
+end N31</code></pre>
+</body>
+</html>

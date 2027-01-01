@@ -2,7 +2,7 @@
 
 [PDF](N38.pdf) · [EPUB](N38.epub) · [Verso source](N38.lean) · [HTML](N38.html) · [Proof index](proofs.md)
 
-English research study draft with 16 chapters, 21 checked declarations and 18 PDF pages. The study verifies a rational Painlevé II solution and an explicit scalar Laurent jump. New sections establish reflection of Painlevé II solutions and subtraction of jump data. General isomonodromy remains open. The catalogue target is 400 pages. Independent review remains open.
+English research study draft with 17 chapters, 22 checked declarations and 19 PDF pages. The study verifies a rational Painlevé II solution and an explicit scalar Laurent jump. New sections establish reflection of Painlevé II solutions and subtraction of jump data. General isomonodromy remains open. The catalogue target is 400 pages. Independent review remains open.
 
 ## Rebuild
 

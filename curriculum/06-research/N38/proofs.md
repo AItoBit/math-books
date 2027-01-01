@@ -19,7 +19,8 @@
 | N38.common_difference | [L246](N38.lean#L246) |
 | N38.jump_at_one | [L262](N38.lean#L262) |
 | N38.jump_at_neg_one | [L265](N38.lean#L265) |
-| N38.reflect_solution | [L279](N38.lean#L279) |
-| N38.reflected_rational | [L295](N38.lean#L295) |
-| N38.jump_sub | [L308](N38.lean#L308) |
-| N38.recover_inside | [L327](N38.lean#L327) |
+| N38.zero_jump | [L281](N38.lean#L281) |
+| N38.reflect_solution | [L295](N38.lean#L295) |
+| N38.reflected_rational | [L311](N38.lean#L311) |
+| N38.jump_sub | [L324](N38.lean#L324) |
+| N38.recover_inside | [L343](N38.lean#L343) |

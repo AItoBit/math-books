@@ -1,5 +1,6 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Tactic
+import Mathlib.Analysis.SpecialFunctions.Exp
 
 set_option warningAsError true
 set_option linter.unusedSimpArgs false
@@ -264,5 +265,112 @@ theorem mean_tail {ι : Type*} [Fintype ι] (w f : ι → ℝ) (r : ℝ)
     tailWeight w (fun i => (f i - avg w f)^2) (r^2) ≤
       deviation w f (avg w f) / r^2 :=
   chebyshev w f (avg w f) r hw hr
+
+
+/-!
+# 11. Exponential Markov bounds
+
+A stronger tail estimate uses the exponential of a variable.
+For positive lambda, the event that the variable exceeds a
+threshold is unchanged by exponentiation after multiplication
+by lambda. The transformed variable is nonnegative.
+
+Exercise 11. Bound the tail using the exponential moment.
+-/
+theorem exponential_markov {ι : Type*} [Fintype ι] (w f : ι → ℝ)
+    (r l : ℝ) (hw : ∀ i, 0 ≤ w i) (hl : 0 < l) :
+    tailWeight w f r ≤ avg w (fun i => Real.exp (l*f i)) / Real.exp (l*r) := by
+  classical
+  apply (le_div_iff₀ (Real.exp_pos _)).2
+  unfold tailWeight avg
+  rw [Finset.sum_mul]
+  apply Finset.sum_le_sum
+  intro i _
+  split_ifs with h
+  · exact mul_le_mul_of_nonneg_left
+      (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left h (le_of_lt hl))) (hw i)
+  · simpa using mul_nonneg (hw i) (le_of_lt (Real.exp_pos (l*f i)))
+
+/-!
+# 12. Chernoff's method
+
+An exponential moment bound can be substituted into the
+previous inequality. The parameter is free and can be chosen
+to minimize the exponent. The resulting estimate applies to
+unnormalized weights as well.
+
+Exercise 12. Substitute a bound on the moment generating function.
+-/
+theorem chernoff {ι : Type*} [Fintype ι] (w f : ι → ℝ)
+    (r l c : ℝ) (hw : ∀ i, 0 ≤ w i) (hl : 0 < l)
+    (hm : avg w (fun i => Real.exp (l*f i)) ≤ Real.exp (c*l^2/2)) :
+    tailWeight w f r ≤ Real.exp (c*l^2/2-l*r) := by
+  calc
+    tailWeight w f r ≤ avg w (fun i => Real.exp (l*f i)) / Real.exp (l*r) :=
+      exponential_markov w f r l hw hl
+    _ ≤ Real.exp (c*l^2/2) / Real.exp (l*r) :=
+      div_le_div_of_nonneg_right hm (le_of_lt (Real.exp_pos _))
+    _ = _ := (Real.exp_sub _ _).symm
+
+/-!
+# 13. A quadratic moment bound
+
+If the exponential moment is bounded by the Gaussian
+expression with variance parameter c, the choice lambda = r/c
+gives a Gaussian tail. The parameter c must be positive
+and the threshold must be positive for this choice.
+
+Exercise 13. Optimize the quadratic exponent.
+-/
+theorem quadratic_exponent (r c : ℝ) (hc : 0 < c) :
+    c*(r/c)^2/2-(r/c)*r = -(r^2)/(2*c) := by
+  field_simp [ne_of_gt hc] <;> ring
+
+theorem subgaussian_tail {ι : Type*} [Fintype ι] (w f : ι → ℝ)
+    (r c : ℝ) (hw : ∀ i, 0 ≤ w i) (hr : 0 < r) (hc : 0 < c)
+    (hm : ∀ l : ℝ, 0 < l → avg w (fun i => Real.exp (l*f i)) ≤ Real.exp (c*l^2/2)) :
+    tailWeight w f r ≤ Real.exp (-(r^2)/(2*c)) := by
+  have h := chernoff w f r (r/c) c hw (div_pos hr hc) (hm _ (div_pos hr hc))
+  rw [quadratic_exponent r c hc] at h
+  exact h
+
+/-!
+# 14. Two-sided estimates
+
+Apply the one-sided estimate to a variable and its negative.
+The two events may be combined by a union bound. The
+following result proves the algebraic step for their weights.
+
+Exercise 14. Bound a union by the sum of its weights.
+-/
+def unionWeight {ι : Type*} [Fintype ι] (w f g : ι → ℝ) (r : ℝ) : ℝ := by
+  classical
+  exact ∑ i, if r ≤ f i ∨ r ≤ g i then w i else 0
+
+theorem union_bound {ι : Type*} [Fintype ι] (w f g : ι → ℝ)
+    (r : ℝ) (hw : ∀ i, 0 ≤ w i) :
+    unionWeight w f g r ≤ tailWeight w f r + tailWeight w g r := by
+  classical
+  unfold unionWeight tailWeight
+  rw [← Finset.sum_add_distrib]
+  apply Finset.sum_le_sum
+  intro i _
+  by_cases hf : r ≤ f i
+  · by_cases hg : r ≤ g i
+    · simp [hf, hg, hw i]
+    · simp [hf, hg]
+  · by_cases hg : r ≤ g i
+    · simp [hf, hg]
+    · simp [hf, hg]
+
+theorem two_sided_tail {ι : Type*} [Fintype ι] (w f : ι → ℝ)
+    (r c : ℝ) (hw : ∀ i, 0 ≤ w i) (hr : 0 < r) (hc : 0 < c)
+    (hp : ∀ l : ℝ, 0 < l → avg w (fun i => Real.exp (l*f i)) ≤ Real.exp (c*l^2/2))
+    (hn : ∀ l : ℝ, 0 < l → avg w (fun i => Real.exp (l*(-f i))) ≤ Real.exp (c*l^2/2)) :
+    unionWeight w f (fun i => -f i) r ≤ 2*Real.exp (-(r^2)/(2*c)) := by
+  have h := union_bound w f (fun i => -f i) r hw
+  have h₁ := subgaussian_tail w f r c hw hr hc hp
+  have h₂ := subgaussian_tail w (fun i => -f i) r c hw hr hc hn
+  linarith
 
 end N46

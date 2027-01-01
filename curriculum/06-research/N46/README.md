@@ -2,7 +2,7 @@
 
 [PDF](N46.pdf) · [EPUB](N46.epub) · [Verso source](N46.lean) · [HTML](N46.html) · [Proof index](proofs.md)
 
-English research study draft with 10 chapters, 20 checked declarations and 12 PDF pages. A study draft on finite concentration and radial moment estimates. The catalogue target is 400 pages. Independent review remains open.
+English research study draft with 14 chapters, 26 checked declarations and 16 PDF pages. A study draft on finite concentration, radial moments and Chernoff bounds. The catalogue target is 400 pages. Independent review remains open.
 
 ## Rebuild
 

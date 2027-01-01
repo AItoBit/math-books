@@ -16,7 +16,11 @@
 | N51.average_residual | [L189](N51.lean#L189) |
 | N51.invariant_iff_average | [L206](N51.lean#L206) |
 | N51.invariant_approximation | [L229](N51.lean#L229) |
-| N51.mean_add | [L248](N51.lean#L248) |
-| N51.mean_smul | [L252](N51.lean#L252) |
-| N51.mean_translate_right | [L266](N51.lean#L266) |
-| N51.finite_test_approximation | [L287](N51.lean#L287) |
+| N51.mean_add | [L254](N51.lean#L254) |
+| N51.mean_scale | [L259](N51.lean#L259) |
+| N51.mean_smul | [L266](N51.lean#L266) |
+| N51.mean_translate_right | [L279](N51.lean#L279) |
+| N51.finite_test_approximation | [L300](N51.lean#L300) |
+| N51.mean_le | [L326](N51.lean#L326) |
+| N51.abs_mean_le | [L337](N51.lean#L337) |
+| N51.mean_bound | [L343](N51.lean#L343) |

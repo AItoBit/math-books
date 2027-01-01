@@ -6,11 +6,18 @@ import os
 import re
 import subprocess
 import tempfile
+import sys
 
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 SOURCE = Path("N51.lean")
 source = SOURCE.read_text(encoding="utf-8")
+repo = ROOT.parents[2]
+sys.path.insert(0, str(repo / "tools"))
+from audit_research_changes import check_reports
+
+if SOURCE.read_bytes() != (repo / "MathBooks" / "Research" / SOURCE).read_bytes():
+    raise ValueError("The study copy and the Verso source differ")
 env = dict(os.environ, ELAN_TOOLCHAIN=(ROOT.parents[2] / "lean-toolchain").read_text(encoding="utf-8").strip())
 def run(args, **kw):
     return subprocess.run(args, check=True, text=True, env=env, **kw)
@@ -30,15 +37,7 @@ with tempfile.TemporaryDirectory() as temp:
     audit = Path(temp) / "Audit.lean"
     audit.write_text(source + "\n" + "\n".join("#print axioms " + n for n, _ in names), encoding="utf-8")
     out = run(["lean", str(audit)], capture_output=True).stdout
-    if "error:" in out or "warning:" in out:
-        raise RuntimeError(out)
-    for line in out.splitlines():
-        if "depends on axioms:" in line:
-            axioms = re.findall(r"[\w.]+", line.split("depends on axioms:", 1)[1])
-            if set(axioms) - {"propext", "Classical.choice", "Quot.sound"}:
-                raise RuntimeError(line)
-    if len(out.splitlines()) != len(names):
-        raise RuntimeError("Unexpected axiom report length")
+    check_reports([name for name, _ in names], out)
 digest = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
 Path("axioms.txt").write_text(f"Checked declarations: {len(names)}\nSource SHA256: {digest}\n" + out, encoding="utf-8")
 Path("proofs.md").write_text("# N51 · Proof index\n\n| Declaration | Source line |\n| --- | ---: |\n" +
@@ -53,7 +52,19 @@ for i, block in enumerate(re.split(r"/-!\s*(.*?)\s*-/", source, flags=re.S)):
     else:
         parts.append("```lean\n" + block.strip() + "\n```")
 Path("N51.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
-Path("style.css").write_text("@page {size:A4; margin:22mm 21mm; @bottom-center {content:counter(page);font:9pt sans-serif;color:#42636b}}\nbody {font:11pt/1.48 'DejaVu Serif',serif;color:#17323c}\nh1,h2 {font-family:'DejaVu Sans',sans-serif;color:#175a60;line-height:1.2}\nh1 {break-before:page;font-size:19pt} h2 {font-size:14pt;break-after:avoid}\npre {font:8pt/1.35 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f3;padding:8pt}\n", encoding="utf-8")
+Path("style.css").write_text("""
+@page { size: A4; margin: 22mm 21mm 22mm;
+  @bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-after: avoid; margin: 1.45em 0 .45em; font-size: 18pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p, pre { orphans: 3; widows: 3; }
+p { margin: .55em 0; }
+pre { font: 8.6pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+ overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+""", encoding="utf-8")
 common = ["pandoc", "N51.md", "--standalone", "--toc", "--metadata", "title=Amenability and Property (T)",
           "--metadata", "lang=en", "--metadata", "author=AItoBit Mathematics Series",
           "--no-highlight"]

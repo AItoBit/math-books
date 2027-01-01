@@ -22,11 +22,18 @@ vertical-align: middle;
 }
 .display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
-  <style type="text/css">@page {size:A4; margin:22mm 21mm; @bottom-center {content:counter(page);font:9pt sans-serif;color:#42636b}}
-body {font:11pt/1.48 'DejaVu Serif',serif;color:#17323c}
-h1,h2 {font-family:'DejaVu Sans',sans-serif;color:#175a60;line-height:1.2}
-h1 {break-before:page;font-size:19pt} h2 {font-size:14pt;break-after:avoid}
-pre {font:8pt/1.35 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f3;padding:8pt}
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-after: avoid; margin: 1.45em 0 .45em; font-size: 18pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p, pre { orphans: 3; widows: 3; }
+p { margin: .55em 0; }
+pre { font: 8.6pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -62,7 +69,9 @@ linear</a></li>
 invariance</a></li>
 <li><a href="#a-finite-test-set-for-invariant-approximation" id="toc-a-finite-test-set-for-invariant-approximation">12. A finite test
 set for invariant approximation</a></li>
-<li><a href="#scope" id="toc-scope">13. Scope</a></li>
+<li><a href="#bounds-for-the-mean" id="toc-bounds-for-the-mean">13.
+Bounds for the mean</a></li>
+<li><a href="#scope" id="toc-scope">14. Scope</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Normed.Module.Basic
@@ -256,15 +265,28 @@ triangle inequality.</p>
 Together with positivity, normalization and translation invariance,
 these identities give the finite-group invariant mean.</p>
 <p>Exercise 10. Prove the linearity identities.</p>
-<p>Solution. Distribute the finite sum and factor out the scalar.</p>
+<p>Solution. Distribute the sum over f and h, and distribute the
+normalizing factor over the resulting two sums. For scaling, pull the
+common factor out of the sum and commute it past the reciprocal
+cardinality. In the function space the value of c acting on f at g is c
+times f evaluated at g, so the scalar-action statement is the same
+identity written in module notation. Neither calculation uses the group
+operation.</p>
 <pre class="lean"><code>omit [Group G] in
-theorem mean_add (f h : G → ℝ) : mean (f+h) = mean f + mean h := by
-  simp only [mean, Pi.add_apply, Finset.sum_add_distrib, mul_add]
+theorem mean_add (f h : G → ℝ) :
+    mean (fun g =&gt; f g + h g) = mean f + mean h := by
+  simp [mean, Finset.sum_add_distrib, mul_add]
 
 omit [Group G] in
-theorem mean_smul (c : ℝ) (f : G → ℝ) : mean (c • f) = c * mean f := by
-  simp only [mean, Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum]
-  ring</code></pre>
+theorem mean_scale (a : ℝ) (f : G → ℝ) :
+    mean (fun g =&gt; a * f g) = a * mean f := by
+  unfold mean
+  rw [← Finset.mul_sum]
+  ring
+
+omit [Group G] in
+theorem mean_smul (c : ℝ) (f : G → ℝ) : mean (c • f) = c * mean f :=
+  mean_scale c f</code></pre>
 <h1 id="right-invariance">11. Right invariance</h1>
 <p>Right multiplication also permutes the elements of a finite group.
 Consequently the uniform mean is invariant on both sides.</p>
@@ -293,7 +315,40 @@ displacement norms.</p>
   apply invariant_approximation ρ x ε
   intro g
   exact hx g (Finset.mem_univ g)</code></pre>
-<h1 id="scope">13. Scope</h1>
+<h1 id="bounds-for-the-mean">13. Bounds for the mean</h1>
+<p>A pointwise upper bound passes to the mean. Applying this to absolute
+values gives a bound for the signed mean as well.</p>
+<p>Exercise 13. Prove that any pointwise upper bound passes to the mean.
+Control the absolute mean by the mean of absolute values, and deduce an
+estimate from a uniform bound on the absolute readings.</p>
+<p>Solution. First average the nonnegative function a minus f. Linearity
+identifies its mean with a minus the mean of f. Next apply the triangle
+inequality to the sum of f and multiply by the positive reciprocal of
+the group size. This bounds the absolute mean by the mean of the
+absolute values, to which the first argument applies. Cancellation can
+be strict. The readings 1 and −1 have mean zero, while both absolute
+readings equal one.</p>
+<pre class="lean"><code>theorem mean_le (f : G → ℝ) (a : ℝ) (h : ∀ g, f g ≤ a) : mean f ≤ a := by
+  have hn := mean_nonnegative (fun g =&gt; a - f g) (fun g =&gt; sub_nonneg.mpr (h g))
+  have he : mean (fun g =&gt; a - f g) = a - mean f := by
+    have eq : (fun g =&gt; a - f g) = (fun g =&gt; a + (-1) * f g) := by
+      funext g
+      ring
+    rw [eq, mean_add, mean_constant, mean_scale]
+    ring
+  rw [he] at hn
+  linarith
+
+theorem abs_mean_le (f : G → ℝ) : |mean f| ≤ mean (fun g =&gt; |f g|) := by
+  unfold mean
+  rw [abs_mul, abs_of_nonneg (inv_nonneg.mpr (le_of_lt (card_positive (G := G))))]
+  exact mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs _ _)
+    (inv_nonneg.mpr (le_of_lt (card_positive (G := G))))
+
+theorem mean_bound (f : G → ℝ) (a : ℝ) (h : ∀ g, |f g| ≤ a) :
+    |mean f| ≤ a :=
+  (abs_mean_le f).trans (mean_le _ a h)</code></pre>
+<h1 id="scope">14. Scope</h1>
 <p>For a finite group the whole group is a test set. The infinite case
 requires a fixed finite or compact test set controlling all unitary
 representations. The finite average does not by itself establish this

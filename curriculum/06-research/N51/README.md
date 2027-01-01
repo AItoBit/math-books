@@ -2,7 +2,7 @@
 
 [PDF](N51.pdf) · [EPUB](N51.epub) · [Verso source](N51.lean) · [HTML](N51.html) · [Proof index](proofs.md)
 
-English research study draft with 13 chapters, 18 checked declarations and 15 PDF pages. The catalogue target is 350 pages. The new chapters prove linearity and describe the kernel and range of finite-group averaging. Infinite-group property (T) remains pending.
+English research study draft with 14 chapters, 22 checked declarations and 8 PDF pages. The catalogue target is 350 pages. The finite-group study covers left and right invariance, scalar mean bounds, the projection onto invariant vectors, and uniform test-set estimates. Infinite-group property (T) remains open.
 
 ## Rebuild
 

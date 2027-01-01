@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Black Hole Stability</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Black Hole Stability</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#black-hole-stability" id="toc-black-hole-stability">Black
+Hole Stability</a></li>
+<li><a href="#radial-parameters" id="toc-radial-parameters">1. Radial
+parameters</a></li>
+<li><a href="#angular-modes" id="toc-angular-modes">2. Angular
+modes</a></li>
+<li><a href="#comparing-radii" id="toc-comparing-radii">3. Comparing
+radii</a></li>
+<li><a href="#the-angular-contribution" id="toc-the-angular-contribution">4. The angular contribution</a></li>
+<li><a href="#positive-numerator" id="toc-positive-numerator">5.
+Positive numerator</a></li>
+<li><a href="#the-horizon-factor" id="toc-the-horizon-factor">6. The
+horizon factor</a></li>
+<li><a href="#the-cleared-potential" id="toc-the-cleared-potential">7.
+The cleared potential</a></li>
+<li><a href="#at-the-horizon" id="toc-at-the-horizon">8. At the
+horizon</a></li>
+<li><a href="#comparing-modes" id="toc-comparing-modes">9. Comparing
+modes</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+import Lean
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace C40</code></pre>
+<h1 id="black-hole-stability">Black Hole Stability</h1>
+<p>Research study draft · 2026</p>
+<p>The axial Regge–Wheeler potential for a Schwarzschild black hole has
+a nonnegative numerator outside the horizon for angular modes of degree
+at least two. This draft proves the corresponding integer inequalities
+after clearing positive denominators. A stability theorem needs
+evolution estimates and control of continuous fields, which remain to be
+developed.</p>
+<h1 id="radial-parameters">1. Radial parameters</h1>
+<p>Let M be a mass parameter and r a radius. The exterior condition in
+this model is r greater than twice M.</p>
+<p>Exercise 1. Check an exterior radius.</p>
+<pre class="lean"><code>def Exterior (m r : Nat) : Prop := 2*m &lt; r
+theorem exercise_exterior : Exterior 3 7 := by unfold Exterior; decide
+theorem exterior_radius {m r : Nat} (h : Exterior m r) : 0 &lt; r := by
+  unfold Exterior at h
+  omega</code></pre>
+<h1 id="angular-modes">2. Angular modes</h1>
+<p>The angular factor for a mode of degree l is l times l+1. For the
+axial gravitational modes considered here l is at least two.</p>
+<p>Exercise 2. Compute the factor for degree two.</p>
+<pre class="lean"><code>def angular (l : Nat) : Nat := l*(l+1)
+theorem angular_lower {l : Nat} (h : 2 ≤ l) : 6 ≤ angular l := by
+  exact Nat.mul_le_mul h (Nat.add_le_add_right h 1)
+theorem exercise_angular : angular 2 = 6 := by decide</code></pre>
+<h1 id="comparing-radii">3. Comparing radii</h1>
+<p>An exterior radius exceeds the mass parameter. Multiplication by a
+positive coefficient preserves the strict comparison.</p>
+<p>Exercise 3. Compare the scaled radius and mass.</p>
+<pre class="lean"><code>theorem exterior_mass {m r : Nat} (h : Exterior m r) : m &lt; r := by
+  unfold Exterior at h
+  omega
+theorem scaled_exterior {m r : Nat} (h : Exterior m r) : 6*m &lt; 6*r :=
+  Nat.mul_lt_mul_of_pos_left (exterior_mass h) (by decide)
+theorem exercise_scaled : 6*3 &lt; 6*7 := by decide</code></pre>
+<h1 id="the-angular-contribution">4. The angular contribution</h1>
+<p>The angular factor times the radius dominates six times the radius
+for the modes under consideration.</p>
+<p>Exercise 4. Bound the degree-three contribution.</p>
+<pre class="lean"><code>theorem angular_radius {l r : Nat} (h : 2 ≤ l) :
+    6*r ≤ angular l*r := Nat.mul_le_mul_right r (angular_lower h)
+theorem exercise_radius : 6*7 ≤ angular 3*7 := by decide</code></pre>
+<h1 id="positive-numerator">5. Positive numerator</h1>
+<p>The second factor in the cleared potential is the angular
+contribution minus six times the mass. It is strictly positive in the
+exterior region.</p>
+<p>Exercise 5. Establish positivity of the second factor.</p>
+<pre class="lean"><code>theorem radial_positive {m r l : Nat} (hr : Exterior m r) (hl : 2 ≤ l) :
+    0 &lt; angular l*r - 6*m := by
+  have a := scaled_exterior hr
+  have b := angular_radius (r := r) hl
+  omega
+theorem exercise_radial : 0 &lt; angular 2*7 - 6*3 :=
+  radial_positive (m := 3) (r := 7) (l := 2) (by unfold Exterior; decide) (by decide)</code></pre>
+<h1 id="the-horizon-factor">6. The horizon factor</h1>
+<p>The first factor in the cleared potential is r minus twice the mass.
+It is positive outside the horizon.</p>
+<p>Exercise 6. Compute the factor at an exterior radius.</p>
+<pre class="lean"><code>theorem horizon_positive {m r : Nat} (h : Exterior m r) : 0 &lt; r-2*m := by
+  unfold Exterior at h
+  omega
+theorem exercise_horizon : 0 &lt; 7-2*3 := horizon_positive (m := 3) (by unfold Exterior; decide)</code></pre>
+<h1 id="the-cleared-potential">7. The cleared potential</h1>
+<p>The potential multiplied by r to the fourth power has the product
+below as its numerator. Both factors are positive in the stated exterior
+regime.</p>
+<p>Exercise 7. Prove strict positivity.</p>
+<pre class="lean"><code>def numerator (m r l : Nat) : Nat := (r-2*m)*(angular l*r-6*m)
+theorem numerator_positive {m r l : Nat} (hr : Exterior m r) (hl : 2 ≤ l) :
+    0 &lt; numerator m r l :=
+  Nat.mul_pos (horizon_positive hr) (radial_positive hr hl)
+theorem exercise_numerator : numerator 3 7 2 = 24 := by decide</code></pre>
+<h1 id="at-the-horizon">8. At the horizon</h1>
+<p>The first factor vanishes at the horizon. The cleared potential
+therefore vanishes independently of the angular degree.</p>
+<p>Exercise 8. Evaluate the numerator at r=2M.</p>
+<pre class="lean"><code>theorem numerator_horizon (m l : Nat) : numerator m (2*m) l = 0 := by
+  simp [numerator]
+theorem exercise_horizon_zero : numerator 4 8 3 = 0 := numerator_horizon 4 3</code></pre>
+<h1 id="comparing-modes">9. Comparing modes</h1>
+<p>Increasing the angular degree increases the angular factor. At a
+fixed exterior radius this also increases the cleared potential
+numerator.</p>
+<p>Exercise 9. Compare two angular factors.</p>
+<pre class="lean"><code>theorem angular_mono {l k : Nat} (h : l ≤ k) : angular l ≤ angular k :=
+  Nat.mul_le_mul h (Nat.add_le_add_right h 1)
+theorem numerator_mono {m r l k : Nat} (h : l ≤ k) :
+    numerator m r l ≤ numerator m r k := by
+  unfold numerator
+  exact Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
+    (Nat.mul_le_mul_right r (angular_mono h)) _)
+theorem exercise_modes (m r : Nat) : numerator m r 2 ≤ numerator m r 3 :=
+  numerator_mono (by decide)</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>Positivity of a potential is one ingredient in an energy argument.
+The full black-hole stability problem includes geometric gauge choices,
+coupled equations and decay estimates.</p>
+<p>Exercise 10. Apply strict positivity to any exterior mode.</p>
+<pre class="lean"><code>theorem exercise_positive (m r l : Nat) (hr : Exterior m r) (hl : 2 ≤ l) :
+    0 &lt; numerator m r l := numerator_positive hr hl
+
+end C40</code></pre>
+</body>
+</html>

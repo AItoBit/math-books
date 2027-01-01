@@ -1,0 +1,24 @@
+Checked declarations: 22
+Source SHA256: 02cdca786f751a36644b79aef63a2a2c8df423c87ef9039a06811f5d24ca8ff7
+'N34.edge_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N34.exercise_edge' does not depend on any axioms
+'N34.edge_constant' depends on axioms: [propext]
+'N34.square_nonnegative' depends on axioms: [propext, Quot.sound]
+'N34.edge_nonnegative' depends on axioms: [propext, Quot.sound]
+'N34.exercise_positive' depends on axioms: [propext, Quot.sound]
+'N34.exercise_path' does not depend on any axioms
+'N34.exercise_harmonic' does not depend on any axioms
+'N34.harmonic_unique' depends on axioms: [propext, Quot.sound]
+'N34.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N34.exercise_variation' does not depend on any axioms
+'N34.harmonic_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N34.harmonic_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N34.exercise_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N34.square_zero' depends on axioms: [propext]
+'N34.minimizer_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N34.exercise_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N34.energy_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N34.exercise_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N34.midpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N34.exercise_midpoint' does not depend on any axioms
+'N34.exercise_harmonic_min' depends on axioms: [propext, Classical.choice, Quot.sound]

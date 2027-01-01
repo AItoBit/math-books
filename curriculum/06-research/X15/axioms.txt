@@ -1,0 +1,24 @@
+Checked declarations: 22
+Source SHA256: faf3baf9cf17c64504855332b5d3d759a4880af44ec9a04d8de9f2e4d9121528
+'X15.exercise_mon' does not depend on any axioms
+'X15.exercise_act' does not depend on any axioms
+'X15.act_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X15.act_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X15.exercise_two' does not depend on any axioms
+'X15.witt_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X15.exercise_bracket' does not depend on any axioms
+'X15.exponent_swap' depends on axioms: [propext, Quot.sound]
+'X15.act_sum_exp' depends on axioms: [propext, Quot.sound]
+'X15.exercise_exp' does not depend on any axioms
+'X15.bracket_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X15.bracket_self' depends on axioms: [propext]
+'X15.exercise_reverse' does not depend on any axioms
+'X15.degree_action' depends on axioms: [propext]
+'X15.degree_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X15.exercise_degree' does not depend on any axioms
+'X15.jacobi_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X15.exercise_jacobi' does not depend on any axioms
+'X15.degree_shift' does not depend on any axioms
+'X15.degree_two_steps' depends on axioms: [propext, Quot.sound]
+'X15.exercise_negative' does not depend on any axioms
+'X15.exercise_witt' depends on axioms: [propext, Classical.choice, Quot.sound]

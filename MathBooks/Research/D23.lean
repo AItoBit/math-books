@@ -68,7 +68,7 @@ theorem exercise_incidence :
 A rectangular table of counts can be summed in either order. The
 proof separates its first row and then uses additivity of sums.
 
-Exercise 2. Rows [1,2] and [3,4] contribute ten.
+Exercise 2. Rows `[1,2]` and `[3,4]` contribute ten.
 -/
 theorem sum_swap {α β : Type} (f : α → β → Nat) (xs : List α) (ys : List β) :
     sumBy (fun x => sumBy (f x) ys) xs =
@@ -198,7 +198,7 @@ A listed root gives an exact vanishing certificate. If a point
 is absent from the root list, the evaluation is nonzero.
 The equivalence is useful when checking a constructed polynomial.
 
-Exercise 7. The list [0,2,4] certifies a root at two.
+Exercise 7. The list `[0,2,4]` certifies a root at two.
 -/
 theorem listed_root (rs : List Int) (x : Int) (h : x ∈ rs) :
     factors rs x = 0 := (factors_zero rs x).mpr h

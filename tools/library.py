@@ -216,6 +216,21 @@ def study_companions():
          "GroupsStudy2026", "GroupsStudy2026"),
     ]
     cards = []
+    book = "finite-groups-2026/"
+    cards.append(study_card("Finite Groups through Actions", book, book + "FiniteGroupsBook2026.pdf",
+                            book + "FiniteGroupsBook2026.epub",
+                            "../MathBooks/FiniteGroupsBook2026/",
+                            f"{REPO}/blob/main/MathBooks/FiniteGroupsBook2026.lean"))
+    for code, title in (
+        ("A1", "Linear Algebra"), ("A2", "Advanced Linear Algebra"), ("A3", "Groups"),
+        ("A4", "Rings"), ("A5", "Galois Theory"), ("A6", "Modules"),
+        ("A7", "Commutative Algebra"), ("A8", "Representations of Finite Groups"),
+        ("A9", "Lie Algebras"), ("A10", "Homological Algebra"),
+    ):
+        base = f"formal-algebra-2026/{code}/"
+        cards.append(study_card(title + " · formal edition", base, base + code + "-formal.pdf",
+                                base + code + "-formal.epub", f"../FormalAlgebra/{code}/",
+                                f"{REPO}/blob/main/FormalAlgebra/{code}.lean"))
     for title, reader, file, verso, source in entries:
         cards.append(study_card(title, reader, reader + file + ".pdf", reader + file + ".epub",
                                 f"../MathBooks/{verso}/", f"{REPO}/blob/main/MathBooks/{source}.lean"))

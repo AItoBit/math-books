@@ -1,12 +1,12 @@
 volume,title,source_version,source_pages,status,repository_shelf
-A1,Linear Algebra,0.1.93,629,selective companion,library/04-undergraduate/algebra/A1/
-A2,Advanced Linear Algebra,0.1.93,485,selective study draft,library/04-undergraduate/algebra/A2/
-A3,Groups,0.1.89,419,selective companion,library/04-undergraduate/algebra/A3/
-A4,Rings,0.1.89,446,selective study draft,library/04-undergraduate/A4/
-A5,Galois Theory,0.1.93,445,selective study draft,library/04-undergraduate/A5/
-A6,Modules,0.1.93,479,selective study draft,library/04-undergraduate/A6/
-A7,Commutative Algebra,0.1.93,529,selective study draft,library/04-undergraduate/A7/
-A8,Representations of Finite Groups,0.1.93,387,selective study draft,library/04-undergraduate/A8/
-A9,Lie Algebras,0.1.93,517,selective study draft,library/04-undergraduate/A9/
-A10,Homological Algebra,0.1.93,464,selective study draft,library/05-graduate/algebra/A10/
-A15,Finite Group Theory,0.1.93,503,selective study draft,library/05-graduate/algebra/A15/
+A1,Linear Algebra,0.1.93,629,formal corpus edition; coverage incomplete,library/04-undergraduate/algebra/A1/
+A2,Advanced Linear Algebra,0.1.93,485,formal corpus edition; coverage incomplete,library/04-undergraduate/algebra/A2/
+A3,Groups,0.1.89,419,formal corpus edition; coverage incomplete,library/04-undergraduate/algebra/A3/
+A4,Rings,0.1.89,446,formal corpus edition; coverage incomplete,library/04-undergraduate/A4/
+A5,Galois Theory,0.1.93,445,formal corpus edition; coverage incomplete,library/04-undergraduate/A5/
+A6,Modules,0.1.93,479,formal corpus edition; coverage incomplete,library/04-undergraduate/A6/
+A7,Commutative Algebra,0.1.93,529,formal corpus edition; coverage incomplete,library/04-undergraduate/A7/
+A8,Representations of Finite Groups,0.1.93,387,formal corpus edition; coverage incomplete,library/04-undergraduate/A8/
+A9,Lie Algebras,0.1.93,517,formal corpus edition; coverage incomplete,library/04-undergraduate/A9/
+A10,Homological Algebra,0.1.93,464,formal corpus edition; coverage incomplete,library/05-graduate/algebra/A10/
+A15,Finite Group Theory,0.1.93,503,six-chapter study book; coverage incomplete,library/05-graduate/algebra/A15/

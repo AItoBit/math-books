@@ -123,7 +123,7 @@ def value (u : Vec) : ℝ := u.1 / u.2
 theorem difference (u v : Vec) (hu : u.2 ≠ 0) (hv : v.2 ≠ 0) :
     value u - value v = det u v / (u.2*v.2) := by
   unfold value det
-  field_simp [hu, hv] <;> ring
+  field_simp [hu, hv]
 
 theorem unit_spacing (u v : Vec) (hu : u.2 ≠ 0) (hv : v.2 ≠ 0)
     (hd : |det u v| = 1) :
@@ -162,8 +162,10 @@ theorem mediant_between (u v : Vec) (hu : 0 < u.2) (hv : 0 < v.2)
     (div_lt_div_iff₀ hu hv).mp h
   constructor
   · apply (div_lt_div_iff₀ hu (add_pos hu hv)).2
+    dsimp [mediant] at *
     nlinarith
   · apply (div_lt_div_iff₀ (add_pos hu hv) hv).2
+    dsimp [mediant] at *
     nlinarith
 
 /-!

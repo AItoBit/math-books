@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 90 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 91 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -54,7 +54,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N36 | [Restriction, Kakeya and Decoupling](N36/) | 450 | 13 | [PDF](N36/N36.pdf) | [EPUB](N36/N36.epub) | [Lean 4](N36/N36.lean) | [15](N36/axioms.txt) |
 | N37 | [Pointwise Convergence and Time-Frequency Analysis](N37/) | 400 | 13 | [PDF](N37/N37.pdf) | [EPUB](N37/N37.epub) | [Lean 4](N37/N37.lean) | [16](N37/axioms.txt) |
 | N38 | Painlevé Equations and Riemann-Hilbert Problems | 400 | — | — | — | — | — |
-| N39 | Rational Approximation | 350 | — | — | — | — | — |
+| N39 | [Rational Approximation](N39/) | 350 | 16 | [PDF](N39/N39.pdf) | [EPUB](N39/N39.epub) | [Lean 4](N39/N39.lean) | [21](N39/axioms.txt) |
 | N40 | [Inverse Problems](N40/) | 400 | 12 | [PDF](N40/N40.pdf) | [EPUB](N40/N40.epub) | [Lean 4](N40/N40.lean) | [22](N40/axioms.txt) |
 | N41 | Holomorphic Dynamics | 400 | — | — | — | — | — |
 | N42 | Smooth Ergodic Theory and Rigidity | 400 | — | — | — | — | — |

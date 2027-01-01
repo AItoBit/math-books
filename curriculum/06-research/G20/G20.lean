@@ -130,7 +130,7 @@ def curvature (a : ℝ) : ℝ := a⁻¹
 theorem curvature_increases (a b : ℝ) (ha : 0 < a) (hab : a < b) :
     curvature b < curvature a := by
   unfold curvature
-  exact one_div_lt_one_div_of_lt ha hab
+  simpa only [one_div] using one_div_lt_one_div_of_lt ha hab
 
 theorem curvature_scale (a : ℝ) (ha : a ≠ 0) : curvature a * a = 1 := by
   unfold curvature

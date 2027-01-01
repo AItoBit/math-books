@@ -772,7 +772,7 @@ pointwise products of the signal and window magnitudes.
 Solution. Apply the triangle inequality to the defining sum. The
 standard additive character has norm one, and conjugation preserves
 the complex norm, so each summand has norm
-‖f x‖ * ‖g (x-a)‖. Summing these identities gives the estimate.
+`‖f x‖ * ‖g (x-a)‖`. Summing these identities gives the estimate.
 -/
 theorem stft_norm_bound {N : ℕ} [NeZero N] (f g : Signal N) (a k : ZMod N) :
     ‖stft f g a k‖ ≤ ∑ x, ‖f x‖ * ‖g (x-a)‖ := by

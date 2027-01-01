@@ -86,7 +86,9 @@ translation in frequency</a></li>
 short-time Fourier transform</a></li>
 <li><a href="#superposition-and-convergence-with-a-fixed-window" id="toc-superposition-and-convergence-with-a-fixed-window">23.
 Superposition and convergence with a fixed window</a></li>
-<li><a href="#scope-and-further-questions" id="toc-scope-and-further-questions">24. Scope and further
+<li><a href="#joint-translation-covariance" id="toc-joint-translation-covariance">24. Joint translation
+covariance</a></li>
+<li><a href="#scope-and-further-questions" id="toc-scope-and-further-questions">25. Scope and further
 questions</a></li>
 </ul>
 </nav>
@@ -494,7 +496,28 @@ theorem stft_tendsto {N : ℕ} [NeZero N] (w : Signal N)
     Tendsto (fun n =&gt; stft w (f n) a b) atTop (𝓝 (stft w g a b)) := by
   unfold stft
   exact fourier_tendsto _ _ (fun x =&gt; (h x).mul tendsto_const_nhds) b</code></pre>
-<h1 id="scope-and-further-questions">24. Scope and further
+<h1 id="joint-translation-covariance">24. Joint translation
+covariance</h1>
+<p>Translating the signal and its window by the same amount translates
+the windowed product. The time coordinate is therefore unchanged, while
+the Fourier coefficient acquires the usual character phase.</p>
+<p>Exercise 24. Prove the joint translation covariance of the STFT.</p>
+<p>Solution. Rewrite the product of the two translated signals as the
+translation of the original windowed product. Then apply the Fourier
+translation identity from Chapter 20.</p>
+<pre class="lean"><code>theorem stft_joint_shift {N : ℕ} [NeZero N] (c : ZMod N)
+    (w f : Signal N) (a b : ZMod N) :
+    stft (shift c w) (shift c f) a b =
+      ZMod.stdAddChar (-(c*b)) * stft w f a b := by
+  unfold stft
+  have hprod :
+      (fun x =&gt; shift c f x * star (shift a (shift c w) x)) =
+        shift c (fun x =&gt; f x * star (shift a w x)) := by
+    funext x
+    simp only [shift]
+    rw [show (x-a)-c = (x-c)-a by abel]
+  rw [hprod, fourier_shift]</code></pre>
+<h1 id="scope-and-further-questions">25. Scope and further
 questions</h1>
 <p>The finite-cycle chapters use sums to pass limits. The integral
 chapters use dominated convergence and unit-norm phases on measure

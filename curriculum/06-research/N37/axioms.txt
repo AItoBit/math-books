@@ -1,5 +1,5 @@
 Checked declarations: 32
-Source SHA256: 8a850346b6ee22ad6cc52f3072ae94cbe6869dac5204ff2f109dca1e3bbecb40
+Source SHA256: 785859ac865fa80e068b4cd115b6e762273b6d9f146963428226cdc3e9d64a76
 'N37.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.shift_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.modulate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -5,6 +5,7 @@ import Mathlib.Tactic
 set_option warningAsError true
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
 set_option doc.verso true
 set_option doc.verso.suggestions false
 

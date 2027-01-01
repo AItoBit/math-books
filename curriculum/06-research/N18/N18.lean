@@ -92,7 +92,7 @@ theorem bound_linear (b initial n : Nat) :
   induction n with
   | zero => simp [bound]
   | succ n ih =>
-    simp only [bound, ih, Nat.one_mul, Nat.succ_mul]
+    simp only [bound, ih, Nat.succ_mul]
     omega
 
 theorem linear_estimate (e : Nat → Nat) (b : Nat) (h : Estimate e 1 b) (n : Nat) :
@@ -117,7 +117,7 @@ theorem bound_zero (a n : Nat) : bound a 0 0 n = 0 := by
 
 theorem zero_estimate (e : Nat → Nat) (a : Nat) (h : Estimate e a 0)
     (h0 : e 0 = 0) (n : Nat) : e n = 0 := by
-  have q := compare_bound e a 0 0 h (by rw [h0]) n
+  have q := compare_bound e a 0 0 h (by simp [h0]) n
   rw [bound_zero] at q
   exact Nat.eq_zero_of_le_zero q
 

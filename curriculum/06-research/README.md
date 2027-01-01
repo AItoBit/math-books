@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 105 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 106 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -96,7 +96,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | T18 | [The Riemann Zeta Function](T18/) | 400 | 12 | [PDF](T18/T18.pdf) | [EPUB](T18/T18.epub) | [Lean 4](T18/T18.lean) | [19](T18/axioms.txt) |
 | T19 | [The Circle Method](T19/) | 400 | 14 | [PDF](T19/T19.pdf) | [EPUB](T19/T19.epub) | [Lean 4](T19/T19.lean) | [31](T19/axioms.txt) |
 | T20 | [Arithmetic Statistics](T20/) | 400 | 12 | [PDF](T20/T20.pdf) | [EPUB](T20/T20.epub) | [Lean 4](T20/T20.lean) | [20](T20/axioms.txt) |
-| T21 | Heights and Unlikely Intersections | 400 | — | — | — | — | — |
+| T21 | [Heights and Unlikely Intersections](T21/) | 400 | 7 | [PDF](T21/T21.pdf) | [EPUB](T21/T21.epub) | [Lean 4](T21/T21.lean) | [16](T21/axioms.txt) |
 | T22 | [Transcendence and Periods](T22/) | 400 | 7 | [PDF](T22/T22.pdf) | [EPUB](T22/T22.epub) | [Lean 4](T22/T22.lean) | [11](T22/axioms.txt) |
 | D10 | [Structural Graph Theory](D10/) | 400 | 12 | [PDF](D10/D10.pdf) | [EPUB](D10/D10.epub) | [Lean 4](D10/D10.lean) | [17](D10/axioms.txt) |
 | D17 | [Ramsey Theory](D17/) | 350 | 15 | [PDF](D17/D17.pdf) | [EPUB](D17/D17.epub) | [Lean 4](D17/D17.lean) | [21](D17/axioms.txt) |

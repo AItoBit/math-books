@@ -1,0 +1,18 @@
+Checked declarations: 16
+Source SHA256: b75c8fb71955a9695c94c0e8f0864ea50759e0058f085acd03698659559abec2
+'T21.first_le' depends on axioms: [propext]
+'T21.second_le' depends on axioms: [propext]
+'T21.size_le' depends on axioms: [propext]
+'T21.size_zero' does not depend on any axioms
+'T21.size_eq_zero' depends on axioms: [propext, Quot.sound]
+'T21.size_swap' depends on axioms: [propext]
+'T21.size_neg' depends on axioms: [propext]
+'T21.size_scale' depends on axioms: [propext]
+'T21.scale_one' depends on axioms: [propext]
+'T21.scale_comp' depends on axioms: [propext]
+'T21.size_scale_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T21.size_add' depends on axioms: [propext]
+'T21.size_bound_iff' depends on axioms: [propext]
+'T21.proportional_refl' depends on axioms: [propext]
+'T21.proportional_symm' depends on axioms: [propext]
+'T21.proportional_scale' depends on axioms: [propext]

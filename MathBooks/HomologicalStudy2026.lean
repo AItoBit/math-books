@@ -105,4 +105,38 @@ theorem exerciseVanishing {f : A →ₗ[R] B} {g : B →ₗ[R] C}
   apply hg
   rw [compositeZero h, map_zero]
 
+/-!
+## 3. Cycles and boundaries
+
+For two successive maps with zero composite, every incoming image
+is a cycle. The boundaries inside the cycle module are those cycles
+that have a preimage. Exactness says precisely that every cycle is
+a boundary.
+-/
+def Boundaries (f : A →ₗ[R] B) (g : B →ₗ[R] C) :
+    Submodule R (LinearMap.ker g) :=
+  (LinearMap.range f).comap (LinearMap.ker g).subtype
+
+abbrev Homology (f : A →ₗ[R] B) (g : B →ₗ[R] C) :=
+  (LinearMap.ker g) ⧸ (Boundaries f g)
+
+theorem boundaryCycle (f : A →ₗ[R] B) (g : B →ₗ[R] C)
+    (h : ∀ a, g (f a) = 0) (a : A) :
+    ∃ z : LinearMap.ker g, (z : B) = f a ∧ z ∈ Boundaries f g := by
+  refine ⟨⟨f a, h a⟩, rfl, ?_⟩
+  exact ⟨a, rfl⟩
+
+theorem exactIffEveryCycleBoundary (f : A →ₗ[R] B) (g : B →ₗ[R] C)
+    (h : ∀ a, g (f a) = 0) :
+    ExactAt f g ↔ ∀ z : LinearMap.ker g, z ∈ Boundaries f g := by
+  constructor
+  · intro he z
+    exact (he _).1 z.property
+  · intro he y
+    constructor
+    · intro hy
+      exact he ⟨y, hy⟩
+    · rintro ⟨a, rfl⟩
+      exact h a
+
 end AItoBit.HomologicalStudy2026

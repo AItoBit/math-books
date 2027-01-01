@@ -1,4 +1,5 @@
-import Mathlib.RepresentationTheory.Basic
+import Mathlib.RepresentationTheory.Maschke
+import Mathlib.RepresentationTheory.Character
 import Mathlib.Tactic.Ring
 
 /-!
@@ -80,5 +81,32 @@ theorem exerciseAverageTwice (ρ : Representation k G V) (v : V) :
     Representation.norm ρ (Representation.norm ρ v) =
       (Fintype.card G : k) • Representation.norm ρ v :=
   averageFixed ρ _ (fun g => averagingInvariant ρ g v)
+
+/-!
+## 3. Semisimplicity and characters
+
+When the group order is invertible in the field, averaging makes
+linear splittings equivariant. This is the semisimplicity statement
+used in Maschke's theorem. For finite-dimensional representations,
+the character is the trace of the action and is constant on conjugacy
+classes.
+-/
+variable [Finite G] [NeZero (Nat.card G : k)]
+
+theorem maschke (ρ : Representation k G V) :
+    Representation.IsSemisimpleRepresentation ρ := inferInstance
+
+variable [FiniteDimensional k V]
+
+theorem identityCharacter (ρ : Representation k G V) :
+    ρ.character 1 = Module.finrank k V := Representation.char_one ρ
+
+theorem conjugacyCharacter (ρ : Representation k G V) (g h : G) :
+    ρ.character (h*g*h⁻¹) = ρ.character g :=
+  Representation.char_conj ρ g h
+
+theorem exerciseConjugateIdentity (ρ : Representation k G V) (h : G) :
+    ρ.character (h*1*h⁻¹) = Module.finrank k V := by
+  rw [conjugacyCharacter, identityCharacter]
 
 end AItoBit.RepresentationsStudy2026

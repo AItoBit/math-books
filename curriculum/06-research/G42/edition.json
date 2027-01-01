@@ -2,13 +2,13 @@
   "code": "G42",
   "status": "draft",
   "target_pdf_pages": 400,
-  "pdf_pages": 16,
-  "chapters": 14,
-  "checked_declarations": 27,
+  "pdf_pages": 22,
+  "chapters": 20,
+  "checked_declarations": 38,
   "sha256": {
-    "G42.lean": "360bbf4e02540180698affd1eac3422ded21a1b34f083c7d19ee085bfbd6889a",
-    "G42.pdf": "68d4f7f534394cedb8982e1d51d4a12d1251b0e17a511261fb29223e2c728934",
-    "G42.epub": "471b5bc07f34e6c21dfd1150dc70ccb7fb1bb9e3737eb39675dddc50f754e105",
-    "G42.html": "1b6d95f7ce5ce9d6cb038ee82577420447488f3c9dc95af03d8345d79e39d230"
+    "G42.lean": "6abbd26296afd242fd2e2237c19490fcb36e182fed96e5188c6d306cf90dcbfb",
+    "G42.pdf": "552f09123a6434f54921b6926f02c54db45c9dee0ba98b2e5cd25a1ef91f5f64",
+    "G42.epub": "ca4cd2f48f0e6cba5ff742efb4052c3829e8bc70ba12a5b586affaf456d8bee1",
+    "G42.html": "9d17a7ad359bc9741522290e44293ee547d44836f9e3233dfaf057a2b0787699"
   }
 }

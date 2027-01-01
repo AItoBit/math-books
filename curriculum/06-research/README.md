@@ -68,7 +68,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N50 | Pluripotential Theory and Complex Monge-Ampère Equations | 400 | — | — | — | — | — |
 | N51 | Amenability and Property (T) | 350 | — | — | — | — | — |
 | N52 | Harmonic Measure and Rectifiability | 400 | — | — | — | — | — |
-| G20 | [Geometric Flows](G20/) | 450 | 19 | [PDF](G20/G20.pdf) | [EPUB](G20/G20.epub) | [Lean 4](G20/G20.lean) | [34](G20/axioms.txt) |
+| G20 | [Geometric Flows](G20/) | 450 | 25 | [PDF](G20/G20.pdf) | [EPUB](G20/G20.epub) | [Lean 4](G20/G20.lean) | [44](G20/axioms.txt) |
 | G21 | Gauge Theory | 450 | — | — | — | — | — |
 | G22 | Birational Geometry | 400 | — | — | — | — | — |
 | G23 | Stacks and Moduli | 450 | — | — | — | — | — |
@@ -84,7 +84,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | G39 | Tropical Geometry | 400 | — | — | — | — | — |
 | G40 | K-Stability | 400 | — | — | — | — | — |
 | G41 | [Comparison Geometry](G41/) | 450 | 18 | [PDF](G41/G41.pdf) | [EPUB](G41/G41.epub) | [Lean 4](G41/G41.lean) | [30](G41/axioms.txt) |
-| G42 | [Asymptotic Convex Geometry](G42/) | 400 | 16 | [PDF](G42/G42.pdf) | [EPUB](G42/G42.epub) | [Lean 4](G42/G42.lean) | [27](G42/axioms.txt) |
+| G42 | [Asymptotic Convex Geometry](G42/) | 400 | 22 | [PDF](G42/G42.pdf) | [EPUB](G42/G42.epub) | [Lean 4](G42/G42.lean) | [38](G42/axioms.txt) |
 | G43 | [Set-Theoretic Topology](G43/) | 350 | 14 | [PDF](G43/G43.pdf) | [EPUB](G43/G43.epub) | [Lean 4](G43/G43.lean) | [27](G43/axioms.txt) |
 | G44 | [Minimal Surfaces and Scalar Curvature](G44/) | 400 | 12 | [PDF](G44/G44.pdf) | [EPUB](G44/G44.epub) | [Lean 4](G44/G44.lean) | [21](G44/axioms.txt) |
 | T9 | [Sieve Methods](T9/) | 400 | 15 | [PDF](T9/T9.pdf) | [EPUB](T9/T9.epub) | [Lean 4](T9/T9.lean) | [26](T9/axioms.txt) |

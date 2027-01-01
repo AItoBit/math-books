@@ -714,10 +714,10 @@ theorem alternating_frequency (z : ℂ) :
     tendsto_atTop_mono (fun n => show n ≤ 2*n+1 by omega) tendsto_id
   have he : Tendsto (fun _ : ℕ => (2 : ℂ)) atTop (𝓝 z) := by
     simpa only [Function.comp_def, show ∀ n : ℕ, 2*n % 2 = 0 by intro n; omega,
-      if_true, two_point_coefficients.1] using h.comp even
+      ite_true, two_point_coefficients.1] using h.comp even
   have ho : Tendsto (fun _ : ℕ => (0 : ℂ)) atTop (𝓝 z) := by
     simpa only [Function.comp_def, show ∀ n : ℕ, (2*n+1) % 2 ≠ 0 by intro n; omega,
-      if_false, two_point_coefficients.2] using h.comp odd
+      ite_false, two_point_coefficients.2] using h.comp odd
   have h2 : (2 : ℂ) = z := tendsto_nhds_unique tendsto_const_nhds he
   have h0 : (0 : ℂ) = z := tendsto_nhds_unique tendsto_const_nhds ho
   exact (by norm_num : (2 : ℂ) ≠ 0) (h2.trans h0.symm)

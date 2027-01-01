@@ -186,4 +186,33 @@ embeddings. Such results need hypotheses about the ambient
 group and a suitable representation or dynamical argument.
 -/
 
+/-!
+# 11. Ratios along a chain of lattices
+
+For three nested full-rank lattices, the volume ratio of the
+outer pair factors through the middle lattice. The covolume
+identity then gives a multiplicative relation between the
+corresponding relative indices, viewed as real numbers.
+
+Exercise 11. Factor the outer ratio.
+
+Solution. Insert the nonzero middle covolume and cancel it.
+Apply the index formula to each of the three pairs.
+-/
+theorem index_ratio_chain (L₁ L₂ L₃ : Submodule ℤ (ι → ℝ))
+    [DiscreteTopology L₁] [IsZLattice ℝ L₁]
+    [DiscreteTopology L₂] [IsZLattice ℝ L₂]
+    [DiscreteTopology L₃] [IsZLattice ℝ L₃]
+    (h₁ : L₁ ≤ L₂) (h₂ : L₂ ≤ L₃) :
+    (L₁.toAddSubgroup.relIndex L₃.toAddSubgroup : ℝ) =
+      (L₁.toAddSubgroup.relIndex L₂.toAddSubgroup : ℝ) *
+      (L₂.toAddSubgroup.relIndex L₃.toAddSubgroup : ℝ) := by
+  calc
+    _ = ZLattice.covolume L₁ / ZLattice.covolume L₃ :=
+      (covolume_ratio L₁ L₃ (le_trans h₁ h₂)).symm
+    _ = (ZLattice.covolume L₁ / ZLattice.covolume L₂) *
+        (ZLattice.covolume L₂ / ZLattice.covolume L₃) := by
+      field_simp [covolume_nonzero L₂, covolume_nonzero L₃]
+    _ = _ := by rw [covolume_ratio L₁ L₂ h₁, covolume_ratio L₂ L₃ h₂]
+
 end G30

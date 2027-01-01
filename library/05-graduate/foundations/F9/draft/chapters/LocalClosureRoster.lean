@@ -371,7 +371,8 @@ children gives transitivity of the value domain, so
 the infinity sentence holds by Section 10.57.
 Uniform truth gives forcing at the prescribed condition.
 The seed is allowed to be constant at the leaf by
-Section 16.51. □
+Section 16.51. In this example the constant assignment
+at the leaf is admitted by stage zero. □
 
 This construction settles three requirements with an
 explicit enumeration. The power and search names of
@@ -397,18 +398,16 @@ theorem localRoster_forces [Encodable P] (p : P) (L : Nat → PresentedName P)
   rw [indexedCollector_value hb]
   exact collectOrd_inductive hb
 
-/-
-Specialize the exercise to a concrete seed. Each entry starts as the leaf.
--/
-theorem leafRoster_forces [Encodable P] (p : P)
-    {v : Nat → NameTree P}
-    (hv : OnDomain (Set.range (localRoster fun _ => ⟨leaf P, leaf_countably_branching P⟩)) v) :
-    forcesFormula (Set.range (localRoster fun _ => ⟨leaf P, leaf_countably_branching P⟩))
-      pairingF v p ∧
-    forcesFormula (Set.range (localRoster fun _ => ⟨leaf P, leaf_countably_branching P⟩))
-      unionF v p ∧
-    forcesFormula (Set.range (localRoster fun _ => ⟨leaf P, leaf_countably_branching P⟩))
-      infinityF v p :=
-  localRoster_forces p (fun _ => ⟨leaf P, leaf_countably_branching P⟩) hv
+theorem leafRoster_forces [Encodable P] (p : P) :
+    let seeds : Nat → PresentedName P := fun _ => ⟨leaf P, leaf_countably_branching P⟩
+    let T := Set.range (localRoster seeds)
+    let v : Nat → NameTree P := fun _ => leaf P
+    OnDomain T v ∧ forcesFormula T pairingF v p ∧
+      forcesFormula T unionF v p ∧ forcesFormula T infinityF v p := by
+  let seeds : Nat → PresentedName P := fun _ => ⟨leaf P, leaf_countably_branching P⟩
+  let v : Nat → NameTree P := fun _ => leaf P
+  have hv : OnDomain (Set.range (localRoster seeds)) v :=
+    fun _ => (mem_localRoster seeds).mpr ⟨0, 0, rfl⟩
+  exact ⟨hv, localRoster_forces p seeds hv⟩
 
 end MathBooks.Forcing

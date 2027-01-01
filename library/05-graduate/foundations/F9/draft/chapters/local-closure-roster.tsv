@@ -24,4 +24,4 @@ section	kind	statement	declarations
 16.55	proof	For pairs transport both inputs to the maximum of their stage indices before issuing the request.	localRoster_closed
 16.56	exercise	Force pairing, union and infinity over the roster from an arbitrary seed.	localRoster_forces
 16.56	solution	The child clause gives uniform supply, and evaluation at an accepted guard gives the inductive witness.	localRoster_forces
-16.56	example	A constant leaf seed suffices as an input to the construction forcing the three sentences.	leafRoster_forces
+16.56	example	A constant leaf seed admits the constant leaf assignment and forces the three sentences at every starting condition.	leafRoster_forces

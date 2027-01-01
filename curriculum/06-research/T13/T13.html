@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Rational Points</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Rational Points</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#rational-points" id="toc-rational-points">Rational
+Points</a></li>
+<li><a href="#the-unit-circle" id="toc-the-unit-circle">1. The unit
+circle</a></li>
+<li><a href="#parametrization" id="toc-parametrization">2.
+Parametrization</a></li>
+<li><a href="#the-line-equation" id="toc-the-line-equation">3. The line
+equation</a></li>
+<li><a href="#every-non-base-point-occurs" id="toc-every-non-base-point-occurs">4. Every non-base point
+occurs</a></li>
+<li><a href="#the-exceptional-point" id="toc-the-exceptional-point">5.
+The exceptional point</a></li>
+<li><a href="#uniqueness-of-the-parameter" id="toc-uniqueness-of-the-parameter">6. Uniqueness of the
+parameter</a></li>
+<li><a href="#worked-examples" id="toc-worked-examples">7. Worked
+examples</a></li>
+<li><a href="#scope" id="toc-scope">8. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Data.Rat.Lemmas
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace T13</code></pre>
+<h1 id="rational-points">Rational Points</h1>
+<p>A study edition on the rational unit circle, 2026</p>
+<p>A rational point on a curve has rational coordinates. The unit circle
+admits a parametrization by lines through a known point. This edition
+proves the parametrization and its inverse over the rationals.
+Higher-genus curves and height estimates require additional methods and
+remain outside the draft.</p>
+<h1 id="the-unit-circle">1. The unit circle</h1>
+<p>The equation x squared plus y squared equals one defines the unit
+circle. We work with rational coordinates throughout.</p>
+<p>Exercise 1. Verify the base point.</p>
+<pre class="lean"><code>def OnCircle (p : ℚ × ℚ) : Prop := p.1^2 + p.2^2 = 1
+
+theorem base_point : OnCircle (-1,0) := by norm_num [OnCircle]
+
+theorem denominator_positive (t : ℚ) : 0 &lt; 1+t^2 := by
+  nlinarith [sq_nonneg t]</code></pre>
+<h1 id="parametrization">2. Parametrization</h1>
+<p>A line of slope t through the base point meets the circle at a second
+point, counted with multiplicity. Solving the quadratic gives the two
+coordinates below.</p>
+<p>Exercise 2. Check that the parametrized point lies on the circle.</p>
+<pre class="lean"><code>def point (t : ℚ) : ℚ × ℚ :=
+  ((1-t^2)/(1+t^2), 2*t/(1+t^2))
+
+theorem point_on_circle (t : ℚ) : OnCircle (point t) := by
+  have hn : 1+t^2 ≠ 0 := ne_of_gt (denominator_positive t)
+  unfold OnCircle point
+  dsimp
+  field_simp [hn] &lt;;&gt; ring</code></pre>
+<h1 id="the-line-equation">3. The line equation</h1>
+<p>The slope of the line from the base point to the parametrized point
+is t. The denominator is nonzero for rational t.</p>
+<p>Exercise 3. Recover the slope.</p>
+<pre class="lean"><code>theorem point_not_base (t : ℚ) : 1+(point t).1 ≠ 0 := by
+  have hn : 1+t^2 ≠ 0 := ne_of_gt (denominator_positive t)
+  unfold point
+  dsimp
+  intro h
+  field_simp [hn] at h
+  nlinarith
+
+theorem parameter_recovered (t : ℚ) :
+    (point t).2 / (1+(point t).1) = t := by
+  have hn : 1+t^2 ≠ 0 := ne_of_gt (denominator_positive t)
+  unfold point
+  dsimp
+  field_simp [hn] &lt;;&gt; ring</code></pre>
+<h1 id="every-non-base-point-occurs">4. Every non-base point occurs</h1>
+<p>If a point on the circle has x different from minus one, the line
+through the base point has slope y divided by 1+x. The circle equation
+identifies the original coordinates.</p>
+<p>Exercise 4. Prove the inverse formula.</p>
+<pre class="lean"><code>theorem inverse_formula (x y : ℚ) (h : x^2+y^2=1) (hx : x ≠ -1) :
+    point (y/(1+x)) = (x,y) := by
+  have hn : 1+x ≠ 0 := by intro he; apply hx; linarith
+  have hd : 1+(y/(1+x))^2 = 2/(1+x) := by
+    field_simp [hn] &lt;;&gt; nlinarith [h]
+  apply Prod.ext
+  · change (1-(y/(1+x))^2)/(1+(y/(1+x))^2) = x
+    rw [hd]
+    field_simp [hn] &lt;;&gt; nlinarith [h]
+  · change 2*(y/(1+x))/(1+(y/(1+x))^2) = y
+    rw [hd]
+    field_simp [hn]</code></pre>
+<h1 id="the-exceptional-point">5. The exceptional point</h1>
+<p>When x equals minus one, the circle equation forces y to vanish. This
+point is the one omitted by the affine parameter.</p>
+<p>Exercise 5. Identify the exceptional point.</p>
+<pre class="lean"><code>theorem exceptional (y : ℚ) (h : (-1:ℚ)^2 + y^2 = 1) : y = 0 := by
+  nlinarith [sq_nonneg y]
+
+theorem parametrization (x y : ℚ) (h : x^2+y^2=1) :
+    (x,y) = (-1,0) ∨ ∃ t : ℚ, point t = (x,y) := by
+  by_cases hx : x = -1
+  · left
+    subst x
+    have hy := exceptional y h
+    rw [hy]
+  · right
+    exact ⟨y/(1+x), inverse_formula x y h hx⟩</code></pre>
+<h1 id="uniqueness-of-the-parameter">6. Uniqueness of the parameter</h1>
+<p>Recovering the slope shows that distinct parameters give distinct
+points.</p>
+<p>Exercise 6. Prove injectivity.</p>
+<pre class="lean"><code>theorem point_injective : Function.Injective point := by
+  intro s t h
+  have hh := congrArg (fun p : ℚ × ℚ =&gt; p.2 / (1+p.1)) h
+  simpa only [parameter_recovered] using hh</code></pre>
+<h1 id="worked-examples">7. Worked examples</h1>
+<p>The slopes zero, one and two give familiar rational points. Their
+coordinates can be checked by direct arithmetic.</p>
+<p>Exercise 7. Evaluate the parametrization.</p>
+<pre class="lean"><code>theorem at_zero : point 0 = (1,0) := by norm_num [point]
+theorem at_one : point 1 = (0,1) := by norm_num [point]
+theorem at_two : point 2 = (-3/5,4/5) := by norm_num [point]</code></pre>
+<h1 id="scope">8. Scope</h1>
+<p>The parametrization solves the rational-point problem for this conic.
+It gives no general method for curves of higher genus. Height bounds,
+descent and local obstructions require separate arguments.</p>
+<p>Exercise 8. Check the example at slope minus one.</p>
+<pre class="lean"><code>theorem at_neg_one : point (-1) = (0,-1) := by norm_num [point]
+
+end T13</code></pre>
+</body>
+</html>

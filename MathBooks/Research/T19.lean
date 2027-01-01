@@ -60,8 +60,8 @@ theorem sum_add {α : Type} (f g : α → Nat) (xs : List α) :
 A finite rectangular sum can be evaluated in either order. The
 identity will let us exchange the two terms in a representation.
 
-Exercise 2. The table with entries x+y for x in [0,1] and y in
-[1,2] has total 8.
+Exercise 2. The table with entries x+y for x in `[0,1]` and y in
+`[1,2]` has total 8.
 -/
 theorem sum_zero {α : Type} (xs : List α) : sumBy (fun _ => 0) xs = 0 := by
   induction xs with
@@ -91,7 +91,7 @@ The indicator is one when a+b=n and zero otherwise. The
 representation count sums it over the two input lists. Order
 matters, and repeated entries contribute with multiplicity.
 
-Exercise 3. The lists [0,1,2] and [1,2] give two ordered
+Exercise 3. The lists `[0,1,2]` and `[1,2]` give two ordered
 representations of 2.
 -/
 def indicator (a b n : Nat) : Nat := if a + b == n then 1 else 0
@@ -155,7 +155,7 @@ A pair whose sum is too small cannot contribute to the target.
 This elementary observation can reduce a finite search. Natural
 numbers are used throughout.
 
-Exercise 6. No pair drawn from [0,1] twice sums to three.
+Exercise 6. No pair drawn from `[0,1]` twice sums to three.
 -/
 theorem indicator_zero (a b n : Nat) (h : a + b ≠ n) : indicator a b n = 0 := by
   simp [indicator, h]

@@ -1,5 +1,5 @@
-Checked declarations: 15
-Source SHA256: 80459adb7b45cad1dbcbdfd211e8f79030407c504f494c38a8a8ae0d8de3d08f
+Checked declarations: 18
+Source SHA256: b95b8775d51469e2cc2636d116d6fa9d3e9fef08b40ad0298d033f6dce36676e
 'G30.covolume_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G30.covolume_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G30.covolume_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -13,5 +13,8 @@ Source SHA256: 80459adb7b45cad1dbcbdfd211e8f79030407c504f494c38a8a8ae0d8de3d08f
 'G30.covolume_double_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G30.covolume_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G30.equal_covolume_iff_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G30.index_of_equal_covolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G30.covolume_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G30.index_ratio_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G30.index_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G30.index_two_three' depends on axioms: [propext, Classical.choice, Quot.sound]

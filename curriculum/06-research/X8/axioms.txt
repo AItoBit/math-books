@@ -1,5 +1,5 @@
-Checked declarations: 17
-Source SHA256: e9c25e98a948aefe508d6b1e2a6d8962ac27ceff338940790c76bcefd1a189d8
+Checked declarations: 26
+Source SHA256: c4787a2b61ee80acde9244385f48cddab0a8c1d74086d778c9155adcc66b5dd5
 'X8.translate_respects' depends on axioms: [propext]
 'X8.translate_mk' depends on axioms: [propext, Quot.sound]
 'X8.translate_one' depends on axioms: [propext, Quot.sound]
@@ -17,3 +17,12 @@ Source SHA256: e9c25e98a948aefe508d6b1e2a6d8962ac27ceff338940790c76bcefd1a189d8
 'X8.return_change_representative' depends on axioms: [propext]
 'X8.translate_bijective' depends on axioms: [propext, Quot.sound]
 'X8.identity_period' depends on axioms: [propext, Quot.sound]
+'X8.stabilizer_iff' depends on axioms: [propext, Quot.sound]
+'X8.stabilizer_equal' depends on axioms: [propext, Quot.sound]
+'X8.stabilizer_mul' depends on axioms: [propext, Quot.sound]
+'X8.stabilizer_inv' depends on axioms: [propext, Quot.sound]
+'X8.descend_mk' depends on axioms: [propext]
+'X8.descend_unique' depends on axioms: [propext, Quot.sound]
+'X8.pullback_comp' depends on axioms: [propext, Quot.sound]
+'X8.pullback_one' depends on axioms: [propext, Quot.sound]
+'X8.pullback_inverse' depends on axioms: [propext, Quot.sound]

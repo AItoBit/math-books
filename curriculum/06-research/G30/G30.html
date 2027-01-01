@@ -27,10 +27,11 @@ vertical-align: middle;
 @bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
 body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
 h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
-h1 { break-before: page; font-size: 19pt; }
+h1 { break-after: avoid; margin: 1.45em 0 .45em; font-size: 18pt; }
 h2 { font-size: 14pt; break-after: avoid; }
-p { orphans: 3; widows: 3; }
-pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+p, pre { orphans: 3; widows: 3; }
+p { margin: .55em 0; }
+pre { font: 8.6pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
 overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
 a { color: #175a60; overflow-wrap: anywhere; }
 </style>
@@ -100,6 +101,10 @@ fundamental region of finite positive volume. Mathlib’s covolume is
 defined using the additive covolume and conversion to a real number. The
 hypotheses below ensure positivity.</p>
 <p>Exercise 1. Establish positivity and nonvanishing.</p>
+<p>Solution. For a discrete full lattice in a real coordinate space the
+positivity theorem for covolume applies. A strictly positive real number
+cannot be zero. The second conclusion is the one needed when a later
+argument divides by this volume.</p>
 <pre class="lean"><code>variable {ι : Type} [Fintype ι]
 variable (L : Submodule ℤ (ι → ℝ)) [DiscreteTopology L] [IsZLattice ℝ L]
 
@@ -114,6 +119,13 @@ fundamental region for L₁ contains as many translates of a fundamental
 region for L₂ as the relative index counts. The covolume ratio is
 therefore that index.</p>
 <p>Exercise 2. Apply the covolume-index theorem.</p>
+<p>Solution. Take one representative in the larger lattice for every
+coset of the smaller lattice. The corresponding translates of a
+fundamental region for the larger lattice tile a region for the smaller
+one, up to boundary choices. Each translate contributes the same volume.
+Thus the numerator belongs to the smaller lattice and the denominator to
+the larger one. The formal proof applies the covolume-index theorem with
+this inclusion.</p>
 <pre class="lean"><code>theorem covolume_ratio (L₁ L₂ : Submodule ℤ (ι → ℝ))
     [DiscreteTopology L₁] [IsZLattice ℝ L₁]
     [DiscreteTopology L₂] [IsZLattice ℝ L₂] (h : L₁ ≤ L₂) :
@@ -124,6 +136,10 @@ therefore that index.</p>
 <p>The second covolume is positive. Multiplying the ratio identity by
 this number gives a useful form for comparing volumes.</p>
 <p>Exercise 3. Clear the denominator.</p>
+<p>Solution. Multiply the equality of Exercise 2 by the covolume of the
+containing lattice. That number is positive by Exercise 1, so division
+followed by multiplication cancels. This leaves the covolume of the
+sublattice as the index times the ambient covolume.</p>
 <pre class="lean"><code>theorem covolume_product (L₁ L₂ : Submodule ℤ (ι → ℝ))
     [DiscreteTopology L₁] [IsZLattice ℝ L₁]
     [DiscreteTopology L₂] [IsZLattice ℝ L₂] (h : L₁ ≤ L₂) :
@@ -135,6 +151,10 @@ this number gives a useful form for comparing volumes.</p>
 natural number, that number is nonzero. This gives a finite index in the
 sense that the relative index does not vanish.</p>
 <p>Exercise 4. Show the index is positive.</p>
+<p>Solution. Both volumes in the ratio are positive. Their quotient is
+positive as well. By Exercise 2 this is the image in the reals of the
+natural relative index. The natural number embedding reflects strict
+order, so the index is positive.</p>
 <pre class="lean"><code>theorem index_positive (L₁ L₂ : Submodule ℤ (ι → ℝ))
     [DiscreteTopology L₁] [IsZLattice ℝ L₁]
     [DiscreteTopology L₂] [IsZLattice ℝ L₂] (h : L₁ ≤ L₂) :
@@ -148,6 +168,10 @@ sense that the relative index does not vanish.</p>
 least the covolume of the larger one. The order of inclusion is
 important.</p>
 <p>Exercise 5. Derive monotonicity.</p>
+<p>Solution. The natural index is positive and hence at least one.
+Multiplying that lower bound by the larger lattice’s positive covolume
+preserves its direction. Exercise 3 identifies the product with the
+sublattice covolume.</p>
 <pre class="lean"><code>theorem covolume_monotone (L₁ L₂ : Submodule ℤ (ι → ℝ))
     [DiscreteTopology L₁] [IsZLattice ℝ L₁]
     [DiscreteTopology L₂] [IsZLattice ℝ L₂] (h : L₁ ≤ L₂) :
@@ -163,6 +187,10 @@ volume of its fundamental parallelepiped is the absolute value of the
 basis determinant. A change of lattice basis therefore preserves this
 absolute value.</p>
 <p>Exercise 6. Compare two bases of the same lattice.</p>
+<p>Solution. The absolute determinant formula computes the same covolume
+from either basis. Replace each absolute determinant by this common
+number. The absolute value matters because interchanging two basis
+vectors reverses orientation.</p>
 <pre class="lean"><code>theorem basis_det_independent [DecidableEq ι] (b c : Basis ι ℤ L) :
     |(Matrix.of ((↑) ∘ b) : Matrix ι ι ℝ).det| =
       |(Matrix.of ((↑) ∘ c) : Matrix ι ι ℝ).det| := by
@@ -173,6 +201,13 @@ convex set whose volume exceeds the fundamental volume multiplied by two
 to the dimension. The general measure-theoretic version uses a
 fundamental domain directly.</p>
 <p>Exercise 7. State the criterion with its hypotheses.</p>
+<p>Solution. Let the space be a finite-dimensional real normed space
+with its Borel structure and an additive Haar measure. Take a countable
+additive subgroup with a fundamental domain F. If S is convex, closed
+under negation and has measure strictly greater than the measure of F
+times two to the dimension, Minkowski’s theorem yields a nonzero
+subgroup element in S. The argument below invokes that theorem with
+precisely this strict inequality.</p>
 <pre class="lean"><code>theorem minkowski_point {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
     (μ : Measure E) [Measure.IsAddHaarMeasure μ]
@@ -188,6 +223,10 @@ fundamental domain directly.</p>
 following arithmetic form helps separate the dimension calculation from
 the measure hypotheses.</p>
 <p>Exercise 8. Evaluate the threshold.</p>
+<p>Solution. In dimension two the dilation factor is two squared, or
+four. Thus a fundamental region of volume v leads to threshold 4v. The
+preceding strict criterion requires a body with volume greater than this
+threshold.</p>
 <pre class="lean"><code>theorem dimension_two_threshold (v : ℝ) : v * 2 ^ (2 : ℕ) = 4*v := by
   ring</code></pre>
 <h1 id="index-and-volume-in-an-example">9. Index and volume in an
@@ -196,6 +235,10 @@ example</h1>
 times that of the containing lattice. The statement isolates the
 numerical consequence for any positive volume.</p>
 <p>Exercise 9. Verify the ratio and inequality.</p>
+<p>Solution. Divide three times v by the positive number v. Cancellation
+leaves three. For the inequality, the difference between the two volumes
+is twice v, which is positive. Consequently the larger volume is at
+least v.</p>
 <pre class="lean"><code>theorem index_three (v : ℝ) (hv : 0 &lt; v) :
     (3*v)/v = 3 ∧ v ≤ 3*v := by
   constructor
@@ -250,7 +293,14 @@ volumes.</p>
     exact_mod_cast hr.symm
   · intro hi
     rw [covolume_product L₁ L₂ h, hi]
-    simp</code></pre>
+    simp
+
+theorem index_of_equal_covolume (L₁ L₂ : Submodule ℤ (ι → ℝ))
+    [DiscreteTopology L₁] [IsZLattice ℝ L₁]
+    [DiscreteTopology L₂] [IsZLattice ℝ L₂] (h : L₁ ≤ L₂)
+    (he : ZLattice.covolume L₁ = ZLattice.covolume L₂) :
+    L₁.toAddSubgroup.relIndex L₂.toAddSubgroup = 1 :=
+  (equal_covolume_iff_index L₁ L₂ h).mp he</code></pre>
 <h1 id="ratios-along-a-chain-of-lattices">12. Ratios along a chain of
 lattices</h1>
 <p>For three nested full-rank lattices, the volume ratio of the outer
@@ -258,9 +308,22 @@ pair factors through the middle lattice. The covolume identity then
 gives a multiplicative relation between the corresponding relative
 indices, viewed as real numbers.</p>
 <p>Exercise 12. Factor the outer ratio.</p>
-<p>Solution. Insert the nonzero middle covolume and cancel it. Apply the
-index formula to each of the three pairs.</p>
-<pre class="lean"><code>theorem index_ratio_chain (L₁ L₂ L₃ : Submodule ℤ (ι → ℝ))
+<p>Solution. First take any three full lattices, with no inclusion
+assumptions. In the product of consecutive ratios, the middle covolume
+is a nonzero real factor that cancels. This proves the volume identity.
+To interpret each of the ratios as a count, now assume that the first
+lattice lies in the second and the second in the third. Apply the index
+formula to each of the three pairs.</p>
+<pre class="lean"><code>theorem covolume_chain (L₁ L₂ L₃ : Submodule ℤ (ι → ℝ))
+    [DiscreteTopology L₁] [IsZLattice ℝ L₁]
+    [DiscreteTopology L₂] [IsZLattice ℝ L₂]
+    [DiscreteTopology L₃] [IsZLattice ℝ L₃] :
+    (ZLattice.covolume L₁ / ZLattice.covolume L₂) *
+      (ZLattice.covolume L₂ / ZLattice.covolume L₃) =
+      ZLattice.covolume L₁ / ZLattice.covolume L₃ := by
+  field_simp [covolume_nonzero L₂, covolume_nonzero L₃]
+
+theorem index_ratio_chain (L₁ L₂ L₃ : Submodule ℤ (ι → ℝ))
     [DiscreteTopology L₁] [IsZLattice ℝ L₁]
     [DiscreteTopology L₂] [IsZLattice ℝ L₂]
     [DiscreteTopology L₃] [IsZLattice ℝ L₃]
@@ -273,7 +336,7 @@ index formula to each of the three pairs.</p>
       (covolume_ratio L₁ L₃ (le_trans h₁ h₂)).symm
     _ = (ZLattice.covolume L₁ / ZLattice.covolume L₂) *
         (ZLattice.covolume L₂ / ZLattice.covolume L₃) := by
-      field_simp [covolume_nonzero L₂, covolume_nonzero L₃]
+      exact (covolume_chain L₁ L₂ L₃).symm
     _ = _ := by rw [covolume_ratio L₁ L₂ h₁, covolume_ratio L₂ L₃ h₂]</code></pre>
 <h1 id="recovering-a-counting-identity">13. Recovering a counting
 identity</h1>
@@ -297,7 +360,18 @@ of the two inclusions has index two leaves the same total count.</p>
     A.toAddSubgroup.relIndex C.toAddSubgroup =
       A.toAddSubgroup.relIndex B.toAddSubgroup *
       B.toAddSubgroup.relIndex C.toAddSubgroup := by
-  exact_mod_cast index_ratio_chain A B C hab hbc</code></pre>
+  exact_mod_cast index_ratio_chain A B C hab hbc
+
+theorem index_two_three (A B C : Submodule ℤ (ι → ℝ))
+    [DiscreteTopology A] [IsZLattice ℝ A]
+    [DiscreteTopology B] [IsZLattice ℝ B]
+    [DiscreteTopology C] [IsZLattice ℝ C]
+    (hab : A ≤ B) (hbc : B ≤ C)
+    (h₂ : A.toAddSubgroup.relIndex B.toAddSubgroup = 2)
+    (h₃ : B.toAddSubgroup.relIndex C.toAddSubgroup = 3) :
+    A.toAddSubgroup.relIndex C.toAddSubgroup = 6 := by
+  exact (index_chain A B C hab hbc).trans
+    ((congrArg₂ (fun x y : ℕ =&gt; x * y) h₂ h₃).trans (by decide))</code></pre>
 <h1 id="scope">14. Scope</h1>
 <p>The results describe volume and existence of lattice points. They do
 not give rigidity of group actions or of lattice embeddings. Such

@@ -30,7 +30,7 @@ jobs:
           import re
           from pathlib import Path
           text = Path('/tmp/axioms.txt').read_text()
-          reports = re.findall(r"'C26\\.LeverageComposition\\.[^']+' (?:depends on axioms: \\[([^\\]]*)\\]|does not depend on any axioms)", text)
+          reports = re.findall(r"'C26\.LeverageComposition\.[^']+' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", text)
           if len(reports) != 6:
               raise SystemExit('Expected six axiom reports')
           for report in reports:

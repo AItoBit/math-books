@@ -1,0 +1,7 @@
+Checked declarations: 5
+Source SHA256: 6a7df63054d7c3292d80ff98b1254e833b26f861af32869f635db357a8985536
+'A32.evaluate' depends on axioms: [propext, Quot.sound]
+'A32.difference_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A32.same_mod_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A32.transitive' depends on axioms: [propext, Quot.sound]
+'A32.reflexive' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,10 @@
+Checked declarations: 8
+Source SHA256: a8008ba7dedaae993fa6e8fdc41bef5a705ac0a26f7a078ddcaca8567acfc652
+'G32.euler_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G32.euler_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G32.euler_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G32.euler_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G32.euler_shift_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G32.cancel_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G32.euler_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G32.euler_product_shift' depends on axioms: [propext, Classical.choice, Quot.sound]

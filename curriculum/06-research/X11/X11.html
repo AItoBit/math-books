@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Combinatorial Hodge Theory</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Combinatorial Hodge Theory</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#combinatorial-hodge-theory" id="toc-combinatorial-hodge-theory">Combinatorial Hodge Theory</a></li>
+<li><a href="#edge-differences" id="toc-edge-differences">1. Edge
+differences</a></li>
+<li><a href="#energy" id="toc-energy">2. Energy</a></li>
+<li><a href="#scaling-and-orientation" id="toc-scaling-and-orientation">3. Scaling and orientation</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+noncomputable section
+open scoped BigOperators
+namespace X11</code></pre>
+<h1 id="combinatorial-hodge-theory">Combinatorial Hodge Theory</h1>
+<p>A study edition on graph energies, 2026</p>
+<p>A finite directed graph gives a difference operator from vertex
+functions to edge functions. The squared differences define an energy.
+This edition proves elementary positivity and the characterization of
+zero energy. A full Hodge decomposition requires further linear
+algebra.</p>
+<pre class="lean"><code>variable {V E : Type*}</code></pre>
+<h1 id="edge-differences">1. Edge differences</h1>
+<p>Choose a head and a tail for each edge. The difference records the
+change of a vertex function along the edge.</p>
+<p>Exercise 1. Verify the effect of constants and scaling.</p>
+<pre class="lean"><code>def difference (head tail : E → V) (f : V → ℝ) (e : E) : ℝ :=
+  f (head e) - f (tail e)
+
+theorem difference_constant (head tail : E → V) (c : ℝ) (e : E) :
+    difference head tail (fun _ =&gt; c) e = 0 := by
+  simp [difference]
+
+theorem difference_add (head tail : E → V) (f g : V → ℝ) (e : E) :
+    difference head tail (fun v =&gt; f v + g v) e =
+      difference head tail f e + difference head tail g e := by
+  unfold difference
+  ring
+
+theorem difference_scale (head tail : E → V) (c : ℝ) (f : V → ℝ) (e : E) :
+    difference head tail (fun v =&gt; c * f v) e =
+      c * difference head tail f e := by
+  unfold difference
+  ring</code></pre>
+<h1 id="energy">2. Energy</h1>
+<p>The energy sums the square of each edge difference. Every term is
+nonnegative, so a zero total forces each edge difference to vanish.</p>
+<p>Exercise 2. Establish the zero-energy criterion.</p>
+<pre class="lean"><code>variable [Fintype E]
+
+def energy (head tail : E → V) (f : V → ℝ) : ℝ :=
+  ∑ e, (difference head tail f e)^2
+
+theorem energy_nonnegative (head tail : E → V) (f : V → ℝ) :
+    0 ≤ energy head tail f := by
+  exact Finset.sum_nonneg (fun e _ =&gt; sq_nonneg _)
+
+theorem edge_le_energy (head tail : E → V) (f : V → ℝ) (e : E) :
+    (difference head tail f e)^2 ≤ energy head tail f := by
+  classical
+  exact Finset.single_le_sum (fun j (_ : j ∈ Finset.univ) =&gt;
+    sq_nonneg (difference head tail f j)) (Finset.mem_univ e)
+
+theorem energy_zero_iff (head tail : E → V) (f : V → ℝ) :
+    energy head tail f = 0 ↔ ∀ e, f (head e) = f (tail e) := by
+  constructor
+  · intro h e
+    have he := edge_le_energy head tail f e
+    rw [h] at he
+    have hz : (difference head tail f e)^2 = 0 :=
+      le_antisymm he (sq_nonneg _)
+    have hd := sq_eq_zero_iff.mp hz
+    exact sub_eq_zero.mp hd
+  · intro h
+    unfold energy
+    have hd : ∀ e, difference head tail f e = 0 := by
+      intro e
+      exact sub_eq_zero.mpr (h e)
+    simp [hd]</code></pre>
+<h1 id="scaling-and-orientation">3. Scaling and orientation</h1>
+<p>Reversing every edge changes the sign of each difference. The square
+removes this sign. Scaling the function by c scales its energy by c
+squared.</p>
+<p>Exercise 3. Prove both identities.</p>
+<pre class="lean"><code>theorem energy_reverse (head tail : E → V) (f : V → ℝ) :
+    energy tail head f = energy head tail f := by
+  unfold energy difference
+  apply Finset.sum_congr rfl
+  intro e he
+  ring
+
+theorem energy_scale (head tail : E → V) (c : ℝ) (f : V → ℝ) :
+    energy head tail (fun v =&gt; c * f v) = c^2 * energy head tail f := by
+  unfold energy
+  simp only [difference_scale, mul_pow, Finset.mul_sum]</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>Zero energy means the function agrees at the endpoints of each edge.
+On a connected graph this implies constancy. The decomposition of
+general edge functions into exact, coexact and harmonic components
+requires additional structure.</p>
+<pre class="lean"><code>end X11</code></pre>
+</body>
+</html>

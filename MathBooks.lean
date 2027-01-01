@@ -1,3 +1,4 @@
+import FormalAlgebra
 import MathBooks.LinearAlgebraVectors2026
 import MathBooks.AdvancedLinearStudy2026
 import MathBooks.RingsStudy2026

@@ -14,3 +14,12 @@ leanOptions = {doc.verso = true}
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4"
 rev = "v4.36.0"
+
+[[require]]
+name = "Math3"
+git = "https://github.com/tamnd/math3-lean"
+rev = "a72f6ea624b156b66edc755c8a7294cccfe05514"
+
+[[lean_lib]]
+name = "FormalAlgebra"
+leanOptions = {doc.verso = true}

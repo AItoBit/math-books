@@ -454,11 +454,11 @@ theorem limit_roster_quantifier_free_cut [Encodable P] (p : P)
   have hw : OnDomain (roundRange L n) w := by
     intro j
     by_cases h : j < width f
-    · simpa only [w, if_pos h] using round_range_mono p L (le_max_right k m) (parameters j h)
-    · exact ⟨0, by simp only [w, if_neg h]⟩
+    · simpa only [w, ite_eq_left h] using round_range_mono p L (le_max_right k m) (parameters j h)
+    · exact ⟨0, by simp only [w, ite_eq_right h]⟩
   have same : Agrees f v w := by
     intro j freeReg
-    simp only [w, if_pos (free_lt freeReg)]
+    simp only [w, ite_eq_left (free_lt freeReg)]
   have cutAtNext : cutTree (roundRange L n) t i f w ∈ roundRange L (n + 1) :=
     (initial_roster_extension p (rosterRounds L n)).2.2.2.2.2.2.1 f i w hw t ht'
   have eq : cutTree T t i f v = cutTree (roundRange L n) t i f w :=

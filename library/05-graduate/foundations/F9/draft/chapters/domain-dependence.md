@@ -17,4 +17,6 @@ lake build MathBooks.Forcing
 lake env lean "$D/chapters/DomainDependence.lean"
 ```
 
+The [first block check](https://github.com/AItoBit/math-books/actions/runs/53217966490) stopped at the pinned toolchain's deprecated conditional rewrite names. The retry uses the current rewrite names with the same statements and verification options.
+
 Audit the declarations and compare the English proof steps with the Lean proofs before rendering the block. When allocating its pages within the 510-page budget, keep the full induction and the output exercise adjacent to their explanations. The next mathematical step is to isolate the extra hypotheses that let a quantified cut remain the same tree after a domain enlargement. In particular, keep the full-round argument separate from the choice of a witness in the output tree. Neither direction of forcing monotonicity alone gives syntactic closure for the rest of the requests in Section 16.27.

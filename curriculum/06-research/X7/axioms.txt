@@ -1,0 +1,9 @@
+Checked declarations: 7
+Source SHA256: ba02a8e0ae17970497b4672bf443c4a84c78cf7505ff3727ae4e2ae13338150d
+'X7.pairing_symm' does not depend on any axioms
+'X7.pairing_assoc' does not depend on any axioms
+'X7.pairing_add_left' depends on axioms: [propext]
+'X7.pairing_add_right' depends on axioms: [propext]
+'X7.pairing_unit' depends on axioms: [propext]
+'X7.pairing_zero' depends on axioms: [propext]
+'X7.right_nondegenerate' depends on axioms: [propext]

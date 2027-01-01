@@ -1,0 +1,14 @@
+{
+  "code": "X7",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 7,
+  "sha256": {
+    "X7.lean": "ba02a8e0ae17970497b4672bf443c4a84c78cf7505ff3727ae4e2ae13338150d",
+    "X7.pdf": "a20873b14673e6415f032e3becb4df466e524ff7a3ce1be0d62e508b912e842c",
+    "X7.epub": "cdde1a7c1d6ef1473e4eeecafbe8a73c3887bbef8cf73fc2111e9ba61ad5c409",
+    "X7.html": "03223e9a5afbe73d5af47daf87819e8ad968154a150daa1a99386979b1819f09"
+  }
+}

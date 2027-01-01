@@ -19,7 +19,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y pandoc poppler-utils
           python3 -m venv /tmp/render-env
-          /tmp/render-env/bin/pip install weasyprint
+          /tmp/render-env/bin/pip install weasyprint==70.0
           cp MathBooks/Research/N38.lean curriculum/06-research/N38/N38.lean
           lake env /tmp/render-env/bin/python curriculum/06-research/N38/publish.py
       - name: Save generated edition

@@ -22,11 +22,17 @@ vertical-align: middle;
 }
 .display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
-  <style type="text/css">@page {size:A4; margin:22mm 21mm; @bottom-center {content:counter(page);font:9pt sans-serif;color:#42636b}}
-body {font:11pt/1.48 'DejaVu Serif',serif;color:#17323c}
-h1,h2 {font-family:'DejaVu Sans',sans-serif;color:#175a60;line-height:1.2}
-h1 {break-before:page;font-size:19pt} h2 {font-size:14pt;break-after:avoid}
-pre {font:8pt/1.35 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f3;padding:8pt}
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -65,11 +71,24 @@ of averages under bounded coboundaries</a></li>
 <li><a href="#equal-averages-over-a-periodic-orbit" id="toc-equal-averages-over-a-periodic-orbit">15. Equal averages over a
 periodic orbit</a></li>
 <li><a href="#scope" id="toc-scope">16. Scope</a></li>
+<li><a href="#bounded-observables" id="toc-bounded-observables">17.
+Bounded observables</a></li>
+<li><a href="#repeating-a-periodic-orbit" id="toc-repeating-a-periodic-orbit">18. Repeating a periodic
+orbit</a></li>
+<li><a href="#averages-over-whole-periods" id="toc-averages-over-whole-periods">19. Averages over whole
+periods</a></li>
+<li><a href="#shifting-the-start-of-an-average" id="toc-shifting-the-start-of-an-average">20. Shifting the start of an
+average</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.InnerProductSpace.MeanErgodic
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Push
 
 set_option warningAsError true
 set_option linter.unusedSimpArgs false
@@ -333,7 +352,86 @@ Neither conclusion follows from the algebraic identities alone.</p>
 <p>Exercise 16. Check a constant observable.</p>
 <pre class="lean"><code>theorem constant_sum {X : Type} (f : X → X) (a : ℝ) (n : ℕ) (x : X) :
     orbitSum f (fun _ =&gt; a) n x = n*a := by
-  simp [orbitSum]
+  simp [orbitSum]</code></pre>
+<h1 id="bounded-observables">17. Bounded observables</h1>
+<p>A uniform bound on the observable bounds every nonempty time average.
+The empty average is zero by the division convention.</p>
+<p>Exercise 17. Prove the bound by applying the triangle inequality to
+the finite sum and counting its terms.</p>
+<pre class="lean"><code>theorem sum_bound {X : Type} (f : X → X) (φ : X → ℝ)
+    (M : ℝ) (h : ∀ x, |φ x| ≤ M) (n : ℕ) (x : X) :
+    |orbitSum f φ n x| ≤ n * M := by
+  unfold orbitSum
+  calc
+    |∑ k ∈ Finset.range n, φ (f^[k] x)| ≤
+        ∑ k ∈ Finset.range n, |φ (f^[k] x)| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _k ∈ Finset.range n, M := Finset.sum_le_sum (fun k _ =&gt; h _)
+    _ = n * M := by simp
+
+theorem bounded_average {X : Type} (f : X → X) (φ : X → ℝ)
+    (M : ℝ) (h : ∀ x, |φ x| ≤ M) (n : ℕ) (hn : 0 &lt; n) (x : X) :
+    |average f φ n x| ≤ M := by
+  have hn&#39; : (0 : ℝ) &lt; n := by exact_mod_cast hn
+  rw [average, abs_div, abs_of_pos hn&#39;]
+  apply (div_le_iff₀ hn&#39;).2
+  simpa only [mul_comm M] using sum_bound f φ M h n x</code></pre>
+<h1 id="repeating-a-periodic-orbit">18. Repeating a periodic orbit</h1>
+<p>When a point returns after m steps, the same block of m observations
+can be repeated. The sum over k blocks is k times the block sum.</p>
+<p>Exercise 18. Establish the block formula by induction on k.</p>
+<pre class="lean"><code>theorem periodic_blocks {X : Type} (f : X → X) (φ : X → ℝ)
+    (m k : ℕ) (x : X) (h : f^[m] x = x) :
+    orbitSum f φ (m*k) x = k * orbitSum f φ m x := by
+  have hit : ∀ j : ℕ, f^[m*j] x = x := by
+    intro j
+    rw [Function.iterate_mul]
+    exact Function.iterate_fixed h _
+  induction k with
+  | zero =&gt; simp [orbitSum]
+  | succ k ih =&gt;
+    rw [Nat.mul_succ, sum_append, hit k, ih]
+    push_cast
+    ring</code></pre>
+<h1 id="averages-over-whole-periods">19. Averages over whole
+periods</h1>
+<p>For a positive period, repeating the block a positive number of times
+preserves its average. Both positivity assumptions are needed for
+cancellation in this argument.</p>
+<p>Exercise 19. Cancel the number of repeated blocks.</p>
+<pre class="lean"><code>theorem periodic_blocks_average {X : Type} (f : X → X) (φ : X → ℝ)
+    (m k : ℕ) (hm : 0 &lt; m) (hk : 0 &lt; k) (x : X) (h : f^[m] x = x) :
+    average f φ (m*k) x = average f φ m x := by
+  have hm&#39; : (m : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hm
+  have hk&#39; : (k : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hk
+  unfold average
+  rw [periodic_blocks f φ m k x h, Nat.cast_mul]
+  field_simp</code></pre>
+<h1 id="shifting-the-start-of-an-average">20. Shifting the start of an
+average</h1>
+<p>Changing the starting point by one iterate changes the orbit sum by
+the difference between the new last observation and the old first
+observation. For a bounded observable this yields an error of at most
+twice its bound divided by the observation count.</p>
+<p>Exercise 20. Derive the endpoint formula for the average
+difference.</p>
+<pre class="lean"><code>theorem average_shift_error {X : Type} (f : X → X) (φ : X → ℝ)
+    (n : ℕ) (x : X) :
+    average f φ n (f x) - average f φ n x =
+      (φ (f^[n] x) - φ x) / n := by
+  have hs := sum_shift f φ n x
+  rw [sum_succ] at hs
+  unfold average
+  have he : orbitSum f φ n (f x) - orbitSum f φ n x =
+      φ (f^[n] x) - φ x := by linarith
+  rw [← sub_div, he]
+
+theorem average_shift_bound {X : Type} (f : X → X) (φ : X → ℝ)
+    (M : ℝ) (h : ∀ x, |φ x| ≤ M) (n : ℕ) (hn : 0 &lt; n) (x : X) :
+    |average f φ n (f x) - average f φ n x| ≤ 2*M / n := by
+  rw [average_shift_error, abs_div, abs_of_pos (show (0:ℝ) &lt; n by exact_mod_cast hn)]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  have ht := abs_sub (φ (f^[n] x)) (φ x)
+  linarith [h (f^[n] x), h x]
 
 end N42</code></pre>
 </body>

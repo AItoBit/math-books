@@ -2,13 +2,13 @@
   "code": "N42",
   "status": "draft",
   "target_pdf_pages": 400,
-  "pdf_pages": 18,
-  "chapters": 16,
-  "checked_declarations": 21,
+  "pdf_pages": 22,
+  "chapters": 20,
+  "checked_declarations": 27,
   "sha256": {
-    "N42.html": "c80463bf688b4c17b9d0b42402332408c0b668b23e8c1cbf796ee381f239a195",
-    "N42.lean": "7335bb43513874281d07715d32f47e16cbe38507b8913fcc924bb79c90c31040",
-    "N42.epub": "1fceca165d1a526e24ee89358948ce07ba1f25a42a09eebee6108ce60badbad6",
-    "N42.pdf": "7e056ded70c01ea1b4edefe8a2d84de6c9d48567f3a6c9b7e41b2d157bc3f8f4"
+    "N42.lean": "feba8b3c6b25990a9ec36b38a9446ecabe25a25245dffd4f66d899eb908a1604",
+    "N42.pdf": "14382f1820bd7751a03fcc5323b9c58b56e4f4d05549c9344feb5ae95d7d0344",
+    "N42.epub": "bd83159a22116fe028b1a8babdcbfeecb260a42de6d6c66fe20152c471295c01",
+    "N42.html": "d5aef0daed2b6aeee6d2bb00748e93434ccadad84e1dced0d0d21788197083ea"
   }
 }

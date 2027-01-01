@@ -57,7 +57,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N39 | [Rational Approximation](N39/) | 350 | 20 | [PDF](N39/N39.pdf) | [EPUB](N39/N39.epub) | [Lean 4](N39/N39.lean) | [25](N39/axioms.txt) |
 | N40 | [Inverse Problems](N40/) | 400 | 12 | [PDF](N40/N40.pdf) | [EPUB](N40/N40.epub) | [Lean 4](N40/N40.lean) | [22](N40/axioms.txt) |
 | N41 | [Holomorphic Dynamics](N41/) | 400 | 19 | [PDF](N41/N41.pdf) | [EPUB](N41/N41.epub) | [Lean 4](N41/N41.lean) | [25](N41/axioms.txt) |
-| N42 | [Smooth Ergodic Theory and Rigidity](N42/) | 400 | 18 | [PDF](N42/N42.pdf) | [EPUB](N42/N42.epub) | [Lean 4](N42/N42.lean) | [21](N42/axioms.txt) |
+| N42 | [Smooth Ergodic Theory and Rigidity](N42/) | 400 | 22 | [PDF](N42/N42.pdf) | [EPUB](N42/N42.epub) | [Lean 4](N42/N42.lean) | [27](N42/axioms.txt) |
 | N43 | [Ergodic Ramsey Theory](N43/) | 400 | 14 | [PDF](N43/N43.pdf) | [EPUB](N43/N43.epub) | [Lean 4](N43/N43.lean) | [25](N43/axioms.txt) |
 | N44 | [Classification of C*-Algebras](N44/) | 400 | 12 | [PDF](N44/N44.pdf) | [EPUB](N44/N44.epub) | [Lean 4](N44/N44.lean) | [11](N44/axioms.txt) |
 | N45 | [Von Neumann Algebras and Rigidity](N45/) | 400 | 10 | [PDF](N45/N45.pdf) | [EPUB](N45/N45.epub) | [Lean 4](N45/N45.lean) | [9](N45/axioms.txt) |

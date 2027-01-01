@@ -1,13 +1,15 @@
 {
   "source_sha256": "7b68ef847b16ce28d36b873bfcc184bcc5ebe49811ed5710102a3545f531ad38",
-  "lean": "4.36.0",
+  "lean": "4.37.1",
   "theorems": 271,
   "dependencies": {
     "F22.movable": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.defeat": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -22,14 +24,17 @@
       "propext"
     ],
     "F22.same_log": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.endpoints": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.budget": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -40,101 +45,125 @@
     ],
     "F22.accelerated_trace": [],
     "F22.earliest_remaining": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.first_walk_success": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.walk_mono": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.walk_bounds": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.window_bound": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.zero_duration": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.safe": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.tight": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.walk_restart": [],
     "F22.measured": [],
     "F22.remaining_credit": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.saved_work": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.resolution": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.tolerance": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.alarm": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.accept_iff": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.direct_safe": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.direct_quotient": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.two_programs": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.no_width": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.staggered": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.splitQuiet": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.synchronize": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.sum_falls": [],
     "F22.sum_quiet": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.joint_search": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.compensation": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -145,19 +174,23 @@
       "propext"
     ],
     "F22.uniform_offset": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.one_response": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.respond": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.constant_test_trap": [],
     "F22.middle_matters": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -165,10 +198,12 @@
     "F22.return_failure": [],
     "F22.cut_solution": [],
     "F22.two_allowances": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.wrong_back": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -186,10 +221,12 @@
       "propext"
     ],
     "F22.offsets_need_order": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.offsets_merge": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -197,51 +234,63 @@
     "F22.stable_not": [],
     "F22.stable_all": [],
     "F22.scan_bound": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.scan_wins": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.mined_disjunction": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.scan_examples": [],
     "F22.scan_verdict": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.quiet_bit": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.last_quiet": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.skipped_address": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.prefix_in": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.prefix_out": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.envelope_major": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.envelope_least": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.walk_major": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -252,79 +301,98 @@
     ],
     "F22.repaired_bound": [],
     "F22.fixed_envelope": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.twice_envelope": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.opponent_falls": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.full_stock": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.rest_positive": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.stock_at_test": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.worst_case": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.growing_walk": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.final_drop": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.stopped_walk": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.prefix_walk": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.shift_log": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.same_execution": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.starts_later": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.first_inside": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.observed_prefix": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.start_is_short": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.estimator_obstruction": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.start_earlier": [],
     "F22.chain_from_walk": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -334,14 +402,17 @@
       "propext"
     ],
     "F22.chain_charge": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.potential_cap": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.pad_chain": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -352,23 +423,28 @@
     ],
     "F22.singleton_disaster": [],
     "F22.local_global": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.paid_falls": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.net_strict": [],
     "F22.stock_falls": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.price_change": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.excursion_cap": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -378,27 +454,33 @@
       "propext"
     ],
     "F22.pulse_balance": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.pulse_cost": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.unspent": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.hundredths": [],
     "F22.unused": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.grid_bound": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.grid_uniform": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -408,10 +490,12 @@
       "propext"
     ],
     "F22.zero_bin": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.all_lengths": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -422,58 +506,71 @@
     ],
     "F22.ignore_time": [],
     "F22.all_delays": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.no_shared_tail": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.trivial_window": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.via_center": [],
     "F22.restrict_window": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.finish_late": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.after_time": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.meter_warmup": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.map_rate": [],
     "F22.serial": [],
     "F22.extra_cover": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.shorter_bill": [],
     "F22.fits_outer": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.joint_window": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.pair_rate": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.separate_success": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.one_tail": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -481,46 +578,56 @@
     "F22.price_limit": [],
     "F22.only_solution": [],
     "F22.escape_exact": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.escape_nested": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.escape_cost": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.center_unique": [],
     "F22.finite_unique": [],
     "F22.bounded_escape": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.orbit_modulus": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.orbit_fixed": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.fixed_unique": [],
     "F22.fixed_speed": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.fixed_point": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.approximate_fixed": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.blind_limit": [],
     "F22.charge_block": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -536,10 +643,12 @@
     ],
     "F22.unit_mass": [],
     "F22.unit_div": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.length_needed": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -547,14 +656,17 @@
       "propext"
     ],
     "F22.shifted_mass": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.fold_small": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.fold_faithful": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -564,6 +676,7 @@
       "propext"
     ],
     "F22.mate_spec": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -593,6 +706,7 @@
       "propext"
     ],
     "F22.schedule_mono": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -603,6 +717,7 @@
     ],
     "F22.schedule_example": [],
     "F22.free_schedule": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -621,11 +736,13 @@
     "F22.single_color": [],
     "F22.fejer_numbers": [],
     "F22.preserve_ball": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.residual_nested": [],
     "F22.ultrametric_fejer": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -639,10 +756,12 @@
       "propext"
     ],
     "F22.contraction_comparison": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.digits_bounded": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -657,6 +776,7 @@
       "propext"
     ],
     "F22.prepend_step": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -664,6 +784,7 @@
       "Quot.sound"
     ],
     "F22.prepend_limit": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -672,18 +793,22 @@
       "propext"
     ],
     "F22.deletion_price": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.label_range": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.last_bit": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.label_exact": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -703,10 +828,12 @@
       "propext"
     ],
     "F22.price_one": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.front_pair": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -720,10 +847,12 @@
     ],
     "F22.travel_together": [],
     "F22.travel_cost": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.linear_fejer": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -733,26 +862,32 @@
       "propext"
     ],
     "F22.persistent_hit": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.first_to_late": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.capped_requests": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.balanced_chain": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.depth_spec": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.balanced_fejer": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -763,18 +898,22 @@
     ],
     "F22.short_depths": [],
     "F22.binary_power": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.depth_1024": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.depth_mono": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.log_cap": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -785,14 +924,17 @@
       "propext"
     ],
     "F22.total_add": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.interchange": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.total_order": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -803,6 +945,7 @@
     ],
     "F22.notebook_totals": [],
     "F22.no_slack": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -812,18 +955,22 @@
       "propext"
     ],
     "F22.flag_zero": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.flag_cost": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.flag_sum": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.next_multiple": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -839,45 +986,55 @@
     ],
     "F22.unit_walk": [],
     "F22.realized": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.one_not_enough": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.worst_rows": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.listen_limit": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.listen_local": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.substitute_run": [],
     "F22.loose_tree": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.sharp_tree": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.certificate_local": [],
     "F22.certificate_grows": [],
     "F22.uniform_certificate": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.dialogue_certificate": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.bar_equivalence": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -887,6 +1044,7 @@
       "propext"
     ],
     "F22.assemble_objections": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -896,10 +1054,12 @@
       "propext"
     ],
     "F22.reply_price": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.price_cannot_vanish": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -909,26 +1069,32 @@
       "propext"
     ],
     "F22.two_by_two": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.recover_tail": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.bounded_constants": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.optimal_price": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.constant_price": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "F22.cheap_second": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],

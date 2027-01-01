@@ -53,7 +53,8 @@ themes = {"F16":"234659", "F17":"104945", "F18":"543856",
 
 def verify(code, target, src):
     toolchain = subprocess.check_output([LEAN, "--version"], text=True).splitlines()[0]
-    if "version 4.36.0," not in toolchain:
+    required = (Path(__file__).resolve().parents[1] / "lean-toolchain").read_text().strip().rsplit(":", 1)[1].removeprefix("v")
+    if f"version {required}," not in toolchain:
         raise ValueError(toolchain)
     body = re.sub(r"/-!.*?-/", "", src, flags=re.S)
     if re.search(r"\b(sorry|admit|axiom|native_decide|unsafe|sorryAx)\b", body):

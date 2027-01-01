@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 117 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 118 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -82,7 +82,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | G37 | [Hodge Theory](G37/) | 400 | 7 | [PDF](G37/G37.pdf) | [EPUB](G37/G37.epub) | [Lean 4](G37/G37.lean) | [10](G37/axioms.txt) |
 | G38 | Enumerative Geometry | 400 | — | — | — | — | — |
 | G39 | [Tropical Geometry](G39/) | 400 | 7 | [PDF](G39/G39.pdf) | [EPUB](G39/G39.epub) | [Lean 4](G39/G39.lean) | [12](G39/axioms.txt) |
-| G40 | K-Stability | 400 | — | — | — | — | — |
+| G40 | [K-Stability](G40/) | 400 | 6 | [PDF](G40/G40.pdf) | [EPUB](G40/G40.epub) | [Lean 4](G40/G40.lean) | [7](G40/axioms.txt) |
 | G41 | [Comparison Geometry](G41/) | 450 | 18 | [PDF](G41/G41.pdf) | [EPUB](G41/G41.epub) | [Lean 4](G41/G41.lean) | [30](G41/axioms.txt) |
 | G42 | [Asymptotic Convex Geometry](G42/) | 400 | 22 | [PDF](G42/G42.pdf) | [EPUB](G42/G42.epub) | [Lean 4](G42/G42.lean) | [38](G42/axioms.txt) |
 | G43 | [Set-Theoretic Topology](G43/) | 350 | 14 | [PDF](G43/G43.pdf) | [EPUB](G43/G43.epub) | [Lean 4](G43/G43.lean) | [27](G43/axioms.txt) |

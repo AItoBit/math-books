@@ -1155,3 +1155,16 @@ open MathBooks.Forcing
 #print axioms MathBooks.Forcing.localRoster_closed
 #print axioms MathBooks.Forcing.localRoster_forces
 #print axioms MathBooks.Forcing.leafRoster_forces
+#print axioms MathBooks.Forcing.cut_countably_branching
+#print axioms MathBooks.Forcing.power_countably_branching
+#print axioms MathBooks.Forcing.search_countably_branching
+#print axioms MathBooks.Forcing.output_countably_branching
+#print axioms MathBooks.Forcing.InitialRosterRequest
+#print axioms MathBooks.Forcing.initialRosterOutput
+#print axioms MathBooks.Forcing.initialRosterSeeds
+#print axioms MathBooks.Forcing.initial_output_mem
+#print axioms MathBooks.Forcing.initial_roster_extension
+#print axioms MathBooks.Forcing.repeatedLeaf
+#print axioms MathBooks.Forcing.one_slot_can_hide_uncountable_branching
+#print axioms MathBooks.Forcing.repeatedLeaf_value
+#print axioms MathBooks.Forcing.cut_changes_on_domain_extension

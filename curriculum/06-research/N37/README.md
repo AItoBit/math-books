@@ -2,7 +2,7 @@
 
 [PDF](N37.pdf) · [EPUB](N37.epub) · [Verso source](N37.lean) · [HTML](N37.html) · [Proof index](proofs.md)
 
-English research study draft with 20 chapters, 26 checked declarations and 22 PDF pages. The catalogue target is 400 pages. The new chapters prove dominated convergence for Fourier integrals at fixed frequency and the uniform norm bound. Broader time-frequency theory and exercises remain pending.
+English research study draft with 22 chapters, 28 checked declarations and 24 PDF pages. The catalogue target is 400 pages. Fourier integrals, dominated convergence and cyclic translation are developed. Windowed time-frequency estimates remain pending.
 
 ## Rebuild
 

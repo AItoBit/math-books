@@ -5,7 +5,7 @@
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="AItoBit Mathematics Series" />
-  <title>Painlevé Equations and Riemann–Hilbert Problems</title>
+  <title>Painlevé Equations and Riemann-Hilbert Problems</title>
   <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -22,16 +22,22 @@ vertical-align: middle;
 }
 .display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
-  <style type="text/css">@page {size:A4; margin:22mm 21mm; @bottom-center {content:counter(page);font:9pt sans-serif;color:#42636b}}
-body {font:11pt/1.48 'DejaVu Serif',serif;color:#17323c}
-h1,h2 {font-family:'DejaVu Sans',sans-serif;color:#175a60;line-height:1.2}
-h1 {break-before:page;font-size:19pt} h2 {font-size:14pt;break-after:avoid}
-pre {font:8pt/1.35 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f3;padding:8pt}
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
 <header id="title-block-header">
-<h1 class="title">Painlevé Equations and Riemann–Hilbert Problems</h1>
+<h1 class="title">Painlevé Equations and Riemann-Hilbert Problems</h1>
 <p class="author">AItoBit Mathematics Series</p>
 </header>
 <nav id="TOC" role="doc-toc">
@@ -70,6 +76,10 @@ jumps</a></li>
 Painlevé II vector field</a></li>
 <li><a href="#further-problems" id="toc-further-problems">17. Further
 problems</a></li>
+<li><a href="#reflection-of-the-acceleration" id="toc-reflection-of-the-acceleration">18. Reflection of the
+acceleration</a></li>
+<li><a href="#reflection-of-the-rational-candidate" id="toc-reflection-of-the-rational-candidate">19. Reflection of the
+rational candidate</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Calculus.Deriv.Inv
@@ -337,7 +347,29 @@ introduces noncommutativity. The isomonodromy connection and asymptotic
 analysis remain open sections of this study edition.</p>
 <p>Exercise 17. Check the zero-data case.</p>
 <pre class="lean"><code>theorem zero_jump (z : ℂ) : jumpData 0 0 z = 0 := by
-  simp [jumpData]
+  simp [jumpData]</code></pre>
+<h1 id="reflection-of-the-acceleration">18. Reflection of the
+acceleration</h1>
+<p>Negating position and parameter negates the polynomial defining the
+acceleration. This algebraic identity is the acceleration component of
+the vector-field symmetry.</p>
+<p>Exercise 18. Expand the reflected acceleration.</p>
+<p>Solution. The cubic is odd, and both remaining terms change sign.</p>
+<pre class="lean"><code>theorem acceleration_reflection (α x y : ℝ) :
+    2 * (-y)^3 + x * (-y) + (-α) = -(2 * y^3 + x*y + α) := by
+  ring</code></pre>
+<h1 id="reflection-of-the-rational-candidate">19. Reflection of the
+rational candidate</h1>
+<p>For the parameter minus one, the positive reciprocal is the reflected
+rational candidate. Its acceleration satisfies the polynomial equation
+away from zero.</p>
+<p>Exercise 19. Verify the reflected right-hand side.</p>
+<p>Solution. Apply the acceleration reflection identity to the candidate
+and substitute its previously computed acceleration.</p>
+<pre class="lean"><code>theorem reflected_candidate_rhs (x : ℝ) (hx : x ≠ 0) :
+    2 * (-(candidate x))^3 + x * (-(candidate x)) + (-1) = 2 / x^3 := by
+  rw [acceleration_reflection, candidate_rhs x hx]
+  ring
 
 end N38</code></pre>
 </body>

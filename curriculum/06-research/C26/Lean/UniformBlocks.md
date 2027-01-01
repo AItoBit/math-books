@@ -23,3 +23,7 @@ With four labels, two of which pass the test, a block of three has 8 accepted wo
 Run `python3 check_uniform_blocks.py` from this directory after fetching the pinned Mathlib cache. The script builds the finite-word dependencies and checks the axioms of every theorem in the supplement. The [CI workflow](../../../../.github/workflows/check-c26-uniform-blocks.yml) repeats the check.
 
 The general measure-theoretic versions, infinite paths and stopping-time measurability in Chapter 21 remain open in the companion audit.
+
+## First hits
+
+The set of labels observed before time n is the image of the first n indices. Adding one index inserts at most one label. The first-hit predicate requires that the target count is reached and that all earlier counts are smaller. The supplement proves monotonicity of the seen sets, the insertion rule, dependence on the prefix, uniqueness of the first hit, equality of the hit count with the target and existence whenever the target is reached. These are the deterministic components of Chapter 21.19–21.24. They do not establish measurability or almost-sure occurrence.

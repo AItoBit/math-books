@@ -1,0 +1,32 @@
+# D23 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| D23.sum_congr | [L38](D23.lean#L38) |
+| D23.sum_add | [L49](D23.lean#L49) |
+| D23.sum_zero | [L57](D23.lean#L57) |
+| D23.exercise_incidence | [L62](D23.lean#L62) |
+| D23.sum_swap | [L73](D23.lean#L73) |
+| D23.exercise_swap | [L86](D23.lean#L86) |
+| D23.count_swap | [L103](D23.lean#L103) |
+| D23.exercise_table | [L107](D23.lean#L107) |
+| D23.sum_bound | [L119](D23.lean#L119) |
+| D23.mark_bound | [L132](D23.lean#L132) |
+| D23.count_bound | [L136](D23.lean#L136) |
+| D23.exercise_bound | [L144](D23.lean#L144) |
+| D23.factors_empty | [L160](D23.lean#L160) |
+| D23.exercise_root | [L162](D23.lean#L162) |
+| D23.factors_zero | [L174](D23.lean#L174) |
+| D23.exercise_nonroot | [L192](D23.lean#L192) |
+| D23.listed_root | [L203](D23.lean#L203) |
+| D23.absent_root | [L206](D23.lean#L206) |
+| D23.exercise_listed | [L209](D23.lean#L209) |
+| D23.factors_append | [L222](D23.lean#L222) |
+| D23.exercise_product | [L228](D23.lean#L228) |
+| D23.roots_contained | [L241](D23.lean#L241) |
+| D23.exercise_contained | [L245](D23.lean#L245) |
+| D23.incidence_root | [L258](D23.lean#L258) |
+| D23.exercise_incidence_root | [L262](D23.lean#L262) |
+| D23.separates | [L278](D23.lean#L278) |
+| D23.exercise_separates | [L282](D23.lean#L282) |
+| D23.incompatible | [L297](D23.lean#L297) |

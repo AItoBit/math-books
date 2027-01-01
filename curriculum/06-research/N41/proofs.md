@@ -21,4 +21,9 @@
 | N41.critical_image | [L222](N41.lean#L222) |
 | N41.minus_one_cycle | [L233](N41.lean#L233) |
 | N41.minus_one_not_fixed | [L236](N41.lean#L236) |
-| N41.zero_critical_orbit | [L250](N41.lean#L250) |
+| N41.orbit_add | [L250](N41.lean#L250) |
+| N41.delayed_growth | [L265](N41.lean#L265) |
+| N41.large_parameter_second_step | [L285](N41.lean#L285) |
+| N41.large_parameter_growth | [L291](N41.lean#L291) |
+| N41.periodic_multiple | [L308](N41.lean#L308) |
+| N41.zero_critical_orbit | [L326](N41.lean#L326) |

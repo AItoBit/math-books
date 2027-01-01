@@ -237,7 +237,83 @@ theorem minus_one_not_fixed : step (-1) 0 ≠ 0 := by
   norm_num [step]
 
 /-!
-# 13. Further work
+# 13. Composition of orbit segments
+
+An orbit can be split into an initial segment and a later segment.
+The second segment starts at the endpoint of the first. This
+identity lets us apply an escape estimate after any initial delay.
+
+Exercise 13. Prove the orbit composition law.
+
+Solution. Apply the addition law for function iterates.
+-/
+theorem orbit_add (c z : ℂ) (m n : ℕ) :
+    orbit c z (m+n) = orbit c (orbit c z n) m := by
+  exact Function.iterate_add_apply (step c) m n z
+
+/-!
+# 14. Escape after a delay
+
+An orbit may enter the escape region only after several steps.
+Once it enters, the growth estimate applies to the remaining orbit.
+
+Exercise 14. Establish the delayed growth bound.
+
+Solution. Apply the growth theorem at the point reached after n
+steps and rewrite the resulting orbit using composition.
+-/
+theorem delayed_growth (c z : ℂ) (n m : ℕ)
+    (h3 : 3 < ‖orbit c z n‖) (hc : ‖c‖ < ‖orbit c z n‖) :
+    ‖orbit c z n‖ + (m : ℝ) ≤ ‖orbit c z (m+n)‖ := by
+  rw [orbit_add]
+  exact orbit_growth c (orbit c z n) h3 hc m
+
+/-!
+# 15. Escape from the critical orbit
+
+The critical orbit begins at zero and its first image is the
+parameter itself. For parameters outside the disk of radius three,
+the first image already satisfies the escape criterion.
+
+Exercise 15. Bound the critical orbit after its first step.
+
+Solution. Rewrite the first image as c and apply the delayed
+growth bound with n equal to one. The strict inequality between
+the parameter modulus and the first image is an equality here,
+so instead apply the growth theorem after a second step.
+-/
+theorem large_parameter_second_step (c : ℂ) (hc : 3 < ‖c‖) :
+    ‖c‖ + 1 ≤ ‖step c c‖ := by
+  have h := step_lower c c
+  have hp := mul_nonneg (show 0 ≤ ‖c‖ - 3 by linarith) (norm_nonneg c)
+  nlinarith
+
+theorem large_parameter_growth (c : ℂ) (hc : 3 < ‖c‖) (m : ℕ) :
+    ‖step c c‖ + (m : ℝ) ≤ ‖orbit c (step c c) m‖ := by
+  have hg := large_parameter_second_step c hc
+  apply orbit_growth
+  · linarith
+  · linarith
+
+/-!
+# 16. Periodic points
+
+A return after a fixed number of steps implies a return after every
+multiple of that period. The stated period need not be the least one.
+
+Exercise 16. Prove persistence at multiples of a return time.
+
+Solution. Induct on the multiple and use orbit composition.
+-/
+theorem periodic_multiple (c z : ℂ) (p : ℕ) (h : orbit c z p = z)
+    (k : ℕ) : orbit c z (p*k) = z := by
+  induction k with
+  | zero => simp [orbit]
+  | succ k ih =>
+    rw [Nat.mul_succ, orbit_add, h, ih]
+
+/-!
+# 17. Further work
 
 The escape criterion gives a sufficient condition for an orbit
 to be unbounded. It does not classify all bounded orbits.
@@ -245,7 +321,7 @@ A full treatment of Julia sets needs normal families and
 additional complex analysis. The Mandelbrot set also requires
 studying the orbit of the critical point as the parameter varies.
 
-Exercise 13. Check the critical orbit at parameter zero.
+Exercise 17. Check the critical orbit at parameter zero.
 -/
 theorem zero_critical_orbit (n : ℕ) : orbit 0 0 n = 0 := by
   apply orbit_fixed

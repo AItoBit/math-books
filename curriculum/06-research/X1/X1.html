@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Higher Categories</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Higher Categories</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#higher-categories" id="toc-higher-categories">Higher
+Categories</a></li>
+<li><a href="#composable-arrows" id="toc-composable-arrows">1.
+Composable arrows</a></li>
+<li><a href="#functors" id="toc-functors">2. Functors</a></li>
+<li><a href="#natural-transformations" id="toc-natural-transformations">3. Natural transformations</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.CategoryTheory.Functor.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+open CategoryTheory
+namespace X1</code></pre>
+<h1 id="higher-categories">Higher Categories</h1>
+<p>A study edition on categorical composition, 2026</p>
+<p>Higher categories extend the composition laws of ordinary categories
+with higher morphisms and coherence data. This edition develops the
+ordinary categorical identities that underlie a nerve. Higher coherence
+and models of ∞-categories require further development.</p>
+<pre class="lean"><code>variable {C D : Type*} [Category C] [Category D]</code></pre>
+<h1 id="composable-arrows">1. Composable arrows</h1>
+<p>A composable string can be evaluated by composing adjacent arrows.
+Associativity makes the result independent of parenthesization.</p>
+<p>Exercise 1. Verify the four-arrow coherence equation.</p>
+<pre class="lean"><code>theorem four_arrows {A B E F G : C} (f : A ⟶ B) (g : B ⟶ E)
+    (h : E ⟶ F) (k : F ⟶ G) :
+    ((f ≫ g) ≫ h) ≫ k = f ≫ (g ≫ (h ≫ k)) := by
+  simp only [Category.assoc]
+
+theorem identity_between {A B E : C} (f : A ⟶ B) (g : B ⟶ E) :
+    (f ≫ 𝟙 B) ≫ g = f ≫ g := by simp</code></pre>
+<h1 id="functors">2. Functors</h1>
+<p>A functor sends composable strings to composable strings and
+preserves their composite.</p>
+<p>Exercise 2. Prove the three-arrow formula.</p>
+<pre class="lean"><code>theorem map_three (F : C ⥤ D) {A B E G : C}
+    (f : A ⟶ B) (g : B ⟶ E) (h : E ⟶ G) :
+    F.map (f ≫ g ≫ h) = F.map f ≫ F.map g ≫ F.map h := by
+  simp only [Functor.map_comp]
+
+theorem map_identity (F : C ⥤ D) (A : C) :
+    F.map (𝟙 A) = 𝟙 (F.obj A) := F.map_id A</code></pre>
+<h1 id="natural-transformations">3. Natural transformations</h1>
+<p>Naturality gives a commuting square for each arrow. Applying it twice
+gives a commuting rectangle.</p>
+<p>Exercise 3. Prove the rectangle identity.</p>
+<pre class="lean"><code>theorem natural_rectangle {F G : C ⥤ D} (α : F ⟶ G)
+    {A B E : C} (f : A ⟶ B) (g : B ⟶ E) :
+    F.map f ≫ F.map g ≫ α.app E =
+      α.app A ≫ G.map f ≫ G.map g := by
+  rw [← Category.assoc, ← F.map_comp, α.naturality, G.map_comp]</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>These equations hold in ordinary categories. Higher categorical
+coherence compares homotopies between composites and requires a model of
+higher morphisms.</p>
+<pre class="lean"><code>end X1</code></pre>
+</body>
+</html>

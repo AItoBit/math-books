@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Floer Theory</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Floer Theory</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#floer-theory" id="toc-floer-theory">Floer Theory</a></li>
+<li><a href="#square-zero-maps" id="toc-square-zero-maps">1. Square-zero
+maps</a></li>
+<li><a href="#homology" id="toc-homology">2. Homology</a></li>
+<li><a href="#commuting-maps" id="toc-commuting-maps">3. Commuting
+maps</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.LinearAlgebra.Basis.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace G36</code></pre>
+<h1 id="floer-theory">Floer Theory</h1>
+<p>A study edition on square-zero differentials, 2026</p>
+<p>Floer homology is built from complexes whose differentials square to
+zero. This edition studies the algebraic relation between cycles and
+boundaries and the effect of commuting maps. Constructing Floer
+differentials from moduli spaces of trajectories requires analytic
+foundations.</p>
+<pre class="lean"><code>variable {K V W : Type*} [Field K]
+  [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]</code></pre>
+<h1 id="square-zero-maps">1. Square-zero maps</h1>
+<p>A differential on a module has square zero. Its image is therefore
+contained in its kernel.</p>
+<p>Exercise 1. Prove the containment.</p>
+<pre class="lean"><code>def SquareZero (d : V →ₗ[K] V) : Prop := d.comp d = 0
+
+theorem square_zero_apply {d : V →ₗ[K] V} (h : SquareZero d)
+    (x : V) : d (d x) = 0 :=
+  congrArg (fun f : V →ₗ[K] V =&gt; f x) h
+
+theorem image_cycle {d : V →ₗ[K] V} (h : SquareZero d) :
+    d.range ≤ d.ker := by
+  intro x hx
+  obtain ⟨y, hy⟩ := LinearMap.mem_range.mp hx
+  apply LinearMap.mem_ker.mpr
+  rw [← hy]
+  exact square_zero_apply h y</code></pre>
+<h1 id="homology">2. Homology</h1>
+<p>The image is viewed as a submodule of the kernel by taking its
+preimage under the kernel inclusion. The quotient then identifies cycles
+differing by boundaries.</p>
+<p>Exercise 2. Define the boundary submodule inside cycles.</p>
+<pre class="lean"><code>def boundaryInCycles (d : V →ₗ[K] V) : Submodule K d.ker :=
+  d.range.comap d.ker.subtype
+
+def Homology (d : V →ₗ[K] V) : Type _ :=
+  d.ker ⧸ boundaryInCycles d
+
+theorem boundary_in_cycles_iff (d : V →ₗ[K] V) (x : d.ker) :
+    x ∈ boundaryInCycles d ↔ (x : V) ∈ d.range := Iff.rfl
+
+theorem boundary_witness {d : V →ₗ[K] V} (x : d.ker)
+    (y : V) (hy : d y = (x : V)) : x ∈ boundaryInCycles d :=
+  LinearMap.mem_range.mpr ⟨y, hy⟩</code></pre>
+<h1 id="commuting-maps">3. Commuting maps</h1>
+<p>A map commuting with two differentials carries cycles to cycles and
+boundaries to boundaries.</p>
+<p>Exercise 3. Prove both transport statements.</p>
+<pre class="lean"><code>theorem cycles_map {d : V →ₗ[K] V} {e : W →ₗ[K] W}
+    (f : V →ₗ[K] W) (h : e.comp f = f.comp d)
+    {x : V} (hx : x ∈ d.ker) : f x ∈ e.ker := by
+  apply LinearMap.mem_ker.mpr
+  have he := congrArg (fun m : V →ₗ[K] W =&gt; m x) h
+  change e (f x) = f (d x) at he
+  rw [he, LinearMap.mem_ker.mp hx, map_zero]
+
+theorem boundaries_map {d : V →ₗ[K] V} {e : W →ₗ[K] W}
+    (f : V →ₗ[K] W) (h : e.comp f = f.comp d)
+    {x : V} (hx : x ∈ d.range) : f x ∈ e.range := by
+  obtain ⟨y, hy⟩ := LinearMap.mem_range.mp hx
+  refine LinearMap.mem_range.mpr ⟨f y, ?_⟩
+  have he := congrArg (fun m : V →ₗ[K] W =&gt; m y) h
+  change e (f y) = f (d y) at he
+  exact he.trans (congrArg f hy)</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>The quotient is an algebraic construction for a square-zero map.
+Floer theory additionally requires gradings, compactness, transversality
+and a proof that the trajectory counts define the required
+differential.</p>
+<pre class="lean"><code>end G36</code></pre>
+</body>
+</html>

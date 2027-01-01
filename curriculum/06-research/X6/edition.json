@@ -1,0 +1,14 @@
+{
+  "code": "X6",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 6,
+  "sha256": {
+    "X6.lean": "720a479a84336071ae5075fbc094ac1cd2d9917a141b810d372a3a99e090a643",
+    "X6.pdf": "6f3a10421da880eb201f9efa003d1b302b7ebeb16febc9f56eecfe2e43ccf613",
+    "X6.epub": "c001a725afa80c297b69b90193b44ef2a888f08dbc4ba4f3b5117ae219bd3709",
+    "X6.html": "d9164ff5d179a972b0d82b55d372b541f4eaf83dcfdbbede3728acba338375ad"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "code": "G33",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 6,
+  "sha256": {
+    "G33.lean": "bc427396184fbd7bc6a6eb7d06b82fc01595d41e31fe13368af9f1eef535bfa8",
+    "G33.pdf": "6253fe6d9bf6b845714f9c1e654830acb480b0cad5dda971c8afae568e3f5af5",
+    "G33.epub": "a0d4b2810ca7070924ae8cef1168da26930ad8f883625c00e31979313fbd0adb",
+    "G33.html": "846a8d2c85265e7854b17eefe281a3cc1e1f975b9fe27434ee4f80e75d72fcf3"
+  }
+}

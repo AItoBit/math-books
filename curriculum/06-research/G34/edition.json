@@ -1,0 +1,14 @@
+{
+  "code": "G34",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 5,
+  "chapters": 3,
+  "checked_declarations": 2,
+  "sha256": {
+    "G34.lean": "41b645bebbc9fa1f38bdde0f8efbb156d71d7d12da71a97b3863cf2336e03989",
+    "G34.pdf": "64a0265ec7c673dcbc5fda3da87abf3c21bbe6b1252ad9ddf046c6996f8f3b5e",
+    "G34.epub": "eca1cefc7d390c618cc1c9a51a8ec6f650b1d178c7eb37761f98f1ff946365ff",
+    "G34.html": "c93a7db3d6011189bf7127225be3e57d9fe5d5aefbd0c421f41173d606e493be"
+  }
+}

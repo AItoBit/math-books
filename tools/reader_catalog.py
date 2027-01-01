@@ -311,7 +311,7 @@ def catalogue(root: Path) -> list[dict]:
     modules = [entry[1] for entry in entries]
     # These selective companions have their own readers in editions/.
     sources = {p.stem for p in (root / "MathBooks").glob("*.lean")} - {
-        "Verification", "GroupsStudy2026", "LinearAlgebraStudy2026"
+        "Verification", "GroupsStudy2026", "LinearAlgebraStudy2026", "FiniteGroupsBook2026"
     } - {module for _, module, _ in ALGEBRA_BOOKS}
     for module, directory in GRADUATE_MODULES.items():
         folder = root / "curriculum" / "05-graduate" / directory

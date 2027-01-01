@@ -10,6 +10,8 @@ A selective study edition for Duc-Tam Nguyen, *Math 3.0*, A15,
 *Finite Group Theory*, version 0.1.93 (2026). Source and adaptation are
 licensed CC BY-NC-SA 4.0. The prose and exercises are newly written.
 -/
+open scoped Pointwise
+
 namespace AItoBit.FiniteGroupsStudy2026
 
 variable {G : Type*} [Group G] {p : ℕ} [Fact p.Prime]
@@ -112,7 +114,7 @@ theorem pGroupAnotherFixedPoint (hG : IsPGroup p G) (X : Type*)
     [Finite X] [MulAction G X] (hp : p ∣ Nat.card X)
     {x : X} (hx : x ∈ MulAction.fixedPoints G X) :
     ∃ y, y ∈ MulAction.fixedPoints G X ∧ x ≠ y :=
-  hG.exists_fixed_point_of_prime_dvd_card_of_fixed_point hp hx
+  hG.exists_fixed_point_of_prime_dvd_card_of_fixed_point X hp hx
 
 theorem pGroupCenter [Nontrivial G] [Finite G] (hG : IsPGroup p G) :
     Nontrivial (Subgroup.center G) :=

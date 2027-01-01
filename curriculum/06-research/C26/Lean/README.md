@@ -92,3 +92,7 @@ example :
 The supplemental report lists public theorems in source order. The dependencies of private helpers are included transitively. The audit checks for the standard Lean axioms and detects unfinished proofs through their dependencies. All statements must be read with their actual hypotheses.
 
 The matrix Chernoff proof uses the attributed [Golden–Thompson support modules](../ATLAS/README.md). Lake builds them from the book directory, and the book audit checks their axiom dependencies through the real transfer theorem.
+
+## Finite uniform blocks
+
+[Chapter 21 finite-word supplement](UniformBlocks.md) · [Lean source](C26UniformBlocks.lean) · [Verification](check_uniform_blocks.py)

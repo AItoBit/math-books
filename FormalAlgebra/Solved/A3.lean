@@ -1,0 +1,13 @@
+import Math3.Core
+import FormalAlgebra.Solved.A3.Ch01Symmetries
+import FormalAlgebra.Solved.A3.Ch02SubgroupsCosets
+import FormalAlgebra.Solved.A3.Ch03HomomorphismsQuotients
+import FormalAlgebra.Solved.A3.Ch04GroupActions
+import FormalAlgebra.Solved.A3.Ch05Sylow
+import FormalAlgebra.Solved.A3.Ch06SymmetricAlternating
+import FormalAlgebra.Solved.A3.Ch07Products
+import FormalAlgebra.Solved.A3.Ch08AbelianGroups
+import FormalAlgebra.Solved.A3.Ch09CompositionSeries
+import FormalAlgebra.Solved.A3.Ch10SolvableNilpotent
+import FormalAlgebra.Solved.A3.Ch11FreeGroups
+import FormalAlgebra.Solved.A3.Ch12SmallGroups

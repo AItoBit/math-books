@@ -167,6 +167,7 @@ theorem walk_split (m n : Nat) (f : Int → Int) (x : Int) :
   induction m generalizing x with
   | zero => simp [walkSum]
   | succ m ih =>
+    rw [Nat.succ_add]
     change walkSum (m+n) f (x+1) + walkSum (m+n) f (x-1) =
       walkSum m (fun y => walkSum n f y) (x+1) +
         walkSum m (fun y => walkSum n f y) (x-1)
@@ -174,7 +175,7 @@ theorem walk_split (m n : Nat) (f : Int → Int) (x : Int) :
 
 theorem exercise_split (f : Int → Int) (x : Int) :
     walkSum 5 f x = walkSum 2 (fun y => walkSum 3 f y) x :=
-  walk_split _ _ _ _
+  walk_split 2 3 f x
 
 /-!
 # 9. Conditional averaging

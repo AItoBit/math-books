@@ -1,0 +1,14 @@
+{
+  "code": "D19",
+  "status": "draft",
+  "target_pdf_pages": 350,
+  "pdf_pages": 18,
+  "chapters": 16,
+  "checked_declarations": 33,
+  "sha256": {
+    "D19.lean": "1ad3a9279532224d4b6ccaae31c5aab64c6b59513abae946e5f2e70ba95a51dc",
+    "D19.pdf": "5b22b5626717feff90d8f44bb4caf655bb517691c3e1c00ff392163882a50d9e",
+    "D19.epub": "38b2954030bb4ae63e75e4f0e9db502e6ee97bc8f574f1f9dfc56182bbcab0f1",
+    "D19.html": "95455735779bbd03dd112216ee1f43e4b95e1d03af4f9a819baa2cd9e26c96e7"
+  }
+}

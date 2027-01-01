@@ -1,0 +1,35 @@
+# T19 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| T19.exercise_sum | [L36](T19.lean#L36) |
+| T19.sum_congr | [L38](T19.lean#L38) |
+| T19.sum_add | [L49](T19.lean#L49) |
+| T19.sum_zero | [L66](T19.lean#L66) |
+| T19.sum_swap | [L71](T19.lean#L71) |
+| T19.exercise_swap | [L84](T19.lean#L84) |
+| T19.exercise_reps | [L102](T19.lean#L102) |
+| T19.indicator_comm | [L104](T19.lean#L104) |
+| T19.reps_comm | [L116](T19.lean#L116) |
+| T19.exercise_reps_comm | [L125](T19.lean#L125) |
+| T19.sum_append | [L138](T19.lean#L138) |
+| T19.reps_append | [L144](T19.lean#L144) |
+| T19.exercise_append | [L149](T19.lean#L149) |
+| T19.indicator_zero | [L160](T19.lean#L160) |
+| T19.indicator_one | [L163](T19.lean#L163) |
+| T19.exercise_impossible | [L166](T19.lean#L166) |
+| T19.sum_constant | [L177](T19.lean#L177) |
+| T19.sum_uniform | [L185](T19.lean#L185) |
+| T19.exercise_uniform | [L189](T19.lean#L189) |
+| T19.weighted_unit | [L203](T19.lean#L203) |
+| T19.exercise_weight | [L208](T19.lean#L208) |
+| T19.sum_le | [L220](T19.lean#L220) |
+| T19.indicator_bound | [L233](T19.lean#L233) |
+| T19.reps_bound | [L237](T19.lean#L237) |
+| T19.exercise_bound | [L249](T19.lean#L249) |
+| T19.sum_member_le | [L261](T19.lean#L261) |
+| T19.reps_positive | [L274](T19.lean#L274) |
+| T19.exercise_positive | [L282](T19.lean#L282) |
+| T19.combine_bounds | [L294](T19.lean#L294) |
+| T19.exercise_combine | [L297](T19.lean#L297) |
+| T19.exercise_witness | [L311](T19.lean#L311) |

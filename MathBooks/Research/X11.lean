@@ -24,7 +24,7 @@ and the characterization of zero energy. A full Hodge
 decomposition requires further linear algebra.
 -/
 
-variable {V E : Type*} [Fintype E]
+variable {V E : Type*}
 
 /-!
 # 1. Edge differences
@@ -62,6 +62,8 @@ edge difference to vanish.
 
 Exercise 2. Establish the zero-energy criterion.
 -/
+variable [Fintype E]
+
 def energy (head tail : E → V) (f : V → ℝ) : ℝ :=
   ∑ e, (difference head tail f e)^2
 

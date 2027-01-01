@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 117 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 132 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -38,9 +38,9 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | A26 | [Representations of Finite Groups of Lie Type](A26/) | 450 | 10 | [PDF](A26/A26.pdf) | [EPUB](A26/A26.epub) | [Lean 4](A26/A26.lean) | [6](A26/axioms.txt) |
 | A27 | [The Homological Conjectures](A27/) | 400 | 6 | [PDF](A27/A27.pdf) | [EPUB](A27/A27.epub) | [Lean 4](A27/A27.lean) | [7](A27/axioms.txt) |
 | A28 | [Tensor Rank](A28/) | 350 | 350 | [PDF](A28/A28.pdf) | [EPUB](A28/A28.epub) | [Lean 4](A28/A28.lean) | [411](A28/axioms.txt) |
-| A29 | Noncommutative Projective Geometry | 400 | — | — | — | — | — |
+| A29 | [Noncommutative Projective Geometry](A29/) | 400 | 5 | [PDF](A29/A29.pdf) | [EPUB](A29/A29.epub) | [Lean 4](A29/A29.lean) | [5](A29/axioms.txt) |
 | A30 | [Cluster Algebras](A30/) | 400 | 7 | [PDF](A30/A30.pdf) | [EPUB](A30/A30.epub) | [Lean 4](A30/A30.lean) | [9](A30/axioms.txt) |
-| A31 | Quantum Groups | 450 | — | — | — | — | — |
+| A31 | [Quantum Groups](A31/) | 450 | 6 | [PDF](A31/A31.pdf) | [EPUB](A31/A31.epub) | [Lean 4](A31/A31.lean) | [8](A31/axioms.txt) |
 | A32 | [Derived Categories](A32/) | 400 | 6 | [PDF](A32/A32.pdf) | [EPUB](A32/A32.epub) | [Lean 4](A32/A32.lean) | [5](A32/axioms.txt) |
 | A33 | Trace Methods | 400 | — | — | — | — | — |
 | N18 | [Nonlinear Dispersive and Wave Equations](N18/) | 450 | 12 | [PDF](N18/N18.pdf) | [EPUB](N18/N18.epub) | [Lean 4](N18/N18.lean) | [22](N18/axioms.txt) |
@@ -64,25 +64,25 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N46 | [Asymptotic Geometric Analysis](N46/) | 400 | 16 | [PDF](N46/N46.pdf) | [EPUB](N46/N46.epub) | [Lean 4](N46/N46.lean) | [26](N46/axioms.txt) |
 | N47 | [Random and Quasi-Periodic Schrödinger Operators](N47/) | 400 | 12 | [PDF](N47/N47.pdf) | [EPUB](N47/N47.epub) | [Lean 4](N47/N47.lean) | [19](N47/axioms.txt) |
 | N48 | [Quantum Chaos and Scattering Resonances](N48/) | 400 | 12 | [PDF](N48/N48.pdf) | [EPUB](N48/N48.epub) | [Lean 4](N48/N48.lean) | [21](N48/axioms.txt) |
-| N49 | Noncommutative Geometry | 400 | — | — | — | — | — |
+| N49 | [Noncommutative Geometry](N49/) | 400 | 6 | [PDF](N49/N49.pdf) | [EPUB](N49/N49.epub) | [Lean 4](N49/N49.lean) | [8](N49/axioms.txt) |
 | N50 | [Pluripotential Theory and Complex Monge-Ampère Equations](N50/) | 400 | 6 | [PDF](N50/N50.pdf) | [EPUB](N50/N50.epub) | [Lean 4](N50/N50.lean) | [9](N50/axioms.txt) |
 | N51 | [Amenability and Property (T)](N51/) | 350 | 8 | [PDF](N51/N51.pdf) | [EPUB](N51/N51.epub) | [Lean 4](N51/N51.lean) | [8](N51/axioms.txt) |
 | N52 | [Harmonic Measure and Rectifiability](N52/) | 400 | 15 | [PDF](N52/N52.pdf) | [EPUB](N52/N52.epub) | [Lean 4](N52/N52.lean) | [20](N52/axioms.txt) |
 | G20 | [Geometric Flows](G20/) | 450 | 25 | [PDF](G20/G20.pdf) | [EPUB](G20/G20.epub) | [Lean 4](G20/G20.lean) | [44](G20/axioms.txt) |
-| G21 | Gauge Theory | 450 | — | — | — | — | — |
+| G21 | [Gauge Theory](G21/) | 450 | 6 | [PDF](G21/G21.pdf) | [EPUB](G21/G21.epub) | [Lean 4](G21/G21.lean) | [6](G21/axioms.txt) |
 | G22 | [Birational Geometry](G22/) | 400 | 7 | [PDF](G22/G22.pdf) | [EPUB](G22/G22.epub) | [Lean 4](G22/G22.lean) | [7](G22/axioms.txt) |
 | G23 | [Stacks and Moduli](G23/) | 400 | 6 | [PDF](G23/G23.pdf) | [EPUB](G23/G23.epub) | [Lean 4](G23/G23.lean) | [9](G23/axioms.txt) |
 | G30 | [Lattices and Rigidity](G30/) | 450 | 12 | [PDF](G30/G30.pdf) | [EPUB](G30/G30.epub) | [Lean 4](G30/G30.lean) | [10](G30/axioms.txt) |
-| G31 | Hyperbolic 3-Manifolds | 450 | — | — | — | — | — |
-| G32 | Knot Homology | 400 | — | — | — | — | — |
-| G33 | Diffeomorphism Groups | 400 | — | — | — | — | — |
-| G34 | Homotopy Groups of Spheres | 450 | — | — | — | — | — |
-| G35 | Equivariant Homotopy Theory | 400 | — | — | — | — | — |
-| G36 | Floer Theory | 450 | — | — | — | — | — |
+| G31 | [Hyperbolic 3-Manifolds](G31/) | 450 | 6 | [PDF](G31/G31.pdf) | [EPUB](G31/G31.epub) | [Lean 4](G31/G31.lean) | [4](G31/axioms.txt) |
+| G32 | [Knot Homology](G32/) | 400 | 6 | [PDF](G32/G32.pdf) | [EPUB](G32/G32.epub) | [Lean 4](G32/G32.lean) | [8](G32/axioms.txt) |
+| G33 | [Diffeomorphism Groups](G33/) | 400 | 6 | [PDF](G33/G33.pdf) | [EPUB](G33/G33.epub) | [Lean 4](G33/G33.lean) | [6](G33/axioms.txt) |
+| G34 | [Homotopy Groups of Spheres](G34/) | 450 | 5 | [PDF](G34/G34.pdf) | [EPUB](G34/G34.epub) | [Lean 4](G34/G34.lean) | [2](G34/axioms.txt) |
+| G35 | [Equivariant Homotopy Theory](G35/) | 400 | 6 | [PDF](G35/G35.pdf) | [EPUB](G35/G35.epub) | [Lean 4](G35/G35.lean) | [5](G35/axioms.txt) |
+| G36 | [Floer Theory](G36/) | 450 | 6 | [PDF](G36/G36.pdf) | [EPUB](G36/G36.epub) | [Lean 4](G36/G36.lean) | [6](G36/axioms.txt) |
 | G37 | [Hodge Theory](G37/) | 400 | 7 | [PDF](G37/G37.pdf) | [EPUB](G37/G37.epub) | [Lean 4](G37/G37.lean) | [10](G37/axioms.txt) |
-| G38 | Enumerative Geometry | 400 | — | — | — | — | — |
+| G38 | [Enumerative Geometry](G38/) | 400 | 6 | [PDF](G38/G38.pdf) | [EPUB](G38/G38.epub) | [Lean 4](G38/G38.lean) | [10](G38/axioms.txt) |
 | G39 | [Tropical Geometry](G39/) | 400 | 7 | [PDF](G39/G39.pdf) | [EPUB](G39/G39.epub) | [Lean 4](G39/G39.lean) | [12](G39/axioms.txt) |
-| G40 | K-Stability | 400 | — | — | — | — | — |
+| G40 | [K-Stability](G40/) | 400 | 6 | [PDF](G40/G40.pdf) | [EPUB](G40/G40.epub) | [Lean 4](G40/G40.lean) | [7](G40/axioms.txt) |
 | G41 | [Comparison Geometry](G41/) | 450 | 18 | [PDF](G41/G41.pdf) | [EPUB](G41/G41.epub) | [Lean 4](G41/G41.lean) | [30](G41/axioms.txt) |
 | G42 | [Asymptotic Convex Geometry](G42/) | 400 | 22 | [PDF](G42/G42.pdf) | [EPUB](G42/G42.epub) | [Lean 4](G42/G42.lean) | [38](G42/axioms.txt) |
 | G43 | [Set-Theoretic Topology](G43/) | 350 | 14 | [PDF](G43/G43.pdf) | [EPUB](G43/G43.epub) | [Lean 4](G43/G43.lean) | [27](G43/axioms.txt) |
@@ -141,7 +141,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | C42 | [Electromagnetic Waves and Photonics](C42/) | 400 | 12 | [PDF](C42/C42.pdf) | [EPUB](C42/C42.epub) | [Lean 4](C42/C42.lean) | [27](C42/axioms.txt) |
 | C43 | [Celestial Mechanics](C43/) | 400 | 12 | [PDF](C43/C43.pdf) | [EPUB](C43/C43.epub) | [Lean 4](C43/C43.lean) | [21](C43/axioms.txt) |
 | C44 | [Geophysical Fluid Dynamics](C44/) | 400 | 12 | [PDF](C44/C44.pdf) | [EPUB](C44/C44.epub) | [Lean 4](C44/C44.lean) | [21](C44/axioms.txt) |
-| X1 | Higher Categories | 450 | — | — | — | — | — |
+| X1 | [Higher Categories](X1/) | 450 | 6 | [PDF](X1/X1.pdf) | [EPUB](X1/X1.epub) | [Lean 4](X1/X1.lean) | [5](X1/axioms.txt) |
 | X2 | Derived Algebraic Geometry | 400 | — | — | — | — | — |
 | X3 | [The Langlands Program](X3/) | 500 | 7 | [PDF](X3/X3.pdf) | [EPUB](X3/X3.epub) | [Lean 4](X3/X3.lean) | [7](X3/axioms.txt) |
 | X4 | [Geometric Langlands](X4/) | 450 | 450 | [PDF](X4/X4.pdf) | [EPUB](X4/X4.epub) | [Lean 4](X4/X4.lean) | [37](X4/axioms.txt) |
@@ -150,8 +150,8 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | X7 | Topological Field Theory | 400 | — | — | — | — | — |
 | X8 | [Homogeneous Dynamics](X8/) | 400 | 10 | [PDF](X8/X8.pdf) | [EPUB](X8/X8.epub) | [Lean 4](X8/X8.lean) | [13](X8/axioms.txt) |
 | X9 | [Motives](X9/) | 400 | 6 | [PDF](X9/X9.pdf) | [EPUB](X9/X9.epub) | [Lean 4](X9/X9.lean) | [5](X9/axioms.txt) |
-| X10 | Chromatic Homotopy Theory | 400 | — | — | — | — | — |
-| X11 | Combinatorial Hodge Theory | 400 | — | — | — | — | — |
+| X10 | [Chromatic Homotopy Theory](X10/) | 400 | 4 | [PDF](X10/X10.pdf) | [EPUB](X10/X10.epub) | [Lean 4](X10/X10.lean) | [7](X10/axioms.txt) |
+| X11 | [Combinatorial Hodge Theory](X11/) | 400 | 6 | [PDF](X11/X11.pdf) | [EPUB](X11/X11.epub) | [Lean 4](X11/X11.lean) | [8](X11/axioms.txt) |
 | X12 | [Quantum Topology](X12/) | 400 | 400 | [PDF](X12/X12.pdf) | [EPUB](X12/X12.epub) | [Lean 4](X12/X12.lean) | [296](X12/axioms.txt) |
 | X13 | [Mathematics and Machine Learning](X13/) | 400 | 400 | [PDF](X13/X13.pdf) | [EPUB](X13/X13.epub) | [Lean 4](X13/X13.lean) | [260](X13/axioms.txt) |
 | X14 | [Arithmetic Quantum Chaos](X14/) | 400 | 6 | [PDF](X14/X14.pdf) | [EPUB](X14/X14.epub) | [Lean 4](X14/X14.lean) | [7](X14/axioms.txt) |

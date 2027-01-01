@@ -9,7 +9,7 @@ set_option linter.unnecessarySeqFocus false
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-open MeasureTheory
+open MeasureTheory Module
 noncomputable section
 namespace G30
 

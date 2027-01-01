@@ -1,0 +1,22 @@
+Checked declarations: 20
+Source SHA256: 4e1302daaa903ce0791daaf53e293f71cce78cd6b8db2c71fcdda34580ebcc90
+'N31.exercise_speed' does not depend on any axioms
+'N31.collide_twice' does not depend on any axioms
+'N31.exercise_collision' does not depend on any axioms
+'N31.momentum_collision' depends on axioms: [propext]
+'N31.exercise_momentum' depends on axioms: [propext]
+'N31.energy_collision' depends on axioms: [propext, Quot.sound]
+'N31.exercise_energy' does not depend on any axioms
+'N31.speed_invariant' depends on axioms: [propext, Quot.sound]
+'N31.horizontal_invariant' depends on axioms: [propext]
+'N31.exercise_vertical' depends on axioms: [propext]
+'N31.invariant_const' does not depend on any axioms
+'N31.invariant_add' depends on axioms: [propext, Quot.sound]
+'N31.exercise_sum_invariant' depends on axioms: [propext, Quot.sound]
+'N31.exercise_aggregate' does not depend on any axioms
+'N31.aggregate_append' depends on axioms: [propext, Quot.sound]
+'N31.collision_total' depends on axioms: [propext, Quot.sound]
+'N31.collision_in_context' depends on axioms: [propext, Quot.sound]
+'N31.exercise_pair' does not depend on any axioms
+'N31.two_collisions' depends on axioms: [propext, Quot.sound]
+'N31.exercise_population_energy' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,34 @@
+Checked declarations: 32
+Source SHA256: 97c20f5fbeb58dc8fd68c248519333d24dac99776c293d6aa13ffe01bc5f5744
+'D18.candidates_step' does not depend on any axioms
+'D18.candidates_ordered' depends on axioms: [propext, Quot.sound]
+'D18.exercise_edges' does not depend on any axioms
+'D18.candidates_length' depends on axioms: [propext]
+'D18.twice_triangle' depends on axioms: [propext, Quot.sound]
+'D18.exercise_length' does not depend on any axioms
+'D18.select_bound' depends on axioms: [propext, Quot.sound]
+'D18.select_count' depends on axioms: [propext, Quot.sound]
+'D18.exercise_select' depends on axioms: [propext]
+'D18.masks_length' depends on axioms: [propext, Quot.sound]
+'D18.mask_complete' depends on axioms: [propext, Quot.sound]
+'D18.exercise_masks' does not depend on any axioms
+'D18.event_bound' depends on axioms: [propext, Quot.sound]
+'D18.event_partition' depends on axioms: [propext, Quot.sound]
+'D18.exercise_event' does not depend on any axioms
+'D18.union_bound' depends on axioms: [propext, Quot.sound]
+'D18.exercise_union' does not depend on any axioms
+'D18.good_exists' depends on axioms: [propext, Quot.sound]
+'D18.exercise_good' depends on axioms: [propext]
+'D18.avoid_union' depends on axioms: [propext, Quot.sound]
+'D18.exercise_avoid' depends on axioms: [propext, Quot.sound]
+'D18.success_lower' depends on axioms: [propext, Quot.sound]
+'D18.exercise_lower' does not depend on any axioms
+'D18.event_map' depends on axioms: [propext]
+'D18.exercise_repeated' does not depend on any axioms
+'D18.sampled_bound' depends on axioms: [propext, Quot.sound]
+'D18.sampled_count' depends on axioms: [propext, Quot.sound]
+'D18.exercise_sample' depends on axioms: [propext]
+'D18.select_member' depends on axioms: [propext]
+'D18.sampled_ordered' depends on axioms: [propext, Quot.sound]
+'D18.sampled_no_loop' depends on axioms: [propext, Quot.sound]
+'D18.good_mask' depends on axioms: [propext, Quot.sound]

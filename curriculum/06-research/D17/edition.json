@@ -1,0 +1,14 @@
+{
+  "code": "D17",
+  "status": "draft",
+  "target_pdf_pages": 350,
+  "pdf_pages": 15,
+  "chapters": 12,
+  "checked_declarations": 21,
+  "sha256": {
+    "D17.lean": "2af6cf552df2e95aa020acc25cd086ea2f4f8a8466508263bcacaa7ee31a9ad9",
+    "D17.pdf": "8f42f7e55ca4d8e753e440607a188da40b9e229900e9e730355f6aeaf31f1556",
+    "D17.epub": "a929542b5f9cb826bcbc6f333ace809b4bbd787af2cb6b33f899eb3f7efd4b59",
+    "D17.html": "8c1c0e62c4c710dfef37d3698e865eb81779a4878015416fd1937caadcbb21db"
+  }
+}

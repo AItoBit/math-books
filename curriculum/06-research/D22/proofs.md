@@ -1,0 +1,37 @@
+# D22 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| D22.tally_append | [L32](D22.lean#L32) |
+| D22.exercise_tally | [L38](D22.lean#L38) |
+| D22.tally_map | [L49](D22.lean#L49) |
+| D22.tally_congr | [L55](D22.lean#L55) |
+| D22.exercise_swap | [L66](D22.lean#L66) |
+| D22.tally_le_length | [L77](D22.lean#L77) |
+| D22.tally_mono | [L83](D22.lean#L83) |
+| D22.tally_partition | [L103](D22.lean#L103) |
+| D22.exercise_partition | [L110](D22.lean#L110) |
+| D22.arcs_length | [L126](D22.lean#L126) |
+| D22.exercise_arcs | [L129](D22.lean#L129) |
+| D22.arcs_reverse | [L139](D22.lean#L139) |
+| D22.exercise_reverse | [L152](D22.lean#L152) |
+| D22.volume_partition | [L169](D22.lean#L169) |
+| D22.exercise_degree | [L174](D22.lean#L174) |
+| D22.boundary_le_volume | [L188](D22.lean#L188) |
+| D22.exercise_boundary | [L195](D22.lean#L195) |
+| D22.boundary_formula | [L204](D22.lean#L204) |
+| D22.boundary_complement | [L211](D22.lean#L211) |
+| D22.exercise_walk | [L238](D22.lean#L238) |
+| D22.expansion_complement | [L255](D22.lean#L255) |
+| D22.exercise_ratio | [L261](D22.lean#L261) |
+| D22.expansion_scale | [L271](D22.lean#L271) |
+| D22.exercise_scale | [L277](D22.lean#L277) |
+| D22.expansion_weaken | [L289](D22.lean#L289) |
+| D22.exercise_weaken | [L295](D22.lean#L295) |
+| D22.within_symm | [L309](D22.lean#L309) |
+| D22.within_weaken | [L312](D22.lean#L312) |
+| D22.within_chain | [L317](D22.lean#L317) |
+| D22.exercise_within | [L322](D22.lean#L322) |
+| D22.within_exact | [L334](D22.lean#L334) |
+| D22.exercise_error | [L338](D22.lean#L338) |
+| D22.expansion_instance | [L352](D22.lean#L352) |

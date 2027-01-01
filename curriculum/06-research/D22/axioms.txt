@@ -1,0 +1,35 @@
+Checked declarations: 33
+Source SHA256: e76b62aef0d573e6fcb6fbaef63d6a4e309c054dd2f8399d850f64080901a427
+'D22.tally_append' depends on axioms: [propext]
+'D22.exercise_tally' does not depend on any axioms
+'D22.tally_map' depends on axioms: [propext]
+'D22.tally_congr' depends on axioms: [propext]
+'D22.exercise_swap' does not depend on any axioms
+'D22.tally_le_length' depends on axioms: [propext, Quot.sound]
+'D22.tally_mono' depends on axioms: [propext, Quot.sound]
+'D22.tally_partition' depends on axioms: [propext, Quot.sound]
+'D22.exercise_partition' does not depend on any axioms
+'D22.arcs_length' depends on axioms: [propext]
+'D22.exercise_arcs' does not depend on any axioms
+'D22.arcs_reverse' depends on axioms: [propext, Quot.sound]
+'D22.exercise_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D22.volume_partition' depends on axioms: [propext, Quot.sound]
+'D22.exercise_degree' does not depend on any axioms
+'D22.boundary_le_volume' depends on axioms: [propext, Quot.sound]
+'D22.exercise_boundary' does not depend on any axioms
+'D22.boundary_formula' depends on axioms: [propext]
+'D22.boundary_complement' depends on axioms: [propext]
+'D22.exercise_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D22.expansion_complement' depends on axioms: [propext]
+'D22.exercise_ratio' does not depend on any axioms
+'D22.expansion_scale' depends on axioms: [propext]
+'D22.exercise_scale' depends on axioms: [propext]
+'D22.expansion_weaken' does not depend on any axioms
+'D22.exercise_weaken' does not depend on any axioms
+'D22.within_symm' does not depend on any axioms
+'D22.within_weaken' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D22.within_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D22.exercise_within' does not depend on any axioms
+'D22.within_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D22.exercise_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D22.expansion_instance' does not depend on any axioms

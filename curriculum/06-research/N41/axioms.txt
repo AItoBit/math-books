@@ -1,5 +1,5 @@
-Checked declarations: 20
-Source SHA256: 3e1a4e8905b9397641bcca51c4f78e250fba5647dea430bb2b71b58d58854a2b
+Checked declarations: 25
+Source SHA256: ccc2641ce2e811e3f3f07d6912ede651e167bc1e4baca0807a1a51fc0d1d274b
 'N41.orbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N41.orbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N41.first_image' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -19,4 +19,9 @@ Source SHA256: 3e1a4e8905b9397641bcca51c4f78e250fba5647dea430bb2b71b58d58854a2b
 'N41.critical_image' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N41.minus_one_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N41.minus_one_not_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N41.orbit_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N41.delayed_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N41.large_parameter_second_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N41.large_parameter_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N41.periodic_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N41.zero_critical_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -22,17 +22,11 @@ vertical-align: middle;
 }
 .display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
-  <style type="text/css">
-@page { size: A4; margin: 22mm 21mm 22mm;
-@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
-body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
-h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
-h1 { break-before: page; font-size: 19pt; }
-h2 { font-size: 14pt; break-after: avoid; }
-p { orphans: 3; widows: 3; }
-pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
-overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
-a { color: #175a60; overflow-wrap: anywhere; }
+  <style type="text/css">@page {size:A4; margin:22mm 21mm; @bottom-center {content:counter(page);font:9pt sans-serif;color:#42636b}}
+body {font:11pt/1.48 'DejaVu Serif',serif;color:#17323c}
+h1,h2 {font-family:'DejaVu Sans',sans-serif;color:#175a60;line-height:1.2}
+h1 {break-before:page;font-size:19pt} h2 {font-size:14pt;break-after:avoid}
+pre {font:8pt/1.35 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f3;padding:8pt}
 </style>
 </head>
 <body>
@@ -70,7 +64,11 @@ signal</a></li>
 before taking a Fourier transform</a></li>
 <li><a href="#two-successive-modulations-in-the-limit" id="toc-two-successive-modulations-in-the-limit">15. Two successive
 modulations in the limit</a></li>
-<li><a href="#scope-and-further-questions" id="toc-scope-and-further-questions">16. Scope and further
+<li><a href="#fourier-coefficients-of-linear-combinations" id="toc-fourier-coefficients-of-linear-combinations">16. Fourier
+coefficients of linear combinations</a></li>
+<li><a href="#fourier-limits-of-superpositions" id="toc-fourier-limits-of-superpositions">17. Fourier limits of
+superpositions</a></li>
+<li><a href="#scope-and-further-questions" id="toc-scope-and-further-questions">18. Scope and further
 questions</a></li>
 </ul>
 </nav>
@@ -299,7 +297,43 @@ original transform at the translated frequency.</p>
     Tendsto (fun n =&gt; ZMod.dft (modulate a (modulate b (f n))) k) atTop
       (𝓝 (ZMod.dft (modulate a (modulate b g)) k)) := by
   simpa only [fourier_twice] using fourier_tendsto f g h (k-(a+b))</code></pre>
-<h1 id="scope-and-further-questions">16. Scope and further
+<h1 id="fourier-coefficients-of-linear-combinations">16. Fourier
+coefficients of linear combinations</h1>
+<p>The Fourier transform preserves superposition. This follows by
+distributing the character over addition and then splitting the finite
+sum. For a scalar multiple the scalar can be taken outside the sum.</p>
+<p>Exercise 11. Prove both identities using the defining sum.</p>
+<p>Solution. Distribute the character over f(j)+g(j), then use the
+finite sum addition law. For scalar multiplication, commute the scalar
+past the character and factor it out of the sum.</p>
+<pre class="lean"><code>theorem fourier_add {N : ℕ} [NeZero N] (f g : Signal N) (k : ZMod N) :
+    ZMod.dft (f + g) k = ZMod.dft f k + ZMod.dft g k := by
+  simp only [ZMod.dft_apply, smul_eq_mul, Pi.add_apply, mul_add, Finset.sum_add_distrib]
+
+theorem fourier_smul {N : ℕ} [NeZero N] (c : ℂ) (f : Signal N) (k : ZMod N) :
+    ZMod.dft (c • f) k = c * ZMod.dft f k := by
+  simp only [ZMod.dft_apply, smul_eq_mul, Pi.smul_apply]
+  rw [Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro j hj
+  ring</code></pre>
+<h1 id="fourier-limits-of-superpositions">17. Fourier limits of
+superpositions</h1>
+<p>Pointwise addition is continuous. Apply the finite Fourier
+convergence result to the resulting sequence of sums.</p>
+<p>Exercise 17. Establish the Fourier limit for two convergent
+signals.</p>
+<p>Solution. The pointwise limit of the sum follows from the addition
+law for limits. Each Fourier coefficient is a finite sum of constant
+character weights times these samples, so its limit is the corresponding
+coefficient of the sum.</p>
+<pre class="lean"><code>theorem fourier_sum_tendsto {N : ℕ} [NeZero N]
+    (f g : ℕ → Signal N) (u v : Signal N)
+    (hf : ∀ x, Tendsto (fun n =&gt; f n x) atTop (𝓝 (u x)))
+    (hg : ∀ x, Tendsto (fun n =&gt; g n x) atTop (𝓝 (v x))) (k : ZMod N) :
+    Tendsto (fun n =&gt; ZMod.dft (f n + g n) k) atTop (𝓝 (ZMod.dft (u + v) k)) := by
+  exact fourier_tendsto _ _ (signal_add_tendsto f g u v hf hg) k</code></pre>
+<h1 id="scope-and-further-questions">18. Scope and further
 questions</h1>
 <p>The preceding chapters work on a fixed finite cycle. The proofs use
 finite sums to pass to limits. In Euclidean time-frequency analysis one

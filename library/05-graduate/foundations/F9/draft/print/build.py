@@ -321,8 +321,14 @@ SPREADS = [
     ('16.9', '16.10', '16.11'),
     ('16.26', '16.26a', '16.26b'),
     ('16.26g', '16.26h', '16.26i'),
+    ('6.22', '6.23', '6.24'),
+    ('7.7', '7.8', '7.9'),
+    ('9.13', '9.14', '9.15'),
+    ('9.18', '9.19', '9.20'),
+    ('10.57', '10.58', '10.59'),
+    ('10.60', '10.61', '10.62'),
 ]
-extra = set(['16.26j', '16.26o', '16.26q', '16.26r', '16.26u', '16.26v'])
+extra = set(['16.26j', '16.26o', '16.26q', '16.26r', '16.26u', '16.26v', '16.44'])
 lead, middle, last = map(set, zip(*SPREADS))
 
 
@@ -405,7 +411,7 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
 """
     index, pages = [], []
     prev = ""
-    breaks = {"5.1", "6.17", "8.19", "9.22", "10.22", "10.62", "10.108", "12.17", "14.8", "15.23", "16.20"}
+    breaks = {"5.1", "6.17", "8.19", "9.22", "10.22", "10.62", "10.108", "12.17", "14.8", "15.23", "16.26"}
     first = 3 + sum(d["number"] in breaks for d in items)
     for d in items:
         n = starts[d["number"]]
@@ -455,10 +461,23 @@ Figure 2. Both paths give the same set z.
             pages.append(rf"{{\sffamily\small\bfseries\color{{sea}} LEAN 4\quad / \quad Section {num}\par}}")
         else:
             pages.append(r"{\sffamily\small\bfseries\color{sea} LEAN 4\par}")
+        code = d["code"]
+        if num == "16.44":
+            code = code.replace(
+                "      (search_omit_iff truth closed ht (search_member_is_listed truth closed ht hJ yes)).mpr",
+                "      (search_omit_iff truth closed ht\n"
+                "        (search_member_is_listed truth closed ht hJ yes)).mpr",
+            ).replace(
+                "      apply (search_unavoidable_iff truth closed ht (search_member_is_listed truth closed ht eq hz)).mpr",
+                "      apply (search_unavoidable_iff truth closed ht\n"
+                "        (search_member_is_listed truth closed ht eq hz)).mpr",
+            )
+            if len(code.splitlines()) != len(d["code"].splitlines()) + 2:
+                raise ValueError("Check both print line breaks in Section 16.44")
         size = r"\footnotesize" if len(d["code"].splitlines()) > 21 else r"\small"
         pages += [r"\begin{Verbatim}[fontsize=" + size + r",frame=leftline,framesep=7pt,"
                   r"rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]",
-                  d["code"], r"\end{Verbatim}"]
+                  code, r"\end{Verbatim}"]
         if num not in lead and num not in middle:
             pages.append(r"\bottomline")
     index.append(r"\vspace{5pt}{\sffamily\bfseries\color{sea}Study guide and indexes}\par\vspace{3pt}")
@@ -516,6 +535,16 @@ The order points toward weaker information. In \texttt{Extends q p}, the stronge
         pdf = Path(work) / "Forcing.pdf"
         reader = PdfReader(str(pdf))
         if len(reader.pages) != guide_start + len(study_guide()) or first != 14:
+            dest = reader.named_destinations
+            for number, expected in [*starts.items(),
+                                     *((f"guide{i}", guide_start+i-1)
+                                       for i, _ in enumerate(study_guide(), 1))]:
+                key = number if number.startswith("guide") else "sec" + number
+                if key in dest:
+                    seen = reader.get_destination_page_number(dest[key]) + 1
+                    if seen != expected:
+                        print(f"First shifted print anchor: {key}, expected {expected}, got {seen}")
+                        break
             raise ValueError(f"Unexpected print pagination: {len(reader.pages)}")
         for d in items:
             page = reader.pages[listings[d["number"]] - 1]

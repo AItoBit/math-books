@@ -2,7 +2,7 @@
 
 ## Baseline and scope
 
-The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.42. The transfer in Section 16.27 is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
+The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.47. The transfer in Section 16.27 is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
 
 ## Original allocation
 
@@ -34,7 +34,7 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 
 The contents grew by one page. Groups of short sections now share a page, with longer proofs continuing on the next page when necessary. The final chapter develops the closure tests in 24 additional sections. The section labels keep the earlier numbering intact.
 
-This draft has 510 rendered pages. Pages 1–13 give the opening guide and contents. Pages 14–500 contain the following numbered sections. The three reading guides occupy pages 501–503. The 100 subject entries occupy pages 504–506 and the 160 worked solution entries occupy pages 507–509. Page 510 gives conventions and sources.
+This draft has 510 rendered pages. Pages 1–13 give the opening guide and contents. Pages 14–500 contain the following numbered sections. The three reading guides occupy pages 501–503. The 100 subject entries occupy pages 504–506 and the 162 worked solution entries occupy pages 507–509. Page 510 gives conventions and sources.
 
 | Chapter | Printed pages | Sections | Exercises |
 | --- | ---: | ---: | ---: |
@@ -43,17 +43,17 @@ This draft has 510 rendered pages. Pages 1–13 give the opening guide and conte
 | 3 | 32–40 | 10 | 2 |
 | 4 | 41–52 | 13 | 3 |
 | 5 | 53–75 | 29 | 6 |
-| 6 | 76–100 | 28 | 5 |
-| 7 | 101–115 | 15 | 4 |
-| 8 | 116–150 | 42 | 13 |
-| 9 | 151–194 | 46 | 14 |
-| 10 | 195–301 | 116 | 38 |
-| 11 | 302–327 | 26 | 8 |
-| 12 | 328–357 | 30 | 12 |
-| 13 | 358–380 | 24 | 9 |
-| 14 | 381–408 | 30 | 11 |
-| 15 | 409–431 | 26 | 9 |
-| 16 | 432–500 | 66 | 21 |
+| 6 | 76–99 | 28 | 5 |
+| 7 | 100–113 | 15 | 4 |
+| 8 | 114–148 | 42 | 13 |
+| 9 | 149–190 | 46 | 14 |
+| 10 | 191–295 | 116 | 38 |
+| 11 | 296–321 | 26 | 8 |
+| 12 | 322–351 | 30 | 12 |
+| 13 | 352–374 | 24 | 9 |
+| 14 | 375–402 | 30 | 11 |
+| 15 | 403–425 | 26 | 9 |
+| 16 | 426–500 | 71 | 23 |
 
 ## Current proof map
 
@@ -172,7 +172,7 @@ This draft has 510 rendered pages. Pages 1–13 give the opening guide and conte
 | 16.31–16.32 | Force the fixed part and both schemes over all names and obtain a reading and a consistency statement in Lean | ambient_fixed, ambient_transfer, ambient_reading, reading_consistency |
 | 16.33–16.34 | Separate the forcing conclusion from having a countable dense list and prove the obstruction to any small roster | branch_atoms, unlisted_forcing, misses_value, no_small_roster |
 
-The 160 exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.23a, 10.23d, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66, 10.69, 10.72, 10.74, 10.77, 10.79, 10.84, 10.86, 10.89, 10.91, 10.93, 10.96, 10.98, 10.101, 10.103, 10.106, 10.110, 11.2, 11.5, 11.10, 11.11, 11.14, 11.19, 11.21, 11.23, 12.2, 12.5, 12.7, 12.10, 12.12, 12.16, 12.18, 12.20, 12.22, 12.24, 12.27, 12.29, 13.3, 13.8, 13.9, 13.12, 13.14, 13.18, 13.20, 13.22, 13.23, 14.3, 14.5, 14.7, 14.10, 14.14, 14.16, 14.20, 14.23, 14.25, 14.28, 14.30, 15.3, 15.6, 15.8, 15.11, 15.14, 15.16, 15.21, 15.23, 15.25, 16.3, 16.5, 16.9, 16.12, 16.15, 16.17, 16.20, 16.22, 16.25, 16.26c, 16.26e, 16.26j, 16.26l, 16.26o, 16.26s, 16.26x, 16.29, 16.33, 16.34, 16.40 and 16.42 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 1186 tasks in the current text. The 1115 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
+The 162 exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.23a, 10.23d, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66, 10.69, 10.72, 10.74, 10.77, 10.79, 10.84, 10.86, 10.89, 10.91, 10.93, 10.96, 10.98, 10.101, 10.103, 10.106, 10.110, 11.2, 11.5, 11.10, 11.11, 11.14, 11.19, 11.21, 11.23, 12.2, 12.5, 12.7, 12.10, 12.12, 12.16, 12.18, 12.20, 12.22, 12.24, 12.27, 12.29, 13.3, 13.8, 13.9, 13.12, 13.14, 13.18, 13.20, 13.22, 13.23, 14.3, 14.5, 14.7, 14.10, 14.14, 14.16, 14.20, 14.23, 14.25, 14.28, 14.30, 15.3, 15.6, 15.8, 15.11, 15.14, 15.16, 15.21, 15.23, 15.25, 16.3, 16.5, 16.9, 16.12, 16.15, 16.17, 16.20, 16.22, 16.25, 16.26c, 16.26e, 16.26j, 16.26l, 16.26o, 16.26s, 16.26x, 16.29, 16.33, 16.34, 16.40, 16.42, 16.46 and 16.47 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 1198 tasks in the current text. The 1123 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
 
 Chapter 5 uses explicit order arguments. Sections 5.1–5.8 only require a preorder. The counterexamples use the natural numbers with both order conventions. The existence result in 5.18 assumes an encoding for target conditions. It gives no enumeration of the power set of the preorder.
 
@@ -222,7 +222,20 @@ Sections 16.35–16.38 develop the finite probe construction and its converse. S
 | 16.37–16.39 | Transfer finite avoidance to omission and recover a certificate from the first occurrence of the omitted value | CanAvoid, probes_omit, omission_certificate, search_omit_iff |
 | 16.40–16.42 | Contrast singleton obstructions with infinitely many overlapping pairs | search_unavoidable_iff, singleton_unavoidable, companionPairs, companion_pairs_branch, companion_pairs_no_certificate, zero_first_hit_of_companions |
 
+## Stability for overlapping blocks
+
+Section 16.43 characterizes possible appearance. Section 16.44 combines it with the omission test to characterize equality of the whole search value. Sections 16.45–16.47 treat finite companion families. The arbitrary-list example in Section 16.47 clarifies why the presence of companions matters. The separate-block criterion in Section 16.26u keeps its stated separation hypothesis. The stability criterion concerns evaluated searches for a fixed acceptance predicate. The simultaneous syntactic closure premise in Section 16.27 is separate.
+
+| Sections | Development | Principal Lean declarations |
+| --- | --- | --- |
+| 16.43–16.44 | Distinguish a possible first hit from an unavoidable hit and test stability with a finite certificate | UnhitMember, search_possible_iff, search_member_is_listed, stable_iff_no_avoidable_unhit |
+| 16.45–16.47 | Classify certificates for finite companion pairs and test the missing-companion case | finiteCompanionPairs, finite_companions_avoid_iff, finite_companions_unstable, missing_companion_first_hit |
+
 ## Sources
+
+- Paul J. Cohen, [The Independence of the Continuum Hypothesis](https://doi.org/10.1073/pnas.50.6.1143), *Proceedings of the National Academy of Sciences*, 50(6), 1143–1148 (1963). This primary reference supplies the historical context for the finite-condition constructions of Chapter 11.
+- Paul J. Cohen, [The Independence of the Continuum Hypothesis, II](https://doi.org/10.1073/pnas.51.1.105), *Proceedings of the National Academy of Sciences*, 51(1), 105–110 (1964). This continuation is further reading for the full independence problem. Compare its historical scope with the conditional result stated precisely in Section 16.27.
+
 
 - [Mathlib, operations on ZFSet](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/SetTheory/ZFC/Basic.lean) supplies the membership equivalences for powersets, separation, union and small ranges in Sections 16.29, 16.30 and 16.34. The transversal is obtained by separation from the union. No definability requirement for an image operation is needed.
 

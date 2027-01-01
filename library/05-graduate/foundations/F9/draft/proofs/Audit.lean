@@ -1117,3 +1117,11 @@ open MathBooks.Forcing
 #print axioms MathBooks.Forcing.companion_pairs_branch
 #print axioms MathBooks.Forcing.companion_pairs_no_certificate
 #print axioms MathBooks.Forcing.zero_first_hit_of_companions
+#print axioms MathBooks.Forcing.UnhitMember
+#print axioms MathBooks.Forcing.search_possible_iff
+#print axioms MathBooks.Forcing.search_member_is_listed
+#print axioms MathBooks.Forcing.stable_iff_no_avoidable_unhit
+#print axioms MathBooks.Forcing.finiteCompanionPairs
+#print axioms MathBooks.Forcing.finite_companions_avoid_iff
+#print axioms MathBooks.Forcing.finite_companions_unstable
+#print axioms MathBooks.Forcing.missing_companion_first_hit

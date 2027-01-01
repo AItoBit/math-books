@@ -55,7 +55,7 @@ Summing pointwise sums is equivalent to adding the separate totals.
 This identity expresses conservation of mass when several flows
 are combined.
 
-Exercise 2. The pointwise sum of [1,2] and [3,4] has total 10.
+Exercise 2. The pointwise sum of `[1,2]` and `[3,4]` has total 10.
 -/
 theorem sum_add {α : Type} (f g : α → Nat) (xs : List α) :
     sumBy (fun x => f x + g x) xs = sumBy f xs + sumBy g xs := by
@@ -96,7 +96,7 @@ A table of flows has one entry for each ordered pair of states.
 Summing by origin or by destination gives the same total.
 This is the finite counting identity behind mass conservation.
 
-Exercise 4. The table with rows [1,2] and [3,4] has total 10.
+Exercise 4. The table with rows `[1,2]` and `[3,4]` has total 10.
 -/
 theorem sum_zero {α : Type} (xs : List α) : sumBy (fun _ => 0) xs = 0 := by
   induction xs with
@@ -276,7 +276,7 @@ L1 distance. The total is symmetric and obeys the triangle
 inequality. Normalizing by the common mass and dividing by two
 gives total variation for probability distributions.
 
-Exercise 11. The vectors [3,1] and [1,3] have L1 gap 4.
+Exercise 11. The vectors `[3,1]` and `[1,3]` have L1 gap 4.
 -/
 def distance {α : Type} (xs : List α) (p q : α → Nat) : Nat :=
   sumBy (fun x => gap (p x) (q x)) xs
@@ -321,8 +321,8 @@ multiple of that row. Thus normalized output is independent
 of the initial distribution when the initial masses agree.
 This is a particularly strong form of mixing.
 
-Exercise 12. If each row is [1,1], weights 2 and 3 give
-output [5,5].
+Exercise 12. If each row is `[1,1]`, weights 2 and 3 give
+output `[5,5]`.
 -/
 theorem identical_rows {α β : Type} (xs : List α) (mu : α → Nat)
     (kernel : α → β → Nat) (row : β → Nat)

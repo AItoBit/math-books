@@ -1,4 +1,5 @@
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.InnerProductSpace.MeanErgodic
 import Mathlib.Tactic
 
 set_option warningAsError true
@@ -7,6 +8,9 @@ set_option linter.unusedTactic false
 set_option linter.unnecessarySeqFocus false
 set_option doc.verso true
 set_option doc.verso.suggestions false
+
+open Filter
+open scoped Topology
 
 noncomputable section
 namespace N42
@@ -245,7 +249,32 @@ theorem coboundary_tendsto {X : Type} (f : X → X) (ψ : X → ℝ)
   simpa only [Real.dist_eq, sub_zero] using hN n hn x
 
 /-!
-# 12. Scope
+# 12. Mean ergodic convergence in Hilbert space
+
+For a linear contraction on a complete real inner product space,
+the averages of the iterates converge in norm to the orthogonal
+projection onto the fixed-point subspace. This is the von Neumann
+mean ergodic theorem. The statement below uses Mathlib's Hilbert
+space theorem. Norm convergence is distinct from pointwise
+almost-everywhere convergence for a measure-preserving map.
+
+Exercise 12. Identify our scalar average with the library average,
+then state the contraction theorem.
+-/
+theorem average_eq_birkhoff {X : Type} (f : X → X) (φ : X → ℝ)
+    (n : ℕ) (x : X) : average f φ n x = birkhoffAverage ℝ f φ n x := by
+  simp [average, orbitSum, birkhoffAverage, birkhoffSum, div_eq_mul_inv,
+    smul_eq_mul, mul_comm]
+
+theorem hilbert_mean {E : Type} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [CompleteSpace E]
+    (T : E →L[ℝ] E) (hT : ‖T‖ ≤ 1) (x : E) :
+    Tendsto (birkhoffAverage ℝ T id · x) atTop
+      (𝓝 ((T.eqLocus (1 : E →L[ℝ] E)).orthogonalProjectionOnto x : E)) := by
+  exact T.tendsto_birkhoffAverage_orthogonalProjection hT x
+
+/-!
+# 13. Scope
 
 The endpoint estimate explains why bounded coboundaries have
 small time averages. Birkhoff's theorem for general integrable
@@ -254,7 +283,7 @@ a measure-theoretic argument. Smooth rigidity introduces further
 geometric assumptions. Neither conclusion follows from the
 algebraic identities alone.
 
-Exercise 12. Check a constant observable.
+Exercise 13. Check a constant observable.
 -/
 theorem constant_sum {X : Type} (f : X → X) (a : ℝ) (n : ℕ) (x : X) :
     orbitSum f (fun _ => a) n x = n*a := by

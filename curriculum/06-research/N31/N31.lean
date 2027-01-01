@@ -113,6 +113,7 @@ theorem invariant_add (a b : Vel → Int) (ha : Invariant a) (hb : Invariant b) 
   intro v w
   have x := ha v w
   have y := hb v w
+  simp only at *
   omega
 theorem exercise_sum_invariant :
     Invariant (fun v => speedSq v + v.1) :=

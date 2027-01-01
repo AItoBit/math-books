@@ -26,3 +26,5 @@
 | N37.fourier_add | [L314](N37.lean#L314) |
 | N37.fourier_smul | [L318](N37.lean#L318) |
 | N37.fourier_sum_tendsto | [L339](N37.lean#L339) |
+| N37.fourier_shift | [L361](N37.lean#L361) |
+| N37.shifted_fourier_tendsto | [L387](N37.lean#L387) |

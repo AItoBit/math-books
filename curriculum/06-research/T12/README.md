@@ -2,7 +2,7 @@
 
 [PDF](T12.pdf) · [EPUB](T12.epub) · [Verso source](T12.lean) · [HTML](T12.html) · [Proof index](proofs.md)
 
-English research study draft with 8 chapters, 9 checked declarations and 10 PDF pages. Finite quotients and descent of representations The catalogue target is 450 pages. Independent review remains open.
+English research study draft with 10 chapters, 11 checked declarations and 12 PDF pages. The catalogue target is 450 pages. Equality of representation operators is characterized by kernel cosets. Arithmetic continuity and ramification remain pending.
 
 ## Rebuild
 

@@ -1,0 +1,14 @@
+{
+  "code": "C42",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 27,
+  "sha256": {
+    "C42.lean": "8f1a1b918ef9934551c11307a6c4d7e8e97cb493bf28c105c3a6507843b8547b",
+    "C42.pdf": "535859ddf2526772920e0bfec1c6bfb5da8fdf714e82982775b5f893ebff62d7",
+    "C42.epub": "9b10636a381a63cd49c24823351cc2e734fb86c1148412ce70d8416d2035257a",
+    "C42.html": "9138a1a587385ff299d5959b18ff76606f51811aab3294ac920c825b772fd42d"
+  }
+}

@@ -1,0 +1,31 @@
+# C42 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| C42.exercise_right | [L40](C42.lean#L40) |
+| C42.exercise_left | [L41](C42.lean#L41) |
+| C42.recover | [L51](C42.lean#L51) |
+| C42.mode_unique | [L56](C42.lean#L56) |
+| C42.exercise_recover | [L69](C42.lean#L69) |
+| C42.energy_modes | [L83](C42.lean#L83) |
+| C42.flux_modes | [L88](C42.lean#L88) |
+| C42.exercise_energy | [L93](C42.lean#L93) |
+| C42.reflect_twice | [L105](C42.lean#L105) |
+| C42.reflect_energy | [L108](C42.lean#L108) |
+| C42.reflect_flux | [L111](C42.lean#L111) |
+| C42.exercise_reflect | [L114](C42.lean#L114) |
+| C42.electric_add | [L125](C42.lean#L125) |
+| C42.magnetic_add | [L128](C42.lean#L128) |
+| C42.exercise_add | [L131](C42.lean#L131) |
+| C42.step_right | [L144](C42.lean#L144) |
+| C42.step_left | [L146](C42.lean#L146) |
+| C42.exercise_step | [L148](C42.lean#L148) |
+| C42.evolve_right | [L163](C42.lean#L163) |
+| C42.evolve_left | [L173](C42.lean#L173) |
+| C42.exercise_two | [L183](C42.lean#L183) |
+| C42.back_step | [L195](C42.lean#L195) |
+| C42.step_back | [L198](C42.lean#L198) |
+| C42.exercise_reverse | [L201](C42.lean#L201) |
+| C42.components_unique | [L212](C42.lean#L212) |
+| C42.exercise_ambiguous | [L219](C42.lean#L219) |
+| C42.exercise_reflected_energy | [L232](C42.lean#L232) |

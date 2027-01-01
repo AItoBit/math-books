@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 64 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 65 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -138,7 +138,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | C39 | Quantum Many-Body Systems | 450 | — | — | — | — | — |
 | C40 | Black Hole Stability | 450 | — | — | — | — | — |
 | C41 | Mathematics of Materials | 400 | — | — | — | — | — |
-| C42 | Electromagnetic Waves and Photonics | 400 | — | — | — | — | — |
+| C42 | [Electromagnetic Waves and Photonics](C42/) | 400 | 12 | [PDF](C42/C42.pdf) | [EPUB](C42/C42.epub) | [Lean 4](C42/C42.lean) | [27](C42/axioms.txt) |
 | C43 | Celestial Mechanics | 400 | — | — | — | — | — |
 | C44 | [Geophysical Fluid Dynamics](C44/) | 400 | 12 | [PDF](C44/C44.pdf) | [EPUB](C44/C44.epub) | [Lean 4](C44/C44.lean) | [21](C44/axioms.txt) |
 | X1 | Higher Categories | 450 | — | — | — | — | — |

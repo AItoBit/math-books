@@ -268,7 +268,85 @@ theorem irrational_of_good_approximants (x : ℝ)
   exact (Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational x).mp h
 
 /-!
-# 13. Further reading
+# 13. Error bounds through an intermediate fraction
+
+A rational approximation can be compared with a neighboring fraction
+using the triangle inequality. If the neighbor is closer to the target
+than a known error, the spacing formula bounds the error of the first
+fraction as well.
+
+Exercise 13. Transfer an error bound across a unit determinant edge.
+
+Solution. Insert the neighboring value between the target and the first
+value. Apply the triangle inequality and then the unit spacing formula.
+-/
+theorem error_transfer (x : ℝ) (u v : Vec) (hu : u.2 ≠ 0)
+    (hv : v.2 ≠ 0) (hd : |det u v| = 1) :
+    |x - value u| ≤ |x - value v| + 1 / |u.2 * v.2| := by
+  calc
+    |x - value u| ≤ |x - value v| + |value v - value u| :=
+      abs_sub_le x (value v) (value u)
+    _ = _ := by
+      rw [abs_sub_comm (value v) (value u), unit_spacing u v hu hv hd]
+
+/-!
+# 14. A denominator bound for adjacent approximants
+
+For positive denominators the product controls the spacing. If the
+second denominator is at least the first, the spacing is at most the
+inverse square of the first denominator.
+
+Exercise 14. Prove the inverse-square spacing bound.
+
+Solution. The product is at least the square of the smaller positive
+denominator. Taking reciprocals reverses the inequality.
+-/
+theorem spacing_le_inverse_square (u v : Vec) (hu : 0 < u.2)
+    (huv : u.2 ≤ v.2) (hd : |det u v| = 1) :
+    |value u - value v| ≤ 1 / u.2^2 := by
+  have hv : 0 < v.2 := lt_of_lt_of_le hu huv
+  rw [positive_spacing u v hu hv hd]
+  apply one_div_le_one_div_of_le (by positivity)
+  nlinarith [mul_le_mul_of_nonneg_left huv (le_of_lt hu)]
+
+/-!
+# 15. Bounds propagated along the recurrence
+
+When the next partial quotient is at least one, the new denominator
+is at least the sum of the preceding two. This yields a simple
+monotonicity criterion when the previous denominator is nonnegative.
+
+Exercise 15. Show that the current denominator cannot decrease.
+
+Solution. Apply the sum bound and discard the nonnegative previous
+denominator.
+-/
+theorem advance_den_nondecreasing (a : ℝ) (s : State)
+    (ha : 1 ≤ a) (hc : 0 ≤ s.1.2) (hp : 0 ≤ s.2.2) :
+    s.1.2 ≤ (advance a s).1.2 := by
+  exact le_trans (le_add_of_nonneg_right hp) (advance_den_bound a s ha hc)
+
+/-!
+# 16. Quantitative simultaneous approximation
+
+The two-coordinate pigeonhole theorem bounds both errors with one
+denominator. Squaring the bound on the positive integer parameter
+also gives a direct dimension-two denominator estimate.
+
+Exercise 16. Recover a common denominator and its two error bounds.
+
+Solution. Apply the simultaneous approximation theorem to the vector
+whose entries are the two given real numbers.
+-/
+theorem simultaneous_two (x y : ℝ) (n : ℕ) (hn : 0 < n) :
+    ∃ (j k : ℤ) (q : ℕ), 0 < q ∧ q ≤ n^2 ∧
+      |(q : ℝ)*x - (j : ℝ)| < 1 / (n : ℝ) ∧
+      |(q : ℝ)*y - (k : ℝ)| < 1 / (n : ℝ) := by
+  obtain ⟨j, q, hq, hqn, hj⟩ := simultaneous_pair ![x, y] n hn
+  exact ⟨j 0, j 1, q, hq, hqn, hj 0, hj 1⟩
+
+/-!
+# 17. Further reading
 
 The determinant and mediant arguments explain local relationships
 between approximants. Dirichlet's theorem gives existence with a
@@ -277,7 +355,7 @@ Mathlib's Diophantine approximation development. The relation
 between a sufficiently good approximant and a continued-fraction
 convergent is Legendre's theorem.
 
-# 14. Scope
+# 18. Scope
 
 The determinant calculation controls the spacing of adjacent
 approximants once their denominators are known. Connecting the

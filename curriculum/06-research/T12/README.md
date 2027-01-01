@@ -7,3 +7,7 @@ English research study draft with 10 chapters, 11 checked declarations and 6 PDF
 ## Rebuild
 
 With the pinned Lean toolchain, Python 3, Pandoc, WeasyPrint and Poppler installed, run `lake exe cache get`, then `lake env python3 curriculum/06-research/T12/publish.py` from the repository root. The script checks the source and its axiom dependencies and regenerates the reading formats and checksums. The canonical manuscript is `MathBooks/Research/T12.lean`.
+
+## Checkpoint scope
+
+The new sections identify equality of linear operators with membership in a kernel coset. Continuity and ramification remain pending.

@@ -352,4 +352,46 @@ Exercise 17. Check the zero-data case.
 theorem zero_jump (z : ℂ) : jumpData 0 0 z = 0 := by
   simp [jumpData]
 
+/-!
+# 18. Reflection of local solutions
+
+The vector-field symmetry also gives a symmetry of the
+differential equation. Negating position and velocity changes
+the parameter from alpha to minus alpha. The derivative of
+the negative function is the negative of its derivative.
+
+Exercise 18. Prove the reflected equation at a point.
+
+Solution. Negate both derivative assertions. Expand the cubic
+to identify the reflected acceleration with the negative of
+the original acceleration.
+-/
+theorem solution_reflection {y v : ℝ → ℝ} {α x : ℝ}
+    (h : PIIat y v α x) :
+    PIIat (fun t => - y t) (fun t => - v t) (-α) x := by
+  obtain ⟨hy, hv⟩ := h
+  constructor
+  · exact hy.neg
+  · have he : -(2 * (y x)^3 + x * y x + α) =
+        2 * (- y x)^3 + x * (- y x) + (-α) := by ring
+    simpa only [he] using hv.neg
+
+/-!
+# 19. Reflection on a domain
+
+Applying the pointwise reflection at each point gives the
+corresponding domain statement. No connectedness assumption
+is needed for this implication.
+
+Exercise 19. Reflect a solution on an arbitrary set.
+
+Solution. Fix a point of the domain and apply the preceding
+reflection result to its local derivative assertions.
+-/
+theorem reflection_on {y v : ℝ → ℝ} {α : ℝ} (D : Set ℝ)
+    (h : ∀ x ∈ D, PIIat y v α x) :
+    ∀ x ∈ D, PIIat (fun t => - y t) (fun t => - v t) (-α) x := by
+  intro x hx
+  exact solution_reflection (h x hx)
+
 end N38

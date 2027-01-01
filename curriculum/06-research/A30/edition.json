@@ -1,0 +1,14 @@
+{
+  "code": "A30",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 7,
+  "chapters": 5,
+  "checked_declarations": 9,
+  "sha256": {
+    "A30.lean": "185f93f8226ffe88a412828cf834f04df8092aa8adfe1835c7f8fcb51897f7a2",
+    "A30.pdf": "41db3b49cd2274665e8945918e875a0d55276d21908349224eefcb3a4daa0a78",
+    "A30.epub": "d6e18c45b3e5745a84d8203fd6935dcf5a0852a068e91d96ed0802642bb1dce4",
+    "A30.html": "99e0607cb2e79d8df4255f237bbab7a273746cf140b6504e0c832858aa0cf287"
+  }
+}

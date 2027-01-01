@@ -190,8 +190,7 @@ theorem finite_sum_tendsto {ι : Type*} [DecidableEq ι] (s : Finset ι)
     (h : ∀ i ∈ s, Tendsto (f i) atTop (𝓝 (g i))) :
     Tendsto (fun n => s.sum (fun i => f i n)) atTop (𝓝 (s.sum g)) := by
   induction s using Finset.induction_on with
-  | empty => simpa using (tendsto_const_nhds :
-      Tendsto (fun _ : ℕ => (0 : ℂ)) atTop (𝓝 0))
+  | empty => simp
   | @insert a s ha ih =>
     have h1 := h a (Finset.mem_insert_self a s)
     have h2 := ih (fun i hi => h i (Finset.mem_insert_of_mem hi))

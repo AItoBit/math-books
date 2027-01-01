@@ -107,7 +107,7 @@ Exercise 5. Apply the range-invariance criterion.
 -/
 theorem projection_membership {e : H →L[ℂ] H} (he : IsStarProjection e) :
     e ∈ S ↔ ∀ y ∈ S.commutant, e.range ∈ Module.End.invtSubmodule y :=
-  he.mem_iff S
+  VonNeumannAlgebra.IsIdempotentElem.mem_iff he S
 
 /-!
 # 6. Idempotents

@@ -11,3 +11,5 @@
 | T12.descend_mk | [L127](T12.lean#L127) |
 | T12.descend_unique | [L139](T12.lean#L139) |
 | T12.subgroup_trivial | [L157](T12.lean#L157) |
+| T12.equal_action_iff | [L183](T12.lean#L183) |
+| T12.equal_action_pointwise | [L206](T12.lean#L206) |

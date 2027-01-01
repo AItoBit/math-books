@@ -1,5 +1,5 @@
-Checked declarations: 9
-Source SHA256: 30f83635f9b4c734c6957a70cba107c9f62163343907976b664f8298a67e23fa
+Checked declarations: 11
+Source SHA256: b35f4a89e3183a13632d2318e5eb5a49bea868201b1f444467e31f31df066d4d
 'T12.fixes_base' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T12.action_one' depends on axioms: [propext, Quot.sound]
 'T12.action_mul' depends on axioms: [propext, Quot.sound]
@@ -9,3 +9,5 @@ Source SHA256: 30f83635f9b4c734c6957a70cba107c9f62163343907976b664f8298a67e23fa
 'T12.descend_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T12.descend_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T12.subgroup_trivial' depends on axioms: [propext, Quot.sound]
+'T12.equal_action_iff' depends on axioms: [propext, Quot.sound]
+'T12.equal_action_pointwise' depends on axioms: [propext, Quot.sound]

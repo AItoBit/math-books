@@ -1,5 +1,7 @@
 # Math Books
 
+[Finite Groups through Actions](https://aitobit.github.io/math-books/read/finite-groups-2026/) is a six-chapter English study edition with Lean proofs, exercises, Verso, PDF and EPUB.
+
 [Algebra study editions](https://aitobit.github.io/math-books/read/algebra-2026/) include selective Lean 4 studies for A2, A4–A10 and A15, with Verso, PDF and EPUB links. Full source-volume coverage remains pending.
 
 [Geometry study editions](https://aitobit.github.io/math-books/geometry-editions/) · Introductory pilots with Verso, PDF, EPUB and Lean sources.

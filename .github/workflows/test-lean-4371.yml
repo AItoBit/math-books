@@ -42,3 +42,5 @@ jobs:
 # Verify regenerated axiom reports.
 
 # Verify the candidate against the current main catalogue.
+
+# Include the pinned Math3 corpus and its library target.

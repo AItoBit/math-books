@@ -1,0 +1,33 @@
+Checked declarations: 31
+Source SHA256: 0ef5f8aeb8f82d75d15cd1890b005831eb05c89843ff96456b67465e86ac1a94
+'T19.exercise_sum' does not depend on any axioms
+'T19.sum_congr' depends on axioms: [propext]
+'T19.sum_add' depends on axioms: [propext, Quot.sound]
+'T19.sum_zero' depends on axioms: [propext]
+'T19.sum_swap' depends on axioms: [propext, Quot.sound]
+'T19.exercise_swap' does not depend on any axioms
+'T19.exercise_reps' does not depend on any axioms
+'T19.indicator_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T19.reps_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T19.exercise_reps_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T19.sum_append' depends on axioms: [propext]
+'T19.reps_append' depends on axioms: [propext]
+'T19.exercise_append' does not depend on any axioms
+'T19.indicator_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T19.indicator_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T19.exercise_impossible' does not depend on any axioms
+'T19.sum_constant' depends on axioms: [propext, Quot.sound]
+'T19.sum_uniform' depends on axioms: [propext, Quot.sound]
+'T19.exercise_uniform' does not depend on any axioms
+'T19.weighted_unit' depends on axioms: [propext, Quot.sound]
+'T19.exercise_weight' does not depend on any axioms
+'T19.sum_le' depends on axioms: [propext, Quot.sound]
+'T19.indicator_bound' depends on axioms: [propext, Quot.sound]
+'T19.reps_bound' depends on axioms: [propext, Quot.sound]
+'T19.exercise_bound' depends on axioms: [propext, Quot.sound]
+'T19.sum_member_le' depends on axioms: [propext, Quot.sound]
+'T19.reps_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T19.exercise_positive' does not depend on any axioms
+'T19.combine_bounds' does not depend on any axioms
+'T19.exercise_combine' does not depend on any axioms
+'T19.exercise_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

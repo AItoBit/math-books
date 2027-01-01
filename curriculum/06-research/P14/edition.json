@@ -1,0 +1,14 @@
+{
+  "code": "P14",
+  "status": "draft",
+  "target_pdf_pages": 350,
+  "pdf_pages": 15,
+  "chapters": 13,
+  "checked_declarations": 31,
+  "sha256": {
+    "P14.lean": "915269bb1ca9acbc9a80608f648f436ea88a7e5c0999797b750de2ec2572b0b0",
+    "P14.pdf": "2ce17485212235d4d73d3726c5409c7baa5a5f90311e442d210c95204747c02b",
+    "P14.epub": "0f380419c0ef8ddcfabdc5f4e0565ad215f38c60613e3da28b321f853380c72e",
+    "P14.html": "b4a45388e227b879581c986a86f898f3b21c8ddc36743b996a4deb36f41a5f93"
+  }
+}

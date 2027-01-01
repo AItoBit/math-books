@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>The Circle Method</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">The Circle Method</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#the-circle-method" id="toc-the-circle-method">The Circle
+Method</a></li>
+<li><a href="#finite-sums" id="toc-finite-sums">1. Finite sums</a></li>
+<li><a href="#exchanging-sums" id="toc-exchanging-sums">2. Exchanging
+sums</a></li>
+<li><a href="#representation-counts" id="toc-representation-counts">3.
+Representation counts</a></li>
+<li><a href="#symmetry-of-representation" id="toc-symmetry-of-representation">4. Symmetry of
+representation</a></li>
+<li><a href="#splitting-a-family" id="toc-splitting-a-family">5.
+Splitting a family</a></li>
+<li><a href="#excluding-impossible-pairs" id="toc-excluding-impossible-pairs">6. Excluding impossible
+pairs</a></li>
+<li><a href="#uniform-contributions" id="toc-uniform-contributions">7.
+Uniform contributions</a></li>
+<li><a href="#weighted-representations" id="toc-weighted-representations">8. Weighted representations</a></li>
+<li><a href="#bounding-coefficients" id="toc-bounding-coefficients">9.
+Bounding coefficients</a></li>
+<li><a href="#a-witness-gives-a-positive-count" id="toc-a-witness-gives-a-positive-count">10. A witness gives a positive
+count</a></li>
+<li><a href="#adding-an-error-allowance" id="toc-adding-an-error-allowance">11. Adding an error
+allowance</a></li>
+<li><a href="#scope" id="toc-scope">12. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace T19</code></pre>
+<h1 id="the-circle-method">The Circle Method</h1>
+<p>Research study draft · 2026</p>
+<p>The circle method counts representations by using Fourier analysis on
+the circle. This draft develops the finite coefficient-counting side of
+the method. Fourier inversion, major and minor arcs, and asymptotic
+estimates remain to be developed.</p>
+<p>The Lean 4.36.0 code uses Std. Lists represent multisets of
+occurrences, so repeated values count separately.</p>
+<h1 id="finite-sums">1. Finite sums</h1>
+<p>An additive representation of n by two lists is an ordered pair whose
+entries sum to n. Counting such pairs is a finite sum of Boolean
+indicators.</p>
+<p>Exercise 1. The entries 1, 2 and 3 have sum 6.</p>
+<pre class="lean"><code>def sumBy {α : Type} (f : α → Nat) : List α → Nat
+  | [] =&gt; 0
+  | x :: xs =&gt; f x + sumBy f xs
+
+theorem exercise_sum : sumBy id [1, 2, 3] = 6 := by decide
+
+theorem sum_congr {α : Type} (f g : α → Nat) (xs : List α)
+    (h : ∀ x ∈ xs, f x = g x) : sumBy f xs = sumBy g xs := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x xs ih =&gt;
+    have hx := h x (by simp)
+    have ht : ∀ y ∈ xs, f y = g y := by
+      intro y hy
+      exact h y (by simp [hy])
+    simp [sumBy, hx, ih ht]
+
+theorem sum_add {α : Type} (f g : α → Nat) (xs : List α) :
+    sumBy (fun x =&gt; f x + g x) xs = sumBy f xs + sumBy g xs := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x xs ih =&gt;
+    simp only [sumBy, ih]
+    omega</code></pre>
+<h1 id="exchanging-sums">2. Exchanging sums</h1>
+<p>A finite rectangular sum can be evaluated in either order. The
+identity will let us exchange the two terms in a representation.</p>
+<p>Exercise 2. The table with entries x+y for x in <code>[0,1]</code>
+and y in <code>[1,2]</code> has total 8.</p>
+<pre class="lean"><code>theorem sum_zero {α : Type} (xs : List α) : sumBy (fun _ =&gt; 0) xs = 0 := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x xs ih =&gt; simp [sumBy, ih]
+
+theorem sum_swap {α β : Type} (f : α → β → Nat) (xs : List α) (ys : List β) :
+    sumBy (fun x =&gt; sumBy (f x) ys) xs =
+      sumBy (fun y =&gt; sumBy (fun x =&gt; f x y) xs) ys := by
+  induction xs with
+  | nil =&gt;
+    change 0 = sumBy (fun _ =&gt; 0) ys
+    exact (sum_zero ys).symm
+  | cons x xs ih =&gt;
+    change sumBy (f x) ys + sumBy (fun a =&gt; sumBy (f a) ys) xs = _
+    rw [ih]
+    change _ = sumBy (fun y =&gt; f x y + sumBy (fun a =&gt; f a y) xs) ys
+    rw [sum_add]
+
+theorem exercise_swap :
+    sumBy (fun x =&gt; sumBy (fun y =&gt; x + y) [1, 2]) [0, 1] = 8 := by decide</code></pre>
+<h1 id="representation-counts">3. Representation counts</h1>
+<p>The indicator is one when a+b=n and zero otherwise. The
+representation count sums it over the two input lists. Order matters,
+and repeated entries contribute with multiplicity.</p>
+<p>Exercise 3. The lists <code>[0,1,2]</code> and <code>[1,2]</code>
+give two ordered representations of 2.</p>
+<pre class="lean"><code>def indicator (a b n : Nat) : Nat := if a + b == n then 1 else 0
+
+def reps (xs ys : List Nat) (n : Nat) : Nat :=
+  sumBy (fun a =&gt; sumBy (fun b =&gt; indicator a b n) ys) xs
+
+theorem exercise_reps : reps [0, 1, 2] [1, 2] 2 = 2 := by decide
+
+theorem indicator_comm (a b n : Nat) : indicator a b n = indicator b a n := by
+  simp [indicator, Nat.add_comm]</code></pre>
+<h1 id="symmetry-of-representation">4. Symmetry of representation</h1>
+<p>Switching the two lists preserves the count because addition is
+commutative. The proof exchanges the order of summation and then
+compares each indicator.</p>
+<p>Exercise 4. Swapping the lists in Exercise 3 leaves the count
+two.</p>
+<pre class="lean"><code>theorem reps_comm (xs ys : List Nat) (n : Nat) : reps xs ys n = reps ys xs n := by
+  unfold reps
+  rw [sum_swap (fun a b =&gt; indicator a b n) xs ys]
+  apply sum_congr
+  intro b hb
+  apply sum_congr
+  intro a ha
+  exact indicator_comm a b n
+
+theorem exercise_reps_comm : reps [1, 2] [0, 1, 2] 2 = 2 := by
+  rw [reps_comm]
+  decide</code></pre>
+<h1 id="splitting-a-family">5. Splitting a family</h1>
+<p>If the first list is concatenated from two lists, the total count is
+the sum of the two counts. This expresses additivity over a partition of
+the input occurrences.</p>
+<p>Exercise 5. Summing a list concatenation adds the two totals.</p>
+<pre class="lean"><code>theorem sum_append {α : Type} (f : α → Nat) (xs ys : List α) :
+    sumBy f (xs ++ ys) = sumBy f xs + sumBy f ys := by
+  induction xs with
+  | nil =&gt; simp [sumBy]
+  | cons x xs ih =&gt; simp [sumBy, ih, Nat.add_assoc]
+
+theorem reps_append (xs ys zs : List Nat) (n : Nat) :
+    reps (xs ++ ys) zs n = reps xs zs n + reps ys zs n := by
+  unfold reps
+  exact sum_append _ _ _
+
+theorem exercise_append : reps ([0] ++ [1, 2]) [1, 2] 2 = 2 := by decide</code></pre>
+<h1 id="excluding-impossible-pairs">6. Excluding impossible pairs</h1>
+<p>A pair whose sum is too small cannot contribute to the target. This
+elementary observation can reduce a finite search. Natural numbers are
+used throughout.</p>
+<p>Exercise 6. No pair drawn from <code>[0,1]</code> twice sums to
+three.</p>
+<pre class="lean"><code>theorem indicator_zero (a b n : Nat) (h : a + b ≠ n) : indicator a b n = 0 := by
+  simp [indicator, h]
+
+theorem indicator_one (a b n : Nat) (h : a + b = n) : indicator a b n = 1 := by
+  simp [indicator, h]
+
+theorem exercise_impossible : reps [0, 1] [0, 1] 3 = 0 := by decide</code></pre>
+<h1 id="uniform-contributions">7. Uniform contributions</h1>
+<p>For a fixed a, the inner sum counts the choices of b that complete
+the representation. If all b contribute the same amount, the total is a
+multiple of the list length.</p>
+<p>Exercise 7. Three unit contributions total three.</p>
+<pre class="lean"><code>theorem sum_constant {α : Type} (k : Nat) (xs : List α) :
+    sumBy (fun _ =&gt; k) xs = xs.length * k := by
+  induction xs with
+  | nil =&gt; simp [sumBy]
+  | cons x xs ih =&gt;
+    simp only [sumBy, List.length_cons, Nat.succ_mul, ih]
+    omega
+
+theorem sum_uniform {α : Type} (f : α → Nat) (xs : List α) (k : Nat)
+    (h : ∀ x ∈ xs, f x = k) : sumBy f xs = xs.length * k :=
+  (sum_congr f (fun _ =&gt; k) xs h).trans (sum_constant k xs)
+
+theorem exercise_uniform : sumBy (fun _ =&gt; 1) [0, 1, 2] = 3 := by decide</code></pre>
+<h1 id="weighted-representations">8. Weighted representations</h1>
+<p>Weights allow each occurrence to contribute a natural-number
+multiplicity. The weighted count multiplies the two weights for each
+valid pair. Unit weights recover the unweighted count.</p>
+<p>Exercise 8. Weights two and three on a valid pair contribute six.</p>
+<pre class="lean"><code>def weighted (xs ys : List Nat) (f g : Nat → Nat) (n : Nat) : Nat :=
+  sumBy (fun a =&gt; sumBy (fun b =&gt; f a * g b * indicator a b n) ys) xs
+
+theorem weighted_unit (xs ys : List Nat) (n : Nat) :
+    weighted xs ys (fun _ =&gt; 1) (fun _ =&gt; 1) n = reps xs ys n := by
+  unfold weighted reps
+  simp only [Nat.one_mul]
+
+theorem exercise_weight : weighted [1] [2] (fun _ =&gt; 2) (fun _ =&gt; 3) 3 = 6 := by decide</code></pre>
+<h1 id="bounding-coefficients">9. Bounding coefficients</h1>
+<p>Each indicator is at most one. Thus the representation count is at
+most the number of ordered pairs. A stronger analytic estimate requires
+information about the input sets.</p>
+<p>Exercise 9. A pair of lists of lengths two and three yields at most
+six representations of any fixed target.</p>
+<pre class="lean"><code>theorem sum_le {α : Type} (f g : α → Nat) (xs : List α)
+    (h : ∀ x ∈ xs, f x ≤ g x) : sumBy f xs ≤ sumBy g xs := by
+  induction xs with
+  | nil =&gt; exact Nat.le_refl _
+  | cons x xs ih =&gt;
+    have hx := h x (by simp)
+    have ht : ∀ y ∈ xs, f y ≤ g y := by
+      intro y hy
+      exact h y (by simp [hy])
+    have hi := ih ht
+    simp only [sumBy]
+    omega
+
+theorem indicator_bound (a b n : Nat) : indicator a b n ≤ 1 := by
+  unfold indicator
+  split &lt;;&gt; omega
+
+theorem reps_bound (xs ys : List Nat) (n : Nat) :
+    reps xs ys n ≤ xs.length * ys.length := by
+  unfold reps
+  have h : ∀ a ∈ xs, sumBy (fun b =&gt; indicator a b n) ys ≤ ys.length := by
+    intro a ha
+    have ht := sum_le (fun b =&gt; indicator a b n) (fun _ =&gt; 1) ys
+      (fun b hb =&gt; indicator_bound a b n)
+    simpa [sum_constant] using ht
+  have ht := sum_le (fun a =&gt; sumBy (fun b =&gt; indicator a b n) ys)
+    (fun _ =&gt; ys.length) xs h
+  simpa [sum_constant] using ht
+
+theorem exercise_bound (n : Nat) : reps [0, 1] [0, 1, 2] n ≤ 6 :=
+  reps_bound _ _ _</code></pre>
+<h1 id="a-witness-gives-a-positive-count">10. A witness gives a positive
+count</h1>
+<p>A specific valid pair contributes one to the total. The following
+list lemma makes this reasoning explicit. Its hypothesis counts
+occurrences, so it remains valid with repeats.</p>
+<p>Exercise 10. A listed positive summand makes the sum positive.</p>
+<pre class="lean"><code>theorem sum_member_le {α : Type} (f : α → Nat) (xs : List α)
+    (x : α) (hx : x ∈ xs) : f x ≤ sumBy f xs := by
+  induction xs with
+  | nil =&gt; simp at hx
+  | cons y ys ih =&gt;
+    rcases List.mem_cons.mp hx with he | ht
+    · subst y
+      simp only [sumBy]
+      omega
+    · have hh := ih ht
+      simp only [sumBy]
+      omega
+
+theorem reps_positive (xs ys : List Nat) (a b n : Nat)
+    (ha : a ∈ xs) (hb : b ∈ ys) (hn : a + b = n) : 0 &lt; reps xs ys n := by
+  have h₁ := sum_member_le (fun b =&gt; indicator a b n) ys b hb
+  rw [indicator_one a b n hn] at h₁
+  have h₂ := sum_member_le (fun a =&gt; sumBy (fun b =&gt; indicator a b n) ys) xs a ha
+  unfold reps
+  omega
+
+theorem exercise_positive : 0 &lt; reps [1, 3] [2, 4] 5 := by decide</code></pre>
+<h1 id="adding-an-error-allowance">11. Adding an error allowance</h1>
+<p>An approximation to a coefficient needs an explicit error bound. If
+two contributions have respective upper bounds, their sum has the sum of
+those upper bounds. This simple inequality is used when controlling a
+remainder.</p>
+<p>Exercise 11. Bounds two and three combine to five.</p>
+<pre class="lean"><code>theorem combine_bounds (a b c d : Nat) (h : a ≤ c) (g : b ≤ d) :
+    a + b ≤ c + d := Nat.add_le_add h g
+
+theorem exercise_combine (a b : Nat) (h : a ≤ 2) (g : b ≤ 3) :
+    a + b ≤ 5 := combine_bounds a b 2 3 h g</code></pre>
+<h1 id="scope">12. Scope</h1>
+<p>Finite coefficient counts are the combinatorial starting point for a
+generating-function argument. The analytic circle method also needs the
+integral that extracts a coefficient and estimates for the major and
+minor arcs. Those results are not established by the finite identities
+in this draft.</p>
+<p>Exercise 12. A witness with target sum five gives a positive
+count.</p>
+<pre class="lean"><code>theorem exercise_witness : 0 &lt; reps [2] [3] 5 :=
+  reps_positive [2] [3] 2 3 5 (by decide) (by decide) (by decide)
+
+end T19</code></pre>
+</body>
+</html>

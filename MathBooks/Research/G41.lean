@@ -1,11 +1,21 @@
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 set_option warningAsError true
 set_option linter.unusedSimpArgs false
 set_option doc.verso true
 set_option doc.verso.suggestions false
+
+set_option linter.unusedTactic false
+
+noncomputable section
 
 namespace G41
 

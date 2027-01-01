@@ -1,0 +1,33 @@
+Checked declarations: 31
+Source SHA256: 915269bb1ca9acbc9a80608f648f436ea88a7e5c0999797b750de2ec2572b0b0
+'P14.exercise_sum' does not depend on any axioms
+'P14.sum_congr' depends on axioms: [propext]
+'P14.sum_add' depends on axioms: [propext, Quot.sound]
+'P14.exercise_add' does not depend on any axioms
+'P14.sum_mul_left' depends on axioms: [propext]
+'P14.sum_mul_right' depends on axioms: [propext]
+'P14.exercise_factor' does not depend on any axioms
+'P14.sum_zero' depends on axioms: [propext]
+'P14.sum_swap' depends on axioms: [propext, Quot.sound]
+'P14.exercise_swap' does not depend on any axioms
+'P14.exercise_swap_kernel' does not depend on any axioms
+'P14.mass_push' depends on axioms: [propext, Quot.sound]
+'P14.exercise_mass' does not depend on any axioms
+'P14.mass_evolve' depends on axioms: [propext, Quot.sound]
+'P14.exercise_evolve' does not depend on any axioms
+'P14.stationary_constant' depends on axioms: [propext]
+'P14.exercise_stationary' does not depend on any axioms
+'P14.equal_rows' depends on axioms: [propext, Quot.sound]
+'P14.equal_step' depends on axioms: [propext, Quot.sound]
+'P14.exercise_equal' does not depend on any axioms
+'P14.gap_symm' depends on axioms: [propext, Quot.sound]
+'P14.gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P14.gap_triangle' depends on axioms: [propext, Quot.sound]
+'P14.exercise_gap' does not depend on any axioms
+'P14.distance_symm' depends on axioms: [propext, Quot.sound]
+'P14.sum_le' depends on axioms: [propext, Quot.sound]
+'P14.distance_triangle' depends on axioms: [propext, Quot.sound]
+'P14.exercise_distance' does not depend on any axioms
+'P14.identical_rows' depends on axioms: [propext]
+'P14.exercise_identical' does not depend on any axioms
+'P14.same_mass_same_output' depends on axioms: [propext]

@@ -1,0 +1,8 @@
+Checked declarations: 6
+Source SHA256: ff1f125529cfb9c7bbf0df967065cb9e5924c393ccc9f4253072236a79cb590c
+'G21.shift_zero' depends on axioms: [propext, Quot.sound]
+'G21.shift_comp' depends on axioms: [propext, Quot.sound]
+'G21.shift_inverse' depends on axioms: [propext, Quot.sound]
+'G21.curvature_invariant' depends on axioms: [propext, Quot.sound]
+'G21.curvature_equal_of_shift' depends on axioms: [propext, Quot.sound]
+'G21.shift_fixed_iff' depends on axioms: [propext, Quot.sound]

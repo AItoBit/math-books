@@ -2,12 +2,12 @@
 
 [PDF](D24.pdf) · [EPUB](D24.epub) · [HTML](D24.html) · [Verso source](D24.lean) · [Proof index](proofs.md)
 
-This 2026 study draft contains eight chapters on Boolean formulas, straight-line circuits, clauses, tree resolution and truth-table enumeration. It is an initial part of the 400-page research volume. The general theory of circuit lower bounds, complexity classes and stronger proof systems remains to be written and formalized.
+This 2026 study draft contains fourteen chapters on Boolean formulas, valid straight-line circuits, resolution trees, truth-table search, CNF translation and the parity lower bound for adaptive decision trees. The target is 400 pages. General circuit lower bounds, complexity classes and stronger proof systems remain to be developed.
 
-The Lean source uses the standard library with Lean 4.36.0, matching the repository toolchain. The [axiom report](axioms.txt) records the dependencies of each checked theorem. The circuit interpreter uses false as the default for an invalid wire, so its general results do not assert well-formedness.
+The source contains 56 named theorems. The [recorded axiom report](axioms.txt) covers the original 29 declarations. The [CI audit](check.py) compiles and checks the axioms of every named theorem, including the new chapters. The parity bound concerns decision-tree depth, and the CNF translation can have exponential size.
 
 ## Rebuild
 
-Edit the canonical manuscript at `MathBooks/Research/D24.lean`, then copy it to this directory as `D24.lean`. With Lean 4.36.0, Python 3, Pandoc 3.1 or later, WeasyPrint and Poppler installed, run `python3 publish.py` here. The script compiles the source, checks theorem axioms, and regenerates the reading formats and edition manifest. Copy the updated source back to the canonical location if editing this directory directly.
+Edit the canonical manuscript at `MathBooks/Research/D24.lean`, then copy it to this directory as `D24.lean`. With Lean 4.36.0, Python 3, Pandoc, WeasyPrint and Poppler installed, run `python3 publish.py` here to regenerate the reading formats, full axiom report and edition manifest. The PDF uses the DejaVu Sans Mono font and its [license](DejaVu-COPYRIGHT.txt).
 
-The repository's normal Pages build reads this edition from the research catalogue. The standalone HTML embeds its stylesheet. The proof index points to the exact source lines. Independent mathematical and editorial review remains open.
+The repository Pages build reads this edition from the research catalogue. The proof index points to exact source lines. Independent mathematical and editorial review remains open.

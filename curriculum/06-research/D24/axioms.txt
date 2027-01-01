@@ -1,5 +1,6 @@
 Checked declarations: 29
-Source SHA256: 630344b5a7ecca1eeec879e848389bade9c21505b8edf812a35fead22b4b3830
+Source SHA256: c318676c39b097fe820c43cea735d9490156c2c0985eb9247cd50d2bdca95d0a
+Scope: original 29 declarations; additional declarations are audited by check.py in CI.
 'D24.Formula.nodes_pos' depends on axioms: [propext]
 'D24.Formula.depth_lt_nodes' depends on axioms: [propext, Quot.sound]
 'D24.Formula.double_neg' depends on axioms: [propext]

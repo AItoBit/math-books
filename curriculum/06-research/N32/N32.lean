@@ -136,7 +136,6 @@ theorem convex_shift (u : Nat → Int) (c : Int) (h : Convex u) :
     Convex (fun i => u i+c) := by
   intro n
   have q := h n
-  simp only
   omega
 theorem exercise_shift (u : Nat → Int) (c : Int) (h : Convex u) (n : Nat) :
     slope (fun i => u i+c) n = slope u n := slope_shift _ _ _

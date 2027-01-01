@@ -1,6 +1,6 @@
-# Forcing · Review through Section 16.50
+# Forcing · Review through Section 16.56
 
-This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 510 pages against a 510-page target. Its 528 numbered sections run from pages 14 to 500. Page 1 introduces the problem and its diagram, pages 2–13 give the contents, pages 501–509 give study guides and indexes, and page 510 supplies conventions, reading routes and references.
+This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 510 pages against a 510-page target. Its 536 numbered sections run from pages 14 to 500. Page 1 introduces the problem and its diagram, pages 2–13 give the contents, pages 501–509 give study guides and indexes, and page 510 supplies conventions, reading routes and references.
 
 ## What the counts mean
 
@@ -23,10 +23,10 @@ The [ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) 
 | 13. Closed forcing | 63 | 63 | 50 | 9 |
 | 14. Products and iterations | 76 | 76 | 63 | 11 |
 | 15. Boolean completions | 69 | 69 | 58 | 9 |
-| 16. Relative consistency | 167 | 167 | 145 | 24 |
-| Total | 1208 | 1208 | 1128 | 163 |
+| 16. Relative consistency | 193 | 193 | 170 | 25 |
+| Total | 1234 | 1234 | 1153 | 164 |
 
-The mapping covers 1208/1208 (100%) of the tasks currently identified. This measures traceability only. For example, 10.93 has three ledger rows for one declaration, while the combined search assignment and test in 10.98 refer to several declarations. The draft has 759 theorem declarations and 369 definitions, abbreviations or inductive types. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a small transitive ground model, internal definability of the forcing relation or the preservation of all axioms by a generic extension.
+The mapping covers 1234/1234 (100%) of the tasks currently identified. This measures traceability only. For example, 10.93 has three ledger rows for one declaration, while the combined search assignment and test in 10.98 refer to several declarations. The draft has 775 theorem declarations and 378 definitions, abbreviations or inductive types. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a small transitive ground model, internal definability of the forcing relation or the preservation of all axioms by a generic extension.
 
 ## Twelve review passes
 
@@ -36,7 +36,7 @@ The mapping covers 1208/1208 (100%) of the tasks currently identified. This meas
 | Logical architecture | The proof of the coordinate test uses a completion on either tail, before splitting is introduced. Genericity in 2.10 uses 2.6. Reconstruction uses the length hypotheses only from 3.2 onward. The [dependency plan](STATUS.md) identifies later prerequisites. |
 | Pedagogy | The opening two-bit window recurs in 1.4 and 2.2. The diagonal example in 4.12 separates allowed sequences from outside sequences. Further exercises on this distinction are needed before the treatment of models. |
 | Proof quality | Section 2.5 checks both possible temporal orders. Section 3.10 transfers an imported ideal theorem. Section 4.8 also gives a direct indexed transfer under the stronger all-dense hypothesis. The two routes have different hypotheses. |
-| Exercises | All 163 questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
+| Exercises | All 164 questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
 | Solutions | The comparability problem can be solved by comparing lengths. In 2.2 distinct prefixes give the two hits. In 4.9 use the reversed order, where a successor is stronger. Section 4.10 supplies the final obstruction. Solutions are inline, with explicit links from each problem in the reader, PDF and EPUB. An independent solve-through is outstanding. |
 | Lean | The driver queries dependencies for every recorded declaration. An unused preorder assumption in the roster proof was removed by giving the interpretation its own unconstrained type. Verify the pinned imports and each dependency list with the commands below. The source follows the repository’s literate file convention, which can produce a module-system advisory for the Mathlib import. |
 | Counterexamples | Section 2.3 exhibits loss of a hit after padding. Section 3.4 deletes the empty list but retains both unboundedness and directedness. Section 3.5 retains weakening but loses unboundedness. Sections 4.9–4.10 show why coverage alone fails for the reverse implication. |
@@ -160,9 +160,26 @@ Sections 6.18–6.20 isolate the extra premise needed for membership to persist 
 | Bibliography | This block uses the internal arguments cited in its text and introduces no new bibliographic claim. The earlier annotated sources are retained. |
 | Publication | All four format checks passed for the reviewed edition. The full site build and catalogue gates must be replayed against the current commit. Independent review and the public deployment remain open. |
 
+## Author review of Sections 16.51–16.56
+
+| Pass | Evidence and limits |
+| --- | --- |
+| Mathematical correctness | Checked that the property is hereditary over immediate children, that union slots include a condition below both labels, and that pairing brings the two inputs to a common stage. |
+| Logical architecture | Slot inheritance precedes the request encoding. The code at a later stage retains the earlier tree. The final roster uses a code for a stage-entry pair. |
+| Pedagogy | The ordinal construction uses explicit finite slot types before comparing values with the ordinary collector. The leaf-seed example names the admitted parameter assignment. |
+| Proof quality | The two directions of membership in the final roster distinguish an invalid code, a decoded pair and an encoded pair. The exact local closure theorem is separate from the consequences after evaluation. |
+| Exercises | Section 16.56 uses five stars, a conceptual hint about uniform supply and a strategy using an accepted guard. |
+| Solutions | The proof derives a prepared supply from child closure and uses an indexed collector from the same roster to get an inductive internal object. |
+| Lean | The [standalone proof check](https://github.com/AItoBit/math-books/actions/runs/53205234901) audited the local closure block. The [copyedit edition review](https://github.com/AItoBit/math-books/actions/runs/53212033857) replayed it together with the other declarations in the manuscript. The prose correction preserved every Lean declaration. |
+| Boundary cases | The optional slot type preserves a construction even when the input has no child. The leaf case and the constant-leaf seed are proved. |
+| Editorial | Split the ordinal value proof and the closure theorem into explicit headings adjacent to their code. Retained all 164 solution references across the three index pages. |
+| Visual | Inspected the 33 selected pages of the full layout review, including ten reflowed spreads, the contents and solution index. Rechecked the corrected ordinal and roster pages after copyediting. |
+| Bibliography | The argument uses the earlier finite ordinal and generic supply material, alongside the pinned Mathlib countability instances. The annotated external sources in the manuscript are unchanged. |
+| Publication | The corrected PDF, EPUB and HTML passed parity and EPUBCheck. The earlier native Verso comparison passed with the same Lean declarations, and the full site job must rebuild Verso from the corrected prose. Public deployment and independent review remain open. |
+
 ## Finding an argument
 
-Open **Results, examples and worked solutions** in the [reader](index.html#results). Search a phrase or a Lean identifier and select a category. Each record links to the corresponding argument. Its axiom list is the union of the dependencies of its declarations. Filtering by exercise gives 163 problems. The solution category indexes individual steps, including the continuation of 4.9 in 4.10. Several exercises have more than one such step. Some worked counterexamples are indexed as counterexamples.
+Open **Results, examples and worked solutions** in the [reader](index.html#results). Search a phrase or a Lean identifier and select a category. Each record links to the corresponding argument. Its axiom list is the union of the dependencies of its declarations. Filtering by exercise gives 164 problems. The solution category indexes individual steps, including the continuation of 4.9 in 4.10. Several exercises have more than one such step. Some worked counterexamples are indexed as counterexamples.
 
 Tested the local reader in Chromium at 390 and 1270 CSS pixels. Checked the identifier, kind, anchor, statement, declarations and dependencies of every entry. Verified the exercise and counterexample filters, a query with no results and a jump from the theorem search for `supply_of_atoms` to Section 16.28. This is a local browser test. The public reader still needs testing after deployment.
 

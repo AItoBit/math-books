@@ -19,3 +19,5 @@ lake env lean "$D/chapters/InitialRosterClosure.lean"
 ```
 
 The next mathematical question is whether exact trees for the old list can control the constructions over the expanded list. Compare the dependence on list positions in the power and search names with the use of the quantifier domain in cuts and outputs. A stage-by-stage union alone does not establish exact closure under a construction that reads the final list. The four fixed-input proofs above make the remaining diagonal step explicit.
+
+The next step is to check the prose and Lean correspondence and allocate pages for these six sections within the 510-page budget. Test exact invariance of cut trees for quantifier-free tests by induction on the formula. The quantified example rules out that invariance for unrestricted tests. For output trees, account separately for the possible change of the domain from which the witness is selected. These are parts of, rather than a solution of, same-roster closure.

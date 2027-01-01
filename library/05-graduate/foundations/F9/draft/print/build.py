@@ -331,8 +331,18 @@ SPREADS = [
     ('1.4', '1.5', '1.6'),
     ('12.11', '12.12', '12.13'),
     ('13.8', '13.9', '13.10'),
+    ('8.8', '8.9', '8.10'),
+    ('8.13', '8.14', '8.15'),
+    ('10.4', '10.5', '10.6'),
+    ('10.17', '10.18', '10.19'),
+    ('10.82', '10.83', '10.84'),
+    ('10.85', '10.86', '10.87'),
+    ('12.14', '12.15', '12.16'),
+    ('13.3', '13.4', '13.5'),
+    ('14.7', '14.8', '14.9'),
+    ('14.16', '14.17', '14.18'),
 ]
-extra = set(['16.26j', '16.26o', '16.26q', '16.26r', '16.26u', '16.26v', '16.44', '16.50'])
+extra = set(['16.26j', '16.26o', '16.26q', '16.26r', '16.26u', '16.26v', '16.44', '16.50', '16.54', '16.56'])
 lead, middle, last = map(set, zip(*SPREADS))
 
 
@@ -406,7 +416,7 @@ Sections 1.2 and 1.7 verify the example and the general splitting rule.}
 This graduate text assumes logic and elementary topology. Read Chapters 1 and 2 in order to construct a generic branch. Chapter 3 recovers a branch from a filter. Chapter 4 tests which lists of requirements suffice. Chapter 5 moves tests between orders. Chapters 6 and 7 evaluate names. Chapter 8 proves atomic truth. Chapter 9 proves the forcing theorem. Chapter 10 tests axioms. Chapters 11–15 study examples and Boolean values. Chapter 16 tests relative consistency.\par
 For each exercise, pause at the question before trying the hints. Compare your proof with the solution and then trace how the Lean proof uses each hypothesis. The stars indicate increasing difficulty on a six-point scale.\par
 {\large\bfseries Replaying the proofs\par}
-Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import Std}, \texttt{import Mathlib.Order.Interval.Finset.Nat}, \texttt{import Mathlib.Data.Set.Finite.Basic}, \texttt{import Mathlib.Order.Ideal}, \texttt{import Mathlib.Data.W.Basic}, \texttt{import Mathlib.SetTheory.ZFC.PSet} and \texttt{import Mathlib.SetTheory.ZFC.Basic}, then open \texttt{namespace MathBooks.Forcing}. Read the code blocks in order and close with \texttt{end MathBooks.Forcing}.
+Use Lean 4.36.0 with the repository's pinned Mathlib. Copy the imports at the top of the accompanying Lean file and open \texttt{namespace MathBooks.Forcing}. Read the code blocks in order and close with \texttt{end MathBooks.Forcing}.
 \bottomline
 \hypertarget{contents}{}\pdfbookmark[0]{Contents}{toc}
 \topline{CHAPTERS AND EXERCISES}
@@ -415,7 +425,7 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Start with \texttt{import 
 """
     index, pages = [], []
     prev = ""
-    breaks = {"5.1", "6.17", "8.19", "9.22", "10.22", "10.62", "10.108", "12.17", "14.8", "15.23", "16.26"}
+    breaks = {"5.1", "6.17", "8.19", "9.22", "10.22", "10.62", "10.108", "12.17", "14.8", "15.23", "16.26k"}
     first = 3 + sum(d["number"] in breaks for d in items)
     for d in items:
         n = starts[d["number"]]
@@ -478,7 +488,7 @@ Figure 2. Both paths give the same set z.
             )
             if len(code.splitlines()) != len(d["code"].splitlines()) + 2:
                 raise ValueError("Check both print line breaks in Section 16.44")
-        if num in {"16.48", "16.49", "16.50"}:
+        if num in {"16.48", "16.49", "16.50", "16.51", "16.52", "16.53", "16.53a", "16.54", "16.55", "16.55a", "16.56"}:
             from textwrap import wrap
 
             limit = 82 if len(d["code"].splitlines()) > 21 else 76

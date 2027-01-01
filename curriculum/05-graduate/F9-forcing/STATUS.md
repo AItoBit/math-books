@@ -2,7 +2,7 @@
 
 ## Baseline and scope
 
-The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.50. The transfer in Section 16.27 is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
+The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.56. The transfer in Section 16.27 is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
 
 ## Original allocation
 
@@ -34,7 +34,7 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 
 The contents grew by one page. Groups of short sections now share a page, with longer proofs continuing on the next page when necessary. The final chapter develops the closure tests in 24 additional sections. The section labels keep the earlier numbering intact.
 
-This draft has 510 rendered pages. Pages 1–13 give the opening guide and contents. Pages 14–500 contain the following numbered sections. The three reading guides occupy pages 501–503. The 100 subject entries occupy pages 504–506 and the 163 worked solution entries occupy pages 507–509. Page 510 gives conventions and sources.
+This draft has 510 rendered pages. Pages 1–13 give the opening guide and contents. Pages 14–500 contain the following numbered sections. The three reading guides occupy pages 501–503. The 100 subject entries occupy pages 504–506 and the 164 worked solution entries occupy pages 507–509. Page 510 gives conventions and sources.
 
 | Chapter | Printed pages | Sections | Exercises |
 | --- | ---: | ---: | ---: |
@@ -45,15 +45,15 @@ This draft has 510 rendered pages. Pages 1–13 give the opening guide and conte
 | 5 | 51–73 | 29 | 6 |
 | 6 | 74–97 | 28 | 5 |
 | 7 | 98–111 | 15 | 4 |
-| 8 | 112–146 | 42 | 13 |
-| 9 | 147–188 | 46 | 14 |
-| 10 | 189–293 | 116 | 38 |
-| 11 | 294–319 | 26 | 8 |
-| 12 | 320–348 | 30 | 12 |
-| 13 | 349–370 | 24 | 9 |
-| 14 | 371–398 | 30 | 11 |
-| 15 | 399–421 | 26 | 9 |
-| 16 | 422–500 | 74 | 24 |
+| 8 | 112–144 | 42 | 13 |
+| 9 | 145–186 | 46 | 14 |
+| 10 | 187–287 | 116 | 38 |
+| 11 | 288–313 | 26 | 8 |
+| 12 | 314–341 | 30 | 12 |
+| 13 | 342–362 | 24 | 9 |
+| 14 | 363–388 | 30 | 11 |
+| 15 | 389–411 | 26 | 9 |
+| 16 | 412–500 | 82 | 25 |
 
 ## Current proof map
 
@@ -172,7 +172,7 @@ This draft has 510 rendered pages. Pages 1–13 give the opening guide and conte
 | 16.31–16.32 | Force the fixed part and both schemes over all names and obtain a reading and a consistency statement in Lean | ambient_fixed, ambient_transfer, ambient_reading, reading_consistency |
 | 16.33–16.34 | Separate the forcing conclusion from having a countable dense list and prove the obstruction to any small roster | branch_atoms, unlisted_forcing, misses_value, no_small_roster |
 
-The 163 exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.23a, 10.23d, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66, 10.69, 10.72, 10.74, 10.77, 10.79, 10.84, 10.86, 10.89, 10.91, 10.93, 10.96, 10.98, 10.101, 10.103, 10.106, 10.110, 11.2, 11.5, 11.10, 11.11, 11.14, 11.19, 11.21, 11.23, 12.2, 12.5, 12.7, 12.10, 12.12, 12.16, 12.18, 12.20, 12.22, 12.24, 12.27, 12.29, 13.3, 13.8, 13.9, 13.12, 13.14, 13.18, 13.20, 13.22, 13.23, 14.3, 14.5, 14.7, 14.10, 14.14, 14.16, 14.20, 14.23, 14.25, 14.28, 14.30, 15.3, 15.6, 15.8, 15.11, 15.14, 15.16, 15.21, 15.23, 15.25, 16.3, 16.5, 16.9, 16.12, 16.15, 16.17, 16.20, 16.22, 16.25, 16.26c, 16.26e, 16.26j, 16.26l, 16.26o, 16.26s, 16.26x, 16.29, 16.33, 16.34, 16.40, 16.42, 16.46, 16.47 and 16.50 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 1208 tasks in the current text. The 1128 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
+The 164 exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.23a, 10.23d, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66, 10.69, 10.72, 10.74, 10.77, 10.79, 10.84, 10.86, 10.89, 10.91, 10.93, 10.96, 10.98, 10.101, 10.103, 10.106, 10.110, 11.2, 11.5, 11.10, 11.11, 11.14, 11.19, 11.21, 11.23, 12.2, 12.5, 12.7, 12.10, 12.12, 12.16, 12.18, 12.20, 12.22, 12.24, 12.27, 12.29, 13.3, 13.8, 13.9, 13.12, 13.14, 13.18, 13.20, 13.22, 13.23, 14.3, 14.5, 14.7, 14.10, 14.14, 14.16, 14.20, 14.23, 14.25, 14.28, 14.30, 15.3, 15.6, 15.8, 15.11, 15.14, 15.16, 15.21, 15.23, 15.25, 16.3, 16.5, 16.9, 16.12, 16.15, 16.17, 16.20, 16.22, 16.25, 16.26c, 16.26e, 16.26j, 16.26l, 16.26o, 16.26s, 16.26x, 16.29, 16.33, 16.34, 16.40, 16.42, 16.46, 16.47, 16.50 and 16.56 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 1234 tasks in the current text. The 1153 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
 
 Chapter 5 uses explicit order arguments. Sections 5.1–5.8 only require a preorder. The counterexamples use the natural numbers with both order conventions. The existence result in 5.18 assumes an encoding for target conditions. It gives no enumeration of the power set of the preorder.
 
@@ -240,6 +240,17 @@ Section 16.43 characterizes possible appearance. Section 16.44 combines it with 
 | 16.50 | Exhibit stability for every prefix alongside an infinite family of intersecting branching blocks | stable_distinct_pairs |
 
 The first direction of Section 16.49 reads a selected member from its witnessing pair. The other direction uses the distinct later companions of each fixed entry. The exercise applies this characterization to both lists with the same range of names. Its failure of separation is witnessed by two distinct blocks sharing the first value.
+
+## Constructing a roster closed under local requests
+
+| Section | Argument | Principal Lean declarations |
+| --- | --- | --- |
+| 16.51–16.52 | Establish hereditary countability at leaves, pairs and unions | CountablyBranching, leaf_countably_branching, pair_countably_branching, union_countably_branching |
+| 16.53–16.53a | Count the slots of ordinal presentations and identify their values | indexedOrdinal, indexedCollector, indexedOrdinal_value, indexedCollector_value |
+| 16.54–16.55 | Decode requests, lift entries to later stages and combine all the stages | localOutput, localStage_at, localStage_lifts, mem_localRoster |
+| 16.55a–16.56 | Prove local closure and force pairing, union and infinity, including from the leaf seed | localRoster_closed, localRoster_forces, leafRoster_forces |
+
+Retention preserves the same tree as the index changes. The proof of pairing brings the two inputs to the larger of their stages. The ordinal witness uses equality of evaluated sets, so that conclusion does not identify the two collector trees or supply the same-roster conditions of Section 16.27.
 
 ## Sources
 

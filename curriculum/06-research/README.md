@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 109 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 110 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -65,7 +65,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N47 | [Random and Quasi-Periodic Schrödinger Operators](N47/) | 400 | 12 | [PDF](N47/N47.pdf) | [EPUB](N47/N47.epub) | [Lean 4](N47/N47.lean) | [19](N47/axioms.txt) |
 | N48 | [Quantum Chaos and Scattering Resonances](N48/) | 400 | 12 | [PDF](N48/N48.pdf) | [EPUB](N48/N48.epub) | [Lean 4](N48/N48.lean) | [21](N48/axioms.txt) |
 | N49 | Noncommutative Geometry | 400 | — | — | — | — | — |
-| N50 | Pluripotential Theory and Complex Monge-Ampère Equations | 400 | — | — | — | — | — |
+| N50 | [Pluripotential Theory and Complex Monge-Ampère Equations](N50/) | 400 | 6 | [PDF](N50/N50.pdf) | [EPUB](N50/N50.epub) | [Lean 4](N50/N50.lean) | [9](N50/axioms.txt) |
 | N51 | [Amenability and Property (T)](N51/) | 350 | 8 | [PDF](N51/N51.pdf) | [EPUB](N51/N51.epub) | [Lean 4](N51/N51.lean) | [8](N51/axioms.txt) |
 | N52 | [Harmonic Measure and Rectifiability](N52/) | 400 | 15 | [PDF](N52/N52.pdf) | [EPUB](N52/N52.epub) | [Lean 4](N52/N52.lean) | [20](N52/axioms.txt) |
 | G20 | [Geometric Flows](G20/) | 450 | 25 | [PDF](G20/G20.pdf) | [EPUB](G20/G20.epub) | [Lean 4](G20/G20.lean) | [44](G20/axioms.txt) |

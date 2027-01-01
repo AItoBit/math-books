@@ -22,7 +22,11 @@ This edition develops elementary counting rules for finite
 sets and fibers. Intersection multiplicities require more theory.
 -/
 
-variable {X Y : Type*} [DecidableEq X] [DecidableEq Y]
+variable {X Y : Type*}
+
+section CountingSets
+
+variable [DecidableEq X]
 
 /-!
 # 1. Disjoint conditions
@@ -43,6 +47,8 @@ theorem overlap_count (s t : Finset X) :
 theorem remove_count {s t : Finset X} (h : s ⊆ t) :
     (t \ s).card + s.card = t.card := Finset.card_sdiff_add_card_eq_card h
 
+end CountingSets
+
 /-!
 # 2. Independent choices
 
@@ -53,6 +59,8 @@ Exercise 2. Prove the product formula.
 -/
 theorem independent_count (s : Finset X) (t : Finset Y) :
     (s ×ˢ t).card = s.card * t.card := Finset.card_product _ _
+
+variable [DecidableEq Y]
 
 theorem image_count_le (f : X → Y) (s : Finset X) :
     (s.image f).card ≤ s.card := Finset.card_image_le

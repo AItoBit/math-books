@@ -113,7 +113,9 @@ theorem walk_square (n : Nat) (x : Int) :
   induction n generalizing x with
   | zero => simp [walkSum, mass]
   | succ n ih =>
-    simp only [walkSum, ih, mass, Nat.cast_succ]
+    simp only [walkSum, ih, mass]
+    have e : (↑(n+1) : Int) = (n : Int)+1 := rfl
+    rw [e]
     grind
 
 theorem exercise_square : walkSum 2 (fun y => y*y) 0 = 8 := by decide

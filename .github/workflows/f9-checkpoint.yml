@@ -4,10 +4,11 @@ on:
   push:
     branches: [books/f9-forcing]
     paths:
-      - '.github/workflows/f9-checkpoint.yml'
       - 'MathBooks/Forcing.lean'
       - 'curriculum/05-graduate/F9-forcing/**'
-      - 'library/05-graduate/foundations/F9/draft/**'
+      - 'library/05-graduate/foundations/F9/draft/obligations.tsv'
+      - 'library/05-graduate/foundations/F9/draft/proofs/**'
+      - 'library/05-graduate/foundations/F9/draft/print/**'
 
 permissions:
   contents: read

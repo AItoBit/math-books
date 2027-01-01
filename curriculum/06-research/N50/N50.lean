@@ -10,6 +10,7 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 open scoped BigOperators
+noncomputable section
 namespace N50
 
 /-!

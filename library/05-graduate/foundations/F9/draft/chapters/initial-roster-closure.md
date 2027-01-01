@@ -7,8 +7,9 @@ This continuation tests the four requirements left open by local closure. It giv
 | 16.57–16.58 | Countable slot fibres, preservation along children, and the witness specification | Prove closure of the presentation property for four new operations. |
 | 16.59–16.60 | Encoded requests, representation on free variables, and local roster closure | Produce the same exact trees as the named requests and include them in one extension. |
 | 16.61 | Uncountability of binary branches and the value membership equivalence | Distinguish root countability, hereditary countability and equality of values with a worked example. |
+| 16.62 | Single-slot membership, forced equality and existential density | Exhibit a quantified cut that changes when the domain gains one witness, with the input and parameters fixed. |
 
-The five sections contain one four-star exercise, 17 inventory entries and 12 Lean declarations. Confirm the ledger and the axiom audit before reporting verified coverage. Render the new sections only after their Lean check and semantic review.
+The six sections contain one four-star exercise and one five-star exercise, 21 inventory entries and 13 Lean declarations. Confirm the ledger and the axiom audit before reporting verified coverage. Render the new sections only after their Lean check and semantic review.
 
 ```sh
 D=library/05-graduate/foundations/F9/draft

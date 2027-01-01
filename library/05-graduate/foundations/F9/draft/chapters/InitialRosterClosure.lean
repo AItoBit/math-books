@@ -279,4 +279,100 @@ theorem repeatedLeaf_value {X : Type} (A : X → Prop) (p : X) :
     obtain ⟨_, active, value_eq⟩ := (value_mem A (gate p (leaf X)) z).mp hz
     exact (value_mem A (repeatedLeaf p) z).mpr ⟨fun _ => false, active, value_eq⟩
 
+/-!
+### 16.62  Exercise. An enlarged domain can change a cut
+
+**Problem.** Take any guard p that the evaluation
+accepts. Let t be the one-slot tree labelled by p with a
+leaf below it. Start with the domain consisting of the
+leaf and t, and enlarge it by adding a one-slot tree y
+whose child is t. Use the same input t and the same
+parameters, all equal to t, in both cuts. Find a formula
+for which the first cut misses the empty set and the
+second contains it. Check the two domains are closed
+under children and the parameter assignment already
+belongs to the smaller domain.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** Use a formula which asks for a
+container of the parameter, rather than a property
+expressible with membership of two fixed names.
+
+**Strategy.** Keep the parameter in register 2, put the
+existential witness in register 1, and reserve register
+0 for the cut input. Apply the single-slot membership
+test before choosing a witness.
+
+**Solution.** Use the formula “some witness in
+register 1 contains the parameter in register 2.”
+Neither a leaf nor t can serve at any condition below p.
+The leaf has no membership slots. For t, the single-slot
+test would identify t with the leaf at an active guard.
+The equality test would then send t's own active child
+into the leaf, which is impossible. In the enlarged
+domain choose y at every stronger condition. Its only
+slot bears the guard p, and the required equality with
+its child is reflexive. This supplies the density witness
+in the existential forcing clause. The second cut thus
+retains the sole slot at label p and evaluates its child
+to the empty set. In the smaller domain there is no
+retained slot. The leaf has no children, the child of t
+is the leaf, and the child of y is t. Both closure
+claims and admission of the old parameters follow. □
+-/
+
+theorem cut_changes_on_domain_extension {A : P → Prop} (p : P) (hp : A p) :
+    let t := gate p (leaf P)
+    let y := gate p t
+    let T : Set (NameTree P) := {leaf P, t}
+    let U : Set (NameTree P) := insert y T
+    let v : Nat → NameTree P := fun _ => t
+    let f : Formula := .someAt 1 (.member 2 1)
+    T ⊆ U ∧ ClosedNames T ∧ ClosedNames U ∧ OnDomain T v ∧
+    ∅ ∉ value A (cutTree T t 0 f v) ∧ ∅ ∈ value A (cutTree U t 0 f v) := by
+  let t := gate p (leaf P)
+  let y := gate p t
+  let T : Set (NameTree P) := {leaf P, t}
+  let U : Set (NameTree P) := insert y T
+  let v : Nat → NameTree P := fun _ => t
+  let f : Formula := .someAt 1 (.member 2 1)
+  have oldClosed : ClosedNames T := by
+    intro s hs i
+    rcases (show s = leaf P ∨ s = t from hs) with rfl | rfl
+    · exact Empty.elim i
+    · exact Or.inl rfl
+  have largeClosed : ClosedNames U := by
+    intro s hs i
+    rcases (show s = y ∨ s ∈ T from hs) with rfl | earlier
+    · exact Or.inr (Or.inr rfl)
+    · exact Or.inr (oldClosed s earlier i)
+  have nothingInLeaf (q : P) (s : NameTree P) : ¬ ForcedMem q s (leaf P) := by
+    intro h
+    obtain ⟨_, _, i, _, _⟩ := (mem_clause _ _ _).mp h q le_rfl
+    exact Empty.elim i
+  have tooSmall (q : P) (qp : q ≤ p) :
+      ¬ forcesFormula T f (assign v 0 (leaf P)) q := by
+    intro h
+    change LocalDense q {r | ∃ w ∈ T, ForcedMem r t w} at h
+    obtain ⟨r, ⟨w, hw, hm⟩, rq⟩ := h q le_rfl
+    have rp := le_trans rq qp
+    rcases (show w = leaf P ∨ w = t from hw) with rfl | rfl
+    · exact nothingInLeaf r t hm
+    · have eq := (gate_mem_iff r p t (leaf P) rp).mp hm
+      have forced := ((eq_clause r t (leaf P)).mp eq).1 () r le_rfl rp
+      exact nothingInLeaf r (leaf P) forced
+  have enough : forcesFormula U f (assign v 0 (leaf P)) p := by
+    change LocalDense p {q | ∃ w ∈ U, ForcedMem q t w}
+    intro q qp
+    exact ⟨q, ⟨y, Or.inl rfl, (gate_mem_iff q p t t qp).mpr (forced_refl t q)⟩, le_rfl⟩
+  refine ⟨fun _ h => Or.inr h, oldClosed, largeClosed, fun _ => Or.inr rfl, ?_, ?_⟩
+  · intro hm
+    obtain ⟨d, _, _⟩ := (value_mem A (cutTree T t 0 f v) ∅).mp hm
+    change CutSlot T t 0 f v at d
+    have input : childAt t d.1 = leaf P := rfl
+    exact tooSmall d.2.val d.2.property.1 (input ▸ d.2.property.2)
+  · let slot : CutSlot U t 0 f v := ⟨(), ⟨p, le_rfl, enough⟩⟩
+    exact (value_mem A (cutTree U t 0 f v) ∅).mpr ⟨slot, hp, blank_value A⟩
+
 end MathBooks.Forcing

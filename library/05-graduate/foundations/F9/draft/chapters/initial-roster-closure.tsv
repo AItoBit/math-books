@@ -16,3 +16,7 @@ section	kind	statement	declarations
 16.61	exercise	Exhibit a countable root slot type without hereditary countability and equal evaluations with different slot cardinalities.	one_slot_can_hide_uncountable_branching repeatedLeaf_value
 16.61	solution	The countability claim at the single child would contradict uncountability of the type of infinite binary sequences.	one_slot_can_hide_uncountable_branching
 16.61	solution	Membership witnesses keep the guard and value of the leaf and use the unit slot or the constant-zero branch.	repeatedLeaf_value
+16.62	exercise	Exhibit two child-closed domains admitting the same assignment whose cuts differ on membership of the empty set.	cut_changes_on_domain_extension
+16.62	solution	The leaf and its one-slot parent cannot contain the parameter at a stronger condition in the smaller domain.	cut_changes_on_domain_extension
+16.62	solution	The extra tree provides the parameter as a guarded child and witnesses the existential test at each stronger condition.	cut_changes_on_domain_extension
+16.62	counterexample	The enlarged domain retains the single slot, whereas the smaller domain has no retained slots for the same cut.	cut_changes_on_domain_extension

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>p-adic Hodge Theory</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">p-adic Hodge Theory</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#p-adic-hodge-theory" id="toc-p-adic-hodge-theory">p-adic
+Hodge Theory</a></li>
+<li><a href="#decreasing-filtrations" id="toc-decreasing-filtrations">1.
+Decreasing filtrations</a></li>
+<li><a href="#shifts" id="toc-shifts">2. Shifts</a></li>
+<li><a href="#intersections-and-sums" id="toc-intersections-and-sums">3.
+Intersections and sums</a></li>
+<li><a href="#filtered-maps" id="toc-filtered-maps">4. Filtered
+maps</a></li>
+<li><a href="#a-two-step-example" id="toc-a-two-step-example">5. A
+two-step example</a></li>
+<li><a href="#further-study" id="toc-further-study">6. Further
+study</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.LinearAlgebra.Basis.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace T14</code></pre>
+<h1 id="p-adic-hodge-theory">p-adic Hodge Theory</h1>
+<p>A study edition on filtered vector spaces, 2026</p>
+<p>A decreasing filtration records a hierarchy of subspaces. Such
+filtrations occur on de Rham realizations in p-adic Hodge theory. We
+begin with the linear algebra needed to compare filtrations. The
+comparison theorems and period rings are beyond the scope of this
+draft.</p>
+<pre class="lean"><code>variable {K V W U : Type*} [Field K]
+  [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
+  [AddCommGroup U] [Module K U]</code></pre>
+<h1 id="decreasing-filtrations">1. Decreasing filtrations</h1>
+<p>The indices are integers and larger indices give smaller spaces.
+Exercise 1. Derive the inclusion at any earlier index.</p>
+<pre class="lean"><code>structure Filtration (K V : Type*) [Field K] [AddCommGroup V] [Module K V] where
+  level : ℤ → Submodule K V
+  descending : Antitone level
+
+theorem earlier (F : Filtration K V) {i j : ℤ} (h : i ≤ j) :
+    F.level j ≤ F.level i := F.descending h
+
+theorem nested (F : Filtration K V) {i j : ℤ} (h : i ≤ j)
+    {x : V} (hx : x ∈ F.level j) : x ∈ F.level i := F.descending h hx</code></pre>
+<h1 id="shifts">2. Shifts</h1>
+<p>A shift changes the index at which a given subspace appears. We use
+the convention that shifting by n evaluates the old filtration at i +
+n.</p>
+<p>Exercise 2. Check that the shifted family is decreasing.</p>
+<pre class="lean"><code>def shift (F : Filtration K V) (n : ℤ) : Filtration K V where
+  level i := F.level (i + n)
+  descending := by
+    intro i j hij
+    exact F.descending (add_le_add_left hij n)
+
+theorem shift_level (F : Filtration K V) (n i : ℤ) :
+    (shift F n).level i = F.level (i+n) := rfl
+
+theorem shift_zero (F : Filtration K V) (i : ℤ) :
+    (shift F 0).level i = F.level i := by
+  simp [shift]
+
+theorem shift_twice (F : Filtration K V) (a b i : ℤ) :
+    (shift (shift F a) b).level i = (shift F (b+a)).level i := by
+  change F.level ((i+b)+a) = F.level (i+(b+a))
+  rw [add_assoc]</code></pre>
+<h1 id="intersections-and-sums">3. Intersections and sums</h1>
+<p>Intersecting or summing two levels gives another decreasing
+filtration. The sum is the submodule sum.</p>
+<p>Exercise 3. Verify both monotonicity arguments.</p>
+<pre class="lean"><code>def meet (F G : Filtration K V) : Filtration K V where
+  level i := F.level i ⊓ G.level i
+  descending := by
+    intro i j hij
+    exact inf_le_inf (F.descending hij) (G.descending hij)
+
+def join (F G : Filtration K V) : Filtration K V where
+  level i := F.level i ⊔ G.level i
+  descending := by
+    intro i j hij
+    exact sup_le_sup (F.descending hij) (G.descending hij)
+
+theorem meet_comm (F G : Filtration K V) (i : ℤ) :
+    (meet F G).level i = (meet G F).level i := inf_comm _ _
+
+theorem join_comm (F G : Filtration K V) (i : ℤ) :
+    (join F G).level i = (join G F).level i := sup_comm _ _
+
+theorem meet_le_left (F G : Filtration K V) (i : ℤ) :
+    (meet F G).level i ≤ F.level i := inf_le_left
+
+theorem le_join_right (F G : Filtration K V) (i : ℤ) :
+    G.level i ≤ (join F G).level i := le_sup_right</code></pre>
+<h1 id="filtered-maps">4. Filtered maps</h1>
+<p>A filtered linear map preserves each level. Composition preserves
+this property, so these maps form the morphisms of a category.</p>
+<p>Exercise 4. Prove that the composite preserves the filtration.</p>
+<pre class="lean"><code>def Preserves (F : Filtration K V) (G : Filtration K W)
+    (f : V →ₗ[K] W) : Prop :=
+  ∀ i, ∀ x ∈ F.level i, f x ∈ G.level i
+
+theorem preserves_id (F : Filtration K V) :
+    Preserves F F (LinearMap.id : V →ₗ[K] V) := by
+  intro i x hx
+  exact hx
+
+theorem preserves_comp (F : Filtration K V) (G : Filtration K W)
+    (H : Filtration K U) {f : V →ₗ[K] W} {g : W →ₗ[K] U}
+    (hf : Preserves F G f) (hg : Preserves G H g) :
+    Preserves F H (g.comp f) := by
+  intro i x hx
+  exact hg i (f x) (hf i x hx)
+
+theorem preserves_shift (F : Filtration K V) (G : Filtration K W)
+    {f : V →ₗ[K] W} (hf : Preserves F G f) (n : ℤ) :
+    Preserves (shift F n) (shift G n) f := by
+  intro i x hx
+  exact hf (i+n) x hx</code></pre>
+<h1 id="a-two-step-example">5. A two-step example</h1>
+<p>Put the whole space at indices at most zero and the zero subspace at
+positive indices. This is the basic filtration from which shifted
+examples can be obtained.</p>
+<p>Exercise 5. Establish the decreasing property by splitting on whether
+the later index is nonpositive.</p>
+<pre class="lean"><code>def standard (K V : Type*) [Field K] [AddCommGroup V] [Module K V] :
+    Filtration K V where
+  level i := if i ≤ 0 then ⊤ else ⊥
+  descending := by
+    intro i j hij
+    by_cases hj : j ≤ 0
+    · have hi : i ≤ 0 := le_trans hij hj
+      simp [hi, hj]
+    · simp [hj]
+
+theorem standard_nonpos {i : ℤ} (hi : i ≤ 0) :
+    (standard K V).level i = ⊤ := by
+  simp [standard, hi]
+
+theorem standard_pos {i : ℤ} (hi : 0 &lt; i) :
+    (standard K V).level i = ⊥ := by
+  simp [standard, not_le.mpr hi]
+
+theorem standard_maps (f : V →ₗ[K] W) :
+    Preserves (standard K V) (standard K W) f := by
+  intro i x hx
+  by_cases hi : i ≤ 0
+  · rw [standard_nonpos hi]
+    exact Submodule.mem_top
+  · rw [standard_pos (lt_of_not_ge hi)] at hx ⊢
+    have hz : x = 0 := (Submodule.mem_bot K).mp hx
+    simp [hz]</code></pre>
+<h1 id="further-study">6. Further study</h1>
+<p>A filtration alone does not encode a Galois representation. To reach
+the de Rham comparison theorem one must introduce period rings, their
+actions and the relevant invariants. The present results are a
+foundation for that development.</p>
+<pre class="lean"><code>end T14</code></pre>
+</body>
+</html>

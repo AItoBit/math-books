@@ -77,7 +77,7 @@ theorem z_scale (k : Int) (v : Pair) : gateZ (scale k v) = scale k (gateZ v) := 
 theorem z_add (v w : Pair) : gateZ (add v w) = add (gateZ v) (gateZ w) := by
   cases v
   cases w
-  simp [gateZ, add, Int.neg_add, Int.add_comm]
+  simp [gateZ, add] <;> omega
 
 /-!
 # 4. Anticommutation

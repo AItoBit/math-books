@@ -37,7 +37,9 @@ theorem exercise_empty {V : Type} (u v : V) : ¬ (emptyGraph V).edge u v :=
   fun h => h
 
 theorem edge_ne {V : Type} (g : Graph V) {u v : V} (h : g.edge u v) : u ≠ v :=
-  fun e => g.loopless u (e ▸ h)
+  fun e => by
+    subst v
+    exact g.loopless u h
 
 /-!
 # 2. Vertex sets
@@ -177,7 +179,7 @@ vertices without repetition when interpreting the count as cardinality.
 Exercise 8. The universal bag has the size of the enumeration.
 -/
 def sizeAt {V : Type} (vertices : List V) (b : Bag V)
-    [DecidablePred b] : Nat := (vertices.filter b).length
+    [DecidablePred b] : Nat := (vertices.filter (fun v => decide (b v))).length
 
 def WidthBound {V : Type} {g : Graph V} {n : Nat}
     (vertices : List V) (d : PathDecomp g n) (w : Nat)

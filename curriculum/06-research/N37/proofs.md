@@ -33,3 +33,4 @@
 | N37.stft_modulate | [L475](N37.lean#L475) |
 | N37.stft_add | [L498](N37.lean#L498) |
 | N37.stft_tendsto | [L509](N37.lean#L509) |
+| N37.stft_joint_shift | [L530](N37.lean#L530) |

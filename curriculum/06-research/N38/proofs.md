@@ -24,3 +24,5 @@
 | N38.jump_linear | [L313](N38.lean#L313) |
 | N38.field_neg | [L331](N38.lean#L331) |
 | N38.zero_jump | [L352](N38.lean#L352) |
+| N38.acceleration_reflection | [L366](N38.lean#L366) |
+| N38.reflected_candidate_rhs | [L382](N38.lean#L382) |

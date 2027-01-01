@@ -65,7 +65,7 @@ theorem futaki_nonneg (d : Data K) (h : 0 < d.a₀) :
   · intro hh
     exact div_nonneg hh (le_of_lt h)
 
-end Ordered
+end
 
 /-!
 # 2. Vanishing

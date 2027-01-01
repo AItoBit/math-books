@@ -347,7 +347,7 @@ theorem fourier_sum_tendsto {N : ℕ} [NeZero N]
 # 18. Translation in frequency coordinates
 
 Changing variables in the finite Fourier sum shows that translating
-a signal multiplies each coefficient by a phase. The sign is positive
+a signal multiplies each coefficient by a phase. The phase has a negative argument
 because the transform uses the negative character. For a point mass
 at the origin the formula predicts the character of the shift.
 
@@ -359,7 +359,7 @@ splits into the product of the characters at −ik and −ak.
 Factor the second term out of the sum.
 -/
 theorem fourier_shift {N : ℕ} [NeZero N] (a k : ZMod N) (f : Signal N) :
-    ZMod.dft (shift a f) k = ZMod.stdAddChar (a*k) * ZMod.dft f k := by
+    ZMod.dft (shift a f) k = ZMod.stdAddChar (-(a*k)) * ZMod.dft f k := by
   simp only [ZMod.dft_apply, smul_eq_mul, shift]
   rw [Finset.mul_sum]
   symm
@@ -367,7 +367,7 @@ theorem fourier_shift {N : ℕ} [NeZero N] (a k : ZMod N) (f : Signal N) :
   intro j
   change _ = ZMod.stdAddChar (-((j+a)*k)) * f ((j+a)-a)
   rw [add_sub_cancel_right]
-  have he : -((j+a)*k) = a*k + -(j*k) := by ring
+  have he : -((j+a)*k) = -(a*k) + -(j*k) := by ring
   rw [he, AddChar.map_add_eq_mul]
   ring
 
@@ -391,8 +391,8 @@ theorem shifted_fourier_tendsto {N : ℕ} [NeZero N]
       (𝓝 (ZMod.dft (shift a g) k)) := by
   simpa only [fourier_shift] using
     (tendsto_const_nhds.mul (fourier_tendsto f g h k) :
-      Tendsto (fun n => ZMod.stdAddChar (a*k) * ZMod.dft (f n) k)
-        atTop (𝓝 (ZMod.stdAddChar (a*k) * ZMod.dft g k)))
+      Tendsto (fun n => ZMod.stdAddChar (-(a*k)) * ZMod.dft (f n) k)
+        atTop (𝓝 (ZMod.stdAddChar (-(a*k)) * ZMod.dft g k)))
 
 /-!
 # 20. Scope and further questions

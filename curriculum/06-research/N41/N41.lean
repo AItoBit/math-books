@@ -108,7 +108,7 @@ Exercise 5. Differentiate the polynomial.
 theorem step_derivative (c z : ℂ) :
     HasDerivAt (step c) (2*z) z := by
   unfold step
-  simpa using ((hasDerivAt_pow 2 z).add_const c)
+  simpa using (HasDerivAt.add_const c (HasDerivAt.fun_pow (hasDerivAt_id z) 2))
 
 theorem multiplier_zero : (2 : ℂ)*0 = 0 := by ring
 theorem multiplier_one : (2 : ℂ)*1 = 2 := by ring

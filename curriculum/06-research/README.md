@@ -54,7 +54,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N36 | [Restriction, Kakeya and Decoupling](N36/) | 450 | 13 | [PDF](N36/N36.pdf) | [EPUB](N36/N36.epub) | [Lean 4](N36/N36.lean) | [15](N36/axioms.txt) |
 | N37 | [Pointwise Convergence and Time-Frequency Analysis](N37/) | 400 | 20 | [PDF](N37/N37.pdf) | [EPUB](N37/N37.epub) | [Lean 4](N37/N37.lean) | [24](N37/axioms.txt) |
 | N38 | [Painlevé Equations and Riemann-Hilbert Problems](N38/) | 400 | 15 | [PDF](N38/N38.pdf) | [EPUB](N38/N38.epub) | [Lean 4](N38/N38.lean) | [18](N38/axioms.txt) |
-| N39 | [Rational Approximation](N39/) | 350 | 16 | [PDF](N39/N39.pdf) | [EPUB](N39/N39.epub) | [Lean 4](N39/N39.lean) | [21](N39/axioms.txt) |
+| N39 | [Rational Approximation](N39/) | 350 | 20 | [PDF](N39/N39.pdf) | [EPUB](N39/N39.epub) | [Lean 4](N39/N39.lean) | [25](N39/axioms.txt) |
 | N40 | [Inverse Problems](N40/) | 400 | 12 | [PDF](N40/N40.pdf) | [EPUB](N40/N40.epub) | [Lean 4](N40/N40.lean) | [22](N40/axioms.txt) |
 | N41 | [Holomorphic Dynamics](N41/) | 400 | 15 | [PDF](N41/N41.pdf) | [EPUB](N41/N41.epub) | [Lean 4](N41/N41.lean) | [20](N41/axioms.txt) |
 | N42 | [Smooth Ergodic Theory and Rigidity](N42/) | 400 | 15 | [PDF](N42/N42.pdf) | [EPUB](N42/N42.epub) | [Lean 4](N42/N42.lean) | [18](N42/axioms.txt) |

@@ -1,5 +1,5 @@
-Checked declarations: 34
-Source SHA256: 069350a82039f5d5cc3d85dab77d3d4e285ac610eaaa2393d35d1a3c2dc0c194
+Checked declarations: 44
+Source SHA256: 0d13fa0a72fdfb60fd42fb4c9e2768075602d3dc0d60d9543b2ddc8adbed0706
 'G20.scale_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G20.scale_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G20.scale_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -34,3 +34,13 @@ Source SHA256: 069350a82039f5d5cc3d85dab77d3d4e285ac610eaaa2393d35d1a3c2dc0c194
 'G20.midpoint_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G20.midpoint_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G20.curvature_before_extinction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G20.heat_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G20.heat_initial_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G20.decay_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G20.heat_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G20.heat_exact_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G20.heat_exact_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G20.heat_exact_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G20.heat_exact_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G20.heat_exact_energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G20.heat_restart' depends on axioms: [propext, Classical.choice, Quot.sound]

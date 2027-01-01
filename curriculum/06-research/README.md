@@ -68,7 +68,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N50 | Pluripotential Theory and Complex Monge-Ampère Equations | 400 | — | — | — | — | — |
 | N51 | Amenability and Property (T) | 350 | — | — | — | — | — |
 | N52 | Harmonic Measure and Rectifiability | 400 | — | — | — | — | — |
-| G20 | [Geometric Flows](G20/) | 450 | 19 | [PDF](G20/G20.pdf) | [EPUB](G20/G20.epub) | [Lean 4](G20/G20.lean) | [34](G20/axioms.txt) |
+| G20 | [Geometric Flows](G20/) | 450 | 25 | [PDF](G20/G20.pdf) | [EPUB](G20/G20.epub) | [Lean 4](G20/G20.lean) | [44](G20/axioms.txt) |
 | G21 | Gauge Theory | 450 | — | — | — | — | — |
 | G22 | Birational Geometry | 400 | — | — | — | — | — |
 | G23 | Stacks and Moduli | 450 | — | — | — | — | — |

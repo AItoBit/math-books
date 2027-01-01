@@ -1,11 +1,21 @@
 import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 set_option warningAsError true
 set_option linter.unusedSimpArgs false
 set_option doc.verso true
 set_option doc.verso.suggestions false
+
+set_option linter.unusedTactic false
+
+noncomputable section
 
 namespace G20
 
@@ -56,9 +66,9 @@ scale. We prove that derivative identity for the scalar function.
 Exercise 2. Differentiate the scale with respect to time.
 -/
 theorem scale_deriv (a b t : ℝ) : HasDerivAt (scale a b) (-b) t := by
-  convert (hasDerivAt_const t a).sub
-    ((hasDerivAt_const t b).mul (hasDerivAt_id t)) using 1 <;>
-    simp [scale]
+  change HasDerivAt (fun x => a - b*x) (-b) t
+  simpa using (hasDerivAt_const t a).sub
+    ((hasDerivAt_const t b).mul (hasDerivAt_id t))
 
 theorem ricci_scale_deriv (a n t : ℝ) :
     HasDerivAt (scale a (2*(n-1))) (-2*(n-1)) t := by
@@ -82,8 +92,7 @@ theorem scale_positive (a b t : ℝ) (hb : 0 < b) (ht : t < a/b) :
 
 theorem scale_extinction (a b : ℝ) (hb : b ≠ 0) : scale a b (a/b) = 0 := by
   unfold scale
-  field_simp
-  ring
+  field_simp <;> ring
 
 /-!
 # 4. Ordering in time
@@ -192,8 +201,7 @@ Exercise 9. Substitute normalized time.
 theorem normalized_scale (a b u : ℝ) (hb : b ≠ 0) :
     scale a b (u*a/b) = a*(1-u) := by
   unfold scale
-  field_simp
-  ring
+  field_simp <;> ring
 
 theorem normalized_positive (a u : ℝ) (ha : 0 < a) (hu : u < 1) :
     0 < a*(1-u) := mul_pos ha (by linarith)

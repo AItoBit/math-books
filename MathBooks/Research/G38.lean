@@ -24,7 +24,7 @@ sets and fibers. Intersection multiplicities require more theory.
 
 variable {X Y : Type*}
 
-section CountingSets
+section
 
 variable [DecidableEq X]
 

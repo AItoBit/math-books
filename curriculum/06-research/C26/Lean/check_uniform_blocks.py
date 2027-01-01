@@ -19,7 +19,9 @@ with tempfile.TemporaryDirectory() as tmp:
     audit.write_text(source + "\n" + "\n".join(
         "#print axioms C26.UniformBlocks." + n for n in names), encoding="utf-8")
     result = subprocess.run(["lake", "env", "lean", str(audit)], cwd=root,
-                            check=True, text=True, capture_output=True)
+                            check=False, text=True, capture_output=True)
+if result.returncode:
+    raise RuntimeError(result.stdout + result.stderr)
 lines = result.stdout.splitlines()
 if len(lines) != len(names):
     raise ValueError(result.stdout)

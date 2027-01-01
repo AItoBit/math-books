@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 95 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 96 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -72,7 +72,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | G21 | Gauge Theory | 450 | — | — | — | — | — |
 | G22 | Birational Geometry | 400 | — | — | — | — | — |
 | G23 | Stacks and Moduli | 450 | — | — | — | — | — |
-| G30 | Lattices and Rigidity | 450 | — | — | — | — | — |
+| G30 | [Lattices and Rigidity](G30/) | 450 | 12 | [PDF](G30/G30.pdf) | [EPUB](G30/G30.epub) | [Lean 4](G30/G30.lean) | [10](G30/axioms.txt) |
 | G31 | Hyperbolic 3-Manifolds | 450 | — | — | — | — | — |
 | G32 | Knot Homology | 400 | — | — | — | — | — |
 | G33 | Diffeomorphism Groups | 400 | — | — | — | — | — |

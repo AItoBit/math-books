@@ -295,4 +295,235 @@ theorem output_can_change_for_atomic_test {A : P → Prop} (p : P) (hp : A p) :
       exact (value_mem A (outputTree U t f v) z).mpr
         ⟨d, hp, (congrArg (value A) (onlyNew d)).trans (ZFSet.mem_singleton.mp hz).symm⟩
 
+/-!
+### 16.68  Iterating the roster extension
+
+Section 16.60 fills requests that are computed on the
+roster at the start of one extension. Apply that
+extension repeatedly, retaining the actual trees
+rather than replacing them by names with equal values.
+The initial roster is round zero.
+
+**Lemma.** The range of trees at each round is contained
+in the range at its successor, and hence at every later
+round.
+
+**Proof.** Each entry at the successor is taken from a
+local roster on the requested seeds. Its presentation is
+countably branching by the stage membership lemma in
+Section 16.55. Thus the successor can be used as input
+to another extension. The initial-entry tag in Section
+16.59 retains every tree at each step. Induction on the
+later round composes those inclusions. Equality of
+round indices uses the identity inclusion. □
+-/
+
+noncomputable def enlargePresentedRoster [Encodable P]
+    (L : Nat → PresentedName P) (n : Nat) : PresentedName P :=
+  let seeds := initialRosterSeeds L
+  let t := localRoster seeds n
+  ⟨t, by
+    have mem : t ∈ Set.range (localRoster seeds) := ⟨n, rfl⟩
+    obtain ⟨k, i, e⟩ := (mem_localRoster seeds).mp mem
+    rw [← e]
+    exact (localStage seeds k i).property⟩
+
+noncomputable def rosterRounds [Encodable P] (L : Nat → PresentedName P) :
+    Nat → Nat → PresentedName P
+  | 0 => L
+  | k + 1 => enlargePresentedRoster (rosterRounds L k)
+
+noncomputable def roundRange [Encodable P] (L : Nat → PresentedName P) (k : Nat) :
+    Set (NameTree P) :=
+  Set.range fun j => (rosterRounds L k j).val
+
+theorem round_successor [Encodable P] (p : P) (L : Nat → PresentedName P) (k : Nat) :
+    roundRange L k ⊆ roundRange L (k + 1) :=
+  (initial_roster_extension p (rosterRounds L k)).1
+
+theorem round_range_mono [Encodable P] (p : P) (L : Nat → PresentedName P) :
+    Monotone (roundRange L) := by
+  intro k m km
+  induction m with
+  | zero =>
+    have e : k = 0 := Nat.eq_zero_of_le_zero km
+    subst k
+    exact fun _ h => h
+  | succ m ih =>
+    rcases Nat.lt_or_eq_of_le km with lt | e
+    · exact (ih (Nat.le_of_lt_succ lt)).trans (round_successor p L m)
+    · subst k
+      exact fun _ h => h
+
+/-!
+### 16.69  A common round for finitely many parameters
+
+Use a code for a pair of natural numbers to address
+a round and an entry within that round. For an invalid
+code take the first seed in round zero. Call the result
+the limit roster.
+
+**Lemma.** A tree occurs in the limit roster exactly
+when it occurs at some round. In particular every finite
+initial segment of an assignment into the limit has all
+its entries in a common round.
+
+**Proof.** Decode an occurrence in the limit or, in
+the other direction, encode the two coordinates of an
+occurrence at a round. For a finite segment, use round
+zero for a segment of length zero. To enlarge the segment
+by one, take a round containing the new entry. Use the
+larger of its round and the round found by induction.
+The inclusions of Section 16.68 move all the required
+entries to that round. □
+-/
+
+noncomputable def limitRoster [Encodable P] (L : Nat → PresentedName P)
+    (n : Nat) : NameTree P :=
+  match (Encodable.decode n : Option (Nat × Nat)) with
+  | none => (L 0).val
+  | some (k, j) => (rosterRounds L k j).val
+
+theorem mem_limit_roster [Encodable P] (L : Nat → PresentedName P) {t : NameTree P} :
+    t ∈ Set.range (limitRoster L) ↔ ∃ k, t ∈ roundRange L k := by
+  constructor
+  · rintro ⟨n, rfl⟩
+    cases e : (Encodable.decode n : Option (Nat × Nat)) with
+    | none => exact ⟨0, 0, by simp only [limitRoster, e, rosterRounds]⟩
+    | some pair =>
+      rcases pair with ⟨k, j⟩
+      exact ⟨k, j, by simp only [limitRoster, e]⟩
+  · rintro ⟨k, j, e⟩
+    exact ⟨Encodable.encode (k, j), by simpa only [limitRoster, Encodable.encodek] using e⟩
+
+theorem limit_finite_bound [Encodable P] (p : P) (L : Nat → PresentedName P)
+    (v : Nat → NameTree P) (n : Nat) (h : ∀ j < n, v j ∈ Set.range (limitRoster L)) :
+    ∃ k, ∀ j < n, v j ∈ roundRange L k := by
+  induction n with
+  | zero => exact ⟨0, fun j hj => False.elim (Nat.not_lt_zero j hj)⟩
+  | succ n ih =>
+    obtain ⟨k, early⟩ := ih (fun j hj => h j (Nat.lt_succ_of_lt hj))
+    obtain ⟨m, last⟩ := (mem_limit_roster L).mp (h n (Nat.lt_succ_self n))
+    refine ⟨max k m, fun j hj => ?_⟩
+    rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hj) with smaller | same
+    · exact round_range_mono p L (le_max_left k m) (early j smaller)
+    · subst j
+      exact round_range_mono p L (le_max_right k m) last
+
+/-!
+### 16.70  Closing the final roster under its quantifier-free cuts
+
+The cut theorem below uses the final roster both as
+the domain of the test and as the range required to
+contain the requested tree. The earlier theorem for a
+single enlargement does not have this form.
+
+**Theorem.** Suppose a tree and an entire parameter
+assignment belong to the limit roster. The cut of
+that tree by a quantifier-free formula belongs to the
+limit roster, with its test interpreted over the limit
+range itself.
+
+**Proof.** Find a round containing the input. All
+registers free in the formula are below its width,
+so the preceding lemma puts that initial segment of the
+assignment in one round. Move both the input and these
+parameters to the larger round. For registers outside
+the initial segment, replace the parameter by the first
+entry of that round. This gives an assignment entirely
+in the chosen round that agrees on the free registers.
+The successor contains the exact cut over this round.
+Section 16.26b removes the change of unused registers,
+and Section 16.65 removes the change of domain. The
+tree requested over the limit thus occurs at the
+successor round and belongs to the limit. □
+-/
+
+theorem limit_roster_quantifier_free_cut [Encodable P] (p : P)
+    (L : Nat → PresentedName P) (f : Formula) (free : WithoutQuantifiers f)
+    (i : Nat) (v : Nat → NameTree P) (hv : OnDomain (Set.range (limitRoster L)) v)
+    {t : NameTree P} (ht : t ∈ Set.range (limitRoster L)) :
+    cutTree (Set.range (limitRoster L)) t i f v ∈ Set.range (limitRoster L) := by
+  let T := Set.range (limitRoster L)
+  obtain ⟨k, input⟩ := (mem_limit_roster L).mp ht
+  obtain ⟨m, parameters⟩ := limit_finite_bound p L v (width f) (fun j _ => hv j)
+  let n := max k m
+  have ht' : t ∈ roundRange L n := round_range_mono p L (le_max_left k m) input
+  let w : Nat → NameTree P := fun j =>
+    if j < width f then v j else (rosterRounds L n 0).val
+  have hw : OnDomain (roundRange L n) w := by
+    intro j
+    by_cases h : j < width f
+    · simpa only [w, if_pos h] using round_range_mono p L (le_max_right k m) (parameters j h)
+    · exact ⟨0, by simp only [w, if_neg h]⟩
+  have same : Agrees f v w := by
+    intro j freeReg
+    simp only [w, if_pos (free_lt freeReg)]
+  have cutAtNext : cutTree (roundRange L n) t i f w ∈ roundRange L (n + 1) :=
+    (initial_roster_extension p (rosterRounds L n)).2.2.2.2.2.2.1 f i w hw t ht'
+  have eq : cutTree T t i f v = cutTree (roundRange L n) t i f w :=
+    (cut_tree_local T t i same).trans (cut_without_quantifiers T (roundRange L n) t i free w)
+  rw [eq]
+  exact (mem_limit_roster L).mpr ⟨n + 1, cutAtNext⟩
+
+/-!
+### 16.71  Exercise. Local closure at the same limit
+
+**Problem.** Prove that the limit roster contains the
+seeds and all indexed ordinal collectors, and is closed
+under children, guarded pairs and union. Explain why
+pairing uses more than closure of each individual round.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Occurrence in the limit permits
+different rounds for the two inputs.
+
+**Strategy.** Bring both inputs to the larger round,
+then move to its successor, whose local closure was
+proved independently of how its seeds were supplied.
+
+**Solution.** The seeds occur at round zero and each
+collector is already in its successor. At the successor
+of a round containing a given input, the input is still
+present, and local closure gives its children and union
+there. For a pair, the larger round contains both inputs
+by retention. Carry them both into its successor and
+apply the local pairing clause there. All of these
+outputs then occur in the limit. □
+
+Together with Section 16.70, these are simultaneous
+closure statements about one range. The restricted cut
+clause still leaves arbitrary quantified cuts, power,
+search and output requests on the final range unresolved.
+-/
+
+theorem limit_roster_local_closure [Encodable P] (p : P) (L : Nat → PresentedName P) :
+    let T := Set.range (limitRoster L)
+    Set.range (fun j => (L j).val) ⊆ T ∧ ClosedNames T ∧ PairClosed T ∧
+      (∀ t ∈ T, unionTree t ∈ T) ∧ (∀ b, indexedCollector b ∈ T) := by
+  have localClosure k := localRoster_closed p (initialRosterSeeds (rosterRounds L k))
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro t h
+    exact (mem_limit_roster L).mpr ⟨0, h⟩
+  · intro t h i
+    obtain ⟨k, hk⟩ := (mem_limit_roster L).mp h
+    exact (mem_limit_roster L).mpr
+      ⟨k + 1, (localClosure k).2.1 t (round_successor p L k hk) i⟩
+  · intro b s hs t ht
+    obtain ⟨k, hk⟩ := (mem_limit_roster L).mp hs
+    obtain ⟨m, hm⟩ := (mem_limit_roster L).mp ht
+    let n := max k m
+    have es := round_range_mono p L (le_max_left k m) hk
+    have et := round_range_mono p L (le_max_right k m) hm
+    exact (mem_limit_roster L).mpr
+      ⟨n + 1, (localClosure n).2.2.1 b s (round_successor p L n es)
+        t (round_successor p L n et)⟩
+  · intro t h
+    obtain ⟨k, hk⟩ := (mem_limit_roster L).mp h
+    exact (mem_limit_roster L).mpr
+      ⟨k + 1, (localClosure k).2.2.2.1 t (round_successor p L k hk)⟩
+  · intro b
+    exact (mem_limit_roster L).mpr ⟨1, (localClosure 0).2.2.2.2 b⟩
+
 end MathBooks.Forcing

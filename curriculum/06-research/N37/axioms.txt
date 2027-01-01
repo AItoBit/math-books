@@ -1,5 +1,5 @@
-Checked declarations: 28
-Source SHA256: 0fe00d5e4244bf500ec205e85dad0c370aeba6fd30186799a312e92a9fcd3270
+Checked declarations: 42
+Source SHA256: 7bc9ba069cbce44e0fa6fc28e8bdaf8e6f6821cff4503c3f74a1a035bcd39cb3
 'N37.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.shift_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.modulate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -10,6 +10,7 @@ Source SHA256: 0fe00d5e4244bf500ec205e85dad0c370aeba6fd30186799a312e92a9fcd3270
 'N37.fourier_modulate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.fourier_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.shift_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.shift_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.modulate_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.modulate_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.modulated_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -28,3 +29,16 @@ Source SHA256: 0fe00d5e4244bf500ec205e85dad0c370aeba6fd30186799a312e92a9fcd3270
 'N37.fourier_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.fourier_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.shifted_fourier_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.stft_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.stft_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.stft_modulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.stft_zero_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.stft_window_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.stft_window_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.frequency_shift_compose' depends on axioms: [propext, Quot.sound]
+'N37.stft_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.stft_dft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.stft_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.stft_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.two_point_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.alternating_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -2,8 +2,8 @@
 
 [PDF](N37.pdf) · [EPUB](N37.epub) · [Verso source](N37.lean) · [HTML](N37.html) · [Proof index](proofs.md)
 
-English research study draft with 22 chapters, 28 checked declarations and 24 PDF pages. The catalogue target is 400 pages. Fourier integrals, dominated convergence and cyclic translation are developed. Windowed time-frequency estimates remain pending.
+English research study draft with 30 chapters, 42 checked declarations and 16 PDF pages. The catalogue target is 400 pages. The study covers Fourier translation, limits, short-time Fourier transforms and a two-point counterexample for varying frequencies. The infinite series problem and uniform scale estimates remain open.
 
 ## Rebuild
 
-With the pinned Lean toolchain, Python 3, Pandoc, WeasyPrint and Poppler installed, run `lake update`, `lake exe cache get`, then `lake env python3 curriculum/06-research/N37/publish.py` from the repository root. The script checks the source and its axiom dependencies and regenerates the reading formats and checksums. The canonical manuscript is `MathBooks/Research/N37.lean`.
+With the pinned Lean toolchain, Python 3, Pandoc, WeasyPrint and Poppler installed, run `lake exe cache get`, then `lake env python3 curriculum/06-research/N37/publish.py` from the repository root. The script checks the source and its axiom dependencies and regenerates the reading formats and checksums. The canonical manuscript is `MathBooks/Research/N37.lean`.

@@ -2,7 +2,7 @@
 
 [PDF](G30.pdf) · [EPUB](G30.epub) · [Verso source](G30.lean) · [HTML](G30.html) · [Proof index](proofs.md)
 
-English research study draft with 14 chapters, 15 checked declarations and 16 PDF pages. The catalogue target is 450 pages. Covolumes give strict growth, detect index one and recover the natural index along a chain. Group rigidity remains open.
+English research study draft with 14 chapters, 18 checked declarations and 8 PDF pages. The catalogue target is 450 pages. The study covers covolume ratios for arbitrary full lattices, index multiplication for nested lattices, and the index-two and index-three example. Rigidity remains open.
 
 ## Rebuild
 

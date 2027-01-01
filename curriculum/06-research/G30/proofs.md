@@ -2,18 +2,21 @@
 
 | Declaration | Source line |
 | --- | ---: |
-| G30.covolume_positive | [L45](G30.lean#L45) |
-| G30.covolume_nonzero | [L48](G30.lean#L48) |
-| G30.covolume_ratio | [L61](G30.lean#L61) |
-| G30.covolume_product | [L76](G30.lean#L76) |
-| G30.index_positive | [L92](G30.lean#L92) |
-| G30.covolume_monotone | [L110](G30.lean#L110) |
-| G30.basis_det_independent | [L130](G30.lean#L130) |
-| G30.minkowski_point | [L145](G30.lean#L145) |
-| G30.dimension_two_threshold | [L165](G30.lean#L165) |
-| G30.index_three | [L177](G30.lean#L177) |
-| G30.covolume_double_bound | [L197](G30.lean#L197) |
-| G30.covolume_strict | [L208](G30.lean#L208) |
-| G30.equal_covolume_iff_index | [L230](G30.lean#L230) |
-| G30.index_ratio_chain | [L257](G30.lean#L257) |
-| G30.index_chain | [L292](G30.lean#L292) |
+| G30.covolume_positive | [L47](G30.lean#L47) |
+| G30.covolume_nonzero | [L50](G30.lean#L50) |
+| G30.covolume_ratio | [L65](G30.lean#L65) |
+| G30.covolume_product | [L82](G30.lean#L82) |
+| G30.index_positive | [L100](G30.lean#L100) |
+| G30.covolume_monotone | [L120](G30.lean#L120) |
+| G30.basis_det_independent | [L142](G30.lean#L142) |
+| G30.minkowski_point | [L159](G30.lean#L159) |
+| G30.dimension_two_threshold | [L181](G30.lean#L181) |
+| G30.index_three | [L195](G30.lean#L195) |
+| G30.covolume_double_bound | [L215](G30.lean#L215) |
+| G30.covolume_strict | [L226](G30.lean#L226) |
+| G30.equal_covolume_iff_index | [L248](G30.lean#L248) |
+| G30.index_of_equal_covolume | [L262](G30.lean#L262) |
+| G30.covolume_chain | [L287](G30.lean#L287) |
+| G30.index_ratio_chain | [L296](G30.lean#L296) |
+| G30.index_chain | [L331](G30.lean#L331) |
+| G30.index_two_three | [L341](G30.lean#L341) |

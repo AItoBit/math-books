@@ -2,7 +2,7 @@
 
 [PDF](X8.pdf) · [EPUB](X8.epub) · [Verso source](X8.lean) · [HTML](X8.html) · [Proof index](proofs.md)
 
-English research study draft with 12 chapters, 17 checked declarations and 14 PDF pages. The catalogue target is 400 pages. The right coset space carries bijective right translations. The return laws include products, inverses and independence of the representative. Invariant measures remain open.
+English research study draft with 17 chapters, 26 checked declarations and 9 PDF pages. The catalogue target is 400 pages. The study covers right cosets, return times, stabilizers, descent and pullback of observables. Invariant measures and ergodic theory remain open.
 
 ## Rebuild
 

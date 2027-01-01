@@ -1,0 +1,37 @@
+# D19 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| D19.sum_append | [L37](D19.lean#L37) |
+| D19.exercise_sum | [L43](D19.lean#L43) |
+| D19.sum_map | [L54](D19.lean#L54) |
+| D19.exercise_map | [L60](D19.lean#L60) |
+| D19.sum_congr | [L71](D19.lean#L71) |
+| D19.exercise_congr | [L82](D19.lean#L82) |
+| D19.sum_add | [L94](D19.lean#L94) |
+| D19.exercise_add | [L102](D19.lean#L102) |
+| D19.sum_constant | [L114](D19.lean#L114) |
+| D19.exercise_constant | [L122](D19.lean#L122) |
+| D19.sum_zero | [L133](D19.lean#L133) |
+| D19.sum_swap | [L138](D19.lean#L138) |
+| D19.exercise_swap | [L151](D19.lean#L151) |
+| D19.incidence_swap | [L169](D19.lean#L169) |
+| D19.exercise_incidence | [L174](D19.lean#L174) |
+| D19.sum_uniform | [L185](D19.lean#L185) |
+| D19.exercise_uniform | [L191](D19.lean#L191) |
+| D19.replication_identity | [L203](D19.lean#L203) |
+| D19.exercise_replication | [L214](D19.lean#L214) |
+| D19.sum_bound | [L225](D19.lean#L225) |
+| D19.exercise_bound | [L238](D19.lean#L238) |
+| D19.ordered_pairs_zero | [L254](D19.lean#L254) |
+| D19.ordered_pairs_step | [L256](D19.lean#L256) |
+| D19.exercise_pairs | [L263](D19.lean#L263) |
+| D19.pair_balance | [L277](D19.lean#L277) |
+| D19.exercise_balance | [L281](D19.lean#L281) |
+| D19.fano_incidence | [L299](D19.lean#L299) |
+| D19.exercise_first_line | [L301](D19.lean#L301) |
+| D19.fano_replication | [L315](D19.lean#L315) |
+| D19.exercise_replication_zero | [L318](D19.lean#L318) |
+| D19.incidence_append | [L329](D19.lean#L329) |
+| D19.exercise_decompose | [L333](D19.lean#L333) |
+| D19.obstruction | [L347](D19.lean#L347) |

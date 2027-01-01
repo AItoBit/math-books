@@ -11,7 +11,7 @@ Editorial reading guide by AItoBit Mathematics Series. Formal source by Duc-Tam 
 /-!
 ## A8 Representations of Finite Groups, Chapter 1: representations and modules
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch01RepresentationsModules.lean) · 19 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch01RepresentationsModules.lean) · 18 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -305,7 +305,7 @@ end Math3.A8
 /-!
 ## A8 Representations of Finite Groups, Chapter 2: Maschke's theorem
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch02Maschke.lean) · 11 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch02Maschke.lean) · 10 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -465,7 +465,7 @@ end Math3.A8
 /-!
 ## A8 Representations of Finite Groups, Chapter 3: Characters and orthogonality
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch03CharactersOrthogonality.lean) · 12 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch03CharactersOrthogonality.lean) · 11 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -745,7 +745,7 @@ end Math3.A8
 /-!
 ## A8 Representations of Finite Groups, Chapter 4: Character tables
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch04CharacterTables.lean) · 7 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch04CharacterTables.lean) · 6 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -879,7 +879,7 @@ end Math3.A8
 /-!
 ## A8 Representations of Finite Groups, Chapter 5: Induction and reciprocity
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch05InductionReciprocity.lean) · 10 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch05InductionReciprocity.lean) · 9 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1048,7 +1048,7 @@ end Math3.A8
 /-!
 ## A8 Representations of Finite Groups, Chapter 6: Mackey theory
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch06MackeyTheory.lean) · 7 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch06MackeyTheory.lean) · 6 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1172,7 +1172,7 @@ end Math3.A8
 /-!
 ## A8 Representations of Finite Groups, Chapter 7: Burnside's theorem
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch07BurnsidePaqb.lean) · 8 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch07BurnsidePaqb.lean) · 7 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1294,7 +1294,7 @@ end Math3.A8
 /-!
 ## A8 Representations of Finite Groups, Chapter 8: the symmetric group
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch08SymmetricGroup.lean) · 7 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch08SymmetricGroup.lean) · 6 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1451,7 +1451,7 @@ end Math3.A8
 /-!
 ## A8 Representations of Finite Groups, Chapter 9: Young tableaux
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch09YoungTableaux.lean) · 9 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch09YoungTableaux.lean) · 8 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1571,7 +1571,7 @@ end Math3.A8
 /-!
 ## A8 Representations of Finite Groups, Chapter 10: the Frobenius-Schur indicator
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch10FrobeniusSchur.lean) · 5 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch10FrobeniusSchur.lean) · 4 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1631,7 +1631,7 @@ end Math3.A8
 /-!
 ## A8 Representations of Finite Groups, Chapter 11: modular representations
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch11ModularRepresentations.lean) · 5 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A8/Ch11ModularRepresentations.lean) · 4 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 

@@ -11,7 +11,7 @@ Editorial reading guide by AItoBit Mathematics Series. Formal source by Duc-Tam 
 /-!
 ## A2 Chapter 1: vector spaces over a field
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch01VectorSpaces.lean) · 22 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch01VectorSpaces.lean) · 21 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -344,7 +344,7 @@ end Math3.A2
 /-!
 ## A2 Chapter 2: quotient spaces
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch02Quotients.lean) · 18 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch02Quotients.lean) · 17 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -601,7 +601,7 @@ end Math3.A2
 /-!
 ## A2 Chapter 3: duality
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch03Duality.lean) · 22 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch03Duality.lean) · 21 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -869,7 +869,7 @@ end Math3.A2
 /-!
 ## A2 Chapter 4: invariant subspaces
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch04Invariant.lean) · 16 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch04Invariant.lean) · 15 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1107,7 +1107,7 @@ end Math3.A2
 /-!
 ## A2 Chapter 5: polynomials of operators
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch05Polynomials.lean) · 19 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch05Polynomials.lean) · 18 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1400,7 +1400,7 @@ end Math3.A2
 /-!
 ## A2 Chapter 6: the Jordan form
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch06Jordan.lean) · 13 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch06Jordan.lean) · 12 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2188,7 +2188,7 @@ end Math3.A2
 /-!
 ## A2 Chapter 7: the rational canonical form
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch07Rational.lean) · 12 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch07Rational.lean) · 11 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2792,7 +2792,7 @@ end Math3.A2
 /-!
 ## A2 Chapter 8: complex inner products
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch08Complex.lean) · 16 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch08Complex.lean) · 15 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -3057,7 +3057,7 @@ end Math3.A2
 /-!
 ## A2 Chapter 9: the spectral theorems
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch09Spectral.lean) · 15 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch09Spectral.lean) · 14 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -3499,7 +3499,7 @@ end Math3.A2
 /-!
 ## A2 Chapter 10: bilinear and quadratic forms
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch10Forms.lean) · 15 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch10Forms.lean) · 14 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -3718,7 +3718,7 @@ end Math3.A2
 /-!
 ## A2 Chapter 11: tensor products
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch11Tensor.lean) · 22 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch11Tensor.lean) · 21 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -3998,7 +3998,7 @@ end Math3.A2
 /-!
 ## A2 Chapter 12: the exterior algebra
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch12Exterior.lean) · 13 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch12Exterior.lean) · 12 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -4163,7 +4163,7 @@ end Math3.A2
 /-!
 ## A2 Chapter 13: matrix analysis
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch13MatrixAnalysis.lean) · 16 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch13MatrixAnalysis.lean) · 15 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -4851,7 +4851,7 @@ end Math3.A2
 /-!
 ## A2 Chapter 14: numerical linear algebra
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch14Numerical.lean) · 6 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A2/Ch14Numerical.lean) · 5 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 

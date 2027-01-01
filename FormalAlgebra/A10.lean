@@ -11,7 +11,7 @@ Editorial reading guide by AItoBit Mathematics Series. Formal source by Duc-Tam 
 /-!
 ## A10 Homological Algebra, Chapter 1: chain complexes and homology
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch01ChainComplexes.lean) · 17 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch01ChainComplexes.lean) · 16 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -175,7 +175,7 @@ end Math3.A10
 /-!
 ## A10 Homological Algebra, Chapter 2: long exact sequences
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch02LongExactSequences.lean) · 7 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch02LongExactSequences.lean) · 6 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -271,7 +271,7 @@ end Math3.A10
 /-!
 ## A10 Homological Algebra, Chapter 3: resolutions
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch03Resolutions.lean) · 11 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch03Resolutions.lean) · 10 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -380,7 +380,7 @@ end Math3.A10
 /-!
 ## A10 Homological Algebra, Chapter 4: derived functors
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch04DerivedFunctors.lean) · 8 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch04DerivedFunctors.lean) · 7 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -475,7 +475,7 @@ end Math3.A10
 /-!
 ## A10 Homological Algebra, Chapter 5: Ext and Tor
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch05ExtTor.lean) · 5 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch05ExtTor.lean) · 4 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -549,7 +549,7 @@ end Math3.A10
 /-!
 ## A10 Homological Algebra, Chapter 6: group cohomology
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch06GroupCohomology.lean) · 9 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch06GroupCohomology.lean) · 8 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -639,7 +639,7 @@ end Math3.A10
 /-!
 ## A10 Homological Algebra, Chapter 7: Lie algebra and Hochschild cohomology
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch07LieHochschild.lean) · 2 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch07LieHochschild.lean) · 1 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -683,7 +683,7 @@ end Math3.A10
 /-!
 ## A10 Homological Algebra, Chapter 8: spectral sequences
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch08SpectralSequences.lean) · 2 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch08SpectralSequences.lean) · 1 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -712,7 +712,7 @@ end Math3.A10
 /-!
 ## A10 Homological Algebra, Chapter 9: double complexes and filtered complexes
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch09DoubleFiltered.lean) · 2 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch09DoubleFiltered.lean) · 1 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -749,7 +749,7 @@ end Math3.A10
 /-!
 ## A10 Homological Algebra, Chapter 10: the Grothendieck spectral sequence
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch10GrothendieckSpectralSequence.lean) · 1 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch10GrothendieckSpectralSequence.lean) · 0 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -779,7 +779,7 @@ end Math3.A10
 /-!
 ## A10 Homological Algebra, Chapter 11: triangulated categories
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch11TriangulatedCategories.lean) · 12 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch11TriangulatedCategories.lean) · 11 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -917,7 +917,7 @@ end Math3.A10
 /-!
 ## A10 Homological Algebra, Chapter 12: derived categories
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch12DerivedCategories.lean) · 10 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch12DerivedCategories.lean) · 9 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1035,7 +1035,7 @@ end Math3.A10
 /-!
 ## A10 Homological Algebra, Chapter 13: total derived functors
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch13TotalDerivedFunctors.lean) · 2 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A10/Ch13TotalDerivedFunctors.lean) · 1 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 

@@ -1,3 +1,12 @@
+import MathBooks.AdvancedLinearStudy2026
+import MathBooks.RingsStudy2026
+import MathBooks.GaloisStudy2026
+import MathBooks.ModulesStudy2026
+import MathBooks.CommutativeAlgebraStudy2026
+import MathBooks.RepresentationsStudy2026
+import MathBooks.LieStudy2026
+import MathBooks.HomologicalStudy2026
+import MathBooks.FiniteGroupsStudy2026
 import MathBooks.LinearAlgebraStudy2026
 import MathBooks.GroupsStudy2026
 import MathBooks.Studies.MeasureIntegrationCompanion

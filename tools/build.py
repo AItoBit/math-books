@@ -315,6 +315,12 @@ if __name__ == "__main__":
         for module in re.findall(r"^import (Mathlib[\w.]*)",
                                  (ROOT / "MathBooks" / (book + ".lean")).read_text(encoding="utf-8"), re.M)
     }
+    from algebra_study import BOOKS as ALGEBRA_BOOKS
+    study_imports.update(
+        module for _, book, _ in ALGEBRA_BOOKS
+        for module in re.findall(r"^import (Mathlib[\w.]*)",
+            (ROOT / "MathBooks" / (book + ".lean")).read_text(encoding="utf-8"), re.M)
+    )
     subprocess.run(["lake", "exe", "cache", "get", *sorted(set(modules) | preview_imports | study_imports)],
                    cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "editorial/test_editorial.py")], cwd=ROOT, check=True)
@@ -344,6 +350,8 @@ if __name__ == "__main__":
                            env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
         subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    import algebra_study
+    algebra_study.stage(ROOT, OUT)
     shutil.copytree(ROOT / 'editions/linear-algebra-2026', OUT / 'editions/linear-algebra-2026', dirs_exist_ok=True)
     shutil.copytree(ROOT / 'editions/groups-2026', OUT / 'editions/groups-2026', dirs_exist_ok=True)
     numbers = ROOT / "curriculum/01-elementary/S1"

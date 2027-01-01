@@ -1,6 +1,9 @@
 import Mathlib.Algebra.Module.ZLattice.Covolume
 import Mathlib.MeasureTheory.Group.GeometryOfNumbers
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
 
 set_option warningAsError true
 set_option linter.unusedSimpArgs false
@@ -178,7 +181,77 @@ theorem index_three (v : ℝ) (hv : 0 < v) :
   · linarith
 
 /-!
-# 10. Scope
+# 10. Strict growth for a nontrivial index
+
+If the relative index is at least two, the smaller lattice has
+at least twice the covolume of the larger one. Positivity of the
+larger lattice's covolume makes the comparison strict.
+
+Exercise 10. Bound the covolume from below using the index.
+-/
+theorem covolume_double_bound (L₁ L₂ : Submodule ℤ (ι → ℝ))
+    [DiscreteTopology L₁] [IsZLattice ℝ L₁]
+    [DiscreteTopology L₂] [IsZLattice ℝ L₂] (h : L₁ ≤ L₂)
+    (hi : 2 ≤ L₁.toAddSubgroup.relIndex L₂.toAddSubgroup) :
+    2 * ZLattice.covolume L₂ ≤ ZLattice.covolume L₁ := by
+  have hi' : (2 : ℝ) ≤
+      (L₁.toAddSubgroup.relIndex L₂.toAddSubgroup : ℝ) := by
+    exact_mod_cast hi
+  rw [covolume_product L₁ L₂ h]
+  nlinarith [covolume_positive L₂]
+
+theorem covolume_strict (L₁ L₂ : Submodule ℤ (ι → ℝ))
+    [DiscreteTopology L₁] [IsZLattice ℝ L₁]
+    [DiscreteTopology L₂] [IsZLattice ℝ L₂] (h : L₁ ≤ L₂)
+    (hi : 2 ≤ L₁.toAddSubgroup.relIndex L₂.toAddSubgroup) :
+    ZLattice.covolume L₂ < ZLattice.covolume L₁ := by
+  have hb := covolume_double_bound L₁ L₂ h hi
+  linarith [covolume_positive L₂]
+
+/-!
+# 11. Detecting index one
+
+The ratio formula also detects equality of volumes. For nested
+full-rank lattices, equal covolumes force relative index one.
+
+Exercise 11. Prove the equivalence in both directions.
+-/
+theorem equal_covolume_iff_index (L₁ L₂ : Submodule ℤ (ι → ℝ))
+    [DiscreteTopology L₁] [IsZLattice ℝ L₁]
+    [DiscreteTopology L₂] [IsZLattice ℝ L₂] (h : L₁ ≤ L₂) :
+    ZLattice.covolume L₁ = ZLattice.covolume L₂ ↔
+      L₁.toAddSubgroup.relIndex L₂.toAddSubgroup = 1 := by
+  constructor
+  · intro he
+    have hr := covolume_ratio L₁ L₂ h
+    rw [he, div_self (covolume_nonzero L₂)] at hr
+    exact_mod_cast hr.symm
+  · intro hi
+    rw [covolume_product L₁ L₂ h, hi]
+    simp
+
+/-!
+# 12. Comparing three nested lattices
+
+The index ratios multiply along a chain of inclusions. This
+real-valued identity follows by cancelling the middle covolume.
+
+Exercise 12. Derive the product of successive indices.
+-/
+theorem index_chain (A B C : Submodule ℤ (ι → ℝ))
+    [DiscreteTopology A] [IsZLattice ℝ A]
+    [DiscreteTopology B] [IsZLattice ℝ B]
+    [DiscreteTopology C] [IsZLattice ℝ C]
+    (hab : A ≤ B) (hbc : B ≤ C) :
+    (A.toAddSubgroup.relIndex C.toAddSubgroup : ℝ) =
+      (A.toAddSubgroup.relIndex B.toAddSubgroup : ℝ) *
+      (B.toAddSubgroup.relIndex C.toAddSubgroup : ℝ) := by
+  rw [← covolume_ratio A C (le_trans hab hbc),
+      ← covolume_ratio A B hab, ← covolume_ratio B C hbc]
+  field_simp [covolume_nonzero B, covolume_nonzero C]
+
+/-!
+# 13. Scope
 
 The results describe volume and existence of lattice points.
 They do not give rigidity of group actions or of lattice

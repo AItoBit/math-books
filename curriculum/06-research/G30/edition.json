@@ -2,13 +2,13 @@
   "code": "G30",
   "status": "draft",
   "target_pdf_pages": 450,
-  "pdf_pages": 12,
-  "chapters": 10,
-  "checked_declarations": 10,
+  "pdf_pages": 15,
+  "chapters": 13,
+  "checked_declarations": 14,
   "sha256": {
-    "G30.lean": "1809984980b6231b85a5bdfa5a90110abc3aadb2e1834b156e5bd45288636b2d",
-    "G30.pdf": "83e35998d5f02b7fca1104d8939469e92c68f1d7648aad2b21914bcc7eb509d6",
-    "G30.epub": "17afeba622185ff12465e01fa89d4b9ebe732c5b648897e7093727abd2f91890",
-    "G30.html": "d2b9438508a3200f7a7f8b3d06e0f3a60a26590529a39ac1bb21c5ac06c528a0"
+    "G30.lean": "ad4b28c14fddddc88f1726ee61389fde61651a7c2fd8d9f2b66f5fb34a5a05bc",
+    "G30.pdf": "ed5afe842e43f629e748787b69a397222d52dc3a07a412a849e5e109075e72c3",
+    "G30.epub": "a658b6e6bcc7d9b0b26d7806aaf9bb80e39ab090c3d1aca7147084488699a4bc",
+    "G30.html": "b597cbecac8ba0e394f3e13db80b3b3c2d2b4c52206a4f300f180babc522e445"
   }
 }

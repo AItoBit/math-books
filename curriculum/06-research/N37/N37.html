@@ -744,8 +744,8 @@ studies families of windows or changing cycle lengths.</p>
 pointwise products of the signal and window magnitudes.</p>
 <p>Solution. Apply the triangle inequality to the defining sum. The
 standard additive character has norm one, and conjugation preserves the
-complex norm, so each summand has norm ‖f x‖ * ‖g (x-a)‖. Summing these
-identities gives the estimate.</p>
+complex norm, so each summand has norm <code>‖f x‖ * ‖g (x-a)‖</code>.
+Summing these identities gives the estimate.</p>
 <pre class="lean"><code>theorem stft_norm_bound {N : ℕ} [NeZero N] (f g : Signal N) (a k : ZMod N) :
     ‖stft f g a k‖ ≤ ∑ x, ‖f x‖ * ‖g (x-a)‖ := by
   calc

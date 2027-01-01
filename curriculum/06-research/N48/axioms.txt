@@ -1,0 +1,23 @@
+Checked declarations: 21
+Source SHA256: 2d36dfb96bdda5aa313b905c3fd0cc72c7163a6ad868dd080dc16989f000c3f3
+'N48.exercise_area' does not depend on any axioms
+'N48.area_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N48.area_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N48.exercise_next' does not depend on any axioms
+'N48.current_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N48.exercise_current' does not depend on any axioms
+'N48.current_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N48.exercise_current_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N48.previous_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N48.next_previous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N48.exercise_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N48.unique' depends on axioms: [Quot.sound]
+'N48.exercise_free' does not depend on any axioms
+'N48.free_solves' does not depend on any axioms
+'N48.free_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N48.conjugate_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N48.conjugate_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N48.exercise_conjugate' does not depend on any axioms
+'N48.next_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N48.solves_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N48.exercise_free_current' depends on axioms: [propext, Classical.choice, Quot.sound]

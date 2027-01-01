@@ -1,3 +1,4 @@
+import Mathlib.GroupTheory.Transfer
 import Mathlib.GroupTheory.GroupAction.Primitive
 import Mathlib.GroupTheory.PGroup
 import Mathlib.GroupTheory.SchurZassenhaus
@@ -137,5 +138,20 @@ theorem normalHallLeftComplement {N : Subgroup G} [N.Normal]
     (hN : (Nat.card N).Coprime N.index) :
     ∃ H : Subgroup G, Subgroup.IsComplement' H N :=
   Subgroup.exists_left_complement'_of_coprime hN
+
+
+/-!
+## 6. Burnside's normal complement criterion
+
+The transfer homomorphism sends the ambient group to a Sylow
+subgroup when its normalizer centralizes it. Its kernel supplies
+the complementary subgroup.
+-/
+
+theorem burnsideTransfer [Finite G] [Finite (Sylow p G)]
+    (P : Sylow p G) [P.FiniteIndex]
+    (hP : Subgroup.normalizer (P : Set G) ≤ Subgroup.centralizer (P : Set G)) :
+    Subgroup.IsComplement' (MonoidHom.transferSylow P hP).ker (P : Subgroup G) :=
+  MonoidHom.ker_transferSylow_isComplement' P hP
 
 end AItoBit.FiniteGroupsStudy2026

@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Tactic
 
 set_option warningAsError true
@@ -67,9 +68,8 @@ def velocity (x : ℝ) : ℝ := (x^2)⁻¹
 
 theorem candidate_deriv (x : ℝ) (hx : x ≠ 0) :
     HasDerivAt candidate (velocity x) x := by
-  have h : HasDerivAt (fun y : ℝ => y⁻¹) (-(x^2)⁻¹) x := hasDerivAt_inv hx
-  have hn : HasDerivAt (fun y : ℝ => -y⁻¹) (- (-(x^2)⁻¹)) x := h.neg
-  simpa only [candidate, velocity, neg_neg] using hn
+  simpa only [candidate, velocity, neg_neg] using
+    (HasDerivAt.fun_neg (hasDerivAt_inv hx))
 
 /-!
 # 4. Differentiating the velocity
@@ -83,9 +83,9 @@ Exercise 4. Verify the velocity derivative.
 theorem velocity_deriv (x : ℝ) (hx : x ≠ 0) :
     HasDerivAt velocity (-2 / x^3) x := by
   have hp : HasDerivAt (fun y : ℝ => y^2) (2*x) x := by
-    simpa using (hasDerivAt_pow 2 x)
+    simpa using (HasDerivAt.fun_pow (hasDerivAt_id x) 2)
   have h : HasDerivAt (fun y : ℝ => (y^2)⁻¹) (-(2*x) / (x^2)^2) x :=
-    hp.inv (pow_ne_zero 2 hx)
+    HasDerivAt.fun_inv hp (pow_ne_zero 2 hx)
   have he : -( (2 : ℝ) * x) / (x^2)^2 = -2 / x^3 := by
     field_simp [hx] <;> ring
   rw [← he]

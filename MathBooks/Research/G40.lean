@@ -23,7 +23,7 @@ and its sign under a positive leading coefficient.
 Geometric test configurations require further development.
 -/
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [Field K]
 
 /-!
 # 1. Numerical data
@@ -46,6 +46,10 @@ theorem futaki_numerator (d : Data K) (h : d.a₀ ≠ 0) :
     futaki d * d.a₀ = d.b₀*d.a₁ - d.b₁*d.a₀ := by
   exact div_mul_cancel₀ _ h
 
+section Ordered
+
+variable [LinearOrder K] [IsStrictOrderedRing K]
+
 theorem futaki_sign (d : Data K) (h : 0 < d.a₀) :
     0 < futaki d ↔ 0 < d.b₀*d.a₁ - d.b₁*d.a₀ := by
   unfold futaki
@@ -53,8 +57,15 @@ theorem futaki_sign (d : Data K) (h : 0 < d.a₀) :
 
 theorem futaki_nonneg (d : Data K) (h : 0 < d.a₀) :
     0 ≤ futaki d ↔ 0 ≤ d.b₀*d.a₁ - d.b₁*d.a₀ := by
-  unfold futaki
-  exact div_nonneg_iff_of_pos_right h
+  constructor
+  · intro hh
+    have ht := mul_nonneg hh (le_of_lt h)
+    rw [futaki_numerator d (ne_of_gt h)] at ht
+    exact ht
+  · intro hh
+    exact div_nonneg hh (le_of_lt h)
+
+end Ordered
 
 /-!
 # 2. Vanishing

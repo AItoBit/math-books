@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Minimal Surfaces and Min-Max Theory</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Minimal Surfaces and Min-Max Theory</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#minimal-surfaces-and-min-max-theory" id="toc-minimal-surfaces-and-min-max-theory">Minimal Surfaces and
+Min-Max Theory</a></li>
+<li><a href="#edge-energy" id="toc-edge-energy">1. Edge energy</a></li>
+<li><a href="#positivity" id="toc-positivity">2. Positivity</a></li>
+<li><a href="#a-path-with-one-interior-vertex" id="toc-a-path-with-one-interior-vertex">3. A path with one interior
+vertex</a></li>
+<li><a href="#harmonicity" id="toc-harmonicity">4. Harmonicity</a></li>
+<li><a href="#first-variation" id="toc-first-variation">5. First
+variation</a></li>
+<li><a href="#minimization-at-a-harmonic-vertex" id="toc-minimization-at-a-harmonic-vertex">6. Minimization at a harmonic
+vertex</a></li>
+<li><a href="#strictness" id="toc-strictness">7. Strictness</a></li>
+<li><a href="#boundary-shifts" id="toc-boundary-shifts">8. Boundary
+shifts</a></li>
+<li><a href="#the-midpoint-identity" id="toc-the-midpoint-identity">9.
+The midpoint identity</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+import Lean
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace N34</code></pre>
+<h1 id="minimal-surfaces-and-min-max-theory">Minimal Surfaces and
+Min-Max Theory</h1>
+<p>Research study draft · 2026</p>
+<p>The Dirichlet energy of a discrete graph is a quadratic model for
+variational arguments. This draft proves the local minimization identity
+for a harmonic vertex on a path. Area functionals, minimal surfaces and
+min-max constructions require further development.</p>
+<h1 id="edge-energy">1. Edge energy</h1>
+<p>An edge with endpoint values a and b contributes the square of their
+difference. We omit a common factor of one half.</p>
+<p>Exercise 1. Compute an edge energy.</p>
+<pre class="lean"><code>def edgeEnergy (a b : Int) : Int := (b-a)*(b-a)
+theorem edge_symmetric (a b : Int) : edgeEnergy a b = edgeEnergy b a := by
+  simp [edgeEnergy] &lt;;&gt; grind
+theorem exercise_edge : edgeEnergy 2 5 = 9 := by decide
+theorem edge_constant (a : Int) : edgeEnergy a a = 0 := by simp [edgeEnergy]</code></pre>
+<h1 id="positivity">2. Positivity</h1>
+<p>Every squared integer is nonnegative. Thus each edge makes a
+nonnegative contribution to the energy.</p>
+<p>Exercise 2. Check a negative displacement.</p>
+<pre class="lean"><code>theorem square_nonnegative (x : Int) : 0 ≤ x*x := by
+  by_cases h : 0 ≤ x
+  · exact Int.mul_nonneg h h
+  · have q : x ≤ 0 := by omega
+    exact Int.mul_nonneg_of_nonpos_of_nonpos q q
+theorem edge_nonnegative (a b : Int) : 0 ≤ edgeEnergy a b :=
+  square_nonnegative _
+theorem exercise_positive : 0 ≤ edgeEnergy 5 2 := edge_nonnegative _ _</code></pre>
+<h1 id="a-path-with-one-interior-vertex">3. A path with one interior
+vertex</h1>
+<p>Fix the values a and b at the endpoints of a two-edge path. The
+interior value x determines its total energy.</p>
+<p>Exercise 3. Evaluate the energy at a midpoint.</p>
+<pre class="lean"><code>def pathEnergy (a x b : Int) : Int := edgeEnergy a x + edgeEnergy x b
+theorem exercise_path : pathEnergy 0 2 4 = 8 := by decide</code></pre>
+<h1 id="harmonicity">4. Harmonicity</h1>
+<p>A harmonic interior value is the average of its neighbors. The
+equation avoids division and remains meaningful over integer data even
+when the average is not an integer.</p>
+<p>Exercise 4. Check a harmonic value.</p>
+<pre class="lean"><code>def Harmonic (a x b : Int) : Prop := 2*x = a+b
+theorem exercise_harmonic : Harmonic 1 4 7 := by unfold Harmonic; decide
+theorem harmonic_unique (a x y b : Int) (hx : Harmonic a x b)
+    (hy : Harmonic a y b) : x = y := by
+  unfold Harmonic at *
+  omega</code></pre>
+<h1 id="first-variation">5. First variation</h1>
+<p>Perturb the interior value by d. Expanding the two squares separates
+the term linear in d from the quadratic term.</p>
+<p>Exercise 5. Compute the energy change for a perturbation.</p>
+<pre class="lean"><code>theorem variation (a x b d : Int) :
+    pathEnergy a (x+d) b =
+      pathEnergy a x b + 2*d*(2*x-a-b) + 2*d*d := by
+  simp [pathEnergy, edgeEnergy] &lt;;&gt; grind
+theorem exercise_variation : pathEnergy 0 3 4 = 10 := by decide</code></pre>
+<h1 id="minimization-at-a-harmonic-vertex">6. Minimization at a harmonic
+vertex</h1>
+<p>When x is harmonic, the linear term in the variation vanishes. The
+remaining term is nonnegative.</p>
+<p>Exercise 6. Compare the energy after a displacement.</p>
+<pre class="lean"><code>theorem harmonic_variation (a x b d : Int) (h : Harmonic a x b) :
+    pathEnergy a (x+d) b = pathEnergy a x b + 2*d*d := by
+  have q : 2*x-a-b = 0 := by unfold Harmonic at h; omega
+  rw [variation, q]
+  simp
+theorem harmonic_min (a x b y : Int) (h : Harmonic a x b) :
+    pathEnergy a x b ≤ pathEnergy a y b := by
+  have q := harmonic_variation a x b (y-x) h
+  have z := square_nonnegative (y-x)
+  have e : x+(y-x) = y := by omega
+  rw [e] at q
+  have t : 0 ≤ 2*(y-x)*(y-x) := by
+    have f : 2*(y-x)*(y-x) = 2*((y-x)*(y-x)) := by grind
+    rw [f]
+    omega
+  omega
+theorem exercise_min : pathEnergy 0 2 4 ≤ pathEnergy 0 3 4 :=
+  harmonic_min _ _ _ _ (by unfold Harmonic; decide)</code></pre>
+<h1 id="strictness">7. Strictness</h1>
+<p>If the perturbed value differs from the harmonic value, the squared
+difference is positive. Equality of energies therefore forces the same
+interior value.</p>
+<p>Exercise 7. Recover the minimizer from equality.</p>
+<pre class="lean"><code>theorem square_zero (d : Int) (h : d*d = 0) : d = 0 := by
+  rcases Int.mul_eq_zero.mp h with e | e
+  · exact e
+  · exact e
+theorem minimizer_unique (a x b y : Int) (h : Harmonic a x b)
+    (he : pathEnergy a y b = pathEnergy a x b) : y = x := by
+  have q := harmonic_variation a x b (y-x) h
+  have e : x+(y-x) = y := by omega
+  rw [e, he] at q
+  have z : (y-x)*(y-x) = 0 := by
+    have f : 2*(y-x)*(y-x) = 2*((y-x)*(y-x)) := by grind
+    rw [f] at q
+    omega
+  have t := square_zero _ z
+  omega
+theorem exercise_unique (y : Int) (h : pathEnergy 0 y 4 = pathEnergy 0 2 4) :
+    y = 2 := minimizer_unique _ _ _ _ (by unfold Harmonic; decide) h</code></pre>
+<h1 id="boundary-shifts">8. Boundary shifts</h1>
+<p>Adding a constant to all vertex values preserves edge differences and
+the total path energy.</p>
+<p>Exercise 8. Shift a path by a constant.</p>
+<pre class="lean"><code>theorem energy_shift (a x b c : Int) :
+    pathEnergy (a+c) (x+c) (b+c) = pathEnergy a x b := by
+  simp [pathEnergy, edgeEnergy] &lt;;&gt; grind
+theorem exercise_shift (a x b : Int) :
+    pathEnergy (a+2) (x+2) (b+2) = pathEnergy a x b := energy_shift _ _ _ _</code></pre>
+<h1 id="the-midpoint-identity">9. The midpoint identity</h1>
+<p>Even without an integer midpoint, the scaled identity expresses the
+excess energy through the imbalance of the two edge stretches.</p>
+<p>Exercise 9. Verify the midpoint identity.</p>
+<pre class="lean"><code>theorem midpoint (a x b : Int) :
+    2*pathEnergy a x b = (b-a)*(b-a) + (2*x-a-b)*(2*x-a-b) := by
+  simp [pathEnergy, edgeEnergy] &lt;;&gt; grind
+theorem exercise_midpoint : 2*pathEnergy 0 3 4 = 20 := by decide</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>This quadratic model illustrates the role of energy minimization. A
+minimal surface minimizes or is stationary for an area functional, and
+min-max theory needs a space of competing families and a deformation
+argument.</p>
+<p>Exercise 10. Apply harmonic minimization.</p>
+<pre class="lean"><code>theorem exercise_harmonic_min (a x b y : Int) (h : Harmonic a x b) :
+    pathEnergy a x b ≤ pathEnergy a y b := harmonic_min _ _ _ _ h
+
+end N34</code></pre>
+</body>
+</html>

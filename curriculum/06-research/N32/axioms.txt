@@ -1,0 +1,23 @@
+Checked declarations: 21
+Source SHA256: 7321e0c425a606c7421a474d79368e0baa92ac443d40a5556445f49cf0344688
+'N32.exercise_slope' does not depend on any axioms
+'N32.slope_step' depends on axioms: [propext, Quot.sound]
+'N32.convex_of_slope' depends on axioms: [propext, Quot.sound]
+'N32.exercise_convex' depends on axioms: [propext, Quot.sound]
+'N32.slope_later' depends on axioms: [propext, Quot.sound]
+'N32.exercise_later' depends on axioms: [propext, Quot.sound]
+'N32.tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N32.exercise_tangent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N32.initial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N32.exercise_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N32.slope_shift' depends on axioms: [propext, Quot.sound]
+'N32.convex_shift' depends on axioms: [propext, Quot.sound]
+'N32.exercise_shift' depends on axioms: [propext, Quot.sound]
+'N32.local_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N32.neighbor_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N32.positive_later' depends on axioms: [propext, Quot.sound]
+'N32.exercise_positive' depends on axioms: [propext, Quot.sound]
+'N32.affine_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N32.affine_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N32.exercise_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N32.exercise_convex_shift' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,14 @@
+{
+  "code": "N32",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 21,
+  "sha256": {
+    "N32.lean": "7321e0c425a606c7421a474d79368e0baa92ac443d40a5556445f49cf0344688",
+    "N32.pdf": "b69275a0f54aa5fc217eb2b17e80bc173a4c467fcbfeacda8a188bbbd8994934",
+    "N32.epub": "88058d5d56d288ef5462724204195ec495e0056393b9d016c0c7226bef1adddb",
+    "N32.html": "952a9d74acae66a74e2c7375f9e992b473b97fb24e7d7a095ac82198f5b0e9e0"
+  }
+}

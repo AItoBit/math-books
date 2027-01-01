@@ -2,7 +2,7 @@
 
 [PDF](D19.pdf) · [EPUB](D19.epub) · [Verso source](D19.lean) · [HTML](D19.html) · [Proof index](proofs.md)
 
-English research study draft with 16 chapters, 33 checked declarations and 18 PDF pages. It develops finite incidence double counting, replication identities and a Fano-plane example. General constructions and classification remain open. The catalogue target is 350 pages. Independent review remains open.
+English research study draft with 16 chapters, 33 checked declarations and 18 PDF pages. It develops finite incidence counting and elementary parameter identities. The catalogue target is 350 pages. Independent review remains open.
 
 ## Rebuild
 

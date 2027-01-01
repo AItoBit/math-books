@@ -1,0 +1,24 @@
+# F9 · Sections 16.35–16.40 · Working manuscript
+
+Date: 1 January 2027. Authored against `8254be5b7a8c91098e44bfe229420addab8be7bb` on `books/f9-forcing`. The branch's integrated edition has 510 PDF pages, 512 sections, 158 exercises, 1,167 inventoried obligations and 1,099 Lean declarations. Its completed CI run is [52826420026](https://github.com/AItoBit/math-books/actions/runs/52826420026). The public edition has 163 pages through Section 8.42. The full draft remains open in [PR #113](https://github.com/AItoBit/math-books/pull/113).
+
+This block contains six sections, 13 new obligations, eight proposed theorems and four definitions. The fourth-star exercise has two hints and a worked solution. The [Lean source](FirstHitOmission.lean) is the authoritative text for this increment. The [supplemental ledger](first-hit-omission.tsv) is separate until integration.
+
+**Mathematical result.** For a value on the list, omission from some same-range continuation is equivalent to absence of a prefix contribution together with a finite collection of probes avoiding that value and meeting every still-unhit block containing it. The reverse implication inserts the probes before replaying the old list. The forward implication examines the prefix before the first occurrence of the omitted value. Section 16.40 tests the criterion on a singleton block. Only the transfer from evaluated lists to names uses uniform truth and closure under children.
+
+**Verification.** The static ledger check finds references for all 12 draft declarations and finds no prohibited proof shortcuts. The local executor disconnected during setup of the pinned environment. Lean replay, axiom dependencies, semantic review, PDF pages for the six new sections, native Verso, HTML and EPUB remain pending. The 510-page figure belongs to the last typeset edition. Neither the published catalogue nor the generated editions includes this block.
+
+## Reproduce and integrate
+
+From the repository root, using `lean-toolchain` and `lake-manifest.json`:
+
+```sh
+D=library/05-graduate/foundations/F9/draft
+lake exe cache get Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
+lake build MathBooks.Forcing
+lake env lean "$D/chapters/FirstHitOmission.lean"
+```
+
+Check the theorem statement about omission at each quantifier, especially the need for the candidate to occur in the range and the use of one finite probe list for all relevant blocks. Once the source compiles, move the six sections into `MathBooks/Forcing.lean` immediately before the namespace ends. Incorporate the supplemental ledger and remove this transitional copy. Extend the proof map and subject and solution indexes. Budget six content pages before layout review, using coordinated spreads to keep the listings readable and to preserve the 510-page target. Record the actual pages after rendering.
+
+Run the F9 generator and its read-only audit, EPUBCheck, the repository folder and curriculum checks, and the full Verso build on a clean integration against the current main. Preserve the previous public checkpoint until the edition meets the release requirements. The new omission criterion concerns the value of one search for a fixed acceptance predicate. The simultaneous syntactic closure hypothesis in Section 16.27 remains unresolved.

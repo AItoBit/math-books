@@ -125,7 +125,7 @@ theorem wr_constant (v : Nat → Int) (e : Int) (u w : Nat → Int)
   | succ n ih =>
     rw [pair_step _ _ _ hu, pair_step _ _ _ hw, wr_transfer, ih]
 theorem exercise_constant (v : Nat → Int) (e : Int) (u : Nat → Int)
-    (h : Solves v e u) (n : Nat) :
+    (_h : Solves v e u) (n : Nat) :
     wr (pairAt u n) (pairAt u n) = 0 := wr_self _
 
 /-!

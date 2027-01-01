@@ -1,0 +1,14 @@
+{
+  "code": "N18",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 22,
+  "sha256": {
+    "N18.lean": "fe42be25df47697e88346e6084e00e285e191d6aa43a47724eb2c0b64a3749f5",
+    "N18.pdf": "ac8d6f7382c893b247c842e6c8288f22668c00e327848ea138c02e1816f959ef",
+    "N18.epub": "51b8685f82ded0633fd770c36418ca966ad6f77183e502d68d435ebbe533c177",
+    "N18.html": "2a32dd46a99298fa4af8421e1ef417903539fd01e831048426d24b6fda3d555f"
+  }
+}

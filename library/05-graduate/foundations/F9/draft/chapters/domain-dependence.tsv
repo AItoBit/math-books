@@ -1,0 +1,16 @@
+section	kind	statement	declarations
+16.63	definition	A sign passes unchanged through conjunction, flips through negation and permits an existential only when positive.	DomainSign
+16.63	definition	A formula without quantifiers has only atoms, conjunction and negation.	WithoutQuantifiers
+16.63	lemma	A quantifier-free formula is permitted at both signs.	domain_sign_of_without_quantifiers
+16.64	theorem	Enlarging the domain preserves positive forcing forward and negative forcing backward, with the assignment fixed.	forcing_domain_sign
+16.64	proof	Negation transfers a potential counterexample in the opposite direction at each stronger condition.	forcing_domain_sign
+16.64	proof	An existential transports the refinement and the witness under inclusion, retaining the assignment updated at the bound register.	forcing_domain_sign
+16.65	lemma	Quantifier-free forcing agrees for any two domains by comparison with their union.	forces_without_quantifiers
+16.65	theorem	The same quantifier-free cut, on the same input and assignment, is exactly the same tree over arbitrary domains.	cut_without_quantifiers
+16.65	proof	Pointwise logical equivalence identifies the two eligibility tables before constructing the cut.	cut_without_quantifiers
+16.66	lemma	A pointwise eligibility implication transfers an evaluated membership witness by retaining the input position and condition.	cut_value_subset_of_tables
+16.66	proposition	Positive cuts grow and negative cuts shrink under domain inclusion, with the acceptance predicate fixed.	cut_value_domain_sign
+16.67	exercise	Compute both output values after adding one witness and compare the two cut trees for the same atomic test.	output_can_change_for_atomic_test
+16.67	solution	The two cut trees agree on their fixed input and the old parameter assignment is admitted.	output_can_change_for_atomic_test
+16.67	solution	Neither old candidate can contain the parameter at a condition below the shared guard, leaving no old output slots.	output_can_change_for_atomic_test
+16.67	solution	The new guard supplies a slot, and every eligible slot selects the same new witness, giving a singleton value.	output_can_change_for_atomic_test

@@ -89,6 +89,25 @@ def audit_probes():
                 print(output, end="")
 
 
+def audit_standalone(modules):
+    count = 0
+    for module in sorted(modules):
+        raw, code = source(here / (module + ".lean"))
+        namespace = prefix + module.removeprefix("C26")
+        names = [namespace + "." + name for name in public.findall(code)]
+        check(names, "Missing standalone theorems in " + module)
+        if "#print axioms" not in code:
+            raw += "\n" + "".join("#print axioms " + n + "\n" for n in names)
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "Audit.lean"
+            path.write_text(raw, encoding="utf-8")
+            output = run("lake", "env", "lean", str(path))
+        dependencies(module, names, output)
+        print(f"{module}: {len(names)} axiom reports verified", flush=True)
+        count += len(names)
+    return count
+
+
 parser = argparse.ArgumentParser(description=__doc__)
 mode = parser.add_mutually_exclusive_group()
 mode.add_argument("--index-only", action="store_true",
@@ -156,6 +175,18 @@ check([r[0] for r in rows] == expected, "Review set or order changed")
 # Standalone files have separate axiom checks. Bind each reference to its
 # actual item so an unrelated but syntactically valid link cannot pass.
 standalone = {
+    "21.5": [("C26UniformBlocks", "block_count")],
+    "21.6": [("C26UniformBlocks", "block_mass")],
+    "21.7": [("C26UniformBlocks", "history_block_count")],
+    "21.8": [("C26UniformBlocks", "history_block_mass")],
+    "21.19": [("C26UniformBlocks", "seen_mono")],
+    "21.20": [("C26UniformBlocks", "seen_step")],
+    "21.21": [("C26UniformBlocks", "hit_unique")],
+    "21.22": [("C26UniformBlocks", "hit_card")],
+    "21.23": [("C26UniformBlocks", "hit_exists")],
+    "21.26": [("C26UniformBlocks", "seen_agree")],
+    "22.1": [("C26LeverageComposition", "safe_weights lower_sharp upper_sharp"),
+             ("C26SketchRank", "sketch_injective changed_sketch_injective changed_lower")],
     "48.4": [("C26SharedEvidence", "sharedMedian_event rare_probability")],
     "49.2": [("C26SharedEvidence", "full_mean deflated_mean full_variance deflated_variance")],
     "53.1": [("C26MomentCertificates", "repeated_mass diagonal_form")],
@@ -184,8 +215,13 @@ for num, name, extras in rows:
                 check(predicate(code, "trAdequate") == predicate(body, "adequate"),
                       "Probe certificate differs from Chapter 57")
         pattern = ", ".join(r"\[[^\[\]]+\]\(" + re.escape(mod + ".lean") + r"\)" for mod, _ in refs)
+        if num == "22.1":
+            companions = "`Leverage.columnBounds`, `Leverage.rowBounds`, `Leverage.safeWeight`"
+            pattern = re.escape(companions + ", ") + pattern
         check(re.fullmatch(pattern, extras), "Wrong standalone reference at " + num)
-        continue
+        if num != "22.1":
+            continue
+        extras = companions
     check(extras == "Inline only" or re.fullmatch(r"`[\w.]+`(?:, `[\w.]+`)*", extras),
           "Unparsed companion reference at " + num)
     for extra in re.findall(chr(96) + r"([\w.]+)" + chr(96), extras):
@@ -199,9 +235,12 @@ if options.probes:
     raise SystemExit(0)
 
 print(run("lake", "build").strip(), flush=True)
+modules = {mod for references in standalone.values() for mod, _ in references}
+extra_count = audit_standalone(modules - {"ProbeRisk", "ProbeThreshold"})
 _, actual = audit("C26", inline)
 check(actual == meta["dependencies"], "Changed book dependencies")
 report, _ = audit("C26Lab", supp)
 header.append(f"Public theorems {len(supp)}")
 sync(here / "axioms.txt", "\n".join(header) + "\n\n" + report)
+print(f"{extra_count} additional standalone results checked")
 print(f"{len(inline)} inline, {len(supp)} public companion results, {len(rows)} indexed comparisons")

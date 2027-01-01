@@ -25,6 +25,8 @@ jobs:
           build: false
           test: false
           use-mathlib-cache: false
-      - name: Check C26 correspondence, probe proofs and axiom dependencies
+      - name: Build C26 and check the correspondence index and axiom dependencies
         working-directory: curriculum/06-research/C26/Lean
-        run: python3 verify.py --probes
+        run: |
+          lake exe cache get
+          python3 verify.py

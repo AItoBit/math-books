@@ -353,6 +353,16 @@ def stage(root, out, books):
             if code == "F22" and standalone.is_file():
                 anchor = f"#ch{chapter}" if chapter else ""
                 study = f'<a href="{targets["Read"]}F22.html{anchor}">Illustrated reader</a>'
+            if module == "C26":
+                supplements = {21: ["UniformBlocks"], 22: ["SketchRank", "LeverageComposition"],
+                               57: ["ProbeThreshold"]}
+                if chapter is None:
+                    study = f'<a href="{SOURCE}C26/Lean/Correspondence.md">Proof coverage ↗</a>'
+                for name in supplements.get(chapter, []):
+                    if not (source / "Lean" / (name + ".md")).is_file():
+                        raise ValueError(f"Missing C26 supplement {name}")
+                    label = re.sub(r"(?<!^)([A-Z])", r" \1", name)
+                    study += f'<a href="{SOURCE}C26/Lean/{name}.md">{label} ↗</a>'
             if book.get("companion"):
                 anchor = f"#part{chapter}" if code == "ATG" and chapter else section
                 study = f'<a href="{targets["Read"]}{code}.html{anchor}">Illustrated reader</a>'

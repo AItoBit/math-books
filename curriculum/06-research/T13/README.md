@@ -2,7 +2,7 @@
 
 [PDF](T13.pdf) · [EPUB](T13.epub) · [Verso source](T13.lean) · [HTML](T13.html) · [Proof index](proofs.md)
 
-English research study draft with 8 chapters, 13 checked declarations and 10 PDF pages. Rational parametrization of the unit circle The catalogue target is 450 pages. Independent review remains open.
+English research study draft with 10 chapters, 15 checked declarations and 12 PDF pages. Rational circle parametrization and reflection are developed. The catalogue target is 450 pages. Higher-genus curves remain pending.
 
 ## Rebuild
 

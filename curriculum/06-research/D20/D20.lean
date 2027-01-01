@@ -71,6 +71,8 @@ theorem exercise_cycle (rank : Nat → Nat) :
   intro h
   have h₁ := h (0, 1) (by decide)
   have h₂ := h (1, 0) (by decide)
+  change rank 0 < rank 1 at h₁
+  change rank 1 < rank 0 at h₂
   omega
 
 /-!
@@ -111,6 +113,8 @@ theorem shift_respects (rank : Nat → Nat) (edges : List Edge) (k : Nat)
     (h : Respects rank edges) : Respects (fun x => rank x + k) edges := by
   intro e he
   have ht := h e he
+  change rank e.1 < rank e.2 at ht
+  change rank e.1 + k < rank e.2 + k
   omega
 
 theorem exercise_shift (a b : Nat) (h : a < b) : a + 5 < b + 5 := by omega
@@ -183,10 +187,11 @@ theorem two_reversals_impossible (ai aj bi bj : Nat)
 theorem standard_example_unique (a b : Nat → Nat)
     (cross : ∀ i j, i ≠ j → a i < b j)
     (i j : Nat) (hi : b i < a i) (hj : b j < a j) : i = j := by
-  by_contra hn
-  have h₁ := cross i j hn
-  have h₂ := cross j i (Ne.symm hn)
-  exact two_reversals_impossible _ _ _ _ h₁ h₂ hi hj
+  by_cases hn : i = j
+  · exact hn
+  · have h₁ := cross i j hn
+    have h₂ := cross j i (Ne.symm hn)
+    exact False.elim (two_reversals_impossible _ _ _ _ h₁ h₂ hi hj)
 
 /-!
 # 8. Covering diagonal pairs
@@ -265,9 +270,9 @@ theorem incompatible_witnesses (a b : Nat) (h : a < b) (g : b < a) : False := by
   omega
 
 theorem intersection_excludes (r s : Nat → Nat) (u v : Nat)
-    (h : r u < r v) (g : s v < s u) : ¬ (r v < r u ∧ s u < s v) := by
-  intro ⟨hr, hs⟩
-  omega
+    (h : r u < r v) (g : s v < s u) : ¬ (r v < r u ∨ s u < s v) := by
+  intro bad
+  rcases bad with hr | hs <;> omega
 
 /-!
 # 12. Rank compression

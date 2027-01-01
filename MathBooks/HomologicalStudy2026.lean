@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.LinearAlgebra.Quotient.Basic
 
 /-!
 # Exact sequences and homology

@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Module.LinearMap.Basic
 import Mathlib.LinearAlgebra.Quotient.Basic
 import Mathlib.Tactic.Module
+import Mathlib.Tactic.Abel
 
 /-!
 # Modules, maps and presentations

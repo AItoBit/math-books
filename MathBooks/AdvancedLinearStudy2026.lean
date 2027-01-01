@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Module.LinearMap.Basic
 import Mathlib.Tactic.Abel
+import Mathlib.LinearAlgebra.Eigenspace.Basic
 
 /-!
 # Advanced linear algebra through Jordan chains

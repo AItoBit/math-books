@@ -1,0 +1,14 @@
+{
+  "code": "G22",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 7,
+  "chapters": 5,
+  "checked_declarations": 7,
+  "sha256": {
+    "G22.lean": "9e01146c353172f90640e250fd46270add9ff2447444b3db94749b1a8b08521b",
+    "G22.pdf": "fa6811cc3b9d1bddfdfbc5cc6002255bd5f529c3aecb8d28a4e51b4992e5add6",
+    "G22.epub": "116e783399bc45859e317d24f92c19f250a32404dba0bb69878150c71c10acd8",
+    "G22.html": "c5d355408da7efeeefd5ded4ec3384c1ef28d6f3b7c258e2847e09d59ed1a547"
+  }
+}

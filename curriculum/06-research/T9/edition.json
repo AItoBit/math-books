@@ -1,0 +1,14 @@
+{
+  "code": "T9",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 15,
+  "chapters": 13,
+  "checked_declarations": 26,
+  "sha256": {
+    "T9.lean": "66484fe37e002252ac808efd2d1cab59105c3229768f3f09a099b40e2dfd169f",
+    "T9.pdf": "7b65799dcc74e0408794fa1b601f64d203fd4893b04de01dc33c5ac19a78a7f5",
+    "T9.epub": "f63baf5820838a80df66da1598c5395e20f8bc442a521533a36d29c2a3a1dcca",
+    "T9.html": "dea118dd4f32956be7bd8b4ef5c5d3baca996c8c9d5a636849f8b794b60126d6"
+  }
+}

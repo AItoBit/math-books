@@ -1,0 +1,30 @@
+# D25 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| D25.accepts_append | [L39](D25.lean#L39) |
+| D25.accepts_bound | [L45](D25.lean#L45) |
+| D25.exercise_count | [L51](D25.lean#L51) |
+| D25.accepts_map | [L62](D25.lean#L62) |
+| D25.exercise_map | [L68](D25.lean#L68) |
+| D25.accepts_partition | [L79](D25.lean#L79) |
+| D25.exercise_partition | [L85](D25.lean#L85) |
+| D25.accepts_mono | [L97](D25.lean#L97) |
+| D25.exercise_strict | [L110](D25.lean#L110) |
+| D25.pair_count | [L130](D25.lean#L130) |
+| D25.exercise_pair | [L138](D25.lean#L138) |
+| D25.repeated_power | [L155](D25.lean#L155) |
+| D25.exercise_repeat | [L160](D25.lean#L160) |
+| D25.repeat_bound | [L173](D25.lean#L173) |
+| D25.exercise_soundness | [L178](D25.lean#L178) |
+| D25.repeat_complete | [L193](D25.lean#L193) |
+| D25.exercise_complete | [L196](D25.lean#L196) |
+| D25.budget_bound | [L213](D25.lean#L213) |
+| D25.exercise_budget | [L226](D25.lean#L226) |
+| D25.observe_agree | [L242](D25.lean#L242) |
+| D25.exercise_observe | [L255](D25.lean#L255) |
+| D25.decision_agree | [L269](D25.lean#L269) |
+| D25.always_accept | [L284](D25.lean#L284) |
+| D25.always_reject | [L290](D25.lean#L290) |
+| D25.gap_separates | [L311](D25.lean#L311) |
+| D25.exercise_gap | [L314](D25.lean#L314) |

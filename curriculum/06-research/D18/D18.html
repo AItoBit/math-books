@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Random Graphs</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Random Graphs</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#random-graphs" id="toc-random-graphs">Random
+Graphs</a></li>
+<li><a href="#candidate-edges" id="toc-candidate-edges">1. Candidate
+edges</a></li>
+<li><a href="#counting-candidates" id="toc-counting-candidates">2.
+Counting candidates</a></li>
+<li><a href="#uniform-masks" id="toc-uniform-masks">3. Uniform
+masks</a></li>
+<li><a href="#enumerating-masks" id="toc-enumerating-masks">4.
+Enumerating masks</a></li>
+<li><a href="#counting-events" id="toc-counting-events">5. Counting
+events</a></li>
+<li><a href="#the-union-bound" id="toc-the-union-bound">6. The union
+bound</a></li>
+<li><a href="#the-probabilistic-method" id="toc-the-probabilistic-method">7. The probabilistic method</a></li>
+<li><a href="#combining-bad-events" id="toc-combining-bad-events">8.
+Combining bad events</a></li>
+<li><a href="#complementary-events" id="toc-complementary-events">9.
+Complementary events</a></li>
+<li><a href="#changing-the-outcome-representation" id="toc-changing-the-outcome-representation">10. Changing the outcome
+representation</a></li>
+<li><a href="#edge-bounds-in-a-sampled-graph" id="toc-edge-bounds-in-a-sampled-graph">11. Edge bounds in a sampled
+graph</a></li>
+<li><a href="#edge-order-survives-selection" id="toc-edge-order-survives-selection">12. Edge order survives
+selection</a></li>
+<li><a href="#scope-of-the-finite-model" id="toc-scope-of-the-finite-model">13. Scope of the finite
+model</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace D18</code></pre>
+<h1 id="random-graphs">Random Graphs</h1>
+<p>Research study draft · 2026</p>
+<p>A random graph is a distribution on graphs. This draft uses finite
+uniform sample spaces and develops elementary counting tools for the
+probabilistic method. It covers simple candidate edges, Boolean masks,
+union bounds and existence certificates. Asymptotic threshold theory,
+random processes and spectral estimates remain open.</p>
+<p>The Lean 4.36.0 listings use Std. Counts refer to occurrences in
+lists; when a sample list contains duplicates, those occurrences
+represent distinct equally likely outcomes.</p>
+<h1 id="candidate-edges">1. Candidate edges</h1>
+<p>Build the candidate edges of a labelled simple graph by appending the
+edges ending at each new vertex. The pair (i,j) represents an undirected
+edge in increasing order. The vertex labels start at zero.</p>
+<p>Exercise 1. Three vertices have the candidates (0,1), (0,2),
+(1,2).</p>
+<pre class="lean"><code>abbrev Edge := Nat × Nat
+
+def candidates : Nat → List Edge
+  | 0 =&gt; []
+  | n + 1 =&gt; candidates n ++ (List.range n).map (fun i =&gt; (i, n))
+
+theorem candidates_step (n : Nat) :
+    candidates (n + 1) = candidates n ++ (List.range n).map (fun i =&gt; (i, n)) := rfl
+
+theorem candidates_ordered (n : Nat) (e : Edge) (h : e ∈ candidates n) :
+    e.1 &lt; e.2 ∧ e.2 &lt; n := by
+  induction n with
+  | zero =&gt; simp [candidates] at h
+  | succ n ih =&gt;
+    simp only [candidates, List.mem_append, List.mem_map] at h
+    rcases h with h | ⟨i, hi, he⟩
+    · have ht := ih h
+      exact ⟨ht.1, by omega⟩
+    · subst e
+      have hi&#39; : i &lt; n := List.mem_range.mp hi
+      exact ⟨hi&#39;, by omega⟩
+
+theorem exercise_edges : candidates 3 = [(0, 1), (0, 2), (1, 2)] := by decide</code></pre>
+<h1 id="counting-candidates">2. Counting candidates</h1>
+<p>Adding vertex n creates n candidate edges. The number of candidates
+therefore follows the triangular recurrence. Counting twice avoids
+division in the natural-number identity.</p>
+<p>Exercise 2. Four vertices have six candidate edges.</p>
+<pre class="lean"><code>def triangle : Nat → Nat
+  | 0 =&gt; 0
+  | n + 1 =&gt; triangle n + n
+
+theorem candidates_length (n : Nat) : (candidates n).length = triangle n := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt; simp [candidates, triangle, ih]
+
+theorem twice_triangle (n : Nat) : 2 * triangle n = n * (n - 1) := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+    cases n with
+    | zero =&gt; decide
+    | succ k =&gt;
+      change 2 * triangle (k + 1) = (k + 1) * k at ih
+      change 2 * (triangle (k + 1) + (k + 1)) = (k + 1 + 1) * (k + 1)
+      rw [Nat.mul_add, ih]
+      simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]
+      omega
+
+theorem exercise_length : (candidates 4).length = 6 := by decide</code></pre>
+<h1 id="uniform-masks">3. Uniform masks</h1>
+<p>A Boolean mask chooses whether to retain each candidate edge. The
+function below stops when either list is exhausted. A valid mask has
+exactly as many entries as the candidate list.</p>
+<p>Exercise 3. Choosing the first and third entries retains two
+edges.</p>
+<pre class="lean"><code>def select {α : Type} : List α → List Bool → List α
+  | x :: xs, b :: bs =&gt; (if b then [x] else []) ++ select xs bs
+  | _, _ =&gt; []
+
+def count : List Bool → Nat
+  | [] =&gt; 0
+  | b :: bs =&gt; (if b then 1 else 0) + count bs
+
+theorem select_bound {α : Type} (xs : List α) (mask : List Bool) :
+    (select xs mask).length ≤ xs.length := by
+  induction xs generalizing mask with
+  | nil =&gt; simp [select]
+  | cons x xs ih =&gt;
+    cases mask with
+    | nil =&gt; simp [select]
+    | cons b bs =&gt;
+      have ht := ih bs
+      cases b &lt;;&gt; simp [select] &lt;;&gt; omega
+
+theorem select_count {α : Type} (xs : List α) (mask : List Bool)
+    (h : xs.length = mask.length) : (select xs mask).length = count mask := by
+  induction xs generalizing mask with
+  | nil =&gt;
+    have hm : mask = [] := List.length_eq_zero_iff.mp h.symm
+    subst mask
+    rfl
+  | cons x xs ih =&gt;
+    cases mask with
+    | nil =&gt; simp at h
+    | cons b bs =&gt;
+      have ht : xs.length = bs.length := Nat.succ.inj h
+      cases b &lt;;&gt; simp [select, count, ih bs ht] &lt;;&gt; omega
+
+theorem exercise_select : select [4, 5, 6] [true, false, true] = [4, 6] := by decide</code></pre>
+<h1 id="enumerating-masks">4. Enumerating masks</h1>
+<p>Every mask of length n begins with either false or true. Recursively
+prefixing both bits to the masks of length n-1 enumerates all masks. The
+number of entries doubles at each step.</p>
+<p>Exercise 4. Three independent bits have eight possible outcomes.</p>
+<pre class="lean"><code>def masks : Nat → List (List Bool)
+  | 0 =&gt; [[]]
+  | n + 1 =&gt; (masks n).map (false :: ·) ++ (masks n).map (true :: ·)
+
+theorem masks_length (n : Nat) : (masks n).length = 2 ^ n := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+    simp only [masks, List.length_append, List.length_map, ih, Nat.pow_succ]
+    omega
+
+theorem mask_complete (bs : List Bool) : bs ∈ masks bs.length := by
+  induction bs with
+  | nil =&gt; simp [masks]
+  | cons b bs ih =&gt;
+    cases b with
+    | false =&gt;
+      apply List.mem_append.mpr
+      exact Or.inl (List.mem_map.mpr ⟨bs, ih, rfl⟩)
+    | true =&gt;
+      apply List.mem_append.mpr
+      exact Or.inr (List.mem_map.mpr ⟨bs, ih, rfl⟩)
+
+theorem exercise_masks : (masks 3).length = 8 := by decide</code></pre>
+<h1 id="counting-events">5. Counting events</h1>
+<p>An event is represented by a Boolean predicate on outcomes. The count
+includes each occurrence in the sample list. Its probability under the
+uniform law is the count divided by the list length, provided that the
+list is nonempty.</p>
+<p>Exercise 5. An event contains at most as many outcomes as the
+space.</p>
+<pre class="lean"><code>def eventCount {α : Type} (p : α → Bool) : List α → Nat
+  | [] =&gt; 0
+  | x :: xs =&gt; (if p x then 1 else 0) + eventCount p xs
+
+theorem event_bound {α : Type} (p : α → Bool) (xs : List α) :
+    eventCount p xs ≤ xs.length := by
+  induction xs with
+  | nil =&gt; exact Nat.le_refl _
+  | cons x xs ih =&gt; cases hp : p x &lt;;&gt; simp [eventCount, hp] &lt;;&gt; omega
+
+theorem event_partition {α : Type} (p : α → Bool) (xs : List α) :
+    eventCount p xs + eventCount (fun x =&gt; !(p x)) xs = xs.length := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x xs ih =&gt; cases hp : p x &lt;;&gt; simp [eventCount, hp] at * &lt;;&gt; omega
+
+theorem exercise_event : eventCount id [true, false, true] = 2 := by decide</code></pre>
+<h1 id="the-union-bound">6. The union bound</h1>
+<p>The union of two events contains no more outcomes than the sum of
+their individual counts. An outcome in both events is counted twice on
+the right. No independence assumption is needed.</p>
+<p>Exercise 6. Two identical events may give a strict inequality.</p>
+<pre class="lean"><code>theorem union_bound {α : Type} (p q : α → Bool) (xs : List α) :
+    eventCount (fun x =&gt; p x || q x) xs ≤ eventCount p xs + eventCount q xs := by
+  induction xs with
+  | nil =&gt; exact Nat.le_refl _
+  | cons x xs ih =&gt;
+    cases hp : p x &lt;;&gt; cases hq : q x &lt;;&gt; simp [eventCount, hp, hq] &lt;;&gt; omega
+
+theorem exercise_union :
+    eventCount (fun b =&gt; b || b) [true, false] = 1 := by decide</code></pre>
+<h1 id="the-probabilistic-method">7. The probabilistic method</h1>
+<p>If fewer than all outcomes are bad, at least one good outcome exists.
+This finite counting argument is the basic probabilistic method. It
+proves existence without specifying an efficient construction.</p>
+<p>Exercise 7. If a list has three entries and at most two are bad, some
+entry is not bad.</p>
+<pre class="lean"><code>theorem good_exists {α : Type} (bad : α → Bool) (xs : List α)
+    (h : eventCount bad xs &lt; xs.length) : ∃ x ∈ xs, bad x = false := by
+  induction xs with
+  | nil =&gt; simp [eventCount] at h
+  | cons x xs ih =&gt;
+    cases hp : bad x with
+    | false =&gt; exact ⟨x, by simp, hp⟩
+    | true =&gt;
+      have ht : eventCount bad xs &lt; xs.length := by
+        simp [eventCount, hp] at h
+        omega
+      rcases ih ht with ⟨y, hy, he⟩
+      exact ⟨y, by simp [hy], he⟩
+
+theorem exercise_good : ∃ b ∈ [true, false, true], b = false :=
+  ⟨false, by simp, rfl⟩</code></pre>
+<h1 id="combining-bad-events">8. Combining bad events</h1>
+<p>Suppose failure can arise from either of two causes. If the sum of
+their counts is below the sample-space size, a successful outcome
+exists. Overlap between the causes only improves the bound.</p>
+<p>Exercise 8. Counts of at most two and three on a space of six leave
+at least one outcome outside their union.</p>
+<pre class="lean"><code>theorem avoid_union {α : Type} (p q : α → Bool) (xs : List α)
+    (h : eventCount p xs + eventCount q xs &lt; xs.length) :
+    ∃ x ∈ xs, (p x || q x) = false := by
+  apply good_exists
+  exact Nat.lt_of_le_of_lt (union_bound p q xs) h
+
+theorem exercise_avoid (a b : Nat) (ha : a ≤ 2) (hb : b ≤ 3) : a + b &lt; 6 := by omega</code></pre>
+<h1 id="complementary-events">9. Complementary events</h1>
+<p>A lower bound on success follows from an upper bound on failure. The
+partition identity lets us state this without subtraction.</p>
+<p>Exercise 9. If at most two of five outcomes fail, at least three
+succeed.</p>
+<pre class="lean"><code>theorem success_lower {α : Type} (bad : α → Bool) (xs : List α) (b : Nat)
+    (h : eventCount bad xs ≤ b) :
+    xs.length ≤ b + eventCount (fun x =&gt; !(bad x)) xs := by
+  have ht := event_partition bad xs
+  omega
+
+theorem exercise_lower : 5 ≤ 2 + eventCount id [true, true, true] := by decide</code></pre>
+<h1 id="changing-the-outcome-representation">10. Changing the outcome
+representation</h1>
+<p>A function from seeds to graphs induces a distribution on graphs.
+Different seeds may produce the same graph. Counting in the seed space
+automatically accounts for this multiplicity.</p>
+<p>Exercise 10. Repeated outcomes are counted repeatedly.</p>
+<pre class="lean"><code>theorem event_map {α β : Type} (p : β → Bool) (f : α → β) (xs : List α) :
+    eventCount p (xs.map f) = eventCount (fun x =&gt; p (f x)) xs := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x xs ih =&gt; simp [eventCount, ih]
+
+theorem exercise_repeated : eventCount id [true, true, false] = 2 := by decide</code></pre>
+<h1 id="edge-bounds-in-a-sampled-graph">11. Edge bounds in a sampled
+graph</h1>
+<p>A graph sampled by a mask is a sublist of the candidate edges. It
+cannot have more edges than the complete graph. The count of selected
+edges agrees with the number of true mask entries when lengths
+match.</p>
+<p>Exercise 11. A mask on three candidates selecting two has two
+edges.</p>
+<pre class="lean"><code>def sampleGraph (n : Nat) (mask : List Bool) : List Edge := select (candidates n) mask
+
+theorem sampled_bound (n : Nat) (mask : List Bool) :
+    (sampleGraph n mask).length ≤ triangle n := by
+  unfold sampleGraph
+  rw [← candidates_length]
+  exact select_bound _ _
+
+theorem sampled_count (n : Nat) (mask : List Bool)
+    (h : (candidates n).length = mask.length) : (sampleGraph n mask).length = count mask :=
+  select_count _ _ h
+
+theorem exercise_sample : (sampleGraph 3 [true, false, true]).length = 2 := by decide</code></pre>
+<h1 id="edge-order-survives-selection">12. Edge order survives
+selection</h1>
+<p>Every selected edge is drawn from the original candidate list. Thus
+its endpoints remain distinct and in increasing order. This is the
+simple-graph invariant for our representation.</p>
+<p>Exercise 12. No selected edge is a loop.</p>
+<pre class="lean"><code>theorem select_member {α : Type} (xs : List α) (mask : List Bool) (x : α)
+    (h : x ∈ select xs mask) : x ∈ xs := by
+  induction xs generalizing mask with
+  | nil =&gt; simp [select] at h
+  | cons y ys ih =&gt;
+    cases mask with
+    | nil =&gt; simp [select] at h
+    | cons b bs =&gt;
+      cases b with
+      | false =&gt;
+        have ht : x ∈ select ys bs := by simpa [select] using h
+        exact List.mem_cons.mpr (Or.inr (ih bs ht))
+      | true =&gt;
+        have ht : x = y ∨ x ∈ select ys bs := by simpa [select] using h
+        rcases ht with ht | ht
+        · exact List.mem_cons.mpr (Or.inl ht)
+        · exact List.mem_cons.mpr (Or.inr (ih bs ht))
+
+theorem sampled_ordered (n : Nat) (mask : List Bool) (e : Edge)
+    (h : e ∈ sampleGraph n mask) : e.1 &lt; e.2 ∧ e.2 &lt; n :=
+  candidates_ordered n e (select_member _ _ _ h)
+
+theorem sampled_no_loop (n : Nat) (mask : List Bool) (u : Nat) :
+    (u, u) ∉ sampleGraph n mask := by
+  intro h
+  have ht := (sampled_ordered n mask (u, u) h).1
+  omega</code></pre>
+<h1 id="scope-of-the-finite-model">13. Scope of the finite model</h1>
+<p>Uniform masks describe the random graph in which each candidate edge
+is included independently with probability one half. A different edge
+probability needs a weighted sample space or another sampling
+construction. Threshold results require quantitative bounds that control
+growing graph sizes.</p>
+<p>Exercise 13. A failure count strictly below the number of masks
+certifies a good mask.</p>
+<pre class="lean"><code>theorem good_mask (n : Nat) (bad : List Bool → Bool)
+    (h : eventCount bad (masks (triangle n)) &lt; 2 ^ triangle n) :
+    ∃ mask ∈ masks (triangle n), bad mask = false := by
+  apply good_exists
+  simpa only [masks_length] using h
+
+end D18</code></pre>
+</body>
+</html>

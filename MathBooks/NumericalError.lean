@@ -2,7 +2,12 @@ module
 
 public import Mathlib.Topology.UniformSpace.Real
 public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -221,6 +226,122 @@ theorem residual_controls_root_error (f : ℝ → ℝ) (x r m : ℝ) (positive :
     exact bound.trans (neg_le_abs _)
 
 /-!
+### Bisection as an iterated algorithm
+
+We keep the right half when the midpoint value is nonpositive and
+the left half otherwise. Treating a zero midpoint as nonpositive is
+harmless because the retained interval is closed. This is an exact
+real-arithmetic algorithm. A concrete floating-point implementation
+must justify its sign test and the rounding of its midpoint.
+-/
+def bisectStep (f : ℝ → ℝ) (interval : ℝ × ℝ) : ℝ × ℝ :=
+  let center := (interval.1 + interval.2) / 2
+  if f center ≤ 0 then (center, interval.2) else (interval.1, center)
+
+def bracketAt (f : ℝ → ℝ) (a b : ℝ) : ℕ → ℝ × ℝ
+  | 0 => (a, b)
+  | n + 1 => bisectStep f (bracketAt f a b n)
+
+/-!
+**One-step invariant.** In both branches the midpoint is between
+the old endpoints. The retained old endpoint inherits its sign.
+The new endpoint's sign comes from the branch condition.
+Subtracting the new endpoints gives half the old width.
+-/
+theorem bisect_step_invariant (f : ℝ → ℝ) (interval : ℝ × ℝ)
+    (ordered : interval.1 ≤ interval.2) (left : f interval.1 ≤ 0)
+    (right : 0 ≤ f interval.2) :
+    let next := bisectStep f interval
+    interval.1 ≤ next.1 ∧ next.1 ≤ next.2 ∧ next.2 ≤ interval.2 ∧
+      f next.1 ≤ 0 ∧ 0 ≤ f next.2 ∧
+      next.2 - next.1 = (interval.2 - interval.1) / 2 := by
+  dsimp only [bisectStep]
+  split
+  · rename_i h
+    exact ⟨by linarith, by linarith, le_rfl, h, right, by ring⟩
+  · rename_i h
+    exact ⟨le_rfl, by linarith, by linarith, left, (lt_of_not_ge h).le, by ring⟩
+
+/-!
+**Iterated invariant.** Every bracket stays within the starting
+interval and preserves the endpoint signs. Its width is the
+original width multiplied by (1/2)ⁿ. Combine containment by
+transitivity and multiply the previous width by one more half.
+-/
+theorem bracket_at_invariant (f : ℝ → ℝ) (a b : ℝ)
+    (ordered : a ≤ b) (left : f a ≤ 0) (right : 0 ≤ f b) (n : ℕ) :
+    let interval := bracketAt f a b n
+    a ≤ interval.1 ∧ interval.1 ≤ interval.2 ∧ interval.2 ≤ b ∧
+      f interval.1 ≤ 0 ∧ 0 ≤ f interval.2 ∧
+      interval.2 - interval.1 = (b - a) * (1 / 2 : ℝ) ^ n := by
+  induction n with
+  | zero =>
+    dsimp [bracketAt]
+    exact ⟨le_rfl, ordered, le_rfl, left, right, by simp⟩
+  | succ n ih =>
+    dsimp only at ih ⊢
+    obtain ⟨insideLeft, sorted, insideRight, lo, hi, width⟩ := ih
+    obtain ⟨stepLeft, stepSorted, stepRight, stepLo, stepHi, stepWidth⟩ :=
+      bisect_step_invariant f (bracketAt f a b n) sorted lo hi
+    rw [bracketAt]
+    refine ⟨insideLeft.trans stepLeft, stepSorted, stepRight.trans insideRight,
+      stepLo, stepHi, ?_⟩
+    rw [stepWidth, width, pow_succ]
+    ring
+
+/-!
+**Exercise 2C.** Assume a continuous f has exactly one zero r in
+the original bracket, with the oriented endpoint signs above.
+Prove that the midpoint after n updates is within half the new
+width of r. Solution. Apply the intermediate value theorem on
+each retained interval. The resulting zero must be r by
+uniqueness. Subtract the midpoint from the endpoint bounds.
+-/
+theorem bracket_midpoint_error (f : ℝ → ℝ) (a b r : ℝ)
+    (ordered : a ≤ b) (left : f a ≤ 0) (right : 0 ≤ f b)
+    (continuous : ContinuousOn f (Set.Icc a b))
+    (unique : ∀ t ∈ Set.Icc a b, f t = 0 → t = r) (n : ℕ) :
+    let interval := bracketAt f a b n
+    |(interval.1 + interval.2) / 2 - r| ≤ (b - a) / 2 * (1 / 2 : ℝ) ^ n := by
+  obtain ⟨insideLeft, sorted, insideRight, lo, hi, width⟩ :=
+    bracket_at_invariant f a b ordered left right n
+  let interval := bracketAt f a b n
+  have subset : Set.Icc interval.1 interval.2 ⊆ Set.Icc a b := by
+    intro t ht
+    exact ⟨insideLeft.trans ht.1, ht.2.trans insideRight⟩
+  obtain ⟨t, ht, root⟩ :=
+    intermediate_value_Icc sorted (continuous.mono subset) ⟨lo, hi⟩
+  have same := unique t (subset ht) root
+  have inBracket : r ∈ Set.Icc interval.1 interval.2 := same ▸ ht
+  change interval.2 - interval.1 = _ at width
+  change |(interval.1 + interval.2) / 2 - r| ≤ _
+  rw [abs_le]
+  constructor <;> linarith only [inBracket.1, inBracket.2, width]
+
+/-!
+**Exercise 2D.** Prove that the midpoints converge to r. Solution.
+Their distances to r are nonnegative and bounded by a constant
+times (1/2)ⁿ. These powers tend to zero. Squeeze the distances
+between zero and the decaying upper bound.
+-/
+theorem bracket_midpoint_converges (f : ℝ → ℝ) (a b r : ℝ)
+    (ordered : a ≤ b) (left : f a ≤ 0) (right : 0 ≤ f b)
+    (continuous : ContinuousOn f (Set.Icc a b))
+    (unique : ∀ t ∈ Set.Icc a b, f t = 0 → t = r) :
+    Filter.Tendsto (fun n : ℕ =>
+      ((bracketAt f a b n).1 + (bracketAt f a b n).2) / 2)
+      Filter.atTop (nhds r) := by
+  apply tendsto_iff_dist_tendsto_zero.mpr
+  have decay : Filter.Tendsto (fun n : ℕ => (1 / 2 : ℝ) ^ n) Filter.atTop (nhds 0) :=
+    tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
+  have bound : Filter.Tendsto (fun n : ℕ => (b - a) / 2 * (1 / 2 : ℝ) ^ n)
+      Filter.atTop (nhds 0) := by
+    simpa using decay.const_mul ((b - a) / 2)
+  exact squeeze_zero (fun _ => dist_nonneg) (fun n => by
+    rw [Real.dist_eq]
+    exact bracket_midpoint_error f a b r ordered left right continuous unique n) bound
+
+/-!
 ## 3. Polynomial interpolation
 
 Interpolation prescribes values at nodes. For two distinct nodes a and b,
@@ -245,7 +366,7 @@ basis functions at a fixed node i. Every term with index j ≠ i vanishes.
 The remaining term is the prescribed value at i. This argument applies
 to polynomial and trigonometric cardinal bases alike.
 -/
-theorem cardinal_interpolation {I : Type} [Fintype I] [DecidableEq I]
+theorem cardinal_interpolation {I : Type*} [Fintype I] [DecidableEq I]
     (basis : I → I → ℝ) (values : I → ℝ)
     (cardinal : ∀ i j, basis j i = if j = i then 1 else 0) (i : I) :
     (∑ j, values j * basis j i) = values i := by
@@ -286,6 +407,53 @@ the nodes, extrapolation and high-degree oscillation require additional
 estimates. Chapter 4 studies an example where a uniform approximation
 claim can be certified by a handful of points.
 -/
+
+/-!
+### Constructing the Lagrange basis
+
+Suppose the real nodes xᵢ are pairwise distinct. To construct the
+basis function attached to node j, multiply one factor
+(t−xᵢ)/(xⱼ−xᵢ) for each index i other than j. The denominator
+never vanishes because distinct indices give distinct nodes.
+At t=xⱼ each factor is one. At any other node t=xₖ, the
+factor indexed by k vanishes. This constructs the cardinal
+basis assumed earlier. The empty product convention also
+handles a grid with just one node.
+-/
+def lagrangeBasis {I : Type*} [Fintype I] [DecidableEq I]
+    (nodes : I → ℝ) (j : I) (t : ℝ) : ℝ :=
+  ∏ i ∈ Finset.univ.erase j, (t - nodes i) / (nodes j - nodes i)
+
+theorem lagrange_basis_cardinal {I : Type*} [Fintype I] [DecidableEq I]
+    (nodes : I → ℝ) (distinct : Function.Injective nodes) (i j : I) :
+    lagrangeBasis nodes j (nodes i) = if j = i then 1 else 0 := by
+  by_cases same : j = i
+  · subst j
+    rw [ite_eq_left rfl]
+    unfold lagrangeBasis
+    apply Finset.prod_eq_one
+    intro k hk
+    have different := (Finset.mem_erase.mp hk).1
+    have denom : nodes i - nodes k ≠ 0 :=
+      sub_ne_zero.mpr (fun equal => different (distinct equal.symm))
+    exact div_self denom
+  · rw [ite_eq_right same]
+    unfold lagrangeBasis
+    apply Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨Ne.symm same, Finset.mem_univ _⟩)
+    simp
+
+/-!
+**Exercise 3C.** Show that the resulting Lagrange interpolant
+reproduces all the data. Solution. Apply the cardinal interpolation
+theorem with the basis just constructed. The statement applies
+to a grid of any finite size and does not assume any spacing
+between nodes beyond distinctness.
+-/
+theorem lagrange_reproduces_values {I : Type*} [Fintype I] [DecidableEq I]
+    (nodes : I → ℝ) (distinct : Function.Injective nodes) (values : I → ℝ) (i : I) :
+    (∑ j, values j * lagrangeBasis nodes j (nodes i)) = values i :=
+  cardinal_interpolation (fun j k => lagrangeBasis nodes j (nodes k))
+    values (lagrange_basis_cardinal nodes distinct) i
 
 /-!
 ## 4. Uniform approximation and Chebyshev polynomials
@@ -406,6 +574,47 @@ theorem paired_split {R : Type} [CommRing R] (z : R) (pairs : List (R × R)) :
     obtain ⟨a, b⟩ := pair
     simp only [evalPaired, List.map_cons, evalHorner, ih]
     ring
+
+/-!
+### Counting the radix-two recombinations
+
+A transform of length 2ⁿ splits into two transforms of length
+2ⁿ⁻¹. One butterfly combines a pair of outputs with their
+twiddle factor, so the top level needs one butterfly per pair
+of output nodes. For length one there is nothing to combine.
+This gives a recurrence for the number of butterfly calls.
+
+If B(n) counts calls at length 2ⁿ, then
+B(n+1)=2B(n)+2ⁿ. Multiplying by two gives the integral
+closed form 2B(n)=n·2ⁿ, including at n=0. In the induction step,
+the doubled contribution of the subproblems becomes 2n·2ⁿ
+and the top level contributes another 2·2ⁿ. This is the
+usual linearithmic operation count in the model where each
+butterfly costs a fixed number of scalar operations.
+-/
+def butterflyCount : ℕ → ℕ
+  | 0 => 0
+  | n + 1 => 2 * butterflyCount n + 2 ^ n
+
+theorem butterfly_count_exact (n : ℕ) :
+    2 * butterflyCount n = n * 2 ^ n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [butterflyCount, pow_succ]
+    calc
+      2 * (2 * butterflyCount n + 2 ^ n) =
+          2 * (2 * butterflyCount n) + 2 * 2 ^ n := by ring
+      _ = (n + 1) * (2 ^ n * 2) := by rw [ih]; ring
+
+/-!
+**Exercise 5C.** Count the butterflies at length eight.
+Solution. At each of the three levels there are four pairwise
+recombinations in total. Recursion gives twelve, agreeing with
+the closed form.
+-/
+theorem eight_site_butterflies : butterflyCount 3 = 12 := by
+  norm_num [butterflyCount]
 
 /-!
 ## 6. Differentiation and quadrature
@@ -785,6 +994,250 @@ theorem two_step_drift_bound (u : ℕ → ℝ) (r : ℝ) (inside : |r| ≤ 1)
   linarith only [sum, bounded n]
 
 /-!
+### Bounded propagation and local defects
+
+A linear multistep formula can be written as an update on a state that
+stores recent errors. For constant coefficients, its homogeneous part
+is a linear operator A. A defect dⱼ inserted at step j is propagated
+through the remaining n−1−j steps. The principle below applies to any
+real normed vector space, so the state can contain an arbitrary finite
+number of errors. The choice of state norm is part of the application.
+
+**Variation of constants.** After n steps, the state equals the
+homogeneous response to the initial error plus the sum of the
+propagated defects. For n=0 the sum is empty. Advancing one step
+applies A to each old term and inserts a new term with exponent zero.
+For an old index j<n, the new exponent n−j is one larger than
+n−1−j. This explains why the index bound is needed in the proof.
+-/
+theorem linear_defect_expansion {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (A : Module.End ℝ E) (x d : ℕ → E)
+    (step : ∀ n, x (n + 1) = A (x n) + d n) (n : ℕ) :
+    x n = (A ^ n) (x 0) + ∑ j ∈ Finset.range n, (A ^ (n - 1 - j)) (d j) := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [step n, ih, map_add, map_sum, Finset.sum_range_succ]
+    have first : A ((A ^ n) (x 0)) = (A ^ (n + 1)) (x 0) := by
+      rw [pow_succ', mul_apply_eq_comp]
+    have old :
+        (∑ j ∈ Finset.range n, A ((A ^ (n - 1 - j)) (d j))) =
+        ∑ j ∈ Finset.range n, (A ^ (n + 1 - 1 - j)) (d j) := by
+      apply Finset.sum_congr rfl
+      intro j hj
+      have index : j < n := Finset.mem_range.mp hj
+      have exponent : n + 1 - 1 - j = (n - 1 - j) + 1 := by omega
+      rw [exponent, pow_succ', mul_apply_eq_comp]
+    rw [first, old]
+    simp [add_assoc]
+
+/-!
+**Uniform stability bound.** Suppose a single number M bounds all
+homogeneous powers in the sense that applying Aⁿ to any state increases
+its norm by at most a factor M. If all defects have norm at most D,
+the state at step n has norm at most M times the initial norm plus
+nMD. To prove this, use the norm triangle inequality on the
+expansion. Bound each defect contribution by MD and count the n
+terms in the range. No trajectory-specific cancellation is needed.
+
+This separates a stability question about the powers of A from a
+consistency question about the sizes of the defects. The next exercise
+turns the finite estimate into a mesh-order bound.
+-/
+theorem linear_defect_bound {E : Type*} [SeminormedAddCommGroup E] [Module ℝ E]
+    (A : Module.End ℝ E) (x d : ℕ → E) (M D : ℝ) (nonnegative : 0 ≤ M)
+    (powerBound : ∀ k v, ‖(A ^ k) v‖ ≤ M * ‖v‖)
+    (defectBound : ∀ j, ‖d j‖ ≤ D)
+    (step : ∀ n, x (n + 1) = A (x n) + d n) (n : ℕ) :
+    ‖x n‖ ≤ M * (‖x 0‖ + (n : ℝ) * D) := by
+  rw [linear_defect_expansion A x d step n]
+  let term : ℕ → E := fun j => (A ^ (n - 1 - j)) (d j)
+  change ‖(A ^ n) (x 0) + ∑ j ∈ Finset.range n, term j‖ ≤ _
+  have each (j : ℕ) : ‖term j‖ ≤ M * D :=
+    (powerBound _ _).trans (mul_le_mul_of_nonneg_left (defectBound j) nonnegative)
+  have terms : ‖∑ j ∈ Finset.range n, term j‖ ≤ (n : ℝ) * (M * D) := by
+    calc
+      ‖∑ j ∈ Finset.range n, term j‖ ≤ ∑ j ∈ Finset.range n, ‖term j‖ :=
+        norm_sum_le _ _
+      _ ≤ ∑ _j ∈ Finset.range n, M * D := Finset.sum_le_sum (fun j _ => each j)
+      _ = (n : ℝ) * (M * D) := by simp
+  calc
+    ‖(A ^ n) (x 0) + ∑ j ∈ Finset.range n, term j‖ ≤
+        ‖(A ^ n) (x 0)‖ + ‖∑ j ∈ Finset.range n, term j‖ := norm_add_le _ _
+    _ ≤ M * ‖x 0‖ + (n : ℝ) * (M * D) := add_le_add (powerBound n _) terms
+    _ = M * (‖x 0‖ + (n : ℝ) * D) := by ring
+
+/-!
+**Exercise 11C.** Assume a local defect bound C h^(p+1), an initial
+error bound I h^p, and a final grid point with n h≤T. Derive a
+global error bound of order p. Solution. Apply the stability estimate.
+Rewrite n C h^(p+1) as (n h) C h^p. Since C and h are nonnegative,
+replace n h by T. The result is M(I+TC)h^p, with an explicit prefactor.
+-/
+theorem linear_mesh_order {E : Type*} [SeminormedAddCommGroup E] [Module ℝ E]
+    (A : Module.End ℝ E) (x d : ℕ → E) (M C I h T : ℝ) (p n : ℕ)
+    (hM : 0 ≤ M) (hC : 0 ≤ C) (mesh : 0 ≤ h) (horizon : (n : ℝ) * h ≤ T)
+    (powerBound : ∀ k v, ‖(A ^ k) v‖ ≤ M * ‖v‖)
+    (initial : ‖x 0‖ ≤ I * h ^ p)
+    (defectBound : ∀ j, ‖d j‖ ≤ C * h ^ (p + 1))
+    (step : ∀ j, x (j + 1) = A (x j) + d j) :
+    ‖x n‖ ≤ M * (I + T * C) * h ^ p := by
+  have bound := linear_defect_bound A x d M (C * h ^ (p + 1))
+    hM powerBound defectBound step n
+  have scale : 0 ≤ C * h ^ p := mul_nonneg hC (pow_nonneg mesh _)
+  have defects : (n : ℝ) * (C * h ^ (p + 1)) ≤ T * C * h ^ p := by
+    calc
+      (n : ℝ) * (C * h ^ (p + 1)) = ((n : ℝ) * h) * (C * h ^ p) := by
+        rw [pow_succ]
+        ring
+      _ ≤ T * (C * h ^ p) := mul_le_mul_of_nonneg_right horizon scale
+      _ = T * C * h ^ p := by ring
+  calc
+    ‖x n‖ ≤ M * (‖x 0‖ + (n : ℝ) * (C * h ^ (p + 1))) := bound
+    _ ≤ M * (I * h ^ p + T * C * h ^ p) :=
+      mul_le_mul_of_nonneg_left (add_le_add initial defects) hM
+    _ = M * (I + T * C) * h ^ p := by ring
+
+/-!
+**Exercise 11F.** Use the mesh-order estimate along a sequence of
+meshes tending to zero. Assume that the stability and defect
+constants are uniform across the meshes, and that the method has
+positive order. Show that the final error tends to zero.
+Solution. Write the positive order as p+1. The error norm is
+nonnegative and bounded by a fixed constant times hₖ^(p+1).
+Continuity of powers and multiplication gives a zero limit for
+the upper bound. Squeeze the error norm.
+-/
+theorem linear_mesh_converges {E : Type*} [SeminormedAddCommGroup E] [Module ℝ E]
+    (A : ℕ → Module.End ℝ E) (x d : ℕ → ℕ → E) (h : ℕ → ℝ) (count : ℕ → ℕ)
+    (M C I T : ℝ) (p : ℕ)
+    (hM : 0 ≤ M) (hC : 0 ≤ C) (mesh : ∀ k, 0 ≤ h k)
+    (small : Filter.Tendsto h Filter.atTop (nhds 0))
+    (horizon : ∀ k, (count k : ℝ) * h k ≤ T)
+    (powerBound : ∀ k j v, ‖(A k ^ j) v‖ ≤ M * ‖v‖)
+    (initial : ∀ k, ‖x k 0‖ ≤ I * (h k) ^ (p + 1))
+    (defectBound : ∀ k j, ‖d k j‖ ≤ C * (h k) ^ (p + 2))
+    (step : ∀ k j, x k (j + 1) = A k (x k j) + d k j) :
+    Filter.Tendsto (fun k => ‖x k (count k)‖) Filter.atTop (nhds 0) := by
+  have decay : Filter.Tendsto (fun k => M * (I + T * C) * h k ^ (p + 1))
+      Filter.atTop (nhds 0) := by
+    simpa using (small.pow (p + 1)).const_mul (M * (I + T * C))
+  exact squeeze_zero (fun _ => norm_nonneg _) (fun k =>
+    linear_mesh_order (A k) (x k) (d k) M C I (h k) T (p + 1) (count k)
+      hM hC (mesh k) (horizon k) (powerBound k) (initial k) (defectBound k) (step k)) decay
+
+/-!
+### A root condition in a two-step family
+
+For the recurrence studied earlier in this chapter, the characteristic
+polynomial is (z−1)(z−r). A zero-stability estimate means that one
+constant bounds every homogeneous solution at every step in terms of
+the two initial data. We measure those data by |u₀|+|u₁−u₀|. Using
+|u₀|+|u₁| instead gives an equivalent notion by the triangle inequality.
+-/
+def TwoStepZeroStable (r : ℝ) : Prop :=
+  ∃ K : ℝ, 0 ≤ K ∧
+    ∀ (u : ℕ → ℝ), (∀ n, u (n + 2) = u (n + 1) + r * (u (n + 1) - u n)) →
+      ∀ n, |u n| ≤ K * (|u 0| + |u 1 - u 0|)
+
+/-!
+**Sufficiency.** When |r|≤1 and r<1, the earlier drift estimate applies.
+Decompose uₙ as u₀ plus the drift and use the triangle inequality.
+Taking K=1+2/(1−r) bounds both coefficients on the initial data.
+The endpoint r=−1 is admissible because its root is distinct from 1.
+-/
+theorem twoStep_stable_of_roots (r : ℝ) (inside : |r| ≤ 1) (strict : r < 1) :
+    TwoStepZeroStable r := by
+  have positive : 0 < 1 - r := sub_pos.mpr strict
+  have cpos : 0 ≤ 2 / (1 - r) := div_nonneg (by norm_num) positive.le
+  refine ⟨1 + 2 / (1 - r), by linarith, ?_⟩
+  intro u step n
+  have drift := two_step_drift_bound u r inside strict step n
+  have triangle := abs_add_le (u n - u 0) (u 0)
+  rw [sub_add_cancel] at triangle
+  have rearrange : 2 * |u 1 - u 0| / (1 - r) =
+      (2 / (1 - r)) * |u 1 - u 0| := by ring
+  rw [rearrange] at drift
+  nlinarith only [triangle, drift, abs_nonneg (u 1 - u 0),
+    mul_nonneg cpos (abs_nonneg (u 0))]
+
+/-!
+**Necessity.** The repeated root r=1 admits uₙ=n. Its initial
+size is one, while uₙ eventually exceeds any proposed bound.
+If |r|>1, the sequence uₙ=rⁿ satisfies the recurrence exactly.
+Its magnitude grows without bound: for q=|r|>1, induction gives
+qⁿ≥1+n(q−1). An integer n can make the latter exceed the proposed
+bound times the fixed initial size. These two witnesses prove that
+every stable member of the family has |r|≤1 and r<1.
+-/
+theorem twoStep_root_condition (r : ℝ) :
+    TwoStepZeroStable r ↔ |r| ≤ 1 ∧ r < 1 := by
+  constructor
+  · intro stable
+    obtain ⟨K, _, bound⟩ := stable
+    have inside : |r| ≤ 1 := by
+      by_contra outside
+      have large : 1 < |r| := lt_of_not_ge outside
+      let u : ℕ → ℝ := fun n => r ^ n
+      have step (n : ℕ) : u (n + 2) = u (n + 1) + r * (u (n + 1) - u n) := by
+        simp only [u, pow_succ r (n + 1), pow_succ r n]
+        ring
+      have grows (n : ℕ) : 1 + (n : ℝ) * (|r| - 1) ≤ |r| ^ n := by
+        induction n with
+        | zero => simp
+        | succ n ih =>
+          rw [Nat.cast_succ, pow_succ]
+          have scaled := mul_le_mul_of_nonneg_right ih (abs_nonneg r)
+          have extra := mul_nonneg (Nat.cast_nonneg (α := ℝ) n) (sq_nonneg (|r| - 1))
+          nlinarith only [scaled, extra]
+      obtain ⟨n, hn⟩ := exists_nat_gt ((K * (1 + |r - 1|)) / (|r| - 1))
+      have exceeds := (div_lt_iff₀ (sub_pos.mpr large)).mp hn
+      have fixed := bound u step n
+      simp only [u, pow_zero, pow_one, abs_one, abs_pow] at fixed
+      linarith only [fixed, exceeds, grows n]
+    refine ⟨inside, lt_of_le_of_ne ((abs_le.mp inside).2) ?_⟩
+    intro repeated
+    subst r
+    let u : ℕ → ℝ := fun n => n
+    have step (n : ℕ) : u (n + 2) = u (n + 1) + 1 * (u (n + 1) - u n) := by
+      simp only [u, Nat.cast_add, Nat.cast_one, Nat.cast_ofNat]
+      ring
+    obtain ⟨n, hn⟩ := exists_nat_gt K
+    have fixed := bound u step n
+    simp [u, abs_of_nonneg (Nat.cast_nonneg (α := ℝ) n)] at fixed
+    exact (not_le_of_gt hn) fixed
+  · rintro ⟨inside, strict⟩
+    exact twoStep_stable_of_roots r inside strict
+
+/-!
+**Exercise 11D.** Apply the criterion to BDF2 on the zero differential
+equation. Its homogeneous formula is 3uₙ₊₂−4uₙ₊₁+uₙ=0.
+Solving for the next value gives this family's recurrence with
+r=1/3. The second root lies inside the unit disk, so the criterion
+gives zero stability.
+-/
+theorem bdf2_zero_stability : TwoStepZeroStable (1 / 3) := by
+  apply (twoStep_root_condition _).mpr
+  norm_num
+
+/-!
+**Exercise 11E.** Verify that BDF2 differentiates a quadratic exactly
+and find the derivative error on a cubic. In the backward
+difference, combine values at t, t−h and t−2h with coefficients
+3, −4 and 1, then divide by 2h. Expanding each cubic cancels its
+constant, quadratic-in-h and mixed terms as appropriate. The result
+is the derivative polynomial at t minus 2d h², where d is the cubic
+coefficient. On a quadratic d=0, so no error remains.
+-/
+theorem bdf2_cubic_consistency (a b c d t h : ℝ) (nonzero : h ≠ 0) :
+    (3 * cubic a b c d t - 4 * cubic a b c d (t - h) +
+      cubic a b c d (t - 2 * h)) / (2 * h) =
+      b + 2*c*t + 3*d*t^2 - 2*d*h^2 := by
+  unfold cubic
+  field_simp
+  ring
+
+/-!
 ## 12. Stiffness and absolute stability
 
 For the linear test equation, a step is absolutely stable when its
@@ -827,6 +1280,110 @@ theorem trapezoidal_stiff_example :
   norm_num
 
 /-!
+### Absolute stability of the theta family
+
+The theta family uses a fraction θ of the new derivative and a
+fraction 1−θ of the old one. On the linear test equation with
+step parameter z, solving the update gives amplification factor
+(1+(1−θ)z)/(1−θz). We write z=x+iy. The squared numerator
+and denominator magnitudes are sums of two real squares, so the
+comparison can be checked without dividing by a complex number.
+
+**Cancellation identity.** Expand both squared magnitudes and
+subtract the numerator magnitude squared from the denominator
+magnitude squared. The linear part is −2x. The quadratic part
+is (2θ−1)(x²+y²). This identity is useful because the two
+terms now have independently visible signs.
+-/
+def thetaNumeratorSq (θ x y : ℝ) : ℝ :=
+  (1 + (1 - θ) * x) ^ 2 + ((1 - θ) * y) ^ 2
+
+def thetaDenominatorSq (θ x y : ℝ) : ℝ :=
+  (1 - θ * x) ^ 2 + (θ * y) ^ 2
+
+theorem theta_squared_gap (θ x y : ℝ) :
+    thetaDenominatorSq θ x y - thetaNumeratorSq θ x y =
+      -2 * x + (2 * θ - 1) * (x ^ 2 + y ^ 2) := by
+  unfold thetaDenominatorSq thetaNumeratorSq
+  ring
+
+/-!
+**Denominator check.** For θ≥0 and x≤0, the real denominator
+component 1−θx is at least one, so the denominator magnitude
+squared is positive. Consequently comparing the squared
+magnitudes is equivalent to asking whether the absolute
+amplification factor is at most one.
+-/
+theorem theta_left_denominator_pos (θ x y : ℝ) (nonnegative : 0 ≤ θ)
+    (left : x ≤ 0) : 0 < thetaDenominatorSq θ x y := by
+  have product := mul_nonpos_of_nonneg_of_nonpos nonnegative left
+  have realPart : 0 < 1 - θ * x := by linarith
+  unfold thetaDenominatorSq
+  exact add_pos_of_pos_of_nonneg (pow_pos realPart _) (sq_nonneg _)
+
+/-!
+**Half-plane criterion.** The theta method is absolutely stable on
+the closed left half-plane precisely when θ≥1/2, in the usual
+parameter range 0≤θ≤1. For sufficiency, both terms in the gap
+are nonnegative when θ≥1/2 and x≤0. For necessity, test z=i.
+At this point the linear term in the gap vanishes and the
+quadratic part is exactly 2θ−1. The proof states the squared
+comparison, which by the denominator lemma gives the usual
+amplification criterion for admissible θ.
+-/
+theorem theta_half_plane_criterion (θ : ℝ) :
+    (∀ x y : ℝ, x ≤ 0 → thetaNumeratorSq θ x y ≤ thetaDenominatorSq θ x y) ↔
+      1 / 2 ≤ θ := by
+  constructor
+  · intro stable
+    have test := stable 0 1 le_rfl
+    have gap := theta_squared_gap θ 0 1
+    norm_num at gap
+    linarith only [test, gap]
+  · intro threshold x y left
+    apply sub_nonneg.mp
+    rw [theta_squared_gap]
+    exact add_nonneg (by linarith)
+      (mul_nonneg (by linarith) (add_nonneg (sq_nonneg x) (sq_nonneg y)))
+
+/-!
+**Exercise 12C.** Show that integrating an affine derivative from
+time zero to h is exact for every initial slope and slope change
+only when θ=1/2. Solution. The exact increment for derivative
+a+bt is ha+bh²/2. The theta rule gives ha+θbh². Testing b=1
+and h=1 forces θ=1/2. Substitution then gives equality for all
+inputs.
+-/
+theorem theta_affine_exact_iff (θ : ℝ) :
+    (∀ a b h : ℝ, h * ((1 - θ) * a + θ * (a + b * h)) =
+      h * a + b * h ^ 2 / 2) ↔ θ = 1 / 2 := by
+  constructor
+  · intro exactRule
+    have test := exactRule 0 1 1
+    norm_num at test
+    exact test
+  · rintro rfl a b h
+    ring
+
+/-!
+**Exercise 12D.** Prove that no theta rule integrates both affine
+and quadratic derivatives exactly for every step length. Solution.
+Affine exactness forces θ=1/2. For derivative t² over the unit
+interval the corresponding theta increment is one half, whereas
+the exact integral is one third. This is an order restriction for
+the theta family.
+-/
+theorem theta_affine_and_quadratic_impossible (θ : ℝ)
+    (affine : ∀ a b h : ℝ, h * ((1 - θ) * a + θ * (a + b * h)) =
+      h * a + b * h ^ 2 / 2) :
+    ¬ (∀ h : ℝ, h * (θ * h ^ 2) = h ^ 3 / 3) := by
+  intro quadratic
+  have value := (theta_affine_exact_iff θ).mp affine
+  have test := quadratic 1
+  rw [value] at test
+  norm_num at test
+
+/-!
 ## References and further study
 
 - Nicholas J. Higham, *Accuracy and Stability of Numerical Algorithms*,
@@ -842,14 +1399,19 @@ theorem trapezoidal_stiff_example :
   *Solving Ordinary Differential Equations II: Stiff and Differential-Algebraic Problems*.
   See its treatment of stiffness and stability regions.
 
-The formal development in this edition covers the stated rounding
-model, interval certificates, interpolation identities, a uniform
-approximation problem, Fourier recombination, polynomial quadrature,
-and scalar or low-dimensional error models for matrix and time-stepping
-algorithms. Further topics include a full floating-point format,
-general polynomial convergence and the Runge phenomenon, the complexity
-of the full FFT, smooth-function quadrature error estimates, general
-eigensolvers, and the general Dahlquist equivalence and barrier theorems.
+The formal development includes convergence of exact bisection,
+Lagrange reproduction on arbitrary finite grids, the radix-two
+butterfly count, and a convergence estimate from uniform bounds on
+linear state-transition powers and local defects. It also checks
+the root condition for a two-step family, BDF2 consistency on cubics,
+and the half-plane stability and order restriction of theta methods.
+
+The general Runge phenomenon, whole-program floating-point error
+analysis, smooth-function quadrature error estimates, general
+eigensolvers, and the general Dahlquist equivalence and barrier
+theorems require additional development. In particular, the
+two-step root criterion and the theta-family order restriction are
+specialized results.
 -/
 
 end

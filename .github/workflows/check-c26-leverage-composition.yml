@@ -1,0 +1,39 @@
+name: Check C26 leverage composition
+on:
+  pull_request:
+    paths:
+      - 'curriculum/06-research/C26/Lean/C26LeverageComposition.lean'
+      - '.github/workflows/check-c26-leverage-composition.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'curriculum/06-research/C26/Lean/C26LeverageComposition.lean'
+      - '.github/workflows/check-c26-leverage-composition.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          use-mathlib-cache: false
+      - name: Check proofs and dependencies
+        shell: bash
+        run: |
+          set -o pipefail
+          lean curriculum/06-research/C26/Lean/C26LeverageComposition.lean | tee /tmp/axioms.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          text = Path('/tmp/axioms.txt').read_text()
+          reports = re.findall(r"'C26\.LeverageComposition\.[^']+' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", text)
+          if len(reports) != 6:
+              raise SystemExit('Expected six axiom reports')
+          for report in reports:
+              if set(filter(None, map(str.strip, report.split(',')))) - {'propext', 'Classical.choice', 'Quot.sound'}:
+                  raise SystemExit('Unexpected axioms: ' + report)
+          PY

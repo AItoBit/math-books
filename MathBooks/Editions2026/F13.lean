@@ -87,6 +87,83 @@ theorem compose {Γ : List Formula} {p q r : Formula}
   exact .apply (weaken k emb) (.apply (weaken h emb) (.assumption (List.mem_cons_self ..)))
 theorem sound_closed {p : Formula} (h : Proof [] p) (v : Nat → Prop) :
     truth v p := sound h v (by simp)
+/-!
+## 5. Kripke semantics for implication
+
+A world records the evidence currently available. We model worlds by natural numbers, with larger numbers representing extensions. An atomic valuation is persistent when any truth at one world remains true at each extension. To force an implication at a world, require that at every extension forcing its premise implies forcing its conclusion.
+
+Forcing is persistent. Prove this by cases on the formula. The atom case uses the persistent valuation, bottom has no witnesses, and implication uses transitivity of the world order. This persistence is the point that makes implication introduction sound. When testing the implication at a later world, transport the original context to that world and add the premise. For implication elimination, use the implication at the current world, which is an extension of itself.
+-/
+def forces (V : Nat → Nat → Prop) (w : Nat) : Formula → Prop
+  | .atom n => V w n
+  | .bottom => False
+  | .impl a b => ∀ v, w ≤ v → forces V v a → forces V v b
+
+theorem forcing_persists {V : Nat → Nat → Prop}
+    (mono : ∀ {w v n}, w ≤ v → V w n → V v n)
+    {w v : Nat} (h : w ≤ v) (p : Formula) :
+    forces V w p → forces V v p := by
+  cases p with
+  | atom n => exact mono h
+  | bottom => exact id
+  | impl a b =>
+    intro hw x hvx hx
+    exact hw x (Nat.le_trans h hvx) hx
+
+theorem kripke_sound {Γ : List Formula} {p : Formula} (d : Proof Γ p)
+    {V : Nat → Nat → Prop} (mono : ∀ {w v n}, w ≤ v → V w n → V v n)
+    (w : Nat) (hw : ∀ a ∈ Γ, forces V w a) : forces V w p := by
+  induction d generalizing w with
+  | assumption hp => exact hw _ hp
+  | intro d ih =>
+    intro v hle ha
+    apply ih
+    intro b hb
+    rcases List.mem_cons.mp hb with rfl | hb
+    · exact ha
+    · exact forcing_persists (V := V) (fun {w v n} => @mono w v n) hle b (hw b hb)
+  | apply d e ih₁ ih₂ => exact ih₁ w hw w (Nat.le_refl w) (ih₂ w hw)
+
+/-!
+## 6. Separating classical validity and derivability
+
+Peirce's law is the formula (((p implies q) implies p) implies p). A classical case split on p proves it. To refute derivability in our calculus, let atom zero be false at world zero and true from world one onward. Let atom one be false everywhere.
+
+The implication p implies q fails at every world, since one can always move to a positive world where p holds and q fails. Thus (p implies q) implies p holds at world zero. Because p itself fails there, Peirce's law fails at world zero. Soundness rules out a closed derivation in this calculus.
+
+**Exercise 6.1.** Suppose p is false in the classical interpretation and the antecedent of Peirce's law holds. Prove q follows whenever p is assumed by eliminating the contradiction, then apply the antecedent to that implication. The result is a proof of p under the original assumptions.
+-/
+def peirce : Formula :=
+  .impl (.impl (.impl (.atom 0) (.atom 1)) (.atom 0)) (.atom 0)
+
+def sampleValuation (w n : Nat) : Prop := 0 < w ∧ n = 0
+
+theorem sample_mono {w v n : Nat} (h : w ≤ v) :
+    sampleValuation w n → sampleValuation v n :=
+  fun hw => ⟨Nat.lt_of_lt_of_le hw.1 h, hw.2⟩
+
+theorem peirce_countermodel : ¬ forces sampleValuation 0 peirce := by
+  intro valid
+  apply Nat.lt_irrefl 0
+  have antecedent :
+      forces sampleValuation 0 (.impl (.impl (.atom 0) (.atom 1)) (.atom 0)) := by
+    intro v _ h
+    have impossible := h (v+1) (by omega) (show sampleValuation (v+1) 0 from
+      ⟨Nat.zero_lt_succ v, rfl⟩)
+    exact False.elim (Nat.one_ne_zero impossible.2)
+  exact (valid 0 (Nat.le_refl 0) antecedent).1
+
+theorem peirce_not_derivable : ¬ Proof [] peirce := by
+  intro h
+  exact peirce_countermodel (kripke_sound h (V := sampleValuation) (fun {w v n} => @sample_mono w v n) 0 (by simp))
+
+theorem peirce_classically_valid (v : Nat → Prop) : truth v peirce := by
+  classical
+  intro h
+  by_cases hp : v 0
+  · exact hp
+  · exact h (fun p => False.elim (hp p))
+
 end EditionF13
 
 /-!

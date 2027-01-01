@@ -4,11 +4,11 @@
   "target_pdf_pages": 400,
   "pdf_pages": 16,
   "chapters": 30,
-  "checked_declarations": 42,
+  "checked_declarations": 44,
   "sha256": {
-    "N37.lean": "7bc9ba069cbce44e0fa6fc28e8bdaf8e6f6821cff4503c3f74a1a035bcd39cb3",
-    "N37.pdf": "a852b118d7ed7485b7c487f229e9ba29dcbe0dbea3de5bc9a36ec9e49640341b",
-    "N37.epub": "7a399dbba4b4d922f35946d425254279cd390453d0ca9f420ee69fdb103486d8",
-    "N37.html": "97316e6694dd5a5f500baaf6d4813739250993cd75be69084add9014ebc9df75"
+    "N37.lean": "d749a84b4fb8a4a240a88c8c1f2d2a55f47369adea915692f5e5a994b7b4e758",
+    "N37.pdf": "76d7f5fc0517e9d5f3ac3e92bdf694a934abc6fd18d26ce0fc14b5d90bfdd2c4",
+    "N37.epub": "72b0e11f638f5437f3052afc10c4a772710c21a212df4fa692a63528b20c4434",
+    "N37.html": "afefd8e91aa7f295873de3ad483cf0420ece96d5f39944842ef6b55f86793a64"
   }
 }

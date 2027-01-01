@@ -39,8 +39,10 @@
 | N37.stft_window_smul | [L593](N37.lean#L593) |
 | N37.frequency_shift_compose | [L614](N37.lean#L614) |
 | N37.stft_twice | [L618](N37.lean#L618) |
-| N37.stft_dft | [L640](N37.lean#L640) |
-| N37.stft_shift | [L644](N37.lean#L644) |
-| N37.stft_tendsto | [L668](N37.lean#L668) |
-| N37.two_point_coefficients | [L696](N37.lean#L696) |
-| N37.alternating_frequency | [L706](N37.lean#L706) |
+| N37.stft_dft | [L658](N37.lean#L658) |
+| N37.stft_shift | [L662](N37.lean#L662) |
+| N37.stft_joint_shift | [L670](N37.lean#L670) |
+| N37.stft_modulate_joint_shift | [L682](N37.lean#L682) |
+| N37.stft_tendsto | [L704](N37.lean#L704) |
+| N37.two_point_coefficients | [L732](N37.lean#L732) |
+| N37.alternating_frequency | [L742](N37.lean#L742) |

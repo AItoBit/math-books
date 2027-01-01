@@ -2,7 +2,7 @@
 
 [PDF](N45.pdf) · [EPUB](N45.epub) · [Verso source](N45.lean) · [HTML](N45.html) · [Proof index](proofs.md)
 
-English research study draft with 8 chapters, 9 checked declarations and 10 PDF pages. Commutants, projections and maximal abelian criteria The catalogue target is 400 pages. Independent review remains open.
+English research study draft with 9 chapters, 10 checked declarations and 11 PDF pages. The catalogue target is 400 pages. Symmetry of commutant inclusions is developed. General classification remains pending.
 
 ## Rebuild
 

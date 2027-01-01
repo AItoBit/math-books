@@ -186,4 +186,15 @@ of general simple or noncommutative C⋆-algebras requires
 additional material on ideals, traces and invariants.
 -/
 
+/-!
+# 11. Norm preservation
+
+The Gelfand transform preserves distance. Taking the second
+point to be zero gives preservation of the norm.
+
+Exercise 11. Deduce the norm identity from the distance identity.
+-/
+theorem gelfand_norm (a : B) : ‖gelfandTransform ℂ B a‖ = ‖a‖ := by
+  simpa using gelfand_distance a 0
+
 end N44

@@ -57,6 +57,8 @@ Projection membership</a></li>
 <li><a href="#a-maximal-abelian-criterion" id="toc-a-maximal-abelian-criterion">7. A maximal abelian
 criterion</a></li>
 <li><a href="#scope" id="toc-scope">8. Scope</a></li>
+<li><a href="#symmetry-of-commutation-between-algebras" id="toc-symmetry-of-commutation-between-algebras">9. Symmetry of
+commutation between algebras</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.VonNeumannAlgebra.Basic
@@ -167,6 +169,23 @@ original one and must lie in its commutant.</p>
 classification of factors and rigidity of embeddings require additional
 notions of trace, type and representation. They remain open in this
 study edition.</p>
-<pre class="lean"><code>end N45</code></pre>
+<h1 id="symmetry-of-commutation-between-algebras">9. Symmetry of
+commutation between algebras</h1>
+<p>If every element of one algebra commutes with the second, then the
+same commutation relation holds in the reverse order. The equivalence is
+useful when comparing inclusions.</p>
+<p>Exercise 9. Prove the symmetric inclusion criterion.</p>
+<pre class="lean"><code>theorem commutant_inclusion_symm : S ≤ T.commutant ↔ T ≤ S.commutant := by
+  constructor
+  · intro h z hz
+    apply (VonNeumannAlgebra.mem_commutant_iff).2
+    intro g hg
+    exact ((VonNeumannAlgebra.mem_commutant_iff.mp (h hg)) z hz).symm
+  · intro h z hz
+    apply (VonNeumannAlgebra.mem_commutant_iff).2
+    intro g hg
+    exact ((VonNeumannAlgebra.mem_commutant_iff.mp (h hg)) z hz).symm
+
+end N45</code></pre>
 </body>
 </html>

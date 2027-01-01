@@ -5,6 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
@@ -305,5 +306,70 @@ theorem radius_order (k l : ℝ) (hk : 0 < k) (hkl : k ≤ l) :
   have ht := Real.sqrt_pos.2 (lt_of_lt_of_le hk hkl)
   exact div_le_div_of_nonneg_left (le_of_lt Real.pi_pos) hs
     (Real.sqrt_le_sqrt hkl)
+
+
+/-!
+# 15. From a derivative sign to a comparison
+
+Suppose the first field experiences at least as much curvature as
+the second. On an interval where both fields are nonnegative, the
+Wronskian is nondecreasing. Its initial value is zero when both
+fields vanish at the origin. The mean value theorem turns the local
+derivative identity into a bound throughout the interval.
+
+Exercise 15. Prove nonnegativity of the Wronskian on the interval.
+-/
+theorem wronskian_nonneg (j v p w : ℝ → ℝ) (k l R : ℝ)
+    (hj : ∀ x, HasDerivAt j (v x) x)
+    (hv : ∀ x, HasDerivAt v (-k*j x) x)
+    (hp : ∀ x, HasDerivAt p (w x) x)
+    (hw : ∀ x, HasDerivAt w (-l*p x) x)
+    (hkl : l ≤ k) (hR : 0 ≤ R) (hj0 : j 0 = 0) (hp0 : p 0 = 0)
+    (hjpos : ∀ x ∈ Set.Icc 0 R, 0 ≤ j x)
+    (hppos : ∀ x ∈ Set.Icc 0 R, 0 ≤ p x) :
+    ∀ x ∈ Set.Icc 0 R, 0 ≤ wronskian (j x) (v x) (p x) (w x) := by
+  let W := fun x => wronskian (j x) (v x) (p x) (w x)
+  have hd (x : ℝ) : HasDerivAt W ((k-l)*j x*p x) x :=
+    wronskian_deriv j v p w k l x (hj x) (hv x) (hp x) (hw x)
+  have hm : MonotoneOn W (Set.Icc 0 R) := by
+    apply monotoneOn_of_deriv_nonneg (convex_Icc 0 R)
+    · exact fun x _ => (hd x).continuousAt.continuousWithinAt
+    · exact fun x _ => (hd x).differentiableAt.differentiableWithinAt
+    · intro x hx
+      rw [(hd x).deriv]
+      have hx' : x ∈ Set.Icc 0 R := interior_subset hx
+      exact mul_nonneg (mul_nonneg (sub_nonneg.mpr hkl) (hjpos x hx')) (hppos x hx')
+  intro x hx
+  have hw0 : W 0 = 0 := by simp [W, wronskian, hj0, hp0]
+  have h := hm (show (0 : ℝ) ∈ Set.Icc 0 R from ⟨le_rfl, hR⟩) hx hx.1
+  rw [hw0] at h
+  exact h
+
+/-!
+# 16. Ordering radial ratios
+
+Where the denominator stays positive, the ratio of the two fields
+has derivative of the opposite sign to the Wronskian. Its monotonicity
+holds on any interval avoiding the origin. No limiting value of the
+ratio at zero is needed for this statement.
+
+Exercise 16. Compare the ratios at two positive radii.
+-/
+theorem ratio_antitone (j v p w : ℝ → ℝ) (R : ℝ)
+    (hj : ∀ x, HasDerivAt j (v x) x)
+    (hp : ∀ x, HasDerivAt p (w x) x)
+    (hppos : ∀ x ∈ Set.Ioc 0 R, 0 < p x)
+    (hW : ∀ x ∈ Set.Ioc 0 R, 0 ≤ wronskian (j x) (v x) (p x) (w x)) :
+    AntitoneOn (fun x => j x / p x) (Set.Ioc 0 R) := by
+  apply antitoneOn_of_deriv_nonpos (convex_Ioc 0 R)
+  · intro x hx
+    exact (ratio_deriv j v p w x (hj x) (hp x) (ne_of_gt (hppos x hx))).continuousAt.continuousWithinAt
+  · intro x hx
+    have hx' : x ∈ Set.Ioc 0 R := interior_subset hx
+    exact (ratio_deriv j v p w x (hj x) (hp x) (ne_of_gt (hppos x hx'))).differentiableAt.differentiableWithinAt
+  · intro x hx
+    have hx' : x ∈ Set.Ioc 0 R := interior_subset hx
+    rw [(ratio_deriv j v p w x (hj x) (hp x) (ne_of_gt (hppos x hx'))).deriv]
+    exact ratio_sign (j x) (v x) (p x) (w x) (hW x hx')
 
 end G41

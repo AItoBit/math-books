@@ -173,6 +173,7 @@ theorem sphere_defect (t : Counts) (ds : List Int)
     (hc : ClosedIncidence t) (hv : (ds.length : Int) = t.vertices)
     (hd : sum ds = 2*t.edges) (hs : chi t = 2) : defects ds = 12 := by
   rw [gauss_bonnet t ds hc hv hd, hs]
+  rfl
 theorem exercise_sphere : defects [3,3,3,3] = 12 := exercise_defect
 
 /-!

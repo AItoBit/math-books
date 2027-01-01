@@ -1,0 +1,7 @@
+Checked declarations: 5
+Source SHA256: 8ced9b9698236ca23ac294d62db41544149c1df4f2b8921659172c686c6e0102
+'A29.power_degree' depends on axioms: [propext]
+'A29.product_power_degree' depends on axioms: [propext]
+'A29.word_append' depends on axioms: [propext]
+'A29.word_cons' does not depend on any axioms
+'A29.degree_word' depends on axioms: [propext]

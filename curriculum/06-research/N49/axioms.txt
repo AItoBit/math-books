@@ -1,0 +1,10 @@
+Checked declarations: 8
+Source SHA256: 1ada1f4319522dd82ed8330a6ac1fec6f909e5167f453e15062b8df18f32a61d
+'N49.self' depends on axioms: [propext]
+'N49.antisymmetric' depends on axioms: [propext]
+'N49.add_left' depends on axioms: [propext]
+'N49.add_right' depends on axioms: [propext]
+'N49.leibniz' depends on axioms: [propext]
+'N49.leibniz_left' depends on axioms: [propext]
+'N49.jacobi' depends on axioms: [propext]
+'N49.zero_iff_commute' depends on axioms: [propext]

@@ -348,4 +348,31 @@ theorem constant_sum {X : Type} (f : X → X) (a : ℝ) (n : ℕ) (x : X) :
     orbitSum f (fun _ => a) n x = n*a := by
   simp [orbitSum]
 
+/-!
+# 17. Vanishing difference of cohomologous averages
+
+For a bounded transfer function, the difference between the
+averages of two cohomologous observables tends to zero at each
+point. This follows by reducing the difference to the average
+of a coboundary.
+
+Exercise 17. Prove convergence of the difference.
+
+Solution. Expand the average of the sum and cancel the original
+observable. The bounded-coboundary limit then applies.
+-/
+theorem cohomologous_average_difference {X : Type} (f : X → X)
+    (φ ψ : X → ℝ) (M : ℝ) (h : ∀ x, |ψ x| ≤ M) (x : X) :
+    Filter.Tendsto
+      (fun n => average f (fun y => φ y + coboundary f ψ y) n x -
+        average f φ n x) Filter.atTop (nhds 0) := by
+  have he : (fun n => average f (fun y => φ y + coboundary f ψ y) n x -
+        average f φ n x) = (fun n => average f (coboundary f ψ) n x) := by
+    funext n
+    unfold average
+    rw [sum_add]
+    ring
+  rw [he]
+  exact coboundary_tendsto f ψ M h x
+
 end N42

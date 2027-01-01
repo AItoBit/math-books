@@ -1,0 +1,14 @@
+{
+  "code": "N49",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 8,
+  "sha256": {
+    "N49.lean": "1ada1f4319522dd82ed8330a6ac1fec6f909e5167f453e15062b8df18f32a61d",
+    "N49.pdf": "5f995b9e38f1eeb56de8021b30a17506e556c5516a145ac58b6c49440a4c2ef7",
+    "N49.epub": "4e7a5dbd7c42dba7906e674d9b16870dfaa06a5e8a48707ded6106f22eb9534d",
+    "N49.html": "501ba8fe164289eff7bd7a0cc866c6e398cf5096d0c912413b7ce505d69b7761"
+  }
+}

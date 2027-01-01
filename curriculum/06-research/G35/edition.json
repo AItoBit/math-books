@@ -1,0 +1,14 @@
+{
+  "code": "G35",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 5,
+  "sha256": {
+    "G35.lean": "99a9c3e84d9007c4d72e2c92c885212f1de68615772a30acc09d5e47950df209",
+    "G35.pdf": "56502eaaed6a399420ee281d4fdeb4eb2434445bfaabc54ccde92d3a16535276",
+    "G35.epub": "717edde0e67c1c26893add2055aea6506703dd01e58ea892740bd60e5e6baae8",
+    "G35.html": "a1e1bcd5c4bf8afd055a44c45cf879bb015c43ffb53f8ff947eaeb26166ca272"
+  }
+}

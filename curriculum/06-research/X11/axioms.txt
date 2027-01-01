@@ -1,0 +1,10 @@
+Checked declarations: 8
+Source SHA256: fab2dd3f705db06d321c723e05633cfeb47215621e307a15365bd245c8c48f6b
+'X11.difference_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X11.difference_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X11.difference_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X11.energy_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X11.edge_le_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X11.energy_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X11.energy_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X11.energy_scale' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,14 @@
+{
+  "code": "X11",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 8,
+  "sha256": {
+    "X11.lean": "fab2dd3f705db06d321c723e05633cfeb47215621e307a15365bd245c8c48f6b",
+    "X11.pdf": "950a92ab2fb3299d47e10758ded437b87cadf3fabc44c628d1fb3b4d835b0d16",
+    "X11.epub": "3a2cd7eda8756456de65d6a16193394fef56349bbc0a14846da80dbb3c925a02",
+    "X11.html": "5227321d61d0521a626fe994fbdc5a889bb73671ac37931fd572a5a2f232e28b"
+  }
+}

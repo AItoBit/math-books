@@ -1,0 +1,21 @@
+Checked declarations: 19
+Source SHA256: 4e514980f6adb994d96f633db506fbd2a6242d7f7445d5cc7d0abb3f376735fb
+'P13.exercise_mass' does not depend on any axioms
+'P13.exercise_jump' depends on axioms: [propext]
+'P13.blocked' depends on axioms: [propext]
+'P13.empty_stays' depends on axioms: [propext]
+'P13.jump_mass' depends on axioms: [propext]
+'P13.exercise_conserve' depends on axioms: [propext]
+'P13.left_balance' depends on axioms: [propext]
+'P13.right_balance' depends on axioms: [propext]
+'P13.exercise_current' depends on axioms: [propext]
+'P13.exercise_total' does not depend on any axioms
+'P13.total_append' depends on axioms: [propext, Quot.sound]
+'P13.front_mass' depends on axioms: [propext, Quot.sound]
+'P13.context_mass' depends on axioms: [propext, Quot.sound]
+'P13.exercise_slope' does not depend on any axioms
+'P13.height_total' depends on axioms: [propext, Quot.sound]
+'P13.jump_height' depends on axioms: [propext, Quot.sound]
+'P13.exercise_height' depends on axioms: [propext]
+'P13.evolve_mass' does not depend on any axioms
+'P13.exercise_evolve' does not depend on any axioms

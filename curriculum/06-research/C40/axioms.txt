@@ -1,0 +1,23 @@
+Checked declarations: 21
+Source SHA256: 5d7d1aeec93417fd3269e47cbf76a269f9a707024b8063e92b6051b3edd0b13f
+'C40.exercise_exterior' does not depend on any axioms
+'C40.exterior_radius' depends on axioms: [propext, Quot.sound]
+'C40.angular_lower' does not depend on any axioms
+'C40.exercise_angular' does not depend on any axioms
+'C40.exterior_mass' depends on axioms: [propext, Quot.sound]
+'C40.scaled_exterior' depends on axioms: [propext, Quot.sound]
+'C40.exercise_scaled' does not depend on any axioms
+'C40.angular_radius' does not depend on any axioms
+'C40.exercise_radius' does not depend on any axioms
+'C40.radial_positive' depends on axioms: [propext, Quot.sound]
+'C40.exercise_radial' depends on axioms: [propext, Quot.sound]
+'C40.horizon_positive' depends on axioms: [propext, Quot.sound]
+'C40.exercise_horizon' depends on axioms: [propext, Quot.sound]
+'C40.numerator_positive' depends on axioms: [propext, Quot.sound]
+'C40.exercise_numerator' does not depend on any axioms
+'C40.numerator_horizon' depends on axioms: [propext]
+'C40.exercise_horizon_zero' depends on axioms: [propext]
+'C40.angular_mono' does not depend on any axioms
+'C40.numerator_mono' does not depend on any axioms
+'C40.exercise_modes' does not depend on any axioms
+'C40.exercise_positive' depends on axioms: [propext, Quot.sound]

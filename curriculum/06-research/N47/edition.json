@@ -1,0 +1,14 @@
+{
+  "code": "N47",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 19,
+  "sha256": {
+    "N47.lean": "c945661ef6621a4f60ea1300ad0429397fd2ee98becf3f57191ea22d20be5141",
+    "N47.pdf": "5b1173310aa9bcd590b38cf61b3318152abb76d0ce9d85a86ea6d6555528906e",
+    "N47.epub": "2359215e72eb12f97a052151a4bde51bca180b13e5ec5eb8a00b45056d7b19ba",
+    "N47.html": "460ef95389ed9cdcdb395bdf9849129c0aa4d05067d0dd64d7d61b9bf3b1a391"
+  }
+}

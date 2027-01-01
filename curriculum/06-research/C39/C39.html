@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Quantum Many-Body Systems</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Quantum Many-Body Systems</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#quantum-many-body-systems" id="toc-quantum-many-body-systems">Quantum Many-Body Systems</a></li>
+<li><a href="#occupation-states" id="toc-occupation-states">1.
+Occupation states</a></li>
+<li><a href="#first-mode-creation" id="toc-first-mode-creation">2.
+First-mode creation</a></li>
+<li><a href="#second-mode-creation" id="toc-second-mode-creation">3.
+Second-mode creation</a></li>
+<li><a href="#pauli-exclusion" id="toc-pauli-exclusion">4. Pauli
+exclusion</a></li>
+<li><a href="#anticommuting-creation-operators" id="toc-anticommuting-creation-operators">5. Anticommuting creation
+operators</a></li>
+<li><a href="#same-mode-anticommutators" id="toc-same-mode-anticommutators">6. Same-mode anticommutators</a></li>
+<li><a href="#mixed-anticommutators" id="toc-mixed-anticommutators">7.
+Mixed anticommutators</a></li>
+<li><a href="#number-operators" id="toc-number-operators">8. Number
+operators</a></li>
+<li><a href="#projections" id="toc-projections">9. Projections</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace C39</code></pre>
+<h1 id="quantum-many-body-systems">Quantum Many-Body Systems</h1>
+<p>Research study draft · 2026</p>
+<p>Two fermionic modes give a finite model of antisymmetric occupation
+states. A sign depending on the first occupation makes creation
+operators for different modes anticommute. This draft proves the
+two-mode algebra. Many-body limits, interactions and spectral theory
+require further development.</p>
+<h1 id="occupation-states">1. Occupation states</h1>
+<p>Each mode is either empty or occupied. A state assigns an integer
+coefficient to each of the four occupation patterns.</p>
+<p>Exercise 1. The vacuum has coefficient one at the empty pattern.</p>
+<pre class="lean"><code>abbrev Occupation := Bool × Bool
+abbrev State := Occupation → Int
+def vacuum : State := fun p =&gt; if p = (false,false) then 1 else 0
+def plus (u v : State) : State := fun p =&gt; u p + v p
+def neg (u : State) : State := fun p =&gt; -u p
+def zero : State := fun _ =&gt; 0
+theorem exercise_vacuum : vacuum (false,false) = 1 := by decide</code></pre>
+<h1 id="first-mode-creation">2. First-mode creation</h1>
+<p>Creation in the first mode is zero on output patterns where that mode
+is empty. Otherwise the coefficient comes from the pattern with the
+first mode empty.</p>
+<p>Exercise 2. Create the first particle in the vacuum.</p>
+<pre class="lean"><code>def create0 (u : State) : State := fun p =&gt;
+  if p.1 then u (false,p.2) else 0
+def annihilate0 (u : State) : State := fun p =&gt;
+  if p.1 then 0 else u (true,p.2)
+theorem exercise_create0 : create0 vacuum (true,false) = 1 := by decide
+theorem create0_blocked (u : State) (b : Bool) : create0 u (false,b) = 0 := rfl
+theorem annihilate0_blocked (u : State) (b : Bool) :
+    annihilate0 u (true,b) = 0 := rfl</code></pre>
+<h1 id="second-mode-creation">3. Second-mode creation</h1>
+<p>The sign of a second-mode operation changes when the first mode is
+occupied. This sign records the ordering of the modes.</p>
+<p>Exercise 3. Create the second particle after the first.</p>
+<pre class="lean"><code>def sign0 (a : Bool) (x : Int) : Int := if a then -x else x
+def create1 (u : State) : State := fun p =&gt;
+  if p.2 then sign0 p.1 (u (p.1,false)) else 0
+def annihilate1 (u : State) : State := fun p =&gt;
+  if p.2 then 0 else sign0 p.1 (u (p.1,true))
+theorem exercise_sign : create1 (create0 vacuum) (true,true) = -1 := by decide
+theorem exercise_other_order : create0 (create1 vacuum) (true,true) = 1 := by decide</code></pre>
+<h1 id="pauli-exclusion">4. Pauli exclusion</h1>
+<p>Applying creation or annihilation twice in the same mode gives zero.
+This encodes the binary occupation restriction.</p>
+<p>Exercise 4. Create twice in the first mode.</p>
+<pre class="lean"><code>theorem create0_square (u : State) : create0 (create0 u) = zero := by
+  funext p
+  cases p with
+  | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; rfl
+theorem create1_square (u : State) : create1 (create1 u) = zero := by
+  funext p
+  cases p with
+  | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; rfl
+theorem annihilate0_square (u : State) : annihilate0 (annihilate0 u) = zero := by
+  funext p
+  cases p with
+  | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; rfl</code></pre>
+<h1 id="anticommuting-creation-operators">5. Anticommuting creation
+operators</h1>
+<p>Changing the order of creation reverses the sign. The identity holds
+for every coefficient sequence.</p>
+<p>Exercise 5. Check the anticommutator on the vacuum.</p>
+<pre class="lean"><code>theorem creation_anticommute (u : State) :
+    plus (create0 (create1 u)) (create1 (create0 u)) = zero := by
+  funext p
+  cases p with
+  | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; simp [plus, create0, create1, sign0, zero] &lt;;&gt; omega
+theorem exercise_anticommute :
+    plus (create0 (create1 vacuum)) (create1 (create0 vacuum)) (true,true) = 0 := by
+  exact congrFun (creation_anticommute vacuum) _</code></pre>
+<h1 id="same-mode-anticommutators">6. Same-mode anticommutators</h1>
+<p>Creation followed by annihilation, plus the reverse order, acts as
+the identity in the same mode.</p>
+<p>Exercise 6. Check the first-mode relation.</p>
+<pre class="lean"><code>theorem car0 (u : State) : plus (annihilate0 (create0 u)) (create0 (annihilate0 u)) = u := by
+  funext p
+  cases p with
+  | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; simp [plus, annihilate0, create0]
+theorem car1 (u : State) : plus (annihilate1 (create1 u)) (create1 (annihilate1 u)) = u := by
+  funext p
+  cases p with
+  | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; simp [plus, annihilate1, create1, sign0]
+theorem exercise_car (u : State) (p : Occupation) :
+    plus (annihilate0 (create0 u)) (create0 (annihilate0 u)) p = u p :=
+  congrFun (car0 u) p</code></pre>
+<h1 id="mixed-anticommutators">7. Mixed anticommutators</h1>
+<p>Operators belonging to different modes anticommute, including a
+creation operator paired with an annihilation operator.</p>
+<p>Exercise 7. Check the mixed relation.</p>
+<pre class="lean"><code>theorem mixed_car (u : State) :
+    plus (annihilate0 (create1 u)) (create1 (annihilate0 u)) = zero := by
+  funext p
+  cases p with
+  | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; simp [plus, annihilate0, create1, sign0, zero] &lt;;&gt; omega
+theorem mixed_car_reverse (u : State) :
+    plus (annihilate1 (create0 u)) (create0 (annihilate1 u)) = zero := by
+  funext p
+  cases p with
+  | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; simp [plus, annihilate1, create0, sign0, zero] &lt;;&gt; omega
+theorem exercise_mixed (u : State) (p : Occupation) :
+    plus (annihilate0 (create1 u)) (create1 (annihilate0 u)) p = 0 :=
+  congrFun (mixed_car u) p</code></pre>
+<h1 id="number-operators">8. Number operators</h1>
+<p>The number operator for a mode retains coefficients where that mode
+is occupied. Its eigenvalues are zero and one.</p>
+<p>Exercise 8. Compute the first-mode number operator.</p>
+<pre class="lean"><code>def number0 (u : State) : State := create0 (annihilate0 u)
+def number1 (u : State) : State := create1 (annihilate1 u)
+theorem number0_at (u : State) (p : Occupation) :
+    number0 u p = if p.1 then u p else 0 := by
+  cases p with
+  | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; simp [number0, create0, annihilate0]
+theorem number1_at (u : State) (p : Occupation) :
+    number1 u p = if p.2 then u p else 0 := by
+  cases p with
+  | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; simp [number1, create1, annihilate1, sign0]
+theorem exercise_number : number0 vacuum (false,false) = 0 := by
+  rw [number0_at]
+  rfl</code></pre>
+<h1 id="projections">9. Projections</h1>
+<p>Applying the number operator twice has the same effect as applying it
+once. The two number operators commute because they inspect different
+coordinates.</p>
+<p>Exercise 9. Check idempotence in the first mode.</p>
+<pre class="lean"><code>theorem number0_idem (u : State) : number0 (number0 u) = number0 u := by
+  funext p
+  rw [number0_at, number0_at]
+  split &lt;;&gt; simp [number0_at, *]
+theorem number_commute (u : State) : number0 (number1 u) = number1 (number0 u) := by
+  funext p
+  cases p with
+  | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; simp [number0_at, number1_at]
+theorem exercise_idem (u : State) : number0 (number0 u) = number0 u :=
+  number0_idem u</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>This finite representation exhibits the fermionic canonical
+anticommutation relations for two modes. Infinite systems require a
+choice of state space and additional analytic tools.</p>
+<p>Exercise 10. The vacuum contains no particles in either mode.</p>
+<pre class="lean"><code>theorem vacuum_empty : number0 vacuum = zero ∧ number1 vacuum = zero := by
+  constructor
+  · funext p
+    cases p with
+    | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; decide
+  · funext p
+    cases p with
+    | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; decide
+
+end C39</code></pre>
+</body>
+</html>

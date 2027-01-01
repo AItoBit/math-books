@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Interacting Particles and KPZ Universality</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Interacting Particles and KPZ Universality</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#interacting-particles-and-kpz-universality" id="toc-interacting-particles-and-kpz-universality">Interacting
+Particles and KPZ Universality</a></li>
+<li><a href="#occupation-variables" id="toc-occupation-variables">1.
+Occupation variables</a></li>
+<li><a href="#a-directed-bond" id="toc-a-directed-bond">2. A directed
+bond</a></li>
+<li><a href="#conservation-on-a-bond" id="toc-conservation-on-a-bond">3.
+Conservation on a bond</a></li>
+<li><a href="#current" id="toc-current">4. Current</a></li>
+<li><a href="#finite-configurations" id="toc-finite-configurations">5.
+Finite configurations</a></li>
+<li><a href="#updating-a-neighboring-pair" id="toc-updating-a-neighboring-pair">6. Updating a neighboring
+pair</a></li>
+<li><a href="#a-height-increment" id="toc-a-height-increment">7. A
+height increment</a></li>
+<li><a href="#conservation-of-net-height" id="toc-conservation-of-net-height">8. Conservation of net
+height</a></li>
+<li><a href="#repeated-local-moves" id="toc-repeated-local-moves">9.
+Repeated local moves</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace P13</code></pre>
+<h1 id="interacting-particles-and-kpz-universality">Interacting
+Particles and KPZ Universality</h1>
+<p>Research study draft · 2026</p>
+<p>A simple exclusion process moves particles into vacant sites. This
+draft proves conservation and local update properties for a totally
+asymmetric nearest-neighbor move. Random update rates, scaling limits
+and KPZ universality require further work.</p>
+<h1 id="occupation-variables">1. Occupation variables</h1>
+<p>A site is either occupied or vacant. We associate one unit of mass
+with an occupied site.</p>
+<p>Exercise 1. Count an occupied site.</p>
+<pre class="lean"><code>def mass : Bool → Nat
+  | false =&gt; 0
+  | true =&gt; 1
+theorem exercise_mass : mass true = 1 ∧ mass false = 0 := by decide</code></pre>
+<h1 id="a-directed-bond">2. A directed bond</h1>
+<p>A particle may jump right if the destination is vacant. A pair of
+sites is unchanged when the jump is blocked.</p>
+<p>Exercise 2. Move a particle into an empty site.</p>
+<pre class="lean"><code>def jump : Bool × Bool → Bool × Bool
+  | (true, false) =&gt; (false, true)
+  | p =&gt; p
+
+theorem exercise_jump : jump (true,false) = (false,true) := rfl
+theorem blocked (b : Bool) : jump (b,true) = (b,true) := by
+  cases b &lt;;&gt; decide
+theorem empty_stays : jump (false,false) = (false,false) := rfl</code></pre>
+<h1 id="conservation-on-a-bond">3. Conservation on a bond</h1>
+<p>The number of particles on the two sites is unchanged by the jump.
+This is the local conservation law.</p>
+<p>Exercise 3. Check all four occupation pairs.</p>
+<pre class="lean"><code>def pairMass (p : Bool × Bool) : Nat := mass p.1 + mass p.2
+theorem jump_mass (p : Bool × Bool) : pairMass (jump p) = pairMass p := by
+  cases p with
+  | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; decide
+theorem exercise_conserve : pairMass (jump (true,false)) = 1 := by decide</code></pre>
+<h1 id="current">4. Current</h1>
+<p>The current across the bond is one exactly when a jump occurs. The
+mass lost by the left site equals that gained by the right.</p>
+<p>Exercise 4. A blocked bond has zero current.</p>
+<pre class="lean"><code>def current : Bool × Bool → Nat
+  | (true, false) =&gt; 1
+  | _ =&gt; 0
+theorem left_balance (p : Bool × Bool) :
+    mass (jump p).1 + current p = mass p.1 := by
+  cases p with
+  | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; decide
+theorem right_balance (p : Bool × Bool) :
+    mass (jump p).2 = mass p.2 + current p := by
+  cases p with
+  | mk a b =&gt; cases a &lt;;&gt; cases b &lt;;&gt; decide
+theorem exercise_current : current (true,true) = 0 := rfl</code></pre>
+<h1 id="finite-configurations">5. Finite configurations</h1>
+<p>A finite line is a list of occupation variables. Its mass is the sum
+of the individual occupations.</p>
+<p>Exercise 5. Count two particles in a four-site line.</p>
+<pre class="lean"><code>def total : List Bool → Nat
+  | [] =&gt; 0
+  | b :: bs =&gt; mass b + total bs
+theorem exercise_total : total [true,false,true,false] = 2 := by decide
+
+theorem total_append (a b : List Bool) : total (a ++ b) = total a + total b := by
+  induction a with
+  | nil =&gt; simp [total]
+  | cons c a ih =&gt;
+    simp only [List.cons_append, total, ih]
+    omega</code></pre>
+<h1 id="updating-a-neighboring-pair">6. Updating a neighboring pair</h1>
+<p>A local update leaves every site outside its bond unchanged. The
+following result allows arbitrary fixed surroundings.</p>
+<p>Exercise 6. Preserve mass when a pair jumps at the front.</p>
+<pre class="lean"><code>theorem front_mass (p : Bool × Bool) (tail : List Bool) :
+    total ((jump p).1 :: (jump p).2 :: tail) = total (p.1 :: p.2 :: tail) := by
+  simp only [total]
+  have h := jump_mass p
+  unfold pairMass at h
+  omega
+
+theorem context_mass (pre tail : List Bool) (p : Bool × Bool) :
+    total (pre ++ (jump p).1 :: (jump p).2 :: tail) =
+      total (pre ++ p.1 :: p.2 :: tail) := by
+  rw [total_append, total_append, front_mass]</code></pre>
+<h1 id="a-height-increment">7. A height increment</h1>
+<p>A height representation records occupation through increments of plus
+or minus one. Summing increments gives the net height change across a
+finite line.</p>
+<p>Exercise 7. Compute the height increment for an occupied site.</p>
+<pre class="lean"><code>def slope (b : Bool) : Int := 2*(mass b : Int)-1
+def height : List Bool → Int
+  | [] =&gt; 0
+  | b :: bs =&gt; slope b + height bs
+theorem exercise_slope : slope true = 1 ∧ slope false = -1 := by decide
+
+theorem height_total (xs : List Bool) :
+    height xs = 2*(total xs : Int) - (xs.length : Int) := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons b bs ih =&gt;
+    simp only [height, total, List.length_cons, ih, slope]
+    omega</code></pre>
+<h1 id="conservation-of-net-height">8. Conservation of net height</h1>
+<p>A local jump preserves the total occupation and the length of the
+line. It therefore preserves the net height difference between its
+endpoints.</p>
+<p>Exercise 8. Check the net height after a jump.</p>
+<pre class="lean"><code>theorem jump_height (p : Bool × Bool) (tail : List Bool) :
+    height ((jump p).1 :: (jump p).2 :: tail) = height (p.1 :: p.2 :: tail) := by
+  rw [height_total, height_total, front_mass] &lt;;&gt; rfl
+
+theorem exercise_height :
+    height ((jump (true,false)).1 :: (jump (true,false)).2 :: [true]) = 1 := by
+  decide</code></pre>
+<h1 id="repeated-local-moves">9. Repeated local moves</h1>
+<p>A sequence of mass-preserving updates preserves total mass. The
+particular choice of the next bond can vary with time.</p>
+<p>Exercise 9. Prove conservation for any sequence of such updates.</p>
+<pre class="lean"><code>def evolve (step : List Bool → List Bool) (xs : List Bool) : Nat → List Bool
+  | 0 =&gt; xs
+  | n+1 =&gt; step (evolve step xs n)
+theorem evolve_mass (step : List Bool → List Bool)
+    (h : ∀ xs, total (step xs) = total xs) (xs : List Bool) (n : Nat) :
+    total (evolve step xs n) = total xs := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+    change total (step (evolve step xs n)) = total xs
+    rw [h, ih]</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>Exclusion and conservation are basic features of interacting particle
+systems. A stochastic model also specifies the law of update times. KPZ
+scaling requires additional asymptotic analysis.</p>
+<p>Exercise 10. Net mass is independent of the number of updates.</p>
+<pre class="lean"><code>theorem exercise_evolve (step : List Bool → List Bool)
+    (h : ∀ xs, total (step xs) = total xs) (xs : List Bool) :
+    total (evolve step xs 10) = total xs := evolve_mass _ h _ _
+
+end P13</code></pre>
+</body>
+</html>

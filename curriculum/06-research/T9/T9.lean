@@ -44,7 +44,7 @@ Apply each test to the surviving candidates. Filtering preserves
 their relative order and multiplicity. The result is independent
 of the order as a membership predicate, a fact proved below.
 
-Exercise 2. Testing [2,3,4,5,6] at two leaves [2,3,5].
+Exercise 2. Testing `[2,3,4,5,6]` at two leaves `[2,3,5]`.
 -/
 def sieve : List Nat → List Nat → List Nat
   | [], xs => xs

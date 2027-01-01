@@ -1,0 +1,7 @@
+Checked declarations: 5
+Source SHA256: 32643dc6a6d1338b5c71b06c5264513c933801ad4ec3e714b79d85e79162e688
+'A33.rectangular_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A33.square_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A33.rotate_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A33.trace_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A33.trace_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]

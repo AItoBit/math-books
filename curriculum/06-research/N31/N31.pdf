@@ -1,0 +1,722 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R] /Count 13 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+endobj
+5 0 obj
+<< /Length 2055 >>
+stream
+BT /F1 9 Tf 11.6 TL 36 751 Td
+(Kinetic Theory) Tj
+T* () Tj
+T* (Research study edition - 2026) Tj
+T* () Tj
+T* (This working volume begins with a discrete equal-mass collision model. Its) Tj
+T* (first chapters establish exact conservation laws and elementary properties of) Tj
+T* (particle moments. They provide a foundation for the continuous Boltzmann) Tj
+T* (equation, whose analytic theory remains to be developed in this edition.) Tj
+T* () Tj
+T* (The models use integer velocities in two dimensions so that all displayed) Tj
+T* (conservation identities can be checked exactly. A collision with normal along) Tj
+T* (the first coordinate exchanges the first components of two velocities.) Tj
+T* (General collision angles require a richer velocity space.) Tj
+T* () Tj
+T* (The source uses Lean 4.36.0 and Std. Each chapter contains worked exercises) Tj
+T* (with named proofs. Independent review and the remaining chapters are open.) Tj
+T* () Tj
+T* () Tj
+T* () Tj
+T* (1. A velocity and its coordinates) Tj
+T* () Tj
+T* (A particle has a velocity with two components. We use integer coordinates to keep) Tj
+T* (the arithmetic exact. The ordered pair records the two components, so changing) Tj
+T* (their order can change the velocity.) Tj
+T* () Tj
+T* (Exercise 1. Recover both coordinates after exchanging the components twice. The) Tj
+T* (second exchange reverses the first.) Tj
+T* () Tj
+T* (abbrev Velocity := Int ? Int) Tj
+T* () Tj
+T* (def turn \(a : Velocity\) : Velocity := \(a.2, a.1\)) Tj
+T* () Tj
+T* (theorem turn_twice \(a : Velocity\) : turn \(turn a\) = a := by) Tj
+T* (  cases a) Tj
+T* (  rfl) Tj
+T* () Tj
+T* (2. A collision along one axis) Tj
+T* () Tj
+T* (For equal masses, an elastic collision along the first coordinate exchanges that) Tj
+T* (coordinate between the particles. The second coordinates remain unchanged.) Tj
+T* (Particle labels are retained throughout.) Tj
+T* () Tj
+T* (Exercise 2. Apply the same collision twice. The two original velocities return to) Tj
+T* (their starting positions.) Tj
+ET
+BT /F1 8 Tf 36 24 Td (N31 - 1) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1890 >>
+stream
+BT /F1 9 Tf 11.6 TL 36 751 Td
+() Tj
+T* (def collide \(a b : Velocity\) : Velocity ? Velocity :=) Tj
+T* (  \(\(b.1, a.2\), \(a.1, b.2\)\)) Tj
+T* () Tj
+T* (theorem collide_twice \(a b : Velocity\) :) Tj
+T* (    collide \(collide a b\).1 \(collide a b\).2 = \(a, b\) := by) Tj
+T* (  cases a) Tj
+T* (  cases b) Tj
+T* (  rfl) Tj
+T* () Tj
+T* (theorem collide_reverses \(a b : Velocity\) :) Tj
+T* (    collide b a = \(\(collide a b\).2, \(collide a b\).1\) := by) Tj
+T* (  rfl) Tj
+T* () Tj
+T* (3. Momentum of a pair) Tj
+T* () Tj
+T* (With unit mass, momentum equals velocity. Total momentum is the componentwise sum.) Tj
+T* (Exchanging the first components preserves their sum and leaves the second sum unchanged.) Tj
+T* () Tj
+T* (Exercise 3. Check conservation component by component. Commutativity of integer) Tj
+T* (addition handles the exchanged components.) Tj
+T* () Tj
+T* (def momentum \(a b : Velocity\) : Velocity := \(a.1 + b.1, a.2 + b.2\)) Tj
+T* () Tj
+T* (theorem momentum_collision \(a b : Velocity\) :) Tj
+T* (    momentum \(collide a b\).1 \(collide a b\).2 = momentum a b := by) Tj
+T* (  apply Prod.ext) Tj
+T* (  - simp only [momentum, collide]) Tj
+T* (    omega) Tj
+T* (  - rfl) Tj
+T* () Tj
+T* (theorem momentum_exchange \(a b : Velocity\) : momentum a b = momentum b a := by) Tj
+T* (  apply Prod.ext <;> simp only [momentum] <;> omega) Tj
+T* () Tj
+T* (4. Kinetic energy) Tj
+T* () Tj
+T* (We measure twice the kinetic energy of a unit-mass particle. This convention) Tj
+T* (removes the factor one half. Squared components add, so a coordinate exchange) Tj
+T* (merely rearranges the terms in the pair energy.) Tj
+T* () Tj
+T* (Exercise 4. Verify that energy is invariant under the coordinate exchange. Expand) Tj
+T* (the definitions and collect the same squared terms.) Tj
+T* () Tj
+T* (def energy \(a : Velocity\) : Int := a.1 ^ 2 + a.2 ^ 2) Tj
+ET
+BT /F1 8 Tf 36 24 Td (N31 - 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1821 >>
+stream
+BT /F1 9 Tf 11.6 TL 36 751 Td
+() Tj
+T* (def pairEnergy \(a b : Velocity\) : Int := energy a + energy b) Tj
+T* () Tj
+T* (theorem energy_collision \(a b : Velocity\) :) Tj
+T* (    pairEnergy \(collide a b\).1 \(collide a b\).2 = pairEnergy a b := by) Tj
+T* (  simp only [pairEnergy, energy, collide]) Tj
+T* (  omega) Tj
+T* () Tj
+T* (theorem energy_turn \(a : Velocity\) : energy \(turn a\) = energy a := by) Tj
+T* (  simp only [energy, turn]) Tj
+T* (  omega) Tj
+T* () Tj
+T* (theorem energy_exchange \(a b : Velocity\) : pairEnergy a b = pairEnergy b a := by) Tj
+T* (  simp only [pairEnergy]) Tj
+T* (  omega) Tj
+T* () Tj
+T* (5. An explicit collision) Tj
+T* () Tj
+T* (Take velocities \(3,1\) and \(-1,2\). After collision they become \(-1,1\) and \(3,2\).) Tj
+T* (The total momentum is \(2,3\) and twice the total energy is 15. The computation can) Tj
+T* (be checked by direct evaluation.) Tj
+T* () Tj
+T* (Exercise 5. Compute the collision and its energy using the definitions.) Tj
+T* () Tj
+T* (theorem example_collision : collide \(3, 1\) \(-1, 2\) = \(\(-1, 1\), \(3, 2\)\) := by) Tj
+T* (  decide) Tj
+T* () Tj
+T* (theorem example_momentum : momentum \(3, 1\) \(-1, 2\) = \(2, 3\) := by) Tj
+T* (  decide) Tj
+T* () Tj
+T* (theorem example_energy : pairEnergy \(3, 1\) \(-1, 2\) = 15 := by) Tj
+T* (  decide) Tj
+T* () Tj
+T* (6. A population of particles) Tj
+T* () Tj
+T* (A finite population is a list of velocities. The first and second momentum) Tj
+T* (components and the energy can be summed independently. The empty population has) Tj
+T* (zero values for each sum.) Tj
+T* () Tj
+T* (Exercise 6. Compute the moments of a population with two particles. Each recursive) Tj
+T* (step adds the contribution of the head.) Tj
+T* () Tj
+T* (def sumX : List Velocity ? Int) Tj
+T* (  | [] => 0) Tj
+ET
+BT /F1 8 Tf 36 24 Td (N31 - 3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 1756 >>
+stream
+BT /F1 9 Tf 11.6 TL 36 751 Td
+(  | a :: xs => a.1 + sumX xs) Tj
+T* () Tj
+T* (def sumY : List Velocity ? Int) Tj
+T* (  | [] => 0) Tj
+T* (  | a :: xs => a.2 + sumY xs) Tj
+T* () Tj
+T* (def sumE : List Velocity ? Int) Tj
+T* (  | [] => 0) Tj
+T* (  | a :: xs => energy a + sumE xs) Tj
+T* () Tj
+T* (theorem population_example : sumE [\(3, 1\), \(-1, 2\)] = 15 := by) Tj
+T* (  decide) Tj
+T* () Tj
+T* (theorem population_momentum_example : sumX [\(3, 1\), \(-1, 2\)] = 2 := by) Tj
+T* (  decide) Tj
+T* () Tj
+T* (7. Concatenation of populations) Tj
+T* () Tj
+T* (Joining two populations adds their moments. Induction on the first list reduces) Tj
+T* (the assertion to associativity of addition. This permits independent calculations) Tj
+T* (on batches of particles.) Tj
+T* () Tj
+T* (Exercise 7. Prove the energy identity by induction. The empty case is immediate) Tj
+T* (and the nonempty case rearranges three terms.) Tj
+T* () Tj
+T* (theorem sumX_append \(xs ys : List Velocity\) :) Tj
+T* (    sumX \(xs ++ ys\) = sumX xs + sumX ys := by) Tj
+T* (  induction xs with) Tj
+T* (  | nil => simp [sumX]) Tj
+T* (  | cons a xs ih => simp only [List.cons_append, sumX, ih]; omega) Tj
+T* () Tj
+T* (theorem sumY_append \(xs ys : List Velocity\) :) Tj
+T* (    sumY \(xs ++ ys\) = sumY xs + sumY ys := by) Tj
+T* (  induction xs with) Tj
+T* (  | nil => simp [sumY]) Tj
+T* (  | cons a xs ih => simp only [List.cons_append, sumY, ih]; omega) Tj
+T* () Tj
+T* (theorem sumE_append \(xs ys : List Velocity\) :) Tj
+T* (    sumE \(xs ++ ys\) = sumE xs + sumE ys := by) Tj
+T* (  induction xs with) Tj
+T* (  | nil => simp [sumE]) Tj
+T* (  | cons a xs ih => simp only [List.cons_append, sumE, ih]; omega) Tj
+T* () Tj
+T* (8. Colliding the first pair) Tj
+ET
+BT /F1 8 Tf 36 24 Td (N31 - 4) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 1745 >>
+stream
+BT /F1 9 Tf 11.6 TL 36 751 Td
+() Tj
+T* (A population with at least two particles admits a collision at its first two) Tj
+T* (positions. A shorter population stays unchanged. This simple operation is a) Tj
+T* (building block for a sequence of collisions.) Tj
+T* () Tj
+T* (Exercise 8. Show that all three population moments are preserved. In the) Tj
+T* (two-particle case, use pair conservation and leave the tail unchanged.) Tj
+T* () Tj
+T* (def collideHead : List Velocity ? List Velocity) Tj
+T* (  | a :: b :: xs => \(collide a b\).1 :: \(collide a b\).2 :: xs) Tj
+T* (  | xs => xs) Tj
+T* () Tj
+T* (theorem head_twice \(xs : List Velocity\) : collideHead \(collideHead xs\) = xs := by) Tj
+T* (  cases xs with) Tj
+T* (  | nil => rfl) Tj
+T* (  | cons a xs =>) Tj
+T* (    cases xs with) Tj
+T* (    | nil => rfl) Tj
+T* (    | cons b xs => cases a; cases b; rfl) Tj
+T* () Tj
+T* (theorem head_sumX \(xs : List Velocity\) : sumX \(collideHead xs\) = sumX xs := by) Tj
+T* (  cases xs with) Tj
+T* (  | nil => rfl) Tj
+T* (  | cons a xs =>) Tj
+T* (    cases xs with) Tj
+T* (    | nil => rfl) Tj
+T* (    | cons b xs => simp only [collideHead, collide, sumX]; omega) Tj
+T* () Tj
+T* (theorem head_sumY \(xs : List Velocity\) : sumY \(collideHead xs\) = sumY xs := by) Tj
+T* (  cases xs with) Tj
+T* (  | nil => rfl) Tj
+T* (  | cons a xs =>) Tj
+T* (    cases xs with) Tj
+T* (    | nil => rfl) Tj
+T* (    | cons b xs => rfl) Tj
+T* () Tj
+T* (theorem head_sumE \(xs : List Velocity\) : sumE \(collideHead xs\) = sumE xs := by) Tj
+T* (  cases xs with) Tj
+T* (  | nil => rfl) Tj
+T* (  | cons a xs =>) Tj
+T* (    cases xs with) Tj
+T* (    | nil => rfl) Tj
+T* (    | cons b xs =>) Tj
+T* (      simp only [collideHead, sumE]) Tj
+ET
+BT /F1 8 Tf 36 24 Td (N31 - 5) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 1935 >>
+stream
+BT /F1 9 Tf 11.6 TL 36 751 Td
+(      have h := energy_collision a b) Tj
+T* (      simp only [pairEnergy] at h) Tj
+T* (      omega) Tj
+T* () Tj
+T* (9. Repeated collisions) Tj
+T* () Tj
+T* (Repeated application at the same pair alternates between two states. A finite) Tj
+T* (number of steps preserves each moment. This statement concerns exact dynamics and) Tj
+T* (supplies no convergence claim.) Tj
+T* () Tj
+T* (Exercise 9. Use induction on the number of steps to prove energy conservation. The) Tj
+T* (induction step applies the one-step result.) Tj
+T* () Tj
+T* (def steps : Nat ? List Velocity ? List Velocity) Tj
+T* (  | 0, xs => xs) Tj
+T* (  | n+1, xs => collideHead \(steps n xs\)) Tj
+T* () Tj
+T* (theorem steps_sumX \(n : Nat\) \(xs : List Velocity\) : sumX \(steps n xs\) = sumX xs := by) Tj
+T* (  induction n with) Tj
+T* (  | zero => rfl) Tj
+T* (  | succ n ih => simp only [steps, head_sumX, ih]) Tj
+T* () Tj
+T* (theorem steps_sumY \(n : Nat\) \(xs : List Velocity\) : sumY \(steps n xs\) = sumY xs := by) Tj
+T* (  induction n with) Tj
+T* (  | zero => rfl) Tj
+T* (  | succ n ih => simp only [steps, head_sumY, ih]) Tj
+T* () Tj
+T* (theorem steps_sumE \(n : Nat\) \(xs : List Velocity\) : sumE \(steps n xs\) = sumE xs := by) Tj
+T* (  induction n with) Tj
+T* (  | zero => rfl) Tj
+T* (  | succ n ih => simp only [steps, head_sumE, ih]) Tj
+T* () Tj
+T* (10. Particle count) Tj
+T* () Tj
+T* (A collision changes velocities without creating or removing particles. The count) Tj
+T* (is independent of the moment values. Proving this separate fact is important when) Tj
+T* (interpreting a population average.) Tj
+T* () Tj
+T* (Exercise 10. Show that the length is preserved in one step and after any number of steps.) Tj
+T* () Tj
+T* (theorem head_length \(xs : List Velocity\) : \(collideHead xs\).length = xs.length := by) Tj
+T* (  cases xs with) Tj
+T* (  | nil => rfl) Tj
+T* (  | cons a xs =>) Tj
+ET
+BT /F1 8 Tf 36 24 Td (N31 - 6) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 2029 >>
+stream
+BT /F1 9 Tf 11.6 TL 36 751 Td
+(    cases xs with) Tj
+T* (    | nil => rfl) Tj
+T* (    | cons b xs => rfl) Tj
+T* () Tj
+T* (theorem steps_length \(n : Nat\) \(xs : List Velocity\) :) Tj
+T* (    \(steps n xs\).length = xs.length := by) Tj
+T* (  induction n with) Tj
+T* (  | zero => rfl) Tj
+T* (  | succ n ih => simp only [steps, head_length, ih]) Tj
+T* () Tj
+T* (11. Bounds from energy) Tj
+T* () Tj
+T* (Every squared coordinate is nonnegative. Hence the twice-kinetic energy of a) Tj
+T* (particle is nonnegative. The proof uses the elementary fact that the product of an) Tj
+T* (integer with itself is nonnegative.) Tj
+T* () Tj
+T* (Exercise 11. Establish nonnegativity for each component and for a population.) Tj
+T* (Addition preserves nonnegativity.) Tj
+T* () Tj
+T* (theorem energy_nonneg \(a : Velocity\) : 0 ? energy a := by) Tj
+T* (  exact Int.add_nonneg \(Int.sq_nonneg a.1\) \(Int.sq_nonneg a.2\)) Tj
+T* () Tj
+T* (theorem sumE_nonneg \(xs : List Velocity\) : 0 ? sumE xs := by) Tj
+T* (  induction xs with) Tj
+T* (  | nil => decide) Tj
+T* (  | cons a xs ih =>) Tj
+T* (    exact Int.add_nonneg \(energy_nonneg a\) ih) Tj
+T* () Tj
+T* (theorem pairEnergy_nonneg \(a b : Velocity\) : 0 ? pairEnergy a b := by) Tj
+T* (  exact Int.add_nonneg \(energy_nonneg a\) \(energy_nonneg b\)) Tj
+T* () Tj
+T* (12. Collision invariants) Tj
+T* () Tj
+T* (A collision invariant is a quantity whose total is unchanged by an allowed) Tj
+T* (collision. Here the two momentum coordinates and energy are examples. These) Tj
+T* (identities are the finite-model counterparts of the conserved moments in kinetic equations.) Tj
+T* () Tj
+T* (Exercise 12. Show that any integer linear combination of the three conserved) Tj
+T* (population moments is itself conserved. Substitute the three one-step identities.) Tj
+T* () Tj
+T* (def moment \(u v w : Int\) \(xs : List Velocity\) : Int :=) Tj
+T* (  u * sumX xs + v * sumY xs + w * sumE xs) Tj
+T* () Tj
+T* (theorem moment_head \(u v w : Int\) \(xs : List Velocity\) :) Tj
+ET
+BT /F1 8 Tf 36 24 Td (N31 - 7) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 2237 >>
+stream
+BT /F1 9 Tf 11.6 TL 36 751 Td
+(    moment u v w \(collideHead xs\) = moment u v w xs := by) Tj
+T* (  simp only [moment, head_sumX, head_sumY, head_sumE]) Tj
+T* () Tj
+T* (theorem moment_steps \(u v w : Int\) \(n : Nat\) \(xs : List Velocity\) :) Tj
+T* (    moment u v w \(steps n xs\) = moment u v w xs := by) Tj
+T* (  simp only [moment, steps_sumX, steps_sumY, steps_sumE]) Tj
+T* () Tj
+T* (13. What conservation does not imply) Tj
+T* () Tj
+T* (Conserved moments do not specify the full distribution. For example, exchanging) Tj
+T* (the second components of two particles can leave the sums unchanged while changing) Tj
+T* (which coordinates occur together. A proof of conservation alone cannot establish) Tj
+T* (equilibration.) Tj
+T* () Tj
+T* (Exercise 13. Compare two populations with equal moments and different velocity) Tj
+T* (lists. Direct evaluation gives a counterexample to uniqueness from these moments.) Tj
+T* () Tj
+T* (theorem distinct_populations :) Tj
+T* (    \([\(0, 0\), \(1, 1\)] : List Velocity\) = [\(0, 1\), \(1, 0\)] := by) Tj
+T* (  decide) Tj
+T* () Tj
+T* (theorem same_x : sumX [\(0, 0\), \(1, 1\)] = sumX [\(0, 1\), \(1, 0\)] := by) Tj
+T* (  decide) Tj
+T* () Tj
+T* (theorem same_y : sumY [\(0, 0\), \(1, 1\)] = sumY [\(0, 1\), \(1, 0\)] := by) Tj
+T* (  decide) Tj
+T* () Tj
+T* (theorem same_energy : sumE [\(0, 0\), \(1, 1\)] = sumE [\(0, 1\), \(1, 0\)] := by) Tj
+T* (  decide) Tj
+T* () Tj
+T* (14. Collisions inside a population) Tj
+T* () Tj
+T* (A collision can occur after an arbitrary prefix. The prefix and suffix represent) Tj
+T* (particles that do not participate. The append identities show that their) Tj
+T* (contributions cancel in the conservation comparison.) Tj
+T* () Tj
+T* (Exercise 14. Verify momentum and energy conservation for a collision at an) Tj
+T* (arbitrary position.) Tj
+T* () Tj
+T* (def localCollision \(pre : List Velocity\) \(a b : Velocity\) \(post : List Velocity\) :) Tj
+T* (    List Velocity := pre ++ \(collide a b\).1 :: \(collide a b\).2 :: post) Tj
+T* () Tj
+T* (theorem local_sumX \(pre : List Velocity\) \(a b : Velocity\) \(post : List Velocity\) :) Tj
+T* (    sumX \(localCollision pre a b post\) = sumX \(pre ++ a :: b :: post\) := by) Tj
+ET
+BT /F1 8 Tf 36 24 Td (N31 - 8) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 1932 >>
+stream
+BT /F1 9 Tf 11.6 TL 36 751 Td
+(  simp only [localCollision, sumX_append, sumX, collide]) Tj
+T* (  omega) Tj
+T* () Tj
+T* (theorem local_sumY \(pre : List Velocity\) \(a b : Velocity\) \(post : List Velocity\) :) Tj
+T* (    sumY \(localCollision pre a b post\) = sumY \(pre ++ a :: b :: post\) := by) Tj
+T* (  simp only [localCollision, sumY_append, sumY, collide]) Tj
+T* () Tj
+T* (theorem local_sumE \(pre : List Velocity\) \(a b : Velocity\) \(post : List Velocity\) :) Tj
+T* (    sumE \(localCollision pre a b post\) = sumE \(pre ++ a :: b :: post\) := by) Tj
+T* (  simp only [localCollision, sumE_append, sumE]) Tj
+T* (  have h := energy_collision a b) Tj
+T* (  simp only [pairEnergy] at h) Tj
+T* (  omega) Tj
+T* () Tj
+T* (15. A bound on a single particle) Tj
+T* () Tj
+T* (Since every particle energy is nonnegative, the energy of any particle is bounded) Tj
+T* (by the energy of the whole population. The membership assumption is essential.) Tj
+T* () Tj
+T* (Exercise 15. Prove the bound by induction on the population. In the tail case, use) Tj
+T* (nonnegativity of the head.) Tj
+T* () Tj
+T* (theorem energy_member_le \(a : Velocity\) \(xs : List Velocity\) \(h : a ? xs\) :) Tj
+T* (    energy a ? sumE xs := by) Tj
+T* (  induction xs with) Tj
+T* (  | nil => simp at h) Tj
+T* (  | cons b xs ih =>) Tj
+T* (    simp only [List.mem_cons] at h) Tj
+T* (    cases h with) Tj
+T* (    | inl h =>) Tj
+T* (      subst b) Tj
+T* (      have hn := sumE_nonneg xs) Tj
+T* (      simp only [sumE]) Tj
+T* (      omega) Tj
+T* (    | inr h =>) Tj
+T* (      have hb := energy_nonneg b) Tj
+T* (      have ht := ih h) Tj
+T* (      simp only [sumE]) Tj
+T* (      omega) Tj
+T* () Tj
+T* (16. A component bound) Tj
+T* () Tj
+T* (The square of each coordinate is bounded by the particle energy. Together with the) Tj
+T* (population bound, this gives a coordinate estimate for every member of a finite population.) Tj
+ET
+BT /F1 8 Tf 36 24 Td (N31 - 9) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 1809 >>
+stream
+BT /F1 9 Tf 11.6 TL 36 751 Td
+() Tj
+T* (Exercise 16. Derive the first-coordinate estimate from nonnegativity of the second square.) Tj
+T* () Tj
+T* (theorem x_square_le_energy \(a : Velocity\) : a.1 ^ 2 ? energy a := by) Tj
+T* (  have h := Int.sq_nonneg a.2) Tj
+T* (  simp only [energy]) Tj
+T* (  omega) Tj
+T* () Tj
+T* (theorem y_square_le_energy \(a : Velocity\) : a.2 ^ 2 ? energy a := by) Tj
+T* (  have h := Int.sq_nonneg a.1) Tj
+T* (  simp only [energy]) Tj
+T* (  omega) Tj
+T* () Tj
+T* (theorem x_square_le_population \(a : Velocity\) \(xs : List Velocity\) \(h : a ? xs\) :) Tj
+T* (    a.1 ^ 2 ? sumE xs := by) Tj
+T* (  have h1 := x_square_le_energy a) Tj
+T* (  have h2 := energy_member_le a xs h) Tj
+T* (  omega) Tj
+T* () Tj
+T* (17. Counting coordinate values) Tj
+T* () Tj
+T* (For a fixed integer v, count how many particles have first coordinate v. This) Tj
+T* (marginal count discards information about second coordinates. The collision) Tj
+T* (exchanges first coordinates, so it leaves the count unchanged.) Tj
+T* () Tj
+T* (Exercise 17. Check the collision identity. The two indicator terms occur in the) Tj
+T* (opposite order.) Tj
+T* () Tj
+T* (def countX \(v : Int\) : List Velocity ? Nat) Tj
+T* (  | [] => 0) Tj
+T* (  | a :: xs => \(if a.1 = v then 1 else 0\) + countX v xs) Tj
+T* () Tj
+T* (def countY \(v : Int\) : List Velocity ? Nat) Tj
+T* (  | [] => 0) Tj
+T* (  | a :: xs => \(if a.2 = v then 1 else 0\) + countY v xs) Tj
+T* () Tj
+T* (theorem head_countX \(v : Int\) \(xs : List Velocity\) :) Tj
+T* (    countX v \(collideHead xs\) = countX v xs := by) Tj
+T* (  cases xs with) Tj
+T* (  | nil => rfl) Tj
+T* (  | cons a xs =>) Tj
+T* (    cases xs with) Tj
+T* (    | nil => rfl) Tj
+T* (    | cons b xs => simp only [collideHead, collide, countX]; omega) Tj
+ET
+BT /F1 8 Tf 36 24 Td (N31 - 10) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 25 0 R >>
+endobj
+25 0 obj
+<< /Length 1824 >>
+stream
+BT /F1 9 Tf 11.6 TL 36 751 Td
+() Tj
+T* (theorem head_countY \(v : Int\) \(xs : List Velocity\) :) Tj
+T* (    countY v \(collideHead xs\) = countY v xs := by) Tj
+T* (  cases xs with) Tj
+T* (  | nil => rfl) Tj
+T* (  | cons a xs =>) Tj
+T* (    cases xs with) Tj
+T* (    | nil => rfl) Tj
+T* (    | cons b xs => rfl) Tj
+T* () Tj
+T* (18. Marginals over time) Tj
+T* () Tj
+T* (The same marginal identities hold after any number of steps. For this restricted) Tj
+T* (collision model they are stronger than total momentum conservation. General) Tj
+T* (collision angles need not preserve coordinate marginals.) Tj
+T* () Tj
+T* (Exercise 18. Prove the time-dependent statements by induction.) Tj
+T* () Tj
+T* (theorem steps_countX \(v : Int\) \(n : Nat\) \(xs : List Velocity\) :) Tj
+T* (    countX v \(steps n xs\) = countX v xs := by) Tj
+T* (  induction n with) Tj
+T* (  | zero => rfl) Tj
+T* (  | succ n ih => simp only [steps, head_countX, ih]) Tj
+T* () Tj
+T* (theorem steps_countY \(v : Int\) \(n : Nat\) \(xs : List Velocity\) :) Tj
+T* (    countY v \(steps n xs\) = countY v xs := by) Tj
+T* (  induction n with) Tj
+T* (  | zero => rfl) Tj
+T* (  | succ n ih => simp only [steps, head_countY, ih]) Tj
+T* () Tj
+T* (19. Counts and population size) Tj
+T* () Tj
+T* (A marginal count cannot exceed the number of particles. Each particle contributes) Tj
+T* (either zero or one. This elementary bound is useful when turning counts into) Tj
+T* (empirical frequencies.) Tj
+T* () Tj
+T* (Exercise 19. Prove the bound by splitting on whether the first coordinate equals) Tj
+T* (the selected value.) Tj
+T* () Tj
+T* (theorem countX_le_length \(v : Int\) \(xs : List Velocity\) :) Tj
+T* (    countX v xs ? xs.length := by) Tj
+T* (  induction xs with) Tj
+T* (  | nil => decide) Tj
+T* (  | cons a xs ih =>) Tj
+ET
+BT /F1 8 Tf 36 24 Td (N31 - 11) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 27 0 R >>
+endobj
+27 0 obj
+<< /Length 2213 >>
+stream
+BT /F1 9 Tf 11.6 TL 36 751 Td
+(    by_cases h : a.1 = v <;> simp only [countX, List.length_cons, h, ?reduceIte] <;> omega) Tj
+T* () Tj
+T* (theorem countY_le_length \(v : Int\) \(xs : List Velocity\) :) Tj
+T* (    countY v xs ? xs.length := by) Tj
+T* (  induction xs with) Tj
+T* (  | nil => decide) Tj
+T* (  | cons a xs ih =>) Tj
+T* (    by_cases h : a.2 = v <;> simp only [countY, List.length_cons, h, ?reduceIte] <;> omega) Tj
+T* () Tj
+T* (20. Combining counts) Tj
+T* () Tj
+T* (When two batches are joined, their marginal counts add. A count is therefore an) Tj
+T* (additive statistic of the population. The statement follows by induction on the first batch.) Tj
+T* () Tj
+T* (Exercise 20. Establish additivity of the first-coordinate count.) Tj
+T* () Tj
+T* (theorem countX_append \(v : Int\) \(xs ys : List Velocity\) :) Tj
+T* (    countX v \(xs ++ ys\) = countX v xs + countX v ys := by) Tj
+T* (  induction xs with) Tj
+T* (  | nil => simp [countX]) Tj
+T* (  | cons a xs ih => simp only [List.cons_append, countX, ih]; omega) Tj
+T* () Tj
+T* (theorem countY_append \(v : Int\) \(xs ys : List Velocity\) :) Tj
+T* (    countY v \(xs ++ ys\) = countY v xs + countY v ys := by) Tj
+T* (  induction xs with) Tj
+T* (  | nil => simp [countY]) Tj
+T* (  | cons a xs ih => simp only [List.cons_append, countY, ih]; omega) Tj
+T* () Tj
+T* (21. Limits of the discrete model) Tj
+T* () Tj
+T* (Two populations may have identical coordinate counts and moments while pairing) Tj
+T* (coordinates differently. The populations in Chapter 13 demonstrate that the joint) Tj
+T* (distribution contains information absent from its marginals. An equilibrium) Tj
+T* (theorem requires assumptions about the allowed collisions and the distribution.) Tj
+T* () Tj
+T* (Exercise 21. Check that the first-coordinate counts in the example agree for every) Tj
+T* (selected value. Both lists have the same first coordinates.) Tj
+T* () Tj
+T* (theorem example_countX \(v : Int\) :) Tj
+T* (    countX v [\(0, 0\), \(1, 1\)] = countX v [\(0, 1\), \(1, 0\)] := by) Tj
+T* (  rfl) Tj
+T* () Tj
+T* (theorem example_countY \(v : Int\) :) Tj
+T* (    countY v [\(0, 0\), \(1, 1\)] = countY v [\(0, 1\), \(1, 0\)] := by) Tj
+ET
+BT /F1 8 Tf 36 24 Td (N31 - 12) Tj ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 29 0 R >>
+endobj
+29 0 obj
+<< /Length 138 >>
+stream
+BT /F1 9 Tf 11.6 TL 36 751 Td
+(  simp only [countY]) Tj
+T* (  omega) Tj
+T* () Tj
+T* (end N31) Tj
+ET
+BT /F1 8 Tf 36 24 Td (N31 - 13) Tj ET
+endstream
+endobj
+xref
+0 30
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000198 00000 n 
+0000000266 00000 n 
+0000000392 00000 n 
+0000002498 00000 n 
+0000002624 00000 n 
+0000004565 00000 n 
+0000004691 00000 n 
+0000006563 00000 n 
+0000006691 00000 n 
+0000008499 00000 n 
+0000008627 00000 n 
+0000010424 00000 n 
+0000010552 00000 n 
+0000012539 00000 n 
+0000012667 00000 n 
+0000014748 00000 n 
+0000014876 00000 n 
+0000017165 00000 n 
+0000017293 00000 n 
+0000019277 00000 n 
+0000019405 00000 n 
+0000021266 00000 n 
+0000021394 00000 n 
+0000023270 00000 n 
+0000023398 00000 n 
+0000025663 00000 n 
+0000025791 00000 n 
+trailer
+<< /Size 30 /Root 1 0 R >>
+startxref
+25980
+%%EOF

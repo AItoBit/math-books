@@ -46,7 +46,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N18 | Nonlinear Dispersive and Wave Equations | 450 | — | — | — | — | — |
 | N21 | [Optimal Transport](N21/) | 400 | 48 | [PDF](N21/N21.pdf) | [EPUB](N21/N21.epub) | [Lean 4](N21/N21.lean) | [67](N21/axioms.txt) |
 | N30 | Mathematical Fluid Dynamics | 450 | — | — | — | — | — |
-| N31 | Kinetic Theory | 400 | — | — | — | — | — |
+| N31 | [Kinetic Theory](N31/) | 400 | 13 | [PDF](N31/N31.pdf) | [EPUB](N31/N31.epub) | [Lean 4](N31/N31.lean) | [51](N31/axioms.txt) |
 | N32 | Nonlinear Elliptic and Parabolic Regularity | 400 | — | — | — | — | — |
 | N33 | Free Boundary Problems | 400 | — | — | — | — | — |
 | N34 | Minimal Surfaces and Min-Max Theory | 400 | — | — | — | — | — |

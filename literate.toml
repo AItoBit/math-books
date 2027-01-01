@@ -391,4 +391,34 @@ title = "A10 · Exact sequences and homology — selective study edition"
 title = "A15 · Finite groups and Sylow subgroups — selective study edition"
 
 [modules."MathBooks.LinearAlgebraVectors2026"]
-title = "A1 · Vectors, systems and matrices — chapters 1–3 study draft"
+title = "A1 · Vectors and systems — chapters 1–2 study draft"
+
+[modules."FormalAlgebra.A1"]
+title = "A1 · Linear algebra — formal edition"
+
+[modules."FormalAlgebra.A2"]
+title = "A2 · Advanced linear algebra — formal edition"
+
+[modules."FormalAlgebra.A3"]
+title = "A3 · Groups — formal edition"
+
+[modules."FormalAlgebra.A4"]
+title = "A4 · Rings — formal edition"
+
+[modules."FormalAlgebra.A5"]
+title = "A5 · Galois theory — formal edition"
+
+[modules."FormalAlgebra.A6"]
+title = "A6 · Modules — formal edition"
+
+[modules."FormalAlgebra.A7"]
+title = "A7 · Commutative algebra — formal edition"
+
+[modules."FormalAlgebra.A8"]
+title = "A8 · Representation theory — formal edition"
+
+[modules."FormalAlgebra.A9"]
+title = "A9 · Lie algebras — formal edition"
+
+[modules."FormalAlgebra.A10"]
+title = "A10 · Homological algebra — formal edition"

@@ -1,0 +1,14 @@
+{
+  "code": "N36",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 13,
+  "chapters": 11,
+  "checked_declarations": 15,
+  "sha256": {
+    "N36.lean": "1adf3f84b4fe1826bc7398d1fd0acd4d43bf6c4ca49882f0e6370163b22c9e2f",
+    "N36.pdf": "52f23858f23d9ff75a53e56e56a9b1a3c4dd77ce044d7a43f589aebea2fc12ea",
+    "N36.epub": "6c6942797803db9759b3a952469c6dc20eb921ba2b1fb3f26c37bd28c2787124",
+    "N36.html": "faed0057930987aca6c86e4cef69d5978124700104b28c9321190592fc618801"
+  }
+}

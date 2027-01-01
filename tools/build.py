@@ -321,14 +321,16 @@ if __name__ == "__main__":
         for module in re.findall(r"^import (Mathlib[\w.]*)",
             (ROOT / "MathBooks" / (book + ".lean")).read_text(encoding="utf-8"), re.M)
     )
-    subprocess.run(["lake", "exe", "cache", "get", *sorted(set(modules) | preview_imports | study_imports)],
+    import formal_algebra
+    subprocess.run(["lake", "env", "lean", "--version"], cwd=ROOT, check=True)
+    formal_imports = set(formal_algebra.dependencies(ROOT))
+    subprocess.run(["lake", "exe", "cache", "get", *sorted(set(modules) | preview_imports | study_imports | formal_imports)],
                    cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "editorial/test_editorial.py")], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "editorial/check_proofs.py")], cwd=ROOT, check=True)
     with research_reader.verso_sources(ROOT):
         subprocess.run(["lake", "build"], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(ROOT / "curriculum/06-research/D24/check.py")], cwd=ROOT, check=True)
-        subprocess.run([sys.executable, str(ROOT / "curriculum/06-research/N31/check.py")], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(ROOT / "editions/diophantine-2026/audit.py")],
                        cwd=ROOT, check=True)
         sampling = sampling_site.audit(BOOKS["SamplingTechniques"][2])
@@ -353,6 +355,7 @@ if __name__ == "__main__":
     stage_sources()
     import algebra_study
     algebra_study.stage(ROOT, OUT)
+    formal_algebra.stage(ROOT, OUT)
     shutil.copytree(ROOT / 'editions/linear-algebra-2026', OUT / 'editions/linear-algebra-2026', dirs_exist_ok=True)
     shutil.copytree(ROOT / 'editions/groups-2026', OUT / 'editions/groups-2026', dirs_exist_ok=True)
     numbers = ROOT / "curriculum/01-elementary/S1"

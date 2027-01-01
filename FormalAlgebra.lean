@@ -1,0 +1,10 @@
+import FormalAlgebra.A1
+import FormalAlgebra.A2
+import FormalAlgebra.A3
+import FormalAlgebra.A4
+import FormalAlgebra.A5
+import FormalAlgebra.A6
+import FormalAlgebra.A7
+import FormalAlgebra.A8
+import FormalAlgebra.A9
+import FormalAlgebra.A10

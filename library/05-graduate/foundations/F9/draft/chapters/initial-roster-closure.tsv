@@ -1,0 +1,18 @@
+section	kind	statement	declarations
+16.57	proposition	A cut over a countable condition type preserves a countably branching presentation.	cut_countably_branching
+16.57	proof	Count the condition subtype for each input slot and keep the original child at each cut slot.	cut_countably_branching
+16.57	proposition	A countably indexed power name over a countable order preserves countable branching of its input.	power_countably_branching
+16.57	proof	The root slots are the list indices and a child is a cut with a membership test.	power_countably_branching
+16.58	proposition	The search name has countable branching if every listed entry does and the order is countable.	search_countably_branching
+16.58	proof	A search slot has two natural-number coordinates and one eligible condition, and its child is a listed entry.	search_countably_branching
+16.58	proposition	The output name preserves countable branching when the input and every available witness have the property.	output_countably_branching
+16.58	proof	Count the eligible conditions of each input slot and use the domain membership of its selected witness.	output_countably_branching
+16.59	construction	Tag, guard, input and assignment query specify four requests on the initial roster and the retained entry.	InitialRosterRequest initialRosterOutput
+16.59	definition	Decode requested seeds and use the initial entry at an invalid code.	initialRosterSeeds
+16.59	lemma	Every requested output lies in the enlarged roster by decoding its encoding and retaining the corresponding seed.	initial_output_mem
+16.60	theorem	A single roster has local closure, includes the initial list, and contains its evaluated power, search, cut and output requests as exact trees.	initial_roster_extension
+16.60	proof	Finite data on the free parameter registers suffice for cut and output, while all quantification uses the original range.	initial_roster_extension
+16.61	construction	Repeat one leaf at slots indexed by infinite binary sequences, with the same guard at every slot.	repeatedLeaf
+16.61	exercise	Exhibit a countable root slot type without hereditary countability and equal evaluations with different slot cardinalities.	one_slot_can_hide_uncountable_branching repeatedLeaf_value
+16.61	solution	The countability claim at the single child would contradict uncountability of the type of infinite binary sequences.	one_slot_can_hide_uncountable_branching
+16.61	solution	Membership witnesses keep the guard and value of the leaf and use the unit slot or the constant-zero branch.	repeatedLeaf_value

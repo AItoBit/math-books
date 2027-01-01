@@ -1,0 +1,20 @@
+# F9 · The initial roster and the enlarged roster
+
+This continuation tests the four requirements left open by local closure. It gives exact proofs that the cut, power, search and output constructions preserve the countably branching presentations under the stated assumptions. It then constructs a roster containing every such request on the original list or its range and proves local closure of the enlargement. The distinction between the original and enlarged roster is part of the statement. In particular, this proof does not discharge the same-roster premise of Section 16.27.
+
+| Sections | Mathematical inputs | Outcome |
+| --- | --- | --- |
+| 16.57–16.58 | Countable slot fibres, preservation along children, and the witness specification | Prove closure of the presentation property for four new operations. |
+| 16.59–16.60 | Encoded requests, representation on free variables, and local roster closure | Produce the same exact trees as the named requests and include them in one extension. |
+| 16.61 | Uncountability of binary branches and the value membership equivalence | Distinguish root countability, hereditary countability and equality of values with a worked example. |
+
+The five sections contain one four-star exercise, 17 inventory entries and 12 Lean declarations. Confirm the ledger and the axiom audit before reporting verified coverage. Render the new sections only after their Lean check and semantic review.
+
+```sh
+D=library/05-graduate/foundations/F9/draft
+lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
+lake build MathBooks.Forcing
+lake env lean "$D/chapters/InitialRosterClosure.lean"
+```
+
+The next mathematical question is whether exact trees for the old list can control the constructions over the expanded list. Compare the dependence on list positions in the power and search names with the use of the quantifier domain in cuts and outputs. A stage-by-stage union alone does not establish exact closure under a construction that reads the final list. The four fixed-input proofs above make the remaining diagonal step explicit.

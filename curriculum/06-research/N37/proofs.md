@@ -28,3 +28,5 @@
 | N37.fourier_sum_tendsto | [L341](N37.lean#L341) |
 | N37.fourier_integral_tendsto | [L366](N37.lean#L366) |
 | N37.fourier_integral_bound | [L398](N37.lean#L398) |
+| N37.fourier_shift | [L422](N37.lean#L422) |
+| N37.shifted_fourier_tendsto | [L448](N37.lean#L448) |

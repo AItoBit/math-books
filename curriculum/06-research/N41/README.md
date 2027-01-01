@@ -2,7 +2,7 @@
 
 [PDF](N41.pdf) · [EPUB](N41.epub) · [Verso source](N41.lean) · [HTML](N41.html) · [Proof index](proofs.md)
 
-English research study draft with 17 chapters, 25 checked declarations and 19 PDF pages. The catalogue target is 400 pages. Orbit composition, delayed escape and periodic returns are developed. Global holomorphic dynamics remains pending.
+English research study draft with 19 chapters, 27 checked declarations and 21 PDF pages. The catalogue target is 400 pages. Periodic offsets and reduction to remainders are developed. Global holomorphic dynamics remains pending.
 
 ## Rebuild
 

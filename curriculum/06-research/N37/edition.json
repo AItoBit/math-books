@@ -2,13 +2,13 @@
   "code": "N37",
   "status": "draft",
   "target_pdf_pages": 400,
-  "pdf_pages": 22,
-  "chapters": 20,
-  "checked_declarations": 26,
+  "pdf_pages": 24,
+  "chapters": 22,
+  "checked_declarations": 28,
   "sha256": {
-    "N37.html": "258af7d5a927f7915cf9063bfbc898b4b2a558b5276bf37303e3e4839541e6d4",
-    "N37.lean": "1c5268e21cb5eb324f68ebde7e3c5513478baa7f0d08546850d44cb1ec840928",
-    "N37.epub": "3a03bcd756c89c146dae01f841ee6c74fd60d1da4f8e1f0cdb8002331b8f0466",
-    "N37.pdf": "9fa46fb2d7b5fb5cd90bd3c042f5b1663f897e801cffa9811d744ed0e8b1ad61"
+    "N37.lean": "0fe00d5e4244bf500ec205e85dad0c370aeba6fd30186799a312e92a9fcd3270",
+    "N37.pdf": "42672cd5d3bc72b9fb8da8e769fd3b7baee4e250958c4218b6efa1feb7c00ae6",
+    "N37.epub": "fe6e9d41e90d38fba97c65437334a233feb661e5c3a6babbd86eb6c4f2c4d09c",
+    "N37.html": "8730f38260cc74128ec3d53787f7622a9966716e376166701878315dd5e60450"
   }
 }

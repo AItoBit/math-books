@@ -346,7 +346,46 @@ theorem simultaneous_two (x y : ℝ) (n : ℕ) (hn : 0 < n) :
   exact ⟨j 0, j 1, q, hq, hqn, hj 0, hj 1⟩
 
 /-!
-# 17. Further reading
+# 17. Determinants at the mediant
+
+Inserting the mediant preserves the cross-determinant on either
+side. For positive denominators the two new intervals therefore
+have lengths equal to the reciprocal products of their denominators
+when the original determinant has absolute value one.
+
+Exercise 17. Compute both cross-determinants.
+
+Solution. Expand the numerator and denominator sums. The terms
+involving the same endpoint cancel, leaving the original determinant.
+-/
+theorem det_left_mediant (u v : Vec) : det u (mediant u v) = det u v := by
+  unfold det mediant
+  ring
+
+theorem det_mediant_right (u v : Vec) : det (mediant u v) v = det u v := by
+  unfold det mediant
+  ring
+
+/-!
+# 18. Spacing after subdivision
+
+For a unit determinant the mediant splits the interval into two
+pieces. Their lengths are obtained by applying the positive
+spacing formula to each new pair.
+
+Exercise 18. Find the distance from the left endpoint to the mediant.
+
+Solution. The new denominator is positive and the determinant is
+unchanged. Apply the unit spacing identity.
+-/
+theorem left_mediant_spacing (u v : Vec) (hu : 0 < u.2) (hv : 0 < v.2)
+    (hd : |det u v| = 1) :
+    |value u - value (mediant u v)| = 1 / (u.2 * (u.2 + v.2)) := by
+  exact positive_spacing u (mediant u v) hu (add_pos hu hv)
+    (by rw [det_left_mediant]; exact hd)
+
+/-!
+# 19. Further reading
 
 The determinant and mediant arguments explain local relationships
 between approximants. Dirichlet's theorem gives existence with a
@@ -355,7 +394,7 @@ Mathlib's Diophantine approximation development. The relation
 between a sufficiently good approximant and a continued-fraction
 convergent is Legendre's theorem.
 
-# 18. Scope
+# 20. Scope
 
 The determinant calculation controls the spacing of adjacent
 approximants once their denominators are known. Connecting the

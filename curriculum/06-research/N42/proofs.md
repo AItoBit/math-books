@@ -23,3 +23,4 @@
 | N42.average_coboundary_error | [L306](N42.lean#L306) |
 | N42.periodic_average_invariant | [L328](N42.lean#L328) |
 | N42.constant_sum | [L347](N42.lean#L347) |
+| N42.cohomologous_average_difference | [L364](N42.lean#L364) |

@@ -405,13 +405,63 @@ theorem fourier_integral_bound
   exact VectorFourier.norm_fourierIntegral_le_integral_norm e μ L f w
 
 /-!
-# 20. Scope and further questions
+# 20. Translation in frequency coordinates
 
-The preceding chapters work on a fixed finite cycle. The proofs use
-finite sums to pass to limits. In Euclidean time-frequency analysis
-one also studies integrals, windows, localization and estimates
-uniform in scale. Such results require additional hypotheses and are
-outside the finite model established here.
+Changing variables in the finite Fourier sum shows that translating
+a signal multiplies each coefficient by a phase. The phase has a negative argument
+because the transform uses the negative character. For a point mass
+at the origin the formula predicts the character of the shift.
+
+Exercise 20. Derive the translation formula by reindexing the sum.
+
+Solution. Put j = i + a in the defining sum. The map i ↦ i + a
+is a permutation of the residues, and the character at −(i+a)k
+splits into the product of the characters at −ik and −ak.
+Factor the second term out of the sum.
+-/
+theorem fourier_shift {N : ℕ} [NeZero N] (a k : ZMod N) (f : Signal N) :
+    ZMod.dft (shift a f) k = ZMod.stdAddChar (-(a*k)) * ZMod.dft f k := by
+  simp only [ZMod.dft_apply, smul_eq_mul, shift]
+  rw [Finset.mul_sum]
+  symm
+  apply Fintype.sum_equiv (Equiv.addRight a)
+  intro j
+  change _ = ZMod.stdAddChar (-((j+a)*k)) * f ((j+a)-a)
+  rw [add_sub_cancel_right]
+  have he : -((j+a)*k) = -(a*k) + -(j*k) := by ring
+  rw [he, AddChar.map_add_eq_mul]
+  ring
+
+/-!
+# 21. Limits under translation in frequency
+
+A fixed translation multiplies the coefficient by a fixed phase.
+The coefficient limit follows from continuity of multiplication.
+The same reasoning applies to a sequence of scalars with a limit.
+
+Exercise 21. Prove convergence of the translated coefficient.
+
+Solution. Apply the product limit law to the constant phase and
+the convergent Fourier coefficient. Rewrite both the sequence and
+its proposed limit using the translation formula.
+-/
+theorem shifted_fourier_tendsto {N : ℕ} [NeZero N]
+    (a k : ZMod N) (f : ℕ → Signal N) (g : Signal N)
+    (h : ∀ x, Tendsto (fun n => f n x) atTop (𝓝 (g x))) :
+    Tendsto (fun n => ZMod.dft (shift a (f n)) k) atTop
+      (𝓝 (ZMod.dft (shift a g) k)) := by
+  simpa only [fourier_shift] using
+    (tendsto_const_nhds.mul (fourier_tendsto f g h k) :
+      Tendsto (fun n => ZMod.stdAddChar (-(a*k)) * ZMod.dft (f n) k)
+        atTop (𝓝 (ZMod.stdAddChar (-(a*k)) * ZMod.dft g k)))
+
+/-!
+# 22. Scope and further questions
+
+The finite-cycle chapters use sums to pass limits. The integral chapters
+use dominated convergence and unit-norm phases on measure spaces.
+Time-frequency analysis also studies windows, localization and estimates
+uniform in scale. These require additional hypotheses and remain pending.
 
 Exercise 16. Explain why the frequency shift in Exercise 14 is fixed
 throughout the limit. The proof uses the same coordinate k-b for

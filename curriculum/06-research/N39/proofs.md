@@ -27,3 +27,6 @@
 | N39.spacing_le_inverse_square | [L304](N39.lean#L304) |
 | N39.advance_den_nondecreasing | [L324](N39.lean#L324) |
 | N39.simultaneous_two | [L341](N39.lean#L341) |
+| N39.det_left_mediant | [L361](N39.lean#L361) |
+| N39.det_mediant_right | [L365](N39.lean#L365) |
+| N39.left_mediant_spacing | [L381](N39.lean#L381) |

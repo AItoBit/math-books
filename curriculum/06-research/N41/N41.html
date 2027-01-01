@@ -22,11 +22,17 @@ vertical-align: middle;
 }
 .display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
-  <style type="text/css">@page {size:A4; margin:22mm 21mm; @bottom-center {content:counter(page);font:9pt sans-serif;color:#42636b}}
-body {font:11pt/1.48 'DejaVu Serif',serif;color:#17323c}
-h1,h2 {font-family:'DejaVu Sans',sans-serif;color:#175a60;line-height:1.2}
-h1 {break-before:page;font-size:19pt} h2 {font-size:14pt;break-after:avoid}
-pre {font:8pt/1.35 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f3;padding:8pt}
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -71,6 +77,10 @@ orbit</a></li>
 points</a></li>
 <li><a href="#further-work" id="toc-further-work">17. Further
 work</a></li>
+<li><a href="#periodic-offsets" id="toc-periodic-offsets">18. Periodic
+offsets</a></li>
+<li><a href="#reduction-of-periodic-times" id="toc-reduction-of-periodic-times">19. Reduction of periodic
+times</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Complex.Basic
@@ -309,7 +319,30 @@ the parameter varies.</p>
 <p>Exercise 17. Check the critical orbit at parameter zero.</p>
 <pre class="lean"><code>theorem zero_critical_orbit (n : ℕ) : orbit 0 0 n = 0 := by
   apply orbit_fixed
-  norm_num [step]
+  norm_num [step]</code></pre>
+<h1 id="periodic-offsets">18. Periodic offsets</h1>
+<p>A return at time p lets us remove any multiple of p from an orbit
+time. The orbit at a later offset therefore agrees with the orbit at
+that offset from the initial point.</p>
+<p>Exercise 18. Prove the offset identity.</p>
+<p>Solution. Split the iterate at the multiple of p and use persistence
+of the return.</p>
+<pre class="lean"><code>theorem periodic_offset (c z : ℂ) (p : ℕ) (h : orbit c z p = z)
+    (r k : ℕ) : orbit c z (r + p*k) = orbit c z r := by
+  rw [orbit_add, periodic_multiple c z p h k]</code></pre>
+<h1 id="reduction-of-periodic-times">19. Reduction of periodic
+times</h1>
+<p>Division with remainder expresses any time as a remainder plus a
+multiple of p. When p is positive the remainder is less than p, so only
+the first p values are needed to describe the orbit.</p>
+<p>Exercise 19. Reduce an arbitrary time to its remainder.</p>
+<p>Solution. Apply the offset identity to the quotient and
+remainder.</p>
+<pre class="lean"><code>theorem periodic_remainder (c z : ℂ) (p : ℕ) (h : orbit c z p = z)
+    (n : ℕ) : orbit c z n = orbit c z (n % p) := by
+  calc
+    orbit c z n = orbit c z (n % p + p * (n / p)) := by rw [Nat.mod_add_div]
+    _ = _ := periodic_offset c z p h _ _
 
 end N41</code></pre>
 </body>

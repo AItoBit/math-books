@@ -2,7 +2,7 @@
 
 [PDF](N42.pdf) · [EPUB](N42.epub) · [Verso source](N42.lean) · [HTML](N42.html) · [Proof index](proofs.md)
 
-English research study draft with 16 chapters, 21 checked declarations and 18 PDF pages. The catalogue target is 400 pages. Bounded coboundary stability and periodic averages are developed. Smooth rigidity remains pending.
+English research study draft with 17 chapters, 22 checked declarations and 19 PDF pages. The catalogue target is 400 pages. Bounded coboundary corrections have vanishing average differences. Smooth rigidity remains pending.
 
 ## Rebuild
 

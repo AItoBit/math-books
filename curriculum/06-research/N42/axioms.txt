@@ -1,5 +1,5 @@
-Checked declarations: 21
-Source SHA256: 7335bb43513874281d07715d32f47e16cbe38507b8913fcc924bb79c90c31040
+Checked declarations: 22
+Source SHA256: e126869ecd2785f64adee9a38390657b6cbdf21dd23c6770bbe9dc405f3ea948
 'N42.sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N42.sum_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N42.sum_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -21,3 +21,4 @@ Source SHA256: 7335bb43513874281d07715d32f47e16cbe38507b8913fcc924bb79c90c31040
 'N42.average_coboundary_error' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N42.periodic_average_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N42.constant_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.cohomologous_average_difference' depends on axioms: [propext, Classical.choice, Quot.sound]

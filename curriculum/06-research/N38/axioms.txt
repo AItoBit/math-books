@@ -1,5 +1,5 @@
-Checked declarations: 22
-Source SHA256: 84db87d0a4c2f094a9f81e4fa91a7f8a81ad3cb1ef5de208a882af12588d1f9b
+Checked declarations: 24
+Source SHA256: 81132e3fdd3456cfac1cd6d62e76c13e7b89668d0215c95acc11df231256d68f
 'N38.zero_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N38.candidate_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N38.velocity_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -22,3 +22,5 @@ Source SHA256: 84db87d0a4c2f094a9f81e4fa91a7f8a81ad3cb1ef5de208a882af12588d1f9b
 'N38.jump_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N38.field_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N38.zero_jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N38.acceleration_reflection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N38.reflected_candidate_rhs' depends on axioms: [propext, Classical.choice, Quot.sound]

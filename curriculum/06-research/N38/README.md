@@ -2,7 +2,7 @@
 
 [PDF](N38.pdf) · [EPUB](N38.epub) · [Verso source](N38.lean) · [HTML](N38.html) · [Proof index](proofs.md)
 
-English research study draft with 17 chapters, 22 checked declarations and 19 PDF pages. The catalogue target is 400 pages. The draft includes jump superposition, uniqueness with fixed outside values and vector-field symmetry. General analytic Riemann–Hilbert theory remains pending.
+English research study draft with 19 chapters, 24 checked declarations and 21 PDF pages. The catalogue target is 400 pages. The acceleration reflection and rational candidate are developed. General analytic theory remains pending.
 
 ## Rebuild
 

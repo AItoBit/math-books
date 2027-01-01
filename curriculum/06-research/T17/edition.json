@@ -1,0 +1,14 @@
+{
+  "code": "T17",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 7,
+  "chapters": 5,
+  "checked_declarations": 14,
+  "sha256": {
+    "T17.lean": "e661aa8cd1b43619c52f832b01fb087a8c533452b0be8f7874a94457fc6aa214",
+    "T17.pdf": "3c2e0e2c5243651d6a60115d68826c1a2e6da290b068d82b59c981134efcfe4c",
+    "T17.epub": "5298fb30928f37b4045daadd6ac4440741b10e782a9b6fdfa35bb37e85d11425",
+    "T17.html": "cd59dd1206735a1e4fce485f64f998436268355e2507bbd475a7d2b1a483c160"
+  }
+}

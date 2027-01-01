@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 104 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 105 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -92,7 +92,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | T13 | [Rational Points](T13/) | 450 | 10 | [PDF](T13/T13.pdf) | [EPUB](T13/T13.epub) | [Lean 4](T13/T13.lean) | [13](T13/axioms.txt) |
 | T14 | [p-adic Hodge Theory](T14/) | 450 | 8 | [PDF](T14/T14.pdf) | [EPUB](T14/T14.epub) | [Lean 4](T14/T14.lean) | [15](T14/axioms.txt) |
 | T15 | [Iwasawa Theory](T15/) | 400 | 7 | [PDF](T15/T15.pdf) | [EPUB](T15/T15.epub) | [Lean 4](T15/T15.lean) | [9](T15/axioms.txt) |
-| T17 | Automorphic L-Functions | 450 | — | — | — | — | — |
+| T17 | [Automorphic L-Functions](T17/) | 450 | 7 | [PDF](T17/T17.pdf) | [EPUB](T17/T17.epub) | [Lean 4](T17/T17.lean) | [14](T17/axioms.txt) |
 | T18 | [The Riemann Zeta Function](T18/) | 400 | 12 | [PDF](T18/T18.pdf) | [EPUB](T18/T18.epub) | [Lean 4](T18/T18.lean) | [19](T18/axioms.txt) |
 | T19 | [The Circle Method](T19/) | 400 | 14 | [PDF](T19/T19.pdf) | [EPUB](T19/T19.epub) | [Lean 4](T19/T19.lean) | [31](T19/axioms.txt) |
 | T20 | [Arithmetic Statistics](T20/) | 400 | 12 | [PDF](T20/T20.pdf) | [EPUB](T20/T20.epub) | [Lean 4](T20/T20.lean) | [20](T20/axioms.txt) |

@@ -1,0 +1,19 @@
+Checked declarations: 17
+Source SHA256: 961ed495fddb6fa0fdc935547a74e5aa8ecb6361aa04d51a44a7753f349069b6
+'D10.exercise_empty' does not depend on any axioms
+'D10.edge_ne' does not depend on any axioms
+'D10.subbag_refl' does not depend on any axioms
+'D10.subbag_trans' does not depend on any axioms
+'D10.exercise_inclusion' does not depend on any axioms
+'D10.between' does not depend on any axioms
+'D10.exercise_between' does not depend on any axioms
+'D10.exercise_universal' does not depend on any axioms
+'D10.exercise_restrict' does not depend on any axioms
+'D10.exercise_weaken' does not depend on any axioms
+'D10.cut_separator' does not depend on any axioms
+'D10.exercise_cut' does not depend on any axioms
+'D10.sizeAt_le' depends on axioms: [propext, Quot.sound]
+'D10.exercise_size' depends on axioms: [propext, Quot.sound]
+'D10.width_mono' does not depend on any axioms
+'D10.exercise_width' does not depend on any axioms
+'D10.exercise_length' does not depend on any axioms

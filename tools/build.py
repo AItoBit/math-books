@@ -321,6 +321,7 @@ if __name__ == "__main__":
     subprocess.run([sys.executable, str(ROOT / "editorial/check_proofs.py")], cwd=ROOT, check=True)
     with research_reader.verso_sources(ROOT):
         subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(ROOT / "curriculum/06-research/D24/check.py")], cwd=ROOT, check=True)
         subprocess.run([sys.executable, str(ROOT / "editions/diophantine-2026/audit.py")],
                        cwd=ROOT, check=True)
         sampling = sampling_site.audit(BOOKS["SamplingTechniques"][2])

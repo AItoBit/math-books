@@ -1,0 +1,14 @@
+{
+  "code": "N43",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 14,
+  "chapters": 12,
+  "checked_declarations": 25,
+  "sha256": {
+    "N43.lean": "8ce7321f83f86e4226ed32702f8ce5247eb5cef052654e84490bda6eae6063ef",
+    "N43.pdf": "1cfb31cb1076ca68636027e77221893d20c048a7e4d9353e7e0caa7880a5bb97",
+    "N43.epub": "45552c3a2d21dea4ba688f9217e4e397ccdf2a81643a63c1e1bf5dfdf5c691af",
+    "N43.html": "49dff7a5bba672fc2cd3ed23cc2d90e10796d9ef8bbe3868ef1d2c5d19011a50"
+  }
+}

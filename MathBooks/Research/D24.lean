@@ -396,5 +396,362 @@ theorem bitStrings_cover (n : Nat) (v : Nat → Bool) :
 theorem eight_assignments : (bitStrings 3).length = 8 :=
   bitStrings_length 3
 
-end D24
+/-!
+# 9. Valid circuits and persistent wires
 
+A straight-line circuit is well formed when each instruction reads only positions already present. The parameter of validity is the number of available wires before the next instruction. An input instruction has no wire dependencies. An inversion needs one earlier wire, and a conjunction needs two.
+
+The concatenation lemma splits validity at a boundary. The second program starts with the original wires and every wire produced by the first program. Execution only appends values, so every old wire retains its value after a program runs.
+
+Exercise 9. Why is a conjunction of wires zero and two invalid when only two wires are available? Solution. The second index equals the current length. Appending a new wire makes position two available for the next instruction.
+-/
+
+def Gate.valid (n : Nat) : Gate → Prop
+  | .input _ => True
+  | .inv i => i < n
+  | .both i j => i < n ∧ j < n
+
+def validFrom (n : Nat) : List Gate → Prop
+  | [] => True
+  | g :: gs => g.valid n ∧ validFrom (n + 1) gs
+
+theorem valid_append (a b : List Gate) (n : Nat) :
+    validFrom n (a ++ b) ↔ validFrom n a ∧ validFrom (n + a.length) b := by
+  induction a generalizing n with
+  | nil => simp [validFrom]
+  | cons g gs ih =>
+    simp only [List.cons_append, validFrom, ih, List.length_cons]
+    have h : n + 1 + gs.length = n + (gs.length + 1) := by omega
+    rw [h]
+    exact and_assoc.symm
+
+theorem execute_extends (v : Nat → Bool) (s : List Bool) (gs : List Gate) :
+    ∃ t, execute v s gs = s ++ t := by
+  induction gs generalizing s with
+  | nil => exact ⟨[], by simp [execute]⟩
+  | cons g gs ih =>
+    obtain ⟨t, ht⟩ := ih (s ++ [g.read v s])
+    exact ⟨[g.read v s] ++ t, by simpa [execute, List.append_assoc] using ht⟩
+
+theorem execute_old_wire (v : Nat → Bool) (s : List Bool) (gs : List Gate)
+    (i : Nat) (hi : i < s.length) : (execute v s gs)[i]? = s[i]? := by
+  obtain ⟨t, ht⟩ := execute_extends v s gs
+  rw [ht, List.getElem?_append_left hi]
+
+theorem sample_valid : validFrom 0 sampleCircuit := by
+  simp [sampleCircuit, validFrom, Gate.valid]
+
+theorem forward_reference_invalid : ¬ validFrom 2 [.both 0 2] := by
+  simp [validFrom, Gate.valid]
+
+/-!
+# 10. Deciding satisfiability by enumeration
+
+The bit-string enumeration can decide whether a formula has a satisfying assignment, provided every variable in the formula is below the chosen bound. We extend each finite bit string to an assignment by giving unused positions the value false.
+
+Soundness follows because a successful search returns one such assignment. For completeness, take any satisfying assignment. The coverage theorem supplies a bit string agreeing with it on all positions below the bound. Locality of evaluation then preserves the value of the formula.
+
+The bound is part of the specification. A search with too small a bound can miss a satisfying assignment. For example, a formula consisting of variable zero needs at least one enumerated bit.
+
+Exercise 10. What is the search space size for five available variables? Solution. The length theorem gives 32 strings. A search may stop earlier when it finds a witness.
+-/
+
+def assignment (s : List Bool) : Nat → Bool := fun i => s[i]?.getD false
+
+def search (n : Nat) (p : Formula) : Bool :=
+  (bitStrings n).any (fun s => Formula.eval (assignment s) p)
+
+theorem search_correct (n : Nat) (p : Formula)
+    (bound : ∀ i ∈ p.vars, i < n) :
+    search n p = true ↔ ∃ v, Formula.eval v p = true := by
+  constructor
+  · intro h
+    obtain ⟨s, _, hs⟩ := List.any_eq_true.mp h
+    exact ⟨assignment s, hs⟩
+  · intro h
+    obtain ⟨v, hv⟩ := h
+    obtain ⟨s, hs, he⟩ := bitStrings_cover n v
+    have same : Formula.eval (assignment s) p = Formula.eval v p :=
+      Formula.eval_agree p (assignment s) v (by
+        intro i hi
+        exact he i (bound i hi))
+    exact List.any_eq_true.mpr ⟨s, hs, same.trans hv⟩
+
+theorem search_false (n : Nat) (p : Formula)
+    (bound : ∀ i ∈ p.vars, i < n) :
+    search n p = false ↔ ¬ ∃ v, Formula.eval v p = true := by
+  rw [Bool.eq_false_iff]
+  exact not_congr (search_correct n p bound)
+
+theorem insufficient_bound : search 0 (.var 0) = false ∧
+    ∃ v, Formula.eval v (.var 0) = true := by
+  exact ⟨by decide, ⟨fun _ => true, rfl⟩⟩
+
+theorem search_contradiction (n : Nat) (p : Formula) :
+    search n (.conj p (.neg p)) = false := by
+  apply Bool.eq_false_iff.mpr
+  intro h
+  obtain ⟨s, _, hs⟩ := List.any_eq_true.mp h
+  cases e : Formula.eval (assignment s) p <;> simp [Formula.eval, e] at hs
+
+/-!
+# 11. From formulas to clauses
+
+A conjunction of clauses is a convenient input for a SAT solver. One direct conversion distributes disjunction over conjunction. For two clause lists, form every concatenation of one clause from each list. The resulting conjunction represents the disjunction of the two original conjunctions.
+
+For a fixed clause, adjoining it to every clause of the second list has a useful property. If the fixed clause is satisfied, every resulting clause is satisfied. Otherwise the resulting conjunction has the value of the second list. Induction over the first list proves the distribution law.
+
+Negation is handled by a polarity parameter. At negative polarity, conjunction becomes disjunction and disjunction becomes conjunction. The correctness theorem proves semantic equivalence for every assignment, including empty clauses and empty contexts.
+
+Exercise 11. Why can direct distribution be expensive? Solution. A disjunction of k two-clause conjunctions can produce 2^k clauses before simplification. Each choice selects one clause from each pair.
+-/
+
+def clauseEval (v : Nat → Bool) (c : Clause) : Bool := c.any (litVal v)
+
+def cnfEval (v : Nat → Bool) : Context → Bool
+  | [] => true
+  | c :: cs => clauseEval v c && cnfEval v cs
+
+def cnfOr : Context → Context → Context
+  | [], _ => []
+  | c :: cs, b => b.map (fun d => c ++ d) ++ cnfOr cs b
+
+theorem clauseEval_append (v : Nat → Bool) (a b : Clause) :
+    clauseEval v (a ++ b) = (clauseEval v a || clauseEval v b) := by
+  simp [clauseEval, List.any_append]
+
+theorem cnfEval_append (v : Nat → Bool) (a b : Context) :
+    cnfEval v (a ++ b) = (cnfEval v a && cnfEval v b) := by
+  induction a with
+  | nil => simp [cnfEval]
+  | cons c cs ih =>
+    simp only [List.cons_append, cnfEval, ih]
+    cases clauseEval v c <;> cases cnfEval v cs <;> cases cnfEval v b <;> rfl
+
+theorem cnf_row (v : Nat → Bool) (c : Clause) (b : Context) :
+    cnfEval v (b.map (fun d => c ++ d)) = (clauseEval v c || cnfEval v b) := by
+  induction b with
+  | nil => simp [cnfEval]
+  | cons d ds ih =>
+    simp only [List.map_cons, cnfEval, clauseEval_append, ih]
+    cases clauseEval v c <;> cases clauseEval v d <;> cases cnfEval v ds <;> rfl
+
+theorem cnfOr_eval (v : Nat → Bool) (a b : Context) :
+    cnfEval v (cnfOr a b) = (cnfEval v a || cnfEval v b) := by
+  induction a with
+  | nil => simp [cnfOr, cnfEval]
+  | cons c cs ih =>
+    simp only [cnfOr, cnfEval_append, cnf_row, ih, cnfEval]
+    cases clauseEval v c <;> cases cnfEval v cs <;> cases cnfEval v b <;> rfl
+
+def toCNF : Formula → Bool → Context
+  | .var n, true => [[.pos n]]
+  | .var n, false => [[.neg n]]
+  | .neg p, pol => toCNF p (!pol)
+  | .conj p q, true => toCNF p true ++ toCNF q true
+  | .conj p q, false => cnfOr (toCNF p false) (toCNF q false)
+  | .disj p q, true => cnfOr (toCNF p true) (toCNF q true)
+  | .disj p q, false => toCNF p false ++ toCNF q false
+
+theorem toCNF_correct (v : Nat → Bool) (p : Formula) (pol : Bool) :
+    cnfEval v (toCNF p pol) = (if pol then Formula.eval v p else !(Formula.eval v p)) := by
+  induction p generalizing pol with
+  | var n => cases pol <;> simp [toCNF, cnfEval, clauseEval, litVal, Formula.eval]
+  | neg p ih =>
+    cases pol <;> simp [toCNF, ih, Formula.eval]
+  | conj p q hp hq =>
+    cases pol <;> simp [toCNF, cnfEval_append, cnfOr_eval, hp, hq, Formula.eval]
+  | disj p q hp hq =>
+    cases pol <;> simp [toCNF, cnfEval_append, cnfOr_eval, hp, hq, Formula.eval]
+
+theorem toCNF_positive (v : Nat → Bool) (p : Formula) :
+    cnfEval v (toCNF p true) = Formula.eval v p := by
+  simpa using toCNF_correct v p true
+
+/-!
+# 12. Checking the translation and its cost
+
+The Boolean evaluator for clauses agrees with the witness-based satisfaction predicate. The same holds for a context and its model predicate. These bridges let us state correctness in terms of assignments and clauses.
+
+The number of clauses produced by disjunction is the product of the two input lengths. Iterating the operation on a two-clause input doubles the length at each step. The example counts the output of this particular construction before simplification.
+
+A satisfying assignment for the original formula therefore exists exactly when one exists for its translated context. This equivalence alone says nothing about the time needed to construct the translation. A reduction in complexity theory must also account for the size and time of the transformation.
+
+Exercise 12. If each of two contexts has three and four clauses, how many clauses does the direct disjunction construction emit? Solution. The product formula gives twelve. Some clauses may be equal or redundant.
+-/
+
+theorem clauseEval_true (v : Nat → Bool) (c : Clause) :
+    clauseEval v c = true ↔ Satisfies v c := by
+  simp [clauseEval, Satisfies, List.any_eq_true]
+
+theorem cnfEval_models (v : Nat → Bool) (g : Context) :
+    cnfEval v g = true ↔ Models v g := by
+  induction g with
+  | nil => simp [cnfEval, Models]
+  | cons c cs ih =>
+    simp [cnfEval, Bool.and_eq_true, clauseEval_true, ih, Models]
+
+theorem cnfOr_length (a b : Context) :
+    (cnfOr a b).length = a.length * b.length := by
+  induction a with
+  | nil => simp [cnfOr]
+  | cons c cs ih =>
+    simp [cnfOr, List.length_append, ih, Nat.succ_mul, Nat.add_comm]
+
+theorem translation_sat (p : Formula) :
+    (∃ v, Models v (toCNF p true)) ↔ ∃ v, Formula.eval v p = true := by
+  constructor
+  · intro h
+    obtain ⟨v, hv⟩ := h
+    exact ⟨v, (toCNF_positive v p) ▸ (cnfEval_models v _).mpr hv⟩
+  · intro h
+    obtain ⟨v, hv⟩ := h
+    exact ⟨v, (cnfEval_models v _).mp ((toCNF_positive v p).trans hv)⟩
+
+def disjoinCopies : Nat → Context
+  | 0 => [[]]
+  | n + 1 => cnfOr [[.pos 0], [.pos 1]] (disjoinCopies n)
+
+theorem disjoinCopies_length (n : Nat) :
+    (disjoinCopies n).length = 2 ^ n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp [disjoinCopies, cnfOr_length, ih, Nat.pow_succ, Nat.mul_comm]
+
+/-!
+# 13. Decision trees and parity
+
+A decision tree asks for one input bit at each internal node. Its next query depends on the answer. The trace records the indices actually read on a particular input. The output depends only on the answers along that trace.
+
+Parity is the exclusive-or of the first n bits. Changing one of those bits changes parity. The proof proceeds by induction on n and separates the last bit from the earlier ones.
+
+Exercise 13. What changes if we flip a bit beyond the first n positions? Solution. The parity remains unchanged because each of the first n entries agrees with its previous value.
+-/
+
+def flip (v : Nat → Bool) (i : Nat) : Nat → Bool :=
+  fun j => if j = i then !(v j) else v j
+
+def parity : Nat → (Nat → Bool) → Bool
+  | 0, _ => false
+  | n + 1, v => Bool.xor (parity n v) (v n)
+
+theorem parity_agree (n : Nat) (v w : Nat → Bool)
+    (h : ∀ i, i < n → v i = w i) : parity n v = parity n w := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    have a := ih (fun i hi => h i (by omega))
+    have b := h n (by omega)
+    simp only [parity, a, b]
+
+theorem parity_flip (n : Nat) (v : Nat → Bool) (i : Nat) (hi : i < n) :
+    parity n (flip v i) = !(parity n v) := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    have h : i < n ∨ i = n := by omega
+    cases h with
+    | inl h =>
+      have hn : n ≠ i := by omega
+      have hv : flip v i n = v n := by simp [flip, hn]
+      simp only [parity, ih h, hv]
+      cases parity n v <;> cases v n <;> rfl
+    | inr h =>
+      subst i
+      have a : parity n (flip v n) = parity n v :=
+        parity_agree n _ _ (by intro j hj; simp [flip, show j ≠ n by omega])
+      have b : flip v n n = !(v n) := by simp [flip]
+      simp only [parity, a, b]
+      cases parity n v <;> cases v n <;> rfl
+
+theorem parity_flip_outside (n : Nat) (v : Nat → Bool) (i : Nat) (hi : n ≤ i) :
+    parity n (flip v i) = parity n v :=
+  parity_agree n _ _ (by
+    intro j hj
+    simp [flip, show j ≠ i by omega])
+
+inductive DecisionTree where
+  | leaf (b : Bool)
+  | query (i : Nat) (no yes : DecisionTree)
+  deriving Repr
+
+namespace DecisionTree
+
+def run : DecisionTree → (Nat → Bool) → Bool
+  | .leaf b, _ => b
+  | .query i no yes, v => if v i then run yes v else run no v
+
+def trace : DecisionTree → (Nat → Bool) → List Nat
+  | .leaf _, _ => []
+  | .query i no yes, v => i :: (if v i then trace yes v else trace no v)
+
+def depth : DecisionTree → Nat
+  | .leaf _ => 0
+  | .query _ no yes => max (depth no) (depth yes) + 1
+
+theorem trace_bound (t : DecisionTree) (v : Nat → Bool) :
+    (trace t v).length ≤ depth t := by
+  induction t with
+  | leaf b => simp [trace, depth]
+  | query i no yes hn hy =>
+    cases h : v i <;> simp [trace, depth, h] <;> omega
+
+theorem trace_agree (t : DecisionTree) (v w : Nat → Bool)
+    (h : ∀ i ∈ trace t v, v i = w i) : run t v = run t w := by
+  induction t with
+  | leaf b => rfl
+  | query i no yes hn hy =>
+    have hi : v i = w i := h i (by simp [trace])
+    cases hv : v i with
+    | false =>
+      have hw : w i = false := hi.symm.trans hv
+      have hs : ∀ j ∈ trace no v, v j = w j := by
+        intro j hj
+        exact h j (by simp [trace, hv, hj])
+      simpa [run, hv, hw] using hn hs
+    | true =>
+      have hw : w i = true := hi.symm.trans hv
+      have hs : ∀ j ∈ trace yes v, v j = w j := by
+        intro j hj
+        exact h j (by simp [trace, hv, hj])
+      simpa [run, hv, hw] using hy hs
+
+/-!
+# 14. A lower bound in the query model
+
+Suppose a tree computes parity on every assignment. Fix any assignment and consider its trace. If an index below n were missing, flipping that bit would leave all answers on the trace unchanged. The tree would return the same output, while parity would change.
+
+The range list has no duplicates and length n. Its inclusion in the trace implies that the trace length is at least n. Since the trace length is bounded by the tree depth, every correct tree has depth at least n.
+
+Exercise 14. Can a tree of depth two compute parity of three independent input bits on every assignment? Solution. The depth bound would imply three is at most two, a contradiction.
+-/
+
+theorem parity_trace_covers (t : DecisionTree) (n : Nat)
+    (correct : ∀ v, run t v = parity n v) (v : Nat → Bool) :
+    List.range n ⊆ trace t v := by
+  intro i hi
+  have hin : i < n := List.mem_range.mp hi
+  by_cases present : i ∈ trace t v
+  · exact present
+  · have same : run t v = run t (flip v i) := trace_agree t v _ (by
+      intro j hj
+      have ne : j ≠ i := by
+        intro e
+        subst j
+        exact present hj
+      simp [flip, ne])
+    have e : parity n (flip v i) = parity n v :=
+      (correct _).symm.trans (same.symm.trans (correct _))
+    rw [parity_flip n v i hin] at e
+    cases h : parity n v <;> simp [h] at e
+
+theorem parity_depth_lower (t : DecisionTree) (n : Nat)
+    (correct : ∀ v, run t v = parity n v) : n ≤ depth t := by
+  have h := List.Nodup.length_le_of_subset (show (List.range n).Nodup from List.nodup_range) (parity_trace_covers t n correct (fun _ => false))
+  have b := trace_bound t (fun _ => false)
+  simpa using (Nat.le_trans h b)
+
+end DecisionTree
+
+end D24

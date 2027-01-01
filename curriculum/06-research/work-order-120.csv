@@ -19,7 +19,7 @@ priority,code,title,prerequisites,target_pages,main_pdf,status
 18,C35,Model Uncertainty and Rough Volatility,C22 N21,400,yes,existing PDF in main; scope and proof review required
 19,N35,Mean Field Games,N21 P6,400,yes,existing PDF in main; scope and proof review required
 20,C34,Mechanism Design,C21 C7,400,yes,existing PDF in main; scope and proof review required
-21,D24,Circuit and Proof Complexity,D9 D14,400,yes,new draft; 16 pages; expansion required
+21,D24,Circuit and Proof Complexity,D9 D14,400,yes,expanded draft; 14 chapters and 56 named theorems; target 400 pages
 22,D26,Fine-Grained Complexity,D14 D15,350,no,no canonical PDF found in main
 23,D22,Spectral Graph Theory and Expanders,D16,400,no,no canonical PDF found in main
 24,D25,Probabilistically Checkable Proofs,D9 D16,400,no,no canonical PDF found in main

@@ -102,7 +102,7 @@ theorem creation_anticommute (u : State) :
     plus (create0 (create1 u)) (create1 (create0 u)) = zero := by
   funext p
   cases p with
-  | mk a b => cases a <;> cases b <;> simp [plus, create0, create1, sign0, zero]
+  | mk a b => cases a <;> cases b <;> simp [plus, create0, create1, sign0, zero] <;> omega
 theorem exercise_anticommute :
     plus (create0 (create1 vacuum)) (create1 (create0 vacuum)) (true,true) = 0 := by
   exact congrFun (creation_anticommute vacuum) _
@@ -139,12 +139,12 @@ theorem mixed_car (u : State) :
     plus (annihilate0 (create1 u)) (create1 (annihilate0 u)) = zero := by
   funext p
   cases p with
-  | mk a b => cases a <;> cases b <;> simp [plus, annihilate0, create1, sign0, zero]
+  | mk a b => cases a <;> cases b <;> simp [plus, annihilate0, create1, sign0, zero] <;> omega
 theorem mixed_car_reverse (u : State) :
     plus (annihilate1 (create0 u)) (create0 (annihilate1 u)) = zero := by
   funext p
   cases p with
-  | mk a b => cases a <;> cases b <;> simp [plus, annihilate1, create0, sign0, zero]
+  | mk a b => cases a <;> cases b <;> simp [plus, annihilate1, create0, sign0, zero] <;> omega
 theorem exercise_mixed (u : State) (p : Occupation) :
     plus (annihilate0 (create1 u)) (create1 (annihilate0 u)) p = 0 :=
   congrFun (mixed_car u) p

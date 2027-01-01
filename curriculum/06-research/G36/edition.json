@@ -1,0 +1,14 @@
+{
+  "code": "G36",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 6,
+  "sha256": {
+    "G36.lean": "5f9c566213906c6d352ddf437d2d5fafc4590aaf3efa04d6910e8a565581e623",
+    "G36.pdf": "d5970e8bd9576844df959b353205863e626ed7b7413249035555cbdf983e5278",
+    "G36.epub": "e97fe7b0fefe9f17efe900c2bd81799fc590744c9dcd8d0b4fcc022b14b10473",
+    "G36.html": "ad37797532c169387715d93daba809ad7d7671b42f8b62f5331a6a8b92a6a3ff"
+  }
+}

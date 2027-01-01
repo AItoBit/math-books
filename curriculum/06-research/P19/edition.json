@@ -2,13 +2,13 @@
   "code": "P19",
   "status": "draft",
   "target_pdf_pages": 400,
-  "pdf_pages": 12,
-  "chapters": 10,
-  "checked_declarations": 23,
+  "pdf_pages": 16,
+  "chapters": 14,
+  "checked_declarations": 34,
   "sha256": {
-    "P19.lean": "8fa8d3321b439ab778abef34e9a7a780356ae4e2d784be6baeeedfd1b12cbdd2",
-    "P19.pdf": "61ff62f7023d3065f9a896004d2cdbf3f768ce53b7933bdab0af2cc3dcda8f10",
-    "P19.epub": "72caf4abc73314740863d3cd32a36ba109d9a6db978c6ecc64f4cf50dea53b2a",
-    "P19.html": "c705d953facacf082cd332a340c7defee07773d874f379db95ffa46b4fe90fb6"
+    "P19.lean": "8c89917760d27a92ac230f0be94d0d5886e8822bc890b3ec011e3d69beae071d",
+    "P19.pdf": "f31d376657d5a7c8176b49fa66069e2345e743cb2825d36bf4e0065a2d7d0201",
+    "P19.epub": "51f9784a86bca3164351cbfdfd807d3a03703d4b7d3cdfc4c0c8aadb78ccdc49",
+    "P19.html": "81e781c9543a80d5065a0a62fbca26a54bf323d5601b34444c9192978f13b337"
   }
 }

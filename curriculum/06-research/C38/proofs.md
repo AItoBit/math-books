@@ -1,0 +1,35 @@
+# C38 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| C38.exercise_basis | [L40](C38.lean#L40) |
+| C38.scale_one | [L41](C38.lean#L41) |
+| C38.scale_zero | [L44](C38.lean#L44) |
+| C38.x_twice | [L56](C38.lean#L56) |
+| C38.x_basis | [L59](C38.lean#L59) |
+| C38.x_scale | [L60](C38.lean#L60) |
+| C38.x_add | [L61](C38.lean#L61) |
+| C38.z_twice | [L72](C38.lean#L72) |
+| C38.z_basis | [L75](C38.lean#L75) |
+| C38.z_scale | [L76](C38.lean#L76) |
+| C38.z_add | [L79](C38.lean#L79) |
+| C38.xz_anticommute | [L92](C38.lean#L92) |
+| C38.exercise_xz | [L96](C38.lean#L96) |
+| C38.had_square | [L109](C38.lean#L109) |
+| C38.had_zero | [L114](C38.lean#L114) |
+| C38.had_one | [L115](C38.lean#L115) |
+| C38.hxh | [L125](C38.lean#L125) |
+| C38.hzh | [L130](C38.lean#L130) |
+| C38.exercise_hxh | [L135](C38.lean#L135) |
+| C38.x_norm | [L147](C38.lean#L147) |
+| C38.z_norm | [L149](C38.lean#L149) |
+| C38.exercise_hnorm | [L151](C38.lean#L151) |
+| C38.cnot_twice | [L168](C38.lean#L168) |
+| C38.cnot_control | [L171](C38.lean#L171) |
+| C38.exercise_cnot | [L172](C38.lean#L172) |
+| C38.cnot_injective | [L182](C38.lean#L182) |
+| C38.cnot_surjective | [L185](C38.lean#L185) |
+| C38.run_append | [L200](C38.lean#L200) |
+| C38.exercise_circuit | [L206](C38.lean#L206) |
+| C38.exercise_distinct | [L217](C38.lean#L217) |
+| C38.exercise_involutions | [L230](C38.lean#L230) |

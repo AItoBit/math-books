@@ -1,5 +1,5 @@
-Checked declarations: 23
-Source SHA256: 8fa8d3321b439ab778abef34e9a7a780356ae4e2d784be6baeeedfd1b12cbdd2
+Checked declarations: 34
+Source SHA256: 8c89917760d27a92ac230f0be94d0d5886e8822bc890b3ec011e3d69beae071d
 'P19.bx_self' does not depend on any axioms
 'P19.bx_zero' does not depend on any axioms
 'P19.bx_comm' does not depend on any axioms
@@ -23,3 +23,14 @@ Source SHA256: 8fa8d3321b439ab778abef34e9a7a780356ae4e2d784be6baeeedfd1b12cbdd2
 'P19.exercise_double_syndrome' does not depend on any axioms
 'P19.single_detected' does not depend on any axioms
 'P19.exercise_seven' does not depend on any axioms
+'P19.unique_recovery' does not depend on any axioms
+'P19.exercise_unique' does not depend on any axioms
+'P19.bitDist_symm' does not depend on any axioms
+'P19.distance_symm' depends on axioms: [propext]
+'P19.bitDist_triangle' does not depend on any axioms
+'P19.distance_self' depends on axioms: [propext]
+'P19.exercise_distance' does not depend on any axioms
+'P19.min_distance' does not depend on any axioms
+'P19.exercise_not_close' depends on axioms: [propext, Quot.sound]
+'P19.valid_reconstruct' depends on axioms: [propext]
+'P19.exercise_reconstruct' depends on axioms: [propext]

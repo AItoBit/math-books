@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Finite Element Exterior Calculus</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Finite Element Exterior Calculus</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#finite-element-exterior-calculus" id="toc-finite-element-exterior-calculus">Finite Element Exterior
+Calculus</a></li>
+<li><a href="#oriented-edges" id="toc-oriented-edges">1. Oriented
+edges</a></li>
+<li><a href="#a-triangle" id="toc-a-triangle">2. A triangle</a></li>
+<li><a href="#closed-edge-data" id="toc-closed-edge-data">3. Closed edge
+data</a></li>
+<li><a href="#recovering-a-potential" id="toc-recovering-a-potential">4.
+Recovering a potential</a></li>
+<li><a href="#gauge-freedom" id="toc-gauge-freedom">5. Gauge
+freedom</a></li>
+<li><a href="#linearity" id="toc-linearity">6. Linearity</a></li>
+<li><a href="#a-tetrahedron" id="toc-a-tetrahedron">7. A
+tetrahedron</a></li>
+<li><a href="#closed-face-data" id="toc-closed-face-data">8. Closed face
+data</a></li>
+<li><a href="#integration-over-a-boundary" id="toc-integration-over-a-boundary">9. Integration over a
+boundary</a></li>
+<li><a href="#quotients-by-exact-data" id="toc-quotients-by-exact-data">10. Quotients by exact data</a></li>
+<li><a href="#edge-reconstruction-on-a-tetrahedron" id="toc-edge-reconstruction-on-a-tetrahedron">11. Edge reconstruction on
+a tetrahedron</a></li>
+<li><a href="#scope" id="toc-scope">12. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace C25</code></pre>
+<h1 id="finite-element-exterior-calculus">Finite Element Exterior
+Calculus</h1>
+<p>Research study draft · 2026</p>
+<p>A discrete differential sends values on oriented simplices to values
+on simplices one dimension higher. Cancellation on the boundary of a
+boundary makes its square zero. This draft develops the algebra on a
+triangle and tetrahedron over integer coefficients. Norms, commuting
+projections and convergence of finite elements remain for a full
+treatment.</p>
+<h1 id="oriented-edges">1. Oriented edges</h1>
+<p>A zero-cochain assigns a value to each vertex. Its differential on an
+oriented edge is the value at the head minus that at the tail.</p>
+<p>Exercise 1. A constant function has zero difference.</p>
+<pre class="lean"><code>def diff (a b : Int) : Int := b - a
+theorem diff_self (a : Int) : diff a a = 0 := by simp [diff]
+theorem diff_reverse (a b : Int) : diff b a = -(diff a b) := by
+  simp [diff] &lt;;&gt; omega
+theorem exercise_constant (a : Int) : diff a a = 0 := diff_self a</code></pre>
+<h1 id="a-triangle">2. A triangle</h1>
+<p>Orient the edges from the smaller to the larger vertex label. The
+boundary of the triangle consists of edges 01 and 12 with positive signs
+and edge 02 with a negative sign.</p>
+<p>Exercise 2. The signed sum of the three differences is zero.</p>
+<pre class="lean"><code>def boundary (e01 e12 e02 : Int) : Int := e01 + e12 - e02
+theorem d_squared_triangle (a b c : Int) :
+    boundary (diff a b) (diff b c) (diff a c) = 0 := by
+  simp [boundary, diff]
+  omega
+theorem exercise_triangle (a b c : Int) :
+    diff a b + diff b c = diff a c := by
+  simp [diff] &lt;;&gt; omega</code></pre>
+<h1 id="closed-edge-data">3. Closed edge data</h1>
+<p>An edge assignment is closed on a triangle when its signed boundary
+sum vanishes. Every difference assignment is closed.</p>
+<p>Exercise 3. Values obtained from vertices satisfy the closure
+condition.</p>
+<pre class="lean"><code>def Closed (a b c : Int) : Prop := boundary a b c = 0
+theorem exact_closed (a b c : Int) : Closed (diff a b) (diff b c) (diff a c) :=
+  d_squared_triangle a b c
+
+theorem closed_equation (a b c : Int) (h : Closed a b c) : a + b = c := by
+  unfold Closed boundary at h
+  omega
+theorem exercise_closed : Closed 2 3 5 := by unfold Closed boundary; decide</code></pre>
+<h1 id="recovering-a-potential">4. Recovering a potential</h1>
+<p>On one triangle, closed edge data comes from vertex values. Choose
+zero at vertex zero. The other two values are read from the edges that
+start there.</p>
+<p>Exercise 4. Recover the remaining edge from its two neighbors.</p>
+<pre class="lean"><code>theorem triangle_potential (e01 e12 e02 : Int) (h : Closed e01 e12 e02) :
+    diff 0 e01 = e01 ∧ diff e01 e02 = e12 ∧ diff 0 e02 = e02 := by
+  have q := closed_equation _ _ _ h
+  simp [diff] &lt;;&gt; omega
+theorem exercise_potential :
+    diff 0 2 = 2 ∧ diff 2 5 = 3 ∧ diff 0 5 = 5 := by decide</code></pre>
+<h1 id="gauge-freedom">5. Gauge freedom</h1>
+<p>Adding the same constant to every vertex value leaves all edge
+differences unchanged. Conversely, two potentials on an edge with equal
+differences differ by a common shift.</p>
+<p>Exercise 5. Shift both endpoints by an arbitrary integer.</p>
+<pre class="lean"><code>theorem diff_shift (a b k : Int) : diff (a+k) (b+k) = diff a b := by
+  simp [diff] &lt;;&gt; omega
+theorem diff_equal_shift (a b c d : Int) (h : diff a b = diff c d) :
+    b - d = a - c := by
+  unfold diff at h
+  omega
+theorem exercise_shift (a b k : Int) : diff (a+k) (b+k) = diff a b :=
+  diff_shift _ _ _</code></pre>
+<h1 id="linearity">6. Linearity</h1>
+<p>The differential is additive. On integer coefficients this is the
+first part of the linear cochain structure.</p>
+<p>Exercise 6. Differentiate a sum of two vertex assignments.</p>
+<pre class="lean"><code>theorem diff_add (a b c d : Int) : diff (a+c) (b+d) = diff a b + diff c d := by
+  simp [diff] &lt;;&gt; omega
+theorem boundary_add (a b c d e f : Int) :
+    boundary (a+d) (b+e) (c+f) = boundary a b c + boundary d e f := by
+  simp [boundary] &lt;;&gt; omega
+theorem exercise_add (a b c d : Int) :
+    diff (a+c) (b+d) = diff a b + diff c d := diff_add _ _ _ _</code></pre>
+<h1 id="a-tetrahedron">7. A tetrahedron</h1>
+<p>The oriented faces of a tetrahedron are 123, 023, 013 and 012 with
+alternating signs. Each edge occurs twice in the resulting boundary
+expression with opposite signs.</p>
+<p>Exercise 7. The sum of face differentials vanishes.</p>
+<pre class="lean"><code>def tetraBoundary (f123 f023 f013 f012 : Int) : Int :=
+  f123 - f023 + f013 - f012
+
+theorem d_squared_tetra (e01 e02 e03 e12 e13 e23 : Int) :
+    tetraBoundary (boundary e12 e23 e13) (boundary e02 e23 e03)
+      (boundary e01 e13 e03) (boundary e01 e12 e02) = 0 := by
+  simp [tetraBoundary, boundary] &lt;;&gt; omega
+theorem exercise_tetra (a b c d e f : Int) :
+    tetraBoundary (boundary d f e) (boundary b f c)
+      (boundary a e c) (boundary a d b) = 0 :=
+  d_squared_tetra _ _ _ _ _ _</code></pre>
+<h1 id="closed-face-data">8. Closed face data</h1>
+<p>An assignment to the four faces is closed when its signed tetrahedral
+sum vanishes. The differential of edge data is closed.</p>
+<p>Exercise 8. Apply the tetrahedral closure statement to arbitrary
+edges.</p>
+<pre class="lean"><code>def FaceClosed (a b c d : Int) : Prop := tetraBoundary a b c d = 0
+theorem edge_exact_closed (a b c d e f : Int) :
+    FaceClosed (boundary d f e) (boundary b f c)
+      (boundary a e c) (boundary a d b) :=
+  d_squared_tetra _ _ _ _ _ _
+theorem exercise_face : FaceClosed 0 0 0 0 := by
+  unfold FaceClosed tetraBoundary
+  decide</code></pre>
+<h1 id="integration-over-a-boundary">9. Integration over a boundary</h1>
+<p>A cochain evaluates on an oriented simplex. The signed sum of its
+evaluations on boundary faces equals its differential evaluated on the
+simplex. This is the finite algebraic form of Stokes’ identity.</p>
+<p>Exercise 9. Reverse the orientation of a triangle.</p>
+<pre class="lean"><code>theorem boundary_reverse (a b c : Int) :
+    boundary (-a) (-b) (-c) = -(boundary a b c) := by
+  simp [boundary] &lt;;&gt; omega
+theorem exercise_orientation (a b c : Int) :
+    boundary (-a) (-b) (-c) = -(boundary a b c) :=
+  boundary_reverse _ _ _</code></pre>
+<h1 id="quotients-by-exact-data">10. Quotients by exact data</h1>
+<p>Adding an exact assignment to closed data preserves closure. This
+permits the definition of cohomology classes after specifying the
+equivalence relation generated by exact assignments.</p>
+<p>Exercise 10. Add a vertex differential to a closed edge
+assignment.</p>
+<pre class="lean"><code>theorem closed_add_exact (a b c x y z : Int) (h : Closed a b c) :
+    Closed (a + diff x y) (b + diff y z) (c + diff x z) := by
+  unfold Closed at *
+  rw [boundary_add]
+  have e := d_squared_triangle x y z
+  rw [h, e] &lt;;&gt; decide
+theorem exercise_add_exact (a b c x y z : Int) (h : Closed a b c) :
+    Closed (a + diff x y) (b + diff y z) (c + diff x z) :=
+  closed_add_exact _ _ _ _ _ _ h</code></pre>
+<h1 id="edge-reconstruction-on-a-tetrahedron">11. Edge reconstruction on
+a tetrahedron</h1>
+<p>Closed face data on a tetrahedron can be reconstructed from edge data
+by setting all edges from vertex zero to zero. The remaining face
+follows from the closure equation.</p>
+<p>Exercise 11. Reconstruct the face opposite vertex zero.</p>
+<pre class="lean"><code>theorem reconstruct_face (a b c d : Int) (h : FaceClosed a b c d) :
+    a = b - c + d := by
+  unfold FaceClosed tetraBoundary at h
+  omega
+theorem exercise_face_reconstruction (a b c d : Int) (h : FaceClosed a b c d) :
+    a + c = b + d := by
+  have q := reconstruct_face a b c d h
+  omega</code></pre>
+<h1 id="scope">12. Scope</h1>
+<p>Finite cochains give algebraic models for differential forms. A full
+finite element treatment also needs geometric realizations, Hilbert
+space norms, approximation estimates and stability.</p>
+<p>Exercise 12. Verify closure of a triangle after a constant shift.</p>
+<pre class="lean"><code>theorem exercise_shift_closed (a b c k : Int) (h : Closed (diff a b) (diff b c) (diff a c)) :
+    Closed (diff (a+k) (b+k)) (diff (b+k) (c+k)) (diff (a+k) (c+k)) := by
+  rw [diff_shift, diff_shift, diff_shift]
+  exact h
+
+end C25</code></pre>
+</body>
+</html>

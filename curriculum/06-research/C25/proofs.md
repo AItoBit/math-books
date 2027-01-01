@@ -1,0 +1,31 @@
+# C25 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| C25.diff_self | [L31](C25.lean#L31) |
+| C25.diff_reverse | [L32](C25.lean#L32) |
+| C25.exercise_constant | [L34](C25.lean#L34) |
+| C25.d_squared_triangle | [L46](C25.lean#L46) |
+| C25.exercise_triangle | [L50](C25.lean#L50) |
+| C25.exact_closed | [L63](C25.lean#L63) |
+| C25.closed_equation | [L66](C25.lean#L66) |
+| C25.exercise_closed | [L69](C25.lean#L69) |
+| C25.triangle_potential | [L80](C25.lean#L80) |
+| C25.exercise_potential | [L84](C25.lean#L84) |
+| C25.diff_shift | [L96](C25.lean#L96) |
+| C25.diff_equal_shift | [L98](C25.lean#L98) |
+| C25.exercise_shift | [L102](C25.lean#L102) |
+| C25.diff_add | [L113](C25.lean#L113) |
+| C25.boundary_add | [L115](C25.lean#L115) |
+| C25.exercise_add | [L118](C25.lean#L118) |
+| C25.d_squared_tetra | [L133](C25.lean#L133) |
+| C25.exercise_tetra | [L137](C25.lean#L137) |
+| C25.edge_exact_closed | [L151](C25.lean#L151) |
+| C25.exercise_face | [L155](C25.lean#L155) |
+| C25.boundary_reverse | [L169](C25.lean#L169) |
+| C25.exercise_orientation | [L172](C25.lean#L172) |
+| C25.closed_add_exact | [L185](C25.lean#L185) |
+| C25.exercise_add_exact | [L191](C25.lean#L191) |
+| C25.reconstruct_face | [L204](C25.lean#L204) |
+| C25.exercise_face_reconstruction | [L208](C25.lean#L208) |
+| C25.exercise_shift_closed | [L222](C25.lean#L222) |

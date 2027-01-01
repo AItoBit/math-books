@@ -1,0 +1,14 @@
+{
+  "code": "T20",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 20,
+  "sha256": {
+    "T20.lean": "0f998a8fd87ed0c34cf87ca25cff60ca97bd11e00b3c69163748d7ddf191da10",
+    "T20.pdf": "8b2ce28fcb2491d16f60dbed99dc72d78a5f714c722452c58e9a147961f7d0a1",
+    "T20.epub": "20b914a20305ec6f6f87679311af0091b7e652980849e63818afad475adf5cbb",
+    "T20.html": "c450663f1604eeaa1b4e6c6c9683ed936d3d92abf80a5261b3e09cb907a5719a"
+  }
+}

@@ -17,3 +17,5 @@ The proof uses integer scaling. It also gives general composition lemmas for non
 ## Verification
 
 [Lean source](C26LeverageComposition.lean) uses Lean 4.36.0 and Std. Run `lean C26LeverageComposition.lean`. The source prints the axiom dependencies of all six results. The endpoint witnesses show the constants are sharp for these inequalities alone. This supplement does not establish a full chapter or book audit.
+
+For the conditional rank argument and a coordinate-deletion counterexample, see [Sketch rank](SketchRank.md).

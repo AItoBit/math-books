@@ -22,17 +22,11 @@ vertical-align: middle;
 }
 .display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
-  <style type="text/css">
-@page { size: A4; margin: 22mm 21mm 22mm;
-@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
-body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
-h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
-h1 { break-before: page; font-size: 19pt; }
-h2 { font-size: 14pt; break-after: avoid; }
-p { orphans: 3; widows: 3; }
-pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
-overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
-a { color: #175a60; overflow-wrap: anywhere; }
+  <style type="text/css">@page {size:A4; margin:22mm 21mm; @bottom-center {content:counter(page);font:9pt sans-serif;color:#42636b}}
+body {font:11pt/1.48 'DejaVu Serif',serif;color:#17323c}
+h1,h2 {font-family:'DejaVu Sans',sans-serif;color:#175a60;line-height:1.2}
+h1 {break-before:page;font-size:19pt} h2 {font-size:14pt;break-after:avoid}
+pre {font:8pt/1.35 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f3;padding:8pt}
 </style>
 </head>
 <body>
@@ -54,19 +48,20 @@ representation</a></li>
 invariants</a></li>
 <li><a href="#quantitative-approximation" id="toc-quantitative-approximation">5. Quantitative
 approximation</a></li>
-<li><a href="#linearity-of-the-scalar-mean" id="toc-linearity-of-the-scalar-mean">6. Linearity of the scalar
-mean</a></li>
-<li><a href="#bounds-for-the-mean" id="toc-bounds-for-the-mean">7.
-Bounds for the mean</a></li>
-<li><a href="#scope" id="toc-scope">8. Scope</a></li>
+<li><a href="#linearity-of-averaging" id="toc-linearity-of-averaging">6.
+Linearity of averaging</a></li>
+<li><a href="#the-complementary-part" id="toc-the-complementary-part">7.
+The complementary part</a></li>
+<li><a href="#characterizing-invariant-vectors" id="toc-characterizing-invariant-vectors">8. Characterizing invariant
+vectors</a></li>
+<li><a href="#distance-from-a-fixed-vector" id="toc-distance-from-a-fixed-vector">9. Distance from a fixed
+vector</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Algebra.Group.Action.Pi
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+import Mathlib.Tactic
 
 set_option warningAsError true
 set_option linter.unusedSimpArgs false
@@ -176,65 +171,68 @@ displacements.</p>
     _ ≤ (Fintype.card G : ℝ)⁻¹ * ((Fintype.card G : ℝ) * ε) :=
       mul_le_mul_of_nonneg_left hs (inv_nonneg.mpr (le_of_lt hc))
     _ = ε := by field_simp</code></pre>
-<h1 id="linearity-of-the-scalar-mean">6. Linearity of the scalar
-mean</h1>
-<p>Uniform averaging respects addition and scaling. These identities
-make the mean a linear functional on real-valued functions.</p>
-<p>Exercise 6. Prove the two linearity laws by distributing finite
-sums.</p>
-<p>Solution. Sum each function separately, then multiply by the inverse
-group size. For scaling, pull the constant out of the sum. Commutativity
-lets it pass through the normalizing factor. Neither calculation uses
-the group operation.</p>
-<pre class="lean"><code>omit [Group G] in
-theorem mean_add (f h : G → ℝ) :
-    mean (fun g =&gt; f g + h g) = mean f + mean h := by
-  simp [mean, Finset.sum_add_distrib, mul_add]
+<h1 id="linearity-of-averaging">6. Linearity of averaging</h1>
+<p>The average of two orbits is the sum of their averages. Scalar
+multiplication commutes with the finite sum.</p>
+<p>Exercise 6. Prove the two linearity laws.</p>
+<p>Solution. Expand the average, distribute the representation over
+addition or scalar multiplication, and factor out the scalar.</p>
+<pre class="lean"><code>theorem average_add (ρ : G →* (E ≃ₗ[ℝ] E)) (x y : E) :
+    average ρ (x+y) = average ρ x + average ρ y := by
+  simp only [average, map_add, Finset.sum_add_distrib, smul_add]
 
-omit [Group G] in
-theorem mean_scale (a : ℝ) (f : G → ℝ) :
-    mean (fun g =&gt; a * f g) = a * mean f := by
-  unfold mean
-  rw [← Finset.mul_sum]
-  ring</code></pre>
-<h1 id="bounds-for-the-mean">7. Bounds for the mean</h1>
-<p>A pointwise upper bound passes to the mean. Applying this to absolute
-values gives a bound for the signed mean as well.</p>
-<p>Exercise 7. Control the absolute value by the mean of absolute
-values.</p>
-<p>Solution. First average the nonnegative function a minus f. Linearity
-identifies its mean with a minus the mean of f. Next apply the triangle
-inequality to the sum of f and multiply by the positive reciprocal of
-the group size. This bounds the absolute mean by the mean of the
-absolute values, to which the first argument applies. Cancellation can
-be strict. The readings 1 and −1 have mean zero, while both absolute
-readings equal one.</p>
-<pre class="lean"><code>theorem mean_le (f : G → ℝ) (a : ℝ) (h : ∀ g, f g ≤ a) : mean f ≤ a := by
-  have hn := mean_nonnegative (fun g =&gt; a - f g) (fun g =&gt; sub_nonneg.mpr (h g))
-  have he : mean (fun g =&gt; a - f g) = a - mean f := by
-    have eq : (fun g =&gt; a - f g) = (fun g =&gt; a + (-1) * f g) := by
-      funext g
-      ring
-    rw [eq, mean_add, mean_constant, mean_scale]
-    ring
-  rw [he] at hn
-  linarith
+theorem average_smul (ρ : G →* (E ≃ₗ[ℝ] E)) (c : ℝ) (x : E) :
+    average ρ (c • x) = c • average ρ x := by
+  simp only [average, map_smul, ← Finset.smul_sum]
+  rw [smul_comm]</code></pre>
+<h1 id="the-complementary-part">7. The complementary part</h1>
+<p>Subtracting the invariant average leaves a vector whose average
+vanishes. This separates the fixed and nonfixed contributions.</p>
+<p>Exercise 7. Compute the average of the difference.</p>
+<p>Solution. Apply linearity to subtraction and use idempotence.</p>
+<pre class="lean"><code>theorem average_sub (ρ : G →* (E ≃ₗ[ℝ] E)) (x y : E) :
+    average ρ (x-y) = average ρ x - average ρ y := by
+  simp only [average, map_sub, Finset.sum_sub_distrib, smul_sub]
 
-theorem abs_mean_le (f : G → ℝ) : |mean f| ≤ mean (fun g =&gt; |f g|) := by
-  unfold mean
-  rw [abs_mul, abs_of_nonneg (inv_nonneg.mpr (le_of_lt (card_positive (G := G))))]
-  exact mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs _ _)
-    (inv_nonneg.mpr (le_of_lt (card_positive (G := G))))
-
-theorem mean_bound (f : G → ℝ) (a : ℝ) (h : ∀ g, |f g| ≤ a) :
-    |mean f| ≤ a :=
-  (abs_mean_le f).trans (mean_le _ a h)</code></pre>
-<h1 id="scope">8. Scope</h1>
-<p>For a finite group, the whole group is a finite averaging set. The
-resulting invariant vector provides a simple quantitative illustration
-of the role of averaging. Property (T) for an infinite group requires a
-fixed finite or compact test set that controls all unitary
-representations. The finite-group argument alone does not establish that
+theorem average_residual (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) :
+    average ρ (x - average ρ x) = 0 := by
+  rw [average_sub, average_idempotent, sub_self]</code></pre>
+<h1 id="characterizing-invariant-vectors">8. Characterizing invariant
+vectors</h1>
+<p>The range of the averaging map consists precisely of invariant
+vectors. Every average is invariant, and an invariant vector is its own
+average.</p>
+<p>Exercise 8. Prove the equivalence.</p>
+<p>Solution. For the forward implication replace the vector by its
+average and use invariance. The reverse implication is the fixed-vector
+identity.</p>
+<pre class="lean"><code>theorem invariant_iff_average (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) :
+    (∀ g, ρ g x = x) ↔ average ρ x = x := by
+  constructor
+  · exact average_fixed ρ x
+  · intro hx g
+    calc
+      ρ g x = ρ g (average ρ x) := by rw [hx]
+      _ = average ρ x := average_invariant ρ x g
+      _ = x := hx</code></pre>
+<h1 id="distance-from-a-fixed-vector">9. Distance from a fixed
+vector</h1>
+<p>The quantitative estimate in Chapter 5 bounds the distance to an
+invariant vector. Applying it with the average itself gives an explicit
+witness to the approximation.</p>
+<p>Exercise 9. Package the invariant witness and its bound.</p>
+<p>Solution. Choose the averaged vector. Its invariance follows from
+reindexing the group sum, and the distance bound follows from the
+triangle inequality.</p>
+<pre class="lean"><code>theorem invariant_approximation {E : Type} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) (ε : ℝ)
+    (hx : ∀ g, ‖x - ρ g x‖ ≤ ε) :
+    ∃ y : E, (∀ g, ρ g y = y) ∧ ‖x-y‖ ≤ ε := by
+  exact ⟨average ρ x, average_invariant ρ x, average_distance ρ x ε hx⟩</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>For a finite group the whole group is a test set. The infinite case
+requires a fixed finite or compact test set controlling all unitary
+representations. The finite average does not by itself establish this
 general statement.</p>
 <pre class="lean"><code>end N51</code></pre>
 </body>

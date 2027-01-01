@@ -66,7 +66,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N48 | [Quantum Chaos and Scattering Resonances](N48/) | 400 | 12 | [PDF](N48/N48.pdf) | [EPUB](N48/N48.epub) | [Lean 4](N48/N48.lean) | [21](N48/axioms.txt) |
 | N49 | [Noncommutative Geometry](N49/) | 400 | 6 | [PDF](N49/N49.pdf) | [EPUB](N49/N49.epub) | [Lean 4](N49/N49.lean) | [8](N49/axioms.txt) |
 | N50 | [Pluripotential Theory and Complex Monge-Ampère Equations](N50/) | 400 | 6 | [PDF](N50/N50.pdf) | [EPUB](N50/N50.epub) | [Lean 4](N50/N50.lean) | [9](N50/axioms.txt) |
-| N51 | [Amenability and Property (T)](N51/) | 350 | 10 | [PDF](N51/N51.pdf) | [EPUB](N51/N51.epub) | [Lean 4](N51/N51.lean) | [13](N51/axioms.txt) |
+| N51 | [Amenability and Property (T)](N51/) | 350 | 12 | [PDF](N51/N51.pdf) | [14](N51/axioms.txt) | [Lean 4](N51/N51.lean) | [13](N51/axioms.txt) |
 | N52 | [Harmonic Measure and Rectifiability](N52/) | 400 | 15 | [PDF](N52/N52.pdf) | [EPUB](N52/N52.epub) | [Lean 4](N52/N52.lean) | [20](N52/axioms.txt) |
 | G20 | [Geometric Flows](G20/) | 450 | 25 | [PDF](G20/G20.pdf) | [EPUB](G20/G20.epub) | [Lean 4](G20/G20.lean) | [44](G20/axioms.txt) |
 | G21 | [Gauge Theory](G21/) | 450 | 6 | [PDF](G21/G21.pdf) | [EPUB](G21/G21.epub) | [Lean 4](G21/G21.lean) | [6](G21/axioms.txt) |

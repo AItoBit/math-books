@@ -280,3 +280,7 @@ The existing course remains available. A new [selective study companion](https:/
 
 These independent drafts contain selected Lean proofs. The coverage and attribution are recorded in [the edition guide](editions/diophantine-2026/README.md).
 
+
+## Formal algebra reading editions
+
+[Browse the English formal editions](https://aitobit.github.io/math-books/read/formal-algebra-2026/). Volumes A1–A10 use the pinned Math 3.0 formal corpus with attribution, alongside editorial introductions. Each volume includes Verso, PDF, EPUB and source links. Coverage follows the upstream formal corpus; remaining textbook exercises and A15 require separate work. See [the source notice](editions/formal-algebra-2026/NOTICE.md).

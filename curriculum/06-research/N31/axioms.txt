@@ -1,3 +1,3 @@
-Checked declarations: 51
-Source SHA256: 98d6112634acc8510e90164bfe3dc7369f3ba77c1dbb8b8cc57a2ab73ccb6aad
+Checked declarations: 59
+Source SHA256: 56b481780aecb4100d7e211916d2c8cee67f30746a58bb82f94090ccf805aee5
 Transitive axioms are checked by check.py in GitHub Actions.

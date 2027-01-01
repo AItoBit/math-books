@@ -2,14 +2,14 @@
   "code": "N31",
   "status": "draft",
   "target_pdf_pages": 400,
-  "pdf_pages": 13,
-  "chapters": 21,
-  "checked_declarations": 51,
-  "formal_declarations": 51,
+  "pdf_pages": 14,
+  "chapters": 25,
+  "checked_declarations": 59,
+  "formal_declarations": 59,
   "sha256": {
-    "N31.lean": "98d6112634acc8510e90164bfe3dc7369f3ba77c1dbb8b8cc57a2ab73ccb6aad",
-    "N31.html": "eb54b7fe9de1361165b23004b82fabd771f5f57577a12abdb7a17b0836d97ce2",
-    "N31.pdf": "b7b0b71b091762facfabd1aaf911ba60d6e7a7d86604ca6e2588e0cf4d26fd43",
-    "N31.epub": "b6700de8b8fb6d984a56ef8c1e5197246a5804f307ec2d77c56e912d7ba0a4f7"
+    "N31.lean": "56b481780aecb4100d7e211916d2c8cee67f30746a58bb82f94090ccf805aee5",
+    "N31.html": "5e9ca67cfb5355e17a89f06411e8e4bbdfc73b07a4c571dbd4e8e5ffeb59ab16",
+    "N31.pdf": "df1e3b30db02d189ccae072523dd300e065b814adbc53ca24bd903d7b589ac32",
+    "N31.epub": "712216b0eaa24e55e1231c59ac658a98cad8d4bc35c0c28ca281117230fc3fd3"
   }
 }

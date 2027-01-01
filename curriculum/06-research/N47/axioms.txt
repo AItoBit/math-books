@@ -1,0 +1,21 @@
+Checked declarations: 19
+Source SHA256: c945661ef6621a4f60ea1300ad0429397fd2ee98becf3f57191ea22d20be5141
+'N47.exercise_next' does not depend on any axioms
+'N47.undo_transfer' depends on axioms: [propext, Quot.sound]
+'N47.transfer_undo' depends on axioms: [propext, Quot.sound]
+'N47.exercise_transfer' depends on axioms: [propext, Quot.sound]
+'N47.exercise_wr' does not depend on any axioms
+'N47.wr_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N47.wr_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N47.wr_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N47.exercise_wr_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N47.pair_step' does not depend on any axioms
+'N47.exercise_pair' does not depend on any axioms
+'N47.wr_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N47.exercise_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N47.solves_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N47.exercise_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N47.solution_unique' does not depend on any axioms
+'N47.exercise_unique' depends on axioms: [Quot.sound]
+'N47.shift_solution' depends on axioms: [propext, Quot.sound]
+'N47.exercise_transfer_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]

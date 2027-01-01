@@ -9,86 +9,201 @@ namespace N31
 /-!
 # Kinetic Theory
 
-Research study edition · 2026
+Research study draft · 2026
 
-This working volume begins with a discrete equal-mass collision model. Its
-first chapters establish exact conservation laws and elementary properties of
-particle moments. They provide a foundation for the continuous Boltzmann
-equation, whose analytic theory remains to be developed in this edition.
-
-The models use integer velocities in two dimensions so that all displayed
-conservation identities can be checked exactly. A collision with normal along
-the first coordinate exchanges the first components of two velocities.
-General collision angles require a richer velocity space.
-
-The source uses Lean 4.36.0 and Std. Each chapter contains worked exercises
-with named proofs. Independent review and the remaining chapters are open.
+Kinetic models describe distributions of particle velocities.
+This draft treats finite populations and collision invariants
+in a simple integer velocity model. Continuous collision
+operators, entropy production and hydrodynamic limits need
+further development.
 -/
 
 /-!
-# 1. A velocity and its coordinates
+# 1. Velocities and moments
 
-A particle has a velocity with two components. We use integer coordinates to keep the arithmetic exact. The ordered pair records the two components, so changing their order can change the velocity.
+In two dimensions a velocity has two components. Its squared
+speed gives twice the kinetic energy in units of unit mass.
 
-Exercise 1. Recover both coordinates after exchanging the components twice. The second exchange reverses the first.
+Exercise 1. Compute the squared speed of a 3–4 velocity.
 -/
-
-abbrev Velocity := Int × Int
-
-def turn (a : Velocity) : Velocity := (a.2, a.1)
-
-theorem turn_twice (a : Velocity) : turn (turn a) = a := by
-  cases a
-  rfl
+abbrev Vel := Int × Int
+def speedSq (v : Vel) : Int := v.1*v.1 + v.2*v.2
+theorem exercise_speed : speedSq (3,4) = 25 := by decide
 
 /-!
-# 2. A collision along one axis
+# 2. A collision
 
-For equal masses, an elastic collision along the first coordinate exchanges that coordinate between the particles. The second coordinates remain unchanged. Particle labels are retained throughout.
+Consider a collision that exchanges the horizontal components
+of two velocities. The vertical components stay with their
+original particles. This is one particular elastic collision.
 
-Exercise 2. Apply the same collision twice. The two original velocities return to their starting positions.
+Exercise 2. Exchange the horizontal components.
 -/
-
-def collide (a b : Velocity) : Velocity × Velocity :=
-  ((b.1, a.2), (a.1, b.2))
-
-theorem collide_twice (a b : Velocity) :
-    collide (collide a b).1 (collide a b).2 = (a, b) := by
-  cases a
-  cases b
+def collide (v w : Vel) : Vel × Vel := ((w.1,v.2), (v.1,w.2))
+theorem collide_twice (v w : Vel) :
+    collide (collide v w).1 (collide v w).2 = (v,w) := by
+  cases v
+  cases w
   rfl
-
-theorem collide_reverses (a b : Velocity) :
-    collide b a = ((collide a b).2, (collide a b).1) := by
-  rfl
+theorem exercise_collision : collide (1,2) (3,4) = ((3,2),(1,4)) := rfl
 
 /-!
-# 3. Momentum of a pair
+# 3. Momentum
 
-With unit mass, momentum equals velocity. Total momentum is the componentwise sum. Exchanging the first components preserves their sum and leaves the second sum unchanged.
+The sum of the two velocities is the total momentum for equal
+unit masses. The collision preserves each component.
 
-Exercise 3. Check conservation component by component. Commutativity of integer addition handles the exchanged components.
+Exercise 3. Check conservation of the horizontal component.
 -/
+def momentum (v w : Vel) : Vel := (v.1+w.1, v.2+w.2)
+theorem momentum_collision (v w : Vel) :
+    momentum (collide v w).1 (collide v w).2 = momentum v w := by
+  cases v
+  cases w
+  simp [momentum, collide, Int.add_comm]
+theorem exercise_momentum (v w : Vel) :
+    (momentum (collide v w).1 (collide v w).2).1 = (momentum v w).1 :=
+  congrArg Prod.fst (momentum_collision v w)
 
-def momentum (a b : Velocity) : Velocity := (a.1 + b.1, a.2 + b.2)
+/-!
+# 4. Energy
 
-theorem momentum_collision (a b : Velocity) :
-    momentum (collide a b).1 (collide a b).2 = momentum a b := by
-  apply Prod.ext
-  · simp only [momentum, collide]
+The squared speeds are also conserved in total, since exchanging
+one component merely exchanges two terms in their sum.
+
+Exercise 4. Verify the total energy of a collision.
+-/
+theorem energy_collision (v w : Vel) :
+    speedSq (collide v w).1 + speedSq (collide v w).2 =
+      speedSq v + speedSq w := by
+  simp [speedSq, collide] <;> omega
+theorem exercise_energy :
+    speedSq (collide (1,2) (3,4)).1 + speedSq (collide (1,2) (3,4)).2 = 30 := by
+  decide
+
+/-!
+# 5. Collision invariants
+
+An observable is a collision invariant when its sum over the
+two particles is unchanged by the collision. Momentum components
+and squared speed give examples.
+
+Exercise 5. Establish the horizontal invariant.
+-/
+def Invariant (q : Vel → Int) : Prop :=
+  ∀ v w, q (collide v w).1 + q (collide v w).2 = q v + q w
+theorem speed_invariant : Invariant speedSq := energy_collision
+theorem horizontal_invariant : Invariant (fun v => v.1) :=
+  fun v w => congrArg Prod.fst (momentum_collision v w)
+theorem exercise_vertical : Invariant (fun v => v.2) :=
+  fun v w => congrArg Prod.snd (momentum_collision v w)
+
+/-!
+# 6. Combining invariants
+
+Sums and scalar multiples of invariants remain invariant.
+This allows conserved quantities to be combined.
+
+Exercise 6. A constant observable is invariant.
+-/
+theorem invariant_const (k : Int) : Invariant (fun _ => k) :=
+  fun _ _ => rfl
+theorem invariant_add (a b : Vel → Int) (ha : Invariant a) (hb : Invariant b) :
+    Invariant (fun v => a v + b v) := by
+  intro v w
+  have x := ha v w
+  have y := hb v w
+  simp only at *
+  omega
+theorem exercise_sum_invariant :
+    Invariant (fun v => speedSq v + v.1) :=
+  invariant_add _ _ speed_invariant horizontal_invariant
+
+/-!
+# 7. Population totals
+
+A finite population is a list of velocities. The total of an
+observable counts each particle once, including repeated velocities.
+
+Exercise 7. Sum the squared speeds of two particles.
+-/
+def aggregate (q : Vel → Int) : List Vel → Int
+  | [] => 0
+  | v :: vs => q v + aggregate q vs
+theorem exercise_aggregate : aggregate speedSq [(1,0),(0,2)] = 5 := by decide
+
+theorem aggregate_append (q : Vel → Int) (vs ws : List Vel) :
+    aggregate q (vs ++ ws) = aggregate q vs + aggregate q ws := by
+  induction vs with
+  | nil => simp [aggregate]
+  | cons v vs ih =>
+    simp only [List.cons_append, aggregate, ih]
     omega
-  · rfl
-
-theorem momentum_exchange (a b : Velocity) : momentum a b = momentum b a := by
-  apply Prod.ext <;> simp only [momentum] <;> omega
 
 /-!
-# 4. Kinetic energy
+# 8. Local collisions and global totals
 
-We measure twice the kinetic energy of a unit-mass particle. This convention removes the factor one half. Squared components add, so a coordinate exchange merely rearranges the terms in the pair energy.
+Replacing two particles inside a population preserves every
+collision invariant. The particles outside the pair are unchanged.
 
-Exercise 4. Verify that energy is invariant under the coordinate exchange. Expand the definitions and collect the same squared terms.
+Exercise 8. Check a collision at the front of a population.
 -/
+theorem collision_total (q : Vel → Int) (h : Invariant q)
+    (v w : Vel) (tail : List Vel) :
+    aggregate q ((collide v w).1 :: (collide v w).2 :: tail) =
+      aggregate q (v :: w :: tail) := by
+  simp only [aggregate]
+  have e := h v w
+  omega
+
+theorem collision_in_context (q : Vel → Int) (h : Invariant q)
+    (pre post : List Vel) (v w : Vel) :
+    aggregate q (pre ++ (collide v w).1 :: (collide v w).2 :: post) =
+      aggregate q (pre ++ v :: w :: post) := by
+  rw [aggregate_append, aggregate_append, collision_total q h]
+
+/-!
+# 9. Repeated collisions
+
+A sequence of pair replacements preserves the same total at
+every step. The proof uses transitivity of equality.
+
+Exercise 9. Two collisions at the same pair restore the population.
+-/
+theorem exercise_pair (v w : Vel) (tail : List Vel) :
+    (collide (collide v w).1 (collide v w).2).1 ::
+      (collide (collide v w).1 (collide v w).2).2 :: tail = v :: w :: tail := by
+  rw [collide_twice]
+
+theorem two_collisions (q : Vel → Int) (h : Invariant q)
+    (a b c d : Vel) (tail : List Vel) :
+    aggregate q ((collide a b).1 :: (collide a b).2 ::
+      (collide c d).1 :: (collide c d).2 :: tail) =
+      aggregate q (a :: b :: c :: d :: tail) := by
+  simp only [aggregate]
+  have e := h a b
+  have f := h c d
+  omega
+
+/-!
+# 10. Scope
+
+This collision rule illustrates conservation in a finite model.
+General elastic scattering admits more directions and continuous
+velocity distributions. A kinetic equation requires a collision
+kernel and a treatment of entropy.
+
+Exercise 10. The total squared speed is unchanged by a pair replacement.
+-/
+theorem exercise_population_energy (v w : Vel) (tail : List Vel) :
+    aggregate speedSq ((collide v w).1 :: (collide v w).2 :: tail) =
+      aggregate speedSq (v :: w :: tail) :=
+  collision_total speedSq speed_invariant v w tail
+
+
+namespace CollisionStudy
+
+abbrev Velocity := N31.Vel
 
 def energy (a : Velocity) : Int := a.1 ^ 2 + a.2 ^ 2
 
@@ -99,63 +214,15 @@ theorem energy_collision (a b : Velocity) :
   simp only [pairEnergy, energy, collide]
   omega
 
-theorem energy_turn (a : Velocity) : energy (turn a) = energy a := by
-  simp only [energy, turn]
-  omega
-
-theorem energy_exchange (a b : Velocity) : pairEnergy a b = pairEnergy b a := by
-  simp only [pairEnergy]
-  omega
+theorem energy_nonneg (a : Velocity) : 0 ≤ energy a := by
+  exact Int.add_nonneg (Int.sq_nonneg a.1) (Int.sq_nonneg a.2)
 
 /-!
-# 5. An explicit collision
-
-Take velocities (3,1) and (-1,2). After collision they become (-1,1) and (3,2). The total momentum is (2,3) and twice the total energy is 15. The computation can be checked by direct evaluation.
-
-Exercise 5. Compute the collision and its energy using the definitions.
--/
-
-theorem example_collision : collide (3, 1) (-1, 2) = ((-1, 1), (3, 2)) := by
-  decide
-
-theorem example_momentum : momentum (3, 1) (-1, 2) = (2, 3) := by
-  decide
-
-theorem example_energy : pairEnergy (3, 1) (-1, 2) = 15 := by
-  decide
-
-/-!
-# 6. A population of particles
-
-A finite population is a list of velocities. The first and second momentum components and the energy can be summed independently. The empty population has zero values for each sum.
-
-Exercise 6. Compute the moments of a population with two particles. Each recursive step adds the contribution of the head.
--/
-
-def sumX : List Velocity → Int
-  | [] => 0
-  | a :: xs => a.1 + sumX xs
-
-def sumY : List Velocity → Int
-  | [] => 0
-  | a :: xs => a.2 + sumY xs
-
-def sumE : List Velocity → Int
-  | [] => 0
-  | a :: xs => energy a + sumE xs
-
-theorem population_example : sumE [(3, 1), (-1, 2)] = 15 := by
-  decide
-
-theorem population_momentum_example : sumX [(3, 1), (-1, 2)] = 2 := by
-  decide
-
-/-!
-# 7. Concatenation of populations
+# 11. Concatenation of populations
 
 Joining two populations adds their moments. Induction on the first list reduces the assertion to associativity of addition. This permits independent calculations on batches of particles.
 
-Exercise 7. Prove the energy identity by induction. The empty case is immediate and the nonempty case rearranges three terms.
+Exercise 11. Prove the energy identity by induction. The empty case is immediate and the nonempty case rearranges three terms.
 -/
 
 theorem sumX_append (xs ys : List Velocity) :
@@ -177,11 +244,11 @@ theorem sumE_append (xs ys : List Velocity) :
   | cons a xs ih => simp only [List.cons_append, sumE, ih]; omega
 
 /-!
-# 8. Colliding the first pair
+# 12. Colliding the first pair
 
 A population with at least two particles admits a collision at its first two positions. A shorter population stays unchanged. This simple operation is a building block for a sequence of collisions.
 
-Exercise 8. Show that all three population moments are preserved. In the two-particle case, use pair conservation and leave the tail unchanged.
+Exercise 12. Show that all three population moments are preserved. In the two-particle case, use pair conservation and leave the tail unchanged.
 -/
 
 def collideHead : List Velocity → List Velocity
@@ -225,11 +292,11 @@ theorem head_sumE (xs : List Velocity) : sumE (collideHead xs) = sumE xs := by
       omega
 
 /-!
-# 9. Repeated collisions
+# 13. Repeated collisions
 
 Repeated application at the same pair alternates between two states. A finite number of steps preserves each moment. This statement concerns exact dynamics and supplies no convergence claim.
 
-Exercise 9. Use induction on the number of steps to prove energy conservation. The induction step applies the one-step result.
+Exercise 13. Use induction on the number of steps to prove energy conservation. The induction step applies the one-step result.
 -/
 
 def steps : Nat → List Velocity → List Velocity
@@ -252,11 +319,11 @@ theorem steps_sumE (n : Nat) (xs : List Velocity) : sumE (steps n xs) = sumE xs 
   | succ n ih => simp only [steps, head_sumE, ih]
 
 /-!
-# 10. Particle count
+# 14. Particle count
 
 A collision changes velocities without creating or removing particles. The count is independent of the moment values. Proving this separate fact is important when interpreting a population average.
 
-Exercise 10. Show that the length is preserved in one step and after any number of steps.
+Exercise 14. Show that the length is preserved in one step and after any number of steps.
 -/
 
 theorem head_length (xs : List Velocity) : (collideHead xs).length = xs.length := by
@@ -274,15 +341,12 @@ theorem steps_length (n : Nat) (xs : List Velocity) :
   | succ n ih => simp only [steps, head_length, ih]
 
 /-!
-# 11. Bounds from energy
+# 15. Bounds from energy
 
 Every squared coordinate is nonnegative. Hence the twice-kinetic energy of a particle is nonnegative. The proof uses the elementary fact that the product of an integer with itself is nonnegative.
 
-Exercise 11. Establish nonnegativity for each component and for a population. Addition preserves nonnegativity.
+Exercise 15. Establish nonnegativity for each component and for a population. Addition preserves nonnegativity.
 -/
-
-theorem energy_nonneg (a : Velocity) : 0 ≤ energy a := by
-  exact Int.add_nonneg (Int.sq_nonneg a.1) (Int.sq_nonneg a.2)
 
 theorem sumE_nonneg (xs : List Velocity) : 0 ≤ sumE xs := by
   induction xs with
@@ -294,11 +358,11 @@ theorem pairEnergy_nonneg (a b : Velocity) : 0 ≤ pairEnergy a b := by
   exact Int.add_nonneg (energy_nonneg a) (energy_nonneg b)
 
 /-!
-# 12. Collision invariants
+# 16. Collision invariants
 
 A collision invariant is a quantity whose total is unchanged by an allowed collision. Here the two momentum coordinates and energy are examples. These identities are the finite-model counterparts of the conserved moments in kinetic equations.
 
-Exercise 12. Show that any integer linear combination of the three conserved population moments is itself conserved. Substitute the three one-step identities.
+Exercise 16. Show that any integer linear combination of the three conserved population moments is itself conserved. Substitute the three one-step identities.
 -/
 
 def moment (u v w : Int) (xs : List Velocity) : Int :=
@@ -313,11 +377,11 @@ theorem moment_steps (u v w : Int) (n : Nat) (xs : List Velocity) :
   simp only [moment, steps_sumX, steps_sumY, steps_sumE]
 
 /-!
-# 13. What conservation does not imply
+# 17. What conservation does not imply
 
 Conserved moments do not specify the full distribution. For example, exchanging the second components of two particles can leave the sums unchanged while changing which coordinates occur together. A proof of conservation alone cannot establish equilibration.
 
-Exercise 13. Compare two populations with equal moments and different velocity lists. Direct evaluation gives a counterexample to uniqueness from these moments.
+Exercise 17. Compare two populations with equal moments and different velocity lists. Direct evaluation gives a counterexample to uniqueness from these moments.
 -/
 
 theorem distinct_populations :
@@ -334,11 +398,11 @@ theorem same_energy : sumE [(0, 0), (1, 1)] = sumE [(0, 1), (1, 0)] := by
   decide
 
 /-!
-# 14. Collisions inside a population
+# 18. Collisions inside a population
 
 A collision can occur after an arbitrary prefix. The prefix and suffix represent particles that do not participate. The append identities show that their contributions cancel in the conservation comparison.
 
-Exercise 14. Verify momentum and energy conservation for a collision at an arbitrary position.
+Exercise 18. Verify momentum and energy conservation for a collision at an arbitrary position.
 -/
 
 def localCollision (pre : List Velocity) (a b : Velocity) (post : List Velocity) :
@@ -361,11 +425,11 @@ theorem local_sumE (pre : List Velocity) (a b : Velocity) (post : List Velocity)
   omega
 
 /-!
-# 15. A bound on a single particle
+# 19. A bound on a single particle
 
 Since every particle energy is nonnegative, the energy of any particle is bounded by the energy of the whole population. The membership assumption is essential.
 
-Exercise 15. Prove the bound by induction on the population. In the tail case, use nonnegativity of the head.
+Exercise 19. Prove the bound by induction on the population. In the tail case, use nonnegativity of the head.
 -/
 
 theorem energy_member_le (a : Velocity) (xs : List Velocity) (h : a ∈ xs) :
@@ -387,11 +451,11 @@ theorem energy_member_le (a : Velocity) (xs : List Velocity) (h : a ∈ xs) :
       omega
 
 /-!
-# 16. A component bound
+# 20. A component bound
 
 The square of each coordinate is bounded by the particle energy. Together with the population bound, this gives a coordinate estimate for every member of a finite population.
 
-Exercise 16. Derive the first-coordinate estimate from nonnegativity of the second square.
+Exercise 20. Derive the first-coordinate estimate from nonnegativity of the second square.
 -/
 
 theorem x_square_le_energy (a : Velocity) : a.1 ^ 2 ≤ energy a := by
@@ -411,11 +475,11 @@ theorem x_square_le_population (a : Velocity) (xs : List Velocity) (h : a ∈ xs
   omega
 
 /-!
-# 17. Counting coordinate values
+# 21. Counting coordinate values
 
 For a fixed integer v, count how many particles have first coordinate v. This marginal count discards information about second coordinates. The collision exchanges first coordinates, so it leaves the count unchanged.
 
-Exercise 17. Check the collision identity. The two indicator terms occur in the opposite order.
+Exercise 21. Check the collision identity. The two indicator terms occur in the opposite order.
 -/
 
 def countX (v : Int) : List Velocity → Nat
@@ -445,11 +509,11 @@ theorem head_countY (v : Int) (xs : List Velocity) :
     | cons b xs => rfl
 
 /-!
-# 18. Marginals over time
+# 22. Marginals over time
 
 The same marginal identities hold after any number of steps. For this restricted collision model they are stronger than total momentum conservation. General collision angles need not preserve coordinate marginals.
 
-Exercise 18. Prove the time-dependent statements by induction.
+Exercise 22. Prove the time-dependent statements by induction.
 -/
 
 theorem steps_countX (v : Int) (n : Nat) (xs : List Velocity) :
@@ -465,11 +529,11 @@ theorem steps_countY (v : Int) (n : Nat) (xs : List Velocity) :
   | succ n ih => simp only [steps, head_countY, ih]
 
 /-!
-# 19. Counts and population size
+# 23. Counts and population size
 
 A marginal count cannot exceed the number of particles. Each particle contributes either zero or one. This elementary bound is useful when turning counts into empirical frequencies.
 
-Exercise 19. Prove the bound by splitting on whether the first coordinate equals the selected value.
+Exercise 23. Prove the bound by splitting on whether the first coordinate equals the selected value.
 -/
 
 theorem countX_le_length (v : Int) (xs : List Velocity) :
@@ -487,11 +551,11 @@ theorem countY_le_length (v : Int) (xs : List Velocity) :
     by_cases h : a.2 = v <;> simp only [countY, List.length_cons, h, ↓reduceIte] <;> omega
 
 /-!
-# 20. Combining counts
+# 24. Combining counts
 
 When two batches are joined, their marginal counts add. A count is therefore an additive statistic of the population. The statement follows by induction on the first batch.
 
-Exercise 20. Establish additivity of the first-coordinate count.
+Exercise 24. Establish additivity of the first-coordinate count.
 -/
 
 theorem countX_append (v : Int) (xs ys : List Velocity) :
@@ -507,11 +571,11 @@ theorem countY_append (v : Int) (xs ys : List Velocity) :
   | cons a xs ih => simp only [List.cons_append, countY, ih]; omega
 
 /-!
-# 21. Limits of the discrete model
+# 25. Limits of the discrete model
 
-Two populations may have identical coordinate counts and moments while pairing coordinates differently. The populations in Chapter 13 demonstrate that the joint distribution contains information absent from its marginals. An equilibrium theorem requires assumptions about the allowed collisions and the distribution.
+Two populations may have identical coordinate counts and moments while pairing coordinates differently. The populations in Chapter 17 demonstrate that the joint distribution contains information absent from its marginals. An equilibrium theorem requires assumptions about the allowed collisions and the distribution.
 
-Exercise 21. Check that the first-coordinate counts in the example agree for every selected value. Both lists have the same first coordinates.
+Exercise 25. Check that the first-coordinate counts in the example agree for every selected value. Both lists have the same first coordinates.
 -/
 
 theorem example_countX (v : Int) :
@@ -522,5 +586,7 @@ theorem example_countY (v : Int) :
     countY v [(0, 0), (1, 1)] = countY v [(0, 1), (1, 0)] := by
   simp only [countY]
   omega
+
+end CollisionStudy
 
 end N31

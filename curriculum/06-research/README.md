@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 60 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 75 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -43,10 +43,10 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | A31 | Quantum Groups | 450 | — | — | — | — | — |
 | A32 | Derived Categories | 400 | — | — | — | — | — |
 | A33 | Trace Methods | 400 | — | — | — | — | — |
-| N18 | Nonlinear Dispersive and Wave Equations | 450 | — | — | — | — | — |
+| N18 | [Nonlinear Dispersive and Wave Equations](N18/) | 450 | 12 | [PDF](N18/N18.pdf) | [EPUB](N18/N18.epub) | [Lean 4](N18/N18.lean) | [22](N18/axioms.txt) |
 | N21 | [Optimal Transport](N21/) | 400 | 48 | [PDF](N21/N21.pdf) | [EPUB](N21/N21.epub) | [Lean 4](N21/N21.lean) | [67](N21/axioms.txt) |
-| N30 | Mathematical Fluid Dynamics | 450 | — | — | — | — | — |
-| N31 | [Kinetic Theory](N31/) | 400 | 13 | [PDF](N31/N31.pdf) | [EPUB](N31/N31.epub) | [Lean 4](N31/N31.lean) | [51](N31/axioms.txt) |
+| N30 | [Mathematical Fluid Dynamics](N30/) | 450 | 12 | [PDF](N30/N30.pdf) | [EPUB](N30/N30.epub) | [Lean 4](N30/N30.lean) | [19](N30/axioms.txt) |
+| N31 | [Kinetic Theory](N31/) | 400 | 14 | [PDF](N31/N31.pdf) | [EPUB](N31/N31.epub) | [Lean 4](N31/N31.lean) | [59](N31/axioms.txt) |
 | N32 | Nonlinear Elliptic and Parabolic Regularity | 400 | — | — | — | — | — |
 | N33 | Free Boundary Problems | 400 | — | — | — | — | — |
 | N34 | Minimal Surfaces and Min-Max Theory | 400 | — | — | — | — | — |
@@ -55,14 +55,14 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N37 | Pointwise Convergence and Time-Frequency Analysis | 400 | — | — | — | — | — |
 | N38 | Painlevé Equations and Riemann-Hilbert Problems | 400 | — | — | — | — | — |
 | N39 | Rational Approximation | 350 | — | — | — | — | — |
-| N40 | Inverse Problems | 400 | — | — | — | — | — |
+| N40 | [Inverse Problems](N40/) | 400 | 12 | [PDF](N40/N40.pdf) | [EPUB](N40/N40.epub) | [Lean 4](N40/N40.lean) | [22](N40/axioms.txt) |
 | N41 | Holomorphic Dynamics | 400 | — | — | — | — | — |
 | N42 | Smooth Ergodic Theory and Rigidity | 400 | — | — | — | — | — |
 | N43 | [Ergodic Ramsey Theory](N43/) | 400 | 14 | [PDF](N43/N43.pdf) | [EPUB](N43/N43.epub) | [Lean 4](N43/N43.lean) | [25](N43/axioms.txt) |
 | N44 | Classification of C*-Algebras | 400 | — | — | — | — | — |
 | N45 | Von Neumann Algebras and Rigidity | 400 | — | — | — | — | — |
 | N46 | Asymptotic Geometric Analysis | 400 | — | — | — | — | — |
-| N47 | Random and Quasi-Periodic Schrödinger Operators | 400 | — | — | — | — | — |
+| N47 | [Random and Quasi-Periodic Schrödinger Operators](N47/) | 400 | 12 | [PDF](N47/N47.pdf) | [EPUB](N47/N47.epub) | [Lean 4](N47/N47.lean) | [19](N47/axioms.txt) |
 | N48 | Quantum Chaos and Scattering Resonances | 400 | — | — | — | — | — |
 | N49 | Noncommutative Geometry | 400 | — | — | — | — | — |
 | N50 | Pluripotential Theory and Complex Monge-Ampère Equations | 400 | — | — | — | — | — |
@@ -110,9 +110,9 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | D25 | [Probabilistically Checkable Proofs](D25/) | 400 | 15 | [PDF](D25/D25.pdf) | [EPUB](D25/D25.epub) | [Lean 4](D25/D25.lean) | [26](D25/axioms.txt) |
 | D26 | [Fine-Grained Complexity](D26/) | 350 | 22 | [PDF](D26/D26.pdf) | [EPUB](D26/D26.epub) | [Lean 4](D26/D26.lean) | [59](D26/axioms.txt) |
 | P9 | [Random Matrices](P9/) | 400 | 400 | [PDF](P9/P9.pdf) | [EPUB](P9/P9.epub) | [Lean 4](P9/P9.lean) | [40](P9/axioms.txt) |
-| P10 | Percolation and Lattice Models | 400 | — | — | — | — | — |
-| P11 | Stochastic PDE | 400 | — | — | — | — | — |
-| P12 | Schramm-Loewner Evolution and Liouville Quantum Gravity | 400 | — | — | — | — | — |
+| P10 | [Percolation and Lattice Models](P10/) | 400 | 12 | [PDF](P10/P10.pdf) | [EPUB](P10/P10.epub) | [Lean 4](P10/P10.lean) | [20](P10/axioms.txt) |
+| P11 | [Stochastic PDE](P11/) | 400 | 12 | [PDF](P11/P11.pdf) | [EPUB](P11/P11.epub) | [Lean 4](P11/P11.lean) | [19](P11/axioms.txt) |
+| P12 | [Schramm-Loewner Evolution and Liouville Quantum Gravity](P12/) | 400 | 12 | [PDF](P12/P12.pdf) | [EPUB](P12/P12.epub) | [Lean 4](P12/P12.lean) | [17](P12/axioms.txt) |
 | P13 | Interacting Particles and KPZ Universality | 400 | — | — | — | — | — |
 | P14 | [Mixing Times](P14/) | 350 | 15 | [PDF](P14/P14.pdf) | [EPUB](P14/P14.epub) | [Lean 4](P14/P14.lean) | [31](P14/axioms.txt) |
 | P15 | [High-Dimensional Statistics](P15/) | 450 | 450 | [PDF](P15/P15.pdf) | [EPUB](P15/P15.epub) | [Lean 4](P15/P15.lean) | [95](P15/axioms.txt) |
@@ -120,7 +120,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | P17 | [Bayesian Nonparametrics](P17/) | 400 | 35 | [PDF](P17/P17.pdf) | [EPUB](P17/P17.epub) | [Lean 4](P17/P17.lean) | [53](P17/axioms.txt) |
 | P18 | [Distribution-Free Inference](P18/) | 350 | 38 | [PDF](P18/P18.pdf) | [EPUB](P18/P18.epub) | [Lean 4](P18/P18.lean) | [43](P18/axioms.txt) |
 | P19 | [Modern Coding Theory](P19/) | 400 | 16 | [PDF](P19/P19.pdf) | [EPUB](P19/P19.epub) | [Lean 4](P19/P19.lean) | [34](P19/axioms.txt) |
-| C16 | Quantum Field Theory | 450 | — | — | — | — | — |
+| C16 | [Quantum Field Theory](C16/) | 450 | 13 | [PDF](C16/C16.pdf) | [EPUB](C16/C16.epub) | [Lean 4](C16/C16.lean) | [24](C16/axioms.txt) |
 | C25 | [Finite Element Exterior Calculus](C25/) | 400 | 14 | [PDF](C25/C25.pdf) | [EPUB](C25/C25.epub) | [Lean 4](C25/C25.lean) | [27](C25/axioms.txt) |
 | C26 | [Randomized Numerical Linear Algebra](C26/) ([draft](C26/STATUS.md)) | 350 | 350 | [PDF](C26/C26.pdf) | [EPUB](C26/C26.epub) | [Lean 4](C26/C26.lean) | [501](C26/axioms.txt) |
 | C27 | [Uncertainty Quantification](C27/) | 400 | 42 | [PDF](C27/C27.pdf) | [EPUB](C27/C27.epub) | [Lean 4](C27/C27.lean) | [69](C27/axioms.txt) |
@@ -132,15 +132,15 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | C33 | [Integer Programming](C33/) | 400 | 400 | [PDF](C33/C33.pdf) | [EPUB](C33/C33.epub) | [Lean 4](C33/C33.lean) | [168](C33/axioms.txt) |
 | C34 | [Mechanism Design](C34/) | 400 | 36 | [PDF](C34/C34.pdf) | [EPUB](C34/C34.epub) | [Lean 4](C34/C34.lean) | [73](C34/axioms.txt) |
 | C35 | [Model Uncertainty and Rough Volatility](C35/) | 400 | 30 | [PDF](C35/C35.pdf) | [EPUB](C35/C35.epub) | [Lean 4](C35/C35.lean) | [53](C35/axioms.txt) |
-| C36 | Mathematics of Evolution | 400 | — | — | — | — | — |
+| C36 | [Mathematics of Evolution](C36/) | 400 | 12 | [PDF](C36/C36.pdf) | [EPUB](C36/C36.epub) | [Lean 4](C36/C36.lean) | [21](C36/axioms.txt) |
 | C37 | [Reinforcement Learning](C37/) | 400 | 400 | [PDF](C37/C37.pdf) | [EPUB](C37/C37.epub) | [Lean 4](C37/C37.lean) | [260](C37/axioms.txt) |
 | C38 | [Quantum Computation](C38/) | 450 | 14 | [PDF](C38/C38.pdf) | [EPUB](C38/C38.epub) | [Lean 4](C38/C38.lean) | [31](C38/axioms.txt) |
-| C39 | Quantum Many-Body Systems | 450 | — | — | — | — | — |
+| C39 | [Quantum Many-Body Systems](C39/) | 400 | 12 | [PDF](C39/C39.pdf) | [EPUB](C39/C39.epub) | [Lean 4](C39/C39.lean) | [24](C39/axioms.txt) |
 | C40 | Black Hole Stability | 450 | — | — | — | — | — |
-| C41 | Mathematics of Materials | 400 | — | — | — | — | — |
-| C42 | Electromagnetic Waves and Photonics | 400 | — | — | — | — | — |
-| C43 | Celestial Mechanics | 400 | — | — | — | — | — |
-| C44 | Geophysical Fluid Dynamics | 400 | — | — | — | — | — |
+| C41 | [Mathematics of Materials](C41/) | 400 | 12 | [PDF](C41/C41.pdf) | [EPUB](C41/C41.epub) | [Lean 4](C41/C41.lean) | [24](C41/axioms.txt) |
+| C42 | [Electromagnetic Waves and Photonics](C42/) | 400 | 12 | [PDF](C42/C42.pdf) | [EPUB](C42/C42.epub) | [Lean 4](C42/C42.lean) | [27](C42/axioms.txt) |
+| C43 | [Celestial Mechanics](C43/) | 400 | 12 | [PDF](C43/C43.pdf) | [EPUB](C43/C43.epub) | [Lean 4](C43/C43.lean) | [21](C43/axioms.txt) |
+| C44 | [Geophysical Fluid Dynamics](C44/) | 400 | 12 | [PDF](C44/C44.pdf) | [EPUB](C44/C44.epub) | [Lean 4](C44/C44.lean) | [21](C44/axioms.txt) |
 | X1 | Higher Categories | 450 | — | — | — | — | — |
 | X2 | Derived Algebraic Geometry | 400 | — | — | — | — | — |
 | X3 | The Langlands Program | 500 | — | — | — | — | — |

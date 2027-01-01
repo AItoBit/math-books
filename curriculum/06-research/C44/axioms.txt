@@ -1,0 +1,23 @@
+Checked declarations: 21
+Source SHA256: 9872d8f65404f6762ee315f8f4530ece6794045fb3fa8227958ef6a5fabcb663
+'C44.exercise_turn' does not depend on any axioms
+'C44.turn_twice' depends on axioms: [propext]
+'C44.turn_four' depends on axioms: [propext]
+'C44.exercise_reverse' depends on axioms: [propext]
+'C44.perpendicular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C44.exercise_perpendicular' does not depend on any axioms
+'C44.speed_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C44.exercise_speed' does not depend on any axioms
+'C44.skew' depends on axioms: [propext, Quot.sound]
+'C44.exercise_skew' depends on axioms: [propext, Quot.sound]
+'C44.scaled_perpendicular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C44.exercise_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C44.square_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C44.perpendicular_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C44.exercise_step' does not depend on any axioms
+'C44.balanced_components' does not depend on any axioms
+'C44.balanced_no_work' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C44.exercise_balance' does not depend on any axioms
+'C44.negative_coefficient' depends on axioms: [propext]
+'C44.exercise_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C44.exercise_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]

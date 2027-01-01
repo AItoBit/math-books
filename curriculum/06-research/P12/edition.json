@@ -1,0 +1,14 @@
+{
+  "code": "P12",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 17,
+  "sha256": {
+    "P12.lean": "63eddf324f810c257480786b0b57db679a941d8e83dcfeca598b4c547bf631d5",
+    "P12.pdf": "c322767ba7b020f3707183e1f4e4af8b89e3e4fdd957f5fd995b5a91def07185",
+    "P12.epub": "ef6e2a0e46859d8692ca27a754c7e60f280116ca5fcbe3aaeffd31d434ad4311",
+    "P12.html": "d2cbef88a724e65416063c2a1851e1eb4cc6a7a1253b95fe187cc5a268527ee9"
+  }
+}

@@ -40,7 +40,14 @@ for (const [name, data] of Object.entries(files)) {
   fs.writeFileSync(path.join(root, name), bytes);
   sha256[name] = crypto.createHash("sha256").update(bytes).digest("hex");
 }
-const names = [...source.matchAll(/^theorem (\w+)/gm)].map(m => ({name: "N31." + m[1], line: source.slice(0, m.index).split("\n").length}));
+const names = [];
+const namespaces = [];
+source.split("\n").forEach((line, i) => {
+  let m;
+  if ((m = line.match(/^namespace (\w+)/))) namespaces.push(m[1]);
+  else if (/^end \w+/.test(line)) namespaces.pop();
+  else if ((m = line.match(/^theorem (\w+)/))) names.push({name: [...namespaces, m[1]].join("."), line: i+1});
+});
 fs.writeFileSync(path.join(root, "proofs.md"), "# N31 · Proof index\n\n| Declaration | Source line |\n| --- | ---: |\n" + names.map(n => `| ${n.name} | [L${n.line}](N31.lean#L${n.line}) |\n`).join("")); 
 fs.writeFileSync(path.join(root, "edition.json"), JSON.stringify({code:"N31",status:"draft",target_pdf_pages:400,pdf_pages:out.pages,chapters:out.chapters,checked_declarations:names.length,formal_declarations:names.length,sha256},null,2)+"\n");
 cp.execFileSync("python3", [path.join(root, "check.py"), "--write"], {stdio:"inherit"});

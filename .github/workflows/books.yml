@@ -8,7 +8,7 @@ on:
 
 concurrency:
   group: books-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -51,12 +51,6 @@ jobs:
       group: github-pages
       cancel-in-progress: false
     steps:
-      - name: Check that this revision is still current
-        id: current
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: echo "sha=$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)" >> "$GITHUB_OUTPUT"
       - name: Publish the Verso edition
-        if: steps.current.outputs.sha == github.sha
         id: deployment
         uses: actions/deploy-pages@v5

@@ -10,15 +10,17 @@ set_option linter.unnecessarySeqFocus false
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+open WeakDual
+
 noncomputable section
 namespace N44
 
 /-!
-# Classification of C*-Algebras
+# Classification of C⋆-Algebras
 
 A study edition on commutative algebras and projections, 2026
 
-A commutative unital complex C*-algebra can be recovered from
+A commutative unital complex C⋆-algebra can be recovered from
 continuous functions on its character space. Gelfand duality
 provides this classification. The general noncommutative
 classification problem requires additional invariants and
@@ -76,7 +78,7 @@ theorem projection_sum (p q : A) (hp : IsStarProjection p)
 /-!
 # 4. Norms of projections
 
-In a C*-ring the norm of an element squared equals the norm
+In a C⋆-ring the norm of an element squared equals the norm
 of its adjoint times itself. Applying this identity to a
 nonzero projection gives norm one.
 
@@ -99,7 +101,7 @@ theorem projection_norm {B : Type} [NormedRing B] [StarRing B] [CStarRing B]
 /-!
 # 5. Characters
 
-A character of a commutative unital complex C*-algebra is
+A character of a commutative unital complex C⋆-algebra is
 represented in Mathlib by a point of its character space.
 The Gelfand transform evaluates an element at each character.
 The resulting function is continuous.
@@ -179,8 +181,8 @@ theorem gelfand_selfadjoint (a : B) (ha : IsSelfAdjoint a) :
 # 10. Scope
 
 The Gelfand results used in this edition are supplied by
-Mathlib's commutative C*-algebra development. A classification
-of general simple or noncommutative C*-algebras requires
+Mathlib's commutative C⋆-algebra development. A classification
+of general simple or noncommutative C⋆-algebras requires
 additional material on ideals, traces and invariants.
 -/
 

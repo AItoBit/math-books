@@ -8,16 +8,16 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'F20.turn' does not depend on any axioms
 'F20.lamp_local' depends on axioms: [propext]
 'F20.lamp_deadlines' does not depend on any axioms
-'F20.no_simultaneous_flash' depends on axioms: [propext, Quot.sound]
+'F20.no_simultaneous_flash' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.hit_transfer' does not depend on any axioms
 'F20.avoidance_tree' does not depend on any axioms
 'F20.uniform_of_wkl' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.wkl_of_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.path_deadline_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.foresight_bar' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F20.spike_escapes' depends on axioms: [propext, Quot.sound]
-'F20.foresight_unbounded' depends on axioms: [propext, Quot.sound]
-'F20.foresight_nonlocal' depends on axioms: [propext, Quot.sound]
+'F20.spike_escapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.foresight_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.foresight_nonlocal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.ready_transfer' does not depend on any axioms
 'F20.ready_local' does not depend on any axioms
 'F20.ready_bar' depends on axioms: [propext]
@@ -54,19 +54,19 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'F20.missing_item' does not depend on any axioms
 'F20.issue_seen' does not depend on any axioms
 'F20.cutoff_race' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F20.child_unique' depends on axioms: [propext, Quot.sound]
-'F20.word_positive' depends on axioms: [propext, Quot.sound]
-'F20.decode_step' depends on axioms: [propext, Quot.sound]
-'F20.word_agreement' depends on axioms: [propext, Quot.sound]
+'F20.child_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.word_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.decode_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.word_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.word_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F20.marks_local' depends on axioms: [propext, Quot.sound]
+'F20.marks_local' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.survival' does not depend on any axioms
 'F20.minimal_local' does not depend on any axioms
 'F20.minimal_unique' does not depend on any axioms
 'F20.minimal_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.request_tree' does not depend on any axioms
 'F20.request_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F20.request_path' depends on axioms: [propext, Quot.sound]
+'F20.request_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.separation_of_wkl' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.tie_break' does not depend on any axioms
 'F20.sole_left' does not depend on any axioms
@@ -77,14 +77,14 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'F20.deeper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.same_depth' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.live_word' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F20.put_code' depends on axioms: [propext, Quot.sound]
+'F20.put_code' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.live_child' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.rejection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.walk_code' does not depend on any axioms
 'F20.wkl_of_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.separation_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.district_tree' does not depend on any axioms
-'F20.color_graph' depends on axioms: [propext, Quot.sound]
+'F20.color_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.two_steps' depends on axioms: [propext]
 'F20.three_steps' depends on axioms: [propext]
 'F20.read_colors' depends on axioms: [propext]
@@ -96,53 +96,53 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'F20.ticket_decodes' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.tickets_project' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.tiny_family' does not depend on any axioms
-'F20.triangle_lower' depends on axioms: [propext, Quot.sound]
-'F20.triangle_mono' depends on axioms: [propext, Quot.sound]
-'F20.position_bound' depends on axioms: [propext, Quot.sound]
-'F20.diagonal_order' depends on axioms: [propext, Quot.sound]
+'F20.triangle_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.triangle_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.position_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.diagonal_order' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.position_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F20.position_step' depends on axioms: [propext, Quot.sound]
-'F20.visit_time' depends on axioms: [propext, Quot.sound]
-'F20.visit_once' depends on axioms: [propext, Quot.sound]
+'F20.position_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.visit_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.visit_once' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.visit_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.injective_directory' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.lost_origin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.sample_names' does not depend on any axioms
-'F20.paint_terminal' depends on axioms: [propext, Quot.sound]
-'F20.paint_first' depends on axioms: [propext, Quot.sound]
-'F20.paint_second' depends on axioms: [propext, Quot.sound]
+'F20.paint_terminal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.paint_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.paint_second' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.network_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F20.network_reads' depends on axioms: [propext, Quot.sound]
+'F20.network_reads' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.separation_of_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.graph_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F20.collapsed_projection' depends on axioms: [propext, Quot.sound]
+'F20.collapsed_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.stair_limit' does not depend on any axioms
 'F20.rising_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.cumulative_rising' does not depend on any axioms
 'F20.cumulative_seen' does not depend on any axioms
 'F20.limit_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F20.modulus_criterion' depends on axioms: [propext, Quot.sound]
+'F20.modulus_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.closure_matters' depends on axioms: [propext]
-'F20.strict_margin' depends on axioms: [propext, Quot.sound]
+'F20.strict_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.scaled_example' does not depend on any axioms
 'F20.tail_directory' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F20.weak_margin_fails' depends on axioms: [propext, Quot.sound]
+'F20.weak_margin_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.finite_screen' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.bounded_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.white' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.triple_lookup' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.triple_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
-'F20.fixed_screen_fails' depends on axioms: [propext, Quot.sound]
-'F20.diagonal' depends on axioms: [propext, Quot.sound]
+'F20.fixed_screen_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.missing_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.relative_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.no_row' depends on axioms: [propext]
 'F20.unique_history' does not depend on any axioms
 'F20.self_negation' does not depend on any axioms
 'F20.self_copy' does not depend on any axioms
-'F20.descending_levels' depends on axioms: [propext, Quot.sound]
-'F20.no_descent' depends on axioms: [propext, Quot.sound]
-'F20.sharp_height' depends on axioms: [propext, Quot.sound]
+'F20.descending_levels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.no_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F20.sharp_height' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.patch_overlap' does not depend on any axioms
 'F20.combined_agrees' does not depend on any axioms
 'F20.combined_patch' does not depend on any axioms
@@ -152,7 +152,7 @@ Observed dependencies: Classical.choice, Quot.sound, propext
 'F20.backwards_dependence' does not depend on any axioms
 'F20.backwards_histories' does not depend on any axioms
 'F20.history_meeting' depends on axioms: [propext]
-'F20.disjoint_times' depends on axioms: [propext, Quot.sound]
+'F20.disjoint_times' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.history_first' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.histories_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'F20.redundant_flash' depends on axioms: [propext]

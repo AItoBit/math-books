@@ -44,3 +44,4 @@ jobs:
 
 # Recheck version-sensitive proof audits.
 # Resolve the repository root from each audit script.
+# Verify regenerated axiom reports.

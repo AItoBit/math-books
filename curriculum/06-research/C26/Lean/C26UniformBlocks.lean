@@ -119,6 +119,8 @@ def FirstHit {α : Type} [DecidableEq α] (f : Nat → α) (j n : Nat) : Prop :=
 
 theorem hit_unique {α : Type} [DecidableEq α] (f : Nat → α) (j n m : Nat)
     (hn : FirstHit f j n) (hm : FirstHit f j m) : n = m := by
+  have hn' := hn.1
+  have hm' := hm.1
   rcases lt_trichotomy n m with h | h | h
   · have := hm.2 n h
     omega

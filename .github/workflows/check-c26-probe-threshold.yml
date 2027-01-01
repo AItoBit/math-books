@@ -22,6 +22,7 @@ jobs:
           test: false
           use-mathlib-cache: false
       - name: Check proofs and axiom dependencies
+        shell: bash
         run: |
           lean curriculum/06-research/C26/Lean/ProbeThreshold.lean | tee /tmp/axioms.txt
           python3 - <<'PY'
@@ -29,7 +30,7 @@ jobs:
           from pathlib import Path
           output = Path('/tmp/axioms.txt').read_text()
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
-          reports = re.findall(r"'C26\\.ProbeThreshold\\.[^']+' (?:depends on axioms: \\[([^\\]]*)\\]|does not depend on any axioms)", output)
+          reports = re.findall(r"'C26\.ProbeThreshold\.[^']+' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", output)
           if len(reports) != 6:
               raise SystemExit('Expected six axiom reports')
           for report in reports:

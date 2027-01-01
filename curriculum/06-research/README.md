@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 84 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 85 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -84,7 +84,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | G39 | Tropical Geometry | 400 | — | — | — | — | — |
 | G40 | K-Stability | 400 | — | — | — | — | — |
 | G41 | [Comparison Geometry](G41/) | 450 | 16 | [PDF](G41/G41.pdf) | [EPUB](G41/G41.epub) | [Lean 4](G41/G41.lean) | [28](G41/axioms.txt) |
-| G42 | Asymptotic Convex Geometry | 400 | — | — | — | — | — |
+| G42 | [Asymptotic Convex Geometry](G42/) | 400 | 16 | [PDF](G42/G42.pdf) | [EPUB](G42/G42.epub) | [Lean 4](G42/G42.lean) | [27](G42/axioms.txt) |
 | G43 | [Set-Theoretic Topology](G43/) | 350 | 14 | [PDF](G43/G43.pdf) | [EPUB](G43/G43.epub) | [Lean 4](G43/G43.lean) | [27](G43/axioms.txt) |
 | G44 | [Minimal Surfaces and Scalar Curvature](G44/) | 400 | 12 | [PDF](G44/G44.pdf) | [EPUB](G44/G44.epub) | [Lean 4](G44/G44.lean) | [21](G44/axioms.txt) |
 | T9 | [Sieve Methods](T9/) | 400 | 15 | [PDF](T9/T9.pdf) | [EPUB](T9/T9.epub) | [Lean 4](T9/T9.lean) | [26](T9/axioms.txt) |

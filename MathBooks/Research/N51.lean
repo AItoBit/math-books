@@ -87,7 +87,7 @@ theorem average_invariant (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) (h : G) :
   unfold average
   rw [map_smul, map_sum]
   congr 1
-  simpa only [map_mul, LinearEquiv.mul_apply] using he
+  simpa only [map_mul, mul_apply_eq_comp] using he
 
 /-!
 # 4. Projection onto invariants

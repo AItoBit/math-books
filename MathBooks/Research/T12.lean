@@ -140,9 +140,10 @@ theorem descend_unique (ρ : Representation K G V) (N : Subgroup G) [N.Normal]
     (h : N ≤ ρ.ker) (σ : Representation K (G ⧸ N) V)
     (hs : ∀ g : G, σ (QuotientGroup.mk g) = ρ g) :
     σ = descend ρ N h := by
-  ext q v
+  apply MonoidHom.ext
+  intro q
   induction q using QuotientGroup.induction_on with
-  | _ g => exact congrArg (fun f : V →ₗ[K] V => f v) (hs g)
+  | _ g => exact hs g
 
 /-!
 # 7. Trivial action on a subgroup

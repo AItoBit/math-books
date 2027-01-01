@@ -31,10 +31,6 @@ jobs:
           lean --version
           lake exe cache get Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
           lake build MathBooks.Forcing
-      - name: Check the curriculum indexes in the integrated checkout
-        run: |
-          python3 tools/book_folders.py --check
-          python3 tools/test_curriculum.py
       - name: Check the candidate sections and audit their axioms
         run: |
           python3 - <<'PY'
@@ -82,3 +78,67 @@ jobs:
               raise SystemExit("The axiom audit is incomplete")
           print(f"Compiled and audited {len(audited)} declarations for {len(rows)} obligations.")
           PY
+      - name: Install pinned tools for the review editions
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --retry 2 -fLSs 'https://github.com/jgm/pandoc/releases/download/3.8.3/pandoc-3.8.3-linux-amd64.tar.gz' -o pandoc.tar.gz
+          echo 'c224fab89f827d3623380ecb7c1078c163c769c849a14ac27e8d3bfbb914c9b4  pandoc.tar.gz' | sha256sum --check
+          tar -xzf pandoc.tar.gz
+          echo "$RUNNER_TEMP/pandoc-3.8.3/bin" >> "$GITHUB_PATH"
+          curl --retry 2 -fLSs 'https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz' -o tectonic.tar.gz
+          echo '8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7  tectonic.tar.gz' | sha256sum --check
+          mkdir -p f9-tools
+          tar -xzf tectonic.tar.gz -C f9-tools
+          echo "$RUNNER_TEMP/f9-tools" >> "$GITHUB_PATH"
+          curl --retry 2 -fLSs 'https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip' -o epubcheck.zip
+          echo '33350c61038e71dfb3d45a76aed04bf5481e6d5500cb780f6e98db8bbd15a28c  epubcheck.zip' | sha256sum --check
+          unzip -q epubcheck.zip
+          python3 -m venv "$RUNNER_TEMP/f9-python"
+          "$RUNNER_TEMP/f9-python/bin/pip" install 'pypdf==6.5.0'
+      - name: Compile the combined module and render the review editions
+        run: |
+          D=library/05-graduate/foundations/F9/draft
+          PYTHON="$RUNNER_TEMP/f9-python/bin/python"
+          "$PYTHON" "$D/print/preview_checkpoint.py"
+          "$PYTHON" "$D/print/build.py"
+          "$PYTHON" "$D/print/build.py" --check
+          java -jar "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" --failonwarnings curriculum/05-graduate/F9-forcing/Forcing.epub
+      - name: Store the review editions
+        uses: actions/upload-artifact@v4
+        with:
+          name: forcing-review-editions
+          path: |
+            MathBooks/Forcing.lean
+            curriculum/05-graduate/F9-forcing/Forcing.pdf
+            curriculum/05-graduate/F9-forcing/Forcing.tex
+            curriculum/05-graduate/F9-forcing/Forcing.epub
+            curriculum/05-graduate/F9-forcing/index.html
+            curriculum/05-graduate/F9-forcing/audit.json
+            library/05-graduate/foundations/F9/draft/obligations.tsv
+            library/05-graduate/foundations/F9/draft/proofs/Audit.lean
+          if-no-files-found: error
+  indexes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check the integrated index files
+        run: python3 tools/book_folders.py --check
+      - name: Test the integrated curriculum
+        if: always()
+        run: python3 tools/test_curriculum.py
+      - uses: actions/checkout@v6
+        if: always()
+        with:
+          ref: 6ac21266a34802a103bfa05af451a7dfd7f8577f
+          path: base-indexes
+          persist-credentials: false
+      - name: Check the main baseline index files
+        if: always()
+        working-directory: base-indexes
+        run: python3 tools/book_folders.py --check
+      - name: Test the main baseline curriculum
+        if: always()
+        working-directory: base-indexes
+        run: python3 tools/test_curriculum.py

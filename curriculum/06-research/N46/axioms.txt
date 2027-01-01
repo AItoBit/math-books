@@ -1,5 +1,5 @@
-Checked declarations: 20
-Source SHA256: f0050388ca867e6f8c8c46e5696d0be99f487f00cd40ed0fd2664688e5165727
+Checked declarations: 26
+Source SHA256: a3a036e432a475f9a245c1b270a3da257be26b3d1e4e183cbe1071429fde17e3
 'N46.avg_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N46.avg_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N46.avg_const' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -20,3 +20,9 @@ Source SHA256: f0050388ca867e6f8c8c46e5696d0be99f487f00cd40ed0fd2664688e5165727
 'N46.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N46.rotation_average' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N46.mean_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N46.exponential_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N46.chernoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N46.quadratic_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N46.subgaussian_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N46.union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N46.two_sided_tail' depends on axioms: [propext, Classical.choice, Quot.sound]

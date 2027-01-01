@@ -2,12 +2,16 @@ name: Check C26 probe threshold
 on:
   pull_request:
     paths:
-      - 'curriculum/06-research/C26/Lean/ProbeThreshold.lean'
+      - 'curriculum/06-research/C26/Lean/**'
+      - 'curriculum/06-research/C26/C26.lean'
+      - 'curriculum/06-research/C26/audit.json'
       - '.github/workflows/check-c26-probe-threshold.yml'
   push:
     branches: [main]
     paths:
-      - 'curriculum/06-research/C26/Lean/ProbeThreshold.lean'
+      - 'curriculum/06-research/C26/Lean/**'
+      - 'curriculum/06-research/C26/C26.lean'
+      - 'curriculum/06-research/C26/audit.json'
       - '.github/workflows/check-c26-probe-threshold.yml'
 permissions:
   contents: read
@@ -21,19 +25,8 @@ jobs:
           build: false
           test: false
           use-mathlib-cache: false
-      - name: Check proofs and axiom dependencies
-        shell: bash
+      - name: Build C26 and check the correspondence index and axiom dependencies
+        working-directory: curriculum/06-research/C26/Lean
         run: |
-          lean curriculum/06-research/C26/Lean/ProbeThreshold.lean | tee /tmp/axioms.txt
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-          output = Path('/tmp/axioms.txt').read_text()
-          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
-          reports = re.findall(r"'C26\.ProbeThreshold\.[^']+' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", output)
-          if len(reports) != 6:
-              raise SystemExit('Expected six axiom reports')
-          for report in reports:
-              if set(filter(None, map(str.strip, report.split(',')))) - allowed:
-                  raise SystemExit('Unexpected axioms: ' + report)
-          PY
+          lake exe cache get
+          python3 verify.py

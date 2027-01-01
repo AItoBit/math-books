@@ -1,0 +1,14 @@
+{
+  "code": "N48",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 21,
+  "sha256": {
+    "N48.lean": "2d36dfb96bdda5aa313b905c3fd0cc72c7163a6ad868dd080dc16989f000c3f3",
+    "N48.pdf": "3cdb7e99d957d9a77d02c5bed9d0ec597d26da290d84f56184bf5eeade39428f",
+    "N48.epub": "32ad9aaff7e2ecf6c75d3e6ba6868a4ee8f9bc0a073052d034044d93cdb65960",
+    "N48.html": "ec2cfa7a4e68835d7a3247401bd8729ba107fe10bc028dc781d6dd0b0b2979c4"
+  }
+}

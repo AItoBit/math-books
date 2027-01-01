@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Quantum Chaos and Scattering Resonances</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Quantum Chaos and Scattering Resonances</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#quantum-chaos-and-scattering-resonances" id="toc-quantum-chaos-and-scattering-resonances">Quantum Chaos and
+Scattering Resonances</a></li>
+<li><a href="#complex-amplitudes" id="toc-complex-amplitudes">1. Complex
+amplitudes</a></li>
+<li><a href="#a-real-potential-step" id="toc-a-real-potential-step">2. A
+real potential step</a></li>
+<li><a href="#conserved-current" id="toc-conserved-current">3. Conserved
+current</a></li>
+<li><a href="#solutions" id="toc-solutions">4. Solutions</a></li>
+<li><a href="#reversing-propagation" id="toc-reversing-propagation">5.
+Reversing propagation</a></li>
+<li><a href="#initial-data" id="toc-initial-data">6. Initial
+data</a></li>
+<li><a href="#a-free-oscillation" id="toc-a-free-oscillation">7. A free
+oscillation</a></li>
+<li><a href="#opposite-directions" id="toc-opposite-directions">8.
+Opposite directions</a></li>
+<li><a href="#superposition" id="toc-superposition">9.
+Superposition</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+import Lean
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option maxHeartbeats 3000000
+
+namespace N48</code></pre>
+<h1 id="quantum-chaos-and-scattering-resonances">Quantum Chaos and
+Scattering Resonances</h1>
+<p>Research study draft · 2026</p>
+<p>A discrete wave carries a current determined by neighboring complex
+amplitudes. For a real potential the current is conserved. This draft
+proves the finite algebra of that conservation law. Resonances and
+chaotic scattering require further spectral and dynamical analysis.</p>
+<h1 id="complex-amplitudes">1. Complex amplitudes</h1>
+<p>Represent an amplitude by its real and imaginary parts. The imaginary
+part of the product with a conjugate gives an oriented area in the
+amplitude plane.</p>
+<p>Exercise 1. Compute the current numerator of two amplitudes.</p>
+<pre class="lean"><code>abbrev Amp := Int × Int
+def area (a b : Amp) : Int := a.1*b.2-a.2*b.1
+def normSq (a : Amp) : Int := a.1*a.1+a.2*a.2
+theorem exercise_area : area (1,0) (0,1) = 1 := by decide
+theorem area_self (a : Amp) : area a a = 0 := by
+  simp [area] &lt;;&gt; grind
+theorem area_reverse (a b : Amp) : area b a = -(area a b) := by
+  simp [area] &lt;;&gt; grind</code></pre>
+<h1 id="a-real-potential-step">2. A real potential step</h1>
+<p>For a real coefficient k, the next amplitude is k times the current
+amplitude minus the preceding one.</p>
+<p>Exercise 2. Compute one recurrence step.</p>
+<pre class="lean"><code>def next (k : Int) (a b : Amp) : Amp :=
+  (k*b.1-a.1, k*b.2-a.2)
+theorem exercise_next : next 2 (1,0) (0,1) = (-1,2) := by decide</code></pre>
+<h1 id="conserved-current">3. Conserved current</h1>
+<p>The oriented area of two neighboring amplitudes is unchanged by the
+recurrence. Terms proportional to the same amplitude cancel.</p>
+<p>Exercise 3. Check one transfer step.</p>
+<pre class="lean"><code>theorem current_step (k : Int) (a b : Amp) :
+    area b (next k a b) = area a b := by
+  simp [area, next] &lt;;&gt; grind
+theorem exercise_current : area (0,1) (next 2 (1,0) (0,1)) = 1 := by
+  decide</code></pre>
+<h1 id="solutions">4. Solutions</h1>
+<p>A sequence solves the recurrence when every consecutive triple obeys
+the same local update, with a possibly varying coefficient.</p>
+<p>Exercise 4. Express the recurrence at a site.</p>
+<pre class="lean"><code>def Solves (k : Nat → Int) (u : Nat → Amp) : Prop :=
+  ∀ n, u (n+2) = next (k n) (u n) (u (n+1))
+def current (u : Nat → Amp) (n : Nat) : Int := area (u n) (u (n+1))
+theorem current_constant (k : Nat → Int) (u : Nat → Amp)
+    (h : Solves k u) (n : Nat) : current u n = current u 0 := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+    change area (u (n+1)) (u (n+2)) = current u 0
+    rw [h n, current_step]
+    exact ih
+theorem exercise_current_constant (k : Nat → Int) (u : Nat → Amp)
+    (h : Solves k u) (n : Nat) : current u n = current u 0 :=
+  current_constant _ _ h n</code></pre>
+<h1 id="reversing-propagation">5. Reversing propagation</h1>
+<p>Knowing two adjacent values determines the preceding amplitude. The
+real and imaginary components obey the same inverse rule.</p>
+<p>Exercise 5. Recover the previous amplitude.</p>
+<pre class="lean"><code>def previous (k : Int) (b c : Amp) : Amp :=
+  (k*b.1-c.1, k*b.2-c.2)
+theorem previous_next (k : Int) (a b : Amp) :
+    previous k b (next k a b) = a := by
+  cases a
+  simp [previous, next] &lt;;&gt; omega
+theorem next_previous (k : Int) (b c : Amp) :
+    next k (previous k b c) b = c := by
+  cases c
+  simp [previous, next] &lt;;&gt; omega
+theorem exercise_reverse (k : Int) (a b : Amp) :
+    previous k b (next k a b) = a := previous_next _ _ _</code></pre>
+<h1 id="initial-data">6. Initial data</h1>
+<p>A solution is determined by its first two values. The induction
+tracks two adjacent equalities at once.</p>
+<p>Exercise 6. Equal initial data determine equal solutions.</p>
+<pre class="lean"><code>theorem unique (k : Nat → Int) (u v : Nat → Amp)
+    (hu : Solves k u) (hv : Solves k v)
+    (h0 : u 0 = v 0) (h1 : u 1 = v 1) : u = v := by
+  have q : ∀ n, u n = v n ∧ u (n+1) = v (n+1) := by
+    intro n
+    induction n with
+    | zero =&gt; exact ⟨h0,h1⟩
+    | succ n ih =&gt;
+      refine ⟨ih.2, ?_⟩
+      change u (n+2) = v (n+2)
+      rw [hu n, hv n, ih.1, ih.2]
+  funext n
+  exact (q n).1</code></pre>
+<h1 id="a-free-oscillation">7. A free oscillation</h1>
+<p>At coefficient zero the recurrence sends a,b to b,-a. The resulting
+sequence has period four.</p>
+<p>Exercise 7. Compute the second step.</p>
+<pre class="lean"><code>def free : Nat → Amp
+  | 0 =&gt; (1,0)
+  | 1 =&gt; (0,1)
+  | n+2 =&gt; next 0 (free n) (free (n+1))
+theorem exercise_free : free 2 = (-1,0) ∧ free 3 = (0,-1) := by decide
+theorem free_solves : Solves (fun _ =&gt; 0) free := fun _ =&gt; rfl
+theorem free_current (n : Nat) : current free n = 1 := by
+  have h := current_constant _ _ free_solves n
+  change current free n = 1 at h
+  exact h</code></pre>
+<h1 id="opposite-directions">8. Opposite directions</h1>
+<p>Conjugating an amplitude reverses the sign of its imaginary
+component. Conjugation of both neighboring amplitudes therefore reverses
+the current.</p>
+<p>Exercise 8. Reverse a current by conjugation.</p>
+<pre class="lean"><code>def conjugate (a : Amp) : Amp := (a.1,-a.2)
+theorem conjugate_current (a b : Amp) :
+    area (conjugate a) (conjugate b) = -(area a b) := by
+  simp [area, conjugate] &lt;;&gt; grind
+theorem conjugate_norm (a : Amp) : normSq (conjugate a) = normSq a := by
+  simp [normSq, conjugate] &lt;;&gt; grind
+theorem exercise_conjugate : area (conjugate (1,0)) (conjugate (0,1)) = -1 :=
+  by decide</code></pre>
+<h1 id="superposition">9. Superposition</h1>
+<p>The recurrence is linear. A linear combination of solutions at the
+same coefficient sequence is again a solution.</p>
+<p>Exercise 9. Check the coefficient-wise combination rule.</p>
+<pre class="lean"><code>def combine (a b : Int) (u v : Nat → Amp) (n : Nat) : Amp :=
+  (a*(u n).1+b*(v n).1, a*(u n).2+b*(v n).2)
+theorem next_combine (k a b : Int) (u v w z : Amp) :
+    next k (a*u.1+b*v.1,a*u.2+b*v.2) (a*w.1+b*z.1,a*w.2+b*z.2) =
+      (a*(next k u w).1+b*(next k v z).1,
+       a*(next k u w).2+b*(next k v z).2) := by
+  simp [next] &lt;;&gt; grind
+theorem solves_combine (k : Nat → Int) (a b : Int) (u v : Nat → Amp)
+    (hu : Solves k u) (hv : Solves k v) : Solves k (combine a b u v) := by
+  intro n
+  unfold combine
+  rw [hu n, hv n]
+  exact (next_combine _ _ _ _ _ _ _).symm</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>Current conservation is a constraint on scattering solutions. It
+supplies neither a resonance condition nor a distribution of resonances
+by itself.</p>
+<p>Exercise 10. Propagate current conservation across the free
+model.</p>
+<pre class="lean"><code>theorem exercise_free_current (n : Nat) : current free n = 1 := free_current n
+
+end N48</code></pre>
+</body>
+</html>

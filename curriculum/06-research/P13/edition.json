@@ -1,0 +1,14 @@
+{
+  "code": "P13",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 19,
+  "sha256": {
+    "P13.lean": "4e514980f6adb994d96f633db506fbd2a6242d7f7445d5cc7d0abb3f376735fb",
+    "P13.pdf": "7507f7302d8f269e9955498933820b955f7ccc20c5f992f2e3913fdfde649cd9",
+    "P13.epub": "238c849faa342ee960942a5aa1f06f8ae4a51b0168b0d618258616edb1019ffd",
+    "P13.html": "a306fdda4d618061d2f655cff790fce2362f8e0fb63b7e414bacd55421c2c64f"
+  }
+}

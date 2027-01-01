@@ -1,0 +1,14 @@
+{
+  "code": "X15",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 22,
+  "sha256": {
+    "X15.lean": "faf3baf9cf17c64504855332b5d3d759a4880af44ec9a04d8de9f2e4d9121528",
+    "X15.pdf": "afa94af336ca5b3335612e7b21ad7fb507e483d8163151e3dff01cf363ae4eae",
+    "X15.epub": "09d8876e8c0b136599bc50e977515455fa52c1e5db5df5a7a34e2e8a53d860fc",
+    "X15.html": "3e4cc243632f805c3329d0280d8236b42798fc05cc7ccdcfe1cf3807b1eda5c6"
+  }
+}

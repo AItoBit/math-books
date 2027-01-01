@@ -2,7 +2,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic
 
 /-!
-# Linear algebra: vectors in coordinates
+# Linear algebra: coordinates and linear systems
 
 This chapter develops coordinate calculations, spans and Euclidean geometry.
 It follows the subject order of Chapter 1 of Duc-Tam Nguyen, Math 3.0,
@@ -93,7 +93,8 @@ theorem triangle (u v : E) : ‖u+v‖ ≤ ‖u‖ + ‖v‖ :=
 
 theorem parallelogram (u v : E) :
     ‖u+v‖^2 + ‖u-v‖^2 = 2*‖u‖^2 + 2*‖v‖^2 := by
-  exact parallelogram_law_with_norm ℝ u v
+  rw [parallelogram_law_with_norm ℝ u v]
+  ring
 
 theorem polarization (u v : E) :
     4 * inner ℝ u v = ‖u+v‖^2 - ‖u-v‖^2 := by
@@ -174,7 +175,7 @@ theorem exercise_1_1 :
 theorem exercise_1_2 :
     dot (1,1,0) (0,1,1) = 1 ∧
     (1:ℝ)^2 + 1^2 = 2 ∧
-    (-4:ℝ) = -2 * 2 := by norm_num
+    (-4:ℝ) = -2 * 2 := by norm_num [dot]
 
 theorem exercise_1_3 :
     dot (3/13,4/13,12/13) (3/13,4/13,12/13) = 1 ∧
@@ -228,5 +229,101 @@ theorem exercise_1_10_min (t : ℝ) :
 theorem heron_polynomial (a b c : ℝ) :
     4*a^2*b^2 - (a^2+b^2-c^2)^2 =
     (a+b+c)*(-a+b+c)*(a-b+c)*(a+b-c) := by ring
+
+
+/-!
+## 6. Linear systems
+
+A system asks for a vector whose image under a linear map is a
+specified target. An elementary operation on equations preserves
+the common solution set when the operation can be reversed.
+The following scalar identities apply pointwise to each candidate.
+-/
+
+theorem swap_equations (a b c d : ℝ) :
+    (a = b ∧ c = d) ↔ (c = d ∧ a = b) := and_comm
+
+theorem scale_equation (a b c : ℝ) (hc : c ≠ 0) :
+    c*a = c*b ↔ a = b := by
+  constructor
+  · intro h
+    have hz : c*(a-b) = 0 := by rw [mul_sub, h, sub_self]
+    rcases mul_eq_zero.mp hz with h0 | h0
+    · exact (hc h0).elim
+    · exact sub_eq_zero.mp h0
+  · intro h
+    rw [h]
+
+theorem add_equation (a b c d t : ℝ) :
+    (a = b ∧ c = d) ↔ (a = b ∧ c+t*a = d+t*b) := by
+  constructor
+  · rintro ⟨rfl, rfl⟩
+    exact ⟨rfl, rfl⟩
+  · rintro ⟨hab, h⟩
+    subst b
+    exact ⟨rfl, by linarith⟩
+
+variable {V W : Type*} [AddCommGroup V] [Module ℝ V]
+  [AddCommGroup W] [Module ℝ W]
+
+theorem homogeneous_closed (A : V →ₗ[ℝ] W) {x y : V}
+    (hx : A x = 0) (hy : A y = 0) (a b : ℝ) :
+    A (a • x + b • y) = 0 := by
+  simp [map_add, map_smul, hx, hy]
+
+theorem solution_structure (A : V →ₗ[ℝ] W) (p x : V) :
+    A x = A p ↔ ∃ z : V, A z = 0 ∧ x = p+z := by
+  constructor
+  · intro h
+    refine ⟨x-p, ?_, ?_⟩
+    · rw [map_sub, h, sub_self]
+    · abel
+  · rintro ⟨z, hz, rfl⟩
+    simp [map_add, hz]
+
+theorem rank_nullity [FiniteDimensional ℝ V] (A : V →ₗ[ℝ] W) :
+    Module.finrank ℝ A.range + Module.finrank ℝ A.ker =
+      Module.finrank ℝ V := A.finrank_range_add_finrank_ker
+
+/-!
+## 7. Elimination exercises
+
+Eliminating a variable forms a new equation by subtracting a
+multiple of another one. Back substitution then recovers the
+remaining variables. The uniqueness statements below check the
+result for every solution of each displayed system.
+-/
+
+theorem exercise_2_1a (x y : ℝ) :
+    (x+3*y = 5 ∧ 2*x-y = 3) ↔ (x = 2 ∧ y = 1) := by
+  constructor
+  · rintro ⟨h, k⟩
+    constructor <;> linarith
+  · rintro ⟨rfl, rfl⟩
+    norm_num
+
+theorem exercise_2_1b (x y : ℝ) :
+    (2*x+4*y = 6 ∧ 3*x+5*y = 7) ↔ (x = -1 ∧ y = 2) := by
+  constructor
+  · rintro ⟨h, k⟩
+    constructor <;> linarith
+  · rintro ⟨rfl, rfl⟩
+    norm_num
+
+theorem exercise_2_2 (x y z : ℝ) :
+    (x+2*y+z = 3 ∧ 2*x+5*y+3*z = 8 ∧ -x+y+4*z = 9) ↔
+      (x = 2 ∧ y = -1 ∧ z = 3) := by
+  constructor
+  · rintro ⟨h, k, l⟩
+    constructor
+    · linarith
+    constructor <;> linarith
+  · rintro ⟨rfl, rfl, rfl⟩
+    norm_num
+
+theorem elimination_step (a b c d : ℝ) :
+    (2*a+4*b) - 2*(a+2*b) = 0 ∧
+    (2*c+4*d) - 2*(c+2*d) = 0 := by
+  constructor <;> ring
 
 end AItoBit.VectorChapter2026

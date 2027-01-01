@@ -1,0 +1,14 @@
+{
+  "code": "G41",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 16,
+  "chapters": 14,
+  "checked_declarations": 28,
+  "sha256": {
+    "G41.lean": "6530983d9f78d2829f280b011c1f7e310b5038f2916b6fc1f01744fd741b86d2",
+    "G41.pdf": "fa1f0ccdaeaa169cdfdf6d1fb57e99fc0e4ab4a19422bb09ab05f7a0d0ac8e5f",
+    "G41.epub": "609ac98cc653a7eeaa459ae4823ad967e0b13b3710b43943dcb8285063534442",
+    "G41.html": "64307ca18c5c23d07bc78aaa4a08e21d9350a98e3566de8fc5d145e59e0bde69"
+  }
+}

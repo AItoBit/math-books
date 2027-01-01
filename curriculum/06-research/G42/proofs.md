@@ -1,0 +1,31 @@
+# G42 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| G42.square_bound | [L35](G42.lean#L35) |
+| G42.box_bound | [L40](G42.lean#L40) |
+| G42.ball_coordinate | [L55](G42.lean#L55) |
+| G42.ball_coordinate_right | [L62](G42.lean#L62) |
+| G42.quadratic_lower | [L78](G42.lean#L78) |
+| G42.quadratic_upper | [L85](G42.lean#L85) |
+| G42.ellipse_outer | [L101](G42.lean#L101) |
+| G42.ellipse_inner | [L105](G42.lean#L105) |
+| G42.midpoint_identity | [L118](G42.lean#L118) |
+| G42.quadratic_nonnegative | [L125](G42.lean#L125) |
+| G42.ellipse_midpoint | [L130](G42.lean#L130) |
+| G42.mix_identity | [L148](G42.lean#L148) |
+| G42.ellipse_convex | [L155](G42.lean#L155) |
+| G42.cauchy_schwarz | [L179](G42.lean#L179) |
+| G42.cauchy_deficit | [L185](G42.lean#L185) |
+| G42.cauchy_strict | [L199](G42.lean#L199) |
+| G42.cauchy_parallel | [L205](G42.lean#L205) |
+| G42.weighted_cauchy | [L220](G42.lean#L220) |
+| G42.quadratic_dilate | [L241](G42.lean#L241) |
+| G42.quadratic_dilate_bound | [L246](G42.lean#L246) |
+| G42.squares_bound | [L266](G42.lean#L266) |
+| G42.squares_nonnegative | [L289](G42.lean#L289) |
+| G42.squares_append | [L295](G42.lean#L295) |
+| G42.scale_power | [L313](G42.lean#L313) |
+| G42.scale_power_mono | [L316](G42.lean#L316) |
+| G42.scale_power_decay | [L319](G42.lean#L319) |
+| G42.scaled_box | [L334](G42.lean#L334) |

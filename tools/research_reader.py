@@ -409,8 +409,11 @@ def stage(root, out, books):
 <nav class="catalogue-links" aria-label="Research navigation">
 <a href="../?level=research">Search books and chapters</a>
 <a href="../?level=research&amp;q=companion">Research companions</a>
-<a href="../curriculum/?level=research">All research topics</a></nav></div></div>
+<a href="../curriculum/?level=research">All research topics</a>
+<a href="coverage/">Requested reading list</a></nav></div></div>
 <ul class="shelf">{"".join(research_cards(books, "../"))}</ul>'''
     write(index, page("Research drafts", "Working editions from the research mathematics catalogue.",
                       body, "library", depth=1))
+    from research_coverage import stage as stage_coverage
+    stage_coverage(root, out, books)
     LinkCheck(index)

@@ -182,8 +182,15 @@ Its image is the inverse of the first operator times the second.
 -/
 theorem equal_action_iff (ρ : Representation K G V) (g h : G) :
     ρ g = ρ h ↔ g⁻¹*h ∈ ρ.ker := by
-  change ρ g = ρ h ↔ ρ (g⁻¹*h) = 1
-  rw [map_mul, map_inv, inv_mul_eq_one]
+  constructor
+  · intro he
+    change ρ (g⁻¹*h) = 1
+    rw [map_mul, ← he, ← map_mul, inv_mul_cancel, map_one]
+  · intro hk
+    have he : ρ (g⁻¹*h) = 1 := hk
+    calc
+      ρ g = ρ g * ρ (g⁻¹*h) := by rw [he, mul_one]
+      _ = ρ h := by simpa using (map_mul ρ g (g⁻¹*h)).symm
 
 /-!
 # 9. Equality on all vectors

@@ -1,5 +1,5 @@
-Checked declarations: 10
-Source SHA256: 1809984980b6231b85a5bdfa5a90110abc3aadb2e1834b156e5bd45288636b2d
+Checked declarations: 14
+Source SHA256: 36eadef9083ba6a4b659f178b998332983517ef4d740a5e645c4667b9afd4e42
 'G30.covolume_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G30.covolume_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G30.covolume_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -10,3 +10,7 @@ Source SHA256: 1809984980b6231b85a5bdfa5a90110abc3aadb2e1834b156e5bd45288636b2d
 'G30.minkowski_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G30.dimension_two_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G30.index_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G30.covolume_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G30.index_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G30.index_of_equal_covolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G30.covolume_strict' depends on axioms: [propext, Classical.choice, Quot.sound]

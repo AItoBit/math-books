@@ -22,17 +22,11 @@ vertical-align: middle;
 }
 .display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
-  <style type="text/css">
-@page { size: A4; margin: 22mm 21mm 22mm;
-@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
-body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
-h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
-h1 { break-before: page; font-size: 19pt; }
-h2 { font-size: 14pt; break-after: avoid; }
-p { orphans: 3; widows: 3; }
-pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
-overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
-a { color: #175a60; overflow-wrap: anywhere; }
+  <style type="text/css">@page {size:A4; margin:22mm 21mm; @bottom-center {content:counter(page);font:9pt sans-serif;color:#42636b}}
+body {font:11pt/1.48 'DejaVu Serif',serif;color:#17323c}
+h1,h2 {font-family:'DejaVu Sans',sans-serif;color:#175a60;line-height:1.2}
+h1 {break-before:page;font-size:19pt} h2 {font-size:14pt;break-after:avoid}
+pre {font:8pt/1.35 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f3;padding:8pt}
 </style>
 </head>
 <body>
@@ -58,7 +52,15 @@ Determinants</a></li>
 volume threshold</a></li>
 <li><a href="#index-and-volume-in-an-example" id="toc-index-and-volume-in-an-example">9. Index and volume in an
 example</a></li>
-<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+<li><a href="#three-nested-lattices" id="toc-three-nested-lattices">10.
+Three nested lattices</a></li>
+<li><a href="#multiplicativity-of-the-relative-index" id="toc-multiplicativity-of-the-relative-index">11. Multiplicativity of
+the relative index</a></li>
+<li><a href="#equal-volumes" id="toc-equal-volumes">12. Equal
+volumes</a></li>
+<li><a href="#a-strict-volume-comparison" id="toc-a-strict-volume-comparison">13. A strict volume
+comparison</a></li>
+<li><a href="#scope" id="toc-scope">14. Scope</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Algebra.Module.ZLattice.Covolume
@@ -190,7 +192,70 @@ numerical consequence for any positive volume.</p>
   constructor
   · field_simp
   · linarith</code></pre>
-<h1 id="scope">10. Scope</h1>
+<h1 id="three-nested-lattices">10. Three nested lattices</h1>
+<p>The ratios of successive covolumes multiply. Positivity permits
+cancellation of the middle covolume.</p>
+<p>Exercise 10. Prove the ratio identity.</p>
+<p>Solution. Substitute the covolume formula and cancel the nonzero
+middle factor by field arithmetic.</p>
+<pre class="lean"><code>theorem covolume_chain (L₁ L₂ L₃ : Submodule ℤ (ι → ℝ))
+    [DiscreteTopology L₁] [IsZLattice ℝ L₁]
+    [DiscreteTopology L₂] [IsZLattice ℝ L₂]
+    [DiscreteTopology L₃] [IsZLattice ℝ L₃] :
+    (ZLattice.covolume L₁ / ZLattice.covolume L₂) *
+      (ZLattice.covolume L₂ / ZLattice.covolume L₃) =
+      ZLattice.covolume L₁ / ZLattice.covolume L₃ := by
+  field_simp [covolume_nonzero L₂, covolume_nonzero L₃]</code></pre>
+<h1 id="multiplicativity-of-the-relative-index">11. Multiplicativity of
+the relative index</h1>
+<p>For three nested full-rank lattices, replace each ratio by its
+relative index. The resulting equality is the multiplicativity of the
+index.</p>
+<p>Exercise 11. Derive the index formula.</p>
+<p>Solution. Use the ratio identities and cast the resulting real
+equality back to natural numbers.</p>
+<pre class="lean"><code>theorem index_chain (L₁ L₂ L₃ : Submodule ℤ (ι → ℝ))
+    [DiscreteTopology L₁] [IsZLattice ℝ L₁]
+    [DiscreteTopology L₂] [IsZLattice ℝ L₂]
+    [DiscreteTopology L₃] [IsZLattice ℝ L₃]
+    (h₁ : L₁ ≤ L₂) (h₂ : L₂ ≤ L₃) :
+    L₁.toAddSubgroup.relIndex L₂.toAddSubgroup *
+      L₂.toAddSubgroup.relIndex L₃.toAddSubgroup =
+      L₁.toAddSubgroup.relIndex L₃.toAddSubgroup := by
+  have h := covolume_chain L₁ L₂ L₃
+  rw [covolume_ratio L₁ L₂ h₁, covolume_ratio L₂ L₃ h₂,
+      covolume_ratio L₁ L₃ (le_trans h₁ h₂)] at h
+  exact_mod_cast h</code></pre>
+<h1 id="equal-volumes">12. Equal volumes</h1>
+<p>Nested lattices of equal covolume have relative index one. This is a
+numerical consequence of the index formula.</p>
+<p>Exercise 12. Recover the index from equality of covolumes.</p>
+<p>Solution. Substitute equal volumes into the ratio formula.</p>
+<pre class="lean"><code>theorem index_of_equal_covolume (L₁ L₂ : Submodule ℤ (ι → ℝ))
+    [DiscreteTopology L₁] [IsZLattice ℝ L₁]
+    [DiscreteTopology L₂] [IsZLattice ℝ L₂] (h : L₁ ≤ L₂)
+    (he : ZLattice.covolume L₁ = ZLattice.covolume L₂) :
+    L₁.toAddSubgroup.relIndex L₂.toAddSubgroup = 1 := by
+  have hr := covolume_ratio L₁ L₂ h
+  rw [he, div_self (covolume_nonzero L₂)] at hr
+  exact_mod_cast hr.symm</code></pre>
+<h1 id="a-strict-volume-comparison">13. A strict volume comparison</h1>
+<p>An index greater than one forces a strict inequality of covolumes.
+This refines monotonicity for a proper sublattice when its index is
+known.</p>
+<p>Exercise 13. Prove the strict comparison.</p>
+<p>Solution. Multiply the strict index bound by the positive covolume of
+the containing lattice.</p>
+<pre class="lean"><code>theorem covolume_strict (L₁ L₂ : Submodule ℤ (ι → ℝ))
+    [DiscreteTopology L₁] [IsZLattice ℝ L₁]
+    [DiscreteTopology L₂] [IsZLattice ℝ L₂] (h : L₁ ≤ L₂)
+    (hi : 1 &lt; L₁.toAddSubgroup.relIndex L₂.toAddSubgroup) :
+    ZLattice.covolume L₂ &lt; ZLattice.covolume L₁ := by
+  have hi&#39; : (1 : ℝ) &lt; (L₁.toAddSubgroup.relIndex L₂.toAddSubgroup : ℝ) := by
+    exact_mod_cast hi
+  rw [covolume_product L₁ L₂ h]
+  nlinarith [covolume_positive L₂]</code></pre>
+<h1 id="scope">14. Scope</h1>
 <p>The results describe volume and existence of lattice points. They do
 not give rigidity of group actions or of lattice embeddings. Such
 results need hypotheses about the ambient group and a suitable

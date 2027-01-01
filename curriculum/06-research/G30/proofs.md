@@ -12,3 +12,7 @@
 | G30.minkowski_point | [L142](G30.lean#L142) |
 | G30.dimension_two_threshold | [L162](G30.lean#L162) |
 | G30.index_three | [L174](G30.lean#L174) |
+| G30.covolume_chain | [L192](G30.lean#L192) |
+| G30.index_chain | [L213](G30.lean#L213) |
+| G30.index_of_equal_covolume | [L236](G30.lean#L236) |
+| G30.covolume_strict | [L257](G30.lean#L257) |

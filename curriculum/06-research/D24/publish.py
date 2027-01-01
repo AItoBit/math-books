@@ -75,7 +75,7 @@ HTML(filename="D24.html").write_pdf("D24.pdf")
 pages = int(re.search(r"^Pages:\s+(\d+)", run(["pdfinfo", "D24.pdf"], capture_output=True).stdout, re.M)[1])
 files = ["D24.lean", "D24.pdf", "D24.epub", "D24.html"]
 manifest = dict(code="D24", status="draft", target_pdf_pages=400, pdf_pages=pages,
-                chapters=len(re.findall(r"^# \d+\.", source, re.M)), checked_declarations=len(names),
+                chapters=len(re.findall(r"^# \d+\.", source, re.M)), checked_declarations=len(names), formal_declarations=len(names),
                 sha256={f: hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in files})
 Path("edition.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 with __import__("zipfile").ZipFile("D24.epub") as z:

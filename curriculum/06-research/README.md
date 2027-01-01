@@ -106,7 +106,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | D21 | [Higher-Order Fourier Analysis](D21/) | 400 | 14 | [PDF](D21/D21.pdf) | [EPUB](D21/D21.epub) | [Lean 4](D21/D21.lean) | [22](D21/axioms.txt) |
 | D22 | [Spectral Graph Theory and Expanders](D22/) | 400 | 18 | [PDF](D22/D22.pdf) | [EPUB](D22/D22.epub) | [Lean 4](D22/D22.lean) | [33](D22/axioms.txt) |
 | D23 | Incidence Geometry and the Polynomial Method | 350 | — | — | — | — | — |
-| D24 | [Circuit and Proof Complexity](D24/) | 400 | 16 | [PDF](D24/D24.pdf) | [EPUB](D24/D24.epub) | [Lean 4](D24/D24.lean) | [29](D24/axioms.txt) |
+| D24 | [Circuit and Proof Complexity](D24/) | 400 | 22 | [PDF](D24/D24.pdf) | [EPUB](D24/D24.epub) | [Lean 4](D24/D24.lean) | [56](D24/axioms.txt) |
 | D25 | [Probabilistically Checkable Proofs](D25/) | 400 | 15 | [PDF](D25/D25.pdf) | [EPUB](D25/D25.epub) | [Lean 4](D25/D25.lean) | [26](D25/axioms.txt) |
 | D26 | [Fine-Grained Complexity](D26/) | 350 | 22 | [PDF](D26/D26.pdf) | [EPUB](D26/D26.epub) | [Lean 4](D26/D26.lean) | [59](D26/axioms.txt) |
 | P9 | [Random Matrices](P9/) | 400 | 400 | [PDF](P9/P9.pdf) | [EPUB](P9/P9.epub) | [Lean 4](P9/P9.lean) | [40](P9/axioms.txt) |

@@ -128,7 +128,7 @@ theorem select_count {α : Type} (xs : List α) (mask : List Bool)
     | nil => simp at h
     | cons b bs =>
       have ht : xs.length = bs.length := Nat.succ.inj h
-      cases b <;> simp [select, count, ih bs ht]
+      cases b <;> simp [select, count, ih bs ht] <;> omega
 
 theorem exercise_select : select [4, 5, 6] [true, false, true] = [4, 6] := by decide
 

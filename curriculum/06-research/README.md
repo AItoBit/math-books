@@ -98,7 +98,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | T20 | [Arithmetic Statistics](T20/) | 400 | 12 | [PDF](T20/T20.pdf) | [EPUB](T20/T20.epub) | [Lean 4](T20/T20.lean) | [20](T20/axioms.txt) |
 | T21 | Heights and Unlikely Intersections | 400 | — | — | — | — | — |
 | T22 | Transcendence and Periods | 400 | — | — | — | — | — |
-| D10 | [Structural Graph Theory](D10/) | 350 | 12 | [PDF](D10/D10.pdf) | [EPUB](D10/D10.epub) | [Lean 4](D10/D10.lean) | [17](D10/axioms.txt) |
+| D10 | [Structural Graph Theory](D10/) | 400 | 12 | [PDF](D10/D10.pdf) | [EPUB](D10/D10.epub) | [Lean 4](D10/D10.lean) | [17](D10/axioms.txt) |
 | D17 | [Ramsey Theory](D17/) | 350 | 15 | [PDF](D17/D17.pdf) | [EPUB](D17/D17.epub) | [Lean 4](D17/D17.lean) | [21](D17/axioms.txt) |
 | D18 | [Random Graphs](D18/) | 400 | 15 | [PDF](D18/D18.pdf) | [EPUB](D18/D18.epub) | [Lean 4](D18/D18.lean) | [32](D18/axioms.txt) |
 | D19 | [Designs and Decompositions](D19/) | 350 | 18 | [PDF](D19/D19.pdf) | [EPUB](D19/D19.epub) | [Lean 4](D19/D19.lean) | [33](D19/axioms.txt) |
@@ -134,7 +134,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | C35 | [Model Uncertainty and Rough Volatility](C35/) | 400 | 30 | [PDF](C35/C35.pdf) | [EPUB](C35/C35.epub) | [Lean 4](C35/C35.lean) | [53](C35/axioms.txt) |
 | C36 | Mathematics of Evolution | 400 | — | — | — | — | — |
 | C37 | [Reinforcement Learning](C37/) | 400 | 400 | [PDF](C37/C37.pdf) | [EPUB](C37/C37.epub) | [Lean 4](C37/C37.lean) | [260](C37/axioms.txt) |
-| C38 | [Quantum Computation](C38/) | 400 | 14 | [PDF](C38/C38.pdf) | [EPUB](C38/C38.epub) | [Lean 4](C38/C38.lean) | [31](C38/axioms.txt) |
+| C38 | [Quantum Computation](C38/) | 450 | 14 | [PDF](C38/C38.pdf) | [EPUB](C38/C38.epub) | [Lean 4](C38/C38.lean) | [31](C38/axioms.txt) |
 | C39 | Quantum Many-Body Systems | 450 | — | — | — | — | — |
 | C40 | Black Hole Stability | 450 | — | — | — | — | — |
 | C41 | Mathematics of Materials | 400 | — | — | — | — | — |

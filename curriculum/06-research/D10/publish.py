@@ -74,7 +74,7 @@ from weasyprint import HTML
 HTML(filename="D10.html").write_pdf("D10.pdf")
 pages = int(re.search(r"^Pages:\s+(\d+)", run(["pdfinfo", "D10.pdf"], capture_output=True).stdout, re.M)[1])
 files = ["D10.lean", "D10.pdf", "D10.epub", "D10.html"]
-manifest = dict(code="D10", status="draft", target_pdf_pages=350, pdf_pages=pages,
+manifest = dict(code="D10", status="draft", target_pdf_pages=400, pdf_pages=pages,
                 chapters=len(re.findall(r"^# \d+\.", source, re.M)), checked_declarations=len(names),
                 sha256={f: hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in files})
 Path("edition.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")

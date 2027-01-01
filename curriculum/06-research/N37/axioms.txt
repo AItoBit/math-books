@@ -1,5 +1,5 @@
-Checked declarations: 42
-Source SHA256: 7bc9ba069cbce44e0fa6fc28e8bdaf8e6f6821cff4503c3f74a1a035bcd39cb3
+Checked declarations: 44
+Source SHA256: d749a84b4fb8a4a240a88c8c1f2d2a55f47369adea915692f5e5a994b7b4e758
 'N37.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.shift_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.modulate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -39,6 +39,8 @@ Source SHA256: 7bc9ba069cbce44e0fa6fc28e8bdaf8e6f6821cff4503c3f74a1a035bcd39cb3
 'N37.stft_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.stft_dft' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.stft_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.stft_joint_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.stft_modulate_joint_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.stft_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.two_point_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.alternating_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]

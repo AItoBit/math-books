@@ -2,7 +2,7 @@
 
 [PDF](N37.pdf) · [EPUB](N37.epub) · [Verso source](N37.lean) · [HTML](N37.html) · [Proof index](proofs.md)
 
-English research study draft with 30 chapters, 42 checked declarations and 16 PDF pages. The catalogue target is 400 pages. The study covers Fourier translation, limits, short-time Fourier transforms and a two-point counterexample for varying frequencies. The infinite series problem and uniform scale estimates remain open.
+English research study draft with 30 chapters, 44 checked declarations and 16 PDF pages. The catalogue target is 400 pages. The study covers translations of both signal and window, modulation, limits, and a two-point example of alternating frequencies. Infinite Fourier series and estimates uniform in scale remain open.
 
 ## Rebuild
 

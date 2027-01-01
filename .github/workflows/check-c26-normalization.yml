@@ -1,0 +1,29 @@
+name: Check C26 normalization
+on:
+  push:
+    branches: [main, research-c26-normalization]
+    paths:
+      - 'curriculum/06-research/C26/Lean/C26Normalization.lean'
+      - 'curriculum/06-research/C26/Lean/check_normalization.py'
+      - '.github/workflows/check-c26-normalization.yml'
+  pull_request:
+    paths:
+      - 'curriculum/06-research/C26/Lean/C26Normalization.lean'
+      - 'curriculum/06-research/C26/Lean/check_normalization.py'
+      - '.github/workflows/check-c26-normalization.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          use-mathlib-cache: false
+      - name: Check normalization
+        run: |
+          lake exe cache get Mathlib.Data.Rat.Lemmas Mathlib.Tactic
+          python3 curriculum/06-research/C26/Lean/check_normalization.py

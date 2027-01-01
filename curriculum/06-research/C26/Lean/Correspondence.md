@@ -471,7 +471,7 @@ The scalar results use Lean's standard algebraic interfaces. For instance a stat
 | 52.5 | `trCrossedMatrix` | Inline only | Full outer product at arbitrary indices with division restricted to nonzero core. |
 | 52.6 | `trCoreLaw` | Inline only | Exact product-space probability and entrywise zero approximation with scalar pseudoinverse. |
 | 53.1 | `trEqualMass` | Inline only | Partial. Proves the repeated-eigenvalue identity for integer inputs. trMoment encodes the general expression. Provide a statement identifying it with the diagonal quadratic form, plus an invariant repeated-eigenspace version for the surrounding argument. |
-| 53.2 | `trBiased` | Inline only | Partial. The three exact arithmetic checks do not formalize the measure, the balanced signed vectors, isotropy, or the normalized expected value. Construct the promised twelve-ticket law with real vectors. |
+| 53.2 | `trBiased` | [Normalization](C26Normalization.lean) | Eight equally likely axis and sign tickets give identity second moments. The normalized first-coordinate measurement has mean 1/4, different from the normalized trace 1/2. |
 | 53.3 | `trTwoNodes` | Inline only | Exact over the integer domain. Uses the total to factor the first-moment difference, and the nonzero node difference forces equality of the weights. |
 | 53.4 | `trMomentTrap` | Inline only | Partial. The common first sum and unequal squared sums are correct. Express the two probability measures or the normalized means and prove the asserted one-node quadrature obstruction. |
 | 54.1 | `trSplitIndex` | Inline only | Exact. The degree and upper bounds are natural numbers, and the stated split is verified. The vector recurrence and the last odd degree of Lanczos exactness are separate. |

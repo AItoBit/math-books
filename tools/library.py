@@ -199,6 +199,51 @@ def elementary_drafts(out):
 <a href="../{folder}.lean">Lean source</a></div></article></section>'''
 
 
+def study_companions():
+    """Expose the staged study editions from the main reading catalogue."""
+    entries = [
+        ("Calculus", "calculus-proof-companion/", "Calculus", "Studies/CalculusProofCompanion",
+         "CalculusProofCompanion"),
+        ("Multivariable Calculus", "multivariable-calculus-companion/", "MultivariableCalculus",
+         "Studies/MultivariableCalculusCompanion",
+         "MultivariableCalculusCompanion"),
+        ("Measure and Integration", "measure-integration-companion/", "MeasureAndIntegration",
+         "Studies/MeasureIntegrationCompanion",
+         "MeasureIntegrationCompanion"),
+        ("Linear Algebra", "../editions/linear-algebra-2026/", "LinearAlgebraStudy2026",
+         "LinearAlgebraStudy2026", "LinearAlgebraStudy2026"),
+        ("Groups", "../editions/groups-2026/", "GroupsStudy2026",
+         "GroupsStudy2026", "GroupsStudy2026"),
+    ]
+    cards = []
+    for title, reader, file, verso, source in entries:
+        cards.append(study_card(title, reader, reader + file + ".pdf", reader + file + ".epub",
+                                f"../MathBooks/{verso}/", f"{REPO}/blob/main/MathBooks/{source}.lean"))
+    for source, title in zip(
+        ("ElementaryNumberStudy", "AlgebraicNumberStudy", "AnalyticNumberStudy",
+         "EllipticCurvesStudy", "LocalFieldsStudy", "RationalApproximation",
+         "ArithmeticTranscendence", "DiophantineMethods"),
+        ("Elementary Number Theory", "Algebraic Number Theory", "Analytic Number Theory",
+         "Elliptic Curves", "Local Fields", "Rational Approximation",
+         "Arithmetic of Transcendence", "Diophantine Methods"),
+    ):
+        base = "diophantine-2026/" + source
+        cards.append(study_card(title, base + ".html", base + ".pdf", base + ".epub",
+                                f"../MathBooks/{source}/", f"{REPO}/blob/main/MathBooks/{source}.lean"))
+    return ('<section id="study-companions" aria-labelledby="study-heading">'
+            '<h2 id="study-heading">Study editions and proof companions</h2>'
+            '<p>These editions contain selected results and exercises. Coverage varies by volume.</p>'
+            + "".join(cards) + '</section>')
+
+
+def study_card(title, reader, pdf, epub, verso, source):
+    return (f'<article><h3><a href="{reader}">{escape(title)}</a></h3>'
+            '<p class="count">Study edition</p>'
+            f'<div class="links"><a href="{reader}">Read</a><a href="{pdf}">PDF</a>'
+            f'<a href="{epub}" download>EPUB</a><a href="{verso}">Verso</a>'
+            f'<a href="{source}">Lean source</a></div></article>')
+
+
 def shelf(books, graduate, research=(), elementary=""):
     cards = []
     total = sum(len(b["chapters"]) for b in books)
@@ -236,6 +281,7 @@ def shelf(books, graduate, research=(), elementary=""):
 <a href="curriculum/?level=undergraduate">Undergraduate by semester</a>
 <a href="curriculum/?level=graduate">Graduate by specialty</a>
 <a href="curriculum/?view=books">All editions</a>
+<a href="#study-companions">Study editions and proof companions</a>
 <a href="editions/">Historical works and study editions</a>
 <a href="#undergraduate-previews">Undergraduate drafts</a>
 {'<a href="#graduate">Graduate books</a>' if graduate else ''}
@@ -255,6 +301,7 @@ def shelf(books, graduate, research=(), elementary=""):
 <ul class="shelf">{"".join(cards)}</ul>
 {elementary}
 {graduate_shelf(graduate)}
+{study_companions()}
 {undergraduate_previews()}''', "library")
 
 

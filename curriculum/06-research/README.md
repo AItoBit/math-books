@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 74 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 75 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -62,7 +62,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N44 | Classification of C*-Algebras | 400 | — | — | — | — | — |
 | N45 | Von Neumann Algebras and Rigidity | 400 | — | — | — | — | — |
 | N46 | Asymptotic Geometric Analysis | 400 | — | — | — | — | — |
-| N47 | Random and Quasi-Periodic Schrödinger Operators | 400 | — | — | — | — | — |
+| N47 | [Random and Quasi-Periodic Schrödinger Operators](N47/) | 400 | 12 | [PDF](N47/N47.pdf) | [EPUB](N47/N47.epub) | [Lean 4](N47/N47.lean) | [19](N47/axioms.txt) |
 | N48 | Quantum Chaos and Scattering Resonances | 400 | — | — | — | — | — |
 | N49 | Noncommutative Geometry | 400 | — | — | — | — | — |
 | N50 | Pluripotential Theory and Complex Monge-Ampère Equations | 400 | — | — | — | — | — |

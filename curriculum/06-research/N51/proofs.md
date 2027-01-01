@@ -2,17 +2,21 @@
 
 | Declaration | Source line |
 | --- | ---: |
-| N51.card_positive | [L41](N51.lean#L41) |
-| N51.mean_constant | [L44](N51.lean#L44) |
-| N51.mean_translate | [L56](N51.lean#L56) |
-| N51.mean_nonnegative | [L63](N51.lean#L63) |
-| N51.average_invariant | [L83](N51.lean#L83) |
-| N51.average_fixed | [L101](N51.lean#L101) |
-| N51.average_idempotent | [L108](N51.lean#L108) |
-| N51.average_distance | [L122](N51.lean#L122) |
-| N51.average_add | [L156](N51.lean#L156) |
-| N51.average_smul | [L160](N51.lean#L160) |
-| N51.average_sub | [L175](N51.lean#L175) |
-| N51.average_residual | [L179](N51.lean#L179) |
-| N51.invariant_iff_average | [L196](N51.lean#L196) |
-| N51.invariant_approximation | [L219](N51.lean#L219) |
+| N51.card_positive | [L43](N51.lean#L43) |
+| N51.mean_constant | [L46](N51.lean#L46) |
+| N51.mean_translate | [L60](N51.lean#L60) |
+| N51.mean_nonnegative | [L67](N51.lean#L67) |
+| N51.average_invariant | [L89](N51.lean#L89) |
+| N51.average_fixed | [L109](N51.lean#L109) |
+| N51.average_idempotent | [L116](N51.lean#L116) |
+| N51.average_distance | [L132](N51.lean#L132) |
+| N51.average_add | [L166](N51.lean#L166) |
+| N51.average_smul | [L170](N51.lean#L170) |
+| N51.average_sub | [L185](N51.lean#L185) |
+| N51.average_residual | [L189](N51.lean#L189) |
+| N51.invariant_iff_average | [L206](N51.lean#L206) |
+| N51.invariant_approximation | [L229](N51.lean#L229) |
+| N51.mean_add | [L248](N51.lean#L248) |
+| N51.mean_smul | [L252](N51.lean#L252) |
+| N51.mean_translate_right | [L266](N51.lean#L266) |
+| N51.finite_test_approximation | [L287](N51.lean#L287) |

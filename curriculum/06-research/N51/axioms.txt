@@ -1,5 +1,5 @@
-Checked declarations: 14
-Source SHA256: 17fb7fa8ae5fb59b1e31a5e76b830d5c2ada3eb69081069c77df624b95d5e28c
+Checked declarations: 18
+Source SHA256: 4ae40668ebbe62f747a85a2272ee6137c51b3ebc95ec8db73dc31447533de728
 'N51.card_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N51.mean_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N51.mean_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -14,3 +14,7 @@ Source SHA256: 17fb7fa8ae5fb59b1e31a5e76b830d5c2ada3eb69081069c77df624b95d5e28c
 'N51.average_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N51.invariant_iff_average' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N51.invariant_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.mean_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.mean_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.mean_translate_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.finite_test_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]

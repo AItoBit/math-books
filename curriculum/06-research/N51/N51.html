@@ -56,7 +56,13 @@ The complementary part</a></li>
 vectors</a></li>
 <li><a href="#distance-from-a-fixed-vector" id="toc-distance-from-a-fixed-vector">9. Distance from a fixed
 vector</a></li>
-<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+<li><a href="#invariant-means-are-linear" id="toc-invariant-means-are-linear">10. Invariant means are
+linear</a></li>
+<li><a href="#right-invariance" id="toc-right-invariance">11. Right
+invariance</a></li>
+<li><a href="#a-finite-test-set-for-invariant-approximation" id="toc-a-finite-test-set-for-invariant-approximation">12. A finite test
+set for invariant approximation</a></li>
+<li><a href="#scope" id="toc-scope">13. Scope</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Normed.Module.Basic
@@ -85,6 +91,9 @@ group theories remain open in this draft.</p>
 the same weight. The identity element ensures the cardinality is
 positive.</p>
 <p>Exercise 1. Define the mean and evaluate constants.</p>
+<p>Solution. The group contains its identity, so its cardinality is
+positive. For a constant a the sum is card(G)·a. Multiplying by the
+reciprocal of the positive cardinality gives a.</p>
 <pre class="lean"><code>variable {G : Type} [Group G] [Fintype G]
 
 def mean (f : G → ℝ) : ℝ := (Fintype.card G : ℝ)⁻¹ * ∑ g, f g
@@ -99,6 +108,9 @@ theorem mean_constant (a : ℝ) : mean (G := G) (fun _ =&gt; a) = a := by
 <p>Multiplication on the left permutes the elements of the group. A sum
 over the permuted group is unchanged.</p>
 <p>Exercise 2. Prove invariance of the mean.</p>
+<p>Solution. The map g ↦ h g is bijective, with inverse g ↦ h⁻¹ g.
+Reindexing the sum leaves it unchanged. Positivity follows by summing
+nonnegative values and multiplying by a positive reciprocal.</p>
 <pre class="lean"><code>theorem mean_translate (f : G → ℝ) (h : G) :
     mean (fun g =&gt; f (h*g)) = mean f := by
   unfold mean
@@ -116,6 +128,9 @@ theorem mean_nonnegative (f : G → ℝ) (h : ∀ g, 0 ≤ f g) :
 Averaging the orbit of a vector yields an invariant vector. This
 calculation needs no norm or completeness assumption.</p>
 <p>Exercise 3. Prove invariance of the averaged vector.</p>
+<p>Solution. For h in G, apply the linear map ρ(h) to the average and
+move it through the scalar and sum. The summands become ρ(hg)x. Left
+multiplication permutes G, giving the original average.</p>
 <pre class="lean"><code>variable {E : Type} [AddCommGroup E] [Module ℝ E]
 
 def average (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) : E :=
@@ -134,6 +149,9 @@ theorem average_invariant (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) (h : G) :
 translation invariance, this implies that averaging twice has the same
 effect as averaging once.</p>
 <p>Exercise 4. Prove the projection identities.</p>
+<p>Solution. If x is invariant, each summand is x, and normalization
+gives x. The average is invariant by Chapter 3, so applying the
+fixed-vector identity to it proves idempotence.</p>
 <pre class="lean"><code>theorem average_fixed (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E)
     (hx : ∀ g, ρ g x = x) : average ρ x = x := by
   unfold average
@@ -150,6 +168,10 @@ of x is within ε of x, then the averaged invariant vector is also within
 ε of x. The triangle inequality controls the average of the
 displacements.</p>
 <p>Exercise 5. Bound the displacement from the invariant vector.</p>
+<p>Solution. Write x minus its average as the normalized sum of x minus
+each translate. The triangle inequality bounds the norm of the sum by
+the sum of norms, which is at most card(G) times ε. The normalization
+cancels this factor.</p>
 <pre class="lean"><code>theorem average_distance {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) (ε : ℝ)
     (hx : ∀ g, ‖x - ρ g x‖ ≤ ε) : ‖x - average ρ x‖ ≤ ε := by
@@ -229,7 +251,49 @@ triangle inequality.</p>
     (hx : ∀ g, ‖x - ρ g x‖ ≤ ε) :
     ∃ y : E, (∀ g, ρ g y = y) ∧ ‖x-y‖ ≤ ε := by
   exact ⟨average ρ x, average_invariant ρ x, average_distance ρ x ε hx⟩</code></pre>
-<h1 id="scope">10. Scope</h1>
+<h1 id="invariant-means-are-linear">10. Invariant means are linear</h1>
+<p>The uniform mean respects addition and scalar multiplication.
+Together with positivity, normalization and translation invariance,
+these identities give the finite-group invariant mean.</p>
+<p>Exercise 10. Prove the linearity identities.</p>
+<p>Solution. Distribute the finite sum and factor out the scalar.</p>
+<pre class="lean"><code>omit [Group G] in
+theorem mean_add (f h : G → ℝ) : mean (f+h) = mean f + mean h := by
+  simp only [mean, Pi.add_apply, Finset.sum_add_distrib, mul_add]
+
+omit [Group G] in
+theorem mean_smul (c : ℝ) (f : G → ℝ) : mean (c • f) = c * mean f := by
+  simp only [mean, Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum]
+  ring</code></pre>
+<h1 id="right-invariance">11. Right invariance</h1>
+<p>Right multiplication also permutes the elements of a finite group.
+Consequently the uniform mean is invariant on both sides.</p>
+<p>Exercise 11. Prove right invariance.</p>
+<p>Solution. Reindex the sum by the bijection g ↦ g h.</p>
+<pre class="lean"><code>theorem mean_translate_right (f : G → ℝ) (h : G) :
+    mean (fun g =&gt; f (g*h)) = mean f := by
+  unfold mean
+  have he : (∑ g : G, f (g*h)) = ∑ g : G, f g :=
+    Equiv.sum_comp (Equiv.mulRight h) f
+  rw [he]</code></pre>
+<h1 id="a-finite-test-set-for-invariant-approximation">12. A finite test
+set for invariant approximation</h1>
+<p>A single finite test set suffices for the estimate when G is finite.
+If every displacement on that set is at most ε, an invariant vector lies
+within ε of the original vector. The test set is independent of the
+representation.</p>
+<p>Exercise 12. Exhibit the test set and invariant vector.</p>
+<p>Solution. Take the whole group as the test set. The averaged vector
+is invariant, and the distance estimate follows from the average of the
+displacement norms.</p>
+<pre class="lean"><code>theorem finite_test_approximation {E : Type} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) (ε : ℝ)
+    (hx : ∀ g ∈ (Finset.univ : Finset G), ‖x - ρ g x‖ ≤ ε) :
+    ∃ y : E, (∀ g, ρ g y = y) ∧ ‖x-y‖ ≤ ε := by
+  apply invariant_approximation ρ x ε
+  intro g
+  exact hx g (Finset.mem_univ g)</code></pre>
+<h1 id="scope">13. Scope</h1>
 <p>For a finite group the whole group is a test set. The infinite case
 requires a fixed finite or compact test set controlling all unitary
 representations. The finite average does not by itself establish this

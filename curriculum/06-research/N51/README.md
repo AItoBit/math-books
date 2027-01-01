@@ -2,7 +2,7 @@
 
 [PDF](N51.pdf) · [EPUB](N51.epub) · [Verso source](N51.lean) · [HTML](N51.html) · [Proof index](proofs.md)
 
-English research study draft with 10 chapters, 14 checked declarations and 12 PDF pages. The catalogue target is 350 pages. The new chapters prove linearity and describe the kernel and range of finite-group averaging. Infinite-group property (T) remains pending.
+English research study draft with 13 chapters, 18 checked declarations and 15 PDF pages. The catalogue target is 350 pages. The new chapters prove linearity and describe the kernel and range of finite-group averaging. Infinite-group property (T) remains pending.
 
 ## Rebuild
 

@@ -99,7 +99,7 @@ theorem commutator (u : State) : minus (annihilate (create u)) (create (annihila
   funext n
   change annihilate (create u) n - number u n = u n
   rw [annihilate_create, number_at]
-  simp only [Nat.cast_succ, Nat.cast_zero]
+  change ((n : Int)+1)*u n - (n : Int)*u n = u n
   grind
 theorem exercise_commutator (u : State) :
     annihilate (create u) 0 - create (annihilate u) 0 = u 0 := by
@@ -201,7 +201,7 @@ theorem number_create (u : State) :
     change number (create u) (n+1) = number u n + u n
     rw [number_at, number_at]
     change (↑(n+1) : Int) * u n = (n : Int) * u n + u n
-    simp only [Nat.cast_succ]
+    change ((n : Int)+1)*u n = (n : Int)*u n + u n
     grind
 
 theorem exercise_raise (u : State) (n : Nat) :

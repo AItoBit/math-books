@@ -15,3 +15,4 @@
 | X8.periodic_multiple | [L161](X8.lean#L161) |
 | X8.normal_fixes | [L176](X8.lean#L176) |
 | X8.identity_period | [L191](X8.lean#L191) |
+| X8.translate_bijective | [L209](X8.lean#L209) |

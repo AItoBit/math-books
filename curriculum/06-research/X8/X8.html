@@ -55,6 +55,8 @@ and powers</a></li>
 <li><a href="#a-normal-subgroup" id="toc-a-normal-subgroup">7. A normal
 subgroup</a></li>
 <li><a href="#scope" id="toc-scope">8. Scope</a></li>
+<li><a href="#right-translations-are-bijections" id="toc-right-translations-are-bijections">9. Right translations are
+bijections</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.GroupTheory.QuotientGroup.Basic
@@ -204,7 +206,25 @@ dynamical system.</p>
 <pre class="lean"><code>theorem identity_period (Γ : Subgroup G) (x : G) (n : ℕ) :
     Quotient.mk (cosetRel Γ) x = (translate Γ 1)^[n] (Quotient.mk _ x) := by
   rw [periodic_iff]
-  simp
+  simp</code></pre>
+<h1 id="right-translations-are-bijections">9. Right translations are
+bijections</h1>
+<p>Translation by the inverse undoes translation by a group element. The
+two inverse identities give injectivity and surjectivity on the
+quotient, even when the subgroup is not normal.</p>
+<p>Exercise 9. Prove that translation is bijective.</p>
+<p>Solution. Apply the inverse translation to an equality for
+injectivity. For surjectivity, choose the inverse translate of the
+desired point as its preimage.</p>
+<pre class="lean"><code>theorem translate_bijective (Γ : Subgroup G) (g : G) :
+    Function.Bijective (translate Γ g) := by
+  constructor
+  · intro x y h
+    have hh := congrArg (translate Γ g⁻¹) h
+    simpa only [translate_inverse] using hh
+  · intro q
+    refine ⟨translate Γ g⁻¹ q, ?_⟩
+    rw [translate_comp, inv_mul_cancel, translate_one]
 
 end X8</code></pre>
 </body>

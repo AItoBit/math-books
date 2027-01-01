@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 112 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 113 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -79,7 +79,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | G34 | Homotopy Groups of Spheres | 450 | — | — | — | — | — |
 | G35 | Equivariant Homotopy Theory | 400 | — | — | — | — | — |
 | G36 | Floer Theory | 450 | — | — | — | — | — |
-| G37 | Hodge Theory | 450 | — | — | — | — | — |
+| G37 | [Hodge Theory](G37/) | 400 | 7 | [PDF](G37/G37.pdf) | [EPUB](G37/G37.epub) | [Lean 4](G37/G37.lean) | [10](G37/axioms.txt) |
 | G38 | Enumerative Geometry | 400 | — | — | — | — | — |
 | G39 | Tropical Geometry | 400 | — | — | — | — | — |
 | G40 | K-Stability | 400 | — | — | — | — | — |

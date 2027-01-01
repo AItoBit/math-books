@@ -1,0 +1,12 @@
+Checked declarations: 10
+Source SHA256: 3e87d43e38f0aecdffd24648001c852aa9adda5db449d66079e1c383a4ea6071
+'G37.antiDiagonal' does not depend on any axioms
+'G37.dual_twice' depends on axioms: [propext, Quot.sound]
+'G37.diagonal_dual' does not depend on any axioms
+'G37.dual_degree' depends on axioms: [propext]
+'G37.conjugate_degree' depends on axioms: [propext]
+'G37.degree_middle' depends on axioms: [propext, Quot.sound]
+'G37.square_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G37.square_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G37.square_dual_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G37.constant_value' does not depend on any axioms

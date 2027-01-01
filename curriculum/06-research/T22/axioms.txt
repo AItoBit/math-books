@@ -1,0 +1,13 @@
+Checked declarations: 11
+Source SHA256: f3819c9832bf67606110d0c0d3951ec01fa92ce0a751f74be0198c76e8297047
+'T22.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T22.transcendence_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T22.certificate_excludes_transcendence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T22.multiply_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T22.multiply_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T22.transcendental_product_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T22.base_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T22.base_not_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T22.add_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T22.sub_vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T22.zero_algebraic' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Heights and Unlikely Intersections</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Heights and Unlikely Intersections</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#heights-and-unlikely-intersections" id="toc-heights-and-unlikely-intersections">Heights and Unlikely
+Intersections</a></li>
+<li><a href="#coordinate-size" id="toc-coordinate-size">1. Coordinate
+size</a></li>
+<li><a href="#signs-and-scaling" id="toc-signs-and-scaling">2. Signs and
+scaling</a></li>
+<li><a href="#addition" id="toc-addition">3. Addition</a></li>
+<li><a href="#primitive-representatives" id="toc-primitive-representatives">4. Primitive representatives</a></li>
+<li><a href="#scope" id="toc-scope">5. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Data.Int.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace T21</code></pre>
+<h1 id="heights-and-unlikely-intersections">Heights and Unlikely
+Intersections</h1>
+<p>A study edition on integral coordinate heights, 2026</p>
+<p>Height measures arithmetic complexity of coordinates. In Diophantine
+geometry it is used to distinguish small points and to formulate
+finiteness statements. This edition develops the elementary size of a
+pair of integer coordinates and its behavior under scaling. The relation
+to projective heights requires a choice of primitive coordinates.</p>
+<h1 id="coordinate-size">1. Coordinate size</h1>
+<p>For a pair of integers take the larger absolute value. The result is
+a natural number, so zero has a special role.</p>
+<p>Exercise 1. Establish the basic bounds and the zero criterion.</p>
+<pre class="lean"><code>def size (v : ℤ × ℤ) : ℕ := max v.1.natAbs v.2.natAbs
+
+theorem first_le (v : ℤ × ℤ) : v.1.natAbs ≤ size v :=
+  le_max_left _ _
+
+theorem second_le (v : ℤ × ℤ) : v.2.natAbs ≤ size v :=
+  le_max_right _ _
+
+theorem size_le {v : ℤ × ℤ} {n : ℕ}
+    (h₁ : v.1.natAbs ≤ n) (h₂ : v.2.natAbs ≤ n) : size v ≤ n :=
+  max_le h₁ h₂
+
+theorem size_zero : size (0, 0) = 0 := by
+  rfl
+
+theorem size_eq_zero {v : ℤ × ℤ} (h : size v = 0) : v = (0, 0) := by
+  have h₁ : v.1.natAbs = 0 := by
+    have := first_le v
+    omega
+  have h₂ : v.2.natAbs = 0 := by
+    have := second_le v
+    omega
+  have h₁&#39; : v.1 = 0 := Int.natAbs_eq_zero.mp h₁
+  have h₂&#39; : v.2 = 0 := Int.natAbs_eq_zero.mp h₂
+  exact Prod.ext h₁&#39; h₂&#39;
+
+theorem size_swap (v : ℤ × ℤ) : size (v.2, v.1) = size v :=
+  max_comm _ _</code></pre>
+<h1 id="signs-and-scaling">2. Signs and scaling</h1>
+<p>Changing signs preserves size. Scaling both coordinates by an integer
+multiplies size by its absolute value.</p>
+<p>Exercise 2. Prove the scaling identity.</p>
+<pre class="lean"><code>def scale (a : ℤ) (v : ℤ × ℤ) : ℤ × ℤ := (a*v.1, a*v.2)
+
+theorem size_neg (v : ℤ × ℤ) : size (-v.1, -v.2) = size v := by
+  simp [size]
+
+theorem size_scale (a : ℤ) (v : ℤ × ℤ) :
+    size (scale a v) = a.natAbs * size v := by
+  simp only [size, scale, Int.natAbs_mul, mul_max]
+
+theorem scale_one (v : ℤ × ℤ) : scale 1 v = v := by
+  cases v
+  simp [scale]
+
+theorem scale_comp (a b : ℤ) (v : ℤ × ℤ) :
+    scale a (scale b v) = scale (a*b) v := by
+  apply Prod.ext &lt;;&gt; simp [scale, mul_assoc]
+
+theorem size_scale_nonzero {a : ℤ} (ha : a ≠ 0) {v : ℤ × ℤ}
+    (hv : size v ≠ 0) : size (scale a v) ≠ 0 := by
+  rw [size_scale]
+  exact mul_ne_zero (fun h =&gt; ha (Int.natAbs_eq_zero.mp h)) hv</code></pre>
+<h1 id="addition">3. Addition</h1>
+<p>The triangle inequality bounds the size of a coordinate sum by the
+sum of the sizes. It is often useful when estimating heights of
+polynomial expressions.</p>
+<p>Exercise 3. Prove the bound coordinate by coordinate.</p>
+<pre class="lean"><code>theorem size_add (v w : ℤ × ℤ) :
+    size (v.1+w.1, v.2+w.2) ≤ size v + size w := by
+  apply size_le
+  · exact (Int.natAbs_add_le _ _).trans
+      (Nat.add_le_add (first_le v) (first_le w))
+  · exact (Int.natAbs_add_le _ _).trans
+      (Nat.add_le_add (second_le v) (second_le w))
+
+theorem size_bound_iff (v : ℤ × ℤ) (n : ℕ) :
+    size v ≤ n ↔ v.1.natAbs ≤ n ∧ v.2.natAbs ≤ n := by
+  exact max_le_iff</code></pre>
+<h1 id="primitive-representatives">4. Primitive representatives</h1>
+<p>For a rational projective point, proportional nonzero integer pairs
+represent the same point. Multiplying by a common factor changes
+coordinate size. A primitive representative removes that ambiguity up to
+sign.</p>
+<p>Exercise 4. Show the common scaling formula for the cross-product
+relation.</p>
+<pre class="lean"><code>def proportional (v w : ℤ × ℤ) : Prop := v.1*w.2 = v.2*w.1
+
+theorem proportional_refl (v : ℤ × ℤ) : proportional v v := by
+  exact mul_comm _ _
+
+theorem proportional_symm {v w : ℤ × ℤ}
+    (h : proportional v w) : proportional w v := by
+  unfold proportional at *
+  calc
+    w.1 * v.2 = v.2 * w.1 := mul_comm _ _
+    _ = v.1 * w.2 := h.symm
+    _ = w.2 * v.1 := mul_comm _ _
+
+theorem proportional_scale (a b : ℤ) {v w : ℤ × ℤ}
+    (h : proportional v w) : proportional (scale a v) (scale b w) := by
+  unfold proportional scale at *
+  calc
+    a*v.1*(b*w.2) = (a*b)*(v.1*w.2) := by ring
+    _ = (a*b)*(v.2*w.1) := by rw [h]
+    _ = a*v.2*(b*w.1) := by ring</code></pre>
+<h1 id="scope">5. Scope</h1>
+<p>The relation defined above also holds for a zero vector, which must
+be excluded in a projective construction. Height on projective space
+requires primitive coordinates. Height inequalities for varieties and
+unlikely intersections are beyond this elementary development.</p>
+<pre class="lean"><code>end T21</code></pre>
+</body>
+</html>

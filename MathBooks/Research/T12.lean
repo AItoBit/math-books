@@ -168,4 +168,42 @@ The ramification filtration and Frobenius operators require
 additional local field theory.
 -/
 
+/-!
+# 8. Equality of operators and kernel cosets
+
+Two group elements act by the same operator precisely when
+their relative element lies in the kernel. This identifies the
+information lost by the representation.
+
+Exercise 8. Prove the kernel-coset criterion.
+
+Solution. Apply the representation to the relative element.
+Its image is the inverse of the first operator times the second.
+-/
+theorem equal_action_iff (ρ : Representation K G V) (g h : G) :
+    ρ g = ρ h ↔ g⁻¹*h ∈ ρ.ker := by
+  change ρ g = ρ h ↔ ρ (g⁻¹*h) = 1
+  rw [map_mul, map_inv, inv_mul_eq_one]
+
+/-!
+# 9. Equality on all vectors
+
+The kernel criterion can be tested pointwise on vectors.
+This is useful when comparing actions before choosing a basis.
+
+Exercise 9. Prove the pointwise criterion.
+
+Solution. Use extensionality of linear maps in one direction
+and evaluate the equality of operators in the other.
+-/
+theorem equal_action_pointwise (ρ : Representation K G V) (g h : G) :
+    (∀ v, ρ g v = ρ h v) ↔ g⁻¹*h ∈ ρ.ker := by
+  rw [← equal_action_iff]
+  constructor
+  · intro he
+    ext v
+    exact he v
+  · intro he v
+    rw [he]
+
 end T12

@@ -1,0 +1,31 @@
+# G43 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| G43.sub_refl | [L36](G43.lean#L36) |
+| G43.sub_trans | [L37](G43.lean#L37) |
+| G43.exercise_refl | [L39](G43.lean#L39) |
+| G43.member_union | [L57](G43.lean#L57) |
+| G43.exercise_union | [L59](G43.lean#L59) |
+| G43.exercise_discrete | [L87](G43.lean#L87) |
+| G43.interior_open | [L102](G43.lean#L102) |
+| G43.interior_sub | [L106](G43.lean#L106) |
+| G43.sub_interior | [L112](G43.lean#L112) |
+| G43.exercise_interior | [L116](G43.lean#L116) |
+| G43.interior_mono | [L128](G43.lean#L128) |
+| G43.open_sub_interior | [L132](G43.lean#L132) |
+| G43.interior_idem | [L136](G43.lean#L136) |
+| G43.exercise_open | [L142](G43.lean#L142) |
+| G43.continuous_id | [L158](G43.lean#L158) |
+| G43.exercise_id | [L161](G43.lean#L161) |
+| G43.continuous_comp | [L172](G43.lean#L172) |
+| G43.exercise_comp | [L177](G43.lean#L177) |
+| G43.continuous_const | [L189](G43.lean#L189) |
+| G43.exercise_const | [L205](G43.lean#L205) |
+| G43.finer_trans | [L219](G43.lean#L219) |
+| G43.finer_identity | [L223](G43.lean#L223) |
+| G43.discrete_finer | [L226](G43.lean#L226) |
+| G43.subspace_inclusion | [L265](G43.lean#L265) |
+| G43.exercise_subspace | [L269](G43.lean#L269) |
+| G43.continuous_restrict | [L281](G43.lean#L281) |
+| G43.exercise_restrict_id | [L295](G43.lean#L295) |

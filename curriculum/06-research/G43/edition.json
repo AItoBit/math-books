@@ -1,0 +1,14 @@
+{
+  "code": "G43",
+  "status": "draft",
+  "target_pdf_pages": 350,
+  "pdf_pages": 14,
+  "chapters": 12,
+  "checked_declarations": 27,
+  "sha256": {
+    "G43.lean": "24f4c44aede16ca49461dfbb62057924a3a9d3178ddf036ff6368d526854de8e",
+    "G43.pdf": "08189db1a0b0be4769d7fd5aecc20c34679ebc070e0b07fc34b5abc0fc207bf4",
+    "G43.epub": "bc66966cc38212ff22553daacdca32f2777b01d16fc0d86a3bd5a382bbfec4e5",
+    "G43.html": "2889253057b7940239ead7996dbbeadde4178f1be1dbaecf78de8af65457a371"
+  }
+}

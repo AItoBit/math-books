@@ -4,6 +4,8 @@ set_option warningAsError true
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+attribute [local simp] Int.neg_mul Int.mul_neg Int.neg_neg
+
 namespace C38
 
 /-!

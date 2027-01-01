@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
 SOURCE = Path("D19.lean")
 source = SOURCE.read_text(encoding="utf-8")
-env = dict(os.environ, ELAN_TOOLCHAIN="leanprover/lean4:v4.36.0")
+env = dict(os.environ, ELAN_TOOLCHAIN=(ROOT.parents[2] / "lean-toolchain").read_text(encoding="utf-8").strip())
 def run(args, **kw):
     return subprocess.run(args, check=True, text=True, env=env, **kw)
 

@@ -53,18 +53,7 @@ for i, block in enumerate(re.split(r"/-!\s*(.*?)\s*-/", source, flags=re.S)):
     else:
         parts.append("```lean\n" + block.strip() + "\n```")
 Path("N37.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
-Path("style.css").write_text("""
-@page { size: A4; margin: 22mm 21mm 22mm;
-  @bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
-body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
-h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
-h1 { break-before: page; font-size: 19pt; }
-h2 { font-size: 14pt; break-after: avoid; }
-p { orphans: 3; widows: 3; }
-pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
- overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
-a { color: #175a60; overflow-wrap: anywhere; }
-""", encoding="utf-8")
+Path("style.css").write_text("@page {size:A4; margin:22mm 21mm; @bottom-center {content:counter(page);font:9pt sans-serif;color:#42636b}}\nbody {font:11pt/1.48 'DejaVu Serif',serif;color:#17323c}\nh1,h2 {font-family:'DejaVu Sans',sans-serif;color:#175a60;line-height:1.2}\nh1 {break-before:page;font-size:19pt} h2 {font-size:14pt;break-after:avoid}\npre {font:8pt/1.35 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f3;padding:8pt}\n", encoding="utf-8")
 common = ["pandoc", "N37.md", "--standalone", "--toc", "--metadata", "title=Pointwise Convergence and Time-Frequency Analysis",
           "--metadata", "lang=en", "--metadata", "author=AItoBit Mathematics Series",
           "--no-highlight"]

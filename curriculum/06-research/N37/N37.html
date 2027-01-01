@@ -72,8 +72,18 @@ superpositions</a></li>
 integrals and dominated convergence</a></li>
 <li><a href="#a-uniform-bound-in-frequency" id="toc-a-uniform-bound-in-frequency">19. A uniform bound in
 frequency</a></li>
-<li><a href="#scope-and-further-questions" id="toc-scope-and-further-questions">20. Scope and further
-questions</a></li>
+<li><a href="#the-short-time-fourier-transform" id="toc-the-short-time-fourier-transform">20. The short-time Fourier
+transform</a></li>
+<li><a href="#scaling-a-signal" id="toc-scaling-a-signal">21. Scaling a
+signal</a></li>
+<li><a href="#modulation-and-frequency-localization" id="toc-modulation-and-frequency-localization">22. Modulation and
+frequency localization</a></li>
+<li><a href="#the-zero-window" id="toc-the-zero-window">23. The zero
+window</a></li>
+<li><a href="#scaling-a-window" id="toc-scaling-a-window">24. Scaling a
+window</a></li>
+<li><a href="#composing-frequency-shifts" id="toc-composing-frequency-shifts">25. Composing frequency
+shifts</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Fourier.FourierTransform
@@ -308,7 +318,7 @@ coefficients of linear combinations</h1>
 <p>The Fourier transform preserves superposition. This follows by
 distributing the character over addition and then splitting the finite
 sum. For a scalar multiple the scalar can be taken outside the sum.</p>
-<p>Exercise 11. Prove both identities using the defining sum.</p>
+<p>Exercise 16. Prove both identities using the defining sum.</p>
 <p>Solution. Distribute the character over f(j)+g(j), then use the
 finite sum addition law. For scalar multiplication, commute the scalar
 past the character and factor it out of the sum.</p>
@@ -388,16 +398,79 @@ the circle action.</p>
     (f : V → E) (w : W) :
     ‖VectorFourier.fourierIntegral e μ L f w‖ ≤ ∫ v, ‖f v‖ ∂μ := by
   exact VectorFourier.norm_fourierIntegral_le_integral_norm e μ L f w</code></pre>
-<h1 id="scope-and-further-questions">20. Scope and further
-questions</h1>
-<p>The preceding chapters work on a fixed finite cycle. The proofs use
-finite sums to pass to limits. In Euclidean time-frequency analysis one
-also studies integrals, windows, localization and estimates uniform in
-scale. Such results require additional hypotheses and are outside the
-finite model established here.</p>
-<p>Exercise 16. Explain why the frequency shift in Exercise 14 is fixed
-throughout the limit. The proof uses the same coordinate k-b for every
-term of the sequence.</p>
-<pre class="lean"><code>end N37</code></pre>
+<h1 id="the-short-time-fourier-transform">20. The short-time Fourier
+transform</h1>
+<p>A window selects a neighborhood of a time coordinate. For a finite
+cyclic signal, multiply the signal by the conjugate of the translated
+window and take its discrete Fourier coefficient. The convention here
+uses counting measure and an unnormalized transform.</p>
+<p>Exercise 20. Show that the transform is additive in the signal.</p>
+<p>Solution. Distribute the windowed product and split the finite
+sum.</p>
+<pre class="lean"><code>def stft {N : ℕ} [NeZero N] (f g : Signal N) (a k : ZMod N) : ℂ :=
+  ∑ x, ZMod.stdAddChar (-(x*k)) * f x * star (g (x-a))
+
+theorem stft_add {N : ℕ} [NeZero N] (f h g : Signal N) (a k : ZMod N) :
+    stft (f+h) g a k = stft f g a k + stft h g a k := by
+  simp only [stft, Pi.add_apply, mul_add, add_mul, Finset.sum_add_distrib]</code></pre>
+<h1 id="scaling-a-signal">21. Scaling a signal</h1>
+<p>Scaling the signal scales every time-frequency coefficient by the
+same complex number.</p>
+<p>Exercise 21. Prove linearity under scalar multiplication.</p>
+<p>Solution. Move the scalar outside the finite sum using
+commutativity.</p>
+<pre class="lean"><code>theorem stft_smul {N : ℕ} [NeZero N] (c : ℂ) (f g : Signal N) (a k : ZMod N) :
+    stft (c • f) g a k = c * stft f g a k := by
+  simp only [stft, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro x hx
+  ring</code></pre>
+<h1 id="modulation-and-frequency-localization">22. Modulation and
+frequency localization</h1>
+<p>Modulating the signal shifts the frequency coordinate of its
+short-time transform. The time coordinate and the window stay fixed.</p>
+<p>Exercise 22. Prove the modulation formula.</p>
+<p>Solution. Combine the two additive characters and simplify their
+arguments to the negative of x times the shifted frequency.</p>
+<pre class="lean"><code>theorem stft_modulate {N : ℕ} [NeZero N] (b : ZMod N) (f g : Signal N) (a k : ZMod N) :
+    stft (modulate b f) g a k = stft f g a (k-b) := by
+  unfold stft modulate
+  apply Finset.sum_congr rfl
+  intro x hx
+  have he : -(x*k) + b*x = -(x*(k-b)) := by ring
+  rw [← mul_assoc (ZMod.stdAddChar (-(x*k))) (ZMod.stdAddChar (b*x)),
+    ← AddChar.map_add_eq_mul, he]</code></pre>
+<h1 id="the-zero-window">23. The zero window</h1>
+<p>A zero window gives zero at every time-frequency coordinate.</p>
+<p>Exercise 23. Evaluate the transform with a zero window.</p>
+<p>Solution. Every summand contains a zero factor.</p>
+<pre class="lean"><code>theorem stft_zero_window {N : ℕ} [NeZero N] (f : Signal N) (a k : ZMod N) :
+    stft f 0 a k = 0 := by
+  simp [stft]</code></pre>
+<h1 id="scaling-a-window">24. Scaling a window</h1>
+<p>The conjugation in the definition makes the transform conjugate
+linear in the window. In particular, scaling the window by c scales the
+coefficient by the conjugate of c.</p>
+<p>Exercise 24. Prove the window scaling law.</p>
+<p>Solution. Conjugate the product, commute the conjugate scalar to the
+front, and factor it out of the sum.</p>
+<pre class="lean"><code>theorem stft_window_smul {N : ℕ} [NeZero N] (c : ℂ) (f g : Signal N) (a k : ZMod N) :
+    stft f (c • g) a k = star c * stft f g a k := by
+  simp only [stft, Pi.smul_apply, smul_eq_mul, star_mul, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro x hx
+  ring</code></pre>
+<h1 id="composing-frequency-shifts">25. Composing frequency shifts</h1>
+<p>The order of two fixed shifts does not affect the resulting frequency
+coordinate on a cyclic group.</p>
+<p>Exercise 25. Verify the coordinate identity used in the
+two-modulation formula.</p>
+<p>Solution. Expand subtraction as addition of negatives and use
+associativity and commutativity.</p>
+<pre class="lean"><code>theorem frequency_shift_compose {N : ℕ} (k a b : ZMod N) :
+    k - a - b = k - (a+b) := by
+  abel
+
+end N37</code></pre>
 </body>
 </html>

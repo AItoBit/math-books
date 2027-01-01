@@ -28,3 +28,9 @@
 | N37.fourier_sum_tendsto | [L341](N37.lean#L341) |
 | N37.fourier_integral_tendsto | [L366](N37.lean#L366) |
 | N37.fourier_integral_bound | [L398](N37.lean#L398) |
+| N37.stft_add | [L424](N37.lean#L424) |
+| N37.stft_smul | [L438](N37.lean#L438) |
+| N37.stft_modulate | [L456](N37.lean#L456) |
+| N37.stft_zero_window | [L474](N37.lean#L474) |
+| N37.stft_window_smul | [L490](N37.lean#L490) |
+| N37.frequency_shift_compose | [L510](N37.lean#L510) |

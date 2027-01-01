@@ -1,0 +1,44 @@
+/-
+Copyright (c) 2026 Duc-Tam Nguyen and contributors.
+Based on Math 3.0 exercise statements and solutions, Apache License 2.0.
+Source: https://github.com/tamnd/math3-lean/tree/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3
+Reading edition removes unfinished exercise stubs and source comments.
+See licenses/Math3-Apache-2.0.txt.
+-/
+import Mathlib.RingTheory.Algebraic.Integral
+import Math3.Core
+
+universe u
+
+namespace Math3.Exercises.A5
+
+ 
+
+@[book "exr:splf-lean-algebraic"]
+def SplfLeanAlgebraic : Prop :=
+  ∀ (K L : Type u) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L],
+    Algebra.IsAlgebraic K L
+
+ 
+
+
+end Math3.Exercises.A5
+
+
+ 
+
+universe u
+
+namespace Math3.Solutions.A5
+
+open Math3.Exercises.A5
+
+ 
+
+@[book "exr:splf-lean-algebraic"]
+theorem splfLeanAlgebraic : SplfLeanAlgebraic.{u} := by
+  delta SplfLeanAlgebraic
+  intro K L _ _ _ _
+  exact Algebra.IsAlgebraic.of_finite K L
+
+end Math3.Solutions.A5

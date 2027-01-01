@@ -1,0 +1,13 @@
+import Math3.Core
+import FormalAlgebra.Solved.A5.Ch01FieldExtensions
+import FormalAlgebra.Solved.A5.Ch02SplittingFields
+import FormalAlgebra.Solved.A5.Ch03RulerCompass
+import FormalAlgebra.Solved.A5.Ch04SeparabilityNormality
+import FormalAlgebra.Solved.A5.Ch05FiniteFields
+import FormalAlgebra.Solved.A5.Ch06FundamentalTheorem
+import FormalAlgebra.Solved.A5.Ch07Cyclotomic
+import FormalAlgebra.Solved.A5.Ch08Radicals
+import FormalAlgebra.Solved.A5.Ch09Quintic
+import FormalAlgebra.Solved.A5.Ch10ComputingGaloisGroups
+import FormalAlgebra.Solved.A5.Ch11AlgebraicClosure
+import FormalAlgebra.Solved.A5.Ch12InfiniteGalois

@@ -1,0 +1,14 @@
+import Math3.Core
+import FormalAlgebra.Solved.A7.Ch01PrimeSpectrum
+import FormalAlgebra.Solved.A7.Ch02Localization
+import FormalAlgebra.Solved.A7.Ch03NoetherianArtinian
+import FormalAlgebra.Solved.A7.Ch04PrimaryDecomposition
+import FormalAlgebra.Solved.A7.Ch05IntegralExtensions
+import FormalAlgebra.Solved.A7.Ch06Nullstellensatz
+import FormalAlgebra.Solved.A7.Ch07PrincipalIdealTheorem
+import FormalAlgebra.Solved.A7.Ch08Completion
+import FormalAlgebra.Solved.A7.Ch09HilbertSamuel
+import FormalAlgebra.Solved.A7.Ch10ValuationsDedekind
+import FormalAlgebra.Solved.A7.Ch11RegularLocalRings
+import FormalAlgebra.Solved.A7.Ch12Flatness
+import FormalAlgebra.Solved.A7.Ch13GroebnerBases

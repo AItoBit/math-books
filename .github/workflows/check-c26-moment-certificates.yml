@@ -1,0 +1,29 @@
+name: Check C26 moment certificates
+on:
+  push:
+    branches: [main, research-c26-moment-certificates]
+    paths:
+      - 'curriculum/06-research/C26/Lean/C26MomentCertificates.lean'
+      - 'curriculum/06-research/C26/Lean/check_moment_certificates.py'
+      - '.github/workflows/check-c26-moment-certificates.yml'
+  pull_request:
+    paths:
+      - 'curriculum/06-research/C26/Lean/C26MomentCertificates.lean'
+      - 'curriculum/06-research/C26/Lean/check_moment_certificates.py'
+      - '.github/workflows/check-c26-moment-certificates.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          use-mathlib-cache: false
+      - name: Check moment certificates
+        run: |
+          lake exe cache get Mathlib.Data.Rat.Lemmas Mathlib.Tactic
+          python3 curriculum/06-research/C26/Lean/check_moment_certificates.py

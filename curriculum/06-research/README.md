@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 127 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 128 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -77,7 +77,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | G32 | [Knot Homology](G32/) | 400 | 6 | [PDF](G32/G32.pdf) | [EPUB](G32/G32.epub) | [Lean 4](G32/G32.lean) | [8](G32/axioms.txt) |
 | G33 | [Diffeomorphism Groups](G33/) | 400 | 6 | [PDF](G33/G33.pdf) | [EPUB](G33/G33.epub) | [Lean 4](G33/G33.lean) | [6](G33/axioms.txt) |
 | G34 | [Homotopy Groups of Spheres](G34/) | 450 | 5 | [PDF](G34/G34.pdf) | [EPUB](G34/G34.epub) | [Lean 4](G34/G34.lean) | [2](G34/axioms.txt) |
-| G35 | Equivariant Homotopy Theory | 400 | — | — | — | — | — |
+| G35 | [Equivariant Homotopy Theory](G35/) | 400 | 6 | [PDF](G35/G35.pdf) | [EPUB](G35/G35.epub) | [Lean 4](G35/G35.lean) | [5](G35/axioms.txt) |
 | G36 | Floer Theory | 450 | — | — | — | — | — |
 | G37 | [Hodge Theory](G37/) | 400 | 7 | [PDF](G37/G37.pdf) | [EPUB](G37/G37.epub) | [Lean 4](G37/G37.lean) | [10](G37/axioms.txt) |
 | G38 | [Enumerative Geometry](G38/) | 400 | 6 | [PDF](G38/G38.pdf) | [EPUB](G38/G38.epub) | [Lean 4](G38/G38.lean) | [10](G38/axioms.txt) |

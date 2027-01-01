@@ -147,6 +147,29 @@ theorem indexedCollector_countably_branching {X : Type} (b : X) :
     CountablyBranching (indexedCollector b) :=
   .node (inferInstanceAs (Countable Nat)) (indexedOrdinal_countably_branching b)
 
+/-!
+### 16.53a  Recognizing the evaluated ordinal collector
+
+The slot types in Section 16.53 serve to enumerate
+children before any filter is chosen. After accepting
+the common label we can compare the values with the
+ordinary check names of Section 10.49.
+
+**Proposition.** If the common label b is accepted, the
+presentation at n evaluates to the nth finite ordinal,
+and the two ordinal collectors at b have equal values.
+
+**Proof.** Use strong induction on n. Membership in
+the value requires a slot i less than n whose child
+has the proposed member as its value. Acceptance of b
+makes the label test automatic. The induction hypothesis
+evaluates that child. This is the membership criterion
+of Section 10.45, so extensionality gives equality.
+At the collector, the same test ranges over all natural
+numbers. Comparing with the ordinary collector gives
+equality of values by extensionality. □
+-/
+
 theorem indexedOrdinal_value {X : Type} {B : X → Prop} {b : X}
     (hb : B b) (n : Nat) : value B (indexedOrdinal b n) = finiteOrd n := by
   refine Nat.strong_induction_on n ?_
@@ -255,23 +278,15 @@ final list by decoding pairs of natural numbers into
 a stage and an entry, and return the first seed at
 an invalid code.
 
-**Theorem.** This final list includes the seeds and
-is closed under children, guarded pairs and unions.
-It contains the indexed collector at every condition.
+**Lemma.** Each entry at stage k occurs at every later
+stage, and membership in the final range is equivalent
+to occurrence at some stage.
 
 **Proof.** Each entry at stage k has a retention code
 at stage k+1, so induction gives occurrence at every
-later stage. Membership in the final range is exactly
-occurrence at some stage. One direction decodes the index,
-and an invalid code returns the first seed at stage zero.
-The other direction uses the code for the pair of indices.
-
-For a child or union, take a stage containing the input
-and issue the corresponding request at the next stage.
-For pairing, use the larger of the two stages and
-retain both inputs to that stage before issuing the
-request. The collector request does not read an input,
-so stage one already supplies every indexed collector. □
+later stage. Decode the final index to recover a stage
+and entry. An invalid code returns the first seed at
+stage zero. Conversely, encode the stage-entry pair. □
 -/
 
 theorem localStage_lifts [Encodable P] (p : P) (L : Nat → PresentedName P)
@@ -308,6 +323,23 @@ theorem mem_localRoster [Encodable P] (L : Nat → PresentedName P)
       exact ⟨k, i, by simp only [localRoster, e]⟩
   · rintro ⟨k, i, e⟩
     exact ⟨Encodable.encode (k, i), by simpa only [localRoster, Encodable.encodek] using e⟩
+
+/-!
+### 16.55a  Closing the roster under the local requests
+
+**Theorem.** The roster of Section 16.55 includes the
+seeds and is closed under children, guarded pairs and
+unions. It contains the indexed collector at every
+condition.
+
+**Proof.** The seeds occur at stage zero. For a child
+or union, take a stage containing the input and issue
+the corresponding request at the next stage. For
+pairing, use the larger of the two stages and retain
+both inputs to that stage before issuing the request.
+The collector request does not read an input, so
+stage one already supplies every indexed collector. □
+-/
 
 theorem localRoster_closed [Encodable P] (p : P) (L : Nat → PresentedName P) :
     Set.range (fun n => (L n).val) ⊆ Set.range (localRoster L) ∧

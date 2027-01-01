@@ -1,4 +1,4 @@
-"""Rebuild the D28 study draft from its literate Lean source."""
+"""Rebuild the D18 study draft from its literate Lean source."""
 from pathlib import Path
 import hashlib
 import json
@@ -9,7 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
-SOURCE = Path("D28.lean")
+SOURCE = Path("D18.lean")
 source = SOURCE.read_text(encoding="utf-8")
 env = dict(os.environ, ELAN_TOOLCHAIN="leanprover/lean4:v4.36.0")
 def run(args, **kw):
@@ -41,8 +41,8 @@ with tempfile.TemporaryDirectory() as temp:
         raise RuntimeError("Unexpected axiom report length")
 digest = hashlib.sha256(SOURCE.read_bytes()).hexdigest()
 Path("axioms.txt").write_text(f"Checked declarations: {len(names)}\nSource SHA256: {digest}\n" + out, encoding="utf-8")
-Path("proofs.md").write_text("# D28 · Proof index\n\n| Declaration | Source line |\n| --- | ---: |\n" +
-    "".join(f"| {name} | [L{line}](D28.lean#L{line}) |\n" for name, line in names), encoding="utf-8")
+Path("proofs.md").write_text("# D18 · Proof index\n\n| Declaration | Source line |\n| --- | ---: |\n" +
+    "".join(f"| {name} | [L{line}](D18.lean#L{line}) |\n" for name, line in names), encoding="utf-8")
 
 parts = []
 for i, block in enumerate(re.split(r"/-!\s*(.*?)\s*-/", source, flags=re.S)):
@@ -52,7 +52,7 @@ for i, block in enumerate(re.split(r"/-!\s*(.*?)\s*-/", source, flags=re.S)):
         parts.append(block.strip())
     else:
         parts.append("```lean\n" + block.strip() + "\n```")
-Path("D28.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
+Path("D18.md").write_text("\n\n".join(parts) + "\n", encoding="utf-8")
 Path("style.css").write_text("""
 @page { size: A4; margin: 22mm 21mm 22mm;
   @bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
@@ -65,19 +65,19 @@ pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
  overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
 a { color: #175a60; overflow-wrap: anywhere; }
 """, encoding="utf-8")
-common = ["pandoc", "D28.md", "--standalone", "--toc", "--metadata", "title=Random Graphs",
+common = ["pandoc", "D18.md", "--standalone", "--toc", "--metadata", "title=Random Graphs",
           "--metadata", "lang=en", "--metadata", "author=AItoBit Mathematics Series",
           "--no-highlight"]
-run(common + ["-t", "html5", "--css=style.css", "--embed-resources", "-o", "D28.html"])
-run(common + ["-t", "epub3", "--css=style.css", "-o", "D28.epub"])
+run(common + ["-t", "html5", "--css=style.css", "--embed-resources", "-o", "D18.html"])
+run(common + ["-t", "epub3", "--css=style.css", "-o", "D18.epub"])
 from weasyprint import HTML
-HTML(filename="D28.html").write_pdf("D28.pdf")
-pages = int(re.search(r"^Pages:\s+(\d+)", run(["pdfinfo", "D28.pdf"], capture_output=True).stdout, re.M)[1])
-files = ["D28.lean", "D28.pdf", "D28.epub", "D28.html"]
-manifest = dict(code="D28", status="draft", target_pdf_pages=400, pdf_pages=pages,
+HTML(filename="D18.html").write_pdf("D18.pdf")
+pages = int(re.search(r"^Pages:\s+(\d+)", run(["pdfinfo", "D18.pdf"], capture_output=True).stdout, re.M)[1])
+files = ["D18.lean", "D18.pdf", "D18.epub", "D18.html"]
+manifest = dict(code="D18", status="draft", target_pdf_pages=400, pdf_pages=pages,
                 chapters=len(re.findall(r"^# \d+\.", source, re.M)), checked_declarations=len(names),
                 sha256={f: hashlib.sha256(Path(f).read_bytes()).hexdigest() for f in files})
 Path("edition.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-with __import__("zipfile").ZipFile("D28.epub") as z:
+with __import__("zipfile").ZipFile("D18.epub") as z:
     assert z.testzip() is None and z.read("mimetype") == b"application/epub+zip"
 print(json.dumps(manifest, indent=2))

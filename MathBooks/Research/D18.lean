@@ -4,7 +4,7 @@ set_option warningAsError true
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
-namespace D28
+namespace D18
 
 /-!
 # Random Graphs
@@ -371,4 +371,4 @@ theorem good_mask (n : Nat) (bad : List Bool → Bool)
   apply good_exists
   simpa only [masks_length] using h
 
-end D28
+end D18

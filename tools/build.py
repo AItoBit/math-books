@@ -355,6 +355,8 @@ if __name__ == "__main__":
     stage_sources()
     import algebra_study
     algebra_study.stage(ROOT, OUT)
+    import finite_groups_book
+    finite_groups_book.stage(ROOT, OUT)
     formal_algebra.stage(ROOT, OUT)
     import formal_algebra_index
     formal_algebra_index.stage(ROOT, OUT)

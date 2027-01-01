@@ -43,9 +43,9 @@ jobs:
             def update(m):
               cells = m[0].split("|")
               cells[4] = " " + str(info["pdf_pages"]) + " "
-              cells[8] = re.sub(r"\\[\\d+\\]", "[" + str(info["checked_declarations"]) + "]", cells[8])
+              cells[8] = re.sub(r"\[\d+\]", "[" + str(info["checked_declarations"]) + "]", cells[8])
               return "|".join(cells)
-            text, n = re.subn(r"^\\| " + code + r" \\|.*$", update, text, flags=re.M)
+            text, n = re.subn(r"^\| " + code + r" \|.*$", update, text, flags=re.M)
             assert n == 1, code
             readme = folder / "README.md"
             body = readme.read_text()

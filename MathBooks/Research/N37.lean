@@ -136,9 +136,8 @@ Exercise 6. Compare the two orders of the shifts.
 -/
 theorem fourier_twice {N : ℕ} [NeZero N] (a b k : ZMod N) (f : Signal N) :
     ZMod.dft (modulate a (modulate b f)) k = ZMod.dft f (k-(a+b)) := by
-  rw [fourier_modulate, fourier_modulate]
-  congr 1
-  abel
+  have he : k - a - b = k - (a+b) := by abel
+  rw [fourier_modulate, fourier_modulate, he]
 
 /-!
 # 7. Linearity in the signal
@@ -186,11 +185,26 @@ each coefficient is finite, so limits pass through it.
 
 Exercise 9. Prove continuity of each Fourier coefficient.
 -/
+theorem finite_sum_tendsto {ι : Type*} [DecidableEq ι] (s : Finset ι)
+    (f : ι → ℕ → ℂ) (g : ι → ℂ)
+    (h : ∀ i ∈ s, Tendsto (f i) atTop (𝓝 (g i))) :
+    Tendsto (fun n => s.sum (fun i => f i n)) atTop (𝓝 (s.sum g)) := by
+  induction s using Finset.induction_on with
+  | empty => simpa using (tendsto_const_nhds :
+      Tendsto (fun _ : ℕ => (0 : ℂ)) atTop (𝓝 0))
+  | @insert a s ha ih =>
+    have h1 := h a (Finset.mem_insert_self a s)
+    have h2 := ih (fun i hi => h i (Finset.mem_insert_of_mem hi))
+    simpa only [Finset.sum_insert ha] using h1.add h2
+
 theorem fourier_tendsto {N : ℕ} [NeZero N] (f : ℕ → Signal N) (g : Signal N)
     (h : ∀ x, Tendsto (fun n => f n x) atTop (𝓝 (g x))) (k : ZMod N) :
     Tendsto (fun n => ZMod.dft (f n) k) atTop (𝓝 (ZMod.dft g k)) := by
   simp only [ZMod.dft_apply, smul_eq_mul]
-  exact tendsto_finset_sum _ fun j _ => tendsto_const_nhds.mul (h j)
+  exact finite_sum_tendsto Finset.univ
+    (fun j n => ZMod.stdAddChar (-(j*k)) * f n j)
+    (fun j => ZMod.stdAddChar (-(j*k)) * g j)
+    (fun j _ => tendsto_const_nhds.mul (h j))
 
 /-!
 # 10. Limits under a fixed modulation

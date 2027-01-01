@@ -1,0 +1,9 @@
+Checked declarations: 7
+Source SHA256: 9efe939ecfa0c5949b87559ad2f3470ff4b13d7d99241dde24eae9496e906fe8
+'G40.futaki_numerator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G40.futaki_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G40.futaki_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G40.futaki_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G40.proportional_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G40.futaki_twist' depends on axioms: [propext, Quot.sound]
+'G40.futaki_rescale' depends on axioms: [propext, Quot.sound]

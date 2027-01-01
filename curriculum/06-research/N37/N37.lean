@@ -456,7 +456,66 @@ theorem shifted_fourier_tendsto {N : ℕ} [NeZero N]
         atTop (𝓝 (ZMod.stdAddChar (-(a*k)) * ZMod.dft g k)))
 
 /-!
-# 22. Scope and further questions
+# 22. The cyclic short-time Fourier transform
+
+A window selects a neighborhood of the signal through a translated
+weight. The short-time Fourier transform takes the Fourier transform
+of the product with the conjugated window. Here the time and frequency
+indices belong to the same fixed finite cyclic group.
+
+Exercise 22. Show that modulation shifts the frequency coordinate.
+
+Solution. Move the character outside the product with the window,
+then apply the Fourier modulation identity.
+-/
+def stft {N : ℕ} (w f : Signal N) (a : ZMod N) [NeZero N]
+    (b : ZMod N) : ℂ :=
+  ZMod.dft (fun x => f x * star (shift a w x)) b
+
+theorem stft_modulate {N : ℕ} [NeZero N] (w f : Signal N)
+    (a b c : ZMod N) :
+    stft w (modulate c f) a b = stft w f a (b-c) := by
+  unfold stft
+  have he : (fun x => modulate c f x * star (shift a w x)) =
+      modulate c (fun x => f x * star (shift a w x)) := by
+    funext x
+    simp only [modulate, mul_assoc]
+  rw [he, fourier_modulate]
+
+/-!
+# 23. Superposition and convergence with a fixed window
+
+For a fixed window and time position, the transform is linear in
+the signal. Pointwise convergence of signals on the finite cycle
+therefore gives convergence at each time-frequency pair.
+
+Exercise 23. Prove superposition and the limit statement.
+
+Solution. Distribute the window weight across the sum. For the
+limit, each weighted sample converges by continuity of multiplication,
+and the finite Fourier convergence theorem applies.
+-/
+theorem stft_add {N : ℕ} [NeZero N] (w f g : Signal N)
+    (a b : ZMod N) :
+    stft w (f+g) a b = stft w f a b + stft w g a b := by
+  unfold stft
+  have he : (fun x => (f+g) x * star (shift a w x)) =
+      (fun x => f x * star (shift a w x)) +
+      (fun x => g x * star (shift a w x)) := by
+    funext x
+    exact add_mul _ _ _
+  rw [he, fourier_add]
+
+theorem stft_tendsto {N : ℕ} [NeZero N] (w : Signal N)
+    (f : ℕ → Signal N) (g : Signal N)
+    (h : ∀ x, Tendsto (fun n => f n x) atTop (𝓝 (g x)))
+    (a b : ZMod N) :
+    Tendsto (fun n => stft w (f n) a b) atTop (𝓝 (stft w g a b)) := by
+  unfold stft
+  exact fourier_tendsto _ _ (fun x => (h x).mul tendsto_const_nhds) b
+
+/-!
+# 24. Scope and further questions
 
 The finite-cycle chapters use sums to pass limits. The integral chapters
 use dominated convergence and unit-norm phases on measure spaces.

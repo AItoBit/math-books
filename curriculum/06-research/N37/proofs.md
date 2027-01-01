@@ -30,3 +30,6 @@
 | N37.fourier_integral_bound | [L398](N37.lean#L398) |
 | N37.fourier_shift | [L422](N37.lean#L422) |
 | N37.shifted_fourier_tendsto | [L448](N37.lean#L448) |
+| N37.stft_modulate | [L475](N37.lean#L475) |
+| N37.stft_add | [L498](N37.lean#L498) |
+| N37.stft_tendsto | [L509](N37.lean#L509) |

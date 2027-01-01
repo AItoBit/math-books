@@ -82,7 +82,11 @@ frequency</a></li>
 frequency coordinates</a></li>
 <li><a href="#limits-under-translation-in-frequency" id="toc-limits-under-translation-in-frequency">21. Limits under
 translation in frequency</a></li>
-<li><a href="#scope-and-further-questions" id="toc-scope-and-further-questions">22. Scope and further
+<li><a href="#the-cyclic-short-time-fourier-transform" id="toc-the-cyclic-short-time-fourier-transform">22. The cyclic
+short-time Fourier transform</a></li>
+<li><a href="#superposition-and-convergence-with-a-fixed-window" id="toc-superposition-and-convergence-with-a-fixed-window">23.
+Superposition and convergence with a fixed window</a></li>
+<li><a href="#scope-and-further-questions" id="toc-scope-and-further-questions">24. Scope and further
 questions</a></li>
 </ul>
 </nav>
@@ -440,7 +444,57 @@ proposed limit using the translation formula.</p>
     (tendsto_const_nhds.mul (fourier_tendsto f g h k) :
       Tendsto (fun n =&gt; ZMod.stdAddChar (-(a*k)) * ZMod.dft (f n) k)
         atTop (𝓝 (ZMod.stdAddChar (-(a*k)) * ZMod.dft g k)))</code></pre>
-<h1 id="scope-and-further-questions">22. Scope and further
+<h1 id="the-cyclic-short-time-fourier-transform">22. The cyclic
+short-time Fourier transform</h1>
+<p>A window selects a neighborhood of the signal through a translated
+weight. The short-time Fourier transform takes the Fourier transform of
+the product with the conjugated window. Here the time and frequency
+indices belong to the same fixed finite cyclic group.</p>
+<p>Exercise 22. Show that modulation shifts the frequency
+coordinate.</p>
+<p>Solution. Move the character outside the product with the window,
+then apply the Fourier modulation identity.</p>
+<pre class="lean"><code>def stft {N : ℕ} (w f : Signal N) (a : ZMod N) [NeZero N]
+    (b : ZMod N) : ℂ :=
+  ZMod.dft (fun x =&gt; f x * star (shift a w x)) b
+
+theorem stft_modulate {N : ℕ} [NeZero N] (w f : Signal N)
+    (a b c : ZMod N) :
+    stft w (modulate c f) a b = stft w f a (b-c) := by
+  unfold stft
+  have he : (fun x =&gt; modulate c f x * star (shift a w x)) =
+      modulate c (fun x =&gt; f x * star (shift a w x)) := by
+    funext x
+    simp only [modulate, mul_assoc]
+  rw [he, fourier_modulate]</code></pre>
+<h1 id="superposition-and-convergence-with-a-fixed-window">23.
+Superposition and convergence with a fixed window</h1>
+<p>For a fixed window and time position, the transform is linear in the
+signal. Pointwise convergence of signals on the finite cycle therefore
+gives convergence at each time-frequency pair.</p>
+<p>Exercise 23. Prove superposition and the limit statement.</p>
+<p>Solution. Distribute the window weight across the sum. For the limit,
+each weighted sample converges by continuity of multiplication, and the
+finite Fourier convergence theorem applies.</p>
+<pre class="lean"><code>theorem stft_add {N : ℕ} [NeZero N] (w f g : Signal N)
+    (a b : ZMod N) :
+    stft w (f+g) a b = stft w f a b + stft w g a b := by
+  unfold stft
+  have he : (fun x =&gt; (f+g) x * star (shift a w x)) =
+      (fun x =&gt; f x * star (shift a w x)) +
+      (fun x =&gt; g x * star (shift a w x)) := by
+    funext x
+    exact add_mul _ _ _
+  rw [he, fourier_add]
+
+theorem stft_tendsto {N : ℕ} [NeZero N] (w : Signal N)
+    (f : ℕ → Signal N) (g : Signal N)
+    (h : ∀ x, Tendsto (fun n =&gt; f n x) atTop (𝓝 (g x)))
+    (a b : ZMod N) :
+    Tendsto (fun n =&gt; stft w (f n) a b) atTop (𝓝 (stft w g a b)) := by
+  unfold stft
+  exact fourier_tendsto _ _ (fun x =&gt; (h x).mul tendsto_const_nhds) b</code></pre>
+<h1 id="scope-and-further-questions">24. Scope and further
 questions</h1>
 <p>The finite-cycle chapters use sums to pass limits. The integral
 chapters use dominated convergence and unit-norm phases on measure

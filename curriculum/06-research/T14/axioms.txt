@@ -1,0 +1,17 @@
+Checked declarations: 15
+Source SHA256: 66e31d0a6c8dfe24de035d6b9f0d6f45adb5b08d68f430d18bc76c83205ab104
+'T14.earlier' depends on axioms: [propext, Quot.sound]
+'T14.nested' depends on axioms: [propext, Quot.sound]
+'T14.shift_level' depends on axioms: [propext, Quot.sound]
+'T14.shift_zero' depends on axioms: [propext, Quot.sound]
+'T14.shift_twice' depends on axioms: [propext, Quot.sound]
+'T14.meet_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T14.join_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T14.meet_le_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T14.le_join_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T14.preserves_id' depends on axioms: [propext, Quot.sound]
+'T14.preserves_comp' depends on axioms: [propext, Quot.sound]
+'T14.preserves_shift' depends on axioms: [propext, Quot.sound]
+'T14.standard_nonpos' depends on axioms: [propext, Quot.sound]
+'T14.standard_pos' depends on axioms: [propext, Quot.sound]
+'T14.standard_maps' depends on axioms: [propext, Quot.sound]

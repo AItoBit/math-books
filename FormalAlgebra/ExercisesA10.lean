@@ -16,6 +16,9 @@ import Mathlib.Algebra.Homology.Homotopy
 import Mathlib.Algebra.Homology.ShortComplex.Abelian
 import Math3.Core
 
+section
+
+
 universe u v
 
 open CategoryTheory
@@ -34,9 +37,9 @@ def ChcxLeanHomotopy : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u v
 
 open CategoryTheory
@@ -54,6 +57,8 @@ theorem chcxLeanHomotopy : ChcxLeanHomotopy.{u, v} := by
   exact h.homologyMap_eq i
 
 end Math3.Solutions.A10
+
+end
 ```
 -/
 
@@ -65,6 +70,9 @@ end Math3.Solutions.A10
 ```
 import Mathlib.Algebra.Homology.HomotopyCategory.Acyclic
 import Math3.Core
+
+section
+
 
 universe u v
 
@@ -84,9 +92,9 @@ def LexhLeanCone : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u v
 
 open CategoryTheory
@@ -109,6 +117,8 @@ theorem lexhLeanCone : LexhLeanCone.{u, v} := by
     ((HomotopyCategory.quotient_obj_mem_subcategoryAcyclic_iff_acyclic _).2 h)
 
 end Math3.Solutions.A10
+
+end
 ```
 -/
 
@@ -120,6 +130,9 @@ end Math3.Solutions.A10
 ```
 import Mathlib.CategoryTheory.Abelian.Projective.Resolution
 import Math3.Core
+
+section
+
 
 universe u v
 
@@ -139,9 +152,9 @@ def ReslLean : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u v
 
 open CategoryTheory
@@ -159,6 +172,8 @@ theorem reslLean : ReslLean.{u, v} := by
   exact ⟨ProjectiveResolution.homotopyEquiv P Q⟩
 
 end Math3.Solutions.A10
+
+end
 ```
 -/
 
@@ -170,6 +185,9 @@ end Math3.Solutions.A10
 ```
 import Mathlib.CategoryTheory.Abelian.RightDerived
 import Math3.Core
+
+section
+
 
 universe u v
 
@@ -190,9 +208,9 @@ def DrvfLeanZero : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u v
 
 open CategoryTheory
@@ -210,6 +228,8 @@ theorem drvfLeanZero : DrvfLeanZero.{u, v} := by
   exact ⟨F.rightDerivedZeroIsoSelf⟩
 
 end Math3.Solutions.A10
+
+end
 ```
 -/
 
@@ -222,6 +242,9 @@ end Math3.Solutions.A10
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Data.ZMod.Basic
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A10
 
@@ -236,9 +259,9 @@ def ExtoLean : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A10
 
 open Math3.Exercises.A10
@@ -255,6 +278,8 @@ theorem extoLean : ExtoLean := by
   rfl
 
 end Math3.Solutions.A10
+
+end
 ```
 -/
 
@@ -267,6 +292,9 @@ end Math3.Solutions.A10
 import Mathlib.FieldTheory.Galois.Notation
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A10
 
@@ -282,9 +310,9 @@ def GrcoLeanHilbert : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A10
 
 open Math3.Exercises.A10
@@ -298,6 +326,8 @@ theorem grcoLeanHilbert : GrcoLeanHilbert := by
   exact groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units f hf
 
 end Math3.Solutions.A10
+
+end
 ```
 -/
 
@@ -309,6 +339,9 @@ end Math3.Solutions.A10
 ```
 import Mathlib.Algebra.Lie.Abelian
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A10
 
@@ -326,9 +359,9 @@ def LiehLean : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A10
 
 open Math3.Exercises.A10
@@ -344,6 +377,8 @@ theorem liehLean : LiehLean := by
   rw [← LieModuleHom.map_lie, hm x, map_zero]
 
 end Math3.Solutions.A10
+
+end
 ```
 -/
 
@@ -355,6 +390,9 @@ end Math3.Solutions.A10
 ```
 import Mathlib.Algebra.Homology.SpectralSequence.Basic
 import Math3.Core
+
+section
+
 
 universe u v
 
@@ -375,9 +413,9 @@ def SpsqLeanRow : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u v
 
 open CategoryTheory Limits
@@ -401,6 +439,8 @@ theorem spsqLeanRow : SpsqLeanRow.{u, v} := by
   · exact (h _ h1).eq_of_src _ _
 
 end Math3.Solutions.A10
+
+end
 ```
 -/
 
@@ -412,6 +452,9 @@ end Math3.Solutions.A10
 ```
 import Mathlib.Algebra.Exact.Basic
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A10
 
@@ -429,9 +472,9 @@ def DbcxLean : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A10
 
 open Math3.Exercises.A10
@@ -459,6 +502,8 @@ theorem dbcxLean : DbcxLean := by
     simp [ha, hb, h1, h2, hf]
 
 end Math3.Solutions.A10
+
+end
 ```
 -/
 
@@ -470,6 +515,9 @@ end Math3.Solutions.A10
 ```
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Math3.Core
+
+section
+
 
 universe u
 
@@ -489,9 +537,9 @@ def GrssLeanRestriction : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u
 
 open CategoryTheory Limits groupCohomology
@@ -509,6 +557,8 @@ theorem grssLeanRestriction : GrssLeanRestriction.{u} := by
   exact (H1InfRes_exact A S).mono_g (h.eq_of_src _ _)
 
 end Math3.Solutions.A10
+
+end
 ```
 -/
 
@@ -520,6 +570,9 @@ end Math3.Solutions.A10
 ```
 import Mathlib.CategoryTheory.Triangulated.Pretriangulated
 import Math3.Core
+
+section
+
 
 universe u v
 
@@ -540,9 +593,9 @@ def TriaLean : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u v
 
 open CategoryTheory Limits Pretriangulated
@@ -563,6 +616,8 @@ theorem triaLean : TriaLean.{u, v} := by
   exact hc.symm.trans zero_comp
 
 end Math3.Solutions.A10
+
+end
 ```
 -/
 
@@ -574,6 +629,9 @@ end Math3.Solutions.A10
 ```
 import Mathlib.Algebra.Homology.DerivedCategory.Basic
 import Math3.Core
+
+section
+
 
 universe u v w
 
@@ -593,9 +651,9 @@ def DcatLeanLocalization : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u v w
 
 open CategoryTheory
@@ -614,6 +672,8 @@ theorem dcatLeanLocalization : DcatLeanLocalization.{u, v, w} := by
   infer_instance
 
 end Math3.Solutions.A10
+
+end
 ```
 -/
 
@@ -625,6 +685,9 @@ end Math3.Solutions.A10
 ```
 import Mathlib.CategoryTheory.Functor.Derived.RightDerived
 import Math3.Core
+
+section
+
 
 universe u v
 
@@ -646,9 +709,9 @@ def TdrfLean : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u v
 
 open CategoryTheory
@@ -666,5 +729,7 @@ theorem tdrfLean : TdrfLean.{u, v} := by
   exact ⟨Functor.rightDerivedUnique RF RF' α β W⟩
 
 end Math3.Solutions.A10
+
+end
 ```
 -/

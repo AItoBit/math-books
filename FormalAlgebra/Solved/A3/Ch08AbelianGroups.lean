@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Math3.A3.Ch08AbelianGroups
 import Mathlib.GroupTheory.Nilpotent
 
+section
+
+
 namespace Math3.Exercises.A3
 
 open Math3.A3
@@ -44,9 +47,9 @@ def FabExponentElement : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -77,3 +80,5 @@ theorem fabExponentElement : FabExponentElement :=
   fun _ _ g h hc => (Commute.all g h).orderOf_mul_eq_mul_orderOf_of_coprime hc
 
 end Math3.Solutions.A3
+
+end

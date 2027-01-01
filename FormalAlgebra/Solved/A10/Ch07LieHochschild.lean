@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.Algebra.Lie.Abelian
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A10
 
  
@@ -24,9 +27,9 @@ def LiehLean : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A10
 
 open Math3.Exercises.A10
@@ -42,3 +45,5 @@ theorem liehLean : LiehLean := by
   rw [← LieModuleHom.map_lie, hm x, map_zero]
 
 end Math3.Solutions.A10
+
+end

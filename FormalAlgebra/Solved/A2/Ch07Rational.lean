@@ -10,6 +10,9 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A2
 
 open Polynomial
@@ -25,9 +28,9 @@ def RcfLean : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Polynomial Math3.Exercises.A2
@@ -41,3 +44,5 @@ theorem rcfLean : RcfLean := by
   simp
 
 end Math3.Solutions.A2
+
+end

@@ -15,6 +15,9 @@ Selected worked exercises from the Math 3.0 formal corpus by Duc-Tam Nguyen and 
 import Mathlib.Data.ZMod.Basic
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A2
 
  
@@ -29,9 +32,9 @@ def FldLeanZmod5 : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Math3.Exercises.A2
@@ -44,6 +47,8 @@ theorem fldLeanZmod5 : FldLeanZmod5 := by
   decide
 
 end Math3.Solutions.A2
+
+end
 ```
 -/
 
@@ -58,6 +63,9 @@ import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.Isomorphisms
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A2
 
@@ -77,9 +85,9 @@ def QuoLeanFirstIso (K V W : Type*) [Field K] [AddCommGroup V] [Module K V] [Add
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Math3.Exercises.A2
@@ -95,6 +103,8 @@ theorem quoLeanFirstIso (K V W : Type*) [Field K] [AddCommGroup V] [Module K V]
       exact Submodule.finrank_quotient_add_finrank U⟩
 
 end Math3.Solutions.A2
+
+end
 ```
 -/
 
@@ -106,6 +116,9 @@ end Math3.Solutions.A2
 ```
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A2
 
@@ -125,9 +138,9 @@ def DualLean (K V W : Type*) [Field K] [AddCommGroup V] [Module K V] [AddCommGro
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Math3.Exercises.A2
@@ -143,6 +156,8 @@ theorem dualLean (K V W : Type*) [Field K] [AddCommGroup V] [Module K V] [AddCom
       exact Subspace.finrank_add_finrank_dualAnnihilator_eq U⟩
 
 end Math3.Solutions.A2
+
+end
 ```
 -/
 
@@ -155,6 +170,9 @@ end Math3.Solutions.A2
 import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A2
 
@@ -173,9 +191,9 @@ def InvLeanKernel (K V : Type*) [Field K] [AddCommGroup V] [Module K V] : Prop :
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Math3.Exercises.A2
@@ -212,6 +230,8 @@ theorem invLeanKernel (K V : Type*) [Field K] [AddCommGroup V] [Module K V] :
   exact ⟨S, T, fun hc => key (invLeanKernel_commute S T hc).1, key⟩
 
 end Math3.Solutions.A2
+
+end
 ```
 -/
 
@@ -224,6 +244,9 @@ end Math3.Solutions.A2
 import Mathlib.Algebra.Field.Rat
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A2
 
@@ -239,9 +262,9 @@ def MinpLean : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Math3.Exercises.A2 Polynomial
@@ -258,6 +281,8 @@ theorem minpLean : MinpLean := by
   exact h
 
 end Math3.Solutions.A2
+
+end
 ```
 -/
 
@@ -270,6 +295,9 @@ end Math3.Solutions.A2
 import Mathlib.Algebra.Field.Rat
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A2
 
@@ -288,9 +316,9 @@ def JorLean : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Math3.Exercises.A2
@@ -312,6 +340,8 @@ theorem jorLean : JorLean := by
     simp at this
 
 end Math3.Solutions.A2
+
+end
 ```
 -/
 
@@ -325,6 +355,9 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A2
 
@@ -341,9 +374,9 @@ def RcfLean : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Polynomial Math3.Exercises.A2
@@ -357,6 +390,8 @@ theorem rcfLean : RcfLean := by
   simp
 
 end Math3.Solutions.A2
+
+end
 ```
 -/
 
@@ -368,6 +403,9 @@ end Math3.Solutions.A2
 ```
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A2
 
@@ -395,9 +433,9 @@ def CipKernelRange : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open scoped InnerProductSpace
@@ -426,6 +464,8 @@ theorem cipKernelRange : CipKernelRange := by
     rw [h, map_zero]
 
 end Math3.Solutions.A2
+
+end
 ```
 -/
 
@@ -437,6 +477,9 @@ end Math3.Solutions.A2
 ```
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A2
 
@@ -453,9 +496,9 @@ def SpecNormalPoly : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open scoped ComplexConjugate
@@ -474,6 +517,8 @@ theorem specNormalPoly : SpecNormalPoly := by
   module
 
 end Math3.Solutions.A2
+
+end
 ```
 -/
 
@@ -487,6 +532,9 @@ import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Math3.Core
 import Mathlib.Tactic.LinearCombination
+
+section
+
 
 namespace Math3.Exercises.A2
 
@@ -516,9 +564,9 @@ def FormOddSkew : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Module
@@ -547,6 +595,8 @@ theorem formOddSkew : FormOddSkew := by
   exact (mul_eq_zero.mp h').resolve_left h2
 
 end Math3.Solutions.A2
+
+end
 ```
 -/
 
@@ -560,6 +610,9 @@ import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A2
 
@@ -586,9 +639,9 @@ def TpLeanTrace : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open scoped TensorProduct Kronecker
@@ -610,6 +663,8 @@ theorem tpLeanTrace : TpLeanTrace := by
     Finset.sum_mul_sum]
 
 end Math3.Solutions.A2
+
+end
 ```
 -/
 
@@ -621,6 +676,9 @@ end Math3.Solutions.A2
 ```
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A2
 
@@ -645,9 +703,9 @@ def WedgeLeanDependent : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Math3.Exercises.A2
@@ -667,5 +725,7 @@ theorem wedgeLeanDependent : WedgeLeanDependent := by
   exact f.map_linearDependent v h
 
 end Math3.Solutions.A2
+
+end
 ```
 -/

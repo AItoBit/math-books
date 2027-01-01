@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A2
 
  
@@ -26,9 +29,9 @@ def DualLean (K V W : Type*) [Field K] [AddCommGroup V] [Module K V] [AddCommGro
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Math3.Exercises.A2
@@ -44,3 +47,5 @@ theorem dualLean (K V W : Type*) [Field K] [AddCommGroup V] [Module K V] [AddCom
       exact Subspace.finrank_add_finrank_dualAnnihilator_eq U⟩
 
 end Math3.Solutions.A2
+
+end

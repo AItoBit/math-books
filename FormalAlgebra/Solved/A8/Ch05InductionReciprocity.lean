@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.RepresentationTheory.Character
 import Math3.Core
 
+section
+
+
 universe u
 
 namespace Math3.Exercises.A8
@@ -26,9 +29,9 @@ def IndrLeanCharTensor : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A8
@@ -44,3 +47,5 @@ theorem indrLeanCharTensor : IndrLeanCharTensor.{u} := by
   rw [Representation.char_tensor, Pi.mul_apply]
 
 end Math3.Solutions.A8
+
+end

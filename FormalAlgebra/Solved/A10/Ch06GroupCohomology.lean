@@ -9,6 +9,9 @@ import Mathlib.FieldTheory.Galois.Notation
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A10
 
  
@@ -23,9 +26,9 @@ def GrcoLeanHilbert : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A10
 
 open Math3.Exercises.A10
@@ -39,3 +42,5 @@ theorem grcoLeanHilbert : GrcoLeanHilbert := by
   exact groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units f hf
 
 end Math3.Solutions.A10
+
+end

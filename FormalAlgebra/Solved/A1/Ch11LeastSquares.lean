@@ -7,6 +7,9 @@ See licenses/Math3-Apache-2.0.txt.
 -/
 import Math3.A1.Ch11LeastSquares
 
+section
+
+
 open Matrix
 
 namespace Math3.Exercises.A1
@@ -39,9 +42,9 @@ def LsqAtaProof : Prop :=
 
 end Math3.Exercises.A1
 
+end
 
- 
-
+section
 open Matrix
 
 namespace Math3.Solutions.A1
@@ -78,3 +81,5 @@ theorem lsqAtaProof : Math3.Exercises.A1.LsqAtaProof := by
   exact ((mem_columnSpace_iff _ _).1).mp hb
 
 end Math3.Solutions.A1
+
+end

@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.Algebra.Exact.Basic
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A10
 
  
@@ -24,9 +27,9 @@ def DbcxLean : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A10
 
 open Math3.Exercises.A10
@@ -54,3 +57,5 @@ theorem dbcxLean : DbcxLean := by
     simp [ha, hb, h1, h2, hf]
 
 end Math3.Solutions.A10
+
+end

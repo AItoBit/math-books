@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A8
 
  
@@ -21,9 +24,9 @@ def SymrLeanInverse : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A8
 
 open Math3.Exercises.A8
@@ -37,3 +40,5 @@ theorem symrLeanInverse : SymrLeanInverse := by
   exact Equiv.Perm.isConj_iff_cycleType_eq.mpr (Equiv.Perm.cycleType_inv σ).symm
 
 end Math3.Solutions.A8
+
+end

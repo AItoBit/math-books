@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.RingTheory.LocalRing.Module
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A7
 
  
@@ -22,9 +25,9 @@ def FltLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -38,3 +41,5 @@ theorem fltLean : FltLean := by
   exact Module.free_of_flat_of_isLocalRing
 
 end Math3.Solutions.A7
+
+end

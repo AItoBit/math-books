@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.LinearAlgebra.ExteriorPower.Basis
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A2
 
  
@@ -31,9 +34,9 @@ def WedgeLeanDependent : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Math3.Exercises.A2
@@ -53,3 +56,5 @@ theorem wedgeLeanDependent : WedgeLeanDependent := by
   exact f.map_linearDependent v h
 
 end Math3.Solutions.A2
+
+end

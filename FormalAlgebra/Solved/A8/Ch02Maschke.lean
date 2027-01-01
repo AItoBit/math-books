@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.RepresentationTheory.Maschke
 import Math3.Core
 
+section
+
+
 universe u
 
 namespace Math3.Exercises.A8
@@ -25,9 +28,9 @@ def MskLean : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A8
@@ -43,3 +46,5 @@ theorem mskLean : MskLean.{u} := by
   exact MonoidAlgebra.Submodule.exists_isCompl p
 
 end Math3.Solutions.A8
+
+end

@@ -10,6 +10,9 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Math3.Core
 import Mathlib.Tactic.LinearCombination
 
+section
+
+
 namespace Math3.Exercises.A2
 
 open Module
@@ -38,9 +41,9 @@ def FormOddSkew : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Module
@@ -69,3 +72,5 @@ theorem formOddSkew : FormOddSkew := by
   exact (mul_eq_zero.mp h').resolve_left h2
 
 end Math3.Solutions.A2
+
+end

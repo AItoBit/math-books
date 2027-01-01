@@ -10,6 +10,9 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.Tactic.NormNum
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A5
 
  
@@ -23,9 +26,9 @@ def CgalLeanCubicDisc : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A5
 
 open Math3.Exercises.A5
@@ -38,3 +41,5 @@ theorem cgalLeanCubicDisc : CgalLeanCubicDisc := by
   norm_num [Cubic.discr]
 
 end Math3.Solutions.A5
+
+end

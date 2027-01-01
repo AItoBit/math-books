@@ -15,6 +15,9 @@ Selected worked exercises from the Math 3.0 formal corpus by Duc-Tam Nguyen and 
 import Mathlib.FieldTheory.IntermediateField.Algebraic
 import Math3.Core
 
+section
+
+
 universe u
 
 namespace Math3.Exercises.A5
@@ -32,9 +35,9 @@ def FextLeanTower : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A5
@@ -50,6 +53,8 @@ theorem fextLeanTower : FextLeanTower.{u} := by
   rw [← Module.finrank_mul_finrank F K L, h1, h2]
 
 end Math3.Solutions.A5
+
+end
 ```
 -/
 
@@ -61,6 +66,9 @@ end Math3.Solutions.A5
 ```
 import Mathlib.RingTheory.Algebraic.Integral
 import Math3.Core
+
+section
+
 
 universe u
 
@@ -78,9 +86,9 @@ def SplfLeanAlgebraic : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A5
@@ -96,6 +104,8 @@ theorem splfLeanAlgebraic : SplfLeanAlgebraic.{u} := by
   exact Algebra.IsAlgebraic.of_finite K L
 
 end Math3.Solutions.A5
+
+end
 ```
 -/
 
@@ -107,6 +117,9 @@ end Math3.Solutions.A5
 ```
 import Mathlib.Data.Nat.Prime.Basic
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A5
 
@@ -121,9 +134,9 @@ def RccLeanPowerOfTwo : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A5
 
 open Math3.Exercises.A5
@@ -138,6 +151,8 @@ theorem rccLeanPowerOfTwo : RccLeanPowerOfTwo := by
   omega
 
 end Math3.Solutions.A5
+
+end
 ```
 -/
 
@@ -151,6 +166,9 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.FieldTheory.Separable
 import Mathlib.Tactic.NormNum
 import Math3.Core
+
+section
+
 
 open Polynomial
 
@@ -167,9 +185,9 @@ def SepnLeanSeparable : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 open Polynomial
 
 namespace Math3.Solutions.A5
@@ -184,6 +202,8 @@ theorem sepnLeanSeparable : SepnLeanSeparable := by
   exact separable_X_pow_sub_C (2 : ℚ) (by norm_num) (by norm_num)
 
 end Math3.Solutions.A5
+
+end
 ```
 -/
 
@@ -195,6 +215,9 @@ end Math3.Solutions.A5
 ```
 import Mathlib.Data.ZMod.Basic
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A5
 
@@ -209,9 +232,9 @@ def FfldLeanGenerator : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A5
 
 open Math3.Exercises.A5
@@ -224,6 +247,8 @@ theorem ffldLeanGenerator : FfldLeanGenerator := by
   decide
 
 end Math3.Solutions.A5
+
+end
 ```
 -/
 
@@ -235,6 +260,9 @@ end Math3.Solutions.A5
 ```
 import Mathlib.FieldTheory.Galois.Basic
 import Math3.Core
+
+section
+
 
 universe u
 
@@ -252,9 +280,9 @@ def FtgtLeanCardAut : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A5
@@ -270,6 +298,8 @@ theorem ftgtLeanCardAut : FtgtLeanCardAut.{u} := by
   rw [IsGalois.card_aut_eq_finrank, h]
 
 end Math3.Solutions.A5
+
+end
 ```
 -/
 
@@ -281,6 +311,9 @@ end Math3.Solutions.A5
 ```
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A5
 
@@ -295,9 +328,9 @@ def CyclLeanPhi12 : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A5
 
 open Math3.Exercises.A5
@@ -311,6 +344,8 @@ theorem cyclLeanPhi12 : CyclLeanPhi12 := by
   decide
 
 end Math3.Solutions.A5
+
+end
 ```
 -/
 
@@ -322,6 +357,9 @@ end Math3.Solutions.A5
 ```
 import Mathlib.FieldTheory.AbelRuffini
 import Math3.Core
+
+section
+
 
 open Polynomial
 
@@ -338,9 +376,9 @@ def KummLeanX5Minus2 : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 open Polynomial
 
 namespace Math3.Solutions.A5
@@ -355,6 +393,8 @@ theorem kummLeanX5Minus2 : KummLeanX5Minus2 := by
   exact gal_X_pow_sub_C_isSolvable 5 2
 
 end Math3.Solutions.A5
+
+end
 ```
 -/
 
@@ -367,6 +407,9 @@ end Math3.Solutions.A5
 import Mathlib.GroupTheory.Solvable
 import Mathlib.SetTheory.Cardinal.Basic
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A5
 
@@ -381,9 +424,9 @@ def QuinLeanS5 : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A5
 
 open Math3.Exercises.A5
@@ -399,6 +442,8 @@ theorem quinLeanS5 : QuinLeanS5 := by
   exact_mod_cast hn
 
 end Math3.Solutions.A5
+
+end
 ```
 -/
 
@@ -413,6 +458,9 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.Tactic.NormNum
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A5
 
  
@@ -426,9 +474,9 @@ def CgalLeanCubicDisc : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A5
 
 open Math3.Exercises.A5
@@ -441,6 +489,8 @@ theorem cgalLeanCubicDisc : CgalLeanCubicDisc := by
   norm_num [Cubic.discr]
 
 end Math3.Solutions.A5
+
+end
 ```
 -/
 
@@ -452,6 +502,9 @@ end Math3.Solutions.A5
 ```
 import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A5
 
@@ -466,9 +519,9 @@ def AcloLean : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A5
 
 open Math3.Exercises.A5
@@ -481,6 +534,8 @@ theorem acloLean : AcloLean := by
   exact (liouville_liouvilleNumber (by norm_num)).transcendental
 
 end Math3.Solutions.A5
+
+end
 ```
 -/
 
@@ -492,6 +547,9 @@ end Math3.Solutions.A5
 ```
 import Mathlib.FieldTheory.Galois.Infinite
 import Math3.Core
+
+section
+
 
 universe u v
 
@@ -509,9 +567,9 @@ def IgalLean : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 universe u v
 
 namespace Math3.Solutions.A5
@@ -527,5 +585,7 @@ theorem igalLean : IgalLean.{u, v} := by
   rw [← InfiniteGalois.fixedField_fixingSubgroup L, h, InfiniteGalois.fixedField_fixingSubgroup M]
 
 end Math3.Solutions.A5
+
+end
 ```
 -/

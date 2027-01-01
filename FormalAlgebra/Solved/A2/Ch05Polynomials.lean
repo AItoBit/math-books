@@ -9,6 +9,9 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A2
 
  
@@ -23,9 +26,9 @@ def MinpLean : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Math3.Exercises.A2 Polynomial
@@ -42,3 +45,5 @@ theorem minpLean : MinpLean := by
   exact h
 
 end Math3.Solutions.A2
+
+end

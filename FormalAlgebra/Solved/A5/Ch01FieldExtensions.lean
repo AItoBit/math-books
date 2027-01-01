@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.FieldTheory.IntermediateField.Algebraic
 import Math3.Core
 
+section
+
+
 universe u
 
 namespace Math3.Exercises.A5
@@ -25,9 +28,9 @@ def FextLeanTower : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A5
@@ -43,3 +46,5 @@ theorem fextLeanTower : FextLeanTower.{u} := by
   rw [← Module.finrank_mul_finrank F K L, h1, h2]
 
 end Math3.Solutions.A5
+
+end

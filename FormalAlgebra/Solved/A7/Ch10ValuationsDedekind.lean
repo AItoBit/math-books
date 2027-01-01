@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.RingTheory.DedekindDomain.Basic
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A7
 
  
@@ -21,9 +24,9 @@ def DedeLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -37,3 +40,5 @@ theorem dedeLean : DedeLean := by
   exact IsPrincipalIdealRing.isDedekindDomain A
 
 end Math3.Solutions.A7
+
+end

@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.RingTheory.Ideal.Cotangent
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A7
 
 open IsLocalRing
@@ -24,9 +27,9 @@ def RlrLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -42,3 +45,5 @@ theorem rlrLean : RlrLean := by
   exact finrank_cotangentSpace_eq_zero_iff
 
 end Math3.Solutions.A7
+
+end

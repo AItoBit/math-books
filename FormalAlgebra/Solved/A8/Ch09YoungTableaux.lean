@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.Combinatorics.Young.YoungDiagram
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A8
 
  
@@ -21,9 +24,9 @@ def YtabLeanTranspose : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A8
 
 open Math3.Exercises.A8
@@ -37,3 +40,5 @@ theorem ytabLeanTranspose : YtabLeanTranspose := by
   rw [← YoungDiagram.transpose_transpose μ, h, YoungDiagram.transpose_transpose]
 
 end Math3.Solutions.A8
+
+end

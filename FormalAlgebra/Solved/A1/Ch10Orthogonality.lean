@@ -7,6 +7,9 @@ See licenses/Math3-Apache-2.0.txt.
 -/
 import Math3.A1.Ch10Orthogonality
 
+section
+
+
 open Matrix Module
 open scoped InnerProductSpace
 
@@ -47,9 +50,9 @@ def OrthGroup : Prop :=
 
 end Math3.Exercises.A1
 
+end
 
- 
-
+section
 open Matrix Module
 open scoped InnerProductSpace
 
@@ -98,3 +101,5 @@ theorem orthGroup : Math3.Exercises.A1.OrthGroup :=
     fun _ _ _ _ _ _ h₁ h₂ hp₁ hp₂ => isQR_unique h₁ h₂ hp₁ hp₂⟩
 
 end Math3.Solutions.A1
+
+end

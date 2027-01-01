@@ -9,6 +9,9 @@ import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Data.ZMod.Basic
 import Math3.Core
 
+section
+
+
 universe u
 
 namespace Math3.Exercises.A8
@@ -27,9 +30,9 @@ def ModrFrobeniusLean : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A8
@@ -46,3 +49,5 @@ theorem modrFrobeniusLean : ModrFrobeniusLean.{u} := by
   · rw [add_pow_char]
 
 end Math3.Solutions.A8
+
+end

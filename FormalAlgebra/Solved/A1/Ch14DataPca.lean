@@ -7,6 +7,9 @@ See licenses/Math3-Apache-2.0.txt.
 -/
 import Math3.A1.Ch14DataPca
 
+section
+
+
 open Matrix
 
 namespace Math3.Exercises.A1
@@ -43,9 +46,9 @@ def PcaTrace : Prop :=
 
 end Math3.Exercises.A1
 
+end
 
- 
-
+section
 open Matrix
 
 namespace Math3.Solutions.A1
@@ -96,3 +99,5 @@ theorem pcaTrace : Math3.Exercises.A1.PcaTrace := by
     rw [hS, Matrix.mul_assoc, trace_mul_comm, Matrix.mul_assoc, hQ', Matrix.mul_one]
 
 end Math3.Solutions.A1
+
+end

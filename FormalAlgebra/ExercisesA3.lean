@@ -15,6 +15,9 @@ Selected worked exercises from the Math 3.0 formal corpus by Duc-Tam Nguyen and 
 import Math3.A3.Ch01Symmetries
 import Mathlib.Tactic.Ring
 
+section
+
+
 namespace Math3.Exercises.A3
 
 open Math3.A3
@@ -63,9 +66,9 @@ def GrpDihedralReflections : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -124,6 +127,8 @@ theorem grpDihedralReflections : GrpDihedralReflections := by
     ring
 
 end Math3.Solutions.A3
+
+end
 ```
 -/
 
@@ -137,6 +142,9 @@ import Math3.A3.Ch02SubgroupsCosets
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.NumberTheory.Wilson
 import Mathlib.RingTheory.IntegralDomain
+
+section
+
 
 namespace Math3.Exercises.A3
 
@@ -193,9 +201,9 @@ def CosFiniteFieldCyclic : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -274,6 +282,8 @@ theorem cosFiniteFieldCyclic : CosFiniteFieldCyclic := by
   infer_instance
 
 end Math3.Solutions.A3
+
+end
 ```
 -/
 
@@ -285,6 +295,9 @@ end Math3.Solutions.A3
 ```
 import Math3.A3.Ch03HomomorphismsQuotients
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
+section
+
 
 namespace Math3.Exercises.A3
 
@@ -335,9 +348,9 @@ def HomAutCyclicProof : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -388,6 +401,8 @@ theorem homAutCyclicProof : HomAutCyclicProof :=
   aut_cyclic
 
 end Math3.Solutions.A3
+
+end
 ```
 -/
 
@@ -402,6 +417,9 @@ import Mathlib.GroupTheory.GroupAction.CardCommute
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Ring
+
+section
+
 
 namespace Math3.Exercises.A3
 
@@ -451,9 +469,9 @@ def ActCommutingProbability : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -507,6 +525,8 @@ theorem actCommutingProbability : ActCommutingProbability := fun G _ =>
   card_comm_eq_card_conjClasses_mul_card G
 
 end Math3.Solutions.A3
+
+end
 ```
 -/
 
@@ -519,6 +539,9 @@ end Math3.Solutions.A3
 import Math3.A3.Ch05Sylow
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum.Prime
+
+section
+
 
 namespace Math3.Exercises.A3
 
@@ -564,9 +587,9 @@ def SylPSubgroupNormalizer : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -640,6 +663,8 @@ theorem sylPSubgroupNormalizer : SylPSubgroupNormalizer := by
   exact h.le.trans inf_le_right
 
 end Math3.Solutions.A3
+
+end
 ```
 -/
 
@@ -652,6 +677,9 @@ end Math3.Solutions.A3
 import Mathlib.GroupTheory.Perm.Fin
 import Math3.A3.Ch06SymmetricAlternating
 import Mathlib.GroupTheory.Perm.Closure
+
+section
+
 
 namespace Math3.Exercises.A3
 
@@ -696,9 +724,9 @@ def AltCommutatorSn : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Equiv Equiv.Perm Math3.A3 Math3.Exercises.A3
@@ -737,6 +765,8 @@ theorem altCommutatorSn : AltCommutatorSn := by
   exact ⟨alternatingGroup.commutator_perm_eq h5, commutator_alternatingGroup_eq_self h5⟩
 
 end Math3.Solutions.A3
+
+end
 ```
 -/
 
@@ -747,6 +777,9 @@ end Math3.Solutions.A3
 
 ```
 import Math3.A3.Ch07Products
+
+section
+
 
 namespace Math3.Exercises.A3
 
@@ -785,9 +818,9 @@ def SdpCoprimeSplit : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -841,6 +874,8 @@ theorem sdpCoprimeSplit : SdpCoprimeSplit := by
     exact hsplit g
 
 end Math3.Solutions.A3
+
+end
 ```
 -/
 
@@ -852,6 +887,9 @@ end Math3.Solutions.A3
 ```
 import Math3.A3.Ch08AbelianGroups
 import Mathlib.GroupTheory.Nilpotent
+
+section
+
 
 namespace Math3.Exercises.A3
 
@@ -889,9 +927,9 @@ def FabExponentElement : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -922,6 +960,8 @@ theorem fabExponentElement : FabExponentElement :=
   fun _ _ g h hc => (Commute.all g h).orderOf_mul_eq_mul_orderOf_of_coprime hc
 
 end Math3.Solutions.A3
+
+end
 ```
 -/
 
@@ -932,6 +972,9 @@ end Math3.Solutions.A3
 
 ```
 import Math3.A3.Ch09CompositionSeries
+
+section
+
 
 namespace Math3.Exercises.A3
 
@@ -969,9 +1012,9 @@ def JhTwoMaximal : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -1033,6 +1076,8 @@ theorem jhTwoMaximal : JhTwoMaximal := by
     (QuotientGroup.quotientKerEquivOfSurjective (φ := f) hf)).symm⟩
 
 end Math3.Solutions.A3
+
+end
 ```
 -/
 
@@ -1043,6 +1088,9 @@ end Math3.Solutions.A3
 
 ```
 import Math3.A3.Ch10SolvableNilpotent
+
+section
+
 
 namespace Math3.Exercises.A3
 
@@ -1081,9 +1129,9 @@ def SolvEveryOrder : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -1115,6 +1163,8 @@ theorem solvEveryOrder : SolvEveryOrder := by
   exact ⟨H, hH⟩
 
 end Math3.Solutions.A3
+
+end
 ```
 -/
 
@@ -1125,6 +1175,9 @@ end Math3.Solutions.A3
 
 ```
 import Math3.A3.Ch11FreeGroups
+
+section
+
 
 namespace Math3.Exercises.A3
 
@@ -1161,9 +1214,9 @@ def PresAbelianizeFree : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -1197,6 +1250,8 @@ theorem presAbelianizeFree : PresAbelianizeFree := fun n =>
     (Finsupp.linearEquivFunOnFinite ℤ ℤ (Fin n)).toAddEquiv)⟩
 
 end Math3.Solutions.A3
+
+end
 ```
 -/
 
@@ -1208,6 +1263,9 @@ end Math3.Solutions.A3
 ```
 import Mathlib.GroupTheory.SemidirectProduct
 import Math3.A3.Ch12SmallGroups
+
+section
+
 
 namespace Math3.Exercises.A3
 
@@ -1307,9 +1365,9 @@ def ClsTwoP : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -1464,5 +1522,7 @@ theorem clsTwoP : ClsTwoP := by
   exact isCyclic_of_orderOf_eq_card (y * x) (by rw [hord, hG, mul_comm])
 
 end Math3.Solutions.A3
+
+end
 ```
 -/

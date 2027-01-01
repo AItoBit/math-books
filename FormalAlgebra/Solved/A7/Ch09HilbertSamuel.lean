@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.RingTheory.Polynomial.HilbertPoly
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A7
 
  
@@ -23,9 +26,9 @@ def HsamLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -39,3 +42,5 @@ theorem hsamLean : HsamLean := by
   exact Polynomial.existsUnique_hilbertPoly p d
 
 end Math3.Solutions.A7
+
+end

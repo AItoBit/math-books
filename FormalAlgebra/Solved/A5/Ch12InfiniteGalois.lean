@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.FieldTheory.Galois.Infinite
 import Math3.Core
 
+section
+
+
 universe u v
 
 namespace Math3.Exercises.A5
@@ -24,9 +27,9 @@ def IgalLean : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 universe u v
 
 namespace Math3.Solutions.A5
@@ -42,3 +45,5 @@ theorem igalLean : IgalLean.{u, v} := by
   rw [← InfiniteGalois.fixedField_fixingSubgroup L, h, InfiniteGalois.fixedField_fixingSubgroup M]
 
 end Math3.Solutions.A5
+
+end

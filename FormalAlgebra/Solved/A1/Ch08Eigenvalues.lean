@@ -7,6 +7,9 @@ See licenses/Math3-Apache-2.0.txt.
 -/
 import Math3.A1.Ch08Eigenvalues
 
+section
+
+
 open Matrix
 
 namespace Math3.Exercises.A1
@@ -43,9 +46,9 @@ def EigCayleyHamilton : Prop :=
 
 end Math3.Exercises.A1
 
+end
 
- 
-
+section
 open Matrix Finset Module
 
 namespace Math3.Solutions.A1
@@ -138,3 +141,5 @@ theorem eigCayleyHamilton : Math3.Exercises.A1.EigCayleyHamilton := by
     exact aeval_self_charpoly A
 
 end Math3.Solutions.A1
+
+end

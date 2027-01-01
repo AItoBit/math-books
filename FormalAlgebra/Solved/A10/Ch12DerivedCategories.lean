@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.Algebra.Homology.DerivedCategory.Basic
 import Math3.Core
 
+section
+
+
 universe u v w
 
 open CategoryTheory
@@ -26,9 +29,9 @@ def DcatLeanLocalization : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u v w
 
 open CategoryTheory
@@ -47,3 +50,5 @@ theorem dcatLeanLocalization : DcatLeanLocalization.{u, v, w} := by
   infer_instance
 
 end Math3.Solutions.A10
+
+end

@@ -9,6 +9,9 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Data.ZMod.Basic
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A10
 
  
@@ -22,9 +25,9 @@ def ExtoLean : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A10
 
 open Math3.Exercises.A10
@@ -41,3 +44,5 @@ theorem extoLean : ExtoLean := by
   rfl
 
 end Math3.Solutions.A10
+
+end

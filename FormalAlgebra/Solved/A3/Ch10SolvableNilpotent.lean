@@ -7,6 +7,9 @@ See licenses/Math3-Apache-2.0.txt.
 -/
 import Math3.A3.Ch10SolvableNilpotent
 
+section
+
+
 namespace Math3.Exercises.A3
 
 open Math3.A3
@@ -44,9 +47,9 @@ def SolvEveryOrder : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -78,3 +81,5 @@ theorem solvEveryOrder : SolvEveryOrder := by
   exact ⟨H, hH⟩
 
 end Math3.Solutions.A3
+
+end

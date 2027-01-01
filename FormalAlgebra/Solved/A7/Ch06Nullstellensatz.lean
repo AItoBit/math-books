@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.RingTheory.Nullstellensatz
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A7
 
 open MvPolynomial
@@ -24,9 +27,9 @@ def NlstLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -44,3 +47,5 @@ theorem nlstLean : NlstLean := by
   exact h
 
 end Math3.Solutions.A7
+
+end

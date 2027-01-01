@@ -11,6 +11,9 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Ring
 
+section
+
+
 namespace Math3.Exercises.A3
 
 open Math3.A3
@@ -59,9 +62,9 @@ def ActCommutingProbability : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -115,3 +118,5 @@ theorem actCommutingProbability : ActCommutingProbability := fun G _ =>
   card_comm_eq_card_conjClasses_mul_card G
 
 end Math3.Solutions.A3
+
+end

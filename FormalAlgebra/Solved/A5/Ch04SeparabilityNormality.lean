@@ -10,6 +10,9 @@ import Mathlib.FieldTheory.Separable
 import Mathlib.Tactic.NormNum
 import Math3.Core
 
+section
+
+
 open Polynomial
 
 namespace Math3.Exercises.A5
@@ -25,9 +28,9 @@ def SepnLeanSeparable : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 open Polynomial
 
 namespace Math3.Solutions.A5
@@ -42,3 +45,5 @@ theorem sepnLeanSeparable : SepnLeanSeparable := by
   exact separable_X_pow_sub_C (2 : ℚ) (by norm_num) (by norm_num)
 
 end Math3.Solutions.A5
+
+end

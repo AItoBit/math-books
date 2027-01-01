@@ -15,6 +15,9 @@ Selected worked exercises from the Math 3.0 formal corpus by Duc-Tam Nguyen and 
 import Mathlib.RepresentationTheory.Basic
 import Math3.Core
 
+section
+
+
 universe u
 
 namespace Math3.Exercises.A8
@@ -31,9 +34,9 @@ def RgalLeanInverse : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A8
@@ -49,6 +52,8 @@ theorem rgalLeanInverse : RgalLeanInverse.{u} := by
   rw [← map_mul, inv_mul_cancel, map_one]
 
 end Math3.Solutions.A8
+
+end
 ```
 -/
 
@@ -60,6 +65,9 @@ end Math3.Solutions.A8
 ```
 import Mathlib.RepresentationTheory.Maschke
 import Math3.Core
+
+section
+
 
 universe u
 
@@ -78,9 +86,9 @@ def MskLean : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A8
@@ -96,6 +104,8 @@ theorem mskLean : MskLean.{u} := by
   exact MonoidAlgebra.Submodule.exists_isCompl p
 
 end Math3.Solutions.A8
+
+end
 ```
 -/
 
@@ -107,6 +117,9 @@ end Math3.Solutions.A8
 ```
 import Mathlib.RepresentationTheory.Character
 import Math3.Core
+
+section
+
 
 universe u
 
@@ -125,9 +138,9 @@ def ChorLeanCharOne : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A8
@@ -143,6 +156,8 @@ theorem chorLeanCharOne : ChorLeanCharOne.{u} := by
   exact ρ.char_one
 
 end Math3.Solutions.A8
+
+end
 ```
 -/
 
@@ -154,6 +169,9 @@ end Math3.Solutions.A8
 ```
 import Mathlib.GroupTheory.GroupAction.CardCommute
 import Math3.Core
+
+section
+
 
 universe u
 
@@ -171,9 +189,9 @@ def CtabLeanCommuting : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A8
@@ -189,6 +207,8 @@ theorem ctabLeanCommuting : CtabLeanCommuting.{u} := by
   exact card_comm_eq_card_conjClasses_mul_card G
 
 end Math3.Solutions.A8
+
+end
 ```
 -/
 
@@ -200,6 +220,9 @@ end Math3.Solutions.A8
 ```
 import Mathlib.RepresentationTheory.Character
 import Math3.Core
+
+section
+
 
 universe u
 
@@ -219,9 +242,9 @@ def IndrLeanCharTensor : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A8
@@ -237,6 +260,8 @@ theorem indrLeanCharTensor : IndrLeanCharTensor.{u} := by
   rw [Representation.char_tensor, Pi.mul_apply]
 
 end Math3.Solutions.A8
+
+end
 ```
 -/
 
@@ -248,6 +273,9 @@ end Math3.Solutions.A8
 ```
 import Mathlib.GroupTheory.DoubleCoset
 import Math3.Core
+
+section
+
 
 universe u
 
@@ -265,9 +293,9 @@ def MckLeanDoubleCoset : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A8
@@ -283,6 +311,8 @@ theorem mckLeanDoubleCoset : MckLeanDoubleCoset.{u} := by
   exact DoubleCoset.mem_doubleCoset_self H K a
 
 end Math3.Solutions.A8
+
+end
 ```
 -/
 
@@ -294,6 +324,9 @@ end Math3.Solutions.A8
 ```
 import Mathlib.RepresentationTheory.Character
 import Math3.Core
+
+section
+
 
 universe u
 
@@ -312,9 +345,9 @@ def BpqLean : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A8
@@ -331,6 +364,8 @@ theorem bpqLean : BpqLean.{u} := by
     (ρ.isIntegral_character (g * h))
 
 end Math3.Solutions.A8
+
+end
 ```
 -/
 
@@ -342,6 +377,9 @@ end Math3.Solutions.A8
 ```
 import Mathlib.GroupTheory.Perm.Cycle.Type
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A8
 
@@ -356,9 +394,9 @@ def SymrLeanInverse : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A8
 
 open Math3.Exercises.A8
@@ -372,6 +410,8 @@ theorem symrLeanInverse : SymrLeanInverse := by
   exact Equiv.Perm.isConj_iff_cycleType_eq.mpr (Equiv.Perm.cycleType_inv σ).symm
 
 end Math3.Solutions.A8
+
+end
 ```
 -/
 
@@ -383,6 +423,9 @@ end Math3.Solutions.A8
 ```
 import Mathlib.Combinatorics.Young.YoungDiagram
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A8
 
@@ -397,9 +440,9 @@ def YtabLeanTranspose : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A8
 
 open Math3.Exercises.A8
@@ -413,6 +456,8 @@ theorem ytabLeanTranspose : YtabLeanTranspose := by
   rw [← YoungDiagram.transpose_transpose μ, h, YoungDiagram.transpose_transpose]
 
 end Math3.Solutions.A8
+
+end
 ```
 -/
 
@@ -424,6 +469,9 @@ end Math3.Solutions.A8
 ```
 import Mathlib.GroupTheory.SpecificGroups.Quaternion
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A8
 
@@ -440,9 +488,9 @@ def FsiLeanQuaternion : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A8
 
 open Math3.Exercises.A8
@@ -456,6 +504,8 @@ theorem fsiLeanQuaternion : FsiLeanQuaternion := by
   exact ⟨QuaternionGroup.orderOf_xa i, QuaternionGroup.xa_sq i⟩
 
 end Math3.Solutions.A8
+
+end
 ```
 -/
 
@@ -468,6 +518,9 @@ end Math3.Solutions.A8
 import Mathlib.Algebra.CharP.Lemmas
 import Mathlib.Data.ZMod.Basic
 import Math3.Core
+
+section
+
 
 universe u
 
@@ -487,9 +540,9 @@ def ModrFrobeniusLean : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A8
@@ -506,5 +559,7 @@ theorem modrFrobeniusLean : ModrFrobeniusLean.{u} := by
   · rw [add_pow_char]
 
 end Math3.Solutions.A8
+
+end
 ```
 -/

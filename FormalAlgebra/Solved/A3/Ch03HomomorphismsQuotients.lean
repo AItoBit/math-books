@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Math3.A3.Ch03HomomorphismsQuotients
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 
+section
+
+
 namespace Math3.Exercises.A3
 
 open Math3.A3
@@ -57,9 +60,9 @@ def HomAutCyclicProof : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -110,3 +113,5 @@ theorem homAutCyclicProof : HomAutCyclicProof :=
   aut_cyclic
 
 end Math3.Solutions.A3
+
+end

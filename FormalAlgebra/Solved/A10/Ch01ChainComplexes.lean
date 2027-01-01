@@ -9,6 +9,9 @@ import Mathlib.Algebra.Homology.Homotopy
 import Mathlib.Algebra.Homology.ShortComplex.Abelian
 import Math3.Core
 
+section
+
+
 universe u v
 
 open CategoryTheory
@@ -27,9 +30,9 @@ def ChcxLeanHomotopy : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u v
 
 open CategoryTheory
@@ -47,3 +50,5 @@ theorem chcxLeanHomotopy : ChcxLeanHomotopy.{u, v} := by
   exact h.homologyMap_eq i
 
 end Math3.Solutions.A10
+
+end

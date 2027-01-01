@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.RingTheory.HopkinsLevitzki
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A7
 
  
@@ -21,9 +24,9 @@ def NartLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -37,3 +40,5 @@ theorem nartLean : NartLean := by
   exact isArtinianRing_iff_isNoetherianRing_krullDimLE_zero
 
 end Math3.Solutions.A7
+
+end

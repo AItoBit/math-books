@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.CategoryTheory.Functor.Derived.RightDerived
 import Math3.Core
 
+section
+
+
 universe u v
 
 open CategoryTheory
@@ -28,9 +31,9 @@ def TdrfLean : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u v
 
 open CategoryTheory
@@ -48,3 +51,5 @@ theorem tdrfLean : TdrfLean.{u, v} := by
   exact ⟨Functor.rightDerivedUnique RF RF' α β W⟩
 
 end Math3.Solutions.A10
+
+end

@@ -9,6 +9,9 @@ import Mathlib.Basic.Real.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A2
 
  
@@ -26,9 +29,9 @@ def InvLeanKernel (K V : Type*) [Field K] [AddCommGroup V] [Module K V] : Prop :
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Math3.Exercises.A2
@@ -65,3 +68,5 @@ theorem invLeanKernel (K V : Type*) [Field K] [AddCommGroup V] [Module K V] :
   exact ⟨S, T, fun hc => key (invLeanKernel_commute S T hc).1, key⟩
 
 end Math3.Solutions.A2
+
+end

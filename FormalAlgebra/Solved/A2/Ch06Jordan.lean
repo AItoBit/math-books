@@ -9,6 +9,9 @@ import Mathlib.Algebra.Field.Rat
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A2
 
  
@@ -26,9 +29,9 @@ def JorLean : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Math3.Exercises.A2
@@ -50,3 +53,5 @@ theorem jorLean : JorLean := by
     simp at this
 
 end Math3.Solutions.A2
+
+end

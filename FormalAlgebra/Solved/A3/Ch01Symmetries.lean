@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Math3.A3.Ch01Symmetries
 import Mathlib.Tactic.Ring
 
+section
+
+
 namespace Math3.Exercises.A3
 
 open Math3.A3
@@ -56,9 +59,9 @@ def GrpDihedralReflections : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -117,3 +120,5 @@ theorem grpDihedralReflections : GrpDihedralReflections := by
     ring
 
 end Math3.Solutions.A3
+
+end

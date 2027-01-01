@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A7
 
  
@@ -22,9 +25,9 @@ def KpitLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -38,3 +41,5 @@ theorem kpitLean : KpitLean := by
   exact Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes _ p hp
 
 end Math3.Solutions.A7
+
+end

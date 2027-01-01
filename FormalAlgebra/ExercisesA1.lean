@@ -14,6 +14,9 @@ Selected worked exercises from the Math 3.0 formal corpus by Duc-Tam Nguyen and 
 ```
 import Math3.A1.Ch08Eigenvalues
 
+section
+
+
 open Matrix
 
 namespace Math3.Exercises.A1
@@ -50,9 +53,9 @@ def EigCayleyHamilton : Prop :=
 
 end Math3.Exercises.A1
 
+end
 
- 
-
+section
 open Matrix Finset Module
 
 namespace Math3.Solutions.A1
@@ -145,6 +148,8 @@ theorem eigCayleyHamilton : Math3.Exercises.A1.EigCayleyHamilton := by
     exact aeval_self_charpoly A
 
 end Math3.Solutions.A1
+
+end
 ```
 -/
 
@@ -155,6 +160,9 @@ end Math3.Solutions.A1
 
 ```
 import Math3.A1.Ch09MarkovGraphsOdes
+
+section
+
 
 open Matrix
 
@@ -188,9 +196,9 @@ def DynExpSum : Prop :=
 
 end Math3.Exercises.A1
 
+end
 
- 
-
+section
 open Matrix Finset
 
 namespace Math3.Solutions.A1
@@ -260,6 +268,8 @@ theorem dynExpSum : Math3.Exercises.A1.DynExpSum := by
     exact Matrix.exp_add_of_commute _ _ h
 
 end Math3.Solutions.A1
+
+end
 ```
 -/
 
@@ -270,6 +280,9 @@ end Math3.Solutions.A1
 
 ```
 import Math3.A1.Ch10Orthogonality
+
+section
+
 
 open Matrix Module
 open scoped InnerProductSpace
@@ -311,9 +324,9 @@ def OrthGroup : Prop :=
 
 end Math3.Exercises.A1
 
+end
 
- 
-
+section
 open Matrix Module
 open scoped InnerProductSpace
 
@@ -362,6 +375,8 @@ theorem orthGroup : Math3.Exercises.A1.OrthGroup :=
     fun _ _ _ _ _ _ h₁ h₂ hp₁ hp₂ => isQR_unique h₁ h₂ hp₁ hp₂⟩
 
 end Math3.Solutions.A1
+
+end
 ```
 -/
 
@@ -372,6 +387,9 @@ end Math3.Solutions.A1
 
 ```
 import Math3.A1.Ch11LeastSquares
+
+section
+
 
 open Matrix
 
@@ -405,9 +423,9 @@ def LsqAtaProof : Prop :=
 
 end Math3.Exercises.A1
 
+end
 
- 
-
+section
 open Matrix
 
 namespace Math3.Solutions.A1
@@ -444,6 +462,8 @@ theorem lsqAtaProof : Math3.Exercises.A1.LsqAtaProof := by
   exact ((mem_columnSpace_iff _ _).1).mp hb
 
 end Math3.Solutions.A1
+
+end
 ```
 -/
 
@@ -454,6 +474,9 @@ end Math3.Solutions.A1
 
 ```
 import Math3.A1.Ch12Symmetric
+
+section
+
 
 open Matrix
 
@@ -490,9 +513,9 @@ def SymSumPd : Prop :=
 
 end Math3.Exercises.A1
 
+end
 
- 
-
+section
 open Matrix
 
 namespace Math3.Solutions.A1
@@ -587,6 +610,8 @@ theorem symSumPd : Math3.Exercises.A1.SymSumPd := by
     norm_num [transpose_apply] at this
 
 end Math3.Solutions.A1
+
+end
 ```
 -/
 
@@ -597,6 +622,9 @@ end Math3.Solutions.A1
 
 ```
 import Math3.A1.Ch13Svd
+
+section
+
 
 open Matrix
 
@@ -629,9 +657,9 @@ def SvdNormSigma : Prop :=
 
 end Math3.Exercises.A1
 
+end
 
- 
-
+section
 open Matrix
 
 namespace Math3.Solutions.A1
@@ -660,6 +688,8 @@ theorem svdNormSigma : Math3.Exercises.A1.SvdNormSigma := by
   rw [(norm_sigma A).2.1, Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg _)]
 
 end Math3.Solutions.A1
+
+end
 ```
 -/
 
@@ -670,6 +700,9 @@ end Math3.Solutions.A1
 
 ```
 import Math3.A1.Ch14DataPca
+
+section
+
 
 open Matrix
 
@@ -707,9 +740,9 @@ def PcaTrace : Prop :=
 
 end Math3.Exercises.A1
 
+end
 
- 
-
+section
 open Matrix
 
 namespace Math3.Solutions.A1
@@ -760,5 +793,7 @@ theorem pcaTrace : Math3.Exercises.A1.PcaTrace := by
     rw [hS, Matrix.mul_assoc, trace_mul_comm, Matrix.mul_assoc, hQ', Matrix.mul_one]
 
 end Math3.Solutions.A1
+
+end
 ```
 -/

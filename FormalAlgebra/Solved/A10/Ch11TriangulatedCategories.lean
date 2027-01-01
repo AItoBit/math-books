@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.CategoryTheory.Triangulated.Pretriangulated
 import Math3.Core
 
+section
+
+
 universe u v
 
 open CategoryTheory Limits Pretriangulated
@@ -27,9 +30,9 @@ def TriaLean : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u v
 
 open CategoryTheory Limits Pretriangulated
@@ -50,3 +53,5 @@ theorem triaLean : TriaLean.{u, v} := by
   exact hc.symm.trans zero_comp
 
 end Math3.Solutions.A10
+
+end

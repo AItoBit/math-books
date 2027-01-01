@@ -9,6 +9,9 @@ import Mathlib.GroupTheory.Perm.Fin
 import Math3.A3.Ch06SymmetricAlternating
 import Mathlib.GroupTheory.Perm.Closure
 
+section
+
+
 namespace Math3.Exercises.A3
 
 open Equiv Equiv.Perm Math3.A3
@@ -52,9 +55,9 @@ def AltCommutatorSn : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Equiv Equiv.Perm Math3.A3 Math3.Exercises.A3
@@ -93,3 +96,5 @@ theorem altCommutatorSn : AltCommutatorSn := by
   exact ⟨alternatingGroup.commutator_perm_eq h5, commutator_alternatingGroup_eq_self h5⟩
 
 end Math3.Solutions.A3
+
+end

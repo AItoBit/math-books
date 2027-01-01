@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.NumberTheory.Transcendental.Liouville.LiouvilleNumber
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A5
 
  
@@ -21,9 +24,9 @@ def AcloLean : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A5
 
 open Math3.Exercises.A5
@@ -36,3 +39,5 @@ theorem acloLean : AcloLean := by
   exact (liouville_liouvilleNumber (by norm_num)).transcendental
 
 end Math3.Solutions.A5
+
+end

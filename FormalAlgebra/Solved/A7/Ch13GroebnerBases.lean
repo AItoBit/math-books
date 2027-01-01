@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.RingTheory.MvPolynomial.Groebner
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A7
 
 open scoped MonomialOrder
@@ -30,9 +33,9 @@ def GrobLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -51,3 +54,5 @@ theorem grobLean : GrobLean := by
   simp [smul_eq_mul]
 
 end Math3.Solutions.A7
+
+end

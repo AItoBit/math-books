@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.Algebra.Homology.HomotopyCategory.Acyclic
 import Math3.Core
 
+section
+
+
 universe u v
 
 open CategoryTheory
@@ -26,9 +29,9 @@ def LexhLeanCone : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u v
 
 open CategoryTheory
@@ -51,3 +54,5 @@ theorem lexhLeanCone : LexhLeanCone.{u, v} := by
     ((HomotopyCategory.quotient_obj_mem_subcategoryAcyclic_iff_acyclic _).2 h)
 
 end Math3.Solutions.A10
+
+end

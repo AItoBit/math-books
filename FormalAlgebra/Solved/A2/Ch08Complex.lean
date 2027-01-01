@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A2
 
 open scoped InnerProductSpace
@@ -34,9 +37,9 @@ def CipKernelRange : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open scoped InnerProductSpace
@@ -65,3 +68,5 @@ theorem cipKernelRange : CipKernelRange := by
     rw [h, map_zero]
 
 end Math3.Solutions.A2
+
+end

@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.RepresentationTheory.Basic
 import Math3.Core
 
+section
+
+
 universe u
 
 namespace Math3.Exercises.A8
@@ -24,9 +27,9 @@ def RgalLeanInverse : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A8
@@ -42,3 +45,5 @@ theorem rgalLeanInverse : RgalLeanInverse.{u} := by
   rw [← map_mul, inv_mul_cancel, map_one]
 
 end Math3.Solutions.A8
+
+end

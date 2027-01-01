@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.GroupTheory.GroupAction.CardCommute
 import Math3.Core
 
+section
+
+
 universe u
 
 namespace Math3.Exercises.A8
@@ -24,9 +27,9 @@ def CtabLeanCommuting : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A8
@@ -42,3 +45,5 @@ theorem ctabLeanCommuting : CtabLeanCommuting.{u} := by
   exact card_comm_eq_card_conjClasses_mul_card G
 
 end Math3.Solutions.A8
+
+end

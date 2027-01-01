@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A2
 
  
@@ -23,9 +26,9 @@ def SpecNormalPoly : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open scoped ComplexConjugate
@@ -44,3 +47,5 @@ theorem specNormalPoly : SpecNormalPoly := by
   module
 
 end Math3.Solutions.A2
+
+end

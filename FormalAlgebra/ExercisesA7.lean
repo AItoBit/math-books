@@ -15,6 +15,9 @@ Selected worked exercises from the Math 3.0 formal corpus by Duc-Tam Nguyen and 
 import Mathlib.RingTheory.Nilpotent.Lemmas
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A7
 
  
@@ -28,9 +31,9 @@ def PrspLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -44,6 +47,8 @@ theorem prspLean : PrspLean := by
   exact nilradical_eq_sInf R
 
 end Math3.Solutions.A7
+
+end
 ```
 -/
 
@@ -55,6 +60,9 @@ end Math3.Solutions.A7
 ```
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A7
 
@@ -69,9 +77,9 @@ def LclzLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -85,6 +93,8 @@ theorem lclzLean : LclzLean := by
   infer_instance
 
 end Math3.Solutions.A7
+
+end
 ```
 -/
 
@@ -96,6 +106,9 @@ end Math3.Solutions.A7
 ```
 import Mathlib.RingTheory.HopkinsLevitzki
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A7
 
@@ -110,9 +123,9 @@ def NartLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -126,6 +139,8 @@ theorem nartLean : NartLean := by
   exact isArtinianRing_iff_isNoetherianRing_krullDimLE_zero
 
 end Math3.Solutions.A7
+
+end
 ```
 -/
 
@@ -137,6 +152,9 @@ end Math3.Solutions.A7
 ```
 import Mathlib.RingTheory.Ideal.IsPrimary
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A7
 
@@ -151,9 +169,9 @@ def PdecLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -167,6 +185,8 @@ theorem pdecLean : PdecLean := by
   exact Ideal.isPrime_radical hI
 
 end Math3.Solutions.A7
+
+end
 ```
 -/
 
@@ -178,6 +198,9 @@ end Math3.Solutions.A7
 ```
 import Mathlib.RingTheory.Polynomial.RationalRoot
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A7
 
@@ -192,9 +215,9 @@ def IntxLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -208,6 +231,8 @@ theorem intxLean : IntxLean := by
   exact UniqueFactorizationMonoid.instIsIntegrallyClosed
 
 end Math3.Solutions.A7
+
+end
 ```
 -/
 
@@ -219,6 +244,9 @@ end Math3.Solutions.A7
 ```
 import Mathlib.RingTheory.Nullstellensatz
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A7
 
@@ -236,9 +264,9 @@ def NlstLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -256,6 +284,8 @@ theorem nlstLean : NlstLean := by
   exact h
 
 end Math3.Solutions.A7
+
+end
 ```
 -/
 
@@ -267,6 +297,9 @@ end Math3.Solutions.A7
 ```
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A7
 
@@ -282,9 +315,9 @@ def KpitLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -298,6 +331,8 @@ theorem kpitLean : KpitLean := by
   exact Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes _ p hp
 
 end Math3.Solutions.A7
+
+end
 ```
 -/
 
@@ -309,6 +344,9 @@ end Math3.Solutions.A7
 ```
 import Mathlib.RingTheory.Filtration
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A7
 
@@ -324,9 +362,9 @@ def AcmpLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -340,6 +378,8 @@ theorem acmpLean : AcmpLean := by
   exact I.iInf_pow_eq_bot_of_isLocalRing h
 
 end Math3.Solutions.A7
+
+end
 ```
 -/
 
@@ -351,6 +391,9 @@ end Math3.Solutions.A7
 ```
 import Mathlib.RingTheory.Polynomial.HilbertPoly
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A7
 
@@ -367,9 +410,9 @@ def HsamLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -383,6 +426,8 @@ theorem hsamLean : HsamLean := by
   exact Polynomial.existsUnique_hilbertPoly p d
 
 end Math3.Solutions.A7
+
+end
 ```
 -/
 
@@ -394,6 +439,9 @@ end Math3.Solutions.A7
 ```
 import Mathlib.RingTheory.DedekindDomain.Basic
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A7
 
@@ -408,9 +456,9 @@ def DedeLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -424,6 +472,8 @@ theorem dedeLean : DedeLean := by
   exact IsPrincipalIdealRing.isDedekindDomain A
 
 end Math3.Solutions.A7
+
+end
 ```
 -/
 
@@ -435,6 +485,9 @@ end Math3.Solutions.A7
 ```
 import Mathlib.RingTheory.Ideal.Cotangent
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A7
 
@@ -452,9 +505,9 @@ def RlrLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -470,6 +523,8 @@ theorem rlrLean : RlrLean := by
   exact finrank_cotangentSpace_eq_zero_iff
 
 end Math3.Solutions.A7
+
+end
 ```
 -/
 
@@ -481,6 +536,9 @@ end Math3.Solutions.A7
 ```
 import Mathlib.RingTheory.LocalRing.Module
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A7
 
@@ -496,9 +554,9 @@ def FltLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -512,6 +570,8 @@ theorem fltLean : FltLean := by
   exact Module.free_of_flat_of_isLocalRing
 
 end Math3.Solutions.A7
+
+end
 ```
 -/
 
@@ -523,6 +583,9 @@ end Math3.Solutions.A7
 ```
 import Mathlib.RingTheory.MvPolynomial.Groebner
 import Math3.Core
+
+section
+
 
 namespace Math3.Exercises.A7
 
@@ -546,9 +609,9 @@ def GrobLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -567,5 +630,7 @@ theorem grobLean : GrobLean := by
   simp [smul_eq_mul]
 
 end Math3.Solutions.A7
+
+end
 ```
 -/

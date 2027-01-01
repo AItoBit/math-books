@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.CategoryTheory.Abelian.RightDerived
 import Math3.Core
 
+section
+
+
 universe u v
 
 open CategoryTheory
@@ -27,9 +30,9 @@ def DrvfLeanZero : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u v
 
 open CategoryTheory
@@ -47,3 +50,5 @@ theorem drvfLeanZero : DrvfLeanZero.{u, v} := by
   exact ⟨F.rightDerivedZeroIsoSelf⟩
 
 end Math3.Solutions.A10
+
+end

@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.FieldTheory.Galois.Basic
 import Math3.Core
 
+section
+
+
 universe u
 
 namespace Math3.Exercises.A5
@@ -24,9 +27,9 @@ def FtgtLeanCardAut : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A5
@@ -42,3 +45,5 @@ theorem ftgtLeanCardAut : FtgtLeanCardAut.{u} := by
   rw [IsGalois.card_aut_eq_finrank, h]
 
 end Math3.Solutions.A5
+
+end

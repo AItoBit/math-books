@@ -10,6 +10,9 @@ import Mathlib.GroupTheory.Perm.Cycle.Type
 import Mathlib.NumberTheory.Wilson
 import Mathlib.RingTheory.IntegralDomain
 
+section
+
+
 namespace Math3.Exercises.A3
 
 open Math3.A3
@@ -65,9 +68,9 @@ def CosFiniteFieldCyclic : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -146,3 +149,5 @@ theorem cosFiniteFieldCyclic : CosFiniteFieldCyclic := by
   infer_instance
 
 end Math3.Solutions.A3
+
+end

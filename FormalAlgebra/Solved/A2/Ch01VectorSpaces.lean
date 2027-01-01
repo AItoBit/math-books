@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.Data.ZMod.Basic
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A2
 
  
@@ -22,9 +25,9 @@ def FldLeanZmod5 : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Math3.Exercises.A2
@@ -37,3 +40,5 @@ theorem fldLeanZmod5 : FldLeanZmod5 := by
   decide
 
 end Math3.Solutions.A2
+
+end

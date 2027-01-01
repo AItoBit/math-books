@@ -7,6 +7,9 @@ See licenses/Math3-Apache-2.0.txt.
 -/
 import Math3.A3.Ch07Products
 
+section
+
+
 namespace Math3.Exercises.A3
 
 open Math3.A3
@@ -44,9 +47,9 @@ def SdpCoprimeSplit : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -100,3 +103,5 @@ theorem sdpCoprimeSplit : SdpCoprimeSplit := by
     exact hsplit g
 
 end Math3.Solutions.A3
+
+end

@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
 import Math3.Core
 
+section
+
+
 universe u
 
 open CategoryTheory Limits groupCohomology
@@ -26,9 +29,9 @@ def GrssLeanRestriction : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u
 
 open CategoryTheory Limits groupCohomology
@@ -46,3 +49,5 @@ theorem grssLeanRestriction : GrssLeanRestriction.{u} := by
   exact (H1InfRes_exact A S).mono_g (h.eq_of_src _ _)
 
 end Math3.Solutions.A10
+
+end

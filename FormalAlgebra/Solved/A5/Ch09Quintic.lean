@@ -9,6 +9,9 @@ import Mathlib.GroupTheory.Solvable
 import Mathlib.SetTheory.Cardinal.Basic
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A5
 
  
@@ -22,9 +25,9 @@ def QuinLeanS5 : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A5
 
 open Math3.Exercises.A5
@@ -40,3 +43,5 @@ theorem quinLeanS5 : QuinLeanS5 := by
   exact_mod_cast hn
 
 end Math3.Solutions.A5
+
+end

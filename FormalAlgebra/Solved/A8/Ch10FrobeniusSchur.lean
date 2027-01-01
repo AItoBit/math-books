@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.GroupTheory.SpecificGroups.Quaternion
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A8
 
  
@@ -23,9 +26,9 @@ def FsiLeanQuaternion : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A8
 
 open Math3.Exercises.A8
@@ -39,3 +42,5 @@ theorem fsiLeanQuaternion : FsiLeanQuaternion := by
   exact ⟨QuaternionGroup.orderOf_xa i, QuaternionGroup.xa_sq i⟩
 
 end Math3.Solutions.A8
+
+end

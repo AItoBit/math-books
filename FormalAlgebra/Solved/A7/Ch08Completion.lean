@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.RingTheory.Filtration
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A7
 
  
@@ -22,9 +25,9 @@ def AcmpLean : Prop :=
 
 end Math3.Exercises.A7
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A7
 
 open Math3.Exercises.A7
@@ -38,3 +41,5 @@ theorem acmpLean : AcmpLean := by
   exact I.iInf_pow_eq_bot_of_isLocalRing h
 
 end Math3.Solutions.A7
+
+end

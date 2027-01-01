@@ -9,6 +9,9 @@ import Math3.A3.Ch05Sylow
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum.Prime
 
+section
+
+
 namespace Math3.Exercises.A3
 
 open Math3.A3
@@ -53,9 +56,9 @@ def SylPSubgroupNormalizer : Prop :=
 
 end Math3.Exercises.A3
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A3
 
 open Math3.A3 Math3.Exercises.A3
@@ -129,3 +132,5 @@ theorem sylPSubgroupNormalizer : SylPSubgroupNormalizer := by
   exact h.le.trans inf_le_right
 
 end Math3.Solutions.A3
+
+end

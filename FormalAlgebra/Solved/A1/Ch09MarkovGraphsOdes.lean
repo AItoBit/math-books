@@ -7,6 +7,9 @@ See licenses/Math3-Apache-2.0.txt.
 -/
 import Math3.A1.Ch09MarkovGraphsOdes
 
+section
+
+
 open Matrix
 
 namespace Math3.Exercises.A1
@@ -39,9 +42,9 @@ def DynExpSum : Prop :=
 
 end Math3.Exercises.A1
 
+end
 
- 
-
+section
 open Matrix Finset
 
 namespace Math3.Solutions.A1
@@ -111,3 +114,5 @@ theorem dynExpSum : Math3.Exercises.A1.DynExpSum := by
     exact Matrix.exp_add_of_commute _ _ h
 
 end Math3.Solutions.A1
+
+end

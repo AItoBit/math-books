@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.RingTheory.Algebraic.Integral
 import Math3.Core
 
+section
+
+
 universe u
 
 namespace Math3.Exercises.A5
@@ -24,9 +27,9 @@ def SplfLeanAlgebraic : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A5
@@ -42,3 +45,5 @@ theorem splfLeanAlgebraic : SplfLeanAlgebraic.{u} := by
   exact Algebra.IsAlgebraic.of_finite K L
 
 end Math3.Solutions.A5
+
+end

@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A5
 
  
@@ -21,9 +24,9 @@ def CyclLeanPhi12 : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A5
 
 open Math3.Exercises.A5
@@ -37,3 +40,5 @@ theorem cyclLeanPhi12 : CyclLeanPhi12 := by
   decide
 
 end Math3.Solutions.A5
+
+end

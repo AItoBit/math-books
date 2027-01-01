@@ -7,6 +7,9 @@ See licenses/Math3-Apache-2.0.txt.
 -/
 import Math3.A1.Ch13Svd
 
+section
+
+
 open Matrix
 
 namespace Math3.Exercises.A1
@@ -38,9 +41,9 @@ def SvdNormSigma : Prop :=
 
 end Math3.Exercises.A1
 
+end
 
- 
-
+section
 open Matrix
 
 namespace Math3.Solutions.A1
@@ -69,3 +72,5 @@ theorem svdNormSigma : Math3.Exercises.A1.SvdNormSigma := by
   rw [(norm_sigma A).2.1, Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg _)]
 
 end Math3.Solutions.A1
+
+end

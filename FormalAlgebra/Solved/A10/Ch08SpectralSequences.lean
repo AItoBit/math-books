@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.Algebra.Homology.SpectralSequence.Basic
 import Math3.Core
 
+section
+
+
 universe u v
 
 open CategoryTheory Limits
@@ -27,9 +30,9 @@ def SpsqLeanRow : Prop :=
 
 end Math3.Exercises.A10
 
+end
 
- 
-
+section
 universe u v
 
 open CategoryTheory Limits
@@ -53,3 +56,5 @@ theorem spsqLeanRow : SpsqLeanRow.{u, v} := by
   · exact (h _ h1).eq_of_src _ _
 
 end Math3.Solutions.A10
+
+end

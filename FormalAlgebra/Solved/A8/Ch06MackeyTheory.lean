@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.GroupTheory.DoubleCoset
 import Math3.Core
 
+section
+
+
 universe u
 
 namespace Math3.Exercises.A8
@@ -24,9 +27,9 @@ def MckLeanDoubleCoset : Prop :=
 
 end Math3.Exercises.A8
 
+end
 
- 
-
+section
 universe u
 
 namespace Math3.Solutions.A8
@@ -42,3 +45,5 @@ theorem mckLeanDoubleCoset : MckLeanDoubleCoset.{u} := by
   exact DoubleCoset.mem_doubleCoset_self H K a
 
 end Math3.Solutions.A8
+
+end

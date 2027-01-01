@@ -8,6 +8,9 @@ See licenses/Math3-Apache-2.0.txt.
 import Mathlib.FieldTheory.AbelRuffini
 import Math3.Core
 
+section
+
+
 open Polynomial
 
 namespace Math3.Exercises.A5
@@ -23,9 +26,9 @@ def KummLeanX5Minus2 : Prop :=
 
 end Math3.Exercises.A5
 
+end
 
- 
-
+section
 open Polynomial
 
 namespace Math3.Solutions.A5
@@ -40,3 +43,5 @@ theorem kummLeanX5Minus2 : KummLeanX5Minus2 := by
   exact gal_X_pow_sub_C_isSolvable 5 2
 
 end Math3.Solutions.A5
+
+end

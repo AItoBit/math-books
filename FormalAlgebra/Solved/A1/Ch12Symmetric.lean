@@ -7,6 +7,9 @@ See licenses/Math3-Apache-2.0.txt.
 -/
 import Math3.A1.Ch12Symmetric
 
+section
+
+
 open Matrix
 
 namespace Math3.Exercises.A1
@@ -42,9 +45,9 @@ def SymSumPd : Prop :=
 
 end Math3.Exercises.A1
 
+end
 
- 
-
+section
 open Matrix
 
 namespace Math3.Solutions.A1
@@ -139,3 +142,5 @@ theorem symSumPd : Math3.Exercises.A1.SymSumPd := by
     norm_num [transpose_apply] at this
 
 end Math3.Solutions.A1
+
+end

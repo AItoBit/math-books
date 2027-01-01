@@ -11,6 +11,9 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import Mathlib.LinearAlgebra.Isomorphisms
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A2
 
  
@@ -29,9 +32,9 @@ def QuoLeanFirstIso (K V W : Type*) [Field K] [AddCommGroup V] [Module K V] [Add
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open Math3.Exercises.A2
@@ -47,3 +50,5 @@ theorem quoLeanFirstIso (K V W : Type*) [Field K] [AddCommGroup V] [Module K V]
       exact Submodule.finrank_quotient_add_finrank U⟩
 
 end Math3.Solutions.A2
+
+end

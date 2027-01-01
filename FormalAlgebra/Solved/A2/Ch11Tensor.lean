@@ -10,6 +10,9 @@ import Mathlib.LinearAlgebra.Matrix.Kronecker
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Math3.Core
 
+section
+
+
 namespace Math3.Exercises.A2
 
 open scoped TensorProduct Kronecker
@@ -35,9 +38,9 @@ def TpLeanTrace : Prop :=
 
 end Math3.Exercises.A2
 
+end
 
- 
-
+section
 namespace Math3.Solutions.A2
 
 open scoped TensorProduct Kronecker
@@ -59,3 +62,5 @@ theorem tpLeanTrace : TpLeanTrace := by
     Finset.sum_mul_sum]
 
 end Math3.Solutions.A2
+
+end

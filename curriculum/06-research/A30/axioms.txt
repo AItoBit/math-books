@@ -1,0 +1,11 @@
+Checked declarations: 9
+Source SHA256: 185f93f8226ffe88a412828cf834f04df8092aa8adfe1835c7f8fcb51897f7a2
+'A30.exchange_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A30.exchange_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A30.exchange_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A30.exchange_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A30.exchange_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A30.exchange_comm' depends on axioms: [propext, Quot.sound]
+'A30.exchange_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A30.example_exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A30.example_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]

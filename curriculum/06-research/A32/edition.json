@@ -1,0 +1,14 @@
+{
+  "code": "A32",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 5,
+  "sha256": {
+    "A32.lean": "6a7df63054d7c3292d80ff98b1254e833b26f861af32869f635db357a8985536",
+    "A32.pdf": "927300a1e99228c865699d08778aea3e379e5a72b78af91da56aa74073f02783",
+    "A32.epub": "16a5930b24cac8979de1cc64c44241605ef97227230cda0743df69247f394d79",
+    "A32.html": "dca43b9a36e690a5217f28c1eb08b1438b125cc54ad6d35e05ba750cf19ef91b"
+  }
+}

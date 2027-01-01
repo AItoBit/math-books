@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Tropical Geometry</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Tropical Geometry</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#tropical-geometry" id="toc-tropical-geometry">Tropical
+Geometry</a></li>
+<li><a href="#two-terms" id="toc-two-terms">1. Two terms</a></li>
+<li><a href="#translation" id="toc-translation">2. Translation</a></li>
+<li><a href="#monotonicity-and-scaling" id="toc-monotonicity-and-scaling">3. Monotonicity and scaling</a></li>
+<li><a href="#the-tie-locus" id="toc-the-tie-locus">4. The tie
+locus</a></li>
+<li><a href="#scope" id="toc-scope">5. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Algebra.Order.Ring.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace G39</code></pre>
+<h1 id="tropical-geometry">Tropical Geometry</h1>
+<p>A study edition on min-plus arithmetic, 2026</p>
+<p>Tropical geometry replaces ordinary addition and multiplication with
+minimum and addition in a basic model. The resulting piecewise-linear
+expressions encode tropical polynomials. This edition develops
+elementary identities for two-term expressions over the integers.</p>
+<h1 id="two-terms">1. Two terms</h1>
+<p>A tropical linear expression in two variables is the minimum of two
+affine expressions. A tie occurs when both attain the minimum.</p>
+<p>Exercise 1. Characterize ties and establish the bounds.</p>
+<pre class="lean"><code>def value (a b x y : ℤ) : ℤ := min (a+x) (b+y)
+
+def Tie (a b x y : ℤ) : Prop := a+x = b+y
+
+theorem value_left (a b x y : ℤ) (h : a+x ≤ b+y) :
+    value a b x y = a+x := min_eq_left h
+
+theorem value_right (a b x y : ℤ) (h : b+y ≤ a+x) :
+    value a b x y = b+y := min_eq_right h
+
+theorem value_le_left (a b x y : ℤ) : value a b x y ≤ a+x :=
+  min_le_left _ _
+
+theorem value_le_right (a b x y : ℤ) : value a b x y ≤ b+y :=
+  min_le_right _ _
+
+theorem tie_iff (a b x y : ℤ) :
+    Tie a b x y ↔ x-y = b-a := by
+  unfold Tie
+  omega</code></pre>
+<h1 id="translation">2. Translation</h1>
+<p>Adding the same amount to both variables translates the value by that
+amount. This is the degree-one homogeneity property of the expression in
+min-plus coordinates.</p>
+<p>Exercise 2. Prove the translation rule and tie invariance.</p>
+<pre class="lean"><code>theorem value_translate (a b x y c : ℤ) :
+    value a b (x+c) (y+c) = value a b x y + c := by
+  unfold value
+  omega
+
+theorem tie_translate (a b x y c : ℤ) :
+    Tie a b (x+c) (y+c) ↔ Tie a b x y := by
+  unfold Tie
+  omega
+
+theorem value_shift_coefficients (a b x y c : ℤ) :
+    value (a+c) (b+c) x y = value a b x y + c := by
+  unfold value
+  omega</code></pre>
+<h1 id="monotonicity-and-scaling">3. Monotonicity and scaling</h1>
+<p>Increasing either input cannot decrease the minimum. Multiplying all
+coordinates by a nonnegative integer commutes with taking the
+minimum.</p>
+<p>Exercise 3. Verify both properties.</p>
+<pre class="lean"><code>theorem value_mono (a b : ℤ) {x y x&#39; y&#39; : ℤ}
+    (hx : x ≤ x&#39;) (hy : y ≤ y&#39;) :
+    value a b x y ≤ value a b x&#39; y&#39; := by
+  unfold value
+  exact min_le_min (add_le_add_right hx _) (add_le_add_right hy _)
+
+theorem value_scale (a b x y c : ℤ) (hc : 0 ≤ c) :
+    value (c*a) (c*b) (c*x) (c*y) = c * value a b x y := by
+  unfold value
+  rw [← mul_add, ← mul_add, ← mul_min_of_nonneg _ _ hc]</code></pre>
+<h1 id="the-tie-locus">4. The tie locus</h1>
+<p>The tie locus of two terms is a line of fixed coordinate difference.
+Translation moves points along that line.</p>
+<p>Exercise 4. Recover the second coordinate from the first.</p>
+<pre class="lean"><code>theorem tie_parameter (a b t : ℤ) : Tie a b (t+b) (t+a) := by
+  unfold Tie
+  ring
+
+theorem tie_decompose {a b x y : ℤ} (h : Tie a b x y) :
+    ∃ t : ℤ, x = t+b ∧ y = t+a := by
+  refine ⟨x-b, by ring, ?_⟩
+  unfold Tie at h
+  omega</code></pre>
+<h1 id="scope">5. Scope</h1>
+<p>For a general tropical polynomial the tropical locus consists of
+points where the minimum is attained by multiple terms. The present
+two-term identities provide the simplest example.</p>
+<pre class="lean"><code>end G39</code></pre>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Stacks and Moduli</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Stacks and Moduli</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#stacks-and-moduli" id="toc-stacks-and-moduli">Stacks and
+Moduli</a></li>
+<li><a href="#isomorphism-of-points" id="toc-isomorphism-of-points">1.
+Isomorphism of points</a></li>
+<li><a href="#automorphisms" id="toc-automorphisms">2.
+Automorphisms</a></li>
+<li><a href="#equivariant-maps" id="toc-equivariant-maps">3. Equivariant
+maps</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.GroupTheory.GroupAction.Defs
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace G23</code></pre>
+<h1 id="stacks-and-moduli">Stacks and Moduli</h1>
+<p>A study edition on group actions and automorphisms, 2026</p>
+<p>A moduli problem can have objects with nontrivial automorphisms. A
+group action provides a simple model in which two points represent the
+same object when they lie in one orbit. This edition studies the orbit
+relation and stabilizers. Descent and the construction of algebraic
+stacks remain to be developed.</p>
+<pre class="lean"><code>variable {G X Y : Type*} [Group G] [MulAction G X] [MulAction G Y]</code></pre>
+<h1 id="isomorphism-of-points">1. Isomorphism of points</h1>
+<p>An element of the acting group witnesses an isomorphism between
+points. Identity, inverse and multiplication give reflexivity, symmetry
+and transitivity.</p>
+<p>Exercise 1. Prove that the relation is an equivalence.</p>
+<pre class="lean"><code>def Isomorphic (x y : X) : Prop := ∃ g : G, g • x = y
+
+theorem iso_refl (x : X) : Isomorphic (G := G) x x :=
+  ⟨1, one_smul G x⟩
+
+theorem iso_symm {x y : X} (h : Isomorphic (G := G) x y) :
+    Isomorphic (G := G) y x := by
+  obtain ⟨g, hg⟩ := h
+  refine ⟨g⁻¹, ?_⟩
+  rw [← hg, ← mul_smul, inv_mul_cancel, one_smul]
+
+theorem iso_trans {x y z : X} (h : Isomorphic (G := G) x y)
+    (k : Isomorphic (G := G) y z) : Isomorphic (G := G) x z := by
+  obtain ⟨g, hg⟩ := h
+  obtain ⟨k, hk⟩ := k
+  exact ⟨k*g, by rw [mul_smul, hg, hk]⟩
+
+def orbitSetoid : Setoid X where
+  r := Isomorphic (G := G)
+  iseqv := ⟨fun x =&gt; iso_refl x, fun h =&gt; iso_symm h, fun h k =&gt; iso_trans h k⟩</code></pre>
+<h1 id="automorphisms">2. Automorphisms</h1>
+<p>The stabilizer of a point is the subgroup of elements that fix it.
+Transporting a point along the action conjugates its stabilizer.</p>
+<p>Exercise 2. Prove the conjugation identity on elements.</p>
+<pre class="lean"><code>def fixes (g : G) (x : X) : Prop := g • x = x
+
+theorem fixes_conjugate (g h : G) (x : X) :
+    fixes (h*g*h⁻¹) (h • x) ↔ fixes g x := by
+  unfold fixes
+  constructor
+  · intro he
+    have hh := congrArg (fun y : X =&gt; h⁻¹ • y) he
+    simpa [mul_smul] using hh
+  · intro he
+    simp [mul_smul, he]
+
+theorem fixes_one (x : X) : fixes (1 : G) x := one_smul G x
+
+theorem fixes_mul {g h : G} {x : X}
+    (hg : fixes g x) (hh : fixes h x) : fixes (g*h) x := by
+  unfold fixes at *
+  rw [mul_smul, hh, hg]
+
+theorem fixes_inv {g : G} {x : X} (hg : fixes g x) :
+    fixes g⁻¹ x := by
+  unfold fixes at *
+  calc
+    g⁻¹ • x = g⁻¹ • (g • x) := by rw [hg]
+    _ = x := by rw [← mul_smul, inv_mul_cancel, one_smul]</code></pre>
+<h1 id="equivariant-maps">3. Equivariant maps</h1>
+<p>An equivariant map respects the action. It therefore takes isomorphic
+points to isomorphic points and preserves each automorphism witness.</p>
+<p>Exercise 3. Prove both transport statements.</p>
+<pre class="lean"><code>def Equivariant (f : X → Y) : Prop :=
+  ∀ (g : G) x, f (g • x) = g • f x
+
+theorem iso_map {f : X → Y} (hf : Equivariant (G := G) f)
+    {x y : X} (h : Isomorphic (G := G) x y) :
+    Isomorphic (G := G) (f x) (f y) := by
+  obtain ⟨g, hg⟩ := h
+  exact ⟨g, by rw [← hf g x, hg]⟩
+
+theorem fixes_map {f : X → Y} (hf : Equivariant (G := G) f)
+    {g : G} {x : X} (h : fixes g x) : fixes g (f x) := by
+  unfold fixes at *
+  rw [← hf g x, h]</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>The quotient of a set by its orbit relation forgets the individual
+witnesses. A stack retains automorphisms and descent data. The
+group-action example isolates the isomorphism and automorphism
+calculations used in that setting.</p>
+<pre class="lean"><code>end G23</code></pre>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "code": "G37",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 7,
+  "chapters": 5,
+  "checked_declarations": 10,
+  "sha256": {
+    "G37.lean": "3e87d43e38f0aecdffd24648001c852aa9adda5db449d66079e1c383a4ea6071",
+    "G37.pdf": "41e73648450faeeedae6aa51bde5f4388147f39f8afcb5056bae032c8f1b5745",
+    "G37.epub": "5a02832398f6f5b4279954b1cad423a9704a53777268c7a7c2936a3874e680b9",
+    "G37.html": "927f13337ba445d886425806b6be653e0571ca8018adad2b8a294a55641a395a"
+  }
+}

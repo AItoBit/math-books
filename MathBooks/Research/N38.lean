@@ -353,45 +353,35 @@ theorem zero_jump (z : ℂ) : jumpData 0 0 z = 0 := by
   simp [jumpData]
 
 /-!
-# 18. Reflection of local solutions
+# 18. Reflection of the acceleration
 
-The vector-field symmetry also gives a symmetry of the
-differential equation. Negating position and velocity changes
-the parameter from alpha to minus alpha. The derivative of
-the negative function is the negative of its derivative.
+Negating position and parameter negates the polynomial defining
+the acceleration. This algebraic identity is the acceleration
+component of the vector-field symmetry.
 
-Exercise 18. Prove the reflected equation at a point.
+Exercise 18. Expand the reflected acceleration.
 
-Solution. Negate both derivative assertions. Expand the cubic
-to identify the reflected acceleration with the negative of
-the original acceleration.
+Solution. The cubic is odd, and both remaining terms change sign.
 -/
-theorem solution_reflection {y v : ℝ → ℝ} {α x : ℝ}
-    (h : PIIat y v α x) :
-    PIIat (fun t => - y t) (fun t => - v t) (-α) x := by
-  obtain ⟨hy, hv⟩ := h
-  constructor
-  · exact hy.neg
-  · have he : -(2 * (y x)^3 + x * y x + α) =
-        2 * (- y x)^3 + x * (- y x) + (-α) := by ring
-    simpa only [he] using hv.neg
+theorem acceleration_reflection (α x y : ℝ) :
+    2 * (-y)^3 + x * (-y) + (-α) = -(2 * y^3 + x*y + α) := by
+  ring
 
 /-!
-# 19. Reflection on a domain
+# 19. Reflection of the rational candidate
 
-Applying the pointwise reflection at each point gives the
-corresponding domain statement. No connectedness assumption
-is needed for this implication.
+For the parameter minus one, the positive reciprocal is the
+reflected rational candidate. Its acceleration satisfies the
+polynomial equation away from zero.
 
-Exercise 19. Reflect a solution on an arbitrary set.
+Exercise 19. Verify the reflected right-hand side.
 
-Solution. Fix a point of the domain and apply the preceding
-reflection result to its local derivative assertions.
+Solution. Apply the acceleration reflection identity to the
+candidate and substitute its previously computed acceleration.
 -/
-theorem reflection_on {y v : ℝ → ℝ} {α : ℝ} (D : Set ℝ)
-    (h : ∀ x ∈ D, PIIat y v α x) :
-    ∀ x ∈ D, PIIat (fun t => - y t) (fun t => - v t) (-α) x := by
-  intro x hx
-  exact solution_reflection (h x hx)
+theorem reflected_candidate_rhs (x : ℝ) (hx : x ≠ 0) :
+    2 * (-(candidate x))^3 + x * (-(candidate x)) + (-1) = 2 / x^3 := by
+  rw [acceleration_reflection, candidate_rhs x hx]
+  ring
 
 end N38

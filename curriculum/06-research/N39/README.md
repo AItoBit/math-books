@@ -2,7 +2,7 @@
 
 [PDF](N39.pdf) · [EPUB](N39.epub) · [Verso source](N39.lean) · [HTML](N39.html) · [Proof index](proofs.md)
 
-English research study draft with 14 chapters, 21 checked declarations and 16 PDF pages. The manuscript develops continued-fraction determinants, spacing and mediants, and applies Mathlib's quantitative Dirichlet and irrationality results. The catalogue target is 350 pages. Independent review remains open.
+English research study draft with 20 chapters, 28 checked declarations and 22 PDF pages. The catalogue target is 350 pages. Mediant determinants and spacing are developed. Continued-fraction convergence remains pending.
 
 ## Rebuild
 

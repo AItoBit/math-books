@@ -2,7 +2,7 @@
 
 [PDF](N37.pdf) · [EPUB](N37.epub) · [Verso source](N37.lean) · [HTML](N37.html) · [Proof index](proofs.md)
 
-English research study draft with 25 chapters, 32 checked declarations and 28 PDF pages. The catalogue target is 400 pages. The new chapters develop the finite short-time Fourier transform and its linearity and modulation laws. Broader theory and exercises remain pending.
+English research study draft with 27 chapters, 34 checked declarations and 30 PDF pages. The catalogue target is 400 pages. The new chapters develop the finite short-time Fourier transform and its linearity and modulation laws. Broader theory and exercises remain pending.
 
 ## Rebuild
 

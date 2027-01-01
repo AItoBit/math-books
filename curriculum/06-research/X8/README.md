@@ -2,7 +2,7 @@
 
 [PDF](X8.pdf) · [EPUB](X8.epub) · [Verso source](X8.lean) · [HTML](X8.html) · [Proof index](proofs.md)
 
-English research study draft with 8 chapters, 13 checked declarations and 10 PDF pages. The study constructs right translations of a coset space and proves a return criterion for their iterates. Invariant measures remain open. The catalogue target is 400 pages. Independent review remains open.
+English research study draft with 11 chapters, 16 checked declarations and 13 PDF pages. The study constructs right translations of a coset space, proves a return criterion for their iterates and establishes closure under products and inverses. Invariant measures remain open. The catalogue target is 400 pages. Independent review remains open.
 
 ## Rebuild
 

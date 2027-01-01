@@ -14,4 +14,7 @@
 | X8.multiple_return | [L150](X8.lean#L150) |
 | X8.periodic_multiple | [L161](X8.lean#L161) |
 | X8.normal_fixes | [L176](X8.lean#L176) |
-| X8.identity_period | [L191](X8.lean#L191) |
+| X8.return_product | [L190](X8.lean#L190) |
+| X8.return_inverse | [L207](X8.lean#L207) |
+| X8.return_change_representative | [L224](X8.lean#L224) |
+| X8.identity_period | [L241](X8.lean#L241) |

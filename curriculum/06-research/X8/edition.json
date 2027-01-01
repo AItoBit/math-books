@@ -2,13 +2,13 @@
   "code": "X8",
   "status": "draft",
   "target_pdf_pages": 400,
-  "pdf_pages": 10,
-  "chapters": 8,
-  "checked_declarations": 13,
+  "pdf_pages": 13,
+  "chapters": 11,
+  "checked_declarations": 16,
   "sha256": {
-    "X8.lean": "a9e60a32cf9045d2e3f06c0ee2448c5fd38a3a3e571c42697f9bb80d55ef6b61",
-    "X8.pdf": "8477f428f3c529d1e4bacbbe9756321cfa84f3bfcc7823f726f70fd530d705ed",
-    "X8.epub": "b9413a4d7f191ac80bfd71b024419eb89bfc13aad81028f073ee6ffc7b8cceda",
-    "X8.html": "7c2d67d0561b781c1d1cfcb22675c537048f4cb734165b59c195bbf334f39556"
+    "X8.lean": "acd3822ca276d269827b839dbff0a8b4bcd7d1bb7f1fa5acf1ac96851418153a",
+    "X8.pdf": "466233be638261be8de54fa1147e24c56537d1d8a107faae0aace662c8227f07",
+    "X8.epub": "5baf3b65e3053d3e9920df52190b8304eb0fe2e9d327aacd1cea25beb8f35333",
+    "X8.html": "7cd56b3708ad010eaed014854b807a44bfc99d943ee53cebd48053c9730be48a"
   }
 }

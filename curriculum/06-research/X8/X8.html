@@ -54,11 +54,16 @@ times</a></li>
 and powers</a></li>
 <li><a href="#a-normal-subgroup" id="toc-a-normal-subgroup">7. A normal
 subgroup</a></li>
-<li><a href="#scope" id="toc-scope">8. Scope</a></li>
+<li><a href="#products-of-returning-elements" id="toc-products-of-returning-elements">8. Products of returning
+elements</a></li>
+<li><a href="#inverse-returns" id="toc-inverse-returns">9. Inverse
+returns</a></li>
+<li><a href="#changing-representatives" id="toc-changing-representatives">10. Changing representatives</a></li>
+<li><a href="#scope" id="toc-scope">11. Scope</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.GroupTheory.QuotientGroup.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.Group
 
 set_option warningAsError true
 set_option linter.unusedSimpArgs false
@@ -195,12 +200,49 @@ direction follows directly from normality.</p>
     Quotient.mk (cosetRel Γ)  x = translate Γ g (Quotient.mk _ x) := by
   apply (return_iff Γ g x).2
   exact (inferInstance : Γ.Normal).conj_mem g hg x</code></pre>
-<h1 id="scope">8. Scope</h1>
+<h1 id="products-of-returning-elements">8. Products of returning
+elements</h1>
+<p>For a fixed representative x, the elements that return its coset form
+a subgroup. The product law follows by inserting x inverse between the
+two factors and using closure of the subgroup.</p>
+<p>Exercise 8. Prove closure under products of returning
+translations.</p>
+<pre class="lean"><code>theorem return_product (Γ : Subgroup G) (x g h : G)
+    (hg : Quotient.mk (cosetRel Γ) x = translate Γ g (Quotient.mk _ x))
+    (hh : Quotient.mk (cosetRel Γ) x = translate Γ h (Quotient.mk _ x)) :
+    Quotient.mk (cosetRel Γ) x = translate Γ (g*h) (Quotient.mk _ x) := by
+  apply (return_iff Γ (g*h) x).2
+  have he : x*(g*h)*x⁻¹ = (x*g*x⁻¹)*(x*h*x⁻¹) := by group
+  rw [he]
+  exact Γ.mul_mem ((return_iff Γ g x).1 hg) ((return_iff Γ h x).1 hh)</code></pre>
+<h1 id="inverse-returns">9. Inverse returns</h1>
+<p>Reversing a translation that fixes a point also fixes that point. The
+conjugate of the inverse is the inverse of the conjugate.</p>
+<p>Exercise 9. Use closure under inverses in the subgroup.</p>
+<pre class="lean"><code>theorem return_inverse (Γ : Subgroup G) (x g : G)
+    (hg : Quotient.mk (cosetRel Γ) x = translate Γ g (Quotient.mk _ x)) :
+    Quotient.mk (cosetRel Γ) x = translate Γ g⁻¹ (Quotient.mk _ x) := by
+  apply (return_iff Γ g⁻¹ x).2
+  have he : x*g⁻¹*x⁻¹ = (x*g*x⁻¹)⁻¹ := by group
+  rw [he]
+  exact Γ.inv_mem ((return_iff Γ g x).1 hg)</code></pre>
+<h1 id="changing-representatives">10. Changing representatives</h1>
+<p>The return test is independent of the representative of the coset. If
+x and y represent the same coset, y x inverse lies in Γ. Conjugating the
+return test by this element preserves membership.</p>
+<p>Exercise 10. Transfer a return from x to y.</p>
+<pre class="lean"><code>theorem return_change_representative (Γ : Subgroup G) (x y g : G)
+    (hxy : (cosetRel Γ).r x y) (hx : x*g*x⁻¹ ∈ Γ) : y*g*y⁻¹ ∈ Γ := by
+  change y*x⁻¹ ∈ Γ at hxy
+  have he : y*g*y⁻¹ = (y*x⁻¹)*(x*g*x⁻¹)*(y*x⁻¹)⁻¹ := by group
+  rw [he]
+  exact Γ.mul_mem (Γ.mul_mem hxy hx) (Γ.inv_mem hxy)</code></pre>
+<h1 id="scope">11. Scope</h1>
 <p>The quotient construction describes algebraic translations. Topology
 on G and the quotient, invariant measures, ergodicity and mixing require
 additional structure. These are separate questions for a homogeneous
 dynamical system.</p>
-<p>Exercise 8. Check the identity translation on representatives.</p>
+<p>Exercise 11. Check the identity translation on representatives.</p>
 <pre class="lean"><code>theorem identity_period (Γ : Subgroup G) (x : G) (n : ℕ) :
     Quotient.mk (cosetRel Γ) x = (translate Γ 1)^[n] (Quotient.mk _ x) := by
   rw [periodic_iff]

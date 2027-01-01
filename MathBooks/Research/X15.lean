@@ -40,11 +40,11 @@ theorem exercise_mon : mon 0 = ⟨1,0⟩ := rfl
 /-!
 # 2. Witt generators
 
-The generator L_m acts as minus z to the power m+1 times
+The generator `L_m` acts as minus z to the power m+1 times
 d/dz. On a monomial of exponent k it multiplies the
 coefficient by minus k and shifts the exponent by m.
 
-Exercise 2. Apply L_2 to the third monomial.
+Exercise 2. Apply `L_2` to the third monomial.
 -/
 def act (m : Int) (v : Mon) : Mon := ⟨-v.exp*v.coeff,v.exp+m⟩
 theorem exercise_act : act 2 (mon 3) = ⟨-3,5⟩ := by decide
@@ -71,7 +71,7 @@ theorem exercise_two : act 1 (act 2 (mon 3)) = ⟨15,6⟩ := by decide
 
 Subtract the two orders of application at their common
 exponent. The resulting coefficient is the coefficient
-of (m-n)L_(m+n).
+of (m-n)`L_(m+n)`.
 
 Exercise 4. Verify the bracket coefficient.
 -/
@@ -113,10 +113,10 @@ theorem exercise_reverse : bracketCoeff 2 1 3 1 = -3 := by decide
 /-!
 # 7. The degree operator
 
-The generator L_0 multiplies a monomial by minus its
-degree. The bracket with L_m records the degree shift.
+The generator `L_0` multiplies a monomial by minus its
+degree. The bracket with `L_m` records the degree shift.
 
-Exercise 7. Act with L_0 on a monomial.
+Exercise 7. Act with `L_0` on a monomial.
 -/
 theorem degree_action (v : Mon) : act 0 v = scale (-v.exp) v := by
   simp [act, scale]

@@ -1,0 +1,14 @@
+{
+  "code": "A33",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 5,
+  "sha256": {
+    "A33.lean": "32643dc6a6d1338b5c71b06c5264513c933801ad4ec3e714b79d85e79162e688",
+    "A33.pdf": "cf2039562bf5aa6caedaf50bf0d9b0b35faec6314e151ddf483005002fbd913b",
+    "A33.epub": "bf068c194026689e85427b7d80e1b3f205217f87be7c6a3f0513b18d1f41e41b",
+    "A33.html": "6e9d78860eba5e082d25f52092a74e724a80cc487e3fac2af32f8b2946ab8189"
+  }
+}

@@ -1,0 +1,8 @@
+Checked declarations: 6
+Source SHA256: bc427396184fbd7bc6a6eb7d06b82fc01595d41e31fe13368af9f1eef535bfa8
+'G33.inverse_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G33.apply_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G33.composition_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G33.associative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G33.cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G33.reverse_composition' depends on axioms: [propext, Classical.choice, Quot.sound]

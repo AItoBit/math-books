@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Noncommutative Geometry</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Noncommutative Geometry</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#noncommutative-geometry" id="toc-noncommutative-geometry">Noncommutative Geometry</a></li>
+<li><a href="#commutators" id="toc-commutators">1. Commutators</a></li>
+<li><a href="#product-rule" id="toc-product-rule">2. Product
+rule</a></li>
+<li><a href="#jacobi-identity" id="toc-jacobi-identity">3. Jacobi
+identity</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Algebra.Ring.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace N49</code></pre>
+<h1 id="noncommutative-geometry">Noncommutative Geometry</h1>
+<p>A study edition on commutators, 2026</p>
+<p>Noncommutative geometry studies algebras as coordinate objects even
+when multiplication is noncommutative. The commutator measures the
+failure of two elements to commute. This edition proves its basic
+identities. Spectral triples and cyclic cohomology require further
+work.</p>
+<pre class="lean"><code>variable {A : Type*} [Ring A]</code></pre>
+<h1 id="commutators">1. Commutators</h1>
+<p>For elements a and b the commutator is their product in one order
+minus their product in the other order.</p>
+<p>Exercise 1. Establish antisymmetry and additivity.</p>
+<pre class="lean"><code>def bracket (a b : A) : A := a*b - b*a
+
+theorem self (a : A) : bracket a a = 0 := by
+  simp [bracket]
+
+theorem antisymmetric (a b : A) : bracket a b = - bracket b a := by
+  unfold bracket
+  abel
+
+theorem add_left (a b c : A) :
+    bracket (a+b) c = bracket a c + bracket b c := by
+  unfold bracket
+  noncomm_ring
+
+theorem add_right (a b c : A) :
+    bracket a (b+c) = bracket a b + bracket a c := by
+  unfold bracket
+  noncomm_ring</code></pre>
+<h1 id="product-rule">2. Product rule</h1>
+<p>The commutator with a fixed element is a derivation. The order of
+factors matters in the product rule.</p>
+<p>Exercise 2. Expand both products.</p>
+<pre class="lean"><code>theorem leibniz (a b c : A) :
+    bracket a (b*c) = bracket a b * c + b * bracket a c := by
+  unfold bracket
+  noncomm_ring
+
+theorem leibniz_left (a b c : A) :
+    bracket (a*b) c = a * bracket b c + bracket a c * b := by
+  unfold bracket
+  noncomm_ring</code></pre>
+<h1 id="jacobi-identity">3. Jacobi identity</h1>
+<p>The cyclic sum of nested commutators vanishes. This is the identity
+that makes the commutator a Lie bracket.</p>
+<p>Exercise 3. Expand and cancel the terms.</p>
+<pre class="lean"><code>theorem jacobi (a b c : A) :
+    bracket a (bracket b c) + bracket b (bracket c a) +
+      bracket c (bracket a b) = 0 := by
+  unfold bracket
+  noncomm_ring
+
+theorem zero_iff_commute (a b : A) :
+    bracket a b = 0 ↔ a*b=b*a := sub_eq_zero</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>These are identities in any associative ring. Operator algebras,
+topologies and spectral data supply the additional structure used in
+noncommutative geometry.</p>
+<pre class="lean"><code>end N49</code></pre>
+</body>
+</html>

@@ -1,0 +1,8 @@
+Checked declarations: 6
+Source SHA256: 720a479a84336071ae5075fbc094ac1cd2d9917a141b810d372a3a99e090a643
+'X6.descend_apply' depends on axioms: [Classical.choice]
+'X6.descend_comp' depends on axioms: [Classical.choice, Quot.sound]
+'X6.descent_unique' depends on axioms: [Quot.sound]
+'X6.fiber_constant_of_comp' does not depend on any axioms
+'X6.descent_iff' depends on axioms: [Classical.choice, Quot.sound]
+'X6.compose_surjective_descent' does not depend on any axioms

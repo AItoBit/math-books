@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Motives</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Motives</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#motives" id="toc-motives">Motives</a></li>
+<li><a href="#correspondences" id="toc-correspondences">1.
+Correspondences</a></li>
+<li><a href="#diagonal-correspondences" id="toc-diagonal-correspondences">2. Diagonal correspondences</a></li>
+<li><a href="#linear-combinations" id="toc-linear-combinations">3.
+Linear combinations</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+open scoped BigOperators
+namespace X9</code></pre>
+<h1 id="motives">Motives</h1>
+<p>A study edition on finite correspondences, 2026</p>
+<p>Correspondences between spaces are composed by summing over an
+intermediate space in a finite model. This edition uses integer-valued
+matrices of correspondences to make that composition explicit. Algebraic
+cycles and equivalence relations on cycles require further
+development.</p>
+<pre class="lean"><code>variable {X Y Z W : Type*}</code></pre>
+<h1 id="correspondences">1. Correspondences</h1>
+<p>An integer-valued correspondence assigns a multiplicity to every
+ordered pair. Composition sums products of the multiplicities over the
+middle set.</p>
+<p>Exercise 1. Define composition and verify associativity.</p>
+<pre class="lean"><code>abbrev Corr (X Y : Type*) := X → Y → ℤ
+
+def compose [Fintype Y] (g : Corr Y Z) (f : Corr X Y) : Corr X Z :=
+  fun x z =&gt; ∑ y, f x y * g y z
+
+theorem compose_assoc [Fintype Y] [Fintype Z]
+    (h : Corr Z W) (g : Corr Y Z) (f : Corr X Y) :
+    compose h (compose g f) = compose (compose h g) f := by
+  funext x w
+  simp only [compose, Finset.sum_mul, Finset.mul_sum]
+  rw [Finset.sum_comm]
+  apply Finset.sum_congr rfl
+  intro y hy
+  apply Finset.sum_congr rfl
+  intro z hz
+  ring</code></pre>
+<h1 id="diagonal-correspondences">2. Diagonal correspondences</h1>
+<p>The identity correspondence is supported on the diagonal. Composing
+with it on either side leaves the original multiplicities unchanged.</p>
+<p>Exercise 2. Verify the two identity rules.</p>
+<pre class="lean"><code>def diagonal [DecidableEq X] : Corr X X :=
+  fun x y =&gt; if x = y then 1 else 0
+
+theorem compose_diagonal [Fintype Y] [DecidableEq Y] (f : Corr X Y) :
+    compose diagonal f = f := by
+  funext x y
+  simp [compose, diagonal, mul_ite]
+
+theorem diagonal_compose [Fintype X] [DecidableEq X] (f : Corr X Y) :
+    compose f diagonal = f := by
+  funext x y
+  simp [compose, diagonal, ite_mul]</code></pre>
+<h1 id="linear-combinations">3. Linear combinations</h1>
+<p>Adding correspondences adds multiplicities. Composition distributes
+over addition in both arguments.</p>
+<p>Exercise 3. Prove bilinearity in the two factors.</p>
+<pre class="lean"><code>theorem compose_add_left [Fintype Y] (g h : Corr Y Z) (f : Corr X Y) :
+    compose (fun y z =&gt; g y z + h y z) f =
+      fun x z =&gt; compose g f x z + compose h f x z := by
+  funext x z
+  simp only [compose, mul_add, Finset.sum_add_distrib]
+
+theorem compose_add_right [Fintype Y] (g : Corr Y Z) (f h : Corr X Y) :
+    compose g (fun x y =&gt; f x y + h x y) =
+      fun x z =&gt; compose g f x z + compose g h x z := by
+  funext x z
+  simp only [compose, add_mul, Finset.sum_add_distrib]</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>This finite matrix model illustrates the algebra of correspondences.
+Motivic correspondences carry geometric cycle classes and intersection
+products, which require additional constructions.</p>
+<pre class="lean"><code>end X9</code></pre>
+</body>
+</html>

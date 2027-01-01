@@ -1,0 +1,29 @@
+name: Check C26 deflation census
+on:
+  push:
+    branches: [main, research-c26-deflation-census]
+    paths:
+      - 'curriculum/06-research/C26/Lean/C26DeflationCensus.lean'
+      - 'curriculum/06-research/C26/Lean/check_deflation_census.py'
+      - '.github/workflows/check-c26-deflation-census.yml'
+  pull_request:
+    paths:
+      - 'curriculum/06-research/C26/Lean/C26DeflationCensus.lean'
+      - 'curriculum/06-research/C26/Lean/check_deflation_census.py'
+      - '.github/workflows/check-c26-deflation-census.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          use-mathlib-cache: false
+      - name: Check deflation census
+        run: |
+          lake exe cache get Mathlib.Data.Rat.Lemmas Mathlib.Tactic
+          python3 curriculum/06-research/C26/Lean/check_deflation_census.py

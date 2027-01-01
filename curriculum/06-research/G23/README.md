@@ -2,7 +2,7 @@
 
 [PDF](G23.pdf) · [EPUB](G23.epub) · [Verso source](G23.lean) · [HTML](G23.html) · [Proof index](proofs.md)
 
-English research study draft with 4 chapters, 9 checked declarations and 6 PDF pages. Orbit relations and stabilizer transport The catalogue target is 400 pages. Independent review remains open.
+English research study draft with 4 chapters, 9 checked declarations and 6 PDF pages. Orbit relations and stabilizer transport The catalogue target is 450 pages. Independent review remains open.
 
 ## Rebuild
 

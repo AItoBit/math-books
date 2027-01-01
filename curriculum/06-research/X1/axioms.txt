@@ -1,0 +1,7 @@
+Checked declarations: 5
+Source SHA256: a2067fd32a93c2a548690e16e131638029ce3e990be069a0bed595ed259fe17a
+'X1.four_arrows' depends on axioms: [propext]
+'X1.identity_between' depends on axioms: [propext]
+'X1.map_three' depends on axioms: [propext]
+'X1.map_identity' does not depend on any axioms
+'X1.natural_rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 85 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 86 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -68,7 +68,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N50 | Pluripotential Theory and Complex Monge-Ampère Equations | 400 | — | — | — | — | — |
 | N51 | Amenability and Property (T) | 350 | — | — | — | — | — |
 | N52 | Harmonic Measure and Rectifiability | 400 | — | — | — | — | — |
-| G20 | Geometric Flows | 450 | — | — | — | — | — |
+| G20 | [Geometric Flows](G20/) | 450 | 19 | [PDF](G20/G20.pdf) | [EPUB](G20/G20.epub) | [Lean 4](G20/G20.lean) | [34](G20/axioms.txt) |
 | G21 | Gauge Theory | 450 | — | — | — | — | — |
 | G22 | Birational Geometry | 400 | — | — | — | — | — |
 | G23 | Stacks and Moduli | 450 | — | — | — | — | — |

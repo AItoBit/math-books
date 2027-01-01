@@ -1,0 +1,46 @@
+name: Audit changed research manuscripts
+on:
+  pull_request:
+    paths:
+      - 'MathBooks/Research/**'
+      - '.github/workflows/research-manuscript-audit.yml'
+  push:
+    branches:
+      - 'research-n*-expanded'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Compile and audit changed manuscripts
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess, tempfile
+          paths = subprocess.check_output(["git","diff","--name-only","origin/main...HEAD"], text=True).splitlines()
+          for p in paths:
+              if not re.fullmatch(r"MathBooks/Research/N\d+\.lean", p):
+                  continue
+              code = Path(p).stem
+              source = Path(p).read_text()
+              names = re.findall(r"^theorem (\w+)", source, re.M)
+              assert names
+              with tempfile.TemporaryDirectory() as d:
+                  audit = Path(d)/"Audit.lean"
+                  audit.write_text(source + "\n" + "\n".join("#print axioms "+code+"."+n for n in names)+"\n")
+                  result = subprocess.run(["lake","env","lean",str(audit)], text=True, capture_output=True)
+                  print(result.stdout, flush=True)
+                  print(result.stderr, flush=True)
+                  result.check_returncode()
+                  records = [line for line in result.stdout.splitlines() if "depends on axioms:" in line]
+                  assert len(records) == len(names)
+                  for line in records:
+                      axioms = set(re.findall(r"[\w.]+",line.split("depends on axioms:",1)[1]))
+                      assert not axioms - {"propext","Classical.choice","Quot.sound"}, line
+          PY

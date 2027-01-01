@@ -22,17 +22,11 @@ vertical-align: middle;
 }
 .display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
-  <style type="text/css">
-@page { size: A4; margin: 22mm 21mm 22mm;
-@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
-body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
-h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
-h1 { break-before: page; font-size: 19pt; }
-h2 { font-size: 14pt; break-after: avoid; }
-p { orphans: 3; widows: 3; }
-pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
-overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
-a { color: #175a60; overflow-wrap: anywhere; }
+  <style type="text/css">@page {size:A4; margin:22mm 21mm; @bottom-center {content:counter(page);font:9pt sans-serif;color:#42636b}}
+body {font:11pt/1.48 'DejaVu Serif',serif;color:#17323c}
+h1,h2 {font-family:'DejaVu Sans',sans-serif;color:#175a60;line-height:1.2}
+h1 {break-before:page;font-size:19pt} h2 {font-size:14pt;break-after:avoid}
+pre {font:8pt/1.35 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f3;padding:8pt}
 </style>
 </head>
 <body>
@@ -63,9 +57,17 @@ numerical example</a></li>
 approximation</a></li>
 <li><a href="#irrationality-and-infinitely-many-approximants" id="toc-irrationality-and-infinitely-many-approximants">12.
 Irrationality and infinitely many approximants</a></li>
-<li><a href="#further-reading" id="toc-further-reading">13. Further
+<li><a href="#error-bounds-through-an-intermediate-fraction" id="toc-error-bounds-through-an-intermediate-fraction">13. Error bounds
+through an intermediate fraction</a></li>
+<li><a href="#a-denominator-bound-for-adjacent-approximants" id="toc-a-denominator-bound-for-adjacent-approximants">14. A denominator
+bound for adjacent approximants</a></li>
+<li><a href="#bounds-propagated-along-the-recurrence" id="toc-bounds-propagated-along-the-recurrence">15. Bounds propagated
+along the recurrence</a></li>
+<li><a href="#quantitative-simultaneous-approximation" id="toc-quantitative-simultaneous-approximation">16. Quantitative
+simultaneous approximation</a></li>
+<li><a href="#further-reading" id="toc-further-reading">17. Further
 reading</a></li>
-<li><a href="#scope" id="toc-scope">14. Scope</a></li>
+<li><a href="#scope" id="toc-scope">18. Scope</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.NumberTheory.DiophantineApproximation.Basic
@@ -272,14 +274,75 @@ theorem irrational_of_good_approximants (x : ℝ)
     (h : {q : ℚ | |x - (q : ℝ)| &lt; 1 / (q.den : ℝ)^2}.Infinite) :
     Irrational x := by
   exact (Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational x).mp h</code></pre>
-<h1 id="further-reading">13. Further reading</h1>
+<h1 id="error-bounds-through-an-intermediate-fraction">13. Error bounds
+through an intermediate fraction</h1>
+<p>A rational approximation can be compared with a neighboring fraction
+using the triangle inequality. If the neighbor is closer to the target
+than a known error, the spacing formula bounds the error of the first
+fraction as well.</p>
+<p>Exercise 13. Transfer an error bound across a unit determinant
+edge.</p>
+<p>Solution. Insert the neighboring value between the target and the
+first value. Apply the triangle inequality and then the unit spacing
+formula.</p>
+<pre class="lean"><code>theorem error_transfer (x : ℝ) (u v : Vec) (hu : u.2 ≠ 0)
+    (hv : v.2 ≠ 0) (hd : |det u v| = 1) :
+    |x - value u| ≤ |x - value v| + 1 / |u.2 * v.2| := by
+  calc
+    |x - value u| ≤ |x - value v| + |value v - value u| :=
+      abs_sub_le x (value v) (value u)
+    _ = _ := by
+      rw [abs_sub_comm (value v) (value u), unit_spacing u v hu hv hd]</code></pre>
+<h1 id="a-denominator-bound-for-adjacent-approximants">14. A denominator
+bound for adjacent approximants</h1>
+<p>For positive denominators the product controls the spacing. If the
+second denominator is at least the first, the spacing is at most the
+inverse square of the first denominator.</p>
+<p>Exercise 14. Prove the inverse-square spacing bound.</p>
+<p>Solution. The product is at least the square of the smaller positive
+denominator. Taking reciprocals reverses the inequality.</p>
+<pre class="lean"><code>theorem spacing_le_inverse_square (u v : Vec) (hu : 0 &lt; u.2)
+    (huv : u.2 ≤ v.2) (hd : |det u v| = 1) :
+    |value u - value v| ≤ 1 / u.2^2 := by
+  have hv : 0 &lt; v.2 := lt_of_lt_of_le hu huv
+  rw [positive_spacing u v hu hv hd]
+  apply one_div_le_one_div_of_le (by positivity)
+  nlinarith [mul_le_mul_of_nonneg_left huv (le_of_lt hu)]</code></pre>
+<h1 id="bounds-propagated-along-the-recurrence">15. Bounds propagated
+along the recurrence</h1>
+<p>When the next partial quotient is at least one, the new denominator
+is at least the sum of the preceding two. This yields a simple
+monotonicity criterion when the previous denominator is nonnegative.</p>
+<p>Exercise 15. Show that the current denominator cannot decrease.</p>
+<p>Solution. Apply the sum bound and discard the nonnegative previous
+denominator.</p>
+<pre class="lean"><code>theorem advance_den_nondecreasing (a : ℝ) (s : State)
+    (ha : 1 ≤ a) (hc : 0 ≤ s.1.2) (hp : 0 ≤ s.2.2) :
+    s.1.2 ≤ (advance a s).1.2 := by
+  exact le_trans (le_add_of_nonneg_right hp) (advance_den_bound a s ha hc)</code></pre>
+<h1 id="quantitative-simultaneous-approximation">16. Quantitative
+simultaneous approximation</h1>
+<p>The two-coordinate pigeonhole theorem bounds both errors with one
+denominator. Squaring the bound on the positive integer parameter also
+gives a direct dimension-two denominator estimate.</p>
+<p>Exercise 16. Recover a common denominator and its two error
+bounds.</p>
+<p>Solution. Apply the simultaneous approximation theorem to the vector
+whose entries are the two given real numbers.</p>
+<pre class="lean"><code>theorem simultaneous_two (x y : ℝ) (n : ℕ) (hn : 0 &lt; n) :
+    ∃ (j k : ℤ) (q : ℕ), 0 &lt; q ∧ q ≤ n^2 ∧
+      |(q : ℝ)*x - (j : ℝ)| &lt; 1 / (n : ℝ) ∧
+      |(q : ℝ)*y - (k : ℝ)| &lt; 1 / (n : ℝ) := by
+  obtain ⟨j, q, hq, hqn, hj⟩ := simultaneous_pair ![x, y] n hn
+  exact ⟨j 0, j 1, q, hq, hqn, hj 0, hj 1⟩</code></pre>
+<h1 id="further-reading">17. Further reading</h1>
 <p>The determinant and mediant arguments explain local relationships
 between approximants. Dirichlet’s theorem gives existence with a
 denominator bound. The imported results in Sections 10–12 are from
 Mathlib’s Diophantine approximation development. The relation between a
 sufficiently good approximant and a continued-fraction convergent is
 Legendre’s theorem.</p>
-<h1 id="scope">14. Scope</h1>
+<h1 id="scope">18. Scope</h1>
 <p>The determinant calculation controls the spacing of adjacent
 approximants once their denominators are known. Connecting the
 recurrence to the continued fraction of an irrational number requires

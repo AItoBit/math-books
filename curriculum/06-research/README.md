@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 71 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 72 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -111,7 +111,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | D26 | [Fine-Grained Complexity](D26/) | 350 | 22 | [PDF](D26/D26.pdf) | [EPUB](D26/D26.epub) | [Lean 4](D26/D26.lean) | [59](D26/axioms.txt) |
 | P9 | [Random Matrices](P9/) | 400 | 400 | [PDF](P9/P9.pdf) | [EPUB](P9/P9.epub) | [Lean 4](P9/P9.lean) | [40](P9/axioms.txt) |
 | P10 | [Percolation and Lattice Models](P10/) | 400 | 12 | [PDF](P10/P10.pdf) | [EPUB](P10/P10.epub) | [Lean 4](P10/P10.lean) | [20](P10/axioms.txt) |
-| P11 | Stochastic PDE | 400 | — | — | — | — | — |
+| P11 | [Stochastic PDE](P11/) | 400 | 12 | [PDF](P11/P11.pdf) | [EPUB](P11/P11.epub) | [Lean 4](P11/P11.lean) | [19](P11/axioms.txt) |
 | P12 | [Schramm-Loewner Evolution and Liouville Quantum Gravity](P12/) | 400 | 12 | [PDF](P12/P12.pdf) | [EPUB](P12/P12.epub) | [Lean 4](P12/P12.lean) | [17](P12/axioms.txt) |
 | P13 | Interacting Particles and KPZ Universality | 400 | — | — | — | — | — |
 | P14 | [Mixing Times](P14/) | 350 | 15 | [PDF](P14/P14.pdf) | [EPUB](P14/P14.epub) | [Lean 4](P14/P14.lean) | [31](P14/axioms.txt) |

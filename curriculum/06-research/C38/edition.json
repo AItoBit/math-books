@@ -1,0 +1,14 @@
+{
+  "code": "C38",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 14,
+  "chapters": 12,
+  "checked_declarations": 31,
+  "sha256": {
+    "C38.lean": "6c6d8d3f7cf1c603d8ebb7fea43d73f557cbdca70576c5344f86026c8ac38da8",
+    "C38.pdf": "52504e929a4f055bd98799633a827e04dc10a280765b81b3a608922942b4255c",
+    "C38.epub": "05b68f134909e6e5cf6f04fb9b6884b612557951b37fc56fcc738c2a0da70d6d",
+    "C38.html": "5f9394aaa5751af610cfb5d038f6702a2cdbd50067561b09e383b95871fccd19"
+  }
+}

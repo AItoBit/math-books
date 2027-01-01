@@ -1,0 +1,63 @@
+name: Render priority checkpoints
+on:
+  push:
+    branches: [research-priority-checkpoint-integration]
+    paths:
+      - '.github/workflows/render-priority-checkpoints.yml'
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Render and audit checkpoints
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc poppler-utils
+          python3 -m venv /tmp/render-env
+          /tmp/render-env/bin/pip install weasyprint==70.0
+          for code in N37 N39 N38 N41 N42; do
+            cp "MathBooks/Research/$code.lean" "curriculum/06-research/$code/$code.lean"
+            lake env /tmp/render-env/bin/python "curriculum/06-research/$code/publish.py"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, re
+          root = Path("curriculum/06-research")
+          index = root / "README.md"
+          text = index.read_text()
+          scopes = {
+            "N37": "Fourier integrals, dominated convergence and cyclic translation are developed. Windowed time-frequency estimates remain pending.",
+            "N39": "Mediant determinants and spacing are developed. Continued-fraction convergence remains pending.",
+            "N38": "The acceleration reflection and rational candidate are developed. General analytic theory remains pending.",
+            "N41": "Periodic offsets and reduction to remainders are developed. Global holomorphic dynamics remains pending.",
+            "N42": "Bounded coboundary corrections have vanishing average differences. Smooth rigidity remains pending."
+          }
+          for code, scope in scopes.items():
+            folder = root / code
+            info = json.loads((folder / "edition.json").read_text())
+            def update(m):
+              cells = m[0].split("|")
+              cells[4] = " " + str(info["pdf_pages"]) + " "
+              cells[8] = re.sub(r"\\[\\d+\\]", "[" + str(info["checked_declarations"]) + "]", cells[8])
+              return "|".join(cells)
+            text, n = re.subn(r"^\\| " + code + r" \\|.*$", update, text, flags=re.M)
+            assert n == 1, code
+            readme = folder / "README.md"
+            body = readme.read_text()
+            body = re.sub(r"^English research study draft.*$", 
+                f'English research study draft with {info["chapters"]} chapters, {info["checked_declarations"]} checked declarations and {info["pdf_pages"]} PDF pages. The catalogue target is {info["target_pdf_pages"]} pages. {scope}', body, flags=re.M)
+            readme.write_text(body)
+          index.write_text(text)
+          PY
+      - name: Save generated editions
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add curriculum/06-research
+          git commit -m "Render integrated priority checkpoints"
+          git push

@@ -63,6 +63,16 @@ def dependencies(root):
     folder = package(root)
     pending = [f"Math3.A{n}" for n in range(1, 11)]
     seen, mathlib = set(), set()
+    for path in (root / "FormalAlgebra/Solved").rglob("*.lean"):
+        text = uncomment(path.read_text(encoding="utf-8"))
+        commands = re.sub(r'"(?:\\.|[^"\\])*"', '""', text)
+        if re.search(r"\b(?:sorry|admit)\b|^\s*(?:private\s+)?axiom\s", commands, re.M):
+            raise ValueError(f"Unfinished exercise or new axiom in {path}")
+        for dep in IMPORT.findall(commands):
+            if dep.startswith("Math3."):
+                pending.append(dep)
+            elif dep.startswith("Mathlib."):
+                mathlib.add(dep)
     while pending:
         mod = pending.pop()
         if mod in seen:
@@ -105,10 +115,18 @@ def stage(root, out):
             name = f"chapter-{i:02d}"
             (directory / (name + ".lean")).write_text(source, encoding="utf-8")
             heading = chapter["title"]
-            parts.append(("## " + heading + "\n\n" + credit, source))
+            chapter_parts = [("## " + heading + "\n\n" + credit, source)]
+            solved = root / "FormalAlgebra/Solved" / code / (mod.rsplit(".", 1)[-1] + ".lean")
+            solved_link = ""
+            if solved.is_file():
+                proof = solved.read_text(encoding="utf-8")
+                (directory / (name + ".solved.lean")).write_text(proof, encoding="utf-8")
+                chapter_parts.append(("## Worked exercises · " + heading, proof))
+                solved_link = ' · <a href="' + name + '.solved.lean">Worked exercises</a>'
+            parts.extend(chapter_parts)
             html = ('<!doctype html><meta charset="utf-8"><style>' + STYLE + '</style>'
                     + '<p><a href="index.html">Contents</a> · <a href="' + name
-                    + '.lean">Lean source</a></p>' + body_for([parts[-1]]))
+                    + '.lean">Lean source</a>' + solved_link + '</p>' + body_for(chapter_parts))
             (directory / (name + ".html")).write_text(html, encoding="utf-8")
             chapter_links.append(f'<li><a href="{name}.html">{escape(heading)}</a> '
                                  f'({chapter["statements"]} linked declarations)</li>')
@@ -118,11 +136,14 @@ def stage(root, out):
         write_epub(directory / (stem + ".epub"), title, parts, stem)
         wrapper = volume["wrapper"].replace(".", "/")
         base = "https://aitobit.github.io/math-books/"
+        solutions = ""
+        if (root / "FormalAlgebra" / ("Exercises" + code + ".lean")).is_file():
+            solutions = f' · <a href="{base}FormalAlgebra/Exercises{code}/">Verso exercises</a>'
         html = ('<!doctype html><meta charset="utf-8"><style>' + STYLE + '</style>'
                 + '<h1>' + escape(title) + '</h1><p>' + escape(volume["intro"]) + '</p>'
                 + '<p>' + escape(credit) + '</p><p><a href="' + stem + '.pdf">PDF</a> · '
                 + '<a href="' + stem + '.epub">EPUB</a> · '
-                + '<a href="' + base + wrapper + '/">Verso</a> · '
+                + '<a href="' + base + wrapper + '/">Verso</a>' + solutions + ' · '
                 + '<a href="../Apache-2.0.txt">License</a></p><ol>'
                 + "".join(chapter_links) + '</ol>')
         (directory / "index.html").write_text(html, encoding="utf-8")

@@ -45,7 +45,7 @@ theorem accepts_append {α : Type} (p : α → Bool) (xs ys : List α) :
 theorem accepts_bound {α : Type} (p : α → Bool) (xs : List α) :
     accepts p xs ≤ xs.length := by
   induction xs with
-  | nil => rfl
+  | nil => exact Nat.le_refl _
   | cons x xs ih => cases hp : p x <;> simp [accepts, hp] <;> omega
 
 theorem exercise_count : accepts id [true, false, true] = 2 := by decide

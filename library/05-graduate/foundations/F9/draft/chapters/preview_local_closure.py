@@ -92,8 +92,12 @@ def fit_print_budget():
         '        if num in {"16.48", "16.49", "16.50"}:',
         '        if num in {"16.48", "16.49", "16.50", "16.51", "16.52", "16.53", "16.53a", "16.54", "16.55", "16.55a", "16.56"}:',
     )
-    source = replace_once(source, '"15.23", "16.26"}', '"15.23", "16.26d"}')
-    source = replace_once(source, r"\texttt{import Std},", r"\texttt{import Std}, \texttt{import Mathlib.Basic.Countable.Basic},")
+    source = replace_once(source, '"15.23", "16.26"}', '"15.23", "16.26k"}')
+    old = next(line for line in source.splitlines() if line.startswith("Use Lean 4.36.0"))
+    source = replace_once(
+        source, old,
+        r"Use Lean 4.36.0 with the repository's pinned Mathlib. Copy the imports at the top of the accompanying Lean file and open \texttt{namespace MathBooks.Forcing}. Read the code blocks in order and close with \texttt{end MathBooks.Forcing}.",
+    )
     generator.write_text(source, encoding="utf-8")
     print(f"Selected {len(spreads)} facing spreads for the added sections: {spreads}",
           flush=True)

@@ -266,7 +266,7 @@ theorem jump_at_neg_one : jumpData 1 1 (-1) = -2 := by
   norm_num [jumpData]
 
 /-!
-# 14. Reflection of Painlevé II solutions
+# 13. Reflection of Painlevé II solutions
 
 Negating both position and velocity changes the sign of the
 parameter. The cubic term is odd in the position, and the
@@ -274,7 +274,7 @@ derivative of a negative function is the negative derivative.
 This gives a solution at parameter minus one from the rational
 solution at parameter one.
 
-Exercise 14. Prove the reflection law at a point.
+Exercise 13. Prove the reflection law at a point.
 -/
 theorem reflect_solution (y v : ℝ → ℝ) (α x : ℝ)
     (h : PIIat y v α x) :
@@ -285,25 +285,25 @@ theorem reflect_solution (y v : ℝ → ℝ) (α x : ℝ)
   · convert hv.neg using 1 <;> ring
 
 /-!
-# 15. Reflected rational solution
+# 14. Reflected rational solution
 
 Reflection applies at every nonzero point of the rational
 solution. The excluded point remains excluded after reflection.
 
-Exercise 15. Construct the parameter minus one solution.
+Exercise 14. Construct the parameter minus one solution.
 -/
 theorem reflected_rational (x : ℝ) (hx : x ≠ 0) :
     PIIat (fun t => -candidate t) (fun t => -velocity t) (-1) x := by
   exact reflect_solution candidate velocity 1 x (rational_solution x hx)
 
 /-!
-# 16. Subtracting jump data
+# 15. Subtracting jump data
 
 The difference of two additive jump relations gives the
 difference of their prescribed data. This operation is useful
 when comparing a proposed solution to a known one.
 
-Exercise 16. Prove linearity under subtraction.
+Exercise 15. Prove linearity under subtraction.
 -/
 theorem jump_sub {X : Type*} {a b c d f g : X → ℂ}
     (h : Jump a b f) (k : Jump c d g) :
@@ -316,13 +316,13 @@ theorem jump_sub {X : Type*} {a b c d f g : X → ℂ}
   linear_combination h1 - h2
 
 /-!
-# 17. Recovery of one boundary value
+# 16. Recovery of one boundary value
 
 For a fixed jump and fixed outside value, the inside value is
 uniquely determined by addition. This algebraic recovery is
 pointwise and does not establish existence of holomorphic pieces.
 
-Exercise 17. Recover the inside function from its data.
+Exercise 16. Recover the inside function from its data.
 -/
 theorem recover_inside {X : Type*} {a b f : X → ℂ}
     (h : Jump a b f) (z : X) : a z = f z + b z := by

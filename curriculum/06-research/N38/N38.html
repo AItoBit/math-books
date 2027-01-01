@@ -66,13 +66,13 @@ holomorphic pieces</a></li>
 term</a></li>
 <li><a href="#a-worked-boundary-example" id="toc-a-worked-boundary-example">12. A worked boundary
 example</a></li>
-<li><a href="#reflection-of-painlevé-ii-solutions" id="toc-reflection-of-painlevé-ii-solutions">14. Reflection of Painlevé
+<li><a href="#reflection-of-painlevé-ii-solutions" id="toc-reflection-of-painlevé-ii-solutions">13. Reflection of Painlevé
 II solutions</a></li>
-<li><a href="#reflected-rational-solution" id="toc-reflected-rational-solution">15. Reflected rational
+<li><a href="#reflected-rational-solution" id="toc-reflected-rational-solution">14. Reflected rational
 solution</a></li>
-<li><a href="#subtracting-jump-data" id="toc-subtracting-jump-data">16.
+<li><a href="#subtracting-jump-data" id="toc-subtracting-jump-data">15.
 Subtracting jump data</a></li>
-<li><a href="#recovery-of-one-boundary-value" id="toc-recovery-of-one-boundary-value">17. Recovery of one boundary
+<li><a href="#recovery-of-one-boundary-value" id="toc-recovery-of-one-boundary-value">16. Recovery of one boundary
 value</a></li>
 </ul>
 </nav>
@@ -281,13 +281,13 @@ chosen point.</p>
 
 theorem jump_at_neg_one : jumpData 1 1 (-1) = -2 := by
   norm_num [jumpData]</code></pre>
-<h1 id="reflection-of-painlevé-ii-solutions">14. Reflection of Painlevé
+<h1 id="reflection-of-painlevé-ii-solutions">13. Reflection of Painlevé
 II solutions</h1>
 <p>Negating both position and velocity changes the sign of the
 parameter. The cubic term is odd in the position, and the derivative of
 a negative function is the negative derivative. This gives a solution at
 parameter minus one from the rational solution at parameter one.</p>
-<p>Exercise 14. Prove the reflection law at a point.</p>
+<p>Exercise 13. Prove the reflection law at a point.</p>
 <pre class="lean"><code>theorem reflect_solution (y v : ℝ → ℝ) (α x : ℝ)
     (h : PIIat y v α x) :
     PIIat (fun t =&gt; -y t) (fun t =&gt; -v t) (-α) x := by
@@ -295,19 +295,19 @@ parameter minus one from the rational solution at parameter one.</p>
   constructor
   · exact hy.neg
   · convert hv.neg using 1 &lt;;&gt; ring</code></pre>
-<h1 id="reflected-rational-solution">15. Reflected rational
+<h1 id="reflected-rational-solution">14. Reflected rational
 solution</h1>
 <p>Reflection applies at every nonzero point of the rational solution.
 The excluded point remains excluded after reflection.</p>
-<p>Exercise 15. Construct the parameter minus one solution.</p>
+<p>Exercise 14. Construct the parameter minus one solution.</p>
 <pre class="lean"><code>theorem reflected_rational (x : ℝ) (hx : x ≠ 0) :
     PIIat (fun t =&gt; -candidate t) (fun t =&gt; -velocity t) (-1) x := by
   exact reflect_solution candidate velocity 1 x (rational_solution x hx)</code></pre>
-<h1 id="subtracting-jump-data">16. Subtracting jump data</h1>
+<h1 id="subtracting-jump-data">15. Subtracting jump data</h1>
 <p>The difference of two additive jump relations gives the difference of
 their prescribed data. This operation is useful when comparing a
 proposed solution to a known one.</p>
-<p>Exercise 16. Prove linearity under subtraction.</p>
+<p>Exercise 15. Prove linearity under subtraction.</p>
 <pre class="lean"><code>theorem jump_sub {X : Type*} {a b c d f g : X → ℂ}
     (h : Jump a b f) (k : Jump c d g) :
     Jump (fun z =&gt; a z - c z) (fun z =&gt; b z - d z)
@@ -317,12 +317,12 @@ proposed solution to a known one.</p>
   have h1 := h z
   have h2 := k z
   linear_combination h1 - h2</code></pre>
-<h1 id="recovery-of-one-boundary-value">17. Recovery of one boundary
+<h1 id="recovery-of-one-boundary-value">16. Recovery of one boundary
 value</h1>
 <p>For a fixed jump and fixed outside value, the inside value is
 uniquely determined by addition. This algebraic recovery is pointwise
 and does not establish existence of holomorphic pieces.</p>
-<p>Exercise 17. Recover the inside function from its data.</p>
+<p>Exercise 16. Recover the inside function from its data.</p>
 <pre class="lean"><code>theorem recover_inside {X : Type*} {a b f : X → ℂ}
     (h : Jump a b f) (z : X) : a z = f z + b z := by
   have hz := h z

@@ -1,5 +1,5 @@
-Checked declarations: 21
-Source SHA256: 90878115acc22776e1fab0d9254d4655eb8ffccd4c8459fd27ade67d1467bd26
+Checked declarations: 25
+Source SHA256: 7c60b214f0bd463ca2bd4d8fa112a6b10d24062cb289cc7f7c7d36d8d13842f6
 'N39.det_self' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N39.det_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N39.advance_det' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -21,3 +21,7 @@ Source SHA256: 90878115acc22776e1fab0d9254d4655eb8ffccd4c8459fd27ade67d1467bd26
 'N39.simultaneous_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N39.good_approximants_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N39.irrational_of_good_approximants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.error_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.spacing_le_inverse_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.advance_den_nondecreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.simultaneous_two' depends on axioms: [propext, Classical.choice, Quot.sound]

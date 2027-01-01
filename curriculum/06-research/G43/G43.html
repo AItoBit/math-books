@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Set-Theoretic Topology</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Set-Theoretic Topology</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#set-theoretic-topology" id="toc-set-theoretic-topology">Set-Theoretic Topology</a></li>
+<li><a href="#sets-as-predicates" id="toc-sets-as-predicates">1. Sets as
+predicates</a></li>
+<li><a href="#open-sets" id="toc-open-sets">2. Open sets</a></li>
+<li><a href="#extremal-examples" id="toc-extremal-examples">3. Extremal
+examples</a></li>
+<li><a href="#interior" id="toc-interior">4. Interior</a></li>
+<li><a href="#interior-is-monotone-and-idempotent" id="toc-interior-is-monotone-and-idempotent">5. Interior is monotone and
+idempotent</a></li>
+<li><a href="#continuous-maps" id="toc-continuous-maps">6. Continuous
+maps</a></li>
+<li><a href="#composition" id="toc-composition">7. Composition</a></li>
+<li><a href="#constant-maps" id="toc-constant-maps">8. Constant
+maps</a></li>
+<li><a href="#refinement-of-topologies" id="toc-refinement-of-topologies">9. Refinement of topologies</a></li>
+<li><a href="#subspaces" id="toc-subspaces">10. Subspaces</a></li>
+<li><a href="#restricting-a-continuous-map" id="toc-restricting-a-continuous-map">11. Restricting a continuous
+map</a></li>
+<li><a href="#scope" id="toc-scope">12. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace G43</code></pre>
+<h1 id="set-theoretic-topology">Set-Theoretic Topology</h1>
+<p>Research study draft · 2026</p>
+<p>A topology specifies which subsets are open. This draft uses
+predicates for sets and proves basic facts about interior, continuity
+and subspaces. The theory of cardinal invariants and forcing
+applications needs further chapters.</p>
+<h1 id="sets-as-predicates">1. Sets as predicates</h1>
+<p>A subset is a predicate on the ambient type. Inclusion is implication
+at each point. We use explicit operations to keep the statements
+independent of a library’s set notation.</p>
+<p>Exercise 1. Inclusion is reflexive.</p>
+<pre class="lean"><code>abbrev SetP (X : Type) := X → Prop
+def Sub {X : Type} (a b : SetP X) : Prop := ∀ x, a x → b x
+def Inter {X : Type} (a b : SetP X) : SetP X := fun x =&gt; a x ∧ b x
+def Union {X : Type} (f : SetP (SetP X)) : SetP X :=
+  fun x =&gt; ∃ u, f u ∧ u x
+def Pre {X Y : Type} (f : X → Y) (a : SetP Y) : SetP X := fun x =&gt; a (f x)
+
+theorem sub_refl {X : Type} (a : SetP X) : Sub a a := fun _ h =&gt; h
+theorem sub_trans {X : Type} {a b c : SetP X}
+    (h : Sub a b) (k : Sub b c) : Sub a c := fun x hx =&gt; k x (h x hx)
+theorem exercise_refl {X : Type} (a : SetP X) : Sub a a := sub_refl a</code></pre>
+<h1 id="open-sets">2. Open sets</h1>
+<p>The open sets include the empty set and the whole space and are
+closed under binary intersections and arbitrary unions. Arbitrary unions
+are expressed using a predicate on sets.</p>
+<p>Exercise 2. Every member of a family is contained in its union.</p>
+<pre class="lean"><code>structure Top (X : Type) where
+  IsOpen : SetP X → Prop
+  empty : IsOpen (fun _ =&gt; False)
+  whole : IsOpen (fun _ =&gt; True)
+  inter : ∀ {a b}, IsOpen a → IsOpen b → IsOpen (Inter a b)
+  union : ∀ f, (∀ a, f a → IsOpen a) → IsOpen (Union f)
+
+theorem member_union {X : Type} {f : SetP (SetP X)} {a : SetP X}
+    (h : f a) : Sub a (Union f) := fun _ hx =&gt; ⟨a, h, hx⟩
+theorem exercise_union {X : Type} {f : SetP (SetP X)} {a : SetP X}
+    (h : f a) : Sub a (Union f) := member_union h</code></pre>
+<h1 id="extremal-examples">3. Extremal examples</h1>
+<p>In the discrete topology every set is open. In the indiscrete
+topology only the empty and whole sets are open. The latter can be
+specified by saying that any two points have the same membership.</p>
+<p>Exercise 3. Every subset of a discrete space is open.</p>
+<pre class="lean"><code>def discrete (X : Type) : Top X where
+  IsOpen := fun _ =&gt; True
+  empty := True.intro
+  whole := True.intro
+  inter := fun _ _ =&gt; True.intro
+  union := fun _ _ =&gt; True.intro
+
+def indiscrete (X : Type) : Top X where
+  IsOpen := fun a =&gt; ∀ x y, a x → a y
+  empty := fun _ _ h =&gt; h.elim
+  whole := fun _ _ _ =&gt; True.intro
+  inter := fun ha hb x y h =&gt; ⟨ha x y h.1, hb x y h.2⟩
+  union := fun _ hf x y h =&gt; by
+    obtain ⟨a, ha, hx⟩ := h
+    exact ⟨a, ha, hf a ha x y hx⟩
+
+theorem exercise_discrete {X : Type} (a : SetP X) :
+    (discrete X).IsOpen a := True.intro</code></pre>
+<h1 id="interior">4. Interior</h1>
+<p>The interior of a set is the union of all open subsets of it. Each
+point in the interior thus has an open neighborhood inside the original
+set.</p>
+<p>Exercise 4. The interior is contained in the set.</p>
+<pre class="lean"><code>def Interior {X : Type} (t : Top X) (a : SetP X) : SetP X :=
+  Union (fun u =&gt; t.IsOpen u ∧ Sub u a)
+
+theorem interior_open {X : Type} (t : Top X) (a : SetP X) :
+    t.IsOpen (Interior t a) :=
+  t.union _ (fun _ h =&gt; h.1)
+
+theorem interior_sub {X : Type} (t : Top X) (a : SetP X) :
+    Sub (Interior t a) a := by
+  intro x h
+  obtain ⟨u, hu, hx⟩ := h
+  exact hu.2 x hx
+
+theorem sub_interior {X : Type} (t : Top X) {u a : SetP X}
+    (ho : t.IsOpen u) (hs : Sub u a) : Sub u (Interior t a) :=
+  fun _ hx =&gt; ⟨u, ⟨ho, hs⟩, hx⟩
+
+theorem exercise_interior {X : Type} (t : Top X) (a : SetP X) :
+    Sub (Interior t a) a := interior_sub t a</code></pre>
+<h1 id="interior-is-monotone-and-idempotent">5. Interior is monotone and
+idempotent</h1>
+<p>Enlarging a set enlarges the family of open subsets available to its
+interior. Applying interior twice gives the same set because the first
+interior is already open.</p>
+<p>Exercise 5. An open set is its own interior.</p>
+<pre class="lean"><code>theorem interior_mono {X : Type} (t : Top X) {a b : SetP X}
+    (h : Sub a b) : Sub (Interior t a) (Interior t b) :=
+  sub_interior t (interior_open t a) (sub_trans (interior_sub t a) h)
+
+theorem open_sub_interior {X : Type} (t : Top X) (a : SetP X)
+    (h : t.IsOpen a) : Sub a (Interior t a) :=
+  sub_interior t h (sub_refl a)
+
+theorem interior_idem {X : Type} (t : Top X) (a : SetP X) :
+    Interior t (Interior t a) = Interior t a := by
+  funext x
+  apply propext
+  exact ⟨interior_sub t _ x, open_sub_interior t _ (interior_open t a) x⟩
+
+theorem exercise_open {X : Type} (t : Top X) (a : SetP X) (h : t.IsOpen a) :
+    Interior t a = a := by
+  funext x
+  exact propext ⟨interior_sub t a x, open_sub_interior t a h x⟩</code></pre>
+<h1 id="continuous-maps">6. Continuous maps</h1>
+<p>A map is continuous when inverse images of open sets are open. The
+definition uses the topology on both domain and codomain.</p>
+<p>Exercise 6. The identity map is continuous.</p>
+<pre class="lean"><code>def Continuous {X Y : Type} (s : Top X) (t : Top Y) (f : X → Y) : Prop :=
+  ∀ a, t.IsOpen a → s.IsOpen (Pre f a)
+
+theorem continuous_id {X : Type} (t : Top X) : Continuous t t id :=
+  fun _ h =&gt; h
+
+theorem exercise_id {X : Type} (t : Top X) : Continuous t t id :=
+  continuous_id t</code></pre>
+<h1 id="composition">7. Composition</h1>
+<p>Inverse images commute with composition. Consequently continuous maps
+compose.</p>
+<p>Exercise 7. Two continuous self maps have continuous composite.</p>
+<pre class="lean"><code>theorem continuous_comp {X Y Z : Type} {s : Top X} {t : Top Y} {u : Top Z}
+    {f : X → Y} {g : Y → Z} (hf : Continuous s t f) (hg : Continuous t u g) :
+    Continuous s u (fun x =&gt; g (f x)) :=
+  fun a ha =&gt; hf (Pre g a) (hg a ha)
+
+theorem exercise_comp {X : Type} (t : Top X) (f g : X → X)
+    (hf : Continuous t t f) (hg : Continuous t t g) :
+    Continuous t t (fun x =&gt; g (f x)) := continuous_comp hf hg</code></pre>
+<h1 id="constant-maps">8. Constant maps</h1>
+<p>The inverse image of a set under a constant map is either the whole
+domain or the empty set. Both are open.</p>
+<p>Exercise 8. A constant map between arbitrary topological spaces is
+continuous.</p>
+<pre class="lean"><code>theorem continuous_const {X Y : Type} (s : Top X) (t : Top Y) (y : Y) :
+    Continuous s t (fun _ =&gt; y) := by
+  classical
+  intro a ha
+  by_cases h : a y
+  · have e : Pre (fun _ : X =&gt; y) a = (fun _ =&gt; True) := by
+      funext x
+      exact propext ⟨fun _ =&gt; True.intro, fun _ =&gt; h⟩
+    rw [e]
+    exact s.whole
+  · have e : Pre (fun _ : X =&gt; y) a = (fun _ =&gt; False) := by
+      funext x
+      exact propext ⟨fun hx =&gt; h hx, fun hx =&gt; hx.elim⟩
+    rw [e]
+    exact s.empty
+
+theorem exercise_const {X Y : Type} (s : Top X) (t : Top Y) (y : Y) :
+    Continuous s t (fun _ =&gt; y) := continuous_const s t y</code></pre>
+<h1 id="refinement-of-topologies">9. Refinement of topologies</h1>
+<p>A finer topology has more open sets. The identity from a finer space
+to a coarser one is continuous.</p>
+<p>Exercise 9. Refinement is transitive.</p>
+<pre class="lean"><code>def Finer {X : Type} (s t : Top X) : Prop :=
+  ∀ a, t.IsOpen a → s.IsOpen a
+
+theorem finer_trans {X : Type} {r s t : Top X}
+    (h : Finer r s) (k : Finer s t) : Finer r t :=
+  fun a ha =&gt; h a (k a ha)
+
+theorem finer_identity {X : Type} {s t : Top X} (h : Finer s t) :
+    Continuous s t id := fun a ha =&gt; h a ha
+
+theorem discrete_finer {X : Type} (t : Top X) : Finer (discrete X) t :=
+  fun _ _ =&gt; True.intro</code></pre>
+<h1 id="subspaces">10. Subspaces</h1>
+<p>For a subset of a space, the open sets are intersections with ambient
+open sets, restricted to the subtype. The inclusion of the subspace is
+continuous.</p>
+<p>Exercise 10. The restriction of an ambient open set is open in the
+subspace.</p>
+<pre class="lean"><code>def subspace {X : Type} (t : Top X) (p : SetP X) : Top {x // p x} where
+  IsOpen := fun a =&gt; ∃ u, t.IsOpen u ∧ ∀ x, a x = u x.val
+  empty := ⟨fun _ =&gt; False, t.empty, fun _ =&gt; rfl⟩
+  whole := ⟨fun _ =&gt; True, t.whole, fun _ =&gt; rfl⟩
+  inter := by
+    intro a b ha hb
+    obtain ⟨u, hu, eu⟩ := ha
+    obtain ⟨v, hv, ev⟩ := hb
+    exact ⟨Inter u v, t.inter hu hv, fun x =&gt; by
+      change (a x ∧ b x) = (u x.val ∧ v x.val)
+      rw [eu x, ev x]⟩
+  union := by
+    intro f hf
+    let family : SetP (SetP X) := fun u =&gt;
+      t.IsOpen u ∧ ∃ a, f a ∧ ∀ x : {x // p x}, a x = u x.val
+    refine ⟨Union family, t.union _ (fun _ h =&gt; h.1), ?_⟩
+    intro x
+    apply propext
+    constructor
+    · intro h
+      obtain ⟨a, ha, hx⟩ := h
+      obtain ⟨u, hu, eu⟩ := hf a ha
+      exact ⟨u, ⟨hu, a, ha, eu⟩, (eu x).mp hx⟩
+    · intro h
+      obtain ⟨u, ⟨hu, a, ha, eu⟩, hx⟩ := h
+      exact ⟨a, ha, (eu x).mpr hx⟩
+
+theorem subspace_inclusion {X : Type} (t : Top X) (p : SetP X) :
+    Continuous (subspace t p) t (fun x =&gt; x.val) :=
+  fun a ha =&gt; ⟨a, ha, fun _ =&gt; rfl⟩
+
+theorem exercise_subspace {X : Type} (t : Top X) (p a : SetP X)
+    (h : t.IsOpen a) : (subspace t p).IsOpen (fun x =&gt; a x.val) :=
+  subspace_inclusion t p a h</code></pre>
+<h1 id="restricting-a-continuous-map">11. Restricting a continuous
+map</h1>
+<p>A continuous map remains continuous when its domain is restricted to
+a subspace. This follows by composing with the inclusion.</p>
+<p>Exercise 11. Restrict a continuous map to a predicate.</p>
+<pre class="lean"><code>theorem continuous_restrict {X Y : Type} {s : Top X} {t : Top Y}
+    {f : X → Y} (h : Continuous s t f) (p : SetP X) :
+    Continuous (subspace s p) t (fun x =&gt; f x.val) :=
+  continuous_comp (subspace_inclusion s p) h</code></pre>
+<h1 id="scope">12. Scope</h1>
+<p>These constructions provide the language for studying cardinal
+properties of spaces. Compactness, separation axioms, products, covering
+properties and cardinal invariants require further work.</p>
+<p>Exercise 12. Restrict the identity map.</p>
+<pre class="lean"><code>theorem exercise_restrict_id {X : Type} (t : Top X) (p : SetP X) :
+    Continuous (subspace t p) t (fun x =&gt; id x.val) :=
+  continuous_restrict (continuous_id t) p
+
+end G43</code></pre>
+</body>
+</html>

@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 58 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 59 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -85,7 +85,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | G40 | K-Stability | 400 | — | — | — | — | — |
 | G41 | Comparison Geometry | 450 | — | — | — | — | — |
 | G42 | Asymptotic Convex Geometry | 400 | — | — | — | — | — |
-| G43 | Set-Theoretic Topology | 350 | — | — | — | — | — |
+| G43 | [Set-Theoretic Topology](G43/) | 350 | 14 | [PDF](G43/G43.pdf) | [EPUB](G43/G43.epub) | [Lean 4](G43/G43.lean) | [27](G43/axioms.txt) |
 | G44 | Minimal Surfaces and Scalar Curvature | 400 | — | — | — | — | — |
 | T9 | [Sieve Methods](T9/) | 400 | 15 | [PDF](T9/T9.pdf) | [EPUB](T9/T9.epub) | [Lean 4](T9/T9.lean) | [26](T9/axioms.txt) |
 | T12 | Galois Representations | 450 | — | — | — | — | — |

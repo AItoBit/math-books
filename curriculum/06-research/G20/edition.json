@@ -1,0 +1,14 @@
+{
+  "code": "G20",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 19,
+  "chapters": 17,
+  "checked_declarations": 34,
+  "sha256": {
+    "G20.lean": "069350a82039f5d5cc3d85dab77d3d4e285ac610eaaa2393d35d1a3c2dc0c194",
+    "G20.pdf": "ec63038f3a05ce211a14ee7c53e7703a618fe560d9b265e1204219b4f966b9f6",
+    "G20.epub": "80cc40b22423081e1d5292d397901b0e710a1c029b2f804aca04c96e6d343824",
+    "G20.html": "c2c451ce96cbd28c2f8b442489f2c0702b50486eaffb2485980befec833c025e"
+  }
+}

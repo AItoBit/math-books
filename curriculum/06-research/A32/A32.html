@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Derived Categories</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Derived Categories</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#derived-categories" id="toc-derived-categories">Derived
+Categories</a></li>
+<li><a href="#homotopy-in-one-degree" id="toc-homotopy-in-one-degree">1.
+Homotopy in one degree</a></li>
+<li><a href="#cycles" id="toc-cycles">2. Cycles</a></li>
+<li><a href="#combining-homotopies" id="toc-combining-homotopies">3.
+Combining homotopies</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.LinearAlgebra.Basis.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace A32</code></pre>
+<h1 id="derived-categories">Derived Categories</h1>
+<p>A study edition on chain homotopies, 2026</p>
+<p>Chain homotopies compare maps of complexes up to boundaries. This is
+one ingredient in the construction of derived categories. The present
+edition studies a single degree of the homotopy equation. Localization
+and derived functors require further development.</p>
+<pre class="lean"><code>variable {K A B C D E : Type*} [Field K]
+  [AddCommGroup A] [Module K A] [AddCommGroup B] [Module K B]
+  [AddCommGroup C] [Module K C] [AddCommGroup D] [Module K D]
+  [AddCommGroup E] [Module K E]</code></pre>
+<h1 id="homotopy-in-one-degree">1. Homotopy in one degree</h1>
+<p>Let d be the outgoing differential from B and e the incoming
+differential into C. For maps f and g from B to C, a homotopy equation
+has the form f − g = e s + t d.</p>
+<p>Exercise 1. Evaluate the equation on a vector.</p>
+<pre class="lean"><code>def HomotopyEquation (d : B →ₗ[K] D) (e : A →ₗ[K] C)
+    (f g : B →ₗ[K] C) (s : B →ₗ[K] A) (t : D →ₗ[K] C) : Prop :=
+  f - g = e.comp s + t.comp d
+
+theorem evaluate (d : B →ₗ[K] D) (e : A →ₗ[K] C)
+    {f g : B →ₗ[K] C} {s : B →ₗ[K] A} {t : D →ₗ[K] C}
+    (h : HomotopyEquation d e f g s t) (x : B) :
+    f x - g x = e (s x) + t (d x) := by
+  exact congrArg (fun m : B →ₗ[K] C =&gt; m x) h</code></pre>
+<h1 id="cycles">2. Cycles</h1>
+<p>On a cycle the outgoing differential vanishes. The two maps therefore
+differ by an incoming boundary.</p>
+<p>Exercise 2. Construct the boundary witness.</p>
+<pre class="lean"><code>theorem difference_boundary (d : B →ₗ[K] D) (e : A →ₗ[K] C)
+    {f g : B →ₗ[K] C} {s : B →ₗ[K] A} {t : D →ₗ[K] C}
+    (h : HomotopyEquation d e f g s t) {x : B} (hx : d x = 0) :
+    f x - g x ∈ e.range := by
+  refine LinearMap.mem_range.mpr ⟨s x, ?_⟩
+  have he := evaluate d e h x
+  rw [hx, map_zero, add_zero] at he
+  exact he.symm
+
+theorem same_mod_boundary (d : B →ₗ[K] D) (e : A →ₗ[K] C)
+    {f g : B →ₗ[K] C} {s : B →ₗ[K] A} {t : D →ₗ[K] C}
+    (h : HomotopyEquation d e f g s t) {x : B} (hx : d x = 0)
+    (he : e.range = ⊥) : f x = g x := by
+  have hh := difference_boundary d e h hx
+  rw [he] at hh
+  exact sub_eq_zero.mp (Submodule.mem_bot K |&gt;.mp hh)</code></pre>
+<h1 id="combining-homotopies">3. Combining homotopies</h1>
+<p>Adding two homotopy equations gives an equation between the first and
+last maps. The homotopy terms add pointwise.</p>
+<p>Exercise 3. Prove the telescoping identity.</p>
+<pre class="lean"><code>theorem transitive (d : B →ₗ[K] D) (e : A →ₗ[K] C)
+    {f g k : B →ₗ[K] C} {s s&#39; : B →ₗ[K] A} {t t&#39; : D →ₗ[K] C}
+    (h : HomotopyEquation d e f g s t)
+    (h&#39; : HomotopyEquation d e g k s&#39; t&#39;) :
+    HomotopyEquation d e f k (s+s&#39;) (t+t&#39;) := by
+  apply LinearMap.ext
+  intro x
+  have h₁ := evaluate d e h x
+  have h₂ := evaluate d e h&#39; x
+  change f x - k x = e (s x + s&#39; x) + (t (d x) + t&#39; (d x))
+  rw [map_add]
+  calc
+    f x - k x = (f x - g x) + (g x - k x) := by abel
+    _ = _ := by rw [h₁, h₂]; abel
+
+theorem reflexive (d : B →ₗ[K] D) (e : A →ₗ[K] C) (f : B →ₗ[K] C) :
+    HomotopyEquation d e f f 0 0 := by
+  simp [HomotopyEquation]</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>These equations describe homotopy at one degree. A chain homotopy
+requires compatible equations in every degree. Derived categories also
+invert quasi-isomorphisms, which requires a categorical localization
+construction.</p>
+<pre class="lean"><code>end A32</code></pre>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "code": "G40",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 7,
+  "sha256": {
+    "G40.lean": "9efe939ecfa0c5949b87559ad2f3470ff4b13d7d99241dde24eae9496e906fe8",
+    "G40.pdf": "a790e697a391b6f1de55ccbeee6a715f664e180fd300b0b1ecc293fb02cea9d7",
+    "G40.epub": "28b854dc1b0e178a40f134a608861fcac34d414c8f4dd4e19996bd3653cf717c",
+    "G40.html": "c5de33e6ee8c34f15fb2bb39134e6314b5949d1c60b9b7d9c9aef91cf3c2f95a"
+  }
+}

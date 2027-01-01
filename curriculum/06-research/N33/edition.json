@@ -1,0 +1,14 @@
+{
+  "code": "N33",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 23,
+  "sha256": {
+    "N33.lean": "0f32f102b9bd03beac4f3de9e4d1f6cbbecb94ba6981fce4f5c8803a3ba8d089",
+    "N33.pdf": "82b5062a9a31c0d0e164dc06a07bc6f2cb849952840c3c9eafa91f712e15ce30",
+    "N33.epub": "18c00392dc6eeb5f430e3f75626dddaa630b889cafd0695bc050a9a6eee3fb6c",
+    "N33.html": "865dade7e80c8420ce942def94f6ae2c2a79606fdac66bf886d1e0415031ead0"
+  }
+}

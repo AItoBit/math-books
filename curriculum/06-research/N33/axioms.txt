@@ -1,0 +1,25 @@
+Checked declarations: 23
+Source SHA256: 0f32f102b9bd03beac4f3de9e4d1f6cbbecb94ba6981fce4f5c8803a3ba8d089
+'N33.jump_self' depends on axioms: [propext]
+'N33.jump_reverse' depends on axioms: [propext, Quot.sound]
+'N33.exercise_jump' does not depend on any axioms
+'N33.jump_add' depends on axioms: [propext, Quot.sound]
+'N33.exercise_chain' does not depend on any axioms
+'N33.exercise_compatible' does not depend on any axioms
+'N33.stationary' depends on axioms: [propext]
+'N33.no_state_jump' depends on axioms: [propext, Quot.sound]
+'N33.equal_both' depends on axioms: [propext]
+'N33.exercise_equal' depends on axioms: [propext]
+'N33.speed_unique' depends on axioms: [propext, Quot.sound]
+'N33.exercise_speed' depends on axioms: [propext, Quot.sound]
+'N33.jump_shift' depends on axioms: [propext, Quot.sound]
+'N33.compatible_shift' depends on axioms: [propext, Quot.sound]
+'N33.exercise_shift' depends on axioms: [propext, Quot.sound]
+'N33.compatible_reverse' depends on axioms: [propext, Quot.sound]
+'N33.exercise_reverse' depends on axioms: [propext, Quot.sound]
+'N33.jump_scale' depends on axioms: [propext]
+'N33.compatible_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N33.exercise_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N33.common_speed' depends on axioms: [propext, Quot.sound]
+'N33.exercise_common' depends on axioms: [propext, Quot.sound]
+'N33.exercise_unique' depends on axioms: [propext, Quot.sound]

@@ -179,7 +179,10 @@ theorem two_collisions (q : Vel → Int) (h : Invariant q)
     aggregate q ((collide a b).1 :: (collide a b).2 ::
       (collide c d).1 :: (collide c d).2 :: tail) =
       aggregate q (a :: b :: c :: d :: tail) := by
-  rw [collision_total q h, collision_total q h]
+  simp only [aggregate]
+  have e := h a b
+  have f := h c d
+  omega
 
 /-!
 # 10. Scope

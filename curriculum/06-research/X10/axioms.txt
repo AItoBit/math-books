@@ -1,5 +1,5 @@
 Checked declarations: 7
-Source SHA256: 3eb0cfc307ba6a56d4c07cf5d7b34d8deb4d230f24c50a9528e8d36583361a71
+Source SHA256: 18a28b3325dadfaf65a5a92eaaa53e79123eb993c420cdcc3c18462bf4036882
 'X10.scale_zero' depends on axioms: [propext]
 'X10.scale_add' depends on axioms: [propext]
 'X10.scale_positive' depends on axioms: [propext]

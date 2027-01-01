@@ -43,9 +43,9 @@ a { color: #175a60; overflow-wrap: anywhere; }
 <nav id="TOC" role="doc-toc">
 <ul>
 <li><a href="#chromatic-homotopy-theory" id="toc-chromatic-homotopy-theory">Chromatic Homotopy Theory</a></li>
-<li><a href="#iterating-scales" id="toc-iterating-scales">2. Iterating
+<li><a href="#iterating-scales" id="toc-iterating-scales">1. Iterating
 scales</a></li>
-<li><a href="#scope" id="toc-scope">3. Scope</a></li>
+<li><a href="#scope" id="toc-scope">2. Scope</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Algebra.Group.Basic
@@ -86,7 +86,7 @@ theorem scale_strict {p : ℕ} (hp : 1 &lt; p) :
 theorem height_unique {p m n : ℕ} (hp : 1 &lt; p)
     (h : scale p m = scale p n) : m = n :=
   (scale_strict hp).injective h</code></pre>
-<h1 id="iterating-scales">2. Iterating scales</h1>
+<h1 id="iterating-scales">1. Iterating scales</h1>
 <p>Taking a prime-power scale repeatedly multiplies the exponents. This
 distinguishes iteration from addition.</p>
 <p>Exercise 2. Prove the iteration formula.</p>
@@ -97,7 +97,7 @@ distinguishes iteration from addition.</p>
 theorem scale_successor (p n : ℕ) :
     scale p (n+1) = scale p n * p := by
   exact pow_succ _ _</code></pre>
-<h1 id="scope">3. Scope</h1>
+<h1 id="scope">2. Scope</h1>
 <p>These arithmetic identities describe the indexing scales. A formal
 group has a p-series whose first nonzero term determines height under
 suitable hypotheses. The p-series and its connection to spectra are

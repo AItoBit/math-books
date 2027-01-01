@@ -1,0 +1,14 @@
+{
+  "code": "P10",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 20,
+  "sha256": {
+    "P10.lean": "d34ea7f18c453117f492235c57f657a7cf9a05750828f216902266859f925a2c",
+    "P10.pdf": "98357bd942ac94f59cbdc306b5094fa67d32423094bc5985dbe81cebf0677e0e",
+    "P10.epub": "7e719363cdbc3cde9be27bbc6a53d87883b44b1d9d0989923cc1764b07695ab3",
+    "P10.html": "4f9b034dda2e4e4d49f1f31a954718a05e4f4cd163261627823a1ba8d562361b"
+  }
+}

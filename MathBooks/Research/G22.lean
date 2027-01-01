@@ -43,13 +43,13 @@ theorem recover_transform {a b x : K} (ha : a ≠ 0) (hx : x ≠ 0) :
   unfold recover transform
   have he : a / x + b - b = a / x := by ring
   rw [he]
-  field_simp [ha, hx] <;> ring
+  field_simp [ha, hx]
 
 theorem transform_recover {a b y : K} (ha : a ≠ 0)
     (hy : y - b ≠ 0) : transform a b (recover a b y) = y := by
   unfold transform recover
   have he : a / (a / (y - b)) = y - b := by
-    field_simp [ha, hy] <;> ring
+    field_simp [ha, hy]
   rw [he]
   ring
 

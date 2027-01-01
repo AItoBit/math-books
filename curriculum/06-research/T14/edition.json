@@ -1,0 +1,14 @@
+{
+  "code": "T14",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 8,
+  "chapters": 6,
+  "checked_declarations": 15,
+  "sha256": {
+    "T14.lean": "66e31d0a6c8dfe24de035d6b9f0d6f45adb5b08d68f430d18bc76c83205ab104",
+    "T14.pdf": "67f6804386cfd6593152e98ed4d95aa1baa4cd4e160e3ef24bc8a3e67dd82029",
+    "T14.epub": "2dde9c5b7d5c74b2dece1cc55aff1edc9366ef5311bfaddf7cb19900c8478929",
+    "T14.html": "80fe0713d70bd18db89ef76a68db8d515b85f1fe9db20b6e9b60b5d703d6f506"
+  }
+}

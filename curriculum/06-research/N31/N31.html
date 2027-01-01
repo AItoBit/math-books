@@ -341,14 +341,14 @@ theorem steps_countY (v : Int) (n : Nat) (xs : List Velocity) :
 <pre><code>theorem countX_le_length (v : Int) (xs : List Velocity) :
     countX v xs ≤ xs.length := by
   induction xs with
-  | nil =&gt; decide
+  | nil =&gt; simp [countX]
   | cons a xs ih =&gt;
     by_cases h : a.1 = v &lt;;&gt; simp only [countX, List.length_cons, h, ↓reduceIte] &lt;;&gt; omega
 
 theorem countY_le_length (v : Int) (xs : List Velocity) :
     countY v xs ≤ xs.length := by
   induction xs with
-  | nil =&gt; decide
+  | nil =&gt; simp [countY]
   | cons a xs ih =&gt;
     by_cases h : a.2 = v &lt;;&gt; simp only [countY, List.length_cons, h, ↓reduceIte] &lt;;&gt; omega</code></pre></section>
 <section><h1 id="chapter-20">20. Combining counts</h1>

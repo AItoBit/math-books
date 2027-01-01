@@ -562,7 +562,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 25 0 R >>
 endobj
 25 0 obj
-<< /Length 1824 >>
+<< /Length 1831 >>
 stream
 BT /F1 9 Tf 11.6 TL 36 751 Td
 () Tj
@@ -607,7 +607,7 @@ T* () Tj
 T* (theorem countX_le_length \(v : Int\) \(xs : List Velocity\) :) Tj
 T* (    countX v xs ? xs.length := by) Tj
 T* (  induction xs with) Tj
-T* (  | nil => decide) Tj
+T* (  | nil => simp [countX]) Tj
 T* (  | cons a xs ih =>) Tj
 ET
 BT /F1 8 Tf 36 24 Td (N31 - 11) Tj ET
@@ -617,7 +617,7 @@ endobj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 27 0 R >>
 endobj
 27 0 obj
-<< /Length 2213 >>
+<< /Length 2220 >>
 stream
 BT /F1 9 Tf 11.6 TL 36 751 Td
 (    by_cases h : a.1 = v <;> simp only [countX, List.length_cons, h, ?reduceIte] <;> omega) Tj
@@ -625,7 +625,7 @@ T* () Tj
 T* (theorem countY_le_length \(v : Int\) \(xs : List Velocity\) :) Tj
 T* (    countY v xs ? xs.length := by) Tj
 T* (  induction xs with) Tj
-T* (  | nil => decide) Tj
+T* (  | nil => simp [countY]) Tj
 T* (  | cons a xs ih =>) Tj
 T* (    by_cases h : a.2 = v <;> simp only [countY, List.length_cons, h, ?reduceIte] <;> omega) Tj
 T* () Tj
@@ -711,12 +711,12 @@ xref
 0000019405 00000 n 
 0000021266 00000 n 
 0000021394 00000 n 
-0000023270 00000 n 
-0000023398 00000 n 
-0000025663 00000 n 
-0000025791 00000 n 
+0000023277 00000 n 
+0000023405 00000 n 
+0000025677 00000 n 
+0000025805 00000 n 
 trailer
 << /Size 30 /Root 1 0 R >>
 startxref
-25980
+25994
 %%EOF

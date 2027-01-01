@@ -475,14 +475,14 @@ Exercise 19. Prove the bound by splitting on whether the first coordinate equals
 theorem countX_le_length (v : Int) (xs : List Velocity) :
     countX v xs ≤ xs.length := by
   induction xs with
-  | nil => decide
+  | nil => simp [countX]
   | cons a xs ih =>
     by_cases h : a.1 = v <;> simp only [countX, List.length_cons, h, ↓reduceIte] <;> omega
 
 theorem countY_le_length (v : Int) (xs : List Velocity) :
     countY v xs ≤ xs.length := by
   induction xs with
-  | nil => decide
+  | nil => simp [countY]
   | cons a xs ih =>
     by_cases h : a.2 = v <;> simp only [countY, List.length_cons, h, ↓reduceIte] <;> omega
 

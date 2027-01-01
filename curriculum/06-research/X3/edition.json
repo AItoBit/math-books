@@ -1,0 +1,14 @@
+{
+  "code": "X3",
+  "status": "draft",
+  "target_pdf_pages": 500,
+  "pdf_pages": 7,
+  "chapters": 5,
+  "checked_declarations": 7,
+  "sha256": {
+    "X3.lean": "7178b31b5f1691e52dcfbc7d2bac9f7ae44771a6612d741cbf9e534cb660aec9",
+    "X3.pdf": "6f9be434f5a923686c34953ef5d857f7f7d6d21fb5d1e2a0573d72036186d336",
+    "X3.epub": "937c795339381fe1ffc74dfbe8a1469dcebb4fdd1c3ded2f1de214a744740b71",
+    "X3.html": "d53dc7f18943bad2ded5aa9da3f44a6ee48fa31a6ab9132dcba0133356dce35b"
+  }
+}

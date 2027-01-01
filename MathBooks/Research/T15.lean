@@ -137,22 +137,25 @@ def constantTransition (A : Type*) [CommRing A] (n : ℕ) :
     (fun _ : ℕ => A) (n+1) →+* (fun _ : ℕ => A) n :=
   RingHom.id A
 
+abbrev constantLimit (A : Type*) [CommRing A] :=
+  limit (R := fun _ : ℕ => A) (constantTransition A)
+
 theorem constant_components {A : Type*} [CommRing A]
-    (x : limit (constantTransition A)) (n : ℕ) :
+    (x : constantLimit A) (n : ℕ) :
     x.val n = x.val 0 := by
   induction n with
   | zero => rfl
   | succ n ih =>
-    have h := compatibility (constantTransition A) x n
+    have h := compatibility (R := fun _ : ℕ => A) (constantTransition A) x n
     change x.val (n+1) = x.val n at h
     exact h.trans ih
 
 def constantSequence {A : Type*} [CommRing A] (a : A) :
-    limit (constantTransition A) :=
+    constantLimit A :=
   ⟨fun _ => a, by intro n; rfl⟩
 
 theorem constant_reconstruction {A : Type*} [CommRing A]
-    (x : limit (constantTransition A)) :
+    (x : constantLimit A) :
     constantSequence (x.val 0) = x := by
   apply Subtype.ext
   funext n

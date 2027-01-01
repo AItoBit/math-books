@@ -199,7 +199,53 @@ theorem reflection_period (x : ℝ) : (Neg.neg : ℝ → ℝ)^[2] x = x := by
   simp [Function.iterate_succ_apply]
 
 /-!
-# 10. Scope
+# 10. Uniform decay of coboundary averages
+
+The bound from Section 7 is independent of the starting point.
+Given any positive tolerance, choose an integer larger than
+2M divided by that tolerance. Every later average is then
+smaller than the tolerance in absolute value.
+
+Exercise 10. Give a common cutoff for all starting points.
+-/
+theorem uniform_coboundary {X : Type} (f : X → X) (ψ : X → ℝ)
+    (M : ℝ) (h : ∀ x, |ψ x| ≤ M) :
+    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n ≥ N, ∀ x,
+      |average f (coboundary f ψ) n x| < ε := by
+  intro ε hε
+  obtain ⟨N, hN⟩ := exists_nat_gt (2*M/ε)
+  refine ⟨N+1, ?_⟩
+  intro n hn x
+  have hn0 : 0 < n := by omega
+  have hnR : (0 : ℝ) < n := by exact_mod_cast hn0
+  have hNn : (N : ℝ) ≤ n := by exact_mod_cast (show N ≤ n by omega)
+  have he : 2*M < ε*(n : ℝ) := by
+    have hh := (div_lt_iff₀ hε).mp (lt_of_lt_of_le hN hNn)
+    nlinarith
+  exact lt_of_le_of_lt (average_bound f ψ M h n hn0 x)
+    ((div_lt_iff₀ hnR).2 (by nlinarith))
+
+/-!
+# 11. Pointwise convergence
+
+The uniform cutoff also gives convergence to zero at each
+starting point in the usual topology of the real line.
+
+Exercise 11. Translate the estimate into a limit statement.
+-/
+theorem coboundary_tendsto {X : Type} (f : X → X) (ψ : X → ℝ)
+    (M : ℝ) (h : ∀ x, |ψ x| ≤ M) (x : X) :
+    Filter.Tendsto (fun n => average f (coboundary f ψ) n x)
+      Filter.atTop (nhds 0) := by
+  apply Metric.tendsto_atTop.2
+  intro ε hε
+  obtain ⟨N, hN⟩ := uniform_coboundary f ψ M h ε hε
+  refine ⟨N, ?_⟩
+  intro n hn
+  simpa only [Real.dist_eq, sub_zero] using hN n hn x
+
+/-!
+# 12. Scope
 
 The endpoint estimate explains why bounded coboundaries have
 small time averages. Birkhoff's theorem for general integrable
@@ -208,7 +254,7 @@ a measure-theoretic argument. Smooth rigidity introduces further
 geometric assumptions. Neither conclusion follows from the
 algebraic identities alone.
 
-Exercise 10. Check a constant observable.
+Exercise 12. Check a constant observable.
 -/
 theorem constant_sum {X : Type} (f : X → X) (a : ℝ) (n : ℕ) (x : X) :
     orbitSum f (fun _ => a) n x = n*a := by

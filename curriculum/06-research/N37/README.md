@@ -6,4 +6,11 @@ English research study draft with 20 chapters, 26 checked declarations and 22 PD
 
 ## Rebuild
 
-With the pinned Lean toolchain, Python 3, Pandoc, WeasyPrint and Poppler installed, run `lake update`, `lake exe cache get`, then `lake env python3 curriculum/06-research/N37/publish.py` from the repository root. The script checks the source and its axiom dependencies and regenerates the reading formats and checksums. The canonical manuscript is `MathBooks/Research/N37.lean`.
+With the pinned Lean toolchain, Python 3, Pandoc, WeasyPrint and Poppler installed, run the following from the repository root.
+
+```sh
+lake update
+lake exe cache get
+cp MathBooks/Research/N37.lean curriculum/06-research/N37/N37.lean
+lake env python3 curriculum/06-research/N37/publish.py
+``` The script checks the source and its axiom dependencies and regenerates the reading formats and checksums. The canonical manuscript is `MathBooks/Research/N37.lean`.

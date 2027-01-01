@@ -102,7 +102,9 @@ def audit_standalone(modules):
             path = Path(temp) / "Audit.lean"
             path.write_text(raw, encoding="utf-8")
             output = run("lake", "env", "lean", str(path))
-        dependencies(module, names, output)
+        # Some supplements print their worked examples before their general
+        # statements. Match every full name exactly once in either order.
+        dependencies(module, sorted(names), "\n".join(sorted(output.splitlines())))
         print(f"{module}: {len(names)} axiom reports verified", flush=True)
         count += len(names)
     return count

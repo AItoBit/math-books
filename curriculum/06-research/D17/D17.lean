@@ -28,7 +28,7 @@ A subsequence either skips the first entry or keeps it. The
 relation below records the actual positions selected, including
 when equal values occur more than once.
 
-Exercise 1. Keeping the first and third entries of [0,1,2] gives [0,2].
+Exercise 1. Keeping the first and third entries of `[0,1,2]` gives `[0,2]`.
 -/
 inductive Sub {α : Type} : List α → List α → Prop where
   | nil {xs : List α} : Sub [] xs
@@ -82,7 +82,7 @@ A filter chooses precisely the entries satisfying a Boolean
 predicate. It is a selection in the positional sense above.
 This lets us restrict a coloring to a neighborhood.
 
-Exercise 3. Filtering [0,1,2] for positive entries keeps [1,2].
+Exercise 3. Filtering `[0,1,2]` for positive entries keeps `[1,2]`.
 -/
 theorem filter_sub {α : Type} (p : α → Bool) (xs : List α) :
     Sub (xs.filter p) xs := by
@@ -222,8 +222,7 @@ theorem ramsey {α : Type} (color : α → α → Bool) (r b : Nat) :
       cases xs with
       | nil =>
         have hp := pow_two_pos (Nat.succ r + Nat.succ b)
-        simp only [List.length_nil] at h
-        omega
+        exact False.elim ((Nat.not_lt_of_ge h) (pow_two_pos _))
       | cons x xs =>
         let red := xs.filter (color x)
         let blue := xs.filter (fun y => !(color x y))

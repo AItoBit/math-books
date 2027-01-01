@@ -101,6 +101,8 @@ signal</a></li>
 window</a></li>
 <li><a href="#scope-and-further-questions" id="toc-scope-and-further-questions">30. Scope and further
 questions</a></li>
+<li><a href="#a-uniform-finite-cycle-bound" id="toc-a-uniform-finite-cycle-bound">31. A uniform finite-cycle
+bound</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Fourier.FourierTransform
@@ -731,7 +733,31 @@ theorem alternating_frequency (z : ℂ) :
       ite_false, two_point_coefficients.2] using h.comp odd
   have h2 : (2 : ℂ) = z := tendsto_nhds_unique tendsto_const_nhds he
   have h0 : (0 : ℂ) = z := tendsto_nhds_unique tendsto_const_nhds ho
-  exact (by norm_num : (2 : ℂ) ≠ 0) (h2.trans h0.symm)
+  exact (by norm_num : (2 : ℂ) ≠ 0) (h2.trans h0.symm)</code></pre>
+<h1 id="a-uniform-finite-cycle-bound">31. A uniform finite-cycle
+bound</h1>
+<p>The short-time Fourier transform is a finite sum of products. The
+triangle inequality therefore gives a bound independent of the frequency
+and time coordinates. This is the basic estimate used when one later
+studies families of windows or changing cycle lengths.</p>
+<p>Exercise 31. Bound the magnitude of a coefficient by the sum of the
+pointwise products of the signal and window magnitudes.</p>
+<p>Solution. Apply the triangle inequality to the defining sum. The
+standard additive character has norm one, and conjugation preserves the
+complex norm, so each summand has norm ‖f x‖ * ‖g (x-a)‖. Summing these
+identities gives the estimate.</p>
+<pre class="lean"><code>theorem stft_norm_bound {N : ℕ} [NeZero N] (f g : Signal N) (a k : ZMod N) :
+    ‖stft f g a k‖ ≤ ∑ x, ‖f x‖ * ‖g (x-a)‖ := by
+  calc
+    ‖stft f g a k‖ =
+        ‖∑ x, ZMod.stdAddChar (-(x*k)) * f x * star (g (x-a))‖ := by
+          rfl
+    _ ≤ ∑ x, ‖ZMod.stdAddChar (-(x*k)) * f x * star (g (x-a))‖ :=
+      norm_sum_le _ _
+    _ = ∑ x, ‖f x‖ * ‖g (x-a)‖ := by
+      apply Finset.sum_congr rfl
+      intro x hx
+      simp [norm_mul, norm_star]
 
 end N37</code></pre>
 </body>

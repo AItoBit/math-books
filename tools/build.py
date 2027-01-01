@@ -402,16 +402,16 @@ if __name__ == "__main__":
     measure_companion_site.stage(ROOT, OUT)
     measure_companion_site.stage_calculus(ROOT, OUT)
     measure_companion_site.stage_multivariable(ROOT, OUT)
-    library.build(OUT, BOOKS)
-    check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
-    verify_first_semester_listings(OUT)
-    check_linear.check_downloads(OUT)
-    verify()
     editions = ROOT / "editions/diophantine-2026"
     destination = OUT / "read/diophantine-2026"
     shutil.copytree(editions, destination, dirs_exist_ok=True)
     for book in ["ElementaryNumberStudy","AlgebraicNumberStudy","AnalyticNumberStudy","EllipticCurvesStudy","LocalFieldsStudy","RationalApproximation","ArithmeticTranscendence","DiophantineMethods"]:
         shutil.copyfile(ROOT / "MathBooks" / (book + ".lean"), destination / (book + ".lean"))
+    library.build(OUT, BOOKS)
+    check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
+    verify_first_semester_listings(OUT)
+    check_linear.check_downloads(OUT)
+    verify()
     print(f"Serve {OUT} over HTTP to read the books.")
 
 

@@ -145,7 +145,7 @@ theorem sum_split (f : Nat → Int) (m n : Nat) :
 
 theorem exercise_split (f : Nat → Int) :
     partialSum f 5 = partialSum f 2 + partialSum (fun i => f (2+i)) 3 :=
-  sum_split _ _ _
+  sum_split f 2 3
 
 /-!
 # 7. A shifted geometric sum

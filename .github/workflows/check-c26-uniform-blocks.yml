@@ -28,5 +28,5 @@ jobs:
       - name: Check finite block proofs
         working-directory: curriculum/06-research/C26/Lean
         run: |
-          lake exe cache get Mathlib/Data/Rat/Basic.lean Mathlib/Tactic/Ring.lean
+          lake exe cache get Mathlib.Data.Rat.Lemmas Mathlib.Tactic.Ring
           python3 check_uniform_blocks.py

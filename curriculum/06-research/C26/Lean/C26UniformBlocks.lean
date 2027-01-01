@@ -1,5 +1,5 @@
 import C26Lab.Coverage
-import Mathlib.Data.Rat.Basic
+import Mathlib.Data.Rat.Lemmas
 import Mathlib.Tactic.Ring
 
 set_option warningAsError true

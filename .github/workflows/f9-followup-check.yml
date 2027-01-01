@@ -7,6 +7,7 @@ on:
       - '.github/workflows/f9-followup-check.yml'
       - 'library/05-graduate/foundations/F9/draft/chapters/FirstHitStability.lean'
       - 'library/05-graduate/foundations/F9/draft/chapters/first-hit-stability.tsv'
+      - 'library/05-graduate/foundations/F9/draft/chapters/preview_stability.py'
 
 permissions:
   contents: read

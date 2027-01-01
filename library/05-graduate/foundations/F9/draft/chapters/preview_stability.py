@@ -88,6 +88,21 @@ def fit_print_budget():
     source = replace_once(source, "\n]\nextra = set(", "\n" + insert + "]\nextra = set(")
     source = replace_once(source, "'16.26v'])", "'16.26v', '16.44'])")
     source = replace_once(source, '"15.23", "16.20"}', '"15.23", "16.26"}')
+    source = replace_once(
+        source,
+        '            raise ValueError(f"Unexpected print pagination: {len(reader.pages)}")',
+        """            dest = reader.named_destinations
+            for number, expected in [*starts.items(),
+                                     *((f"guide{i}", guide_start+i-1)
+                                       for i, _ in enumerate(study_guide(), 1))]:
+                key = number if number.startswith("guide") else "sec" + number
+                if key in dest:
+                    seen = reader.get_destination_page_number(dest[key]) + 1
+                    if seen != expected:
+                        print(f"First shifted print anchor: {key}, expected {expected}, got {seen}")
+                        break
+            raise ValueError(f"Unexpected print pagination: {len(reader.pages)}")""",
+    )
     generator.write_text(source, encoding="utf-8")
     print(f"Selected {len(spreads)} facing spreads for the added sections: {spreads}",
           flush=True)
@@ -97,6 +112,28 @@ def preview_section_count():
     manuscript = ROOT / "MathBooks" / "Forcing.lean"
     source = manuscript.read_text(encoding="utf-8")
     return len(re.findall(r"^### \d+\.\d+[a-z]?  ", source, re.M))
+
+
+def rebalance_solution_index(source):
+    start = source.index("### G. Worked solutions,")
+    tail = source[start:]
+    if not tail.strip().endswith("-/"):
+        raise ValueError("Check the end of the worked-solution index.")
+    entries = []
+    for line in tail.splitlines():
+        if line.startswith("Solution "):
+            entries.append(line)
+        elif line and not line.startswith(("### G.", "### H.", "### I.", "-/")):
+            raise ValueError(f"Unexpected solution-index line: {line!r}")
+    if len(entries) != 162:
+        raise ValueError(f"Expected 162 solution entries, got {len(entries)}")
+    pages = []
+    for i, label in enumerate(("G", "H", "I")):
+        batch = entries[i*54:(i+1)*54]
+        first, last = batch[0].split()[1], batch[-1].split()[1]
+        heading = f"### {label}. Worked solutions, {first} to {last}"
+        pages.append("\n\n".join([heading, *batch]))
+    return source[:start] + "\n\n".join(pages) + "\n-/\n"
 
 
 def main():
@@ -137,7 +174,7 @@ def main():
     current_ledger = ledger.read_text(encoding="utf-8")
     if header != current_ledger.splitlines()[0] or any(line.startswith("16.43\t") for line in current_ledger.splitlines()):
         raise SystemExit("Check the candidate obligation ledger.")
-    manuscript.write_text(source, encoding="utf-8")
+    manuscript.write_text(rebalance_solution_index(source), encoding="utf-8")
     ledger.write_text(current_ledger.rstrip("\n") + "\n" + "\n".join(rows) + "\n",
                       encoding="utf-8")
     fit_print_budget()

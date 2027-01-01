@@ -1,0 +1,14 @@
+{
+  "code": "X9",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 5,
+  "sha256": {
+    "X9.lean": "0eb6357fd7b7c1e233e9a1fc7259d8909417a8bc1540d490639de090b9b88dfc",
+    "X9.pdf": "28748f6f4c1048892ff293a0f42430dde522bb5be15acddd6b710a2678998851",
+    "X9.epub": "b130235f2c61fb074280dfbb60504ef8530b8cb912826b5c6b47cbf4e694cf64",
+    "X9.html": "492ff34222877eee4db7ec9151f2e33de136e45ccee549ae222317f4c38bb202"
+  }
+}

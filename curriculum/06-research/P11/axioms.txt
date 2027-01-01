@@ -1,0 +1,21 @@
+Checked declarations: 19
+Source SHA256: 34857764d843f706f0c7fb19e95d313d7afa41fc8542ddc3d875ae1d3920c846
+'P11.exercise_endpoints' does not depend on any axioms
+'P11.walk_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P11.exercise_paths' does not depend on any axioms
+'P11.walk_add' depends on axioms: [propext, Quot.sound]
+'P11.exercise_add' depends on axioms: [propext, Quot.sound]
+'P11.walk_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P11.exercise_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P11.walk_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P11.exercise_square' does not depend on any axioms
+'P11.origin_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P11.exercise_origin' does not depend on any axioms
+'P11.shifted_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P11.exercise_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P11.walk_split' depends on axioms: [propext]
+'P11.exercise_split' depends on axioms: [propext]
+'P11.one_step_mean' depends on axioms: [propext, Quot.sound]
+'P11.one_step_variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P11.exercise_variance' does not depend on any axioms
+'P11.exercise_centered' depends on axioms: [propext, Classical.choice, Quot.sound]

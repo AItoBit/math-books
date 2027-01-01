@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Vertex Algebras and Moonshine</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Vertex Algebras and Moonshine</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#vertex-algebras-and-moonshine" id="toc-vertex-algebras-and-moonshine">Vertex Algebras and
+Moonshine</a></li>
+<li><a href="#laurent-monomials" id="toc-laurent-monomials">1. Laurent
+monomials</a></li>
+<li><a href="#witt-generators" id="toc-witt-generators">2. Witt
+generators</a></li>
+<li><a href="#two-actions" id="toc-two-actions">3. Two actions</a></li>
+<li><a href="#the-witt-bracket" id="toc-the-witt-bracket">4. The Witt
+bracket</a></li>
+<li><a href="#exponent-agreement" id="toc-exponent-agreement">5.
+Exponent agreement</a></li>
+<li><a href="#antisymmetry" id="toc-antisymmetry">6.
+Antisymmetry</a></li>
+<li><a href="#the-degree-operator" id="toc-the-degree-operator">7. The
+degree operator</a></li>
+<li><a href="#three-generators" id="toc-three-generators">8. Three
+generators</a></li>
+<li><a href="#degree-shifts" id="toc-degree-shifts">9. Degree
+shifts</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+import Lean
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace X15</code></pre>
+<h1 id="vertex-algebras-and-moonshine">Vertex Algebras and
+Moonshine</h1>
+<p>Research study draft · 2026</p>
+<p>The Witt algebra of Laurent vector fields is a starting point for the
+Virasoro algebra. This draft proves its action on Laurent monomials
+using integer coefficients and exponents. Central extensions, vertex
+operators and moonshine require further development.</p>
+<h1 id="laurent-monomials">1. Laurent monomials</h1>
+<p>A Laurent monomial has an integer exponent. Its coefficient is kept
+separately so that the action of a vector field can be calculated
+exactly.</p>
+<p>Exercise 1. Represent the constant monomial.</p>
+<pre class="lean"><code>structure Mon where
+  coeff : Int
+  exp : Int
+  deriving DecidableEq, Repr
+def mon (k : Int) : Mon := ⟨1,k⟩
+def scale (a : Int) (v : Mon) : Mon := ⟨a*v.coeff,v.exp⟩
+theorem exercise_mon : mon 0 = ⟨1,0⟩ := rfl</code></pre>
+<h1 id="witt-generators">2. Witt generators</h1>
+<p>The generator <code>L_m</code> acts as minus z to the power m+1 times
+d/dz. On a monomial of exponent k it multiplies the coefficient by minus
+k and shifts the exponent by m.</p>
+<p>Exercise 2. Apply <code>L_2</code> to the third monomial.</p>
+<pre class="lean"><code>def act (m : Int) (v : Mon) : Mon := ⟨-v.exp*v.coeff,v.exp+m⟩
+theorem exercise_act : act 2 (mon 3) = ⟨-3,5⟩ := by decide
+theorem act_scale (m a : Int) (v : Mon) :
+    act m (scale a v) = scale a (act m v) := by
+  simp [act, scale] &lt;;&gt; grind</code></pre>
+<h1 id="two-actions">3. Two actions</h1>
+<p>Applying two generators in sequence shifts the exponent by the sum of
+their indices. The coefficient remembers which generator acted
+first.</p>
+<p>Exercise 3. Compute the coefficient after two actions.</p>
+<pre class="lean"><code>theorem act_act (m n : Int) (v : Mon) :
+    act m (act n v) = ⟨(v.exp+n)*v.exp*v.coeff, v.exp+n+m⟩ := by
+  simp [act] &lt;;&gt; grind
+theorem exercise_two : act 1 (act 2 (mon 3)) = ⟨15,6⟩ := by decide</code></pre>
+<h1 id="the-witt-bracket">4. The Witt bracket</h1>
+<p>Subtract the two orders of application at their common exponent. The
+resulting coefficient is the coefficient of
+(m-n)<code>L_(m+n)</code>.</p>
+<p>Exercise 4. Verify the bracket coefficient.</p>
+<pre class="lean"><code>def bracketCoeff (m n k a : Int) : Int :=
+  (k+n)*k*a - (k+m)*k*a
+theorem witt_coefficient (m n k a : Int) :
+    bracketCoeff m n k a = (m-n) * (-k*a) := by
+  simp [bracketCoeff] &lt;;&gt; grind
+theorem exercise_bracket : bracketCoeff 1 2 3 1 = 3 := by decide</code></pre>
+<h1 id="exponent-agreement">5. Exponent agreement</h1>
+<p>Both orders lead to the same exponent. This makes their coefficient
+difference a well-defined monomial calculation.</p>
+<p>Exercise 5. Compare the exponents after swapping generators.</p>
+<pre class="lean"><code>theorem exponent_swap (k m n : Int) : k+n+m = k+m+n := by omega
+theorem act_sum_exp (m n : Int) (v : Mon) :
+    (act m (act n v)).exp = (act (m+n) v).exp := by
+  simp [act] &lt;;&gt; omega
+theorem exercise_exp : (act 2 (act 3 (mon 4))).exp = 9 := by decide</code></pre>
+<h1 id="antisymmetry">6. Antisymmetry</h1>
+<p>Switching the generators reverses the bracket coefficient.</p>
+<p>Exercise 6. Reverse a bracket.</p>
+<pre class="lean"><code>theorem bracket_reverse (m n k a : Int) :
+    bracketCoeff n m k a = -(bracketCoeff m n k a) := by
+  simp [bracketCoeff] &lt;;&gt; grind
+theorem bracket_self (m k a : Int) : bracketCoeff m m k a = 0 := by
+  simp [bracketCoeff]
+theorem exercise_reverse : bracketCoeff 2 1 3 1 = -3 := by decide</code></pre>
+<h1 id="the-degree-operator">7. The degree operator</h1>
+<p>The generator <code>L_0</code> multiplies a monomial by minus its
+degree. The bracket with <code>L_m</code> records the degree shift.</p>
+<p>Exercise 7. Act with <code>L_0</code> on a monomial.</p>
+<pre class="lean"><code>theorem degree_action (v : Mon) : act 0 v = scale (-v.exp) v := by
+  simp [act, scale]
+theorem degree_bracket (m k a : Int) :
+    bracketCoeff 0 m k a = m*k*a := by
+  simp [bracketCoeff] &lt;;&gt; grind
+theorem exercise_degree : act 0 (mon 4) = ⟨-4,4⟩ := by decide</code></pre>
+<h1 id="three-generators">8. Three generators</h1>
+<p>The structure coefficients of the Witt algebra satisfy the Jacobi
+identity. Each term corresponds to one nested bracket.</p>
+<p>Exercise 8. Check the coefficient identity on three indices.</p>
+<pre class="lean"><code>theorem jacobi_coeff (m n p : Int) :
+    (n-p)*(m-(n+p)) + (p-m)*(n-(p+m)) + (m-n)*(p-(m+n)) = 0 := by
+  grind
+theorem exercise_jacobi :
+    ((2-3 : Int)*(1-(2+3)) + (3-1)*(2-(3+1)) + (1-2)*(3-(1+2))) = 0 := by
+  decide</code></pre>
+<h1 id="degree-shifts">9. Degree shifts</h1>
+<p>A generator changes degree by its index even when its coefficient
+vanishes. Keeping the exponent in a monomial record makes this shift
+explicit.</p>
+<p>Exercise 9. A negative mode shifts degree down.</p>
+<pre class="lean"><code>theorem degree_shift (m : Int) (v : Mon) : (act m v).exp = v.exp+m := rfl
+theorem degree_two_steps (m n : Int) (v : Mon) :
+    (act m (act n v)).exp = v.exp + (m+n) := by
+  simp [act] &lt;;&gt; omega
+theorem exercise_negative : (act (-3) (mon 2)).exp = -1 := by decide</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>The Witt algebra acts on Laurent monomials. The Virasoro central term
+and the state-field correspondence require additional constructions.
+Moonshine also involves representation theory and modular functions.</p>
+<p>Exercise 10. Verify the coefficient form of the bracket.</p>
+<pre class="lean"><code>theorem exercise_witt (m n k a : Int) :
+    bracketCoeff m n k a = (m-n)*(-k*a) := witt_coefficient _ _ _ _
+
+end X15</code></pre>
+</body>
+</html>

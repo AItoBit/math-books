@@ -1,0 +1,26 @@
+Checked declarations: 24
+Source SHA256: 1b474244f17995b2188a12f4e1848d11448c9ac82522f033ccbe5ce22102b59d
+'C39.exercise_vacuum' does not depend on any axioms
+'C39.exercise_create0' does not depend on any axioms
+'C39.create0_blocked' does not depend on any axioms
+'C39.annihilate0_blocked' does not depend on any axioms
+'C39.exercise_sign' does not depend on any axioms
+'C39.exercise_other_order' does not depend on any axioms
+'C39.create0_square' depends on axioms: [Quot.sound]
+'C39.create1_square' depends on axioms: [Quot.sound]
+'C39.annihilate0_square' depends on axioms: [Quot.sound]
+'C39.creation_anticommute' depends on axioms: [propext, Quot.sound]
+'C39.exercise_anticommute' depends on axioms: [propext, Quot.sound]
+'C39.car0' depends on axioms: [propext, Quot.sound]
+'C39.car1' depends on axioms: [propext, Quot.sound]
+'C39.exercise_car' depends on axioms: [propext, Quot.sound]
+'C39.mixed_car' depends on axioms: [propext, Quot.sound]
+'C39.mixed_car_reverse' depends on axioms: [propext, Quot.sound]
+'C39.exercise_mixed' depends on axioms: [propext, Quot.sound]
+'C39.number0_at' depends on axioms: [propext]
+'C39.number1_at' depends on axioms: [propext]
+'C39.exercise_number' depends on axioms: [propext]
+'C39.number0_idem' depends on axioms: [propext, Quot.sound]
+'C39.number_commute' depends on axioms: [propext, Quot.sound]
+'C39.exercise_idem' depends on axioms: [propext, Quot.sound]
+'C39.vacuum_empty' depends on axioms: [Quot.sound]

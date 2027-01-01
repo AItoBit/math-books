@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Pluripotential Theory and Complex Monge-Ampère Equations</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Pluripotential Theory and Complex Monge-Ampère
+Equations</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#pluripotential-theory-and-complex-monge-ampère-equations" id="toc-pluripotential-theory-and-complex-monge-ampère-equations">Pluripotential
+Theory and Complex Monge-Ampère Equations</a></li>
+<li><a href="#coordinate-energy" id="toc-coordinate-energy">1.
+Coordinate energy</a></li>
+<li><a href="#scaling" id="toc-scaling">2. Scaling</a></li>
+<li><a href="#adding-coordinates" id="toc-adding-coordinates">3. Adding
+coordinates</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+open scoped BigOperators
+noncomputable section
+namespace N50</code></pre>
+<h1 id="pluripotential-theory-and-complex-monge-ampère-equations">Pluripotential
+Theory and Complex Monge-Ampère Equations</h1>
+<p>A study edition on positive quadratic energies, 2026</p>
+<p>The complex Monge-Ampère operator is built from a complex Hessian.
+Positive quadratic potentials provide elementary examples for the
+positivity underlying this theory. This edition treats their coordinate
+energy and its basic inequalities. The nonlinear operator and weak
+solutions require further development.</p>
+<pre class="lean"><code>variable {ι : Type*} [Fintype ι]</code></pre>
+<h1 id="coordinate-energy">1. Coordinate energy</h1>
+<p>For a finite list of complex coordinates, sum the squares of their
+norms. Every summand is nonnegative.</p>
+<p>Exercise 1. Prove nonnegativity and the coordinate bounds.</p>
+<pre class="lean"><code>def energy (z : ι → ℂ) : ℝ := ∑ i, ‖z i‖ ^ 2
+
+theorem energy_nonneg (z : ι → ℂ) : 0 ≤ energy z := by
+  exact Finset.sum_nonneg (fun i _ =&gt; sq_nonneg ‖z i‖)
+
+theorem coordinate_le (z : ι → ℂ) (i : ι) :
+    ‖z i‖ ^ 2 ≤ energy z := by
+  classical
+  exact Finset.single_le_sum (fun j (_ : j ∈ Finset.univ) =&gt; sq_nonneg ‖z j‖)
+    (Finset.mem_univ i)
+
+theorem energy_zero : energy (0 : ι → ℂ) = 0 := by
+  simp [energy]
+
+theorem energy_eq_zero {z : ι → ℂ} (h : energy z = 0) : z = 0 := by
+  funext i
+  have hi := coordinate_le z i
+  have hz : ‖z i‖ ^ 2 = 0 := le_antisymm (h ▸ hi) (sq_nonneg _)
+  have hn : ‖z i‖ = 0 := sq_eq_zero_iff.mp hz
+  simpa using (norm_eq_zero.mp hn)</code></pre>
+<h1 id="scaling">2. Scaling</h1>
+<p>Multiplication by a complex scalar scales the energy by the square of
+its norm. In particular multiplication by a scalar of norm one preserves
+energy.</p>
+<p>Exercise 2. Derive the scaling formula.</p>
+<pre class="lean"><code>theorem energy_scale (a : ℂ) (z : ι → ℂ) :
+    energy (fun i =&gt; a * z i) = ‖a‖ ^ 2 * energy z := by
+  simp only [energy, norm_mul, mul_pow, Finset.mul_sum]
+
+theorem energy_neg (z : ι → ℂ) :
+    energy (fun i =&gt; -z i) = energy z := by
+  simp [energy]
+
+theorem energy_conj (z : ι → ℂ) :
+    energy (fun i =&gt; star (z i)) = energy z := by
+  simp [energy]</code></pre>
+<h1 id="adding-coordinates">3. Adding coordinates</h1>
+<p>The norm triangle inequality gives an elementary bound on the energy
+of a sum. The scalar estimate follows by expanding a square.</p>
+<p>Exercise 3. Prove the bound coordinate by coordinate.</p>
+<pre class="lean"><code>theorem square_bound (a b : ℂ) :
+    ‖a+b‖ ^ 2 ≤ 2 * (‖a‖ ^ 2 + ‖b‖ ^ 2) := by
+  have h := norm_add_le a b
+  have h&#39; : ‖a+b‖ ^ 2 ≤ (‖a‖ + ‖b‖) ^ 2 :=
+    pow_le_pow_left₀ (norm_nonneg _) h _
+  nlinarith [sq_nonneg (‖a‖ - ‖b‖)]
+
+theorem energy_add (z w : ι → ℂ) :
+    energy (fun i =&gt; z i + w i) ≤ 2 * (energy z + energy w) := by
+  unfold energy
+  rw [← Finset.sum_add_distrib, Finset.mul_sum]
+  exact Finset.sum_le_sum (fun i _ =&gt; square_bound (z i) (w i))</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>This energy is the simplest positive quadratic example. General
+Hermitian forms, complex Hessians, plurisubharmonic functions and
+Monge-Ampère measures require additional theory.</p>
+<pre class="lean"><code>end N50</code></pre>
+</body>
+</html>

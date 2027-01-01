@@ -1,0 +1,16 @@
+Checked declarations: 14
+Source SHA256: e661aa8cd1b43619c52f832b01fb087a8c533452b0be8f7874a94457fc6aa214
+'T17.empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T17.singleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T17.insert_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T17.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T17.enlargement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T17.multiplicative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T17.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T17.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T17.local_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T17.quadratic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T17.factor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T17.quadratic_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T17.factor_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T17.finite_split' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,14 @@
+{
+  "code": "T21",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 7,
+  "chapters": 5,
+  "checked_declarations": 16,
+  "sha256": {
+    "T21.lean": "b75c8fb71955a9695c94c0e8f0864ea50759e0058f085acd03698659559abec2",
+    "T21.pdf": "75171dab48ca4931a91b9df3ede7c07164aa8dc1c9b4b2c6ea85b89a88bb63e1",
+    "T21.epub": "1d9e0531e38ea388ff3930d6e14b0c2881099945f7b06e6a28955156e2812642",
+    "T21.html": "c592997f96f6deacc89054b909db82eafeecdad4411c404b0220e05763c6ee0b"
+  }
+}

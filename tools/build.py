@@ -282,6 +282,7 @@ def verify():
 
 
 if __name__ == "__main__":
+    subprocess.run([sys.executable, str(ROOT / "curriculum/06-research/C26/Experiment/check_sign_census.py")], cwd=ROOT, check=True)
     import sys
     subprocess.run([sys.executable, str(ROOT / "curriculum/06-research/F18/check.py")], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "curriculum/06-research/F18/examples.py")], cwd=ROOT, check=True)

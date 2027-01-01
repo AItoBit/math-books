@@ -1,0 +1,14 @@
+{
+  "code": "T22",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 7,
+  "chapters": 5,
+  "checked_declarations": 11,
+  "sha256": {
+    "T22.lean": "f3819c9832bf67606110d0c0d3951ec01fa92ce0a751f74be0198c76e8297047",
+    "T22.pdf": "39b484f0ae2cb517af8402ab95da6fae5a5fbb954b03acf9d0fb4c9c167b83fb",
+    "T22.epub": "90b6ac4a494c3be3a872825896d04d55250818cd16c883b1fd8b64a952608976",
+    "T22.html": "c50c806e037a38bcdccda8a76d8be077e85227eb64da9312c8e9e9bfef9a5404"
+  }
+}

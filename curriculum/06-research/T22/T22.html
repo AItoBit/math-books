@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Transcendence and Periods</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Transcendence and Periods</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#transcendence-and-periods" id="toc-transcendence-and-periods">Transcendence and Periods</a></li>
+<li><a href="#certificates" id="toc-certificates">1.
+Certificates</a></li>
+<li><a href="#products-of-certificates" id="toc-products-of-certificates">2. Products of certificates</a></li>
+<li><a href="#elements-of-the-base-ring" id="toc-elements-of-the-base-ring">3. Elements of the base ring</a></li>
+<li><a href="#translating-a-certificate" id="toc-translating-a-certificate">4. Translating a certificate</a></li>
+<li><a href="#scope" id="toc-scope">5. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.RingTheory.Algebraic.Defs
+import Mathlib.Algebra.Polynomial.Eval.Algebra
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+open Polynomial
+namespace T22</code></pre>
+<h1 id="transcendence-and-periods">Transcendence and Periods</h1>
+<p>A study edition on polynomial certificates, 2026</p>
+<p>A number is algebraic over a coefficient ring when a nonzero
+polynomial vanishes at it. Transcendence asserts that no such
+certificate exists. This edition develops elementary certificate
+manipulations. Period integrals and transcendence estimates require
+further analytic and arithmetic tools.</p>
+<pre class="lean"><code>variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]</code></pre>
+<h1 id="certificates">1. Certificates</h1>
+<p>A certificate consists of a nonzero polynomial together with its
+vanishing equation. The negation of existence can be expressed as
+injectivity at zero of evaluation.</p>
+<p>Exercise 1. Convert between the two descriptions.</p>
+<pre class="lean"><code>theorem certificate {x : A} (p : R[X]) (hp : p ≠ 0)
+    (hx : aeval x p = 0) : IsAlgebraic R x :=
+  ⟨p, hp, hx⟩
+
+theorem transcendence_test (x : A) :
+    Transcendental R x ↔ ∀ p : R[X], aeval x p = 0 → p = 0 :=
+  transcendental_iff
+
+theorem certificate_excludes_transcendence {x : A} {p : R[X]}
+    (hp : p ≠ 0) (hx : aeval x p = 0) : ¬ Transcendental R x := by
+  intro ht
+  exact hp ((transcendence_test x).1 ht p hx)</code></pre>
+<h1 id="products-of-certificates">2. Products of certificates</h1>
+<p>If a polynomial vanishes at x, multiplying it by any polynomial
+preserves vanishing. In a domain, multiplication by a nonzero polynomial
+also preserves nonzeroness.</p>
+<p>Exercise 2. Construct the resulting certificate.</p>
+<pre class="lean"><code>theorem multiply_vanishing {x : A} {p : R[X]} (hp : aeval x p = 0)
+    (q : R[X]) : aeval x (q*p) = 0 := by
+  rw [map_mul, hp, mul_zero]
+
+theorem multiply_certificate [IsDomain R] {x : A} {p : R[X]}
+    (hp : p ≠ 0) (hx : aeval x p = 0) {q : R[X]} (hq : q ≠ 0) :
+    q*p ≠ 0 ∧ aeval x (q*p) = 0 :=
+  ⟨mul_ne_zero hq hp, multiply_vanishing hx q⟩
+
+theorem transcendental_product_test [IsDomain R] {x : A}
+    (ht : Transcendental R x) {p q : R[X]}
+    (h : aeval x (p*q) = 0) : p = 0 ∨ q = 0 := by
+  have hpq : p*q = 0 := (transcendence_test x).1 ht _ h
+  exact mul_eq_zero.mp hpq</code></pre>
+<h1 id="elements-of-the-base-ring">3. Elements of the base ring</h1>
+<p>For a field of coefficients, an element coming from the base ring has
+a linear certificate. The polynomial X minus the constant coefficient
+vanishes at that element.</p>
+<p>Exercise 3. Prove the linear certificate.</p>
+<pre class="lean"><code>theorem base_algebraic [Nontrivial R] (r : R) :
+    IsAlgebraic R (algebraMap R A r) := by
+  refine ⟨X - C r, ?_, ?_⟩
+  · exact (monic_X_sub_C r).ne_zero
+  · simp
+
+theorem base_not_transcendental [Nontrivial R] (r : R) :
+    ¬ Transcendental R (algebraMap R A r) := by
+  intro h
+  exact h (base_algebraic r)</code></pre>
+<h1 id="translating-a-certificate">4. Translating a certificate</h1>
+<p>Evaluation respects subtraction. If x satisfies p, then x also
+satisfies p plus a polynomial whose evaluation is zero. This gives a way
+to combine independently obtained relations.</p>
+<p>Exercise 4. Verify closure of vanishing under addition.</p>
+<pre class="lean"><code>theorem add_vanishing {x : A} {p q : R[X]}
+    (hp : aeval x p = 0) (hq : aeval x q = 0) :
+    aeval x (p+q) = 0 := by
+  rw [map_add, hp, hq, add_zero]
+
+theorem sub_vanishing {x : A} {p q : R[X]}
+    (hp : aeval x p = 0) (hq : aeval x q = 0) :
+    aeval x (p-q) = 0 := by
+  rw [map_sub, hp, hq, sub_zero]
+
+theorem zero_algebraic [Nontrivial R] : IsAlgebraic R (0 : A) := by
+  simpa using (base_algebraic (A := A) (0 : R))</code></pre>
+<h1 id="scope">5. Scope</h1>
+<p>A vanishing polynomial is useful only after checking that it is
+nonzero. The zero polynomial vanishes everywhere and gives no
+information about algebraicity. Periods arise from integrals of
+algebraic forms over suitable domains, and determining their algebraic
+relations requires additional results.</p>
+<pre class="lean"><code>end T22</code></pre>
+</body>
+</html>

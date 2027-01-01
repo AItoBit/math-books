@@ -1,0 +1,14 @@
+{
+  "code": "T15",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 7,
+  "chapters": 5,
+  "checked_declarations": 9,
+  "sha256": {
+    "T15.lean": "26780852b7781b842a7c5e0d38935c1f70ad74aa06bb2726515d8572ccb509e9",
+    "T15.pdf": "1ce6c4f3eb68dad9d0d96777b0d9aff19aca6b924ba3ab8c46d3934f531e9387",
+    "T15.epub": "e88a3b2c08f136d7860d4e92c7f2f0a8f8dac9fe8efc1496c8d5e9c12883b34f",
+    "T15.html": "0fb4f6ed97c6130a4cf01c6d09ad409de2173a11cdc00d23acb45ae923e3d5f4"
+  }
+}

@@ -71,7 +71,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | G20 | [Geometric Flows](G20/) | 450 | 25 | [PDF](G20/G20.pdf) | [EPUB](G20/G20.epub) | [Lean 4](G20/G20.lean) | [44](G20/axioms.txt) |
 | G21 | [Gauge Theory](G21/) | 450 | 6 | [PDF](G21/G21.pdf) | [EPUB](G21/G21.epub) | [Lean 4](G21/G21.lean) | [6](G21/axioms.txt) |
 | G22 | [Birational Geometry](G22/) | 400 | 7 | [PDF](G22/G22.pdf) | [EPUB](G22/G22.epub) | [Lean 4](G22/G22.lean) | [7](G22/axioms.txt) |
-| G23 | [Stacks and Moduli](G23/) | 400 | 6 | [PDF](G23/G23.pdf) | [EPUB](G23/G23.epub) | [Lean 4](G23/G23.lean) | [9](G23/axioms.txt) |
+| G23 | [Stacks and Moduli](G23/) | 450 | 6 | [PDF](G23/G23.pdf) | [EPUB](G23/G23.epub) | [Lean 4](G23/G23.lean) | [9](G23/axioms.txt) |
 | G30 | [Lattices and Rigidity](G30/) | 450 | 12 | [PDF](G30/G30.pdf) | [EPUB](G30/G30.epub) | [Lean 4](G30/G30.lean) | [10](G30/axioms.txt) |
 | G31 | [Hyperbolic 3-Manifolds](G31/) | 450 | 6 | [PDF](G31/G31.pdf) | [EPUB](G31/G31.epub) | [Lean 4](G31/G31.lean) | [4](G31/axioms.txt) |
 | G32 | [Knot Homology](G32/) | 400 | 6 | [PDF](G32/G32.pdf) | [EPUB](G32/G32.epub) | [Lean 4](G32/G32.lean) | [8](G32/axioms.txt) |
@@ -79,7 +79,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | G34 | [Homotopy Groups of Spheres](G34/) | 450 | 5 | [PDF](G34/G34.pdf) | [EPUB](G34/G34.epub) | [Lean 4](G34/G34.lean) | [2](G34/axioms.txt) |
 | G35 | [Equivariant Homotopy Theory](G35/) | 400 | 6 | [PDF](G35/G35.pdf) | [EPUB](G35/G35.epub) | [Lean 4](G35/G35.lean) | [5](G35/axioms.txt) |
 | G36 | [Floer Theory](G36/) | 450 | 6 | [PDF](G36/G36.pdf) | [EPUB](G36/G36.epub) | [Lean 4](G36/G36.lean) | [6](G36/axioms.txt) |
-| G37 | [Hodge Theory](G37/) | 400 | 7 | [PDF](G37/G37.pdf) | [EPUB](G37/G37.epub) | [Lean 4](G37/G37.lean) | [10](G37/axioms.txt) |
+| G37 | [Hodge Theory](G37/) | 450 | 7 | [PDF](G37/G37.pdf) | [EPUB](G37/G37.epub) | [Lean 4](G37/G37.lean) | [10](G37/axioms.txt) |
 | G38 | [Enumerative Geometry](G38/) | 400 | 6 | [PDF](G38/G38.pdf) | [EPUB](G38/G38.epub) | [Lean 4](G38/G38.lean) | [10](G38/axioms.txt) |
 | G39 | [Tropical Geometry](G39/) | 400 | 7 | [PDF](G39/G39.pdf) | [EPUB](G39/G39.epub) | [Lean 4](G39/G39.lean) | [12](G39/axioms.txt) |
 | G40 | [K-Stability](G40/) | 400 | 6 | [PDF](G40/G40.pdf) | [EPUB](G40/G40.epub) | [Lean 4](G40/G40.lean) | [7](G40/axioms.txt) |

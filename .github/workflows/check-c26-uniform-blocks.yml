@@ -1,0 +1,32 @@
+name: Check C26 finite uniform blocks
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'curriculum/06-research/C26/Lean/C26UniformBlocks.lean'
+      - 'curriculum/06-research/C26/Lean/check_uniform_blocks.py'
+      - 'curriculum/06-research/C26/Lean/C26Lab/**'
+      - '.github/workflows/check-c26-uniform-blocks.yml'
+  pull_request:
+    paths:
+      - 'curriculum/06-research/C26/Lean/C26UniformBlocks.lean'
+      - 'curriculum/06-research/C26/Lean/check_uniform_blocks.py'
+      - 'curriculum/06-research/C26/Lean/C26Lab/**'
+      - '.github/workflows/check-c26-uniform-blocks.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          use-mathlib-cache: false
+      - name: Check finite block proofs
+        working-directory: curriculum/06-research/C26/Lean
+        run: |
+          lake exe cache get Mathlib/Data/Rat/Basic.lean Mathlib/Tactic/Ring.lean
+          python3 check_uniform_blocks.py

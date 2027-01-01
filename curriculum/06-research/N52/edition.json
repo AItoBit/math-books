@@ -1,0 +1,14 @@
+{
+  "code": "N52",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 15,
+  "chapters": 13,
+  "checked_declarations": 20,
+  "sha256": {
+    "N52.lean": "7813fb386b8eeed5ee95f4e213b1458a338d53bf25b76c0cfd7a87137e9fe136",
+    "N52.pdf": "30e86fd895b5c6834e0e82b88063639e65a3955c905507c57c0466fffdae2ea1",
+    "N52.epub": "351ee7d50537816c6d8c332df0c11416336cf9fdbb70a190efbba9ab2d23c29c",
+    "N52.html": "7bbb066197336da85ac1b8a65f08959dbf57fc7cefe643f11b9bf6cc1ec0e0e2"
+  }
+}

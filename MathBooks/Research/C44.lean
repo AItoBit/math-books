@@ -1,6 +1,8 @@
 import Std
+import Lean
 
 set_option warningAsError true
+set_option linter.unusedSimpArgs false
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -61,8 +63,7 @@ Exercise 3. Verify orthogonality at velocity (3,4).
 theorem perpendicular (v : Velocity) : dot v (turn v) = 0 := by
   cases v with
   | mk x y =>
-    simp [dot, turn]
-    omega
+    simp [dot, turn, Int.mul_neg, Int.mul_comm] <;> grind
 
 theorem exercise_perpendicular : dot (3,4) (turn (3,4)) = 0 := by decide
 
@@ -77,7 +78,7 @@ Exercise 4. Check the speed of a rotated (3,4) velocity.
 theorem speed_turn (v : Velocity) : sq (turn v) = sq v := by
   cases v with
   | mk x y =>
-    simp [sq, dot, turn] <;> omega
+    simp [sq, dot, turn, Int.mul_neg, Int.neg_mul, Int.neg_neg] <;> grind
 theorem exercise_speed : sq (turn (3,4)) = 25 := by decide
 
 /-!
@@ -112,7 +113,7 @@ theorem scaled_perpendicular (k : Int) (v : Velocity) :
   cases v with
   | mk x y =>
     simp [dot, scale, turn, Int.mul_neg, Int.mul_assoc, Int.mul_comm,
-      Int.mul_left_comm] <;> omega
+      Int.mul_left_comm] <;> grind
 theorem exercise_coefficient (v : Velocity) : dot v (scale (-2) (turn v)) = 0 :=
   scaled_perpendicular _ _
 
@@ -134,7 +135,7 @@ theorem square_add (u v : Velocity) :
     cases v with
     | mk c d =>
       simp [sq, dot, plus, Int.mul_add, Int.add_mul, Int.mul_comm,
-        Int.mul_left_comm, Int.mul_assoc] <;> omega
+        Int.mul_left_comm, Int.mul_assoc] <;> grind
 
 theorem perpendicular_step (u v : Velocity) (h : dot u v = 0) :
     sq (plus u v) = sq u + sq v := by

@@ -6,6 +6,8 @@ set_option doc.verso.suggestions false
 
 namespace D21
 
+attribute [local simp] Int.neg_mul Int.mul_neg Int.neg_neg
+
 /-!
 # Higher-Order Fourier Analysis
 
@@ -130,7 +132,7 @@ theorem cube_one (n : Nat) : cubeSum n (fun _ => 1) = (2 : Int) ^ n := by
   | succ n ih =>
     change cubeSum n (fun _ => 1 + 1) = _
     have h := cube_add n (fun _ => 1) (fun _ => 1)
-    rw [h, ih, pow_succ]
+    rw [h, ih, Int.pow_succ]
     omega
 
 theorem exercise_one : cubeSum 2 (fun _ => 1) = 4 := by decide
@@ -217,7 +219,7 @@ theorem xor_length (a b : List Bool) (h : a.length = b.length) :
 theorem walsh_xor_any (a b x : List Bool) (h : a.length = b.length) :
     walsh (xorMask a b) x = walsh a x * walsh b x := by
   induction x generalizing a b with
-  | nil => cases a <;> cases b <;> simp [walsh]
+  | nil => cases a <;> cases b <;> simp [walsh, xorMask]
   | cons c xs ih =>
     cases a with
     | nil =>

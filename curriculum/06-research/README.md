@@ -119,7 +119,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | P16 | [Causal Inference](P16/) | 400 | 47 | [PDF](P16/P16.pdf) | [EPUB](P16/P16.epub) | [Lean 4](P16/P16.lean) | [75](P16/axioms.txt) |
 | P17 | [Bayesian Nonparametrics](P17/) | 400 | 35 | [PDF](P17/P17.pdf) | [EPUB](P17/P17.epub) | [Lean 4](P17/P17.lean) | [53](P17/axioms.txt) |
 | P18 | [Distribution-Free Inference](P18/) | 350 | 38 | [PDF](P18/P18.pdf) | [EPUB](P18/P18.epub) | [Lean 4](P18/P18.lean) | [43](P18/axioms.txt) |
-| P19 | [Modern Coding Theory](P19/) | 400 | 12 | [PDF](P19/P19.pdf) | [EPUB](P19/P19.epub) | [Lean 4](P19/P19.lean) | [23](P19/axioms.txt) |
+| P19 | [Modern Coding Theory](P19/) | 400 | 16 | [PDF](P19/P19.pdf) | [EPUB](P19/P19.epub) | [Lean 4](P19/P19.lean) | [34](P19/axioms.txt) |
 | C16 | Quantum Field Theory | 450 | — | — | — | — | — |
 | C25 | Finite Element Exterior Calculus | 400 | — | — | — | — | — |
 | C26 | [Randomized Numerical Linear Algebra](C26/) ([draft](C26/STATUS.md)) | 350 | 350 | [PDF](C26/C26.pdf) | [EPUB](C26/C26.epub) | [Lean 4](C26/C26.lean) | [501](C26/axioms.txt) |

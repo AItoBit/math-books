@@ -2,7 +2,7 @@
 
 [PDF](P19.pdf) · [EPUB](P19.epub) · [Verso source](P19.lean) · [HTML](P19.html) · [Proof index](proofs.md)
 
-English research study draft with 10 chapters, 23 checked declarations and 12 PDF pages. It proves single-error correction for the binary length-seven Hamming code. The catalogue target is 400 pages. Independent review remains open.
+English research study draft with 14 chapters, 34 checked declarations and 16 PDF pages. It proves single-error correction, minimum distance and validity reconstruction for the binary length-seven Hamming code. The catalogue target is 400 pages. Independent review remains open.
 
 ## Rebuild
 

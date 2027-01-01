@@ -25,3 +25,14 @@
 | P19.exercise_double_syndrome | [L227](P19.lean#L227) |
 | P19.single_detected | [L240](P19.lean#L240) |
 | P19.exercise_seven | [L247](P19.lean#L247) |
+| P19.unique_recovery | [L259](P19.lean#L259) |
+| P19.exercise_unique | [L265](P19.lean#L265) |
+| P19.bitDist_symm | [L283](P19.lean#L283) |
+| P19.distance_symm | [L286](P19.lean#L286) |
+| P19.bitDist_triangle | [L289](P19.lean#L289) |
+| P19.distance_self | [L293](P19.lean#L293) |
+| P19.exercise_distance | [L296](P19.lean#L296) |
+| P19.min_distance | [L308](P19.lean#L308) |
+| P19.exercise_not_close | [L318](P19.lean#L318) |
+| P19.valid_reconstruct | [L332](P19.lean#L332) |
+| P19.exercise_reconstruct | [L339](P19.lean#L339) |

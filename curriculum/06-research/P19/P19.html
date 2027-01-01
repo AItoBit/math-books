@@ -63,6 +63,14 @@ messages</a></li>
 correction</a></li>
 <li><a href="#detecting-errors" id="toc-detecting-errors">10. Detecting
 errors</a></li>
+<li><a href="#unique-recovery" id="toc-unique-recovery">11. Unique
+recovery</a></li>
+<li><a href="#hamming-distance" id="toc-hamming-distance">12. Hamming
+distance</a></li>
+<li><a href="#minimum-distance-of-the-code" id="toc-minimum-distance-of-the-code">13. Minimum distance of the
+code</a></li>
+<li><a href="#characterizing-valid-words" id="toc-characterizing-valid-words">14. Characterizing valid
+words</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Std
@@ -70,7 +78,7 @@ errors</a></li>
 set_option warningAsError true
 set_option doc.verso true
 set_option doc.verso.suggestions false
-set_option maxHeartbeats 8000000
+set_option maxHeartbeats 50000000
 
 namespace P19</code></pre>
 <h1 id="modern-coding-theory">Modern Coding Theory</h1>
@@ -263,7 +271,84 @@ whether correction is attempted.</p>
     cases p &lt;;&gt; cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; cases d &lt;;&gt; decide
 
 theorem exercise_seven (m : Message) :
-    ¬ Valid (flip (encode m) .p7) := single_detected m .p7
+    ¬ Valid (flip (encode m) .p7) := single_detected m .p7</code></pre>
+<h1 id="unique-recovery">11. Unique recovery</h1>
+<p>Two radius-one error patterns cannot lead to the same received word
+from distinct messages. Applying the decoder to that word would recover
+both encodings, and extraction would recover both messages.</p>
+<p>Exercise 11. The same received word cannot arise from two
+messages.</p>
+<pre class="lean"><code>theorem unique_recovery (a b : Message) (p q : Position)
+    (h : flip (encode a) p = flip (encode b) q) : a = b := by
+  have e := congrArg correct h
+  rw [correct_single, correct_single] at e
+  exact encode_injective a b e
+
+theorem exercise_unique (a b : Message) (p : Position)
+    (h : flip (encode a) p = flip (encode b) p) : a = b :=
+  unique_recovery a b p p h</code></pre>
+<h1 id="hamming-distance">12. Hamming distance</h1>
+<p>The Hamming distance counts the positions where two words differ. Its
+value is independent of the order of the words.</p>
+<p>Exercise 12. Changing the first bit contributes one unit of
+distance.</p>
+<pre class="lean"><code>def bitDist (a b : Bool) : Nat := if a = b then 0 else 1
+
+def distance (u v : Word) : Nat :=
+  bitDist u.w1 v.w1 + bitDist u.w2 v.w2 + bitDist u.w3 v.w3 +
+  bitDist u.w4 v.w4 + bitDist u.w5 v.w5 + bitDist u.w6 v.w6 + bitDist u.w7 v.w7
+
+theorem bitDist_symm (a b : Bool) : bitDist a b = bitDist b a := by
+  cases a &lt;;&gt; cases b &lt;;&gt; decide
+
+theorem distance_symm (u v : Word) : distance u v = distance v u := by
+  simp only [distance, bitDist_symm]
+
+theorem bitDist_triangle (a b c : Bool) :
+    bitDist a c ≤ bitDist a b + bitDist b c := by
+  cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; decide
+
+theorem distance_self (u : Word) : distance u u = 0 := by
+  simp [distance, bitDist]
+
+theorem exercise_distance :
+    distance (encode zeroMessage) (flip (encode zeroMessage) .p1) = 1 := by decide</code></pre>
+<h1 id="minimum-distance-of-the-code">13. Minimum distance of the
+code</h1>
+<p>The sixteen encoded messages have pairwise distance at least three.
+The finite proof checks all pairs of four-bit messages. This bound
+explains why a single changed bit can be corrected.</p>
+<p>Exercise 13. Distinct messages cannot have encodings at distance
+one.</p>
+<pre class="lean"><code>theorem min_distance (a b : Message) (h : a ≠ b) :
+    3 ≤ distance (encode a) (encode b) := by
+  cases a with
+  | mk a₁ a₂ a₃ a₄ =&gt;
+    cases b with
+    | mk b₁ b₂ b₃ b₄ =&gt;
+      cases a₁ &lt;;&gt; cases a₂ &lt;;&gt; cases a₃ &lt;;&gt; cases a₄ &lt;;&gt;
+        cases b₁ &lt;;&gt; cases b₂ &lt;;&gt; cases b₃ &lt;;&gt; cases b₄ &lt;;&gt;
+        first | exact (h rfl).elim | decide
+
+theorem exercise_not_close (a b : Message) (h : a ≠ b) :
+    ¬ distance (encode a) (encode b) ≤ 1 := by
+  have d := min_distance a b h
+  omega</code></pre>
+<h1 id="characterizing-valid-words">14. Characterizing valid words</h1>
+<p>Every zero-syndrome word is the encoding of its four information
+bits. Together with the left-inverse theorem, this identifies the code
+exactly with the set of valid words.</p>
+<p>Exercise 14. Re-encoding a clean received word changes nothing.</p>
+<pre class="lean"><code>theorem valid_reconstruct (w : Word) (h : Valid w) : encode (extract w) = w := by
+  cases w with
+  | mk a b c d e f g =&gt;
+    cases a &lt;;&gt; cases b &lt;;&gt; cases c &lt;;&gt; cases d &lt;;&gt;
+      cases e &lt;;&gt; cases f &lt;;&gt; cases g &lt;;&gt;
+      simp [Valid, syndrome, bx] at h &lt;;&gt; decide
+
+theorem exercise_reconstruct (w : Word) (h : Valid w) :
+    correct (encode (extract w)) = w := by
+  rw [valid_reconstruct w h, correct_valid w h]
 
 end P19</code></pre>
 </body>

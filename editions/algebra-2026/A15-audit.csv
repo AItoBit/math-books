@@ -1,0 +1,10 @@
+source_item,lean_declaration,status
+1.3,blockCriterion,partial
+1.3,primitiveAtPoint,partial
+1.3,singletonTrivial,partial
+2.1,sylowIsPGroup,partial
+Chapter 2,pGroupCenter,auxiliary
+3.3,normalHallRightComplement,partial
+3.3,normalHallLeftComplement,partial
+,pGroupFixedCount,auxiliary
+,pGroupAnotherFixedPoint,auxiliary

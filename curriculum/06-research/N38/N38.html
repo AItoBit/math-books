@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Painlevé Equations and Riemann-Hilbert Problems</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Painlevé Equations and Riemann-Hilbert Problems</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#painlevé-equations-and-riemannhilbert-problems" id="toc-painlevé-equations-and-riemannhilbert-problems">Painlevé
+Equations and Riemann–Hilbert Problems</a></li>
+<li><a href="#differential-equations-as-local-assertions" id="toc-differential-equations-as-local-assertions">1. Differential
+equations as local assertions</a></li>
+<li><a href="#a-constant-solution" id="toc-a-constant-solution">2. A
+constant solution</a></li>
+<li><a href="#a-rational-candidate" id="toc-a-rational-candidate">3. A
+rational candidate</a></li>
+<li><a href="#differentiating-the-velocity" id="toc-differentiating-the-velocity">4. Differentiating the
+velocity</a></li>
+<li><a href="#checking-the-nonlinear-equation" id="toc-checking-the-nonlinear-equation">5. Checking the nonlinear
+equation</a></li>
+<li><a href="#the-domain-of-the-solution" id="toc-the-domain-of-the-solution">6. The domain of the
+solution</a></li>
+<li><a href="#a-first-order-formulation" id="toc-a-first-order-formulation">7. A first-order formulation</a></li>
+<li><a href="#boundary-values-and-jumps" id="toc-boundary-values-and-jumps">8. Boundary values and jumps</a></li>
+<li><a href="#two-laurent-modes" id="toc-two-laurent-modes">9. Two
+Laurent modes</a></li>
+<li><a href="#normalization-and-holomorphic-pieces" id="toc-normalization-and-holomorphic-pieces">10. Normalization and
+holomorphic pieces</a></li>
+<li><a href="#uniqueness-up-to-a-common-term" id="toc-uniqueness-up-to-a-common-term">11. Uniqueness up to a common
+term</a></li>
+<li><a href="#a-worked-boundary-example" id="toc-a-worked-boundary-example">12. A worked boundary
+example</a></li>
+<li><a href="#further-problems" id="toc-further-problems">13. Further
+problems</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+noncomputable section
+namespace N38</code></pre>
+<h1 id="painlevé-equations-and-riemannhilbert-problems">Painlevé
+Equations and Riemann–Hilbert Problems</h1>
+<p>A study edition on an explicit Painlevé II solution and scalar jump
+problems, 2026</p>
+<p>The Painlevé equations describe nonlinear second-order differential
+equations. Riemann–Hilbert problems ask for functions on regions of the
+complex plane whose boundary values obey a prescribed jump. This study
+develops one rational solution and a finite-dimensional model of a jump
+problem. The general correspondence between the two subjects requires
+substantially more analytic machinery.</p>
+<h1 id="differential-equations-as-local-assertions">1. Differential
+equations as local assertions</h1>
+<p>At a point x, a proposed solution y with proposed velocity v
+satisfies Painlevé II with parameter alpha when y has derivative v and v
+has derivative 2y cubed plus xy plus alpha. Specifying both derivatives
+makes the assertion meaningful on a punctured domain. A solution on a
+domain satisfies it at every point there.</p>
+<p>Exercise 1. Write down the equation at a point.</p>
+<pre class="lean"><code>def PIIat (y v : ℝ → ℝ) (α x : ℝ) : Prop :=
+  HasDerivAt y (v x) x ∧ HasDerivAt v (2 * (y x)^3 + x * y x + α) x</code></pre>
+<h1 id="a-constant-solution">2. A constant solution</h1>
+<p>For alpha zero, the identically zero function has zero velocity and
+acceleration. Both derivative statements follow from the constant
+derivative rule.</p>
+<p>Exercise 2. Verify the zero solution.</p>
+<pre class="lean"><code>theorem zero_solution (x : ℝ) : PIIat (fun _ =&gt; 0) (fun _ =&gt; 0) 0 x := by
+  constructor
+  · exact hasDerivAt_const x 0
+  · simpa using (hasDerivAt_const x (0 : ℝ))</code></pre>
+<h1 id="a-rational-candidate">3. A rational candidate</h1>
+<p>For alpha one consider y(x) = -1/x on the punctured line. The
+candidate velocity is 1/x squared. The exclusion of zero is essential
+for the following differentiation identities.</p>
+<p>Exercise 3. Define the candidate and verify its first derivative.</p>
+<pre class="lean"><code>def candidate (x : ℝ) : ℝ := -(x⁻¹)
+def velocity (x : ℝ) : ℝ := (x^2)⁻¹
+
+theorem candidate_deriv (x : ℝ) (hx : x ≠ 0) :
+    HasDerivAt candidate (velocity x) x := by
+  have hd : DifferentiableAt ℝ candidate x := by
+    unfold candidate
+    fun_prop
+  have he : deriv candidate x = velocity x := by
+    change deriv (-(fun y : ℝ =&gt; y⁻¹)) x = _
+    rw [deriv.neg, deriv_inv]
+    simp [velocity]
+  rw [← he]
+  exact hd.hasDerivAt</code></pre>
+<h1 id="differentiating-the-velocity">4. Differentiating the
+velocity</h1>
+<p>The power rule followed by the reciprocal rule gives minus 2 divided
+by x cubed. Clearing denominators is justified by the nonzero
+hypothesis.</p>
+<p>Exercise 4. Verify the velocity derivative.</p>
+<pre class="lean"><code>theorem velocity_deriv (x : ℝ) (hx : x ≠ 0) :
+    HasDerivAt velocity (-2 / x^3) x := by
+  have hp : HasDerivAt (fun y : ℝ =&gt; y^2) (2*x) x := by
+    simpa using (HasDerivAt.fun_pow (hasDerivAt_id x) 2)
+  have h : HasDerivAt (fun y : ℝ =&gt; (y^2)⁻¹) (-(2*x) / (x^2)^2) x :=
+    HasDerivAt.fun_inv hp (pow_ne_zero 2 hx)
+  have he : -( (2 : ℝ) * x) / (x^2)^2 = -2 / x^3 := by
+    field_simp [hx]
+  rw [← he]
+  exact h</code></pre>
+<h1 id="checking-the-nonlinear-equation">5. Checking the nonlinear
+equation</h1>
+<p>Substitution gives a cubic term minus 2 over x cubed. The term xy
+equals minus one, so it cancels alpha one. The derivative identities
+from the previous sections now establish the local equation.</p>
+<p>Exercise 5. Complete the substitution.</p>
+<pre class="lean"><code>theorem candidate_rhs (x : ℝ) (hx : x ≠ 0) :
+    2 * (candidate x)^3 + x * candidate x + 1 = -2 / x^3 := by
+  unfold candidate
+  field_simp [hx] &lt;;&gt; ring
+
+theorem rational_solution (x : ℝ) (hx : x ≠ 0) :
+    PIIat candidate velocity 1 x := by
+  refine ⟨candidate_deriv x hx, ?_⟩
+  rw [candidate_rhs x hx]
+  exact velocity_deriv x hx</code></pre>
+<h1 id="the-domain-of-the-solution">6. The domain of the solution</h1>
+<p>The equation is satisfied at every nonzero real point. The pointwise
+result can be assembled into a statement on any set contained in the
+punctured line.</p>
+<p>Exercise 6. Restrict the solution to a chosen domain.</p>
+<pre class="lean"><code>theorem solution_on (D : Set ℝ) (hD : 0 ∉ D) :
+    ∀ x ∈ D, PIIat candidate velocity 1 x := by
+  intro x hx
+  apply rational_solution
+  intro he
+  subst x
+  exact hD hx</code></pre>
+<h1 id="a-first-order-formulation">7. A first-order formulation</h1>
+<p>Introducing velocity turns the second-order equation into a pair of
+first-order equations. The vector field below records the derivatives of
+position and velocity in that order. This formulation is useful when
+comparing with numerical ODEs.</p>
+<p>Exercise 7. Evaluate the vector field at a point.</p>
+<pre class="lean"><code>def vectorField (α x : ℝ) (u : ℝ × ℝ) : ℝ × ℝ :=
+  (u.2, 2 * u.1^3 + x * u.1 + α)
+
+theorem field_position (α x y v : ℝ) :
+    (vectorField α x (y,v)).1 = v := rfl
+
+theorem field_velocity (α x y v : ℝ) :
+    (vectorField α x (y,v)).2 = 2*y^3 + x*y + α := rfl
+
+theorem candidate_field (x : ℝ) (hx : x ≠ 0) :
+    vectorField 1 x (candidate x, velocity x) =
+      (velocity x, -2 / x^3) := by
+  apply Prod.ext
+  · rfl
+  · exact candidate_rhs x hx</code></pre>
+<h1 id="boundary-values-and-jumps">8. Boundary values and jumps</h1>
+<p>A scalar jump relation compares two functions on a contour. For the
+additive model used here, the inside value minus the outside value
+equals the prescribed jump. The relation alone does not impose
+holomorphicity or specify a contour.</p>
+<p>Exercise 8. Express the jump relation and its basic operations.</p>
+<pre class="lean"><code>def Jump {X : Type*} (inside outside data : X → ℂ) : Prop :=
+  ∀ z, inside z - outside z = data z
+
+theorem jump_add {X : Type*} {a b c d f g : X → ℂ}
+    (h : Jump a b f) (k : Jump c d g) :
+    Jump (fun z =&gt; a z + c z) (fun z =&gt; b z + d z)
+      (fun z =&gt; f z + g z) := by
+  intro z
+  dsimp
+  rw [← h z, ← k z]
+  ring
+
+theorem jump_scale {X : Type*} (t : ℂ) {a b f : X → ℂ}
+    (h : Jump a b f) :
+    Jump (fun z =&gt; t * a z) (fun z =&gt; t * b z)
+      (fun z =&gt; t * f z) := by
+  intro z
+  dsimp
+  rw [← h z]
+  ring</code></pre>
+<h1 id="two-laurent-modes">9. Two Laurent modes</h1>
+<p>For a nonzero complex variable, prescribe the jump az + b/z. Assign
+the positive mode to the inside and the negative mode with opposite sign
+to the outside. On the unit circle this gives the algebraic boundary
+relation. The formula also holds at every nonzero point.</p>
+<p>Exercise 9. Verify the split.</p>
+<pre class="lean"><code>def inside (a : ℂ) (z : ℂ) : ℂ := a*z
+def outside (b : ℂ) (z : ℂ) : ℂ := -(b/z)
+def jumpData (a b z : ℂ) : ℂ := a*z + b/z
+
+theorem laurent_jump (a b z : ℂ) :
+    inside a z - outside b z = jumpData a b z := by
+  unfold inside outside jumpData
+  ring</code></pre>
+<h1 id="normalization-and-holomorphic-pieces">10. Normalization and
+holomorphic pieces</h1>
+<p>The outside term tends to zero at infinity. Its formula is
+holomorphic away from zero, while the inside term is entire. Here we
+verify complex differentiability of the formulas at the points where
+they are used.</p>
+<p>Exercise 10. Verify holomorphicity of both pieces.</p>
+<pre class="lean"><code>theorem inside_holomorphic (a z : ℂ) : DifferentiableAt ℂ (inside a) z := by
+  unfold inside
+  fun_prop
+
+theorem outside_holomorphic (b z : ℂ) (hz : z ≠ 0) :
+    DifferentiableAt ℂ (outside b) z := by
+  unfold outside
+  fun_prop</code></pre>
+<h1 id="uniqueness-up-to-a-common-term">11. Uniqueness up to a common
+term</h1>
+<p>If two pairs have the same jump, their difference has zero jump.
+Algebra alone identifies the common difference. Analytic uniqueness
+additionally requires a normalization and a theorem such as Liouville’s
+theorem.</p>
+<p>Exercise 11. Compare two solutions of the same jump relation.</p>
+<pre class="lean"><code>theorem common_difference {X : Type*} {a b c d f : X → ℂ}
+    (h : Jump a b f) (k : Jump c d f) (z : X) :
+    a z - c z = b z - d z := by
+  have h1 := h z
+  have h2 := k z
+  linear_combination h1 - h2</code></pre>
+<h1 id="a-worked-boundary-example">12. A worked boundary example</h1>
+<p>With a and b equal to one, the jump at z = 1 is two. At z = -1 it is
+minus two. These checks illustrate how the boundary data depend on the
+chosen point.</p>
+<p>Exercise 12. Evaluate the two boundary values.</p>
+<pre class="lean"><code>theorem jump_at_one : jumpData 1 1 1 = 2 := by
+  norm_num [jumpData]
+
+theorem jump_at_neg_one : jumpData 1 1 (-1) = -2 := by
+  norm_num [jumpData]</code></pre>
+<h1 id="further-problems">13. Further problems</h1>
+<p>The rational solution establishes one special parameter value.
+General solutions require initial-value theory and singularity analysis.
+For a Riemann–Hilbert problem one must specify the contour, domains of
+holomorphy, boundary regularity and normalization. A matrix jump
+introduces noncommutativity. The isomonodromy connection and asymptotic
+analysis remain open sections of this study edition.</p>
+<p>Exercise 13. Check the zero-data case.</p>
+<pre class="lean"><code>theorem zero_jump (z : ℂ) : jumpData 0 0 z = 0 := by
+  simp [jumpData]
+
+end N38</code></pre>
+</body>
+</html>

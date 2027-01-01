@@ -77,7 +77,7 @@ Exercise 3. A list has at least as many entries as marked entries.
 theorem tally_le_length {α : Type} (p : α → Bool) (xs : List α) :
     tally p xs ≤ xs.length := by
   induction xs with
-  | nil => rfl
+  | nil => exact Nat.le_refl _
   | cons x xs ih => cases hp : p x <;> simp [tally, hp] <;> omega
 
 theorem tally_mono {α : Type} (p q : α → Bool) (xs : List α)
@@ -215,12 +215,12 @@ theorem boundary_complement (es : List Edge) (s : Nat → Bool) :
       tally (fun e => s e.2 && !(s e.1)) es := by
     apply tally_congr
     intro e he
-    cases h₁ : s e.1 <;> cases h₂ : s e.2 <;> simp [h₁, h₂]
+    cases h₁ : s e.1 <;> cases h₂ : s e.2 <;> simp
   have h₂ : tally (fun e : Edge => (!s e.2) && !!s e.1) es =
       tally (fun e => s e.1 && !(s e.2)) es := by
     apply tally_congr
     intro e he
-    cases h₁ : s e.1 <;> cases h₂ : s e.2 <;> simp [h₁, h₂]
+    cases h₁ : s e.1 <;> cases h₂ : s e.2 <;> simp
   rw [h₁, h₂, Nat.add_comm]
 
 /-!
@@ -236,7 +236,7 @@ inductive Walk (es : List Edge) : Nat → Nat → Nat → Prop where
   | step {u v w n : Nat} : (u, v) ∈ arcs es → Walk es v w n → Walk es u w (n + 1)
 
 theorem exercise_walk : Walk [(0, 1), (1, 2)] 0 2 2 := by
-  exact Walk.step (by decide) (Walk.step (by decide) (Walk.nil 2))
+  exact Walk.step (v := 1) (by decide) (Walk.step (v := 2) (by decide) (Walk.nil 2))
 
 /-!
 # 11. Expansion certificates

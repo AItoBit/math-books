@@ -1,0 +1,26 @@
+Checked declarations: 24
+Source SHA256: 625b1d7fc9aa92ad65d6f2feb07c16ab6eb8da5a24ba6ba80ed3257a426b2ad2
+'C41.stretch_reverse' depends on axioms: [propext, Quot.sound]
+'C41.stretch_translate' depends on axioms: [propext, Quot.sound]
+'C41.exercise_translation' depends on axioms: [propext, Quot.sound]
+'C41.bond_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C41.bond_translate' depends on axioms: [propext, Quot.sound]
+'C41.exercise_bond' does not depend on any axioms
+'C41.square_nonnegative' depends on axioms: [propext, Quot.sound]
+'C41.bond_nonnegative' depends on axioms: [propext, Quot.sound]
+'C41.exercise_compressed' depends on axioms: [propext, Quot.sound]
+'C41.stretch_chain' depends on axioms: [propext, Quot.sound]
+'C41.exercise_chain' does not depend on any axioms
+'C41.two_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C41.exercise_squares' does not depend on any axioms
+'C41.energy_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C41.exercise_lower' does not depend on any axioms
+'C41.equal_stretches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C41.square_zero' depends on axioms: [propext]
+'C41.equality_stretches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C41.exercise_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C41.exercise_network' does not depend on any axioms
+'C41.network_nonnegative' depends on axioms: [propext, Quot.sound]
+'C41.network_append' depends on axioms: [propext, Quot.sound]
+'C41.exercise_join' depends on axioms: [propext, Quot.sound]
+'C41.exercise_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Mathematics of Materials</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Mathematics of Materials</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#mathematics-of-materials" id="toc-mathematics-of-materials">Mathematics of Materials</a></li>
+<li><a href="#bond-displacement" id="toc-bond-displacement">1. Bond
+displacement</a></li>
+<li><a href="#bond-energy" id="toc-bond-energy">2. Bond energy</a></li>
+<li><a href="#nonnegative-energy" id="toc-nonnegative-energy">3.
+Nonnegative energy</a></li>
+<li><a href="#series-of-bonds" id="toc-series-of-bonds">4. Series of
+bonds</a></li>
+<li><a href="#two-bond-energy" id="toc-two-bond-energy">5. Two-bond
+energy</a></li>
+<li><a href="#a-uniform-chain" id="toc-a-uniform-chain">6. A uniform
+chain</a></li>
+<li><a href="#equality-of-stretches" id="toc-equality-of-stretches">7.
+Equality of stretches</a></li>
+<li><a href="#networks-of-bonds" id="toc-networks-of-bonds">8. Networks
+of bonds</a></li>
+<li><a href="#combining-networks" id="toc-combining-networks">9.
+Combining networks</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+import Lean
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace C41</code></pre>
+<h1 id="mathematics-of-materials">Mathematics of Materials</h1>
+<p>Research study draft · 2026</p>
+<p>A linear spring network models elastic interactions between
+neighboring sites. This draft develops the algebra of bond energy and
+finite networks. Continuum elasticity, constitutive laws and
+homogenization need further development.</p>
+<h1 id="bond-displacement">1. Bond displacement</h1>
+<p>A bond is stretched by the difference of the endpoint displacements.
+Reversing its orientation changes the sign.</p>
+<p>Exercise 1. A uniform translation produces zero stretch.</p>
+<pre class="lean"><code>def stretch (u v : Int) : Int := v-u
+theorem stretch_reverse (u v : Int) : stretch v u = -(stretch u v) := by
+  simp [stretch] &lt;;&gt; omega
+theorem stretch_translate (u v c : Int) :
+    stretch (u+c) (v+c) = stretch u v := by
+  simp [stretch] &lt;;&gt; omega
+theorem exercise_translation (u c : Int) : stretch u (u+c) = c := by
+  simp [stretch] &lt;;&gt; omega</code></pre>
+<h1 id="bond-energy">2. Bond energy</h1>
+<p>Twice the energy of a spring with unit stiffness is the square of its
+stretch. The square is unchanged by reversal.</p>
+<p>Exercise 2. A stretch of three has squared energy nine.</p>
+<pre class="lean"><code>def bond (u v : Int) : Int := stretch u v * stretch u v
+theorem bond_reverse (u v : Int) : bond v u = bond u v := by
+  unfold bond
+  rw [stretch_reverse] &lt;;&gt; grind
+theorem bond_translate (u v c : Int) : bond (u+c) (v+c) = bond u v := by
+  unfold bond
+  rw [stretch_translate]
+theorem exercise_bond : bond 2 5 = 9 := by decide</code></pre>
+<h1 id="nonnegative-energy">3. Nonnegative energy</h1>
+<p>The square of an integer is nonnegative. This expresses stability for
+a single spring in the unit-stiffness model.</p>
+<p>Exercise 3. A compressed bond has nonnegative energy.</p>
+<pre class="lean"><code>theorem square_nonnegative (x : Int) : 0 ≤ x*x := by
+  by_cases h : 0 ≤ x
+  · exact Int.mul_nonneg h h
+  · have hn : x ≤ 0 := by omega
+    exact Int.mul_nonneg_of_nonpos_of_nonpos hn hn
+theorem bond_nonnegative (u v : Int) : 0 ≤ bond u v :=
+  square_nonnegative _
+theorem exercise_compressed : 0 ≤ bond 4 1 := bond_nonnegative _ _</code></pre>
+<h1 id="series-of-bonds">4. Series of bonds</h1>
+<p>For three sites, the two stretches add to the total displacement.
+This telescoping identity extends to a chain.</p>
+<p>Exercise 4. Recover the end-to-end displacement.</p>
+<pre class="lean"><code>theorem stretch_chain (u v w : Int) :
+    stretch u v + stretch v w = stretch u w := by
+  simp [stretch] &lt;;&gt; omega
+theorem exercise_chain : stretch 1 4 + stretch 4 8 = 7 := by decide</code></pre>
+<h1 id="two-bond-energy">5. Two-bond energy</h1>
+<p>The sum of two bond squares is twice the square of their average plus
+a contribution from their difference. We use a scaled identity to avoid
+division.</p>
+<p>Exercise 5. Check the identity for stretches two and four.</p>
+<pre class="lean"><code>theorem two_square (a b : Int) :
+    2*(a*a + b*b) = (a+b)*(a+b) + (a-b)*(a-b) := by
+  grind
+theorem exercise_squares : 2*((2 : Int)*2 + 4*4) = (2+4)*(2+4) + (2-4)*(2-4) := by
+  decide</code></pre>
+<h1 id="a-uniform-chain">6. A uniform chain</h1>
+<p>A chain with a fixed total stretch has lower energy when its two
+bonds have similar stretches. The following inequality is the integer
+version of that statement.</p>
+<p>Exercise 6. Bound energy using total stretch.</p>
+<pre class="lean"><code>theorem energy_lower_bound (a b : Int) :
+    (a+b)*(a+b) ≤ 2*(a*a+b*b) := by
+  have h := square_nonnegative (a-b)
+  have e := two_square a b
+  omega
+theorem exercise_lower : (2+4 : Int)*(2+4) ≤ 2*(2*2+4*4) := by decide</code></pre>
+<h1 id="equality-of-stretches">7. Equality of stretches</h1>
+<p>Equal stretches attain the lower bound. Conversely, equality forces
+their difference to vanish.</p>
+<p>Exercise 7. Equal stretches attain the bound.</p>
+<pre class="lean"><code>theorem equal_stretches (a : Int) :
+    (a+a)*(a+a) = 2*(a*a+a*a) := by grind
+theorem square_zero (x : Int) (h : x*x = 0) : x = 0 := by
+  rcases Int.mul_eq_zero.mp h with e | e
+  · exact e
+  · exact e
+theorem equality_stretches (a b : Int)
+    (h : (a+b)*(a+b) = 2*(a*a+b*b)) : a = b := by
+  have e := two_square a b
+  have z : (a-b)*(a-b) = 0 := by omega
+  have q := square_zero _ z
+  omega
+theorem exercise_equal (a : Int) : (a+a)*(a+a) = 2*(a*a+a*a) :=
+  equal_stretches a</code></pre>
+<h1 id="networks-of-bonds">8. Networks of bonds</h1>
+<p>A finite network is represented by a list of endpoint pairs. Each
+listed bond contributes once to the total energy.</p>
+<p>Exercise 8. Compute a two-bond network energy.</p>
+<pre class="lean"><code>def networkEnergy : List (Int × Int) → Int
+  | [] =&gt; 0
+  | (u,v) :: bs =&gt; bond u v + networkEnergy bs
+theorem exercise_network : networkEnergy [(0,2),(2,5)] = 13 := by decide
+
+theorem network_nonnegative (bs : List (Int × Int)) :
+    0 ≤ networkEnergy bs := by
+  induction bs with
+  | nil =&gt; exact Int.le_refl _
+  | cons p bs ih =&gt;
+    cases p with
+    | mk u v =&gt;
+      change 0 ≤ bond u v + networkEnergy bs
+      have h := bond_nonnegative u v
+      omega</code></pre>
+<h1 id="combining-networks">9. Combining networks</h1>
+<p>Concatenating two lists adds their energies. Shared endpoints do not
+change this identity because the sum is over bonds.</p>
+<p>Exercise 9. Join two networks.</p>
+<pre class="lean"><code>theorem network_append (a b : List (Int × Int)) :
+    networkEnergy (a ++ b) = networkEnergy a + networkEnergy b := by
+  induction a with
+  | nil =&gt; simp [networkEnergy]
+  | cons p a ih =&gt;
+    cases p with
+    | mk u v =&gt;
+      simp only [List.cons_append, networkEnergy, ih]
+      omega
+theorem exercise_join (a b : List (Int × Int)) :
+    networkEnergy (a ++ b) = networkEnergy a + networkEnergy b :=
+  network_append _ _</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>These identities describe a simple scalar elastic model. A full
+material theory needs vector displacements, geometry, constitutive
+coefficients and variational analysis.</p>
+<p>Exercise 10. Reversing a bond preserves energy.</p>
+<pre class="lean"><code>theorem exercise_reversal (u v : Int) : bond u v = bond v u :=
+  (bond_reverse _ _).symm
+
+end C41</code></pre>
+</body>
+</html>

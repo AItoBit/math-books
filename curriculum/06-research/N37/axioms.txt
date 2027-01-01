@@ -1,0 +1,18 @@
+Checked declarations: 16
+Source SHA256: 8a1423e8d4c92446d670392e8bb3b5762b6e768e7b2604b1e0cc1dd5f0298ced
+'N37.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.shift_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.modulate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.modulate_modulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.modulation_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.shift_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.modulate_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.fourier_modulate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.fourier_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.shift_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.modulate_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.modulate_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.modulated_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.finite_sum_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.fourier_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.modulate_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]

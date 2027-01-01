@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 115 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 116 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -149,7 +149,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | X6 | Condensed Mathematics | 400 | — | — | — | — | — |
 | X7 | Topological Field Theory | 400 | — | — | — | — | — |
 | X8 | [Homogeneous Dynamics](X8/) | 400 | 10 | [PDF](X8/X8.pdf) | [EPUB](X8/X8.epub) | [Lean 4](X8/X8.lean) | [13](X8/axioms.txt) |
-| X9 | Motives | 400 | — | — | — | — | — |
+| X9 | [Motives](X9/) | 400 | 6 | [PDF](X9/X9.pdf) | [EPUB](X9/X9.epub) | [Lean 4](X9/X9.lean) | [5](X9/axioms.txt) |
 | X10 | Chromatic Homotopy Theory | 400 | — | — | — | — | — |
 | X11 | Combinatorial Hodge Theory | 400 | — | — | — | — | — |
 | X12 | [Quantum Topology](X12/) | 400 | 400 | [PDF](X12/X12.pdf) | [EPUB](X12/X12.epub) | [Lean 4](X12/X12.lean) | [296](X12/axioms.txt) |

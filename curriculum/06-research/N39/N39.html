@@ -63,9 +63,15 @@ numerical example</a></li>
 approximation</a></li>
 <li><a href="#irrationality-and-infinitely-many-approximants" id="toc-irrationality-and-infinitely-many-approximants">12.
 Irrationality and infinitely many approximants</a></li>
-<li><a href="#further-reading" id="toc-further-reading">13. Further
-reading</a></li>
-<li><a href="#scope" id="toc-scope">14. Scope</a></li>
+<li><a href="#concatenating-continued-fraction-steps" id="toc-concatenating-continued-fraction-steps">13. Concatenating
+continued-fraction steps</a></li>
+<li><a href="#determinants-of-sums" id="toc-determinants-of-sums">14.
+Determinants of sums</a></li>
+<li><a href="#weighted-averages-and-mediants" id="toc-weighted-averages-and-mediants">15. Weighted averages and
+mediants</a></li>
+<li><a href="#bounds-from-denominator-information" id="toc-bounds-from-denominator-information">16. Bounds from denominator
+information</a></li>
+<li><a href="#scope" id="toc-scope">17. Scope</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.NumberTheory.DiophantineApproximation.Basic
@@ -272,19 +278,58 @@ theorem irrational_of_good_approximants (x : ℝ)
     (h : {q : ℚ | |x - (q : ℝ)| &lt; 1 / (q.den : ℝ)^2}.Infinite) :
     Irrational x := by
   exact (Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational x).mp h</code></pre>
-<h1 id="further-reading">13. Further reading</h1>
-<p>The determinant and mediant arguments explain local relationships
-between approximants. Dirichlet’s theorem gives existence with a
-denominator bound. The imported results in Sections 10–12 are from
-Mathlib’s Diophantine approximation development. The relation between a
-sufficiently good approximant and a continued-fraction convergent is
-Legendre’s theorem.</p>
-<h1 id="scope">14. Scope</h1>
-<p>The determinant calculation controls the spacing of adjacent
-approximants once their denominators are known. Connecting the
-recurrence to the continued fraction of an irrational number requires
-floor functions and a convergence argument. The classical approximation
-bounds require additional hypotheses and are outside this draft.</p>
+<h1 id="concatenating-continued-fraction-steps">13. Concatenating
+continued-fraction steps</h1>
+<p>A list of partial quotients can be split into two blocks. Running the
+first block and then the second gives the same state as running the
+concatenation. This permits checkpoints in a computation.</p>
+<p>Exercise 13. Prove the concatenation law by induction on the first
+block.</p>
+<pre class="lean"><code>theorem run_append (as bs : List ℝ) (s : State) :
+    run (as ++ bs) s = run bs (run as s) := by
+  induction as generalizing s with
+  | nil =&gt; simp [run]
+  | cons a as ih =&gt; simpa [run] using ih (advance a s)</code></pre>
+<h1 id="determinants-of-sums">14. Determinants of sums</h1>
+<p>The cross-determinant is linear in its first argument. In particular,
+adding the two vectors to form a mediant preserves the determinant
+against either endpoint.</p>
+<p>Exercise 14. Compute the determinant of a mediant against its right
+endpoint.</p>
+<pre class="lean"><code>theorem mediant_det_right (u v : Vec) :
+    det (mediant u v) v = det u v := by
+  unfold det mediant
+  ring</code></pre>
+<h1 id="weighted-averages-and-mediants">15. Weighted averages and
+mediants</h1>
+<p>The value of a mediant is the weighted mean of the two values, with
+weights given by their denominators. Positive denominators make these
+weights positive and their normalized sum equal to one.</p>
+<p>Exercise 15. Derive the weighted-average formula by clearing
+denominators.</p>
+<pre class="lean"><code>theorem mediant_weighted (u v : Vec) (hu : 0 &lt; u.2) (hv : 0 &lt; v.2) :
+    value (mediant u v) =
+      (u.2 * value u + v.2 * value v) / (u.2 + v.2) := by
+  unfold value mediant
+  field_simp [ne_of_gt hu, ne_of_gt hv, ne_of_gt (add_pos hu hv)]</code></pre>
+<h1 id="bounds-from-denominator-information">16. Bounds from denominator
+information</h1>
+<p>When the determinant has absolute value one, lower bounds on positive
+denominators give an upper bound on the spacing. For instance
+denominators three and ten give spacing one thirtieth.</p>
+<p>Exercise 16. Prove the bound from separate denominator estimates.</p>
+<pre class="lean"><code>theorem spacing_bound (u v : Vec) (a b : ℝ)
+    (ha : 0 &lt; a) (hb : 0 &lt; b) (hu : a ≤ u.2) (hv : b ≤ v.2)
+    (hd : |det u v| = 1) :
+    |value u - value v| ≤ 1 / (a*b) := by
+  rw [positive_spacing u v (lt_of_lt_of_le ha hu) (lt_of_lt_of_le hb hv) hd]
+  exact one_div_le_one_div_of_le (mul_pos ha hb)
+    (mul_le_mul hu hv (le_of_lt hb) (le_of_lt (lt_of_lt_of_le ha hu)))</code></pre>
+<h1 id="scope">17. Scope</h1>
+<p>These estimates apply to arbitrary real coordinate pairs with
+positive denominators. The integer structure of genuine continued
+fractions and the convergence of their infinite expansions require
+additional development.</p>
 <pre class="lean"><code>end N39</code></pre>
 </body>
 </html>

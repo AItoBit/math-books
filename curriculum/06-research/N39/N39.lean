@@ -268,23 +268,73 @@ theorem irrational_of_good_approximants (x : ℝ)
   exact (Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational x).mp h
 
 /-!
-# 13. Further reading
+# 13. Concatenating continued-fraction steps
 
-The determinant and mediant arguments explain local relationships
-between approximants. Dirichlet's theorem gives existence with a
-denominator bound. The imported results in Sections 10–12 are from
-Mathlib's Diophantine approximation development. The relation
-between a sufficiently good approximant and a continued-fraction
-convergent is Legendre's theorem.
+A list of partial quotients can be split into two blocks. Running
+the first block and then the second gives the same state as running
+the concatenation. This permits checkpoints in a computation.
 
-# 14. Scope
+Exercise 13. Prove the concatenation law by induction on the first block.
+-/
+theorem run_append (as bs : List ℝ) (s : State) :
+    run (as ++ bs) s = run bs (run as s) := by
+  induction as generalizing s with
+  | nil => simp [run]
+  | cons a as ih => simpa [run] using ih (advance a s)
 
-The determinant calculation controls the spacing of adjacent
-approximants once their denominators are known. Connecting the
-recurrence to the continued fraction of an irrational number
-requires floor functions and a convergence argument. The
-classical approximation bounds require additional hypotheses
-and are outside this draft.
+/-!
+# 14. Determinants of sums
+
+The cross-determinant is linear in its first argument. In
+particular, adding the two vectors to form a mediant preserves
+the determinant against either endpoint.
+
+Exercise 14. Compute the determinant of a mediant against its right endpoint.
+-/
+theorem mediant_det_right (u v : Vec) :
+    det (mediant u v) v = det u v := by
+  unfold det mediant
+  ring
+
+/-!
+# 15. Weighted averages and mediants
+
+The value of a mediant is the weighted mean of the two values,
+with weights given by their denominators. Positive denominators
+make these weights positive and their normalized sum equal to one.
+
+Exercise 15. Derive the weighted-average formula by clearing denominators.
+-/
+theorem mediant_weighted (u v : Vec) (hu : 0 < u.2) (hv : 0 < v.2) :
+    value (mediant u v) =
+      (u.2 * value u + v.2 * value v) / (u.2 + v.2) := by
+  unfold value mediant
+  field_simp [ne_of_gt hu, ne_of_gt hv, ne_of_gt (add_pos hu hv)]
+
+/-!
+# 16. Bounds from denominator information
+
+When the determinant has absolute value one, lower bounds on
+positive denominators give an upper bound on the spacing.
+For instance denominators three and ten give spacing one thirtieth.
+
+Exercise 16. Prove the bound from separate denominator estimates.
+-/
+theorem spacing_bound (u v : Vec) (a b : ℝ)
+    (ha : 0 < a) (hb : 0 < b) (hu : a ≤ u.2) (hv : b ≤ v.2)
+    (hd : |det u v| = 1) :
+    |value u - value v| ≤ 1 / (a*b) := by
+  rw [positive_spacing u v (lt_of_lt_of_le ha hu) (lt_of_lt_of_le hb hv) hd]
+  exact one_div_le_one_div_of_le (mul_pos ha hb)
+    (mul_le_mul hu hv (le_of_lt hb) (le_of_lt (lt_of_lt_of_le ha hu)))
+
+/-!
+# 17. Scope
+
+These estimates apply to arbitrary real coordinate pairs with
+positive denominators. The integer structure of genuine
+continued fractions and the convergence of their infinite
+expansions require additional development.
 -/
 
 end N39

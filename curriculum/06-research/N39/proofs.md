@@ -23,3 +23,7 @@
 | N39.simultaneous_pair | [L244](N39.lean#L244) |
 | N39.good_approximants_infinite | [L261](N39.lean#L261) |
 | N39.irrational_of_good_approximants | [L265](N39.lean#L265) |
+| N39.run_append | [L279](N39.lean#L279) |
+| N39.mediant_det_right | [L294](N39.lean#L294) |
+| N39.mediant_weighted | [L308](N39.lean#L308) |
+| N39.spacing_bound | [L323](N39.lean#L323) |

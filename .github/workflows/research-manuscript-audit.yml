@@ -5,6 +5,7 @@ on:
       - 'MathBooks/Research/N*.lean'
       - 'MathBooks/Research/G30.lean'
       - 'MathBooks/Research/X8.lean'
+      - 'MathBooks/Research/T12.lean'
       - 'tools/audit_research_changes.py'
       - '.github/workflows/research-manuscript-audit.yml'
   push:

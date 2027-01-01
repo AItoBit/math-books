@@ -55,13 +55,13 @@ def changed(base):
         ["git", "diff", "--diff-filter=ACMT", "--no-renames", "--name-only",
          base + "...HEAD", "--", "MathBooks/Research"], text=True)
     for name in paths.splitlines():
-        if re.fullmatch(r"MathBooks/Research/(?:N\d+|G30|X8)\.lean", name):
+        if re.fullmatch(r"MathBooks/Research/(?:N\d+|G30|X8|T12)\.lean", name):
             yield Path(name)
 
 
 if __name__ == "__main__":
     paths = list(changed(sys.argv[1]))
     if not paths:
-        print("No changes to the N-series, G30 or X8 manuscripts.")
+        print("No changes to the N-series, G30, X8 or T12 manuscripts.")
     for path in paths:
         audit(path)

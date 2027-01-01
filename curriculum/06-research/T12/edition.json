@@ -1,0 +1,14 @@
+{
+  "code": "T12",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 10,
+  "chapters": 8,
+  "checked_declarations": 9,
+  "sha256": {
+    "T12.lean": "30f83635f9b4c734c6957a70cba107c9f62163343907976b664f8298a67e23fa",
+    "T12.pdf": "7d84f696e588631aea35dd06d621ad456214973fe3758e9618857755d37bb5b7",
+    "T12.epub": "f5ee04331a4bdfe57c82eba336d01880f1f4fbd70bcbba0e3244132a6bc0257d",
+    "T12.html": "7fb7da67401a5c4eb23406644afa175e5f6be86ba8a332e924cabdf77b72bb69"
+  }
+}

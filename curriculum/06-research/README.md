@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 98 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 99 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -88,7 +88,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | G43 | [Set-Theoretic Topology](G43/) | 350 | 14 | [PDF](G43/G43.pdf) | [EPUB](G43/G43.epub) | [Lean 4](G43/G43.lean) | [27](G43/axioms.txt) |
 | G44 | [Minimal Surfaces and Scalar Curvature](G44/) | 400 | 12 | [PDF](G44/G44.pdf) | [EPUB](G44/G44.epub) | [Lean 4](G44/G44.lean) | [21](G44/axioms.txt) |
 | T9 | [Sieve Methods](T9/) | 400 | 15 | [PDF](T9/T9.pdf) | [EPUB](T9/T9.epub) | [Lean 4](T9/T9.lean) | [26](T9/axioms.txt) |
-| T12 | Galois Representations | 450 | — | — | — | — | — |
+| T12 | [Galois Representations](T12/) | 450 | 10 | [PDF](T12/T12.pdf) | [EPUB](T12/T12.epub) | [Lean 4](T12/T12.lean) | [9](T12/axioms.txt) |
 | T13 | Rational Points | 450 | — | — | — | — | — |
 | T14 | p-adic Hodge Theory | 450 | — | — | — | — | — |
 | T15 | Iwasawa Theory | 400 | — | — | — | — | — |

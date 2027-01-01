@@ -1,0 +1,36 @@
+# D18 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| D18.candidates_step | [L40](D18.lean#L40) |
+| D18.candidates_ordered | [L43](D18.lean#L43) |
+| D18.exercise_edges | [L56](D18.lean#L56) |
+| D18.candidates_length | [L71](D18.lean#L71) |
+| D18.twice_triangle | [L76](D18.lean#L76) |
+| D18.exercise_length | [L89](D18.lean#L89) |
+| D18.select_bound | [L108](D18.lean#L108) |
+| D18.select_count | [L119](D18.lean#L119) |
+| D18.exercise_select | [L133](D18.lean#L133) |
+| D18.masks_length | [L148](D18.lean#L148) |
+| D18.mask_complete | [L155](D18.lean#L155) |
+| D18.exercise_masks | [L167](D18.lean#L167) |
+| D18.event_bound | [L183](D18.lean#L183) |
+| D18.event_partition | [L189](D18.lean#L189) |
+| D18.exercise_event | [L195](D18.lean#L195) |
+| D18.union_bound | [L206](D18.lean#L206) |
+| D18.exercise_union | [L213](D18.lean#L213) |
+| D18.good_exists | [L226](D18.lean#L226) |
+| D18.exercise_good | [L240](D18.lean#L240) |
+| D18.avoid_union | [L253](D18.lean#L253) |
+| D18.exercise_avoid | [L259](D18.lean#L259) |
+| D18.success_lower | [L270](D18.lean#L270) |
+| D18.exercise_lower | [L276](D18.lean#L276) |
+| D18.event_map | [L287](D18.lean#L287) |
+| D18.exercise_repeated | [L293](D18.lean#L293) |
+| D18.sampled_bound | [L307](D18.lean#L307) |
+| D18.sampled_count | [L313](D18.lean#L313) |
+| D18.exercise_sample | [L317](D18.lean#L317) |
+| D18.select_member | [L328](D18.lean#L328) |
+| D18.sampled_ordered | [L346](D18.lean#L346) |
+| D18.sampled_no_loop | [L350](D18.lean#L350) |
+| D18.good_mask | [L368](D18.lean#L368) |

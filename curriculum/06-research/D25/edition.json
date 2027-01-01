@@ -1,0 +1,14 @@
+{
+  "code": "D25",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 15,
+  "chapters": 13,
+  "checked_declarations": 26,
+  "sha256": {
+    "D25.lean": "bace28a8361e47ee7c8a3f23debc176057bd5f6e844c9ecd549b577474a726a8",
+    "D25.pdf": "2c6866eb0a3ea65bbc0050816e8ddc74d1e609202fa28f6bdea574dd4d4923f8",
+    "D25.epub": "b640c41778bd52d04edbe86d608f6a5d706edaccd0d43db6d326105202f17235",
+    "D25.html": "4a2078b101e489f1a081f9179282a94287cbfefa5f44f23bb389e954ab165ebe"
+  }
+}

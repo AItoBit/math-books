@@ -1,0 +1,14 @@
+{
+  "code": "D18",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 15,
+  "chapters": 13,
+  "checked_declarations": 32,
+  "sha256": {
+    "D18.lean": "97c20f5fbeb58dc8fd68c248519333d24dac99776c293d6aa13ffe01bc5f5744",
+    "D18.pdf": "4a76063c557609ae9b80b45a83a15798c8dabf6bf31b274098d1daa9cb993fcd",
+    "D18.epub": "18f4e51aa15e13ea00b4c813b2185f827b026877116b65b0716f07cd4c27321d",
+    "D18.html": "82d8be9a5d6ee31e577b61beba8c5ba991b86536f161b46ce89acfbb07cd4265"
+  }
+}

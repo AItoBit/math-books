@@ -192,6 +192,12 @@ game</a></li>
 <li><a href="#consequence-and-assumptions"
 id="toc-consequence-and-assumptions">4. Consequence and
 assumptions</a></li>
+<li><a href="#composing-finite-observation-games"
+id="toc-composing-finite-observation-games">5. Composing finite
+observation games</a></li>
+<li><a href="#passing-from-finite-ranks-to-agreement-on-all-formulas"
+id="toc-passing-from-finite-ranks-to-agreement-on-all-formulas">6.
+Passing from finite ranks to agreement on all formulas</a></li>
 <li><a href="#scope-and-further-study"
 id="toc-scope-and-further-study">Scope and further study</a></li>
 <li><a href="#repository-material"
@@ -752,7 +758,78 @@ deduction theorem. Compactness, saturation and categoricity need
 separate constructions beyond the results collected here.</p>
 <pre class="lean"><code>theorem consequence_with_assumption (T : GraphSentence → Prop) (p q : GraphSentence) :
     GraphEntails.{u} (fun r =&gt; T r ∨ r = p) q ↔ GraphEntails.{u} T (graphConditional p q) :=
-  graphEntails_deduction T p q
+  graphEntails_deduction T p q</code></pre>
+<h2 id="composing-finite-observation-games">5. Composing finite
+observation games</h2>
+<p>A back-and-forth game with a fixed budget compares assignments by
+matching new choices in either structure. These comparisons compose.
+Given a match from G to H and another from H to K, send a choice in G to
+H and then to K. For a choice in K, travel in the reverse direction.
+Both moves use one round of the original games. The induction hypothesis
+composes the two resulting matches at the smaller budget.</p>
+<p>At zero rounds only atomic observations matter. For equality and
+adjacency, compose the equivalence in the first match with the
+equivalence in the second match. The successor case also carries this
+atomic agreement along.</p>
+<p><strong>Exercise 5.1.</strong> Reverse a match. At zero rounds,
+reverse the atomic equivalences. At positive budget, answer each move
+with the opposite extension rule of the given match and reverse the
+resulting smaller match.</p>
+<pre class="lean"><code>theorem match_comp {G : Digraph.{u}} {H : Digraph.{v}} {K : Digraph.{w}}
+    {n : Nat} {s : Nat → G.Carrier} {t : Nat → H.Carrier} {r : Nat → K.Carrier}
+    (h : BackAndForth G H n s t) (k : BackAndForth H K n t r) :
+    BackAndForth G K n s r := by
+  induction n generalizing s t r with
+  | zero =&gt;
+    exact ⟨fun i j =&gt; (h.1 i j).trans (k.1 i j),
+      fun i j =&gt; (h.2 i j).trans (k.2 i j)⟩
+  | succ n ih =&gt;
+    refine ⟨⟨fun i j =&gt; (h.1.1 i j).trans (k.1.1 i j),
+      fun i j =&gt; (h.1.2 i j).trans (k.1.2 i j)⟩, ?_, ?_⟩
+    · intro x
+      obtain ⟨y, hy⟩ := h.2.1 x
+      obtain ⟨z, hz⟩ := k.2.1 y
+      exact ⟨z, ih hy hz⟩
+    · intro z
+      obtain ⟨y, hy⟩ := k.2.2 z
+      obtain ⟨x, hx⟩ := h.2.2 y
+      exact ⟨x, ih hx hy⟩
+
+theorem match_symm {G : Digraph.{u}} {H : Digraph.{v}}
+    {n : Nat} {s : Nat → G.Carrier} {t : Nat → H.Carrier}
+    (h : BackAndForth G H n s t) : BackAndForth H G n t s := by
+  induction n generalizing s t with
+  | zero =&gt; exact ⟨fun i j =&gt; (h.1 i j).symm, fun i j =&gt; (h.2 i j).symm⟩
+  | succ n ih =&gt;
+    refine ⟨⟨fun i j =&gt; (h.1.1 i j).symm, fun i j =&gt; (h.1.2 i j).symm⟩, ?_, ?_⟩
+    · intro y
+      obtain ⟨x, hx⟩ := h.2.2 y
+      exact ⟨x, ih hx⟩
+    · intro x
+      obtain ⟨y, hy⟩ := h.2.1 x
+      exact ⟨y, ih hy⟩
+
+theorem match_refl (G : Digraph.{u}) (n : Nat) (s : Nat → G.Carrier) :
+    BackAndForth G G n s s := by
+  induction n generalizing s with
+  | zero =&gt; exact ⟨fun _ _ =&gt; Iff.rfl, fun _ _ =&gt; Iff.rfl⟩
+  | succ n ih =&gt;
+    exact ⟨⟨fun _ _ =&gt; Iff.rfl, fun _ _ =&gt; Iff.rfl⟩,
+      fun x =&gt; ⟨x, ih (extend s x)⟩, fun x =&gt; ⟨x, ih (extend s x)⟩⟩</code></pre>
+<h2 id="passing-from-finite-ranks-to-agreement-on-all-formulas">6.
+Passing from finite ranks to agreement on all formulas</h2>
+<p>Every finite first-order formula has a quantifier rank. Suppose two
+fixed assignments admit a back-and-forth match at every natural-number
+budget. For a given formula, choose its rank as the budget and apply the
+bounded observation theorem. The bound required by that theorem is then
+reflexive. This implication does not require the matches for different
+budgets to come from a single strategy.</p>
+<pre class="lean"><code>theorem all_ranks_agree {G : Digraph.{u}} {H : Digraph.{v}}
+    {s : Nat → G.Carrier} {t : Nat → H.Carrier}
+    (h : ∀ n, BackAndForth G H n s t) (p : FirstOrder) :
+    p.eval G s ↔ p.eval H t :=
+  bounded_observation p (h p.rank) (Nat.le_refl _)
+
 end EditionF8</code></pre>
 <h2 id="scope-and-further-study">Scope and further study</h2>
 <p>The existing repository module supplies graph formulas and

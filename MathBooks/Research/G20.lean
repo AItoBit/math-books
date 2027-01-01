@@ -14,6 +14,8 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unreachableTactic false
 
 noncomputable section
 
@@ -66,9 +68,9 @@ scale. We prove that derivative identity for the scalar function.
 Exercise 2. Differentiate the scale with respect to time.
 -/
 theorem scale_deriv (a b t : ℝ) : HasDerivAt (scale a b) (-b) t := by
-  change HasDerivAt (fun x => a - b*x) (-b) t
-  simpa using (hasDerivAt_const t a).sub
+  have hd := (hasDerivAt_const t a).sub
     ((hasDerivAt_const t b).mul (hasDerivAt_id t))
+  convert hd using 1 <;> first | (funext x; rfl) | (simp <;> ring)
 
 theorem ricci_scale_deriv (a n t : ℝ) :
     HasDerivAt (scale a (2*(n-1))) (-2*(n-1)) t := by
@@ -123,7 +125,7 @@ when n exceeds one. We establish the algebraic comparison.
 
 Exercise 5. Compare reciprocal scales.
 -/
-def curvature (a : ℝ) : ℝ := 1/a
+def curvature (a : ℝ) : ℝ := a⁻¹
 
 theorem curvature_increases (a b : ℝ) (ha : 0 < a) (hab : a < b) :
     curvature b < curvature a := by
@@ -147,8 +149,8 @@ Exercise 6. Differentiate the reciprocal scale.
 theorem curvature_deriv (a b t : ℝ) (h : scale a b t ≠ 0) :
     HasDerivAt (fun s => curvature (scale a b s))
       (b / (scale a b t)^2) t := by
-  have hd := (hasDerivAt_const t (1 : ℝ)).div (scale_deriv a b t) h
-  convert hd using 1 <;> simp [curvature] <;> ring
+  have hd := (scale_deriv a b t).inv h
+  convert hd using 1 <;> first | (funext x; rfl) | (simp [curvature] <;> ring)
 
 theorem scalar_comparison (c a b : ℝ) :
     c * b / a^2 = b * (c / a^2) := by
@@ -220,13 +222,13 @@ theorem heat_sum (u v : ℝ → ℝ) (t : ℝ)
     (hu : HasDerivAt u (v t - u t) t)
     (hv : HasDerivAt v (u t - v t) t) :
     HasDerivAt (fun s => u s + v s) 0 t := by
-  convert hu.add hv using 1 <;> ring
+  convert hu.add hv using 1 <;> first | (funext x; rfl) | ring
 
 theorem heat_difference (u v : ℝ → ℝ) (t : ℝ)
     (hu : HasDerivAt u (v t - u t) t)
     (hv : HasDerivAt v (u t - v t) t) :
     HasDerivAt (fun s => u s - v s) (-2*(u t-v t)) t := by
-  convert hu.sub hv using 1 <;> ring
+  convert hu.sub hv using 1 <;> first | (funext x; rfl) | ring
 
 /-!
 # 11. Dissipation
@@ -242,7 +244,7 @@ theorem heat_energy (u v : ℝ → ℝ) (t : ℝ)
     (hv : HasDerivAt v (u t - v t) t) :
     HasDerivAt (fun s => (u s-v s)^2) (-4*(u t-v t)^2) t := by
   have hd := (heat_difference u v t hu hv).pow 2
-  convert hd using 1 <;> ring
+  convert hd using 1 <;> first | (funext x; rfl) | ring
 
 theorem energy_dissipates (d : ℝ) : -4*d^2 ≤ 0 := by
   have h := sq_nonneg d

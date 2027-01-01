@@ -20,7 +20,7 @@ BOOKS = [
     ("A8", "RepresentationsStudy2026", "Representations of finite groups"),
     ("A9", "LieStudy2026", "Lie algebras and brackets"),
     ("A10", "HomologicalStudy2026", "Exact sequences and homology"),
-    ("A15", "FiniteGroupsStudy2026", "Finite groups and Sylow subgroups"),
+    ("A15", "FiniteGroupsStudy2026", "Finite group theory · selected chapters"),
 ]
 
 def sections(source):

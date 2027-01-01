@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Holomorphic Dynamics</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Holomorphic Dynamics</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#holomorphic-dynamics" id="toc-holomorphic-dynamics">Holomorphic Dynamics</a></li>
+<li><a href="#quadratic-maps" id="toc-quadratic-maps">1. Quadratic
+maps</a></li>
+<li><a href="#the-monomial-case" id="toc-the-monomial-case">2. The
+monomial case</a></li>
+<li><a href="#fixed-points-at-zero" id="toc-fixed-points-at-zero">3.
+Fixed points at zero</a></li>
+<li><a href="#fixed-points-persist" id="toc-fixed-points-persist">4.
+Fixed points persist</a></li>
+<li><a href="#derivative-of-the-map" id="toc-derivative-of-the-map">5.
+Derivative of the map</a></li>
+<li><a href="#moduli-of-the-monomial-orbit" id="toc-moduli-of-the-monomial-orbit">6. Moduli of the monomial
+orbit</a></li>
+<li><a href="#a-lower-bound-outside-the-disk" id="toc-a-lower-bound-outside-the-disk">7. A lower bound outside the
+disk</a></li>
+<li><a href="#escape-in-one-step" id="toc-escape-in-one-step">8. Escape
+in one step</a></li>
+<li><a href="#escape-along-the-whole-orbit" id="toc-escape-along-the-whole-orbit">9. Escape along the whole
+orbit</a></li>
+<li><a href="#the-escape-criterion" id="toc-the-escape-criterion">10.
+The escape criterion</a></li>
+<li><a href="#the-critical-point" id="toc-the-critical-point">11. The
+critical point</a></li>
+<li><a href="#worked-parameters" id="toc-worked-parameters">12. Worked
+parameters</a></li>
+<li><a href="#further-work" id="toc-further-work">13. Further
+work</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+noncomputable section
+namespace N41</code></pre>
+<h1 id="holomorphic-dynamics">Holomorphic Dynamics</h1>
+<p>A study edition on quadratic maps, 2026</p>
+<p>Iteration turns a holomorphic map into a sequence of maps. Even the
+family z squared plus c displays fixed points, attracting behavior and
+escaping orbits. This edition develops these elementary mechanisms and a
+quantitative escape criterion. The global theory of Julia sets and
+parameter space remains open in this draft.</p>
+<h1 id="quadratic-maps">1. Quadratic maps</h1>
+<p>For a fixed complex parameter c, the map sends z to z squared plus
+c. We use ordinary function iteration to describe the orbit.</p>
+<p>Exercise 1. Compute the first image.</p>
+<pre class="lean"><code>def step (c z : ℂ) : ℂ := z^2 + c
+def orbit (c z : ℂ) (n : ℕ) : ℂ := (step c)^[n] z
+
+theorem orbit_zero (c z : ℂ) : orbit c z 0 = z := rfl
+theorem orbit_succ (c z : ℂ) (n : ℕ) :
+    orbit c z (n+1) = step c (orbit c z n) := by
+  exact Function.iterate_succ_apply&#39; (step c) n z
+
+theorem first_image (c z : ℂ) : orbit c z 1 = z^2+c := by
+  rfl</code></pre>
+<h1 id="the-monomial-case">2. The monomial case</h1>
+<p>At parameter zero, repeated squaring doubles the exponent at every
+step. Induction turns this observation into a formula valid for every
+iterate.</p>
+<p>Exercise 2. Prove the iterate formula.</p>
+<pre class="lean"><code>theorem orbit_monomial (z : ℂ) (n : ℕ) :
+    orbit 0 z n = z^(2^n) := by
+  induction n with
+  | zero =&gt; simp [orbit]
+  | succ n ih =&gt;
+    rw [orbit_succ]
+    change (orbit 0 z n)^2 + 0 = z^(2^(n+1))
+    rw [ih, add_zero, ← pow_mul, pow_succ (2 : ℕ) n]</code></pre>
+<h1 id="fixed-points-at-zero">3. Fixed points at zero</h1>
+<p>The fixed point equation factors into z times z minus one. A product
+of complex numbers vanishes only when one factor does.</p>
+<p>Exercise 3. Classify the fixed points.</p>
+<pre class="lean"><code>theorem fixed_zero_iff (z : ℂ) : step 0 z = z ↔ z = 0 ∨ z = 1 := by
+  constructor
+  · intro h
+    have hz : z * (z-1) = 0 := by
+      unfold step at h
+      linear_combination h
+    rcases mul_eq_zero.mp hz with h0 | h1
+    · exact Or.inl h0
+    · exact Or.inr (sub_eq_zero.mp h1)
+  · rintro (rfl | rfl) &lt;;&gt; norm_num [step]</code></pre>
+<h1 id="fixed-points-persist">4. Fixed points persist</h1>
+<p>A fixed point stays fixed under every iterate. The argument applies
+to any function and will also be useful for periodic orbits.</p>
+<p>Exercise 4. Prove persistence for the quadratic family.</p>
+<pre class="lean"><code>theorem orbit_fixed (c z : ℂ) (h : step c z = z) (n : ℕ) :
+    orbit c z n = z := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt; rw [orbit_succ, ih, h]</code></pre>
+<h1 id="derivative-of-the-map">5. Derivative of the map</h1>
+<p>The complex derivative at z is twice z. Its modulus at a fixed point
+is the multiplier used to distinguish attracting and repelling
+behavior.</p>
+<p>Exercise 5. Differentiate the polynomial.</p>
+<pre class="lean"><code>theorem step_derivative (c z : ℂ) :
+    HasDerivAt (step c) (2*z) z := by
+  unfold step
+  simpa using (HasDerivAt.add_const c (HasDerivAt.fun_pow (hasDerivAt_id z) 2))
+
+theorem multiplier_zero : (2 : ℂ)*0 = 0 := by ring
+theorem multiplier_one : (2 : ℂ)*1 = 2 := by ring</code></pre>
+<h1 id="moduli-of-the-monomial-orbit">6. Moduli of the monomial
+orbit</h1>
+<p>The complex norm is multiplicative, so the modulus of the orbit is
+the corresponding power of the initial modulus. This reduces radial
+behavior to a real inequality.</p>
+<p>Exercise 6. Compute the modulus.</p>
+<pre class="lean"><code>theorem orbit_norm (z : ℂ) (n : ℕ) :
+    ‖orbit 0 z n‖ = ‖z‖^(2^n) := by
+  rw [orbit_monomial, norm_pow]
+
+theorem orbit_in_unit_disk (z : ℂ) (hz : ‖z‖ ≤ 1) (n : ℕ) :
+    ‖orbit 0 z n‖ ≤ 1 := by
+  rw [orbit_norm]
+  exact pow_le_one₀ (norm_nonneg _) hz</code></pre>
+<h1 id="a-lower-bound-outside-the-disk">7. A lower bound outside the
+disk</h1>
+<p>For a general parameter, the reverse triangle inequality bounds the
+next modulus from below by the squared current modulus minus the
+parameter modulus.</p>
+<p>Exercise 7. Establish the reverse triangle estimate.</p>
+<pre class="lean"><code>theorem step_lower (c z : ℂ) : ‖z‖^2 - ‖c‖ ≤ ‖step c z‖ := by
+  have h := norm_sub_norm_le (z^2) (-c)
+  simpa [step, norm_pow, sub_neg_eq_add] using h</code></pre>
+<h1 id="escape-in-one-step">8. Escape in one step</h1>
+<p>If the modulus exceeds both three and the parameter modulus, the next
+modulus exceeds the current one by at least one. The choice of three
+makes the arithmetic uniform.</p>
+<p>Exercise 8. Prove the quantitative growth estimate.</p>
+<pre class="lean"><code>theorem step_growth (c z : ℂ) (h3 : 3 &lt; ‖z‖) (hc : ‖c‖ &lt; ‖z‖) :
+    ‖z‖ + 1 ≤ ‖step c z‖ := by
+  have h := step_lower c z
+  have hp := mul_nonneg (show 0 ≤ ‖z‖ - 3 by linarith) (norm_nonneg z)
+  nlinarith</code></pre>
+<h1 id="escape-along-the-whole-orbit">9. Escape along the whole
+orbit</h1>
+<p>The one-step estimate preserves its own hypotheses. Induction then
+gives a lower bound linear in the iteration count. This is enough to
+show that the orbit is unbounded.</p>
+<p>Exercise 9. Prove the uniform lower bound.</p>
+<pre class="lean"><code>theorem orbit_growth (c z : ℂ) (h3 : 3 &lt; ‖z‖) (hc : ‖c‖ &lt; ‖z‖)
+    (n : ℕ) : ‖z‖ + (n : ℝ) ≤ ‖orbit c z n‖ := by
+  induction n with
+  | zero =&gt; simp [orbit]
+  | succ n ih =&gt;
+    have h3&#39; : 3 &lt; ‖orbit c z n‖ := by
+      have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg _
+      linarith
+    have hc&#39; : ‖c‖ &lt; ‖orbit c z n‖ := by
+      have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg _
+      linarith
+    have hg := step_growth c (orbit c z n) h3&#39; hc&#39;
+    rw [orbit_succ]
+    push_cast
+    linarith</code></pre>
+<h1 id="the-escape-criterion">10. The escape criterion</h1>
+<p>The preceding estimate supplies a witness beyond every real
+threshold. Archimedean growth of the natural numbers provides the
+required iteration count.</p>
+<p>Exercise 10. Show that every threshold is crossed.</p>
+<pre class="lean"><code>theorem orbit_unbounded (c z : ℂ) (h3 : 3 &lt; ‖z‖) (hc : ‖c‖ &lt; ‖z‖)
+    (R : ℝ) : ∃ n : ℕ, R &lt; ‖orbit c z n‖ := by
+  obtain ⟨n, hn⟩ := exists_nat_gt R
+  refine ⟨n, ?_⟩
+  have h := orbit_growth c z h3 hc n
+  have hz := norm_nonneg z
+  linarith</code></pre>
+<h1 id="the-critical-point">11. The critical point</h1>
+<p>The quadratic derivative vanishes precisely at zero. This point plays
+a central role in parameter-space questions.</p>
+<p>Exercise 11. Characterize the critical point.</p>
+<pre class="lean"><code>theorem critical_iff (z : ℂ) : (2 : ℂ)*z = 0 ↔ z = 0 := by
+  constructor
+  · intro h
+    rcases mul_eq_zero.mp h with h | h
+    · norm_num at h
+    · exact h
+  · intro h
+    simp [h]
+
+theorem critical_image (c : ℂ) : step c 0 = c := by simp [step]</code></pre>
+<h1 id="worked-parameters">12. Worked parameters</h1>
+<p>For c equal to minus one, the critical point belongs to a two-cycle.
+Neither point is fixed. Direct evaluation gives the two images.</p>
+<p>Exercise 12. Verify the cycle.</p>
+<pre class="lean"><code>theorem minus_one_cycle : step (-1) 0 = -1 ∧ step (-1) (-1) = 0 := by
+  norm_num [step]
+
+theorem minus_one_not_fixed : step (-1) 0 ≠ 0 := by
+  norm_num [step]</code></pre>
+<h1 id="further-work">13. Further work</h1>
+<p>The escape criterion gives a sufficient condition for an orbit to be
+unbounded. It does not classify all bounded orbits. A full treatment of
+Julia sets needs normal families and additional complex analysis. The
+Mandelbrot set also requires studying the orbit of the critical point as
+the parameter varies.</p>
+<p>Exercise 13. Check the critical orbit at parameter zero.</p>
+<pre class="lean"><code>theorem zero_critical_orbit (n : ℕ) : orbit 0 0 n = 0 := by
+  apply orbit_fixed
+  norm_num [step]
+
+end N41</code></pre>
+</body>
+</html>

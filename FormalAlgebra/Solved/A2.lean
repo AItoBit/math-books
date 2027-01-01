@@ -1,0 +1,13 @@
+import Math3.Core
+import FormalAlgebra.Solved.A2.Ch01VectorSpaces
+import FormalAlgebra.Solved.A2.Ch02Quotients
+import FormalAlgebra.Solved.A2.Ch03Duality
+import FormalAlgebra.Solved.A2.Ch04Invariant
+import FormalAlgebra.Solved.A2.Ch05Polynomials
+import FormalAlgebra.Solved.A2.Ch06Jordan
+import FormalAlgebra.Solved.A2.Ch07Rational
+import FormalAlgebra.Solved.A2.Ch08Complex
+import FormalAlgebra.Solved.A2.Ch09Spectral
+import FormalAlgebra.Solved.A2.Ch10Forms
+import FormalAlgebra.Solved.A2.Ch11Tensor
+import FormalAlgebra.Solved.A2.Ch12Exterior

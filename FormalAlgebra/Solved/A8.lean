@@ -1,0 +1,12 @@
+import Math3.Core
+import FormalAlgebra.Solved.A8.Ch01RepresentationsModules
+import FormalAlgebra.Solved.A8.Ch02Maschke
+import FormalAlgebra.Solved.A8.Ch03CharactersOrthogonality
+import FormalAlgebra.Solved.A8.Ch04CharacterTables
+import FormalAlgebra.Solved.A8.Ch05InductionReciprocity
+import FormalAlgebra.Solved.A8.Ch06MackeyTheory
+import FormalAlgebra.Solved.A8.Ch07BurnsidePaqb
+import FormalAlgebra.Solved.A8.Ch08SymmetricGroup
+import FormalAlgebra.Solved.A8.Ch09YoungTableaux
+import FormalAlgebra.Solved.A8.Ch10FrobeniusSchur
+import FormalAlgebra.Solved.A8.Ch11ModularRepresentations

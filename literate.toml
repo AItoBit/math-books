@@ -388,7 +388,7 @@ title = "A9 · Lie algebras and brackets — selective study edition"
 title = "A10 · Exact sequences and homology — selective study edition"
 
 [modules."MathBooks.FiniteGroupsStudy2026"]
-title = "A15 · Finite groups and Sylow subgroups — selective study edition"
+title = "A15 · Finite group theory · selected chapters — selective study edition"
 
 [modules."MathBooks.LinearAlgebraVectors2026"]
 title = "A1 · Vectors and systems — chapters 1–2 study draft"
@@ -422,3 +422,24 @@ title = "A9 · Lie algebras — formal edition"
 
 [modules."FormalAlgebra.A10"]
 title = "A10 · Homological algebra — formal edition"
+
+[modules."FormalAlgebra.ExercisesA1"]
+title = "A1 · Worked exercises"
+
+[modules."FormalAlgebra.ExercisesA2"]
+title = "A2 · Worked exercises"
+
+[modules."FormalAlgebra.ExercisesA3"]
+title = "A3 · Worked exercises"
+
+[modules."FormalAlgebra.ExercisesA5"]
+title = "A5 · Worked exercises"
+
+[modules."FormalAlgebra.ExercisesA7"]
+title = "A7 · Worked exercises"
+
+[modules."FormalAlgebra.ExercisesA8"]
+title = "A8 · Worked exercises"
+
+[modules."FormalAlgebra.ExercisesA10"]
+title = "A10 · Worked exercises"

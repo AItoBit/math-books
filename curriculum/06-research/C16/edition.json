@@ -1,0 +1,14 @@
+{
+  "code": "C16",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 13,
+  "chapters": 11,
+  "checked_declarations": 24,
+  "sha256": {
+    "C16.lean": "3ee10f879100250a8b5d1f6e94bf35bfcae6993c95a2d666adc2d142eeefb2a2",
+    "C16.pdf": "7599c515fd28ffd82fa1598b8cec380bf1289585a0b8fa62e167a36460d6ba4b",
+    "C16.epub": "1b9cb243e54f00638b2206f3e803d21abb22d94867f6881182a800abd3a0ce8c",
+    "C16.html": "894b3b973c51c8152ff8372590b8fe8e2f607bcf598a34e14413c435c1d34179"
+  }
+}

@@ -1,0 +1,26 @@
+Checked declarations: 24
+Source SHA256: 3ee10f879100250a8b5d1f6e94bf35bfcae6993c95a2d666adc2d142eeefb2a2
+'C16.exercise_zero' does not depend on any axioms
+'C16.plus_zero' depends on axioms: [propext, Quot.sound]
+'C16.create_zero' does not depend on any axioms
+'C16.create_succ' does not depend on any axioms
+'C16.exercise_create' does not depend on any axioms
+'C16.annihilate_at_zero' depends on axioms: [propext]
+'C16.exercise_annihilate' does not depend on any axioms
+'C16.number_at' depends on axioms: [propext]
+'C16.exercise_number' depends on axioms: [propext]
+'C16.annihilate_create' does not depend on any axioms
+'C16.commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C16.exercise_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C16.create_add' depends on axioms: [Quot.sound]
+'C16.annihilate_add' depends on axioms: [propext, Quot.sound]
+'C16.exercise_linear' depends on axioms: [propext, Quot.sound]
+'C16.create_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C16.exercise_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C16.annihilate_basis_succ' depends on axioms: [propext, Quot.sound]
+'C16.exercise_lower' depends on axioms: [propext, Quot.sound]
+'C16.number_basis' depends on axioms: [propext, Quot.sound]
+'C16.exercise_number_basis' depends on axioms: [propext, Quot.sound]
+'C16.number_create' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C16.exercise_raise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C16.exercise_vacuum_number' depends on axioms: [propext, Quot.sound]

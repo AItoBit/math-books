@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Stochastic PDE</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Stochastic PDE</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#stochastic-pde" id="toc-stochastic-pde">Stochastic
+PDE</a></li>
+<li><a href="#noise-paths" id="toc-noise-paths">1. Noise paths</a></li>
+<li><a href="#number-of-paths" id="toc-number-of-paths">2. Number of
+paths</a></li>
+<li><a href="#linearity-of-path-sums" id="toc-linearity-of-path-sums">3.
+Linearity of path sums</a></li>
+<li><a href="#mean-displacement" id="toc-mean-displacement">4. Mean
+displacement</a></li>
+<li><a href="#second-moment" id="toc-second-moment">5. Second
+moment</a></li>
+<li><a href="#centered-noise" id="toc-centered-noise">6. Centered
+noise</a></li>
+<li><a href="#a-shifted-observable" id="toc-a-shifted-observable">7. A
+shifted observable</a></li>
+<li><a href="#splitting-time" id="toc-splitting-time">8. Splitting
+time</a></li>
+<li><a href="#conditional-averaging" id="toc-conditional-averaging">9.
+Conditional averaging</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+import Lean
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option maxHeartbeats 3000000
+
+namespace P11</code></pre>
+<h1 id="stochastic-pde">Stochastic PDE</h1>
+<p>Research study draft · 2026</p>
+<p>A discrete random walk provides a simple model for accumulated
+independent noise. We sum over all equally weighted paths and prove the
+first two moment identities without division. Stochastic integration,
+function-space solutions and convergence of numerical schemes need
+further development.</p>
+<h1 id="noise-paths">1. Noise paths</h1>
+<p>At each step a particle moves one unit left or right. The sum over
+paths is computed recursively, retaining the multiplicity of paths with
+the same endpoint.</p>
+<p>Exercise 1. Sum the endpoints of the two one-step paths.</p>
+<pre class="lean"><code>def walkSum : Nat → (Int → Int) → Int → Int
+  | 0, f, x =&gt; f x
+  | n+1, f, x =&gt; walkSum n f (x+1) + walkSum n f (x-1)
+
+theorem exercise_endpoints : walkSum 1 id 0 = 0 := by decide</code></pre>
+<h1 id="number-of-paths">2. Number of paths</h1>
+<p>Each additional step doubles the number of paths. The constant
+observable one counts all paths.</p>
+<p>Exercise 2. There are eight paths of length three.</p>
+<pre class="lean"><code>def mass : Nat → Int
+  | 0 =&gt; 1
+  | n+1 =&gt; mass n + mass n
+
+theorem walk_constant (n : Nat) (c x : Int) :
+    walkSum n (fun _ =&gt; c) x = mass n * c := by
+  induction n generalizing x with
+  | zero =&gt; simp [walkSum, mass]
+  | succ n ih =&gt;
+    simp only [walkSum, ih, mass]
+    grind
+
+theorem exercise_paths : mass 3 = 8 := by decide</code></pre>
+<h1 id="linearity-of-path-sums">3. Linearity of path sums</h1>
+<p>Summing the sum of two observables gives the sum of their separate
+path sums. This is finite linearity.</p>
+<p>Exercise 3. Apply additivity to two coordinate observables.</p>
+<pre class="lean"><code>theorem walk_add (n : Nat) (f g : Int → Int) (x : Int) :
+    walkSum n (fun y =&gt; f y + g y) x = walkSum n f x + walkSum n g x := by
+  induction n generalizing x with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+    simp only [walkSum, ih]
+    omega
+
+theorem exercise_add (n : Nat) (x : Int) :
+    walkSum n (fun y =&gt; y+y) x = walkSum n id x + walkSum n id x :=
+  walk_add _ _ _ _</code></pre>
+<h1 id="mean-displacement">4. Mean displacement</h1>
+<p>Symmetric left and right steps have zero mean displacement. The sum
+of the endpoints over all paths is the number of paths times the initial
+position.</p>
+<p>Exercise 4. Start at the origin.</p>
+<pre class="lean"><code>theorem walk_mean (n : Nat) (x : Int) :
+    walkSum n id x = mass n * x := by
+  induction n generalizing x with
+  | zero =&gt; simp [walkSum, mass]
+  | succ n ih =&gt;
+    simp only [walkSum, ih, mass]
+    grind
+
+theorem exercise_mean (n : Nat) : walkSum n id 0 = 0 := by
+  rw [walk_mean]
+  simp</code></pre>
+<h1 id="second-moment">5. Second moment</h1>
+<p>Each step contributes one unit to the variance. In the unnormalized
+path sum the squared endpoint equals the number of paths times the sum
+of initial square and step count.</p>
+<p>Exercise 5. Two steps from zero have total squared endpoint
+eight.</p>
+<pre class="lean"><code>theorem walk_square (n : Nat) (x : Int) :
+    walkSum n (fun y =&gt; y*y) x = mass n * (x*x + (n : Int)) := by
+  induction n generalizing x with
+  | zero =&gt; simp [walkSum, mass]
+  | succ n ih =&gt;
+    simp only [walkSum, ih, mass]
+    have e : (↑(n+1) : Int) = (n : Int)+1 := rfl
+    rw [e]
+    grind
+
+theorem exercise_square : walkSum 2 (fun y =&gt; y*y) 0 = 8 := by decide</code></pre>
+<h1 id="centered-noise">6. Centered noise</h1>
+<p>Subtracting the starting position leaves a displacement whose squared
+path sum depends only on the number of steps. Translation invariance can
+be read from the second moment.</p>
+<p>Exercise 6. Evaluate the second moment at zero.</p>
+<pre class="lean"><code>theorem origin_square (n : Nat) :
+    walkSum n (fun y =&gt; y*y) 0 = mass n * (n : Int) := by
+  rw [walk_square]
+  simp
+
+theorem exercise_origin : walkSum 3 (fun y =&gt; y*y) 0 = 24 := by decide</code></pre>
+<h1 id="a-shifted-observable">7. A shifted observable</h1>
+<p>Adding a constant to the position shifts the first moment by that
+constant for every path.</p>
+<p>Exercise 7. Sum the endpoints shifted by a constant.</p>
+<pre class="lean"><code>theorem shifted_mean (n : Nat) (x c : Int) :
+    walkSum n (fun y =&gt; y+c) x = mass n * (x+c) := by
+  have e := walk_add n id (fun _ =&gt; c) x
+  change walkSum n (fun y =&gt; y+c) x = walkSum n id x +
+    walkSum n (fun _ =&gt; c) x at e
+  rw [walk_mean, walk_constant] at e
+  rw [e]
+  grind
+
+theorem exercise_shift (n : Nat) : walkSum n (fun y =&gt; y+2) 0 = mass n * 2 := by
+  simpa using shifted_mean n 0 2</code></pre>
+<h1 id="splitting-time">8. Splitting time</h1>
+<p>Summing over a longer walk can be done by first summing over its
+initial steps and then over the remaining paths.</p>
+<p>Exercise 8. Split a five-step path into two and three steps.</p>
+<pre class="lean"><code>theorem walk_split (m n : Nat) (f : Int → Int) (x : Int) :
+    walkSum (m+n) f x = walkSum m (fun y =&gt; walkSum n f y) x := by
+  induction m generalizing x with
+  | zero =&gt; simp [walkSum]
+  | succ m ih =&gt;
+    rw [Nat.succ_add]
+    change walkSum (m+n) f (x+1) + walkSum (m+n) f (x-1) =
+      walkSum m (fun y =&gt; walkSum n f y) (x+1) +
+        walkSum m (fun y =&gt; walkSum n f y) (x-1)
+    rw [ih, ih]
+
+theorem exercise_split (f : Int → Int) (x : Int) :
+    walkSum 5 f x = walkSum 2 (fun y =&gt; walkSum 3 f y) x :=
+  walk_split 2 3 f x</code></pre>
+<h1 id="conditional-averaging">9. Conditional averaging</h1>
+<p>Averaging over the two next steps preserves a linear observable. The
+unnormalized sum is twice its current value.</p>
+<p>Exercise 9. Check one-step cancellation of noise.</p>
+<pre class="lean"><code>theorem one_step_mean (x : Int) : (x+1) + (x-1) = 2*x := by omega
+theorem one_step_variance (x : Int) :
+    (x+1)*(x+1) + (x-1)*(x-1) = 2*(x*x+1) := by grind
+theorem exercise_variance : (4+1 : Int)*(4+1) + (4-1)*(4-1) = 34 := by decide</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>These are exact identities for a finite noise model. An SPDE requires
+spatial fields, a noise covariance and a notion of solution. The finite
+walk alone does not establish existence or convergence for an SPDE.</p>
+<p>Exercise 10. The endpoint mean stays centered for every path
+length.</p>
+<pre class="lean"><code>theorem exercise_centered (n : Nat) : walkSum n id 0 = 0 :=
+  exercise_mean n
+
+end P11</code></pre>
+</body>
+</html>

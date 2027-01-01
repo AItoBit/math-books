@@ -1,0 +1,11 @@
+Checked declarations: 9
+Source SHA256: 26780852b7781b842a7c5e0d38935c1f70ad74aa06bb2726515d8572ccb509e9
+'T15.compatibility' depends on axioms: [propext, Quot.sound]
+'T15.evaluate_transition' depends on axioms: [propext, Quot.sound]
+'T15.evaluate_ext' depends on axioms: [propext, Quot.sound]
+'T15.mem_vanishing' depends on axioms: [propext, Quot.sound]
+'T15.vanishing_step' depends on axioms: [propext, Quot.sound]
+'T15.vanishing_antitone' depends on axioms: [propext, Quot.sound]
+'T15.vanish_all' depends on axioms: [propext, Quot.sound]
+'T15.constant_components' depends on axioms: [propext, Quot.sound]
+'T15.constant_reconstruction' depends on axioms: [propext, Quot.sound]

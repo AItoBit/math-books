@@ -266,19 +266,67 @@ theorem jump_at_neg_one : jumpData 1 1 (-1) = -2 := by
   norm_num [jumpData]
 
 /-!
-# 13. Further problems
+# 14. Reflection of Painlevé II solutions
 
-The rational solution establishes one special parameter value.
-General solutions require initial-value theory and singularity
-analysis. For a Riemann–Hilbert problem one must specify the
-contour, domains of holomorphy, boundary regularity and
-normalization. A matrix jump introduces noncommutativity.
-The isomonodromy connection and asymptotic analysis remain
-open sections of this study edition.
+Negating both position and velocity changes the sign of the
+parameter. The cubic term is odd in the position, and the
+derivative of a negative function is the negative derivative.
+This gives a solution at parameter minus one from the rational
+solution at parameter one.
 
-Exercise 13. Check the zero-data case.
+Exercise 14. Prove the reflection law at a point.
 -/
-theorem zero_jump (z : ℂ) : jumpData 0 0 z = 0 := by
-  simp [jumpData]
+theorem reflect_solution (y v : ℝ → ℝ) (α x : ℝ)
+    (h : PIIat y v α x) :
+    PIIat (fun t => -y t) (fun t => -v t) (-α) x := by
+  obtain ⟨hy, hv⟩ := h
+  constructor
+  · exact hy.neg
+  · convert hv.neg using 1 <;> ring
+
+/-!
+# 15. Reflected rational solution
+
+Reflection applies at every nonzero point of the rational
+solution. The excluded point remains excluded after reflection.
+
+Exercise 15. Construct the parameter minus one solution.
+-/
+theorem reflected_rational (x : ℝ) (hx : x ≠ 0) :
+    PIIat (fun t => -candidate t) (fun t => -velocity t) (-1) x := by
+  exact reflect_solution candidate velocity 1 x (rational_solution x hx)
+
+/-!
+# 16. Subtracting jump data
+
+The difference of two additive jump relations gives the
+difference of their prescribed data. This operation is useful
+when comparing a proposed solution to a known one.
+
+Exercise 16. Prove linearity under subtraction.
+-/
+theorem jump_sub {X : Type*} {a b c d f g : X → ℂ}
+    (h : Jump a b f) (k : Jump c d g) :
+    Jump (fun z => a z - c z) (fun z => b z - d z)
+      (fun z => f z - g z) := by
+  intro z
+  dsimp
+  have h1 := h z
+  have h2 := k z
+  linear_combination h1 - h2
+
+/-!
+# 17. Recovery of one boundary value
+
+For a fixed jump and fixed outside value, the inside value is
+uniquely determined by addition. This algebraic recovery is
+pointwise and does not establish existence of holomorphic pieces.
+
+Exercise 17. Recover the inside function from its data.
+-/
+theorem recover_inside {X : Type*} {a b f : X → ℂ}
+    (h : Jump a b f) (z : X) : a z = f z + b z := by
+  have hz := h z
+  linear_combination hz
 
 end N38

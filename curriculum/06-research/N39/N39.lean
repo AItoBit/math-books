@@ -448,7 +448,113 @@ theorem spacing_bound (u v : Vec) (a b : ℝ)
     (mul_le_mul hu hv (le_of_lt hb) (le_of_lt (lt_of_lt_of_le ha hu)))
 
 /-!
-# 22. Further reading
+# 22. Linear combinations and determinants
+
+The recurrence is a special case of taking a linear combination of
+two neighboring vectors. Tracking the determinant of that combination
+is the algebraic core of unimodularity and makes later error estimates
+independent of a particular list of partial quotients.
+
+Exercise 22. Compute the determinant after combining one endpoint
+with its neighbor, and prove positivity of the resulting denominator.
+-/
+def combine (a b : ℝ) (u v : Vec) : Vec :=
+  (a*u.1 + b*v.1, a*u.2 + b*v.2)
+
+theorem det_combine_left (a b : ℝ) (u v : Vec) :
+    det (combine a b u v) v = a * det u v := by
+  unfold combine det
+  ring
+
+theorem det_left_combine (a b : ℝ) (u v : Vec) :
+    det u (combine a b u v) = b * det u v := by
+  unfold combine det
+  ring
+
+theorem combine_den_positive (a b : ℝ) (u v : Vec)
+    (ha : 0 < a) (hb : 0 < b) (hu : 0 < u.2) (hv : 0 < v.2) :
+    0 < (combine a b u v).2 := by
+  exact add_pos (mul_pos ha hu) (mul_pos hb hv)
+
+/-!
+# 23. Weighted values of combinations
+
+The value of a positive linear combination is a weighted average,
+where the weights are the contributions of the denominators. The
+mediant is recovered by setting both coefficients to one. This
+formula is useful when comparing an approximant with an intermediate
+fraction without expanding every numerator separately.
+
+Exercise 23. Derive the weighted-value formula by clearing
+denominators.
+-/
+theorem combine_value (a b : ℝ) (u v : Vec)
+    (hu : 0 < u.2) (hv : 0 < v.2)
+    (ha : 0 < a) (hb : 0 < b) :
+    value (combine a b u v) =
+      (a*u.2*value u + b*v.2*value v) / (a*u.2 + b*v.2) := by
+  unfold value combine
+  field_simp [ne_of_gt hu, ne_of_gt hv,
+    ne_of_gt (mul_pos ha hu), ne_of_gt (mul_pos hb hv),
+    ne_of_gt (add_pos (mul_pos ha hu) (mul_pos hb hv))]
+
+theorem mediant_is_combine (u v : Vec) : combine 1 1 u v = mediant u v := by
+  ext <;> simp [combine, mediant]
+
+/-!
+# 24. Error certificates from neighboring fractions
+
+The determinant is an exact certificate for the distance between
+two fractions. Combining it with a known error at one endpoint gives
+a certified error bound at the other endpoint. This packages the
+triangle-inequality argument in a form that can be reused by an
+approximation algorithm.
+
+Exercise 24. State the certificate using an explicit tolerance and
+specialize it to a unit-determinant pair.
+-/
+theorem error_certificate (x : ℝ) (u v : Vec) (hu : u.2 ≠ 0)
+    (hv : v.2 ≠ 0) (hd : |det u v| = 1) (ε : ℝ)
+    (he : |x - value v| ≤ ε) :
+    |x - value u| ≤ ε + 1 / |u.2 * v.2| := by
+  calc
+    |x - value u| ≤ |x - value v| + 1 / |u.2 * v.2| :=
+      error_transfer x u v hu hv hd
+    _ ≤ ε + 1 / |u.2 * v.2| := by gcongr
+
+theorem error_certificate_nonnegative (x : ℝ) (u v : Vec)
+    (hu : 0 < u.2) (hv : 0 < v.2) (_hd : |det u v| = 1) (ε : ℝ)
+    (he : |x - value v| ≤ ε) :
+    0 ≤ ε + 1 / (u.2 * v.2) := by
+  have hε : 0 ≤ ε := le_trans (by positivity) he
+  positivity
+
+/-!
+# 25. Checkpoints for finite continued fractions
+
+Long continued-fraction computations can be split into blocks. A
+checkpoint records the state after the first block; the concatenation
+law then reconstructs the final state exactly. The determinant
+certificate is preserved at every checkpoint when the initial state
+has unit determinant.
+
+Exercise 25. Define the checkpoint and prove both reconstruction and
+determinant identities.
+-/
+def checkpoint (as : List ℝ) (s : State) : State := run as s
+
+theorem checkpoint_reconstruct (as bs : List ℝ) (s : State) :
+    run bs (checkpoint as s) = run (as ++ bs) s := by
+  symm
+  exact run_append as bs s
+
+theorem checkpoint_unit_det (as : List ℝ) (s : State)
+    (hs : det s.1 s.2 = 1) :
+    |det (checkpoint as s).1 (checkpoint as s).2| = 1 := by
+  exact run_det_abs as s hs
+
+/-!
+# 26. Further reading
 
 The determinant and mediant arguments explain local relationships
 between approximants. Dirichlet's theorem gives existence with a
@@ -457,7 +563,7 @@ Mathlib's Diophantine approximation development. The relation
 between a sufficiently good approximant and a continued-fraction
 convergent is Legendre's theorem.
 
-# 23. Scope
+# 27. Scope
 
 The determinant calculation controls the spacing of adjacent
 approximants once their denominators are known. Connecting the

@@ -13,9 +13,11 @@ The schedule uses the same name tree for an input retained at a later stage, eve
 
 ```sh
 D=library/05-graduate/foundations/F9/draft
-lake exe cache get Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
+lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
 lake build MathBooks.Forcing
 lake env lean "$D/chapters/LocalClosureRoster.lean"
 ```
+
+The [first Lean check](https://github.com/AItoBit/math-books/actions/runs/53204835734) identified the required dependent elimination at the leaf and the missing countability instances for options and dependent sums. The retry uses the pinned countability module without weakening the verification options.
 
 Check the candidate's exact Lean run and replay its dependency audit before counting the declarations as verified. Then review each statement against the inventory, including the empty-slot case and the case where the two pair inputs enter at different stages. For the next mathematical step, test whether the same-roster power and search names can be approximated by a compatible sequence of exact output names. The current schedule only applies to operations on named inputs whose results do not depend on the complete roster. Cut and output closure over the complete range are separate obligations.

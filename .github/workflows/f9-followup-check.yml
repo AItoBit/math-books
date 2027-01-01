@@ -29,7 +29,7 @@ jobs:
       - name: Load the pinned imports and build the canonical module
         run: |
           lean --version
-          lake exe cache get Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
+          lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
           lake build MathBooks.Forcing
       - name: Compile the continuation and audit each declaration
         run: |

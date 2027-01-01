@@ -1,4 +1,5 @@
 import MathBooks.Forcing
+import Mathlib.Basic.Countable.Basic
 
 set_option warningAsError true
 set_option doc.verso.suggestions false
@@ -43,8 +44,11 @@ theorem countably_branching_child {X : Type} {t : NameTree X}
   | node _ down => exact down i
 
 theorem leaf_countably_branching (X : Type) :
-    CountablyBranching (leaf X) :=
-  .node (inferInstanceAs (Countable Empty)) Empty.elim
+    CountablyBranching (leaf X) := by
+  refine .node (inferInstanceAs (Countable Empty)) ?_
+  intro i
+  change Empty at i
+  exact i.elim
 
 theorem pair_countably_branching {X : Type} (p : X) {s t : NameTree X}
     (hs : CountablyBranching s) (ht : CountablyBranching t) :
@@ -79,8 +83,8 @@ property by two applications of the child clause. □
 
 theorem union_countably_branching [Countable P] {t : NameTree P}
     (h : CountablyBranching t) : CountablyBranching (unionTree t) := by
-  letI : Countable (slots t) := countably_branching_slots h
-  letI : ∀ i : slots t, Countable (slots (childAt t i)) :=
+  let : Countable (slots t) := countably_branching_slots h
+  let : ∀ i : slots t, Countable (slots (childAt t i)) :=
     fun i => countably_branching_slots (countably_branching_child h i)
   refine .node (inferInstanceAs (Countable (PathSlot t))) ?_
   intro u
@@ -211,7 +215,7 @@ noncomputable def listedChild {X : Type} (t : PresentedName X) (j : Nat) :
 
 theorem listedChild_hits {X : Type} (t : PresentedName X) (i : slots t.val) :
     ∃ j, (listedChild t j).val = childAt t.val i := by
-  letI : Countable (slots t.val) := countably_branching_slots t.property
+  let : Countable (slots t.val) := countably_branching_slots t.property
   obtain ⟨j, e⟩ := Classical.choose_spec
     (exists_surjective_nat (Option (slots t.val))) (some i)
   exact ⟨j, by simp only [listedChild, e]⟩

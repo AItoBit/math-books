@@ -1,0 +1,8 @@
+Checked declarations: 6
+Source SHA256: 5f9c566213906c6d352ddf437d2d5fafc4590aaf3efa04d6910e8a565581e623
+'G36.square_zero_apply' depends on axioms: [propext, Quot.sound]
+'G36.image_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G36.boundary_in_cycles_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G36.boundary_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G36.cycles_map' depends on axioms: [propext, Quot.sound]
+'G36.boundaries_map' depends on axioms: [propext, Classical.choice, Quot.sound]

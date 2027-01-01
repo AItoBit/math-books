@@ -1,0 +1,7 @@
+Checked declarations: 5
+Source SHA256: 99a9c3e84d9007c4d72e2c92c885212f1de68615772a30acc09d5e47950df209
+'G35.identity_equivariant' does not depend on any axioms
+'G35.compose_equivariant' does not depend on any axioms
+'G35.slice_postcompose' does not depend on any axioms
+'G35.slice_precompose' does not depend on any axioms
+'G35.fixed_map' does not depend on any axioms

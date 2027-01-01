@@ -7,16 +7,16 @@
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "toolchain": "leanprover/lean4:v4.36.0",
   "sha256": {
-    "Forcing.lean": "6499b5f47d481098c4b742e9e0ccb307348936d611ba0b768673ea1a3a829b4b",
-    "Forcing.pdf": "a6440cef93a985eb5f27021b7082b8383ead867bc747088140d80b33291af98a",
-    "Forcing.epub": "a0b05253624573892e58b806c9ae7efc676b76fb90af77b01733002d2a7f44eb",
-    "index.html": "25a657d7605e6fb73701fd709bd6dccb080d2474a1cc08c29c40efff1158ef35",
-    "Forcing.tex": "018781a21d12d03c584252ca6c886fa79d11f24dc89d7bed338d9bc47229cc25"
+    "Forcing.lean": "c74c0eb9067d57e62561cbba0b0ca89aa8a1e200b85549710de842a4e12077d3",
+    "Forcing.pdf": "56b0af08227a21c5ddbd26ac3fe874345297e7db97713d3dbf39c68fdf3bc6a3",
+    "Forcing.epub": "d10ea40adcd4e6ed64ebe010fd8f18cad2d39c94bbd67805ba185183cebd4287",
+    "index.html": "ead039aaf448269241c2805d3306bdcd161b66c1134c93b06dfc7b392b8fc7f2",
+    "Forcing.tex": "4521388f23cc31c270b5ccfb25e52e940c89b5bafb38d6f3515a11a1d413a2d1"
   },
   "coverage": {
     "scope": "Explicitly inventoried obligations in this draft",
-    "linked": 1167,
-    "inventoried": 1167,
+    "linked": 1186,
+    "inventoried": 1186,
     "independent_review": false,
     "whole_volume_percent": null
   },
@@ -10701,6 +10701,178 @@
         "no_small_roster"
       ],
       "id": "F9.16.34.3"
+    },
+    {
+      "section": "16.35",
+      "kind": "definition",
+      "statement": "A hit below a given index witnesses that a block is met in the fixed prefix.",
+      "declarations": [
+        "HitBefore"
+      ],
+      "id": "F9.16.35.1"
+    },
+    {
+      "section": "16.35",
+      "kind": "definition",
+      "statement": "A value selected by the prefix is the value of the first hit of some block at an index in the prefix.",
+      "declarations": [
+        "SelectedBefore"
+      ],
+      "id": "F9.16.35.2"
+    },
+    {
+      "section": "16.35",
+      "kind": "lemma",
+      "statement": "The selected values transfer in both directions along prefix agreement.",
+      "declarations": [
+        "selected_before_agrees"
+      ],
+      "id": "F9.16.35.3"
+    },
+    {
+      "section": "16.35",
+      "kind": "lemma",
+      "statement": "If a block meets the prefix its first hit precedes the end of the prefix.",
+      "declarations": [
+        "first_before"
+      ],
+      "id": "F9.16.35.4"
+    },
+    {
+      "section": "16.36",
+      "kind": "construction",
+      "statement": "Insert the finite probe segment between the fixed prefix and a replay of the original sequence.",
+      "declarations": [
+        "insertProbes"
+      ],
+      "id": "F9.16.36.1"
+    },
+    {
+      "section": "16.36",
+      "kind": "lemma",
+      "statement": "Insertion preserves the range and the prefix and puts each probe at its stated position.",
+      "declarations": [
+        "insert_probes_spec"
+      ],
+      "id": "F9.16.36.2"
+    },
+    {
+      "section": "16.37",
+      "kind": "definition",
+      "statement": "A finite avoidance certificate excludes the target value and hits every previously unhit block containing it.",
+      "declarations": [
+        "CanAvoid"
+      ],
+      "id": "F9.16.37.1"
+    },
+    {
+      "section": "16.37",
+      "kind": "proposition",
+      "statement": "Inserting an avoidance certificate omits a value that the fixed prefix did not select.",
+      "declarations": [
+        "probes_omit"
+      ],
+      "id": "F9.16.37.2"
+    },
+    {
+      "section": "16.38",
+      "kind": "proposition",
+      "statement": "The entries preceding the first occurrence of an omitted value furnish a finite avoidance certificate.",
+      "declarations": [
+        "omission_certificate"
+      ],
+      "id": "F9.16.38.1"
+    },
+    {
+      "section": "16.39",
+      "kind": "theorem",
+      "statement": "Omission in some same-range continuation is equivalent to lack of a prefix selection and existence of a finite avoidance certificate.",
+      "declarations": [
+        "search_omit_iff"
+      ],
+      "id": "F9.16.39.1"
+    },
+    {
+      "section": "16.40",
+      "kind": "exercise",
+      "statement": "Characterize membership in every continuation and evaluate the effect of an admitted singleton block.",
+      "declarations": [
+        "search_unavoidable_iff",
+        "singleton_unavoidable"
+      ],
+      "id": "F9.16.40.1"
+    },
+    {
+      "section": "16.40",
+      "kind": "solution",
+      "statement": "Negate the omission criterion to characterize universal membership in the search values.",
+      "declarations": [
+        "search_unavoidable_iff"
+      ],
+      "id": "F9.16.40.2"
+    },
+    {
+      "section": "16.40",
+      "kind": "solution",
+      "statement": "If the singleton is met its member is selected, and if it is missed no avoidance certificate can cover it.",
+      "declarations": [
+        "singleton_unavoidable"
+      ],
+      "id": "F9.16.40.3"
+    },
+    {
+      "section": "16.41",
+      "kind": "construction",
+      "statement": "Pair a shared value with each member of a sequence of companions.",
+      "declarations": [
+        "companionPairs"
+      ],
+      "id": "F9.16.41.1"
+    },
+    {
+      "section": "16.41",
+      "kind": "lemma",
+      "statement": "When the companions differ from the shared value each block contains two distinct elements.",
+      "declarations": [
+        "companion_pairs_branch"
+      ],
+      "id": "F9.16.41.2"
+    },
+    {
+      "section": "16.41",
+      "kind": "proposition",
+      "statement": "Injectivity of the companions prevents a finite avoidance certificate at the empty prefix.",
+      "declarations": [
+        "companion_pairs_no_certificate"
+      ],
+      "id": "F9.16.41.3"
+    },
+    {
+      "section": "16.42",
+      "kind": "exercise",
+      "statement": "Prove that the finite-ordinal example has a shared value that belongs to every first-hit range despite every block having two elements.",
+      "declarations": [
+        "zero_first_hit_of_companions"
+      ],
+      "id": "F9.16.42.1"
+    },
+    {
+      "section": "16.42",
+      "kind": "counterexample",
+      "statement": "The family of pairs of zero with the positive finite ordinals uses no singleton block.",
+      "declarations": [
+        "zero_first_hit_of_companions"
+      ],
+      "id": "F9.16.42.2"
+    },
+    {
+      "section": "16.42",
+      "kind": "solution",
+      "statement": "An omitted value in the sequence would give a finite certificate, contradicting the infinite set of companions.",
+      "declarations": [
+        "zero_first_hit_of_companions"
+      ],
+      "id": "F9.16.42.3"
     }
   ],
   "sections": [
@@ -10741,8 +10913,8 @@
         "window_fits": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "third_switch": {
@@ -10796,8 +10968,8 @@
         "strict_example": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -10847,8 +11019,8 @@
         "bit_test": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -10870,15 +11042,15 @@
         "child": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "split": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -10892,22 +11064,22 @@
         "shared_prefix": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "comparable": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "cylinder_test": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -10921,15 +11093,15 @@
         "undecided": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "some_decision": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -10959,15 +11131,15 @@
         "room_spec": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "decisions_dense": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -10995,8 +11167,8 @@
         "hits_both": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -11014,16 +11186,16 @@
         "respond": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "play": {
           "kind": "def",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11037,17 +11209,17 @@
         "step": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "later": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11061,17 +11233,17 @@
         "limit": {
           "kind": "def",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "limit_fits": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11085,17 +11257,17 @@
         "meet_countably": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "unique_limit": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11113,8 +11285,8 @@
         "avoid_dense": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "avoid_persists": {
@@ -11124,8 +11296,8 @@
         "no_absolute_generic": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -11139,17 +11311,17 @@
         "escape": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "no_enumeration": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11167,8 +11339,8 @@
         "branch_filter": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -11186,16 +11358,16 @@
         "generic_through": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "filter_cannot_split": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -11229,8 +11401,8 @@
         "long_dense": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "length_criterion": {
@@ -11268,17 +11440,17 @@
         "all_prefixes": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "recover_exact": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "positivePart": {
@@ -11334,9 +11506,9 @@
         "representation": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11350,17 +11522,17 @@
         "transport_hit": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "transport_generic": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11422,9 +11594,9 @@
         "rasiowa_sikorski": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11486,9 +11658,9 @@
         "screen_dense": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11506,9 +11678,9 @@
         "generic_from_cover": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11522,9 +11694,9 @@
         "to_slots": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11538,9 +11710,9 @@
         "empty_family": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "repeat_entry": {
@@ -11584,17 +11756,17 @@
         "generic_for_codes": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "direct_for_codes": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11668,15 +11840,15 @@
         "diagonal_fresh": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "no_closed_listing": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -11710,8 +11882,8 @@
         "outside_only": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -11729,16 +11901,16 @@
         "fresh_over": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "generic_outside": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11780,9 +11952,9 @@
         "escape_test": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11812,9 +11984,9 @@
         "local_rasiowa": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11868,9 +12040,9 @@
         "predense_filter": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11952,9 +12124,9 @@
         "lift_through": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -11980,16 +12152,16 @@
         "doubling_dense": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "odd_test": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -12041,16 +12213,16 @@
         "shift_dense": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "trace_empty": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -12068,9 +12240,9 @@
         "image_request": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "hits_inside": {
@@ -12088,9 +12260,9 @@
         "coded_trace": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12108,8 +12280,8 @@
         "decoded_set": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -12179,9 +12351,9 @@
         "generic_decoded": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12259,9 +12431,9 @@
         "lost_start": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12275,9 +12447,9 @@
         "generic_over_structure": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12423,8 +12595,8 @@
         "signal_separates": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -12658,9 +12830,9 @@
         "value_mem": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12674,9 +12846,9 @@
         "valuation_unique": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12694,16 +12866,16 @@
         "blank_value": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "gate_mem": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12717,25 +12889,25 @@
         "gate_on": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "gate_off": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "active_child_ne": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12749,8 +12921,8 @@
         "lift_evaluation": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -12768,9 +12940,9 @@
         "lost_member": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12784,9 +12956,9 @@
         "increasing_filters": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12800,9 +12972,9 @@
         "family_mem": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12820,9 +12992,9 @@
         "constant_value": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12842,25 +13014,25 @@
         "check_eval": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "check_injective": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "check_mem": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12874,17 +13046,17 @@
         "check_inactive": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "check_failure": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12906,9 +13078,9 @@
         "everywhere_value": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12928,9 +13100,9 @@
         "selection_mem": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12950,9 +13122,9 @@
         "read_generic": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12966,17 +13138,17 @@
         "tag_collision": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "distinguish_filters": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -12990,16 +13162,16 @@
         "decodedFamily": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "generic_realization": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13019,15 +13191,15 @@
         "numeral_nonzero": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "numeral_injective": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -13047,16 +13219,16 @@
         "codeTag_injective": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "read_encoded": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13081,9 +13253,9 @@
         "ones_test": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13101,16 +13273,16 @@
         "observe_spec": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "bit_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13124,25 +13296,25 @@
         "decodeBits": {
           "kind": "def",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "read_back": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "different_sets": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13156,17 +13328,17 @@
         "escape_sets": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "recover_ones": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13474,9 +13646,9 @@
         "insufficient_filter": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13514,9 +13686,9 @@
         "realize_match": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13534,8 +13706,8 @@
         "MemTruth": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "EqTruth": {
@@ -13545,8 +13717,8 @@
         "BothTruth": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -13560,9 +13732,9 @@
         "persistent_failure": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13596,17 +13768,17 @@
         "absence_of_counter": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "equality_test_dense": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13624,9 +13796,9 @@
         "selected_match": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13640,9 +13812,9 @@
         "membership_sound": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13656,9 +13828,9 @@
         "membership_truth": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13672,17 +13844,17 @@
         "inclusion_sound": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "equality_sound": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13696,9 +13868,9 @@
         "exclude_counter": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13712,9 +13884,9 @@
         "equality_truth": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13728,9 +13900,9 @@
         "truth_step": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13744,9 +13916,9 @@
         "atomic_truth": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13764,8 +13936,8 @@
         "roster_tests": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -13783,9 +13955,9 @@
         "encoded_filters": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13811,9 +13983,9 @@
         "mem_semantics": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13827,9 +13999,9 @@
         "eq_semantics": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13843,9 +14015,9 @@
         "forced_trans": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13859,17 +14031,17 @@
         "replace_member": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "replace_container": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13883,17 +14055,17 @@
         "no_self_forcing": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "no_cycle": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13923,9 +14095,9 @@
         "reach_semantics": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13939,9 +14111,9 @@
         "missed_request": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -13987,8 +14159,8 @@
         "shadow": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -14002,15 +14174,15 @@
         "evaluateFormula": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "example_read": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -14052,15 +14224,15 @@
         "TrueAt": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "exists_read": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -14108,9 +14280,9 @@
         "decide_dense": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14140,15 +14312,15 @@
         "FormulaTruth": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "both_truth": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -14162,8 +14334,8 @@
         "neg_truth": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -14177,9 +14349,9 @@
         "existential_sound": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14193,8 +14365,8 @@
         "existential_truth": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -14208,9 +14380,9 @@
         "formula_truth": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14248,9 +14420,9 @@
         "formulaRoster": {
           "kind": "def",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14280,9 +14452,9 @@
         "visits_prepare": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14300,9 +14472,9 @@
         "supply_prepared": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14346,9 +14518,9 @@
         "formula_semantics": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14402,8 +14574,8 @@
         "evaluation_agrees": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -14417,8 +14589,8 @@
         "forcing_agrees": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -14432,8 +14604,8 @@
         "truth_agrees": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -14447,8 +14619,8 @@
         "shadow_forcing": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "free_matters": {
@@ -14542,8 +14714,8 @@
         "script_stack": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "parseScript": {
@@ -14555,8 +14727,8 @@
         "parse_script": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -14576,8 +14748,8 @@
         "script_injective": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -14595,17 +14767,17 @@
         "allRequests": {
           "kind": "def",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "all_prepared": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14619,16 +14791,16 @@
         "UniformTruth": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "uniform_of_visits": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14642,16 +14814,16 @@
         "UniformSupply": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "uniform_supply": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14665,8 +14837,8 @@
         "uniform_semantics": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -14692,9 +14864,9 @@
         "either_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14708,17 +14880,17 @@
         "arrow_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "every_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14732,9 +14904,9 @@
         "force_double_neg": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14748,9 +14920,9 @@
         "force_arrow": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14764,9 +14936,9 @@
         "force_every": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14780,9 +14952,9 @@
         "force_either": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14796,9 +14968,9 @@
         "excluded_middle_forced": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "gateAssignment": {
@@ -14834,17 +15006,17 @@
         "point_apart": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "undecided_either": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14862,16 +15034,16 @@
         "TransitiveDomain": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "domain_transitive": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14885,15 +15057,15 @@
         "SameMembers": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "internal_ext": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -14913,8 +15085,8 @@
         "hidden_members": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -14936,17 +15108,17 @@
         "iff_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "same_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14964,17 +15136,17 @@
         "extensionality_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "extensionality_holds": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -14988,17 +15160,17 @@
         "forced_extensionality": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "forced_ext_encoded": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15012,16 +15184,16 @@
         "empty_in_transitive": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "no_names": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -15039,17 +15211,17 @@
         "empty_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "empty_iff": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15063,17 +15235,17 @@
         "forced_empty_set": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "empty_not_valid": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15087,16 +15259,16 @@
         "MinimalIn": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "internal_foundation": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15118,16 +15290,16 @@
         "has_entry_read": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "minimal_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15145,25 +15317,25 @@
         "foundation_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "foundation_holds": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "forced_foundation": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15177,22 +15349,22 @@
         "PairsInside": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "singleton_domain": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "only_leaf": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -15210,9 +15382,9 @@
         "pair_value": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15230,17 +15402,17 @@
         "domain_pairs": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "diagonal_pair": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15262,17 +15434,17 @@
         "pair_spec_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "pairing_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15286,17 +15458,17 @@
         "forced_pairing": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "leaf_fails_pairing": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15318,9 +15490,9 @@
         "union_forward": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15334,17 +15506,17 @@
         "union_reverse": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "union_value": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15358,16 +15530,16 @@
         "UnionsInside": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "domain_unions": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15393,16 +15565,16 @@
         "in_union_read": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "union_spec_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15416,17 +15588,17 @@
         "union_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "forced_union": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15440,17 +15612,17 @@
         "two_gates_union": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "missing_inner": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15480,9 +15652,9 @@
         "flattened_gates": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15496,9 +15668,9 @@
         "evaluated_gates": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15512,9 +15684,9 @@
         "flat_counterexample": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15528,9 +15700,9 @@
         "gate_filter_iff": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15544,17 +15716,17 @@
         "union_filter_iff": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "rejected_gate_test": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15584,9 +15756,9 @@
         "cut_forward": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15600,9 +15772,9 @@
         "cut_reverse": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15616,9 +15788,9 @@
         "cut_value": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15632,16 +15804,16 @@
         "Separates": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "domain_separation": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15678,16 +15850,16 @@
         "SeparationScheme": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "separation_scheme": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15745,9 +15917,9 @@
         "cut_spec_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15761,9 +15933,9 @@
         "separation_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15777,9 +15949,9 @@
         "forced_separation": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15793,8 +15965,8 @@
         "capture_changes_test": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -15808,15 +15980,15 @@
         "containedIn": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "contained_iff": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -15834,17 +16006,17 @@
         "trim_value": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "trim_subset": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15862,9 +16034,9 @@
         "power_forward": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15878,16 +16050,16 @@
         "power_reverse": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "PowersInside": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -15905,9 +16077,9 @@
         "domain_powers": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15933,17 +16105,17 @@
         "subset_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "power_spec_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15957,17 +16129,17 @@
         "power_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "forced_power": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -15987,8 +16159,8 @@
         "finiteOrd_step": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16002,8 +16174,8 @@
         "finiteOrd_mem": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16017,15 +16189,15 @@
         "finiteOrd_injective": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "finiteOrd_order": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16045,16 +16217,16 @@
         "finitePart_transitive": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "finitePart_values": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16068,22 +16240,22 @@
         "InductiveObject": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "contains_ordinals": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "finitePart_fails": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16104,9 +16276,9 @@
         "collectOrd_mem": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16120,17 +16292,17 @@
         "collectOrd_inductive": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "collectOrd_least": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16144,17 +16316,17 @@
         "collectOrd_off": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "collectOrd_iff": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16168,15 +16340,15 @@
         "IsNext": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "next_iff": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16190,22 +16362,22 @@
         "HasZero": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "HasSteps": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "zero_iff": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16219,15 +16391,15 @@
         "steps_iff": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "internal_inductive": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16249,17 +16421,17 @@
         "zero_in_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "next_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16281,17 +16453,17 @@
         "steps_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "infinity_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16305,17 +16477,17 @@
         "infinity_iff": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "finitePart_refutes": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16329,17 +16501,17 @@
         "forces_infinity": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "infinity_from_top": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16353,22 +16525,22 @@
         "Relates": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "SingleOn": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "IsImage": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16382,15 +16554,15 @@
         "image_unique": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "image_empty": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16404,15 +16576,15 @@
         "diagonal_read": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "diagonal_image": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16456,9 +16628,9 @@
         "selected_output": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16472,9 +16644,9 @@
         "output_forward": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16488,9 +16660,9 @@
         "output_slot": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16504,9 +16676,9 @@
         "output_reverse": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16520,9 +16692,9 @@
         "output_image": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16542,16 +16714,16 @@
         "ReplacementScheme": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "replacement_scheme": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16565,9 +16737,9 @@
         "output_identity": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16581,15 +16753,15 @@
         "Collects": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "image_collects": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16603,9 +16775,9 @@
         "output_collects": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16619,16 +16791,16 @@
         "collected_image": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "output_via_collection": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16646,15 +16818,15 @@
         "all_relations": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "all_not_single": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16668,15 +16840,15 @@
         "small_collection": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "no_all_image": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16690,9 +16862,9 @@
         "collection_in_domain": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16706,15 +16878,15 @@
         "swap_assign": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "ignore_fresh": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16738,8 +16910,8 @@
         "relates_fresh": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16757,9 +16929,9 @@
         "compare_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16777,9 +16949,9 @@
         "save_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16797,16 +16969,16 @@
         "AtMost": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "at_most_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16824,9 +16996,9 @@
         "single_at_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16840,9 +17012,9 @@
         "single_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16860,8 +17032,8 @@
         "reaches_test": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16875,8 +17047,8 @@
         "reaches_read": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -16894,9 +17066,9 @@
         "image_test_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16910,9 +17082,9 @@
         "image_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16930,9 +17102,9 @@
         "replace_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16946,9 +17118,9 @@
         "forced_replacement": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16962,9 +17134,9 @@
         "forced_replacement_encoded": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -16978,29 +17150,29 @@
         "InhabitedBlocks": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "SeparateBlocks": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "Transversal": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "BlockChoice": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17014,15 +17186,15 @@
         "empty_blocks": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "singleton_choice": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17042,15 +17214,15 @@
         "overlap_blocks": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "singleton_forced_in": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17064,8 +17236,8 @@
         "overlap_obstruction": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17079,23 +17251,23 @@
         "FirstIn": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "first_in_exists": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "first_in_unique": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17109,16 +17281,16 @@
         "FirstRange": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "first_range_transversal": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17132,15 +17304,15 @@
         "repeat_first": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "constant_range": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17158,8 +17330,8 @@
         "miss_read": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17185,8 +17357,8 @@
         "first_test_read": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17208,9 +17380,9 @@
         "select_forward": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17228,9 +17400,9 @@
         "select_value": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17244,17 +17416,17 @@
         "blocks_covered": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "select_transversal": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17272,9 +17444,9 @@
         "domain_choice": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17288,9 +17460,9 @@
         "blank_select": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17308,9 +17480,9 @@
         "inhabited_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17328,9 +17500,9 @@
         "disjoint_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17348,9 +17520,9 @@
         "one_hit_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17368,9 +17540,9 @@
         "transversal_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17388,9 +17560,9 @@
         "choice_read": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17404,9 +17576,9 @@
         "forced_choice": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17420,9 +17592,9 @@
         "leaf_forces_choice": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17524,8 +17696,8 @@
         "as_bits_read": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17539,8 +17711,8 @@
         "as_bits_reflect": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17578,15 +17750,15 @@
         "initial_refinement": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "as_bits_dense": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17604,15 +17776,15 @@
         "joint_bits_iff": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "joint_initial": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17680,8 +17852,8 @@
         "merge_symmetric": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17709,8 +17881,8 @@
         "to_stems_dense": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17724,16 +17896,16 @@
         "to_stems_hit": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "bits_meet": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17785,8 +17957,8 @@
         "records_filter": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17804,8 +17976,8 @@
         "records_decide_dense": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "TotalRecords": {
@@ -17815,8 +17987,8 @@
         "records_total": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17842,8 +18014,8 @@
         "records_realized": {
           "kind": "theorem",
           "axioms": [
-            "Classical.choice",
-            "propext"
+            "propext",
+            "Classical.choice"
           ]
         }
       }
@@ -17869,8 +18041,8 @@
         "record_recovery": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -17884,16 +18056,16 @@
         "records_injective": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "records_representation": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17913,17 +18085,17 @@
         "cohenName": {
           "kind": "def",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "cohen_mem": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17937,17 +18109,17 @@
         "cohen_eq_ones": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "cohen_decode": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17965,16 +18137,16 @@
         "excludes_dense": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "excludes_hit": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -17992,16 +18164,16 @@
         "preceded_dense": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "preceded_hit": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18015,9 +18187,9 @@
         "cohen_escape": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18059,9 +18231,9 @@
         "maximal_iff_predense": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18091,9 +18263,9 @@
         "maximal_hit": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18123,17 +18295,17 @@
         "cells_maximal": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "whole_maximal": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18147,17 +18319,17 @@
         "cells_distinct": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "maximal_not_largest": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18175,9 +18347,9 @@
         "chain_candidate": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18191,9 +18363,9 @@
         "extend_inside": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18207,17 +18379,17 @@
         "maximal_in_dense": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "thin_dense": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18231,9 +18403,9 @@
         "thin_local": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18247,9 +18419,9 @@
         "local_unique_hit": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18271,9 +18443,9 @@
         "ccc_thin": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18349,9 +18521,9 @@
         "joint_separated": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18373,17 +18545,17 @@
         "branch_points": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "branches_not_countable": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18397,17 +18569,17 @@
         "branch_cells_fail_ccc": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "no_dense_list": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18443,9 +18615,9 @@
         "thin_offers": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18465,9 +18637,9 @@
         "check_labels": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18481,9 +18653,9 @@
         "offered_iff_value": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18503,9 +18675,9 @@
         "count_candidates": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18519,9 +18691,9 @@
         "count_dependent_pairs": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18541,9 +18713,9 @@
         "count_all_candidates": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18557,9 +18729,9 @@
         "candidate_cover": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18573,9 +18745,9 @@
         "no_cover_of_uncountable": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18593,9 +18765,9 @@
         "uniform_cofinal_gap": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18657,8 +18829,8 @@
         "tail_properties": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "tail_empty": {
@@ -18678,9 +18850,9 @@
         "filter_without_common": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "plateau": {
@@ -18762,8 +18934,8 @@
         "principal_impossible": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "reverse_ccc": {
@@ -18789,9 +18961,9 @@
         "simultaneous": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18819,9 +18991,9 @@
         "settle_dense": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18835,17 +19007,17 @@
         "bit_positive": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "bit_negative": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18859,17 +19031,17 @@
         "answerBits": {
           "kind": "def",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "read_settled": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18883,9 +19055,9 @@
         "uniform_bits_below": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18899,9 +19071,9 @@
         "listed_decisions": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18929,9 +19101,9 @@
         "atom_settles": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18953,9 +19125,9 @@
         "fork_exists": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -18969,9 +19141,9 @@
         "split_exists": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "splitPath": {
@@ -19033,9 +19205,9 @@
         "split_breaks_ccc": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -19049,17 +19221,17 @@
         "atoms_dense": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "countable_atoms": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -19085,9 +19257,9 @@
         "countable_readings": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -19131,7 +19303,7 @@
     {
       "number": "14.3",
       "title": "Exercise. The other projection",
-      "page": 383,
+      "page": 382,
       "listing_page": 383,
       "declarations": {
         "right_filter": {
@@ -19143,14 +19315,14 @@
     {
       "number": "14.4",
       "title": "Reassembling the rectangle",
-      "page": 384,
-      "listing_page": 384,
+      "page": 383,
+      "listing_page": 383,
       "declarations": {
         "box_recovery": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -19158,21 +19330,21 @@
     {
       "number": "14.5",
       "title": "Exercise. Uniqueness of the factors",
-      "page": 385,
-      "listing_page": 385,
+      "page": 384,
+      "listing_page": 384,
       "declarations": {
         "box_traces": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "box_unique": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -19180,8 +19352,8 @@
     {
       "number": "14.6",
       "title": "Lifting a request",
-      "page": 386,
-      "listing_page": 386,
+      "page": 385,
+      "listing_page": 385,
       "declarations": {
         "leftCylinder": {
           "kind": "def",
@@ -19204,8 +19376,8 @@
     {
       "number": "14.7",
       "title": "Exercise. Projecting genericity",
-      "page": 387,
-      "listing_page": 387,
+      "page": 386,
+      "listing_page": 386,
       "declarations": {
         "generic_traces": {
           "kind": "theorem",
@@ -19216,8 +19388,8 @@
     {
       "number": "14.8",
       "title": "The section left for the second observer",
-      "page": 388,
-      "listing_page": 388,
+      "page": 387,
+      "listing_page": 387,
       "declarations": {
         "afterFirst": {
           "kind": "def",
@@ -19230,8 +19402,8 @@
         "trace_section": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -19239,8 +19411,8 @@
     {
       "number": "14.9",
       "title": "What should the first observer arrange?",
-      "page": 389,
-      "listing_page": 389,
+      "page": 388,
+      "listing_page": 388,
       "declarations": {
         "firstRequest": {
           "kind": "def",
@@ -19255,8 +19427,8 @@
     {
       "number": "14.10",
       "title": "Exercise. When the section is empty",
-      "page": 390,
-      "listing_page": 390,
+      "page": 389,
+      "listing_page": 389,
       "declarations": {
         "section_dense_iff": {
           "kind": "theorem",
@@ -19271,8 +19443,8 @@
     {
       "number": "14.11",
       "title": "Two successive catalogues",
-      "page": 391,
-      "listing_page": 391,
+      "page": 390,
+      "listing_page": 390,
       "declarations": {
         "firstFamily": {
           "kind": "def",
@@ -19291,8 +19463,8 @@
     {
       "number": "14.12",
       "title": "From staged choices to joint genericity",
-      "page": 392,
-      "listing_page": 392,
+      "page": 391,
+      "listing_page": 391,
       "declarations": {
         "two_stage": {
           "kind": "theorem",
@@ -19301,8 +19473,8 @@
         "second_of_product": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -19310,8 +19482,8 @@
     {
       "number": "14.13",
       "title": "An exact factorization criterion",
-      "page": 393,
-      "listing_page": 393,
+      "page": 392,
+      "listing_page": 392,
       "declarations": {
         "expandedFamily": {
           "kind": "def",
@@ -19320,8 +19492,8 @@
         "factor_generic": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -19329,15 +19501,15 @@
     {
       "number": "14.14",
       "title": "Exercise. Building both factors",
-      "page": 394,
-      "listing_page": 394,
+      "page": 393,
+      "listing_page": 393,
       "declarations": {
         "staged_supply": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -19345,8 +19517,8 @@
     {
       "number": "14.15",
       "title": "Testing whether the coordinates disagree",
-      "page": 395,
-      "listing_page": 395,
+      "page": 394,
+      "listing_page": 394,
       "declarations": {
         "apartPairs": {
           "kind": "def",
@@ -19355,9 +19527,9 @@
         "apart_dense_iff": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -19365,8 +19537,8 @@
     {
       "number": "14.16",
       "title": "Exercise. Reusing the first filter",
-      "page": 396,
-      "listing_page": 396,
+      "page": 395,
+      "listing_page": 395,
       "declarations": {
         "diagonal_misses": {
           "kind": "theorem",
@@ -19375,9 +19547,9 @@
         "diagonal_counterexample": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -19385,8 +19557,8 @@
     {
       "number": "14.17",
       "title": "A concrete failure for binary strings",
-      "page": 397,
-      "listing_page": 397,
+      "page": 396,
+      "listing_page": 396,
       "declarations": {
         "stemPreorder": {
           "kind": "abbrev",
@@ -19397,9 +19569,9 @@
         "stems_diagonal": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -19407,8 +19579,8 @@
     {
       "number": "14.18",
       "title": "Turning a product name into a name on the right",
-      "page": 398,
-      "listing_page": 398,
+      "page": 397,
+      "listing_page": 397,
       "declarations": {
         "freezeFirst": {
           "kind": "def",
@@ -19423,8 +19595,8 @@
     {
       "number": "14.19",
       "title": "Two readings of the same name",
-      "page": 399,
-      "listing_page": 399,
+      "page": 398,
+      "listing_page": 398,
       "declarations": {
         "read_in_stages": {
           "kind": "theorem",
@@ -19437,21 +19609,21 @@
     {
       "number": "14.20",
       "title": "Exercise. Values and a fixed companion",
-      "page": 400,
-      "listing_page": 400,
+      "page": 399,
+      "listing_page": 399,
       "declarations": {
         "value_in_stages": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "trace_lift_left": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -19459,8 +19631,8 @@
     {
       "number": "14.21",
       "title": "When the first choice changes the second order",
-      "page": 401,
-      "listing_page": 401,
+      "page": 400,
+      "listing_page": 400,
       "declarations": {
         "OpensMore": {
           "kind": "def",
@@ -19483,8 +19655,8 @@
     {
       "number": "14.22",
       "title": "Binding the two filters",
-      "page": 402,
-      "listing_page": 402,
+      "page": 401,
+      "listing_page": 401,
       "declarations": {
         "bindStage": {
           "kind": "def",
@@ -19507,8 +19679,8 @@
     {
       "number": "14.23",
       "title": "Exercise. The missing comparison",
-      "page": 403,
-      "listing_page": 403,
+      "page": 402,
+      "listing_page": 402,
       "declarations": {
         "bind_filter": {
           "kind": "theorem",
@@ -19521,8 +19693,8 @@
     {
       "number": "14.24",
       "title": "Preparing a request near a legal pair",
-      "page": 404,
-      "listing_page": 404,
+      "page": 403,
+      "listing_page": 403,
       "declarations": {
         "priorRequest": {
           "kind": "def",
@@ -19537,9 +19709,9 @@
         "prior_global": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -19547,8 +19719,8 @@
     {
       "number": "14.25",
       "title": "Exercise. Density in the live order",
-      "page": 405,
-      "listing_page": 405,
+      "page": 404,
+      "listing_page": 404,
       "declarations": {
         "liveSection": {
           "kind": "def",
@@ -19565,8 +19737,8 @@
     {
       "number": "14.26",
       "title": "What can be recovered after binding?",
-      "page": 406,
-      "listing_page": 406,
+      "page": 405,
+      "listing_page": 405,
       "declarations": {
         "live_hit": {
           "kind": "theorem",
@@ -19583,15 +19755,15 @@
     {
       "number": "14.27",
       "title": "A first filter that prepares every section",
-      "page": 407,
-      "listing_page": 407,
+      "page": 406,
+      "listing_page": 406,
       "declarations": {
         "prepare_live": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -19599,15 +19771,15 @@
     {
       "number": "14.28",
       "title": "Exercise. A full two-step construction",
-      "page": 408,
-      "listing_page": 408,
+      "page": 406,
+      "listing_page": 407,
       "declarations": {
         "staged_iteration": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -19615,8 +19787,8 @@
     {
       "number": "14.29",
       "title": "A choice revealed by a Boolean cell",
-      "page": 409,
-      "listing_page": 409,
+      "page": 407,
+      "listing_page": 407,
       "declarations": {
         "cellChoices": {
           "kind": "def",
@@ -19625,17 +19797,17 @@
         "cell_opens": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "live_points": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -19643,8 +19815,8 @@
     {
       "number": "14.30",
       "title": "Exercise. Which pairs can be forced together?",
-      "page": 410,
-      "listing_page": 410,
+      "page": 408,
+      "listing_page": 408,
       "declarations": {
         "chosenPairs": {
           "kind": "def",
@@ -19653,17 +19825,17 @@
         "chosen_dense": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "crossed_pair": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -19671,8 +19843,8 @@
     {
       "number": "15.1",
       "title": "A value for an assertion",
-      "page": 411,
-      "listing_page": 411,
+      "page": 409,
+      "listing_page": 409,
       "declarations": {
         "hullOpen": {
           "kind": "def",
@@ -19695,8 +19867,8 @@
     {
       "number": "15.2",
       "title": "Two successive density tests",
-      "page": 412,
-      "listing_page": 412,
+      "page": 410,
+      "listing_page": 410,
       "declarations": {
         "hull_mono": {
           "kind": "theorem",
@@ -19711,14 +19883,14 @@
     {
       "number": "15.3",
       "title": "Exercise. A least regular extension",
-      "page": 413,
-      "listing_page": 413,
+      "page": 410,
+      "listing_page": 411,
       "declarations": {
         "regular_iff_fixed": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "least_hull": {
@@ -19730,21 +19902,21 @@
     {
       "number": "15.4",
       "title": "Two singleton calculations",
-      "page": 414,
-      "listing_page": 414,
+      "page": 411,
+      "listing_page": 411,
       "declarations": {
         "singleton_zero_hull": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "singleton_one_hull": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -19752,8 +19924,8 @@
     {
       "number": "15.5",
       "title": "Avoidance as a complement",
-      "page": 415,
-      "listing_page": 415,
+      "page": 412,
+      "listing_page": 412,
       "declarations": {
         "avoidOpen": {
           "kind": "def",
@@ -19772,23 +19944,23 @@
     {
       "number": "15.6",
       "title": "Exercise. Avoiding avoidance",
-      "page": 416,
-      "listing_page": 416,
+      "page": 413,
+      "listing_page": 413,
       "declarations": {
         "avoid_twice": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "avoid_involution": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -19796,21 +19968,21 @@
     {
       "number": "15.7",
       "title": "Conjunction and exclusion",
-      "page": 417,
-      "listing_page": 417,
+      "page": 414,
+      "listing_page": 414,
       "declarations": {
         "regular_inter": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "avoid_meet": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -19818,8 +19990,8 @@
     {
       "number": "15.8",
       "title": "Exercise. Finding the right join",
-      "page": 418,
-      "listing_page": 418,
+      "page": 414,
+      "listing_page": 415,
       "declarations": {
         "regJoin": {
           "kind": "def",
@@ -19828,15 +20000,15 @@
         "join_bounds": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "join_least": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -19844,15 +20016,15 @@
     {
       "number": "15.9",
       "title": "The bounds and the complement law",
-      "page": 419,
-      "listing_page": 419,
+      "page": 415,
+      "listing_page": 415,
       "declarations": {
         "avoid_join": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "regular_extremes": {
@@ -19864,21 +20036,21 @@
     {
       "number": "15.10",
       "title": "Distributing a meet over a join",
-      "page": 420,
-      "listing_page": 420,
+      "page": 416,
+      "listing_page": 416,
       "declarations": {
         "inter_hull": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "join_distrib": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -19886,8 +20058,8 @@
     {
       "number": "15.11",
       "title": "Exercise. Infima without a size restriction",
-      "page": 421,
-      "listing_page": 421,
+      "page": 417,
+      "listing_page": 417,
       "declarations": {
         "regMeetAll": {
           "kind": "def",
@@ -19906,8 +20078,8 @@
     {
       "number": "15.12",
       "title": "Arbitrary suprema and the empty cases",
-      "page": 422,
-      "listing_page": 422,
+      "page": 418,
+      "listing_page": 418,
       "declarations": {
         "regJoinAll": {
           "kind": "def",
@@ -19920,8 +20092,8 @@
         "empty_bounds": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -19929,8 +20101,8 @@
     {
       "number": "15.13",
       "title": "How a condition enters the algebra",
-      "page": 423,
-      "listing_page": 423,
+      "page": 419,
+      "listing_page": 419,
       "declarations": {
         "coneValue": {
           "kind": "def",
@@ -19949,8 +20121,8 @@
     {
       "number": "15.14",
       "title": "Exercise. Density of the cone values",
-      "page": 424,
-      "listing_page": 424,
+      "page": 420,
+      "listing_page": 420,
       "declarations": {
         "cone_le_iff": {
           "kind": "theorem",
@@ -19969,8 +20141,8 @@
     {
       "number": "15.15",
       "title": "Compatibility without order reflection",
-      "page": 425,
-      "listing_page": 425,
+      "page": 420,
+      "listing_page": 421,
       "declarations": {
         "cone_compatible": {
           "kind": "theorem",
@@ -19981,8 +20153,8 @@
     {
       "number": "15.16",
       "title": "Exercise. When is the order reflected?",
-      "page": 426,
-      "listing_page": 426,
+      "page": 421,
+      "listing_page": 421,
       "declarations": {
         "SeparativeOrder": {
           "kind": "def",
@@ -19991,9 +20163,9 @@
         "cone_reflects": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20001,22 +20173,22 @@
     {
       "number": "15.17",
       "title": "What can collapse",
-      "page": 427,
-      "listing_page": 427,
+      "page": 422,
+      "listing_page": 422,
       "declarations": {
         "natural_collapse": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "natural_not_separative": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20024,14 +20196,14 @@
     {
       "number": "15.18",
       "title": "Generating every regular open value",
-      "page": 428,
-      "listing_page": 428,
+      "page": 423,
+      "listing_page": 423,
       "declarations": {
         "regular_generated": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "join_all_regular": {
@@ -20043,23 +20215,23 @@
     {
       "number": "15.19",
       "title": "A join larger than the union",
-      "page": 429,
-      "listing_page": 429,
+      "page": 424,
+      "listing_page": 424,
       "declarations": {
         "cell_cone": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "union_gap": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20067,8 +20239,8 @@
     {
       "number": "15.20",
       "title": "From formulas to values",
-      "page": 430,
-      "listing_page": 430,
+      "page": 425,
+      "listing_page": 425,
       "declarations": {
         "truthOpen": {
           "kind": "def",
@@ -20091,15 +20263,15 @@
     {
       "number": "15.21",
       "title": "Exercise. Three connective laws",
-      "page": 431,
-      "listing_page": 431,
+      "page": 426,
+      "listing_page": 426,
       "declarations": {
         "truth_connectives": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20107,8 +20279,8 @@
     {
       "number": "15.22",
       "title": "The existential quantifier is a join",
-      "page": 432,
-      "listing_page": 432,
+      "page": 427,
+      "listing_page": 427,
       "declarations": {
         "instanceFamily": {
           "kind": "def",
@@ -20117,8 +20289,8 @@
         "truth_existential": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -20126,23 +20298,23 @@
     {
       "number": "15.23",
       "title": "Exercise. The universal and the empty family",
-      "page": 433,
-      "listing_page": 433,
+      "page": 428,
+      "listing_page": 428,
       "declarations": {
         "truth_universal": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "empty_quantifiers": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20150,8 +20322,8 @@
     {
       "number": "15.24",
       "title": "What a filter can detect",
-      "page": 434,
-      "listing_page": 434,
+      "page": 429,
+      "listing_page": 429,
       "declarations": {
         "hit_inter": {
           "kind": "theorem",
@@ -20166,15 +20338,15 @@
     {
       "number": "15.25",
       "title": "Exercise. Reading an arbitrary join",
-      "page": 435,
-      "listing_page": 435,
+      "page": 430,
+      "listing_page": 430,
       "declarations": {
         "hit_join_all": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20182,21 +20354,21 @@
     {
       "number": "15.26",
       "title": "Top value and truth in every prepared reading",
-      "page": 436,
-      "listing_page": 436,
+      "page": 431,
+      "listing_page": 431,
       "declarations": {
         "boolean_semantics": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "boolean_validity": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -20204,35 +20376,35 @@
     {
       "number": "16.1",
       "title": "What exactly would count as a model?",
-      "page": 437,
-      "listing_page": 437,
+      "page": 432,
+      "listing_page": 432,
       "declarations": {
         "HoldsAll": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "Realizes": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "HasReading": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "realized_smaller": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -20240,8 +20412,8 @@
     {
       "number": "16.2",
       "title": "An impossible conclusion",
-      "page": 438,
-      "listing_page": 438,
+      "page": 433,
+      "listing_page": 433,
       "declarations": {
         "crashF": {
           "kind": "def",
@@ -20250,22 +20422,22 @@
         "SemEntails": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "crash_false": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "no_false_reading": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -20273,8 +20445,8 @@
     {
       "number": "16.3",
       "title": "Exercise. Soundness is a hypothesis",
-      "page": 439,
-      "listing_page": 439,
+      "page": 434,
+      "listing_page": 434,
       "declarations": {
         "ProofSystem": {
           "kind": "abbrev",
@@ -20283,8 +20455,8 @@
         "SoundRules": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "ConsistentFor": {
@@ -20294,15 +20466,15 @@
         "model_consistent": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "unsound_example": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -20310,22 +20482,22 @@
     {
       "number": "16.4",
       "title": "Discharging a denial",
-      "page": 440,
-      "listing_page": 440,
+      "page": 435,
+      "listing_page": 435,
       "declarations": {
         "context_insert": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "discharge_denial": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20333,8 +20505,8 @@
     {
       "number": "16.5",
       "title": "Exercise. Changing an unused register",
-      "page": 441,
-      "listing_page": 441,
+      "page": 436,
+      "listing_page": 436,
       "declarations": {
         "update_range": {
           "kind": "theorem",
@@ -20345,8 +20517,8 @@
         "unused_register": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -20354,21 +20526,21 @@
     {
       "number": "16.6",
       "title": "A witness and a local assumption",
-      "page": 442,
-      "listing_page": 442,
+      "page": 437,
+      "listing_page": 437,
       "declarations": {
         "witness_here": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "witness_cases": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -20376,8 +20548,8 @@
     {
       "number": "16.7",
       "title": "The proof rules as finite trees",
-      "page": 443,
-      "listing_page": 443,
+      "page": 438,
+      "listing_page": 438,
       "declarations": {
         "ReadingProof": {
           "kind": "inductive",
@@ -20388,15 +20560,15 @@
     {
       "number": "16.8",
       "title": "Soundness by induction on a derivation",
-      "page": 444,
-      "listing_page": 444,
+      "page": 439,
+      "listing_page": 439,
       "declarations": {
         "reading_sound": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20404,8 +20576,8 @@
     {
       "number": "16.9",
       "title": "Exercise. Test the calculus",
-      "page": 445,
-      "listing_page": 445,
+      "page": 440,
+      "listing_page": 440,
       "declarations": {
         "proof_example": {
           "kind": "theorem",
@@ -20418,9 +20590,9 @@
         "empty_consistent": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20428,8 +20600,8 @@
     {
       "number": "16.10",
       "title": "Two ways to quantify over assignments",
-      "page": 446,
-      "listing_page": 446,
+      "page": 440,
+      "listing_page": 441,
       "declarations": {
         "values_in_range": {
           "kind": "theorem",
@@ -20438,9 +20610,9 @@
         "read_all_iff": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20448,8 +20620,8 @@
     {
       "number": "16.11",
       "title": "A reading from a single accepted condition",
-      "page": 447,
-      "listing_page": 447,
+      "page": 441,
+      "listing_page": 441,
       "declarations": {
         "ForcesTheory": {
           "kind": "def",
@@ -20458,9 +20630,9 @@
         "realized_at": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20468,23 +20640,23 @@
     {
       "number": "16.12",
       "title": "Exercise. One reading or all readings",
-      "page": 448,
-      "listing_page": 448,
+      "page": 442,
+      "listing_page": 442,
       "declarations": {
         "theory_criterion": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "theory_consistent": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20492,23 +20664,23 @@
     {
       "number": "16.13",
       "title": "Proofs inherit the forcing bound",
-      "page": 449,
-      "listing_page": 449,
+      "page": 443,
+      "listing_page": 443,
       "declarations": {
         "consequence_transfer": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "encoded_consistency": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20516,8 +20688,8 @@
     {
       "number": "16.14",
       "title": "A theory small enough to test",
-      "page": 450,
-      "listing_page": 450,
+      "page": 444,
+      "listing_page": 444,
       "declarations": {
         "CoreTheory": {
           "kind": "def",
@@ -20526,17 +20698,17 @@
         "core_forced": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "core_realized": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20544,8 +20716,8 @@
     {
       "number": "16.15",
       "title": "Exercise. Asking for an edge",
-      "page": 451,
-      "listing_page": 451,
+      "page": 445,
+      "listing_page": 445,
       "declarations": {
         "edgeF": {
           "kind": "def",
@@ -20554,8 +20726,8 @@
         "edge_read": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "edge_closed": {
@@ -20567,14 +20739,14 @@
     {
       "number": "16.16",
       "title": "The range of two names",
-      "page": 452,
-      "listing_page": 452,
+      "page": 446,
+      "listing_page": 446,
       "declarations": {
         "gate_range": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -20582,15 +20754,15 @@
     {
       "number": "16.17",
       "title": "Exercise. The gate controls the sentence",
-      "page": 453,
-      "listing_page": 453,
+      "page": 447,
+      "listing_page": 447,
       "declarations": {
         "edge_gate": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20598,15 +20770,15 @@
     {
       "number": "16.18",
       "title": "Opposite answers from incompatible conditions",
-      "page": 454,
-      "listing_page": 454,
+      "page": 448,
+      "listing_page": 448,
       "declarations": {
         "gate_extension": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20614,15 +20786,15 @@
     {
       "number": "16.19",
       "title": "Realizing both alternatives",
-      "page": 455,
-      "listing_page": 455,
+      "page": 449,
+      "listing_page": 449,
       "declarations": {
         "gate_readings": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "separatedBits": {
@@ -20632,9 +20804,9 @@
         "two_readings": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20642,21 +20814,21 @@
     {
       "number": "16.20",
       "title": "Exercise. Refuting semantic entailment",
-      "page": 456,
-      "listing_page": 456,
+      "page": 450,
+      "listing_page": 450,
       "declarations": {
         "blocks_proof": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "blocks_denial": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -20664,23 +20836,23 @@
     {
       "number": "16.21",
       "title": "An independence result with its exact base",
-      "page": 457,
-      "listing_page": 457,
+      "page": 451,
+      "listing_page": 451,
       "declarations": {
         "core_independence": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "core_undecided": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20688,30 +20860,30 @@
     {
       "number": "16.22",
       "title": "Exercise. What pairing changes",
-      "page": 458,
-      "listing_page": 458,
+      "page": 452,
+      "listing_page": 452,
       "declarations": {
         "pairs_give_edge": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "edge_required": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "negative_obstruction": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20719,8 +20891,8 @@
     {
       "number": "16.23",
       "title": "A small completeness result",
-      "page": 459,
-      "listing_page": 459,
+      "page": 453,
+      "listing_page": 453,
       "declarations": {
         "SmallFragment": {
           "kind": "def",
@@ -20729,9 +20901,9 @@
         "finite_completeness": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20739,8 +20911,8 @@
     {
       "number": "16.24",
       "title": "Reassembling the fixed sentences",
-      "page": 460,
-      "listing_page": 460,
+      "page": 454,
+      "listing_page": 454,
       "declarations": {
         "FixedPart": {
           "kind": "def",
@@ -20756,9 +20928,9 @@
         "fixed_transfer": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20766,8 +20938,8 @@
     {
       "number": "16.25",
       "title": "Exercise. Joining two schemes to a theory",
-      "page": 461,
-      "listing_page": 461,
+      "page": 455,
+      "listing_page": 455,
       "declarations": {
         "SchemaPart": {
           "kind": "def",
@@ -20776,9 +20948,9 @@
         "schema_transfer": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "theory_union": {
@@ -20790,15 +20962,15 @@
     {
       "number": "16.26",
       "title": "One domain for all the instances",
-      "page": 462,
-      "listing_page": 462,
+      "page": 456,
+      "listing_page": 456,
       "declarations": {
         "combined_transfer": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20806,8 +20978,8 @@
     {
       "number": "16.26a",
       "title": "What does a closure test see?",
-      "page": 463,
-      "listing_page": 463,
+      "page": 456,
+      "listing_page": 457,
       "declarations": {
         "agrees_write": {
           "kind": "theorem",
@@ -20820,8 +20992,8 @@
     {
       "number": "16.26b",
       "title": "Equality before evaluating a cut",
-      "page": 464,
-      "listing_page": 464,
+      "page": 457,
+      "listing_page": 457,
       "declarations": {
         "cutFromTable": {
           "kind": "def",
@@ -20830,8 +21002,8 @@
         "cut_tree_local": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -20839,8 +21011,8 @@
     {
       "number": "16.26c",
       "title": "Exercise. Does a chosen witness remember unused parameters?",
-      "page": 465,
-      "listing_page": 465,
+      "page": 458,
+      "listing_page": 458,
       "declarations": {
         "outputFromTable": {
           "kind": "def",
@@ -20851,9 +21023,9 @@
         "output_tree_local": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20861,8 +21033,8 @@
     {
       "number": "16.26d",
       "title": "One row of the closure requirements",
-      "page": 466,
-      "listing_page": 466,
+      "page": 459,
+      "listing_page": 459,
       "declarations": {
         "ClosureRow": {
           "kind": "abbrev",
@@ -20871,17 +21043,17 @@
         "rowHolds": {
           "kind": "def",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "closed_row": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20889,15 +21061,15 @@
     {
       "number": "16.26e",
       "title": "Exercise. Recover every parameter assignment",
-      "page": 467,
-      "listing_page": 467,
+      "page": 460,
+      "listing_page": 460,
       "declarations": {
         "rows_closed": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20905,23 +21077,23 @@
     {
       "number": "16.26f",
       "title": "A countable family of obligations",
-      "page": 468,
-      "listing_page": 468,
+      "page": 461,
+      "listing_page": 461,
       "declarations": {
         "closureAt": {
           "kind": "def",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "countable_closure": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -20929,8 +21101,8 @@
     {
       "number": "16.26g",
       "title": "Where does the whole list enter?",
-      "page": 469,
-      "listing_page": 469,
+      "page": 462,
+      "listing_page": 462,
       "declarations": {
         "power_child_local": {
           "kind": "theorem",
@@ -20941,8 +21113,8 @@
     {
       "number": "16.26h",
       "title": "A negative test still reads only finitely many entries",
-      "page": 470,
-      "listing_page": 470,
+      "page": 462,
+      "listing_page": 463,
       "declarations": {
         "miss_prefix": {
           "kind": "theorem",
@@ -20955,8 +21127,8 @@
     {
       "number": "16.26i",
       "title": "Which indices determine a search slot?",
-      "page": 471,
-      "listing_page": 471,
+      "page": 463,
+      "listing_page": 463,
       "declarations": {
         "eligible": {
           "kind": "def",
@@ -20973,8 +21145,8 @@
     {
       "number": "16.26j",
       "title": "Exercise. Moving a block farther out",
-      "page": 472,
-      "listing_page": 473,
+      "page": 464,
+      "listing_page": 465,
       "declarations": {
         "delayBlock": {
           "kind": "def",
@@ -20991,9 +21163,9 @@
         "delayed_range": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21001,15 +21173,15 @@
     {
       "number": "16.26k",
       "title": "No uniform prefix for the search table",
-      "page": 474,
-      "listing_page": 474,
+      "page": 466,
+      "listing_page": 466,
       "declarations": {
         "delayed_search": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21017,15 +21189,15 @@
     {
       "number": "16.26l",
       "title": "Exercise. A detectable change in the power name",
-      "page": 475,
-      "listing_page": 475,
+      "page": 467,
+      "listing_page": 467,
       "declarations": {
         "delayed_power": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21033,15 +21205,15 @@
     {
       "number": "16.26m",
       "title": "The power value forgets the order",
-      "page": 476,
-      "listing_page": 476,
+      "page": 468,
+      "listing_page": 468,
       "declarations": {
         "power_order_invariant": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21049,15 +21221,15 @@
     {
       "number": "16.26n",
       "title": "What the search returns for a single block",
-      "page": 477,
-      "listing_page": 477,
+      "page": 469,
+      "listing_page": 469,
       "declarations": {
         "select_one": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21065,8 +21237,8 @@
     {
       "number": "16.26o",
       "title": "Exercise. Swapping two late entries",
-      "page": 478,
-      "listing_page": 479,
+      "page": 470,
+      "listing_page": 471,
       "declarations": {
         "swapB": {
           "kind": "def",
@@ -21087,9 +21259,9 @@
         "late_range": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21097,15 +21269,15 @@
     {
       "number": "16.26p",
       "title": "The prefix cannot contain a hit",
-      "page": 480,
-      "listing_page": 480,
+      "page": 472,
+      "listing_page": 472,
       "declarations": {
         "late_first": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21113,15 +21285,15 @@
     {
       "number": "16.26q",
       "title": "One common filter, different search values",
-      "page": 481,
-      "listing_page": 482,
+      "page": 473,
+      "listing_page": 474,
       "declarations": {
         "late_search_diff": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21129,29 +21301,29 @@
     {
       "number": "16.26r",
       "title": "Which blocks require a choice?",
-      "page": 483,
-      "listing_page": 484,
+      "page": 475,
+      "listing_page": 476,
       "declarations": {
         "branchesAt": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "hitsChoices": {
           "kind": "def",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         },
         "first_range_agrees": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21159,8 +21331,8 @@
     {
       "number": "16.26s",
       "title": "Exercise. Insert an old entry at a new position",
-      "page": 485,
-      "listing_page": 485,
+      "page": 477,
+      "listing_page": 477,
       "declarations": {
         "repeatAt": {
           "kind": "def",
@@ -21169,8 +21341,8 @@
         "repeatAt_spec": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -21178,15 +21350,15 @@
     {
       "number": "16.26t",
       "title": "Every missed member can be made visible",
-      "page": 486,
-      "listing_page": 486,
+      "page": 478,
+      "listing_page": 478,
       "declarations": {
         "reveal_member": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21194,8 +21366,8 @@
     {
       "number": "16.26u",
       "title": "An exact criterion for a stable prefix",
-      "page": 487,
-      "listing_page": 488,
+      "page": 479,
+      "listing_page": 480,
       "declarations": {
         "stableAt": {
           "kind": "def",
@@ -21204,9 +21376,9 @@
         "stable_iff_hits": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21214,15 +21386,15 @@
     {
       "number": "16.26v",
       "title": "Finite control without counting singletons",
-      "page": 489,
-      "listing_page": 490,
+      "page": 481,
+      "listing_page": 482,
       "declarations": {
         "finite_choices": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21230,15 +21402,15 @@
     {
       "number": "16.26w",
       "title": "When does some finite prefix suffice?",
-      "page": 491,
-      "listing_page": 491,
+      "page": 483,
+      "listing_page": 483,
       "declarations": {
         "stable_some_iff": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21246,15 +21418,15 @@
     {
       "number": "16.26x",
       "title": "Exercise. The missing hypothesis",
-      "page": 492,
-      "listing_page": 492,
+      "page": 484,
+      "listing_page": 484,
       "declarations": {
         "overlap_first_range": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21262,23 +21434,23 @@
     {
       "number": "16.27",
       "title": "The exact relative consistency implication",
-      "page": 493,
-      "listing_page": 493,
+      "page": 485,
+      "listing_page": 485,
       "declarations": {
         "SuppliesConstruction": {
           "kind": "def",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "relative_transfer": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21286,23 +21458,23 @@
     {
       "number": "16.28",
       "title": "A second route to simultaneous truth",
-      "page": 494,
-      "listing_page": 494,
+      "page": 486,
+      "listing_page": 486,
       "declarations": {
         "full_preparation": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "supply_of_atoms": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21310,22 +21482,22 @@
     {
       "number": "16.29",
       "title": "Exercise. Which subsets are visible?",
-      "page": 495,
-      "listing_page": 495,
+      "page": 487,
+      "listing_page": 487,
       "declarations": {
         "ambient_domain": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "ambient_powers": {
           "kind": "theorem",
           "axioms": [
-            "Quot.sound",
-            "propext"
+            "propext",
+            "Quot.sound"
           ]
         }
       }
@@ -21333,15 +21505,15 @@
     {
       "number": "16.30",
       "title": "Choosing in the ambient universe",
-      "page": 496,
-      "listing_page": 496,
+      "page": 488,
+      "listing_page": 488,
       "declarations": {
         "ambient_choice": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21349,15 +21521,15 @@
     {
       "number": "16.31",
       "title": "The fixed sentences without a roster",
-      "page": 497,
-      "listing_page": 497,
+      "page": 489,
+      "listing_page": 489,
       "declarations": {
         "ambient_fixed": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21365,31 +21537,31 @@
     {
       "number": "16.32",
       "title": "A consistency calculation inside Lean",
-      "page": 498,
-      "listing_page": 498,
+      "page": 490,
+      "listing_page": 490,
       "declarations": {
         "ambient_transfer": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "ambient_reading": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "reading_consistency": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21397,23 +21569,23 @@
     {
       "number": "16.33",
       "title": "Exercise. No countable dense list",
-      "page": 499,
-      "listing_page": 499,
+      "page": 491,
+      "listing_page": 491,
       "declarations": {
         "branch_atoms": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "unlisted_forcing": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         }
       }
@@ -21421,23 +21593,203 @@
     {
       "number": "16.34",
       "title": "Exercise. Why all names cannot be listed",
-      "page": 500,
-      "listing_page": 500,
+      "page": 492,
+      "listing_page": 492,
       "declarations": {
         "misses_value": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
           ]
         },
         "no_small_roster": {
           "kind": "theorem",
           "axioms": [
+            "propext",
             "Classical.choice",
-            "Quot.sound",
-            "propext"
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.35",
+      "title": "What a prefix has already selected",
+      "page": 493,
+      "listing_page": 493,
+      "declarations": {
+        "HitBefore": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "SelectedBefore": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "selected_before_agrees": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "first_before": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.36",
+      "title": "Insert finitely many probes",
+      "page": 494,
+      "listing_page": 494,
+      "declarations": {
+        "insertProbes": {
+          "kind": "def",
+          "axioms": []
+        },
+        "insert_probes_spec": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.37",
+      "title": "A finite way to exclude a value",
+      "page": 495,
+      "listing_page": 495,
+      "declarations": {
+        "CanAvoid": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "probes_omit": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.38",
+      "title": "Recover the probes from an omission",
+      "page": 496,
+      "listing_page": 496,
+      "declarations": {
+        "omission_certificate": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.39",
+      "title": "An omission criterion for the search name",
+      "page": 497,
+      "listing_page": 497,
+      "declarations": {
+        "search_omit_iff": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.40",
+      "title": "Exercise. When every continuation includes a value",
+      "page": 498,
+      "listing_page": 498,
+      "declarations": {
+        "search_unavoidable_iff": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "singleton_unavoidable": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.41",
+      "title": "Infinitely many blocks with a common member",
+      "page": 499,
+      "listing_page": 499,
+      "declarations": {
+        "companionPairs": {
+          "kind": "def",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "companion_pairs_branch": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "companion_pairs_no_certificate": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.42",
+      "title": "Exercise. Zero is selected without a singleton block",
+      "page": 500,
+      "listing_page": 500,
+      "declarations": {
+        "zero_first_hit_of_companions": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
           ]
         }
       }

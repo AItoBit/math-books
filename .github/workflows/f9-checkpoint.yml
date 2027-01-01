@@ -1,22 +1,23 @@
-name: Check the Forcing draft
+name: Check the integrated Forcing draft
 
 on:
   push:
     branches: [books/f9-forcing]
     paths:
       - '.github/workflows/f9-checkpoint.yml'
-      - 'library/05-graduate/foundations/F9/draft/chapters/FirstHitOmission.lean'
-      - 'library/05-graduate/foundations/F9/draft/chapters/first-hit-omission.tsv'
+      - 'MathBooks/Forcing.lean'
+      - 'curriculum/05-graduate/F9-forcing/**'
+      - 'library/05-graduate/foundations/F9/draft/**'
 
 permissions:
   contents: read
 
 concurrency:
-  group: f9-draft-${{ github.ref }}
+  group: forcing-draft-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  checkpoint:
+  site:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -26,157 +27,32 @@ jobs:
         with:
           build: false
           test: false
-      - name: Build Forcing with the repository toolchain
-        run: |
-          lean --version
-          lake exe cache get Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
-          lake build MathBooks.Forcing
-      - name: Check the candidate sections and audit their axioms
-        run: |
-          python3 - <<'PY'
-          import csv
-          import re
-          import subprocess
-          import tempfile
-          from pathlib import Path
-
-          folder = Path("library/05-graduate/foundations/F9/draft/chapters")
-          source = (folder / "FirstHitOmission.lean").read_text(encoding="utf-8")
-          names = re.findall(r"^(?:noncomputable )?(?:def|theorem|abbrev|inductive) (\w+)",
-                             source, re.M)
-          if re.search(r"\b(sorry|sorryAx|admit|axiom|native_decide)\b", source):
-              raise SystemExit("Unfinished or unauthorized proof in the draft")
-          with (folder / "first-hit-omission.tsv").open(encoding="utf-8") as file:
-              rows = list(csv.DictReader(file, delimiter="\t"))
-          recorded = {name for row in rows for name in row["declarations"].split()}
-          if not names or len(set(names)) != len(names) or set(names) != recorded:
-              raise SystemExit("The declarations differ from the draft ledger")
-
-          prefix = "MathBooks.Forcing."
-          queries = "".join(f"#print axioms {prefix}{name}\n" for name in names)
-          with tempfile.TemporaryDirectory() as work:
-              driver = Path(work) / "FirstHitOmission.lean"
-              driver.write_text(source + "\n" + queries, encoding="utf-8")
-              run = subprocess.run(["lake", "env", "lean", str(driver)],
-                                   text=True, stdout=subprocess.PIPE)
-              print(run.stdout, end="", flush=True)
-              run.check_returncode()
-
-          audited = set()
-          for line in run.stdout.splitlines():
-              match = re.fullmatch(
-                  rf"'{re.escape(prefix)}(\w+)' (?:does not depend on any axioms|"
-                  r"depends on axioms: \[(.*?)\])", line
-              )
-              if not match:
-                  raise SystemExit(f"Unexpected Lean output: {line}")
-              used = (match[2] or "").split(", ") if match[2] else []
-              if set(used) - {"propext", "Classical.choice", "Quot.sound"}:
-                  raise SystemExit(f"Unexpected dependencies: {line}")
-              audited.add(match[1])
-          if audited != recorded:
-              raise SystemExit("The axiom audit is incomplete")
-          print(f"Compiled and audited {len(audited)} declarations for {len(rows)} obligations.")
-          PY
-      - name: Install pinned tools for the review editions
-        run: |
-          cd "$RUNNER_TEMP"
-          curl --retry 2 -fLSs 'https://github.com/jgm/pandoc/releases/download/3.8.3/pandoc-3.8.3-linux-amd64.tar.gz' -o pandoc.tar.gz
-          echo 'c224fab89f827d3623380ecb7c1078c163c769c849a14ac27e8d3bfbb914c9b4  pandoc.tar.gz' | sha256sum --check
-          tar -xzf pandoc.tar.gz
-          echo "$RUNNER_TEMP/pandoc-3.8.3/bin" >> "$GITHUB_PATH"
-          curl --retry 2 -fLSs 'https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz' -o tectonic.tar.gz
-          echo '8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7  tectonic.tar.gz' | sha256sum --check
-          mkdir -p f9-tools
-          tar -xzf tectonic.tar.gz -C f9-tools
-          echo "$RUNNER_TEMP/f9-tools" >> "$GITHUB_PATH"
-          curl --retry 2 -fLSs 'https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip' -o epubcheck.zip
-          echo '33350c61038e71dfb3d45a76aed04bf5481e6d5500cb780f6e98db8bbd15a28c  epubcheck.zip' | sha256sum --check
-          unzip -q epubcheck.zip
-          python3 -m venv "$RUNNER_TEMP/f9-python"
-          "$RUNNER_TEMP/f9-python/bin/pip" install 'pypdf==6.5.0' 'PyMuPDF==1.26.7'
-      - name: Compile the combined module and render the review editions
-        run: |
-          D=library/05-graduate/foundations/F9/draft
-          PYTHON="$RUNNER_TEMP/f9-python/bin/python"
-          "$PYTHON" "$D/print/preview_checkpoint.py"
-          "$PYTHON" "$D/print/build.py"
-          "$PYTHON" "$D/print/build.py" --check
-          "$PYTHON" -c 'import json; a = json.load(open("curriculum/05-graduate/F9-forcing/audit.json")); assert a["pages"] == a["target"], (a["pages"], a["target"])'
-          java -jar "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" --failonwarnings curriculum/05-graduate/F9-forcing/Forcing.epub
-      - name: Store the review editions
+      - name: Run the repository's full proof and site build
+        run: python3 tools/build.py
+      - name: Store the Forcing reader and native Verso output
         uses: actions/upload-artifact@v4
         with:
-          name: forcing-review-editions
+          name: integrated-forcing-site
           path: |
-            MathBooks/Forcing.lean
-            curriculum/05-graduate/F9-forcing/Forcing.pdf
-            curriculum/05-graduate/F9-forcing/Forcing.tex
-            curriculum/05-graduate/F9-forcing/Forcing.epub
-            curriculum/05-graduate/F9-forcing/index.html
-            curriculum/05-graduate/F9-forcing/audit.json
-            library/05-graduate/foundations/F9/draft/obligations.tsv
-            library/05-graduate/foundations/F9/draft/proofs/Audit.lean
-            library/05-graduate/foundations/F9/draft/print/build.py
+            .lake/build/literate-html/books/Forcing/
+            .lake/build/literate-html/MathBooks/Forcing/
+            .lake/build/literate-html/read/index.html
           if-no-files-found: error
-      - name: Generate the native Verso review site
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          config = Path("literate.toml")
-          original = config.read_text(encoding="utf-8")
-          start = original.split("[order_children]", 1)[0].rstrip()
-          config.write_text(
-              start + '\n\n[order_children]\n"MathBooks" = ["MathBooks.Forcing"]\n'
-              + '\n[modules."MathBooks.Forcing"]\ntitle = "Forcing"\n',
-              encoding="utf-8",
-          )
-          Path("MathBooks.lean").write_text(
-              "import MathBooks.Forcing\n\n/-!\n# Forcing review edition\n-/\n",
-              encoding="utf-8",
-          )
-          PY
-          lake build :literateHtml
-          python3 - <<'PY'
-          from pathlib import Path
-          import sys
-          sys.path.insert(0, "tools")
-          from graduate import verify_listings
-          edition = Path("curriculum/05-graduate/F9-forcing")
-          html = Path(".lake/build/literate-html/MathBooks/Forcing/index.html")
-          source = Path("MathBooks/Forcing.lean")
-          verify_listings(source.read_text(encoding="utf-8"),
-                          html.read_text(encoding="utf-8"), edition, "Forcing")
-          print("The native Verso listings match the compiled source, reader and EPUB.")
-          PY
-      - name: Store the native Verso review site
-        uses: actions/upload-artifact@v4
-        with:
-          name: forcing-verso-review
-          path: .lake/build/literate-html/
-          if-no-files-found: error
-  indexes:
+
+  edition:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Check the integrated index files
+      - name: Check committed PDF, EPUB, HTML, and mathematical inventory
+        run: |
+          python3 -m venv "$RUNNER_TEMP/forcing-edition"
+          "$RUNNER_TEMP/forcing-edition/bin/pip" install 'pypdf==6.5.0'
+          "$RUNNER_TEMP/forcing-edition/bin/python" library/05-graduate/foundations/F9/draft/print/build.py --check
+      - name: Check the curriculum index files
+        if: always()
         run: python3 tools/book_folders.py --check
-      - name: Test the integrated curriculum
+      - name: Test the curriculum
         if: always()
-        run: python3 tools/test_curriculum.py
-      - uses: actions/checkout@v6
-        if: always()
-        with:
-          ref: 6ac21266a34802a103bfa05af451a7dfd7f8577f
-          path: base-indexes
-          persist-credentials: false
-      - name: Check the main baseline index files
-        if: always()
-        working-directory: base-indexes
-        run: python3 tools/book_folders.py --check
-      - name: Test the main baseline curriculum
-        if: always()
-        working-directory: base-indexes
         run: python3 tools/test_curriculum.py

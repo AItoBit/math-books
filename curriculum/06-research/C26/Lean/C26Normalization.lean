@@ -1,4 +1,4 @@
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic
 
 set_option warningAsError true
@@ -34,7 +34,7 @@ theorem first_mean (r : ℝ) : mean (fun i j => (probe r i j).1) = 0 := by
   norm_num [mean, probe, sign]
 
 theorem second_mean (r : ℝ) : mean (fun i j => (probe r i j).2) = 0 := by
-  norm_num [mean, probe, sign] <;> ring
+  norm_num [mean, probe, sign]
 
 theorem first_second_moment (r : ℝ) :
     mean (fun i j => (probe r i j).1 ^ 2) = 1 := by

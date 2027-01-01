@@ -148,7 +148,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | X5 | [Mirror Symmetry](X5/) | 450 | 6 | [PDF](X5/X5.pdf) | [EPUB](X5/X5.epub) | [Lean 4](X5/X5.lean) | [8](X5/axioms.txt) |
 | X6 | [Condensed Mathematics](X6/) | 400 | 6 | [PDF](X6/X6.pdf) | [EPUB](X6/X6.epub) | [Lean 4](X6/X6.lean) | [6](X6/axioms.txt) |
 | X7 | [Topological Field Theory](X7/) | 400 | 6 | [PDF](X7/X7.pdf) | [EPUB](X7/X7.epub) | [Lean 4](X7/X7.lean) | [7](X7/axioms.txt) |
-| X8 | [Homogeneous Dynamics](X8/) | 400 | 10 | [PDF](X8/X8.pdf) | [EPUB](X8/X8.epub) | [Lean 4](X8/X8.lean) | [13](X8/axioms.txt) |
+| X8 | [Homogeneous Dynamics](X8/) | 400 | 11 | [PDF](X8/X8.pdf) | [EPUB](X8/X8.epub) | [Lean 4](X8/X8.lean) | [14](X8/axioms.txt) |
 | X9 | [Motives](X9/) | 400 | 6 | [PDF](X9/X9.pdf) | [EPUB](X9/X9.epub) | [Lean 4](X9/X9.lean) | [5](X9/axioms.txt) |
 | X10 | [Chromatic Homotopy Theory](X10/) | 400 | 4 | [PDF](X10/X10.pdf) | [EPUB](X10/X10.epub) | [Lean 4](X10/X10.lean) | [7](X10/axioms.txt) |
 | X11 | [Combinatorial Hodge Theory](X11/) | 400 | 6 | [PDF](X11/X11.pdf) | [EPUB](X11/X11.epub) | [Lean 4](X11/X11.lean) | [8](X11/axioms.txt) |

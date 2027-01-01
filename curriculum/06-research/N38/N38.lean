@@ -69,8 +69,15 @@ def velocity (x : ℝ) : ℝ := (x^2)⁻¹
 
 theorem candidate_deriv (x : ℝ) (hx : x ≠ 0) :
     HasDerivAt candidate (velocity x) x := by
-  simpa only [candidate, velocity, neg_neg] using
-    (HasDerivAt.fun_neg (hasDerivAt_inv hx))
+  have hd : DifferentiableAt ℝ candidate x := by
+    unfold candidate
+    fun_prop
+  have he : deriv candidate x = velocity x := by
+    change deriv (-(fun y : ℝ => y⁻¹)) x = _
+    rw [deriv.neg, deriv_inv]
+    simp [velocity]
+  rw [← he]
+  exact hd.hasDerivAt
 
 /-!
 # 4. Differentiating the velocity

@@ -2,7 +2,7 @@
 
 [PDF](N44.pdf) · [EPUB](N44.epub) · [Verso source](N44.lean) · [HTML](N44.html) · [Proof index](proofs.md)
 
-English research study draft with 10 chapters, 11 checked declarations and 12 PDF pages. Gelfand duality and elementary C*-algebra structure The catalogue target is 400 pages. Independent review remains open.
+English research study draft with 11 chapters, 12 checked declarations and 13 PDF pages. The catalogue target is 400 pages. Gelfand norm preservation is developed. General classification remains pending.
 
 ## Rebuild
 

@@ -47,7 +47,7 @@ theorem overlap_count (s t : Finset X) :
 theorem remove_count {s t : Finset X} (h : s ⊆ t) :
     (t \ s).card + s.card = t.card := Finset.card_sdiff_add_card_eq_card h
 
-end CountingSets
+end
 
 /-!
 # 2. Independent choices

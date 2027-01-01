@@ -787,4 +787,24 @@ theorem stft_norm_bound {N : ℕ} [NeZero N] (f g : Signal N) (a k : ZMod N) :
       intro x hx
       simp [norm_mul, norm_star]
 
+
+
+/-!
+# 32. The zero signal
+
+The short-time Fourier transform is linear in its signal argument.
+As a boundary case, the zero signal has no time-frequency content:
+every coefficient is zero, independently of the window, time, and
+frequency.
+
+Exercise 32. Prove the zero-signal identity directly from the finite
+sum defining the STFT.
+
+Solution. Each summand contains the zero sample of the signal, so
+the product is zero. The finite sum of zero terms is zero.
+-/
+theorem stft_zero_signal {N : ℕ} [NeZero N] (g : Signal N) (a k : ZMod N) :
+    stft 0 g a k = 0 := by
+  simp [stft]
+
 end N37

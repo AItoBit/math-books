@@ -807,4 +807,22 @@ theorem stft_zero_signal {N : ℕ} [NeZero N] (g : Signal N) (a k : ZMod N) :
     stft 0 g a k = 0 := by
   simp [stft]
 
+
+/-!
+# 33. The norm of the zero signal
+
+The zero-signal identity also gives an exact norm computation.  This
+small consequence is useful when checking boundary cases of estimates:
+there is no residual time-frequency mass to bound.
+
+Exercise 33. Deduce the norm identity for the STFT of the zero signal
+from Chapter 32.
+
+Solution. Rewrite the transform by `stft_zero_signal`; the norm
+of zero is zero.
+-/
+theorem stft_zero_signal_norm {N : ℕ} [NeZero N] (g : Signal N) (a k : ZMod N) :
+    ‖stft 0 g a k‖ = 0 := by
+  rw [stft_zero_signal]
+  simp
 end N37

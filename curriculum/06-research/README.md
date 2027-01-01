@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 122 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 123 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -40,7 +40,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | A28 | [Tensor Rank](A28/) | 350 | 350 | [PDF](A28/A28.pdf) | [EPUB](A28/A28.epub) | [Lean 4](A28/A28.lean) | [411](A28/axioms.txt) |
 | A29 | [Noncommutative Projective Geometry](A29/) | 400 | 5 | [PDF](A29/A29.pdf) | [EPUB](A29/A29.epub) | [Lean 4](A29/A29.lean) | [5](A29/axioms.txt) |
 | A30 | [Cluster Algebras](A30/) | 400 | 7 | [PDF](A30/A30.pdf) | [EPUB](A30/A30.epub) | [Lean 4](A30/A30.lean) | [9](A30/axioms.txt) |
-| A31 | Quantum Groups | 450 | — | — | — | — | — |
+| A31 | [Quantum Groups](A31/) | 450 | 6 | [PDF](A31/A31.pdf) | [EPUB](A31/A31.epub) | [Lean 4](A31/A31.lean) | [8](A31/axioms.txt) |
 | A32 | [Derived Categories](A32/) | 400 | 6 | [PDF](A32/A32.pdf) | [EPUB](A32/A32.epub) | [Lean 4](A32/A32.lean) | [5](A32/axioms.txt) |
 | A33 | Trace Methods | 400 | — | — | — | — | — |
 | N18 | [Nonlinear Dispersive and Wave Equations](N18/) | 450 | 12 | [PDF](N18/N18.pdf) | [EPUB](N18/N18.epub) | [Lean 4](N18/N18.lean) | [22](N18/axioms.txt) |

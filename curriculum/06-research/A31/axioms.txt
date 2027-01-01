@@ -1,0 +1,10 @@
+Checked declarations: 8
+Source SHA256: 10aa4609e149a709669513e571f167f5a1c8c171d813c97541aeea46cb8e2600
+'A31.qsum_zero' does not depend on any axioms
+'A31.qsum_succ' does not depend on any axioms
+'A31.geometric' depends on axioms: [propext, Quot.sound]
+'A31.at_one' depends on axioms: [propext]
+'A31.qsum_add' depends on axioms: [propext]
+'A31.qsum_one' depends on axioms: [propext]
+'A31.qsum_two' depends on axioms: [propext]
+'A31.map_qsum' depends on axioms: [propext]

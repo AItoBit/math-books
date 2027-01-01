@@ -5,6 +5,11 @@ import Mathlib.Tactic.NormNum
 
 import Mathlib.Tactic.LinearCombination
 
+import Mathlib.Data.Nat.Totient
+import Mathlib.FieldTheory.Finite.Basic
+import Mathlib.NumberTheory.Bertrand
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
+
 set_option warningAsError true
 namespace ElementaryNumberStudy
 
@@ -220,5 +225,55 @@ theorem certSquare_lift (D x m c u v : ℤ) (hc : x^2-D=m*c)
 
 theorem certSquare_example : (25 : ℤ) ∣ ((2-5*1*(-1))^2+1) := by
   norm_num
+
+end ElementaryNumberStudy
+
+/-!
+# Orders, reciprocity and prime bounds
+
+Euler's totient counts the residue classes coprime to a modulus.
+For coprime moduli the Chinese remainder theorem makes the count
+multiplicative. For a prime power, the excluded residues are exactly
+the multiples of the prime.
+
+The following statements reuse the corresponding Mathlib proofs.
+They provide the standard results needed for the source chapters on
+primitive roots, quadratic reciprocity and Chebyshev's bounds.
+They do not supply a new proof of those Mathlib results.
+-/
+
+namespace ElementaryNumberStudy
+
+theorem nt_totient_coprime (m n : ℕ) (h : m.Coprime n) :
+    (m*n).totient = m.totient*n.totient :=
+  Nat.totient_mul h
+
+theorem nt_totient_prime (p : ℕ) (hp : p.Prime) :
+    p.totient = p-1 := Nat.totient_prime hp
+
+theorem nt_totient_prime_power (p : ℕ) (hp : p.Prime) (n : ℕ) :
+    (p^(n+1)).totient = p^n*(p-1) :=
+  Nat.totient_prime_pow_succ hp n
+
+theorem nt_totient_even (n : ℕ) (hn : 2 < n) :
+    Even n.totient := Nat.totient_even hn
+
+theorem nt_fermat_little (p a : ℕ) (hp : p.Prime)
+    (ha : a.Coprime p) : a^(p-1) ≡ 1 [MOD p] :=
+  Nat.ModEq.pow_card_sub_one_eq_one hp ha
+
+theorem nt_bertrand (n : ℕ) (hn : n ≠ 0) :
+    ∃ p : ℕ, p.Prime ∧ n < p ∧ p ≤ 2*n :=
+  Nat.exists_prime_lt_and_le_two_mul n hn
+
+theorem nt_quadratic_reciprocity (p q : ℕ) [Fact p.Prime] [Fact q.Prime]
+    (hp : p ≠ 2) (hq : q ≠ 2) :
+    legendreSym q p = (-1)^(p/2*(q/2)) * legendreSym p q :=
+  legendreSym.quadratic_reciprocity' hp hq
+
+theorem nt_reciprocity_one_mod_four (p q : ℕ) [Fact p.Prime] [Fact q.Prime]
+    (hp : p % 4 = 1) (hq : q ≠ 2) :
+    legendreSym q p = legendreSym p q :=
+  legendreSym.quadratic_reciprocity_one_mod_four hp hq
 
 end ElementaryNumberStudy

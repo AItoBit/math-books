@@ -283,4 +283,4 @@ These independent drafts contain selected Lean proofs. The coverage and attribut
 
 ## Formal algebra reading editions
 
-[Browse the English formal editions](https://aitobit.github.io/math-books/read/formal-algebra-2026/). Volumes A1–A10 use the pinned Math 3.0 formal corpus with attribution, alongside editorial introductions. Each volume includes Verso, PDF, EPUB and source links. Coverage follows the upstream formal corpus; remaining textbook exercises and A15 require separate work. See [the source notice](editions/formal-algebra-2026/NOTICE.md).
+[Browse the English formal editions](https://aitobit.github.io/math-books/read/formal-algebra-2026/). Volumes A1–A10 use the pinned Math 3.0 formal corpus with attribution, alongside editorial introductions. Each volume includes Verso, PDF, EPUB and source links. The [declaration index](https://aitobit.github.io/math-books/read/formal-algebra-2026/declarations.html) lists 1,951 chapter-linked declarations. Available solved exercises and a separate partial A15 study have been added. Coverage remains incomplete. See the [source notice](editions/formal-algebra-2026/NOTICE.md).

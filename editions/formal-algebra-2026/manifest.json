@@ -17,67 +17,67 @@
         {
           "module": "Math3.A1.Ch02Systems",
           "title": "A1 Chapter 2: Systems of linear equations",
-          "statements": 24
+          "statements": 23
         },
         {
           "module": "Math3.A1.Ch03Matrices",
           "title": "A1 Chapter 3: Matrices",
-          "statements": 23
+          "statements": 22
         },
         {
           "module": "Math3.A1.Ch04Spaces",
           "title": "A1 Chapter 4: Vector spaces and subspaces",
-          "statements": 18
+          "statements": 17
         },
         {
           "module": "Math3.A1.Ch05Dimension",
           "title": "A1 Chapter 5: Independence, basis and dimension",
-          "statements": 21
+          "statements": 20
         },
         {
           "module": "Math3.A1.Ch06LinearMaps",
           "title": "A1 Chapter 6: Linear maps",
-          "statements": 31
+          "statements": 30
         },
         {
           "module": "Math3.A1.Ch07Determinants",
           "title": "A1 Chapter 7: Determinants",
-          "statements": 25
+          "statements": 24
         },
         {
           "module": "Math3.A1.Ch08Eigenvalues",
           "title": "A1 Chapter 8: Eigenvalues and eigenvectors",
-          "statements": 29
+          "statements": 28
         },
         {
           "module": "Math3.A1.Ch09MarkovGraphsOdes",
           "title": "A1 Chapter 9: Markov matrices, graphs and differential equations",
-          "statements": 25
+          "statements": 24
         },
         {
           "module": "Math3.A1.Ch10Orthogonality",
           "title": "A1 Chapter 10: Inner products and orthogonality",
-          "statements": 34
+          "statements": 33
         },
         {
           "module": "Math3.A1.Ch11LeastSquares",
           "title": "A1 Chapter 11: Least squares",
-          "statements": 19
+          "statements": 18
         },
         {
           "module": "Math3.A1.Ch12Symmetric",
           "title": "A1 Chapter 12: Symmetric matrices and the spectral theorem",
-          "statements": 14
+          "statements": 13
         },
         {
           "module": "Math3.A1.Ch13Svd",
           "title": "A1 Chapter 13: The singular value decomposition",
-          "statements": 15
+          "statements": 14
         },
         {
           "module": "Math3.A1.Ch14DataPca",
           "title": "A1 Chapter 14: Data and principal component analysis",
-          "statements": 13
+          "statements": 12
         }
       ]
     },
@@ -90,72 +90,72 @@
         {
           "module": "Math3.A2.Ch01VectorSpaces",
           "title": "A2 Chapter 1: vector spaces over a field",
-          "statements": 22
+          "statements": 21
         },
         {
           "module": "Math3.A2.Ch02Quotients",
           "title": "A2 Chapter 2: quotient spaces",
-          "statements": 18
+          "statements": 17
         },
         {
           "module": "Math3.A2.Ch03Duality",
           "title": "A2 Chapter 3: duality",
-          "statements": 22
+          "statements": 21
         },
         {
           "module": "Math3.A2.Ch04Invariant",
           "title": "A2 Chapter 4: invariant subspaces",
-          "statements": 16
+          "statements": 15
         },
         {
           "module": "Math3.A2.Ch05Polynomials",
           "title": "A2 Chapter 5: polynomials of operators",
-          "statements": 19
+          "statements": 18
         },
         {
           "module": "Math3.A2.Ch06Jordan",
           "title": "A2 Chapter 6: the Jordan form",
-          "statements": 13
+          "statements": 12
         },
         {
           "module": "Math3.A2.Ch07Rational",
           "title": "A2 Chapter 7: the rational canonical form",
-          "statements": 12
+          "statements": 11
         },
         {
           "module": "Math3.A2.Ch08Complex",
           "title": "A2 Chapter 8: complex inner products",
-          "statements": 16
+          "statements": 15
         },
         {
           "module": "Math3.A2.Ch09Spectral",
           "title": "A2 Chapter 9: the spectral theorems",
-          "statements": 15
+          "statements": 14
         },
         {
           "module": "Math3.A2.Ch10Forms",
           "title": "A2 Chapter 10: bilinear and quadratic forms",
-          "statements": 15
+          "statements": 14
         },
         {
           "module": "Math3.A2.Ch11Tensor",
           "title": "A2 Chapter 11: tensor products",
-          "statements": 22
+          "statements": 21
         },
         {
           "module": "Math3.A2.Ch12Exterior",
           "title": "A2 Chapter 12: the exterior algebra",
-          "statements": 13
+          "statements": 12
         },
         {
           "module": "Math3.A2.Ch13MatrixAnalysis",
           "title": "A2 Chapter 13: matrix analysis",
-          "statements": 16
+          "statements": 15
         },
         {
           "module": "Math3.A2.Ch14Numerical",
           "title": "A2 Chapter 14: numerical linear algebra",
-          "statements": 6
+          "statements": 5
         }
       ]
     },
@@ -168,62 +168,62 @@
         {
           "module": "Math3.A3.Ch01Symmetries",
           "title": "A3 Chapter 1: Symmetries and Groups",
-          "statements": 29
+          "statements": 28
         },
         {
           "module": "Math3.A3.Ch02SubgroupsCosets",
           "title": "A3 Chapter 2: Subgroups and Cosets",
-          "statements": 30
+          "statements": 29
         },
         {
           "module": "Math3.A3.Ch03HomomorphismsQuotients",
           "title": "A3 Chapter 3: Homomorphisms and Quotients",
-          "statements": 31
+          "statements": 30
         },
         {
           "module": "Math3.A3.Ch04GroupActions",
           "title": "A3 Chapter 4: Group Actions",
-          "statements": 30
+          "statements": 29
         },
         {
           "module": "Math3.A3.Ch05Sylow",
           "title": "A3 Chapter 5: The Sylow Theorems",
-          "statements": 14
+          "statements": 13
         },
         {
           "module": "Math3.A3.Ch06SymmetricAlternating",
           "title": "A3 Chapter 6: Symmetric and Alternating Groups",
-          "statements": 23
+          "statements": 22
         },
         {
           "module": "Math3.A3.Ch07Products",
           "title": "A3 Chapter 7: Products",
-          "statements": 18
+          "statements": 17
         },
         {
           "module": "Math3.A3.Ch08AbelianGroups",
           "title": "A3 Chapter 8: Finitely Generated Abelian Groups",
-          "statements": 22
+          "statements": 21
         },
         {
           "module": "Math3.A3.Ch09CompositionSeries",
           "title": "A3 Chapter 9: Composition Series and the Jordan-Hölder Theorem",
-          "statements": 11
+          "statements": 10
         },
         {
           "module": "Math3.A3.Ch10SolvableNilpotent",
           "title": "A3 Chapter 10: Solvable and Nilpotent Groups",
-          "statements": 25
+          "statements": 24
         },
         {
           "module": "Math3.A3.Ch11FreeGroups",
           "title": "A3 Chapter 11: Free Groups and Presentations",
-          "statements": 17
+          "statements": 16
         },
         {
           "module": "Math3.A3.Ch12SmallGroups",
           "title": "A3 Chapter 12: Groups of Small Order",
-          "statements": 6
+          "statements": 5
         }
       ]
     },
@@ -299,62 +299,62 @@
         {
           "module": "Math3.A5.Ch01FieldExtensions",
           "title": "A5 Galois Theory, Chapter 1: field extensions and degree",
-          "statements": 29
+          "statements": 28
         },
         {
           "module": "Math3.A5.Ch02SplittingFields",
           "title": "A5 Galois Theory, Chapter 2: algebraic extensions and splitting fields",
-          "statements": 19
+          "statements": 18
         },
         {
           "module": "Math3.A5.Ch03RulerCompass",
           "title": "A5 Galois Theory, Chapter 3: constructions with ruler and compass",
-          "statements": 9
+          "statements": 8
         },
         {
           "module": "Math3.A5.Ch04SeparabilityNormality",
           "title": "A5 Galois Theory, Chapter 4: separability and normality",
-          "statements": 23
+          "statements": 22
         },
         {
           "module": "Math3.A5.Ch05FiniteFields",
           "title": "A5 Galois Theory, Chapter 5: finite fields",
-          "statements": 14
+          "statements": 13
         },
         {
           "module": "Math3.A5.Ch06FundamentalTheorem",
           "title": "A5 Galois Theory, Chapter 6: the fundamental theorem",
-          "statements": 15
+          "statements": 14
         },
         {
           "module": "Math3.A5.Ch07Cyclotomic",
           "title": "A5 Galois Theory, Chapter 7: cyclotomic extensions",
-          "statements": 12
+          "statements": 11
         },
         {
           "module": "Math3.A5.Ch08Radicals",
           "title": "A5 Galois Theory, Chapter 8: solution by radicals",
-          "statements": 13
+          "statements": 12
         },
         {
           "module": "Math3.A5.Ch09Quintic",
           "title": "A5 Galois Theory, Chapter 9: the quintic",
-          "statements": 10
+          "statements": 9
         },
         {
           "module": "Math3.A5.Ch10ComputingGaloisGroups",
           "title": "A5 Galois Theory, Chapter 10: computing Galois groups",
-          "statements": 6
+          "statements": 5
         },
         {
           "module": "Math3.A5.Ch11AlgebraicClosure",
           "title": "A5 Galois Theory, Chapter 11: algebraic closure",
-          "statements": 23
+          "statements": 22
         },
         {
           "module": "Math3.A5.Ch12InfiniteGalois",
           "title": "A5 Galois Theory, Chapter 12: infinite Galois theory",
-          "statements": 10
+          "statements": 9
         }
       ]
     },
@@ -367,72 +367,72 @@
         {
           "module": "Math3.A6.Ch01ModulesOverRings",
           "title": "A6 Chapter 1: Modules over rings",
-          "statements": 20
+          "statements": 19
         },
         {
           "module": "Math3.A6.Ch02ExactSequences",
           "title": "A6 Chapter 2: Exact sequences",
-          "statements": 13
+          "statements": 12
         },
         {
           "module": "Math3.A6.Ch03ProjectiveModules",
           "title": "A6 Chapter 3: Projective modules",
-          "statements": 11
+          "statements": 10
         },
         {
           "module": "Math3.A6.Ch04PIDModules",
           "title": "A6 Chapter 4: Modules over a principal ideal domain",
-          "statements": 5
+          "statements": 4
         },
         {
           "module": "Math3.A6.Ch05TensorModules",
           "title": "A6 Chapter 5: Tensor products of modules",
-          "statements": 19
+          "statements": 18
         },
         {
           "module": "Math3.A6.Ch06HomAdjunction",
           "title": "A6 Chapter 6: Hom and the tensor-hom adjunction",
-          "statements": 13
+          "statements": 12
         },
         {
           "module": "Math3.A6.Ch07InjectiveFlat",
           "title": "A6 Chapter 7: Injective and flat modules",
-          "statements": 18
+          "statements": 17
         },
         {
           "module": "Math3.A6.Ch08TensorAlgebras",
           "title": "A6 Chapter 8: Tensor, symmetric and exterior algebras",
-          "statements": 17
+          "statements": 16
         },
         {
           "module": "Math3.A6.Ch09LengthKrullSchmidt",
           "title": "A6 Chapter 9: Length and the Krull-Schmidt theorem",
-          "statements": 17
+          "statements": 16
         },
         {
           "module": "Math3.A6.Ch10SemisimpleModules",
           "title": "A6 Chapter 10: Semisimple modules",
-          "statements": 18
+          "statements": 17
         },
         {
           "module": "Math3.A6.Ch11ArtinWedderburn",
           "title": "A6 Chapter 11: The Artin-Wedderburn theorem",
-          "statements": 12
+          "statements": 11
         },
         {
           "module": "Math3.A6.Ch12JacobsonRadical",
           "title": "A6 Chapter 12: The Jacobson radical",
-          "statements": 15
+          "statements": 14
         },
         {
           "module": "Math3.A6.Ch13CentralSimpleAlgebras",
           "title": "A6 Chapter 13: Central simple algebras",
-          "statements": 10
+          "statements": 9
         },
         {
           "module": "Math3.A6.Ch14MoritaEquivalence",
           "title": "A6 Chapter 14: Morita equivalence",
-          "statements": 6
+          "statements": 5
         }
       ]
     },
@@ -518,57 +518,57 @@
         {
           "module": "Math3.A8.Ch01RepresentationsModules",
           "title": "A8 Representations of Finite Groups, Chapter 1: representations and modules",
-          "statements": 19
+          "statements": 18
         },
         {
           "module": "Math3.A8.Ch02Maschke",
           "title": "A8 Representations of Finite Groups, Chapter 2: Maschke's theorem",
-          "statements": 11
+          "statements": 10
         },
         {
           "module": "Math3.A8.Ch03CharactersOrthogonality",
           "title": "A8 Representations of Finite Groups, Chapter 3: Characters and orthogonality",
-          "statements": 12
+          "statements": 11
         },
         {
           "module": "Math3.A8.Ch04CharacterTables",
           "title": "A8 Representations of Finite Groups, Chapter 4: Character tables",
-          "statements": 7
+          "statements": 6
         },
         {
           "module": "Math3.A8.Ch05InductionReciprocity",
           "title": "A8 Representations of Finite Groups, Chapter 5: Induction and reciprocity",
-          "statements": 10
+          "statements": 9
         },
         {
           "module": "Math3.A8.Ch06MackeyTheory",
           "title": "A8 Representations of Finite Groups, Chapter 6: Mackey theory",
-          "statements": 7
+          "statements": 6
         },
         {
           "module": "Math3.A8.Ch07BurnsidePaqb",
           "title": "A8 Representations of Finite Groups, Chapter 7: Burnside's theorem",
-          "statements": 8
+          "statements": 7
         },
         {
           "module": "Math3.A8.Ch08SymmetricGroup",
           "title": "A8 Representations of Finite Groups, Chapter 8: the symmetric group",
-          "statements": 7
+          "statements": 6
         },
         {
           "module": "Math3.A8.Ch09YoungTableaux",
           "title": "A8 Representations of Finite Groups, Chapter 9: Young tableaux",
-          "statements": 9
+          "statements": 8
         },
         {
           "module": "Math3.A8.Ch10FrobeniusSchur",
           "title": "A8 Representations of Finite Groups, Chapter 10: the Frobenius-Schur indicator",
-          "statements": 5
+          "statements": 4
         },
         {
           "module": "Math3.A8.Ch11ModularRepresentations",
           "title": "A8 Representations of Finite Groups, Chapter 11: modular representations",
-          "statements": 5
+          "statements": 4
         }
       ]
     },
@@ -649,67 +649,67 @@
         {
           "module": "Math3.A10.Ch01ChainComplexes",
           "title": "A10 Homological Algebra, Chapter 1: chain complexes and homology",
-          "statements": 17
+          "statements": 16
         },
         {
           "module": "Math3.A10.Ch02LongExactSequences",
           "title": "A10 Homological Algebra, Chapter 2: long exact sequences",
-          "statements": 7
+          "statements": 6
         },
         {
           "module": "Math3.A10.Ch03Resolutions",
           "title": "A10 Homological Algebra, Chapter 3: resolutions",
-          "statements": 11
+          "statements": 10
         },
         {
           "module": "Math3.A10.Ch04DerivedFunctors",
           "title": "A10 Homological Algebra, Chapter 4: derived functors",
-          "statements": 8
+          "statements": 7
         },
         {
           "module": "Math3.A10.Ch05ExtTor",
           "title": "A10 Homological Algebra, Chapter 5: Ext and Tor",
-          "statements": 5
+          "statements": 4
         },
         {
           "module": "Math3.A10.Ch06GroupCohomology",
           "title": "A10 Homological Algebra, Chapter 6: group cohomology",
-          "statements": 9
+          "statements": 8
         },
         {
           "module": "Math3.A10.Ch07LieHochschild",
           "title": "A10 Homological Algebra, Chapter 7: Lie algebra and Hochschild cohomology",
-          "statements": 2
+          "statements": 1
         },
         {
           "module": "Math3.A10.Ch08SpectralSequences",
           "title": "A10 Homological Algebra, Chapter 8: spectral sequences",
-          "statements": 2
+          "statements": 1
         },
         {
           "module": "Math3.A10.Ch09DoubleFiltered",
           "title": "A10 Homological Algebra, Chapter 9: double complexes and filtered complexes",
-          "statements": 2
+          "statements": 1
         },
         {
           "module": "Math3.A10.Ch10GrothendieckSpectralSequence",
           "title": "A10 Homological Algebra, Chapter 10: the Grothendieck spectral sequence",
-          "statements": 1
+          "statements": 0
         },
         {
           "module": "Math3.A10.Ch11TriangulatedCategories",
           "title": "A10 Homological Algebra, Chapter 11: triangulated categories",
-          "statements": 12
+          "statements": 11
         },
         {
           "module": "Math3.A10.Ch12DerivedCategories",
           "title": "A10 Homological Algebra, Chapter 12: derived categories",
-          "statements": 10
+          "statements": 9
         },
         {
           "module": "Math3.A10.Ch13TotalDerivedFunctors",
           "title": "A10 Homological Algebra, Chapter 13: total derived functors",
-          "statements": 2
+          "statements": 1
         }
       ]
     }

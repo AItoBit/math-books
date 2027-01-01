@@ -11,7 +11,7 @@ Editorial reading guide by AItoBit Mathematics Series. Formal source by Duc-Tam 
 /-!
 ## A5 Galois Theory, Chapter 1: field extensions and degree
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch01FieldExtensions.lean) · 29 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch01FieldExtensions.lean) · 28 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -357,7 +357,7 @@ end Math3.A5
 /-!
 ## A5 Galois Theory, Chapter 2: algebraic extensions and splitting fields
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch02SplittingFields.lean) · 19 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch02SplittingFields.lean) · 18 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -648,7 +648,7 @@ end Math3.A5
 /-!
 ## A5 Galois Theory, Chapter 3: constructions with ruler and compass
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch03RulerCompass.lean) · 9 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch03RulerCompass.lean) · 8 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -875,7 +875,7 @@ end Math3.A5
 /-!
 ## A5 Galois Theory, Chapter 4: separability and normality
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch04SeparabilityNormality.lean) · 23 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch04SeparabilityNormality.lean) · 22 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1152,7 +1152,7 @@ end Math3.A5
 /-!
 ## A5 Galois Theory, Chapter 5: finite fields
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch05FiniteFields.lean) · 14 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch05FiniteFields.lean) · 13 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1446,7 +1446,7 @@ end Math3.A5
 /-!
 ## A5 Galois Theory, Chapter 6: the fundamental theorem
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch06FundamentalTheorem.lean) · 15 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch06FundamentalTheorem.lean) · 14 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1749,7 +1749,7 @@ end Math3.A5
 /-!
 ## A5 Galois Theory, Chapter 7: cyclotomic extensions
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch07Cyclotomic.lean) · 12 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch07Cyclotomic.lean) · 11 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1961,7 +1961,7 @@ end Math3.A5
 /-!
 ## A5 Galois Theory, Chapter 8: solution by radicals
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch08Radicals.lean) · 13 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch08Radicals.lean) · 12 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2416,7 +2416,7 @@ end Math3.A5
 /-!
 ## A5 Galois Theory, Chapter 9: the quintic
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch09Quintic.lean) · 10 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch09Quintic.lean) · 9 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2766,7 +2766,7 @@ end Math3.A5
 /-!
 ## A5 Galois Theory, Chapter 10: computing Galois groups
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch10ComputingGaloisGroups.lean) · 6 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch10ComputingGaloisGroups.lean) · 5 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -3009,7 +3009,7 @@ end Math3.A5
 /-!
 ## A5 Galois Theory, Chapter 11: algebraic closure
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch11AlgebraicClosure.lean) · 23 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch11AlgebraicClosure.lean) · 22 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -3537,7 +3537,7 @@ end Math3.A5
 /-!
 ## A5 Galois Theory, Chapter 12: infinite Galois theory
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch12InfiniteGalois.lean) · 10 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A5/Ch12InfiniteGalois.lean) · 9 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 

@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 93 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 94 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -57,7 +57,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N39 | [Rational Approximation](N39/) | 350 | 16 | [PDF](N39/N39.pdf) | [EPUB](N39/N39.epub) | [Lean 4](N39/N39.lean) | [21](N39/axioms.txt) |
 | N40 | [Inverse Problems](N40/) | 400 | 12 | [PDF](N40/N40.pdf) | [EPUB](N40/N40.epub) | [Lean 4](N40/N40.lean) | [22](N40/axioms.txt) |
 | N41 | [Holomorphic Dynamics](N41/) | 400 | 15 | [PDF](N41/N41.pdf) | [EPUB](N41/N41.epub) | [Lean 4](N41/N41.lean) | [20](N41/axioms.txt) |
-| N42 | Smooth Ergodic Theory and Rigidity | 400 | — | — | — | — | — |
+| N42 | [Smooth Ergodic Theory and Rigidity](N42/) | 400 | 12 | [PDF](N42/N42.pdf) | [EPUB](N42/N42.epub) | [Lean 4](N42/N42.lean) | [14](N42/axioms.txt) |
 | N43 | [Ergodic Ramsey Theory](N43/) | 400 | 14 | [PDF](N43/N43.pdf) | [EPUB](N43/N43.epub) | [Lean 4](N43/N43.lean) | [25](N43/axioms.txt) |
 | N44 | Classification of C*-Algebras | 400 | — | — | — | — | — |
 | N45 | Von Neumann Algebras and Rigidity | 400 | — | — | — | — | — |

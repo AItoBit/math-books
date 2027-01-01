@@ -355,7 +355,7 @@ end Math3.A1
 /-!
 ## A1 Chapter 2: Systems of linear equations
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch02Systems.lean) · 24 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch02Systems.lean) · 23 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1226,7 +1226,7 @@ end Math3.A1
 /-!
 ## A1 Chapter 3: Matrices
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch03Matrices.lean) · 23 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch03Matrices.lean) · 22 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1775,7 +1775,7 @@ end Math3.A1
 /-!
 ## A1 Chapter 4: Vector spaces and subspaces
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch04Spaces.lean) · 18 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch04Spaces.lean) · 17 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2138,7 +2138,7 @@ end Math3.A1
 /-!
 ## A1 Chapter 5: Independence, basis and dimension
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch05Dimension.lean) · 21 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch05Dimension.lean) · 20 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2495,7 +2495,7 @@ end Math3.A1
 /-!
 ## A1 Chapter 6: Linear maps
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch06LinearMaps.lean) · 31 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch06LinearMaps.lean) · 30 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2932,7 +2932,7 @@ end Math3.A1
 /-!
 ## A1 Chapter 7: Determinants
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch07Determinants.lean) · 25 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch07Determinants.lean) · 24 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -3347,7 +3347,7 @@ end Math3.A1
 /-!
 ## A1 Chapter 8: Eigenvalues and eigenvectors
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch08Eigenvalues.lean) · 29 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch08Eigenvalues.lean) · 28 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -4187,7 +4187,7 @@ end Math3.A1
 /-!
 ## A1 Chapter 9: Markov matrices, graphs and differential equations
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch09MarkovGraphsOdes.lean) · 25 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch09MarkovGraphsOdes.lean) · 24 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -5232,7 +5232,7 @@ end Math3.A1
 /-!
 ## A1 Chapter 10: Inner products and orthogonality
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch10Orthogonality.lean) · 34 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch10Orthogonality.lean) · 33 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -6169,7 +6169,7 @@ end Math3.A1
 /-!
 ## A1 Chapter 11: Least squares
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch11LeastSquares.lean) · 19 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch11LeastSquares.lean) · 18 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -6962,7 +6962,7 @@ end Math3.A1
 /-!
 ## A1 Chapter 12: Symmetric matrices and the spectral theorem
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch12Symmetric.lean) · 14 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch12Symmetric.lean) · 13 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -7558,7 +7558,7 @@ end Math3.A1
 /-!
 ## A1 Chapter 13: The singular value decomposition
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch13Svd.lean) · 15 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch13Svd.lean) · 14 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -8650,7 +8650,7 @@ end Math3.A1
 /-!
 ## A1 Chapter 14: Data and principal component analysis
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch14DataPca.lean) · 13 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A1/Ch14DataPca.lean) · 12 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 

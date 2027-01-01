@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Smooth Ergodic Theory and Rigidity</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Smooth Ergodic Theory and Rigidity</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#smooth-ergodic-theory-and-rigidity" id="toc-smooth-ergodic-theory-and-rigidity">Smooth Ergodic Theory and
+Rigidity</a></li>
+<li><a href="#orbit-sums" id="toc-orbit-sums">1. Orbit sums</a></li>
+<li><a href="#moving-the-starting-point" id="toc-moving-the-starting-point">2. Moving the starting point</a></li>
+<li><a href="#concatenating-orbit-segments" id="toc-concatenating-orbit-segments">3. Concatenating orbit
+segments</a></li>
+<li><a href="#linearity" id="toc-linearity">4. Linearity</a></li>
+<li><a href="#coboundaries" id="toc-coboundaries">5.
+Coboundaries</a></li>
+<li><a href="#time-averages" id="toc-time-averages">6. Time
+averages</a></li>
+<li><a href="#a-uniform-bound" id="toc-a-uniform-bound">7. A uniform
+bound</a></li>
+<li><a href="#periodic-orbits" id="toc-periodic-orbits">8. Periodic
+orbits</a></li>
+<li><a href="#reflection-as-a-worked-example" id="toc-reflection-as-a-worked-example">9. Reflection as a worked
+example</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+noncomputable section
+namespace N42</code></pre>
+<h1 id="smooth-ergodic-theory-and-rigidity">Smooth Ergodic Theory and
+Rigidity</h1>
+<p>A study edition on orbit sums and coboundaries, 2026</p>
+<p>Ergodic theory studies averages along orbits of a transformation.
+This edition develops the algebra of orbit sums and a quantitative
+estimate for bounded coboundaries. These elementary statements apply to
+smooth maps as well as arbitrary transformations. Measure preservation,
+almost-everywhere convergence and rigidity require additional hypotheses
+and remain outside this draft.</p>
+<h1 id="orbit-sums">1. Orbit sums</h1>
+<p>An orbit starts at x and visits f(x), f(f(x)) and so on. A real
+observable assigns a number to every point. The sum of the first n
+observations is the basic quantity in this study.</p>
+<p>Exercise 1. Evaluate the empty sum.</p>
+<pre class="lean"><code>def orbitSum {X : Type} (f : X → X) (φ : X → ℝ) (n : ℕ) (x : X) : ℝ :=
+  ∑ k ∈ Finset.range n, φ (f^[k] x)
+
+theorem sum_zero {X : Type} (f : X → X) (φ : X → ℝ) (x : X) :
+    orbitSum f φ 0 x = 0 := by
+  simp [orbitSum]
+
+theorem sum_succ {X : Type} (f : X → X) (φ : X → ℝ) (n : ℕ) (x : X) :
+    orbitSum f φ (n+1) x = orbitSum f φ n x + φ (f^[n] x) := by
+  simp [orbitSum, Finset.sum_range_succ]</code></pre>
+<h1 id="moving-the-starting-point">2. Moving the starting point</h1>
+<p>Starting at f(x) removes the initial observation and adds the
+observation at the next endpoint. The identity follows by induction on
+the number of terms.</p>
+<p>Exercise 2. Prove the shift identity.</p>
+<pre class="lean"><code>theorem sum_shift {X : Type} (f : X → X) (φ : X → ℝ) (n : ℕ) (x : X) :
+    orbitSum f φ (n+1) x = φ x + orbitSum f φ n (f x) := by
+  induction n with
+  | zero =&gt; simp [orbitSum]
+  | succ n ih =&gt;
+    rw [sum_succ f φ (n+1) x, ih, sum_succ f φ n (f x)]
+    rw [Function.iterate_succ_apply]
+    ring</code></pre>
+<h1 id="concatenating-orbit-segments">3. Concatenating orbit
+segments</h1>
+<p>A segment of length m+n consists of the first m terms and the next n
+terms starting at the m-th iterate. This decomposition is useful when
+comparing averages over adjacent time intervals.</p>
+<p>Exercise 3. Prove additivity under concatenation.</p>
+<pre class="lean"><code>theorem sum_append {X : Type} (f : X → X) (φ : X → ℝ)
+    (m n : ℕ) (x : X) :
+    orbitSum f φ (m+n) x = orbitSum f φ m x + orbitSum f φ n (f^[m] x) := by
+  induction n with
+  | zero =&gt; simp [sum_zero]
+  | succ n ih =&gt;
+    rw [Nat.add_succ, sum_succ, ih, sum_succ]
+    rw [← Function.iterate_add_apply]
+    rw [Nat.add_comm n m]
+    ring</code></pre>
+<h1 id="linearity">4. Linearity</h1>
+<p>Orbit sums preserve addition and scalar multiplication of
+observables. In particular a difference of observables can be handled
+term by term.</p>
+<p>Exercise 4. Establish linearity.</p>
+<pre class="lean"><code>theorem sum_add {X : Type} (f : X → X) (φ ψ : X → ℝ) (n : ℕ) (x : X) :
+    orbitSum f (fun y =&gt; φ y + ψ y) n x =
+      orbitSum f φ n x + orbitSum f ψ n x := by
+  simp [orbitSum, Finset.sum_add_distrib]
+
+theorem sum_scale {X : Type} (f : X → X) (φ : X → ℝ) (a : ℝ)
+    (n : ℕ) (x : X) :
+    orbitSum f (fun y =&gt; a * φ y) n x = a * orbitSum f φ n x := by
+  simp [orbitSum, Finset.mul_sum]</code></pre>
+<h1 id="coboundaries">5. Coboundaries</h1>
+<p>Given a function ψ, its coboundary is ψ composed with f minus ψ.
+Along an orbit the intermediate terms cancel. Only the endpoints
+remain.</p>
+<p>Exercise 5. Prove the telescoping formula.</p>
+<pre class="lean"><code>def coboundary {X : Type} (f : X → X) (ψ : X → ℝ) : X → ℝ :=
+  fun x =&gt; ψ (f x) - ψ x
+
+theorem telescope {X : Type} (f : X → X) (ψ : X → ℝ) (n : ℕ) (x : X) :
+    orbitSum f (coboundary f ψ) n x = ψ (f^[n] x) - ψ x := by
+  induction n with
+  | zero =&gt; simp [orbitSum]
+  | succ n ih =&gt;
+    rw [sum_succ, ih, Function.iterate_succ_apply&#39;]
+    unfold coboundary
+    ring</code></pre>
+<h1 id="time-averages">6. Time averages</h1>
+<p>The time average divides the orbit sum by the number of observations.
+For a coboundary the average depends only on the two endpoint values.
+The empty average is defined by the field convention for division by
+zero.</p>
+<p>Exercise 6. Express the average as an endpoint difference.</p>
+<pre class="lean"><code>def average {X : Type} (f : X → X) (φ : X → ℝ) (n : ℕ) (x : X) : ℝ :=
+  orbitSum f φ n x / n
+
+theorem average_coboundary {X : Type} (f : X → X) (ψ : X → ℝ)
+    (n : ℕ) (x : X) :
+    average f (coboundary f ψ) n x = (ψ (f^[n] x) - ψ x) / n := by
+  rw [average, telescope]</code></pre>
+<h1 id="a-uniform-bound">7. A uniform bound</h1>
+<p>Suppose the absolute value of ψ is at most M everywhere. The triangle
+inequality bounds the endpoint difference by 2M. For a positive
+observation count this bounds the magnitude of the average by 2M divided
+by n.</p>
+<p>Exercise 7. Prove the quantitative estimate.</p>
+<pre class="lean"><code>theorem average_bound {X : Type} (f : X → X) (ψ : X → ℝ)
+    (M : ℝ) (h : ∀ x, |ψ x| ≤ M) (n : ℕ) (hn : 0 &lt; n) (x : X) :
+    |average f (coboundary f ψ) n x| ≤ 2*M / (n : ℝ) := by
+  rw [average_coboundary, abs_div, abs_of_pos (show (0:ℝ) &lt; n by exact_mod_cast hn)]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  have ht := abs_sub (ψ (f^[n] x)) (ψ x)
+  linarith [h (f^[n] x), h x]</code></pre>
+<h1 id="periodic-orbits">8. Periodic orbits</h1>
+<p>If the orbit returns to its starting point after n steps, its
+coboundary sum over that period vanishes. The average of any observable
+over the period is unchanged by moving the start one step along the
+orbit.</p>
+<p>Exercise 8. Verify the period identities.</p>
+<pre class="lean"><code>theorem periodic_coboundary {X : Type} (f : X → X) (ψ : X → ℝ)
+    (n : ℕ) (x : X) (h : f^[n] x = x) :
+    orbitSum f (coboundary f ψ) n x = 0 := by
+  rw [telescope, h, sub_self]
+
+theorem periodic_shift {X : Type} (f : X → X) (φ : X → ℝ)
+    (n : ℕ) (x : X) (h : f^[n] x = x) :
+    orbitSum f φ n (f x) = orbitSum f φ n x := by
+  have hs := sum_shift f φ n x
+  rw [sum_succ, h] at hs
+  linarith</code></pre>
+<h1 id="reflection-as-a-worked-example">9. Reflection as a worked
+example</h1>
+<p>Reflection on the real line has period two. Averaging an observable
+at x and minus x produces a reflection-invariant function.</p>
+<p>Exercise 9. Check invariance of the two-point average.</p>
+<pre class="lean"><code>def reflectionAverage (φ : ℝ → ℝ) (x : ℝ) : ℝ := (φ x + φ (-x)) / 2
+
+theorem reflection_invariant (φ : ℝ → ℝ) (x : ℝ) :
+    reflectionAverage φ (-x) = reflectionAverage φ x := by
+  simp [reflectionAverage, add_comm]
+
+theorem reflection_period (x : ℝ) : (Neg.neg : ℝ → ℝ)^[2] x = x := by
+  simp [Function.iterate_succ_apply]</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>The endpoint estimate explains why bounded coboundaries have small
+time averages. Birkhoff’s theorem for general integrable observables
+requires a measure-preserving transformation and a measure-theoretic
+argument. Smooth rigidity introduces further geometric assumptions.
+Neither conclusion follows from the algebraic identities alone.</p>
+<p>Exercise 10. Check a constant observable.</p>
+<pre class="lean"><code>theorem constant_sum {X : Type} (f : X → X) (a : ℝ) (n : ℕ) (x : X) :
+    orbitSum f (fun _ =&gt; a) n x = n*a := by
+  simp [orbitSum]
+
+end N42</code></pre>
+</body>
+</html>

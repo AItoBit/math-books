@@ -356,6 +356,8 @@ if __name__ == "__main__":
     import algebra_study
     algebra_study.stage(ROOT, OUT)
     formal_algebra.stage(ROOT, OUT)
+    import formal_algebra_index
+    formal_algebra_index.stage(ROOT, OUT)
     shutil.copytree(ROOT / 'editions/linear-algebra-2026', OUT / 'editions/linear-algebra-2026', dirs_exist_ok=True)
     shutil.copytree(ROOT / 'editions/groups-2026', OUT / 'editions/groups-2026', dirs_exist_ok=True)
     numbers = ROOT / "curriculum/01-elementary/S1"

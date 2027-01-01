@@ -1,0 +1,27 @@
+section	kind	statement	declarations
+16.51	definition	Countable root slots and the same condition on every child define hereditary countability of a presentation.	CountablyBranching
+16.51	lemma	A countably branching presentation has countably many root slots.	countably_branching_slots
+16.51	lemma	A child of a countably branching presentation has the same property.	countably_branching_child
+16.51	example	A leaf is countably branching because its slot type is empty.	leaf_countably_branching
+16.51	example	Guarding a pair of countably branching trees preserves the property by its two Boolean cases.	pair_countably_branching
+16.52	proposition	Over a countable condition type the union of a countably branching presentation is countably branching.	union_countably_branching
+16.52	proof	Count the two edges and the admissible condition in each union slot, and inherit the property twice at a grandchild.	union_countably_branching
+16.53	construction	The ordinal tree uses exactly the earlier index positions and the collector attaches one ordinal tree per natural number.	indexedOrdinal indexedCollector
+16.53	proposition	Each ordinal tree and the collector have countable slots at every node.	indexedOrdinal_countably_branching indexedCollector_countably_branching
+16.53	theorem	If the common label is accepted, the ordinal tree at each index evaluates to that finite ordinal.	indexedOrdinal_value
+16.53	proof	Slot membership at a finite stage matches occurrence at a strictly earlier ordinal index.	indexedOrdinal_value
+16.53	theorem	At an accepted label the indexed collector has the same value as the ordinary ordinal collector.	indexedCollector_value
+16.54	definition	A presented name carries the property certifying that all its slots are countable.	PresentedName
+16.54	construction	A surjection onto the optional slots returns a child at a present slot and the same input at an absent slot.	listedChild
+16.54	lemma	Every child appears at some slot code, also allowing the input to have no children.	listedChild_hits
+16.54	construction	A local request has a tag, a condition and two indices, determining a retained input, child, union, pair or collector.	LocalRequest localOutput
+16.54	definition	The next stage decodes requests on the preceding stage and retains its first entry at an invalid code.	localStage
+16.54	lemma	A well-formed request is evaluated at its encoding in the next stage.	localStage_at
+16.55	lemma	Each presented name at an earlier stage is represented at every later stage.	localStage_lifts
+16.55	construction	Decode pairs of stage and entry into a single list, with the first seed as the invalid-code value.	localRoster
+16.55	lemma	Membership in the range of the final roster means occurrence at some stage.	mem_localRoster
+16.55	theorem	The roster contains the seeds and all indexed collectors and is closed under children, guarded pairs and union.	localRoster_closed
+16.55	proof	For pairs transport both inputs to the maximum of their stage indices before issuing the request.	localRoster_closed
+16.56	exercise	Force pairing, union and infinity over the roster from an arbitrary seed.	localRoster_forces
+16.56	solution	The child clause gives uniform supply, and evaluation at an accepted guard gives the inductive witness.	localRoster_forces
+16.56	example	A constant leaf seed suffices as an input to the construction forcing the three sentences.	leafRoster_forces

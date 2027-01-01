@@ -27,10 +27,11 @@ vertical-align: middle;
 @bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
 body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
 h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
-h1 { break-before: page; font-size: 19pt; }
+h1 { break-after: avoid; margin: 1.45em 0 .45em; font-size: 18pt; }
 h2 { font-size: 14pt; break-after: avoid; }
-p { orphans: 3; widows: 3; }
-pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+p, pre { orphans: 3; widows: 3; }
+p { margin: .55em 0; }
+pre { font: 8.6pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
 overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
 a { color: #175a60; overflow-wrap: anywhere; }
 </style>
@@ -54,10 +55,10 @@ subgroup</a></li>
 Equality after descent</a></li>
 <li><a href="#trivial-action-on-a-subgroup" id="toc-trivial-action-on-a-subgroup">7. Trivial action on a
 subgroup</a></li>
-<li><a href="#scope" id="toc-scope">8. Scope</a></li>
 <li><a href="#equality-of-operators-and-kernel-cosets" id="toc-equality-of-operators-and-kernel-cosets">8. Equality of
 operators and kernel cosets</a></li>
 <li><a href="#equality-on-all-vectors" id="toc-equality-on-all-vectors">9. Equality on all vectors</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.FieldTheory.AbsoluteGaloisGroup
@@ -86,6 +87,12 @@ arithmetic examples require further structure.</p>
 field form the absolute Galois group. The natural action on the closure
 is linear over the base field.</p>
 <p>Exercise 1. Construct the natural representation.</p>
+<p>Solution. Regard a field automorphism over K as a K-linear map on the
+algebraic closure. It preserves addition. It fixes the embedded
+coefficients from K, so it commutes with scalar multiplication.
+Composition of automorphisms becomes composition of the corresponding
+linear maps and the identity becomes the identity map. The final
+statement evaluates the action on an embedded coefficient.</p>
 <pre class="lean"><code>def naturalAction (K : Type) [Field K] :
     Representation K (Field.absoluteGaloisGroup K) (AlgebraicClosure K) where
   toFun g := (show AlgebraicClosure K ≃ₐ[K] AlgebraicClosure K from g).toLinearMap
@@ -103,6 +110,11 @@ theorem fixes_base (K : Type) [Field K] (g : Field.absoluteGaloisGroup K) (a : K
 operator and group multiplication corresponds to composition. Inverse
 elements undo the action.</p>
 <p>Exercise 2. Verify these laws for an arbitrary representation.</p>
+<p>Solution. Apply the homomorphism law to the identity and then to a
+product. In the endomorphism ring, multiplication means composition with
+the rightmost map applied first. Thus the product of g inverse and g
+acts first by g and then by its inverse. Since their product is the
+identity, the original vector returns.</p>
 <pre class="lean"><code>variable {K G V : Type} [Field K] [Group G] [AddCommGroup V] [Module K V]
 
 theorem action_one (ρ : Representation K G V) (v : V) : ρ 1 v = v := by
@@ -121,6 +133,11 @@ theorem action_inverse (ρ : Representation K G V) (g : G) (v : V) :
 under addition and scalar multiplication follows from linearity of each
 operator.</p>
 <p>Exercise 3. Build the fixed submodule.</p>
+<p>Solution. Each linear operator fixes zero. If it fixes v and w, it
+sends v+w to v+w by additivity. If it fixes v, it also fixes every
+scalar multiple of v by linearity. The three arguments apply separately
+to every group element, giving a submodule whose membership condition is
+the required family of equalities.</p>
 <pre class="lean"><code>def fixedSpace (ρ : Representation K G V) : Submodule K V where
   carrier := {v | ∀ g, ρ g v = v}
   zero_mem&#39; := by intro g; simp
@@ -138,6 +155,11 @@ theorem fixed_iff (ρ : Representation K G V) (v : V) :
 entire vector space. It is a normal subgroup because it is the kernel of
 a homomorphism.</p>
 <p>Exercise 4. Characterize membership by testing vectors.</p>
+<p>Solution. Membership says that the operator attached to g equals the
+identity. Evaluating at any vector gives a fixed vector. Conversely, if
+all vectors are fixed, equality of linear maps follows by
+extensionality. Checking only one chosen vector generally determines a
+stabilizer, not the kernel.</p>
 <pre class="lean"><code>theorem kernel_iff (ρ : Representation K G V) (g : G) :
     g ∈ ρ.ker ↔ ∀ v, ρ g v = v := by
   change ρ g = 1 ↔ _
@@ -154,6 +176,11 @@ subgroup</h1>
 coset of an element. The quotient homomorphism is constructed by the
 universal property of the group quotient.</p>
 <p>Exercise 5. Define the descended representation and evaluate it.</p>
+<p>Solution. Send a coset represented by g to the operator attached to
+g. Multiplying g on the right by an element of N does not change this
+operator because every element of N acts trivially. The quotient lift
+uses exactly this kernel inclusion. Its value on the class of g is the
+original operator, so its value on v is the original action on v.</p>
 <pre class="lean"><code>def descend (ρ : Representation K G V) (N : Subgroup G) [N.Normal]
     (h : N ≤ ρ.ker) : Representation K (G ⧸ N) V :=
   QuotientGroup.lift N ρ h
@@ -165,6 +192,10 @@ theorem descend_mk (ρ : Representation K G V) (N : Subgroup G) [N.Normal]
 <p>Two descended representations agreeing on all coset representatives
 agree everywhere. Every quotient element has a representative.</p>
 <p>Exercise 6. Prove uniqueness.</p>
+<p>Solution. Fix a quotient element and choose a representative g. Both
+maps have the prescribed value at the class of g. Since every quotient
+element occurs this way, the maps agree at every input. Extensionality
+of homomorphisms gives equality of the descended representations.</p>
 <pre class="lean"><code>theorem descend_unique (ρ : Representation K G V) (N : Subgroup G) [N.Normal]
     (h : N ≤ ρ.ker) (σ : Representation K (G ⧸ N) V)
     (hs : ∀ g : G, σ (QuotientGroup.mk g) = ρ g) :
@@ -179,15 +210,13 @@ subgroup</h1>
 every vector. This is the algebraic condition used when studying inertia
 in arithmetic representations.</p>
 <p>Exercise 7. Derive the pointwise condition.</p>
+<p>Solution. Take any member of the subgroup. Its membership proof,
+followed by the inclusion into the kernel, gives the hypothesis of
+Exercise 4. Evaluate the resulting fixed-vector identity at the chosen
+vector. No choice of basis is involved.</p>
 <pre class="lean"><code>theorem subgroup_trivial (ρ : Representation K G V) (N : Subgroup G)
     (h : N ≤ ρ.ker) (g : N) (v : V) : ρ (g : G) v = v :=
   (kernel_iff ρ g).1 (h g.property) v</code></pre>
-<h1 id="scope">8. Scope</h1>
-<p>These statements concern algebraic representations. A Galois
-representation in arithmetic usually includes a topology on the
-coefficient field and continuity of the action. The ramification
-filtration and Frobenius operators require additional local field
-theory.</p>
 <h1 id="equality-of-operators-and-kernel-cosets">8. Equality of
 operators and kernel cosets</h1>
 <p>Two group elements act by the same operator precisely when their
@@ -195,7 +224,12 @@ relative element lies in the kernel. This identifies the information
 lost by the representation.</p>
 <p>Exercise 8. Prove the kernel-coset criterion.</p>
 <p>Solution. Apply the representation to the relative element. Its image
-is the inverse of the first operator times the second.</p>
+is the inverse of the first operator times the second. If the two
+operators are equal the product is the identity. In the opposite
+direction multiply the identity for the relative element on the left by
+the operator of g. The product in the group simplifies to h. In
+particular it is g inverse times h that occurs when comparing the left
+cosets of the kernel.</p>
 <pre class="lean"><code>theorem equal_action_iff (ρ : Representation K G V) (g h : G) :
     ρ g = ρ h ↔ g⁻¹*h ∈ ρ.ker := by
   constructor
@@ -221,8 +255,13 @@ evaluate the equality of operators in the other.</p>
     ext v
     exact he v
   · intro he v
-    rw [he]
-
-end T12</code></pre>
+    rw [he]</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>These statements concern algebraic representations. A Galois
+representation in arithmetic usually includes a topology on the
+coefficient field and continuity of the action. The ramification
+filtration and Frobenius operators require additional local field
+theory.</p>
+<pre class="lean"><code>end T12</code></pre>
 </body>
 </html>

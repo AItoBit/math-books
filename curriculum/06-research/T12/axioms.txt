@@ -1,5 +1,5 @@
 Checked declarations: 11
-Source SHA256: b35f4a89e3183a13632d2318e5eb5a49bea868201b1f444467e31f31df066d4d
+Source SHA256: b787642b8528568325ef9f5150894314dbcc39066e1463e9c06b5c677cce56ef
 'T12.fixes_base' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T12.action_one' depends on axioms: [propext, Quot.sound]
 'T12.action_mul' depends on axioms: [propext, Quot.sound]

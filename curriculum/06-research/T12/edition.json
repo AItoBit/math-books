@@ -2,13 +2,13 @@
   "code": "T12",
   "status": "draft",
   "target_pdf_pages": 450,
-  "pdf_pages": 10,
-  "chapters": 8,
-  "checked_declarations": 9,
+  "pdf_pages": 6,
+  "chapters": 10,
+  "checked_declarations": 11,
   "sha256": {
-    "T12.lean": "30f83635f9b4c734c6957a70cba107c9f62163343907976b664f8298a67e23fa",
-    "T12.pdf": "7d84f696e588631aea35dd06d621ad456214973fe3758e9618857755d37bb5b7",
-    "T12.epub": "f5ee04331a4bdfe57c82eba336d01880f1f4fbd70bcbba0e3244132a6bc0257d",
-    "T12.html": "7fb7da67401a5c4eb23406644afa175e5f6be86ba8a332e924cabdf77b72bb69"
+    "T12.lean": "b787642b8528568325ef9f5150894314dbcc39066e1463e9c06b5c677cce56ef",
+    "T12.pdf": "43a989bf0fba9683f851ad941199495061b8083b9dad0fcae00ea320eeff61b3",
+    "T12.epub": "67e90eebb9c45b7120c8b9a61cb1f2e18569c81fbf1fdab94bfc36889d47e1bd",
+    "T12.html": "ec90dec9bc3bee605cf1c78abff6923cd4aef5fb859aff515675d08dfe683c6e"
   }
 }

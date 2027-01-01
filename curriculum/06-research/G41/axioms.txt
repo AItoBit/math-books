@@ -1,5 +1,5 @@
-Checked declarations: 28
-Source SHA256: 6530983d9f78d2829f280b011c1f7e310b5038f2916b6fc1f01744fd741b86d2
+Checked declarations: 30
+Source SHA256: 29cbb1393865de0f4e72087f251fa7bba32437c351d894bc074d542563b5f270
 'G41.flat_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G41.flat_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G41.spherical_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -28,3 +28,5 @@ Source SHA256: 6530983d9f78d2829f280b011c1f7e310b5038f2916b6fc1f01744fd741b86d2
 'G41.model_zero_at' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G41.model_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G41.radius_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G41.wronskian_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G41.ratio_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]

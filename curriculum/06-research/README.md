@@ -46,7 +46,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N18 | [Nonlinear Dispersive and Wave Equations](N18/) | 450 | 12 | [PDF](N18/N18.pdf) | [EPUB](N18/N18.epub) | [Lean 4](N18/N18.lean) | [22](N18/axioms.txt) |
 | N21 | [Optimal Transport](N21/) | 400 | 48 | [PDF](N21/N21.pdf) | [EPUB](N21/N21.epub) | [Lean 4](N21/N21.lean) | [67](N21/axioms.txt) |
 | N30 | [Mathematical Fluid Dynamics](N30/) | 450 | 12 | [PDF](N30/N30.pdf) | [EPUB](N30/N30.epub) | [Lean 4](N30/N30.lean) | [19](N30/axioms.txt) |
-| N31 | [Kinetic Theory](N31/) | 400 | 12 | [PDF](N31/N31.pdf) | [EPUB](N31/N31.epub) | [Lean 4](N31/N31.lean) | [20](N31/axioms.txt) |
+| N31 | [Kinetic Theory](N31/) | 400 | 14 | [PDF](N31/N31.pdf) | [EPUB](N31/N31.epub) | [Lean 4](N31/N31.lean) | [59](N31/axioms.txt) |
 | N32 | [Nonlinear Elliptic and Parabolic Regularity](N32/) | 400 | 12 | [PDF](N32/N32.pdf) | [EPUB](N32/N32.epub) | [Lean 4](N32/N32.lean) | [21](N32/axioms.txt) |
 | N33 | [Free Boundary Problems](N33/) | 400 | 12 | [PDF](N33/N33.pdf) | [EPUB](N33/N33.epub) | [Lean 4](N33/N33.lean) | [23](N33/axioms.txt) |
 | N34 | [Minimal Surfaces and Min-Max Theory](N34/) | 400 | 12 | [PDF](N34/N34.pdf) | [EPUB](N34/N34.epub) | [Lean 4](N34/N34.lean) | [22](N34/axioms.txt) |
@@ -68,7 +68,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N50 | Pluripotential Theory and Complex Monge-Ampère Equations | 400 | — | — | — | — | — |
 | N51 | Amenability and Property (T) | 350 | — | — | — | — | — |
 | N52 | Harmonic Measure and Rectifiability | 400 | — | — | — | — | — |
-| G20 | [Geometric Flows](G20/) | 450 | 19 | [PDF](G20/G20.pdf) | [EPUB](G20/G20.epub) | [Lean 4](G20/G20.lean) | [34](G20/axioms.txt) |
+| G20 | [Geometric Flows](G20/) | 450 | 25 | [PDF](G20/G20.pdf) | [EPUB](G20/G20.epub) | [Lean 4](G20/G20.lean) | [44](G20/axioms.txt) |
 | G21 | Gauge Theory | 450 | — | — | — | — | — |
 | G22 | Birational Geometry | 400 | — | — | — | — | — |
 | G23 | Stacks and Moduli | 450 | — | — | — | — | — |
@@ -83,7 +83,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | G38 | Enumerative Geometry | 400 | — | — | — | — | — |
 | G39 | Tropical Geometry | 400 | — | — | — | — | — |
 | G40 | K-Stability | 400 | — | — | — | — | — |
-| G41 | [Comparison Geometry](G41/) | 450 | 16 | [PDF](G41/G41.pdf) | [EPUB](G41/G41.epub) | [Lean 4](G41/G41.lean) | [28](G41/axioms.txt) |
+| G41 | [Comparison Geometry](G41/) | 450 | 18 | [PDF](G41/G41.pdf) | [EPUB](G41/G41.epub) | [Lean 4](G41/G41.lean) | [30](G41/axioms.txt) |
 | G42 | [Asymptotic Convex Geometry](G42/) | 400 | 16 | [PDF](G42/G42.pdf) | [EPUB](G42/G42.epub) | [Lean 4](G42/G42.lean) | [27](G42/axioms.txt) |
 | G43 | [Set-Theoretic Topology](G43/) | 350 | 14 | [PDF](G43/G43.pdf) | [EPUB](G43/G43.epub) | [Lean 4](G43/G43.lean) | [27](G43/axioms.txt) |
 | G44 | [Minimal Surfaces and Scalar Curvature](G44/) | 400 | 12 | [PDF](G44/G44.pdf) | [EPUB](G44/G44.epub) | [Lean 4](G44/G44.lean) | [21](G44/axioms.txt) |

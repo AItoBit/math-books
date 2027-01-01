@@ -76,6 +76,14 @@ Stability of the step</a></li>
 midpoint step</a></li>
 <li><a href="#reading-a-certificate" id="toc-reading-a-certificate">17.
 Reading a certificate</a></li>
+<li><a href="#an-exact-heat-solution" id="toc-an-exact-heat-solution">18. An exact heat solution</a></li>
+<li><a href="#verifying-the-equation" id="toc-verifying-the-equation">19. Verifying the equation</a></li>
+<li><a href="#conservation-along-the-solution" id="toc-conservation-along-the-solution">20. Conservation along the
+solution</a></li>
+<li><a href="#energy-decay" id="toc-energy-decay">21. Energy
+decay</a></li>
+<li><a href="#restarting-the-heat-solution" id="toc-restarting-the-heat-solution">22. Restarting the heat
+solution</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Calculus.Deriv.Basic
@@ -85,6 +93,7 @@ import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Comp
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
@@ -366,7 +375,86 @@ developed.</p>
     (hb : 0 &lt; b) (hs : s &lt; t) (ht : t &lt; a/b) :
     curvature (scale a b s) &lt; curvature (scale a b t) := by
   exact curvature_increases _ _ (scale_positive a b t hb ht)
-    (scale_decreases a b s t hb hs)
+    (scale_decreases a b s t hb hs)</code></pre>
+<h1 id="an-exact-heat-solution">18. An exact heat solution</h1>
+<p>The two-point heat system can be solved by separating the conserved
+mean from the decaying difference. For initial values a and b, the first
+value is the mean plus half the initial difference multiplied by the
+exponential of minus twice time. The second value is obtained by
+exchanging the initial values.</p>
+<p>Exercise 18. Check the initial values.</p>
+<pre class="lean"><code>def heatU (a b t : ℝ) : ℝ := mean a b + (a-b)/2 * Real.exp (-2*t)
+
+theorem heat_initial (a b : ℝ) : heatU a b 0 = a := by
+  simp [heatU, mean]
+  ring
+
+theorem heat_initial_other (a b : ℝ) : heatU b a 0 = b := heat_initial b a</code></pre>
+<h1 id="verifying-the-equation">19. Verifying the equation</h1>
+<p>Differentiating the exponential factor gives minus twice the factor.
+The difference of the two values has precisely the same expression as
+the resulting derivative. This verifies the evolution equation for all
+real times.</p>
+<p>Exercise 19. Differentiate the exponential factor.</p>
+<pre class="lean"><code>theorem decay_deriv (t : ℝ) :
+    HasDerivAt (fun s =&gt; Real.exp (-2*s)) (Real.exp (-2*t)*(-2)) t := by
+  have hd := (Real.hasDerivAt_exp (-2*t)).comp t
+    ((hasDerivAt_id t).const_mul (-2 : ℝ))
+  convert hd using 1 &lt;;&gt; first | (funext x; rfl) | simp
+
+theorem heat_exact (a b t : ℝ) :
+    HasDerivAt (heatU a b) (heatU b a t - heatU a b t) t := by
+  have hd := (hasDerivAt_const t (mean a b)).add
+    ((decay_deriv t).const_mul ((a-b)/2))
+  convert hd using 1 &lt;;&gt; first | (funext x; rfl) |
+    (simp [heatU, mean] &lt;;&gt; ring)
+
+theorem heat_exact_other (a b t : ℝ) :
+    HasDerivAt (heatU b a) (heatU a b t - heatU b a t) t :=
+  heat_exact b a t</code></pre>
+<h1 id="conservation-along-the-solution">20. Conservation along the
+solution</h1>
+<p>The exponential terms cancel in the sum of the two values. The
+difference retains only the decaying part. These identities are useful
+for checking numerical simulations of the flow.</p>
+<p>Exercise 20. Recover the conserved sum.</p>
+<pre class="lean"><code>theorem heat_exact_sum (a b t : ℝ) :
+    heatU a b t + heatU b a t = a+b := by
+  unfold heatU mean
+  ring
+
+theorem heat_exact_difference (a b t : ℝ) :
+    heatU a b t - heatU b a t = (a-b)*Real.exp (-2*t) := by
+  unfold heatU mean
+  ring</code></pre>
+<h1 id="energy-decay">21. Energy decay</h1>
+<p>The squared difference is multiplied by the square of the exponential
+factor. For nonnegative time this factor is at most one. The identity
+gives an explicit bound on the loss of energy.</p>
+<p>Exercise 21. Establish the decay bound.</p>
+<pre class="lean"><code>theorem heat_exact_energy (a b t : ℝ) :
+    (heatU a b t - heatU b a t)^2 = (a-b)^2 * Real.exp (-2*t)^2 := by
+  rw [heat_exact_difference]
+  ring
+
+theorem heat_exact_energy_bound (a b t : ℝ) (ht : 0 ≤ t) :
+    (heatU a b t - heatU b a t)^2 ≤ (a-b)^2 := by
+  have he : Real.exp (-2*t) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+  have he&#39; : 0 ≤ Real.exp (-2*t) := le_of_lt (Real.exp_pos _)
+  have hs : Real.exp (-2*t)^2 ≤ 1 := by nlinarith
+  rw [heat_exact_energy]
+  simpa using mul_le_mul_of_nonneg_left hs (sq_nonneg (a-b))</code></pre>
+<h1 id="restarting-the-heat-solution">22. Restarting the heat
+solution</h1>
+<p>After evolving to time s, one can take the resulting pair as new
+initial data. The sum and difference identities show that the same
+exponential evolution resumes at the new origin.</p>
+<p>Exercise 22. Verify the restart identity.</p>
+<pre class="lean"><code>theorem heat_restart (a b s t : ℝ) :
+    heatU (heatU a b s) (heatU b a s) t = heatU a b (s+t) := by
+  unfold heatU mean
+  rw [show (-2 : ℝ)*(s+t) = -2*s + -2*t by ring, Real.exp_add]
+  ring
 
 end G20</code></pre>
 </body>

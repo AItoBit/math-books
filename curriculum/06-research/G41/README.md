@@ -2,7 +2,7 @@
 
 [PDF](G41.pdf) · [EPUB](G41.epub) · [Verso source](G41.lean) · [HTML](G41.html) · [Proof index](proofs.md)
 
-English research study draft with 14 chapters, 28 checked declarations and 16 PDF pages. A study draft on scalar Jacobi equations and comparison identities. The catalogue target is 450 pages. Independent review remains open.
+English research study draft with 16 chapters, 30 checked declarations and 18 PDF pages. A study draft on scalar Jacobi equations, Wronskians and interval comparison. The catalogue target is 450 pages. Independent review remains open.
 
 ## Rebuild
 

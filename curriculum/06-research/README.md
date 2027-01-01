@@ -135,7 +135,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | C36 | [Mathematics of Evolution](C36/) | 400 | 12 | [PDF](C36/C36.pdf) | [EPUB](C36/C36.epub) | [Lean 4](C36/C36.lean) | [21](C36/axioms.txt) |
 | C37 | [Reinforcement Learning](C37/) | 400 | 400 | [PDF](C37/C37.pdf) | [EPUB](C37/C37.epub) | [Lean 4](C37/C37.lean) | [260](C37/axioms.txt) |
 | C38 | [Quantum Computation](C38/) | 450 | 14 | [PDF](C38/C38.pdf) | [EPUB](C38/C38.epub) | [Lean 4](C38/C38.lean) | [31](C38/axioms.txt) |
-| C39 | [Quantum Many-Body Systems](C39/) | 400 | 12 | [PDF](C39/C39.pdf) | [EPUB](C39/C39.epub) | [Lean 4](C39/C39.lean) | [24](C39/axioms.txt) |
+| C39 | [Quantum Many-Body Systems](C39/) | 450 | 12 | [PDF](C39/C39.pdf) | [EPUB](C39/C39.epub) | [Lean 4](C39/C39.lean) | [24](C39/axioms.txt) |
 | C40 | Black Hole Stability | 450 | — | — | — | — | — |
 | C41 | [Mathematics of Materials](C41/) | 400 | 12 | [PDF](C41/C41.pdf) | [EPUB](C41/C41.epub) | [Lean 4](C41/C41.lean) | [24](C41/axioms.txt) |
 | C42 | [Electromagnetic Waves and Photonics](C42/) | 400 | 12 | [PDF](C42/C42.pdf) | [EPUB](C42/C42.epub) | [Lean 4](C42/C42.lean) | [27](C42/axioms.txt) |

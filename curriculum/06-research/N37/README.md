@@ -2,7 +2,7 @@
 
 [PDF](N37.pdf) · [EPUB](N37.epub) · [Verso source](N37.lean) · [HTML](N37.html) · [Proof index](proofs.md)
 
-English research study draft with 16 chapters, 21 checked declarations and 18 PDF pages. A study draft on cyclic modulation and pointwise Fourier limits. The catalogue target is 400 pages. The new chapters establish coordinatewise limit laws for shifts, sums, scaling and fixed modulations. Infinite-dimensional analysis and a broader exercise set remain pending. Independent review remains open.
+English research study draft with 18 chapters, 24 checked declarations and 20 PDF pages. The catalogue target is 400 pages. The draft covers finite cyclic Fourier limits and linearity. Euclidean time-frequency analysis and a broader exercise set remain pending.
 
 ## Rebuild
 

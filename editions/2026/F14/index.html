@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-01-01" />
+  <title>Tensor Products and Coherence</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<nav><a href="../index.html">All editions</a> · <a href="F14.pdf">PDF</a> · <a href="F14.epub">EPUB</a> · <a href="F14.lean">Lean source</a> · <a href="../../../MathBooks/Editions2026/F14/">Verso</a></nav>
+<header id="title-block-header">
+<h1 class="title">Tensor Products and Coherence</h1>
+<p class="date">2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#tensor-products-and-coherence"
+id="toc-tensor-products-and-coherence">Tensor Products and Coherence</a>
+<ul>
+<li><a href="#tensoring-arrows" id="toc-tensoring-arrows">1. Tensoring
+arrows</a></li>
+<li><a href="#the-pentagon" id="toc-the-pentagon">2. The
+pentagon</a></li>
+<li><a href="#the-unit-triangle" id="toc-the-unit-triangle">3. The unit
+triangle</a></li>
+<li><a href="#naturality-and-whiskering"
+id="toc-naturality-and-whiskering">4. Naturality and whiskering</a></li>
+<li><a href="#scope-and-further-study"
+id="toc-scope-and-further-study">Scope and further study</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="tensor-products-and-coherence">Tensor Products and
+Coherence</h1>
+<p>F14 · Monoidal Categories · AItoBit Mathematics Series · 2026 working
+edition</p>
+<p>This original English study edition follows selected ideas from
+Duc-Tam Nguyen, <em>Math 3.0, Volume F14: Monoidal Categories</em>,
+version 0.1.93. The explanations and examples in this edition have been
+rewritten and the scope is recorded below. The reference text and this
+adaptation are distributed under <a
+href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
+4.0</a>.</p>
+<p>The edition text is CC BY-NC-SA 4.0. Repository code is distributed
+under GPL-3.0; imported libraries retain their own licenses.</p>
+<p>The executable listings use Lean 4.36.0 and the repository’s pinned
+Mathlib. Read the mathematical statements first, then inspect their
+types and proofs. Imported results retain their original hypotheses. The
+edition is a working study text with selected formal results.</p>
+<pre class="lean"><code>import Mathlib.CategoryTheory.Monoidal.Category
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option warningAsError true
+open CategoryTheory
+open scoped MonoidalCategory</code></pre>
+<pre class="lean"><code>namespace EditionF14
+universe u v
+variable {C : Type u} [Category.{v} C] [MonoidalCategory C]</code></pre>
+<h2 id="tensoring-arrows">1. Tensoring arrows</h2>
+<p>A monoidal category has a tensor operation on objects and arrows.
+Tensoring two composites agrees with composing their tensor products.
+This interchange law lets independent operations on the two factors be
+grouped in either order. The formal statement uses the monoidal
+structure of Mathlib.</p>
+<pre class="lean"><code>theorem tensor_composition {A B D E F G : C}
+    (f : A ⟶ B) (g : B ⟶ D) (h : E ⟶ F) (k : F ⟶ G) :
+    (f ⊗ₘ h) ≫ (g ⊗ₘ k) = (f ≫ g) ⊗ₘ (h ≫ k) :=
+  MonoidalCategory.tensorHom_comp_tensorHom f h g k</code></pre>
+<h2 id="the-pentagon">2. The pentagon</h2>
+<p>Four factors admit several parenthesizations. The associator changes
+a triple from left grouping to right grouping. The pentagon equates two
+routes between the extreme groupings of four factors. Its equation
+compares arrows with the same source and target; the intermediate
+objects depend on the chosen route.</p>
+<pre class="lean"><code>theorem reassociation {A B D E : C} :
+    ((α_ A B D).hom ▷ E) ≫ (α_ A (B ⊗ D) E).hom ≫ (A ◁ (α_ B D E).hom) =
+      (α_ (A ⊗ B) D E).hom ≫ (α_ A B (D ⊗ E)).hom :=
+  MonoidalCategory.pentagon A B D E</code></pre>
+<h2 id="the-unit-triangle">3. The unit triangle</h2>
+<p>The tensor unit comes with left and right unitors. In a triple with
+the unit in the middle, removing the unit before or after reassociation
+gives the same arrow. The triangle law states this compatibility. The
+associator is an isomorphism and need not be definitional equality of
+objects.</p>
+<pre class="lean"><code>theorem unit_triangle (A B : C) :
+    (α_ A (𝟙_ C) B).hom ≫ (A ◁ (λ_ B).hom) = ((ρ_ A).hom ▷ B) :=
+  MonoidalCategory.triangle A B</code></pre>
+<h2 id="naturality-and-whiskering">4. Naturality and whiskering</h2>
+<p>The associator is natural in all three factors. Applying three arrows
+and then reassociating agrees with reassociating and then applying them
+in the new grouping. Whiskering tensors an arrow with an identity on one
+side and preserves composition. General coherence and braided or rigid
+structures require further results.</p>
+<pre class="lean"><code>theorem associator_square {A B D E F G : C}
+    (f : A ⟶ E) (g : B ⟶ F) (h : D ⟶ G) :
+    ((f ⊗ₘ g) ⊗ₘ h) ≫ (α_ E F G).hom =
+      (α_ A B D).hom ≫ (f ⊗ₘ (g ⊗ₘ h)) :=
+  MonoidalCategory.associator_naturality f g h
+theorem whisker_composition (A : C) {B D E : C} (f : B ⟶ D) (g : D ⟶ E) :
+    A ◁ (f ≫ g) = (A ◁ f) ≫ (A ◁ g) :=
+  MonoidalCategory.whiskerLeft_comp A f g
+end EditionF14</code></pre>
+<h2 id="scope-and-further-study">Scope and further study</h2>
+<p>The formal statements use Mathlib monoidal axioms and their
+consequences. General coherence, braidings, rigidity and Tannaka
+reconstruction are not proved here.</p>
+<p>For the reference text, see the attached Math 3.0 volume identified
+on the title page. The Lean source is the authoritative checked text for
+this edition.</p>
+</body>
+</html>

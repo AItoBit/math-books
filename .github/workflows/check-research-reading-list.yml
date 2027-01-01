@@ -1,0 +1,45 @@
+name: Check research reading list
+on:
+  push:
+    branches: [main, research-catalogue-validation]
+    paths:
+      - 'curriculum/06-research/**'
+      - 'MathBooks/Research/*.lean'
+      - 'tools/research_reader.py'
+      - 'tools/research_coverage.py'
+      - '.github/workflows/check-research-reading-list.yml'
+  pull_request:
+    paths:
+      - 'curriculum/06-research/**'
+      - 'MathBooks/Research/*.lean'
+      - 'tools/research_reader.py'
+      - 'tools/research_coverage.py'
+      - '.github/workflows/check-research-reading-list.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: |
+          python3 tools/research_coverage.py
+          python3 -m py_compile tools/research_reader.py tools/research_coverage.py
+          python3 - <<'PYTHON'
+          import sys
+          sys.path.insert(0, "tools")
+          import research_reader, research_coverage
+          from pathlib import Path
+          books = research_reader.catalogue(Path("."))
+          for book in books:
+              module = Path("MathBooks/Research") / (book["module"] + ".lean")
+              manuscript = research_reader.FOLDER / book["folder"] / (book["code"] + ".lean")
+              # Verso creates absent modules when staging the reader. A committed
+              # copy must be byte-identical to the source used by the publisher.
+              if module.exists() and module.read_bytes() != manuscript.read_bytes():
+                  raise SystemExit(f"Conflicting sources for {book['module']}: {module} and {manuscript}")
+          records = research_coverage.rows(Path("."), books)
+          assert len(records) == 120
+          assert all(r["book"] is not None for r in records)
+          print("Linked editions", len(records))
+          PYTHON

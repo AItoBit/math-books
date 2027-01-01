@@ -13,6 +13,39 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
 
 [order_children]
 "MathBooks" = [
+  "MathBooks.LinearAlgebraStudy2026",
+  "MathBooks.GroupsStudy2026",
+  "MathBooks.AdvancedLinearStudy2026",
+  "MathBooks.RingsStudy2026",
+  "MathBooks.GaloisStudy2026",
+  "MathBooks.ModulesStudy2026",
+  "MathBooks.CommutativeAlgebraStudy2026",
+  "MathBooks.RepresentationsStudy2026",
+  "MathBooks.LieStudy2026",
+  "MathBooks.HomologicalStudy2026",
+  "MathBooks.FiniteGroupsStudy2026",
+  "MathBooks.FiniteGroupsBook2026",
+  "MathBooks.ElementaryNumberStudy",
+  "MathBooks.AlgebraicNumberStudy",
+  "MathBooks.AnalyticNumberStudy",
+  "MathBooks.EllipticCurvesStudy",
+  "MathBooks.LocalFieldsStudy",
+  "MathBooks.RationalApproximation",
+  "MathBooks.ArithmeticTranscendence",
+  "MathBooks.DiophantineMethods",
+  "MathBooks.Graduate.G2",
+  "MathBooks.Graduate.G3",
+  "MathBooks.Graduate.G4",
+  "MathBooks.Graduate.G5",
+  "MathBooks.Graduate.G6",
+  "MathBooks.Graduate.G7",
+  "MathBooks.Graduate.G8",
+  "MathBooks.Graduate.G9",
+  "MathBooks.Graduate.G12",
+  "MathBooks.Graduate.G13",
+  "MathBooks.Graduate.G14",
+  "MathBooks.Graduate.G16",
+  "MathBooks.Graduate.G17",
   "MathBooks.Elementary.S1",
   "MathBooks.Research.F15",
   "MathBooks.Discrete",
@@ -34,6 +67,28 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.Verification",
   "MathBooks.Proofs",
   "MathBooks.UndergraduateLogic",
+  "MathBooks.ProbabilityFoundations",
+  "MathBooks.StatisticsFoundations",
+  "MathBooks.ProbabilityTheoryFoundations",
+  "MathBooks.StochasticProcessesFoundations",
+  "MathBooks.InformationTheory",
+  "MathBooks.StochasticCalculus",
+  "MathBooks.MathematicalStatistics",
+  "MathBooks.HighDimensionalProbability",
+  "MathBooks.CombinatoricsEdition",
+  "MathBooks.GraphTheoryEdition",
+  "MathBooks.ProbabilisticMethodEdition",
+  "MathBooks.CodingTheoryEdition",
+  "MathBooks.OlympiadCombinatoricsEdition",
+  "MathBooks.AlgorithmsStudy",
+  "MathBooks.NumericalError",
+  "MathBooks.NumericalLinearAlgebraCertificates",
+  "MathBooks.ConvexOptimization",
+  "MathBooks.DataAnalysis",
+  "MathBooks.SignalProcessing",
+  "MathBooks.ClassicalMechanics",
+  "MathBooks.Cryptography",
+  "MathBooks.CombinatorialOptimization",
   "MathBooks.Probability",
   "MathBooks.Topology",
   "MathBooks.Loops",
@@ -55,6 +110,9 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
   "MathBooks.ModelTheory",
   "MathBooks.ModelTheoryCourse",
   "MathBooks.Forcing",
+  "MathBooks.Studies.MeasureIntegrationCompanion",
+  "MathBooks.Studies.CalculusProofCompanion",
+  "MathBooks.Studies.MultivariableCalculusCompanion",
 ]
 
 [modules."MathBooks"]
@@ -185,3 +243,207 @@ title = "Logic"
 
 [modules."MathBooks.Elementary.S1"]
 title = "Numbers to 100 — Draft"
+
+[modules."MathBooks.NumericalError"]
+title = "Numerical Analysis — Algorithms and Certificates"
+
+[modules."MathBooks.NumericalLinearAlgebraCertificates"]
+title = "Numerical Linear Algebra — Computation and Error Certificates"
+
+[modules."MathBooks.ConvexOptimization"]
+title = "Optimization — Models, Algorithms, and Certificates"
+
+[modules."MathBooks.DataAnalysis"]
+title = "Data Analysis — Models, Losses, and Validation"
+
+[modules."MathBooks.SignalProcessing"]
+title = "Signal Processing — Discrete Models and Reconstruction"
+
+[modules."MathBooks.ClassicalMechanics"]
+title = "Classical Mechanics — Motion, Symmetry, and Hamiltonian Models"
+
+[modules."MathBooks.Cryptography"]
+title = "Cryptography — Correctness, Security Models, and Protocol Interfaces"
+
+[modules."MathBooks.CombinatorialOptimization"]
+title = "Combinatorial Optimization — Feasibility, Bounds, and Discrete Certificates"
+
+[modules."MathBooks.InformationTheory"]
+title = "Information Theory · Draft"
+
+[modules."MathBooks.StochasticCalculus"]
+title = "Stochastic Calculus · Draft"
+
+[modules."MathBooks.MathematicalStatistics"]
+title = "Mathematical Statistics · Draft"
+
+[modules."MathBooks.HighDimensionalProbability"]
+title = "High-Dimensional Probability · Draft"
+
+[modules."MathBooks.ProbabilityFoundations"]
+title = "Probability · Draft"
+
+[modules."MathBooks.StatisticsFoundations"]
+title = "Statistics · Draft"
+
+[modules."MathBooks.ProbabilityTheoryFoundations"]
+title = "Probability Theory · Draft"
+
+[modules."MathBooks.StochasticProcessesFoundations"]
+title = "Stochastic Processes · Draft"
+
+[modules."MathBooks.CombinatoricsEdition"]
+title = "Combinatorics — Undergraduate study edition"
+
+[modules."MathBooks.GraphTheoryEdition"]
+title = "Graph Theory — Undergraduate study edition"
+
+[modules."MathBooks.ProbabilisticMethodEdition"]
+title = "Probabilistic Method — Undergraduate study edition"
+
+[modules."MathBooks.CodingTheoryEdition"]
+title = "Coding Theory — Undergraduate study edition"
+
+[modules."MathBooks.OlympiadCombinatoricsEdition"]
+title = "Olympiad Combinatorics — Undergraduate study edition"
+
+[modules."MathBooks.AlgorithmsStudy"]
+title = "Algorithms — Undergraduate study edition"
+
+[modules."MathBooks.GroupsStudy2026"]
+title = "Groups — Study edition 2026"
+
+[modules."MathBooks.LinearAlgebraStudy2026"]
+title = "Linear algebra through checked problems"
+[modules."MathBooks.Graduate.G2"]
+title = "Classical Geometry · G2 study edition"
+
+[modules."MathBooks.Graduate.G3"]
+title = "Curves and Surfaces · G3 study edition"
+
+[modules."MathBooks.Graduate.G4"]
+title = "Manifolds · G4 study edition"
+
+[modules."MathBooks.Graduate.G5"]
+title = "Algebraic Topology · G5 study edition"
+
+[modules."MathBooks.Graduate.G6"]
+title = "Riemann Surfaces · G6 study edition"
+
+[modules."MathBooks.Graduate.G7"]
+title = "Algebraic Varieties · G7 study edition"
+
+[modules."MathBooks.Graduate.G8"]
+title = "Riemannian Geometry · G8 study edition"
+
+[modules."MathBooks.Graduate.G9"]
+title = "Differential Topology · G9 study edition"
+
+[modules."MathBooks.Graduate.G12"]
+title = "Lie Groups · G12 study edition"
+
+[modules."MathBooks.Graduate.G13"]
+title = "Schemes · G13 study edition"
+
+[modules."MathBooks.Graduate.G14"]
+title = "Cohomology of Schemes · G14 study edition"
+
+[modules."MathBooks.Graduate.G16"]
+title = "Symplectic Geometry · G16 study edition"
+
+[modules."MathBooks.Graduate.G17"]
+title = "Geometric Group Theory · G17 study edition"
+
+[modules."MathBooks.Studies.MeasureIntegrationCompanion"]
+title = "Measure and Integration · A proof companion"
+
+[modules."MathBooks.Studies.CalculusProofCompanion"]
+title = "Calculus · A proof companion"
+
+[modules."MathBooks.Studies.MultivariableCalculusCompanion"]
+title = "Multivariable Calculus · A proof companion"
+
+
+[modules."MathBooks.AdvancedLinearStudy2026"]
+title = "A2 · Advanced linear algebra — selective study edition"
+
+[modules."MathBooks.RingsStudy2026"]
+title = "A4 · Rings and quotients — selective study edition"
+
+[modules."MathBooks.GaloisStudy2026"]
+title = "A5 · Galois theory through fixed fields — selective study edition"
+
+[modules."MathBooks.ModulesStudy2026"]
+title = "A6 · Modules, maps and presentations — selective study edition"
+
+[modules."MathBooks.CommutativeAlgebraStudy2026"]
+title = "A7 · Ideals and radical membership — selective study edition"
+
+[modules."MathBooks.RepresentationsStudy2026"]
+title = "A8 · Representations of finite groups — selective study edition"
+
+[modules."MathBooks.LieStudy2026"]
+title = "A9 · Lie algebras and brackets — selective study edition"
+
+[modules."MathBooks.HomologicalStudy2026"]
+title = "A10 · Exact sequences and homology — selective study edition"
+
+[modules."MathBooks.FiniteGroupsStudy2026"]
+title = "A15 · Finite group theory · selected chapters — selective study edition"
+
+[modules."MathBooks.LinearAlgebraVectors2026"]
+title = "A1 · Vectors and systems — chapters 1–2 study draft"
+
+[modules."FormalAlgebra.A1"]
+title = "A1 · Linear algebra — formal edition"
+
+[modules."FormalAlgebra.A2"]
+title = "A2 · Advanced linear algebra — formal edition"
+
+[modules."FormalAlgebra.A3"]
+title = "A3 · Groups — formal edition"
+
+[modules."FormalAlgebra.A4"]
+title = "A4 · Rings — formal edition"
+
+[modules."FormalAlgebra.A5"]
+title = "A5 · Galois theory — formal edition"
+
+[modules."FormalAlgebra.A6"]
+title = "A6 · Modules — formal edition"
+
+[modules."FormalAlgebra.A7"]
+title = "A7 · Commutative algebra — formal edition"
+
+[modules."FormalAlgebra.A8"]
+title = "A8 · Representation theory — formal edition"
+
+[modules."FormalAlgebra.A9"]
+title = "A9 · Lie algebras — formal edition"
+
+[modules."FormalAlgebra.A10"]
+title = "A10 · Homological algebra — formal edition"
+
+[modules."FormalAlgebra.ExercisesA1"]
+title = "A1 · Worked exercises"
+
+[modules."FormalAlgebra.ExercisesA2"]
+title = "A2 · Worked exercises"
+
+[modules."FormalAlgebra.ExercisesA3"]
+title = "A3 · Worked exercises"
+
+[modules."FormalAlgebra.ExercisesA5"]
+title = "A5 · Worked exercises"
+
+[modules."FormalAlgebra.ExercisesA7"]
+title = "A7 · Worked exercises"
+
+[modules."FormalAlgebra.ExercisesA8"]
+title = "A8 · Worked exercises"
+
+[modules."FormalAlgebra.ExercisesA10"]
+title = "A10 · Worked exercises"
+
+[modules."MathBooks.FiniteGroupsBook2026"]
+title = "Finite Groups through Actions"

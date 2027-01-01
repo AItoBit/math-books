@@ -142,6 +142,11 @@ class ResearchTests(unittest.TestCase):
                                                    key=str.casefold))
                 expected = [s.strip("\n") for s in re.split(r"/-!.*?-/", full, flags=re.S) if s.strip()]
                 pages = [guide] + [guide / str(i+1) for i in range(len(book["chapters"]))]
+                if book["module"] == "C26":
+                    for j, name in [(0, "Correspondence"), (21, "UniformBlocks"), (22, "SketchRank"),
+                                    (22, "LeverageComposition"), (57, "ProbeThreshold")]:
+                        rendered = (pages[j] / "index.html").read_text(encoding="utf-8")
+                        self.assertIn(f'href="{research.SOURCE}C26/Lean/{name}.md"', rendered)
                 if book.get("companion"):
                     standalone = (guide / f"{code}.html").read_text(encoding="utf-8")
                     for j, page in enumerate(pages):

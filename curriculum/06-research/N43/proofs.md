@@ -1,0 +1,29 @@
+# N43 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| N43.orbit_zero | [L37](N43.lean#L37) |
+| N43.orbit_step | [L39](N43.lean#L39) |
+| N43.exercise_orbit | [L42](N43.lean#L42) |
+| N43.orbit_add | [L53](N43.lean#L53) |
+| N43.exercise_concat | [L61](N43.lean#L61) |
+| N43.orbit_multiple | [L75](N43.lean#L75) |
+| N43.exercise_period | [L83](N43.lean#L83) |
+| N43.orbit_shift | [L95](N43.lean#L95) |
+| N43.exercise_shift | [L100](N43.lean#L100) |
+| N43.orbit_progression | [L112](N43.lean#L112) |
+| N43.color_progression | [L116](N43.lean#L116) |
+| N43.exercise_progression | [L121](N43.lean#L121) |
+| N43.late_return | [L133](N43.lean#L133) |
+| N43.exercise_late | [L141](N43.lean#L141) |
+| N43.return_set | [L153](N43.lean#L153) |
+| N43.exercise_set | [L159](N43.lean#L159) |
+| N43.multiple_periodic | [L172](N43.lean#L172) |
+| N43.exercise_multiple | [L176](N43.lean#L176) |
+| N43.advance_equal | [L188](N43.lean#L188) |
+| N43.exercise_advance | [L192](N43.lean#L192) |
+| N43.swap_periodic | [L204](N43.lean#L204) |
+| N43.exercise_swap_many | [L207](N43.lean#L207) |
+| N43.observation_return | [L221](N43.lean#L221) |
+| N43.exercise_observation | [L226](N43.lean#L226) |
+| N43.exercise_recurrence | [L240](N43.lean#L240) |

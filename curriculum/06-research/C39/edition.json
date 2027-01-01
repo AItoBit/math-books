@@ -1,0 +1,14 @@
+{
+  "code": "C39",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 24,
+  "sha256": {
+    "C39.lean": "1b474244f17995b2188a12f4e1848d11448c9ac82522f033ccbe5ce22102b59d",
+    "C39.pdf": "4e6f796678da7dbbd7b5fbb7d74ebfa9856954582343d93f9ee5acc0831ff9e6",
+    "C39.epub": "5f3cadcb8d9dbb03a8e2e65f5fde82b1774371c97bc6ea55e7e640e3bbecf470",
+    "C39.html": "1649690ccc8863471026b35c530b039358d8e7c821e05f86176e202aa5dfe6b2"
+  }
+}

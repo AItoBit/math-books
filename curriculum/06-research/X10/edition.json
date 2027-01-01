@@ -1,0 +1,14 @@
+{
+  "code": "X10",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 4,
+  "chapters": 2,
+  "checked_declarations": 7,
+  "sha256": {
+    "X10.lean": "18a28b3325dadfaf65a5a92eaaa53e79123eb993c420cdcc3c18462bf4036882",
+    "X10.pdf": "d5c68806fff86163ae43ef1a7c5ddcd9485d2fb5590f075f3e43552a035ddf7d",
+    "X10.epub": "7b25cccbf81943b838f7376070090d3e595c1d31962d8b739e9d5ec32dda2f3d",
+    "X10.html": "a90b2b3bdbf4ab4985e36edf67af71e0612c42e27b5d58ea657cec98211006d1"
+  }
+}

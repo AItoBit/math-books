@@ -6,7 +6,7 @@
 
 Editorial proposal · [Graduate](../)
 
-Related topic · [P7 · Mathematical Statistics](../../../05-graduate/probability-and-statistics/P7/)
+Related topic · [P7 · Mathematical Statistics](../../../04-undergraduate/probability-and-statistics/P7/)
 
 [Background reading](https://arxiv.org/abs/2602.06297)
 

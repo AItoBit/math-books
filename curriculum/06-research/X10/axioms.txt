@@ -1,0 +1,9 @@
+Checked declarations: 7
+Source SHA256: 18a28b3325dadfaf65a5a92eaaa53e79123eb993c420cdcc3c18462bf4036882
+'X10.scale_zero' depends on axioms: [propext]
+'X10.scale_add' depends on axioms: [propext]
+'X10.scale_positive' depends on axioms: [propext]
+'X10.scale_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X10.height_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X10.scale_iterate' depends on axioms: [propext]
+'X10.scale_successor' depends on axioms: [propext]

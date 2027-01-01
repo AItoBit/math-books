@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Classification of C*-Algebras</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Classification of C*-Algebras</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#classification-of-c-algebras" id="toc-classification-of-c-algebras">Classification of
+C⋆-Algebras</a></li>
+<li><a href="#star-projections" id="toc-star-projections">1. Star
+projections</a></li>
+<li><a href="#complementary-projections" id="toc-complementary-projections">2. Complementary projections</a></li>
+<li><a href="#orthogonal-sums" id="toc-orthogonal-sums">3. Orthogonal
+sums</a></li>
+<li><a href="#norms-of-projections" id="toc-norms-of-projections">4.
+Norms of projections</a></li>
+<li><a href="#characters" id="toc-characters">5. Characters</a></li>
+<li><a href="#separation-by-characters" id="toc-separation-by-characters">6. Separation by characters</a></li>
+<li><a href="#recovering-continuous-functions" id="toc-recovering-continuous-functions">7. Recovering continuous
+functions</a></li>
+<li><a href="#norm-and-spectrum" id="toc-norm-and-spectrum">8. Norm and
+spectrum</a></li>
+<li><a href="#the-involution" id="toc-the-involution">9. The
+involution</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+<li><a href="#norm-preservation" id="toc-norm-preservation">11. Norm
+preservation</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Analysis.CStarAlgebra.GelfandDuality
+import Mathlib.Analysis.CStarAlgebra.Basic
+import Mathlib.Algebra.Star.StarProjection
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+open WeakDual
+
+noncomputable section
+namespace N44</code></pre>
+<h1 id="classification-of-c-algebras">Classification of C⋆-Algebras</h1>
+<p>A study edition on commutative algebras and projections, 2026</p>
+<p>A commutative unital complex C⋆-algebra can be recovered from
+continuous functions on its character space. Gelfand duality provides
+this classification. The general noncommutative classification problem
+requires additional invariants and hypotheses and remains outside this
+draft.</p>
+<h1 id="star-projections">1. Star projections</h1>
+<p>A projection in a star ring is an idempotent that is also
+self-adjoint. We use Mathlib’s star-projection predicate and extract the
+two equations separately.</p>
+<p>Exercise 1. Recover both equations.</p>
+<pre class="lean"><code>variable {A : Type} [Ring A] [StarRing A]
+
+theorem projection_equations (p : A) (hp : IsStarProjection p) :
+    p*p = p ∧ star p = p :=
+  ⟨hp.isIdempotentElem, hp.isSelfAdjoint⟩</code></pre>
+<h1 id="complementary-projections">2. Complementary projections</h1>
+<p>The complement of a projection is again a projection. The products in
+either order vanish, even when the ring is not commutative.</p>
+<p>Exercise 2. Prove the complement and orthogonality identities.</p>
+<pre class="lean"><code>theorem complement (p : A) (hp : IsStarProjection p) :
+    IsStarProjection (1-p) ∧ p*(1-p)=0 ∧ (1-p)*p=0 :=
+  ⟨hp.one_sub, hp.mul_one_sub_self, hp.one_sub_mul_self⟩</code></pre>
+<h1 id="orthogonal-sums">3. Orthogonal sums</h1>
+<p>Two star projections with product zero have a star projection as
+their sum. The adjoint equation also implies the product in the reverse
+order is zero.</p>
+<p>Exercise 3. Verify orthogonality in both orders.</p>
+<pre class="lean"><code>theorem reverse_orthogonal (p q : A) (hp : IsStarProjection p)
+    (hq : IsStarProjection q) (h : p*q=0) : q*p=0 := by
+  have hs := congrArg star h
+  have hp&#39; : star p = p := hp.isSelfAdjoint
+  have hq&#39; : star q = q := hq.isSelfAdjoint
+  simpa [star_mul, hp&#39;, hq&#39;] using hs
+
+theorem projection_sum (p q : A) (hp : IsStarProjection p)
+    (hq : IsStarProjection q) (h : p*q=0) : IsStarProjection (p+q) :=
+  hp.add hq h</code></pre>
+<h1 id="norms-of-projections">4. Norms of projections</h1>
+<p>In a C⋆-ring the norm of an element squared equals the norm of its
+adjoint times itself. Applying this identity to a nonzero projection
+gives norm one.</p>
+<p>Exercise 4. Solve the resulting scalar equation.</p>
+<pre class="lean"><code>theorem projection_norm {B : Type} [NormedRing B] [StarRing B] [CStarRing B]
+    (p : B) (hp : IsStarProjection p) (h0 : p ≠ 0) : ‖p‖ = 1 := by
+  have hs : star p = p := hp.isSelfAdjoint
+  have hi : p*p = p := hp.isIdempotentElem
+  have h : ‖p‖ * ‖p‖ = ‖p‖ := by
+    calc
+      _ = ‖star p * p‖ := CStarRing.norm_star_mul_self.symm
+      _ = ‖p‖ := by rw [hs, hi]
+  have hz : ‖p‖ ≠ 0 := norm_ne_zero_iff.mpr h0
+  have ht : ‖p‖ * (‖p‖-1) = 0 := by nlinarith
+  rcases mul_eq_zero.mp ht with h&#39; | h&#39;
+  · exact (hz h&#39;).elim
+  · linarith</code></pre>
+<h1 id="characters">5. Characters</h1>
+<p>A character of a commutative unital complex C⋆-algebra is represented
+in Mathlib by a point of its character space. The Gelfand transform
+evaluates an element at each character. The resulting function is
+continuous.</p>
+<p>Exercise 5. State injectivity of the transform.</p>
+<pre class="lean"><code>variable {B : Type} [CommCStarAlgebra B]
+
+theorem gelfand_injective : Function.Injective (gelfandTransform ℂ B) :=
+  (gelfandTransform_bijective B).1</code></pre>
+<h1 id="separation-by-characters">6. Separation by characters</h1>
+<p>Injectivity says that two elements agreeing at every character are
+equal. This gives a concrete test for equality in the commutative
+algebra.</p>
+<p>Exercise 6. Prove separation.</p>
+<pre class="lean"><code>theorem characters_separate (a b : B)
+    (h : ∀ φ : characterSpace ℂ B, φ a = φ b) : a=b := by
+  apply gelfand_injective
+  apply ContinuousMap.ext
+  intro φ
+  exact h φ</code></pre>
+<h1 id="recovering-continuous-functions">7. Recovering continuous
+functions</h1>
+<p>Surjectivity of the Gelfand transform gives an element for every
+continuous function on the character space. Together with separation
+this yields uniqueness of the element.</p>
+<p>Exercise 7. Prove existence and uniqueness.</p>
+<pre class="lean"><code>theorem gelfand_representation (f : C(characterSpace ℂ B, ℂ)) :
+    ∃! a : B, gelfandTransform ℂ B a = f := by
+  obtain ⟨a, ha⟩ := (gelfandTransform_bijective B).2 f
+  refine ⟨a, ha, ?_⟩
+  intro b hb
+  exact gelfand_injective (hb.trans ha.symm)</code></pre>
+<h1 id="norm-and-spectrum">8. Norm and spectrum</h1>
+<p>The representation preserves distances and spectra. These properties
+explain why the continuous function model retains the norm and spectral
+information of the original algebra.</p>
+<p>Exercise 8. Derive the distance identity.</p>
+<pre class="lean"><code>theorem gelfand_distance (a b : B) :
+    dist (gelfandTransform ℂ B a) (gelfandTransform ℂ B b) = dist a b :=
+  (gelfandTransform_isometry B).dist_eq a b
+
+theorem gelfand_spectrum (a : B) :
+    spectrum ℂ (gelfandTransform ℂ B a) = spectrum ℂ a :=
+  spectrum.gelfandTransform_eq a</code></pre>
+<h1 id="the-involution">9. The involution</h1>
+<p>The transform also preserves the star operation. In particular
+self-adjoint elements give self-adjoint continuous functions.</p>
+<p>Exercise 9. Verify preservation of self-adjointness.</p>
+<pre class="lean"><code>theorem gelfand_selfadjoint (a : B) (ha : IsSelfAdjoint a) :
+    IsSelfAdjoint (gelfandTransform ℂ B a) := by
+  change star (gelfandTransform ℂ B a) = gelfandTransform ℂ B a
+  rw [← gelfandTransform_map_star]
+  have h : star a = a := ha
+  rw [h]</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>The Gelfand results used in this edition are supplied by Mathlib’s
+commutative C⋆-algebra development. A classification of general simple
+or noncommutative C⋆-algebras requires additional material on ideals,
+traces and invariants.</p>
+<h1 id="norm-preservation">11. Norm preservation</h1>
+<p>The Gelfand transform preserves distance. Taking the second point to
+be zero gives preservation of the norm.</p>
+<p>Exercise 11. Deduce the norm identity from the distance identity.</p>
+<pre class="lean"><code>theorem gelfand_norm (a : B) : ‖gelfandTransform ℂ B a‖ = ‖a‖ := by
+  simpa using gelfand_distance a 0
+
+end N44</code></pre>
+</body>
+</html>

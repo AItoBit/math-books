@@ -1,0 +1,14 @@
+{
+  "code": "D21",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 14,
+  "chapters": 11,
+  "checked_declarations": 22,
+  "sha256": {
+    "D21.lean": "8930265fd62428f7de4d3c1634520d1c716bf176f873d48e358f8459dbe3a256",
+    "D21.pdf": "1480f104948c8ee84219fa975cd6b67909fb4867fe34d94415292433ff6fe906",
+    "D21.epub": "362fb5f621961446c200f9ca161bef1bdbaaa5276b1a1fb2fbec6ee794b9e4f3",
+    "D21.html": "e6a9ba9562e50594fa8cfd429d348d4e6da47d157f542e2056082ecc06ceff70"
+  }
+}

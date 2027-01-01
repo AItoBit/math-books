@@ -27,6 +27,7 @@ The project checks 501 [book declarations](../C26.lean) and 1277 public companio
 | 44 | [Validation](C26Lab/Validation.lean) | How does the concentration of energy affect the probe count? |
 | 45 | [Stopping](C26Lab/Stopping.lean) | How does choosing a certificate from many alter the risk bound? |
 | 46–48, 58 | [Trace](C26Lab/Trace.lean), [Probes](C26Lab/Probes.lean), [Formalization](C26Lab/Formalization.lean) | What is identifiable from quadratic measurements and how variable is a sign estimate? |
+| 57 | [Threshold](ProbeThreshold.lean), [Risk](ProbeRisk.lean), [worked example](ProbeThreshold.md) | How does an integer certificate bound the number of failed sign experiments? |
 
 Chapters 46–48 motivate the finite sign experiment. The supplement constructs the full sign ensemble by coordinate flips, uses permutation cancellation to prove orthogonality of distinct pair characters, and proves unbiasedness, an exact variance identity and a tail estimate. Entries are integral, with an arbitrary diagonal and a duplicate-free list of strictly upper-triangular pairs. The imported example checks the Chapter 58 census in four dimensions. Analytic concentration theorems and floating-point error models remain separate mathematical inputs.
 
@@ -56,7 +57,9 @@ In [CoreSketch.tilted](C26Lab/CoreSketch.lean), the expression for a pure outsid
 
 ## Verify
 
-Keep this directory next to the book source. Run `lake exe cache get Mathlib.Probability.Distributions.Gaussian.Multivariate Mathlib.Probability.StrongLaw Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar Mathlib.Analysis.InnerProductSpace.Rayleigh Mathlib.Analysis.InnerProductSpace.Positive Mathlib.Analysis.Normed.Module.Normalize Mathlib.Tactic.FunProp Mathlib.Analysis.SpecialFunctions.Integrals.Basic` and then `python verify.py` here with Python 3.10 or newer. The script rebuilds the modules, checks the order of the statements, arguments and inline proofs, and compares both fresh axiom reports with the recorded dependencies. It checks the names in the comparison table. Reading the mathematical statements is still necessary to assess coverage. Use `python verify.py --write` to regenerate the audit files after a reviewed change to the companion sources.
+Run `python3 verify.py --index-only` for the structural check. Use `python3 verify.py --probes` to include the Chapter 57 proofs and check each reported name and axiom. Both modes are narrower than the full check below.
+
+Keep this directory next to the book source. Run `lake exe cache get Mathlib.Probability.Distributions.Gaussian.Multivariate Mathlib.Probability.StrongLaw Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar Mathlib.Analysis.InnerProductSpace.Rayleigh Mathlib.Analysis.InnerProductSpace.Positive Mathlib.Analysis.Normed.Module.Normalize Mathlib.Tactic.FunProp Mathlib.Analysis.SpecialFunctions.Integrals.Basic` and then `python verify.py` here with Python 3.10 or newer. The script rebuilds the modules, checks the order of the statements, arguments and inline proofs, and compares both fresh axiom reports with the recorded dependencies. It also checks the names and dependencies of the standalone results linked from the comparison table. It checks the names in the comparison table. Reading the mathematical statements is still necessary to assess coverage. Use `python verify.py --write` to regenerate the audit files after a reviewed change to the companion sources.
 
 To inspect the Lean reports directly, run the following commands.
 
@@ -92,3 +95,15 @@ example :
 The supplemental report lists public theorems in source order. The dependencies of private helpers are included transitively. The audit checks for the standard Lean axioms and detects unfinished proofs through their dependencies. All statements must be read with their actual hypotheses.
 
 The matrix Chernoff proof uses the attributed [Golden–Thompson support modules](../ATLAS/README.md). Lake builds them from the book directory, and the book audit checks their axiom dependencies through the real transfer theorem.
+
+## Finite uniform blocks
+
+[Chapter 21 finite-word supplement](UniformBlocks.md) · [Lean source](C26UniformBlocks.lean) · [Verification](check_uniform_blocks.py)
+
+[Shared evidence supplement](C26SharedEvidence.lean) checks constant medians and the four sign-pair deflation variance in Exercises 48.4 and 49.2.
+
+[C26DeflationCensus.lean](C26DeflationCensus.lean) · Checks Exercises 58.3 and 58.4.
+
+[Normalization supplement](C26Normalization.lean) · Eight-ticket isotropy and Rayleigh bias in Exercise 53.2.
+
+[Moment certificates](C26MomentCertificates.lean) · Two-coordinate spectral masses and the one-node obstruction in 53.4.

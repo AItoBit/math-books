@@ -1,0 +1,14 @@
+{
+  "code": "N44",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 13,
+  "chapters": 11,
+  "checked_declarations": 12,
+  "sha256": {
+    "N44.lean": "0469c3134516ef356b85675b0fe76f72d6ad78738b12c38c98b237c8e35f1491",
+    "N44.pdf": "4556455a5b1446951174834c133ba61f965ccbdc8762957268bddfbd419ffe8e",
+    "N44.epub": "07310779ac8b1215ec45c1db3e91f8190f329319c5b9694e314e924876f39b9f",
+    "N44.html": "3ca472ede99b2fd5de82d382de759fc80942642caeaff3db498eacbc1743f828"
+  }
+}

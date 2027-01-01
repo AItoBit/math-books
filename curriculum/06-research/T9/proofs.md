@@ -1,0 +1,30 @@
+# T9 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| T9.keep_spec | [L35](T9.lean#L35) |
+| T9.exercise_keep | [L38](T9.lean#L38) |
+| T9.exercise_sieve | [L53](T9.lean#L53) |
+| T9.sieve_membership | [L55](T9.lean#L55) |
+| T9.survivor_not_multiple | [L74](T9.lean#L74) |
+| T9.exercise_removed | [L82](T9.lean#L82) |
+| T9.survivor_of_tests | [L93](T9.lean#L93) |
+| T9.exercise_survivor | [L97](T9.lean#L97) |
+| T9.sieve_same_members | [L110](T9.lean#L110) |
+| T9.exercise_order | [L120](T9.lean#L120) |
+| T9.trials_spec | [L133](T9.lean#L133) |
+| T9.exercise_trials | [L136](T9.lean#L136) |
+| T9.two_prime | [L150](T9.lean#L150) |
+| T9.exercise_composite | [L157](T9.lean#L157) |
+| T9.prime_iff_survives | [L171](T9.lean#L171) |
+| T9.exercise_five | [L187](T9.lean#L187) |
+| T9.divisor_obstruction | [L197](T9.lean#L197) |
+| T9.exercise_nine | [L202](T9.lean#L202) |
+| T9.primes_below_spec | [L221](T9.lean#L221) |
+| T9.exercise_primes | [L225](T9.lean#L225) |
+| T9.filter_bound | [L236](T9.lean#L236) |
+| T9.sieve_bound | [L242](T9.lean#L242) |
+| T9.exercise_bound | [L248](T9.lean#L248) |
+| T9.duplicate_test | [L259](T9.lean#L259) |
+| T9.exercise_duplicate | [L264](T9.lean#L264) |
+| T9.listed_prime | [L279](T9.lean#L279) |

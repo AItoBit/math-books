@@ -1,0 +1,29 @@
+Checked declarations: 27
+Source SHA256: 24f4c44aede16ca49461dfbb62057924a3a9d3178ddf036ff6368d526854de8e
+'G43.sub_refl' does not depend on any axioms
+'G43.sub_trans' does not depend on any axioms
+'G43.exercise_refl' does not depend on any axioms
+'G43.member_union' does not depend on any axioms
+'G43.exercise_union' does not depend on any axioms
+'G43.exercise_discrete' does not depend on any axioms
+'G43.interior_open' does not depend on any axioms
+'G43.interior_sub' does not depend on any axioms
+'G43.sub_interior' does not depend on any axioms
+'G43.exercise_interior' does not depend on any axioms
+'G43.interior_mono' does not depend on any axioms
+'G43.open_sub_interior' does not depend on any axioms
+'G43.interior_idem' depends on axioms: [propext, Quot.sound]
+'G43.exercise_open' depends on axioms: [propext, Quot.sound]
+'G43.continuous_id' does not depend on any axioms
+'G43.exercise_id' does not depend on any axioms
+'G43.continuous_comp' does not depend on any axioms
+'G43.exercise_comp' does not depend on any axioms
+'G43.continuous_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G43.exercise_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G43.finer_trans' does not depend on any axioms
+'G43.finer_identity' does not depend on any axioms
+'G43.discrete_finer' does not depend on any axioms
+'G43.subspace_inclusion' depends on axioms: [propext]
+'G43.exercise_subspace' depends on axioms: [propext]
+'G43.continuous_restrict' depends on axioms: [propext]
+'G43.exercise_restrict_id' depends on axioms: [propext]

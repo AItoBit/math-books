@@ -1,0 +1,23 @@
+Checked declarations: 21
+Source SHA256: 2af6cf552df2e95aa020acc25cd086ea2f4f8a8466508263bcacaa7ee31a9ad9
+'D17.sub_refl' does not depend on any axioms
+'D17.exercise_sub' does not depend on any axioms
+'D17.sub_trans' does not depend on any axioms
+'D17.sub_mem' depends on axioms: [propext]
+'D17.filter_sub' depends on axioms: [propext]
+'D17.exercise_filter' does not depend on any axioms
+'D17.filter_sizes' depends on axioms: [propext, Quot.sound]
+'D17.exercise_sizes' does not depend on any axioms
+'D17.empty_hom' does not depend on any axioms
+'D17.singleton_hom' depends on axioms: [propext, Quot.sound]
+'D17.witness_lift' does not depend on any axioms
+'D17.witness_zero' does not depend on any axioms
+'D17.witness_extend' depends on axioms: [propext]
+'D17.pow_two_pos' depends on axioms: [propext, Quot.sound]
+'D17.exercise_power' does not depend on any axioms
+'D17.ramsey' depends on axioms: [propext, Quot.sound]
+'D17.exercise_bound' does not depend on any axioms
+'D17.constant_hom' does not depend on any axioms
+'D17.constant_witness' does not depend on any axioms
+'D17.exercise_ramsey' depends on axioms: [propext, Quot.sound]
+'D17.witness_length' does not depend on any axioms

@@ -1,0 +1,14 @@
+{
+  "code": "A31",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 8,
+  "sha256": {
+    "A31.lean": "10aa4609e149a709669513e571f167f5a1c8c171d813c97541aeea46cb8e2600",
+    "A31.pdf": "404cb9ceb7a6f25939983854d122a5536b4d3cd890f4b2f61e9115da8b54bbb2",
+    "A31.epub": "373678ef0fff772ed9791a258cf81937330269934b05872809b2f35d496b2a4a",
+    "A31.html": "1b86f8f5a6d96812baef239333ca7890704feee758196ea247b7b92da1013ea7"
+  }
+}

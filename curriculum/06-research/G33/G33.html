@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Diffeomorphism Groups</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Diffeomorphism Groups</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#diffeomorphism-groups" id="toc-diffeomorphism-groups">Diffeomorphism Groups</a></li>
+<li><a href="#smooth-equivalences" id="toc-smooth-equivalences">1.
+Smooth equivalences</a></li>
+<li><a href="#composition" id="toc-composition">2. Composition</a></li>
+<li><a href="#cancellation" id="toc-cancellation">3.
+Cancellation</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Analysis.Calculus.ContDiff.Comp
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+noncomputable section
+namespace G33</code></pre>
+<h1 id="diffeomorphism-groups">Diffeomorphism Groups</h1>
+<p>A study edition on smooth bijections of the line, 2026</p>
+<p>A diffeomorphism is a smooth bijection whose inverse is smooth.
+Composition and inversion preserve this property. The real line provides
+a concrete setting for the basic constructions. Infinite-dimensional
+group structures require further analysis.</p>
+<h1 id="smooth-equivalences">1. Smooth equivalences</h1>
+<p>An equivalence of the real line carries both a forward and a backward
+function. We require both to be infinitely differentiable.</p>
+<p>Exercise 1. Construct the identity and inverse.</p>
+<pre class="lean"><code>structure SmoothEquiv where
+  equiv : ℝ ≃ ℝ
+  smooth : ContDiff ℝ ⊤ equiv
+  smooth_inv : ContDiff ℝ ⊤ equiv.symm
+
+def identity : SmoothEquiv where
+  equiv := Equiv.refl ℝ
+  smooth := contDiff_id
+  smooth_inv := contDiff_id
+
+def inverse (f : SmoothEquiv) : SmoothEquiv where
+  equiv := f.equiv.symm
+  smooth := f.smooth_inv
+  smooth_inv := f.smooth</code></pre>
+<h1 id="composition">2. Composition</h1>
+<p>The composite of smooth maps is smooth. The inverse of a composite
+reverses the order of the factors.</p>
+<p>Exercise 2. Construct the composite equivalence.</p>
+<pre class="lean"><code>def thenApply (f g : SmoothEquiv) : SmoothEquiv where
+  equiv := f.equiv.trans g.equiv
+  smooth := g.smooth.comp f.smooth
+  smooth_inv := f.smooth_inv.comp g.smooth_inv
+
+theorem inverse_apply (f : SmoothEquiv) (x : ℝ) :
+    (inverse f).equiv (f.equiv x) = x :=
+  f.equiv.symm_apply_apply x
+
+theorem apply_inverse (f : SmoothEquiv) (x : ℝ) :
+    f.equiv ((inverse f).equiv x) = x :=
+  f.equiv.apply_symm_apply x
+
+theorem composition_apply (f g : SmoothEquiv) (x : ℝ) :
+    (thenApply f g).equiv x = g.equiv (f.equiv x) := rfl
+
+theorem associative (f g h : SmoothEquiv) (x : ℝ) :
+    (thenApply (thenApply f g) h).equiv x =
+      (thenApply f (thenApply g h)).equiv x := rfl</code></pre>
+<h1 id="cancellation">3. Cancellation</h1>
+<p>A smooth equivalence can be cancelled from an equality of values
+because its underlying equivalence is injective.</p>
+<p>Exercise 3. Prove cancellation.</p>
+<pre class="lean"><code>theorem cancel (f : SmoothEquiv) {x y : ℝ}
+    (h : f.equiv x = f.equiv y) : x = y :=
+  f.equiv.injective h
+
+theorem reverse_composition (f g : SmoothEquiv) (x : ℝ) :
+    (inverse (thenApply f g)).equiv x =
+      (thenApply (inverse g) (inverse f)).equiv x := rfl</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>The constructions give the group laws pointwise on the line. The
+topology and Lie algebra of a diffeomorphism group on a manifold require
+a separate treatment.</p>
+<pre class="lean"><code>end G33</code></pre>
+</body>
+</html>

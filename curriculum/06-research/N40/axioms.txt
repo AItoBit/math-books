@@ -1,0 +1,24 @@
+Checked declarations: 22
+Source SHA256: beff6e66af14e642ddfd02feaa5c8381e4e21838792c560b26b331fa911169a4
+'N40.fiber_self' does not depend on any axioms
+'N40.exercise_fiber' does not depend on any axioms
+'N40.fiber_unique' does not depend on any axioms
+'N40.exercise_identified' does not depend on any axioms
+'N40.left_inverse_identified' does not depend on any axioms
+'N40.exercise_recover' does not depend on any axioms
+'N40.recover_doubled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N40.forward_identified' depends on axioms: [propext, Quot.sound]
+'N40.exercise_forward' does not depend on any axioms
+'N40.shift_invisible' depends on axioms: [propext, Quot.sound]
+'N40.observe_not_identified' depends on axioms: [propext, Quot.sound]
+'N40.exercise_invisible' does not depend on any axioms
+'N40.combined_identified' does not depend on any axioms
+'N40.exercise_combined' does not depend on any axioms
+'N40.error_symm' depends on axioms: [propext, Quot.sound]
+'N40.exercise_error' does not depend on any axioms
+'N40.double_injective' depends on axioms: [propext, Quot.sound]
+'N40.equal_recovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N40.exercise_double' depends on axioms: [propext, Quot.sound]
+'N40.generated_consistent' does not depend on any axioms
+'N40.exercise_consistent' does not depend on any axioms
+'N40.consistent_unique' does not depend on any axioms

@@ -1,0 +1,9 @@
+Checked declarations: 7
+Source SHA256: 21264e7816ac69030397fd855b3e2c15e84c7cd58c9dd3743618b635b4faab37
+'A27.boundary_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A27.complex_of_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A27.exact_iff_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A27.exact_surjective_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A27.exact_injective_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A27.cycle_transport' depends on axioms: [propext, Quot.sound]
+'A27.boundary_transport' depends on axioms: [propext, Classical.choice, Quot.sound]

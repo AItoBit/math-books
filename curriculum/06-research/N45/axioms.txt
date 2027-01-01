@@ -1,0 +1,12 @@
+Checked declarations: 10
+Source SHA256: b709ebf8c54e085f3cb88d7641bbae8998301c3c881bb85481fabcfe6286e7b0
+'N45.mem_commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N45.commutant_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N45.double_commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N45.triple_commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N45.abelian_le_commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N45.commutant_eq_of_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N45.projection_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N45.idempotent_membership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N45.maximal_abelian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N45.commutant_inclusion_symm' depends on axioms: [propext, Classical.choice, Quot.sound]

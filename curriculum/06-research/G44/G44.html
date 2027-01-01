@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Minimal Surfaces and Scalar Curvature</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Minimal Surfaces and Scalar Curvature</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#minimal-surfaces-and-scalar-curvature" id="toc-minimal-surfaces-and-scalar-curvature">Minimal Surfaces and
+Scalar Curvature</a></li>
+<li><a href="#combinatorial-counts" id="toc-combinatorial-counts">1.
+Combinatorial counts</a></li>
+<li><a href="#incidence-counting" id="toc-incidence-counting">2.
+Incidence counting</a></li>
+<li><a href="#euler-characteristic-in-vertex-form" id="toc-euler-characteristic-in-vertex-form">3. Euler characteristic in
+vertex form</a></li>
+<li><a href="#degree-data" id="toc-degree-data">4. Degree data</a></li>
+<li><a href="#total-defect" id="toc-total-defect">5. Total
+defect</a></li>
+<li><a href="#the-combinatorial-gauss-bonnet-identity" id="toc-the-combinatorial-gauss-bonnet-identity">6. The combinatorial
+Gauss-Bonnet identity</a></li>
+<li><a href="#adding-degree-data" id="toc-adding-degree-data">7. Adding
+degree data</a></li>
+<li><a href="#uniform-degrees" id="toc-uniform-degrees">8. Uniform
+degrees</a></li>
+<li><a href="#a-numerical-consistency-condition" id="toc-a-numerical-consistency-condition">9. A numerical consistency
+condition</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+import Lean
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace G44</code></pre>
+<h1 id="minimal-surfaces-and-scalar-curvature">Minimal Surfaces and
+Scalar Curvature</h1>
+<p>Research study draft · 2026</p>
+<p>A triangulated closed surface has three edge incidences per face and
+two face incidences per edge. Euler characteristic then determines the
+total angle defect in an equilateral combinatorial model. Smooth scalar
+curvature and variational minimal surface theory require further
+development.</p>
+<h1 id="combinatorial-counts">1. Combinatorial counts</h1>
+<p>A triangulation is summarized by its numbers of vertices, edges and
+faces. We use integer arithmetic so that Euler characteristic can be
+negative.</p>
+<p>Exercise 1. Compute the Euler characteristic of a tetrahedron.</p>
+<pre class="lean"><code>structure Counts where
+  vertices : Int
+  edges : Int
+  faces : Int
+def chi (t : Counts) : Int := t.vertices - t.edges + t.faces
+def tetra : Counts := ⟨4,6,4⟩
+theorem exercise_tetra : chi tetra = 2 := by decide</code></pre>
+<h1 id="incidence-counting">2. Incidence counting</h1>
+<p>For a closed triangulation, counting edge-face incidences by faces
+gives three per face and by edges gives two per edge. We record this
+equality as a hypothesis on the counts.</p>
+<p>Exercise 2. Verify the tetrahedron incidence count.</p>
+<pre class="lean"><code>def ClosedIncidence (t : Counts) : Prop := 3*t.faces = 2*t.edges
+theorem tetra_incidence : ClosedIncidence tetra := by
+  unfold ClosedIncidence tetra
+  decide
+theorem exercise_incidence (t : Counts) (h : ClosedIncidence t) :
+    3*t.faces = 2*t.edges := h</code></pre>
+<h1 id="euler-characteristic-in-vertex-form">3. Euler characteristic in
+vertex form</h1>
+<p>Substituting the incidence identity eliminates the face count from
+six times the Euler characteristic.</p>
+<p>Exercise 3. Derive the vertex-edge form.</p>
+<pre class="lean"><code>theorem chi_vertex (t : Counts) (h : ClosedIncidence t) :
+    6*chi t = 6*t.vertices - 2*t.edges := by
+  unfold ClosedIncidence at h
+  simp [chi]
+  omega
+theorem exercise_chi : 6*chi tetra = 6*tetra.vertices - 2*tetra.edges :=
+  chi_vertex _ tetra_incidence</code></pre>
+<h1 id="degree-data">4. Degree data</h1>
+<p>Vertex degrees count edge endpoints. Their sum is twice the number of
+edges. A degree list gives a convenient finite representation of this
+data.</p>
+<p>Exercise 4. Sum a list of degrees.</p>
+<pre class="lean"><code>def sum : List Int → Int
+  | [] =&gt; 0
+  | x :: xs =&gt; x + sum xs
+def defect (d : Int) : Int := 6-d
+def defects : List Int → Int
+  | [] =&gt; 0
+  | x :: xs =&gt; defect x + defects xs
+theorem exercise_degrees : sum [3,3,3,3] = 12 := by decide</code></pre>
+<h1 id="total-defect">5. Total defect</h1>
+<p>For an equilateral triangular mesh, six triangles meet flatly at an
+interior vertex. The combinatorial defect is six minus the vertex
+degree.</p>
+<p>Exercise 5. Compute the total defect of four degree-three
+vertices.</p>
+<pre class="lean"><code>theorem defect_sum (ds : List Int) : defects ds = 6*(ds.length : Int) - sum ds := by
+  induction ds with
+  | nil =&gt; rfl
+  | cons d ds ih =&gt;
+    simp only [defects, defect, ih, sum, List.length_cons]
+    have e : ((ds.length + 1 : Nat) : Int) = (ds.length : Int)+1 := rfl
+    rw [e]
+    omega
+theorem exercise_defect : defects [3,3,3,3] = 12 := by decide</code></pre>
+<h1 id="the-combinatorial-gauss-bonnet-identity">6. The combinatorial
+Gauss-Bonnet identity</h1>
+<p>When the degree sum equals twice the edge count, the total defect is
+six times the Euler characteristic.</p>
+<p>Exercise 6. Apply both incidence hypotheses.</p>
+<pre class="lean"><code>theorem gauss_bonnet (t : Counts) (ds : List Int)
+    (hc : ClosedIncidence t) (hv : (ds.length : Int) = t.vertices)
+    (hd : sum ds = 2*t.edges) : defects ds = 6*chi t := by
+  rw [defect_sum, hv, hd, chi_vertex t hc]
+theorem exercise_gauss : defects [3,3,3,3] = 6*chi tetra := by
+  decide</code></pre>
+<h1 id="adding-degree-data">7. Adding degree data</h1>
+<p>Concatenating degree lists adds the sums of both degrees and defects.
+This is useful for decomposing a mesh into pieces before accounting for
+their shared boundaries.</p>
+<p>Exercise 7. Combine two degree lists.</p>
+<pre class="lean"><code>theorem sum_append (a b : List Int) : sum (a ++ b) = sum a + sum b := by
+  induction a with
+  | nil =&gt; simp [sum]
+  | cons x xs ih =&gt;
+    simp only [List.cons_append, sum, ih]
+    omega
+theorem defects_append (a b : List Int) : defects (a ++ b) = defects a + defects b := by
+  induction a with
+  | nil =&gt; simp [defects]
+  | cons x xs ih =&gt;
+    simp only [List.cons_append, defects, ih]
+    omega
+theorem exercise_join : defects ([3,3] ++ [3,3]) = 12 := by decide</code></pre>
+<h1 id="uniform-degrees">8. Uniform degrees</h1>
+<p>A regular degree pattern has the same defect at each vertex. The
+resulting formula can test candidate meshes.</p>
+<p>Exercise 8. Compute the defect of a flat degree-six vertex.</p>
+<pre class="lean"><code>theorem flat_defect : defect 6 = 0 := by decide
+theorem degree_five : defect 5 = 1 := by decide
+theorem degree_seven : defect 7 = -1 := by decide
+theorem defect_sign (d : Int) (h : d ≤ 6) : 0 ≤ defect d := by
+  unfold defect
+  omega
+theorem exercise_sign : 0 ≤ defect 4 := defect_sign _ (by decide)</code></pre>
+<h1 id="a-numerical-consistency-condition">9. A numerical consistency
+condition</h1>
+<p>The total defect of a spherical triangulation is twelve under the
+incidence hypotheses. This constrains possible degree sequences.</p>
+<p>Exercise 9. Derive the defect for Euler characteristic two.</p>
+<pre class="lean"><code>theorem sphere_defect (t : Counts) (ds : List Int)
+    (hc : ClosedIncidence t) (hv : (ds.length : Int) = t.vertices)
+    (hd : sum ds = 2*t.edges) (hs : chi t = 2) : defects ds = 12 := by
+  rw [gauss_bonnet t ds hc hv hd, hs]
+  rfl
+theorem exercise_sphere : defects [3,3,3,3] = 12 := exercise_defect</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>This identity is combinatorial. A smooth surface has curvature and
+area, and the smooth Gauss-Bonnet theorem requires geometric hypotheses.
+Minimality introduces an additional variational problem.</p>
+<p>Exercise 10. Recover the tetrahedral total from Euler
+characteristic.</p>
+<pre class="lean"><code>theorem exercise_euler (t : Counts) (ds : List Int)
+    (hc : ClosedIncidence t) (hv : (ds.length : Int) = t.vertices)
+    (hd : sum ds = 2*t.edges) : defects ds = 6*chi t :=
+  gauss_bonnet _ _ hc hv hd
+
+end G44</code></pre>
+</body>
+</html>

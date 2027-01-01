@@ -1,0 +1,61 @@
+Checked declarations: 59
+Source SHA256: e0aee2bc36dfee734a816754a6c0e0ae1dd90747ab1f1df44c14ac759afa0610
+'N31.exercise_speed' does not depend on any axioms
+'N31.collide_twice' does not depend on any axioms
+'N31.exercise_collision' does not depend on any axioms
+'N31.momentum_collision' depends on axioms: [propext]
+'N31.exercise_momentum' depends on axioms: [propext]
+'N31.energy_collision' depends on axioms: [propext, Quot.sound]
+'N31.exercise_energy' does not depend on any axioms
+'N31.speed_invariant' depends on axioms: [propext, Quot.sound]
+'N31.horizontal_invariant' depends on axioms: [propext]
+'N31.exercise_vertical' depends on axioms: [propext]
+'N31.invariant_const' does not depend on any axioms
+'N31.invariant_add' depends on axioms: [propext, Quot.sound]
+'N31.exercise_sum_invariant' depends on axioms: [propext, Quot.sound]
+'N31.exercise_aggregate' does not depend on any axioms
+'N31.aggregate_append' depends on axioms: [propext, Quot.sound]
+'N31.collision_total' depends on axioms: [propext, Quot.sound]
+'N31.collision_in_context' depends on axioms: [propext, Quot.sound]
+'N31.exercise_pair' does not depend on any axioms
+'N31.two_collisions' depends on axioms: [propext, Quot.sound]
+'N31.exercise_population_energy' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.energy_collision' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.energy_nonneg' depends on axioms: [propext]
+'N31.CollisionStudy.sumX_append' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.sumY_append' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.sumE_append' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.head_twice' depends on axioms: [propext]
+'N31.CollisionStudy.head_sumX' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.head_sumY' depends on axioms: [propext]
+'N31.CollisionStudy.head_sumE' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.steps_sumX' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.steps_sumY' depends on axioms: [propext]
+'N31.CollisionStudy.steps_sumE' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.head_length' depends on axioms: [propext]
+'N31.CollisionStudy.steps_length' depends on axioms: [propext]
+'N31.CollisionStudy.sumE_nonneg' depends on axioms: [propext]
+'N31.CollisionStudy.pairEnergy_nonneg' depends on axioms: [propext]
+'N31.CollisionStudy.moment_head' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.moment_steps' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.distinct_populations' does not depend on any axioms
+'N31.CollisionStudy.same_x' does not depend on any axioms
+'N31.CollisionStudy.same_y' does not depend on any axioms
+'N31.CollisionStudy.same_energy' does not depend on any axioms
+'N31.CollisionStudy.local_sumX' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.local_sumY' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.local_sumE' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.energy_member_le' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.x_square_le_energy' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.y_square_le_energy' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.x_square_le_population' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.head_countX' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.head_countY' depends on axioms: [propext]
+'N31.CollisionStudy.steps_countX' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.steps_countY' depends on axioms: [propext]
+'N31.CollisionStudy.countX_le_length' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.countY_le_length' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.countX_append' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.countY_append' depends on axioms: [propext, Quot.sound]
+'N31.CollisionStudy.example_countX' does not depend on any axioms
+'N31.CollisionStudy.example_countY' depends on axioms: [propext, Quot.sound]

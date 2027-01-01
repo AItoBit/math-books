@@ -1,0 +1,67 @@
+{
+  "G2": {
+    "title": "Classical Geometry",
+    "path": "library/04-undergraduate/geometry-and-topology/G2",
+    "module": "MathBooks/Graduate/G2"
+  },
+  "G3": {
+    "title": "Curves and Surfaces",
+    "path": "library/04-undergraduate/geometry-and-topology/G3",
+    "module": "MathBooks/Graduate/G3"
+  },
+  "G4": {
+    "title": "Manifolds",
+    "path": "library/04-undergraduate/geometry-and-topology/G4",
+    "module": "MathBooks/Graduate/G4"
+  },
+  "G5": {
+    "title": "Algebraic Topology",
+    "path": "library/04-undergraduate/geometry-and-topology/G5",
+    "module": "MathBooks/Graduate/G5"
+  },
+  "G6": {
+    "title": "Riemann Surfaces",
+    "path": "library/04-undergraduate/geometry-and-topology/G6",
+    "module": "MathBooks/Graduate/G6"
+  },
+  "G7": {
+    "title": "Algebraic Varieties",
+    "path": "library/04-undergraduate/geometry-and-topology/G7",
+    "module": "MathBooks/Graduate/G7"
+  },
+  "G8": {
+    "title": "Riemannian Geometry",
+    "path": "library/05-graduate/geometry-and-topology/G8",
+    "module": "MathBooks/Graduate/G8"
+  },
+  "G9": {
+    "title": "Differential Topology",
+    "path": "library/05-graduate/geometry-and-topology/G9",
+    "module": "MathBooks/Graduate/G9"
+  },
+  "G12": {
+    "title": "Lie Groups",
+    "path": "library/05-graduate/geometry-and-topology/G12",
+    "module": "MathBooks/Graduate/G12"
+  },
+  "G13": {
+    "title": "Schemes",
+    "path": "library/05-graduate/geometry-and-topology/G13",
+    "module": "MathBooks/Graduate/G13"
+  },
+  "G14": {
+    "title": "Cohomology of Schemes",
+    "path": "library/05-graduate/geometry-and-topology/G14",
+    "module": "MathBooks/Graduate/G14"
+  },
+  "G16": {
+    "title": "Symplectic Geometry",
+    "path": "library/05-graduate/geometry-and-topology/G16",
+    "module": "MathBooks/Graduate/G16"
+  },
+  "G17": {
+    "title": "Geometric Group Theory",
+    "path": "library/05-graduate/geometry-and-topology/G17",
+    "module": "MathBooks/Graduate/G17"
+  }
+}

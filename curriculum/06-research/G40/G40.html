@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>K-Stability</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">K-Stability</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#k-stability" id="toc-k-stability">K-Stability</a></li>
+<li><a href="#numerical-data" id="toc-numerical-data">1. Numerical
+data</a></li>
+<li><a href="#vanishing" id="toc-vanishing">2. Vanishing</a></li>
+<li><a href="#changing-the-weight" id="toc-changing-the-weight">3.
+Changing the weight</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Algebra.Field.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace G40</code></pre>
+<h1 id="k-stability">K-Stability</h1>
+<p>A study edition on numerical invariants, 2026</p>
+<p>K-stability tests degenerations of a polarized variety using
+numerical invariants. A common convention for the leading Futaki
+expression compares coefficients of Hilbert and weight polynomials. Here
+we study that rational expression and its sign under a positive leading
+coefficient. Geometric test configurations require further
+development.</p>
+<pre class="lean"><code>variable {K : Type*} [Field K]</code></pre>
+<h1 id="numerical-data">1. Numerical data</h1>
+<p>The coefficients a₀ and a₁ come from the Hilbert polynomial. The
+coefficients b₀ and b₁ come from the weight polynomial. We work with a
+positive a₀ and use one explicit sign convention.</p>
+<p>Exercise 1. Clear the denominator in the invariant.</p>
+<pre class="lean"><code>structure Data (K : Type*) where
+  a₀ : K
+  a₁ : K
+  b₀ : K
+  b₁ : K
+
+def futaki (d : Data K) : K := (d.b₀*d.a₁ - d.b₁*d.a₀) / d.a₀
+
+theorem futaki_numerator (d : Data K) (h : d.a₀ ≠ 0) :
+    futaki d * d.a₀ = d.b₀*d.a₁ - d.b₁*d.a₀ := by
+  exact div_mul_cancel₀ _ h
+
+section
+
+variable [LinearOrder K] [IsStrictOrderedRing K]
+
+theorem futaki_sign (d : Data K) (h : 0 &lt; d.a₀) :
+    0 &lt; futaki d ↔ 0 &lt; d.b₀*d.a₁ - d.b₁*d.a₀ := by
+  unfold futaki
+  exact div_pos_iff_of_pos_right h
+
+theorem futaki_nonneg (d : Data K) (h : 0 &lt; d.a₀) :
+    0 ≤ futaki d ↔ 0 ≤ d.b₀*d.a₁ - d.b₁*d.a₀ := by
+  constructor
+  · intro hh
+    have ht := mul_nonneg hh (le_of_lt h)
+    rw [futaki_numerator d (ne_of_gt h)] at ht
+    exact ht
+  · intro hh
+    exact div_nonneg hh (le_of_lt h)
+
+end</code></pre>
+<h1 id="vanishing">2. Vanishing</h1>
+<p>A zero invariant means the two coefficient pairs are proportional
+when the leading Hilbert coefficient is nonzero.</p>
+<p>Exercise 2. Express vanishing as an equality of products.</p>
+<pre class="lean"><code>theorem futaki_zero (d : Data K) (h : d.a₀ ≠ 0) :
+    futaki d = 0 ↔ d.b₀*d.a₁ = d.b₁*d.a₀ := by
+  unfold futaki
+  rw [div_eq_zero_iff, sub_eq_zero]
+  simp [h]
+
+theorem proportional_zero (d : Data K) (c : K)
+    (h₀ : d.b₀ = c*d.a₀) (h₁ : d.b₁ = c*d.a₁) (ha : d.a₀ ≠ 0) :
+    futaki d = 0 := by
+  apply (futaki_zero d ha).2
+  rw [h₀, h₁]
+  ring</code></pre>
+<h1 id="changing-the-weight">3. Changing the weight</h1>
+<p>Adding a scalar multiple of the Hilbert coefficients to the weight
+coefficients leaves the expression unchanged. Multiplying all weights by
+a scalar multiplies the invariant by that scalar.</p>
+<p>Exercise 3. Verify both transformation rules.</p>
+<pre class="lean"><code>def twist (d : Data K) (c : K) : Data K :=
+  ⟨d.a₀, d.a₁, d.b₀+c*d.a₀, d.b₁+c*d.a₁⟩
+
+def rescale (d : Data K) (c : K) : Data K :=
+  ⟨d.a₀, d.a₁, c*d.b₀, c*d.b₁⟩
+
+theorem futaki_twist (d : Data K) (c : K) :
+    futaki (twist d c) = futaki d := by
+  unfold futaki twist
+  dsimp
+  congr 1
+  ring
+
+theorem futaki_rescale (d : Data K) (c : K) :
+    futaki (rescale d c) = c * futaki d := by
+  unfold futaki rescale
+  dsimp
+  rw [← mul_div_assoc]
+  congr 1
+  ring</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>These calculations establish numerical invariance under the specified
+coefficient changes. Defining K-stability also requires the admissible
+test configurations and a choice of polarization. Those constructions
+remain to be developed.</p>
+<pre class="lean"><code>end G40</code></pre>
+</body>
+</html>

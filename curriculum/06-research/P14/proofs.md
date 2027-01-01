@@ -1,0 +1,35 @@
+# P14 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| P14.exercise_sum | [L38](P14.lean#L38) |
+| P14.sum_congr | [L40](P14.lean#L40) |
+| P14.sum_add | [L60](P14.lean#L60) |
+| P14.exercise_add | [L68](P14.lean#L68) |
+| P14.sum_mul_left | [L78](P14.lean#L78) |
+| P14.sum_mul_right | [L84](P14.lean#L84) |
+| P14.exercise_factor | [L90](P14.lean#L90) |
+| P14.sum_zero | [L101](P14.lean#L101) |
+| P14.sum_swap | [L106](P14.lean#L106) |
+| P14.exercise_swap | [L119](P14.lean#L119) |
+| P14.exercise_swap_kernel | [L139](P14.lean#L139) |
+| P14.mass_push | [L152](P14.lean#L152) |
+| P14.exercise_mass | [L165](P14.lean#L165) |
+| P14.mass_evolve | [L184](P14.lean#L184) |
+| P14.exercise_evolve | [L194](P14.lean#L194) |
+| P14.stationary_constant | [L208](P14.lean#L208) |
+| P14.exercise_stationary | [L220](P14.lean#L220) |
+| P14.equal_rows | [L234](P14.lean#L234) |
+| P14.equal_step | [L238](P14.lean#L238) |
+| P14.exercise_equal | [L242](P14.lean#L242) |
+| P14.gap_symm | [L257](P14.lean#L257) |
+| P14.gap_zero | [L261](P14.lean#L261) |
+| P14.gap_triangle | [L265](P14.lean#L265) |
+| P14.exercise_gap | [L269](P14.lean#L269) |
+| P14.distance_symm | [L284](P14.lean#L284) |
+| P14.sum_le | [L291](P14.lean#L291) |
+| P14.distance_triangle | [L304](P14.lean#L304) |
+| P14.exercise_distance | [L312](P14.lean#L312) |
+| P14.identical_rows | [L327](P14.lean#L327) |
+| P14.exercise_identical | [L337](P14.lean#L337) |
+| P14.same_mass_same_output | [L353](P14.lean#L353) |

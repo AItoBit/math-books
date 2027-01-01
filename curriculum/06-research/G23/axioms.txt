@@ -1,0 +1,11 @@
+Checked declarations: 9
+Source SHA256: 32155e6005a27b60ff8daa962cf181d777351a9b931b3f255882915d430e03c3
+'G23.iso_refl' depends on axioms: [propext]
+'G23.iso_symm' depends on axioms: [propext]
+'G23.iso_trans' does not depend on any axioms
+'G23.fixes_conjugate' depends on axioms: [propext]
+'G23.fixes_one' depends on axioms: [propext]
+'G23.fixes_mul' does not depend on any axioms
+'G23.fixes_inv' depends on axioms: [propext]
+'G23.iso_map' does not depend on any axioms
+'G23.fixes_map' does not depend on any axioms

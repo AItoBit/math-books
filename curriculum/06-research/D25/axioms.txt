@@ -1,0 +1,28 @@
+Checked declarations: 26
+Source SHA256: bace28a8361e47ee7c8a3f23debc176057bd5f6e844c9ecd549b577474a726a8
+'D25.accepts_append' depends on axioms: [propext]
+'D25.accepts_bound' depends on axioms: [propext, Quot.sound]
+'D25.exercise_count' does not depend on any axioms
+'D25.accepts_map' depends on axioms: [propext]
+'D25.exercise_map' does not depend on any axioms
+'D25.accepts_partition' depends on axioms: [propext, Quot.sound]
+'D25.exercise_partition' does not depend on any axioms
+'D25.accepts_mono' depends on axioms: [propext, Quot.sound]
+'D25.exercise_strict' depends on axioms: [propext]
+'D25.pair_count' depends on axioms: [propext]
+'D25.exercise_pair' does not depend on any axioms
+'D25.repeated_power' depends on axioms: [propext]
+'D25.exercise_repeat' does not depend on any axioms
+'D25.repeat_bound' depends on axioms: [propext]
+'D25.exercise_soundness' depends on axioms: [propext]
+'D25.repeat_complete' depends on axioms: [propext]
+'D25.exercise_complete' does not depend on any axioms
+'D25.budget_bound' depends on axioms: [propext, Quot.sound]
+'D25.exercise_budget' does not depend on any axioms
+'D25.observe_agree' depends on axioms: [propext]
+'D25.exercise_observe' depends on axioms: [propext]
+'D25.decision_agree' depends on axioms: [propext]
+'D25.always_accept' depends on axioms: [propext]
+'D25.always_reject' depends on axioms: [propext]
+'D25.gap_separates' does not depend on any axioms
+'D25.exercise_gap' does not depend on any axioms

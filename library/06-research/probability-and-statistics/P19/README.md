@@ -8,7 +8,7 @@
 
 ## Prerequisites
 
-- [P5 · Information Theory](../../../05-graduate/probability-and-statistics/P5/)
+- [P5 · Information Theory](../../../04-undergraduate/probability-and-statistics/P5/)
 - [D5 · Coding Theory](../../../04-undergraduate/discrete-mathematics/D5/)
 
 This is a planned topic. No published book is linked yet.

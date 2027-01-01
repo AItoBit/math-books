@@ -1,0 +1,14 @@
+{
+  "code": "C25",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 14,
+  "chapters": 12,
+  "checked_declarations": 27,
+  "sha256": {
+    "C25.lean": "56bd7bdc15a3b67ac70ab5c7c29d7b1bc614edb11571368bde2c66029bda8106",
+    "C25.pdf": "460bb1b7834bd9c5130fd05813c6dd75ca9d47417e8605836836118cf28d95c7",
+    "C25.epub": "6852facb66b4e1df672fb557a7df7f309a25e9db31f290e607a18e36ba9cd81c",
+    "C25.html": "c5a0b107c3d8a7405f37b700b97f2e7422b53e822df5fe5df34f94dbdf0b52f5"
+  }
+}

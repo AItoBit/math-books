@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Multivariable Calculus</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<nav aria-label="Edition formats"><a href="MultivariableCalculus.pdf">PDF</a> · <a href="MultivariableCalculus.epub">EPUB</a> · <a href="MultivariableCalculusCompanion.lean">Lean source</a> · <a href="../../MathBooks/Studies/MultivariableCalculusCompanion/">Verso</a> · <a href="../../read/curriculum/?level=undergraduate">Curriculum</a></nav>
+<header id="title-block-header">
+<h1 class="title">Multivariable Calculus</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#multivariable-calculus"
+id="toc-multivariable-calculus">Multivariable Calculus</a>
+<ul>
+<li><a href="#a-proof-companion" id="toc-a-proof-companion">A proof
+companion</a></li>
+</ul></li>
+<li><a href="#squared-distance" id="toc-squared-distance">Squared
+distance</a></li>
+<li><a href="#the-origin" id="toc-the-origin">The origin</a></li>
+<li><a href="#differentiating-a-product"
+id="toc-differentiating-a-product">Differentiating a product</a></li>
+<li><a href="#differentiating-squared-distance"
+id="toc-differentiating-squared-distance">Differentiating squared
+distance</a></li>
+<li><a href="#straight-paths" id="toc-straight-paths">Straight
+paths</a></li>
+<li><a href="#distance-along-a-straight-path"
+id="toc-distance-along-a-straight-path">Distance along a straight
+path</a></li>
+<li><a href="#exact-expansion" id="toc-exact-expansion">Exact
+expansion</a></li>
+<li><a href="#products-along-a-path"
+id="toc-products-along-a-path">Products along a path</a></li>
+<li><a href="#a-bound-on-directional-change"
+id="toc-a-bound-on-directional-change">A bound on directional
+change</a></li>
+<li><a href="#tangent-directions" id="toc-tangent-directions">Tangent
+directions</a></li>
+<li><a href="#formal-scope" id="toc-formal-scope">Formal scope</a></li>
+<li><a href="#appendix-checked-lean-declarations"
+id="toc-appendix-checked-lean-declarations">Appendix: checked Lean
+declarations</a>
+<ul>
+<li><a href="#radius_derivative"
+id="toc-radius_derivative">radius_derivative</a></li>
+<li><a href="#product_derivative"
+id="toc-product_derivative">product_derivative</a></li>
+<li><a href="#affine_path_derivative"
+id="toc-affine_path_derivative">affine_path_derivative</a></li>
+<li><a href="#quadratic_path_derivative"
+id="toc-quadratic_path_derivative">quadratic_path_derivative</a></li>
+<li><a href="#quadratic_expansion"
+id="toc-quadratic_expansion">quadratic_expansion</a></li>
+<li><a href="#product_expansion"
+id="toc-product_expansion">product_expansion</a></li>
+<li><a href="#stationary_radius"
+id="toc-stationary_radius">stationary_radius</a></li>
+<li><a href="#radius_zero" id="toc-radius_zero">radius_zero</a></li>
+<li><a href="#dot_bound" id="toc-dot_bound">dot_bound</a></li>
+<li><a href="#lagrange_tangent"
+id="toc-lagrange_tangent">lagrange_tangent</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="multivariable-calculus">Multivariable Calculus</h1>
+<h2 id="a-proof-companion">A proof companion</h2>
+<p>This short companion studies paths in the plane and the quadratic
+expressions that arise when differentiating along them. It assumes
+one-variable differentiation and elementary linear algebra. The scope is
+a selection of results. Inverse and implicit functions, multiple
+integration and the integral theorems of vector calculus require further
+development.</p>
+<p>The motivating source is Duc-Tam Nguyen, <em>Math 3.0, Volume N2:
+Multivariable Calculus</em>, version 0.1.93 (2026), licensed CC BY-NC-SA
+4.0. This independently written adaptation is distributed under the same
+license.</p>
+<h1 id="squared-distance">Squared distance</h1>
+<p>For a point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y)</annotation></semantics></math>,
+squared distance from the origin is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">x^2+y^2</annotation></semantics></math>.
+Both summands are nonnegative.</p>
+<p><strong>Proof.</strong> Each square is nonnegative, so their sum is
+nonnegative. The declaration is <code>stationary_radius</code>.</p>
+<p><strong>Exercise.</strong> Compute the squared distance of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(3,4)</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> The value is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>+</mo><mn>16</mn><mo>=</mo><mn>25</mn></mrow><annotation encoding="application/x-tex">9+16=25</annotation></semantics></math>,
+and the distance is five.</p>
+<h1 id="the-origin">The origin</h1>
+<p>The squared distance vanishes precisely at the origin.</p>
+<p><strong>Proof.</strong> If the sum of two nonnegative squares is
+zero, each square is zero. A real number with square zero is zero. The
+formal result is <code>radius_zero</code>.</p>
+<p><strong>Exercise.</strong> Can a point with first coordinate one have
+zero squared distance?</p>
+<p><strong>Solution.</strong> Its squared distance is at least one, so
+it cannot.</p>
+<h1 id="differentiating-a-product">Differentiating a product</h1>
+<p>For differentiable scalar functions along a path, the derivative of
+their product is the sum of the two terms obtained by differentiating
+one factor at a time.</p>
+<p><strong>Proof.</strong> Split the difference quotient by adding and
+subtracting the cross term. The continuity of each factor supplies its
+limiting value. The declaration <code>product_derivative</code> uses the
+derivative product rule.</p>
+<p><strong>Exercise.</strong> Differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>⋅</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">t\cdot t^2</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> The product rule gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><msup><mi>t</mi><mn>2</mn></msup><mo>=</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">t^2+2t^2=3t^2</annotation></semantics></math>.</p>
+<h1 id="differentiating-squared-distance">Differentiating squared
+distance</h1>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+be differentiable at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+with derivatives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.
+The derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><msup><mi>v</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">u^2+v^2</annotation></semantics></math>
+at that point is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>a</mi><mo>+</mo><mn>2</mn><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">2u(t)a+2v(t)b</annotation></semantics></math>.</p>
+<p><strong>Proof.</strong> Apply the power rule to each coordinate and
+add. The statement <code>radius_derivative</code> records the hypotheses
+on both coordinates.</p>
+<p><strong>Exercise.</strong> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">u(t)=t</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">v(t)=2t</annotation></semantics></math>,
+find the derivative of the squared distance at three.</p>
+<p><strong>Solution.</strong> The squared distance is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">5t^2</annotation></semantics></math>,
+so the derivative at three is thirty.</p>
+<h1 id="straight-paths">Straight paths</h1>
+<p>A straight path from a point with coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x,y)</annotation></semantics></math>
+and velocity
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(v,w)</annotation></semantics></math>
+has coordinates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>t</mi><mi>v</mi><mo>,</mo><mi>y</mi><mo>+</mo><mi>t</mi><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(x+tv,y+tw)</annotation></semantics></math>.</p>
+<p><strong>Proof.</strong> Differentiate each affine coordinate. The
+derivatives are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>.
+Applying the product rule to the coordinates yields the formula in
+<code>affine_path_derivative</code>.</p>
+<p><strong>Exercise.</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(x,y)=(1,2)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(v,w)=(3,-1)</annotation></semantics></math>,
+differentiate the product of the coordinates at zero.</p>
+<p><strong>Solution.</strong> The derivative is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>⋅</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>⋅</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">3\cdot2+1\cdot(-1)=5</annotation></semantics></math>.</p>
+<h1 id="distance-along-a-straight-path">Distance along a straight
+path</h1>
+<p>The derivative of the squared distance along a straight path is twice
+the dot product of position and velocity.</p>
+<p><strong>Proof.</strong> Substitute the affine coordinates into the
+squared-distance rule. The checked result is
+<code>quadratic_path_derivative</code>.</p>
+<p><strong>Exercise.</strong> For the path
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo>,</mo><mn>2</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1+t,2-t)</annotation></semantics></math>,
+find the derivative of squared distance at zero.</p>
+<p><strong>Solution.</strong> It is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">2(1)-2(2)=-2</annotation></semantics></math>.
+The path initially moves toward the origin in squared distance.</p>
+<h1 id="exact-expansion">Exact expansion</h1>
+<p>The squared distance along a straight path is a quadratic polynomial
+in time. Its linear coefficient is the directional change at the
+starting point.</p>
+<p><strong>Proof.</strong> Expand both coordinate squares and collect
+the constant, linear and quadratic terms. The identity
+<code>quadratic_expansion</code> holds for all real times.</p>
+<p><strong>Exercise.</strong> Expand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>+</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(1+2t)^2+(3-t)^2</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> The result is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>10</mn><mo>−</mo><mn>2</mn><mi>t</mi><mo>+</mo><mn>5</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">10-2t+5t^2</annotation></semantics></math>.</p>
+<h1 id="products-along-a-path">Products along a path</h1>
+<p>The product of two affine coordinates also has degree at most
+two.</p>
+<p><strong>Proof.</strong> Distribute each factor. The coefficient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>y</mi><mo>+</mo><mi>x</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">vy+xw</annotation></semantics></math>
+and that of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>t</mi><mn>2</mn></msup><annotation encoding="application/x-tex">t^2</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">vw</annotation></semantics></math>.
+This is <code>product_expansion</code>.</p>
+<p><strong>Exercise.</strong> Expand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>+</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>3</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(2+t)(1-3t)</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> The constant is two, the linear
+coefficient is negative five and the quadratic coefficient is negative
+three.</p>
+<h1 id="a-bound-on-directional-change">A bound on directional
+change</h1>
+<p>The square of a dot product is bounded by the product of squared
+lengths.</p>
+<p><strong>Proof.</strong> Subtract
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>v</mi><mo>+</mo><mi>y</mi><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(xv+yw)^2</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><msup><mi>w</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(x^2+y^2)(v^2+w^2)</annotation></semantics></math>.
+The difference is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mi>w</mi><mo>−</mo><mi>y</mi><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(xw-yv)^2</annotation></semantics></math>,
+which is nonnegative. The declaration is <code>dot_bound</code>.</p>
+<p><strong>Exercise.</strong> Check equality for parallel vectors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(2,4)</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> The dot product is ten and the product of
+squared lengths is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>⋅</mo><mn>20</mn><mo>=</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">5\cdot20=100</annotation></semantics></math>,
+so equality holds.</p>
+<h1 id="tangent-directions">Tangent directions</h1>
+<p>At a point on a circle centered at the origin, a differentiable path
+that stays on the circle has velocity perpendicular to its position.</p>
+<p><strong>Proof idea.</strong> The squared distance is constant. Its
+derivative is zero, and the squared-distance formula therefore gives a
+zero dot product. The checked algebraic specialization is
+<code>lagrange_tangent</code>, which transfers the dot-product equation
+to equal coordinates.</p>
+<p><strong>Exercise.</strong> At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math>,
+which velocities are tangent to the unit circle?</p>
+<p><strong>Solution.</strong> A tangent velocity has first coordinate
+zero. Every vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mi>w</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,w)</annotation></semantics></math>
+satisfies the dot-product equation.</p>
+<h1 id="formal-scope">Formal scope</h1>
+<p>The executable source contains ten checked declarations. The
+derivative results concern real-valued coordinates along a real
+parameter. Full multivariable differentiation, local inversion and
+integration on surfaces remain outside this edition.</p>
+<p><strong>Reference.</strong> Duc-Tam Nguyen, <em>Math 3.0, Volume N2:
+Multivariable Calculus</em>, version 0.1.93, 2026, CC BY-NC-SA 4.0.</p>
+<h1 id="appendix-checked-lean-declarations">Appendix: checked Lean
+declarations</h1>
+<h2 id="radius_derivative">radius_derivative</h2>
+<pre class="lean"><code>theorem radius_derivative {u v : ℝ → ℝ} {a b t : ℝ}
+    (hu : HasDerivAt u a t) (hv : HasDerivAt v b t) :
+    HasDerivAt (fun s =&gt; u s ^ 2 + v s ^ 2) (2*u t*a + 2*v t*b) t := by
+  convert (hu.pow 2).add (hv.pow 2) using 1
+  norm_num</code></pre>
+<h2 id="product_derivative">product_derivative</h2>
+<pre class="lean"><code>theorem product_derivative {u v : ℝ → ℝ} {a b t : ℝ}
+    (hu : HasDerivAt u a t) (hv : HasDerivAt v b t) :
+    HasDerivAt (fun s =&gt; u s * v s) (a * v t + u t * b) t :=
+  hu.mul hv</code></pre>
+<h2 id="affine_path_derivative">affine_path_derivative</h2>
+<pre class="lean"><code>theorem affine_path_derivative (x y v w t : ℝ) :
+    HasDerivAt (fun s : ℝ =&gt; (x+s*v)*(y+s*w))
+      (v*(y+t*w)+(x+t*v)*w) t := by
+  have hx : HasDerivAt (fun s : ℝ =&gt; x+s*v) v t := by
+    simpa using ((hasDerivAt_id t).mul_const v).const_add x
+  have hy : HasDerivAt (fun s : ℝ =&gt; y+s*w) w t := by
+    simpa using ((hasDerivAt_id t).mul_const w).const_add y
+  exact hx.mul hy</code></pre>
+<h2 id="quadratic_path_derivative">quadratic_path_derivative</h2>
+<pre class="lean"><code>theorem quadratic_path_derivative (x y v w t : ℝ) :
+    HasDerivAt (fun s : ℝ =&gt; (x+s*v)^2 + (y+s*w)^2)
+      (2*(x+t*v)*v + 2*(y+t*w)*w) t := by
+  have hx : HasDerivAt (fun s : ℝ =&gt; x+s*v) v t := by
+    simpa using ((hasDerivAt_id t).mul_const v).const_add x
+  have hy : HasDerivAt (fun s : ℝ =&gt; y+s*w) w t := by
+    simpa using ((hasDerivAt_id t).mul_const w).const_add y
+  exact radius_derivative hx hy</code></pre>
+<h2 id="quadratic_expansion">quadratic_expansion</h2>
+<pre class="lean"><code>theorem quadratic_expansion (x y v w t : ℝ) :
+    (x+t*v)^2+(y+t*w)^2 =
+      (x^2+y^2)+t*(2*x*v+2*y*w)+t^2*(v^2+w^2) := by ring</code></pre>
+<h2 id="product_expansion">product_expansion</h2>
+<pre class="lean"><code>theorem product_expansion (x y v w t : ℝ) :
+    (x+t*v)*(y+t*w) = x*y+t*(v*y+x*w)+t^2*v*w := by ring</code></pre>
+<h2 id="stationary_radius">stationary_radius</h2>
+<pre class="lean"><code>theorem stationary_radius (x y : ℝ) : 0 ≤ x^2+y^2 :=
+  add_nonneg (sq_nonneg x) (sq_nonneg y)</code></pre>
+<h2 id="radius_zero">radius_zero</h2>
+<pre class="lean"><code>theorem radius_zero {x y : ℝ} (h : x^2+y^2=0) : x=0 ∧ y=0 := by
+  have hx : x^2=0 := by nlinarith [sq_nonneg x, sq_nonneg y]
+  have hy : y^2=0 := by nlinarith [sq_nonneg x, sq_nonneg y]
+  exact ⟨sq_eq_zero_iff.mp hx, sq_eq_zero_iff.mp hy⟩</code></pre>
+<h2 id="dot_bound">dot_bound</h2>
+<pre class="lean"><code>theorem dot_bound (x y v w : ℝ) :
+    (x*v+y*w)^2 ≤ (x^2+y^2)*(v^2+w^2) := by
+  nlinarith [sq_nonneg (x*w-y*v)]</code></pre>
+<h2 id="lagrange_tangent">lagrange_tangent</h2>
+<pre class="lean"><code>theorem lagrange_tangent (a b x y v w : ℝ)
+    (ht : a*v+b*w=0) (hl : x=a ∧ y=b) : x*v+y*w=0 := by
+  rw [hl.1, hl.2]
+  exact ht</code></pre>
+</body>
+</html>

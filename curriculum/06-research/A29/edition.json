@@ -1,0 +1,14 @@
+{
+  "code": "A29",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 5,
+  "chapters": 3,
+  "checked_declarations": 5,
+  "sha256": {
+    "A29.lean": "8ced9b9698236ca23ac294d62db41544149c1df4f2b8921659172c686c6e0102",
+    "A29.pdf": "f21aada3f2ac2a1b54b3920037f5eb1dad04982c1997118ba88c367b660d61e7",
+    "A29.epub": "20da8f34f3f53ebd3984025f6ef3e802975cc87563c818135a75b4d44f13f303",
+    "A29.html": "822e376d521b6a07005441ca31147c9031f4fedece10dcfe2bb8a5b7c720aacb"
+  }
+}

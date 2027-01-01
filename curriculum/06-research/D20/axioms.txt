@@ -1,0 +1,28 @@
+Checked declarations: 26
+Source SHA256: 2ca012aea6a03f4c3b22945867a995688f1f69f0ce322d3e602e25c308ee9627
+'D20.path_rank' does not depend on any axioms
+'D20.exercise_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D20.cycle_obstruction' depends on axioms: [propext, Quot.sound]
+'D20.exercise_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D20.respects_append' depends on axioms: [propext]
+'D20.exercise_first' depends on axioms: [propext]
+'D20.shift_respects' depends on axioms: [propext, Quot.sound]
+'D20.exercise_shift' depends on axioms: [propext, Quot.sound]
+'D20.scale_respects' does not depend on any axioms
+'D20.restrict_respects' does not depend on any axioms
+'D20.exercise_restrict' depends on axioms: [propext]
+'D20.comparable_not_reversed' depends on axioms: [propext, Quot.sound]
+'D20.exercise_no_reverse' depends on axioms: [propext, Quot.sound]
+'D20.two_reversals_impossible' depends on axioms: [propext, Quot.sound]
+'D20.standard_example_unique' depends on axioms: [propext, Quot.sound]
+'D20.reverser_injective' depends on axioms: [propext, Quot.sound]
+'D20.exercise_injection' does not depend on any axioms
+'D20.opposite_orders' depends on axioms: [propext, Quot.sound]
+'D20.exercise_opposites' does not depend on any axioms
+'D20.chain_lower' depends on axioms: [propext, Quot.sound]
+'D20.exercise_height' depends on axioms: [propext, Quot.sound]
+'D20.incompatible_witnesses' depends on axioms: [propext, Quot.sound]
+'D20.intersection_excludes' depends on axioms: [propext, Quot.sound]
+'D20.gap_strict' depends on axioms: [propext, Quot.sound]
+'D20.exercise_gap' depends on axioms: [propext, Quot.sound]
+'D20.exercise_unique' depends on axioms: [propext, Quot.sound]

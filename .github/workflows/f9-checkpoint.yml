@@ -31,6 +31,10 @@ jobs:
           lean --version
           lake exe cache get Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
           lake build MathBooks.Forcing
+      - name: Check the curriculum indexes in the integrated checkout
+        run: |
+          python3 tools/book_folders.py --check
+          python3 tools/test_curriculum.py
       - name: Check the candidate sections and audit their axioms
         run: |
           python3 - <<'PY'

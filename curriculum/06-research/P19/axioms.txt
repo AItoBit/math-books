@@ -1,0 +1,36 @@
+Checked declarations: 34
+Source SHA256: 8c89917760d27a92ac230f0be94d0d5886e8822bc890b3ec011e3d69beae071d
+'P19.bx_self' does not depend on any axioms
+'P19.bx_zero' does not depend on any axioms
+'P19.bx_comm' does not depend on any axioms
+'P19.bx_assoc' does not depend on any axioms
+'P19.exercise_bit' does not depend on any axioms
+'P19.extract_encode' does not depend on any axioms
+'P19.encode_injective' does not depend on any axioms
+'P19.exercise_coordinate' does not depend on any axioms
+'P19.encoded_valid' does not depend on any axioms
+'P19.exercise_zero' does not depend on any axioms
+'P19.flip_twice' depends on axioms: [propext]
+'P19.exercise_flip' depends on axioms: [propext]
+'P19.exercise_locate' does not depend on any axioms
+'P19.correct_single' does not depend on any axioms
+'P19.recover_single' does not depend on any axioms
+'P19.exercise_recover' does not depend on any axioms
+'P19.correct_valid' depends on axioms: [propext]
+'P19.exercise_clean' depends on axioms: [propext]
+'P19.different_messages' does not depend on any axioms
+'P19.exercise_double_error' does not depend on any axioms
+'P19.exercise_double_syndrome' does not depend on any axioms
+'P19.single_detected' does not depend on any axioms
+'P19.exercise_seven' does not depend on any axioms
+'P19.unique_recovery' does not depend on any axioms
+'P19.exercise_unique' does not depend on any axioms
+'P19.bitDist_symm' does not depend on any axioms
+'P19.distance_symm' depends on axioms: [propext]
+'P19.bitDist_triangle' does not depend on any axioms
+'P19.distance_self' depends on axioms: [propext]
+'P19.exercise_distance' does not depend on any axioms
+'P19.min_distance' does not depend on any axioms
+'P19.exercise_not_close' depends on axioms: [propext, Quot.sound]
+'P19.valid_reconstruct' depends on axioms: [propext]
+'P19.exercise_reconstruct' depends on axioms: [propext]

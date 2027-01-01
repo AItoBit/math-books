@@ -353,6 +353,16 @@ def stage(root, out, books):
             if code == "F22" and standalone.is_file():
                 anchor = f"#ch{chapter}" if chapter else ""
                 study = f'<a href="{targets["Read"]}F22.html{anchor}">Illustrated reader</a>'
+            if module == "C26":
+                supplements = {21: ["UniformBlocks"], 22: ["SketchRank", "LeverageComposition"],
+                               57: ["ProbeThreshold"]}
+                if chapter is None:
+                    study = f'<a href="{SOURCE}C26/Lean/Correspondence.md">Proof coverage ↗</a>'
+                for name in supplements.get(chapter, []):
+                    if not (source / "Lean" / (name + ".md")).is_file():
+                        raise ValueError(f"Missing C26 supplement {name}")
+                    label = re.sub(r"(?<!^)([A-Z])", r" \1", name)
+                    study += f'<a href="{SOURCE}C26/Lean/{name}.md">{label} ↗</a>'
             if book.get("companion"):
                 anchor = f"#part{chapter}" if code == "ATG" and chapter else section
                 study = f'<a href="{targets["Read"]}{code}.html{anchor}">Illustrated reader</a>'
@@ -409,8 +419,11 @@ def stage(root, out, books):
 <nav class="catalogue-links" aria-label="Research navigation">
 <a href="../?level=research">Search books and chapters</a>
 <a href="../?level=research&amp;q=companion">Research companions</a>
-<a href="../curriculum/?level=research">All research topics</a></nav></div></div>
+<a href="../curriculum/?level=research">All research topics</a>
+<a href="coverage/">Requested reading list</a></nav></div></div>
 <ul class="shelf">{"".join(research_cards(books, "../"))}</ul>'''
     write(index, page("Research drafts", "Working editions from the research mathematics catalogue.",
                       body, "library", depth=1))
+    from research_coverage import stage as stage_coverage
+    stage_coverage(root, out, books)
     LinkCheck(index)

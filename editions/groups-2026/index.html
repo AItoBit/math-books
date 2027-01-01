@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US" xml:lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Groups: study edition</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+<style>
+body { max-width: 56rem; margin: 2rem auto; font-family: serif; line-height: 1.5; color: #172f39; }
+h1,h2 { color: #12645c; } pre { white-space: pre-wrap; overflow-wrap: anywhere;
+font-family: 'DejaVu Sans Mono', monospace; font-size: 8pt; background: #f1f5f4; padding: 8pt; }
+@page { size: A4; margin: 20mm; @bottom-center { content: counter(page); } }
+@media print { h1,h2,h3 { break-after: avoid; } pre { break-inside: auto; } }
+</style></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Groups: a study edition in Lean 4</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#groups-a-study-edition-in-lean-4"
+id="toc-groups-a-study-edition-in-lean-4">Groups: a study edition in
+Lean 4</a>
+<ul>
+<li><a href="#symmetries-and-cancellation"
+id="toc-symmetries-and-cancellation">1. Symmetries and
+cancellation</a></li>
+<li><a href="#subgroups-and-counting" id="toc-subgroups-and-counting">2.
+Subgroups and counting</a></li>
+<li><a href="#kernels-and-quotients" id="toc-kernels-and-quotients">3.
+Kernels and quotients</a></li>
+<li><a href="#actions-and-stabilizers"
+id="toc-actions-and-stabilizers">4. Actions and stabilizers</a></li>
+<li><a href="#prime-power-subgroups" id="toc-prime-power-subgroups">5.
+Prime-power subgroups</a></li>
+<li><a href="#permutations-and-signs" id="toc-permutations-and-signs">6.
+Permutations and signs</a></li>
+<li><a href="#direct-products" id="toc-direct-products">7. Direct
+products</a></li>
+<li><a href="#abelian-groups-and-powers"
+id="toc-abelian-groups-and-powers">8. Abelian groups and powers</a></li>
+<li><a href="#normal-subgroups-and-series"
+id="toc-normal-subgroups-and-series">9. Normal subgroups and
+series</a></li>
+<li><a href="#solvable-groups" id="toc-solvable-groups">10. Solvable
+groups</a></li>
+<li><a href="#free-groups" id="toc-free-groups">11. Free groups</a></li>
+<li><a href="#small-groups-and-verification"
+id="toc-small-groups-and-verification">12. Small groups and
+verification</a></li>
+<li><a href="#further-worked-problems"
+id="toc-further-worked-problems">13. Further worked problems</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="groups-a-study-edition-in-lean-4">Groups: a study edition in
+Lean 4</h1>
+<p>This English study edition follows the subject of Duc-Tam Nguyen,
+Math 3.0, Volume A3, Groups (2026), licensed CC BY-NC-SA 4.0. The
+exposition and exercises below are newly written. This edition is
+distributed under CC BY-NC-SA 4.0. It is a selective study draft. The
+original volume contains additional results and exercises.</p>
+<p>The source is both a Lean file and a literate manuscript for Verso.
+Read the prose before each declaration, then inspect the proof. All
+statements in this file are checked against the pinned Mathlib.</p>
+<h2 id="symmetries-and-cancellation">1. Symmetries and cancellation</h2>
+<p>Consider a square. Let r be rotation by a quarter turn and s a
+reflection across a diagonal. Performing s after r has a different
+effect from performing r after s. This is why a proof must keep track of
+the order of factors. To solve ax = b, first multiply on the left by the
+inverse of a. Associativity then exposes the adjacent inverse pair.</p>
+<p>A group records reversible operations. If a sequence of operations
+starts with a and then applies b, the product convention used here
+writes the action of b on the left. Associativity permits regrouping
+without changing order. Cancellation follows by multiplying by the
+inverse. In the first exercise, recover the unknown x from ax = b.</p>
+<pre class="lean"><code>theorem solveLeft {G : Type*} [Group G] (a b x : G) :
+    a * x = b ↔ x = a⁻¹ * b := by
+  constructor
+  · intro h
+    rw [← h]
+    simp
+  · intro h
+    rw [h]
+    simp</code></pre>
+<p>The right-hand version uses a different order. The proof makes no
+commutativity assumption.</p>
+<pre class="lean"><code>theorem solveRight {G : Type*} [Group G] (a b x : G) :
+    x * a = b ↔ x = b * a⁻¹ := by
+  constructor
+  · intro h
+    rw [← h]
+    simp
+  · intro h
+    rw [h]
+    simp</code></pre>
+<p>Exercise. Show that reversing a two-step operation reverses the order
+of the inverses. The solution uses the group inverse law.</p>
+<pre class="lean"><code>theorem exerciseInverse {G : Type*} [Group G] (a b : G) :
+    (a * b)⁻¹ = b⁻¹ * a⁻¹ := by
+  exact mul_inv_rev a b</code></pre>
+<h2 id="subgroups-and-counting">2. Subgroups and counting</h2>
+<p>For example, the even residues modulo six form a subgroup of the
+additive cyclic group. Its two cosets are the even and odd residues.
+Translating by a representative gives a bijection from the subgroup to
+each coset. In general the index counts cosets and Lagrange’s identity
+counts their elements. Divisibility is a necessary condition on subgroup
+order, and does not generally guarantee existence.</p>
+<p>A subgroup is closed under the group operations and contains the
+identity. Left cosets partition the group. In a finite group every coset
+has the same size as the subgroup, giving Lagrange’s theorem. The
+following identity also works with Nat.card in infinite groups, where
+Nat.card of an infinite type is zero. Use it as a counting statement
+when finiteness is known.</p>
+<pre class="lean"><code>theorem lagrange {G : Type*} [Group G] (H : Subgroup G) :
+    Nat.card H * H.index = Nat.card G := by
+  exact H.card_mul_index</code></pre>
+<p>Exercise. Deduce divisibility from the counting identity.</p>
+<pre class="lean"><code>theorem exerciseLagrange {G : Type*} [Group G] (H : Subgroup G) :
+    Nat.card H ∣ Nat.card G := by
+  exact H.card_subgroup_dvd_card</code></pre>
+<p>A subgroup containing a generating set contains its closure. This is
+often the easiest way to prove a containment.</p>
+<pre class="lean"><code>theorem generatedContained {G : Type*} [Group G]
+    (H : Subgroup G) (s : Set G) (hs : s ⊆ H) :
+    Subgroup.closure s ≤ H := by
+  exact (Subgroup.closure_le H).2 hs</code></pre>
+<h2 id="kernels-and-quotients">3. Kernels and quotients</h2>
+<p>The parity map from integers to the two-element additive group
+identifies integers with the same parity. Its kernel is the set of even
+integers. For a general homomorphism, two elements have the same image
+precisely when their difference in the multiplicative notation belongs
+to the kernel. Normality makes multiplication of quotient classes
+independent of representatives.</p>
+<p>A homomorphism sends products to products. Its kernel contains
+exactly the elements sent to the identity. Quotienting by a normal
+subgroup identifies two elements when their relative displacement lies
+in that subgroup. The order of factors matters for a general group.</p>
+<pre class="lean"><code>theorem kernelProduct {G H : Type*} [Group G] [Group H]
+    (f : G →* H) {x y : G} (hx : x ∈ f.ker) (hy : y ∈ f.ker) :
+    x * y ∈ f.ker := by
+  exact f.ker.mul_mem hx hy</code></pre>
+<p>Exercise. A homomorphism is injective precisely when its kernel is
+trivial. The proof uses the standard kernel criterion.</p>
+<pre class="lean"><code>theorem exerciseKernel {G H : Type*} [Group G] [Group H]
+    (f : G →* H) : f.ker = ⊥ ↔ Function.Injective f := by
+  exact f.ker_eq_bot_iff</code></pre>
+<p>For a normal subgroup, equality of quotient classes can be checked by
+multiplying the inverse of the first representative by the second.</p>
+<pre class="lean"><code>theorem quotientClasses {G : Type*} [Group G] (N : Subgroup G)
+    [N.Normal] (x y : G) :
+    (x : G ⧸ N) = (y : G ⧸ N) ↔ x⁻¹ * y ∈ N := by
+  exact QuotientGroup.eq</code></pre>
+<h2 id="actions-and-stabilizers">4. Actions and stabilizers</h2>
+<p>The rotations of a square act on its vertices. Every vertex can be
+reached from every other vertex, while only the identity rotation fixes
+a particular vertex. For the full symmetry group of the square, the
+stabilizer of a vertex has two elements. Counting the four possible
+images and the two choices in each fiber gives eight symmetries.</p>
+<p>An action assigns a permutation of a set to each group element. The
+orbit collects the points reachable from a given point. The stabilizer
+records the elements that fix it. The product of their sizes equals the
+group order in the finite case.</p>
+<pre class="lean"><code>theorem orbitWitness {G X : Type*} [Group G] [MulAction G X]
+    (x y : X) : y ∈ MulAction.orbit G x ↔ ∃ g : G, g • x = y := by
+  exact MulAction.mem_orbit_iff</code></pre>
+<p>Exercise. Apply the orbit-stabilizer formula with explicit finite
+enumeration instances.</p>
+<pre class="lean"><code>theorem exerciseOrbit {G X : Type*} [Group G] [MulAction G X]
+    [Fintype G] (x : X) [Fintype (MulAction.orbit G x)]
+    [Fintype (MulAction.stabilizer G x)] :
+    Fintype.card (MulAction.orbit G x) *
+      Fintype.card (MulAction.stabilizer G x) = Fintype.card G := by
+  exact MulAction.card_orbit_mul_card_stabilizer_eq_card_group G x</code></pre>
+<h2 id="prime-power-subgroups">5. Prime-power subgroups</h2>
+<p>A subgroup of order four in a group of order twelve is allowed by
+Lagrange’s theorem. Sylow’s existence theorem guarantees one because
+four is the largest power of two dividing twelve. In contrast, a
+subgroup of order eight is ruled out by divisibility. Distinguish the
+existence of a subgroup of a prime-power order from uniqueness of that
+subgroup.</p>
+<p>For a prime p, a subgroup of order p to the n is a useful local piece
+of a finite group. Sylow theory guarantees subgroups of every
+prime-power order dividing the group order. The primality hypothesis is
+essential.</p>
+<pre class="lean"><code>theorem primePowerSubgroup {G : Type*} [Group G] [Finite G]
+    (p n : ℕ) [Fact p.Prime] (h : p ^ n ∣ Nat.card G) :
+    ∃ H : Subgroup G, Nat.card H = p ^ n := by
+  exact Sylow.exists_subgroup_card_pow_prime p h</code></pre>
+<p>Exercise. Embed a given p-subgroup in a Sylow subgroup.</p>
+<pre class="lean"><code>theorem exerciseSylow {G : Type*} [Group G] (p : ℕ)
+    (H : Subgroup G) (h : IsPGroup p H) :
+    ∃ P : Sylow p G, H ≤ (P : Subgroup G) := by
+  exact h.exists_le_sylow</code></pre>
+<h2 id="permutations-and-signs">6. Permutations and signs</h2>
+<p>A permutation can be written as a product of swaps. Although such a
+factorization need not be unique, the parity of the number of swaps is
+invariant. For three distinct points, a cycle of length three is a
+product of two swaps and is therefore even. The alternating group is the
+kernel of the sign homomorphism.</p>
+<p>A permutation is a bijection from a set to itself. For a finite set,
+the sign distinguishes even and odd permutations. A swap of two distinct
+points has sign negative one. The sign of a product is the product of
+the signs.</p>
+<pre class="lean"><code>theorem signProduct {X : Type*} [Fintype X] [DecidableEq X]
+    (f g : Equiv.Perm X) :
+    Equiv.Perm.sign (f * g) = Equiv.Perm.sign f * Equiv.Perm.sign g := by
+  exact Equiv.Perm.sign_mul f g</code></pre>
+<p>Exercise. Compute the sign of a swap of distinct points.</p>
+<pre class="lean"><code>theorem exerciseSwap {X : Type*} [Fintype X] [DecidableEq X]
+    {x y : X} (h : x ≠ y) : Equiv.Perm.sign (Equiv.swap x y) = -1 := by
+  exact Equiv.Perm.sign_swap h</code></pre>
+<h2 id="direct-products">7. Direct products</h2>
+<p>The direct product of two groups describes two independent
+operations. The two coordinate subgroups commute with each other, even
+when either factor is noncommutative. In a semidirect product,
+conjugation by one factor may act nontrivially on the other. The
+symmetries of a square illustrate the difference: a reflection reverses
+a rotation.</p>
+<p>The product group multiplies coordinates independently. Projection
+onto a coordinate respects multiplication. A useful test for an identity
+in a product is to prove its two coordinate identities. A semidirect
+product allows one factor to act on the other, so its multiplication
+needs additional data.</p>
+<pre class="lean"><code>theorem productInverse {G H : Type*} [Group G] [Group H]
+    (x y : G × H) : (x * y)⁻¹ = y⁻¹ * x⁻¹ := by
+  exact mul_inv_rev x y</code></pre>
+<p>Exercise. Check the first projection on a product.</p>
+<pre class="lean"><code>theorem exerciseProjection {G H : Type*} [Group G] [Group H]
+    (x y : G × H) : (x * y).1 = x.1 * y.1 := by
+  rfl</code></pre>
+<h2 id="abelian-groups-and-powers">8. Abelian groups and powers</h2>
+<p>In a commutative group the expansion of a product power can be proved
+by induction. Without commutativity one cannot freely move a factor past
+another factor. It is enough for the two particular elements to commute,
+even if the whole group does not. This distinction is useful when
+studying commuting permutations.</p>
+<p>In an abelian group, powers of a product can be separated. This fails
+in general without a commutation hypothesis. The commutative type class
+supplies the hypothesis throughout this section. Natural powers include
+the zeroth power.</p>
+<pre class="lean"><code>theorem abelianPower {G : Type*} [CommGroup G] (x y : G) (n : ℕ) :
+    (x * y) ^ n = x ^ n * y ^ n := by
+  exact mul_pow x y n</code></pre>
+<p>Exercise. The inverse of a product can now be written in either
+order.</p>
+<pre class="lean"><code>theorem exerciseAbelianInverse {G : Type*} [CommGroup G] (x y : G) :
+    (x * y)⁻¹ = x⁻¹ * y⁻¹ := by
+  exact mul_inv x y</code></pre>
+<h2 id="normal-subgroups-and-series">9. Normal subgroups and series</h2>
+<p>A descending series records successive restrictions on a group. The
+derived series starts with the group and then takes the subgroup
+generated by commutators. A commutative group has trivial commutator
+subgroup. The antitonicity statement below allows one to compare any two
+stages, including equal stages.</p>
+<p>A normal subgroup is stable under conjugation. A series is a
+descending sequence of subgroups, often chosen so that successive
+quotients have a prescribed property. The derived series uses
+commutators and measures failure of commutativity. Its first term is the
+whole group.</p>
+<pre class="lean"><code>theorem derivedStart (G : Type*) [Group G] :
+    Subgroup.derivedSeries G 0 = ⊤ := by
+  exact Subgroup.derivedSeries_zero G</code></pre>
+<p>Exercise. Later terms of the derived series lie in earlier terms. The
+order of the indices controls the inclusion.</p>
+<pre class="lean"><code>theorem exerciseDerived {G : Type*} [Group G] {m n : ℕ} (h : m ≤ n) :
+    Subgroup.derivedSeries G n ≤ Subgroup.derivedSeries G m := by
+  exact Subgroup.derivedSeries_antitone G h</code></pre>
+<h2 id="solvable-groups">10. Solvable groups</h2>
+<p>The symmetric group on three letters is solvable: its commutator
+subgroup is the alternating group on three letters, which is cyclic. A
+homomorphic image of a solvable group is solvable because commutators
+map to commutators. Surjectivity ensures that every element of the
+target is accounted for by the image.</p>
+<p>A group is solvable when its derived series eventually reaches the
+trivial subgroup. Every abelian group is solvable because all
+commutators are the identity. The next result gives the commutative case
+without choosing a bound by hand.</p>
+<pre class="lean"><code>theorem abelianSolvable {G : Type*} [CommGroup G] : Group.IsSolvable G := by
+  exact Group.isSolvable_of_comm (fun x y =&gt; mul_comm x y)</code></pre>
+<p>Exercise. Solvability descends along a surjective homomorphism. The
+direction of surjectivity is important.</p>
+<pre class="lean"><code>theorem exerciseSolvableQuotient {G H : Type*} [Group G] [Group H]
+    [Group.IsSolvable G] (f : G →* H) (hf : Function.Surjective f) :
+    Group.IsSolvable H := by
+  exact Group.isSolvable_of_surjective hf</code></pre>
+<h2 id="free-groups">11. Free groups</h2>
+<p>Think of words in letters and formal inverses. Adjacent inverse
+letters cancel. Assigning group elements to letters evaluates words by
+multiplying their images. The universal property says this evaluation
+extends uniquely to a homomorphism. The computations below test the
+extension on generators and on a product target.</p>
+<p>The free group on a type X has a distinguished generator for each
+element of X. A function from X into any group extends to a
+homomorphism. Evaluating that homomorphism at a generator recovers the
+original function.</p>
+<pre class="lean"><code>theorem freeEvaluation {X G : Type*} [Group G] (f : X → G) (x : X) :
+    FreeGroup.lift f (FreeGroup.of x) = f x := by
+  simp</code></pre>
+<p>Exercise. Lifting a generator map into a product and then projecting
+its value recovers the first coordinate on generators.</p>
+<pre class="lean"><code>theorem exerciseFreeProjection {X G H : Type*} [Group G] [Group H]
+    (f : X → G × H) (x : X) :
+    (FreeGroup.lift f (FreeGroup.of x)).1 = (f x).1 := by
+  simp</code></pre>
+<h2 id="small-groups-and-verification">12. Small groups and
+verification</h2>
+<p>For a group of order fifteen, the possible subgroup orders divide
+fifteen, so an order-six subgroup is impossible. A subgroup of index one
+contains every group element. These tests are useful early checks in a
+classification argument, but they do not prove that groups of a given
+order are isomorphic.</p>
+<p>Lagrange’s theorem constrains the possible subgroup orders of a small
+finite group. It does not by itself classify groups of a given order.
+For example, a subgroup whose order does not divide the ambient order
+cannot occur. Here the divisibility test is stated as a
+contradiction.</p>
+<pre class="lean"><code>theorem forbiddenOrder {G : Type*} [Group G] (H : Subgroup G)
+    (n : ℕ) (hn : Nat.card H = n) (h : ¬ n ∣ Nat.card G) : False := by
+  apply h
+  rw [← hn]
+  exact H.card_subgroup_dvd_card</code></pre>
+<p>Exercise. A subgroup of index one is the whole group.</p>
+<pre class="lean"><code>theorem exerciseIndexOne {G : Type*} [Group G] (H : Subgroup G)
+    (h : H.index = 1) : H = ⊤ := by
+  exact Subgroup.index_eq_one.mp h</code></pre>
+<h2 id="further-worked-problems">13. Further worked problems</h2>
+<p>These problems make the algebraic manipulations explicit. Each
+solution is a separate declaration so that it can be checked or replaced
+by your own proof while studying.</p>
+<p>Problem. Show that multiplication on the left preserves equality in
+both directions. Multiply an equality by the inverse on the left to
+recover the original elements.</p>
+<pre class="lean"><code>theorem exerciseLeftCancellation {G : Type*} [Group G] (a x y : G) :
+    a * x = a * y ↔ x = y := by
+  constructor
+  · intro h
+    exact mul_left_cancel h
+  · intro h
+    rw [h]</code></pre>
+<p>Problem. Reverse a conjugation. Associativity exposes two inverse
+pairs after conjugating by the inverse element.</p>
+<pre class="lean"><code>theorem exerciseUndoConjugation {G : Type*} [Group G] (a x : G) :
+    a⁻¹ * (a * x * a⁻¹) * a = x := by
+  group</code></pre>
+<p>Problem. Conjugation preserves products. Insert an inverse pair
+between the two factors.</p>
+<pre class="lean"><code>theorem exerciseConjugateProduct {G : Type*} [Group G] (a x y : G) :
+    a * (x * y) * a⁻¹ = (a * x * a⁻¹) * (a * y * a⁻¹) := by
+  group</code></pre>
+<p>Problem. The product of two elements of a subgroup lies in it, and so
+does the inverse of that product.</p>
+<pre class="lean"><code>theorem exerciseSubgroupInverse {G : Type*} [Group G]
+    (H : Subgroup G) {x y : G} (hx : x ∈ H) (hy : y ∈ H) :
+    (x * y)⁻¹ ∈ H := by
+  exact H.inv_mem (H.mul_mem hx hy)</code></pre>
+<p>Problem. A homomorphism preserves the conjugation expression. Apply
+the multiplication and inverse laws to each factor.</p>
+<pre class="lean"><code>theorem exerciseMapConjugate {G H : Type*} [Group G] [Group H]
+    (f : G →* H) (a x : G) :
+    f (a * x * a⁻¹) = f a * f x * (f a)⁻¹ := by
+  simp</code></pre>
+<p>Problem. Two representatives have equal images under a homomorphism
+exactly when their quotient is in its kernel.</p>
+<pre class="lean"><code>theorem exerciseEqualImages {G H : Type*} [Group G] [Group H]
+    (f : G →* H) (x y : G) :
+    f x = f y ↔ x⁻¹ * y ∈ f.ker := by
+  change f x = f y ↔ f (x⁻¹ * y) = 1
+  rw [map_mul, map_inv, inv_mul_eq_one]</code></pre>
+<p>Problem. Acting by a group element and then by its inverse returns
+the starting point.</p>
+<pre class="lean"><code>theorem exerciseActionInverse {G X : Type*} [Group G] [MulAction G X]
+    (g : G) (x : X) : g⁻¹ • (g • x) = x := by
+  rw [← mul_smul, inv_mul_cancel, one_smul]</code></pre>
+<p>Problem. A homomorphism into a product can be checked coordinate by
+coordinate.</p>
+<pre class="lean"><code>theorem exerciseProductMap {G H K : Type*} [Group G] [Group H] [Group K]
+    (f : G →* H) (g : G →* K) (x : G) :
+    (f.prod g) x = (f x, g x) := by
+  rfl</code></pre>
+<p>Problem. The commutator of two commuting elements is the identity.
+The hypothesis only concerns these two elements.</p>
+<pre class="lean"><code>theorem exerciseCommutator {G : Type*} [Group G] (x y : G)
+    (h : x * y = y * x) : x * y * x⁻¹ * y⁻¹ = 1 := by
+  rw [h]
+  group</code></pre>
+<p>Problem. A power of a generator maps to the corresponding power of
+its image. This is useful for cyclic groups.</p>
+<pre class="lean"><code>theorem exerciseMapPower {G H : Type*} [Group G] [Group H]
+    (f : G →* H) (x : G) (n : ℕ) : f (x ^ n) = (f x) ^ n := by
+  exact map_pow f x n</code></pre>
+<p>Problem. A homomorphism with trivial image is constant at the
+identity.</p>
+<pre class="lean"><code>theorem exerciseTrivialImage {G H : Type*} [Group G] [Group H]
+    (f : G →* H) (h : f.range = ⊥) (x : G) : f x = 1 := by
+  have hx : f x ∈ f.range := ⟨x, rfl⟩
+  rw [h] at hx
+  exact Subgroup.mem_bot.mp hx</code></pre>
+</body>
+</html>

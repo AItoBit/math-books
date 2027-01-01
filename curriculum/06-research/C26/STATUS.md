@@ -168,3 +168,11 @@ These findings delimit the work still needed for an exact book-wide coverage fig
 ## Outstanding work
 
 Continue in Chapter 21 by connecting the fixed-length risk of the balanced block embedding to the real expected-miss premise, then audit the remaining partial numbered correspondences. Extend the inventory of unnumbered proofs and compare revised Lean types and arguments against the prose before completing the editorial and formal audits.
+
+## Finite blocks in Chapter 21
+
+The [finite-word supplement](Lean/UniformBlocks.md) proves the count and rational mass identities corresponding to 21.5–21.8 in a finite uniform model. The inline theorems 21.5–21.8 already treat measurable histories on the underlying probability space. The later inline results include first hits, measurability and the coverage clock expectation in 21.36. The finite-word proof does not cover that entire argument.
+
+## Independent probes in Chapter 57
+
+The [worked example](Lean/ProbeThreshold.md) connects a [count threshold](Lean/ProbeThreshold.lean) to a [finite failure bound](Lean/ProbeRisk.lean) for a fixed integral symmetric matrix and fresh independent draws. The calculation uses an upper bound on the off-diagonal energy and a deterministic allowance for the accumulated error. For a real residual logarithm, certification of the pilot and a suitable quadrature bound still need proof.

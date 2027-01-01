@@ -1,0 +1,14 @@
+{
+  "code": "N45",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 11,
+  "chapters": 9,
+  "checked_declarations": 10,
+  "sha256": {
+    "N45.lean": "b709ebf8c54e085f3cb88d7641bbae8998301c3c881bb85481fabcfe6286e7b0",
+    "N45.pdf": "73f645ede5b08720cea60b498f5208452707da7c797784495854844b88f85849",
+    "N45.epub": "35e75ef0e516e7c34731fb3f55b38de9157137a599b9ce396f144ec2564f8171",
+    "N45.html": "5cb8cf44b7ed607d3ccd059fdc5f2e8fc97d3b4faa1be13a77f93a164808e790"
+  }
+}

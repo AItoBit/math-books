@@ -1,0 +1,14 @@
+Checked declarations: 12
+Source SHA256: 0469c3134516ef356b85675b0fe76f72d6ad78738b12c38c98b237c8e35f1491
+'N44.projection_equations' does not depend on any axioms
+'N44.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N44.reverse_orthogonal' depends on axioms: [Quot.sound]
+'N44.projection_sum' depends on axioms: [propext, Quot.sound]
+'N44.projection_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N44.gelfand_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N44.characters_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N44.gelfand_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N44.gelfand_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N44.gelfand_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N44.gelfand_selfadjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N44.gelfand_norm' depends on axioms: [propext, Classical.choice, Quot.sound]

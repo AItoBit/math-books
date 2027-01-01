@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-01-01" />
+  <title>Typed Terms and Substitution</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<nav><a href="../index.html">All editions</a> · <a href="F7.pdf">PDF</a> · <a href="F7.epub">EPUB</a> · <a href="F7.lean">Lean source</a> · <a href="../../../MathBooks/Editions2026/F7/">Verso</a></nav>
+<header id="title-block-header">
+<h1 class="title">Typed Terms and Substitution</h1>
+<p class="date">2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#typed-terms-and-substitution"
+id="toc-typed-terms-and-substitution">Typed Terms and Substitution</a>
+<ul>
+<li><a href="#types-and-variables" id="toc-types-and-variables">1. Types
+and variables</a></li>
+<li><a href="#renaming-under-a-binder"
+id="toc-renaming-under-a-binder">2. Renaming under a binder</a></li>
+<li><a href="#substitution" id="toc-substitution">3.
+Substitution</a></li>
+<li><a href="#interpreting-terms" id="toc-interpreting-terms">4.
+Interpreting terms</a></li>
+<li><a href="#substitution-and-meaning"
+id="toc-substitution-and-meaning">5. Substitution and meaning</a></li>
+<li><a href="#beta-reduction-and-compositional-meaning"
+id="toc-beta-reduction-and-compositional-meaning">6. Beta reduction and
+compositional meaning</a></li>
+<li><a href="#scope-and-further-study"
+id="toc-scope-and-further-study">Scope and further study</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="typed-terms-and-substitution">Typed Terms and Substitution</h1>
+<p>F7 · Type Theory · AItoBit Mathematics Series · 2026 working
+edition</p>
+<p>This original English study edition follows selected ideas from
+Duc-Tam Nguyen, <em>Math 3.0, Volume F7: Type Theory</em>, version
+0.1.93. The explanations and examples in this edition have been
+rewritten and the scope is recorded below. The reference text and this
+adaptation are distributed under <a
+href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
+4.0</a>.</p>
+<p>The edition text is CC BY-NC-SA 4.0. Repository code is distributed
+under GPL-3.0; imported libraries retain their own licenses.</p>
+<p>The executable listings use Lean 4.36.0 and the repository’s pinned
+Mathlib. Read the mathematical statements first, then inspect their
+types and proofs. Imported results retain their original hypotheses. The
+edition is a working study text with selected formal results.</p>
+<pre class="lean"><code>import Std
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option warningAsError true</code></pre>
+<pre class="lean"><code>namespace EditionF7</code></pre>
+<h2 id="types-and-variables">1. Types and variables</h2>
+<p>The language has a base type and function types. A context is a list
+of types. A variable carries evidence that a type occurs at a position
+in the context. The here constructor refers to the newest variable,
+while there moves past one binder. Terms are indexed by their context
+and type, so ill-typed applications cannot be constructed.</p>
+<pre class="lean"><code>inductive Ty where
+  | base
+  | arr : Ty → Ty → Ty
+  deriving DecidableEq
+inductive Var : List Ty → Ty → Type where
+  | here {Γ A} : Var (A :: Γ) A
+  | there {Γ A B} : Var Γ A → Var (B :: Γ) A
+inductive Term : List Ty → Ty → Type where
+  | var {Γ A} : Var Γ A → Term Γ A
+  | app {Γ A B} : Term Γ (.arr A B) → Term Γ A → Term Γ B
+  | lam {Γ A B} : Term (A :: Γ) B → Term Γ (.arr A B)</code></pre>
+<h2 id="renaming-under-a-binder">2. Renaming under a binder</h2>
+<p>A renaming maps variables in one context to variables of the same
+type in another. Under a lambda, the new bound variable maps to itself
+and older variables follow the original renaming. This lifting rule
+avoids capturing the new variable. Structural recursion then renames an
+entire term.</p>
+<pre class="lean"><code>abbrev Ren (Γ Δ : List Ty) := ∀ {A}, Var Γ A → Var Δ A
+def liftRen {Γ Δ : List Ty} (r : Ren Γ Δ) (B : Ty) : Ren (B :: Γ) (B :: Δ)
+  | _, .here =&gt; .here
+  | _, .there v =&gt; .there (r v)
+def rename {Γ Δ : List Ty} (r : Ren Γ Δ) : {A : Ty} → Term Γ A → Term Δ A
+  | _, .var v =&gt; .var (r v)
+  | _, .app f x =&gt; .app (rename r f) (rename r x)
+  | _, .lam t =&gt; .lam (rename (liftRen r _) t)</code></pre>
+<h2 id="substitution">3. Substitution</h2>
+<p>A substitution replaces each variable with a term of its type. Under
+a binder, preserve the new variable and weaken the replacement terms
+into the extended context. The single substitution removes one
+assumption by supplying an argument. Applying it to the body of the
+identity returns that argument by computation.</p>
+<pre class="lean"><code>abbrev Sub (Γ Δ : List Ty) := ∀ {A}, Var Γ A → Term Δ A
+def liftSub {Γ Δ : List Ty} (s : Sub Γ Δ) (B : Ty) : Sub (B :: Γ) (B :: Δ)
+  | _, .here =&gt; .var .here
+  | _, .there v =&gt; rename (fun w =&gt; .there w) (s v)
+def substTerm {Γ Δ : List Ty} (s : Sub Γ Δ) : {A : Ty} → Term Γ A → Term Δ A
+  | _, .var v =&gt; s v
+  | _, .app f x =&gt; .app (substTerm s f) (substTerm s x)
+  | _, .lam t =&gt; .lam (substTerm (liftSub s _) t)
+def identity (A : Ty) : Term [] (.arr A A) := .lam (.var .here)
+def singleSub {Γ : List Ty} {A : Ty} (arg : Term Γ A) : Sub (A :: Γ) Γ
+  | _, .here =&gt; arg
+  | _, .there w =&gt; .var w
+def betaBody {Γ : List Ty} {A B : Ty} (body : Term (A :: Γ) B)
+    (arg : Term Γ A) : Term Γ B :=
+  substTerm (singleSub arg) body
+theorem identity_application {Γ : List Ty} {A : Ty} (t : Term Γ A) :
+    betaBody (.var .here) t = t := rfl</code></pre>
+<h2 id="interpreting-terms">4. Interpreting terms</h2>
+<p>Interpret the base type as natural numbers and function types as Lean
+functions. An environment gives a meaning to each variable. An
+abstraction extends the environment when it receives an argument. The
+renaming theorem states that changing variable names leaves meanings
+unchanged when the environments agree.</p>
+<pre class="lean"><code>def Meaning : Ty → Type
+  | .base =&gt; Nat
+  | .arr A B =&gt; Meaning A → Meaning B
+abbrev Env (Γ : List Ty) := ∀ {A}, Var Γ A → Meaning A
+def extendEnv {Γ : List Ty} {A : Ty} (e : Env Γ) (a : Meaning A) : Env (A :: Γ)
+  | _, .here =&gt; a
+  | _, .there v =&gt; e v
+def interpret {Γ : List Ty} (e : Env Γ) : {A : Ty} → Term Γ A → Meaning A
+  | _, .var v =&gt; e v
+  | _, .app f x =&gt; interpret e f (interpret e x)
+  | _, .lam t =&gt; fun a =&gt; interpret (extendEnv e a) t
+theorem interpret_identity (A : Ty) (a : Meaning A) :
+    interpret (Γ := []) (fun v =&gt; nomatch v) (identity A) a = a := rfl
+theorem interpret_rename {Γ Δ : List Ty} (r : Ren Γ Δ) {A : Ty}
+    (t : Term Γ A) (e : Env Γ) (d : Env Δ)
+    (h : ∀ {B} (v : Var Γ B), d (r v) = e v) :
+    interpret d (rename r t) = interpret e t := by
+  induction t generalizing Δ with
+  | var v =&gt; exact h v
+  | app f x ihf ihx =&gt;
+    simp only [rename, interpret]
+    rw [ihf r e d h, ihx r e d h]
+  | lam t ih =&gt;
+    funext a
+    apply ih
+    intro B v
+    cases v with
+    | here =&gt; rfl
+    | there v =&gt; exact h v</code></pre>
+<h2 id="substitution-and-meaning">5. Substitution and meaning</h2>
+<p>Interpretation commutes with substitution when the target environment
+evaluates every replacement to its source value. The lambda case uses
+the renaming theorem for weakened replacement terms. This establishes
+semantic correctness for the simply typed calculus. Strong normalization
+and polymorphic or dependent calculi require additional arguments.</p>
+<pre class="lean"><code>theorem interpret_subst {Γ Δ : List Ty} (s : Sub Γ Δ) {A : Ty}
+    (t : Term Γ A) (e : Env Γ) (d : Env Δ)
+    (h : ∀ {B} (v : Var Γ B), interpret d (s v) = e v) :
+    interpret d (substTerm s t) = interpret e t := by
+  induction t generalizing Δ with
+  | var v =&gt; exact h v
+  | app f x ihf ihx =&gt;
+    simp only [substTerm, interpret]
+    rw [ihf s e d h, ihx s e d h]
+  | lam t ih =&gt;
+    funext a
+    apply ih
+    intro B v
+    cases v with
+    | here =&gt; rfl
+    | there v =&gt;
+      change interpret (extendEnv d a) (rename (fun w =&gt; .there w) (s v)) = e v
+      exact (interpret_rename (fun w =&gt; .there w) (s v) d (extendEnv d a)
+        (fun _ =&gt; rfl)).trans (h v)</code></pre>
+<h2 id="beta-reduction-and-compositional-meaning">6. Beta reduction and
+compositional meaning</h2>
+<p>A beta redex applies a lambda abstraction to an argument. Its
+contractum replaces the bound variable in the body with that argument.
+To compare their meanings, let the original environment interpret the
+argument to a value a. Interpretation of the application evaluates the
+body in the environment extended by a. The substitution theorem yields
+the same value for the contractum. Its pointwise hypothesis is verified
+by inspecting a variable. The newest variable becomes the argument,
+while each older variable keeps its former interpretation.</p>
+<p>Reduction can also take place inside an application or underneath a
+lambda. Under a lambda, compare the two functions at an arbitrary
+argument. Under an application, replace the meaning of the changed
+operand using the induction hypothesis. Chaining steps preserves meaning
+by transitivity.</p>
+<pre class="lean"><code>theorem beta_sound {Γ : List Ty} {A B : Ty} (body : Term (A :: Γ) B)
+    (arg : Term Γ A) (env : Env Γ) :
+    interpret env (.app (.lam body) arg) = interpret env (betaBody body arg) := by
+  change interpret (extendEnv env (interpret env arg)) body =
+    interpret env (substTerm (singleSub arg) body)
+  symm
+  apply interpret_subst
+  intro T v
+  cases v with
+  | here =&gt; rfl
+  | there v =&gt; rfl
+
+inductive Step : {Γ : List Ty} → {A : Ty} → Term Γ A → Term Γ A → Prop where
+  | beta {Γ A B} (b : Term (A :: Γ) B) (a : Term Γ A) :
+      Step (.app (.lam b) a) (betaBody b a)
+  | left {Γ A B} {f g : Term Γ (.arr A B)} (a : Term Γ A) :
+      Step f g → Step (.app f a) (.app g a)
+  | right {Γ A B} (f : Term Γ (.arr A B)) {a b : Term Γ A} :
+      Step a b → Step (.app f a) (.app f b)
+  | under {Γ A B} {s t : Term (A :: Γ) B} :
+      Step s t → Step (.lam s) (.lam t)
+
+theorem step_sound {Γ : List Ty} {A : Ty} {s t : Term Γ A}
+    (h : Step s t) (env : Env Γ) : interpret env s = interpret env t := by
+  induction h with
+  | beta b a =&gt; exact beta_sound b a env
+  | left a _ ih =&gt; exact congrFun (ih env) (interpret env a)
+  | right f _ ih =&gt; exact congrArg (interpret env f) (ih env)
+  | under _ ih =&gt; exact funext (fun a =&gt; ih (extendEnv env a))
+
+inductive Steps {Γ : List Ty} {A : Ty} : Term Γ A → Term Γ A → Prop where
+  | refl (a : Term Γ A) : Steps a a
+  | cons {a b c : Term Γ A} : Step a b → Steps b c → Steps a c
+
+theorem steps_sound {Γ : List Ty} {A : Ty} {s t : Term Γ A}
+    (h : Steps s t) (env : Env Γ) : interpret env s = interpret env t := by
+  induction h with
+  | refl _ =&gt; rfl
+  | cons h _ ih =&gt; exact (step_sound h env).trans ih</code></pre>
+<p><strong>Exercise 6.1.</strong> Exhibit a one-step reduction of the
+identity applied to any well-typed argument. The body of the identity is
+the newest variable. Substituting for it gives the argument itself.</p>
+<pre class="lean"><code>theorem identity_reduces {Γ : List Ty} {A : Ty} (a : Term Γ A) :
+    Step (.app (.lam (.var .here)) a) a :=
+  Step.beta (.var .here) a
+
+end EditionF7</code></pre>
+<h2 id="scope-and-further-study">Scope and further study</h2>
+<p>The formal language is simply typed lambda calculus. Strong
+normalization, System F, dependent types and the metatheory of Lean are
+not formalized here.</p>
+<p>For the reference text, see the attached Math 3.0 volume identified
+on the title page. The Lean source is the authoritative checked text for
+this edition.</p>
+</body>
+</html>

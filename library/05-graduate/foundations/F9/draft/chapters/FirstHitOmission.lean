@@ -243,7 +243,7 @@ list of values. Some enumeration of the same names
 with the same prefix has a search value omitting z
 if and only if the prefix has not selected z and an
 avoidance certificate exists for the blocks of the
-value of t. No disjointness theorem is needed.
+value of t. The criterion applies to overlapping blocks.
 
 **Proof.** The truth and closure hypotheses transfer
 by equality of ranges of names. Section 10.100 thus
@@ -380,7 +380,7 @@ entries required simultaneously. No individual pair
 forces the use of z.
 -/
 
-def companionPairs (z : ZFSet.{0}) (c : Nat → ZFSet.{0}) : ZFSet.{0} :=
+noncomputable def companionPairs (z : ZFSet.{0}) (c : Nat → ZFSet.{0}) : ZFSet.{0} :=
   ZFSet.range (fun n => ({z, c n} : ZFSet.{0}))
 
 theorem companion_pairs_branch {z : ZFSet.{0}} {c : Nat → ZFSet.{0}}

@@ -1,0 +1,17 @@
+Checked declarations: 15
+Source SHA256: 1adf3f84b4fe1826bc7398d1fd0acd4d43bf6c4ca49882f0e6370163b22c9e2f
+'N36.inverse_forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N36.forward_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N36.band_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N36.band_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N36.band_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N36.band_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N36.band_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N36.band_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N36.band_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N36.band_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N36.band_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N36.band_of_supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N36.band_nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N36.band_nested_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N36.singleton_band' depends on axioms: [propext, Classical.choice, Quot.sound]

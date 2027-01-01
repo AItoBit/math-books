@@ -16,9 +16,9 @@ class CurriculumTests(unittest.TestCase):
         cls.data = load(ROOT, cls.books)
 
     def test_snapshot(self):
-        self.assertEqual(len(self.data["volumes"]), 302)
+        self.assertEqual(len(self.data["volumes"]), 303)
         self.assertEqual(len(self.data["paths"]), 14)
-        self.assertEqual(sum(row["pages"] for row in self.data["volumes"].values()), 123439)
+        self.assertEqual(sum(row["pages"] for row in self.data["volumes"].values()), 123889)
         self.assertIn("LinearAlgebra", self.data["volumes"]["A1"]["books"])
         self.assertIn("E05", self.data["volumes"]["C3"]["projects"])
 
@@ -31,9 +31,9 @@ class CurriculumTests(unittest.TestCase):
         graduate = [v for v in topics.values() if v["level"] == "graduate"]
         self.assertEqual(Counter((v["year"], v["semester"]) for v in degree),
                          {(1, 1): 4, (1, 2): 4, (2, 1): 9, (2, 2): 8,
-                          (3, 1): 9, (3, 2): 8, (4, 1): 6, (4, 2): 6})
+                          (3, 1): 9, (3, 2): 8, (4, 1): 6, (4, 2): 11})
         self.assertEqual(Counter(v["code"][0] for v in graduate),
-                         dict(F=7, A=11, N=17, G=17, T=8, D=8, P=4, C=14))
+                         dict(F=7, A=11, N=17, G=17, T=8, D=8, C=14))
         for v in degree + graduate:
             for dep in v["requires"]:
                 if topics[dep]["level"] == v["level"]:
@@ -148,7 +148,7 @@ class CurriculumTests(unittest.TestCase):
         self.assertEqual(data["volumes"]["F1"]["books"], ["preview-F1"])
         self.assertEqual(links["preview-F2"]["editions"]["PDF"], "../../previews/F2/Logic.pdf")
         self.assertEqual(data["volumes"]["N8"]["semester"], 1)
-        self.assertEqual(data["volumes"]["C12"]["step"], 2)
+        self.assertEqual(data["volumes"]["C12"]["step"], 1)
         for book in self.books:
             record = links[book["module"]]
             self.assertTrue(record["href"].startswith("../"))

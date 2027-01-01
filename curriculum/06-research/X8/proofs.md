@@ -1,0 +1,30 @@
+# X8 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| X8.translate_respects | [L70](X8.lean#L70) |
+| X8.translate_mk | [L80](X8.lean#L80) |
+| X8.translate_one | [L93](X8.lean#L93) |
+| X8.translate_comp | [L100](X8.lean#L100) |
+| X8.translate_inverse | [L107](X8.lean#L107) |
+| X8.return_iff | [L122](X8.lean#L122) |
+| X8.return_identity | [L128](X8.lean#L128) |
+| X8.translate_iterate | [L144](X8.lean#L144) |
+| X8.periodic_iff | [L151](X8.lean#L151) |
+| X8.multiple_return | [L167](X8.lean#L167) |
+| X8.periodic_multiple | [L178](X8.lean#L178) |
+| X8.normal_fixes | [L195](X8.lean#L195) |
+| X8.return_product | [L214](X8.lean#L214) |
+| X8.return_inverse | [L235](X8.lean#L235) |
+| X8.return_change_representative | [L257](X8.lean#L257) |
+| X8.translate_bijective | [L277](X8.lean#L277) |
+| X8.identity_period | [L300](X8.lean#L300) |
+| X8.stabilizer_iff | [L324](X8.lean#L324) |
+| X8.stabilizer_equal | [L329](X8.lean#L329) |
+| X8.stabilizer_mul | [L351](X8.lean#L351) |
+| X8.stabilizer_inv | [L356](X8.lean#L356) |
+| X8.descend_mk | [L385](X8.lean#L385) |
+| X8.descend_unique | [L390](X8.lean#L390) |
+| X8.pullback_comp | [L413](X8.lean#L413) |
+| X8.pullback_one | [L434](X8.lean#L434) |
+| X8.pullback_inverse | [L439](X8.lean#L439) |

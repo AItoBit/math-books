@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="dcterms.date" content="2026-01-01" />
+  <title>Sets as Predicates</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<nav><a href="../index.html">All editions</a> · <a href="F3.pdf">PDF</a> · <a href="F3.epub">EPUB</a> · <a href="F3.lean">Lean source</a> · <a href="../../../MathBooks/Editions2026/F3/">Verso</a></nav>
+<header id="title-block-header">
+<h1 class="title">Sets as Predicates</h1>
+<p class="date">2026</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#sets-as-predicates" id="toc-sets-as-predicates">Sets as
+Predicates</a>
+<ul>
+<li><a href="#membership-and-inclusion"
+id="toc-membership-and-inclusion">1. Membership and inclusion</a></li>
+<li><a href="#images-and-preimages" id="toc-images-and-preimages">2.
+Images and preimages</a></li>
+<li><a href="#the-diagonal-obstruction"
+id="toc-the-diagonal-obstruction">3. The diagonal obstruction</a></li>
+<li><a href="#composition-and-reflection"
+id="toc-composition-and-reflection">4. Composition and
+reflection</a></li>
+<li><a href="#comparing-cardinalities-by-injections"
+id="toc-comparing-cardinalities-by-injections">5. Comparing
+cardinalities by injections</a></li>
+<li><a href="#scope-and-further-study"
+id="toc-scope-and-further-study">Scope and further study</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="sets-as-predicates">Sets as Predicates</h1>
+<p>F3 · Set Theory · AItoBit Mathematics Series · 2026 working
+edition</p>
+<p>This original English study edition follows selected ideas from
+Duc-Tam Nguyen, <em>Math 3.0, Volume F3: Set Theory</em>, version
+0.1.89. The explanations and examples in this edition have been
+rewritten and the scope is recorded below. The reference text and this
+adaptation are distributed under <a
+href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA
+4.0</a>.</p>
+<p>The edition text is CC BY-NC-SA 4.0. Repository code is distributed
+under GPL-3.0; imported libraries retain their own licenses.</p>
+<p>The executable listings use Lean 4.36.0 and the repository’s pinned
+Mathlib. Read the mathematical statements first, then inspect their
+types and proofs. Imported results retain their original hypotheses. The
+edition is a working study text with selected formal results.</p>
+<pre class="lean"><code>import Std
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option warningAsError true</code></pre>
+<pre class="lean"><code>namespace EditionF3</code></pre>
+<h2 id="membership-and-inclusion">1. Membership and inclusion</h2>
+<p>For a fixed type of objects, a predicate selects the objects
+belonging to a set. Inclusion means that every witness of membership in
+the first predicate yields membership in the second. An image records
+outputs with a source witness. A preimage tests membership after
+applying the function.</p>
+<pre class="lean"><code>abbrev Subset (α : Type) := α → Prop
+def Included {α : Type} (s t : Subset α) : Prop := ∀ x, s x → t x
+def Image {α β : Type} (f : α → β) (s : Subset α) : Subset β :=
+  fun y =&gt; ∃ x, s x ∧ f x = y
+def Preimage {α β : Type} (f : α → β) (t : Subset β) : Subset α :=
+  fun x =&gt; t (f x)</code></pre>
+<h2 id="images-and-preimages">2. Images and preimages</h2>
+<p>The image of s under f is included in t precisely when s is included
+in the preimage of t. In one direction, supply the input as a witness to
+image membership. In the other, unpack the witness and substitute its
+output. This argument works even when f is neither injective nor
+surjective.</p>
+<pre class="lean"><code>theorem image_preimage {α β : Type} (f : α → β) (s : Subset α) (t : Subset β) :
+    Included (Image f s) t ↔ Included s (Preimage f t) := by
+  constructor
+  · intro h x hx
+    exact h _ ⟨x, hx, rfl⟩
+  · intro h y hy
+    obtain ⟨x, hx, rfl⟩ := hy
+    exact h x hx</code></pre>
+<h2 id="the-diagonal-obstruction">3. The diagonal obstruction</h2>
+<p>Suppose a list indexed by objects of α contains every predicate on α.
+Form the predicate that holds at a exactly when the predicate indexed by
+a fails at a. If the list contains this predicate at x, evaluation at x
+yields a proposition equivalent to its negation. The contradiction rules
+out surjectivity.</p>
+<pre class="lean"><code>theorem cantor {α : Type} (f : α → Subset α) :
+    ¬ (∀ s : Subset α, ∃ x, f x = s) := by
+  intro h
+  obtain ⟨x, hx⟩ := h (fun a =&gt; ¬ f a a)
+  have he : f x x = (¬ f x x) := congrFun hx x
+  have hn : ¬ f x x := fun hxx =&gt; (Eq.mp he hxx) hxx
+  exact hn (Eq.mpr he hn)
+theorem image_comp {α β γ : Type} (f : α → β) (g : β → γ) (s : Subset α) (z : γ) :
+    Image g (Image f s) z ↔ Image (g ∘ f) s z := by
+  constructor
+  · rintro ⟨y, ⟨x, hx, rfl⟩, hy⟩
+    exact ⟨x, hx, hy⟩
+  · rintro ⟨x, hx, hz⟩
+    exact ⟨f x, ⟨x, hx, rfl⟩, hz⟩</code></pre>
+<h2 id="composition-and-reflection">4. Composition and reflection</h2>
+<p>Preimages respect composition by evaluation. Images and preimages
+preserve inclusion. Reflection of inclusion by images requires
+injectivity in the stated result. Without injectivity, two different
+singleton sets can have the same image. The proof recovers the original
+input by cancelling the equality of outputs.</p>
+<pre class="lean"><code>theorem preimage_comp {α β γ : Type} (f : α → β) (g : β → γ)
+    (s : Subset γ) (x : α) : Preimage (g ∘ f) s x ↔ Preimage f (Preimage g s) x :=
+  Iff.rfl
+theorem image_mono {α β : Type} (f : α → β) {s t : Subset α}
+    (h : Included s t) : Included (Image f s) (Image f t) := by
+  rintro y ⟨x, hx, rfl⟩
+  exact ⟨x, h x hx, rfl⟩
+theorem preimage_mono {α β : Type} (f : α → β) {s t : Subset β}
+    (h : Included s t) : Included (Preimage f s) (Preimage f t) :=
+  fun x hx =&gt; h (f x) hx
+theorem image_reflects {α β : Type} (f : α → β) (hf : Function.Injective f)
+    {s t : Subset α} (h : Included (Image f s) (Image f t)) : Included s t := by
+  intro x hx
+  obtain ⟨y, hy, he⟩ := h (f x) ⟨x, hx, rfl⟩
+  exact (hf he) ▸ hy</code></pre>
+<h2 id="comparing-cardinalities-by-injections">5. Comparing
+cardinalities by injections</h2>
+<p>Given injections f from A to B and g from B to A, a bijection from A
+to B can be built by selecting which injection to follow at each point.
+Start with the elements of A that have no predecessor under g, and close
+this starting set under g after f. Call its elements reachable. On
+reachable elements use f. On the remaining elements use the inverse of g
+on its image. Every remaining element has a g-predecessor, since an
+element without one would be a starting point.</p>
+<p>For injectivity, two reachable elements have distinct images by
+injectivity of f. Two remaining elements have distinct images because g
+recovers the original elements. If a reachable element x and a remaining
+element y had the same image, y would be g(f(x)) and therefore
+reachable.</p>
+<p>For surjectivity, take b in B. If g(b) is outside the reachable set,
+the inverse branch sends it back to b. If g(b) is reachable, it cannot
+be a starting point. It must therefore have the form g(f(a)) for a
+reachable a. Injectivity of g gives f(a) = b. The construction uses
+classical choice to select an inverse on the image. In Lean, the
+inductive predicate records the starting rule and the closure rule.</p>
+<pre class="lean"><code>inductive Reachable {A B : Type} (f : A → B) (g : B → A) : A → Prop where
+  | start {a} : (¬ ∃ b, g b = a) → Reachable f g a
+  | next {a} : Reachable f g a → Reachable f g (g (f a))
+
+theorem cantor_schroeder_bernstein {A B : Type} (f : A → B) (g : B → A)
+    (hf : Function.Injective f) (hg : Function.Injective g) :
+    ∃ h : A → B, Function.Injective h ∧ Function.Surjective h := by
+  classical
+  have preimage (a : A) (ha : ¬ Reachable f g a) : ∃ b, g b = a :=
+    Classical.byContradiction (fun h =&gt; ha (.start h))
+  let h (a : A) : B :=
+    if ha : Reachable f g a then f a else Classical.choose (preimage a ha)
+  have onReach (a : A) (ha : Reachable f g a) : h a = f a := dite_eq_left ha
+  have offReach (a : A) (ha : ¬ Reachable f g a) : g (h a) = a := by
+    change g (if hr : Reachable f g a then f a else Classical.choose (preimage a hr)) = a
+    rw [dite_eq_right ha]
+    exact Classical.choose_spec (preimage a ha)
+  refine ⟨h, ?_, ?_⟩
+  · intro x y he
+    by_cases hx : Reachable f g x &lt;;&gt; by_cases hy : Reachable f g y
+    · exact hf ((onReach x hx).symm.trans (he.trans (onReach y hy)))
+    · have eq : g (f x) = y := by
+        rw [← onReach x hx, he, offReach y hy]
+      exact False.elim (hy (eq ▸ Reachable.next hx))
+    · have eq : g (f y) = x := by
+        rw [← onReach y hy, ← he, offReach x hx]
+      exact False.elim (hx (eq ▸ Reachable.next hy))
+    · exact (offReach x hx).symm.trans ((congrArg g he).trans (offReach y hy))
+  · intro b
+    by_cases hr : Reachable f g (g b)
+    · have comesFrom (a : A) (ha : Reachable f g a) (eq : a = g b) :
+          ∃ x, Reachable f g x ∧ f x = b := by
+        cases ha with
+        | start absent =&gt; exact False.elim (absent ⟨b, eq.symm⟩)
+        | @next x hx =&gt; exact ⟨x, hx, hg eq⟩
+      obtain ⟨a, ha, hab⟩ := comesFrom (g b) hr rfl
+      exact ⟨a, (onReach a ha).trans hab⟩
+    · exact ⟨g b, hg (offReach (g b) hr)⟩</code></pre>
+<p><strong>Exercise 5.1.</strong> Suppose a family indexed by A contains
+every subset of A if repeated entries are allowed. Show why repetitions
+cannot help. In the diagonal proof, membership at the index of the
+diagonal subset still leads to a contradiction.</p>
+<p><strong>Exercise 5.2.</strong> Prove that the singleton map is
+injective, including when A is empty. If the predicates selecting x and
+y coincide, evaluate them at x. The predicate selecting x holds there,
+so the one selecting y does too.</p>
+<pre class="lean"><code>def singleton {A : Type} (x : A) : Subset A :=
+  fun y =&gt; y = x
+
+theorem singleton_injective {A : Type} :
+    Function.Injective (singleton : A → Subset A) := by
+  intro x y h
+  exact Eq.mp (congrFun h x) rfl
+
+end EditionF3</code></pre>
+<h2 id="scope-and-further-study">Scope and further study</h2>
+<p>The results concern predicates on a fixed type. They do not construct
+ZFC, ordinals or cardinals, or establish the reflection principle.</p>
+<p>For the reference text, see the attached Math 3.0 volume identified
+on the title page. The Lean source is the authoritative checked text for
+this edition.</p>
+</body>
+</html>

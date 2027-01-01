@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Harmonic Measure and Rectifiability</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Harmonic Measure and Rectifiability</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#harmonic-measure-and-rectifiability" id="toc-harmonic-measure-and-rectifiability">Harmonic Measure and
+Rectifiability</a></li>
+<li><a href="#harmonicity-on-a-path" id="toc-harmonicity-on-a-path">1.
+Harmonicity on a path</a></li>
+<li><a href="#linear-functions" id="toc-linear-functions">2. Linear
+functions</a></li>
+<li><a href="#constant-increments" id="toc-constant-increments">3.
+Constant increments</a></li>
+<li><a href="#recovering-the-values" id="toc-recovering-the-values">4.
+Recovering the values</a></li>
+<li><a href="#the-dirichlet-problem" id="toc-the-dirichlet-problem">5.
+The Dirichlet problem</a></li>
+<li><a href="#right-endpoint-harmonic-measure" id="toc-right-endpoint-harmonic-measure">6. Right-endpoint harmonic
+measure</a></li>
+<li><a href="#left-endpoint-harmonic-measure" id="toc-left-endpoint-harmonic-measure">7. Left-endpoint harmonic
+measure</a></li>
+<li><a href="#uniqueness" id="toc-uniqueness">8. Uniqueness</a></li>
+<li><a href="#the-maximum-principle" id="toc-the-maximum-principle">9.
+The maximum principle</a></li>
+<li><a href="#lower-bounds" id="toc-lower-bounds">10. Lower
+bounds</a></li>
+<li><a href="#an-explicit-boundary-solution" id="toc-an-explicit-boundary-solution">11. An explicit boundary
+solution</a></li>
+<li><a href="#stability-under-boundary-perturbations" id="toc-stability-under-boundary-perturbations">12. Stability under
+boundary perturbations</a></li>
+<li><a href="#scope-of-the-model" id="toc-scope-of-the-model">13. Scope
+of the model</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Tactic
+import Mathlib.Basic.Real.Basic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+noncomputable section
+namespace N52</code></pre>
+<h1 id="harmonic-measure-and-rectifiability">Harmonic Measure and
+Rectifiability</h1>
+<p>A study edition on harmonic measure for a path · 2026</p>
+<p>Harmonic measure assigns boundary values by solving a Dirichlet
+problem. On a path with two boundary vertices, the solution is linear in
+the vertex index. This edition proves the discrete Dirichlet formula and
+uniqueness on the interval. Continuum harmonic measure and
+rectifiability remain to be formalized.</p>
+<h1 id="harmonicity-on-a-path">1. Harmonicity on a path</h1>
+<p>At an interior vertex the harmonic value is the average of its two
+neighbors. Indexing the left boundary by zero gives a simple
+second-difference equation.</p>
+<p>Exercise 1. State the averaging condition.</p>
+<pre class="lean"><code>def Harmonic (u : Nat → ℝ) (N : Nat) : Prop :=
+  ∀ n : Nat, n+2 ≤ N → 2*u (n+1) = u n + u (n+2)
+
+theorem constant_harmonic (c : ℝ) (N : Nat) : Harmonic (fun _ =&gt; c) N := by
+  intro n _
+  ring</code></pre>
+<h1 id="linear-functions">2. Linear functions</h1>
+<p>A linear function has constant forward differences and is harmonic on
+every path. The intercept supplies the value at the left endpoint.</p>
+<p>Exercise 2. Verify the linear example.</p>
+<pre class="lean"><code>def line (a b : ℝ) (n : Nat) : ℝ := a + (n : ℝ)*b
+
+theorem line_harmonic (a b : ℝ) (N : Nat) : Harmonic (line a b) N := by
+  intro n _
+  unfold line
+  push_cast
+  ring
+
+theorem line_initial (a b : ℝ) : line a b 0 = a := by
+  simp [line]</code></pre>
+<h1 id="constant-increments">3. Constant increments</h1>
+<p>For a harmonic sequence the increments along successive edges are
+equal. We use induction to propagate the first increment through the
+path.</p>
+<p>Exercise 3. Prove the increment identity.</p>
+<pre class="lean"><code>theorem increment {u : Nat → ℝ} {N : Nat} (h : Harmonic u N)
+    (n : Nat) (hn : n+1 ≤ N) : u (n+1)-u n = u 1-u 0 := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+    have hi := ih (by omega)
+    have hh := h n (by omega)
+    change u (n+2)-u (n+1) = u 1-u 0
+    linarith</code></pre>
+<h1 id="recovering-the-values">4. Recovering the values</h1>
+<p>Summing the increments recovers the value at every vertex. The
+induction only requires the vertices up to the right boundary.</p>
+<p>Exercise 4. Establish the affine representation.</p>
+<pre class="lean"><code>theorem affine_on {u : Nat → ℝ} {N : Nat} (h : Harmonic u N)
+    (n : Nat) (hn : n ≤ N) : u n = u 0 + (n : ℝ)*(u 1-u 0) := by
+  induction n with
+  | zero =&gt; simp
+  | succ n ih =&gt;
+    have hi := ih (by omega)
+    have hd := increment h n (by omega)
+    push_cast
+    linarith</code></pre>
+<h1 id="the-dirichlet-problem">5. The Dirichlet problem</h1>
+<p>A boundary value at each endpoint determines the slope. The condition
+that the path has positive length avoids division by zero.</p>
+<p>Exercise 5. Solve the boundary equations.</p>
+<pre class="lean"><code>theorem dirichlet {u : Nat → ℝ} {N : Nat} (h : Harmonic u N)
+    (hN : 0 &lt; N) (n : Nat) (hn : n ≤ N) :
+    u n = u 0 + (n : ℝ) / (N : ℝ) * (u N-u 0) := by
+  have ha := affine_on h n hn
+  have hb := affine_on h N le_rfl
+  have hN&#39; : (N : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hN)
+  rw [ha, hb]
+  field_simp [hN&#39;] &lt;;&gt; ring</code></pre>
+<h1 id="right-endpoint-harmonic-measure">6. Right-endpoint harmonic
+measure</h1>
+<p>The solution with boundary values zero and one assigns to each vertex
+its right-endpoint harmonic weight. The formula is the relative position
+along the path.</p>
+<p>Exercise 6. Evaluate the normalized solution.</p>
+<pre class="lean"><code>theorem right_weight {u : Nat → ℝ} {N : Nat} (h : Harmonic u N)
+    (hN : 0 &lt; N) (h0 : u 0 = 0) (h1 : u N = 1)
+    (n : Nat) (hn : n ≤ N) : u n = (n : ℝ)/(N : ℝ) := by
+  rw [dirichlet h hN n hn, h0, h1]
+  ring
+
+theorem right_weight_bounds (n N : Nat) (hN : 0 &lt; N) (hn : n ≤ N) :
+    0 ≤ (n : ℝ)/(N : ℝ) ∧ (n : ℝ)/(N : ℝ) ≤ 1 := by
+  have hp : (0 : ℝ) &lt; N := by exact_mod_cast hN
+  have hh : (n : ℝ) ≤ N := by exact_mod_cast hn
+  constructor
+  · exact div_nonneg (Nat.cast_nonneg _) (le_of_lt hp)
+  · exact (div_le_one hp).2 hh</code></pre>
+<h1 id="left-endpoint-harmonic-measure">7. Left-endpoint harmonic
+measure</h1>
+<p>The complementary weight is the distance from the right boundary in
+units of the path length. The two weights add to one.</p>
+<p>Exercise 7. Verify the partition of unity.</p>
+<pre class="lean"><code>theorem weights_sum (n N : Nat) (_hN : 0 &lt; N) :
+    (n : ℝ)/(N : ℝ) + (1-(n : ℝ)/(N : ℝ)) = 1 := by
+  ring
+
+theorem left_weight {u : Nat → ℝ} {N : Nat} (h : Harmonic u N)
+    (hN : 0 &lt; N) (h0 : u 0 = 1) (h1 : u N = 0)
+    (n : Nat) (hn : n ≤ N) : u n = 1-(n : ℝ)/(N : ℝ) := by
+  rw [dirichlet h hN n hn, h0, h1]
+  ring</code></pre>
+<h1 id="uniqueness">8. Uniqueness</h1>
+<p>Two harmonic functions with identical endpoint values agree at every
+vertex of the path. This is the uniqueness part of the discrete
+Dirichlet problem.</p>
+<p>Exercise 8. Prove uniqueness on the path.</p>
+<pre class="lean"><code>theorem unique {u v : Nat → ℝ} {N : Nat} (hu : Harmonic u N)
+    (hv : Harmonic v N) (hN : 0 &lt; N) (h0 : u 0 = v 0)
+    (h1 : u N = v N) (n : Nat) (hn : n ≤ N) : u n = v n := by
+  rw [dirichlet hu hN n hn, dirichlet hv hN n hn, h0, h1]</code></pre>
+<h1 id="the-maximum-principle">9. The maximum principle</h1>
+<p>An affine interpolation stays between its endpoint values. The
+coefficients are nonnegative and sum to one on the path.</p>
+<p>Exercise 9. Bound the interpolation from above.</p>
+<pre class="lean"><code>theorem interpolation_upper (a b t M : ℝ) (ht : 0 ≤ t) (ht&#39; : t ≤ 1)
+    (ha : a ≤ M) (hb : b ≤ M) :
+    a + t*(b-a) ≤ M := by
+  have h₁ := mul_le_mul_of_nonneg_left ha (sub_nonneg.mpr ht&#39;)
+  have h₂ := mul_le_mul_of_nonneg_left hb ht
+  linarith
+
+theorem maximum_principle {u : Nat → ℝ} {N : Nat} (h : Harmonic u N)
+    (hN : 0 &lt; N) (M : ℝ) (h0 : u 0 ≤ M) (h1 : u N ≤ M)
+    (n : Nat) (hn : n ≤ N) : u n ≤ M := by
+  rw [dirichlet h hN n hn]
+  have hh : (n : ℝ)/(N : ℝ) ≤ 1 := (right_weight_bounds n N hN hn).2
+  exact interpolation_upper _ _ _ _ (right_weight_bounds n N hN hn).1 hh h0 h1</code></pre>
+<h1 id="lower-bounds">10. Lower bounds</h1>
+<p>The same interpolation principle gives a lower bound from the
+endpoint minimum. Together the two bounds control the entire solution by
+its boundary data.</p>
+<p>Exercise 10. Prove the lower interpolation bound.</p>
+<pre class="lean"><code>theorem interpolation_lower (a b t m : ℝ) (ht : 0 ≤ t) (ht&#39; : t ≤ 1)
+    (ha : m ≤ a) (hb : m ≤ b) :
+    m ≤ a + t*(b-a) := by
+  have h₁ := mul_le_mul_of_nonneg_left ha (sub_nonneg.mpr ht&#39;)
+  have h₂ := mul_le_mul_of_nonneg_left hb ht
+  linarith
+
+theorem minimum_principle {u : Nat → ℝ} {N : Nat} (h : Harmonic u N)
+    (hN : 0 &lt; N) (m : ℝ) (h0 : m ≤ u 0) (h1 : m ≤ u N)
+    (n : Nat) (hn : n ≤ N) : m ≤ u n := by
+  rw [dirichlet h hN n hn]
+  exact interpolation_lower _ _ _ _ (right_weight_bounds n N hN hn).1
+    (right_weight_bounds n N hN hn).2 h0 h1</code></pre>
+<h1 id="an-explicit-boundary-solution">11. An explicit boundary
+solution</h1>
+<p>The affine interpolant provides existence as well as uniqueness. For
+a path of positive length, dividing the index by the length normalizes
+the boundary values to zero and one.</p>
+<p>Exercise 11. Verify the normalized solution.</p>
+<pre class="lean"><code>def weight (N n : Nat) : ℝ := (n : ℝ)/(N : ℝ)
+
+theorem weight_harmonic (N : Nat) : Harmonic (weight N) N := by
+  intro n _
+  unfold weight
+  push_cast
+  ring
+
+theorem weight_zero (N : Nat) : weight N 0 = 0 := by simp [weight]
+theorem weight_end (N : Nat) (hN : 0 &lt; N) : weight N N = 1 := by
+  have h : (N : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hN)
+  exact div_self h</code></pre>
+<h1 id="stability-under-boundary-perturbations">12. Stability under
+boundary perturbations</h1>
+<p>An error in the boundary values cannot grow in the interior of a
+path. Apply the maximum principle to the difference of two harmonic
+functions to obtain one side of the estimate.</p>
+<p>Exercise 12. Show that differences are harmonic.</p>
+<pre class="lean"><code>theorem harmonic_sub {u v : Nat → ℝ} {N : Nat}
+    (hu : Harmonic u N) (hv : Harmonic v N) :
+    Harmonic (fun n =&gt; u n-v n) N := by
+  intro n hn
+  have h₁ := hu n hn
+  have h₂ := hv n hn
+  linarith
+
+theorem boundary_error {u v : Nat → ℝ} {N : Nat} (hu : Harmonic u N)
+    (hv : Harmonic v N) (hN : 0 &lt; N) (e : ℝ)
+    (h0 : u 0-v 0 ≤ e) (h1 : u N-v N ≤ e) (n : Nat) (hn : n ≤ N) :
+    u n-v n ≤ e := by
+  exact maximum_principle (harmonic_sub hu hv) hN e h0 h1 n hn</code></pre>
+<h1 id="scope-of-the-model">13. Scope of the model</h1>
+<p>The path solution describes a discrete boundary problem. A continuous
+domain requires a Laplacian and a suitable boundary notion.
+Rectifiability asks additional questions about the geometry of sets
+supporting harmonic measure. Those questions require further development
+beyond this path calculation.</p>
+<pre class="lean"><code>end N52</code></pre>
+</body>
+</html>

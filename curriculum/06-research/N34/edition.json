@@ -1,0 +1,14 @@
+{
+  "code": "N34",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 22,
+  "sha256": {
+    "N34.lean": "02cdca786f751a36644b79aef63a2a2c8df423c87ef9039a06811f5d24ca8ff7",
+    "N34.pdf": "031def84a3dfab0127971193a928083e1d0470333954e0a47071e431f07c4094",
+    "N34.epub": "761056fc6ac6afb115457627afa3f6ec9a72dde69775d652b5d617fda1df445a",
+    "N34.html": "c0ef64f3a51b6866b8cf98c7e8b277e8d33e43c1c9878b9c156ee48aee0bde91"
+  }
+}

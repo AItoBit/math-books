@@ -8,7 +8,7 @@
 
 ## Prerequisites
 
-- [P8 · High-Dimensional Probability](../../../05-graduate/probability-and-statistics/P8/)
+- [P8 · High-Dimensional Probability](../../../04-undergraduate/probability-and-statistics/P8/)
 - [N20 · Geometric Measure Theory](../../../05-graduate/analysis/N20/)
 
 This is a planned topic. No published book is linked yet.

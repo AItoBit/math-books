@@ -1,0 +1,22 @@
+Checked declarations: 20
+Source SHA256: 0f998a8fd87ed0c34cf87ca25cff60ca97bd11e00b3c69163748d7ddf191da10
+'T20.exercise_count' does not depend on any axioms
+'T20.count_bound' depends on axioms: [propext, Quot.sound]
+'T20.count_append' depends on axioms: [propext, Quot.sound]
+'T20.exercise_append' depends on axioms: [propext, Quot.sound]
+'T20.count_complement' depends on axioms: [propext, Quot.sound]
+'T20.exercise_complement' does not depend on any axioms
+'T20.count_union' depends on axioms: [propext, Quot.sound]
+'T20.exercise_union' does not depend on any axioms
+'T20.count_mono' depends on axioms: [propext, Quot.sound]
+'T20.exercise_restrict' does not depend on any axioms
+'T20.count_map' depends on axioms: [propext]
+'T20.exercise_map' does not depend on any axioms
+'T20.count_repeat_twice' depends on axioms: [propext, Quot.sound]
+'T20.exercise_repeat' does not depend on any axioms
+'T20.repeat_ratio' depends on axioms: [propext]
+'T20.exercise_ratio' does not depend on any axioms
+'T20.residue_twice' depends on axioms: [propext]
+'T20.exercise_residue' does not depend on any axioms
+'T20.residue_shift' depends on axioms: [propext]
+'T20.exercise_partition' depends on axioms: [propext, Quot.sound]

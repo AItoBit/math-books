@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics" />
+  <title>Elliptic Curves</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Elliptic Curves</h1>
+<p class="author">AItoBit Mathematics</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#elliptic-curves" id="toc-elliptic-curves">Elliptic
+Curves</a>
+<ul>
+<li><a href="#a-short-weierstrass-equation"
+id="toc-a-short-weierstrass-equation">1. A short Weierstrass
+equation</a></li>
+<li><a href="#intersections-with-lines"
+id="toc-intersections-with-lines">2. Intersections with lines</a></li>
+<li><a href="#the-secant-slope" id="toc-the-secant-slope">3. The secant
+slope</a>
+<ul>
+<li><a href="#worked-problems" id="toc-worked-problems">Worked
+problems</a></li>
+<li><a href="#coverage" id="toc-coverage">Coverage</a></li>
+</ul></li>
+<li><a href="#a-worked-chord-calculation"
+id="toc-a-worked-chord-calculation">4. A worked chord calculation</a>
+<ul>
+<li><a href="#problems-with-solutions"
+id="toc-problems-with-solutions">Problems with solutions</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="elliptic-curves">Elliptic Curves</h1>
+<h2 id="a-short-weierstrass-equation">1. A short Weierstrass
+equation</h2>
+<p>Over a field of characteristic different from two and three, a short
+Weierstrass model has equation y²=x³+ax+b. We start with the polynomial
+equation, without asserting that every choice of a and b defines a
+nonsingular curve. The discriminant detects singularity.</p>
+<p>The calculations below hold over any field, although the usual
+elliptic-curve interpretation requires additional hypotheses.</p>
+<pre class="lean"><code>def rhs {K : Type*} [Field K] (a b x : K) : K := x^3+a*x+b
+def onCurve {K : Type*} [Field K] (a b x y : K) : Prop := y^2 = rhs a b x
+def discriminant {K : Type*} [Field K] (a b : K) : K := -16*(4*a^3+27*b^2)
+
+theorem reflection {K : Type*} [Field K] {a b x y : K} (h : onCurve a b x y) :
+    onCurve a b x (-y) := by
+  unfold onCurve at *
+  rw [neg_sq]
+  exact h
+
+theorem reflection_twice {K : Type*} [Field K] (y : K) : -(-y) = y := by simp
+
+theorem discriminant_example : discriminant (0 : ℚ) 0 = 0 := by
+  norm_num [discriminant]
+
+theorem nonsingular_example : discriminant (-1 : ℚ) 0 ≠ 0 := by
+  norm_num [discriminant]
+
+theorem point_example : onCurve (-1 : ℚ) 0 1 0 := by
+  norm_num [onCurve, rhs]</code></pre>
+<h2 id="intersections-with-lines">2. Intersections with lines</h2>
+<p>Substituting y=mx+c into the curve equation produces a monic cubic
+whose coefficient of x² is -m². If two roots are x₁ and x₂, the third is
+m²-x₁-x₂. Reflection of the third intersection gives the usual chord
+construction. The identity below isolates the polynomial calculation
+behind the formula.</p>
+<pre class="lean"><code>def residual {K : Type*} [Field K] (a b m c x : K) : K :=
+  rhs a b x - (m*x+c)^2
+
+theorem cubic_difference {K : Type*} [Field K] (a b m c x z : K) :
+    residual a b m c z - residual a b m c x =
+      (z-x)*(z^2+z*x+x^2+a-m*(m*z+m*x+2*c)) := by
+  unfold residual rhs
+  ring
+
+theorem third_root_identity {K : Type*} [Field K] (a b m c x₁ x₂ : K) :
+    let z := m^2-x₁-x₂
+    residual a b m c z - residual a b m c x₁ =
+      (z-x₁)*(x₂^2+x₁*x₂+x₁^2+a-m*(m*x₂+m*x₁+2*c)) := by
+  dsimp
+  unfold residual rhs
+  ring
+
+theorem third_root {K : Type*} [Field K] (a b m c x₁ x₂ : K)
+    (h₁ : residual a b m c x₁ = 0)
+    (h₂ : x₂^2+x₁*x₂+x₁^2+a-m*(m*x₂+m*x₁+2*c) = 0) :
+    residual a b m c (m^2-x₁-x₂) = 0 := by
+  have h := third_root_identity a b m c x₁ x₂
+  dsimp at h
+  rw [h₁, h₂] at h
+  simpa using h
+
+theorem secant_factor {K : Type*} [Field K] (a b m c x₁ x₂ : K)
+    (h₁ : residual a b m c x₁ = 0) (h₂ : residual a b m c x₂ = 0)
+    (hne : x₂ ≠ x₁) :
+    x₂^2+x₁*x₂+x₁^2+a-m*(m*x₂+m*x₁+2*c) = 0 := by
+  have hp : (x₂-x₁)*(x₂^2+x₁*x₂+x₁^2+a-m*(m*x₂+m*x₁+2*c)) = 0 := by
+    calc
+      _ = residual a b m c x₂ - residual a b m c x₁ := by
+        unfold residual rhs
+        ring
+      _ = 0 := by rw [h₂, h₁, sub_self]
+  exact (mul_eq_zero.mp hp).resolve_left (sub_ne_zero.mpr hne)
+
+theorem secant_third {K : Type*} [Field K] (a b m c x₁ x₂ : K)
+    (h₁ : residual a b m c x₁ = 0) (h₂ : residual a b m c x₂ = 0)
+    (hne : x₂ ≠ x₁) : residual a b m c (m^2-x₁-x₂) = 0 :=
+  third_root a b m c x₁ x₂ h₁ (secant_factor a b m c x₁ x₂ h₁ h₂ hne)</code></pre>
+<h2 id="the-secant-slope">3. The secant slope</h2>
+<p>When x₁ differs from x₂, the line through two points has a unique
+slope. The denominator must be nonzero. Vertical lines and tangent lines
+require their own cases in a complete group-law construction.</p>
+<pre class="lean"><code>theorem secant_passes {K : Type*} [Field K] (x₁ x₂ y₁ y₂ : K)
+    (hx : x₂ ≠ x₁) :
+    y₁ + ((y₂-y₁)/(x₂-x₁))*(x₂-x₁) = y₂ := by
+  rw [div_mul_cancel₀ _ (sub_ne_zero.mpr hx)]
+  ring
+
+theorem slope_unique {K : Type*} [Field K] (x₁ x₂ y₁ y₂ m : K)
+    (hx : x₂ ≠ x₁) (h : y₁+m*(x₂-x₁) = y₂) :
+    m = (y₂-y₁)/(x₂-x₁) := by
+  apply (eq_div_iff (sub_ne_zero.mpr hx)).2
+  linear_combination h</code></pre>
+<h3 id="worked-problems">Worked problems</h3>
+<p>On y²=x³-x, the points (0,0) and (1,0) lie on a horizontal line. The
+third root is 0²-0-1=-1, giving the point (-1,0). For a=0 and b=0 the
+discriminant vanishes and the cubic is singular at the origin.</p>
+<h3 id="coverage">Coverage</h3>
+<p>Subject reference is Duc-Tam Nguyen, <em>Math 3.0, T4: Elliptic
+Curves</em>, version 0.1.93 (2026), CC BY-NC-SA 4.0. This draft covers
+selected Weierstrass identities. Associativity of the group law, rank,
+isogenies, modularity and the Birch–Swinnerton-Dyer conjecture remain
+outside its formal scope. Original prose and local code are offered
+under CC BY-NC-SA 4.0.</p>
+<h2 id="a-worked-chord-calculation">4. A worked chord calculation</h2>
+<p>For y²=x³-x, take P=(0,0) and Q=(1,0) over the rationals. The line
+through the points has slope zero and intercept zero. Substitution gives
+x³-x=x(x-1)(x+1), so the remaining intersection has x=-1. Its
+y-coordinate is zero. Reflection across the x-axis leaves this point
+unchanged.</p>
+<p>For two distinct x-coordinates, the slope is (y₂-y₁)/(x₂-x₁). The
+secant passes through both points because multiplying by the nonzero
+denominator recovers the difference of the y-coordinates. The sum of the
+three roots of the intersection cubic is m², which explains the third
+x-coordinate in Section 2.</p>
+<h3 id="problems-with-solutions">Problems with solutions</h3>
+<ol type="1">
+<li>Check that (-1,0) lies on y²=x³-x. The right side is -1+1=0.</li>
+<li>Why does the secant formula fail when x₁=x₂? Its denominator
+vanishes. For opposite y-coordinates the line is vertical. For a
+repeated point a tangent calculation is needed.</li>
+<li>For y²=x³, both partial derivatives of y²-x³ vanish at (0,0). The
+point is singular, and this equation does not define an elliptic curve
+in the usual nonsingular sense.</li>
+</ol>
+<p>The theorem <code>secant_factor</code> derives the second factor’s
+vanishing from two distinct roots. The theorem <code>secant_third</code>
+then obtains the third intersection. A complete group law still requires
+the vertical and tangent cases and associativity.</p>
+</body>
+</html>

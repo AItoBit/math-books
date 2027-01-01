@@ -46,6 +46,10 @@ P1,Probability,1,450,N1 D1
 P2,Statistics,2,450,P1 N2 A2
 P3,Probability Theory,3,466,P1 N6
 P4,Stochastic Processes,4,455,P3
+P5,Information Theory,4,475,P1 N3
+P6,Stochastic Calculus,4,450,P4 N7
+P7,Mathematical Statistics,4,452,P2 P8
+P8,High-Dimensional Probability,4,400,P3 N7
 C1,Numerical Analysis,2,400,N2 A2
 C3,Numerical Linear Algebra,3,400,C1
 C4,Optimization,3,450,N2 N3 A2
@@ -53,3 +57,4 @@ C5,Data Analysis,3,400,P2 C3 C4 D3
 C6,Signal Processing,4,350,N8 C3 P1 C4
 C8,Classical Mechanics,4,400,N4 G4
 C9,Cryptography,4,518,T4 P1
+C11,Combinatorial Optimization,4,450,C4 D3 D12

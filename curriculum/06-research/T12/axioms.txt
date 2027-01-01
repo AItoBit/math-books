@@ -1,0 +1,13 @@
+Checked declarations: 11
+Source SHA256: b787642b8528568325ef9f5150894314dbcc39066e1463e9c06b5c677cce56ef
+'T12.fixes_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T12.action_one' depends on axioms: [propext, Quot.sound]
+'T12.action_mul' depends on axioms: [propext, Quot.sound]
+'T12.action_inverse' depends on axioms: [propext, Quot.sound]
+'T12.fixed_iff' depends on axioms: [propext, Quot.sound]
+'T12.kernel_iff' depends on axioms: [propext, Quot.sound]
+'T12.descend_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T12.descend_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T12.subgroup_trivial' depends on axioms: [propext, Quot.sound]
+'T12.equal_action_iff' depends on axioms: [propext, Quot.sound]
+'T12.equal_action_pointwise' depends on axioms: [propext, Quot.sound]

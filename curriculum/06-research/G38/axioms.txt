@@ -1,0 +1,12 @@
+Checked declarations: 10
+Source SHA256: f27f7a0d5913939587a1d468080d5296cd9cf6ddddc4ff458aea22423d104cdd
+'G38.disjoint_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G38.overlap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G38.remove_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G38.independent_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G38.image_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G38.injective_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G38.mem_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G38.fiber_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G38.fiber_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G38.fiber_cover' depends on axioms: [propext, Classical.choice, Quot.sound]

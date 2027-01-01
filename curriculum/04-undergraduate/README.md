@@ -13,7 +13,11 @@ Choose a year, then follow the topics in prerequisite order within each semester
 
 ## Editions and related courses
 
-The table follows the 54 titles in [volumes.csv](volumes.csv). The target is the page count of the requested edition. Available material includes 26 entries with an existing edition or related course and two chapter drafts. Each linked folder gives the edition title, files, and available formats.
+[Chapters, exercise solutions, theorem counts, and print lengths for the applied mathematics study editions](applied-mathematics-coverage.md).
+
+[Probability and statistics coverage for P1–P8](probability-coverage.md).
+
+The table follows [volumes.csv](volumes.csv). Targets describe the planned volumes. The available material includes existing editions, related courses and study drafts. Each linked folder lists its edition files and formats.
 
 | Code | Title | Target pages | Available PDF pages | Status |
 | --- | --- | ---: | ---: | --- |
@@ -54,20 +58,25 @@ The table follows the 54 titles in [volumes.csv](volumes.csv). The target is the
 | T2 | Algebraic Number Theory | 450 | — | Pending |
 | T4 | Elliptic Curves | 400 | — | Pending |
 | [D1](D1/) | Discrete Mathematics | 450 | 310 | Existing edition |
-| D2 | Combinatorics | 400 | — | Pending |
-| D3 | Graph Theory | 400 | — | Pending |
-| D4 | Probabilistic Method | 400 | — | Pending |
-| D5 | Coding Theory | 350 | — | Pending |
-| D11 | Olympiad Combinatorics | 350 | — | Pending |
-| D12 | Algorithms | 450 | — | Pending |
+| [D2](D2/) | Combinatorics | 400 | 6 | Chapter draft |
+| [D3](D3/) | Graph Theory | 400 | 11 | Chapter draft |
+| [D4](D4/) | Probabilistic Method | 400 | 4 | Chapter draft |
+| [D5](D5/) | Coding Theory | 350 | 5 | Chapter draft |
+| [D11](D11/) | Olympiad Combinatorics | 350 | 4 | Chapter draft |
+| [D12](D12/) | Algorithms | 450 | 8 | Chapter draft |
 | [P1](P1/) | Probability | 450 | 62 | Related material |
 | [P2](P2/) | Statistics | 450 | 256 | Existing edition |
 | [P3](P3/) | Probability Theory | 466 | 286 | Existing edition |
 | [P4](P4/) | Stochastic Processes | 455 | 59 | Existing edition |
-| [C1](C1/) | Numerical Analysis | 400 | 70 | Existing edition |
-| [C3](C3/) | Numerical Linear Algebra | 400 | 20 | Existing edition |
-| [C4](C4/) | Optimization | 450 | 55 | Related material |
-| C5 | Data Analysis | 400 | — | Pending |
-| C6 | Signal Processing | 350 | — | Pending |
-| C8 | Classical Mechanics | 400 | — | Pending |
-| C9 | Cryptography | 518 | — | Pending |
+| [P5](P5/) | Information Theory | 475 | 3 | Chapter draft |
+| [P6](P6/) | Stochastic Calculus | 450 | 3 | Chapter draft |
+| [P7](P7/) | Mathematical Statistics | 452 | 3 | Chapter draft |
+| [P8](P8/) | High-Dimensional Probability | 400 | 3 | Chapter draft |
+| [C1](C1/) | Numerical Analysis | 400 | 70 | Existing edition, plus 35-page study edition |
+| [C3](C3/) | Numerical Linear Algebra | 400 | 20 | Existing edition, plus 16-page study edition |
+| [C4](C4/) | Optimization | 450 | 55 | Related material, plus 12-page study edition |
+| [C5](C5/) | Data Analysis | 400 | 12 | Study edition |
+| [C6](C6/) | Signal Processing | 350 | 10 | Study edition |
+| [C8](C8/) | Classical Mechanics | 400 | 11 | Study edition |
+| [C9](C9/) | Cryptography | 518 | 15 | Study edition |
+| [C11](C11/) | Combinatorial Optimization | 450 | 12 | Undergraduate study edition for C7 |

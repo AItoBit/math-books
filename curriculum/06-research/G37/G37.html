@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Hodge Theory</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Hodge Theory</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#hodge-theory" id="toc-hodge-theory">Hodge Theory</a></li>
+<li><a href="#numerical-symmetries" id="toc-numerical-symmetries">1.
+Numerical symmetries</a></li>
+<li><a href="#total-degree" id="toc-total-degree">2. Total
+degree</a></li>
+<li><a href="#primitive-indices" id="toc-primitive-indices">3. Primitive
+indices</a></li>
+<li><a href="#examples" id="toc-examples">4. Examples</a></li>
+<li><a href="#scope" id="toc-scope">5. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace G37</code></pre>
+<h1 id="hodge-theory">Hodge Theory</h1>
+<p>A study edition on symmetries of Hodge numbers, 2026</p>
+<p>For a compact Kähler manifold, Hodge numbers describe dimensions of
+components of cohomology. Two familiar symmetries come from complex
+conjugation and duality. This edition studies consequences of those
+symmetries at the level of numerical arrays. The geometric construction
+of the decomposition requires further development.</p>
+<h1 id="numerical-symmetries">1. Numerical symmetries</h1>
+<p>Write h(p,q) for a natural number indexed by two degrees. Conjugation
+exchanges the degrees. Duality reflects both degrees about the
+dimension.</p>
+<p>Exercise 1. Prove the combined symmetry.</p>
+<pre class="lean"><code>structure Diamond (n : ℤ) where
+  number : ℤ → ℤ → ℕ
+  conjugate : ∀ p q, number p q = number q p
+  dual : ∀ p q, number p q = number (n-p) (n-q)
+
+theorem antiDiagonal {n : ℤ} (h : Diamond n) (p q : ℤ) :
+    h.number p q = h.number (n-q) (n-p) := by
+  rw [h.dual p q, h.conjugate]
+
+theorem dual_twice {n : ℤ} (h : Diamond n) (p q : ℤ) :
+    h.number (n-(n-p)) (n-(n-q)) = h.number p q := by
+  have hp : n-(n-p) = p := by omega
+  have hq : n-(n-q) = q := by omega
+  rw [hp, hq]
+
+theorem diagonal_dual {n : ℤ} (h : Diamond n) (p : ℤ) :
+    h.number p p = h.number (n-p) (n-p) :=
+  h.dual p p</code></pre>
+<h1 id="total-degree">2. Total degree</h1>
+<p>The component indexed by p and q contributes to total degree p + q.
+Duality takes that degree to 2n − (p + q). Conjugation preserves total
+degree.</p>
+<p>Exercise 2. Verify both index identities.</p>
+<pre class="lean"><code>theorem dual_degree (n p q : ℤ) :
+    (n-p)+(n-q) = 2*n-(p+q) := by ring
+
+theorem conjugate_degree (p q : ℤ) : p+q=q+p := add_comm _ _
+
+theorem degree_middle {n p q : ℤ} (h : p+q=n) :
+    (n-p)+(n-q)=n := by omega</code></pre>
+<h1 id="primitive-indices">3. Primitive indices</h1>
+<p>The inequalities 0 ≤ p,q ≤ n define the square of possible bidegrees
+for a complex n-dimensional manifold. Both symmetries preserve this
+square.</p>
+<p>Exercise 3. Verify preservation under reflection.</p>
+<pre class="lean"><code>def inSquare (n p q : ℤ) : Prop :=
+  0 ≤ p ∧ p ≤ n ∧ 0 ≤ q ∧ q ≤ n
+
+theorem square_swap {n p q : ℤ} (h : inSquare n p q) :
+    inSquare n q p := by
+  unfold inSquare at *
+  omega
+
+theorem square_dual {n p q : ℤ} (h : inSquare n p q) :
+    inSquare n (n-p) (n-q) := by
+  unfold inSquare at *
+  omega
+
+theorem square_dual_iff (n p q : ℤ) :
+    inSquare n (n-p) (n-q) ↔ inSquare n p q := by
+  constructor
+  · intro h
+    unfold inSquare at *
+    omega
+  · exact square_dual</code></pre>
+<h1 id="examples">4. Examples</h1>
+<p>A constant array satisfies the two numerical symmetries. This
+illustrates that the symmetries alone do not characterize Hodge numbers
+of a particular manifold.</p>
+<p>Exercise 4. Construct the constant example.</p>
+<pre class="lean"><code>def constant (n : ℤ) (c : ℕ) : Diamond n where
+  number _ _ := c
+  conjugate _ _ := rfl
+  dual _ _ := rfl
+
+theorem constant_value (n : ℤ) (c : ℕ) (p q : ℤ) :
+    (constant n c).number p q = c := rfl</code></pre>
+<h1 id="scope">5. Scope</h1>
+<p>The numerical identities follow directly from the stated symmetries.
+Hodge decomposition, the Hodge star and the Lefschetz theorem are needed
+to obtain deeper geometric constraints on these numbers.</p>
+<pre class="lean"><code>end G37</code></pre>
+</body>
+</html>

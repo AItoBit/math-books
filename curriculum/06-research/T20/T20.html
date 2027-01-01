@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Arithmetic Statistics</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Arithmetic Statistics</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#arithmetic-statistics" id="toc-arithmetic-statistics">Arithmetic Statistics</a></li>
+<li><a href="#samples-and-events" id="toc-samples-and-events">1. Samples
+and events</a></li>
+<li><a href="#concatenating-samples" id="toc-concatenating-samples">2.
+Concatenating samples</a></li>
+<li><a href="#complementary-events" id="toc-complementary-events">3.
+Complementary events</a></li>
+<li><a href="#inclusion-and-exclusion" id="toc-inclusion-and-exclusion">4. Inclusion and exclusion</a></li>
+<li><a href="#restricting-observations" id="toc-restricting-observations">5. Restricting observations</a></li>
+<li><a href="#reindexing-a-sample" id="toc-reindexing-a-sample">6.
+Reindexing a sample</a></li>
+<li><a href="#repeating-a-sample" id="toc-repeating-a-sample">7.
+Repeating a sample</a></li>
+<li><a href="#empirical-frequencies" id="toc-empirical-frequencies">8.
+Empirical frequencies</a></li>
+<li><a href="#residue-classes" id="toc-residue-classes">9. Residue
+classes</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace T20</code></pre>
+<h1 id="arithmetic-statistics">Arithmetic Statistics</h1>
+<p>Research study draft · 2026</p>
+<p>Arithmetic statistics studies distributions of number-theoretic
+properties. Finite samples give exact counts before any limiting
+probability is considered. This draft develops counting identities for
+events and elementary examples of residue conditions. Asymptotic
+estimates and probabilistic number theory remain to be developed.</p>
+<h1 id="samples-and-events">1. Samples and events</h1>
+<p>A sample is a list of integers, with repetitions allowed. An event is
+a Boolean test. Its count records the number of successful observations,
+including multiplicity.</p>
+<p>Exercise 1. Two entries in the sample are even.</p>
+<pre class="lean"><code>def count {α : Type} (p : α → Bool) : List α → Nat
+  | [] =&gt; 0
+  | a :: xs =&gt; (if p a then 1 else 0) + count p xs
+
+theorem exercise_count : count (fun n : Nat =&gt; n % 2 == 0) [1, 2, 4] = 2 := by decide
+
+theorem count_bound {α : Type} (p : α → Bool) (xs : List α) :
+    count p xs ≤ xs.length := by
+  induction xs with
+  | nil =&gt; exact Nat.le_refl _
+  | cons a xs ih =&gt;
+    cases h : p a &lt;;&gt; simp [count, h] &lt;;&gt; omega</code></pre>
+<h1 id="concatenating-samples">2. Concatenating samples</h1>
+<p>Counts add when samples are concatenated. This is the basic identity
+for aggregating observations from separate ranges.</p>
+<p>Exercise 2. Split a sample into two pieces.</p>
+<pre class="lean"><code>theorem count_append {α : Type} (p : α → Bool) (xs ys : List α) :
+    count p (xs ++ ys) = count p xs + count p ys := by
+  induction xs with
+  | nil =&gt; simp [count]
+  | cons a xs ih =&gt;
+    simp only [List.cons_append, count, ih]
+    omega
+
+theorem exercise_append {α : Type} (p : α → Bool) (a b : α) :
+    count p [a,b] = count p [a] + count p [b] :=
+  count_append p [a] [b]</code></pre>
+<h1 id="complementary-events">3. Complementary events</h1>
+<p>Each observation belongs to exactly one of an event and its
+complement. Their counts sum to the sample size.</p>
+<p>Exercise 3. One of three observations fails the parity test.</p>
+<pre class="lean"><code>theorem count_complement {α : Type} (p : α → Bool) (xs : List α) :
+    count p xs + count (fun x =&gt; !(p x)) xs = xs.length := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons a xs ih =&gt;
+    cases h : p a &lt;;&gt; simp [count, h] at * &lt;;&gt; omega
+
+theorem exercise_complement : count (fun n : Nat =&gt; !(n % 2 == 0)) [1,2,4] = 1 := by
+  decide</code></pre>
+<h1 id="inclusion-and-exclusion">4. Inclusion and exclusion</h1>
+<p>For two events, adding the two counts counts their intersection
+twice. The union and intersection counts together equal the sum of the
+original counts.</p>
+<p>Exercise 4. Verify the identity on overlapping tests.</p>
+<pre class="lean"><code>theorem count_union {α : Type} (p q : α → Bool) (xs : List α) :
+    count (fun x =&gt; p x || q x) xs + count (fun x =&gt; p x &amp;&amp; q x) xs =
+      count p xs + count q xs := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons a xs ih =&gt;
+    cases hp : p a &lt;;&gt; cases hq : q a &lt;;&gt;
+      simp [count, hp, hq] at * &lt;;&gt; omega
+
+theorem exercise_union :
+    count (fun n : Nat =&gt; n % 2 == 0 || n % 3 == 0) [1,2,3,6] = 3 := by decide</code></pre>
+<h1 id="restricting-observations">5. Restricting observations</h1>
+<p>If every observation satisfying one test also satisfies another, the
+first count cannot exceed the second count.</p>
+<p>Exercise 5. Multiples of six are even.</p>
+<pre class="lean"><code>theorem count_mono {α : Type} (p q : α → Bool)
+    (h : ∀ a, p a = true → q a = true) (xs : List α) :
+    count p xs ≤ count q xs := by
+  induction xs with
+  | nil =&gt; exact Nat.le_refl _
+  | cons a xs ih =&gt;
+    cases hp : p a with
+    | false =&gt;
+      cases hq : q a &lt;;&gt; simp [count, hp, hq] at * &lt;;&gt; omega
+    | true =&gt;
+      have hq := h a hp
+      simp [count, hp, hq] at *
+      omega
+
+theorem exercise_restrict :
+    count (fun n : Nat =&gt; n % 6 == 0) [2,3,6,12] ≤
+      count (fun n =&gt; n % 2 == 0) [2,3,6,12] := by decide</code></pre>
+<h1 id="reindexing-a-sample">6. Reindexing a sample</h1>
+<p>Applying a function to every observation is equivalent to composing
+the test with that function.</p>
+<p>Exercise 6. Test the parity of doubled observations.</p>
+<pre class="lean"><code>theorem count_map {α β : Type} (p : β → Bool) (f : α → β) (xs : List α) :
+    count p (xs.map f) = count (fun a =&gt; p (f a)) xs := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons a xs ih =&gt; simp only [List.map_cons, count, ih]
+
+theorem exercise_map :
+    count (fun n : Nat =&gt; n % 2 == 0) ([1,2,3].map (fun n =&gt; 2*n)) = 3 := by decide</code></pre>
+<h1 id="repeating-a-sample">7. Repeating a sample</h1>
+<p>Repeating a sample doubles every count. Consequently the empirical
+frequency is unchanged whenever the sample is nonempty.</p>
+<p>Exercise 7. Repeat a sample with two successes.</p>
+<pre class="lean"><code>theorem count_repeat_twice {α : Type} (p : α → Bool) (xs : List α) :
+    count p (xs ++ xs) = 2 * count p xs := by
+  rw [count_append]
+  omega
+
+theorem exercise_repeat :
+    count (fun n : Nat =&gt; n % 2 == 0) ([2,3,4] ++ [2,3,4]) = 4 := by decide</code></pre>
+<h1 id="empirical-frequencies">8. Empirical frequencies</h1>
+<p>A frequency can be represented by its numerator and denominator. For
+positive denominators, equality is tested by cross multiplication. The
+condition below expresses this equality without division.</p>
+<p>Exercise 8. Two copies of a sample give the same frequency.</p>
+<pre class="lean"><code>def SameRatio (a b c d : Nat) : Prop := a * d = c * b
+
+theorem repeat_ratio (a b : Nat) : SameRatio a b (2*a) (2*b) := by
+  unfold SameRatio
+  rw [Nat.mul_left_comm a 2 b]
+  rw [Nat.mul_assoc]
+
+theorem exercise_ratio : SameRatio 2 3 4 6 := by unfold SameRatio; decide</code></pre>
+<h1 id="residue-classes">9. Residue classes</h1>
+<p>An integer’s residue modulo a positive modulus determines its class.
+The remainder is unchanged by taking the remainder again.</p>
+<p>Exercise 9. Reduce a number modulo seven twice.</p>
+<pre class="lean"><code>theorem residue_twice (n m : Nat) : (n % m) % m = n % m :=
+  Nat.mod_mod _ _
+
+theorem exercise_residue : (123 % 7) % 7 = 4 := by decide
+
+theorem residue_shift (n m : Nat) : (n + m) % m = n % m :=
+  Nat.add_mod_right _ _</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>Finite identities can be used to organize arithmetic samples. A full
+account would establish limiting distributions and error bounds,
+including the hypotheses required for such limits.</p>
+<p>Exercise 10. A sample partitions into successes and failures.</p>
+<pre class="lean"><code>theorem exercise_partition (xs : List Nat) :
+    count (fun n =&gt; n % 2 == 0) xs +
+      count (fun n =&gt; !(n % 2 == 0)) xs = xs.length :=
+  count_complement _ _
+
+end T20</code></pre>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Automorphic L-Functions</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Automorphic L-Functions</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#automorphic-l-functions" id="toc-automorphic-l-functions">Automorphic L-Functions</a></li>
+<li><a href="#finite-products" id="toc-finite-products">1. Finite
+products</a></li>
+<li><a href="#enlarging-a-set" id="toc-enlarging-a-set">2. Enlarging a
+set</a></li>
+<li><a href="#quadratic-local-factors" id="toc-quadratic-local-factors">3. Quadratic local factors</a></li>
+<li><a href="#combining-local-factors" id="toc-combining-local-factors">4. Combining local factors</a></li>
+<li><a href="#scope" id="toc-scope">5. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Analysis.Complex.Basic
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+noncomputable section
+namespace T17</code></pre>
+<h1 id="automorphic-l-functions">Automorphic L-Functions</h1>
+<p>A study edition on finite Euler products, 2026</p>
+<p>An Euler product combines local factors indexed by primes.
+Automorphic L-functions require additional representation-theoretic and
+analytic data. This edition treats the algebra of finite products and
+the elementary quadratic local factor.</p>
+<h1 id="finite-products">1. Finite products</h1>
+<p>A finite set of primes selects a partial product. We initially allow
+arbitrary natural indices and complex local factors. This keeps the
+algebra independent of the choice of primes.</p>
+<p>Exercise 1. Compute the empty and singleton products.</p>
+<pre class="lean"><code>def partialProduct (f : ℕ → ℂ) (s : Finset ℕ) : ℂ := s.prod f
+
+theorem empty (f : ℕ → ℂ) : partialProduct f ∅ = 1 := by
+  simp [partialProduct]
+
+theorem singleton (f : ℕ → ℂ) (p : ℕ) :
+    partialProduct f {p} = f p := by
+  simp [partialProduct]
+
+theorem insert_product (f : ℕ → ℂ) (s : Finset ℕ) {p : ℕ} (hp : p ∉ s) :
+    partialProduct f (insert p s) = f p * partialProduct f s :=
+  Finset.prod_insert hp
+
+theorem union (f : ℕ → ℂ) {s t : Finset ℕ} (h : Disjoint s t) :
+    partialProduct f (s ∪ t) = partialProduct f s * partialProduct f t :=
+  Finset.prod_union h</code></pre>
+<h1 id="enlarging-a-set">2. Enlarging a set</h1>
+<p>The difference between two nested sets isolates the new factors. This
+identity is useful when comparing truncations.</p>
+<p>Exercise 2. Split the larger product into old and new factors.</p>
+<pre class="lean"><code>theorem enlargement (f : ℕ → ℂ) {s t : Finset ℕ} (h : s ⊆ t) :
+    partialProduct f t = partialProduct f (t \ s) * partialProduct f s := by
+  exact (Finset.prod_sdiff h).symm
+
+theorem multiplicative (f g : ℕ → ℂ) (s : Finset ℕ) :
+    partialProduct (fun p =&gt; f p * g p) s =
+      partialProduct f s * partialProduct g s := by
+  exact Finset.prod_mul_distrib
+
+theorem inverse (f : ℕ → ℂ) (s : Finset ℕ) :
+    partialProduct (fun p =&gt; (f p)⁻¹) s = (partialProduct f s)⁻¹ := by
+  change s.prod (fun p =&gt; (f p)⁻¹) = (s.prod f)⁻¹
+  rw [Finset.prod_inv_distrib]
+
+theorem nonzero (f : ℕ → ℂ) (s : Finset ℕ)
+    (h : ∀ p ∈ s, f p ≠ 0) : partialProduct f s ≠ 0 := by
+  exact Finset.prod_ne_zero_iff.mpr h</code></pre>
+<h1 id="quadratic-local-factors">3. Quadratic local factors</h1>
+<p>A degree-two denominator has the form 1 − a t + b t². When it is
+nonzero its inverse defines a local factor. The parameter t can later be
+specialized to p raised to −s.</p>
+<p>Exercise 3. Verify the inverse identity.</p>
+<pre class="lean"><code>def quadratic (a b t : ℂ) : ℂ := 1 - a*t + b*t^2
+
+def localFactor (a b t : ℂ) : ℂ := (quadratic a b t)⁻¹
+
+theorem local_cancel (a b t : ℂ) (h : quadratic a b t ≠ 0) :
+    localFactor a b t * quadratic a b t = 1 := by
+  exact inv_mul_cancel₀ h
+
+theorem quadratic_zero (a b : ℂ) : quadratic a b 0 = 1 := by
+  simp [quadratic]
+
+theorem factor_zero (a b : ℂ) : localFactor a b 0 = 1 := by
+  simp [localFactor, quadratic_zero]
+
+theorem quadratic_split (u v t : ℂ) :
+    quadratic (u+v) (u*v) t = (1-u*t)*(1-v*t) := by
+  unfold quadratic
+  ring
+
+theorem factor_split (u v t : ℂ) :
+    localFactor (u+v) (u*v) t = (1-u*t)⁻¹ * (1-v*t)⁻¹ := by
+  unfold localFactor
+  rw [quadratic_split, mul_inv_rev]
+  exact mul_comm _ _</code></pre>
+<h1 id="combining-local-factors">4. Combining local factors</h1>
+<p>The split identity gives a factorization for any finite selection of
+local parameters. Passing to an infinite Euler product requires
+convergence estimates.</p>
+<p>Exercise 4. Prove the finite factorization.</p>
+<pre class="lean"><code>theorem finite_split (u v t : ℕ → ℂ) (s : Finset ℕ) :
+    partialProduct (fun p =&gt; localFactor (u p+v p) (u p*v p) (t p)) s =
+    partialProduct (fun p =&gt; (1-u p*t p)⁻¹) s *
+      partialProduct (fun p =&gt; (1-v p*t p)⁻¹) s := by
+  unfold partialProduct
+  rw [← Finset.prod_mul_distrib]
+  apply Finset.prod_congr rfl
+  intro p hp
+  exact factor_split _ _ _</code></pre>
+<h1 id="scope">5. Scope</h1>
+<p>The formal results concern finite algebraic identities. Analytic
+continuation, functional equations and the construction of automorphic
+representations require further definitions and proofs.</p>
+<pre class="lean"><code>end T17</code></pre>
+</body>
+</html>

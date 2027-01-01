@@ -1,0 +1,9 @@
+Checked declarations: 7
+Source SHA256: 76debc2fb74e94769253baa0aa5e6b8fdc5b3079eda890e83ee2ff3f89f02a64
+'X14.returns_zero' does not depend on any axioms
+'X14.returns_add' does not depend on any axioms
+'X14.returns_multiple' depends on axioms: [propext]
+'X14.semiconjugate_iterate' depends on axioms: [propext, Quot.sound]
+'X14.returns_transport' depends on axioms: [propext, Quot.sound]
+'X14.returns_reflect' depends on axioms: [propext, Quot.sound]
+'X14.fixed_returns' depends on axioms: [propext, Quot.sound]

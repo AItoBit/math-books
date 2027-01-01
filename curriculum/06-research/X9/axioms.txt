@@ -1,0 +1,7 @@
+Checked declarations: 5
+Source SHA256: 0eb6357fd7b7c1e233e9a1fc7259d8909417a8bc1540d490639de090b9b88dfc
+'X9.compose_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X9.compose_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X9.diagonal_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X9.compose_add_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X9.compose_add_right' depends on axioms: [propext, Classical.choice, Quot.sound]

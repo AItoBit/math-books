@@ -1,0 +1,14 @@
+{
+  "code": "C36",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 21,
+  "sha256": {
+    "C36.lean": "518975f3a8552f26e6483450828452001d1adf389497fc94fe3f1fcd1af2e65e",
+    "C36.pdf": "c2205e22e3ee3be7b6624ad1e183c7c9b2274835b598b6ed3b684dee034a2cdf",
+    "C36.epub": "7068736cc67bf88b3de32bd7db0fbf1bbecf120012937c45799ccfae6a2492a1",
+    "C36.html": "8badcee142e11f789660c1c0e99c6b627c743491ca74569cc1b89b9cb673bf47"
+  }
+}

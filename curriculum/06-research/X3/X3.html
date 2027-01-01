@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>The Langlands Program</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">The Langlands Program</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#the-langlands-program" id="toc-the-langlands-program">The
+Langlands Program</a></li>
+<li><a href="#representations" id="toc-representations">1.
+Representations</a></li>
+<li><a href="#intertwining-maps" id="toc-intertwining-maps">2.
+Intertwining maps</a></li>
+<li><a href="#composition" id="toc-composition">3. Composition</a></li>
+<li><a href="#kernels" id="toc-kernels">4. Kernels</a></li>
+<li><a href="#scope" id="toc-scope">5. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.LinearAlgebra.Basis.Basic
+import Mathlib.Algebra.Group.Hom.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace X3</code></pre>
+<h1 id="the-langlands-program">The Langlands Program</h1>
+<p>A study edition on representations and intertwiners, 2026</p>
+<p>The Langlands program relates representations arising from arithmetic
+and harmonic analysis. An elementary common language is the theory of
+linear representations and maps commuting with their actions. This
+edition develops that language. Reciprocity and functoriality require
+substantially more structure.</p>
+<pre class="lean"><code>variable {K V W U G : Type*} [Field K] [Monoid G]
+  [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
+  [AddCommGroup U] [Module K U]</code></pre>
+<h1 id="representations">1. Representations</h1>
+<p>A representation of a monoid on a vector space is a homomorphism into
+the monoid of linear endomorphisms. The multiplication of endomorphisms
+is composition.</p>
+<p>Exercise 1. Recover the action of a product and the identity.</p>
+<pre class="lean"><code>theorem action_one (ρ : G →* Module.End K V) (x : V) :
+    ρ 1 x = x := by
+  rw [map_one]
+  rfl
+
+theorem action_mul (ρ : G →* Module.End K V) (g h : G) (x : V) :
+    ρ (g*h) x = ρ g (ρ h x) := by
+  rw [map_mul]
+  rfl</code></pre>
+<h1 id="intertwining-maps">2. Intertwining maps</h1>
+<p>An intertwiner is a linear map compatible with the action of each
+element. Equality of linear maps can be tested on individual
+vectors.</p>
+<p>Exercise 2. Give the pointwise form of the condition.</p>
+<pre class="lean"><code>def Intertwines (ρ : G →* Module.End K V)
+    (σ : G →* Module.End K W) (f : V →ₗ[K] W) : Prop :=
+  ∀ g, f.comp (ρ g) = (σ g).comp f
+
+theorem intertwines_iff (ρ : G →* Module.End K V)
+    (σ : G →* Module.End K W) (f : V →ₗ[K] W) :
+    Intertwines ρ σ f ↔ ∀ g x, f (ρ g x) = σ g (f x) := by
+  constructor
+  · intro h g x
+    exact congrArg (fun t : V →ₗ[K] W =&gt; t x) (h g)
+  · intro h g
+    ext x
+    exact h g x
+
+theorem intertwines_id (ρ : G →* Module.End K V) :
+    Intertwines ρ ρ (LinearMap.id : V →ₗ[K] V) := by
+  intro g
+  ext x
+  rfl</code></pre>
+<h1 id="composition">3. Composition</h1>
+<p>Compatibility with an action is preserved by composition. The proof
+applies each of the two compatibility equations in turn.</p>
+<p>Exercise 3. Prove the composition rule.</p>
+<pre class="lean"><code>theorem intertwines_comp (ρ : G →* Module.End K V)
+    (σ : G →* Module.End K W) (τ : G →* Module.End K U)
+    {f : V →ₗ[K] W} {h : W →ₗ[K] U}
+    (hf : Intertwines ρ σ f) (hh : Intertwines σ τ h) :
+    Intertwines ρ τ (h.comp f) := by
+  apply (intertwines_iff _ _ _).2
+  intro g x
+  have hf&#39; := (intertwines_iff _ _ _).1 hf g x
+  have hh&#39; := (intertwines_iff _ _ _).1 hh g (f x)
+  change h (f (ρ g x)) = τ g (h (f x))
+  rw [hf&#39;, hh&#39;]</code></pre>
+<h1 id="kernels">4. Kernels</h1>
+<p>The kernel of an intertwiner is stable under the source action. This
+is a first step toward subrepresentations and quotient
+representations.</p>
+<p>Exercise 4. Prove stability of the kernel.</p>
+<pre class="lean"><code>theorem kernel_stable (ρ : G →* Module.End K V)
+    (σ : G →* Module.End K W) {f : V →ₗ[K] W}
+    (hf : Intertwines ρ σ f) (g : G) {x : V}
+    (hx : x ∈ f.ker) : ρ g x ∈ f.ker := by
+  apply LinearMap.mem_ker.mpr
+  have hx&#39; : f x = 0 := LinearMap.mem_ker.mp hx
+  rw [(intertwines_iff _ _ _).1 hf g x, hx&#39;, map_zero]
+
+theorem range_stable (ρ : G →* Module.End K V)
+    (σ : G →* Module.End K W) {f : V →ₗ[K] W}
+    (hf : Intertwines ρ σ f) (g : G) {y : W}
+    (hy : y ∈ f.range) : σ g y ∈ f.range := by
+  obtain ⟨x, hx⟩ := LinearMap.mem_range.mp hy
+  refine LinearMap.mem_range.mpr ⟨ρ g x, ?_⟩
+  rw [(intertwines_iff _ _ _).1 hf g x, hx]</code></pre>
+<h1 id="scope">5. Scope</h1>
+<p>The results describe morphisms of representations over a fixed
+coefficient field. Arithmetic Galois groups, automorphic representations
+and the correspondence between them require further constructions.</p>
+<pre class="lean"><code>end X3</code></pre>
+</body>
+</html>

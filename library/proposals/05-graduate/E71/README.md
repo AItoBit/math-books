@@ -6,7 +6,7 @@
 
 Editorial proposal · [Graduate](../)
 
-Related topic · [P8 · High-Dimensional Probability](../../../05-graduate/probability-and-statistics/P8/)
+Related topic · [P8 · High-Dimensional Probability](../../../04-undergraduate/probability-and-statistics/P8/)
 
 [Background reading](https://arxiv.org/abs/2604.14122)
 

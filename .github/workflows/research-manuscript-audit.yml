@@ -1,0 +1,29 @@
+name: Audit changed research manuscripts
+on:
+  pull_request:
+    paths:
+      - 'MathBooks/Research/N*.lean'
+      - 'MathBooks/Research/G30.lean'
+      - 'MathBooks/Research/X8.lean'
+      - 'MathBooks/Research/T12.lean'
+      - 'tools/audit_research_changes.py'
+      - '.github/workflows/research-manuscript-audit.yml'
+  push:
+    branches:
+      - 'research-n*-expanded'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Compile and audit changed manuscripts
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || 'origin/main' }}
+        run: python3 tools/audit_research_changes.py "$BASE"

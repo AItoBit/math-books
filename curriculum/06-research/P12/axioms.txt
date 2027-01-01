@@ -1,0 +1,19 @@
+Checked declarations: 17
+Source SHA256: 63eddf324f810c257480786b0b57db679a941d8e83dcfeca598b4c547bf631d5
+'P12.exercise_norm' does not depend on any axioms
+'P12.norm_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P12.exercise_norm_mul' does not depend on any axioms
+'P12.conjugate_twice' depends on axioms: [propext]
+'P12.conjugate_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P12.exercise_conjugate' does not depend on any axioms
+'P12.exercise_det' does not depend on any axioms
+'P12.exercise_den' does not depend on any axioms
+'P12.imaginary_cleared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P12.exercise_imaginary' does not depend on any axioms
+'P12.upper_preserved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P12.exercise_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P12.det_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P12.exercise_translation' does not depend on any axioms
+'P12.compose_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P12.exercise_compose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'P12.exercise_positive' depends on axioms: [propext, Classical.choice, Quot.sound]

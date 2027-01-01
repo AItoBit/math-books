@@ -1,5 +1,62 @@
+import MathBooks.FiniteGroupsBook2026
+import FormalAlgebra
+import MathBooks.LinearAlgebraVectors2026
+import MathBooks.AdvancedLinearStudy2026
+import MathBooks.RingsStudy2026
+import MathBooks.GaloisStudy2026
+import MathBooks.ModulesStudy2026
+import MathBooks.CommutativeAlgebraStudy2026
+import MathBooks.RepresentationsStudy2026
+import MathBooks.LieStudy2026
+import MathBooks.HomologicalStudy2026
+import MathBooks.FiniteGroupsStudy2026
+import MathBooks.LinearAlgebraStudy2026
+import MathBooks.GroupsStudy2026
+import MathBooks.Studies.MeasureIntegrationCompanion
+import MathBooks.Studies.CalculusProofCompanion
+import MathBooks.Studies.MultivariableCalculusCompanion
+import MathBooks.ElementaryNumberStudy
+import MathBooks.AlgebraicNumberStudy
+import MathBooks.AnalyticNumberStudy
+import MathBooks.EllipticCurvesStudy
+import MathBooks.LocalFieldsStudy
+import MathBooks.RationalApproximation
+import MathBooks.ArithmeticTranscendence
+import MathBooks.DiophantineMethods
+import MathBooks.Graduate.G2
+import MathBooks.Graduate.G3
+import MathBooks.Graduate.G4
+import MathBooks.Graduate.G5
+import MathBooks.Graduate.G6
+import MathBooks.Graduate.G7
+import MathBooks.Graduate.G8
+import MathBooks.Graduate.G9
+import MathBooks.Graduate.G12
+import MathBooks.Graduate.G13
+import MathBooks.Graduate.G14
+import MathBooks.Graduate.G16
+import MathBooks.Graduate.G17
+import MathBooks.Editions2026.F1
+import MathBooks.Editions2026.F2
+import MathBooks.Editions2026.F3
+import MathBooks.Editions2026.F4
+import MathBooks.Editions2026.F5
+import MathBooks.Editions2026.F6
+import MathBooks.Editions2026.F7
+import MathBooks.Editions2026.F8
+import MathBooks.Editions2026.F9
+import MathBooks.Editions2026.F13
+import MathBooks.Editions2026.F14
 import MathBooks.Elementary.S1
 import MathBooks.UndergraduateLogic
+import MathBooks.ProbabilityFoundations
+import MathBooks.StatisticsFoundations
+import MathBooks.ProbabilityTheoryFoundations
+import MathBooks.StochasticProcessesFoundations
+import MathBooks.InformationTheory
+import MathBooks.StochasticCalculus
+import MathBooks.MathematicalStatistics
+import MathBooks.HighDimensionalProbability
 import MathBooks.ModelTheory
 import MathBooks.ModelTheoryCourse
 import MathBooks.Forcing
@@ -41,9 +98,31 @@ import MathBooks.ComplexAnalysis
 import MathBooks.MeasureIntegration
 import MathBooks.SmoothManifolds
 import MathBooks.StochasticProcesses
+import MathBooks.NumericalError
+import MathBooks.NumericalLinearAlgebraCertificates
+import MathBooks.ConvexOptimization
+import MathBooks.DataAnalysis
+import MathBooks.SignalProcessing
+import MathBooks.ClassicalMechanics
+import MathBooks.Cryptography
+import MathBooks.CombinatorialOptimization
+
+import MathBooks.CombinatoricsEdition
+
+import MathBooks.GraphTheoryEdition
+
+import MathBooks.ProbabilisticMethodEdition
+
+import MathBooks.CodingTheoryEdition
+
+import MathBooks.OlympiadCombinatoricsEdition
+
+import MathBooks.AlgorithmsStudy
 
 /-!
 # Math Books
+
+[Geometry study editions](https://aitobit.github.io/math-books/geometry-editions/) · Verso, PDF, EPUB and Lean. These are introductory pilots.
 
 Choose a title to open its Verso edition. The chapter links open the
 corresponding pages of each book. Hover over a live tactic for its proof state.
@@ -67,6 +146,23 @@ proof. Try a workshop and check its assumptions in the [proof index](verificatio
 
  * Proofs (F1), chapter 1 · [Verso](MathBooks/Proofs/) · [EPUB](previews/F1/Proofs-Chapter-1.epub) · [PDF](previews/F1/Proofs-Chapter-1.pdf)
  * Logic (F2), chapter 1 · [Verso](MathBooks/UndergraduateLogic/) · [EPUB](previews/F2/Logic.epub) · [PDF](previews/F2/Logic.pdf)
+ * Probability (P1) · [Verso](MathBooks/ProbabilityFoundations/) · [EPUB](previews/P1/ProbabilityFoundations-Draft.epub) · [PDF](previews/P1/ProbabilityFoundations-Draft.pdf)
+ * Statistics (P2) · [Verso](MathBooks/StatisticsFoundations/) · [EPUB](previews/P2/StatisticsFoundations-Draft.epub) · [PDF](previews/P2/StatisticsFoundations-Draft.pdf)
+ * Probability Theory (P3) · [Verso](MathBooks/ProbabilityTheoryFoundations/) · [EPUB](previews/P3/ProbabilityTheoryFoundations-Draft.epub) · [PDF](previews/P3/ProbabilityTheoryFoundations-Draft.pdf)
+ * Stochastic Processes (P4) · [Verso](MathBooks/StochasticProcessesFoundations/) · [EPUB](previews/P4/StochasticProcessesFoundations-Draft.epub) · [PDF](previews/P4/StochasticProcessesFoundations-Draft.pdf)
+ * Information Theory (P5) · [Verso](MathBooks/InformationTheory/) · [EPUB](previews/P5/InformationTheory-Draft.epub) · [PDF](previews/P5/InformationTheory-Draft.pdf)
+ * Stochastic Calculus (P6) · [Verso](MathBooks/StochasticCalculus/) · [EPUB](previews/P6/StochasticCalculus-Draft.epub) · [PDF](previews/P6/StochasticCalculus-Draft.pdf)
+ * Mathematical Statistics (P7) · [Verso](MathBooks/MathematicalStatistics/) · [EPUB](previews/P7/MathematicalStatistics-Draft.epub) · [PDF](previews/P7/MathematicalStatistics-Draft.pdf)
+ * High-Dimensional Probability (P8) · [Verso](MathBooks/HighDimensionalProbability/) · [EPUB](previews/P8/HighDimensionalProbability-Draft.epub) · [PDF](previews/P8/HighDimensionalProbability-Draft.pdf)
+
+ * Numerical Analysis (C1), 12-chapter study edition · [Verso](MathBooks/NumericalError/) · [PDF](previews/C1/NumericalError.pdf) · [EPUB](previews/C1/NumericalError.epub)
+ * Numerical Linear Algebra (C3), 13-chapter study edition · [Verso](MathBooks/NumericalLinearAlgebraCertificates/) · [PDF](previews/C3/NumericalLinearAlgebraCertificates.pdf) · [EPUB](previews/C3/NumericalLinearAlgebraCertificates.epub)
+ * Optimization (C4), 12-chapter study edition · [Verso](MathBooks/ConvexOptimization/) · [PDF](previews/C4/ConvexOptimization.pdf) · [EPUB](previews/C4/ConvexOptimization.epub)
+ * Data Analysis (C5), 12-chapter study edition · [Verso](MathBooks/DataAnalysis/) · [PDF](previews/C5/DataAnalysis.pdf) · [EPUB](previews/C5/DataAnalysis.epub)
+ * Signal Processing (C6), 10-chapter study edition · [Verso](MathBooks/SignalProcessing/) · [PDF](previews/C6/SignalProcessing.pdf) · [EPUB](previews/C6/SignalProcessing.epub)
+ * Classical Mechanics (C8), 11-chapter study edition · [Verso](MathBooks/ClassicalMechanics/) · [PDF](previews/C8/ClassicalMechanics.pdf) · [EPUB](previews/C8/ClassicalMechanics.epub)
+ * Cryptography (C9), 11-chapter study edition · [Verso](MathBooks/Cryptography/) · [PDF](previews/C9/Cryptography.pdf) · [EPUB](previews/C9/Cryptography.epub)
+ * Combinatorial Optimization (C11), 12-chapter study edition · [Verso](MathBooks/CombinatorialOptimization/) · [PDF](previews/C11/CombinatorialOptimization.pdf) · [EPUB](previews/C11/CombinatorialOptimization.epub)
 
 ## Elementary curriculum previews
 
@@ -151,4 +247,18 @@ a declaration index. The scope notes give the hypotheses and limits of each form
 
  * [History of Modern Mathematics](MathBooks/Research/F15/) — 33 solved laboratories with [400-page sourcebook](books/F15.pdf), [EPUB](books/F15.epub) and [Lean 4](books/F15.lean)
 
+
+## 2026 formal study editions
+
+[Browse the working editions](https://aitobit.github.io/math-books/read/editions-2026/). Each volume links its Verso source, PDF and EPUB and states the limits of its formal coverage.
+
+
+## Proof companions
+
+ * [Calculus](MathBooks/Studies/CalculusProofCompanion/) — derivative rules and interval integrals
+ * [Multivariable Calculus](MathBooks/Studies/MultivariableCalculusCompanion/) — planar paths and derivatives
+ * [Measure and Integration](MathBooks/Studies/MeasureIntegrationCompanion/) — measure and integral estimates
+
 -/
+
+

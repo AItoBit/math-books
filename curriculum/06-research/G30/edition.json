@@ -1,0 +1,14 @@
+{
+  "code": "G30",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 8,
+  "chapters": 14,
+  "checked_declarations": 18,
+  "sha256": {
+    "G30.lean": "b95b8775d51469e2cc2636d116d6fa9d3e9fef08b40ad0298d033f6dce36676e",
+    "G30.pdf": "f6293e997e1bc889ba3a781cd978d734ecb9b8239aac98e993e607e8d6315317",
+    "G30.epub": "5878e67832a7f00f84fd4fc618c3e557610d59e48bd604e6b71c08533a4ee20b",
+    "G30.html": "394b7751fac5632f678aafea2ce87dc0a88d2fb990e92c404d4f45ba90de0310"
+  }
+}

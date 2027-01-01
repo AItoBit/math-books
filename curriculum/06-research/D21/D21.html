@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Higher-Order Fourier Analysis</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Higher-Order Fourier Analysis</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#higher-order-fourier-analysis" id="toc-higher-order-fourier-analysis">Higher-Order Fourier
+Analysis</a></li>
+<li><a href="#signs-on-a-cube" id="toc-signs-on-a-cube">1. Signs on a
+cube</a></li>
+<li><a href="#unit-magnitude" id="toc-unit-magnitude">2. Unit
+magnitude</a></li>
+<li><a href="#summing-the-cube" id="toc-summing-the-cube">3. Summing the
+cube</a></li>
+<li><a href="#linearity" id="toc-linearity">4. Linearity</a></li>
+<li><a href="#the-constant-character" id="toc-the-constant-character">5.
+The constant character</a></li>
+<li><a href="#cancellation" id="toc-cancellation">6.
+Cancellation</a></li>
+<li><a href="#pointwise-products" id="toc-pointwise-products">7.
+Pointwise products</a></li>
+<li><a href="#orthogonality" id="toc-orthogonality">8.
+Orthogonality</a></li>
+<li><a href="#orthogonality-in-examples" id="toc-orthogonality-in-examples">9. Orthogonality in examples</a></li>
+<li><a href="#normalization" id="toc-normalization">10.
+Normalization</a></li>
+<li><a href="#scope" id="toc-scope">11. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace D21
+
+attribute [local simp] Int.neg_mul Int.mul_neg Int.neg_neg</code></pre>
+<h1 id="higher-order-fourier-analysis">Higher-Order Fourier
+Analysis</h1>
+<p>Research study draft · 2026</p>
+<p>Boolean Fourier analysis begins with characters on a cube. These
+functions turn multiplicative structure into linear coefficient
+calculations. This draft proves elementary character sums on finite
+cubes. Higher-order uniformity norms, inverse theorems and applications
+remain to be developed.</p>
+<p>The Lean 4.36.0 code uses Std and integer-valued unnormalized sums.
+Bit lists represent coordinates in a fixed order.</p>
+<h1 id="signs-on-a-cube">1. Signs on a cube</h1>
+<p>A character indexed by a mask is negative when an odd number of
+selected coordinates are true. The recursive definition multiplies by
+minus one for each selected true bit.</p>
+<p>Exercise 1. The mask <code>[true,false]</code> is negative at
+<code>[true,true]</code>.</p>
+<pre class="lean"><code>def walsh : List Bool → List Bool → Int
+  | [], _ =&gt; 1
+  | _ :: _, [] =&gt; 1
+  | a :: as, b :: bs =&gt; if a &amp;&amp; b then -(walsh as bs) else walsh as bs
+
+theorem exercise_sign : walsh [true, false] [true, true] = -1 := by decide
+
+theorem walsh_nil (xs : List Bool) : walsh [] xs = 1 := rfl
+
+theorem walsh_zero (mask : List Bool) :
+    walsh mask (List.replicate mask.length false) = 1 := by
+  induction mask with
+  | nil =&gt; rfl
+  | cons a as ih =&gt; cases a &lt;;&gt; simpa [walsh, List.replicate_succ] using ih</code></pre>
+<h1 id="unit-magnitude">2. Unit magnitude</h1>
+<p>Every character value is either one or minus one. Its square is one,
+including when a coordinate is missing. For the usual cube
+interpretation, masks and points have equal lengths.</p>
+<p>Exercise 2. A character squared at any point is one.</p>
+<pre class="lean"><code>theorem walsh_square (mask point : List Bool) :
+    walsh mask point * walsh mask point = 1 := by
+  induction mask generalizing point with
+  | nil =&gt; simp [walsh]
+  | cons a as ih =&gt;
+    cases point with
+    | nil =&gt; simp [walsh]
+    | cons b bs =&gt;
+      have ht := ih bs
+      cases a &lt;;&gt; cases b &lt;;&gt; simp [walsh, ht]
+
+theorem exercise_square : walsh [true, true] [true, false] ^ 2 = 1 := by decide</code></pre>
+<h1 id="summing-the-cube">3. Summing the cube</h1>
+<p>The unnormalized sum over an n-dimensional cube has two halves
+according to the first bit. The recursive sum avoids storing all cube
+points explicitly.</p>
+<p>Exercise 3. A constant one function sums to eight on the
+three-dimensional cube.</p>
+<pre class="lean"><code>def cubeSum : Nat → (List Bool → Int) → Int
+  | 0, f =&gt; f []
+  | n + 1, f =&gt; cubeSum n (fun xs =&gt; f (false :: xs) + f (true :: xs))
+
+theorem exercise_cube : cubeSum 3 (fun _ =&gt; 1) = 8 := by decide
+
+theorem cube_zero (n : Nat) : cubeSum n (fun _ =&gt; 0) = 0 := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+    change cubeSum n (fun _ =&gt; 0 + 0) = 0
+    simpa using ih</code></pre>
+<h1 id="linearity">4. Linearity</h1>
+<p>Summation distributes over addition. This is the finite analogue of
+linearity of the integral used to define Fourier coefficients.</p>
+<p>Exercise 4. The sum of two constant one functions on a one-cube is
+four.</p>
+<pre class="lean"><code>theorem cube_add (n : Nat) (f g : List Bool → Int) :
+    cubeSum n (fun xs =&gt; f xs + g xs) = cubeSum n f + cubeSum n g := by
+  induction n generalizing f g with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+    change cubeSum n (fun xs =&gt; (f (false :: xs) + g (false :: xs)) +
+      (f (true :: xs) + g (true :: xs))) = _
+    have he : (fun xs =&gt; (f (false :: xs) + g (false :: xs)) +
+        (f (true :: xs) + g (true :: xs))) =
+        (fun xs =&gt; (f (false :: xs) + f (true :: xs)) +
+          (g (false :: xs) + g (true :: xs))) := by
+      funext xs
+      omega
+    rw [he, ih] &lt;;&gt; rfl
+
+theorem exercise_linear : cubeSum 1 (fun _ =&gt; 1 + 1) = 4 := by decide</code></pre>
+<h1 id="the-constant-character">5. The constant character</h1>
+<p>The empty mask represents the constant character. More generally the
+all-false mask has value one at every point. Summing the constant one
+function counts cube vertices.</p>
+<p>Exercise 5. The constant character on a two-cube sums to four.</p>
+<pre class="lean"><code>theorem cube_one (n : Nat) : cubeSum n (fun _ =&gt; 1) = (2 : Int) ^ n := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+    change cubeSum n (fun _ =&gt; 1 + 1) = _
+    have h := cube_add n (fun _ =&gt; 1) (fun _ =&gt; 1)
+    rw [h, ih, Int.pow_succ]
+    omega
+
+theorem exercise_one : cubeSum 2 (fun _ =&gt; 1) = 4 := by decide</code></pre>
+<h1 id="cancellation">6. Cancellation</h1>
+<p>A nonconstant character has sum zero. If its first mask bit is true,
+the two halves cancel point by point. Otherwise the proof reduces to the
+remaining mask.</p>
+<p>Exercise 6. The character selecting the first of two bits sums to
+zero.</p>
+<pre class="lean"><code>theorem walsh_sum_zero (mask : List Bool) (h : true ∈ mask) :
+    cubeSum mask.length (walsh mask) = 0 := by
+  induction mask with
+  | nil =&gt; simp at h
+  | cons a as ih =&gt;
+    cases a with
+    | true =&gt;
+      change cubeSum as.length (fun xs =&gt; walsh as xs + -(walsh as xs)) = 0
+      have he : (fun xs =&gt; walsh as xs + -(walsh as xs)) = (fun _ =&gt; (0 : Int)) := by
+        funext xs
+        omega
+      rw [he, cube_zero]
+    | false =&gt;
+      have ht : true ∈ as := by simpa using h
+      change cubeSum as.length (fun xs =&gt; walsh as xs + walsh as xs) = 0
+      rw [cube_add, ih ht]
+      rfl
+
+theorem exercise_cancel : cubeSum 2 (walsh [true, false]) = 0 :=
+  walsh_sum_zero [true, false] (by decide)</code></pre>
+<h1 id="pointwise-products">7. Pointwise products</h1>
+<p>Multiplying two characters corresponds to adding their masks
+coordinatewise modulo two. The operation below truncates when one list
+ends, so the usual character identity requires equal mask and point
+lengths.</p>
+<p>Exercise 7. Two identical masks cancel under exclusive or.</p>
+<pre class="lean"><code>def xorMask : List Bool → List Bool → List Bool
+  | a :: as, b :: bs =&gt; (a != b) :: xorMask as bs
+  | _, _ =&gt; []
+
+theorem exercise_xor : xorMask [true, false] [true, true] = [false, true] := by decide
+
+theorem walsh_xor (a b x : List Bool) (ha : a.length = x.length)
+    (hb : b.length = x.length) :
+    walsh (xorMask a b) x = walsh a x * walsh b x := by
+  induction x generalizing a b with
+  | nil =&gt;
+    have ha&#39; : a = [] := List.length_eq_zero_iff.mp ha
+    have hb&#39; : b = [] := List.length_eq_zero_iff.mp hb
+    subst a
+    subst b
+    rfl
+  | cons c xs ih =&gt;
+    cases a with
+    | nil =&gt; simp at ha
+    | cons d ds =&gt;
+      cases b with
+      | nil =&gt; simp at hb
+      | cons e es =&gt;
+        have hd : ds.length = xs.length := Nat.succ.inj ha
+        have he : es.length = xs.length := Nat.succ.inj hb
+        have hi := ih ds es hd he
+        cases c &lt;;&gt; cases d &lt;;&gt; cases e &lt;;&gt; simp [xorMask, walsh, hi]
+
+theorem xor_length (a b : List Bool) (h : a.length = b.length) :
+    (xorMask a b).length = a.length := by
+  induction a generalizing b with
+  | nil =&gt; simp [xorMask]
+  | cons x xs ih =&gt;
+    cases b with
+    | nil =&gt; simp at h
+    | cons y ys =&gt;
+      have ht : xs.length = ys.length := Nat.succ.inj h
+      simp [xorMask, ih ys ht]
+
+theorem walsh_xor_any (a b x : List Bool) (h : a.length = b.length) :
+    walsh (xorMask a b) x = walsh a x * walsh b x := by
+  induction x generalizing a b with
+  | nil =&gt; cases a &lt;;&gt; cases b &lt;;&gt; simp [walsh, xorMask]
+  | cons c xs ih =&gt;
+    cases a with
+    | nil =&gt;
+      have hb : b = [] := List.length_eq_zero_iff.mp h.symm
+      subst b
+      rfl
+    | cons d ds =&gt;
+      cases b with
+      | nil =&gt; simp at h
+      | cons e es =&gt;
+        have ht : ds.length = es.length := Nat.succ.inj h
+        have hi := ih ds es ht
+        cases c &lt;;&gt; cases d &lt;;&gt; cases e &lt;;&gt; simp [xorMask, walsh, hi]</code></pre>
+<h1 id="orthogonality">8. Orthogonality</h1>
+<p>Distinct masks produce orthogonal characters under the uniform sum. A
+differing coordinate survives in their exclusive-or, and its sum
+vanishes. The theorem below states the cancellation in terms of a
+nonzero exclusive-or mask.</p>
+<p>Exercise 8. The characters <code>[true,false]</code> and
+<code>[false,true]</code> have zero inner product.</p>
+<pre class="lean"><code>def inner (n : Nat) (f g : List Bool → Int) : Int :=
+  cubeSum n (fun xs =&gt; f xs * g xs)
+
+theorem inner_walsh (a b : List Bool) (hl : a.length = b.length)
+    (hz : true ∈ xorMask a b) :
+    inner a.length (walsh a) (walsh b) = 0 := by
+  unfold inner
+  have he : (fun xs =&gt; walsh a xs * walsh b xs) =
+      (fun xs =&gt; walsh (xorMask a b) xs) := by
+    funext xs
+    -- The cube sum only evaluates equal-length points. Extend the
+    -- identity below to arbitrary points by truncation.
+    exact (walsh_xor_any a b xs hl).symm
+  rw [he]
+  have hx : (xorMask a b).length = a.length := xor_length a b hl
+  rw [← hx]
+  exact walsh_sum_zero _ hz</code></pre>
+<h1 id="orthogonality-in-examples">9. Orthogonality in examples</h1>
+<p>An inner product adds the products of character values at all points.
+For different masks those products cancel. The following examples
+illustrate the identity without normalization.</p>
+<p>Exercise 9. Two different one-bit characters have inner product
+zero.</p>
+<pre class="lean"><code>theorem exercise_inner : inner 1 (walsh [true]) (walsh [false]) = 0 := by decide</code></pre>
+<h1 id="normalization">10. Normalization</h1>
+<p>The self-inner-product is the size of the cube. Dividing by that size
+gives the usual normalized inner product. The proof uses the pointwise
+square identity.</p>
+<p>Exercise 10. A two-bit character has self-inner-product four.</p>
+<pre class="lean"><code>theorem cube_congr (n : Nat) (f g : List Bool → Int)
+    (h : ∀ xs, xs.length = n → f xs = g xs) : cubeSum n f = cubeSum n g := by
+  induction n generalizing f g with
+  | zero =&gt; exact h [] rfl
+  | succ n ih =&gt;
+    change cubeSum n (fun xs =&gt; f (false :: xs) + f (true :: xs)) =
+      cubeSum n (fun xs =&gt; g (false :: xs) + g (true :: xs))
+    apply ih
+    intro xs hx
+    rw [h (false :: xs) (by simp [hx]), h (true :: xs) (by simp [hx])]
+
+theorem self_inner (mask : List Bool) :
+    inner mask.length (walsh mask) (walsh mask) = (2 : Int) ^ mask.length := by
+  unfold inner
+  have he : (fun xs =&gt; walsh mask xs * walsh mask xs) = (fun _ =&gt; (1 : Int)) := by
+    funext xs
+    exact walsh_square mask xs
+  rw [he, cube_one]
+
+theorem exercise_self : inner 2 (walsh [true, false]) (walsh [true, false]) = 4 := by decide</code></pre>
+<h1 id="scope">11. Scope</h1>
+<p>Character orthogonality is the starting point for Fourier expansion.
+An inverse theorem for a higher-order norm needs substantially more
+structure than the finite identities here.</p>
+<pre class="lean"><code>end D21</code></pre>
+</body>
+</html>

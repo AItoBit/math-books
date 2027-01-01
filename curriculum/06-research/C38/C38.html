@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Quantum Computation</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Quantum Computation</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#quantum-computation" id="toc-quantum-computation">Quantum
+Computation</a></li>
+<li><a href="#basis-amplitudes" id="toc-basis-amplitudes">1. Basis
+amplitudes</a></li>
+<li><a href="#the-bit-flip-gate" id="toc-the-bit-flip-gate">2. The
+bit-flip gate</a></li>
+<li><a href="#the-phase-flip-gate" id="toc-the-phase-flip-gate">3. The
+phase-flip gate</a></li>
+<li><a href="#anticommutation" id="toc-anticommutation">4.
+Anticommutation</a></li>
+<li><a href="#the-hadamard-numerator" id="toc-the-hadamard-numerator">5.
+The Hadamard numerator</a></li>
+<li><a href="#interchanging-x-and-z" id="toc-interchanging-x-and-z">6.
+Interchanging X and Z</a></li>
+<li><a href="#squared-norm" id="toc-squared-norm">7. Squared
+norm</a></li>
+<li><a href="#two-qubit-basis-states" id="toc-two-qubit-basis-states">8.
+Two-qubit basis states</a></li>
+<li><a href="#reversible-circuits" id="toc-reversible-circuits">9.
+Reversible circuits</a></li>
+<li><a href="#composition-and-order" id="toc-composition-and-order">10.
+Composition and order</a></li>
+<li><a href="#basis-permutations" id="toc-basis-permutations">11. Basis
+permutations</a></li>
+<li><a href="#scope" id="toc-scope">12. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+attribute [local simp] Int.neg_mul Int.mul_neg Int.neg_neg
+
+namespace C38</code></pre>
+<h1 id="quantum-computation">Quantum Computation</h1>
+<p>Research study draft · 2026</p>
+<p>A quantum circuit acts linearly on amplitudes. We begin with the
+computational basis and gates on one or two bits. Integer pairs suffice
+for the algebraic identities in this draft. The Hadamard operation is
+kept unnormalized until its square is computed. General measurement and
+complexity theory require further development.</p>
+<h1 id="basis-amplitudes">1. Basis amplitudes</h1>
+<p>A one-qubit state has two amplitudes. We use integer amplitudes to
+exhibit identities without introducing real-number normalization.</p>
+<p>Exercise 1. The zero state has amplitude one at zero.</p>
+<pre class="lean"><code>structure Pair where
+  zero : Int
+  one : Int
+  deriving DecidableEq, Repr
+
+def ket0 : Pair := ⟨1, 0⟩
+def ket1 : Pair := ⟨0, 1⟩
+def scale (k : Int) (v : Pair) : Pair := ⟨k * v.zero, k * v.one⟩
+def add (v w : Pair) : Pair := ⟨v.zero + w.zero, v.one + w.one⟩
+theorem exercise_basis : ket0.zero = 1 := rfl
+theorem scale_one (v : Pair) : scale 1 v = v := by
+  cases v
+  simp [scale]
+theorem scale_zero (v : Pair) : scale 0 v = ⟨0, 0⟩ := by
+  simp [scale]</code></pre>
+<h1 id="the-bit-flip-gate">2. The bit-flip gate</h1>
+<p>The X gate exchanges the two basis amplitudes. Applying it twice
+restores the original state.</p>
+<p>Exercise 2. X sends the zero basis vector to the one basis
+vector.</p>
+<pre class="lean"><code>def gateX (v : Pair) : Pair := ⟨v.one, v.zero⟩
+theorem x_twice (v : Pair) : gateX (gateX v) = v := by
+  cases v
+  rfl
+theorem x_basis : gateX ket0 = ket1 := rfl
+theorem x_scale (k : Int) (v : Pair) : gateX (scale k v) = scale k (gateX v) := rfl
+theorem x_add (v w : Pair) : gateX (add v w) = add (gateX v) (gateX w) := rfl</code></pre>
+<h1 id="the-phase-flip-gate">3. The phase-flip gate</h1>
+<p>The Z gate changes the sign of the amplitude at one. Two sign changes
+cancel.</p>
+<p>Exercise 3. Z fixes the zero basis vector.</p>
+<pre class="lean"><code>def gateZ (v : Pair) : Pair := ⟨v.zero, -v.one⟩
+theorem z_twice (v : Pair) : gateZ (gateZ v) = v := by
+  cases v
+  simp [gateZ]
+theorem z_basis : gateZ ket0 = ket0 := by decide
+theorem z_scale (k : Int) (v : Pair) : gateZ (scale k v) = scale k (gateZ v) := by
+  cases v
+  simp [gateZ, scale]
+theorem z_add (v w : Pair) : gateZ (add v w) = add (gateZ v) (gateZ w) := by
+  cases v
+  cases w
+  simp [gateZ, add] &lt;;&gt; omega</code></pre>
+<h1 id="anticommutation">4. Anticommutation</h1>
+<p>The order of X and Z matters. Reversing the order introduces an
+overall minus sign.</p>
+<p>Exercise 4. Check the relation on the zero basis vector.</p>
+<pre class="lean"><code>theorem xz_anticommute (v : Pair) :
+    gateX (gateZ v) = scale (-1) (gateZ (gateX v)) := by
+  cases v
+  simp [gateX, gateZ, scale]
+theorem exercise_xz : gateX (gateZ ket0) = scale (-1) (gateZ (gateX ket0)) :=
+  xz_anticommute _</code></pre>
+<h1 id="the-hadamard-numerator">5. The Hadamard numerator</h1>
+<p>The two output amplitudes of the Hadamard numerator are the sum and
+difference of the input amplitudes. The normalized gate divides these by
+the square root of two.</p>
+<p>Exercise 5. Two applications multiply both amplitudes by two.</p>
+<pre class="lean"><code>def hadNum (v : Pair) : Pair := ⟨v.zero + v.one, v.zero - v.one⟩
+theorem had_square (v : Pair) : hadNum (hadNum v) = scale 2 v := by
+  cases v with
+  | mk a b =&gt;
+    simp [hadNum, scale]
+    omega
+theorem had_zero : hadNum ket0 = ⟨1, 1⟩ := by decide
+theorem had_one : hadNum ket1 = ⟨1, -1⟩ := by decide</code></pre>
+<h1 id="interchanging-x-and-z">6. Interchanging X and Z</h1>
+<p>The Hadamard numerator exchanges bit and phase flips under
+conjugation. The common scaling factor is two.</p>
+<p>Exercise 6. Verify the conjugation on a basis state.</p>
+<pre class="lean"><code>theorem hxh (v : Pair) : hadNum (gateX (hadNum v)) = scale 2 (gateZ v) := by
+  cases v with
+  | mk a b =&gt;
+    simp [hadNum, gateX, gateZ, scale]
+    omega
+theorem hzh (v : Pair) : hadNum (gateZ (hadNum v)) = scale 2 (gateX v) := by
+  cases v with
+  | mk a b =&gt;
+    simp [hadNum, gateX, gateZ, scale]
+    omega
+theorem exercise_hxh : hadNum (gateX (hadNum ket1)) = scale 2 (gateZ ket1) :=
+  hxh _</code></pre>
+<h1 id="squared-norm">7. Squared norm</h1>
+<p>For integer amplitudes the squared norm is the sum of squares. X and
+Z preserve it. The Hadamard numerator doubles it.</p>
+<p>Exercise 7. The unnormalized Hadamard image of zero has norm squared
+two.</p>
+<pre class="lean"><code>def normSq (v : Pair) : Int := v.zero * v.zero + v.one * v.one
+theorem x_norm (v : Pair) : normSq (gateX v) = normSq v := by
+  simp [normSq, gateX, Int.add_comm]
+theorem z_norm (v : Pair) : normSq (gateZ v) = normSq v := by
+  simp [normSq, gateZ]
+theorem exercise_hnorm : normSq (hadNum ket0) = 2 := by decide</code></pre>
+<h1 id="two-qubit-basis-states">8. Two-qubit basis states</h1>
+<p>A pair of bits labels a computational basis state. Controlled X flips
+the second bit when the first is true.</p>
+<p>Exercise 8. Controlled X sends the basis state 10 to 11.</p>
+<pre class="lean"><code>structure Bits where
+  control : Bool
+  target : Bool
+  deriving DecidableEq, Repr
+
+def cnot (b : Bits) : Bits :=
+  ⟨b.control, if b.control then !b.target else b.target⟩
+theorem cnot_twice (b : Bits) : cnot (cnot b) = b := by
+  cases b with
+  | mk a t =&gt; cases a &lt;;&gt; cases t &lt;;&gt; decide
+theorem cnot_control (b : Bits) : (cnot b).control = b.control := rfl
+theorem exercise_cnot : cnot ⟨true, false⟩ = ⟨true, true⟩ := by decide</code></pre>
+<h1 id="reversible-circuits">9. Reversible circuits</h1>
+<p>A gate with an involutive action is a bijection. The proof uses its
+own action as the inverse.</p>
+<p>Exercise 9. Equal CNOT outputs imply equal inputs.</p>
+<pre class="lean"><code>theorem cnot_injective (a b : Bits) (h : cnot a = cnot b) : a = b := by
+  have e := congrArg cnot h
+  simpa only [cnot_twice] using e
+theorem cnot_surjective (b : Bits) : ∃ a, cnot a = b :=
+  ⟨cnot b, cnot_twice b⟩</code></pre>
+<h1 id="composition-and-order">10. Composition and order</h1>
+<p>A circuit is a list of operations applied in sequence. Reversing a
+sequence of involutions inverts the circuit.</p>
+<p>Exercise 10. Two successive applications of a self-inverse gate
+cancel.</p>
+<pre class="lean"><code>def run {α : Type} : List (α → α) → α → α
+  | [], x =&gt; x
+  | f :: fs, x =&gt; run fs (f x)
+
+theorem run_append {α : Type} (fs gs : List (α → α)) (x : α) :
+    run (fs ++ gs) x = run gs (run fs x) := by
+  induction fs generalizing x with
+  | nil =&gt; rfl
+  | cons f fs ih =&gt; exact ih (f x)
+
+theorem exercise_circuit (x : Bits) : run [cnot, cnot] x = x :=
+  cnot_twice x</code></pre>
+<h1 id="basis-permutations">11. Basis permutations</h1>
+<p>A reversible gate cannot identify distinct basis states. This
+property is necessary for a basis permutation.</p>
+<p>Exercise 11. CNOT distinguishes 00 and 10.</p>
+<pre class="lean"><code>theorem exercise_distinct : cnot ⟨false, false⟩ ≠ cnot ⟨true, false⟩ := by
+  decide</code></pre>
+<h1 id="scope">12. Scope</h1>
+<p>These calculations cover integer identities for basis gates and their
+action on real amplitudes. A full treatment must introduce complex
+Hilbert spaces, tensor products, measurement probabilities, universality
+and computational complexity.</p>
+<p>Exercise 12. The phase gate and bit gate are each their own
+inverse.</p>
+<pre class="lean"><code>theorem exercise_involutions (v : Pair) :
+    gateX (gateX v) = v ∧ gateZ (gateZ v) = v :=
+  ⟨x_twice v, z_twice v⟩
+
+end C38</code></pre>
+</body>
+</html>

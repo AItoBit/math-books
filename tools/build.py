@@ -297,16 +297,42 @@ if __name__ == "__main__":
     BOOKS.update(year4.books())
     sampling_imports = re.findall(r"^(?:public )?import (Mathlib[\w.]*)",
                                   year4.source("SamplingTechniques").read_text(encoding="utf-8"), re.M)
-    modules = sorted({"Mathlib.Order.Ideal", "Mathlib.Data.W.Basic", "Mathlib.SetTheory.ZFC.Basic"} | set(sampling_imports) | set(year4.dependencies()) | set(third_year.dependencies())
+    modules = sorted({"Mathlib.LinearAlgebra.Matrix.ToLin", "Mathlib.LinearAlgebra.Matrix.Determinant.Basic", "Mathlib.LinearAlgebra.Eigenspace.Basic", "Mathlib.Analysis.InnerProductSpace.Projection.Basic", "Mathlib.Analysis.InnerProductSpace.Spectrum", "Mathlib.Analysis.InnerProductSpace.SingularValues", "Mathlib.GroupTheory.Sylow", "Mathlib.GroupTheory.Solvable", "Mathlib.GroupTheory.SemidirectProduct", "Mathlib.GroupTheory.FreeGroup.Basic", "Mathlib.GroupTheory.Perm.Sign", "Mathlib.Tactic.Group", "Mathlib.Order.Ideal", "Mathlib.Data.W.Basic", "Mathlib.SetTheory.ZFC.Basic"} | set(sampling_imports) | set(year4.dependencies()) | set(third_year.dependencies())
                      | set(algebraic_topology.dependencies())
                      | set(year2.dependencies()) | set(functional_analysis.dependencies())
                      | set(check_linear.dependencies()) | set(first_year.dependencies()) | set(first_courses.dependencies())
                      | set(statistics_site.dependencies()) | set(physics.dependencies()))
-    subprocess.run(["lake", "exe", "cache", "get", *modules], cwd=ROOT, check=True)
+    preview_imports = {
+        module
+        for preview in PREVIEW_MODULES
+        for module in re.findall(
+            r"^import (Mathlib[\w.]*)",
+            (ROOT / "MathBooks" / f"{preview}.lean").read_text(encoding="utf-8"), re.M)
+    }
+    study_imports = {
+        module
+        for book in ["ElementaryNumberStudy","AlgebraicNumberStudy","AnalyticNumberStudy","EllipticCurvesStudy","LocalFieldsStudy","RationalApproximation","ArithmeticTranscendence","DiophantineMethods"]
+        for module in re.findall(r"^import (Mathlib[\w.]*)",
+                                 (ROOT / "MathBooks" / (book + ".lean")).read_text(encoding="utf-8"), re.M)
+    }
+    from algebra_study import BOOKS as ALGEBRA_BOOKS
+    study_imports.update(
+        module for _, book, _ in ALGEBRA_BOOKS
+        for module in re.findall(r"^import (Mathlib[\w.]*)",
+            (ROOT / "MathBooks" / (book + ".lean")).read_text(encoding="utf-8"), re.M)
+    )
+    import formal_algebra
+    subprocess.run(["lake", "env", "lean", "--version"], cwd=ROOT, check=True)
+    formal_imports = set(formal_algebra.dependencies(ROOT))
+    subprocess.run(["lake", "exe", "cache", "get", *sorted(set(modules) | preview_imports | study_imports | formal_imports)],
+                   cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "editorial/test_editorial.py")], cwd=ROOT, check=True)
     subprocess.run([sys.executable, str(ROOT / "editorial/check_proofs.py")], cwd=ROOT, check=True)
     with research_reader.verso_sources(ROOT):
         subprocess.run(["lake", "build"], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(ROOT / "curriculum/06-research/D24/check.py")], cwd=ROOT, check=True)
+        subprocess.run([sys.executable, str(ROOT / "editions/diophantine-2026/audit.py")],
+                       cwd=ROOT, check=True)
         sampling = sampling_site.audit(BOOKS["SamplingTechniques"][2])
         first_courses.audit("Geometry")
         operator_report = operators.audit()
@@ -327,6 +353,15 @@ if __name__ == "__main__":
                            env={**os.environ, "CCC_OVERRIDE_OPTIONS": "#+-DLEAN_EXPORTING"})
         subprocess.run(["lake", "build", ":literateHtml"], cwd=ROOT, check=True)
     stage_sources()
+    import algebra_study
+    algebra_study.stage(ROOT, OUT)
+    import finite_groups_book
+    finite_groups_book.stage(ROOT, OUT)
+    formal_algebra.stage(ROOT, OUT)
+    import formal_algebra_index
+    formal_algebra_index.stage(ROOT, OUT)
+    shutil.copytree(ROOT / 'editions/linear-algebra-2026', OUT / 'editions/linear-algebra-2026', dirs_exist_ok=True)
+    shutil.copytree(ROOT / 'editions/groups-2026', OUT / 'editions/groups-2026', dirs_exist_ok=True)
     numbers = ROOT / "curriculum/01-elementary/S1"
     verso_source = ROOT / "MathBooks/Elementary/S1.lean"
     if (numbers / "NumbersTo100.lean").read_bytes() != verso_source.read_bytes():
@@ -379,9 +414,21 @@ if __name__ == "__main__":
                     "--out", str(OUT / "read/editions")], cwd=ROOT, check=True)
     import school_editions
     school_editions.stage(ROOT, OUT)
+    # Curriculum link validation requires companion readers to exist first.
+    import measure_companion_site
+    measure_companion_site.stage(ROOT, OUT)
+    measure_companion_site.stage_calculus(ROOT, OUT)
+    measure_companion_site.stage_multivariable(ROOT, OUT)
+    editions = ROOT / "editions/diophantine-2026"
+    destination = OUT / "read/diophantine-2026"
+    shutil.copytree(editions, destination, dirs_exist_ok=True)
+    for book in ["ElementaryNumberStudy","AlgebraicNumberStudy","AnalyticNumberStudy","EllipticCurvesStudy","LocalFieldsStudy","RationalApproximation","ArithmeticTranscendence","DiophantineMethods"]:
+        shutil.copyfile(ROOT / "MathBooks" / (book + ".lean"), destination / (book + ".lean"))
     library.build(OUT, BOOKS)
     check_loop_listings(OUT, report["books"]["Loops"]["chapters"])
     verify_first_semester_listings(OUT)
     check_linear.check_downloads(OUT)
     verify()
     print(f"Serve {OUT} over HTTP to read the books.")
+
+

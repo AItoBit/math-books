@@ -1,0 +1,30 @@
+# N46 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| N46.avg_nonneg | [L41](N46.lean#L41) |
+| N46.avg_le | [L45](N46.lean#L45) |
+| N46.avg_const | [L58](N46.lean#L58) |
+| N46.avg_add | [L63](N46.lean#L63) |
+| N46.avg_scale | [L67](N46.lean#L67) |
+| N46.markov | [L88](N46.lean#L88) |
+| N46.deviation_nonneg | [L113](N46.lean#L113) |
+| N46.chebyshev | [L117](N46.lean#L117) |
+| N46.deviation_expand | [L131](N46.lean#L131) |
+| N46.deviation_minimizes | [L147](N46.lean#L147) |
+| N46.mean_best | [L153](N46.lean#L153) |
+| N46.variance_formula | [L168](N46.lean#L168) |
+| N46.mean_square_bound | [L174](N46.lean#L174) |
+| N46.average_length | [L192](N46.lean#L192) |
+| N46.average_length_bound | [L199](N46.lean#L199) |
+| N46.lengthSq_nonneg | [L219](N46.lean#L219) |
+| N46.radial_tail | [L222](N46.lean#L222) |
+| N46.rotation | [L239](N46.lean#L239) |
+| N46.rotation_average | [L245](N46.lean#L245) |
+| N46.mean_tail | [L263](N46.lean#L263) |
+| N46.exponential_markov | [L280](N46.lean#L280) |
+| N46.chernoff | [L304](N46.lean#L304) |
+| N46.quadratic_exponent | [L325](N46.lean#L325) |
+| N46.subgaussian_tail | [L329](N46.lean#L329) |
+| N46.union_bound | [L350](N46.lean#L350) |
+| N46.two_sided_tail | [L366](N46.lean#L366) |

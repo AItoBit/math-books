@@ -1,0 +1,15 @@
+{
+  "code": "N31",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 14,
+  "chapters": 25,
+  "checked_declarations": 59,
+  "formal_declarations": 59,
+  "sha256": {
+    "N31.lean": "e0aee2bc36dfee734a816754a6c0e0ae1dd90747ab1f1df44c14ac759afa0610",
+    "N31.html": "47f492c11e9eed1de3f0895b359a8ce4bc5e3c85f941906619b6f6f32526ecab",
+    "N31.pdf": "cbe9e5ed873e379d36524f6c0cfc83cffd81d1632ea337fbdfd645ea741e793b",
+    "N31.epub": "55f836e46a30a7a58bc530ce752a6f4c375713c10aad04296a37273c854014d3"
+  }
+}

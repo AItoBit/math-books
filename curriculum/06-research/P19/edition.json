@@ -1,0 +1,14 @@
+{
+  "code": "P19",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 16,
+  "chapters": 14,
+  "checked_declarations": 34,
+  "sha256": {
+    "P19.lean": "8c89917760d27a92ac230f0be94d0d5886e8822bc890b3ec011e3d69beae071d",
+    "P19.pdf": "f31d376657d5a7c8176b49fa66069e2345e743cb2825d36bf4e0065a2d7d0201",
+    "P19.epub": "51f9784a86bca3164351cbfdfd807d3a03703d4b7d3cdfc4c0c8aadb78ccdc49",
+    "P19.html": "81e781c9543a80d5065a0a62fbca26a54bf323d5601b34444c9192978f13b337"
+  }
+}

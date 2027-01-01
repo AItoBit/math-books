@@ -1,0 +1,21 @@
+Checked declarations: 19
+Source SHA256: d741e297a088768a14d516a0933f13daa7e4cef772201df1f58c0165c3bcb225
+'N30.exercise_total' does not depend on any axioms
+'N30.total_add' depends on axioms: [propext, Quot.sound]
+'N30.exercise_double' depends on axioms: [propext, Quot.sound]
+'N30.flux_balance' depends on axioms: [propext, Quot.sound]
+'N30.exercise_flux' depends on axioms: [propext, Quot.sound]
+'N30.update_balance' depends on axioms: [propext, Quot.sound]
+'N30.exercise_update' depends on axioms: [propext, Quot.sound]
+'N30.closed_mass' depends on axioms: [propext, Quot.sound]
+'N30.exercise_no_flux' depends on axioms: [propext, Quot.sound]
+'N30.source_balance' depends on axioms: [propext, Quot.sound]
+'N30.exercise_source' depends on axioms: [propext, Quot.sound]
+'N30.total_split' depends on axioms: [propext, Quot.sound]
+'N30.shared_face' depends on axioms: [propext, Quot.sound]
+'N30.exercise_split' depends on axioms: [propext, Quot.sound]
+'N30.trajectory_mass' depends on axioms: [propext, Quot.sound]
+'N30.exercise_trajectory' depends on axioms: [propext, Quot.sound]
+'N30.adjacent_balance' depends on axioms: [propext, Quot.sound]
+'N30.exercise_adjacent' does not depend on any axioms
+'N30.exercise_conservation' depends on axioms: [propext, Quot.sound]

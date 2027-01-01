@@ -1,0 +1,9 @@
+Checked declarations: 7
+Source SHA256: 9e01146c353172f90640e250fd46270add9ff2447444b3db94749b1a8b08521b
+'G22.recover_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G22.transform_recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G22.transform_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G22.recover_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G22.transform_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G22.transform_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G22.recover_twice' depends on axioms: [propext, Classical.choice, Quot.sound]

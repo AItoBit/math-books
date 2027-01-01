@@ -2,7 +2,16 @@
 
 import json
 from pathlib import Path
+from algebra_study import BOOKS as ALGEBRA_BOOKS
 import re
+
+
+# Independent study editions have their own downloadable reader pages.
+STUDY_MODULES = (
+    "ElementaryNumberStudy", "AlgebraicNumberStudy", "AnalyticNumberStudy",
+    "EllipticCurvesStudy", "LocalFieldsStudy", "RationalApproximation",
+    "ArithmeticTranscendence", "DiophantineMethods",
+)
 
 
 # Graduate books have their own curriculum entries and no undergraduate semester.
@@ -17,6 +26,28 @@ GRADUATE_MODULES = {
 PREVIEW_MODULES = {
     "Proofs": "F1/Proofs-Chapter-1",
     "UndergraduateLogic": "F2/Logic",
+    "ProbabilityFoundations": "P1/ProbabilityFoundations-Draft",
+    "StatisticsFoundations": "P2/StatisticsFoundations-Draft",
+    "ProbabilityTheoryFoundations": "P3/ProbabilityTheoryFoundations-Draft",
+    "StochasticProcessesFoundations": "P4/StochasticProcessesFoundations-Draft",
+    "InformationTheory": "P5/InformationTheory-Draft",
+    "StochasticCalculus": "P6/StochasticCalculus-Draft",
+    "MathematicalStatistics": "P7/MathematicalStatistics-Draft",
+    "HighDimensionalProbability": "P8/HighDimensionalProbability-Draft",
+    "CombinatoricsEdition": "D2/CombinatoricsEdition",
+    "GraphTheoryEdition": "D3/GraphTheoryEdition",
+    "ProbabilisticMethodEdition": "D4/ProbabilisticMethodEdition",
+    "CodingTheoryEdition": "D5/CodingTheoryEdition",
+    "OlympiadCombinatoricsEdition": "D11/OlympiadCombinatoricsEdition",
+    "AlgorithmsStudy": "D12/AlgorithmsStudy",
+    "NumericalError": "C1/NumericalError",
+    "NumericalLinearAlgebraCertificates": "C3/NumericalLinearAlgebraCertificates",
+    "ConvexOptimization": "C4/ConvexOptimization",
+    "DataAnalysis": "C5/DataAnalysis",
+    "SignalProcessing": "C6/SignalProcessing",
+    "ClassicalMechanics": "C8/ClassicalMechanics",
+    "Cryptography": "C9/Cryptography",
+    "CombinatorialOptimization": "C11/CombinatorialOptimization",
 }
 
 
@@ -278,7 +309,10 @@ def catalogue(root: Path) -> list[dict]:
     readme = (root / "README.md").read_text(encoding="utf-8")
     entries = _ENTRY.findall(readme)
     modules = [entry[1] for entry in entries]
-    sources = {p.stem for p in (root / "MathBooks").glob("*.lean")} - {"Verification"}
+    # These selective companions have their own readers in editions/.
+    sources = {p.stem for p in (root / "MathBooks").glob("*.lean")} - {
+        "Verification", "GroupsStudy2026", "LinearAlgebraStudy2026", "FiniteGroupsBook2026"
+    } - {module for _, module, _ in ALGEBRA_BOOKS}
     for module, directory in GRADUATE_MODULES.items():
         folder = root / "curriculum" / "05-graduate" / directory
         stem = "ModelTheory" if module == "ModelTheoryCourse" else module
@@ -291,6 +325,12 @@ def catalogue(root: Path) -> list[dict]:
         preview = root / "curriculum" / "04-undergraduate" / path
         if module not in sources or not all(preview.with_suffix(ext).is_file() for ext in (".pdf", ".epub")):
             raise ValueError(f"Incomplete undergraduate preview {module}")
+        sources.remove(module)
+    for module in STUDY_MODULES:
+        folder = root / "editions" / "diophantine-2026"
+        if module not in sources or not all((folder / (module + ext)).is_file()
+                                            for ext in (".pdf", ".epub", ".html")):
+            raise ValueError(f"Incomplete number theory study edition {module}")
         sources.remove(module)
     if sorted(modules) != sorted(sources):
         raise ValueError("Each Lean volume needs exactly one linked README entry")
@@ -306,3 +346,4 @@ def catalogue(root: Path) -> list[dict]:
             "chapters": chapters, "pages": pages, "lines": lines,
         })
     return books
+

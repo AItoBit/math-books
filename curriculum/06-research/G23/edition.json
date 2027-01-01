@@ -1,0 +1,14 @@
+{
+  "code": "G23",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 9,
+  "sha256": {
+    "G23.lean": "32155e6005a27b60ff8daa962cf181d777351a9b931b3f255882915d430e03c3",
+    "G23.pdf": "72c342ee6380072d6a95c0bba5e57e4f98fc72eba104e22cbf0e2f91ca42751b",
+    "G23.epub": "c1c48c2d6dcfe88c0cdd02ccab708c827c81d8442d186476073583abf22f8b6d",
+    "G23.html": "cd673c59c1c187e4624f1cd10e92c534ba9b3466e7dcb955e22a05b5e2ec1460"
+  }
+}

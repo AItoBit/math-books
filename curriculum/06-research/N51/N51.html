@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Amenability and Property (T)</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-after: avoid; margin: 1.45em 0 .45em; font-size: 18pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p, pre { orphans: 3; widows: 3; }
+p { margin: .55em 0; }
+pre { font: 8.6pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Amenability and Property (T)</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#amenability-and-property-t" id="toc-amenability-and-property-t">Amenability and Property
+(T)</a></li>
+<li><a href="#uniform-means" id="toc-uniform-means">1. Uniform
+means</a></li>
+<li><a href="#translation-invariance" id="toc-translation-invariance">2.
+Translation invariance</a></li>
+<li><a href="#averaging-a-representation" id="toc-averaging-a-representation">3. Averaging a
+representation</a></li>
+<li><a href="#projection-onto-invariants" id="toc-projection-onto-invariants">4. Projection onto
+invariants</a></li>
+<li><a href="#quantitative-approximation" id="toc-quantitative-approximation">5. Quantitative
+approximation</a></li>
+<li><a href="#linearity-of-averaging" id="toc-linearity-of-averaging">6.
+Linearity of averaging</a></li>
+<li><a href="#the-complementary-part" id="toc-the-complementary-part">7.
+The complementary part</a></li>
+<li><a href="#characterizing-invariant-vectors" id="toc-characterizing-invariant-vectors">8. Characterizing invariant
+vectors</a></li>
+<li><a href="#distance-from-a-fixed-vector" id="toc-distance-from-a-fixed-vector">9. Distance from a fixed
+vector</a></li>
+<li><a href="#invariant-means-are-linear" id="toc-invariant-means-are-linear">10. Invariant means are
+linear</a></li>
+<li><a href="#right-invariance" id="toc-right-invariance">11. Right
+invariance</a></li>
+<li><a href="#a-finite-test-set-for-invariant-approximation" id="toc-a-finite-test-set-for-invariant-approximation">12. A finite test
+set for invariant approximation</a></li>
+<li><a href="#bounds-for-the-mean" id="toc-bounds-for-the-mean">13.
+Bounds for the mean</a></li>
+<li><a href="#scope" id="toc-scope">14. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Algebra.Group.Action.Pi
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+open scoped BigOperators
+noncomputable section
+namespace N51</code></pre>
+<h1 id="amenability-and-property-t">Amenability and Property (T)</h1>
+<p>A study edition on averaging over finite groups, 2026</p>
+<p>Averaging over a finite group produces invariant vectors and
+quantitative bounds on their distance from almost invariant vectors.
+This finite case illustrates two of the mechanisms behind amenability
+and property (T). The general locally compact and infinite discrete
+group theories remain open in this draft.</p>
+<h1 id="uniform-means">1. Uniform means</h1>
+<p>A function on a finite group can be averaged by giving every element
+the same weight. The identity element ensures the cardinality is
+positive.</p>
+<p>Exercise 1. Define the mean and evaluate constants.</p>
+<p>Solution. The group contains its identity, so its cardinality is
+positive. For a constant a the sum is card(G)·a. Multiplying by the
+reciprocal of the positive cardinality gives a.</p>
+<pre class="lean"><code>variable {G : Type} [Group G] [Fintype G]
+
+def mean (f : G → ℝ) : ℝ := (Fintype.card G : ℝ)⁻¹ * ∑ g, f g
+
+theorem card_positive : (0 : ℝ) &lt; Fintype.card G := by
+  exact_mod_cast (Fintype.card_pos : 0 &lt; Fintype.card G)
+
+theorem mean_constant (a : ℝ) : mean (G := G) (fun _ =&gt; a) = a := by
+  unfold mean
+  simp [ne_of_gt (card_positive (G := G)), ← mul_assoc]</code></pre>
+<h1 id="translation-invariance">2. Translation invariance</h1>
+<p>Multiplication on the left permutes the elements of the group. A sum
+over the permuted group is unchanged.</p>
+<p>Exercise 2. Prove invariance of the mean.</p>
+<p>Solution. The map g ↦ h g is bijective, with inverse g ↦ h⁻¹ g.
+Reindexing the sum leaves it unchanged. Positivity follows by summing
+nonnegative values and multiplying by a positive reciprocal.</p>
+<pre class="lean"><code>theorem mean_translate (f : G → ℝ) (h : G) :
+    mean (fun g =&gt; f (h*g)) = mean f := by
+  unfold mean
+  have he : (∑ g : G, f (h*g)) = ∑ g : G, f g :=
+    Equiv.sum_comp (Equiv.mulLeft h) f
+  rw [he]
+
+theorem mean_nonnegative (f : G → ℝ) (h : ∀ g, 0 ≤ f g) :
+    0 ≤ mean f := by
+  unfold mean
+  exact mul_nonneg (inv_nonneg.mpr (le_of_lt (card_positive (G := G))))
+    (Finset.sum_nonneg fun g _ =&gt; h g)</code></pre>
+<h1 id="averaging-a-representation">3. Averaging a representation</h1>
+<p>Let a group act by linear equivalences on a real vector space.
+Averaging the orbit of a vector yields an invariant vector. This
+calculation needs no norm or completeness assumption.</p>
+<p>Exercise 3. Prove invariance of the averaged vector.</p>
+<p>Solution. For h in G, apply the linear map ρ(h) to the average and
+move it through the scalar and sum. The summands become ρ(hg)x. Left
+multiplication permutes G, giving the original average.</p>
+<pre class="lean"><code>variable {E : Type} [AddCommGroup E] [Module ℝ E]
+
+def average (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) : E :=
+  (Fintype.card G : ℝ)⁻¹ • ∑ g : G, ρ g x
+
+theorem average_invariant (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) (h : G) :
+    ρ h (average ρ x) = average ρ x := by
+  have he : (∑ g : G, ρ (h*g) x) = ∑ g : G, ρ g x :=
+    Equiv.sum_comp (Equiv.mulLeft h) (fun g =&gt; ρ g x)
+  unfold average
+  rw [map_smul, map_sum]
+  congr 1
+  simpa only [map_mul, mul_apply_eq_comp] using he</code></pre>
+<h1 id="projection-onto-invariants">4. Projection onto invariants</h1>
+<p>An invariant vector is unchanged by averaging. Together with
+translation invariance, this implies that averaging twice has the same
+effect as averaging once.</p>
+<p>Exercise 4. Prove the projection identities.</p>
+<p>Solution. If x is invariant, each summand is x, and normalization
+gives x. The average is invariant by Chapter 3, so applying the
+fixed-vector identity to it proves idempotence.</p>
+<pre class="lean"><code>theorem average_fixed (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E)
+    (hx : ∀ g, ρ g x = x) : average ρ x = x := by
+  unfold average
+  simp only [hx, Finset.sum_const, Finset.card_univ]
+  rw [← Nat.cast_smul_eq_nsmul ℝ, smul_smul,
+      inv_mul_cancel₀ (ne_of_gt (card_positive (G := G))), one_smul]
+
+theorem average_idempotent (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) :
+    average ρ (average ρ x) = average ρ x :=
+  average_fixed ρ _ (average_invariant ρ x)</code></pre>
+<h1 id="quantitative-approximation">5. Quantitative approximation</h1>
+<p>Assume now that the vector space has a norm. If every group translate
+of x is within ε of x, then the averaged invariant vector is also within
+ε of x. The triangle inequality controls the average of the
+displacements.</p>
+<p>Exercise 5. Bound the displacement from the invariant vector.</p>
+<p>Solution. Write x minus its average as the normalized sum of x minus
+each translate. The triangle inequality bounds the norm of the sum by
+the sum of norms, which is at most card(G) times ε. The normalization
+cancels this factor.</p>
+<pre class="lean"><code>theorem average_distance {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) (ε : ℝ)
+    (hx : ∀ g, ‖x - ρ g x‖ ≤ ε) : ‖x - average ρ x‖ ≤ ε := by
+  have hc : (0 : ℝ) &lt; Fintype.card G := card_positive
+  have he : x - average ρ x =
+      (Fintype.card G : ℝ)⁻¹ • ∑ g : G, (x - ρ g x) := by
+    unfold average
+    rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_univ,
+      smul_sub, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul,
+      inv_mul_cancel₀ (ne_of_gt hc), one_smul]
+  have hs : ‖∑ g : G, (x - ρ g x)‖ ≤ (Fintype.card G : ℝ) * ε := by
+    calc
+      _ ≤ ∑ g : G, ‖x - ρ g x‖ := norm_sum_le _ _
+      _ ≤ ∑ _g : G, ε := Finset.sum_le_sum fun g _ =&gt; hx g
+      _ = _ := by simp
+  rw [he, norm_smul, Real.norm_eq_abs,
+      abs_of_nonneg (inv_nonneg.mpr (le_of_lt hc))]
+  calc
+    _ ≤ (Fintype.card G : ℝ)⁻¹ * ((Fintype.card G : ℝ) * ε) :=
+      mul_le_mul_of_nonneg_left hs (inv_nonneg.mpr (le_of_lt hc))
+    _ = ε := by field_simp</code></pre>
+<h1 id="linearity-of-averaging">6. Linearity of averaging</h1>
+<p>The average of two orbits is the sum of their averages. Scalar
+multiplication commutes with the finite sum.</p>
+<p>Exercise 6. Prove the two linearity laws.</p>
+<p>Solution. Expand the average, distribute the representation over
+addition or scalar multiplication, and factor out the scalar.</p>
+<pre class="lean"><code>theorem average_add (ρ : G →* (E ≃ₗ[ℝ] E)) (x y : E) :
+    average ρ (x+y) = average ρ x + average ρ y := by
+  simp only [average, map_add, Finset.sum_add_distrib, smul_add]
+
+theorem average_smul (ρ : G →* (E ≃ₗ[ℝ] E)) (c : ℝ) (x : E) :
+    average ρ (c • x) = c • average ρ x := by
+  simp only [average, map_smul, ← Finset.smul_sum]
+  rw [smul_comm]</code></pre>
+<h1 id="the-complementary-part">7. The complementary part</h1>
+<p>Subtracting the invariant average leaves a vector whose average
+vanishes. This separates the fixed and nonfixed contributions.</p>
+<p>Exercise 7. Compute the average of the difference.</p>
+<p>Solution. Apply linearity to subtraction and use idempotence.</p>
+<pre class="lean"><code>theorem average_sub (ρ : G →* (E ≃ₗ[ℝ] E)) (x y : E) :
+    average ρ (x-y) = average ρ x - average ρ y := by
+  simp only [average, map_sub, Finset.sum_sub_distrib, smul_sub]
+
+theorem average_residual (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) :
+    average ρ (x - average ρ x) = 0 := by
+  rw [average_sub, average_idempotent, sub_self]</code></pre>
+<h1 id="characterizing-invariant-vectors">8. Characterizing invariant
+vectors</h1>
+<p>The range of the averaging map consists precisely of invariant
+vectors. Every average is invariant, and an invariant vector is its own
+average.</p>
+<p>Exercise 8. Prove the equivalence.</p>
+<p>Solution. For the forward implication replace the vector by its
+average and use invariance. The reverse implication is the fixed-vector
+identity.</p>
+<pre class="lean"><code>theorem invariant_iff_average (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) :
+    (∀ g, ρ g x = x) ↔ average ρ x = x := by
+  constructor
+  · exact average_fixed ρ x
+  · intro hx g
+    calc
+      ρ g x = ρ g (average ρ x) := by rw [hx]
+      _ = average ρ x := average_invariant ρ x g
+      _ = x := hx</code></pre>
+<h1 id="distance-from-a-fixed-vector">9. Distance from a fixed
+vector</h1>
+<p>The quantitative estimate in Chapter 5 bounds the distance to an
+invariant vector. Applying it with the average itself gives an explicit
+witness to the approximation.</p>
+<p>Exercise 9. Package the invariant witness and its bound.</p>
+<p>Solution. Choose the averaged vector. Its invariance follows from
+reindexing the group sum, and the distance bound follows from the
+triangle inequality.</p>
+<pre class="lean"><code>theorem invariant_approximation {E : Type} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) (ε : ℝ)
+    (hx : ∀ g, ‖x - ρ g x‖ ≤ ε) :
+    ∃ y : E, (∀ g, ρ g y = y) ∧ ‖x-y‖ ≤ ε := by
+  exact ⟨average ρ x, average_invariant ρ x, average_distance ρ x ε hx⟩</code></pre>
+<h1 id="invariant-means-are-linear">10. Invariant means are linear</h1>
+<p>The uniform mean respects addition and scalar multiplication.
+Together with positivity, normalization and translation invariance,
+these identities give the finite-group invariant mean.</p>
+<p>Exercise 10. Prove the linearity identities.</p>
+<p>Solution. Distribute the sum over f and h, and distribute the
+normalizing factor over the resulting two sums. For scaling, pull the
+common factor out of the sum and commute it past the reciprocal
+cardinality. In the function space the value of c acting on f at g is c
+times f evaluated at g, so the scalar-action statement is the same
+identity written in module notation. Neither calculation uses the group
+operation.</p>
+<pre class="lean"><code>omit [Group G] in
+theorem mean_add (f h : G → ℝ) :
+    mean (fun g =&gt; f g + h g) = mean f + mean h := by
+  simp [mean, Finset.sum_add_distrib, mul_add]
+
+omit [Group G] in
+theorem mean_scale (a : ℝ) (f : G → ℝ) :
+    mean (fun g =&gt; a * f g) = a * mean f := by
+  unfold mean
+  rw [← Finset.mul_sum]
+  ring
+
+omit [Group G] in
+theorem mean_smul (c : ℝ) (f : G → ℝ) : mean (c • f) = c * mean f :=
+  mean_scale c f</code></pre>
+<h1 id="right-invariance">11. Right invariance</h1>
+<p>Right multiplication also permutes the elements of a finite group.
+Consequently the uniform mean is invariant on both sides.</p>
+<p>Exercise 11. Prove right invariance.</p>
+<p>Solution. Reindex the sum by the bijection g ↦ g h.</p>
+<pre class="lean"><code>theorem mean_translate_right (f : G → ℝ) (h : G) :
+    mean (fun g =&gt; f (g*h)) = mean f := by
+  unfold mean
+  have he : (∑ g : G, f (g*h)) = ∑ g : G, f g :=
+    Equiv.sum_comp (Equiv.mulRight h) f
+  rw [he]</code></pre>
+<h1 id="a-finite-test-set-for-invariant-approximation">12. A finite test
+set for invariant approximation</h1>
+<p>A single finite test set suffices for the estimate when G is finite.
+If every displacement on that set is at most ε, an invariant vector lies
+within ε of the original vector. The test set is independent of the
+representation.</p>
+<p>Exercise 12. Exhibit the test set and invariant vector.</p>
+<p>Solution. Take the whole group as the test set. The averaged vector
+is invariant, and the distance estimate follows from the average of the
+displacement norms.</p>
+<pre class="lean"><code>theorem finite_test_approximation {E : Type} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) (ε : ℝ)
+    (hx : ∀ g ∈ (Finset.univ : Finset G), ‖x - ρ g x‖ ≤ ε) :
+    ∃ y : E, (∀ g, ρ g y = y) ∧ ‖x-y‖ ≤ ε := by
+  apply invariant_approximation ρ x ε
+  intro g
+  exact hx g (Finset.mem_univ g)</code></pre>
+<h1 id="bounds-for-the-mean">13. Bounds for the mean</h1>
+<p>A pointwise upper bound passes to the mean. Applying this to absolute
+values gives a bound for the signed mean as well.</p>
+<p>Exercise 13. Prove that any pointwise upper bound passes to the mean.
+Control the absolute mean by the mean of absolute values, and deduce an
+estimate from a uniform bound on the absolute readings.</p>
+<p>Solution. First average the nonnegative function a minus f. Linearity
+identifies its mean with a minus the mean of f. Next apply the triangle
+inequality to the sum of f and multiply by the positive reciprocal of
+the group size. This bounds the absolute mean by the mean of the
+absolute values, to which the first argument applies. Cancellation can
+be strict. The readings 1 and −1 have mean zero, while both absolute
+readings equal one.</p>
+<pre class="lean"><code>theorem mean_le (f : G → ℝ) (a : ℝ) (h : ∀ g, f g ≤ a) : mean f ≤ a := by
+  have hn := mean_nonnegative (fun g =&gt; a - f g) (fun g =&gt; sub_nonneg.mpr (h g))
+  have he : mean (fun g =&gt; a - f g) = a - mean f := by
+    have eq : (fun g =&gt; a - f g) = (fun g =&gt; a + (-1) * f g) := by
+      funext g
+      ring
+    rw [eq, mean_add, mean_constant, mean_scale]
+    ring
+  rw [he] at hn
+  linarith
+
+theorem abs_mean_le (f : G → ℝ) : |mean f| ≤ mean (fun g =&gt; |f g|) := by
+  unfold mean
+  rw [abs_mul, abs_of_nonneg (inv_nonneg.mpr (le_of_lt (card_positive (G := G))))]
+  exact mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs _ _)
+    (inv_nonneg.mpr (le_of_lt (card_positive (G := G))))
+
+theorem mean_bound (f : G → ℝ) (a : ℝ) (h : ∀ g, |f g| ≤ a) :
+    |mean f| ≤ a :=
+  (abs_mean_le f).trans (mean_le _ a h)</code></pre>
+<h1 id="scope">14. Scope</h1>
+<p>For a finite group the whole group is a test set. The infinite case
+requires a fixed finite or compact test set controlling all unitary
+representations. The finite average does not by itself establish this
+general statement.</p>
+<pre class="lean"><code>end N51</code></pre>
+</body>
+</html>

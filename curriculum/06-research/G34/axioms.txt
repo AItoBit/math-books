@@ -1,0 +1,4 @@
+Checked declarations: 2
+Source SHA256: 41b645bebbc9fa1f38bdde0f8efbb156d71d7d12da71a97b3863cf2336e03989
+'G34.operations_equal' does not depend on any axioms
+'G34.operation_comm' does not depend on any axioms

@@ -1,0 +1,14 @@
+{
+  "code": "N39",
+  "status": "draft",
+  "target_pdf_pages": 350,
+  "pdf_pages": 30,
+  "chapters": 27,
+  "checked_declarations": 40,
+  "sha256": {
+    "N39.lean": "e1467a238dceef11136e7af3493d456684280c4aef873ff20f9a3366e0d93177",
+    "N39.pdf": "5fa31ddfe3978548d3057c703b9f01f946175ef9068078da7519c616d4219a0c",
+    "N39.epub": "0ff0a825eb4d88777d93fc752056e6efc78a72ebc620ba08b177c990516fc924",
+    "N39.html": "0bbe4ad43eb2c86240b3905629a0b9cfc234ce58b85655d19572fc6c0152fd45"
+  }
+}

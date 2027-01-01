@@ -1,0 +1,14 @@
+{
+  "code": "X8",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 9,
+  "chapters": 17,
+  "checked_declarations": 26,
+  "sha256": {
+    "X8.lean": "c4787a2b61ee80acde9244385f48cddab0a8c1d74086d778c9155adcc66b5dd5",
+    "X8.pdf": "48e4ee9b0c7a199b1d93e038deac52c44a6ab32627856bf0cec1651955604c36",
+    "X8.epub": "e39ede73d3eec8f832b2614378f4ffc0f20c9c2273f93223a98e5061bf37e3e2",
+    "X8.html": "7af8d298ea8cd34fa3115c01e9331ef5ecec069cbc25eea05b895af0d97f595b"
+  }
+}

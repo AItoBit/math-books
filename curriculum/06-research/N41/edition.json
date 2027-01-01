@@ -1,0 +1,14 @@
+{
+  "code": "N41",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 23,
+  "chapters": 21,
+  "checked_declarations": 29,
+  "sha256": {
+    "N41.lean": "dfaa8ff26319e1c3753596356ae0d4282e269ea810f41b60614dc8cc722f6cd8",
+    "N41.pdf": "8e70f61d4eda2880a1eac5b9690f010ef562a2fc8250c94f98702b6bf404a405",
+    "N41.epub": "d94008ec9ddc2e2aa9848a0f69957cfb88c59567442db0b118d0b53237ba5ecf",
+    "N41.html": "0d3af721b856f300938debe74e221bcede95c410c97319a4b88ce44c08d8d4d2"
+  }
+}

@@ -8,7 +8,7 @@
 
 ## Prerequisites
 
-- [P6 · Stochastic Calculus](../../probability-and-statistics/P6/)
+- [P6 · Stochastic Calculus](../../../04-undergraduate/probability-and-statistics/P6/)
 - [C4 · Optimization](../../../04-undergraduate/computation-and-applications/C4/)
 
 This is a planned topic. No published book is linked yet.

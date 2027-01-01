@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Calculus</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<nav aria-label="Edition formats"><a href="Calculus.pdf">PDF</a> · <a href="Calculus.epub">EPUB</a> · <a href="CalculusProofCompanion.lean">Lean source</a> · <a href="../../MathBooks/Studies/CalculusProofCompanion/">Verso</a> · <a href="../../read/curriculum/?level=undergraduate">Curriculum</a></nav>
+<header id="title-block-header">
+<h1 class="title">Calculus</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#calculus" id="toc-calculus">Calculus</a>
+<ul>
+<li><a href="#a-proof-companion" id="toc-a-proof-companion">A proof
+companion</a></li>
+</ul></li>
+<li><a href="#the-square-function" id="toc-the-square-function">The
+square function</a></li>
+<li><a href="#quadratic-polynomials"
+id="toc-quadratic-polynomials">Quadratic polynomials</a></li>
+<li><a href="#a-changing-population" id="toc-a-changing-population">A
+changing population</a></li>
+<li><a href="#squared-oscillations"
+id="toc-squared-oscillations">Squared oscillations</a></li>
+<li><a href="#exponential-and-linear-growth"
+id="toc-exponential-and-linear-growth">Exponential and linear
+growth</a></li>
+<li><a href="#exact-remainder" id="toc-exact-remainder">Exact
+remainder</a></li>
+<li><a href="#secants-and-local-bounds"
+id="toc-secants-and-local-bounds">Secants and local bounds</a></li>
+<li><a href="#controlling-a-change"
+id="toc-controlling-a-change">Controlling a change</a></li>
+<li><a href="#integrating-a-sum" id="toc-integrating-a-sum">Integrating
+a sum</a></li>
+<li><a href="#constant-accumulation"
+id="toc-constant-accumulation">Constant accumulation</a></li>
+<li><a href="#reversing-endpoints"
+id="toc-reversing-endpoints">Reversing endpoints</a></li>
+<li><a href="#formal-scope" id="toc-formal-scope">Formal scope</a></li>
+<li><a href="#appendix-checked-lean-declarations"
+id="toc-appendix-checked-lean-declarations">Appendix: checked Lean
+declarations</a>
+<ul>
+<li><a href="#square_derivative"
+id="toc-square_derivative">square_derivative</a></li>
+<li><a href="#quadratic_derivative"
+id="toc-quadratic_derivative">quadratic_derivative</a></li>
+<li><a href="#logistic_derivative"
+id="toc-logistic_derivative">logistic_derivative</a></li>
+<li><a href="#sine_derivative"
+id="toc-sine_derivative">sine_derivative</a></li>
+<li><a href="#exponential_derivative"
+id="toc-exponential_derivative">exponential_derivative</a></li>
+<li><a href="#quadratic_remainder"
+id="toc-quadratic_remainder">quadratic_remainder</a></li>
+<li><a href="#secant_quadratic"
+id="toc-secant_quadratic">secant_quadratic</a></li>
+<li><a href="#slope_bound" id="toc-slope_bound">slope_bound</a></li>
+<li><a href="#interval_integral_sum"
+id="toc-interval_integral_sum">interval_integral_sum</a></li>
+<li><a href="#interval_integral_constant"
+id="toc-interval_integral_constant">interval_integral_constant</a></li>
+<li><a href="#interval_integral_reverse"
+id="toc-interval_integral_reverse">interval_integral_reverse</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="calculus">Calculus</h1>
+<h2 id="a-proof-companion">A proof companion</h2>
+<p>This short study edition explores how derivative rules, algebraic
+estimates and interval integrals work together. It assumes familiarity
+with real numbers, functions and limits. It develops selected examples
+in full. It does not cover the entire calculus syllabus or formalize
+every result in the source volume.</p>
+<p>The motivating source is Duc-Tam Nguyen, <em>Math 3.0, Volume N1:
+Calculus</em>, version 0.1.90 (2026), licensed CC BY-NC-SA 4.0. This
+independently written adaptation is distributed under the same
+license.</p>
+<h1 id="the-square-function">The square function</h1>
+<p>A derivative measures the limiting ratio of an output change to an
+input change. For the square function, the difference quotient at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">2x+h</annotation></semantics></math>
+whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h\ne0</annotation></semantics></math>.
+Taking
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+to zero gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math>.</p>
+<p><strong>Proof.</strong> Expand
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(x+h)^2</annotation></semantics></math>
+and subtract
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math>.
+Divide by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">2x+h</annotation></semantics></math>.
+Its limit is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math>.
+The Lean declaration <code>square_derivative</code> uses the power
+rule.</p>
+<p><strong>Exercise.</strong> Find the derivative at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=3</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Substitution gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>.</p>
+<h1 id="quadratic-polynomials">Quadratic polynomials</h1>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>t</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f(t)=at^2+bt+c</annotation></semantics></math>,
+the derivative at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">2ax+b</annotation></semantics></math>.
+The constant term shifts the graph vertically and leaves its slope
+unchanged.</p>
+<p><strong>Proof.</strong> Differentiate the three summands. The power
+rule gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">2ax</annotation></semantics></math>,
+the linear term contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+and the derivative of the constant is zero. The formal declaration is
+<code>quadratic_derivative</code>.</p>
+<p><strong>Exercise.</strong> Differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>t</mi><mo>+</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">3t^2-4t+7</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t=2</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> The derivative is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>t</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">6t-4</annotation></semantics></math>,
+so the value is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>.</p>
+<h1 id="a-changing-population">A changing population</h1>
+<p>The function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(t)=rt(1-t)</annotation></semantics></math>
+models a growth term that vanishes at both zero and one. Its slope
+changes sign at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">t=1/2</annotation></semantics></math>
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math>.</p>
+<p><strong>Proof.</strong> The product rule gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>r</mi><mi>t</mi><mo>=</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(1-t)-rt=r(1-2t)</annotation></semantics></math>.
+The formal result is <code>logistic_derivative</code>.</p>
+<p><strong>Exercise.</strong> What is the derivative at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">t=1/2</annotation></semantics></math>?</p>
+<p><strong>Solution.</strong> It is zero for every real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.
+For positive
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+the point is a maximum because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">t(1-t)=1/4-(t-1/2)^2</annotation></semantics></math>.</p>
+<h1 id="squared-oscillations">Squared oscillations</h1>
+<p>The function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mo>sin</mo><mn>2</mn></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin^2 x</annotation></semantics></math>
+has period
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>π</mi><annotation encoding="application/x-tex">\pi</annotation></semantics></math>.
+Its derivative can be expressed using both sine and cosine.</p>
+<p><strong>Proof.</strong> The chain rule gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>sin</mo><mi>x</mi><mo>cos</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">2\sin x\cos x</annotation></semantics></math>.
+The declaration <code>sine_derivative</code> checks the power rule
+applied to the sine derivative.</p>
+<p><strong>Exercise.</strong> Find the derivative at zero.</p>
+<p><strong>Solution.</strong> Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>sin</mo><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\sin 0=0</annotation></semantics></math>,
+the derivative is zero.</p>
+<h1 id="exponential-and-linear-growth">Exponential and linear
+growth</h1>
+<p>Adding a linear trend to the exponential changes its derivative by a
+constant. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">f(x)=e^x+x</annotation></semantics></math>,
+the derivative is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e^x+1</annotation></semantics></math>.</p>
+<p><strong>Proof.</strong> The exponential is its own derivative and the
+identity has derivative one. Add the two derivatives. The formal result
+is <code>exponential_derivative</code>.</p>
+<p><strong>Exercise.</strong> Differentiate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">e^x-x</annotation></semantics></math>.</p>
+<p><strong>Solution.</strong> Subtract the derivative of the identity to
+obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>e</mi><mi>x</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e^x-1</annotation></semantics></math>.</p>
+<h1 id="exact-remainder">Exact remainder</h1>
+<p>The first-order approximation to a square is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">x^2+2xh</annotation></semantics></math>.
+The error is exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mn>2</mn></msup><annotation encoding="application/x-tex">h^2</annotation></semantics></math>.</p>
+<p><strong>Proof.</strong> Expand the square and cancel the constant and
+linear terms. This identity is checked by
+<code>quadratic_remainder</code>. Dividing the error by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>h</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|h|</annotation></semantics></math>
+shows why it is negligible relative to the increment.</p>
+<p><strong>Exercise.</strong> Approximate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>+</mo><mn>0.1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(3+0.1)^2</annotation></semantics></math>
+using the linear term.</p>
+<p><strong>Solution.</strong> The approximation is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mo>+</mo><mn>0.6</mn><mo>=</mo><mn>9.6</mn></mrow><annotation encoding="application/x-tex">9+0.6=9.6</annotation></semantics></math>.
+The exact value is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>9.61</mn><annotation encoding="application/x-tex">9.61</annotation></semantics></math>,
+leaving error
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.01</mn><annotation encoding="application/x-tex">0.01</annotation></semantics></math>.</p>
+<h1 id="secants-and-local-bounds">Secants and local bounds</h1>
+<p>A secant slope compares values at two distinct points. For a square,
+the factorization
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y^2-x^2=(y-x)(y+x)</annotation></semantics></math>
+identifies the slope immediately.</p>
+<p><strong>Proof.</strong> Expand the product and cancel the cross
+terms. The identity <code>secant_quadratic</code> has no distinctness
+hypothesis. Division by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y-x</annotation></semantics></math>
+does require
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x\ne y</annotation></semantics></math>.</p>
+<p><strong>Exercise.</strong> Compute the secant slope between two and
+five.</p>
+<p><strong>Solution.</strong> It equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">2+5=7</annotation></semantics></math>.</p>
+<h1 id="controlling-a-change">Controlling a change</h1>
+<p>If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">|x|\leq M</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">|y|\leq M</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>2</mn><mi>M</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|y^2-x^2|\leq 2M|y-x|</annotation></semantics></math>.
+The bound makes the sensitivity of the square explicit on a bounded
+interval.</p>
+<p><strong>Proof.</strong> Factor the difference and use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>2</mn><mi>M</mi></mrow><annotation encoding="application/x-tex">|y+x|\leq |y|+|x|\leq 2M</annotation></semantics></math>.
+Multiply by the nonnegative factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|y-x|</annotation></semantics></math>.
+The declaration is <code>slope_bound</code>.</p>
+<p><strong>Exercise.</strong> On
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-3,3]</annotation></semantics></math>,
+give a Lipschitz bound for the square.</p>
+<p><strong>Solution.</strong> Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">M=3</annotation></semantics></math>.
+The bound is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">6|y-x|</annotation></semantics></math>.</p>
+<h1 id="integrating-a-sum">Integrating a sum</h1>
+<p>An interval integral measures signed accumulation. Addition of
+integrable functions adds their accumulated values.</p>
+<p><strong>Proof.</strong> For integrable functions, linearity of the
+integral gives the identity. The declaration
+<code>interval_integral_sum</code> states the result for
+interval-integrable real functions.</p>
+<p><strong>Exercise.</strong> If the two integrals over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>
+are two and three, what is the integral of the sum?</p>
+<p><strong>Solution.</strong> It is five.</p>
+<h1 id="constant-accumulation">Constant accumulation</h1>
+<p>For a constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>,
+the signed integral from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">(b-a)c</annotation></semantics></math>.
+The sign of the interval length handles reversed endpoints.</p>
+<p><strong>Proof.</strong> The area of a rectangle is width times height
+when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\leq b</annotation></semantics></math>.
+The oriented integral extends this formula to all endpoints. Lean checks
+the identity as <code>interval_integral_constant</code>.</p>
+<p><strong>Exercise.</strong> Compute the integral of three from five to
+two.</p>
+<p><strong>Solution.</strong> The value is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn><mo>=</mo><mi>−</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">(2-5)3=-9</annotation></semantics></math>.</p>
+<h1 id="reversing-endpoints">Reversing endpoints</h1>
+<p>An oriented interval integral changes sign when its endpoints are
+exchanged.</p>
+<p><strong>Proof.</strong> For increasing endpoints the reversed
+integral is defined with a negative sign. The same relation for either
+ordering follows from negating twice. The formal declaration is
+<code>interval_integral_reverse</code>.</p>
+<p><strong>Exercise.</strong> If the integral from zero to one is four,
+find the integral from one to zero.</p>
+<p><strong>Solution.</strong> It is negative four.</p>
+<h1 id="formal-scope">Formal scope</h1>
+<p>The executable source contains the 12 declarations used in this
+companion. The repository pins Lean and Mathlib versions. Each proof is
+checked with those versions. A full treatment of convergence, the mean
+value theorem, Taylor expansions and the fundamental theorem of calculus
+requires further chapters and formal statements.</p>
+<p><strong>Reference.</strong> Duc-Tam Nguyen, <em>Math 3.0, Volume N1:
+Calculus</em>, version 0.1.90, 2026, CC BY-NC-SA 4.0.</p>
+<h1 id="appendix-checked-lean-declarations">Appendix: checked Lean
+declarations</h1>
+<h2 id="square_derivative">square_derivative</h2>
+<pre class="lean"><code>theorem square_derivative (x : ℝ) :
+    HasDerivAt (fun t : ℝ =&gt; t^2) (2*x) x := by
+  convert (hasDerivAt_id x).pow 2 using 1
+  · funext t
+    rfl
+  · norm_num</code></pre>
+<h2 id="quadratic_derivative">quadratic_derivative</h2>
+<pre class="lean"><code>theorem quadratic_derivative (a b c x : ℝ) :
+    HasDerivAt (fun t : ℝ =&gt; a*t^2+b*t+c) (2*a*x+b) x := by
+  have h := ((((hasDerivAt_const x a).mul (square_derivative x)).add
+    ((hasDerivAt_const x b).mul (hasDerivAt_id x))).add_const c)
+  convert h using 1
+  · funext t
+    dsimp
+  · dsimp
+    ring</code></pre>
+<h2 id="logistic_derivative">logistic_derivative</h2>
+<pre class="lean"><code>theorem logistic_derivative (r x : ℝ) :
+    HasDerivAt (fun t : ℝ =&gt; r*t*(1-t)) (r*(1-2*x)) x := by
+  have hi : HasDerivAt (fun t : ℝ =&gt; 1-t) (-1) x := by
+    simpa using (hasDerivAt_id x).const_sub 1
+  have h := ((hasDerivAt_const x r).mul (hasDerivAt_id x)).mul hi
+  convert h using 1
+  · funext t
+    dsimp
+  · dsimp
+    ring</code></pre>
+<h2 id="sine_derivative">sine_derivative</h2>
+<pre class="lean"><code>theorem sine_derivative (x : ℝ) : HasDerivAt (fun t : ℝ =&gt; Real.sin t ^ 2)
+    (2 * Real.sin x * Real.cos x) x := by
+  convert (Real.hasDerivAt_sin x).pow 2 using 1
+  norm_num</code></pre>
+<h2 id="exponential_derivative">exponential_derivative</h2>
+<pre class="lean"><code>theorem exponential_derivative (x : ℝ) :
+    HasDerivAt (fun t : ℝ =&gt; Real.exp t + t) (Real.exp x + 1) x :=
+  (Real.hasDerivAt_exp x).add (hasDerivAt_id x)</code></pre>
+<h2 id="quadratic_remainder">quadratic_remainder</h2>
+<pre class="lean"><code>theorem quadratic_remainder (x h : ℝ) :
+    (x+h)^2-x^2-2*x*h = h^2 := by ring</code></pre>
+<h2 id="secant_quadratic">secant_quadratic</h2>
+<pre class="lean"><code>theorem secant_quadratic (x y : ℝ) :
+    y^2-x^2 = (y-x)*(y+x) := by ring</code></pre>
+<h2 id="slope_bound">slope_bound</h2>
+<pre class="lean"><code>theorem slope_bound (x y M : ℝ) (hx : |x| ≤ M) (hy : |y| ≤ M) :
+    |y^2-x^2| ≤ 2*M*|y-x| := by
+  rw [secant_quadratic, abs_mul]
+  have h : |y+x| ≤ 2*M := (abs_add_le y x).trans (by linarith)
+  calc
+    |y-x| * |y+x| ≤ |y-x| * (2*M) := mul_le_mul_of_nonneg_left h (abs_nonneg _)
+    _ = _ := by ring</code></pre>
+<h2 id="interval_integral_sum">interval_integral_sum</h2>
+<pre class="lean"><code>theorem interval_integral_sum {a b : ℝ} {f g : ℝ → ℝ}
+    (hf : IntervalIntegrable f MeasureTheory.volume a b)
+    (hg : IntervalIntegrable g MeasureTheory.volume a b) :
+    (∫ x in a..b, f x + g x) = (∫ x in a..b, f x) + ∫ x in a..b, g x :=
+  intervalIntegral.integral_add hf hg</code></pre>
+<h2 id="interval_integral_constant">interval_integral_constant</h2>
+<pre class="lean"><code>theorem interval_integral_constant (a b c : ℝ) :
+    (∫ _ in a..b, c) = (b-a)*c := by
+  simp [smul_eq_mul]</code></pre>
+<h2 id="interval_integral_reverse">interval_integral_reverse</h2>
+<pre class="lean"><code>theorem interval_integral_reverse (a b : ℝ) (f : ℝ → ℝ) :
+    (∫ x in b..a, f x) = -(∫ x in a..b, f x) :=
+  intervalIntegral.integral_symm a b</code></pre>
+</body>
+</html>

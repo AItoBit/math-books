@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics" />
+  <title>Algebraic Number Theory</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Algebraic Number Theory</h1>
+<p class="author">AItoBit Mathematics</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#algebraic-number-theory"
+id="toc-algebraic-number-theory">Algebraic Number Theory</a>
+<ul>
+<li><a href="#quadratic-arithmetic" id="toc-quadratic-arithmetic">1.
+Quadratic arithmetic</a></li>
+<li><a href="#trace-and-the-quadratic-equation"
+id="toc-trace-and-the-quadratic-equation">2. Trace and the quadratic
+equation</a></li>
+<li><a href="#ideals-and-divisibility"
+id="toc-ideals-and-divisibility">3. Ideals and divisibility</a>
+<ul>
+<li><a href="#worked-problems" id="toc-worked-problems">Worked
+problems</a></li>
+<li><a href="#coverage" id="toc-coverage">Coverage</a></li>
+</ul></li>
+<li><a href="#norms-as-tests-for-units"
+id="toc-norms-as-tests-for-units">4. Norms as tests for units</a>
+<ul>
+<li><a href="#problems-with-solutions"
+id="toc-problems-with-solutions">Problems with solutions</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav>
+<h1 id="algebraic-number-theory">Algebraic Number Theory</h1>
+<h2 id="quadratic-arithmetic">1. Quadratic arithmetic</h2>
+<p>An element of ℤ[√D] can be represented by its two coefficients.
+Multiplication follows from the relation (√D)²=D. Keeping the
+coefficients separate also makes sense as a formal quadratic algebra
+when D is a square. The norm is the product with the conjugate.</p>
+<pre class="lean"><code>def mulPair (D : ℤ) (x y : ℤ × ℤ) : ℤ × ℤ :=
+  (x.1*y.1+D*x.2*y.2, x.1*y.2+x.2*y.1)
+
+def conjPair (x : ℤ × ℤ) : ℤ × ℤ := (x.1, -x.2)
+def normPair (D : ℤ) (x : ℤ × ℤ) : ℤ := x.1^2-D*x.2^2
+def tracePair (x : ℤ × ℤ) : ℤ := 2*x.1
+
+theorem conjugate_involution (x : ℤ × ℤ) : conjPair (conjPair x) = x := by
+  rcases x with ⟨a,b⟩
+  simp [conjPair]
+
+theorem norm_product (D : ℤ) (x y : ℤ × ℤ) :
+    normPair D (mulPair D x y) = normPair D x * normPair D y := by
+  rcases x with ⟨a,b⟩
+  rcases y with ⟨c,d⟩
+  unfold normPair mulPair
+  dsimp
+  ring
+
+theorem conjugate_product (D : ℤ) (x : ℤ × ℤ) :
+    mulPair D x (conjPair x) = (normPair D x, 0) := by
+  rcases x with ⟨a,b⟩
+  unfold mulPair conjPair normPair
+  dsimp
+  congr 1 &lt;;&gt; ring</code></pre>
+<h2 id="trace-and-the-quadratic-equation">2. Trace and the quadratic
+equation</h2>
+<p>The sum of an element and its conjugate is twice its constant
+coefficient. The trace and norm are the coefficients of a monic
+quadratic polynomial annihilating the element.</p>
+<pre class="lean"><code>theorem characteristic_identity (D a b : ℤ) :
+    (a^2+D*b^2) - (2*a)*a + (a^2-D*b^2) = 0 := by ring
+
+theorem discriminant_identity (D a b : ℤ) :
+    (2*a)^2 - 4*(a^2-D*b^2) = 4*D*b^2 := by ring
+
+theorem norm_unit_example : normPair 5 (2,1) = -1 := by norm_num [normPair]
+
+theorem norm_unit_square : normPair 5 (mulPair 5 (2,1) (2,1)) = 1 := by
+  rw [norm_product, norm_unit_example]
+  norm_num</code></pre>
+<h2 id="ideals-and-divisibility">3. Ideals and divisibility</h2>
+<p>In ℤ, the principal ideal generated by d consists of multiples of d.
+The inclusion of principal ideals reverses divisibility. This small
+integer model illustrates the direction of the general ideal
+relation.</p>
+<pre class="lean"><code>def multiples (d : ℤ) : Set ℤ := {x | d ∣ x}
+
+theorem multiples_subset (a b : ℤ) (h : a ∣ b) : multiples b ⊆ multiples a := by
+  intro x hx
+  exact dvd_trans h hx
+
+theorem divides_of_subset (a b : ℤ) (h : multiples b ⊆ multiples a) : a ∣ b :=
+  h (show b ∈ multiples b from dvd_refl b)</code></pre>
+<h3 id="worked-problems">Worked problems</h3>
+<p>For D=5, the element 2+√5 has norm -1. Its square is 9+4√5, whose
+norm is 81-80=1. Multiplicativity explains the result without expanding
+the square again.</p>
+<p>If 3 divides 12, every multiple of 12 is a multiple of 3. The reverse
+inclusion fails because 3 itself is not a multiple of 12.</p>
+<h3 id="coverage">Coverage</h3>
+<p>Subject reference is Duc-Tam Nguyen, <em>Math 3.0, T2: Algebraic
+Number Theory</em>, version 0.1.93 (2026), CC BY-NC-SA 4.0. The edition
+develops quadratic identities and principal ideals. General ideal
+factorization, Minkowski, unit and class number theorems remain
+unformalized here. Original prose and local code are offered under CC
+BY-NC-SA 4.0.</p>
+<h2 id="norms-as-tests-for-units">4. Norms as tests for units</h2>
+<p>Write a quadratic expression as a+b√D. Its conjugate is a-b√D. Their
+product is a²-Db², an integer when a,b,D are integers. If that integer
+is 1 or -1, the conjugate, with an appropriate sign, is an inverse in
+the quadratic algebra over the integers. Conversely, if an element has
+an inverse there, multiplicativity forces its norm to be a unit of the
+integers.</p>
+<p>For D=5, the element 2+√5 has norm -1. Multiplying it by its
+conjugate gives -1, so its inverse is -2+√5. Squaring gives 9+4√5 with
+norm 1. The proof of norm multiplicativity in this edition uses the
+coefficient representation and polynomial arithmetic.</p>
+<h3 id="problems-with-solutions">Problems with solutions</h3>
+<ol type="1">
+<li>Find the conjugate of 3-2√2. It is 3+2√2, and the product is 9-8=1,
+so the conjugate is the inverse.</li>
+<li>Compute the norm of the product of two elements of norm -1.
+Multiplicativity gives 1.</li>
+<li>Does every element with nonzero norm have an integral inverse? The
+element 2 has norm 4 and its inverse over the rationals is 1/2, which is
+not an integer.</li>
+</ol>
+<p>The coefficient algebra need not be a field. In particular, if D is a
+square, it can have zero divisors. General rings of integers and
+factorization of ideals require additional theory.</p>
+</body>
+</html>

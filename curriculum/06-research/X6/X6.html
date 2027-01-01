@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Condensed Mathematics</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Condensed Mathematics</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#condensed-mathematics" id="toc-condensed-mathematics">Condensed Mathematics</a></li>
+<li><a href="#fiberwise-constancy" id="toc-fiberwise-constancy">1.
+Fiberwise constancy</a></li>
+<li><a href="#uniqueness" id="toc-uniqueness">2. Uniqueness</a></li>
+<li><a href="#iterated-descent" id="toc-iterated-descent">3. Iterated
+descent</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Logic.Function.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace X6</code></pre>
+<h1 id="condensed-mathematics">Condensed Mathematics</h1>
+<p>A study edition on descent of functions, 2026</p>
+<p>Condensed mathematics organizes objects through their values on
+suitable compact spaces and gluing conditions. This edition isolates the
+elementary descent principle for a surjective map of sets. The condensed
+site and its sheaves require additional topology.</p>
+<pre class="lean"><code>variable {X Y Z : Type*}</code></pre>
+<h1 id="fiberwise-constancy">1. Fiberwise constancy</h1>
+<p>A function on X descends along a surjection X to Y precisely when it
+has the same value at any two points in a fiber.</p>
+<p>Exercise 1. Construct the descended function.</p>
+<pre class="lean"><code>def FiberConstant (q : X → Y) (f : X → Z) : Prop :=
+  ∀ x x&#39;, q x = q x&#39; → f x = f x&#39;
+
+noncomputable def descend (q : X → Y) (hq : Function.Surjective q)
+    (f : X → Z) : Y → Z :=
+  fun y =&gt; f (Classical.choose (hq y))
+
+theorem descend_apply (q : X → Y) (hq : Function.Surjective q)
+    (f : X → Z) (hf : FiberConstant q f) (x : X) :
+    descend q hq f (q x) = f x := by
+  exact hf _ _ (Classical.choose_spec (hq (q x)))
+
+theorem descend_comp (q : X → Y) (hq : Function.Surjective q)
+    (f : X → Z) (hf : FiberConstant q f) :
+    descend q hq f ∘ q = f := by
+  funext x
+  exact descend_apply q hq f hf x</code></pre>
+<h1 id="uniqueness">2. Uniqueness</h1>
+<p>Surjectivity means that equality after precomposition implies
+equality of the descended functions.</p>
+<p>Exercise 2. Prove uniqueness and the converse criterion.</p>
+<pre class="lean"><code>theorem descent_unique (q : X → Y) (hq : Function.Surjective q)
+    {f g : Y → Z} (h : f ∘ q = g ∘ q) : f = g := by
+  funext y
+  obtain ⟨x, hx⟩ := hq y
+  rw [← hx]
+  exact congrFun h x
+
+theorem fiber_constant_of_comp (q : X → Y) (g : Y → Z) :
+    FiberConstant q (g ∘ q) := by
+  intro x x&#39; h
+  exact congrArg g h
+
+theorem descent_iff (q : X → Y) (hq : Function.Surjective q)
+    (f : X → Z) : FiberConstant q f ↔ ∃ g : Y → Z, g ∘ q = f := by
+  constructor
+  · intro hf
+    exact ⟨descend q hq f, descend_comp q hq f hf⟩
+  · rintro ⟨g, hg⟩
+    rw [← hg]
+    exact fiber_constant_of_comp q g</code></pre>
+<h1 id="iterated-descent">3. Iterated descent</h1>
+<p>If a map factors through two successive surjections, it also factors
+through their composite.</p>
+<p>Exercise 3. Verify the composition rule.</p>
+<pre class="lean"><code>theorem compose_surjective_descent {W : Type*}
+    (q : X → Y) (r : Y → Z) (f : X → W)
+    (g : Y → W) (h : Z → W) (hq : g ∘ q = f) (hr : h ∘ r = g) :
+    h ∘ (r ∘ q) = f := by
+  rw [← Function.comp_assoc, hr, hq]</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>For topological descent one must also prove continuity of the
+descended function under appropriate quotient hypotheses. The
+set-theoretic result establishes the underlying factorization.</p>
+<pre class="lean"><code>end X6</code></pre>
+</body>
+</html>

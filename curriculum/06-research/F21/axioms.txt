@@ -1,4 +1,4 @@
-Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
 F21.lean   SHA256 b86345715287c892c57a5337045c24c651ca2e44f34d2703a9336537fc210426
 Lean documentation mode: Verso
 Checked declarations: 149

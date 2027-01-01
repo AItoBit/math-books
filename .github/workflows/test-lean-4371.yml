@@ -36,3 +36,5 @@ jobs:
           PY
       - name: Build all books and reading site
         run: python3 tools/build.py
+
+# Recheck version-sensitive proof audits.

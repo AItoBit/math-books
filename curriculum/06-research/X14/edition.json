@@ -1,0 +1,14 @@
+{
+  "code": "X14",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 7,
+  "sha256": {
+    "X14.lean": "76debc2fb74e94769253baa0aa5e6b8fdc5b3079eda890e83ee2ff3f89f02a64",
+    "X14.pdf": "687f80636e295e1e49cf72bb7461404f8dec96799d4ac498d6274189994e695f",
+    "X14.epub": "5f4b889f42967d4ef892a54c4df40d5688546c51b51bde3ca246fec2fd69bb60",
+    "X14.html": "6cb960d2f02d74d1f71a0390b1f91e4577755cbb221af67170e02d50d62112e9"
+  }
+}

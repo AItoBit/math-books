@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Arithmetic Quantum Chaos</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Arithmetic Quantum Chaos</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#arithmetic-quantum-chaos" id="toc-arithmetic-quantum-chaos">Arithmetic Quantum Chaos</a></li>
+<li><a href="#return-times" id="toc-return-times">1. Return
+times</a></li>
+<li><a href="#transporting-orbits" id="toc-transporting-orbits">2.
+Transporting orbits</a></li>
+<li><a href="#fixed-points" id="toc-fixed-points">3. Fixed
+points</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Dynamics.PeriodicPts.Lemmas
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace X14</code></pre>
+<h1 id="arithmetic-quantum-chaos">Arithmetic Quantum Chaos</h1>
+<p>A study edition on periodic dynamics, 2026</p>
+<p>Periodic classical trajectories enter trace formulas in quantum
+chaos. This edition establishes elementary identities for iterated maps
+and return times. Spectral trace formulas and arithmetic quantum maps
+require further development.</p>
+<pre class="lean"><code>variable {X Y : Type*}</code></pre>
+<h1 id="return-times">1. Return times</h1>
+<p>A point returns after n steps if the n-fold iterate fixes it. Zero is
+always a return time.</p>
+<p>Exercise 1. Prove closure of return times under addition.</p>
+<pre class="lean"><code>def Returns (f : X → X) (x : X) (n : ℕ) : Prop := f^[n] x = x
+
+theorem returns_zero (f : X → X) (x : X) : Returns f x 0 := rfl
+
+theorem returns_add (f : X → X) (x : X) {m n : ℕ}
+    (hm : Returns f x m) (hn : Returns f x n) :
+    Returns f x (m+n) := by
+  unfold Returns at *
+  rw [Function.iterate_add_apply, hn, hm]
+
+theorem returns_multiple (f : X → X) (x : X) {n : ℕ}
+    (hn : Returns f x n) (k : ℕ) : Returns f x (n*k) := by
+  induction k with
+  | zero =&gt; simpa using returns_zero f x
+  | succ k ih =&gt;
+    rw [Nat.mul_succ]
+    exact returns_add f x ih hn</code></pre>
+<h1 id="transporting-orbits">2. Transporting orbits</h1>
+<p>A map between two systems is a semiconjugacy when it commutes with
+one step of evolution. Induction extends the relation to every
+iterate.</p>
+<p>Exercise 2. Establish the iterate identity.</p>
+<pre class="lean"><code>theorem semiconjugate_iterate (f : X → X) (g : Y → Y) (h : X → Y)
+    (hh : ∀ x, h (f x) = g (h x)) (n : ℕ) (x : X) :
+    h (f^[n] x) = g^[n] (h x) := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+    rw [Function.iterate_succ_apply&#39;, hh, ih, Function.iterate_succ_apply&#39;]
+
+theorem returns_transport (f : X → X) (g : Y → Y) (h : X → Y)
+    (hh : ∀ x, h (f x) = g (h x)) {x : X} {n : ℕ}
+    (hn : Returns f x n) : Returns g (h x) n := by
+  unfold Returns at *
+  rw [← semiconjugate_iterate f g h hh n x, hn]
+
+theorem returns_reflect (f : X → X) (g : Y → Y) (h : X → Y)
+    (hh : ∀ x, h (f x) = g (h x)) (hi : Function.Injective h)
+    {x : X} {n : ℕ} (hn : Returns g (h x) n) :
+    Returns f x n := by
+  apply hi
+  rw [semiconjugate_iterate f g h hh n x]
+  exact hn</code></pre>
+<h1 id="fixed-points">3. Fixed points</h1>
+<p>If a point is fixed after one step, every iterate fixes it. This is
+the simplest periodic orbit.</p>
+<p>Exercise 3. Prove the statement using the return-time lemma.</p>
+<pre class="lean"><code>theorem fixed_returns (f : X → X) (x : X) (hx : f x = x)
+    (n : ℕ) : Returns f x n := by
+  have h : Returns f x 1 := by simpa [Returns] using hx
+  simpa using returns_multiple f x h n</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>Return times are closed under addition and preserved by
+semiconjugacies. The trace of a quantum evolution operator requires a
+Hilbert space and appropriate operator hypotheses. No trace formula is
+established here.</p>
+<pre class="lean"><code>end X14</code></pre>
+</body>
+</html>

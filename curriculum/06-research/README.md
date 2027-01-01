@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 69 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 70 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -110,7 +110,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | D25 | [Probabilistically Checkable Proofs](D25/) | 400 | 15 | [PDF](D25/D25.pdf) | [EPUB](D25/D25.epub) | [Lean 4](D25/D25.lean) | [26](D25/axioms.txt) |
 | D26 | [Fine-Grained Complexity](D26/) | 350 | 22 | [PDF](D26/D26.pdf) | [EPUB](D26/D26.epub) | [Lean 4](D26/D26.lean) | [59](D26/axioms.txt) |
 | P9 | [Random Matrices](P9/) | 400 | 400 | [PDF](P9/P9.pdf) | [EPUB](P9/P9.epub) | [Lean 4](P9/P9.lean) | [40](P9/axioms.txt) |
-| P10 | Percolation and Lattice Models | 400 | — | — | — | — | — |
+| P10 | [Percolation and Lattice Models](P10/) | 400 | 12 | [PDF](P10/P10.pdf) | [EPUB](P10/P10.epub) | [Lean 4](P10/P10.lean) | [20](P10/axioms.txt) |
 | P11 | Stochastic PDE | 400 | — | — | — | — | — |
 | P12 | Schramm-Loewner Evolution and Liouville Quantum Gravity | 400 | — | — | — | — | — |
 | P13 | Interacting Particles and KPZ Universality | 400 | — | — | — | — | — |

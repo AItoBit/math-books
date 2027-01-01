@@ -1,5 +1,5 @@
-Checked declarations: 27
-Source SHA256: 360bbf4e02540180698affd1eac3422ded21a1b34f083c7d19ee085bfbd6889a
+Checked declarations: 38
+Source SHA256: 6abbd26296afd242fd2e2237c19490fcb36e182fed96e5188c6d306cf90dcbfb
 'G42.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G42.box_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G42.ball_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -27,3 +27,14 @@ Source SHA256: 360bbf4e02540180698affd1eac3422ded21a1b34f083c7d19ee085bfbd6889a
 'G42.scale_power_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G42.scale_power_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
 'G42.scaled_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G42.normSq_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G42.moment_symmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G42.moment_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G42.isotropic_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G42.weighted_radius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G42.isotropic_radius_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G42.projection_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G42.projection_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G42.signed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G42.four_point_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'G42.isotropic_unit_ball' depends on axioms: [propext, Classical.choice, Quot.sound]

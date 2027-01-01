@@ -67,11 +67,23 @@ bounds</a></li>
 Products of intervals</a></li>
 <li><a href="#choosing-a-scale" id="toc-choosing-a-scale">14. Choosing a
 scale</a></li>
+<li><a href="#finite-distributions-in-higher-dimension" id="toc-finite-distributions-in-higher-dimension">15. Finite
+distributions in higher dimension</a></li>
+<li><a href="#isotropic-second-moments" id="toc-isotropic-second-moments">16. Isotropic second moments</a></li>
+<li><a href="#radius-constraints-and-dimension" id="toc-radius-constraints-and-dimension">17. Radius constraints and
+dimension</a></li>
+<li><a href="#linear-projections" id="toc-linear-projections">18. Linear
+projections</a></li>
+<li><a href="#axis-distributions" id="toc-axis-distributions">19. Axis
+distributions</a></li>
+<li><a href="#reading-the-dimension-estimate" id="toc-reading-the-dimension-estimate">20. Reading the dimension
+estimate</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 set_option warningAsError true
 set_option linter.unusedSimpArgs false
@@ -79,6 +91,8 @@ set_option linter.unusedTactic false
 set_option linter.unnecessarySeqFocus false
 set_option doc.verso true
 set_option doc.verso.suggestions false
+
+open scoped BigOperators
 
 namespace G42</code></pre>
 <h1 id="asymptotic-convex-geometry">Asymptotic Convex Geometry</h1>
@@ -329,7 +343,121 @@ integration.</p>
 <pre class="lean"><code>theorem scaled_box (x y r c : ℝ) (hx : |x| ≤ r) (hy : |y| ≤ r) :
     (c*x)^2+(c*y)^2 ≤ 2*(c*r)^2 := by
   have h := mul_le_mul_of_nonneg_left (box_bound x y r hx hy) (sq_nonneg c)
-  nlinarith
+  nlinarith</code></pre>
+<h1 id="finite-distributions-in-higher-dimension">15. Finite
+distributions in higher dimension</h1>
+<p>A finitely supported distribution is described by points indexed by a
+finite set and nonnegative weights adding to one. The second-moment
+matrix records the mean products of pairs of coordinates. Its trace is
+the mean squared length. The identities below also hold for unnormalized
+weights.</p>
+<p>Exercise 15. Exchange the sums in the trace.</p>
+<pre class="lean"><code>def normSq {n : ℕ} (x : Fin n → ℝ) : ℝ := ∑ i, (x i)^2
+def moment {m n : ℕ} (w : Fin m → ℝ) (x : Fin m → Fin n → ℝ)
+    (i j : Fin n) : ℝ := ∑ k, w k * x k i * x k j
+
+theorem normSq_nonnegative {n : ℕ} (x : Fin n → ℝ) : 0 ≤ normSq x := by
+  exact Finset.sum_nonneg fun i _ =&gt; sq_nonneg (x i)
+
+theorem moment_symmetric {m n : ℕ} (w : Fin m → ℝ)
+    (x : Fin m → Fin n → ℝ) (i j : Fin n) :
+    moment w x i j = moment w x j i := by
+  unfold moment
+  apply Finset.sum_congr rfl
+  intro k _
+  ring
+
+theorem moment_trace {m n : ℕ} (w : Fin m → ℝ) (x : Fin m → Fin n → ℝ) :
+    (∑ i, moment w x i i) = ∑ k, w k * normSq (x k) := by
+  calc
+    (∑ i, moment w x i i) = ∑ i, ∑ k, w k * (x k i)^2 := by
+      simp only [moment, pow_two, mul_assoc]
+    _ = ∑ k, ∑ i, w k * (x k i)^2 := Finset.sum_comm
+    _ = ∑ k, w k * normSq (x k) := by
+      simp only [normSq, Finset.mul_sum]</code></pre>
+<h1 id="isotropic-second-moments">16. Isotropic second moments</h1>
+<p>A distribution with identity second moment has mean squared Euclidean
+length equal to its dimension. This normalization is common when
+comparing a convex body with its linear images. The statement concerns
+second moments and does not require the mean to vanish.</p>
+<p>Exercise 16. Compute the trace of the identity matrix.</p>
+<pre class="lean"><code>def Isotropic {m n : ℕ} (w : Fin m → ℝ) (x : Fin m → Fin n → ℝ) : Prop :=
+  ∀ i j, moment w x i j = if i = j then 1 else 0
+
+theorem isotropic_radius {m n : ℕ} (w : Fin m → ℝ) (x : Fin m → Fin n → ℝ)
+    (h : Isotropic w x) : (∑ k, w k * normSq (x k)) = (n : ℝ) := by
+  rw [← moment_trace]
+  have hi (i : Fin n) : moment w x i i = 1 := by
+    simpa using h i i
+  simp only [hi, Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one]</code></pre>
+<h1 id="radius-constraints-and-dimension">17. Radius constraints and
+dimension</h1>
+<p>If every point lies in a ball of squared radius r, a probability
+distribution supported on those points has mean squared length at most
+r. Combined with isotropy this forces r to be at least n.</p>
+<p>Exercise 17. Derive the bound from nonnegative weights.</p>
+<pre class="lean"><code>theorem weighted_radius_bound {m n : ℕ} (w : Fin m → ℝ)
+    (x : Fin m → Fin n → ℝ) (r : ℝ)
+    (hw : ∀ k, 0 ≤ w k) (hw1 : (∑ k, w k) = 1)
+    (hr : ∀ k, normSq (x k) ≤ r) :
+    (∑ k, w k * normSq (x k)) ≤ r := by
+  calc
+    (∑ k, w k * normSq (x k)) ≤ ∑ k, w k * r := by
+      exact Finset.sum_le_sum fun k _ =&gt; mul_le_mul_of_nonneg_left (hr k) (hw k)
+    _ = r := by rw [← Finset.sum_mul, hw1, one_mul]
+
+theorem isotropic_radius_lower {m n : ℕ} (w : Fin m → ℝ)
+    (x : Fin m → Fin n → ℝ) (r : ℝ)
+    (hw : ∀ k, 0 ≤ w k) (hw1 : (∑ k, w k) = 1)
+    (hr : ∀ k, normSq (x k) ≤ r) (hi : Isotropic w x) :
+    (n : ℝ) ≤ r := by
+  rw [← isotropic_radius w x hi]
+  exact weighted_radius_bound w x r hw hw1 hr</code></pre>
+<h1 id="linear-projections">18. Linear projections</h1>
+<p>For a fixed direction, the second moment of the projection is
+computed from the entries of the moment matrix. Expanding the square in
+two dimensions gives a concrete test of the formula.</p>
+<p>Exercise 18. Expand a projection onto a direction.</p>
+<pre class="lean"><code>theorem projection_square (a b x y : ℝ) :
+    (a*x+b*y)^2 = a^2*x^2 + 2*a*b*x*y + b^2*y^2 := by ring
+
+theorem projection_moment {m : ℕ} (w x y : Fin m → ℝ) (a b : ℝ) :
+    (∑ k, w k * (a*x k+b*y k)^2) =
+      a^2*(∑ k, w k*(x k)^2) + 2*a*b*(∑ k, w k*x k*y k) +
+      b^2*(∑ k, w k*(y k)^2) := by
+  calc
+    (∑ k, w k * (a*x k+b*y k)^2) =
+        ∑ k, (a^2*(w k*(x k)^2) + (2*a*b)*(w k*x k*y k) + b^2*(w k*(y k)^2)) := by
+      apply Finset.sum_congr rfl
+      intro k _
+      ring
+    _ = _ := by simp only [Finset.sum_add_distrib, Finset.mul_sum]</code></pre>
+<h1 id="axis-distributions">19. Axis distributions</h1>
+<p>The uniform distribution on the signed coordinate axes, scaled to
+squared length n, has identity second moment. In dimension two one can
+verify the same principle directly with four points. The radius lower
+bound is attained by these examples.</p>
+<p>Exercise 19. Compute the second moment of a signed axis pair.</p>
+<pre class="lean"><code>theorem signed_pair (a b : ℝ) : ((a+b)^2+(a-b)^2)/2 = a^2+b^2 := by
+  ring
+
+theorem four_point_projection (a b : ℝ) :
+    ((2*a)^2 + (-(2*a))^2 + (2*b)^2 + (-(2*b))^2)/4 =
+      2*(a^2+b^2) := by ring</code></pre>
+<h1 id="reading-the-dimension-estimate">20. Reading the dimension
+estimate</h1>
+<p>The trace argument provides an obstruction to putting an isotropic
+distribution in a ball of too small a radius. It uses only finitely many
+points. For a general convex body one also needs integration, a
+normalization of volume, and a way to choose the linear transformation
+giving isotropic position. Those results remain open in this
+edition.</p>
+<p>Exercise 20. Restate the obstruction for squared radius one.</p>
+<pre class="lean"><code>theorem isotropic_unit_ball {m n : ℕ} (w : Fin m → ℝ)
+    (x : Fin m → Fin n → ℝ) (hw : ∀ k, 0 ≤ w k)
+    (hw1 : (∑ k, w k) = 1) (hr : ∀ k, normSq (x k) ≤ 1)
+    (hi : Isotropic w x) : (n : ℝ) ≤ 1 :=
+  isotropic_radius_lower w x 1 hw hw1 hr hi
 
 end G42</code></pre>
 </body>

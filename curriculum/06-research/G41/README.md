@@ -6,4 +6,12 @@ English research study draft with 16 chapters, 30 checked declarations and 18 PD
 
 ## Rebuild
 
-With Lean 4.36.0, Python 3, Pandoc 3, WeasyPrint and Poppler installed, run `python3 publish.py` in this directory. The script checks the source and its axiom dependencies and regenerates the reading formats and checksums. The canonical manuscript is `MathBooks/Research/G41.lean`.
+Use the repository's pinned Lean toolchain and install Python 3, Pandoc, WeasyPrint and Poppler. From the repository root, prepare the dependencies and run the publisher.
+
+```sh
+lake update
+lake exe cache get
+lake env python3 curriculum/06-research/G41/publish.py
+```
+
+The publisher checks the manuscript and its axiom dependencies, then regenerates the reading formats and checksums. The canonical manuscript is `MathBooks/Research/G41.lean`.

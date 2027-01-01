@@ -20,26 +20,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - name: Validate the complete C26 correspondence index
-        run: python3 curriculum/06-research/C26/Lean/verify.py --index-only
       - uses: leanprover/lean-action@v1
         with:
           build: false
           test: false
           use-mathlib-cache: false
-      - name: Check proofs and axiom dependencies
-        shell: bash
-        run: |
-          lean curriculum/06-research/C26/Lean/ProbeThreshold.lean | tee /tmp/axioms.txt
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-          output = Path('/tmp/axioms.txt').read_text()
-          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
-          reports = re.findall(r"'C26\.ProbeThreshold\.[^']+' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", output)
-          if len(reports) != 6:
-              raise SystemExit('Expected six axiom reports')
-          for report in reports:
-              if set(filter(None, map(str.strip, report.split(',')))) - allowed:
-                  raise SystemExit('Unexpected axioms: ' + report)
-          PY
+      - name: Check C26 correspondence, probe proofs and axiom dependencies
+        working-directory: curriculum/06-research/C26/Lean
+        run: python3 verify.py --probes

@@ -1,9 +1,6 @@
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Algebra.Group.Action.Pi
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
+import Mathlib.Tactic
 
 set_option warningAsError true
 set_option linter.unusedSimpArgs false
@@ -36,6 +33,8 @@ element the same weight. The identity element ensures the
 cardinality is positive.
 
 Exercise 1. Define the mean and evaluate constants.
+
+Solution. The group contains its identity, so its cardinality is positive. For a constant a the sum is card(G)·a. Multiplying by the reciprocal of the positive cardinality gives a.
 -/
 variable {G : Type} [Group G] [Fintype G]
 
@@ -55,6 +54,8 @@ Multiplication on the left permutes the elements of the group.
 A sum over the permuted group is unchanged.
 
 Exercise 2. Prove invariance of the mean.
+
+Solution. The map g ↦ h g is bijective, with inverse g ↦ h⁻¹ g. Reindexing the sum leaves it unchanged. Positivity follows by summing nonnegative values and multiplying by a positive reciprocal.
 -/
 theorem mean_translate (f : G → ℝ) (h : G) :
     mean (fun g => f (h*g)) = mean f := by
@@ -77,6 +78,8 @@ Averaging the orbit of a vector yields an invariant vector.
 This calculation needs no norm or completeness assumption.
 
 Exercise 3. Prove invariance of the averaged vector.
+
+Solution. For h in G, apply the linear map ρ(h) to the average and move it through the scalar and sum. The summands become ρ(hg)x. Left multiplication permutes G, giving the original average.
 -/
 variable {E : Type} [AddCommGroup E] [Module ℝ E]
 
@@ -100,6 +103,8 @@ translation invariance, this implies that averaging twice has
 the same effect as averaging once.
 
 Exercise 4. Prove the projection identities.
+
+Solution. If x is invariant, each summand is x, and normalization gives x. The average is invariant by Chapter 3, so applying the fixed-vector identity to it proves idempotence.
 -/
 theorem average_fixed (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E)
     (hx : ∀ g, ρ g x = x) : average ρ x = x := by
@@ -121,6 +126,8 @@ vector is also within ε of x. The triangle inequality controls
 the average of the displacements.
 
 Exercise 5. Bound the displacement from the invariant vector.
+
+Solution. Write x minus its average as the normalized sum of x minus each translate. The triangle inequality bounds the norm of the sum by the sum of norms, which is at most card(G) times ε. The normalization cancels this factor.
 -/
 theorem average_distance {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) (ε : ℝ)
@@ -144,18 +151,104 @@ theorem average_distance {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
       mul_le_mul_of_nonneg_left hs (inv_nonneg.mpr (le_of_lt hc))
     _ = ε := by field_simp
 
+
 /-!
-# 6. Linearity of the scalar mean
+# 6. Linearity of averaging
 
-Uniform averaging respects addition and scaling. These identities
-make the mean a linear functional on real-valued functions.
+The average of two orbits is the sum of their averages.
+Scalar multiplication commutes with the finite sum.
 
-Exercise 6. Prove the two linearity laws by distributing finite sums.
+Exercise 6. Prove the two linearity laws.
 
-Solution. Sum each function separately, then multiply by the
-inverse group size. For scaling, pull the constant out of the
-sum. Commutativity lets it pass through the normalizing factor.
-Neither calculation uses the group operation.
+Solution. Expand the average, distribute the representation over
+addition or scalar multiplication, and factor out the scalar.
+-/
+theorem average_add (ρ : G →* (E ≃ₗ[ℝ] E)) (x y : E) :
+    average ρ (x+y) = average ρ x + average ρ y := by
+  simp only [average, map_add, Finset.sum_add_distrib, smul_add]
+
+theorem average_smul (ρ : G →* (E ≃ₗ[ℝ] E)) (c : ℝ) (x : E) :
+    average ρ (c • x) = c • average ρ x := by
+  simp only [average, map_smul, ← Finset.smul_sum]
+  rw [smul_comm]
+
+/-!
+# 7. The complementary part
+
+Subtracting the invariant average leaves a vector whose average
+vanishes. This separates the fixed and nonfixed contributions.
+
+Exercise 7. Compute the average of the difference.
+
+Solution. Apply linearity to subtraction and use idempotence.
+-/
+theorem average_sub (ρ : G →* (E ≃ₗ[ℝ] E)) (x y : E) :
+    average ρ (x-y) = average ρ x - average ρ y := by
+  simp only [average, map_sub, Finset.sum_sub_distrib, smul_sub]
+
+theorem average_residual (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) :
+    average ρ (x - average ρ x) = 0 := by
+  rw [average_sub, average_idempotent, sub_self]
+
+/-!
+# 8. Characterizing invariant vectors
+
+The range of the averaging map consists precisely of invariant
+vectors. Every average is invariant, and an invariant vector is
+its own average.
+
+Exercise 8. Prove the equivalence.
+
+Solution. For the forward implication replace the vector by its
+average and use invariance. The reverse implication is the
+fixed-vector identity.
+-/
+theorem invariant_iff_average (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) :
+    (∀ g, ρ g x = x) ↔ average ρ x = x := by
+  constructor
+  · exact average_fixed ρ x
+  · intro hx g
+    calc
+      ρ g x = ρ g (average ρ x) := by rw [hx]
+      _ = average ρ x := average_invariant ρ x g
+      _ = x := hx
+
+/-!
+# 9. Distance from a fixed vector
+
+The quantitative estimate in Chapter 5 bounds the distance to
+an invariant vector. Applying it with the average itself gives
+an explicit witness to the approximation.
+
+Exercise 9. Package the invariant witness and its bound.
+
+Solution. Choose the averaged vector. Its invariance follows
+from reindexing the group sum, and the distance bound follows
+from the triangle inequality.
+-/
+theorem invariant_approximation {E : Type} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) (ε : ℝ)
+    (hx : ∀ g, ‖x - ρ g x‖ ≤ ε) :
+    ∃ y : E, (∀ g, ρ g y = y) ∧ ‖x-y‖ ≤ ε := by
+  exact ⟨average ρ x, average_invariant ρ x, average_distance ρ x ε hx⟩
+
+
+/-!
+# 10. Invariant means are linear
+
+The uniform mean respects addition and scalar multiplication.
+Together with positivity, normalization and translation invariance,
+these identities give the finite-group invariant mean.
+
+Exercise 10. Prove the linearity identities.
+
+Solution. Distribute the sum over f and h, and distribute the
+normalizing factor over the resulting two sums. For scaling, pull the
+common factor out of the sum and commute it past the reciprocal
+cardinality. In the function space the value of c acting on f at g
+is c times f evaluated at g, so the scalar-action statement is the
+same identity written in module notation. Neither calculation uses
+the group operation.
 -/
 omit [Group G] in
 theorem mean_add (f h : G → ℝ) :
@@ -169,13 +262,58 @@ theorem mean_scale (a : ℝ) (f : G → ℝ) :
   rw [← Finset.mul_sum]
   ring
 
+omit [Group G] in
+theorem mean_smul (c : ℝ) (f : G → ℝ) : mean (c • f) = c * mean f :=
+  mean_scale c f
+
 /-!
-# 7. Bounds for the mean
+# 11. Right invariance
+
+Right multiplication also permutes the elements of a finite group.
+Consequently the uniform mean is invariant on both sides.
+
+Exercise 11. Prove right invariance.
+
+Solution. Reindex the sum by the bijection g ↦ g h.
+-/
+theorem mean_translate_right (f : G → ℝ) (h : G) :
+    mean (fun g => f (g*h)) = mean f := by
+  unfold mean
+  have he : (∑ g : G, f (g*h)) = ∑ g : G, f g :=
+    Equiv.sum_comp (Equiv.mulRight h) f
+  rw [he]
+
+/-!
+# 12. A finite test set for invariant approximation
+
+A single finite test set suffices for the estimate when G is
+finite. If every displacement on that set is at most ε, an
+invariant vector lies within ε of the original vector. The test
+set is independent of the representation.
+
+Exercise 12. Exhibit the test set and invariant vector.
+
+Solution. Take the whole group as the test set. The averaged vector
+is invariant, and the distance estimate follows from the average
+of the displacement norms.
+-/
+theorem finite_test_approximation {E : Type} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] (ρ : G →* (E ≃ₗ[ℝ] E)) (x : E) (ε : ℝ)
+    (hx : ∀ g ∈ (Finset.univ : Finset G), ‖x - ρ g x‖ ≤ ε) :
+    ∃ y : E, (∀ g, ρ g y = y) ∧ ‖x-y‖ ≤ ε := by
+  apply invariant_approximation ρ x ε
+  intro g
+  exact hx g (Finset.mem_univ g)
+
+/-!
+# 13. Bounds for the mean
 
 A pointwise upper bound passes to the mean. Applying this
 to absolute values gives a bound for the signed mean as well.
 
-Exercise 7. Control the absolute value by the mean of absolute values.
+Exercise 13. Prove that any pointwise upper bound passes to the mean.
+Control the absolute mean by the mean of absolute values, and deduce
+an estimate from a uniform bound on the absolute readings.
 
 Solution. First average the nonnegative function a minus f.
 Linearity identifies its mean with a minus the mean of f. Next
@@ -207,14 +345,12 @@ theorem mean_bound (f : G → ℝ) (a : ℝ) (h : ∀ g, |f g| ≤ a) :
   (abs_mean_le f).trans (mean_le _ a h)
 
 /-!
-# 8. Scope
+# 14. Scope
 
-For a finite group, the whole group is a finite averaging set.
-The resulting invariant vector provides a simple quantitative
-illustration of the role of averaging. Property (T) for an
-infinite group requires a fixed finite or compact test set
-that controls all unitary representations. The finite-group
-argument alone does not establish that general statement.
+For a finite group the whole group is a test set. The infinite
+case requires a fixed finite or compact test set controlling
+all unitary representations. The finite average does not by
+itself establish this general statement.
 -/
 
 end N51

@@ -2,7 +2,7 @@
 
 [PDF](N51.pdf) · [EPUB](N51.epub) · [Verso source](N51.lean) · [HTML](N51.html) · [Proof index](proofs.md)
 
-English research study draft with 8 chapters, 13 checked declarations and 10 PDF pages. The catalogue target is 350 pages. Finite-group means satisfy linearity and sharp pointwise bounds. The infinite-group theory remains open.
+English research study draft with 14 chapters, 22 checked declarations and 8 PDF pages. The catalogue target is 350 pages. The finite-group study covers left and right invariance, scalar mean bounds, the projection onto invariant vectors, and uniform test-set estimates. Infinite-group property (T) remains open.
 
 ## Rebuild
 

@@ -1,5 +1,5 @@
-Checked declarations: 13
-Source SHA256: 5ba769ccee23eb8813961e8c8dd4a4157aa8bf2daedba30fdc18e6d0edbce612
+Checked declarations: 22
+Source SHA256: c20b5627cc9d0c8edfb81650a2c3624c9947636f92a4aaac6a1161bb8f2776f9
 'N51.card_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N51.mean_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N51.mean_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -8,8 +8,17 @@ Source SHA256: 5ba769ccee23eb8813961e8c8dd4a4157aa8bf2daedba30fdc18e6d0edbce612
 'N51.average_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N51.average_idempotent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N51.average_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.average_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.average_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.average_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.average_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.invariant_iff_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.invariant_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N51.mean_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N51.mean_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.mean_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.mean_translate_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N51.finite_test_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N51.mean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N51.abs_mean_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N51.mean_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

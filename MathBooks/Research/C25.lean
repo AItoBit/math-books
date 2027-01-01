@@ -49,8 +49,7 @@ theorem d_squared_triangle (a b c : Int) :
   omega
 theorem exercise_triangle (a b c : Int) :
     diff a b + diff b c = diff a c := by
-  simp [diff]
-  omega
+  simp [diff] <;> omega
 
 /-!
 # 3. Closed edge data
@@ -81,8 +80,7 @@ Exercise 4. Recover the remaining edge from its two neighbors.
 theorem triangle_potential (e01 e12 e02 : Int) (h : Closed e01 e12 e02) :
     diff 0 e01 = e01 ∧ diff e01 e02 = e12 ∧ diff 0 e02 = e02 := by
   have q := closed_equation _ _ _ h
-  simp [diff]
-  omega
+  simp [diff] <;> omega
 theorem exercise_potential :
     diff 0 2 = 2 ∧ diff 2 5 = 3 ∧ diff 0 5 = 5 := by decide
 
@@ -96,8 +94,7 @@ with equal differences differ by a common shift.
 Exercise 5. Shift both endpoints by an arbitrary integer.
 -/
 theorem diff_shift (a b k : Int) : diff (a+k) (b+k) = diff a b := by
-  simp [diff]
-  omega
+  simp [diff] <;> omega
 theorem diff_equal_shift (a b c d : Int) (h : diff a b = diff c d) :
     b - d = a - c := by
   unfold diff at h
@@ -114,12 +111,10 @@ the first part of the linear cochain structure.
 Exercise 6. Differentiate a sum of two vertex assignments.
 -/
 theorem diff_add (a b c d : Int) : diff (a+c) (b+d) = diff a b + diff c d := by
-  simp [diff]
-  omega
+  simp [diff] <;> omega
 theorem boundary_add (a b c d e f : Int) :
     boundary (a+d) (b+e) (c+f) = boundary a b c + boundary d e f := by
-  simp [boundary]
-  omega
+  simp [boundary] <;> omega
 theorem exercise_add (a b c d : Int) :
     diff (a+c) (b+d) = diff a b + diff c d := diff_add _ _ _ _
 
@@ -138,8 +133,7 @@ def tetraBoundary (f123 f023 f013 f012 : Int) : Int :=
 theorem d_squared_tetra (e01 e02 e03 e12 e13 e23 : Int) :
     tetraBoundary (boundary e12 e23 e13) (boundary e02 e23 e03)
       (boundary e01 e13 e03) (boundary e01 e12 e02) = 0 := by
-  simp [tetraBoundary, boundary]
-  omega
+  simp [tetraBoundary, boundary] <;> omega
 theorem exercise_tetra (a b c d e f : Int) :
     tetraBoundary (boundary d f e) (boundary b f c)
       (boundary a e c) (boundary a d b) = 0 :=
@@ -174,8 +168,7 @@ Exercise 9. Reverse the orientation of a triangle.
 -/
 theorem boundary_reverse (a b c : Int) :
     boundary (-a) (-b) (-c) = -(boundary a b c) := by
-  simp [boundary]
-  omega
+  simp [boundary] <;> omega
 theorem exercise_orientation (a b c : Int) :
     boundary (-a) (-b) (-c) = -(boundary a b c) :=
   boundary_reverse _ _ _
@@ -195,7 +188,6 @@ theorem closed_add_exact (a b c x y z : Int) (h : Closed a b c) :
   rw [boundary_add]
   have e := d_squared_triangle x y z
   rw [h, e]
-  decide
 theorem exercise_add_exact (a b c x y z : Int) (h : Closed a b c) :
     Closed (a + diff x y) (b + diff y z) (c + diff x z) :=
   closed_add_exact _ _ _ _ _ _ h

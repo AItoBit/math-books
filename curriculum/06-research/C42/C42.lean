@@ -1,6 +1,8 @@
 import Std
+import Lean
 
 set_option warningAsError true
+set_option linter.unusedSimpArgs false
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
@@ -81,12 +83,12 @@ def flux (v : Mode) : Int := electric v * magnetic v
 theorem energy_modes (v : Mode) :
     energy v = 2*(v.right*v.right + v.left*v.left) := by
   simp [energy, electric, magnetic, Int.mul_add, Int.add_mul,
-    Int.mul_sub, Int.sub_mul, Int.mul_comm] <;> omega
+    Int.mul_sub, Int.sub_mul, Int.mul_comm] <;> grind
 
 theorem flux_modes (v : Mode) :
     flux v = v.right*v.right - v.left*v.left := by
   simp [flux, electric, magnetic, Int.mul_sub, Int.add_mul,
-    Int.mul_comm] <;> omega
+    Int.mul_comm] <;> grind
 
 theorem exercise_energy : energy ⟨2,0⟩ = 8 ∧ flux ⟨2,0⟩ = 4 := by decide
 

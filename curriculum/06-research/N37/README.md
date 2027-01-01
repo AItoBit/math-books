@@ -2,7 +2,7 @@
 
 [PDF](N37.pdf) · [EPUB](N37.epub) · [Verso source](N37.lean) · [HTML](N37.html) · [Proof index](proofs.md)
 
-English research study draft with 22 chapters, 28 checked declarations and 24 PDF pages. The catalogue target is 400 pages. Fourier integrals, dominated convergence and cyclic translation are developed. Windowed time-frequency estimates remain pending.
+English research study draft with 24 chapters, 31 checked declarations and 26 PDF pages. Cyclic short-time Fourier transforms, modulation and convergence are developed. The catalogue target is 400 pages. Euclidean windowed estimates remain pending.
 
 ## Rebuild
 

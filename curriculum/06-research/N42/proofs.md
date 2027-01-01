@@ -19,4 +19,7 @@
 | N42.coboundary_tendsto | [L240](N42.lean#L240) |
 | N42.average_eq_birkhoff | [L264](N42.lean#L264) |
 | N42.hilbert_mean | [L269](N42.lean#L269) |
-| N42.constant_sum | [L288](N42.lean#L288) |
+| N42.sum_coboundary | [L287](N42.lean#L287) |
+| N42.average_coboundary_error | [L306](N42.lean#L306) |
+| N42.periodic_average_invariant | [L328](N42.lean#L328) |
+| N42.constant_sum | [L347](N42.lean#L347) |

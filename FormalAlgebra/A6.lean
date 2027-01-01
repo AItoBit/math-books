@@ -11,7 +11,7 @@ Editorial reading guide by AItoBit Mathematics Series. Formal source by Duc-Tam 
 /-!
 ## A6 Chapter 1: Modules over rings
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch01ModulesOverRings.lean) · 20 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch01ModulesOverRings.lean) · 19 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -438,7 +438,7 @@ end Math3.A6
 /-!
 ## A6 Chapter 2: Exact sequences
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch02ExactSequences.lean) · 13 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch02ExactSequences.lean) · 12 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -744,7 +744,7 @@ end Math3.A6
 /-!
 ## A6 Chapter 3: Projective modules
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch03ProjectiveModules.lean) · 11 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch03ProjectiveModules.lean) · 10 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1020,7 +1020,7 @@ end Math3.A6
 /-!
 ## A6 Chapter 4: Modules over a principal ideal domain
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch04PIDModules.lean) · 5 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch04PIDModules.lean) · 4 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1172,7 +1172,7 @@ end Math3.A6
 /-!
 ## A6 Chapter 5: Tensor products of modules
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch05TensorModules.lean) · 19 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch05TensorModules.lean) · 18 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1533,7 +1533,7 @@ end Math3.A6
 /-!
 ## A6 Chapter 6: Hom and the tensor-hom adjunction
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch06HomAdjunction.lean) · 13 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch06HomAdjunction.lean) · 12 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1751,7 +1751,7 @@ end Math3.A6
 /-!
 ## A6 Chapter 7: Injective and flat modules
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch07InjectiveFlat.lean) · 18 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch07InjectiveFlat.lean) · 17 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2112,7 +2112,7 @@ end Math3.A6
 /-!
 ## A6 Chapter 8: Tensor, symmetric and exterior algebras
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch08TensorAlgebras.lean) · 17 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch08TensorAlgebras.lean) · 16 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2309,7 +2309,7 @@ end Math3.A6
 /-!
 ## A6 Chapter 9: Length and the Krull-Schmidt theorem
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch09LengthKrullSchmidt.lean) · 17 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch09LengthKrullSchmidt.lean) · 16 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2539,7 +2539,7 @@ end Math3.A6
 /-!
 ## A6 Chapter 10: Semisimple modules
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch10SemisimpleModules.lean) · 18 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch10SemisimpleModules.lean) · 17 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2802,7 +2802,7 @@ end Math3.A6
 /-!
 ## A6 Chapter 11: The Artin-Wedderburn theorem
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch11ArtinWedderburn.lean) · 12 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch11ArtinWedderburn.lean) · 11 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2963,7 +2963,7 @@ end Math3.A6
 /-!
 ## A6 Chapter 12: The Jacobson radical
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch12JacobsonRadical.lean) · 15 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch12JacobsonRadical.lean) · 14 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -3213,7 +3213,7 @@ end Math3.A6
 /-!
 ## A6 Chapter 13: Central simple algebras
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch13CentralSimpleAlgebras.lean) · 10 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch13CentralSimpleAlgebras.lean) · 9 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -3369,7 +3369,7 @@ end Math3.A6
 /-!
 ## A6 Chapter 14: Morita equivalence
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch14MoritaEquivalence.lean) · 6 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A6/Ch14MoritaEquivalence.lean) · 5 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 

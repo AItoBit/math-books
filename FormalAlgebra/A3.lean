@@ -11,7 +11,7 @@ Editorial reading guide by AItoBit Mathematics Series. Formal source by Duc-Tam 
 /-!
 ## A3 Chapter 1: Symmetries and Groups
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch01Symmetries.lean) · 29 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch01Symmetries.lean) · 28 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -359,7 +359,7 @@ end Math3.A3
 /-!
 ## A3 Chapter 2: Subgroups and Cosets
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch02SubgroupsCosets.lean) · 30 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch02SubgroupsCosets.lean) · 29 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -755,7 +755,7 @@ end Math3.A3
 /-!
 ## A3 Chapter 3: Homomorphisms and Quotients
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch03HomomorphismsQuotients.lean) · 31 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch03HomomorphismsQuotients.lean) · 30 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1106,7 +1106,7 @@ end Math3.A3
 /-!
 ## A3 Chapter 4: Group Actions
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch04GroupActions.lean) · 30 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch04GroupActions.lean) · 29 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1425,7 +1425,7 @@ end Math3.A3
 /-!
 ## A3 Chapter 5: The Sylow Theorems
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch05Sylow.lean) · 14 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch05Sylow.lean) · 13 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1662,7 +1662,7 @@ end Math3.A3
 /-!
 ## A3 Chapter 6: Symmetric and Alternating Groups
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch06SymmetricAlternating.lean) · 23 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch06SymmetricAlternating.lean) · 22 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -1950,7 +1950,7 @@ end Math3.A3
 /-!
 ## A3 Chapter 7: Products
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch07Products.lean) · 18 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch07Products.lean) · 17 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2203,7 +2203,7 @@ end Math3.A3
 /-!
 ## A3 Chapter 8: Finitely Generated Abelian Groups
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch08AbelianGroups.lean) · 22 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch08AbelianGroups.lean) · 21 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2431,7 +2431,7 @@ end Math3.A3
 /-!
 ## A3 Chapter 9: Composition Series and the Jordan-Hölder Theorem
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch09CompositionSeries.lean) · 11 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch09CompositionSeries.lean) · 10 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2660,7 +2660,7 @@ end Math3.A3
 /-!
 ## A3 Chapter 10: Solvable and Nilpotent Groups
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch10SolvableNilpotent.lean) · 25 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch10SolvableNilpotent.lean) · 24 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -2936,7 +2936,7 @@ end Math3.A3
 /-!
 ## A3 Chapter 11: Free Groups and Presentations
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch11FreeGroups.lean) · 17 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch11FreeGroups.lean) · 16 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 
@@ -3157,7 +3157,7 @@ end Math3.A3
 /-!
 ## A3 Chapter 12: Groups of Small Order
 
-[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch12SmallGroups.lean) · 6 book-linked declarations.
+[Original Lean source](https://github.com/tamnd/math3-lean/blob/a72f6ea624b156b66edc755c8a7294cccfe05514/Math3/A3/Ch12SmallGroups.lean) · 5 book-linked declarations.
 
 Formal source by Duc-Tam Nguyen, Apache 2.0.
 

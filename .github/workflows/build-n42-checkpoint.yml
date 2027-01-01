@@ -1,0 +1,31 @@
+name: Render N42 checkpoint
+on:
+  push:
+    branches: [research-n42-average-difference]
+    paths:
+      - '.github/workflows/build-n42-checkpoint.yml'
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+      - name: Render audited manuscript
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc poppler-utils
+          python3 -m venv /tmp/render-env
+          /tmp/render-env/bin/pip install weasyprint==70.0
+          cp MathBooks/Research/N42.lean curriculum/06-research/N42/N42.lean
+          lake env /tmp/render-env/bin/python curriculum/06-research/N42/publish.py
+      - name: Save generated edition
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add curriculum/06-research/N42
+          git commit -m "Render N42 checkpoint formats"
+          git push

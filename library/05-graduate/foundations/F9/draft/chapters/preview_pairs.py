@@ -135,7 +135,7 @@ def rebalance_solution_index(source):
         raise ValueError(f"Expected 163 solution entries, got {len(entries)}")
     pages = []
     for i, label in enumerate(("G", "H", "I")):
-        batch = entries[i*54:(i+1)*54]
+        batch = entries[i * 54:] if i == 2 else entries[i * 54:(i + 1) * 54]
         first, last = batch[0].split()[1], batch[-1].split()[1]
         heading = f"### {label}. Worked solutions, {first} to {last}"
         pages.append("\n\n".join([heading, *batch]))

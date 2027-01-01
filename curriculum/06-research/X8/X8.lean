@@ -25,10 +25,10 @@ homogeneous dynamics remain open in this draft.
 -/
 
 /-!
-# 1. Left cosets
+# 1. Right cosets
 
 Let Γ be a subgroup of G. Two representatives x and y describe
-the same left coset when y x inverse lies in Γ. We first verify
+the same right coset when y x inverse lies in Γ. We first verify
 that this relation is an equivalence relation.
 
 Exercise 1. Check reflexivity, symmetry and transitivity.
@@ -178,19 +178,106 @@ theorem normal_fixes (Γ : Subgroup G) [Γ.Normal] (g x : G) (hg : g ∈ Γ) :
   apply (return_iff Γ g x).2
   exact (inferInstance : Γ.Normal).conj_mem g hg x
 
+
 /-!
-# 8. Scope
+# 8. Stabilizers of representatives
 
-The quotient construction describes algebraic translations.
-Topology on G and the quotient, invariant measures, ergodicity
-and mixing require additional structure. These are separate
-questions for a homogeneous dynamical system.
+The stabilizer of the coset represented by x is the subgroup
+of elements g for which x g x inverse belongs to Γ. This is the
+inverse image of Γ under conjugation by x.
 
-Exercise 8. Check the identity translation on representatives.
+Exercise 8. Identify the stabilizer with this subgroup.
+
+Solution. Membership in the inverse image is exactly the return
+criterion from Chapter 4.
 -/
-theorem identity_period (Γ : Subgroup G) (x : G) (n : ℕ) :
-    Quotient.mk (cosetRel Γ) x = (translate Γ 1)^[n] (Quotient.mk _ x) := by
-  rw [periodic_iff]
-  simp
+def stabilizer (Γ : Subgroup G) (x : G) : Subgroup G :=
+  Γ.comap (MulAut.conj x).toMonoidHom
+
+theorem stabilizer_iff (Γ : Subgroup G) (x g : G) :
+    g ∈ stabilizer Γ x ↔ Quotient.mk (cosetRel Γ) x =
+      translate Γ g (Quotient.mk _ x) := by
+  exact (return_iff Γ g x).symm
+
+/-!
+# 9. Closure of the stabilizer
+
+Elements fixing a coset are closed under multiplication and
+inversion. The subgroup construction provides these operations.
+
+Exercise 9. Show closure under products and inverses.
+
+Solution. Use the subgroup laws for the conjugation preimage.
+-/
+theorem stabilizer_mul (Γ : Subgroup G) (x g h : G)
+    (hg : g ∈ stabilizer Γ x) (hh : h ∈ stabilizer Γ x) :
+    g*h ∈ stabilizer Γ x := by
+  exact (stabilizer Γ x).mul_mem hg hh
+
+theorem stabilizer_inv (Γ : Subgroup G) (x g : G)
+    (hg : g ∈ stabilizer Γ x) : g⁻¹ ∈ stabilizer Γ x := by
+  exact (stabilizer Γ x).inv_mem hg
+
+/-!
+# 10. Observables on the quotient
+
+A function on the group descends to the space of right cosets
+when it is invariant under left multiplication by elements of Γ.
+If y x inverse lies in Γ, write y as (y x inverse) x.
+
+Exercise 10. Construct the descended function and evaluate it
+on a representative.
+
+Solution. Apply the invariance hypothesis to the element y x
+inverse. Cancellation identifies its product with x as y.
+-/
+def descend {A : Type*} (Γ : Subgroup G) (f : G → A)
+    (hf : ∀ γ ∈ Γ, ∀ x, f (γ*x) = f x) : Space Γ → A :=
+  Quotient.lift f (by
+    intro x y h
+    change y*x⁻¹ ∈ Γ at h
+    have he : (y*x⁻¹)*x = y := by simp [mul_assoc]
+    simpa only [he] using (hf (y*x⁻¹) h x).symm)
+
+theorem descend_mk {A : Type*} (Γ : Subgroup G) (f : G → A)
+    (hf : ∀ γ ∈ Γ, ∀ x, f (γ*x) = f x) (x : G) :
+    descend Γ f hf (Quotient.mk _ x) = f x := by
+  rfl
+
+/-!
+# 11. Pullback of an observable
+
+Right translation acts on observables by precomposition.
+The order of composition reverses when acting on functions.
+
+Exercise 11. Compute the pullback of two translations.
+
+Solution. Evaluate at a coset and use the composition law for
+right translations.
+-/
+def pullback {A : Type*} (Γ : Subgroup G) (g : G) (f : Space Γ → A) :
+    Space Γ → A := fun q => f (translate Γ g q)
+
+theorem pullback_comp {A : Type*} (Γ : Subgroup G) (g h : G)
+    (f : Space Γ → A) :
+    pullback Γ g (pullback Γ h f) = pullback Γ (g*h) f := by
+  funext q
+  exact congrArg f (translate_comp Γ g h q)
+
+/-!
+# 12. Scope
+
+This edition establishes algebraic facts about coset dynamics.
+Invariant measures, ergodicity and mixing require a topology or
+measurable structure and additional hypotheses.
+
+Exercise 12. Show that the identity acts trivially on observables.
+
+Solution. Evaluate at each coset and use the identity translation.
+-/
+theorem pullback_one {A : Type*} (Γ : Subgroup G) (f : Space Γ → A) :
+    pullback Γ 1 f = f := by
+  funext q
+  exact congrArg f (translate_one Γ q)
 
 end X8

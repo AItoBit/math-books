@@ -14,4 +14,9 @@
 | X8.multiple_return | [L150](X8.lean#L150) |
 | X8.periodic_multiple | [L161](X8.lean#L161) |
 | X8.normal_fixes | [L176](X8.lean#L176) |
-| X8.identity_period | [L191](X8.lean#L191) |
+| X8.stabilizer_iff | [L197](X8.lean#L197) |
+| X8.stabilizer_mul | [L212](X8.lean#L212) |
+| X8.stabilizer_inv | [L217](X8.lean#L217) |
+| X8.descend_mk | [L242](X8.lean#L242) |
+| X8.pullback_comp | [L261](X8.lean#L261) |
+| X8.pullback_one | [L278](X8.lean#L278) |

@@ -55,7 +55,7 @@ def shift (F : Filtration K V) (n : ℤ) : Filtration K V where
   level i := F.level (i + n)
   descending := by
     intro i j hij
-    exact F.descending (add_le_add_right hij n)
+    exact F.descending (add_le_add_left hij n)
 
 theorem shift_level (F : Filtration K V) (n i : ℤ) :
     (shift F n).level i = F.level (i+n) := rfl

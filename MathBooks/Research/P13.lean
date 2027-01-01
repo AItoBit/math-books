@@ -156,7 +156,7 @@ Exercise 8. Check the net height after a jump.
 -/
 theorem jump_height (p : Bool × Bool) (tail : List Bool) :
     height ((jump p).1 :: (jump p).2 :: tail) = height (p.1 :: p.2 :: tail) := by
-  rw [height_total, height_total, front_mass]
+  rw [height_total, height_total, front_mass] <;> rfl
 
 theorem exercise_height :
     height ((jump (true,false)).1 :: (jump (true,false)).2 :: [true]) = 1 := by

@@ -46,7 +46,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N18 | [Nonlinear Dispersive and Wave Equations](N18/) | 450 | 12 | [PDF](N18/N18.pdf) | [EPUB](N18/N18.epub) | [Lean 4](N18/N18.lean) | [22](N18/axioms.txt) |
 | N21 | [Optimal Transport](N21/) | 400 | 48 | [PDF](N21/N21.pdf) | [EPUB](N21/N21.epub) | [Lean 4](N21/N21.lean) | [67](N21/axioms.txt) |
 | N30 | [Mathematical Fluid Dynamics](N30/) | 450 | 12 | [PDF](N30/N30.pdf) | [EPUB](N30/N30.epub) | [Lean 4](N30/N30.lean) | [19](N30/axioms.txt) |
-| N31 | [Kinetic Theory](N31/) | 400 | 12 | [PDF](N31/N31.pdf) | [EPUB](N31/N31.epub) | [Lean 4](N31/N31.lean) | [20](N31/axioms.txt) |
+| N31 | [Kinetic Theory](N31/) | 400 | 14 | [PDF](N31/N31.pdf) | [EPUB](N31/N31.epub) | [Lean 4](N31/N31.lean) | [59](N31/axioms.txt) |
 | N32 | [Nonlinear Elliptic and Parabolic Regularity](N32/) | 400 | 12 | [PDF](N32/N32.pdf) | [EPUB](N32/N32.epub) | [Lean 4](N32/N32.lean) | [21](N32/axioms.txt) |
 | N33 | [Free Boundary Problems](N33/) | 400 | 12 | [PDF](N33/N33.pdf) | [EPUB](N33/N33.epub) | [Lean 4](N33/N33.lean) | [23](N33/axioms.txt) |
 | N34 | [Minimal Surfaces and Min-Max Theory](N34/) | 400 | 12 | [PDF](N34/N34.pdf) | [EPUB](N34/N34.epub) | [Lean 4](N34/N34.lean) | [22](N34/axioms.txt) |

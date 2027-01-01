@@ -89,7 +89,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | G44 | [Minimal Surfaces and Scalar Curvature](G44/) | 400 | 12 | [PDF](G44/G44.pdf) | [EPUB](G44/G44.epub) | [Lean 4](G44/G44.lean) | [21](G44/axioms.txt) |
 | T9 | [Sieve Methods](T9/) | 400 | 15 | [PDF](T9/T9.pdf) | [EPUB](T9/T9.epub) | [Lean 4](T9/T9.lean) | [26](T9/axioms.txt) |
 | T12 | [Galois Representations](T12/) | 450 | 6 | [PDF](T12/T12.pdf) | [EPUB](T12/T12.epub) | [Lean 4](T12/T12.lean) | [11](T12/axioms.txt) |
-| T13 | [Rational Points](T13/) | 450 | 10 | [PDF](T13/T13.pdf) | [EPUB](T13/T13.epub) | [Lean 4](T13/T13.lean) | [13](T13/axioms.txt) |
+| T13 | [Rational Points](T13/) | 450 | 12 | [PDF](T13/T13.pdf) | [EPUB](T13/T13.epub) | [Lean 4](T13/T13.lean) | [15](T13/axioms.txt) |
 | T14 | [p-adic Hodge Theory](T14/) | 450 | 8 | [PDF](T14/T14.pdf) | [EPUB](T14/T14.epub) | [Lean 4](T14/T14.lean) | [15](T14/axioms.txt) |
 | T15 | [Iwasawa Theory](T15/) | 400 | 7 | [PDF](T15/T15.pdf) | [EPUB](T15/T15.epub) | [Lean 4](T15/T15.lean) | [9](T15/axioms.txt) |
 | T17 | [Automorphic L-Functions](T17/) | 450 | 7 | [PDF](T17/T17.pdf) | [EPUB](T17/T17.epub) | [Lean 4](T17/T17.lean) | [14](T17/axioms.txt) |

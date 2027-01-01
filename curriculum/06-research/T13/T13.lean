@@ -158,4 +158,33 @@ Exercise 8. Check the example at slope minus one.
 -/
 theorem at_neg_one : point (-1) = (0,-1) := by norm_num [point]
 
+/-!
+# 9. Reflection of rational points
+
+Negating the slope reflects the parametrized point across the
+horizontal axis. The first coordinate depends on the square of
+the slope, and the second changes sign.
+
+Exercise 9. Prove the reflection identity.
+
+Solution. Simplify the square of the negative parameter and move
+the sign through the numerator and denominator of the second coordinate.
+-/
+theorem point_neg (t : ℚ) : point (-t) = ((point t).1, -(point t).2) := by
+  apply Prod.ext <;> simp [point, mul_neg, neg_div]
+
+/-!
+# 10. Reflected examples
+
+The negative slope minus two gives the reflection of the
+point calculated at slope two.
+
+Exercise 10. Evaluate the reflected point.
+
+Solution. Apply the reflection identity and the worked value at two.
+-/
+theorem at_neg_two : point (-2) = (-3/5,-4/5) := by
+  rw [point_neg, at_two]
+  norm_num
+
 end T13

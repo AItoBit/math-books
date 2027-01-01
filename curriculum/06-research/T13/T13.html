@@ -59,6 +59,10 @@ parameter</a></li>
 <li><a href="#worked-examples" id="toc-worked-examples">7. Worked
 examples</a></li>
 <li><a href="#scope" id="toc-scope">8. Scope</a></li>
+<li><a href="#reflection-of-rational-points" id="toc-reflection-of-rational-points">9. Reflection of rational
+points</a></li>
+<li><a href="#reflected-examples" id="toc-reflected-examples">10.
+Reflected examples</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Data.Rat.Lemmas
@@ -173,7 +177,26 @@ theorem at_two : point 2 = (-3/5,4/5) := by norm_num [point]</code></pre>
 It gives no general method for curves of higher genus. Height bounds,
 descent and local obstructions require separate arguments.</p>
 <p>Exercise 8. Check the example at slope minus one.</p>
-<pre class="lean"><code>theorem at_neg_one : point (-1) = (0,-1) := by norm_num [point]
+<pre class="lean"><code>theorem at_neg_one : point (-1) = (0,-1) := by norm_num [point]</code></pre>
+<h1 id="reflection-of-rational-points">9. Reflection of rational
+points</h1>
+<p>Negating the slope reflects the parametrized point across the
+horizontal axis. The first coordinate depends on the square of the
+slope, and the second changes sign.</p>
+<p>Exercise 9. Prove the reflection identity.</p>
+<p>Solution. Simplify the square of the negative parameter and move the
+sign through the numerator and denominator of the second coordinate.</p>
+<pre class="lean"><code>theorem point_neg (t : ℚ) : point (-t) = ((point t).1, -(point t).2) := by
+  apply Prod.ext &lt;;&gt; simp [point, mul_neg, neg_div]</code></pre>
+<h1 id="reflected-examples">10. Reflected examples</h1>
+<p>The negative slope minus two gives the reflection of the point
+calculated at slope two.</p>
+<p>Exercise 10. Evaluate the reflected point.</p>
+<p>Solution. Apply the reflection identity and the worked value at
+two.</p>
+<pre class="lean"><code>theorem at_neg_two : point (-2) = (-3/5,-4/5) := by
+  rw [point_neg, at_two]
+  norm_num
 
 end T13</code></pre>
 </body>

@@ -61,8 +61,17 @@ coefficient</a></li>
 limits</a></li>
 <li><a href="#limits-under-a-fixed-modulation" id="toc-limits-under-a-fixed-modulation">10. Limits under a fixed
 modulation</a></li>
-<li><a href="#scope-of-the-finite-model" id="toc-scope-of-the-finite-model">11. Scope of the finite
-model</a></li>
+<li><a href="#translation-of-a-convergent-sequence" id="toc-translation-of-a-convergent-sequence">11. Translation of a
+convergent sequence</a></li>
+<li><a href="#superposition-of-limits" id="toc-superposition-of-limits">12. Superposition of limits</a></li>
+<li><a href="#scaling-a-convergent-signal" id="toc-scaling-a-convergent-signal">13. Scaling a convergent
+signal</a></li>
+<li><a href="#modulating-before-taking-a-fourier-transform" id="toc-modulating-before-taking-a-fourier-transform">14. Modulating
+before taking a Fourier transform</a></li>
+<li><a href="#two-successive-modulations-in-the-limit" id="toc-two-successive-modulations-in-the-limit">15. Two successive
+modulations in the limit</a></li>
+<li><a href="#scope-and-further-questions" id="toc-scope-and-further-questions">16. Scope and further
+questions</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Fourier.ZMod
@@ -85,9 +94,8 @@ Convergence and Time-Frequency Analysis</h1>
 <p>Time-frequency analysis studies changes of a signal under
 translations and modulations. On a finite cyclic group these operations
 have exact algebraic identities. This draft proves the commutation law
-and the effect of modulation on Fourier coordinates.
-Infinite-dimensional convergence theorems remain open in this
-edition.</p>
+and the effect of modulation on Fourier coordinates. The limit results
+below concern a fixed finite cycle.</p>
 <h1 id="cyclic-signals">1. Cyclic signals</h1>
 <p>A signal assigns a complex value to each residue. Translating by a
 residue changes the time origin. Translation composes by addition of the
@@ -230,12 +238,77 @@ modulation frequency that varies with the sequence.</p>
     (h : ∀ x, Tendsto (fun n =&gt; f n x) atTop (𝓝 (g x))) (x : ZMod N) :
     Tendsto (fun n =&gt; modulate b (f n) x) atTop (𝓝 (modulate b g x)) := by
   exact tendsto_const_nhds.mul (h x)</code></pre>
-<h1 id="scope-of-the-finite-model">11. Scope of the finite model</h1>
-<p>The finite identities establish exact translations of Fourier
-coordinates and stability of each coefficient under pointwise limits.
-Euclidean time-frequency analysis adds windows, norms, localization and
-estimates uniform in scale. Those issues require further
-development.</p>
+<h1 id="translation-of-a-convergent-sequence">11. Translation of a
+convergent sequence</h1>
+<p>A shift selects a different coordinate of each signal. If the shift
+is fixed, the coordinatewise limit is obtained by evaluating the limit
+signal at that same coordinate. No estimate uniform in the shift is
+needed. For example, on a four-point cycle, shifting by one moves the
+value at residue zero to residue one.</p>
+<p>Exercise 11. Show that translation preserves pointwise
+convergence.</p>
+<pre class="lean"><code>theorem shift_tendsto {N : ℕ} (a : ZMod N)
+    (f : ℕ → Signal N) (g : Signal N)
+    (h : ∀ x, Tendsto (fun n =&gt; f n x) atTop (𝓝 (g x))) (x : ZMod N) :
+    Tendsto (fun n =&gt; shift a (f n) x) atTop (𝓝 (shift a g x)) := by
+  exact h (x-a)</code></pre>
+<h1 id="superposition-of-limits">12. Superposition of limits</h1>
+<p>For two convergent signals, their sum converges to the sum of their
+limits. The argument applies independently at each residue. This is
+useful when a signal is represented as a sum of components.</p>
+<p>Exercise 12. Prove the limit law for addition of signals.</p>
+<pre class="lean"><code>theorem signal_add_tendsto {N : ℕ}
+    (f h : ℕ → Signal N) (g k : Signal N)
+    (hf : ∀ x, Tendsto (fun n =&gt; f n x) atTop (𝓝 (g x)))
+    (hh : ∀ x, Tendsto (fun n =&gt; h n x) atTop (𝓝 (k x))) (x : ZMod N) :
+    Tendsto (fun n =&gt; (f n + h n) x) atTop (𝓝 ((g+k) x)) := by
+  exact (hf x).add (hh x)</code></pre>
+<h1 id="scaling-a-convergent-signal">13. Scaling a convergent
+signal</h1>
+<p>Multiplication by a fixed complex number changes the amplitude and
+phase of every sample. The limiting signal is scaled by the same number.
+A sequence of changing scalars can also be handled by the product law
+for limits.</p>
+<p>Exercise 13. Establish the fixed-scalar case.</p>
+<pre class="lean"><code>theorem signal_smul_tendsto {N : ℕ} (c : ℂ)
+    (f : ℕ → Signal N) (g : Signal N)
+    (h : ∀ x, Tendsto (fun n =&gt; f n x) atTop (𝓝 (g x))) (x : ZMod N) :
+    Tendsto (fun n =&gt; (c • f n) x) atTop (𝓝 ((c • g) x)) := by
+  exact tendsto_const_nhds.mul (h x)</code></pre>
+<h1 id="modulating-before-taking-a-fourier-transform">14. Modulating
+before taking a Fourier transform</h1>
+<p>A fixed modulation shifts the frequency at which a Fourier
+coefficient is evaluated. Combining the coefficient limit with this
+identity gives a second way to compute the limit of modulated data.</p>
+<p>Exercise 14. Identify the limit at a frequency after modulation.</p>
+<pre class="lean"><code>theorem modulated_fourier_tendsto {N : ℕ} [NeZero N]
+    (b k : ZMod N) (f : ℕ → Signal N) (g : Signal N)
+    (h : ∀ x, Tendsto (fun n =&gt; f n x) atTop (𝓝 (g x))) :
+    Tendsto (fun n =&gt; ZMod.dft (modulate b (f n)) k) atTop
+      (𝓝 (ZMod.dft (modulate b g) k)) := by
+  simpa only [fourier_modulate] using fourier_tendsto f g h (k-b)</code></pre>
+<h1 id="two-successive-modulations-in-the-limit">15. Two successive
+modulations in the limit</h1>
+<p>Two fixed modulations have the same effect as one modulation with the
+sum of the frequencies. The coefficient limit therefore samples the
+original transform at the translated frequency.</p>
+<p>Exercise 15. Derive the limit formula for two modulations.</p>
+<pre class="lean"><code>theorem twice_modulated_fourier_tendsto {N : ℕ} [NeZero N]
+    (a b k : ZMod N) (f : ℕ → Signal N) (g : Signal N)
+    (h : ∀ x, Tendsto (fun n =&gt; f n x) atTop (𝓝 (g x))) :
+    Tendsto (fun n =&gt; ZMod.dft (modulate a (modulate b (f n))) k) atTop
+      (𝓝 (ZMod.dft (modulate a (modulate b g)) k)) := by
+  simpa only [fourier_twice] using fourier_tendsto f g h (k-(a+b))</code></pre>
+<h1 id="scope-and-further-questions">16. Scope and further
+questions</h1>
+<p>The preceding chapters work on a fixed finite cycle. The proofs use
+finite sums to pass to limits. In Euclidean time-frequency analysis one
+also studies integrals, windows, localization and estimates uniform in
+scale. Such results require additional hypotheses and are outside the
+finite model established here.</p>
+<p>Exercise 16. Explain why the frequency shift in Exercise 14 is fixed
+throughout the limit. The proof uses the same coordinate k-b for every
+term of the sequence.</p>
 <pre class="lean"><code>end N37</code></pre>
 </body>
 </html>

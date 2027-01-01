@@ -9,6 +9,7 @@ set_option linter.unnecessarySeqFocus false
 set_option doc.verso true
 set_option doc.verso.suggestions false
 
+noncomputable section
 namespace T17
 
 /-!
@@ -67,7 +68,8 @@ theorem multiplicative (f g : ℕ → ℂ) (s : Finset ℕ) :
 
 theorem inverse (f : ℕ → ℂ) (s : Finset ℕ) :
     partialProduct (fun p => (f p)⁻¹) s = (partialProduct f s)⁻¹ := by
-  exact Finset.prod_inv_distrib
+  change s.prod (fun p => (f p)⁻¹) = (s.prod f)⁻¹
+  rw [Finset.prod_inv_distrib]
 
 theorem nonzero (f : ℕ → ℂ) (s : Finset ℕ)
     (h : ∀ p ∈ s, f p ≠ 0) : partialProduct f s ≠ 0 := by

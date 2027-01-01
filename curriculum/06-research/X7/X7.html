@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Topological Field Theory</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Topological Field Theory</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#topological-field-theory" id="toc-topological-field-theory">Topological Field Theory</a></li>
+<li><a href="#trace-pairing" id="toc-trace-pairing">1. Trace
+pairing</a></li>
+<li><a href="#units-and-zero" id="toc-units-and-zero">2. Units and
+zero</a></li>
+<li><a href="#nondegeneracy" id="toc-nondegeneracy">3.
+Nondegeneracy</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Algebra.Ring.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace X7</code></pre>
+<h1 id="topological-field-theory">Topological Field Theory</h1>
+<p>A study edition on trace pairings, 2026</p>
+<p>A two-dimensional oriented topological field theory is related to a
+commutative Frobenius algebra. The multiplication and trace give a
+pairing on the algebra. This edition proves the associativity and
+symmetry identities of that pairing. The categorical classification
+requires further development.</p>
+<pre class="lean"><code>variable {R S : Type*} [CommRing R] [AddCommGroup S]</code></pre>
+<h1 id="trace-pairing">1. Trace pairing</h1>
+<p>An additive functional on a commutative ring defines a pairing by
+evaluating a product. Associativity of multiplication makes the pairing
+compatible with multiplication.</p>
+<p>Exercise 1. Prove symmetry and the associativity rule.</p>
+<pre class="lean"><code>def pairing (τ : R →+ S) (a b : R) : S := τ (a*b)
+
+theorem pairing_symm (τ : R →+ S) (a b : R) :
+    pairing τ a b = pairing τ b a := by
+  unfold pairing
+  rw [mul_comm a b]
+
+theorem pairing_assoc (τ : R →+ S) (a b c : R) :
+    pairing τ (a*b) c = pairing τ a (b*c) := by
+  unfold pairing
+  rw [mul_assoc]
+
+theorem pairing_add_left (τ : R →+ S) (a b c : R) :
+    pairing τ (a+b) c = pairing τ a c + pairing τ b c := by
+  simp [pairing, add_mul]
+
+theorem pairing_add_right (τ : R →+ S) (a b c : R) :
+    pairing τ a (b+c) = pairing τ a b + pairing τ a c := by
+  simp [pairing, mul_add]</code></pre>
+<h1 id="units-and-zero">2. Units and zero</h1>
+<p>The unit identifies the trace with pairing against one. Zero pairs to
+zero with every element.</p>
+<p>Exercise 2. Verify these identities.</p>
+<pre class="lean"><code>theorem pairing_unit (τ : R →+ S) (a : R) : pairing τ 1 a = τ a := by
+  simp [pairing]
+
+theorem pairing_zero (τ : R →+ S) (a : R) : pairing τ 0 a = 0 := by
+  simp [pairing]</code></pre>
+<h1 id="nondegeneracy">3. Nondegeneracy</h1>
+<p>A pairing is nondegenerate on the left when only zero pairs to zero
+with every element. Symmetry gives the corresponding right-hand
+statement.</p>
+<p>Exercise 3. Transfer the criterion to the other side.</p>
+<pre class="lean"><code>def LeftNondegenerate (τ : R →+ S) : Prop :=
+  ∀ a, (∀ b, pairing τ a b = 0) → a = 0
+
+theorem right_nondegenerate (τ : R →+ S) (h : LeftNondegenerate τ)
+    (b : R) (hb : ∀ a, pairing τ a b = 0) : b = 0 := by
+  apply h b
+  intro a
+  rw [pairing_symm]
+  exact hb a</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>A Frobenius algebra requires an appropriate nondegenerate bilinear
+pairing over a field. The identities here describe the elementary trace
+pairing and its multiplicative laws.</p>
+<pre class="lean"><code>end X7</code></pre>
+</body>
+</html>

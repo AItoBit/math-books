@@ -1,0 +1,14 @@
+{
+  "code": "G31",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 4,
+  "sha256": {
+    "G31.lean": "d887ef37fa71155d3884adc8a6f7837a75a98e19fd838418ad02b0b1564df1c3",
+    "G31.pdf": "6dabe8f53f155e00f5eea0f7fbacafaea5c6c0a603f69011b1e6e1013d53b936",
+    "G31.epub": "fc7df7be16f850605973fa75d9b90ac0a43e8cdc08259fff71dd6b249b0f7657",
+    "G31.html": "084fc9114ac5527669c9518616b646fc75057a0d563a6b1d588b0d6888f4d6e3"
+  }
+}

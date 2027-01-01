@@ -1,0 +1,14 @@
+{
+  "code": "X2",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 9,
+  "sha256": {
+    "X2.lean": "0d612f8a7f0402ff01c0d05be3ea40e14274d2cd873b5c12921c5b0de8fc8f15",
+    "X2.pdf": "7e1b9475f23861c6c98f742653a11e5d1a20170e2f4f201c34ff916a5778ffa0",
+    "X2.epub": "67131370e2c827afa52a45c72cb80c089974d8965669e52d26eae57fee8b967c",
+    "X2.html": "482d0d7989c931712f61394b23aeb4b39ba96a28af72b2a825b358c0953e71f3"
+  }
+}

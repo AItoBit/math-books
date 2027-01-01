@@ -1,0 +1,35 @@
+Checked declarations: 33
+Source SHA256: 1ad3a9279532224d4b6ccaae31c5aab64c6b59513abae946e5f2e70ba95a51dc
+'D19.sum_append' depends on axioms: [propext]
+'D19.exercise_sum' does not depend on any axioms
+'D19.sum_map' depends on axioms: [propext]
+'D19.exercise_map' does not depend on any axioms
+'D19.sum_congr' depends on axioms: [propext]
+'D19.exercise_congr' depends on axioms: [propext]
+'D19.sum_add' depends on axioms: [propext, Quot.sound]
+'D19.exercise_add' does not depend on any axioms
+'D19.sum_constant' depends on axioms: [propext, Quot.sound]
+'D19.exercise_constant' does not depend on any axioms
+'D19.sum_zero' depends on axioms: [propext]
+'D19.sum_swap' depends on axioms: [propext, Quot.sound]
+'D19.exercise_swap' does not depend on any axioms
+'D19.incidence_swap' depends on axioms: [propext, Quot.sound]
+'D19.exercise_incidence' does not depend on any axioms
+'D19.sum_uniform' depends on axioms: [propext, Quot.sound]
+'D19.exercise_uniform' does not depend on any axioms
+'D19.replication_identity' depends on axioms: [propext, Quot.sound]
+'D19.exercise_replication' does not depend on any axioms
+'D19.sum_bound' depends on axioms: [propext, Quot.sound]
+'D19.exercise_bound' depends on axioms: [propext, Quot.sound]
+'D19.ordered_pairs_zero' does not depend on any axioms
+'D19.ordered_pairs_step' depends on axioms: [propext, Quot.sound]
+'D19.exercise_pairs' does not depend on any axioms
+'D19.pair_balance' does not depend on any axioms
+'D19.exercise_balance' does not depend on any axioms
+'D19.fano_incidence' does not depend on any axioms
+'D19.exercise_first_line' does not depend on any axioms
+'D19.fano_replication' does not depend on any axioms
+'D19.exercise_replication_zero' does not depend on any axioms
+'D19.incidence_append' depends on axioms: [propext]
+'D19.exercise_decompose' does not depend on any axioms
+'D19.obstruction' does not depend on any axioms

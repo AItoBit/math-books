@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Ergodic Ramsey Theory</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Ergodic Ramsey Theory</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#ergodic-ramsey-theory" id="toc-ergodic-ramsey-theory">Ergodic Ramsey Theory</a></li>
+<li><a href="#iterating-a-map" id="toc-iterating-a-map">1. Iterating a
+map</a></li>
+<li><a href="#concatenating-times" id="toc-concatenating-times">2.
+Concatenating times</a></li>
+<li><a href="#periodic-points" id="toc-periodic-points">3. Periodic
+points</a></li>
+<li><a href="#shifting-a-period" id="toc-shifting-a-period">4. Shifting
+a period</a></li>
+<li><a href="#arithmetic-progressions" id="toc-arithmetic-progressions">5. Arithmetic progressions</a></li>
+<li><a href="#arbitrarily-late-returns" id="toc-arbitrarily-late-returns">6. Arbitrarily late returns</a></li>
+<li><a href="#returns-to-a-set" id="toc-returns-to-a-set">7. Returns to
+a set</a></li>
+<li><a href="#multiples-of-a-period" id="toc-multiples-of-a-period">8.
+Multiples of a period</a></li>
+<li><a href="#comparing-orbit-segments" id="toc-comparing-orbit-segments">9. Comparing orbit segments</a></li>
+<li><a href="#detecting-periodicity-in-a-finite-example" id="toc-detecting-periodicity-in-a-finite-example">10. Detecting
+periodicity in a finite example</a></li>
+<li><a href="#from-equal-states-to-equal-observations" id="toc-from-equal-states-to-equal-observations">11. From equal states
+to equal observations</a></li>
+<li><a href="#scope" id="toc-scope">12. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace N43</code></pre>
+<h1 id="ergodic-ramsey-theory">Ergodic Ramsey Theory</h1>
+<p>Research study draft · 2026</p>
+<p>Dynamical systems can reveal combinatorial patterns through
+recurrence. This draft proves recurrence and arithmetic progression
+statements for a periodic orbit. General measure-preserving systems,
+multiple recurrence and the ergodic proof of Szemerédi’s theorem remain
+to be developed.</p>
+<p>The Lean 4.36.0 code uses Std. The periodic assumption is explicit.
+The results do not assert that every orbit is periodic.</p>
+<h1 id="iterating-a-map">1. Iterating a map</h1>
+<p>An orbit follows a function one step at a time. At time zero it is
+the starting point. At each successor time it applies the function to
+the previous state.</p>
+<p>Exercise 1. Starting at two and adding one three times gives
+five.</p>
+<pre class="lean"><code>def orbit {α : Type} (f : α → α) : Nat → α → α
+  | 0, x =&gt; x
+  | n + 1, x =&gt; f (orbit f n x)
+
+theorem orbit_zero {α : Type} (f : α → α) (x : α) : orbit f 0 x = x := rfl
+
+theorem orbit_step {α : Type} (f : α → α) (n : Nat) (x : α) :
+    orbit f (n + 1) x = f (orbit f n x) := rfl
+
+theorem exercise_orbit : orbit (fun n =&gt; n + 1) 3 2 = 5 := by decide</code></pre>
+<h1 id="concatenating-times">2. Concatenating times</h1>
+<p>Running for a+b steps is the same as running a steps and then b more
+steps. This allows a long orbit to be decomposed into shorter
+segments.</p>
+<p>Exercise 2. Two steps followed by three steps give five steps.</p>
+<pre class="lean"><code>theorem orbit_add {α : Type} (f : α → α) (a b : Nat) (x : α) :
+    orbit f (a + b) x = orbit f b (orbit f a x) := by
+  induction b with
+  | zero =&gt; rfl
+  | succ b ih =&gt;
+    change f (orbit f (a + b) x) = f (orbit f b (orbit f a x))
+    rw [ih]
+
+theorem exercise_concat : orbit (fun n =&gt; n + 1) (2 + 3) 2 = 7 := by decide</code></pre>
+<h1 id="periodic-points">3. Periodic points</h1>
+<p>If the orbit returns to x after p steps, each multiple of p also
+returns to x. The proof uses concatenation and induction. A positive p
+is required for a nontrivial period.</p>
+<p>Exercise 3. A two-step return implies a four-step return.</p>
+<pre class="lean"><code>def PeriodicAt {α : Type} (f : α → α) (x : α) (p : Nat) : Prop :=
+  orbit f p x = x
+
+theorem orbit_multiple {α : Type} (f : α → α) (x : α) (p k : Nat)
+    (h : PeriodicAt f x p) : orbit f (k * p) x = x := by
+  induction k with
+  | zero =&gt; simp [orbit]
+  | succ k ih =&gt;
+    rw [Nat.succ_mul, orbit_add, ih]
+    exact h
+
+theorem exercise_period : PeriodicAt (fun b : Bool =&gt; !b) false 2 := by unfold PeriodicAt; decide</code></pre>
+<h1 id="shifting-a-period">4. Shifting a period</h1>
+<p>A return at x gives the same return along the entire orbit. The two
+segments can be exchanged because both consist of iterations of the same
+map.</p>
+<p>Exercise 4. In a two-cycle, times one and three have the same
+state.</p>
+<pre class="lean"><code>theorem orbit_shift {α : Type} (f : α → α) (x : α) (p n : Nat)
+    (h : PeriodicAt f x p) : orbit f (p + n) x = orbit f n x := by
+  rw [orbit_add]
+  exact congrArg (orbit f n) h
+
+theorem exercise_shift : orbit (fun b : Bool =&gt; !b) 3 false =
+    orbit (fun b : Bool =&gt; !b) 1 false := by decide</code></pre>
+<h1 id="arithmetic-progressions">5. Arithmetic progressions</h1>
+<p>The states at times n, n+p, n+2p and so on coincide for a periodic
+orbit. Any coloring of states therefore gives the same color at these
+times.</p>
+<p>Exercise 5. In a two-cycle, times 1, 3 and 5 share a state.</p>
+<pre class="lean"><code>theorem orbit_progression {α : Type} (f : α → α) (x : α) (p n k : Nat)
+    (h : PeriodicAt f x p) : orbit f (n + k * p) x = orbit f n x := by
+  rw [Nat.add_comm n (k * p), orbit_add, orbit_multiple f x p k h]
+
+theorem color_progression {α β : Type} (f : α → α) (color : α → β)
+    (x : α) (p n k : Nat) (h : PeriodicAt f x p) :
+    color (orbit f (n + k * p) x) = color (orbit f n x) :=
+  congrArg color (orbit_progression f x p n k h)
+
+theorem exercise_progression :
+    orbit (fun b : Bool =&gt; !b) (1 + 2 * 2) false =
+      orbit (fun b : Bool =&gt; !b) 1 false := by decide</code></pre>
+<h1 id="arbitrarily-late-returns">6. Arbitrarily late returns</h1>
+<p>A positive period gives returns after any prescribed time. For a
+bound B, take B periods. Their total length is at least B.</p>
+<p>Exercise 6. A period of three gives a return at or after time
+ten.</p>
+<pre class="lean"><code>theorem late_return {α : Type} (f : α → α) (x : α) (p bound : Nat)
+    (hp : 0 &lt; p) (h : PeriodicAt f x p) :
+    ∃ n, bound ≤ n ∧ orbit f n x = x := by
+  refine ⟨bound * p, ?_, orbit_multiple f x p bound h⟩
+  calc
+    bound = bound * 1 := (Nat.mul_one _).symm
+    _ ≤ bound * p := Nat.mul_le_mul_left _ hp
+
+theorem exercise_late : ∃ n, 10 ≤ n ∧ orbit (fun b : Bool =&gt; !b) n false = false :=
+  late_return _ _ 2 10 (by decide) exercise_period</code></pre>
+<h1 id="returns-to-a-set">7. Returns to a set</h1>
+<p>If a periodic point belongs to a set, its return times also visit
+that set. This elementary implication uses equality of states and
+requires no measure structure.</p>
+<p>Exercise 7. A return to zero is a return to the singleton
+predicate.</p>
+<pre class="lean"><code>theorem return_set {α : Type} (f : α → α) (x : α) (p k : Nat)
+    (s : α → Prop) (h : PeriodicAt f x p) (hx : s x) :
+    s (orbit f (k * p) x) := by
+  rw [orbit_multiple f x p k h]
+  exact hx
+
+theorem exercise_set : (fun b : Bool =&gt; b = false)
+    (orbit (fun b : Bool =&gt; !b) (3 * 2) false) :=
+  return_set _ _ 2 3 _ exercise_period rfl</code></pre>
+<h1 id="multiples-of-a-period">8. Multiples of a period</h1>
+<p>A multiple of a period is itself a return time. This gives many
+periods for the same point. The statement includes the zero multiple,
+which corresponds to time zero.</p>
+<p>Exercise 8. Six is a return time for a two-cycle.</p>
+<pre class="lean"><code>theorem multiple_periodic {α : Type} (f : α → α) (x : α) (p k : Nat)
+    (h : PeriodicAt f x p) : PeriodicAt f x (k * p) :=
+  orbit_multiple f x p k h
+
+theorem exercise_multiple : PeriodicAt (fun b : Bool =&gt; !b) false (3 * 2) :=
+  multiple_periodic _ _ 2 3 exercise_period</code></pre>
+<h1 id="comparing-orbit-segments">9. Comparing orbit segments</h1>
+<p>If two times give the same state, advancing both times by the same
+number of steps preserves equality. The result applies to a state space
+without an ordering.</p>
+<p>Exercise 9. Equal states remain equal after four more steps.</p>
+<pre class="lean"><code>theorem advance_equal {α : Type} (f : α → α) (x : α) (a b k : Nat)
+    (h : orbit f a x = orbit f b x) : orbit f (a + k) x = orbit f (b + k) x := by
+  rw [orbit_add, orbit_add, h]
+
+theorem exercise_advance : orbit (fun b : Bool =&gt; !b) (2 + 4) false =
+    orbit (fun b : Bool =&gt; !b) (0 + 4) false := by decide</code></pre>
+<h1 id="detecting-periodicity-in-a-finite-example">10. Detecting
+periodicity in a finite example</h1>
+<p>A concrete two-state system can be checked directly. Once a return is
+established, the general lemmas give infinitely many return times
+without separate calculations.</p>
+<p>Exercise 10. The swap map returns false after two steps.</p>
+<pre class="lean"><code>theorem swap_periodic (b : Bool) : PeriodicAt (fun c : Bool =&gt; !c) b 2 := by
+  cases b &lt;;&gt; unfold PeriodicAt &lt;;&gt; decide
+
+theorem exercise_swap_many (b : Bool) (k : Nat) :
+    orbit (fun c : Bool =&gt; !c) (k * 2) b = b :=
+  orbit_multiple _ _ 2 k (swap_periodic b)</code></pre>
+<h1 id="from-equal-states-to-equal-observations">11. From equal states
+to equal observations</h1>
+<p>A color is an observation of the state. Equal states always have
+equal observations, although different states may also share a color.
+Recurrence of the state therefore implies recurrence of every fixed
+observation.</p>
+<p>Exercise 11. Any observation of a periodic point returns with it.</p>
+<pre class="lean"><code>theorem observation_return {α β : Type} (f : α → α) (g : α → β)
+    (x : α) (p k : Nat) (h : PeriodicAt f x p) :
+    g (orbit f (k * p) x) = g x :=
+  congrArg g (orbit_multiple f x p k h)
+
+theorem exercise_observation (g : Bool → Nat) (k : Nat) :
+    g (orbit (fun b : Bool =&gt; !b) (k * 2) false) = g false :=
+  observation_return _ _ _ 2 k exercise_period</code></pre>
+<h1 id="scope">12. Scope</h1>
+<p>The periodic case illustrates how recurrence produces patterns.
+General ergodic Ramsey theory replaces this special assumption with
+measure-theoretic hypotheses. A proof of multiple recurrence requires
+more than the orbit identities in this draft.</p>
+<p>Exercise 12. A periodic orbit has a return beyond every bound.</p>
+<pre class="lean"><code>theorem exercise_recurrence {α : Type} (f : α → α) (x : α) (p : Nat)
+    (hp : 0 &lt; p) (h : PeriodicAt f x p) :
+    ∀ b, ∃ n, b ≤ n ∧ orbit f n x = x :=
+  fun b =&gt; late_return f x p b hp h
+
+end N43</code></pre>
+</body>
+</html>

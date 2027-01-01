@@ -327,8 +327,12 @@ SPREADS = [
     ('9.18', '9.19', '9.20'),
     ('10.57', '10.58', '10.59'),
     ('10.60', '10.61', '10.62'),
+    ('1.1', '1.2', '1.3'),
+    ('1.4', '1.5', '1.6'),
+    ('12.11', '12.12', '12.13'),
+    ('13.8', '13.9', '13.10'),
 ]
-extra = set(['16.26j', '16.26o', '16.26q', '16.26r', '16.26u', '16.26v', '16.44'])
+extra = set(['16.26j', '16.26o', '16.26q', '16.26r', '16.26u', '16.26v', '16.44', '16.50'])
 lead, middle, last = map(set, zip(*SPREADS))
 
 
@@ -474,6 +478,23 @@ Figure 2. Both paths give the same set z.
             )
             if len(code.splitlines()) != len(d["code"].splitlines()) + 2:
                 raise ValueError("Check both print line breaks in Section 16.44")
+        if num in {"16.48", "16.49", "16.50"}:
+            from textwrap import wrap
+
+            limit = 82 if len(d["code"].splitlines()) > 21 else 76
+            lines = []
+            for line in code.splitlines():
+                if len(line) > limit:
+                    indent = len(line) - len(line.lstrip())
+                    wrapped = wrap(line.lstrip(), width=limit,
+                                   initial_indent=" " * indent,
+                                   subsequent_indent=" " * (indent + 2),
+                                   replace_whitespace=False, break_long_words=False,
+                                   break_on_hyphens=False)
+                    lines.extend(wrapped)
+                else:
+                    lines.append(line)
+            code = "\n".join(lines)
         size = r"\footnotesize" if len(d["code"].splitlines()) > 21 else r"\small"
         pages += [r"\begin{Verbatim}[fontsize=" + size + r",frame=leftline,framesep=7pt,"
                   r"rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]",

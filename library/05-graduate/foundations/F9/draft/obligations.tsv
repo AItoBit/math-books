@@ -1197,3 +1197,13 @@ section	kind	statement	declarations
 16.46	solution	The finite companion list gives an omission certificate, so the two continuations witness instability.	finite_companions_unstable
 16.47	exercise	For an arbitrary list containing the shared value, show that one missing companion makes that shared value appear.	missing_companion_first_hit
 16.47	solution	The first hit of the selected pair cannot be the missing companion and must equal the shared value.	missing_companion_first_hit
+16.48	lemma	A finite avoidance certificate restricts along inclusion of the family of blocks.	restrict_avoidance
+16.48	corollary	A shared value in the list belongs to every first-hit range when the family contains its infinitely many distinct companion pairs.	infinite_companions_are_unavoidable
+16.49	construction	The full pair family consists of two-element sets formed using distinct indices of c.	distinctIndexPairs
+16.49	theorem	If c is injective and its values occur on r, the search recovers precisely the range of c.	distinct_pairs_first_range
+16.49	proof	For an index i, the strictly later entries provide an injective list of companions whose pairs occur in the full family.	distinct_pairs_first_range
+16.49	corollary	Additional entries on r outside the range of c cannot contribute any first hit.	distinct_pairs_first_range
+16.50	exercise	Show stability under all prefix-preserving same-range continuations and prove infinitely many branching blocks.	stable_distinct_pairs
+16.50	solution	Equality of the ranges of names gives equality of the ranges of values, so both search values are given by the full pair result.	stable_distinct_pairs
+16.50	solution	The subfamily of pairs with fixed first index zero injects the natural numbers into the branching blocks.	stable_distinct_pairs
+16.50	counterexample	The distinct pair family violates the separation assumption because two different pairs share their first-index value.	stable_distinct_pairs

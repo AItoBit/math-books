@@ -1,22 +1,7 @@
-# F9 · Draft continuation through Section 16.50
+# F9 · Integration record for Sections 16.48–16.50
 
-This candidate extends the discussion of stability for overlapping families. It is not part of the rendered edition. The [Lean candidate](OverlappingPairs.lean) and [obligation ledger](overlapping-pairs.tsv) contain three sections, including one five-star exercise, and five declarations for ten identified obligations.
+The [canonical Lean manuscript](../../../../../../MathBooks/Forcing.lean), [edition audit](../../../../../../curriculum/05-graduate/F9-forcing/audit.json), and [obligation ledger](../obligations.tsv) describe the same 510-page draft. This increment adds ten obligations, five declarations and one worked exercise. It proves preservation of unavoidable occurrence along inclusion of families and computes the exact first-hit range on all distinct pairs. The exercise combines that calculation with a failure of separation.
 
-| Section | Prerequisites | Outcome |
-| --- | --- | --- |
-| 16.48 | Omission certificates in Section 16.38 and infinitely many companions in Section 16.41 | Transfer unavoidable appearance to a larger family. |
-| 16.49 | The inheritance lemma and the explicit sequence of later companions | Recover the whole list of values from first hits of all distinct pairs. |
-| 16.50 | The pair-family theorem and the name-to-value comparison in Section 10.100 | Prove stability at every prefix with infinitely many branching blocks. Exhibit the failure of separation. |
+The [standalone proof check](https://github.com/AItoBit/math-books/actions/runs/53198595540) passed. The [edition review](https://github.com/AItoBit/math-books/actions/runs/53203453031) generated the PDF, EPUB, HTML, and native Verso versions from `fa2651e`. The output ledger records 1,208 obligations and the type and axiom checks cover the 1,128 declarations recorded in the edition. Inspected the 15 selected pages, including all three new arguments, four reflowed spreads, the contents and the solution index. The selected code listings lie within the checked print margin.
 
-The example tests the need for the separation hypothesis in Section 16.26w. The separate-block result cannot be applied after separation is dropped, even if each block has exactly two elements. Before typography, compare each quantifier in the exercise with the proof. In particular the list must include every value represented by the injective sequence, and the same range of names is used throughout. The exercise shows why pointwise unavoidability does not require either a singleton block or finite control of the blocks.
-
-Reproduce the candidate's type and axiom check from the repository root with the pinned toolchain.
-
-```sh
-D=library/05-graduate/foundations/F9/draft
-lake exe cache get Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
-lake build MathBooks.Forcing
-lake env lean "$D/chapters/OverlappingPairs.lean"
-```
-
-Check the exact run on the pull request before counting these declarations as verified. If it passes, budget the new example within 510 pages and repeat the format checks. The review should then revisit the simultaneous closure assumption of Section 16.27, the whole-book inventory and the unresolved curriculum checks.
+The next authoring checkpoint concerns a concrete local roster and the related infinity sentence. The whole-book semantic and external reviews, the simultaneous closure question in Section 16.27 and the catalogue gates remain open. Reproduce the checks using the [authoring record](../README.md).

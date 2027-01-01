@@ -1125,3 +1125,8 @@ open MathBooks.Forcing
 #print axioms MathBooks.Forcing.finite_companions_avoid_iff
 #print axioms MathBooks.Forcing.finite_companions_unstable
 #print axioms MathBooks.Forcing.missing_companion_first_hit
+#print axioms MathBooks.Forcing.restrict_avoidance
+#print axioms MathBooks.Forcing.infinite_companions_are_unavoidable
+#print axioms MathBooks.Forcing.distinctIndexPairs
+#print axioms MathBooks.Forcing.distinct_pairs_first_range
+#print axioms MathBooks.Forcing.stable_distinct_pairs

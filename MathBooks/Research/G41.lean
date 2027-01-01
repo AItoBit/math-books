@@ -14,6 +14,8 @@ set_option doc.verso true
 set_option doc.verso.suggestions false
 
 set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unreachableTactic false
 
 noncomputable section
 
@@ -133,7 +135,7 @@ theorem energy_deriv (j v : ℝ → ℝ) (k r : ℝ)
     (hv : HasDerivAt v (-k*j r) r) :
     HasDerivAt (fun x => energy k (j x) (v x)) 0 r := by
   have hd := (hv.pow 2).add ((hj.pow 2).const_mul k)
-  convert hd using 1 <;> simp [energy] <;> ring
+  convert hd using 1 <;> first | (funext x; rfl) | (simp [energy] <;> ring)
 
 /-!
 # 7. Positive energy bounds
@@ -191,7 +193,7 @@ theorem wronskian_deriv (j v p w : ℝ → ℝ) (k l r : ℝ)
     HasDerivAt (fun x => wronskian (j x) (v x) (p x) (w x))
       ((k-l)*j r*p r) r := by
   have hd := (hj.mul hw).sub (hv.mul hp)
-  convert hd using 1 <;> simp [wronskian] <;> ring
+  convert hd using 1 <;> first | (funext x; rfl) | (simp [wronskian] <;> ring)
 
 theorem equal_curvature_wronskian (j v p w : ℝ → ℝ) (k r : ℝ)
     (hj : HasDerivAt j (v r) r)
@@ -255,7 +257,7 @@ theorem model_deriv (k r : ℝ) (hk : 0 < k) :
   have hs : Real.sqrt k ≠ 0 := ne_of_gt (Real.sqrt_pos.2 hk)
   have hd := ((Real.hasDerivAt_sin (Real.sqrt k*r)).comp r
     ((hasDerivAt_id r).const_mul (Real.sqrt k))).div_const (Real.sqrt k)
-  convert hd using 1 <;> simp [model, hs]
+  convert hd using 1 <;> first | (funext x; rfl) | (simp [model, hs])
 
 theorem model_initial (k : ℝ) (hk : 0 < k) :
     HasDerivAt (model k) 1 0 := by

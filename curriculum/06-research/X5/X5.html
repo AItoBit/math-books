@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Mirror Symmetry</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Mirror Symmetry</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#mirror-symmetry" id="toc-mirror-symmetry">Mirror
+Symmetry</a></li>
+<li><a href="#reflection-of-indices" id="toc-reflection-of-indices">1.
+Reflection of indices</a></li>
+<li><a href="#reflected-arrays" id="toc-reflected-arrays">2. Reflected
+arrays</a></li>
+<li><a href="#total-degrees" id="toc-total-degrees">3. Total
+degrees</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Algebra.Group.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace X5</code></pre>
+<h1 id="mirror-symmetry">Mirror Symmetry</h1>
+<p>A study edition on reflected bidegrees, 2026</p>
+<p>Mirror symmetry relates geometric invariants of different spaces. For
+Calabi–Yau varieties, a familiar numerical prediction exchanges certain
+Hodge numbers by reflecting one degree. This edition studies the index
+reflection. The construction of mirror varieties requires further
+geometry.</p>
+<h1 id="reflection-of-indices">1. Reflection of indices</h1>
+<p>Reflect the first index about the dimension n. Applying the
+reflection twice restores the original index.</p>
+<p>Exercise 1. Prove involutivity.</p>
+<pre class="lean"><code>def reflect (n p : ℤ) : ℤ := n-p
+
+theorem reflect_twice (n p : ℤ) : reflect n (reflect n p) = p := by
+  unfold reflect
+  ring
+
+theorem reflect_injective (n : ℤ) : Function.Injective (reflect n) := by
+  intro p q h
+  have he := congrArg (reflect n) h
+  simpa only [reflect_twice] using he
+
+theorem reflect_bounds {n p : ℤ} (h₁ : 0 ≤ p) (h₂ : p ≤ n) :
+    0 ≤ reflect n p ∧ reflect n p ≤ n := by
+  unfold reflect
+  omega</code></pre>
+<h1 id="reflected-arrays">2. Reflected arrays</h1>
+<p>An array of numbers can be reflected in its first index. This
+operation is itself an involution on arrays.</p>
+<p>Exercise 2. Recover the original array.</p>
+<pre class="lean"><code>def mirror (n : ℤ) (h : ℤ → ℤ → ℕ) : ℤ → ℤ → ℕ :=
+  fun p q =&gt; h (reflect n p) q
+
+theorem mirror_twice (n : ℤ) (h : ℤ → ℤ → ℕ) :
+    mirror n (mirror n h) = h := by
+  funext p q
+  exact congrArg (fun t =&gt; h t q) (reflect_twice n p)
+
+theorem mirror_value (n : ℤ) (h : ℤ → ℤ → ℕ) (p q : ℤ) :
+    mirror n h p q = h (n-p) q := rfl
+
+theorem mirror_middle (n p : ℤ) (h : ℤ → ℤ → ℕ) (q : ℤ)
+    (hp : 2*p=n) : mirror n h p q = h p q := by
+  have he : n-p=p := by omega
+  exact congrArg (fun t =&gt; h t q) he</code></pre>
+<h1 id="total-degrees">3. Total degrees</h1>
+<p>Reflection changes the total degree by n minus twice the first index.
+It exchanges the two endpoints of a row.</p>
+<p>Exercise 3. Verify both statements.</p>
+<pre class="lean"><code>theorem degree_reflected (n p q : ℤ) :
+    reflect n p + q = (p+q) + (n-2*p) := by
+  unfold reflect
+  ring
+
+theorem reflect_endpoints (n : ℤ) : reflect n 0 = n ∧ reflect n n = 0 := by
+  simp [reflect]</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>These index identities express the numerical reflection. Mirror
+symmetry involves far more than a reflected array, including geometric
+and categorical equivalences.</p>
+<pre class="lean"><code>end X5</code></pre>
+</body>
+</html>

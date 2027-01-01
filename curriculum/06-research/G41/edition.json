@@ -2,13 +2,13 @@
   "code": "G41",
   "status": "draft",
   "target_pdf_pages": 450,
-  "pdf_pages": 16,
-  "chapters": 14,
-  "checked_declarations": 28,
+  "pdf_pages": 18,
+  "chapters": 16,
+  "checked_declarations": 30,
   "sha256": {
-    "G41.lean": "6530983d9f78d2829f280b011c1f7e310b5038f2916b6fc1f01744fd741b86d2",
-    "G41.pdf": "fa1f0ccdaeaa169cdfdf6d1fb57e99fc0e4ab4a19422bb09ab05f7a0d0ac8e5f",
-    "G41.epub": "609ac98cc653a7eeaa459ae4823ad967e0b13b3710b43943dcb8285063534442",
-    "G41.html": "64307ca18c5c23d07bc78aaa4a08e21d9350a98e3566de8fc5d145e59e0bde69"
+    "G41.lean": "29cbb1393865de0f4e72087f251fa7bba32437c351d894bc074d542563b5f270",
+    "G41.pdf": "a967be77dee9c88795492cf05ce3fef1596cfbacde3d3780c9c9dfc8b259538a",
+    "G41.epub": "31a45b7000fca7f9a378adc952e6ce7303d1d10978f1a8c0a7c3e8f72a1a07fd",
+    "G41.html": "5ac010ced54d6ae5491aec7b8f99a526863e053c94197a169c43633898aa76c3"
   }
 }

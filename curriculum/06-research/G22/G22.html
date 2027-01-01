@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Birational Geometry</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Birational Geometry</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#birational-geometry" id="toc-birational-geometry">Birational Geometry</a></li>
+<li><a href="#rational-transformations" id="toc-rational-transformations">1. Rational transformations</a></li>
+<li><a href="#domain-conditions" id="toc-domain-conditions">2. Domain
+conditions</a></li>
+<li><a href="#injectivity-and-surjectivity-on-the-open-domains" id="toc-injectivity-and-surjectivity-on-the-open-domains">3. Injectivity
+and surjectivity on the open domains</a></li>
+<li><a href="#composition" id="toc-composition">4. Composition</a></li>
+<li><a href="#scope" id="toc-scope">5. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Algebra.Field.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace G22</code></pre>
+<h1 id="birational-geometry">Birational Geometry</h1>
+<p>A study edition on rational transformations of the line, 2026</p>
+<p>Birational maps admit rational inverses on suitable open sets. On the
+affine line, inversion followed by scaling and translation gives an
+elementary example. This edition proves the inverse identities on the
+domains where the denominators are nonzero.</p>
+<pre class="lean"><code>variable {K : Type*} [Field K]</code></pre>
+<h1 id="rational-transformations">1. Rational transformations</h1>
+<p>For nonzero a, the function a divided by x, then translated by b, is
+defined geometrically away from zero. Lean’s field division is total, so
+the hypotheses in the inverse formulas make the geometric domain
+explicit.</p>
+<p>Exercise 1. Recover x from its image.</p>
+<pre class="lean"><code>def transform (a b x : K) : K := a / x + b
+
+def recover (a b y : K) : K := a / (y - b)
+
+theorem recover_transform {a b x : K} (ha : a ≠ 0) (hx : x ≠ 0) :
+    recover a b (transform a b x) = x := by
+  unfold recover transform
+  have he : a / x + b - b = a / x := by ring
+  rw [he]
+  field_simp [ha, hx]
+
+theorem transform_recover {a b y : K} (ha : a ≠ 0)
+    (hy : y - b ≠ 0) : transform a b (recover a b y) = y := by
+  unfold transform recover
+  have he : a / (a / (y - b)) = y - b := by
+    field_simp [ha, hy]
+  rw [he]
+  ring</code></pre>
+<h1 id="domain-conditions">2. Domain conditions</h1>
+<p>The image of a nonzero coordinate avoids the translated origin.
+Conversely, recovering a point different from that origin yields a
+nonzero coordinate.</p>
+<p>Exercise 2. Establish both nonvanishing statements.</p>
+<pre class="lean"><code>theorem transform_avoids {a b x : K} (ha : a ≠ 0) (hx : x ≠ 0) :
+    transform a b x - b ≠ 0 := by
+  have he : transform a b x - b = a / x := by
+    unfold transform
+    ring
+  rw [he]
+  exact div_ne_zero ha hx
+
+theorem recover_nonzero {a b y : K} (ha : a ≠ 0) (hy : y - b ≠ 0) :
+    recover a b y ≠ 0 :=
+  div_ne_zero ha hy</code></pre>
+<h1 id="injectivity-and-surjectivity-on-the-open-domains">3. Injectivity
+and surjectivity on the open domains</h1>
+<p>Equal images of two nonzero coordinates give equal coordinates by
+applying the recovery map. Every point away from b has a preimage
+supplied by that map.</p>
+<p>Exercise 3. Prove the two assertions.</p>
+<pre class="lean"><code>theorem transform_injective {a b x z : K} (ha : a ≠ 0)
+    (hx : x ≠ 0) (hz : z ≠ 0)
+    (he : transform a b x = transform a b z) : x = z := by
+  have h := congrArg (recover a b) he
+  rw [recover_transform ha hx, recover_transform ha hz] at h
+  exact h
+
+theorem transform_hits {a b y : K} (ha : a ≠ 0) (hy : y - b ≠ 0) :
+    ∃ x : K, x ≠ 0 ∧ transform a b x = y :=
+  ⟨recover a b y, recover_nonzero ha hy, transform_recover ha hy⟩</code></pre>
+<h1 id="composition">4. Composition</h1>
+<p>Two such transformations need not have the same form after
+composition. Their inverse identities still compose on any domain where
+the intermediate conditions hold.</p>
+<p>Exercise 4. State the composed recovery identity.</p>
+<pre class="lean"><code>theorem recover_twice {a b c d x : K} (ha : a ≠ 0) (hc : c ≠ 0)
+    (hx : x ≠ 0) (hy : transform a b x ≠ 0) :
+    recover a b (recover c d (transform c d (transform a b x))) = x := by
+  rw [recover_transform hc hy, recover_transform ha hx]</code></pre>
+<h1 id="scope">5. Scope</h1>
+<p>This example exhibits rational inverse formulas on open subsets of
+the affine line. General birational maps require the language of
+varieties and rational maps.</p>
+<pre class="lean"><code>end G22</code></pre>
+</body>
+</html>

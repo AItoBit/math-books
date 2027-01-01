@@ -44,3 +44,4 @@ Source SHA256: d749a84b4fb8a4a240a88c8c1f2d2a55f47369adea915692f5e5a994b7b4e758
 'N37.stft_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.two_point_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.alternating_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.stft_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

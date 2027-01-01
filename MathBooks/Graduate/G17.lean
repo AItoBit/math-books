@@ -100,4 +100,64 @@ theorem exercise_zero_distance (f : A → G) (g h : G)
   have he : g⁻¹*h = 1 := length_eq_zero f hr hz
   exact (inv_mul_eq_one.mp he)
 
+
+/-!
+## Reversing words
+
+Suppose each letter has an inverse letter. The inverse word reverses
+the order of the letters and replaces each by its inverse. This is
+the missing symmetry argument for the word distance.
+-/
+
+def inverseWord (inv : A → A) : List A → List A
+  | [] => []
+  | a :: w => inverseWord inv w ++ [inv a]
+
+theorem inverseWord_length (inv : A → A) (w : List A) :
+    (inverseWord inv w).length = w.length := by
+  induction w with
+  | nil => rfl
+  | cons a w ih => simp [inverseWord, ih]
+
+theorem value_cons (f : A → G) (a : A) (w : List A) :
+    value f (a :: w) = f a * value f w := by
+  simp [value]
+
+theorem value_inverseWord (f : A → G) (inv : A → A)
+    (hi : ∀ a, f (inv a) = (f a)⁻¹) (w : List A) :
+    value f (inverseWord inv w) = (value f w)⁻¹ := by
+  induction w with
+  | nil => simp [inverseWord, value]
+  | cons a w ih =>
+    rw [inverseWord, value_append, ih, value_cons f a w, mul_inv_rev]
+    simp [value, hi]
+
+theorem represented_inverse (f : A → G) (inv : A → A)
+    (hi : ∀ a, f (inv a) = (f a)⁻¹) {g : G}
+    (hg : Represented f g) : Represented f g⁻¹ := by
+  obtain ⟨w, hw⟩ := hg
+  exact ⟨inverseWord inv w, by rw [value_inverseWord f inv hi, hw]⟩
+
+theorem length_inverse_le (f : A → G) (inv : A → A)
+    (hi : ∀ a, f (inv a) = (f a)⁻¹) {g : G}
+    (hg : Represented f g) : wordLength f g⁻¹ ≤ wordLength f g := by
+  obtain ⟨w, hw, hv⟩ := shortest_word f hg
+  have h := length_le_word f (inverseWord inv w)
+  rw [value_inverseWord f inv hi, hv, inverseWord_length, hw] at h
+  exact h
+
+theorem length_inverse (f : A → G) (inv : A → A)
+    (hi : ∀ a, f (inv a) = (f a)⁻¹) {g : G}
+    (hg : Represented f g) : wordLength f g⁻¹ = wordLength f g := by
+  apply le_antisymm (length_inverse_le f inv hi hg)
+  simpa using (length_inverse_le f inv hi (represented_inverse f inv hi hg))
+
+theorem distance_symm (f : A → G) (inv : A → A)
+    (hi : ∀ a, f (inv a) = (f a)⁻¹) (g h : G)
+    (hh : Represented f (g⁻¹*h)) :
+    distance f g h = distance f h g := by
+  have he : (g⁻¹*h)⁻¹ = h⁻¹*g := by simp
+  unfold distance
+  rw [← he, length_inverse f inv hi hh]
+
 end MathBooks.Graduate.G17

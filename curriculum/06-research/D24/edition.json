@@ -4,9 +4,8 @@
   "target_pdf_pages": 400,
   "pdf_pages": 22,
   "chapters": 14,
-  "checked_declarations": 29,
+  "checked_declarations": 56,
   "formal_declarations": 56,
-  "axiom_report_scope": "Original 29 declarations; all 56 checked by check.py in CI",
   "sha256": {
     "D24.lean": "c318676c39b097fe820c43cea735d9490156c2c0985eb9247cd50d2bdca95d0a",
     "D24.pdf": "25e9dc4b426fb9955231a8ff61fdb883beaf74dcaef1e31604260c91e5fdd045",

@@ -188,6 +188,15 @@ and soundness</a></li>
 Classical connectives</a></li>
 <li><a href="#adding-assumptions" id="toc-adding-assumptions">4. Adding
 assumptions</a></li>
+<li><a href="#evaluating-formulas-by-computation"
+id="toc-evaluating-formulas-by-computation">5. Evaluating formulas by
+computation</a></li>
+<li><a href="#first-order-formulas-and-assignments"
+id="toc-first-order-formulas-and-assignments">6. First-order formulas
+and assignments</a></li>
+<li><a href="#satisfaction-under-a-change-of-structure"
+id="toc-satisfaction-under-a-change-of-structure">7. Satisfaction under
+a change of structure</a></li>
 <li><a href="#scope-and-further-study"
 id="toc-scope-and-further-study">Scope and further study</a></li>
 <li><a href="#repository-material"
@@ -355,12 +364,142 @@ replacement.</p>
     cases hq with
     | inl hq =&gt; exact Or.inl (h q hq)
     | inr hq =&gt; exact Or.inr hq
-  | elim _ _ ih₁ ih₂ =&gt; exact .elim (ih₁ h) (ih₂ h)
+  | elim _ _ ih₁ ih₂ =&gt; exact .elim (ih₁ h) (ih₂ h)</code></pre>
+<h2 id="evaluating-formulas-by-computation">5. Evaluating formulas by
+computation</h2>
+<p>A Boolean valuation gives each atom the value true or false. To
+evaluate an implication, return the disjunction of the negated
+antecedent and the consequent. This implements the truth table in which
+an implication fails exactly when its antecedent is true and its
+consequent is false.</p>
+<p><strong>Theorem 5.1.</strong> A computed truth value is true exactly
+when propositional evaluation holds under the corresponding decidable
+valuation. Induct on the syntax. In the implication case, use the two
+induction hypotheses and examine the Boolean values of the immediate
+subformulas.</p>
+<p><strong>Exercise 5.2.</strong> Check the converse of the implication
+from atom zero to atom one. Give atom one the value true and atom zero
+the value false. The implication from atom one to atom zero fails under
+that valuation.</p>
+<pre class="lean"><code>def compute (v : Nat → Bool) : Form → Bool
+  | .atom n =&gt; v n
+  | .bot =&gt; false
+  | .imp p q =&gt; !compute v p || compute v q
+
+theorem compute_correct (v : Nat → Bool) (p : Form) :
+    compute v p = true ↔ eval (fun n =&gt; v n = true) p := by
+  induction p with
+  | atom n =&gt; rfl
+  | bot =&gt; simp [compute, eval]
+  | imp p q ihp ihq =&gt;
+    simp only [compute, eval, ← ihp, ← ihq]
+    cases compute v p &lt;;&gt; cases compute v q &lt;;&gt; decide
+
+theorem converse_countervaluation :
+    compute (fun n =&gt; n == 1) (.imp (.atom 1) (.atom 0)) = false := rfl</code></pre>
+<h2 id="first-order-formulas-and-assignments">6. First-order formulas
+and assignments</h2>
+<p>Fix a language with equality and one binary relation E. A structure
+consists of a carrier and an interpretation of E on that carrier. A
+variable is a position in an assignment tuple. A formula with n free
+positions can compare two positions, test an edge between them, combine
+formulas by implication, or quantify over one new position. Bottom is
+false under every assignment.</p>
+<p>For an existential formula, put a proposed witness at position zero
+and shift the old assignment by one position. The existential holds
+precisely when some witness gives a true body. In the example of a
+directed graph, the formula “the selected vertex has an outgoing edge”
+uses position one for the original vertex and position zero for the
+witness.</p>
+<p><strong>Exercise 6.1.</strong> Read the resulting satisfaction
+statement aloud. It says that there exists a vertex y with an edge from
+the selected vertex to y. Lean checks the translation by unfolding both
+definitions.</p>
+<pre class="lean"><code>structure Structure where
+  Carrier : Type
+  edge : Carrier → Carrier → Prop
+
+inductive First : Nat → Type where
+  | eq {n} : Fin n → Fin n → First n
+  | edge {n} : Fin n → Fin n → First n
+  | bot {n} : First n
+  | imp {n} : First n → First n → First n
+  | ex {n} : First (n + 1) → First n
+
+def assign {A : Type} {n : Nat} (x : A) (s : Fin n → A) : Fin (n + 1) → A :=
+  Fin.cases x s
+
+def satisfies (M : Structure) : {n : Nat} → (Fin n → M.Carrier) → First n → Prop
+  | _, s, .eq i j =&gt; s i = s j
+  | _, s, .edge i j =&gt; M.edge (s i) (s j)
+  | _, _, .bot =&gt; False
+  | _, s, .imp p q =&gt; satisfies M s p → satisfies M s q
+  | _, s, .ex p =&gt; ∃ a : M.Carrier, satisfies M (assign a s) p
+
+def hasSuccessor : First 1 :=
+  .ex (.edge (Fin.succ 0) 0)
+
+theorem hasSuccessor_meaning (M : Structure) (a : M.Carrier) :
+    satisfies M (fun _ =&gt; a) hasSuccessor ↔ ∃ b, M.edge a b := Iff.rfl</code></pre>
+<h2 id="satisfaction-under-a-change-of-structure">7. Satisfaction under
+a change of structure</h2>
+<p>An isomorphism of relational structures is a bijection preserving and
+reflecting the edge relation. Applying it to the entries of an
+assignment transports satisfaction of every formula. For equality use
+injectivity. For an edge test use preservation and reflection. In the
+implication case use the equivalence for each immediate subformula. In
+the existential case transport a witness forward by the bijection and
+pull it back using surjectivity.</p>
+<p><strong>Exercise 7.1.</strong> Show that the property of having a
+successor is preserved and reflected by a graph isomorphism. Apply the
+structural theorem to the one-variable formula from the preceding
+section, then unfold its satisfaction relation.</p>
+<pre class="lean"><code>structure RelIso (M N : Structure) where
+  map : M.Carrier → N.Carrier
+  injective : Function.Injective map
+  surjective : Function.Surjective map
+  edge_iff : ∀ a b, M.edge a b ↔ N.edge (map a) (map b)
+
+theorem assign_map {A B : Type} {n : Nat} (f : A → B) (a : A) (s : Fin n → A) :
+    assign (f a) (fun i =&gt; f (s i)) = fun i =&gt; f (assign a s i) := by
+  funext i
+  exact Fin.cases rfl (fun _ =&gt; rfl) i
+
+theorem satisfaction_iso {M N : Structure} (e : RelIso M N)
+    {n : Nat} (p : First n) (s : Fin n → M.Carrier) :
+    satisfies M s p ↔ satisfies N (fun i =&gt; e.map (s i)) p := by
+  induction p with
+  | eq i j =&gt;
+    exact ⟨congrArg e.map, fun h =&gt; e.injective h⟩
+  | edge i j =&gt; exact e.edge_iff (s i) (s j)
+  | bot =&gt; exact Iff.rfl
+  | imp p q ihp ihq =&gt;
+    exact ⟨fun h hp =&gt; (ihq s).mp (h ((ihp s).mpr hp)),
+      fun h hp =&gt; (ihq s).mpr (h ((ihp s).mp hp))⟩
+  | ex p ih =&gt;
+    constructor
+    · rintro ⟨a, ha⟩
+      refine ⟨e.map a, ?_⟩
+      rw [assign_map]
+      exact (ih (assign a s)).mp ha
+    · rintro ⟨b, hb⟩
+      obtain ⟨a, rfl⟩ := e.surjective b
+      rw [assign_map] at hb
+      exact ⟨a, (ih (assign a s)).mpr hb⟩
+
+theorem successor_iso {M N : Structure} (e : RelIso M N) (a : M.Carrier) :
+    (∃ b, M.edge a b) ↔ ∃ b, N.edge (e.map a) b := by
+  exact (hasSuccessor_meaning M a).symm.trans
+    ((satisfaction_iso e hasSuccessor (fun _ =&gt; a)).trans
+      (hasSuccessor_meaning N (e.map a)))
+
 end EditionF2</code></pre>
 <h2 id="scope-and-further-study">Scope and further study</h2>
-<p>The formal calculus is the implication and bottom fragment. The full
-first-order completeness, compactness and incompleteness theorems are
-outside this edition.</p>
+<p>The natural deduction rules cover the implication and bottom
+fragment. The first-order development covers satisfaction and
+isomorphism invariance for a language with equality and a binary
+relation. The full first-order completeness, compactness and
+incompleteness theorems are outside this edition.</p>
 <p>For the reference text, see the attached Math 3.0 volume identified
 on the title page. The Lean source is the authoritative checked text for
 this edition.</p>

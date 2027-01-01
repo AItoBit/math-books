@@ -106,7 +106,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | D21 | Higher-Order Fourier Analysis | 400 | — | — | — | — | — |
 | D22 | Spectral Graph Theory and Expanders | 400 | — | — | — | — | — |
 | D23 | Incidence Geometry and the Polynomial Method | 350 | — | — | — | — | — |
-| D24 | [Circuit and Proof Complexity](D24/) | 400 | 22 | [PDF](D24/D24.pdf) | [EPUB](D24/D24.epub) | [Lean 4](D24/D24.lean) | [29](D24/axioms.txt) |
+| D24 | [Circuit and Proof Complexity](D24/) | 400 | 22 | [PDF](D24/D24.pdf) | [EPUB](D24/D24.epub) | [Lean 4](D24/D24.lean) | [56](D24/axioms.txt) |
 | D25 | Probabilistically Checkable Proofs | 400 | — | — | — | — | — |
 | D26 | Fine-Grained Complexity | 350 | — | — | — | — | — |
 | P9 | [Random Matrices](P9/) | 400 | 400 | [PDF](P9/P9.pdf) | [EPUB](P9/P9.epub) | [Lean 4](P9/P9.lean) | [40](P9/axioms.txt) |

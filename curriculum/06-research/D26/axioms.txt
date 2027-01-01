@@ -1,0 +1,61 @@
+Checked declarations: 59
+Source SHA256: ad7d8a1ffd4f8cbdd22634eb44f9847adce6f919d109222c844c256ad961279e
+'D26.pairs_zero' does not depend on any axioms
+'D26.pairs_step' does not depend on any axioms
+'D26.twice_pairs' depends on axioms: [propext, Quot.sound]
+'D26.exercise_pairs' does not depend on any axioms
+'D26.total_append' depends on axioms: [propext]
+'D26.total_bound' depends on axioms: [propext, Quot.sound]
+'D26.exercise_overhead' does not depend on any axioms
+'D26.power_transfer' depends on axioms: [propext]
+'D26.exercise_power' depends on axioms: [propext]
+'D26.dot_nil_left' depends on axioms: [propext]
+'D26.dot_nil_right' depends on axioms: [propext]
+'D26.dot_comm' depends on axioms: [propext]
+'D26.dot_cons_zero' depends on axioms: [propext]
+'D26.dot_cons_one' depends on axioms: [propext]
+'D26.exercise_orthogonal' depends on axioms: [propext]
+'D26.exercise_overlap' depends on axioms: [propext]
+'D26.cross_length' depends on axioms: [propext, Quot.sound]
+'D26.search_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D26.exercise_cross' does not depend on any axioms
+'D26.relax_le_direct' depends on axioms: [propext]
+'D26.relax_le_via' depends on axioms: [propext]
+'D26.relax_eq_direct' does not depend on any axioms
+'D26.relax_eq_via' depends on axioms: [propext]
+'D26.relax_greatest' depends on axioms: [propext]
+'D26.exercise_relax' does not depend on any axioms
+'D26.pivot_decreases' depends on axioms: [propext]
+'D26.pivot_fixed' does not depend on any axioms
+'D26.pivots_decrease' depends on axioms: [propext]
+'D26.relax_route' depends on axioms: [propext, Quot.sound]
+'D26.exercise_route' does not depend on any axioms
+'D26.compose_answer' does not depend on any axioms
+'D26.exercise_size' depends on axioms: [propext]
+'D26.transfer_obstruction' does not depend on any axioms
+'D26.exercise_contradiction' does not depend on any axioms
+'D26.dot_append' depends on axioms: [propext]
+'D26.exercise_split' depends on axioms: [propext]
+'D26.orthogonal_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D26.clause_covered' depends on axioms: [propext]
+'D26.clause_uncovered' depends on axioms: [propext]
+'D26.exercise_clause' depends on axioms: [propext]
+'D26.assignments_count' depends on axioms: [propext, Quot.sound]
+'D26.assignment_length' depends on axioms: [propext, Quot.sound]
+'D26.exercise_assignments' does not depend on any axioms
+'D26.assignment_complete' depends on axioms: [propext, Quot.sound]
+'D26.exercise_complete' depends on axioms: [propext]
+'D26.split_count' depends on axioms: [propext, Quot.sound]
+'D26.exercise_split_count' depends on axioms: [propext, Quot.sound]
+'D26.search_cost_bound' depends on axioms: [propext, Quot.sound]
+'D26.search_cost_all_false' depends on axioms: [propext]
+'D26.exercise_stop' does not depend on any axioms
+'D26.transcript_agree' depends on axioms: [propext]
+'D26.exercise_transcript' depends on axioms: [propext]
+'D26.search_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D26.search_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D26.exercise_empty_search' depends on axioms: [propext]
+'D26.chain_size' depends on axioms: [propext]
+'D26.exercise_chain' depends on axioms: [propext]
+'D26.transfer_improvements' does not depend on any axioms
+'D26.exercise_transfer' does not depend on any axioms

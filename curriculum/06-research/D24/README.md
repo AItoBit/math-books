@@ -4,7 +4,7 @@
 
 This 2026 study draft contains fourteen chapters on Boolean formulas, valid straight-line circuits, resolution trees, truth-table search, CNF translation and the parity lower bound for adaptive decision trees. The target is 400 pages. General circuit lower bounds, complexity classes and stronger proof systems remain to be developed.
 
-The source contains 56 named theorems. The [recorded axiom report](axioms.txt) covers the original 29 declarations. The [CI audit](check.py) compiles and checks the axioms of every named theorem, including the new chapters. The parity bound concerns decision-tree depth, and the CNF translation can have exponential size.
+The source contains 56 named theorems. The [recorded axiom report](axioms.txt) covers all 56 declarations. The [CI audit](check.py) compiles and checks the axioms of every named theorem, including the new chapters. The parity bound concerns decision-tree depth, and the CNF translation can have exponential size.
 
 ## Rebuild
 

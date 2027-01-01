@@ -1,0 +1,14 @@
+{
+  "code": "D26",
+  "status": "draft",
+  "target_pdf_pages": 350,
+  "pdf_pages": 22,
+  "chapters": 20,
+  "checked_declarations": 59,
+  "sha256": {
+    "D26.lean": "ad7d8a1ffd4f8cbdd22634eb44f9847adce6f919d109222c844c256ad961279e",
+    "D26.pdf": "bc03c765dbbdacbb0abfc0dd1f83858312e910a29ba8b9831b09a4d4fe66b439",
+    "D26.epub": "b4330a92fa16a004f680c5d39863f09bbad6d6b8b1864fdb8c3a891c0df9515b",
+    "D26.html": "54f0e74cae426fe9c1acf5132fb2a5270aa68a51c93f18b88d56b70e374a5b43"
+  }
+}

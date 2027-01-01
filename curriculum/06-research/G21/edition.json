@@ -1,0 +1,14 @@
+{
+  "code": "G21",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 6,
+  "sha256": {
+    "G21.lean": "ff1f125529cfb9c7bbf0df967065cb9e5924c393ccc9f4253072236a79cb590c",
+    "G21.pdf": "8f813d0ec32553cba42cdca194c362116b3e453f6c6d3d78681918c8a6ff3484",
+    "G21.epub": "c858a402e5b25450ac46236335713a1ed74088608ff5424b894ebcf00dc6c977",
+    "G21.html": "e6cf977321bbd7fd1bd26fc9adb2633adf70635da0e845c8c8118520c3745a63"
+  }
+}

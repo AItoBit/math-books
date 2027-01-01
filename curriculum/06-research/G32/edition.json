@@ -1,0 +1,14 @@
+{
+  "code": "G32",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 8,
+  "sha256": {
+    "G32.lean": "a8008ba7dedaae993fa6e8fdc41bef5a705ac0a26f7a078ddcaca8567acfc652",
+    "G32.pdf": "7bd8becfd1519fa97fb9ef90e3ea5a9d5022f2988380edfc01d0e609d8d5e5b2",
+    "G32.epub": "3da30b1500d44a99ee081ba0f4238ff0978e5a6e7481164bca81f6035e9e2d6e",
+    "G32.html": "17b4f3f504070081c22dd8c1e040f9931161b363cf3ec53d6588bb24b8f36836"
+  }
+}

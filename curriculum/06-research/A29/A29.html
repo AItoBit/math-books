@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Noncommutative Projective Geometry</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Noncommutative Projective Geometry</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#noncommutative-projective-geometry" id="toc-noncommutative-projective-geometry">Noncommutative Projective
+Geometry</a></li>
+<li><a href="#degree-rules" id="toc-degree-rules">1. Degree
+rules</a></li>
+<li><a href="#words" id="toc-words">2. Words</a></li>
+<li><a href="#scope" id="toc-scope">3. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Algebra.Ring.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace A29</code></pre>
+<h1 id="noncommutative-projective-geometry">Noncommutative Projective
+Geometry</h1>
+<p>A study edition on homogeneous degrees, 2026</p>
+<p>A graded ring organizes elements by degree. Products of homogeneous
+elements add degrees, even when the ring is noncommutative. This edition
+studies the multiplicative part of a grading. Quotient categories and
+noncommutative projective schemes require further development.</p>
+<pre class="lean"><code>variable {R : Type*} [Ring R]</code></pre>
+<h1 id="degree-rules">1. Degree rules</h1>
+<p>We record the degree rules used in products and powers. A full
+grading also includes an additive decomposition.</p>
+<p>Exercise 1. Prove the degree of a power.</p>
+<pre class="lean"><code>structure Degrees (R : Type*) [Ring R] where
+  homogeneous : ℕ → R → Prop
+  one : homogeneous 0 1
+  product : ∀ {i j x y}, homogeneous i x → homogeneous j y →
+    homogeneous (i+j) (x*y)
+
+theorem power_degree (D : Degrees R) {n : ℕ} {x : R}
+    (hx : D.homogeneous n x) (m : ℕ) :
+    D.homogeneous (n*m) (x^m) := by
+  induction m with
+  | zero =&gt; simpa using D.one
+  | succ m ih =&gt;
+    rw [pow_succ, Nat.mul_succ]
+    exact D.product ih hx
+
+theorem product_power_degree (D : Degrees R) {i j : ℕ} {x y : R}
+    (hx : D.homogeneous i x) (hy : D.homogeneous j y) (m n : ℕ) :
+    D.homogeneous (i*m+j*n) (x^m*y^n) :=
+  D.product (power_degree D hx m) (power_degree D hy n)</code></pre>
+<h1 id="words">2. Words</h1>
+<p>The order of factors matters in a noncommutative ring. A list of
+homogeneous elements has degree given by the sum of its assigned
+degrees.</p>
+<p>Exercise 2. Verify the rule for concatenating words.</p>
+<pre class="lean"><code>def word (l : List R) : R := l.prod
+
+theorem word_append (l m : List R) :
+    word (l++m) = word l * word m := by
+  exact List.prod_append
+
+theorem word_cons (x : R) (l : List R) :
+    word (x::l) = x * word l := rfl
+
+theorem degree_word (D : Degrees R) (l : List (ℕ × R))
+    (h : ∀ p ∈ l, D.homogeneous p.1 p.2) :
+    D.homogeneous (l.map Prod.fst).sum (word (l.map Prod.snd)) := by
+  induction l with
+  | nil =&gt; exact D.one
+  | cons p l ih =&gt;
+    change D.homogeneous (p.1 + (l.map Prod.fst).sum)
+      (p.2 * word (l.map Prod.snd))
+    exact D.product (h p (by simp)) (ih (by
+      intro q hq
+      exact h q (by simp [hq])))</code></pre>
+<h1 id="scope">3. Scope</h1>
+<p>Homogeneous degree is compatible with ordered multiplication. An
+Artin-Zhang construction also requires graded modules and a quotient by
+torsion modules. Those categories are outside the present
+development.</p>
+<pre class="lean"><code>end A29</code></pre>
+</body>
+</html>

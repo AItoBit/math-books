@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Quantum Groups</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Quantum Groups</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#quantum-groups" id="toc-quantum-groups">Quantum
+Groups</a></li>
+<li><a href="#quantum-sums" id="toc-quantum-sums">1. Quantum
+sums</a></li>
+<li><a href="#concatenation" id="toc-concatenation">2.
+Concatenation</a></li>
+<li><a href="#specialization" id="toc-specialization">3.
+Specialization</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Algebra.Ring.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace A31</code></pre>
+<h1 id="quantum-groups">Quantum Groups</h1>
+<p>A study edition on quantum integers, 2026</p>
+<p>Quantum groups often involve a deformation parameter q and
+expressions built from its powers. The finite geometric sums below are a
+basic ingredient in q-integers and q-binomial identities. This edition
+establishes their elementary identities. Hopf algebras and quantum group
+representations require further work.</p>
+<pre class="lean"><code>variable {R : Type*} [CommRing R]</code></pre>
+<h1 id="quantum-sums">1. Quantum sums</h1>
+<p>Define the sum of the first n powers of q recursively. It makes sense
+at q equal to one, where division by q minus one would be
+inappropriate.</p>
+<p>Exercise 1. Establish the geometric-sum identity.</p>
+<pre class="lean"><code>def qsum (q : R) : ℕ → R
+  | 0 =&gt; 0
+  | n+1 =&gt; qsum q n + q^n
+
+theorem qsum_zero (q : R) : qsum q 0 = 0 := rfl
+
+theorem qsum_succ (q : R) (n : ℕ) :
+    qsum q (n+1) = qsum q n + q^n := rfl
+
+theorem geometric (q : R) (n : ℕ) :
+    (q-1) * qsum q n = q^n - 1 := by
+  induction n with
+  | zero =&gt; simp [qsum]
+  | succ n ih =&gt;
+    rw [qsum_succ, mul_add, ih, pow_succ]
+    ring
+
+theorem at_one (n : ℕ) : qsum (1 : R) n = n := by
+  induction n with
+  | zero =&gt; simp [qsum]
+  | succ n ih =&gt;
+    rw [qsum_succ, ih, one_pow, Nat.cast_succ]</code></pre>
+<h1 id="concatenation">2. Concatenation</h1>
+<p>Splitting a geometric sum after m terms shifts the remaining powers
+by q to the m.</p>
+<p>Exercise 2. Prove the addition formula.</p>
+<pre class="lean"><code>theorem qsum_add (q : R) (m n : ℕ) :
+    qsum q (m+n) = qsum q m + q^m * qsum q n := by
+  induction n with
+  | zero =&gt; simp [qsum]
+  | succ n ih =&gt;
+    rw [Nat.add_succ, qsum_succ, ih, qsum_succ, pow_add]
+    ring
+
+theorem qsum_one (q : R) : qsum q 1 = 1 := by
+  simp [qsum]
+
+theorem qsum_two (q : R) : qsum q 2 = 1+q := by
+  simp [qsum]</code></pre>
+<h1 id="specialization">3. Specialization</h1>
+<p>A ring homomorphism sends the parameter and every power of it to the
+corresponding values in the target ring.</p>
+<p>Exercise 3. Prove naturality of the sum.</p>
+<pre class="lean"><code>theorem map_qsum {S : Type*} [CommRing S] (f : R →+* S)
+    (q : R) (n : ℕ) : f (qsum q n) = qsum (f q) n := by
+  induction n with
+  | zero =&gt; simp [qsum]
+  | succ n ih =&gt; rw [qsum_succ, map_add, map_pow, ih, qsum_succ]</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>The polynomial identity remains valid under specialization, including
+at roots of unity. Further theory is needed for quantum enveloping
+algebras and their representations.</p>
+<pre class="lean"><code>end A31</code></pre>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Gauge Theory</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Gauge Theory</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#gauge-theory" id="toc-gauge-theory">Gauge Theory</a></li>
+<li><a href="#gauge-shifts" id="toc-gauge-shifts">1. Gauge
+shifts</a></li>
+<li><a href="#curvature" id="toc-curvature">2. Curvature</a></li>
+<li><a href="#gauge-parameters-with-zero-differential" id="toc-gauge-parameters-with-zero-differential">3. Gauge parameters
+with zero differential</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Algebra.Ring.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace G21</code></pre>
+<h1 id="gauge-theory">Gauge Theory</h1>
+<p>A study edition on abelian gauge transformations, 2026</p>
+<p>In an abelian model a connection is represented by a one-form and a
+gauge parameter by a function. Adding the differential of the parameter
+changes the connection while preserving its curvature. This edition
+proves the algebraic identities for consecutive differentials.
+Nonabelian gauge fields require additional structures.</p>
+<pre class="lean"><code>variable {K A B C : Type*} [Field K]
+  [AddCommGroup A] [Module K A] [AddCommGroup B] [Module K B]
+  [AddCommGroup C] [Module K C]</code></pre>
+<h1 id="gauge-shifts">1. Gauge shifts</h1>
+<p>Let d take parameters to changes in the connection. A shift adds such
+a change to the original connection.</p>
+<p>Exercise 1. Prove the composition rule.</p>
+<pre class="lean"><code>def shift (d : A →ₗ[K] B) (a : B) (u : A) : B := a + d u
+
+theorem shift_zero (d : A →ₗ[K] B) (a : B) : shift d a 0 = a := by
+  simp [shift]
+
+theorem shift_comp (d : A →ₗ[K] B) (a : B) (u v : A) :
+    shift d (shift d a u) v = shift d a (u+v) := by
+  simp [shift, map_add, add_assoc]
+
+theorem shift_inverse (d : A →ₗ[K] B) (a : B) (u : A) :
+    shift d (shift d a u) (-u) = a := by
+  rw [shift_comp, add_neg_cancel, shift_zero]</code></pre>
+<h1 id="curvature">2. Curvature</h1>
+<p>Let D take a connection to its curvature. In a complex, the composite
+of consecutive differentials vanishes. The curvature then remains
+unchanged by a gauge shift.</p>
+<p>Exercise 2. Prove gauge invariance.</p>
+<pre class="lean"><code>def curvature (D : B →ₗ[K] C) (a : B) : C := D a
+
+theorem curvature_invariant (d : A →ₗ[K] B) (D : B →ₗ[K] C)
+    (h : D.comp d = 0) (a : B) (u : A) :
+    curvature D (shift d a u) = curvature D a := by
+  have hz : D (d u) = 0 :=
+    congrArg (fun f : A →ₗ[K] C =&gt; f u) h
+  simp [curvature, shift, map_add, hz]
+
+theorem curvature_equal_of_shift (d : A →ₗ[K] B) (D : B →ₗ[K] C)
+    (h : D.comp d = 0) {a b : B} (u : A)
+    (hu : b = shift d a u) : curvature D b = curvature D a := by
+  rw [hu, curvature_invariant d D h]</code></pre>
+<h1 id="gauge-parameters-with-zero-differential">3. Gauge parameters
+with zero differential</h1>
+<p>A parameter in the kernel of d leaves every connection unchanged.
+Conversely, fixing one connection forces the parameter into the
+kernel.</p>
+<p>Exercise 3. Characterize these parameters.</p>
+<pre class="lean"><code>theorem shift_fixed_iff (d : A →ₗ[K] B) (a : B) (u : A) :
+    shift d a u = a ↔ u ∈ d.ker := by
+  change a + d u = a ↔ d u = 0
+  exact add_eq_left</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>This model uses linear maps and a vanishing composite. Gauge theory
+on bundles also involves changes of trivialization and nonlinear terms
+for nonabelian groups.</p>
+<pre class="lean"><code>end G21</code></pre>
+</body>
+</html>

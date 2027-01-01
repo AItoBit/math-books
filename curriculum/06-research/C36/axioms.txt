@@ -1,0 +1,23 @@
+Checked declarations: 21
+Source SHA256: 518975f3a8552f26e6483450828452001d1adf389497fc94fe3f1fcd1af2e65e
+'C36.exercise_size' does not depend on any axioms
+'C36.size_combine' depends on axioms: [propext, Quot.sound]
+'C36.exercise_combine' does not depend on any axioms
+'C36.exercise_ratio' does not depend on any axioms
+'C36.ratio_refl' does not depend on any axioms
+'C36.ratio_trans' depends on axioms: [propext]
+'C36.exercise_reproduce' does not depend on any axioms
+'C36.reproduction_size' does not depend on any axioms
+'C36.neutral' depends on axioms: [propext]
+'C36.exercise_neutral' depends on axioms: [propext]
+'C36.selection' depends on axioms: [propext, Quot.sound]
+'C36.exercise_selection' depends on axioms: [propext, Quot.sound]
+'C36.absent' depends on axioms: [propext]
+'C36.exercise_absent' depends on axioms: [propext]
+'C36.exercise_generations' does not depend on any axioms
+'C36.generations_absent' depends on axioms: [propext]
+'C36.generation_selection' depends on axioms: [propext, Quot.sound]
+'C36.swap_twice' does not depend on any axioms
+'C36.swap_reproduce' does not depend on any axioms
+'C36.exercise_swap' depends on axioms: [propext]
+'C36.exercise_step' depends on axioms: [propext, Quot.sound]

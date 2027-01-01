@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 68 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 69 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -132,7 +132,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | C33 | [Integer Programming](C33/) | 400 | 400 | [PDF](C33/C33.pdf) | [EPUB](C33/C33.epub) | [Lean 4](C33/C33.lean) | [168](C33/axioms.txt) |
 | C34 | [Mechanism Design](C34/) | 400 | 36 | [PDF](C34/C34.pdf) | [EPUB](C34/C34.epub) | [Lean 4](C34/C34.lean) | [73](C34/axioms.txt) |
 | C35 | [Model Uncertainty and Rough Volatility](C35/) | 400 | 30 | [PDF](C35/C35.pdf) | [EPUB](C35/C35.epub) | [Lean 4](C35/C35.lean) | [53](C35/axioms.txt) |
-| C36 | Mathematics of Evolution | 400 | — | — | — | — | — |
+| C36 | [Mathematics of Evolution](C36/) | 400 | 12 | [PDF](C36/C36.pdf) | [EPUB](C36/C36.epub) | [Lean 4](C36/C36.lean) | [21](C36/axioms.txt) |
 | C37 | [Reinforcement Learning](C37/) | 400 | 400 | [PDF](C37/C37.pdf) | [EPUB](C37/C37.epub) | [Lean 4](C37/C37.lean) | [260](C37/axioms.txt) |
 | C38 | [Quantum Computation](C38/) | 450 | 14 | [PDF](C38/C38.pdf) | [EPUB](C38/C38.epub) | [Lean 4](C38/C38.lean) | [31](C38/axioms.txt) |
 | C39 | Quantum Many-Body Systems | 450 | — | — | — | — | — |

@@ -96,3 +96,5 @@ The matrix Chernoff proof uses the attributed [Golden–Thompson support modules
 ## Finite uniform blocks
 
 [Chapter 21 finite-word supplement](UniformBlocks.md) · [Lean source](C26UniformBlocks.lean) · [Verification](check_uniform_blocks.py)
+
+[Shared evidence supplement](C26SharedEvidence.lean) checks constant medians and the four sign-pair deflation variance in Exercises 48.4 and 49.2.

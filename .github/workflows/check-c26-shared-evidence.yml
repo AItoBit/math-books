@@ -1,0 +1,29 @@
+name: Check C26 shared evidence
+on:
+  push:
+    branches: [main, research-c26-shared-evidence]
+    paths:
+      - 'curriculum/06-research/C26/Lean/C26SharedEvidence.lean'
+      - 'curriculum/06-research/C26/Lean/check_shared_evidence.py'
+      - '.github/workflows/check-c26-shared-evidence.yml'
+  pull_request:
+    paths:
+      - 'curriculum/06-research/C26/Lean/C26SharedEvidence.lean'
+      - 'curriculum/06-research/C26/Lean/check_shared_evidence.py'
+      - '.github/workflows/check-c26-shared-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          use-mathlib-cache: false
+      - name: Check shared evidence
+        run: |
+          lake exe cache get Mathlib.Data.Rat.Lemmas Mathlib.Tactic
+          python3 curriculum/06-research/C26/Lean/check_shared_evidence.py

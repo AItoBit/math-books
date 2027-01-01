@@ -1,0 +1,9 @@
+Checked declarations: 7
+Source SHA256: 7178b31b5f1691e52dcfbc7d2bac9f7ae44771a6612d741cbf9e534cb660aec9
+'X3.action_one' depends on axioms: [propext, Quot.sound]
+'X3.action_mul' depends on axioms: [propext, Quot.sound]
+'X3.intertwines_iff' depends on axioms: [propext, Quot.sound]
+'X3.intertwines_id' depends on axioms: [propext, Quot.sound]
+'X3.intertwines_comp' depends on axioms: [propext, Quot.sound]
+'X3.kernel_stable' depends on axioms: [propext, Quot.sound]
+'X3.range_stable' depends on axioms: [propext, Classical.choice, Quot.sound]

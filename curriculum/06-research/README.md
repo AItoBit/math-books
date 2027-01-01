@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 40 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 42 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -107,8 +107,8 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | D22 | Spectral Graph Theory and Expanders | 400 | — | — | — | — | — |
 | D23 | Incidence Geometry and the Polynomial Method | 350 | — | — | — | — | — |
 | D24 | [Circuit and Proof Complexity](D24/) | 400 | 16 | [PDF](D24/D24.pdf) | [EPUB](D24/D24.epub) | [Lean 4](D24/D24.lean) | [29](D24/axioms.txt) |
-| D25 | Probabilistically Checkable Proofs | 400 | — | — | — | — | — |
-| D26 | Fine-Grained Complexity | 350 | — | — | — | — | — |
+| D25 | [Probabilistically Checkable Proofs](D25/) | 400 | 15 | [PDF](D25/D25.pdf) | [EPUB](D25/D25.epub) | [Lean 4](D25/D25.lean) | [26](D25/axioms.txt) |
+| D26 | [Fine-Grained Complexity](D26/) | 350 | 22 | [PDF](D26/D26.pdf) | [EPUB](D26/D26.epub) | [Lean 4](D26/D26.lean) | [59](D26/axioms.txt) |
 | P9 | [Random Matrices](P9/) | 400 | 400 | [PDF](P9/P9.pdf) | [EPUB](P9/P9.epub) | [Lean 4](P9/P9.lean) | [40](P9/axioms.txt) |
 | P10 | Percolation and Lattice Models | 400 | — | — | — | — | — |
 | P11 | Stochastic PDE | 400 | — | — | — | — | — |

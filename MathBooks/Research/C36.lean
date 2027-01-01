@@ -60,7 +60,7 @@ theorem ratio_trans (a b c d e f : Nat) (hd : 0 < d)
   have q : (a*f)*d ≤ (e*b)*d := by
     calc
       (a*f)*d = (a*d)*f := by ac_rfl
-      _ ≤ (c*d)*f := h₁
+      _ ≤ (c*b)*f := h₁
       _ = (c*f)*b := by ac_rfl
       _ ≤ (e*d)*b := h₂
       _ = (e*b)*d := by ac_rfl

@@ -1,6 +1,9 @@
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Algebra.Group.Action.Pi
-import Mathlib.Tactic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
 
 set_option warningAsError true
 set_option linter.unusedSimpArgs false
@@ -142,7 +145,69 @@ theorem average_distance {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     _ = ε := by field_simp
 
 /-!
-# 6. Scope
+# 6. Linearity of the scalar mean
+
+Uniform averaging respects addition and scaling. These identities
+make the mean a linear functional on real-valued functions.
+
+Exercise 6. Prove the two linearity laws by distributing finite sums.
+
+Solution. Sum each function separately, then multiply by the
+inverse group size. For scaling, pull the constant out of the
+sum. Commutativity lets it pass through the normalizing factor.
+Neither calculation uses the group operation.
+-/
+omit [Group G] in
+theorem mean_add (f h : G → ℝ) :
+    mean (fun g => f g + h g) = mean f + mean h := by
+  simp [mean, Finset.sum_add_distrib, mul_add]
+
+omit [Group G] in
+theorem mean_scale (a : ℝ) (f : G → ℝ) :
+    mean (fun g => a * f g) = a * mean f := by
+  unfold mean
+  rw [← Finset.mul_sum]
+  ring
+
+/-!
+# 7. Bounds for the mean
+
+A pointwise upper bound passes to the mean. Applying this
+to absolute values gives a bound for the signed mean as well.
+
+Exercise 7. Control the absolute value by the mean of absolute values.
+
+Solution. First average the nonnegative function a minus f.
+Linearity identifies its mean with a minus the mean of f. Next
+apply the triangle inequality to the sum of f and multiply by the
+positive reciprocal of the group size. This bounds the absolute
+mean by the mean of the absolute values, to which the first
+argument applies. Cancellation can be strict. The readings 1 and
+−1 have mean zero, while both absolute readings equal one.
+-/
+theorem mean_le (f : G → ℝ) (a : ℝ) (h : ∀ g, f g ≤ a) : mean f ≤ a := by
+  have hn := mean_nonnegative (fun g => a - f g) (fun g => sub_nonneg.mpr (h g))
+  have he : mean (fun g => a - f g) = a - mean f := by
+    have eq : (fun g => a - f g) = (fun g => a + (-1) * f g) := by
+      funext g
+      ring
+    rw [eq, mean_add, mean_constant, mean_scale]
+    ring
+  rw [he] at hn
+  linarith
+
+theorem abs_mean_le (f : G → ℝ) : |mean f| ≤ mean (fun g => |f g|) := by
+  unfold mean
+  rw [abs_mul, abs_of_nonneg (inv_nonneg.mpr (le_of_lt (card_positive (G := G))))]
+  exact mul_le_mul_of_nonneg_left (Finset.abs_sum_le_sum_abs _ _)
+    (inv_nonneg.mpr (le_of_lt (card_positive (G := G))))
+
+theorem mean_bound (f : G → ℝ) (a : ℝ) (h : ∀ g, |f g| ≤ a) :
+    |mean f| ≤ a :=
+  (abs_mean_le f).trans (mean_le _ a h)
+
+/-!
+# 8. Scope
 
 For a finite group, the whole group is a finite averaging set.
 The resulting invariant vector provides a simple quantitative

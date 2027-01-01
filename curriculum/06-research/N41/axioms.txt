@@ -1,5 +1,5 @@
-Checked declarations: 27
-Source SHA256: 42ecd5f8d8bc8214b9610306d11981d45890cf50b75d23bd6cde0f02b30bac0a
+Checked declarations: 29
+Source SHA256: dfaa8ff26319e1c3753596356ae0d4282e269ea810f41b60614dc8cc722f6cd8
 'N41.orbit_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N41.orbit_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N41.first_image' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -27,3 +27,5 @@ Source SHA256: 42ecd5f8d8bc8214b9610306d11981d45890cf50b75d23bd6cde0f02b30bac0a
 'N41.zero_critical_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N41.periodic_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N41.periodic_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N41.escape_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N41.critical_escape' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -375,4 +375,122 @@ theorem cohomologous_average_difference {X : Type} (f : X → X)
   rw [he]
   exact coboundary_tendsto f ψ M h x
 
+/-!
+# 18. Bounded observables
+
+A uniform bound on the observable bounds every nonempty time average.
+The empty average is zero by the division convention.
+
+Exercise 18. Prove the bound by applying the triangle inequality to
+the finite sum and counting its terms.
+
+Solution. Each absolute value is at most M, so the sum of the n
+absolute values is at most n times M. The triangle inequality bounds
+the absolute value of the sum by that same quantity. For positive n,
+division by n preserves the order and gives the desired bound.
+-/
+theorem sum_bound {X : Type} (f : X → X) (φ : X → ℝ)
+    (M : ℝ) (h : ∀ x, |φ x| ≤ M) (n : ℕ) (x : X) :
+    |orbitSum f φ n x| ≤ n * M := by
+  unfold orbitSum
+  calc
+    |∑ k ∈ Finset.range n, φ (f^[k] x)| ≤
+        ∑ k ∈ Finset.range n, |φ (f^[k] x)| := Finset.abs_sum_le_sum_abs _ _
+    _ ≤ ∑ _k ∈ Finset.range n, M := Finset.sum_le_sum (fun k _ => h _)
+    _ = n * M := by simp
+
+theorem bounded_average {X : Type} (f : X → X) (φ : X → ℝ)
+    (M : ℝ) (h : ∀ x, |φ x| ≤ M) (n : ℕ) (hn : 0 < n) (x : X) :
+    |average f φ n x| ≤ M := by
+  have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+  rw [average, abs_div, abs_of_pos hn']
+  apply (div_le_iff₀ hn').2
+  simpa only [mul_comm M] using sum_bound f φ M h n x
+
+/-!
+# 19. Repeating a periodic orbit
+
+When a point returns after m steps, the same block of m observations
+can be repeated. The sum over k blocks is k times the block sum.
+
+Exercise 19. Establish the block formula by induction on k.
+
+Solution. After any whole number of periods the starting point
+is x again. Split off the last period using the sum formula in
+Section 3. It contributes exactly the first block sum. Starting
+with zero blocks and adding this amount k times proves the formula.
+-/
+theorem periodic_blocks {X : Type} (f : X → X) (φ : X → ℝ)
+    (m k : ℕ) (x : X) (h : f^[m] x = x) :
+    orbitSum f φ (m*k) x = k * orbitSum f φ m x := by
+  have hit : ∀ j : ℕ, f^[m*j] x = x := by
+    intro j
+    rw [Function.iterate_mul]
+    exact Function.iterate_fixed h _
+  induction k with
+  | zero => simp [orbitSum]
+  | succ k ih =>
+    rw [Nat.mul_succ, sum_append, hit k, ih]
+    push_cast
+    ring
+
+/-!
+# 20. Averages over whole periods
+
+For a positive period, repeating the block a positive number of
+times preserves its average. The positive period ensures a nonempty
+block. Positivity of the repetition count permits cancellation.
+
+Exercise 20. Cancel the number of repeated blocks.
+
+Solution. The numerator is k times the sum over one period,
+while the denominator is k times the period length. Dividing by
+the positive factor k gives the one-period average. For instance,
+a cycle with readings 2, 5 and 8 has mean 5 after three readings
+and again after six, although its first two readings average 3.5.
+-/
+theorem periodic_blocks_average {X : Type} (f : X → X) (φ : X → ℝ)
+    (m k : ℕ) (hm : 0 < m) (hk : 0 < k) (x : X) (h : f^[m] x = x) :
+    average f φ (m*k) x = average f φ m x := by
+  have hm' : (m : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hm
+  have hk' : (k : ℝ) ≠ 0 := by exact_mod_cast Nat.ne_of_gt hk
+  unfold average
+  rw [periodic_blocks f φ m k x h, Nat.cast_mul]
+  field_simp
+
+/-!
+# 21. Shifting the start of an average
+
+Changing the starting point by one iterate changes the orbit sum
+by the difference between the new last observation and the old
+first observation. For a bounded observable this yields an error
+of at most twice its bound divided by the observation count.
+
+Exercise 21. Derive the endpoint formula for the average difference.
+
+Solution. Write both sums out before dividing. Each interior
+reading occurs once with each sign, so only the observation at
+time n and the negative of the observation at time zero survive.
+Their absolute difference is at most twice M. Dividing by n gives
+a bound independent of the starting point for every positive n.
+-/
+theorem average_shift_error {X : Type} (f : X → X) (φ : X → ℝ)
+    (n : ℕ) (x : X) :
+    average f φ n (f x) - average f φ n x =
+      (φ (f^[n] x) - φ x) / n := by
+  have hs := sum_shift f φ n x
+  rw [sum_succ] at hs
+  unfold average
+  have he : orbitSum f φ n (f x) - orbitSum f φ n x =
+      φ (f^[n] x) - φ x := by linarith
+  rw [← sub_div, he]
+
+theorem average_shift_bound {X : Type} (f : X → X) (φ : X → ℝ)
+    (M : ℝ) (h : ∀ x, |φ x| ≤ M) (n : ℕ) (hn : 0 < n) (x : X) :
+    |average f φ n (f x) - average f φ n x| ≤ 2*M / n := by
+  rw [average_shift_error, abs_div, abs_of_pos (show (0:ℝ) < n by exact_mod_cast hn)]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  have ht := abs_sub (φ (f^[n] x)) (φ x)
+  linarith [h (f^[n] x), h x]
+
 end N42

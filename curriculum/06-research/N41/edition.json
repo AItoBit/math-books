@@ -2,13 +2,13 @@
   "code": "N41",
   "status": "draft",
   "target_pdf_pages": 400,
-  "pdf_pages": 21,
-  "chapters": 19,
-  "checked_declarations": 27,
+  "pdf_pages": 23,
+  "chapters": 21,
+  "checked_declarations": 29,
   "sha256": {
-    "N41.lean": "42ecd5f8d8bc8214b9610306d11981d45890cf50b75d23bd6cde0f02b30bac0a",
-    "N41.pdf": "29a19722a24bfe556b5a809ce1307616f82ba4f325668635a15a04e587d652ab",
-    "N41.epub": "b7ec4f4a90c328118d0d85c84f84c695c665bdbacb536a749af8505b9389759a",
-    "N41.html": "9746641a565384420703c3fad80b4a269f2aebddfb97cff5ceca0bdc34a069c8"
+    "N41.lean": "dfaa8ff26319e1c3753596356ae0d4282e269ea810f41b60614dc8cc722f6cd8",
+    "N41.pdf": "8e70f61d4eda2880a1eac5b9690f010ef562a2fc8250c94f98702b6bf404a405",
+    "N41.epub": "d94008ec9ddc2e2aa9848a0f69957cfb88c59567442db0b118d0b53237ba5ecf",
+    "N41.html": "0d3af721b856f300938debe74e221bcede95c410c97319a4b88ce44c08d8d4d2"
   }
 }

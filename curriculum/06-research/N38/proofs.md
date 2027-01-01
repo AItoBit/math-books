@@ -26,3 +26,6 @@
 | N38.zero_jump | [L352](N38.lean#L352) |
 | N38.acceleration_reflection | [L366](N38.lean#L366) |
 | N38.reflected_candidate_rhs | [L382](N38.lean#L382) |
+| N38.reflect_solution | [L404](N38.lean#L404) |
+| N38.reflected_rational | [L426](N38.lean#L426) |
+| N38.jump_sub | [L444](N38.lean#L444) |

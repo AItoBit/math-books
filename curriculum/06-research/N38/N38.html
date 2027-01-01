@@ -80,6 +80,12 @@ problems</a></li>
 acceleration</a></li>
 <li><a href="#reflection-of-the-rational-candidate" id="toc-reflection-of-the-rational-candidate">19. Reflection of the
 rational candidate</a></li>
+<li><a href="#reflection-of-painlevé-ii-solutions" id="toc-reflection-of-painlevé-ii-solutions">20. Reflection of Painlevé
+II solutions</a></li>
+<li><a href="#reflected-rational-solution" id="toc-reflected-rational-solution">21. Reflected rational
+solution</a></li>
+<li><a href="#subtracting-jump-data" id="toc-subtracting-jump-data">22.
+Subtracting jump data</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Calculus.Deriv.Inv
@@ -369,7 +375,57 @@ and substitute its previously computed acceleration.</p>
 <pre class="lean"><code>theorem reflected_candidate_rhs (x : ℝ) (hx : x ≠ 0) :
     2 * (-(candidate x))^3 + x * (-(candidate x)) + (-1) = 2 / x^3 := by
   rw [acceleration_reflection, candidate_rhs x hx]
-  ring
+  ring</code></pre>
+<h1 id="reflection-of-painlevé-ii-solutions">20. Reflection of Painlevé
+II solutions</h1>
+<p>Negating both position and velocity changes the sign of the
+parameter. The cubic term is odd in the position, and the derivative of
+a negative function is the negative derivative. This gives a solution at
+parameter minus one from the rational solution at parameter one.</p>
+<p>Exercise 20. Prove the reflection law at a point.</p>
+<p>Solution. The derivative of the negated position equals the negated
+velocity. Negating the second derivative identity negates its entire
+right side. Section 18 identifies the result with the acceleration for
+the reflected position and parameter. Together these are precisely the
+two derivative conditions at x.</p>
+<pre class="lean"><code>theorem reflect_solution (y v : ℝ → ℝ) (α x : ℝ)
+    (h : PIIat y v α x) :
+    PIIat (fun t =&gt; -y t) (fun t =&gt; -v t) (-α) x := by
+  obtain ⟨hy, hv⟩ := h
+  constructor
+  · exact hy.neg
+  · convert hv.neg using 1 &lt;;&gt; ring</code></pre>
+<h1 id="reflected-rational-solution">21. Reflected rational
+solution</h1>
+<p>Reflection applies at every nonzero point of the rational solution.
+The excluded point remains excluded after reflection.</p>
+<p>Exercise 21. Construct the parameter minus one solution.</p>
+<p>Solution. At any nonzero x the original position is −1/x and the
+velocity is 1/x². The preceding theorem sends these to 1/x and −1/x². It
+changes the parameter from 1 to −1 and leaves the excluded point
+unchanged. In particular this verifies both derivatives, beyond the
+polynomial identity of Section 19.</p>
+<pre class="lean"><code>theorem reflected_rational (x : ℝ) (hx : x ≠ 0) :
+    PIIat (fun t =&gt; -candidate t) (fun t =&gt; -velocity t) (-1) x := by
+  exact reflect_solution candidate velocity 1 x (rational_solution x hx)</code></pre>
+<h1 id="subtracting-jump-data">22. Subtracting jump data</h1>
+<p>The difference of two additive jump relations gives the difference of
+their prescribed data. This operation is useful when comparing a
+proposed solution to a known one.</p>
+<p>Exercise 22. Prove linearity under subtraction.</p>
+<p>Solution. At each boundary point subtract the two jump equations.
+Regroup the inside terms and the outside terms. When the data agree, the
+new jump vanishes, so both differences have the same boundary value.
+This alone gives no interior continuation.</p>
+<pre class="lean"><code>theorem jump_sub {X : Type*} {a b c d f g : X → ℂ}
+    (h : Jump a b f) (k : Jump c d g) :
+    Jump (fun z =&gt; a z - c z) (fun z =&gt; b z - d z)
+      (fun z =&gt; f z - g z) := by
+  intro z
+  dsimp
+  have h1 := h z
+  have h2 := k z
+  linear_combination h1 - h2
 
 end N38</code></pre>
 </body>

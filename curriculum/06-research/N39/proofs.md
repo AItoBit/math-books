@@ -30,3 +30,6 @@
 | N39.det_left_mediant | [L361](N39.lean#L361) |
 | N39.det_mediant_right | [L365](N39.lean#L365) |
 | N39.left_mediant_spacing | [L381](N39.lean#L381) |
+| N39.run_append | [L401](N39.lean#L401) |
+| N39.mediant_weighted | [L421](N39.lean#L421) |
+| N39.spacing_bound | [L442](N39.lean#L442) |

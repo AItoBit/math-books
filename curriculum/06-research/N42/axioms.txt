@@ -1,5 +1,5 @@
-Checked declarations: 22
-Source SHA256: e126869ecd2785f64adee9a38390657b6cbdf21dd23c6770bbe9dc405f3ea948
+Checked declarations: 28
+Source SHA256: c2538f08df70f5df19eca333530d4b206e770bd6a7d2a487881e4679c7ba8b39
 'N42.sum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N42.sum_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N42.sum_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -22,3 +22,9 @@ Source SHA256: e126869ecd2785f64adee9a38390657b6cbdf21dd23c6770bbe9dc405f3ea948
 'N42.periodic_average_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N42.constant_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N42.cohomologous_average_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.sum_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.bounded_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.periodic_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.periodic_blocks_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.average_shift_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N42.average_shift_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

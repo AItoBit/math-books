@@ -23,3 +23,7 @@
 | N39.simultaneous_pair | [L244](N39.lean#L244) |
 | N39.good_approximants_infinite | [L261](N39.lean#L261) |
 | N39.irrational_of_good_approximants | [L265](N39.lean#L265) |
+| N39.error_transfer | [L283](N39.lean#L283) |
+| N39.spacing_le_inverse_square | [L304](N39.lean#L304) |
+| N39.advance_den_nondecreasing | [L324](N39.lean#L324) |
+| N39.simultaneous_two | [L341](N39.lean#L341) |

@@ -78,8 +78,7 @@ def forward (x : Int × Int) : Int × Int := (x.1+x.2, x.1-x.2)
 theorem recover_doubled (x : Int × Int) :
     (forward x).1 + (forward x).2 = 2*x.1 ∧
     (forward x).1 - (forward x).2 = 2*x.2 := by
-  simp [forward]
-  omega
+  simp [forward] <;> omega
 
 theorem forward_identified : Identified forward := by
   intro a b h
@@ -105,8 +104,7 @@ Exercise 5. Two different candidates have the same sum.
 def observe (x : Int × Int) : Int := x.1+x.2
 theorem shift_invisible (x : Int × Int) (k : Int) :
     observe (x.1+k, x.2-k) = observe x := by
-  simp [observe]
-  omega
+  simp [observe] <;> omega
 
 theorem observe_not_identified : ¬ Identified observe := by
   intro h

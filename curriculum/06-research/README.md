@@ -52,7 +52,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N34 | [Minimal Surfaces and Min-Max Theory](N34/) | 400 | 12 | [PDF](N34/N34.pdf) | [EPUB](N34/N34.epub) | [Lean 4](N34/N34.lean) | [22](N34/axioms.txt) |
 | N35 | [Mean Field Games](N35/) | 400 | 50 | [PDF](N35/N35.pdf) | [EPUB](N35/N35.epub) | [Lean 4](N35/N35.lean) | [88](N35/axioms.txt) |
 | N36 | [Restriction, Kakeya and Decoupling](N36/) | 450 | 13 | [PDF](N36/N36.pdf) | [EPUB](N36/N36.epub) | [Lean 4](N36/N36.lean) | [15](N36/axioms.txt) |
-| N37 | [Pointwise Convergence and Time-Frequency Analysis](N37/) | 400 | 24 | [PDF](N37/N37.pdf) | [EPUB](N37/N37.epub) | [Lean 4](N37/N37.lean) | [28](N37/axioms.txt) |
+| N37 | [Pointwise Convergence and Time-Frequency Analysis](N37/) | 400 | 16 | [PDF](N37/N37.pdf) | [EPUB](N37/N37.epub) | [Lean 4](N37/N37.lean) | [44](N37/axioms.txt) |
 | N38 | [Painlevé Equations and Riemann-Hilbert Problems](N38/) | 400 | 24 | [PDF](N38/N38.pdf) | [EPUB](N38/N38.epub) | [Lean 4](N38/N38.lean) | [27](N38/axioms.txt) |
 | N39 | [Rational Approximation](N39/) | 350 | 30 | [PDF](N39/N39.pdf) | [EPUB](N39/N39.epub) | [Lean 4](N39/N39.lean) | [40](N39/axioms.txt) |
 | N40 | [Inverse Problems](N40/) | 400 | 12 | [PDF](N40/N40.pdf) | [EPUB](N40/N40.epub) | [Lean 4](N40/N40.lean) | [22](N40/axioms.txt) |
@@ -72,7 +72,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | G21 | [Gauge Theory](G21/) | 450 | 6 | [PDF](G21/G21.pdf) | [EPUB](G21/G21.epub) | [Lean 4](G21/G21.lean) | [6](G21/axioms.txt) |
 | G22 | [Birational Geometry](G22/) | 400 | 7 | [PDF](G22/G22.pdf) | [EPUB](G22/G22.epub) | [Lean 4](G22/G22.lean) | [7](G22/axioms.txt) |
 | G23 | [Stacks and Moduli](G23/) | 450 | 6 | [PDF](G23/G23.pdf) | [EPUB](G23/G23.epub) | [Lean 4](G23/G23.lean) | [9](G23/axioms.txt) |
-| G30 | [Lattices and Rigidity](G30/) | 450 | 16 | [PDF](G30/G30.pdf) | [EPUB](G30/G30.epub) | [Lean 4](G30/G30.lean) | [15](G30/axioms.txt) |
+| G30 | [Lattices and Rigidity](G30/) | 450 | 8 | [PDF](G30/G30.pdf) | [EPUB](G30/G30.epub) | [Lean 4](G30/G30.lean) | [18](G30/axioms.txt) |
 | G31 | [Hyperbolic 3-Manifolds](G31/) | 450 | 6 | [PDF](G31/G31.pdf) | [EPUB](G31/G31.epub) | [Lean 4](G31/G31.lean) | [4](G31/axioms.txt) |
 | G32 | [Knot Homology](G32/) | 400 | 6 | [PDF](G32/G32.pdf) | [EPUB](G32/G32.epub) | [Lean 4](G32/G32.lean) | [8](G32/axioms.txt) |
 | G33 | [Diffeomorphism Groups](G33/) | 400 | 6 | [PDF](G33/G33.pdf) | [EPUB](G33/G33.epub) | [Lean 4](G33/G33.lean) | [6](G33/axioms.txt) |
@@ -148,7 +148,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | X5 | [Mirror Symmetry](X5/) | 450 | 6 | [PDF](X5/X5.pdf) | [EPUB](X5/X5.epub) | [Lean 4](X5/X5.lean) | [8](X5/axioms.txt) |
 | X6 | [Condensed Mathematics](X6/) | 400 | 6 | [PDF](X6/X6.pdf) | [EPUB](X6/X6.epub) | [Lean 4](X6/X6.lean) | [6](X6/axioms.txt) |
 | X7 | [Topological Field Theory](X7/) | 400 | 6 | [PDF](X7/X7.pdf) | [EPUB](X7/X7.epub) | [Lean 4](X7/X7.lean) | [7](X7/axioms.txt) |
-| X8 | [Homogeneous Dynamics](X8/) | 400 | 14 | [PDF](X8/X8.pdf) | [EPUB](X8/X8.epub) | [Lean 4](X8/X8.lean) | [17](X8/axioms.txt) |
+| X8 | [Homogeneous Dynamics](X8/) | 400 | 9 | [PDF](X8/X8.pdf) | [EPUB](X8/X8.epub) | [Lean 4](X8/X8.lean) | [26](X8/axioms.txt) |
 | X9 | [Motives](X9/) | 400 | 6 | [PDF](X9/X9.pdf) | [EPUB](X9/X9.epub) | [Lean 4](X9/X9.lean) | [5](X9/axioms.txt) |
 | X10 | [Chromatic Homotopy Theory](X10/) | 400 | 4 | [PDF](X10/X10.pdf) | [EPUB](X10/X10.epub) | [Lean 4](X10/X10.lean) | [7](X10/axioms.txt) |
 | X11 | [Combinatorial Hodge Theory](X11/) | 400 | 6 | [PDF](X11/X11.pdf) | [EPUB](X11/X11.epub) | [Lean 4](X11/X11.lean) | [8](X11/axioms.txt) |

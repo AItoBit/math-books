@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 41 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 42 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -101,7 +101,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | D10 | Structural Graph Theory | 400 | — | — | — | — | — |
 | D17 | Ramsey Theory | 350 | — | — | — | — | — |
 | D18 | Random Graphs | 400 | — | — | — | — | — |
-| D19 | Designs and Decompositions | 350 | — | — | — | — | — |
+| D19 | [Designs and Decompositions](D19/) | 350 | 18 | [PDF](D19/D19.pdf) | [EPUB](D19/D19.epub) | [Lean 4](D19/D19.lean) | [33](D19/axioms.txt) |
 | D20 | Linear Extensions and Order Dimension | 350 | — | — | — | — | — |
 | D21 | Higher-Order Fourier Analysis | 400 | — | — | — | — | — |
 | D22 | Spectral Graph Theory and Expanders | 400 | — | — | — | — | — |

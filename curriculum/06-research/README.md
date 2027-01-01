@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 52 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 53 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -98,7 +98,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | T20 | Arithmetic Statistics | 400 | — | — | — | — | — |
 | T21 | Heights and Unlikely Intersections | 400 | — | — | — | — | — |
 | T22 | Transcendence and Periods | 400 | — | — | — | — | — |
-| D10 | Structural Graph Theory | 400 | — | — | — | — | — |
+| D10 | [Structural Graph Theory](D10/) | 350 | 12 | [PDF](D10/D10.pdf) | [EPUB](D10/D10.epub) | [Lean 4](D10/D10.lean) | [17](D10/axioms.txt) |
 | D17 | [Ramsey Theory](D17/) | 350 | 15 | [PDF](D17/D17.pdf) | [EPUB](D17/D17.epub) | [Lean 4](D17/D17.lean) | [21](D17/axioms.txt) |
 | D18 | [Random Graphs](D18/) | 400 | 15 | [PDF](D18/D18.pdf) | [EPUB](D18/D18.epub) | [Lean 4](D18/D18.lean) | [32](D18/axioms.txt) |
 | D19 | [Designs and Decompositions](D19/) | 350 | 18 | [PDF](D19/D19.pdf) | [EPUB](D19/D19.epub) | [Lean 4](D19/D19.lean) | [33](D19/axioms.txt) |

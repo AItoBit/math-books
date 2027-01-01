@@ -75,9 +75,15 @@ simultaneous approximation</a></li>
 mediant</a></li>
 <li><a href="#spacing-after-subdivision" id="toc-spacing-after-subdivision">18. Spacing after
 subdivision</a></li>
-<li><a href="#further-reading" id="toc-further-reading">19. Further
+<li><a href="#concatenating-continued-fraction-steps" id="toc-concatenating-continued-fraction-steps">19. Concatenating
+continued-fraction steps</a></li>
+<li><a href="#weighted-averages-and-mediants" id="toc-weighted-averages-and-mediants">20. Weighted averages and
+mediants</a></li>
+<li><a href="#bounds-from-denominator-information" id="toc-bounds-from-denominator-information">21. Bounds from denominator
+information</a></li>
+<li><a href="#further-reading" id="toc-further-reading">22. Further
 reading</a></li>
-<li><a href="#scope" id="toc-scope">20. Scope</a></li>
+<li><a href="#scope" id="toc-scope">23. Scope</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.NumberTheory.DiophantineApproximation.Basic
@@ -375,14 +381,64 @@ unchanged. Apply the unit spacing identity.</p>
     |value u - value (mediant u v)| = 1 / (u.2 * (u.2 + v.2)) := by
   exact positive_spacing u (mediant u v) hu (add_pos hu hv)
     (by rw [det_left_mediant]; exact hd)</code></pre>
-<h1 id="further-reading">19. Further reading</h1>
+<h1 id="concatenating-continued-fraction-steps">19. Concatenating
+continued-fraction steps</h1>
+<p>A list of partial quotients can be split into two blocks. Running the
+first block and then the second gives the same state as running the
+concatenation. This permits checkpoints in a computation.</p>
+<p>Exercise 19. Prove the concatenation law by induction on the first
+block.</p>
+<p>Solution. The empty first block leaves the state unchanged. For a
+nonempty first block, both sides first advance by its head. Apply the
+induction hypothesis to the remaining list at this new state. This is
+why the starting state must vary in the induction.</p>
+<pre class="lean"><code>theorem run_append (as bs : List ℝ) (s : State) :
+    run (as ++ bs) s = run bs (run as s) := by
+  induction as generalizing s with
+  | nil =&gt; simp [run]
+  | cons a as ih =&gt; simpa [run] using ih (advance a s)</code></pre>
+<h1 id="weighted-averages-and-mediants">20. Weighted averages and
+mediants</h1>
+<p>The value of a mediant is the weighted mean of the two values, with
+weights given by their denominators. Positive denominators make these
+weights positive and their normalized sum equal to one.</p>
+<p>Exercise 20. Derive the weighted-average formula by clearing
+denominators.</p>
+<p>Solution. Multiplying each value by its positive denominator recovers
+its numerator. Adding them and dividing by the sum of the denominators
+gives the mediant. Thus the mediant of 1/2 and 2/5 is 3/7, closer to 2/5
+because that endpoint has weight 5/7.</p>
+<pre class="lean"><code>theorem mediant_weighted (u v : Vec) (hu : 0 &lt; u.2) (hv : 0 &lt; v.2) :
+    value (mediant u v) =
+      (u.2 * value u + v.2 * value v) / (u.2 + v.2) := by
+  unfold value mediant
+  field_simp [ne_of_gt hu, ne_of_gt hv, ne_of_gt (add_pos hu hv)]</code></pre>
+<h1 id="bounds-from-denominator-information">21. Bounds from denominator
+information</h1>
+<p>When the determinant has absolute value one, lower bounds on positive
+denominators give an upper bound on the spacing. For instance
+denominators three and ten give spacing one thirtieth.</p>
+<p>Exercise 21. Prove the bound from separate denominator estimates.</p>
+<p>Solution. The spacing formula gives the reciprocal of the product of
+the two actual denominators. Their product is at least a times b by
+positivity. Taking reciprocals reverses the order. The pair 7/10 and 2/3
+from Section 9 attains the bound for a = 10 and b = 3, since its
+determinant is 21 minus 20.</p>
+<pre class="lean"><code>theorem spacing_bound (u v : Vec) (a b : ℝ)
+    (ha : 0 &lt; a) (hb : 0 &lt; b) (hu : a ≤ u.2) (hv : b ≤ v.2)
+    (hd : |det u v| = 1) :
+    |value u - value v| ≤ 1 / (a*b) := by
+  rw [positive_spacing u v (lt_of_lt_of_le ha hu) (lt_of_lt_of_le hb hv) hd]
+  exact one_div_le_one_div_of_le (mul_pos ha hb)
+    (mul_le_mul hu hv (le_of_lt hb) (le_of_lt (lt_of_lt_of_le ha hu)))</code></pre>
+<h1 id="further-reading">22. Further reading</h1>
 <p>The determinant and mediant arguments explain local relationships
 between approximants. Dirichlet’s theorem gives existence with a
 denominator bound. The imported results in Sections 10–12 are from
 Mathlib’s Diophantine approximation development. The relation between a
 sufficiently good approximant and a continued-fraction convergent is
 Legendre’s theorem.</p>
-<h1 id="scope">20. Scope</h1>
+<h1 id="scope">23. Scope</h1>
 <p>The determinant calculation controls the spacing of adjacent
 approximants once their denominators are known. Connecting the
 recurrence to the continued fraction of an irrational number requires

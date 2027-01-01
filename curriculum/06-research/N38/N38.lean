@@ -384,4 +384,71 @@ theorem reflected_candidate_rhs (x : ℝ) (hx : x ≠ 0) :
   rw [acceleration_reflection, candidate_rhs x hx]
   ring
 
+/-!
+# 20. Reflection of Painlevé II solutions
+
+Negating both position and velocity changes the sign of the
+parameter. The cubic term is odd in the position, and the
+derivative of a negative function is the negative derivative.
+This gives a solution at parameter minus one from the rational
+solution at parameter one.
+
+Exercise 20. Prove the reflection law at a point.
+
+Solution. The derivative of the negated position equals the
+negated velocity. Negating the second derivative identity negates
+its entire right side. Section 18 identifies the result with the
+acceleration for the reflected position and parameter. Together
+these are precisely the two derivative conditions at x.
+-/
+theorem reflect_solution (y v : ℝ → ℝ) (α x : ℝ)
+    (h : PIIat y v α x) :
+    PIIat (fun t => -y t) (fun t => -v t) (-α) x := by
+  obtain ⟨hy, hv⟩ := h
+  constructor
+  · exact hy.neg
+  · convert hv.neg using 1 <;> ring
+
+/-!
+# 21. Reflected rational solution
+
+Reflection applies at every nonzero point of the rational
+solution. The excluded point remains excluded after reflection.
+
+Exercise 21. Construct the parameter minus one solution.
+
+Solution. At any nonzero x the original position is −1/x and
+the velocity is 1/x². The preceding theorem sends these to 1/x
+and −1/x². It changes the parameter from 1 to −1 and leaves the
+excluded point unchanged. In particular this verifies both
+derivatives, beyond the polynomial identity of Section 19.
+-/
+theorem reflected_rational (x : ℝ) (hx : x ≠ 0) :
+    PIIat (fun t => -candidate t) (fun t => -velocity t) (-1) x := by
+  exact reflect_solution candidate velocity 1 x (rational_solution x hx)
+
+/-!
+# 22. Subtracting jump data
+
+The difference of two additive jump relations gives the
+difference of their prescribed data. This operation is useful
+when comparing a proposed solution to a known one.
+
+Exercise 22. Prove linearity under subtraction.
+
+Solution. At each boundary point subtract the two jump
+equations. Regroup the inside terms and the outside terms. When
+the data agree, the new jump vanishes, so both differences have
+the same boundary value. This alone gives no interior continuation.
+-/
+theorem jump_sub {X : Type*} {a b c d f g : X → ℂ}
+    (h : Jump a b f) (k : Jump c d g) :
+    Jump (fun z => a z - c z) (fun z => b z - d z)
+      (fun z => f z - g z) := by
+  intro z
+  dsimp
+  have h1 := h z
+  have h2 := k z
+  linear_combination h1 - h2
+
 end N38

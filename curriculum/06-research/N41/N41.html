@@ -81,6 +81,10 @@ work</a></li>
 offsets</a></li>
 <li><a href="#reduction-of-periodic-times" id="toc-reduction-of-periodic-times">19. Reduction of periodic
 times</a></li>
+<li><a href="#escape-implies-divergence-of-the-modulus" id="toc-escape-implies-divergence-of-the-modulus">20. Escape implies
+divergence of the modulus</a></li>
+<li><a href="#divergence-of-the-critical-orbit" id="toc-divergence-of-the-critical-orbit">21. Divergence of the critical
+orbit</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Complex.Basic
@@ -280,12 +284,15 @@ and rewrite the resulting orbit using composition.</p>
 orbit</h1>
 <p>The critical orbit begins at zero and its first image is the
 parameter itself. For parameters outside the disk of radius three, the
-first image already satisfies the escape criterion.</p>
-<p>Exercise 15. Bound the critical orbit after its first step.</p>
-<p>Solution. Rewrite the first image as c and apply the delayed growth
-bound with n equal to one. The strict inequality between the parameter
-modulus and the first image is an equality here, so instead apply the
-growth theorem after a second step.</p>
+first image lies outside that disk. Its modulus equals the parameter
+modulus, so the second strict inequality still needs proof.</p>
+<p>Exercise 15. Bound the critical orbit from its second step
+onward.</p>
+<p>Solution. The second image is c squared plus c. Its modulus is at
+least the square of the modulus of c minus the modulus of c. For a
+modulus above three this lower bound exceeds the original modulus by at
+least one. Both strict inequalities now hold, so the orbit growth
+theorem applies from the second image onward.</p>
 <pre class="lean"><code>theorem large_parameter_second_step (c : ℂ) (hc : 3 &lt; ‖c‖) :
     ‖c‖ + 1 ≤ ‖step c c‖ := by
   have h := step_lower c c
@@ -342,7 +349,57 @@ remainder.</p>
     (n : ℕ) : orbit c z n = orbit c z (n % p) := by
   calc
     orbit c z n = orbit c z (n % p + p * (n / p)) := by rw [Nat.mod_add_div]
-    _ = _ := periodic_offset c z p h _ _
+    _ = _ := periodic_offset c z p h _ _</code></pre>
+<h1 id="escape-implies-divergence-of-the-modulus">20. Escape implies
+divergence of the modulus</h1>
+<p>The linear lower bound from Section 9 holds at every iteration. For
+each real threshold, choose a natural number above it. All later
+iterates then exceed the threshold.</p>
+<p>Exercise 20. Prove convergence to infinity in the order sense.</p>
+<p>Solution. Fix a real threshold R. Choose a natural number N strictly
+larger than R. For every n at least N, the lower bound from Section 9 is
+at least n, hence strictly above R. This controls the entire tail, which
+is stronger than finding one large iterate.</p>
+<pre class="lean"><code>theorem escape_tendsto (c z : ℂ) (h3 : 3 &lt; ‖z‖) (hc : ‖c‖ &lt; ‖z‖) :
+    Filter.Tendsto (fun n =&gt; ‖orbit c z n‖) Filter.atTop Filter.atTop := by
+  apply Filter.tendsto_atTop.2
+  intro R
+  obtain ⟨N, hN⟩ := exists_nat_gt R
+  filter_upwards [Filter.eventually_ge_atTop N] with n hn
+  have hn&#39; : (N : ℝ) ≤ n := by exact_mod_cast hn
+  have h := orbit_growth c z h3 hc n
+  have hz := norm_nonneg z
+  linarith</code></pre>
+<h1 id="divergence-of-the-critical-orbit">21. Divergence of the critical
+orbit</h1>
+<p>The escape test applies at a later time even when it fails at the
+initial point. A finite delay changes the threshold time, while the
+conclusion still concerns the original sequence.</p>
+<p>Exercise 21. Prove that the orbit of zero tends to infinity in
+modulus whenever the modulus of the parameter exceeds three.</p>
+<p>Solution. The second iterate is the image of c under the quadratic
+map. Section 15 puts it in the escape region. Given a threshold R,
+choose N greater than R. At any time j at least N + 2, write j as (j −
+2) + 2. Composition expresses the modulus at j as the modulus after j −
+2 further steps from the second image. Its lower bound is at least j −
+2, which exceeds R. The subtraction is legitimate because j is at least
+two.</p>
+<pre class="lean"><code>theorem critical_escape (c : ℂ) (hc : 3 &lt; ‖c‖) :
+    Filter.Tendsto (fun n =&gt; ‖orbit c 0 n‖) Filter.atTop Filter.atTop := by
+  apply Filter.tendsto_atTop.2
+  intro R
+  obtain ⟨N, hN⟩ := exists_nat_gt R
+  filter_upwards [Filter.eventually_ge_atTop (N + 2)] with j hj
+  have hn : (N : ℝ) ≤ ((j - 2 : ℕ) : ℝ) := by
+    exact_mod_cast (show N ≤ j - 2 by omega)
+  have he : orbit c 0 2 = step c c := by
+    change step c (step c 0) = step c c
+    rw [critical_image]
+  change R ≤ ‖orbit c 0 j‖
+  rw [show j = j - 2 + 2 by omega, orbit_add, he]
+  exact le_trans (le_trans hN.le hn)
+    (le_trans (le_add_of_nonneg_left (norm_nonneg (step c c)))
+      (large_parameter_growth c hc (j - 2)))
 
 end N41</code></pre>
 </body>

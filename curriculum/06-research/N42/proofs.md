@@ -24,3 +24,9 @@
 | N42.periodic_average_invariant | [L328](N42.lean#L328) |
 | N42.constant_sum | [L347](N42.lean#L347) |
 | N42.cohomologous_average_difference | [L364](N42.lean#L364) |
+| N42.sum_bound | [L392](N42.lean#L392) |
+| N42.bounded_average | [L402](N42.lean#L402) |
+| N42.periodic_blocks | [L423](N42.lean#L423) |
+| N42.periodic_blocks_average | [L452](N42.lean#L452) |
+| N42.average_shift_error | [L477](N42.lean#L477) |
+| N42.average_shift_bound | [L488](N42.lean#L488) |

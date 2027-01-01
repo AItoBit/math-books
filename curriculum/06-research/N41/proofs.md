@@ -23,9 +23,11 @@
 | N41.minus_one_not_fixed | [L236](N41.lean#L236) |
 | N41.orbit_add | [L250](N41.lean#L250) |
 | N41.delayed_growth | [L265](N41.lean#L265) |
-| N41.large_parameter_second_step | [L285](N41.lean#L285) |
-| N41.large_parameter_growth | [L291](N41.lean#L291) |
-| N41.periodic_multiple | [L308](N41.lean#L308) |
-| N41.zero_critical_orbit | [L326](N41.lean#L326) |
-| N41.periodic_offset | [L342](N41.lean#L342) |
-| N41.periodic_remainder | [L357](N41.lean#L357) |
+| N41.large_parameter_second_step | [L287](N41.lean#L287) |
+| N41.large_parameter_growth | [L293](N41.lean#L293) |
+| N41.periodic_multiple | [L310](N41.lean#L310) |
+| N41.zero_critical_orbit | [L328](N41.lean#L328) |
+| N41.periodic_offset | [L344](N41.lean#L344) |
+| N41.periodic_remainder | [L359](N41.lean#L359) |
+| N41.escape_tendsto | [L379](N41.lean#L379) |
+| N41.critical_escape | [L408](N41.lean#L408) |

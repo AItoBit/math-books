@@ -19,7 +19,7 @@ jobs:
       - name: Prepare Mathlib
         run: |
           lake update
-          lake exe cache get Mathlib.Analysis.Calculus.Deriv.Basic Mathlib.Analysis.Calculus.Deriv.Mul Mathlib.Tactic
+          grep '^import ' curriculum/06-research/G41/G41.lean | cut -d' ' -f2 | xargs lake exe cache get
       - name: Install rendering tools
         run: |
           sudo apt-get update

@@ -1,0 +1,14 @@
+{
+  "code": "N30",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 19,
+  "sha256": {
+    "N30.lean": "d741e297a088768a14d516a0933f13daa7e4cef772201df1f58c0165c3bcb225",
+    "N30.pdf": "960208a3df35968d4a49b6eeab70a85d7e16926b56c08f7503a4d3604fa6dc79",
+    "N30.epub": "42617b2490a48bc926c87430a390360ea69031a1ccf244283aa9822c47008909",
+    "N30.html": "1441ff920997c715944d3a1765ad09ed6b47903ffce14c2038496dad91896ef6"
+  }
+}

@@ -2,7 +2,7 @@
 
 [PDF](G30.pdf) · [EPUB](G30.epub) · [Verso source](G30.lean) · [HTML](G30.html) · [Proof index](proofs.md)
 
-English research study draft with 10 chapters, 10 checked declarations and 12 PDF pages. The study derives covolume monotonicity and the relative-index formula and states the convex-body criterion. Group rigidity remains open. The catalogue target is 450 pages. Independent review remains open.
+English research study draft with 11 chapters, 11 checked declarations and 13 PDF pages. The manuscript develops covolume ratios along nested lattices. The catalogue target is 450 pages. Rigidity remains pending.
 
 ## Rebuild
 

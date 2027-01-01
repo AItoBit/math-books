@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 
 from reader_catalog import GRADUATE_MODULES, PREVIEW_MODULES, slug
+from algebra_study import BOOKS as ALGEBRA_BOOKS
 
 ROOT = Path(__file__).resolve().parents[1]
 STUDY_MODULES = ["ElementaryNumberStudy","AlgebraicNumberStudy","AnalyticNumberStudy","EllipticCurvesStudy","LocalFieldsStudy","RationalApproximation","ArithmeticTranscendence","DiophantineMethods"]
@@ -51,7 +52,7 @@ def catalog():
         rows.append("")
     if sorted(covered) != sorted(f.stem for f in (ROOT / "MathBooks").glob("*.lean")
                                  if f.stem != "Verification" and f.stem not in GRADUATE_MODULES and f.stem not in PREVIEW_MODULES
-                                 and f.stem not in STUDY_MODULES and f.stem not in {"GroupsStudy2026", "LinearAlgebraStudy2026"}):
+                                 and f.stem not in STUDY_MODULES and f.stem not in {m for _, m, _ in ALGEBRA_BOOKS} and f.stem not in {"GroupsStudy2026", "LinearAlgebraStudy2026"}):
         raise ValueError("Check that every Verso book has one row in the main README")
     rows.extend(["", "## Number theory study drafts (2026)", "",
                  "Selected Lean results. The source volumes are not fully formalized.", ""])
@@ -60,6 +61,13 @@ def catalog():
         rows.extend([f"- **{title}** · [HTML]({base}.html) · [PDF]({base}.pdf) · "
                      f"[EPUB]({base}.epub) · [Verso]({PAGES}{module}/) · "
                      f"[Lean source](MathBooks/{module}.lean)"])
+    rows.extend(["", "## Algebra study drafts (2026)", "",
+                 "Selected Lean results. The source volumes are not fully formalized.", ""])
+    for volume, module, title in ALGEBRA_BOOKS:
+        base = f"{READER}algebra-2026/{volume}/"
+        rows.append(f"- **{volume} · {title}** · [HTML]({base}) · [PDF]({base}{module}.pdf) · "
+                    f"[EPUB]({base}{module}.epub) · [Verso]({PAGES}{module}/) · "
+                    f"[Lean source](MathBooks/{module}.lean)")
     rows.append("")
     return "\n".join(rows)
 

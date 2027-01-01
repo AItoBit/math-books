@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 60 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 63 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -43,9 +43,9 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | A31 | Quantum Groups | 450 | — | — | — | — | — |
 | A32 | Derived Categories | 400 | — | — | — | — | — |
 | A33 | Trace Methods | 400 | — | — | — | — | — |
-| N18 | Nonlinear Dispersive and Wave Equations | 450 | — | — | — | — | — |
+| N18 | [Nonlinear Dispersive and Wave Equations](N18/) | 450 | 12 | [PDF](N18/N18.pdf) | [EPUB](N18/N18.epub) | [Lean 4](N18/N18.lean) | [22](N18/axioms.txt) |
 | N21 | [Optimal Transport](N21/) | 400 | 48 | [PDF](N21/N21.pdf) | [EPUB](N21/N21.epub) | [Lean 4](N21/N21.lean) | [67](N21/axioms.txt) |
-| N30 | Mathematical Fluid Dynamics | 450 | — | — | — | — | — |
+| N30 | [Mathematical Fluid Dynamics](N30/) | 450 | 12 | [PDF](N30/N30.pdf) | [EPUB](N30/N30.epub) | [Lean 4](N30/N30.lean) | [19](N30/axioms.txt) |
 | N31 | Kinetic Theory | 400 | — | — | — | — | — |
 | N32 | Nonlinear Elliptic and Parabolic Regularity | 400 | — | — | — | — | — |
 | N33 | Free Boundary Problems | 400 | — | — | — | — | — |
@@ -55,7 +55,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N37 | Pointwise Convergence and Time-Frequency Analysis | 400 | — | — | — | — | — |
 | N38 | Painlevé Equations and Riemann-Hilbert Problems | 400 | — | — | — | — | — |
 | N39 | Rational Approximation | 350 | — | — | — | — | — |
-| N40 | Inverse Problems | 400 | — | — | — | — | — |
+| N40 | [Inverse Problems](N40/) | 400 | 12 | [PDF](N40/N40.pdf) | [EPUB](N40/N40.epub) | [Lean 4](N40/N40.lean) | [22](N40/axioms.txt) |
 | N41 | Holomorphic Dynamics | 400 | — | — | — | — | — |
 | N42 | Smooth Ergodic Theory and Rigidity | 400 | — | — | — | — | — |
 | N43 | [Ergodic Ramsey Theory](N43/) | 400 | 14 | [PDF](N43/N43.pdf) | [EPUB](N43/N43.epub) | [Lean 4](N43/N43.lean) | [25](N43/axioms.txt) |

@@ -1,0 +1,14 @@
+{
+  "code": "N40",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 22,
+  "sha256": {
+    "N40.lean": "beff6e66af14e642ddfd02feaa5c8381e4e21838792c560b26b331fa911169a4",
+    "N40.pdf": "fcaf2715571e1134e28d28c1e03ea91df1b1a524bd79577bd5bd73c3fb39fd9f",
+    "N40.epub": "67e90341b91d5d23419da3bf4d851799ac5049436158c3b431903a299c7e61fd",
+    "N40.html": "438fefb0650dd5ea76f466178819897a02005b1fcb5169431d3740bfdf53a09a"
+  }
+}

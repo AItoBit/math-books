@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 87 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 88 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -61,13 +61,13 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N43 | [Ergodic Ramsey Theory](N43/) | 400 | 14 | [PDF](N43/N43.pdf) | [EPUB](N43/N43.epub) | [Lean 4](N43/N43.lean) | [25](N43/axioms.txt) |
 | N44 | Classification of C*-Algebras | 400 | — | — | — | — | — |
 | N45 | Von Neumann Algebras and Rigidity | 400 | — | — | — | — | — |
-| N46 | [Asymptotic Geometric Analysis](N46/) | 400 | 12 | [PDF](N46/N46.pdf) | [EPUB](N46/N46.epub) | [Lean 4](N46/N46.lean) | [20](N46/axioms.txt) |
+| N46 | [Asymptotic Geometric Analysis](N46/) | 400 | 16 | [PDF](N46/N46.pdf) | [EPUB](N46/N46.epub) | [Lean 4](N46/N46.lean) | [26](N46/axioms.txt) |
 | N47 | [Random and Quasi-Periodic Schrödinger Operators](N47/) | 400 | 12 | [PDF](N47/N47.pdf) | [EPUB](N47/N47.epub) | [Lean 4](N47/N47.lean) | [19](N47/axioms.txt) |
 | N48 | [Quantum Chaos and Scattering Resonances](N48/) | 400 | 12 | [PDF](N48/N48.pdf) | [EPUB](N48/N48.epub) | [Lean 4](N48/N48.lean) | [21](N48/axioms.txt) |
 | N49 | Noncommutative Geometry | 400 | — | — | — | — | — |
 | N50 | Pluripotential Theory and Complex Monge-Ampère Equations | 400 | — | — | — | — | — |
 | N51 | Amenability and Property (T) | 350 | — | — | — | — | — |
-| N52 | Harmonic Measure and Rectifiability | 400 | — | — | — | — | — |
+| N52 | [Harmonic Measure and Rectifiability](N52/) | 400 | 15 | [PDF](N52/N52.pdf) | [EPUB](N52/N52.epub) | [Lean 4](N52/N52.lean) | [20](N52/axioms.txt) |
 | G20 | [Geometric Flows](G20/) | 450 | 25 | [PDF](G20/G20.pdf) | [EPUB](G20/G20.epub) | [Lean 4](G20/G20.lean) | [44](G20/axioms.txt) |
 | G21 | Gauge Theory | 450 | — | — | — | — | — |
 | G22 | Birational Geometry | 400 | — | — | — | — | — |

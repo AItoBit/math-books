@@ -33,3 +33,12 @@
 | N39.run_append | [L401](N39.lean#L401) |
 | N39.mediant_weighted | [L421](N39.lean#L421) |
 | N39.spacing_bound | [L442](N39.lean#L442) |
+| N39.det_combine_left | [L464](N39.lean#L464) |
+| N39.det_left_combine | [L469](N39.lean#L469) |
+| N39.combine_den_positive | [L474](N39.lean#L474) |
+| N39.combine_value | [L491](N39.lean#L491) |
+| N39.mediant_is_combine | [L501](N39.lean#L501) |
+| N39.error_certificate | [L516](N39.lean#L516) |
+| N39.error_certificate_nonnegative | [L525](N39.lean#L525) |
+| N39.checkpoint_reconstruct | [L546](N39.lean#L546) |
+| N39.checkpoint_unit_det | [L551](N39.lean#L551) |

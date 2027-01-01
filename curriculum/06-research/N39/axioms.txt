@@ -1,5 +1,5 @@
-Checked declarations: 31
-Source SHA256: 05480344ea019e7aea2033dbac691d3a45e592e0f573ba326b5cf01d694522e6
+Checked declarations: 40
+Source SHA256: e1467a238dceef11136e7af3493d456684280c4aef873ff20f9a3366e0d93177
 'N39.det_self' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N39.det_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N39.advance_det' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -31,3 +31,12 @@ Source SHA256: 05480344ea019e7aea2033dbac691d3a45e592e0f573ba326b5cf01d694522e6
 'N39.run_append' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N39.mediant_weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N39.spacing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.det_combine_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.det_left_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.combine_den_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.combine_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.mediant_is_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.error_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.error_certificate_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.checkpoint_reconstruct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.checkpoint_unit_det' depends on axioms: [propext, Classical.choice, Quot.sound]

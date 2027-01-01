@@ -2,7 +2,7 @@
 
 [PDF](N39.pdf) · [EPUB](N39.epub) · [Verso source](N39.lean) · [HTML](N39.html) · [Proof index](proofs.md)
 
-English research study draft with 23 chapters, 31 checked declarations and 25 PDF pages. The catalogue target is 350 pages. The chapters cover recurrence blocks, mediant subdivision, weighted averages and spacing bounds. Infinite continued fractions remain open.
+English research study draft with 27 chapters, 40 checked declarations and 30 PDF pages. The catalogue target is 350 pages. The chapters now cover recurrence blocks, mediant subdivision, weighted combinations, weighted averages, certified error transfer and checkpointed continued-fraction blocks. Infinite continued fractions and metric theory remain open.
 
 ## Rebuild
 

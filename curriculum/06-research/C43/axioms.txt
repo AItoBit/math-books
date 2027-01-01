@@ -1,0 +1,23 @@
+Checked declarations: 21
+Source SHA256: 3dc9e787206d6a09ceac4030f2ff0f786ed62416413c79aea49e63b5fc341aed
+'C43.exercise_unit' does not depend on any axioms
+'C43.cross_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C43.cross_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C43.exercise_reverse' does not depend on any axioms
+'C43.cross_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C43.cross_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C43.exercise_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C43.radial_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C43.kick_momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C43.exercise_kick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C43.drift_momentum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C43.exercise_drift' does not depend on any axioms
+'C43.advance_angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C43.exercise_advance' does not depend on any axioms
+'C43.orbit_angular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C43.exercise_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C43.swept_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C43.exercise_area' does not depend on any axioms
+'C43.step_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C43.exercise_equal_area' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C43.exercise_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]

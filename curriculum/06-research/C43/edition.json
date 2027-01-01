@@ -1,0 +1,14 @@
+{
+  "code": "C43",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 21,
+  "sha256": {
+    "C43.lean": "3dc9e787206d6a09ceac4030f2ff0f786ed62416413c79aea49e63b5fc341aed",
+    "C43.pdf": "8f781b9baadcb0616cfcc609f2256fa121e4cffeec5684fdc974b70b1e637fb8",
+    "C43.epub": "678532d4bbb6c1cf1c6961096360f29eafadaf40038b308d379d001aff6e3cc1",
+    "C43.html": "b4ad61d63c3d197a3c7b244da068a0b4ccc54fae9dc9968ad75bf66a9a2e3bd7"
+  }
+}

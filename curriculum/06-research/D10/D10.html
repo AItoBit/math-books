@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Structural Graph Theory</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Structural Graph Theory</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#structural-graph-theory" id="toc-structural-graph-theory">Structural Graph Theory</a></li>
+<li><a href="#graphs" id="toc-graphs">1. Graphs</a></li>
+<li><a href="#vertex-sets" id="toc-vertex-sets">2. Vertex sets</a></li>
+<li><a href="#paths-of-bags" id="toc-paths-of-bags">3. Paths of
+bags</a></li>
+<li><a href="#a-single-bag" id="toc-a-single-bag">4. A single
+bag</a></li>
+<li><a href="#restricting-the-vertex-set" id="toc-restricting-the-vertex-set">5. Restricting the vertex
+set</a></li>
+<li><a href="#removing-edges" id="toc-removing-edges">6. Removing
+edges</a></li>
+<li><a href="#separating-at-a-cut" id="toc-separating-at-a-cut">7.
+Separating at a cut</a></li>
+<li><a href="#bounded-bags" id="toc-bounded-bags">8. Bounded
+bags</a></li>
+<li><a href="#relaxing-a-width-bound" id="toc-relaxing-a-width-bound">9.
+Relaxing a width bound</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace D10</code></pre>
+<h1 id="structural-graph-theory">Structural Graph Theory</h1>
+<p>Research study draft · 2026</p>
+<p>A decomposition describes a graph through overlapping sets of
+vertices. The overlap condition keeps the pieces containing a vertex
+connected. This draft treats path decompositions and elementary width
+bounds. The broader theory of graph minors and structural decomposition
+remains open.</p>
+<h1 id="graphs">1. Graphs</h1>
+<p>An undirected simple graph has a symmetric adjacency relation without
+loops. The vertex type can be arbitrary.</p>
+<p>Exercise 1. The empty graph has no adjacent pair.</p>
+<pre class="lean"><code>structure Graph (V : Type) where
+  edge : V → V → Prop
+  symm : ∀ {u v}, edge u v → edge v u
+  loopless : ∀ u, ¬ edge u u
+
+def emptyGraph (V : Type) : Graph V :=
+  ⟨fun _ _ =&gt; False, fun h =&gt; h.elim, fun _ h =&gt; h.elim⟩
+
+theorem exercise_empty {V : Type} (u v : V) : ¬ (emptyGraph V).edge u v :=
+  fun h =&gt; h
+
+theorem edge_ne {V : Type} (g : Graph V) {u v : V} (h : g.edge u v) : u ≠ v :=
+  fun e =&gt; g.loopless u (e ▸ h)</code></pre>
+<h1 id="vertex-sets">2. Vertex sets</h1>
+<p>A bag is a predicate on vertices. Inclusion is pointwise implication.
+This representation permits abstract arguments without deciding
+membership.</p>
+<p>Exercise 2. Every bag is contained in itself.</p>
+<pre class="lean"><code>abbrev Bag (V : Type) := V → Prop
+def Subbag {V : Type} (a b : Bag V) : Prop := ∀ v, a v → b v
+
+theorem subbag_refl {V : Type} (a : Bag V) : Subbag a a :=
+  fun _ h =&gt; h
+theorem subbag_trans {V : Type} {a b c : Bag V}
+    (h : Subbag a b) (k : Subbag b c) : Subbag a c :=
+  fun v hv =&gt; k v (h v hv)
+theorem exercise_inclusion {V : Type} (a : Bag V) : Subbag a a :=
+  subbag_refl a</code></pre>
+<h1 id="paths-of-bags">3. Paths of bags</h1>
+<p>A path decomposition uses indices from zero through n inclusive.
+Every vertex occurs, every edge has both endpoints in one bag, and
+occurrences of a vertex form an interval.</p>
+<p>Exercise 3. A vertex occurring at the endpoints of an interval occurs
+inside it.</p>
+<pre class="lean"><code>structure PathDecomp {V : Type} (g : Graph V) (n : Nat) where
+  bag : Nat → Bag V
+  covers : ∀ v, ∃ i, i ≤ n ∧ bag i v
+  coversEdge : ∀ {u v}, g.edge u v → ∃ i, i ≤ n ∧ bag i u ∧ bag i v
+  interval : ∀ {i j k v}, i ≤ j → j ≤ k → k ≤ n → bag i v → bag k v → bag j v
+
+theorem between {V : Type} {g : Graph V} {n i j k : Nat}
+    (d : PathDecomp g n) (v : V) (a : i ≤ j) (b : j ≤ k)
+    (c : k ≤ n) (h : d.bag i v) (q : d.bag k v) : d.bag j v :=
+  d.interval a b c h q
+
+theorem exercise_between {V : Type} {g : Graph V} {n : Nat}
+    (d : PathDecomp g n) {v : V} (h : d.bag 0 v) (k : d.bag n v) :
+    d.bag n v := between d v (Nat.zero_le n) (Nat.le_refl n) (Nat.le_refl n) h k</code></pre>
+<h1 id="a-single-bag">4. A single bag</h1>
+<p>Every graph has a path decomposition with one bag containing all
+vertices. This construction establishes existence without a useful
+small-width guarantee.</p>
+<p>Exercise 4. Every edge is covered by the universal bag.</p>
+<pre class="lean"><code>def universal {V : Type} (g : Graph V) : PathDecomp g 0 where
+  bag := fun _ _ =&gt; True
+  covers := fun _ =&gt; ⟨0, Nat.le_refl _, True.intro⟩
+  coversEdge := fun _ =&gt; ⟨0, Nat.le_refl _, True.intro, True.intro⟩
+  interval := fun _ _ _ _ _ =&gt; True.intro
+
+theorem exercise_universal {V : Type} (g : Graph V) (u v : V) :
+    (universal g).bag 0 u ∧ (universal g).bag 0 v :=
+  ⟨True.intro, True.intro⟩</code></pre>
+<h1 id="restricting-the-vertex-set">5. Restricting the vertex set</h1>
+<p>An induced subgraph retains the adjacency relation on a subtype.
+Restricting each bag to that subtype preserves all three decomposition
+conditions.</p>
+<p>Exercise 5. Restrict the decomposition to a chosen predicate.</p>
+<pre class="lean"><code>def induced {V : Type} (g : Graph V) (p : V → Prop) : Graph {v // p v} where
+  edge := fun u v =&gt; g.edge u.val v.val
+  symm := fun h =&gt; g.symm h
+  loopless := fun u =&gt; g.loopless u.val
+
+def restrict {V : Type} {g : Graph V} {n : Nat}
+    (d : PathDecomp g n) (p : V → Prop) : PathDecomp (induced g p) n where
+  bag := fun i v =&gt; d.bag i v.val
+  covers := fun v =&gt; d.covers v.val
+  coversEdge := fun h =&gt; d.coversEdge h
+  interval := fun a b c h k =&gt; d.interval a b c h k
+
+theorem exercise_restrict {V : Type} {g : Graph V} {n : Nat}
+    (d : PathDecomp g n) (p : V → Prop) (i : Nat) (v : {x // p x}) :
+    (restrict d p).bag i v = d.bag i v.val := rfl</code></pre>
+<h1 id="removing-edges">6. Removing edges</h1>
+<p>A graph with fewer edges can reuse every bag of a decomposition. The
+width is unchanged because the bags are unchanged.</p>
+<p>Exercise 6. Cover an edge of the smaller graph.</p>
+<pre class="lean"><code>def weaken {V : Type} {g h : Graph V} {n : Nat}
+    (d : PathDecomp g n) (sub : ∀ {u v}, h.edge u v → g.edge u v) :
+    PathDecomp h n where
+  bag := d.bag
+  covers := d.covers
+  coversEdge := fun e =&gt; d.coversEdge (sub e)
+  interval := d.interval
+
+theorem exercise_weaken {V : Type} {g h : Graph V} {n : Nat}
+    (d : PathDecomp g n) (s : ∀ {u v}, h.edge u v → g.edge u v)
+    {u v : V} (e : h.edge u v) :
+    ∃ i, i ≤ n ∧ (weaken d s).bag i u ∧ (weaken d s).bag i v :=
+  (weaken d s).coversEdge e</code></pre>
+<h1 id="separating-at-a-cut">7. Separating at a cut</h1>
+<p>A vertex appearing on both sides of a cut must occur in the cut bag.
+The proof is precisely the interval condition.</p>
+<p>Exercise 7. Apply the separator statement at an endpoint.</p>
+<pre class="lean"><code>theorem cut_separator {V : Type} {g : Graph V} {n i j k : Nat}
+    (d : PathDecomp g n) {v : V} (a : i ≤ j) (b : j ≤ k) (c : k ≤ n)
+    (left : d.bag i v) (right : d.bag k v) : d.bag j v :=
+  d.interval a b c left right
+
+theorem exercise_cut {V : Type} {g : Graph V} {n : Nat}
+    (d : PathDecomp g n) (v : V) (h : d.bag 0 v) (k : d.bag n v) :
+    ∀ j, j ≤ n → d.bag j v :=
+  fun j hj =&gt; cut_separator d (Nat.zero_le j) hj (Nat.le_refl n) h k</code></pre>
+<h1 id="bounded-bags">8. Bounded bags</h1>
+<p>For a finite vertex type presented by a list, count occurrences
+satisfying a decidable predicate. A width bound of w means that each bag
+contains at most w+1 vertices. The list is assumed to enumerate vertices
+without repetition when interpreting the count as cardinality.</p>
+<p>Exercise 8. The universal bag has the size of the enumeration.</p>
+<pre class="lean"><code>def sizeAt {V : Type} (vertices : List V) (b : Bag V)
+    [DecidablePred b] : Nat := (vertices.filter b).length
+
+def WidthBound {V : Type} {g : Graph V} {n : Nat}
+    (vertices : List V) (d : PathDecomp g n) (w : Nat)
+    [∀ i, DecidablePred (d.bag i)] : Prop :=
+  ∀ i, i ≤ n → sizeAt vertices (d.bag i) ≤ w + 1
+
+theorem sizeAt_le {V : Type} (vs : List V) (b : Bag V) [DecidablePred b] :
+    sizeAt vs b ≤ vs.length := by
+  induction vs with
+  | nil =&gt; simp [sizeAt]
+  | cons v vs ih =&gt;
+    by_cases h : b v
+    · simpa [sizeAt, h] using Nat.succ_le_succ ih
+    · simpa [sizeAt, h] using Nat.le_trans ih (Nat.le_succ _)
+
+theorem exercise_size {V : Type} (vs : List V) (b : Bag V) [DecidablePred b] :
+    sizeAt vs b ≤ vs.length := sizeAt_le vs b</code></pre>
+<h1 id="relaxing-a-width-bound">9. Relaxing a width bound</h1>
+<p>A larger bound remains valid. This allows different decompositions to
+be compared against a common upper bound.</p>
+<p>Exercise 9. Increase a bound by one.</p>
+<pre class="lean"><code>theorem width_mono {V : Type} {g : Graph V} {n : Nat}
+    (vs : List V) (d : PathDecomp g n) [∀ i, DecidablePred (d.bag i)]
+    {a b : Nat} (h : a ≤ b) (q : WidthBound vs d a) : WidthBound vs d b :=
+  fun i hi =&gt; Nat.le_trans (q i hi) (Nat.succ_le_succ h)
+
+theorem exercise_width {V : Type} {g : Graph V} {n : Nat}
+    (vs : List V) (d : PathDecomp g n) [∀ i, DecidablePred (d.bag i)]
+    (w : Nat) (h : WidthBound vs d w) : WidthBound vs d (w + 1) :=
+  width_mono vs d (Nat.le_succ w) h</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>Path decompositions are a special case of tree decompositions.
+Further work includes the graph minor relation, brambles, separations
+and the structural theorems for excluded minors.</p>
+<p>Exercise 10. Restriction retains the original path length.</p>
+<pre class="lean"><code>theorem exercise_length {V : Type} {g : Graph V} {n : Nat}
+    (d : PathDecomp g n) (p : V → Prop) :
+    Nonempty (PathDecomp (induced g p) n) :=
+  ⟨restrict d p⟩
+
+end D10</code></pre>
+</body>
+</html>

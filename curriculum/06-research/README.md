@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 49 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 53 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -58,7 +58,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N40 | Inverse Problems | 400 | — | — | — | — | — |
 | N41 | Holomorphic Dynamics | 400 | — | — | — | — | — |
 | N42 | Smooth Ergodic Theory and Rigidity | 400 | — | — | — | — | — |
-| N43 | Ergodic Ramsey Theory | 400 | — | — | — | — | — |
+| N43 | [Ergodic Ramsey Theory](N43/) | 400 | 14 | [PDF](N43/N43.pdf) | [EPUB](N43/N43.epub) | [Lean 4](N43/N43.lean) | [25](N43/axioms.txt) |
 | N44 | Classification of C*-Algebras | 400 | — | — | — | — | — |
 | N45 | Von Neumann Algebras and Rigidity | 400 | — | — | — | — | — |
 | N46 | Asymptotic Geometric Analysis | 400 | — | — | — | — | — |
@@ -98,15 +98,15 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | T20 | Arithmetic Statistics | 400 | — | — | — | — | — |
 | T21 | Heights and Unlikely Intersections | 400 | — | — | — | — | — |
 | T22 | Transcendence and Periods | 400 | — | — | — | — | — |
-| D10 | Structural Graph Theory | 400 | — | — | — | — | — |
+| D10 | [Structural Graph Theory](D10/) | 350 | 12 | [PDF](D10/D10.pdf) | [EPUB](D10/D10.epub) | [Lean 4](D10/D10.lean) | [17](D10/axioms.txt) |
 | D17 | [Ramsey Theory](D17/) | 350 | 15 | [PDF](D17/D17.pdf) | [EPUB](D17/D17.epub) | [Lean 4](D17/D17.lean) | [21](D17/axioms.txt) |
 | D18 | [Random Graphs](D18/) | 400 | 15 | [PDF](D18/D18.pdf) | [EPUB](D18/D18.epub) | [Lean 4](D18/D18.lean) | [32](D18/axioms.txt) |
 | D19 | [Designs and Decompositions](D19/) | 350 | 18 | [PDF](D19/D19.pdf) | [EPUB](D19/D19.epub) | [Lean 4](D19/D19.lean) | [33](D19/axioms.txt) |
-| D20 | Linear Extensions and Order Dimension | 350 | — | — | — | — | — |
-| D21 | Higher-Order Fourier Analysis | 400 | — | — | — | — | — |
+| D20 | [Linear Extensions and Order Dimension](D20/) | 350 | 15 | [PDF](D20/D20.pdf) | [EPUB](D20/D20.epub) | [Lean 4](D20/D20.lean) | [26](D20/axioms.txt) |
+| D21 | [Higher-Order Fourier Analysis](D21/) | 400 | 14 | [PDF](D21/D21.pdf) | [EPUB](D21/D21.epub) | [Lean 4](D21/D21.lean) | [22](D21/axioms.txt) |
 | D22 | [Spectral Graph Theory and Expanders](D22/) | 400 | 18 | [PDF](D22/D22.pdf) | [EPUB](D22/D22.epub) | [Lean 4](D22/D22.lean) | [33](D22/axioms.txt) |
 | D23 | Incidence Geometry and the Polynomial Method | 350 | — | — | — | — | — |
-| D24 | [Circuit and Proof Complexity](D24/) | 400 | 16 | [PDF](D24/D24.pdf) | [EPUB](D24/D24.epub) | [Lean 4](D24/D24.lean) | [29](D24/axioms.txt) |
+| D24 | [Circuit and Proof Complexity](D24/) | 400 | 22 | [PDF](D24/D24.pdf) | [EPUB](D24/D24.epub) | [Lean 4](D24/D24.lean) | [56](D24/axioms.txt) |
 | D25 | [Probabilistically Checkable Proofs](D25/) | 400 | 15 | [PDF](D25/D25.pdf) | [EPUB](D25/D25.epub) | [Lean 4](D25/D25.lean) | [26](D25/axioms.txt) |
 | D26 | [Fine-Grained Complexity](D26/) | 350 | 22 | [PDF](D26/D26.pdf) | [EPUB](D26/D26.epub) | [Lean 4](D26/D26.lean) | [59](D26/axioms.txt) |
 | P9 | [Random Matrices](P9/) | 400 | 400 | [PDF](P9/P9.pdf) | [EPUB](P9/P9.epub) | [Lean 4](P9/P9.lean) | [40](P9/axioms.txt) |

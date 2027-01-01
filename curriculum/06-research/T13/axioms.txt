@@ -1,5 +1,5 @@
-Checked declarations: 13
-Source SHA256: 99cc80ca6427861e241bf4391fcd870830126ba7d1de711937eb60a54ed9c0bc
+Checked declarations: 15
+Source SHA256: b9a1d7478ba1541f915416b5f5ed4fdff33fcb8c7eb2a8c716d281fe337ae65d
 'T13.base_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T13.denominator_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T13.point_on_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -13,3 +13,5 @@ Source SHA256: 99cc80ca6427861e241bf4391fcd870830126ba7d1de711937eb60a54ed9c0bc
 'T13.at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T13.at_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'T13.at_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T13.point_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T13.at_neg_two' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -15,3 +15,5 @@
 | T13.at_one | [L146](T13.lean#L146) |
 | T13.at_two | [L147](T13.lean#L147) |
 | T13.at_neg_one | [L159](T13.lean#L159) |
+| T13.point_neg | [L173](T13.lean#L173) |
+| T13.at_neg_two | [L186](T13.lean#L186) |

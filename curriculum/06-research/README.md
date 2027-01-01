@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 107 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 108 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -154,5 +154,5 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | X11 | Combinatorial Hodge Theory | 400 | — | — | — | — | — |
 | X12 | [Quantum Topology](X12/) | 400 | 400 | [PDF](X12/X12.pdf) | [EPUB](X12/X12.epub) | [Lean 4](X12/X12.lean) | [296](X12/axioms.txt) |
 | X13 | [Mathematics and Machine Learning](X13/) | 400 | 400 | [PDF](X13/X13.pdf) | [EPUB](X13/X13.epub) | [Lean 4](X13/X13.lean) | [260](X13/axioms.txt) |
-| X14 | Arithmetic Quantum Chaos | 400 | — | — | — | — | — |
+| X14 | [Arithmetic Quantum Chaos](X14/) | 400 | 6 | [PDF](X14/X14.pdf) | [EPUB](X14/X14.epub) | [Lean 4](X14/X14.lean) | [7](X14/axioms.txt) |
 | X15 | [Vertex Algebras and Moonshine](X15/) | 400 | 12 | [PDF](X15/X15.pdf) | [EPUB](X15/X15.epub) | [Lean 4](X15/X15.lean) | [22](X15/axioms.txt) |

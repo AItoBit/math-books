@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Knot Homology</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Knot Homology</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#knot-homology" id="toc-knot-homology">Knot
+Homology</a></li>
+<li><a href="#evaluation-at-minus-one" id="toc-evaluation-at-minus-one">1. Evaluation at minus one</a></li>
+<li><a href="#degree-shifts" id="toc-degree-shifts">2. Degree
+shifts</a></li>
+<li><a href="#multiplication" id="toc-multiplication">3.
+Multiplication</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+open Polynomial
+namespace G32</code></pre>
+<h1 id="knot-homology">Knot Homology</h1>
+<p>A study edition on graded Euler characteristics, 2026</p>
+<p>Knot homology theories assign graded groups whose alternating
+dimensions or ranks produce polynomial invariants. This edition studies
+the elementary polynomial bookkeeping behind a graded Euler
+characteristic. Constructing a knot complex and proving invariance under
+Reidemeister moves require further work.</p>
+<h1 id="evaluation-at-minus-one">1. Evaluation at minus one</h1>
+<p>For a polynomial recording nonnegative degrees, evaluation at minus
+one alternates the signs of its coefficients.</p>
+<p>Exercise 1. Define the Euler evaluation and prove additivity.</p>
+<pre class="lean"><code>def euler (p : ℤ[X]) : ℤ := p.eval (-1)
+
+theorem euler_add (p q : ℤ[X]) : euler (p+q) = euler p + euler q := by
+  simp [euler]
+
+theorem euler_zero : euler 0 = 0 := by simp [euler]
+
+theorem euler_monomial (n : ℕ) (c : ℤ) :
+    euler (C c * X^n) = c * (-1)^n := by
+  simp [euler]</code></pre>
+<h1 id="degree-shifts">2. Degree shifts</h1>
+<p>Multiplying by the variable shifts all degrees by one. At minus one
+the shift changes the sign.</p>
+<p>Exercise 2. Prove the sign rule for one and many shifts.</p>
+<pre class="lean"><code>theorem euler_shift (p : ℤ[X]) : euler (X*p) = -euler p := by
+  simp [euler]
+
+theorem euler_shift_n (p : ℤ[X]) (n : ℕ) :
+    euler (X^n*p) = (-1)^n * euler p := by
+  simp [euler]
+
+theorem cancel_adjacent (p : ℤ[X]) : euler (p + X*p) = 0 := by
+  rw [euler_add, euler_shift, add_neg_cancel]</code></pre>
+<h1 id="multiplication">3. Multiplication</h1>
+<p>When two graded objects are combined by a tensor product, the graded
+dimension polynomial is a product under suitable finiteness assumptions.
+Evaluation respects multiplication.</p>
+<p>Exercise 3. Establish multiplicativity of Euler evaluation.</p>
+<pre class="lean"><code>theorem euler_mul (p q : ℤ[X]) : euler (p*q) = euler p * euler q := by
+  simp [euler]
+
+theorem euler_product_shift (p q : ℤ[X]) :
+    euler ((X*p)*q) = -(euler p * euler q) := by
+  rw [mul_assoc, euler_shift, euler_mul]</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>Adjacent shifts cancel in the Euler evaluation. Actual knot homology
+may carry several gradings and Laurent polynomials. The polynomial
+identities alone do not prove knot invariance.</p>
+<pre class="lean"><code>end G32</code></pre>
+</body>
+</html>

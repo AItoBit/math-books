@@ -1,5 +1,6 @@
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Tactic
 
 set_option warningAsError true
@@ -87,7 +88,7 @@ theorem velocity_deriv (x : ℝ) (hx : x ≠ 0) :
   have h : HasDerivAt (fun y : ℝ => (y^2)⁻¹) (-(2*x) / (x^2)^2) x :=
     HasDerivAt.fun_inv hp (pow_ne_zero 2 hx)
   have he : -( (2 : ℝ) * x) / (x^2)^2 = -2 / x^3 := by
-    field_simp [hx] <;> ring
+    field_simp [hx]
   rw [← he]
   exact h
 

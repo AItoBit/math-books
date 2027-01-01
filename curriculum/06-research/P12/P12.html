@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Schramm-Loewner Evolution and Liouville Quantum Gravity</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Schramm-Loewner Evolution and Liouville Quantum
+Gravity</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#schramm-loewner-evolution-and-liouville-quantum-gravity" id="toc-schramm-loewner-evolution-and-liouville-quantum-gravity">Schramm-Loewner
+Evolution and Liouville Quantum Gravity</a></li>
+<li><a href="#complex-coordinates" id="toc-complex-coordinates">1.
+Complex coordinates</a></li>
+<li><a href="#modulus" id="toc-modulus">2. Modulus</a></li>
+<li><a href="#conjugation" id="toc-conjugation">3. Conjugation</a></li>
+<li><a href="#möbius-coefficients" id="toc-möbius-coefficients">4.
+Möbius coefficients</a></li>
+<li><a href="#numerators-and-denominators" id="toc-numerators-and-denominators">5. Numerators and
+denominators</a></li>
+<li><a href="#the-imaginary-component" id="toc-the-imaginary-component">6. The imaginary component</a></li>
+<li><a href="#positive-imaginary-part" id="toc-positive-imaginary-part">7. Positive imaginary part</a></li>
+<li><a href="#composition" id="toc-composition">8. Composition</a></li>
+<li><a href="#composition-preserves-orientation" id="toc-composition-preserves-orientation">9. Composition preserves
+orientation</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+import Lean
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+set_option maxHeartbeats 3000000
+
+namespace P12</code></pre>
+<h1 id="schramm-loewner-evolution-and-liouville-quantum-gravity">Schramm-Loewner
+Evolution and Liouville Quantum Gravity</h1>
+<p>Research study draft · 2026</p>
+<p>Real Möbius transformations preserve the upper half-plane when their
+determinant is positive. This draft proves the algebraic identities
+behind that fact using integer coordinates and denominator-cleared
+expressions. Stochastic Loewner evolution and Liouville quantum gravity
+require substantial further theory.</p>
+<h1 id="complex-coordinates">1. Complex coordinates</h1>
+<p>Write a complex number as a pair of integers. This ring captures the
+polynomial identities used below.</p>
+<p>Exercise 1. Compute the squared modulus of 3+4i.</p>
+<pre class="lean"><code>abbrev Z := Int × Int
+def normSq (z : Z) : Int := z.1*z.1 + z.2*z.2
+def mul (z w : Z) : Z := (z.1*w.1-z.2*w.2, z.1*w.2+z.2*w.1)
+def conj (z : Z) : Z := (z.1,-z.2)
+theorem exercise_norm : normSq (3,4) = 25 := by decide</code></pre>
+<h1 id="modulus">2. Modulus</h1>
+<p>The squared modulus is multiplicative. The cross terms cancel when
+the real and imaginary components are squared.</p>
+<p>Exercise 2. Verify multiplicativity for two sample numbers.</p>
+<pre class="lean"><code>theorem norm_mul (z w : Z) : normSq (mul z w) = normSq z * normSq w := by
+  simp [normSq, mul] &lt;;&gt; grind
+theorem exercise_norm_mul : normSq (mul (1,2) (3,4)) = 125 := by decide</code></pre>
+<h1 id="conjugation">3. Conjugation</h1>
+<p>Multiplying a number by its conjugate gives a real number whose real
+component is the squared modulus.</p>
+<p>Exercise 3. Check conjugation twice.</p>
+<pre class="lean"><code>theorem conjugate_twice (z : Z) : conj (conj z) = z := by
+  cases z
+  simp [conj]
+theorem conjugate_product (z : Z) : mul z (conj z) = (normSq z,0) := by
+  simp [mul, conj, normSq] &lt;;&gt; grind
+theorem exercise_conjugate : conj (2,3) = (2,-3) := rfl</code></pre>
+<h1 id="möbius-coefficients">4. Möbius coefficients</h1>
+<p>A real fractional linear map has four coefficients. Its determinant
+distinguishes orientation-preserving transformations. We work with
+numerator and denominator before division.</p>
+<p>Exercise 4. The identity map has determinant one.</p>
+<pre class="lean"><code>structure Mob where
+  a : Int
+  b : Int
+  c : Int
+  d : Int
+  deriving DecidableEq, Repr
+def det (m : Mob) : Int := m.a*m.d - m.b*m.c
+def ident : Mob := ⟨1,0,0,1⟩
+theorem exercise_det : det ident = 1 := by decide</code></pre>
+<h1 id="numerators-and-denominators">5. Numerators and denominators</h1>
+<p>For a point z, the fractional linear expression is (a z+b)/(c z+d).
+Multiplying by the conjugate of the denominator makes the imaginary
+component explicit.</p>
+<p>Exercise 5. Compute the numerator and denominator at a point.</p>
+<pre class="lean"><code>def numerator (m : Mob) (z : Z) : Z := (m.a*z.1 + m.b, m.a*z.2)
+def denominator (m : Mob) (z : Z) : Z := (m.c*z.1 + m.d, m.c*z.2)
+def cleared (m : Mob) (z : Z) : Z :=
+  mul (numerator m z) (conj (denominator m z))
+theorem exercise_den : denominator ⟨1,0,2,1⟩ (3,4) = (7,8) := by decide</code></pre>
+<h1 id="the-imaginary-component">6. The imaginary component</h1>
+<p>The imaginary component of the cleared numerator is the original
+imaginary component times the determinant. This identity is central to
+the upper-half-plane property.</p>
+<p>Exercise 6. Check a determinant-one example.</p>
+<pre class="lean"><code>theorem imaginary_cleared (m : Mob) (z : Z) :
+    (cleared m z).2 = det m * z.2 := by
+  simp [cleared, mul, numerator, denominator, conj, det] &lt;;&gt; grind
+theorem exercise_imaginary : (cleared ⟨1,1,0,1⟩ (2,3)).2 = 3 := by decide</code></pre>
+<h1 id="positive-imaginary-part">7. Positive imaginary part</h1>
+<p>When the determinant and imaginary coordinate are positive, the
+cleared imaginary coordinate is positive. Division by the positive
+squared denominator preserves its sign.</p>
+<p>Exercise 7. Establish positivity of the numerator.</p>
+<pre class="lean"><code>theorem upper_preserved (m : Mob) (z : Z) (hm : 0 &lt; det m) (hz : 0 &lt; z.2) :
+    0 &lt; (cleared m z).2 := by
+  rw [imaginary_cleared]
+  exact Int.mul_pos hm hz
+
+theorem exercise_upper (m : Mob) (z : Z) (hm : det m = 1) (hz : 0 &lt; z.2) :
+    0 &lt; (cleared m z).2 := upper_preserved m z (by omega) hz</code></pre>
+<h1 id="composition">8. Composition</h1>
+<p>Composition of fractional linear maps corresponds to multiplication
+of their coefficient matrices.</p>
+<p>Exercise 8. Compose two translations.</p>
+<pre class="lean"><code>def compose (m n : Mob) : Mob :=
+  ⟨m.a*n.a + m.b*n.c, m.a*n.b + m.b*n.d,
+   m.c*n.a + m.d*n.c, m.c*n.b + m.d*n.d⟩
+theorem det_compose (m n : Mob) : det (compose m n) = det m * det n := by
+  simp [det, compose] &lt;;&gt; grind
+theorem exercise_translation : compose ⟨1,2,0,1⟩ ⟨1,3,0,1⟩ = ⟨1,5,0,1⟩ := by decide</code></pre>
+<h1 id="composition-preserves-orientation">9. Composition preserves
+orientation</h1>
+<p>A product of positive determinants is positive. Thus successive
+orientation-preserving maps have the same property.</p>
+<p>Exercise 9. Compose two positive-determinant maps.</p>
+<pre class="lean"><code>theorem compose_positive (m n : Mob) (hm : 0 &lt; det m) (hn : 0 &lt; det n) :
+    0 &lt; det (compose m n) := by
+  rw [det_compose]
+  exact Int.mul_pos hm hn
+theorem exercise_compose (m n : Mob) (hm : det m = 1) (hn : det n = 1) :
+    det (compose m n) = 1 := by rw [det_compose, hm, hn]; decide</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>These identities describe deterministic transformations of the
+half-plane. SLE adds a random driving process and a Loewner differential
+equation. LQG introduces a random geometry requiring a separate
+construction.</p>
+<p>Exercise 10. Positive determinants remain positive after
+composition.</p>
+<pre class="lean"><code>theorem exercise_positive (m n : Mob) (hm : 0 &lt; det m) (hn : 0 &lt; det n) :
+    0 &lt; det (compose m n) := compose_positive _ _ hm hn
+
+end P12</code></pre>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "code": "X5",
+  "status": "draft",
+  "target_pdf_pages": 450,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 8,
+  "sha256": {
+    "X5.lean": "438370f3b25a1079942438cbc351e538c2139d0d987e17247adbbed19a03693b",
+    "X5.pdf": "2ca61ff3123ee326fe9d30e8c03abbecb698bd91c38148cea40ce9ab4b685c2f",
+    "X5.epub": "acfe40fa8797e5d7edb02c091190d9dc58d76172a9d43379f0895ba5be17ed54",
+    "X5.html": "f6f2dba7700460d3bbc1ec04a9c179676e2e0b312dc1f74c9e983f6f488eae3c"
+  }
+}

@@ -1,0 +1,10 @@
+Checked declarations: 8
+Source SHA256: 438370f3b25a1079942438cbc351e538c2139d0d987e17247adbbed19a03693b
+'X5.reflect_twice' depends on axioms: [propext]
+'X5.reflect_injective' depends on axioms: [propext]
+'X5.reflect_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'X5.mirror_twice' depends on axioms: [propext, Quot.sound]
+'X5.mirror_value' does not depend on any axioms
+'X5.mirror_middle' depends on axioms: [propext, Quot.sound]
+'X5.degree_reflected' depends on axioms: [propext]
+'X5.reflect_endpoints' depends on axioms: [propext]

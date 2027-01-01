@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Trace Methods</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Trace Methods</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#trace-methods" id="toc-trace-methods">Trace
+Methods</a></li>
+<li><a href="#rectangular-products" id="toc-rectangular-products">1.
+Rectangular products</a></li>
+<li><a href="#three-factors" id="toc-three-factors">2. Three
+factors</a></li>
+<li><a href="#commutators" id="toc-commutators">3. Commutators</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace A33</code></pre>
+<h1 id="trace-methods">Trace Methods</h1>
+<p>A study edition on matrix traces, 2026</p>
+<p>Trace methods relate invariants to cyclic constructions. For finite
+matrices the trace is the sum of diagonal entries. This edition proves
+the basic cyclic and additive identities. Topological Hochschild
+homology and trace comparisons require spectral constructions beyond
+this finite model.</p>
+<pre class="lean"><code>variable {I J R : Type*} [Fintype I] [Fintype J] [CommRing R]</code></pre>
+<h1 id="rectangular-products">1. Rectangular products</h1>
+<p>The products of two rectangular matrices may have different sizes.
+Their traces agree when the coefficients commute.</p>
+<p>Exercise 1. Apply cyclicity of the trace.</p>
+<pre class="lean"><code>theorem rectangular_cyclic (A : Matrix I J R) (B : Matrix J I R) :
+    Matrix.trace (A*B) = Matrix.trace (B*A) :=
+  Matrix.trace_mul_comm A B
+
+theorem square_cyclic (A B : Matrix I I R) :
+    Matrix.trace (A*B) = Matrix.trace (B*A) :=
+  Matrix.trace_mul_comm A B</code></pre>
+<h1 id="three-factors">2. Three factors</h1>
+<p>Associativity and cyclicity permit rotation of three factors. The
+order within the remaining product stays fixed.</p>
+<p>Exercise 2. Rotate the first factor to the end.</p>
+<pre class="lean"><code>theorem rotate_three [DecidableEq I] [DecidableEq J]
+    (A : Matrix I J R) (B : Matrix J I R) (C : Matrix I I R) :
+    Matrix.trace ((A*B)*C) = Matrix.trace ((B*C)*A) := by
+  rw [Matrix.mul_assoc, Matrix.trace_mul_comm A, Matrix.mul_assoc]
+
+theorem trace_sum (A B : Matrix I I R) :
+    Matrix.trace (A+B) = Matrix.trace A + Matrix.trace B :=
+  Matrix.trace_add A B</code></pre>
+<h1 id="commutators">3. Commutators</h1>
+<p>The trace of a commutator vanishes. This follows by subtracting the
+two cyclically equivalent traces.</p>
+<p>Exercise 3. Prove the vanishing statement.</p>
+<pre class="lean"><code>theorem trace_commutator [DecidableEq I] (A B : Matrix I I R) :
+    Matrix.trace (A*B-B*A) = 0 := by
+  rw [Matrix.trace_sub, Matrix.trace_mul_comm A B, sub_self]</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>These formulas work over a commutative coefficient ring. They provide
+a finite-dimensional model of the cyclic identifications used in more
+general trace constructions.</p>
+<pre class="lean"><code>end A33</code></pre>
+</body>
+</html>

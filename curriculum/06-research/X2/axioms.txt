@@ -1,0 +1,11 @@
+Checked declarations: 9
+Source SHA256: 0d612f8a7f0402ff01c0d05be3ea40e14274d2cd873b5c12921c5b0de8fc8f15
+'X2.times_assoc' depends on axioms: [propext]
+'X2.times_comm' depends on axioms: [propext]
+'X2.epsilon_square' depends on axioms: [propext]
+'X2.times_one' depends on axioms: [propext]
+'X2.pure_product' depends on axioms: [propext]
+'X2.scalar_product' does not depend on any axioms
+'X2.base_product' does not depend on any axioms
+'X2.infinitesimal_product' does not depend on any axioms
+'X2.scalar_associativity' depends on axioms: [propext]

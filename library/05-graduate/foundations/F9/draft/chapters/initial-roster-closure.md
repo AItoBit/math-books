@@ -9,7 +9,7 @@ This continuation tests the four requirements left open by local closure. It giv
 | 16.61 | Uncountability of binary branches and the value membership equivalence | Distinguish root countability, hereditary countability and equality of values with a worked example. |
 | 16.62 | Single-slot membership, forced equality and existential density | Exhibit a quantified cut that changes when the domain gains one witness, with the input and parameters fixed. |
 
-The six sections contain one four-star exercise and one five-star exercise, 21 inventory entries and 13 Lean declarations. Confirm the ledger and the axiom audit before reporting verified coverage. Render the new sections only after their Lean check and semantic review.
+The six sections contain one four-star exercise and one five-star exercise, 21 inventory entries and 13 Lean declarations. The [candidate check](https://github.com/AItoBit/math-books/actions/runs/53211710231) compiled all 13 declarations and matched them to 21 ledger rows. The checkout first checked the digest of the local closure manuscript from the review artifact. Its proof source is unchanged by the subsequent copyedit. Render the new sections only after their Lean check and semantic review.
 
 ```sh
 D=library/05-graduate/foundations/F9/draft

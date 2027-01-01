@@ -104,25 +104,13 @@ At stage zero there are no slots. The new collector
 has one child for each natural number.
 
 **Proposition.** All these presentations are countably
-branching. If b is accepted, the presentation at n
-evaluates to the nth finite ordinal. Under the same
-hypothesis the new collector and the collector of
-Section 10.49 have equal values.
+branching.
 
 **Proof.** Strong induction on n supplies the property
 for the children, and the root slot type is finite.
-For the value statement induct on n again. Membership
-is equivalent to having some slot i less than n whose
-child evaluates to the proposed member, since b is
-accepted. Induction evaluates that child. The result
-is precisely the membership test of Section 10.45,
-so extensionality gives equality. At the collector,
-the same membership test at the root now ranges over
-all natural numbers. The previous calculation
-identifies this value with that of Section 10.49. □
-
-The comparison proves equality after evaluation.
-The two trees may use different presentations.
+For the collector its slots are the natural numbers,
+and each child is one of the presentations just proved
+countably branching. □
 -/
 
 def indexedOrdinal {X : Type} (b : X) (n : Nat) : NameTree X :=
@@ -284,9 +272,9 @@ to occurrence at some stage.
 
 **Proof.** Each entry at stage k has a retention code
 at stage k+1, so induction gives occurrence at every
-later stage. Decode the final index to recover a stage
-and entry. An invalid code returns the first seed at
-stage zero. Conversely, encode the stage-entry pair. □
+later stage. Decode an index to recover its stage and
+entry, using the first seed at an invalid code. For
+the converse, encode the stage-entry pair. □
 -/
 
 theorem localStage_lifts [Encodable P] (p : P) (L : Nat → PresentedName P)
@@ -380,7 +368,7 @@ theorem localRoster_closed [Encodable P] (p : P) (L : Nat → PresentedName P) :
 ### 16.56  Exercise. Three forced sentences on the constructed list
 
 **Problem.** For an encodable preorder and a starting
-condition, use Section 16.55 to force pairing, union
+condition, use Section 16.55a to force pairing, union
 and infinity over the roster it constructs. The seed
 may consist only of the leaf. Identify which step
 uses evaluation of the new ordinal collector.

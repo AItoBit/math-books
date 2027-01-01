@@ -1,0 +1,14 @@
+{
+  "code": "G39",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 7,
+  "chapters": 5,
+  "checked_declarations": 12,
+  "sha256": {
+    "G39.lean": "24e13d9193c4f1ff1a377240e4e715a35ba523b3593b1e7aa8b572178de60ea8",
+    "G39.pdf": "cfac03f422682f63c7800b1278f130d96e0ff8f8c0dc9b98e4f8dac73ae57ef0",
+    "G39.epub": "4fc8531ec2f52f0d64f138782bf34869468093dd6ebbd2bae6cedb8b34181a98",
+    "G39.html": "cb8147e16598caee45109a5e03455e72175c5f103f7a03c0bd9fa07cfdf1db5e"
+  }
+}

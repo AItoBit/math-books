@@ -1,0 +1,14 @@
+{
+  "code": "G38",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 10,
+  "sha256": {
+    "G38.lean": "f27f7a0d5913939587a1d468080d5296cd9cf6ddddc4ff458aea22423d104cdd",
+    "G38.pdf": "42a2bdb663a9859f7276a88ffd65aea4e225e0cd495ef3d1fd385a6b75c45d97",
+    "G38.epub": "45886c9446107f51f01d779a17f3137fabb796735d090a479a648cd3582a83a6",
+    "G38.html": "5843f364a8742a9ceab3d63f440c092d381afd31cc6d924f4f149e817b817f97"
+  }
+}

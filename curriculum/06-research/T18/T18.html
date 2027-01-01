@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>The Riemann Zeta Function</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">The Riemann Zeta Function</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#the-riemann-zeta-function" id="toc-the-riemann-zeta-function">The Riemann Zeta Function</a></li>
+<li><a href="#finite-sums" id="toc-finite-sums">1. Finite sums</a></li>
+<li><a href="#telescoping-differences" id="toc-telescoping-differences">2. Telescoping differences</a></li>
+<li><a href="#geometric-sums" id="toc-geometric-sums">3. Geometric
+sums</a></li>
+<li><a href="#the-geometric-identity" id="toc-the-geometric-identity">4.
+The geometric identity</a></li>
+<li><a href="#multiplying-a-finite-sum" id="toc-multiplying-a-finite-sum">5. Multiplying a finite sum</a></li>
+<li><a href="#splitting-a-sum" id="toc-splitting-a-sum">6. Splitting a
+sum</a></li>
+<li><a href="#a-shifted-geometric-sum" id="toc-a-shifted-geometric-sum">7. A shifted geometric sum</a></li>
+<li><a href="#finite-euler-factors" id="toc-finite-euler-factors">8.
+Finite Euler factors</a></li>
+<li><a href="#two-independent-factors" id="toc-two-independent-factors">9. Two independent factors</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace T18</code></pre>
+<h1 id="the-riemann-zeta-function">The Riemann Zeta Function</h1>
+<p>Research study draft · 2026</p>
+<p>The zeta function begins with a series over positive integers. Finite
+geometric sums explain the factors in its Euler product. This draft
+develops exact integer identities for those finite sums. Convergence,
+analytic continuation and the zeros of the function require further
+analysis and remain outside this draft.</p>
+<h1 id="finite-sums">1. Finite sums</h1>
+<p>A partial sum accumulates one term at a time. The empty sum is zero.
+We use integer-valued terms so that the identities can be checked
+without any convergence assumptions.</p>
+<p>Exercise 1. The first three positive integers sum to six.</p>
+<pre class="lean"><code>def partialSum (f : Nat → Int) : Nat → Int
+  | 0 =&gt; 0
+  | n+1 =&gt; partialSum f n + f n
+
+theorem sum_add (f g : Nat → Int) (n : Nat) :
+    partialSum (fun i =&gt; f i + g i) n = partialSum f n + partialSum g n := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+    simp only [partialSum, ih]
+    omega
+
+theorem exercise_sum : partialSum (fun i =&gt; (i : Int) + 1) 3 = 6 := by decide</code></pre>
+<h1 id="telescoping-differences">2. Telescoping differences</h1>
+<p>In a sum of successive differences, every interior value occurs once
+with each sign. Only the two endpoints remain.</p>
+<p>Exercise 2. The sum of the first five differences of the identity is
+five.</p>
+<pre class="lean"><code>theorem telescope (f : Nat → Int) (n : Nat) :
+    partialSum (fun i =&gt; f (i+1) - f i) n = f n - f 0 := by
+  induction n with
+  | zero =&gt; simp [partialSum]
+  | succ n ih =&gt;
+    simp only [partialSum, ih]
+    omega
+
+theorem exercise_telescope :
+    partialSum (fun i =&gt; ((i+1 : Nat) : Int) - (i : Int)) 5 = 5 := by decide</code></pre>
+<h1 id="geometric-sums">3. Geometric sums</h1>
+<p>The finite geometric sum has terms one, x, x squared and so on. The
+empty sum contains no terms.</p>
+<p>Exercise 3. Four powers of two sum to fifteen.</p>
+<pre class="lean"><code>def geometric (x : Int) : Nat → Int
+  | 0 =&gt; 0
+  | n+1 =&gt; geometric x n + x^n
+
+theorem geometric_sum (x : Int) (n : Nat) :
+    geometric x n = partialSum (fun i =&gt; x^i) n := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt; simp only [geometric, partialSum, ih]
+
+theorem exercise_geometric : geometric 2 4 = 15 := by decide</code></pre>
+<h1 id="the-geometric-identity">4. The geometric identity</h1>
+<p>Multiplication by one minus the base cancels all interior powers. The
+identity holds even when the base equals one.</p>
+<p>Exercise 4. Three times the four-term sum at minus two is minus
+fifteen.</p>
+<pre class="lean"><code>theorem geometric_identity (x : Int) (n : Nat) :
+    (1-x) * geometric x n = 1 - x^n := by
+  induction n with
+  | zero =&gt; simp [geometric]
+  | succ n ih =&gt;
+    calc
+      (1-x) * geometric x (n+1) = (1-x) * geometric x n + (1-x) * x^n :=
+        Int.mul_add _ _ _
+      _ = 1 - x^(n+1) := by
+        rw [ih]
+        simp only [Int.sub_mul, Int.one_mul, Int.pow_succ]
+        rw [Int.mul_comm x (x^n)]
+        omega
+
+theorem exercise_identity : (1-(-2 : Int)) * geometric (-2) 4 = 1 - (-2)^4 :=
+  geometric_identity _ _</code></pre>
+<h1 id="multiplying-a-finite-sum">5. Multiplying a finite sum</h1>
+<p>An integer factor can be moved inside a partial sum. This is the
+finite distributive law in a form useful for products of series.</p>
+<p>Exercise 5. Doubling a three-term sum gives the sum of doubled
+terms.</p>
+<pre class="lean"><code>theorem sum_scale (a : Int) (f : Nat → Int) (n : Nat) :
+    a * partialSum f n = partialSum (fun i =&gt; a * f i) n := by
+  induction n with
+  | zero =&gt; simp [partialSum]
+  | succ n ih =&gt;
+    simp only [partialSum, Int.mul_add, ih]
+
+theorem exercise_scale :
+    2 * partialSum (fun i =&gt; (i : Int)) 3 =
+      partialSum (fun i =&gt; 2 * (i : Int)) 3 :=
+  sum_scale _ _ _</code></pre>
+<h1 id="splitting-a-sum">6. Splitting a sum</h1>
+<p>A sum over an initial segment can be split at any point. The second
+part is indexed from zero after shifting the argument.</p>
+<p>Exercise 6. Splitting at two preserves a five-term sum.</p>
+<pre class="lean"><code>theorem sum_split (f : Nat → Int) (m n : Nat) :
+    partialSum f (m+n) = partialSum f m + partialSum (fun i =&gt; f (m+i)) n := by
+  induction n with
+  | zero =&gt; simp [partialSum]
+  | succ n ih =&gt;
+    change partialSum f (m+n) + f (m+n) =
+      partialSum f m + (partialSum (fun i =&gt; f (m+i)) n + f (m+n))
+    rw [ih]
+    omega
+
+theorem exercise_split (f : Nat → Int) :
+    partialSum f 5 = partialSum f 2 + partialSum (fun i =&gt; f (2+i)) 3 :=
+  sum_split f 2 3</code></pre>
+<h1 id="a-shifted-geometric-sum">7. A shifted geometric sum</h1>
+<p>After shifting by m terms, the remaining powers share a factor x to
+the power m. This is useful when estimating tails.</p>
+<p>Exercise 7. The powers at indices two through four have sum
+twenty-eight at base two.</p>
+<pre class="lean"><code>theorem shifted_geometric (x : Int) (m n : Nat) :
+    partialSum (fun i =&gt; x^(m+i)) n = x^m * geometric x n := by
+  induction n with
+  | zero =&gt; simp [partialSum, geometric]
+  | succ n ih =&gt;
+    change partialSum (fun i =&gt; x^(m+i)) n + x^(m+n) =
+      x^m * (geometric x n + x^n)
+    rw [ih, Int.mul_add, Int.pow_add]
+
+theorem exercise_shift : partialSum (fun i =&gt; (2 : Int)^(2+i)) 3 = 28 := by decide</code></pre>
+<h1 id="finite-euler-factors">8. Finite Euler factors</h1>
+<p>For an integer base, the reciprocal of one minus that base is
+suggested by the geometric identity. The finite identity gives an exact
+remainder before any limit is taken.</p>
+<p>Exercise 8. At base three the remainder after n terms is three to the
+power n.</p>
+<pre class="lean"><code>theorem remainder (x : Int) (n : Nat) :
+    1 - (1-x) * geometric x n = x^n := by
+  rw [geometric_identity]
+  omega
+
+theorem exercise_remainder (n : Nat) :
+    1 - (1-3) * geometric 3 n = (3 : Int)^n := remainder _ _</code></pre>
+<h1 id="two-independent-factors">9. Two independent factors</h1>
+<p>Multiplying two finite geometric sums enumerates pairs of exponents.
+This is the finite algebra behind the product of two Euler factors.
+Uniqueness of prime factorization supplies the additional
+number-theoretic interpretation.</p>
+<p>Exercise 9. Two copies of a geometric factor can be multiplied in
+either order.</p>
+<pre class="lean"><code>theorem two_factors (x y : Int) (m n : Nat) :
+    geometric x m * geometric y n =
+      partialSum (fun i =&gt; x^i * geometric y n) m := by
+  induction m with
+  | zero =&gt; simp [geometric, partialSum]
+  | succ m ih =&gt; simp only [geometric, partialSum, Int.add_mul, ih]
+
+theorem exercise_factors (x y : Int) (m n : Nat) :
+    geometric x m * geometric y n = geometric y n * geometric x m :=
+  Int.mul_comm _ _</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>Finite identities alone do not justify passage to an infinite
+product. A full account needs absolute convergence, complex analysis and
+a careful treatment of the critical strip.</p>
+<p>Exercise 10. The zero-length geometric sum has zero remainder after
+multiplication.</p>
+<pre class="lean"><code>theorem exercise_empty (x : Int) : (1-x) * geometric x 0 = 0 := by
+  simp [geometric]
+
+end T18</code></pre>
+</body>
+</html>

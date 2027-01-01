@@ -1,0 +1,30 @@
+# D20 · Proof index
+
+| Declaration | Source line |
+| --- | ---: |
+| D20.path_rank | [L43](D20.lean#L43) |
+| D20.exercise_path | [L50](D20.lean#L50) |
+| D20.cycle_obstruction | [L63](D20.lean#L63) |
+| D20.exercise_cycle | [L69](D20.lean#L69) |
+| D20.respects_append | [L87](D20.lean#L87) |
+| D20.exercise_first | [L98](D20.lean#L98) |
+| D20.shift_respects | [L112](D20.lean#L112) |
+| D20.exercise_shift | [L120](D20.lean#L120) |
+| D20.scale_respects | [L122](D20.lean#L122) |
+| D20.restrict_respects | [L138](D20.lean#L138) |
+| D20.exercise_restrict | [L142](D20.lean#L142) |
+| D20.comparable_not_reversed | [L163](D20.lean#L163) |
+| D20.exercise_no_reverse | [L168](D20.lean#L168) |
+| D20.two_reversals_impossible | [L182](D20.lean#L182) |
+| D20.standard_example_unique | [L187](D20.lean#L187) |
+| D20.reverser_injective | [L206](D20.lean#L206) |
+| D20.exercise_injection | [L217](D20.lean#L217) |
+| D20.opposite_orders | [L230](D20.lean#L230) |
+| D20.exercise_opposites | [L233](D20.lean#L233) |
+| D20.chain_lower | [L250](D20.lean#L250) |
+| D20.exercise_height | [L256](D20.lean#L256) |
+| D20.incompatible_witnesses | [L269](D20.lean#L269) |
+| D20.intersection_excludes | [L272](D20.lean#L272) |
+| D20.gap_strict | [L287](D20.lean#L287) |
+| D20.exercise_gap | [L289](D20.lean#L289) |
+| D20.exercise_unique | [L304](D20.lean#L304) |

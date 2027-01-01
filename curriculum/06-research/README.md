@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 51 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 56 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -93,19 +93,19 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | T14 | p-adic Hodge Theory | 450 | — | — | — | — | — |
 | T15 | Iwasawa Theory | 400 | — | — | — | — | — |
 | T17 | Automorphic L-Functions | 450 | — | — | — | — | — |
-| T18 | The Riemann Zeta Function | 400 | — | — | — | — | — |
+| T18 | [The Riemann Zeta Function](T18/) | 400 | 12 | [PDF](T18/T18.pdf) | [EPUB](T18/T18.epub) | [Lean 4](T18/T18.lean) | [19](T18/axioms.txt) |
 | T19 | [The Circle Method](T19/) | 400 | 14 | [PDF](T19/T19.pdf) | [EPUB](T19/T19.epub) | [Lean 4](T19/T19.lean) | [31](T19/axioms.txt) |
 | T20 | Arithmetic Statistics | 400 | — | — | — | — | — |
 | T21 | Heights and Unlikely Intersections | 400 | — | — | — | — | — |
 | T22 | Transcendence and Periods | 400 | — | — | — | — | — |
-| D10 | Structural Graph Theory | 400 | — | — | — | — | — |
+| D10 | [Structural Graph Theory](D10/) | 350 | 12 | [PDF](D10/D10.pdf) | [EPUB](D10/D10.epub) | [Lean 4](D10/D10.lean) | [17](D10/axioms.txt) |
 | D17 | [Ramsey Theory](D17/) | 350 | 15 | [PDF](D17/D17.pdf) | [EPUB](D17/D17.epub) | [Lean 4](D17/D17.lean) | [21](D17/axioms.txt) |
 | D18 | [Random Graphs](D18/) | 400 | 15 | [PDF](D18/D18.pdf) | [EPUB](D18/D18.epub) | [Lean 4](D18/D18.lean) | [32](D18/axioms.txt) |
 | D19 | [Designs and Decompositions](D19/) | 350 | 18 | [PDF](D19/D19.pdf) | [EPUB](D19/D19.epub) | [Lean 4](D19/D19.lean) | [33](D19/axioms.txt) |
-| D20 | Linear Extensions and Order Dimension | 350 | — | — | — | — | — |
+| D20 | [Linear Extensions and Order Dimension](D20/) | 350 | 15 | [PDF](D20/D20.pdf) | [EPUB](D20/D20.epub) | [Lean 4](D20/D20.lean) | [26](D20/axioms.txt) |
 | D21 | [Higher-Order Fourier Analysis](D21/) | 400 | 14 | [PDF](D21/D21.pdf) | [EPUB](D21/D21.epub) | [Lean 4](D21/D21.lean) | [22](D21/axioms.txt) |
 | D22 | [Spectral Graph Theory and Expanders](D22/) | 400 | 18 | [PDF](D22/D22.pdf) | [EPUB](D22/D22.epub) | [Lean 4](D22/D22.lean) | [33](D22/axioms.txt) |
-| D23 | Incidence Geometry and the Polynomial Method | 350 | — | — | — | — | — |
+| D23 | [Incidence Geometry and the Polynomial Method](D23/) | 350 | 14 | [PDF](D23/D23.pdf) | [EPUB](D23/D23.epub) | [Lean 4](D23/D23.lean) | [28](D23/axioms.txt) |
 | D24 | [Circuit and Proof Complexity](D24/) | 400 | 22 | [PDF](D24/D24.pdf) | [EPUB](D24/D24.epub) | [Lean 4](D24/D24.lean) | [56](D24/axioms.txt) |
 | D25 | [Probabilistically Checkable Proofs](D25/) | 400 | 15 | [PDF](D25/D25.pdf) | [EPUB](D25/D25.epub) | [Lean 4](D25/D25.lean) | [26](D25/axioms.txt) |
 | D26 | [Fine-Grained Complexity](D26/) | 350 | 22 | [PDF](D26/D26.pdf) | [EPUB](D26/D26.epub) | [Lean 4](D26/D26.lean) | [59](D26/axioms.txt) |
@@ -119,7 +119,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | P16 | [Causal Inference](P16/) | 400 | 47 | [PDF](P16/P16.pdf) | [EPUB](P16/P16.epub) | [Lean 4](P16/P16.lean) | [75](P16/axioms.txt) |
 | P17 | [Bayesian Nonparametrics](P17/) | 400 | 35 | [PDF](P17/P17.pdf) | [EPUB](P17/P17.epub) | [Lean 4](P17/P17.lean) | [53](P17/axioms.txt) |
 | P18 | [Distribution-Free Inference](P18/) | 350 | 38 | [PDF](P18/P18.pdf) | [EPUB](P18/P18.epub) | [Lean 4](P18/P18.lean) | [43](P18/axioms.txt) |
-| P19 | Modern Coding Theory | 400 | — | — | — | — | — |
+| P19 | [Modern Coding Theory](P19/) | 400 | 12 | [PDF](P19/P19.pdf) | [EPUB](P19/P19.epub) | [Lean 4](P19/P19.lean) | [23](P19/axioms.txt) |
 | C16 | Quantum Field Theory | 450 | — | — | — | — | — |
 | C25 | Finite Element Exterior Calculus | 400 | — | — | — | — | — |
 | C26 | [Randomized Numerical Linear Algebra](C26/) ([draft](C26/STATUS.md)) | 350 | 350 | [PDF](C26/C26.pdf) | [EPUB](C26/C26.epub) | [Lean 4](C26/C26.lean) | [501](C26/axioms.txt) |

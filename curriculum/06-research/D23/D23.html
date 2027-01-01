@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Incidence Geometry and the Polynomial Method</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Incidence Geometry and the Polynomial Method</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#incidence-geometry-and-the-polynomial-method" id="toc-incidence-geometry-and-the-polynomial-method">Incidence Geometry
+and the Polynomial Method</a></li>
+<li><a href="#incidences" id="toc-incidences">1. Incidences</a></li>
+<li><a href="#double-counting" id="toc-double-counting">2. Double
+counting</a></li>
+<li><a href="#incidence-certificates" id="toc-incidence-certificates">3.
+Incidence certificates</a></li>
+<li><a href="#bounding-a-table" id="toc-bounding-a-table">4. Bounding a
+table</a></li>
+<li><a href="#factored-polynomials" id="toc-factored-polynomials">5.
+Factored polynomials</a></li>
+<li><a href="#roots-of-a-product" id="toc-roots-of-a-product">6. Roots
+of a product</a></li>
+<li><a href="#root-certificates" id="toc-root-certificates">7. Root
+certificates</a></li>
+<li><a href="#multiplying-factorizations" id="toc-multiplying-factorizations">8. Multiplying
+factorizations</a></li>
+<li><a href="#distinct-vanishing-points" id="toc-distinct-vanishing-points">9. Distinct vanishing points</a></li>
+<li><a href="#assigning-roots-to-lines" id="toc-assigning-roots-to-lines">10. Assigning roots to lines</a></li>
+<li><a href="#separating-a-point" id="toc-separating-a-point">11.
+Separating a point</a></li>
+<li><a href="#scope" id="toc-scope">12. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace D23</code></pre>
+<h1 id="incidence-geometry-and-the-polynomial-method">Incidence Geometry
+and the Polynomial Method</h1>
+<p>Research study draft · 2026</p>
+<p>Incidence geometry counts relationships between points and geometric
+objects. Polynomial methods exploit algebraic constraints on such
+configurations. This draft develops finite incidence counts and root
+certificates for explicitly factored polynomials. General multivariate
+interpolation and incidence bounds remain open.</p>
+<p>The Lean 4.36.0 listings use Std. Lists count occurrences, including
+repeated entries. Geometric applications must supply distinctness and
+the appropriate incidence hypotheses.</p>
+<h1 id="incidences">1. Incidences</h1>
+<p>An incidence is a point-object pair for which a Boolean relation
+holds. Counting by objects or by points gives the same total. This is
+the finite counting principle used throughout the chapter.</p>
+<p>Exercise 1. Two objects through one point contribute two
+incidences.</p>
+<pre class="lean"><code>def sumBy {α : Type} (f : α → Nat) : List α → Nat
+  | [] =&gt; 0
+  | x :: xs =&gt; f x + sumBy f xs
+
+theorem sum_congr {α : Type} (f g : α → Nat) (xs : List α)
+    (h : ∀ x ∈ xs, f x = g x) : sumBy f xs = sumBy g xs := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x xs ih =&gt;
+    have hx := h x (by simp)
+    have ht : ∀ y ∈ xs, f y = g y := by
+      intro y hy
+      exact h y (by simp [hy])
+    simp [sumBy, hx, ih ht]
+
+theorem sum_add {α : Type} (f g : α → Nat) (xs : List α) :
+    sumBy (fun x =&gt; f x + g x) xs = sumBy f xs + sumBy g xs := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x xs ih =&gt;
+    simp only [sumBy, ih]
+    omega
+
+theorem sum_zero {α : Type} (xs : List α) : sumBy (fun _ =&gt; 0) xs = 0 := by
+  induction xs with
+  | nil =&gt; rfl
+  | cons x xs ih =&gt; simp [sumBy, ih]
+
+theorem exercise_incidence :
+    sumBy (fun _ =&gt; 1) [0, 1] = 2 := by decide</code></pre>
+<h1 id="double-counting">2. Double counting</h1>
+<p>A rectangular table of counts can be summed in either order. The
+proof separates its first row and then uses additivity of sums.</p>
+<p>Exercise 2. Rows <code>[1,2]</code> and <code>[3,4]</code> contribute
+ten.</p>
+<pre class="lean"><code>theorem sum_swap {α β : Type} (f : α → β → Nat) (xs : List α) (ys : List β) :
+    sumBy (fun x =&gt; sumBy (f x) ys) xs =
+      sumBy (fun y =&gt; sumBy (fun x =&gt; f x y) xs) ys := by
+  induction xs with
+  | nil =&gt;
+    change 0 = sumBy (fun _ =&gt; 0) ys
+    exact (sum_zero ys).symm
+  | cons x xs ih =&gt;
+    change sumBy (f x) ys + sumBy (fun a =&gt; sumBy (f a) ys) xs = _
+    rw [ih]
+    change _ = sumBy (fun y =&gt; f x y + sumBy (fun a =&gt; f a y) xs) ys
+    rw [sum_add]
+
+theorem exercise_swap :
+    sumBy (fun x =&gt; sumBy (fun y =&gt; x + y) [1, 2]) [0, 1] = 8 := by decide</code></pre>
+<h1 id="incidence-certificates">3. Incidence certificates</h1>
+<p>An indicator is one when a point is incident to an object. Double
+counting gives a certificate for any proposed table.</p>
+<p>Exercise 3. An all-true two-by-three table has six incidences.</p>
+<pre class="lean"><code>def mark (inc : α → β → Bool) (a : α) (b : β) : Nat :=
+  if inc a b then 1 else 0
+
+def count (inc : α → β → Bool) (objects : List α) (points : List β) : Nat :=
+  sumBy (fun a =&gt; sumBy (mark inc a) points) objects
+
+theorem count_swap (inc : α → β → Bool) (objects : List α) (points : List β) :
+    count inc objects points = sumBy (fun b =&gt; sumBy (fun a =&gt; mark inc a b) objects) points :=
+  sum_swap (mark inc) objects points
+
+theorem exercise_table :
+    count (fun (_ : Nat) (_ : Nat) =&gt; true) [0, 1] [0, 1, 2] = 6 := by decide</code></pre>
+<h1 id="bounding-a-table">4. Bounding a table</h1>
+<p>If every entry in a row is bounded, the row sum is bounded by the
+number of entries times that bound. Apply the same rule to the rows to
+obtain a bound on the full table.</p>
+<p>Exercise 4. Three rows of at most four incidences contribute at most
+twelve.</p>
+<pre class="lean"><code>theorem sum_bound {α : Type} (f : α → Nat) (xs : List α) (k : Nat)
+    (h : ∀ x ∈ xs, f x ≤ k) : sumBy f xs ≤ xs.length * k := by
+  induction xs with
+  | nil =&gt; simp [sumBy]
+  | cons x xs ih =&gt;
+    have hx := h x (by simp)
+    have ht : ∀ y ∈ xs, f y ≤ k := by
+      intro y hy
+      exact h y (by simp [hy])
+    have hi := ih ht
+    simp only [sumBy, List.length_cons, Nat.succ_mul]
+    omega
+
+theorem mark_bound (inc : α → β → Bool) (a : α) (b : β) : mark inc a b ≤ 1 := by
+  unfold mark
+  split &lt;;&gt; omega
+
+theorem count_bound (inc : α → β → Bool) (objects : List α) (points : List β) :
+    count inc objects points ≤ objects.length * points.length := by
+  unfold count
+  apply sum_bound
+  intro a ha
+  have ht := sum_bound (mark inc a) points 1 (fun b hb =&gt; mark_bound inc a b)
+  simpa using ht
+
+theorem exercise_bound (inc : Nat → Nat → Bool) :
+    count inc [0, 1] [0, 1, 2] ≤ 6 := count_bound inc _ _</code></pre>
+<h1 id="factored-polynomials">5. Factored polynomials</h1>
+<p>For integer examples, a polynomial presented as a product of linear
+factors can be evaluated directly. A factor indexed by r vanishes at x
+exactly when x=r. The empty product is one.</p>
+<p>Exercise 5. The polynomial with roots 1 and 3 vanishes at 3.</p>
+<pre class="lean"><code>def factors : List Int → Int → Int
+  | [], _ =&gt; 1
+  | r :: rs, x =&gt; (x - r) * factors rs x
+
+theorem factors_empty (x : Int) : factors [] x = 1 := rfl
+
+theorem exercise_root : factors [1, 3] 3 = 0 := by decide</code></pre>
+<h1 id="roots-of-a-product">6. Roots of a product</h1>
+<p>The integers have no zero divisors. A product of the displayed
+factors vanishes precisely at one of its listed roots. This statement
+concerns a factored polynomial with leading coefficient one.</p>
+<p>Exercise 6. At x=2 the factors with roots 1 and 3 do not vanish.</p>
+<pre class="lean"><code>theorem factors_zero (rs : List Int) (x : Int) :
+    factors rs x = 0 ↔ x ∈ rs := by
+  induction rs with
+  | nil =&gt; simp [factors]
+  | cons r rs ih =&gt;
+    change (x - r) * factors rs x = 0 ↔ _
+    rw [Int.mul_eq_zero]
+    simp only [List.mem_cons]
+    constructor
+    · intro h
+      rcases h with h | h
+      · exact Or.inl (by omega)
+      · exact Or.inr (ih.mp h)
+    · intro h
+      rcases h with h | h
+      · exact Or.inl (by omega)
+      · exact Or.inr (ih.mpr h)
+
+theorem exercise_nonroot : factors [1, 3] 2 ≠ 0 := by decide</code></pre>
+<h1 id="root-certificates">7. Root certificates</h1>
+<p>A listed root gives an exact vanishing certificate. If a point is
+absent from the root list, the evaluation is nonzero. The equivalence is
+useful when checking a constructed polynomial.</p>
+<p>Exercise 7. The list <code>[0,2,4]</code> certifies a root at
+two.</p>
+<pre class="lean"><code>theorem listed_root (rs : List Int) (x : Int) (h : x ∈ rs) :
+    factors rs x = 0 := (factors_zero rs x).mpr h
+
+theorem absent_root (rs : List Int) (x : Int) (h : x ∉ rs) :
+    factors rs x ≠ 0 := fun hz =&gt; h ((factors_zero rs x).mp hz)
+
+theorem exercise_listed : factors [0, 2, 4] 2 = 0 :=
+  listed_root _ _ (by decide)</code></pre>
+<h1 id="multiplying-factorizations">8. Multiplying factorizations</h1>
+<p>Appending root lists multiplies the corresponding evaluations. This
+gives a way to assemble a vanishing polynomial from smaller pieces.</p>
+<p>Exercise 8. Two linear factors at x=5 have product eight when their
+roots are 1 and 3.</p>
+<pre class="lean"><code>theorem factors_append (as bs : List Int) (x : Int) :
+    factors (as ++ bs) x = factors as x * factors bs x := by
+  induction as with
+  | nil =&gt; simp [factors]
+  | cons a as ih =&gt; simp [factors, ih, Int.mul_assoc]
+
+theorem exercise_product : factors [1, 3] 5 = 8 := by decide</code></pre>
+<h1 id="distinct-vanishing-points">9. Distinct vanishing points</h1>
+<p>If a factored polynomial vanishes at each point in a list, every such
+point occurs in its root list. This is a containment certificate. To
+infer a bound on the number of distinct points, one also needs a
+no-duplicates hypothesis.</p>
+<p>Exercise 9. Vanishing at zero and one requires both values in the
+factor list.</p>
+<pre class="lean"><code>theorem roots_contained (rs ps : List Int)
+    (h : ∀ x ∈ ps, factors rs x = 0) : ∀ x ∈ ps, x ∈ rs :=
+  fun x hx =&gt; (factors_zero rs x).mp (h x hx)
+
+theorem exercise_contained (rs : List Int)
+    (h : factors rs 0 = 0) : 0 ∈ rs := (factors_zero rs 0).mp h</code></pre>
+<h1 id="assigning-roots-to-lines">10. Assigning roots to lines</h1>
+<p>A line can be encoded by a predicate on points. If each incident
+point is a root of a factored polynomial, the root certificate gives a
+finite containment statement. Geometry is encoded in the incidence
+hypothesis.</p>
+<p>Exercise 10. A point on a certified object belongs to its root
+list.</p>
+<pre class="lean"><code>theorem incidence_root (rs : List Int) (onObject : Int → Prop) (x : Int)
+    (vanishes : ∀ y, onObject y → factors rs y = 0) (hx : onObject x) :
+    x ∈ rs := (factors_zero rs x).mp (vanishes x hx)
+
+theorem exercise_incidence_root :
+    ∀ x : Int, x = 3 → x ∈ [1, 3] := by
+  intro x hx
+  subst x
+  decide</code></pre>
+<h1 id="separating-a-point">11. Separating a point</h1>
+<p>If a polynomial vanishes on one set and is nonzero at a point, that
+point cannot belong to the set. This elementary logical step is part of
+many polynomial-method arguments.</p>
+<p>Exercise 11. A point with nonzero evaluation is not among points
+certified to vanish.</p>
+<pre class="lean"><code>theorem separates (f : Int → Int) (s : Int → Prop) (x : Int)
+    (vanishes : ∀ y, s y → f y = 0) (nonzero : f x ≠ 0) : ¬ s x :=
+  fun hx =&gt; nonzero (vanishes x hx)
+
+theorem exercise_separates (rs : List Int) (x : Int) (h : x ∉ rs) :
+    factors rs x ≠ 0 := absent_root rs x h</code></pre>
+<h1 id="scope">12. Scope</h1>
+<p>A general incidence bound requires more than the displayed
+factorizations. One must construct a polynomial with controlled degree,
+establish vanishing on the required configuration and show that the
+polynomial cannot vanish identically on the remaining object. The finite
+lemmas here only cover the counting and root-certificate steps.</p>
+<p>Exercise 12. Two incompatible certificates cannot hold at once.</p>
+<pre class="lean"><code>theorem incompatible (rs : List Int) (x : Int)
+    (h : x ∈ rs) (g : factors rs x ≠ 0) : False := g (listed_root rs x h)
+
+end D23</code></pre>
+</body>
+</html>

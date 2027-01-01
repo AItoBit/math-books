@@ -1,0 +1,14 @@
+{
+  "code": "D23",
+  "status": "draft",
+  "target_pdf_pages": 350,
+  "pdf_pages": 14,
+  "chapters": 12,
+  "checked_declarations": 28,
+  "sha256": {
+    "D23.lean": "744732ac6d5e76dd72d866adafa24d2413978e0f0466a6e168a5eeb3c3f57909",
+    "D23.pdf": "9bb859c36bb416a41b97465e2368d8451f0905ce89706aba3d4258d7c5119ca2",
+    "D23.epub": "96d0b7c0141b33f18874ca57bfff3697e4848c1ac097ee173e3a9261908733ee",
+    "D23.html": "9f3b0a1969b004dce47a968f96fd55afea68907e94e11a8458f31e76dd621bb9"
+  }
+}

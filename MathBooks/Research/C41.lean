@@ -47,8 +47,7 @@ Exercise 2. A stretch of three has squared energy nine.
 def bond (u v : Int) : Int := stretch u v * stretch u v
 theorem bond_reverse (u v : Int) : bond v u = bond u v := by
   unfold bond
-  rw [stretch_reverse]
-  simp
+  rw [stretch_reverse] <;> grind
 theorem bond_translate (u v c : Int) : bond (u+c) (v+c) = bond u v := by
   unfold bond
   rw [stretch_translate]
@@ -96,7 +95,7 @@ Exercise 5. Check the identity for stretches two and four.
 theorem two_square (a b : Int) :
     2*(a*a + b*b) = (a+b)*(a+b) + (a-b)*(a-b) := by
   grind
-theorem exercise_squares : 2*(2*2 + 4*4) = (2+4)*(2+4) + (2-4)*(2-4) := by
+theorem exercise_squares : 2*((2 : Int)*2 + 4*4) = (2+4)*(2+4) + (2-4)*(2-4) := by
   decide
 
 /-!

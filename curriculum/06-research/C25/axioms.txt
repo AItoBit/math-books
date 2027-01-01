@@ -1,0 +1,29 @@
+Checked declarations: 27
+Source SHA256: 56bd7bdc15a3b67ac70ab5c7c29d7b1bc614edb11571368bde2c66029bda8106
+'C25.diff_self' depends on axioms: [propext]
+'C25.diff_reverse' depends on axioms: [propext, Quot.sound]
+'C25.exercise_constant' depends on axioms: [propext]
+'C25.d_squared_triangle' depends on axioms: [propext, Quot.sound]
+'C25.exercise_triangle' depends on axioms: [propext, Quot.sound]
+'C25.exact_closed' depends on axioms: [propext, Quot.sound]
+'C25.closed_equation' depends on axioms: [propext, Quot.sound]
+'C25.exercise_closed' does not depend on any axioms
+'C25.triangle_potential' depends on axioms: [propext, Quot.sound]
+'C25.exercise_potential' does not depend on any axioms
+'C25.diff_shift' depends on axioms: [propext, Quot.sound]
+'C25.diff_equal_shift' depends on axioms: [propext, Quot.sound]
+'C25.exercise_shift' depends on axioms: [propext, Quot.sound]
+'C25.diff_add' depends on axioms: [propext, Quot.sound]
+'C25.boundary_add' depends on axioms: [propext, Quot.sound]
+'C25.exercise_add' depends on axioms: [propext, Quot.sound]
+'C25.d_squared_tetra' depends on axioms: [propext, Quot.sound]
+'C25.exercise_tetra' depends on axioms: [propext, Quot.sound]
+'C25.edge_exact_closed' depends on axioms: [propext, Quot.sound]
+'C25.exercise_face' does not depend on any axioms
+'C25.boundary_reverse' depends on axioms: [propext, Quot.sound]
+'C25.exercise_orientation' depends on axioms: [propext, Quot.sound]
+'C25.closed_add_exact' depends on axioms: [propext, Quot.sound]
+'C25.exercise_add_exact' depends on axioms: [propext, Quot.sound]
+'C25.reconstruct_face' depends on axioms: [propext, Quot.sound]
+'C25.exercise_face_reconstruction' depends on axioms: [propext, Quot.sound]
+'C25.exercise_shift_closed' depends on axioms: [propext, Quot.sound]

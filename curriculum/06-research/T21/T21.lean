@@ -75,7 +75,7 @@ theorem size_neg (v : ℤ × ℤ) : size (-v.1, -v.2) = size v := by
 
 theorem size_scale (a : ℤ) (v : ℤ × ℤ) :
     size (scale a v) = a.natAbs * size v := by
-  simp [size, scale, Int.natAbs_mul, mul_max]
+  simp only [size, scale, Int.natAbs_mul, mul_max]
 
 theorem scale_one (v : ℤ × ℤ) : scale 1 v = v := by
   cases v

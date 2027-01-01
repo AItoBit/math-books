@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Sieve Methods</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Sieve Methods</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#sieve-methods" id="toc-sieve-methods">Sieve
+Methods</a></li>
+<li><a href="#keeping-candidates" id="toc-keeping-candidates">1. Keeping
+candidates</a></li>
+<li><a href="#a-sequence-of-tests" id="toc-a-sequence-of-tests">2. A
+sequence of tests</a></li>
+<li><a href="#soundness-of-removal" id="toc-soundness-of-removal">3.
+Soundness of removal</a></li>
+<li><a href="#completeness-of-the-test" id="toc-completeness-of-the-test">4. Completeness of the test</a></li>
+<li><a href="#order-of-tests" id="toc-order-of-tests">5. Order of
+tests</a></li>
+<li><a href="#the-trial-division-range" id="toc-the-trial-division-range">6. The trial-division range</a></li>
+<li><a href="#a-primality-predicate" id="toc-a-primality-predicate">7. A
+primality predicate</a></li>
+<li><a href="#sieve-correctness-for-one-candidate" id="toc-sieve-correctness-for-one-candidate">8. Sieve correctness for
+one candidate</a></li>
+<li><a href="#small-certificates" id="toc-small-certificates">9. Small
+certificates</a></li>
+<li><a href="#building-a-prime-list" id="toc-building-a-prime-list">10.
+Building a prime list</a></li>
+<li><a href="#candidate-bounds" id="toc-candidate-bounds">11. Candidate
+bounds</a></li>
+<li><a href="#duplicate-tests" id="toc-duplicate-tests">12. Duplicate
+tests</a></li>
+<li><a href="#scope" id="toc-scope">13. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace T9</code></pre>
+<h1 id="sieve-methods">Sieve Methods</h1>
+<p>Research study draft · 2026</p>
+<p>A sieve removes candidates that fail a divisibility test. This
+working volume begins with the exact finite sieve and its correctness.
+Analytic sieve estimates and the distribution of primes remain open.</p>
+<p>The Lean 4.36.0 listings use Std. The definition of primality below
+is a trial-division criterion for natural numbers.</p>
+<h1 id="keeping-candidates">1. Keeping candidates</h1>
+<p>A test at divisor d keeps n if n is d itself or if the remainder of n
+on division by d is nonzero. The exception prevents a prime from being
+removed by its own test. We use divisors at least two in the final
+sieve.</p>
+<p>Exercise 1. The test at three keeps six? Its remainder is zero, so
+the answer is no. It keeps seven.</p>
+<pre class="lean"><code>def keep (d n : Nat) : Bool := decide (n = d ∨ n % d ≠ 0)
+
+theorem keep_spec (d n : Nat) : keep d n = true ↔ n = d ∨ n % d ≠ 0 := by
+  simp [keep]
+
+theorem exercise_keep : keep 3 6 = false ∧ keep 3 7 = true := by decide</code></pre>
+<h1 id="a-sequence-of-tests">2. A sequence of tests</h1>
+<p>Apply each test to the surviving candidates. Filtering preserves
+their relative order and multiplicity. The result is independent of the
+order as a membership predicate, a fact proved below.</p>
+<p>Exercise 2. Testing <code>[2,3,4,5,6]</code> at two leaves
+<code>[2,3,5]</code>.</p>
+<pre class="lean"><code>def sieve : List Nat → List Nat → List Nat
+  | [], xs =&gt; xs
+  | d :: ds, xs =&gt; sieve ds (xs.filter (keep d))
+
+theorem exercise_sieve : sieve [2] [2, 3, 4, 5, 6] = [2, 3, 5] := by decide
+
+theorem sieve_membership (ds xs : List Nat) (n : Nat) :
+    n ∈ sieve ds xs ↔ n ∈ xs ∧ ∀ d ∈ ds, n = d ∨ n % d ≠ 0 := by
+  induction ds generalizing xs with
+  | nil =&gt; simp [sieve]
+  | cons d ds ih =&gt;
+    change n ∈ sieve ds (xs.filter (keep d)) ↔ _
+    rw [ih]
+    simp [keep, and_assoc]</code></pre>
+<h1 id="soundness-of-removal">3. Soundness of removal</h1>
+<p>A surviving candidate passes every test. In particular, if d is among
+the tested divisors and n differs from d, its remainder must be
+nonzero.</p>
+<p>Exercise 3. A multiple of a tested divisor other than itself cannot
+survive.</p>
+<pre class="lean"><code>theorem survivor_not_multiple (ds xs : List Nat) (n d : Nat)
+    (hn : n ∈ sieve ds xs) (hd : d ∈ ds) (hne : n ≠ d) :
+    n % d ≠ 0 := by
+  have ht := (sieve_membership ds xs n).mp hn
+  rcases ht.2 d hd with he | hr
+  · exact False.elim (hne he)
+  · exact hr
+
+theorem exercise_removed : 6 ∉ sieve [3] [5, 6, 7] := by decide</code></pre>
+<h1 id="completeness-of-the-test">4. Completeness of the test</h1>
+<p>If a candidate belongs to the input and passes every test, it belongs
+to the output. This direction ensures that the sieve does not discard a
+number without a failing test.</p>
+<p>Exercise 4. Seven survives tests at two, three and five.</p>
+<pre class="lean"><code>theorem survivor_of_tests (ds xs : List Nat) (n : Nat) (hx : n ∈ xs)
+    (ht : ∀ d ∈ ds, n = d ∨ n % d ≠ 0) : n ∈ sieve ds xs :=
+  (sieve_membership ds xs n).mpr ⟨hx, ht⟩
+
+theorem exercise_survivor : 7 ∈ sieve [2, 3, 5] [6, 7, 8] := by decide</code></pre>
+<h1 id="order-of-tests">5. Order of tests</h1>
+<p>Reordering the tests may change the intermediate lists but does not
+change which candidates survive. The theorem uses mutual membership of
+the test lists and makes no claim about order or multiplicity of output
+entries.</p>
+<p>Exercise 5. Testing at two and three in either order gives the same
+surviving members.</p>
+<pre class="lean"><code>theorem sieve_same_members (ds es xs : List Nat)
+    (h : ∀ d, d ∈ ds ↔ d ∈ es) (n : Nat) :
+    n ∈ sieve ds xs ↔ n ∈ sieve es xs := by
+  rw [sieve_membership, sieve_membership]
+  constructor
+  · intro ⟨hx, ht⟩
+    exact ⟨hx, fun d hd =&gt; ht d ((h d).mpr hd)⟩
+  · intro ⟨hx, ht⟩
+    exact ⟨hx, fun d hd =&gt; ht d ((h d).mp hd)⟩
+
+theorem exercise_order :
+    5 ∈ sieve [2, 3] [4, 5, 6] ∧ 5 ∈ sieve [3, 2] [4, 5, 6] := by decide</code></pre>
+<h1 id="the-trial-division-range">6. The trial-division range</h1>
+<p>To test n for primality, consider the possible proper divisors from
+two up to n−1. The filtered range excludes zero and one.</p>
+<p>Exercise 6. The proper trial divisors of five are two, three,
+four.</p>
+<pre class="lean"><code>def trials (n : Nat) : List Nat := (List.range n).filter (fun d =&gt; decide (2 ≤ d))
+
+theorem trials_spec (n d : Nat) : d ∈ trials n ↔ 2 ≤ d ∧ d &lt; n := by
+  simp [trials, List.mem_filter, List.mem_range, and_comm]
+
+theorem exercise_trials : trials 5 = [2, 3, 4] := by decide</code></pre>
+<h1 id="a-primality-predicate">7. A primality predicate</h1>
+<p>A natural number is prime in the trial-division formulation if it is
+at least two and has no proper divisor in the trial range. The lower
+bound excludes zero and one explicitly.</p>
+<p>Exercise 7. Two has no proper trial divisor.</p>
+<pre class="lean"><code>def TrialPrime (n : Nat) : Prop :=
+  2 ≤ n ∧ ∀ d ∈ trials n, n % d ≠ 0
+
+theorem two_prime : TrialPrime 2 := by
+  constructor
+  · decide
+  · intro d hd
+    have ht := (trials_spec 2 d).mp hd
+    omega
+
+theorem exercise_composite : ¬ TrialPrime 4 := by
+  intro h
+  have ht := h.2 2 (by decide)
+  exact ht (by decide)</code></pre>
+<h1 id="sieve-correctness-for-one-candidate">8. Sieve correctness for
+one candidate</h1>
+<p>For n≥2, no proper trial divisor equals n. Consequently n passes all
+tests in its own trial range exactly when it is prime in the
+trial-division formulation.</p>
+<p>Exercise 8. Five survives all its proper trial divisors.</p>
+<pre class="lean"><code>theorem prime_iff_survives (n : Nat) (hn : 2 ≤ n) :
+    TrialPrime n ↔ n ∈ sieve (trials n) [n] := by
+  rw [sieve_membership]
+  constructor
+  · intro hp
+    refine ⟨by simp, ?_⟩
+    intro d hd
+    exact Or.inr (hp.2 d hd)
+  · intro h
+    refine ⟨hn, ?_⟩
+    intro d hd
+    have ht := (trials_spec n d).mp hd
+    rcases h.2 d hd with he | hr
+    · omega
+    · exact hr
+
+theorem exercise_five : 5 ∈ sieve (trials 5) [5] := by decide</code></pre>
+<h1 id="small-certificates">9. Small certificates</h1>
+<p>A compositeness certificate consists of a proper divisor with zero
+remainder. Such a certificate rules out trial primality.</p>
+<p>Exercise 9. Three certifies that nine is not prime.</p>
+<pre class="lean"><code>theorem divisor_obstruction (n d : Nat) (hd : 2 ≤ d) (hlt : d &lt; n)
+    (hz : n % d = 0) : ¬ TrialPrime n := by
+  intro hp
+  exact hp.2 d ((trials_spec n d).mpr ⟨hd, hlt⟩) hz
+
+theorem exercise_nine : ¬ TrialPrime 9 :=
+  divisor_obstruction 9 3 (by decide) (by decide) (by decide)</code></pre>
+<h1 id="building-a-prime-list">10. Building a prime list</h1>
+<p>Filter a range of numbers by the trial-prime test. A decidable
+instance is needed for computation. The resulting membership criterion
+separates the range bound from primality.</p>
+<p>Exercise 10. Below ten the trial primes are 2, 3, 5 and 7.</p>
+<pre class="lean"><code>instance (n : Nat) : Decidable (TrialPrime n) := by
+  unfold TrialPrime
+  infer_instance
+
+def primesBelow (n : Nat) : List Nat :=
+  (List.range n).filter (fun k =&gt; decide (TrialPrime k))
+
+theorem primes_below_spec (n k : Nat) :
+    k ∈ primesBelow n ↔ k &lt; n ∧ TrialPrime k := by
+  simp [primesBelow, List.mem_filter, List.mem_range]
+
+theorem exercise_primes : primesBelow 10 = [2, 3, 5, 7] := by decide</code></pre>
+<h1 id="candidate-bounds">11. Candidate bounds</h1>
+<p>Filtering cannot increase the number of entries. This fact applies at
+every stage of a sieve. It bounds stored candidates and does not by
+itself bound arithmetic running time.</p>
+<p>Exercise 11. A sieve of five entries has at most five survivors.</p>
+<pre class="lean"><code>theorem filter_bound {α : Type} (p : α → Bool) (xs : List α) :
+    (xs.filter p).length ≤ xs.length := by
+  induction xs with
+  | nil =&gt; exact Nat.le_refl _
+  | cons x xs ih =&gt; cases hx : p x &lt;;&gt; simp [hx] &lt;;&gt; omega
+
+theorem sieve_bound (ds xs : List Nat) : (sieve ds xs).length ≤ xs.length := by
+  induction ds generalizing xs with
+  | nil =&gt; exact Nat.le_refl _
+  | cons d ds ih =&gt;
+    exact Nat.le_trans (ih _) (filter_bound _ _)
+
+theorem exercise_bound : (sieve [2, 3] [2, 3, 4, 5, 6]).length ≤ 5 := by decide</code></pre>
+<h1 id="duplicate-tests">12. Duplicate tests</h1>
+<p>Repeating a divisor test does not alter the set of survivors. The
+membership version follows directly from the sieve criterion.</p>
+<p>Exercise 12. Testing at two twice gives the same membership as
+testing at two once.</p>
+<pre class="lean"><code>theorem duplicate_test (d : Nat) (ds xs : List Nat) (n : Nat) :
+    n ∈ sieve (d :: d :: ds) xs ↔ n ∈ sieve (d :: ds) xs := by
+  rw [sieve_membership, sieve_membership]
+  simp
+
+theorem exercise_duplicate :
+    3 ∈ sieve [2, 2] [3, 4] ↔ 3 ∈ sieve [2] [3, 4] := by decide</code></pre>
+<h1 id="scope">13. Scope</h1>
+<p>The exact finite sieve is correct for the specified trial tests. A
+fast sieve can restrict work using further number-theoretic facts.
+Analytic sieve methods estimate counts of survivors using information
+about divisibility in larger sets. Those estimates need hypotheses
+beyond the membership identities proved here.</p>
+<p>Exercise 13. Every number listed by primesBelow satisfies the
+trial-prime predicate.</p>
+<pre class="lean"><code>theorem listed_prime (n k : Nat) (h : k ∈ primesBelow n) : TrialPrime k :=
+  ((primes_below_spec n k).mp h).2
+
+end T9</code></pre>
+</body>
+</html>

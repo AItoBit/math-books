@@ -1,0 +1,24 @@
+Checked declarations: 22
+Source SHA256: 8930265fd62428f7de4d3c1634520d1c716bf176f873d48e358f8459dbe3a256
+'D21.exercise_sign' does not depend on any axioms
+'D21.walsh_nil' does not depend on any axioms
+'D21.walsh_zero' depends on axioms: [propext]
+'D21.walsh_square' depends on axioms: [propext]
+'D21.exercise_square' does not depend on any axioms
+'D21.exercise_cube' does not depend on any axioms
+'D21.cube_zero' depends on axioms: [Quot.sound]
+'D21.cube_add' depends on axioms: [propext, Quot.sound]
+'D21.exercise_linear' does not depend on any axioms
+'D21.cube_one' depends on axioms: [propext, Quot.sound]
+'D21.exercise_one' does not depend on any axioms
+'D21.walsh_sum_zero' depends on axioms: [propext, Quot.sound]
+'D21.exercise_cancel' depends on axioms: [propext, Quot.sound]
+'D21.exercise_xor' depends on axioms: [propext]
+'D21.walsh_xor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D21.xor_length' depends on axioms: [propext]
+'D21.walsh_xor_any' depends on axioms: [propext]
+'D21.inner_walsh' depends on axioms: [propext, Quot.sound]
+'D21.exercise_inner' does not depend on any axioms
+'D21.cube_congr' depends on axioms: [propext]
+'D21.self_inner' depends on axioms: [propext, Quot.sound]
+'D21.exercise_self' does not depend on any axioms

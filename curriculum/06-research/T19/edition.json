@@ -1,0 +1,14 @@
+{
+  "code": "T19",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 14,
+  "chapters": 12,
+  "checked_declarations": 31,
+  "sha256": {
+    "T19.lean": "0ef5f8aeb8f82d75d15cd1890b005831eb05c89843ff96456b67465e86ac1a94",
+    "T19.pdf": "4ba2abb70b77f374c21a27ecf0231e1c5fc9550a6542bb2c7310d089d246d719",
+    "T19.epub": "8e616b11e8cbf9043cb25e3194c3c0ef1b8f61470c458aacb16dd24091824eb8",
+    "T19.html": "8baa1d160b72697ec254576bb3fd14e6590a8ef801c33150eef4a7665d28fe04"
+  }
+}

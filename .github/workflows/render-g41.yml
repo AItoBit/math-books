@@ -19,7 +19,7 @@ jobs:
       - name: Prepare Mathlib
         run: |
           lake update
-          lake exe cache get Mathlib/Analysis/Calculus/Deriv/Basic.lean Mathlib/Analysis/Calculus/Deriv/Mul.lean Mathlib/Tactic.lean
+          lake exe cache get Mathlib.Analysis.Calculus.Deriv.Basic Mathlib.Analysis.Calculus.Deriv.Mul Mathlib.Tactic
       - name: Install rendering tools
         run: |
           sudo apt-get update

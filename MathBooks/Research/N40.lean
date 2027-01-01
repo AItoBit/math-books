@@ -189,7 +189,7 @@ def Consistent {X Y : Type} (f : X → Y) (y : Y) : Prop :=
 theorem generated_consistent {X Y : Type} (f : X → Y) (x : X) :
     Consistent f (f x) := ⟨x, rfl⟩
 theorem exercise_consistent : Consistent forward (4, 2) :=
-  ⟨(3, 1), by decide⟩
+  ⟨(3, 1), by unfold Fiber; decide⟩
 
 /-!
 # 10. Scope

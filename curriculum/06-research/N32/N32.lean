@@ -114,6 +114,9 @@ theorem initial_lower (u : Nat → Int) (h : Convex u) (hs : 0 ≤ slope u 0)
     (n : Nat) : u 0 ≤ u n := by
   have q := exercise_tangent u h n
   have z : 0 ≤ (n : Int) * slope u 0 := Int.mul_nonneg (by omega) hs
+  have h0 : slope u 0 = u 1 - u 0 := rfl
+  rw [h0] at z
+  have hq : u 0 + (n : Int) * (u 1 - u 0) ≤ u n := q
   omega
 theorem exercise_initial (u : Nat → Int) (h : Convex u)
     (hs : u 0 ≤ u 1) (n : Nat) : u 0 ≤ u n := by
@@ -137,7 +140,7 @@ theorem convex_shift (u : Nat → Int) (c : Int) (h : Convex u) :
   intro n
   have q := h n
   omega
-theorem exercise_shift (u : Nat → Int) (c : Int) (h : Convex u) (n : Nat) :
+theorem exercise_shift (u : Nat → Int) (c : Int) (_h : Convex u) (n : Nat) :
     slope (fun i => u i+c) n = slope u n := slope_shift _ _ _
 
 /-!
@@ -185,6 +188,7 @@ theorem affine_convex (a b : Int) : Convex (affine a b) := by
   apply convex_of_slope
   intro n
   rw [affine_slope, affine_slope]
+  exact Int.le_refl _
 theorem exercise_affine : slope (affine 3 2) 5 = 2 := affine_slope _ _ _
 
 /-!

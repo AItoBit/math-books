@@ -1,5 +1,5 @@
-Checked declarations: 24
-Source SHA256: 3d64478400ee7d0408ace24478a0993216e125d62ab2618ee4d16ae54ba60c9b
+Checked declarations: 26
+Source SHA256: 1c5268e21cb5eb324f68ebde7e3c5513478baa7f0d08546850d44cb1ec840928
 'N37.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.shift_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.modulate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,3 +24,5 @@ Source SHA256: 3d64478400ee7d0408ace24478a0993216e125d62ab2618ee4d16ae54ba60c9b
 'N37.fourier_add' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.fourier_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.fourier_sum_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.fourier_integral_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.fourier_integral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

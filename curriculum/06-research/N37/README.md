@@ -2,7 +2,7 @@
 
 [PDF](N37.pdf) · [EPUB](N37.epub) · [Verso source](N37.lean) · [HTML](N37.html) · [Proof index](proofs.md)
 
-English research study draft with 18 chapters, 24 checked declarations and 20 PDF pages. The catalogue target is 400 pages. The draft covers finite cyclic Fourier limits and linearity. Euclidean time-frequency analysis and a broader exercise set remain pending.
+English research study draft with 20 chapters, 26 checked declarations and 22 PDF pages. The catalogue target is 400 pages. The new chapters prove dominated convergence for Fourier integrals at fixed frequency and the uniform norm bound. Broader time-frequency theory and exercises remain pending.
 
 ## Rebuild
 

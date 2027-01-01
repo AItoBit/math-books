@@ -1,0 +1,46 @@
+name: Render T17 working edition
+on:
+  push:
+    branches: [research-t17-euler-products]
+    paths:
+      - "curriculum/06-research/T17/**"
+      - ".github/workflows/render-t17.yml"
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+      - name: Prepare Mathlib
+        run: |
+          lake env lean --version
+          grep '^import ' curriculum/06-research/T17/T17.lean | cut -d' ' -f2 | xargs lake exe cache get
+      - name: Install rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc poppler-utils libpango-1.0-0 libpangoft2-1.0-0
+          python3 -m venv .render-env
+          .render-env/bin/pip install weasyprint
+      - name: Compile and render
+        working-directory: curriculum/06-research/T17
+        run: |
+          cd ../../..
+          lake env .render-env/bin/python curriculum/06-research/T17/publish.py
+      - name: Export verified files to the job log
+        run: |
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          folder = Path("curriculum/06-research/T17")
+          for name in ("T17.pdf", "T17.epub", "T17.html", "T17.md", "axioms.txt", "proofs.md", "edition.json", "style.css"):
+              data = base64.b64encode((folder / name).read_bytes()).decode()
+              print("BEGIN_T17_FILE", name)
+              for i in range(0, len(data), 100):
+                  print(data[i:i+100])
+              print("END_T17_FILE", name)
+          PY

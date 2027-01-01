@@ -189,6 +189,11 @@ Induction on lists</a></li>
 id="toc-preserving-an-invariant">3. Preserving an invariant</a></li>
 <li><a href="#reusable-proof-components"
 id="toc-reusable-proof-components">4. Reusable proof components</a></li>
+<li><a href="#formalizing-a-program-transformation"
+id="toc-formalizing-a-program-transformation">5. Formalizing a program
+transformation</a></li>
+<li><a href="#proving-a-size-bound" id="toc-proving-a-size-bound">6.
+Proving a size bound</a></li>
 <li><a href="#scope-and-further-study"
 id="toc-scope-and-further-study">Scope and further study</a></li>
 </ul></li>
@@ -266,7 +271,85 @@ theorem pair_proofs {P Q : Prop} (p : Certificate P) (q : Certificate Q) :
 theorem reverse_twice {α : Type} (xs : List α) : xs.reverse.reverse = xs :=
   List.reverse_reverse xs
 theorem mapped_append {α β : Type} (f : α → β) (xs ys : List α) :
-    (xs ++ ys).map f = xs.map f ++ ys.map f := List.map_append
+    (xs ++ ys).map f = xs.map f ++ ys.map f := List.map_append</code></pre>
+<h2 id="formalizing-a-program-transformation">5. Formalizing a program
+transformation</h2>
+<p>Consider arithmetic expressions with natural-number literals,
+variables, and addition. Each expression denotes a natural number once
+an environment assigns a value to every variable. Our optimization folds
+a sum when both operands are literals and otherwise rebuilds the sum. A
+recursive pass optimizes the operands before attempting that local
+step.</p>
+<p>Specify the transformation and its correctness separately. Its
+specification quantifies over every environment. The local proof splits
+on the shapes of the operands. When both are literals the two sides
+evaluate to the same arithmetic expression. Otherwise the result already
+is the original sum. In the proof for the pass, structural induction
+supplies the meaning of the optimized left and right branches.</p>
+<pre class="lean"><code>inductive Expr where
+  | lit : Nat → Expr
+  | var : Nat → Expr
+  | add : Expr → Expr → Expr
+
+def evaluate (env : Nat → Nat) : Expr → Nat
+  | .lit n =&gt; n
+  | .var n =&gt; env n
+  | .add a b =&gt; evaluate env a + evaluate env b
+
+def smartAdd : Expr → Expr → Expr
+  | .lit m, .lit n =&gt; .lit (m + n)
+  | a, b =&gt; .add a b
+
+def foldConstants : Expr → Expr
+  | .lit n =&gt; .lit n
+  | .var n =&gt; .var n
+  | .add a b =&gt; smartAdd (foldConstants a) (foldConstants b)
+
+theorem smartAdd_correct (env : Nat → Nat) (a b : Expr) :
+    evaluate env (smartAdd a b) = evaluate env a + evaluate env b := by
+  cases a &lt;;&gt; cases b &lt;;&gt; rfl
+
+theorem foldConstants_correct (env : Nat → Nat) (e : Expr) :
+    evaluate env (foldConstants e) = evaluate env e := by
+  induction e with
+  | lit n =&gt; rfl
+  | var n =&gt; rfl
+  | add a b ihA ihB =&gt;
+    change evaluate env (smartAdd (foldConstants a) (foldConstants b)) =
+      evaluate env a + evaluate env b
+    rw [smartAdd_correct, ihA, ihB]</code></pre>
+<h2 id="proving-a-size-bound">6. Proving a size bound</h2>
+<p>Count a literal or variable as one node, and an addition as one plus
+the size of its two operands. Folding two literals replaces three nodes
+with one. In every other case the local step leaves the node count
+unchanged. Apply this bound at each addition and combine the two
+induction hypotheses for the operands.</p>
+<p><strong>Exercise 6.1.</strong> Optimize the expression consisting of
+the sum of two and three, followed by addition of variable zero. The
+inner sum folds to five. The outer sum remains because one operand is a
+variable. The listing checks the structural output by computation.</p>
+<pre class="lean"><code>def nodes : Expr → Nat
+  | .lit _ =&gt; 1
+  | .var _ =&gt; 1
+  | .add a b =&gt; 1 + nodes a + nodes b
+
+theorem smartAdd_nodes (a b : Expr) :
+    nodes (smartAdd a b) ≤ 1 + nodes a + nodes b := by
+  cases a &lt;;&gt; cases b &lt;;&gt; simp [smartAdd, nodes]
+
+theorem foldConstants_nodes (e : Expr) : nodes (foldConstants e) ≤ nodes e := by
+  induction e with
+  | lit n =&gt; exact Nat.le_refl _
+  | var n =&gt; exact Nat.le_refl _
+  | add a b ihA ihB =&gt;
+    have localBound := smartAdd_nodes (foldConstants a) (foldConstants b)
+    change nodes (smartAdd (foldConstants a) (foldConstants b)) ≤ 1 + nodes a + nodes b
+    omega
+
+theorem fold_example :
+    foldConstants (.add (.add (.lit 2) (.lit 3)) (.var 0)) = .add (.lit 5) (.var 0) :=
+  rfl
+
 end EditionF4</code></pre>
 <h2 id="scope-and-further-study">Scope and further study</h2>
 <p>The examples check small programs and proof transformations. A full

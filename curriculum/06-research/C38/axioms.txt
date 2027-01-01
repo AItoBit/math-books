@@ -1,0 +1,33 @@
+Checked declarations: 31
+Source SHA256: 6c6d8d3f7cf1c603d8ebb7fea43d73f557cbdca70576c5344f86026c8ac38da8
+'C38.exercise_basis' does not depend on any axioms
+'C38.scale_one' depends on axioms: [propext]
+'C38.scale_zero' depends on axioms: [propext]
+'C38.x_twice' does not depend on any axioms
+'C38.x_basis' does not depend on any axioms
+'C38.x_scale' does not depend on any axioms
+'C38.x_add' does not depend on any axioms
+'C38.z_twice' depends on axioms: [propext]
+'C38.z_basis' does not depend on any axioms
+'C38.z_scale' depends on axioms: [propext]
+'C38.z_add' depends on axioms: [propext, Quot.sound]
+'C38.xz_anticommute' depends on axioms: [propext]
+'C38.exercise_xz' depends on axioms: [propext]
+'C38.had_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C38.had_zero' does not depend on any axioms
+'C38.had_one' does not depend on any axioms
+'C38.hxh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C38.hzh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C38.exercise_hxh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C38.x_norm' depends on axioms: [propext]
+'C38.z_norm' depends on axioms: [propext]
+'C38.exercise_hnorm' does not depend on any axioms
+'C38.cnot_twice' does not depend on any axioms
+'C38.cnot_control' does not depend on any axioms
+'C38.exercise_cnot' does not depend on any axioms
+'C38.cnot_injective' does not depend on any axioms
+'C38.cnot_surjective' does not depend on any axioms
+'C38.run_append' does not depend on any axioms
+'C38.exercise_circuit' does not depend on any axioms
+'C38.exercise_distinct' does not depend on any axioms
+'C38.exercise_involutions' depends on axioms: [propext]

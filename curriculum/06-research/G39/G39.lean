@@ -89,7 +89,7 @@ theorem value_mono (a b : ℤ) {x y x' y' : ℤ}
     (hx : x ≤ x') (hy : y ≤ y') :
     value a b x y ≤ value a b x' y' := by
   unfold value
-  exact min_le_min (add_le_add_left hx _) (add_le_add_left hy _)
+  exact min_le_min (add_le_add_right hx _) (add_le_add_right hy _)
 
 theorem value_scale (a b x y c : ℤ) (hc : 0 ≤ c) :
     value (c*a) (c*b) (c*x) (c*y) = c * value a b x y := by

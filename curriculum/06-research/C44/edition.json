@@ -1,0 +1,14 @@
+{
+  "code": "C44",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 21,
+  "sha256": {
+    "C44.lean": "9872d8f65404f6762ee315f8f4530ece6794045fb3fa8227958ef6a5fabcb663",
+    "C44.pdf": "e913151430c61f077010bea9cfa59f3bc4d0d570ad67830277ac74051274b86d",
+    "C44.epub": "cfc47f2156617678d49526bc4909060e55a911f069c1c845cc07054f8ee76964",
+    "C44.html": "6c6632ba6f29b3e4c41949329f348cd0c97470cdfd43f20a1d08b7daad29d17e"
+  }
+}

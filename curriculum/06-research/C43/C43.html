@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Celestial Mechanics</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Celestial Mechanics</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#celestial-mechanics" id="toc-celestial-mechanics">Celestial Mechanics</a></li>
+<li><a href="#planar-vectors" id="toc-planar-vectors">1. Planar
+vectors</a></li>
+<li><a href="#orientation" id="toc-orientation">2. Orientation</a></li>
+<li><a href="#linearity" id="toc-linearity">3. Linearity</a></li>
+<li><a href="#central-impulses" id="toc-central-impulses">4. Central
+impulses</a></li>
+<li><a href="#position-updates" id="toc-position-updates">5. Position
+updates</a></li>
+<li><a href="#a-complete-step" id="toc-a-complete-step">6. A complete
+step</a></li>
+<li><a href="#iteration" id="toc-iteration">7. Iteration</a></li>
+<li><a href="#equal-areas" id="toc-equal-areas">8. Equal areas</a></li>
+<li><a href="#consecutive-areas" id="toc-consecutive-areas">9.
+Consecutive areas</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+import Lean
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace C43</code></pre>
+<h1 id="celestial-mechanics">Celestial Mechanics</h1>
+<p>Research study draft · 2026</p>
+<p>Angular momentum is conserved under a central force. This draft
+establishes the algebraic identity for a planar discrete central impulse
+and a position update. Continuous orbital dynamics, Kepler’s laws and
+perturbation theory need further development.</p>
+<h1 id="planar-vectors">1. Planar vectors</h1>
+<p>The determinant of two planar vectors measures their oriented area.
+Integer coordinates suffice for its algebraic identities.</p>
+<p>Exercise 1. The coordinate unit vectors span oriented area one.</p>
+<pre class="lean"><code>abbrev Vec := Int × Int
+def cross (u v : Vec) : Int := u.1*v.2 - u.2*v.1
+def add (u v : Vec) : Vec := (u.1+v.1, u.2+v.2)
+def scale (k : Int) (u : Vec) : Vec := (k*u.1, k*u.2)
+
+theorem exercise_unit : cross (1,0) (0,1) = 1 := by decide
+theorem cross_self (u : Vec) : cross u u = 0 := by
+  simp [cross] &lt;;&gt; grind</code></pre>
+<h1 id="orientation">2. Orientation</h1>
+<p>Exchanging the vectors reverses the sign of their oriented area.</p>
+<p>Exercise 2. Reverse the coordinate unit vectors.</p>
+<pre class="lean"><code>theorem cross_reverse (u v : Vec) : cross v u = -(cross u v) := by
+  simp [cross] &lt;;&gt; grind
+theorem exercise_reverse : cross (0,1) (1,0) = -1 := by decide</code></pre>
+<h1 id="linearity">3. Linearity</h1>
+<p>The determinant is additive and homogeneous in each argument. These
+identities let us separate an impulse into contributions.</p>
+<p>Exercise 3. Scale the second vector.</p>
+<pre class="lean"><code>theorem cross_add (u v w : Vec) :
+    cross u (add v w) = cross u v + cross u w := by
+  simp [cross, add, Int.mul_add] &lt;;&gt; grind
+theorem cross_scale (k : Int) (u v : Vec) :
+    cross u (scale k v) = k * cross u v := by
+  simp [cross, scale] &lt;;&gt; grind
+theorem exercise_scale (u v : Vec) : cross u (scale 2 v) = 2 * cross u v :=
+  cross_scale _ _ _</code></pre>
+<h1 id="central-impulses">4. Central impulses</h1>
+<p>An impulse parallel to position has zero torque about the origin.
+Subtracting it from velocity preserves angular momentum.</p>
+<p>Exercise 4. Establish zero torque for a radial impulse.</p>
+<pre class="lean"><code>theorem radial_zero (k : Int) (u : Vec) : cross u (scale k u) = 0 := by
+  rw [cross_scale, cross_self]
+  simp
+def kick (k : Int) (position velocity : Vec) : Vec :=
+  add velocity (scale (-k) position)
+
+theorem kick_momentum (k : Int) (x v : Vec) :
+    cross x (kick k x v) = cross x v := by
+  unfold kick
+  rw [cross_add, radial_zero]
+  simp
+theorem exercise_kick (k : Int) (x v : Vec) :
+    cross x (kick k x v) = cross x v := kick_momentum _ _ _</code></pre>
+<h1 id="position-updates">5. Position updates</h1>
+<p>Advancing position in the direction of velocity leaves the cross
+product with that velocity unchanged.</p>
+<p>Exercise 5. Verify the drift identity.</p>
+<pre class="lean"><code>def drift (x v : Vec) : Vec := add x v
+theorem drift_momentum (x v : Vec) : cross (drift x v) v = cross x v := by
+  simp [cross, drift, add] &lt;;&gt; grind
+theorem exercise_drift : cross (drift (1,0) (0,2)) (0,2) = 2 := by decide</code></pre>
+<h1 id="a-complete-step">6. A complete step</h1>
+<p>The step first changes velocity by a central impulse, then moves
+position using the new velocity. Angular momentum is preserved by both
+operations.</p>
+<p>Exercise 6. Check a concrete step.</p>
+<pre class="lean"><code>def advance (k : Int) (state : Vec × Vec) : Vec × Vec :=
+  let v := kick k state.1 state.2
+  (drift state.1 v, v)
+def angular (state : Vec × Vec) : Int := cross state.1 state.2
+
+theorem advance_angular (k : Int) (s : Vec × Vec) :
+    angular (advance k s) = angular s := by
+  change cross (drift s.1 (kick k s.1 s.2)) (kick k s.1 s.2) = cross s.1 s.2
+  rw [drift_momentum, kick_momentum]
+
+theorem exercise_advance : angular (advance 2 ((1,0),(0,3))) = 3 := by decide</code></pre>
+<h1 id="iteration">7. Iteration</h1>
+<p>A one-step invariant remains constant under repeated updates. The
+coefficient may vary between steps.</p>
+<p>Exercise 7. Preserve angular momentum over any number of steps.</p>
+<pre class="lean"><code>def orbit (coeff : Nat → Int) (s : Vec × Vec) : Nat → Vec × Vec
+  | 0 =&gt; s
+  | n+1 =&gt; advance (coeff n) (orbit coeff s n)
+
+theorem orbit_angular (coeff : Nat → Int) (s : Vec × Vec) (n : Nat) :
+    angular (orbit coeff s n) = angular s := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+    change angular (advance (coeff n) (orbit coeff s n)) = angular s
+    rw [advance_angular, ih]
+theorem exercise_orbit (k : Int) (s : Vec × Vec) :
+    angular (orbit (fun _ =&gt; k) s 5) = angular s := orbit_angular _ _ _</code></pre>
+<h1 id="equal-areas">8. Equal areas</h1>
+<p>The oriented area swept by a straight position segment is half the
+cross product of its endpoints. We record twice the area to keep the
+formula integral.</p>
+<p>Exercise 8. Compute twice the area swept from (1,0) to (1,2).</p>
+<pre class="lean"><code>def twiceArea (a b : Vec) : Int := cross a b
+theorem swept_area (x v : Vec) : twiceArea x (drift x v) = cross x v := by
+  simp [twiceArea, cross, drift, add, Int.mul_add] &lt;;&gt; grind
+theorem exercise_area : twiceArea (1,0) (1,2) = 2 := by decide</code></pre>
+<h1 id="consecutive-areas">9. Consecutive areas</h1>
+<p>The signed area of a step is the same at each time in this unit-step
+model, provided the impulse remains central.</p>
+<p>Exercise 9. Relate the swept area to angular momentum.</p>
+<pre class="lean"><code>theorem step_area (k : Int) (s : Vec × Vec) :
+    twiceArea s.1 (advance k s).1 = angular s := by
+  change twiceArea s.1 (drift s.1 (kick k s.1 s.2)) = cross s.1 s.2
+  rw [swept_area, kick_momentum]
+
+theorem exercise_equal_area (k j : Int) (s : Vec × Vec) :
+    twiceArea s.1 (advance k s).1 =
+      twiceArea (advance k s).1 (advance j (advance k s)).1 := by
+  rw [step_area, step_area, advance_angular]</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>This algebra explains the area invariant of a central-force step. A
+physical orbit also requires a force law, units, error bounds and a
+limit as the time step tends to zero.</p>
+<p>Exercise 10. Angular momentum is independent of the number of
+steps.</p>
+<pre class="lean"><code>theorem exercise_invariant (c : Nat → Int) (s : Vec × Vec) (n : Nat) :
+    angular (orbit c s n) = angular s := orbit_angular _ _ _
+
+end C43</code></pre>
+</body>
+</html>

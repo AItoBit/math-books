@@ -1,0 +1,14 @@
+{
+  "code": "C41",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 24,
+  "sha256": {
+    "C41.lean": "625b1d7fc9aa92ad65d6f2feb07c16ab6eb8da5a24ba6ba80ed3257a426b2ad2",
+    "C41.pdf": "f256a93e05322c918227496862baf997e87bce1c71d0145f2f07e7a5114c28fb",
+    "C41.epub": "2c6a7b3cdc8eab059d87f4d7277dac6b7e7d19b010daf79287c1a83676a5f4cb",
+    "C41.html": "41e0b1dd45c052d9ad3ce2de10cc8401cacd6c5adb9ea451bbf4bca992e0fc7e"
+  }
+}

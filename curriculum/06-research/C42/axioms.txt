@@ -1,0 +1,29 @@
+Checked declarations: 27
+Source SHA256: 8f1a1b918ef9934551c11307a6c4d7e8e97cb493bf28c105c3a6507843b8547b
+'C42.exercise_right' does not depend on any axioms
+'C42.exercise_left' does not depend on any axioms
+'C42.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.mode_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.exercise_recover' does not depend on any axioms
+'C42.energy_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.flux_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.exercise_energy' does not depend on any axioms
+'C42.reflect_twice' does not depend on any axioms
+'C42.reflect_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.reflect_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C42.exercise_reflect' does not depend on any axioms
+'C42.electric_add' depends on axioms: [propext, Quot.sound]
+'C42.magnetic_add' depends on axioms: [propext, Quot.sound]
+'C42.exercise_add' does not depend on any axioms
+'C42.step_right' does not depend on any axioms
+'C42.step_left' does not depend on any axioms
+'C42.exercise_step' does not depend on any axioms
+'C42.evolve_right' depends on axioms: [propext, Quot.sound]
+'C42.evolve_left' depends on axioms: [propext, Quot.sound]
+'C42.exercise_two' depends on axioms: [propext, Quot.sound]
+'C42.back_step' depends on axioms: [propext, Quot.sound]
+'C42.step_back' depends on axioms: [propext, Quot.sound]
+'C42.exercise_reverse' depends on axioms: [propext, Quot.sound]
+'C42.components_unique' does not depend on any axioms
+'C42.exercise_ambiguous' does not depend on any axioms
+'C42.exercise_reflected_energy' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Mathematical Fluid Dynamics</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Mathematical Fluid Dynamics</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#mathematical-fluid-dynamics" id="toc-mathematical-fluid-dynamics">Mathematical Fluid
+Dynamics</a></li>
+<li><a href="#cell-sums" id="toc-cell-sums">1. Cell sums</a></li>
+<li><a href="#additive-updates" id="toc-additive-updates">2. Additive
+updates</a></li>
+<li><a href="#face-differences" id="toc-face-differences">3. Face
+differences</a></li>
+<li><a href="#one-time-step" id="toc-one-time-step">4. One time
+step</a></li>
+<li><a href="#closed-boundaries" id="toc-closed-boundaries">5. Closed
+boundaries</a></li>
+<li><a href="#sources" id="toc-sources">6. Sources</a></li>
+<li><a href="#mesh-concatenation" id="toc-mesh-concatenation">7. Mesh
+concatenation</a></li>
+<li><a href="#multiple-time-steps" id="toc-multiple-time-steps">8.
+Multiple time steps</a></li>
+<li><a href="#two-adjacent-cells" id="toc-two-adjacent-cells">9. Two
+adjacent cells</a></li>
+<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Std
+
+set_option warningAsError true
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace N30</code></pre>
+<h1 id="mathematical-fluid-dynamics">Mathematical Fluid Dynamics</h1>
+<p>Research study draft · 2026</p>
+<p>A finite-volume scheme updates the mass in each cell using fluxes
+across its faces. Internal fluxes cancel when the cell masses are
+summed. This draft proves that discrete conservation identity over
+integer data. Continuum fluid equations, stability and convergence
+require further analysis.</p>
+<h1 id="cell-sums">1. Cell sums</h1>
+<p>A finite sequence of cell masses has a total obtained by adding one
+cell at a time. The empty mesh has zero mass.</p>
+<p>Exercise 1. Three cell masses sum to six.</p>
+<pre class="lean"><code>def total (u : Nat → Int) : Nat → Int
+  | 0 =&gt; 0
+  | n+1 =&gt; total u n + u n
+
+theorem exercise_total : total (fun i =&gt; (i : Int) + 1) 3 = 6 := by decide</code></pre>
+<h1 id="additive-updates">2. Additive updates</h1>
+<p>The total of two cell fields added pointwise is the sum of their
+totals. This permits flux and source contributions to be analyzed
+separately.</p>
+<p>Exercise 2. Doubling a field doubles its total.</p>
+<pre class="lean"><code>theorem total_add (u v : Nat → Int) (n : Nat) :
+    total (fun i =&gt; u i + v i) n = total u n + total v n := by
+  induction n with
+  | zero =&gt; rfl
+  | succ n ih =&gt;
+    simp only [total, ih]
+    omega
+
+theorem exercise_double (u : Nat → Int) (n : Nat) :
+    total (fun i =&gt; u i + u i) n = total u n + total u n :=
+  total_add _ _ _</code></pre>
+<h1 id="face-differences">3. Face differences</h1>
+<p>A cell has an incoming left face and an outgoing right face. The net
+contribution is the difference of the two face fluxes. Summing across
+consecutive cells cancels each interior face.</p>
+<p>Exercise 3. The net contribution depends only on the boundary
+faces.</p>
+<pre class="lean"><code>def divergence (flux : Nat → Int) (i : Nat) : Int := flux i - flux (i+1)
+
+theorem flux_balance (flux : Nat → Int) (n : Nat) :
+    total (divergence flux) n = flux 0 - flux n := by
+  induction n with
+  | zero =&gt; simp [total]
+  | succ n ih =&gt;
+    simp only [total, ih, divergence]
+    omega
+
+theorem exercise_flux (flux : Nat → Int) (n : Nat) :
+    total (divergence flux) n + flux n = flux 0 := by
+  have h := flux_balance flux n
+  omega</code></pre>
+<h1 id="one-time-step">4. One time step</h1>
+<p>An update adds the net flux to the mass of each cell. A time-step
+factor can be included in the supplied flux.</p>
+<p>Exercise 4. The mass change equals the boundary flux difference.</p>
+<pre class="lean"><code>def update (u flux : Nat → Int) : Nat → Int :=
+  fun i =&gt; u i + divergence flux i
+
+theorem update_balance (u flux : Nat → Int) (n : Nat) :
+    total (update u flux) n = total u n + (flux 0 - flux n) := by
+  change total (fun i =&gt; u i + divergence flux i) n = _
+  rw [total_add, flux_balance]
+
+theorem exercise_update (u flux : Nat → Int) (n : Nat) :
+    total (update u flux) n - total u n = flux 0 - flux n := by
+  have h := update_balance u flux n
+  omega</code></pre>
+<h1 id="closed-boundaries">5. Closed boundaries</h1>
+<p>If the two boundary fluxes agree, the update preserves the total
+mass. Zero flux at both ends is a special case.</p>
+<p>Exercise 5. Equal boundary fluxes give conservation.</p>
+<pre class="lean"><code>theorem closed_mass (u flux : Nat → Int) (n : Nat)
+    (h : flux 0 = flux n) : total (update u flux) n = total u n := by
+  rw [update_balance, h]
+  omega
+
+theorem exercise_no_flux (u flux : Nat → Int) (n : Nat)
+    (hl : flux 0 = 0) (hr : flux n = 0) :
+    total (update u flux) n = total u n :=
+  closed_mass _ _ _ (hl.trans hr.symm)</code></pre>
+<h1 id="sources">6. Sources</h1>
+<p>A source adds mass inside a cell. Its contribution remains in the
+total even when the boundary fluxes cancel.</p>
+<p>Exercise 6. The total source determines the net increase in a closed
+mesh.</p>
+<pre class="lean"><code>def updateSource (u flux source : Nat → Int) : Nat → Int :=
+  fun i =&gt; update u flux i + source i
+
+theorem source_balance (u flux source : Nat → Int) (n : Nat) :
+    total (updateSource u flux source) n =
+      total u n + (flux 0 - flux n) + total source n := by
+  change total (fun i =&gt; update u flux i + source i) n = _
+  rw [total_add, update_balance]
+
+theorem exercise_source (u flux source : Nat → Int) (n : Nat)
+    (h : flux 0 = flux n) :
+    total (updateSource u flux source) n = total u n + total source n := by
+  rw [source_balance, h]
+  omega</code></pre>
+<h1 id="mesh-concatenation">7. Mesh concatenation</h1>
+<p>A mesh can be split into two consecutive pieces. The second piece
+uses shifted cell indices. The shared face contributes with opposite
+signs to the two flux balances.</p>
+<p>Exercise 7. Split a five-cell mesh after two cells.</p>
+<pre class="lean"><code>theorem total_split (u : Nat → Int) (m n : Nat) :
+    total u (m+n) = total u m + total (fun i =&gt; u (m+i)) n := by
+  induction n with
+  | zero =&gt; simp [total]
+  | succ n ih =&gt;
+    change total u (m+n) + u (m+n) =
+      total u m + (total (fun i =&gt; u (m+i)) n + u (m+n))
+    rw [ih]
+    omega
+
+theorem shared_face (a b c : Int) : (a-b) + (b-c) = a-c := by omega
+
+theorem exercise_split (u : Nat → Int) :
+    total u 5 = total u 2 + total (fun i =&gt; u (2+i)) 3 := total_split u 2 3</code></pre>
+<h1 id="multiple-time-steps">8. Multiple time steps</h1>
+<p>The flux may vary with time. If each step has matching boundary
+values, conservation holds at every time level.</p>
+<p>Exercise 8. Conservation extends over any number of steps.</p>
+<pre class="lean"><code>def trajectory (u : Nat → Int) (flux : Nat → Nat → Int) :
+    Nat → Nat → Int
+  | 0 =&gt; u
+  | n+1 =&gt; update (trajectory u flux n) (flux n)
+
+theorem trajectory_mass (u : Nat → Int) (flux : Nat → Nat → Int) (cells : Nat)
+    (h : ∀ t, flux t 0 = flux t cells) (t : Nat) :
+    total (trajectory u flux t) cells = total u cells := by
+  induction t with
+  | zero =&gt; rfl
+  | succ t ih =&gt;
+    change total (update (trajectory u flux t) (flux t)) cells = total u cells
+    rw [closed_mass _ _ _ (h t), ih]
+
+theorem exercise_trajectory (u : Nat → Int) (flux : Nat → Nat → Int) (n : Nat)
+    (h : ∀ t, flux t 0 = flux t n) :
+    total (trajectory u flux 3) n = total u n :=
+  trajectory_mass _ _ _ h _</code></pre>
+<h1 id="two-adjacent-cells">9. Two adjacent cells</h1>
+<p>The shared flux cancels even in the smallest mesh with an interior
+face. This is the local conservation mechanism.</p>
+<p>Exercise 9. Check cancellation across a shared face.</p>
+<pre class="lean"><code>theorem adjacent_balance (u v left middle right : Int) :
+    (u + (left-middle)) + (v + (middle-right)) = u+v+(left-right) := by omega
+
+theorem exercise_adjacent :
+    (3 + (8-4) : Int) + (2 + (4-1)) = 3+2+(8-1) := by decide</code></pre>
+<h1 id="scope">10. Scope</h1>
+<p>Conservation is one property of a numerical scheme. A fluid model
+also needs a constitutive flux, boundary conditions and estimates for
+stability and convergence.</p>
+<p>Exercise 10. Conservation is unaffected by a choice of interior
+flux.</p>
+<pre class="lean"><code>theorem exercise_conservation (u flux : Nat → Int) (n : Nat)
+    (h : flux 0 = flux n) : total (update u flux) n = total u n :=
+  closed_mass u flux n h
+
+end N30</code></pre>
+</body>
+</html>

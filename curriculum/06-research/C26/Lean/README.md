@@ -102,3 +102,5 @@ The matrix Chernoff proof uses the attributed [Golden–Thompson support modules
 [C26DeflationCensus.lean](C26DeflationCensus.lean) · Checks Exercises 58.3 and 58.4.
 
 [Normalization supplement](C26Normalization.lean) · Eight-ticket isotropy and Rayleigh bias in Exercise 53.2.
+
+[Moment certificates](C26MomentCertificates.lean) · Two-coordinate spectral masses and the one-node obstruction in 53.4.

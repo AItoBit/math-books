@@ -1,0 +1,21 @@
+name: Full check of the C26 edition
+on:
+  push:
+    branches: [fix-c26-verify-full-501]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          use-mathlib-cache: false
+      - name: Fetch the pinned dependencies and rerun all reports
+        working-directory: curriculum/06-research/C26/Lean
+        run: |
+          lake exe cache get
+          python3 verify.py

@@ -12,3 +12,4 @@
 | G30.minkowski_point | [L142](G30.lean#L142) |
 | G30.dimension_two_threshold | [L162](G30.lean#L162) |
 | G30.index_three | [L174](G30.lean#L174) |
+| G30.index_ratio_chain | [L202](G30.lean#L202) |

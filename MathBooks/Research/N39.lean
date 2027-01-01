@@ -1,10 +1,6 @@
 import Mathlib.NumberTheory.DiophantineApproximation.Basic
 import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
+import Mathlib.Tactic
 
 set_option warningAsError true
 set_option linter.unusedSimpArgs false

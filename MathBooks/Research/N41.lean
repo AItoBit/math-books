@@ -1,11 +1,7 @@
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Ring
+import Mathlib.Tactic
 
 set_option warningAsError true
 set_option linter.unusedSimpArgs false
@@ -418,11 +414,12 @@ theorem critical_escape (c : ℂ) (hc : 3 < ‖c‖) :
   have hn : (N : ℝ) ≤ ((j - 2 : ℕ) : ℝ) := by
     exact_mod_cast (show N ≤ j - 2 by omega)
   have he : orbit c 0 2 = step c c := by
-    rw [orbit_succ, orbit_succ, orbit_zero, critical_image]
+    change step c (step c 0) = step c c
+    rw [critical_image]
   change R ≤ ‖orbit c 0 j‖
   rw [show j = j - 2 + 2 by omega, orbit_add, he]
   exact le_trans (le_trans hN.le hn)
-    (le_trans (le_add_of_nonneg_left (norm_nonneg _))
+    (le_trans (le_add_of_nonneg_left (norm_nonneg (step c c)))
       (large_parameter_growth c hc (j - 2)))
 
 end N41

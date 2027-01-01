@@ -38,3 +38,4 @@ jobs:
         run: python3 tools/build.py
 
 # Recheck version-sensitive proof audits.
+# Resolve the repository root from each audit script.

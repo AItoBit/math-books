@@ -7,7 +7,7 @@ from pathlib import Path
 folder = Path(__file__).resolve().parent
 src = (folder / 'F18.lean').read_text(encoding='utf-8')
 version = subprocess.check_output(['lean','--version'], text=True).strip()
-required = (Path(__file__).resolve().parents[2] / "lean-toolchain").read_text().strip().rsplit(":", 1)[1].removeprefix("v")
+required = (Path(__file__).resolve().parents[3] / "lean-toolchain").read_text().strip().rsplit(":", 1)[1].removeprefix("v")
 if f"version {required}," not in version:
     raise RuntimeError(version)
 body = re.sub(r'/-!.*?-/', '', src, flags=re.S)

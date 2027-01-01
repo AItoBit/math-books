@@ -15,7 +15,7 @@ print('F22 audit',hashlib.sha256(src).hexdigest(),flush=True)
 lean = os.environ.get('LEAN', 'lean')
 version = subprocess.check_output([lean,'--version'],text=True).strip()
 print(version,flush=True)
-required = (Path(__file__).resolve().parents[2] / "lean-toolchain").read_text().strip().rsplit(":", 1)[1].removeprefix("v")
+required = (Path(__file__).resolve().parents[3] / "lean-toolchain").read_text().strip().rsplit(":", 1)[1].removeprefix("v")
 if f"version {required}," not in version:
     raise ValueError(version)
 p = subprocess.run([lean,'-Ddoc.verso=true','-DwarningAsError=true','--stdin'],

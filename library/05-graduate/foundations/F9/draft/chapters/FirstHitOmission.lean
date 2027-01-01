@@ -5,7 +5,9 @@ set_option doc.verso.suggestions false
 
 namespace MathBooks.Forcing
 
-variable {P X : Type} [Preorder P] {A : P → Prop}
+universe v
+
+variable {X : Type v} {P : Type} [Preorder P] {A : P → Prop}
 variable {t : NameTree P} {x y : ZFSet.{0}}
 
 /-!
@@ -174,7 +176,10 @@ theorem probes_omit (read : X → ZFSet.{0}) (L : Nat → X)
     rw [e] at val
     exact avoid (i-k) h (val.symm.trans eq)
   obtain ⟨l,hl,hit⟩ := cover b hb (eq ▸ first.1) miss
-  exact first.2 (k+l) (by omega) ((congrArg read (probe l hl)).symm ▸ hit)
+  apply first.2 (k+l) (by omega)
+  change read (insertProbes L k m j (k+l)) ∈ b
+  rw [probe l hl]
+  exact hit
 
 /-!
 ### 16.38  Recover the probes from an omission
@@ -271,7 +276,9 @@ theorem search_omit_iff {L : Nat → NameTree P} {k : Nat} {z : ZFSet.{0}}
       (by rw [same]; exact ht)
   constructor
   · rintro ⟨J,same,pre,omitValue⟩
-    exact omission_certificate (by rw [Set.range_comp, Set.range_comp, same])
+    have ranges : Set.range (value A ∘ J) = Set.range (value A ∘ L) := by
+      simp only [Set.range_comp, same]
+    exact omission_certificate ranges
       (fun i hi => congrArg (value A) (pre i hi).symm) listed
       (read same) omitValue
   · rintro ⟨old,m,j,avoid,cover⟩
@@ -330,19 +337,130 @@ theorem search_unavoidable_iff {L : Nat → NameTree P}
   · intro unavoidable J same pre
     by_contra missing
     obtain ⟨old,cert⟩ := criterion.mp ⟨J,same,pre,missing⟩
-    exact unavoidable.elim old cert
+    exact unavoidable.elim old (fun no => no cert)
 
 theorem singleton_unavoidable {r : Nat → ZFSet.{0}} {k : Nat}
     (hb : ({y} : ZFSet.{0}) ∈ x) :
     SelectedBefore r k x y ∨ ¬ CanAvoid r k x y := by
   by_cases hit : HitBefore r k ({y} : ZFSet.{0})
-  · obtain ⟨i,_,mem⟩ := hit
+  · obtain ⟨i,hi,mem⟩ := hit
     obtain ⟨n,first⟩ := first_in_exists mem
-    exact Or.inl ⟨_,hb,n,first_before hit first,first,
+    exact Or.inl ⟨_,hb,n,first_before ⟨i,hi,mem⟩ first,first,
       ZFSet.mem_singleton.mp first.1⟩
   · refine Or.inr ?_
     rintro ⟨m,j,avoid,cover⟩
     obtain ⟨i,hi,mem⟩ := cover _ hb (ZFSet.mem_singleton.mpr rfl) hit
     exact avoid i hi (ZFSet.mem_singleton.mp mem)
+
+/-!
+### 16.41  Infinitely many blocks with a common member
+
+A singleton block prevents omission in Section 16.40.
+An infinite family can prevent omission even if every
+block contains two distinct elements. Take a fixed value
+z and an injective sequence c of companions with
+c(n) different from z. Include the pair of z and c(n)
+for every n. Call this the family of pairs.
+
+**Proposition 16.41.** At prefix length zero, the family
+of pairs has no avoidance certificate for z, for any
+sequence of values r.
+
+**Proof.** Each pair contains z and no block has a hit
+in the empty prefix. A certificate would have to hit
+every pair using entries different from z. In the
+pair indexed by n the only remaining entry is c(n).
+Thus the finite range of the probes would contain
+every companion. Injectivity gives an infinite range
+of companions, contradicting containment in that
+finite range. □
+
+The reason in this example is the number of alternative
+entries required simultaneously. No individual pair
+forces the use of z.
+-/
+
+def companionPairs (z : ZFSet.{0}) (c : Nat → ZFSet.{0}) : ZFSet.{0} :=
+  ZFSet.range (fun n => ({z, c n} : ZFSet.{0}))
+
+theorem companion_pairs_branch {z : ZFSet.{0}} {c : Nat → ZFSet.{0}}
+    (distinct : ∀ n, z ≠ c n) :
+    ∀ b ∈ companionPairs z c, branchesAt b := by
+  intro b hb
+  obtain ⟨n,rfl⟩ := ZFSet.mem_range.mp hb
+  exact ⟨z,ZFSet.mem_pair.mpr (Or.inl rfl),
+    c n,ZFSet.mem_pair.mpr (Or.inr rfl),distinct n⟩
+
+theorem companion_pairs_no_certificate
+    (r : Nat → ZFSet.{0}) (z : ZFSet.{0}) {c : Nat → ZFSet.{0}}
+    (distinct : Function.Injective c) :
+    ¬ CanAvoid r 0 (companionPairs z c) z := by
+  rintro ⟨m,j,avoid,cover⟩
+  have inside : Set.range c ⊆ (fun i => r (j i)) '' Set.Iio m := by
+    rintro _ ⟨n,rfl⟩
+    have block : ({z, c n} : ZFSet.{0}) ∈ companionPairs z c :=
+      ZFSet.mem_range.mpr ⟨n,rfl⟩
+    have hz : z ∈ ({z, c n} : ZFSet.{0}) :=
+      ZFSet.mem_pair.mpr (Or.inl rfl)
+    have miss : ¬ HitBefore r 0 ({z, c n} : ZFSet.{0}) := by
+      rintro ⟨i,hi,_⟩
+      exact Nat.not_lt_zero i hi
+    obtain ⟨i,hi,hit⟩ := cover _ block hz miss
+    rcases ZFSet.mem_pair.mp hit with eq | eq
+    · exact False.elim (avoid i hi eq)
+    · exact ⟨i,hi,eq⟩
+  exact (Set.infinite_range_of_injective distinct)
+    (((Set.finite_Iio m).image (fun i => r (j i))).subset inside)
+
+/-!
+### 16.42  Exercise. Zero is selected without a singleton block
+
+**Problem.** Form one block from zero and each positive
+finite ordinal. Prove that every block has two distinct
+elements. For every list containing zero, prove that
+every range of first hits for this family contains zero.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** Before the first occurrence of
+zero the list can visit only finitely many distinct
+positive ordinals.
+
+**Strategy.** Use the successor indices of the finite
+ordinals as companions. Apply Section 16.38 to the
+list compared with itself if zero is omitted.
+
+**Solution.** The finite-ordinal map is injective by
+Section 10.46. Its value at zero is the empty set and
+none of the successor indices is zero. Thus the
+companions are distinct from zero and from one another.
+Section 16.41 shows that every block has two distinct
+members. If the range omitted zero, compare the list
+with itself at prefix length zero. Section 16.38
+would give a finite avoidance certificate. This
+contradicts the second assertion of Section 16.41. □
+
+The test exhibits an unavoidable member even in the
+absence of any block containing just that member.
+-/
+
+theorem zero_first_hit_of_companions
+    {r : Nat → ZFSet.{0}} {u : ZFSet.{0}}
+    (listed : (∅ : ZFSet.{0}) ∈ Set.range r)
+    (spec : FirstRange r (companionPairs ∅ (fun n => finiteOrd (n+1))) u) :
+    (∀ b ∈ companionPairs ∅ (fun n => finiteOrd (n+1)), branchesAt b) ∧
+      (∅ : ZFSet.{0}) ∈ u := by
+  have inj : Function.Injective (fun n => finiteOrd (n+1)) := by
+    intro m n e
+    exact Nat.succ.inj (finiteOrd_injective e)
+  constructor
+  · apply companion_pairs_branch
+    intro n e
+    have eq : finiteOrd 0 = finiteOrd (n+1) := e
+    exact Nat.succ_ne_zero n (finiteOrd_injective eq).symm
+  · by_contra absent
+    have cert := (omission_certificate (k := 0) rfl
+      (fun _ _ => rfl) listed spec absent).2
+    exact companion_pairs_no_certificate r ∅ inj cert
 
 end MathBooks.Forcing

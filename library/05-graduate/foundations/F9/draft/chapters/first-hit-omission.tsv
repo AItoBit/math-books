@@ -12,3 +12,9 @@ section	kind	statement	declarations
 16.40	exercise	Characterize membership in every continuation and evaluate the effect of an admitted singleton block.	search_unavoidable_iff singleton_unavoidable
 16.40	solution	Negate the omission criterion to characterize universal membership in the search values.	search_unavoidable_iff
 16.40	solution	If the singleton is met its member is selected, and if it is missed no avoidance certificate can cover it.	singleton_unavoidable
+16.41	construction	Pair a shared value with each member of a sequence of companions.	companionPairs
+16.41	lemma	When the companions differ from the shared value each block contains two distinct elements.	companion_pairs_branch
+16.41	proposition	Injectivity of the companions prevents a finite avoidance certificate at the empty prefix.	companion_pairs_no_certificate
+16.42	exercise	Prove that the finite-ordinal example has a shared value that belongs to every first-hit range despite every block having two elements.	zero_first_hit_of_companions
+16.42	counterexample	The family of pairs of zero with the positive finite ordinals uses no singleton block.	zero_first_hit_of_companions
+16.42	solution	An omitted value in the sequence would give a finite certificate, contradicting the infinite set of companions.	zero_first_hit_of_companions

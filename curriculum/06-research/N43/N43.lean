@@ -75,12 +75,12 @@ def PeriodicAt {α : Type} (f : α → α) (x : α) (p : Nat) : Prop :=
 theorem orbit_multiple {α : Type} (f : α → α) (x : α) (p k : Nat)
     (h : PeriodicAt f x p) : orbit f (k * p) x = x := by
   induction k with
-  | zero => rfl
+  | zero => simp [orbit]
   | succ k ih =>
     rw [Nat.succ_mul, orbit_add, ih]
     exact h
 
-theorem exercise_period : PeriodicAt (fun b : Bool => !b) false 2 := by decide
+theorem exercise_period : PeriodicAt (fun b : Bool => !b) false 2 := by unfold PeriodicAt; decide
 
 /-!
 # 4. Shifting a period
@@ -202,7 +202,7 @@ return times without separate calculations.
 Exercise 10. The swap map returns false after two steps.
 -/
 theorem swap_periodic (b : Bool) : PeriodicAt (fun c : Bool => !c) b 2 := by
-  cases b <;> decide
+  cases b <;> unfold PeriodicAt <;> decide
 
 theorem exercise_swap_many (b : Bool) (k : Nat) :
     orbit (fun c : Bool => !c) (k * 2) b = b :=

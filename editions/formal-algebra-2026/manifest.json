@@ -1,0 +1,717 @@
+{
+  "upstream": "tamnd/math3-lean",
+  "revision": "a72f6ea624b156b66edc755c8a7294cccfe05514",
+  "license": "Apache-2.0",
+  "volumes": [
+    {
+      "code": "A1",
+      "title": "Linear algebra",
+      "intro": "Coordinates give us a way to calculate, while linear maps explain what survives a change of basis. Begin with vectors, then use elimination to connect systems of equations to rank and dimension. The later chapters return to the same maps through orthogonality and approximation.",
+      "wrapper": "FormalAlgebra.A1",
+      "chapters": [
+        {
+          "module": "Math3.A1.Ch01Vectors",
+          "title": "A1 Chapter 1: Vectors",
+          "statements": 24
+        },
+        {
+          "module": "Math3.A1.Ch02Systems",
+          "title": "A1 Chapter 2: Systems of linear equations",
+          "statements": 24
+        },
+        {
+          "module": "Math3.A1.Ch03Matrices",
+          "title": "A1 Chapter 3: Matrices",
+          "statements": 23
+        },
+        {
+          "module": "Math3.A1.Ch04Spaces",
+          "title": "A1 Chapter 4: Vector spaces and subspaces",
+          "statements": 18
+        },
+        {
+          "module": "Math3.A1.Ch05Dimension",
+          "title": "A1 Chapter 5: Independence, basis and dimension",
+          "statements": 21
+        },
+        {
+          "module": "Math3.A1.Ch06LinearMaps",
+          "title": "A1 Chapter 6: Linear maps",
+          "statements": 31
+        },
+        {
+          "module": "Math3.A1.Ch07Determinants",
+          "title": "A1 Chapter 7: Determinants",
+          "statements": 25
+        },
+        {
+          "module": "Math3.A1.Ch08Eigenvalues",
+          "title": "A1 Chapter 8: Eigenvalues and eigenvectors",
+          "statements": 29
+        },
+        {
+          "module": "Math3.A1.Ch09MarkovGraphsOdes",
+          "title": "A1 Chapter 9: Markov matrices, graphs and differential equations",
+          "statements": 25
+        },
+        {
+          "module": "Math3.A1.Ch10Orthogonality",
+          "title": "A1 Chapter 10: Inner products and orthogonality",
+          "statements": 34
+        },
+        {
+          "module": "Math3.A1.Ch11LeastSquares",
+          "title": "A1 Chapter 11: Least squares",
+          "statements": 19
+        },
+        {
+          "module": "Math3.A1.Ch12Symmetric",
+          "title": "A1 Chapter 12: Symmetric matrices and the spectral theorem",
+          "statements": 14
+        },
+        {
+          "module": "Math3.A1.Ch13Svd",
+          "title": "A1 Chapter 13: The singular value decomposition",
+          "statements": 15
+        },
+        {
+          "module": "Math3.A1.Ch14DataPca",
+          "title": "A1 Chapter 14: Data and principal component analysis",
+          "statements": 13
+        }
+      ]
+    },
+    {
+      "code": "A2",
+      "title": "Advanced linear algebra",
+      "intro": "An abstract vector space can be studied through its maps and its subspaces. Follow the passage from duality to canonical forms, then compare the extra structure provided by an inner product.",
+      "wrapper": "FormalAlgebra.A2",
+      "chapters": [
+        {
+          "module": "Math3.A2.Ch01VectorSpaces",
+          "title": "A2 Chapter 1: vector spaces over a field",
+          "statements": 22
+        },
+        {
+          "module": "Math3.A2.Ch02Quotients",
+          "title": "A2 Chapter 2: quotient spaces",
+          "statements": 18
+        },
+        {
+          "module": "Math3.A2.Ch03Duality",
+          "title": "A2 Chapter 3: duality",
+          "statements": 22
+        },
+        {
+          "module": "Math3.A2.Ch04Invariant",
+          "title": "A2 Chapter 4: invariant subspaces",
+          "statements": 16
+        },
+        {
+          "module": "Math3.A2.Ch05Polynomials",
+          "title": "A2 Chapter 5: polynomials of operators",
+          "statements": 19
+        },
+        {
+          "module": "Math3.A2.Ch06Jordan",
+          "title": "A2 Chapter 6: the Jordan form",
+          "statements": 13
+        },
+        {
+          "module": "Math3.A2.Ch07Rational",
+          "title": "A2 Chapter 7: the rational canonical form",
+          "statements": 12
+        },
+        {
+          "module": "Math3.A2.Ch08Complex",
+          "title": "A2 Chapter 8: complex inner products",
+          "statements": 16
+        },
+        {
+          "module": "Math3.A2.Ch09Spectral",
+          "title": "A2 Chapter 9: the spectral theorems",
+          "statements": 15
+        },
+        {
+          "module": "Math3.A2.Ch10Forms",
+          "title": "A2 Chapter 10: bilinear and quadratic forms",
+          "statements": 15
+        },
+        {
+          "module": "Math3.A2.Ch11Tensor",
+          "title": "A2 Chapter 11: tensor products",
+          "statements": 22
+        },
+        {
+          "module": "Math3.A2.Ch12Exterior",
+          "title": "A2 Chapter 12: the exterior algebra",
+          "statements": 13
+        },
+        {
+          "module": "Math3.A2.Ch13MatrixAnalysis",
+          "title": "A2 Chapter 13: matrix analysis",
+          "statements": 16
+        },
+        {
+          "module": "Math3.A2.Ch14Numerical",
+          "title": "A2 Chapter 14: numerical linear algebra",
+          "statements": 6
+        }
+      ]
+    },
+    {
+      "code": "A3",
+      "title": "Groups",
+      "intro": "Groups describe transformations that can be composed and undone. Start with symmetries of familiar objects, then use subgroups, quotients and actions to organize the structure of larger groups.",
+      "wrapper": "FormalAlgebra.A3",
+      "chapters": [
+        {
+          "module": "Math3.A3.Ch01Symmetries",
+          "title": "A3 Chapter 1: Symmetries and Groups",
+          "statements": 29
+        },
+        {
+          "module": "Math3.A3.Ch02SubgroupsCosets",
+          "title": "A3 Chapter 2: Subgroups and Cosets",
+          "statements": 30
+        },
+        {
+          "module": "Math3.A3.Ch03HomomorphismsQuotients",
+          "title": "A3 Chapter 3: Homomorphisms and Quotients",
+          "statements": 31
+        },
+        {
+          "module": "Math3.A3.Ch04GroupActions",
+          "title": "A3 Chapter 4: Group Actions",
+          "statements": 30
+        },
+        {
+          "module": "Math3.A3.Ch05Sylow",
+          "title": "A3 Chapter 5: The Sylow Theorems",
+          "statements": 14
+        },
+        {
+          "module": "Math3.A3.Ch06SymmetricAlternating",
+          "title": "A3 Chapter 6: Symmetric and Alternating Groups",
+          "statements": 23
+        },
+        {
+          "module": "Math3.A3.Ch07Products",
+          "title": "A3 Chapter 7: Products",
+          "statements": 18
+        },
+        {
+          "module": "Math3.A3.Ch08AbelianGroups",
+          "title": "A3 Chapter 8: Finitely Generated Abelian Groups",
+          "statements": 22
+        },
+        {
+          "module": "Math3.A3.Ch09CompositionSeries",
+          "title": "A3 Chapter 9: Composition Series and the Jordan-Hölder Theorem",
+          "statements": 11
+        },
+        {
+          "module": "Math3.A3.Ch10SolvableNilpotent",
+          "title": "A3 Chapter 10: Solvable and Nilpotent Groups",
+          "statements": 25
+        },
+        {
+          "module": "Math3.A3.Ch11FreeGroups",
+          "title": "A3 Chapter 11: Free Groups and Presentations",
+          "statements": 17
+        },
+        {
+          "module": "Math3.A3.Ch12SmallGroups",
+          "title": "A3 Chapter 12: Groups of Small Order",
+          "statements": 6
+        }
+      ]
+    },
+    {
+      "code": "A4",
+      "title": "Rings",
+      "intro": "Rings combine addition and multiplication. Ideals let us form quotients, and polynomial rings provide a concrete setting in which factorization and algebraic relations can be studied together.",
+      "wrapper": "FormalAlgebra.A4",
+      "chapters": [
+        {
+          "module": "Math3.A4.Ch01RingsIdeals",
+          "title": "A4 Chapter 1: Rings and Ideals",
+          "statements": 31
+        },
+        {
+          "module": "Math3.A4.Ch02QuotientRings",
+          "title": "A4 Chapter 2: Quotient Rings",
+          "statements": 20
+        },
+        {
+          "module": "Math3.A4.Ch03DomainsFractions",
+          "title": "A4 Chapter 3: Domains and Fractions",
+          "statements": 30
+        },
+        {
+          "module": "Math3.A4.Ch04FactorizationDomains",
+          "title": "A4 Chapter 4: Factorization in Domains",
+          "statements": 27
+        },
+        {
+          "module": "Math3.A4.Ch05PolynomialRings",
+          "title": "A4 Chapter 5: Polynomial Rings",
+          "statements": 23
+        },
+        {
+          "module": "Math3.A4.Ch06Irreducibility",
+          "title": "A4 Chapter 6: Irreducibility Tests",
+          "statements": 11
+        },
+        {
+          "module": "Math3.A4.Ch07ChineseRemainderRings",
+          "title": "A4 Chapter 7: The Chinese Remainder Theorem for Rings",
+          "statements": 11
+        },
+        {
+          "module": "Math3.A4.Ch08Modules",
+          "title": "A4 Chapter 8: Modules and Homomorphisms",
+          "statements": 38
+        },
+        {
+          "module": "Math3.A4.Ch09PidModules",
+          "title": "A4 Chapter 9: Modules over a Principal Ideal Domain",
+          "statements": 8
+        },
+        {
+          "module": "Math3.A4.Ch10CanonicalForms",
+          "title": "A4 Chapter 10: Canonical Forms",
+          "statements": 6
+        },
+        {
+          "module": "Math3.A4.Ch11NoetherianRings",
+          "title": "A4 Chapter 11: Noetherian Rings",
+          "statements": 29
+        }
+      ]
+    },
+    {
+      "code": "A5",
+      "title": "Galois theory",
+      "intro": "Field extensions give roots of polynomials a common home. The symmetries of those roots lead to the correspondence between subgroups and intermediate fields.",
+      "wrapper": "FormalAlgebra.A5",
+      "chapters": [
+        {
+          "module": "Math3.A5.Ch01FieldExtensions",
+          "title": "A5 Galois Theory, Chapter 1: field extensions and degree",
+          "statements": 29
+        },
+        {
+          "module": "Math3.A5.Ch02SplittingFields",
+          "title": "A5 Galois Theory, Chapter 2: algebraic extensions and splitting fields",
+          "statements": 19
+        },
+        {
+          "module": "Math3.A5.Ch03RulerCompass",
+          "title": "A5 Galois Theory, Chapter 3: constructions with ruler and compass",
+          "statements": 9
+        },
+        {
+          "module": "Math3.A5.Ch04SeparabilityNormality",
+          "title": "A5 Galois Theory, Chapter 4: separability and normality",
+          "statements": 23
+        },
+        {
+          "module": "Math3.A5.Ch05FiniteFields",
+          "title": "A5 Galois Theory, Chapter 5: finite fields",
+          "statements": 14
+        },
+        {
+          "module": "Math3.A5.Ch06FundamentalTheorem",
+          "title": "A5 Galois Theory, Chapter 6: the fundamental theorem",
+          "statements": 15
+        },
+        {
+          "module": "Math3.A5.Ch07Cyclotomic",
+          "title": "A5 Galois Theory, Chapter 7: cyclotomic extensions",
+          "statements": 12
+        },
+        {
+          "module": "Math3.A5.Ch08Radicals",
+          "title": "A5 Galois Theory, Chapter 8: solution by radicals",
+          "statements": 13
+        },
+        {
+          "module": "Math3.A5.Ch09Quintic",
+          "title": "A5 Galois Theory, Chapter 9: the quintic",
+          "statements": 10
+        },
+        {
+          "module": "Math3.A5.Ch10ComputingGaloisGroups",
+          "title": "A5 Galois Theory, Chapter 10: computing Galois groups",
+          "statements": 6
+        },
+        {
+          "module": "Math3.A5.Ch11AlgebraicClosure",
+          "title": "A5 Galois Theory, Chapter 11: algebraic closure",
+          "statements": 23
+        },
+        {
+          "module": "Math3.A5.Ch12InfiniteGalois",
+          "title": "A5 Galois Theory, Chapter 12: infinite Galois theory",
+          "statements": 10
+        }
+      ]
+    },
+    {
+      "code": "A6",
+      "title": "Modules",
+      "intro": "Modules extend linear algebra from fields to rings. Relations among generators now carry information that dimension alone cannot capture. The chapters develop maps, exact sequences and constructions that preserve this information.",
+      "wrapper": "FormalAlgebra.A6",
+      "chapters": [
+        {
+          "module": "Math3.A6.Ch01ModulesOverRings",
+          "title": "A6 Chapter 1: Modules over rings",
+          "statements": 20
+        },
+        {
+          "module": "Math3.A6.Ch02ExactSequences",
+          "title": "A6 Chapter 2: Exact sequences",
+          "statements": 13
+        },
+        {
+          "module": "Math3.A6.Ch03ProjectiveModules",
+          "title": "A6 Chapter 3: Projective modules",
+          "statements": 11
+        },
+        {
+          "module": "Math3.A6.Ch04PIDModules",
+          "title": "A6 Chapter 4: Modules over a principal ideal domain",
+          "statements": 5
+        },
+        {
+          "module": "Math3.A6.Ch05TensorModules",
+          "title": "A6 Chapter 5: Tensor products of modules",
+          "statements": 19
+        },
+        {
+          "module": "Math3.A6.Ch06HomAdjunction",
+          "title": "A6 Chapter 6: Hom and the tensor-hom adjunction",
+          "statements": 13
+        },
+        {
+          "module": "Math3.A6.Ch07InjectiveFlat",
+          "title": "A6 Chapter 7: Injective and flat modules",
+          "statements": 18
+        },
+        {
+          "module": "Math3.A6.Ch08TensorAlgebras",
+          "title": "A6 Chapter 8: Tensor, symmetric and exterior algebras",
+          "statements": 17
+        },
+        {
+          "module": "Math3.A6.Ch09LengthKrullSchmidt",
+          "title": "A6 Chapter 9: Length and the Krull-Schmidt theorem",
+          "statements": 17
+        },
+        {
+          "module": "Math3.A6.Ch10SemisimpleModules",
+          "title": "A6 Chapter 10: Semisimple modules",
+          "statements": 18
+        },
+        {
+          "module": "Math3.A6.Ch11ArtinWedderburn",
+          "title": "A6 Chapter 11: The Artin-Wedderburn theorem",
+          "statements": 12
+        },
+        {
+          "module": "Math3.A6.Ch12JacobsonRadical",
+          "title": "A6 Chapter 12: The Jacobson radical",
+          "statements": 15
+        },
+        {
+          "module": "Math3.A6.Ch13CentralSimpleAlgebras",
+          "title": "A6 Chapter 13: Central simple algebras",
+          "statements": 10
+        },
+        {
+          "module": "Math3.A6.Ch14MoritaEquivalence",
+          "title": "A6 Chapter 14: Morita equivalence",
+          "statements": 6
+        }
+      ]
+    },
+    {
+      "code": "A7",
+      "title": "Commutative algebra",
+      "intro": "Prime ideals and localization reveal local features of a ring. Follow these constructions toward questions about dimension, decomposition and the geometry of polynomial equations.",
+      "wrapper": "FormalAlgebra.A7",
+      "chapters": [
+        {
+          "module": "Math3.A7.Ch01PrimeSpectrum",
+          "title": "A7 Chapter 1: Prime ideals and the spectrum",
+          "statements": 27
+        },
+        {
+          "module": "Math3.A7.Ch02Localization",
+          "title": "A7 Chapter 2: Localization",
+          "statements": 26
+        },
+        {
+          "module": "Math3.A7.Ch03NoetherianArtinian",
+          "title": "A7 Chapter 3: Noetherian and Artinian rings",
+          "statements": 16
+        },
+        {
+          "module": "Math3.A7.Ch04PrimaryDecomposition",
+          "title": "A7 Chapter 4: Primary decomposition",
+          "statements": 27
+        },
+        {
+          "module": "Math3.A7.Ch05IntegralExtensions",
+          "title": "A7 Chapter 5: Integral Extensions",
+          "statements": 30
+        },
+        {
+          "module": "Math3.A7.Ch06Nullstellensatz",
+          "title": "A7 Chapter 6: The Nullstellensatz",
+          "statements": 22
+        },
+        {
+          "module": "Math3.A7.Ch07PrincipalIdealTheorem",
+          "title": "A7 Chapter 7: The principal ideal theorem",
+          "statements": 12
+        },
+        {
+          "module": "Math3.A7.Ch08Completion",
+          "title": "A7 Chapter 8: Completion",
+          "statements": 24
+        },
+        {
+          "module": "Math3.A7.Ch09HilbertSamuel",
+          "title": "A7 Chapter 9: Hilbert-Samuel functions and the dimension theorem",
+          "statements": 33
+        },
+        {
+          "module": "Math3.A7.Ch10ValuationsDedekind",
+          "title": "A7 Chapter 10: Valuation rings, discrete valuation rings and Dedekind domains",
+          "statements": 32
+        },
+        {
+          "module": "Math3.A7.Ch11RegularLocalRings",
+          "title": "A7 Chapter 11: Regular local rings",
+          "statements": 21
+        },
+        {
+          "module": "Math3.A7.Ch12Flatness",
+          "title": "A7 Chapter 12: Flatness",
+          "statements": 24
+        },
+        {
+          "module": "Math3.A7.Ch13GroebnerBases",
+          "title": "A7 Chapter 13: Gröbner bases",
+          "statements": 21
+        }
+      ]
+    },
+    {
+      "code": "A8",
+      "title": "Representation theory",
+      "intro": "A representation turns an abstract group element into a linear transformation. Invariant subspaces and characters help separate the parts of a representation and compare them.",
+      "wrapper": "FormalAlgebra.A8",
+      "chapters": [
+        {
+          "module": "Math3.A8.Ch01RepresentationsModules",
+          "title": "A8 Representations of Finite Groups, Chapter 1: representations and modules",
+          "statements": 19
+        },
+        {
+          "module": "Math3.A8.Ch02Maschke",
+          "title": "A8 Representations of Finite Groups, Chapter 2: Maschke's theorem",
+          "statements": 11
+        },
+        {
+          "module": "Math3.A8.Ch03CharactersOrthogonality",
+          "title": "A8 Representations of Finite Groups, Chapter 3: Characters and orthogonality",
+          "statements": 12
+        },
+        {
+          "module": "Math3.A8.Ch04CharacterTables",
+          "title": "A8 Representations of Finite Groups, Chapter 4: Character tables",
+          "statements": 7
+        },
+        {
+          "module": "Math3.A8.Ch05InductionReciprocity",
+          "title": "A8 Representations of Finite Groups, Chapter 5: Induction and reciprocity",
+          "statements": 10
+        },
+        {
+          "module": "Math3.A8.Ch06MackeyTheory",
+          "title": "A8 Representations of Finite Groups, Chapter 6: Mackey theory",
+          "statements": 7
+        },
+        {
+          "module": "Math3.A8.Ch07BurnsidePaqb",
+          "title": "A8 Representations of Finite Groups, Chapter 7: Burnside's theorem",
+          "statements": 8
+        },
+        {
+          "module": "Math3.A8.Ch08SymmetricGroup",
+          "title": "A8 Representations of Finite Groups, Chapter 8: the symmetric group",
+          "statements": 7
+        },
+        {
+          "module": "Math3.A8.Ch09YoungTableaux",
+          "title": "A8 Representations of Finite Groups, Chapter 9: Young tableaux",
+          "statements": 9
+        },
+        {
+          "module": "Math3.A8.Ch10FrobeniusSchur",
+          "title": "A8 Representations of Finite Groups, Chapter 10: the Frobenius-Schur indicator",
+          "statements": 5
+        },
+        {
+          "module": "Math3.A8.Ch11ModularRepresentations",
+          "title": "A8 Representations of Finite Groups, Chapter 11: modular representations",
+          "statements": 5
+        }
+      ]
+    },
+    {
+      "code": "A9",
+      "title": "Lie algebras",
+      "intro": "A Lie algebra records an infinitesimal form of symmetry through a bracket. The examples lead from concrete matrix brackets to structural questions about representations.",
+      "wrapper": "FormalAlgebra.A9",
+      "chapters": [
+        {
+          "module": "Math3.A9.Ch01LieAlgebras",
+          "title": "A9 Chapter 1: Lie algebras",
+          "statements": 20
+        },
+        {
+          "module": "Math3.A9.Ch02Sl2Representations",
+          "title": "A9 Chapter 2: Representations of sl2",
+          "statements": 6
+        },
+        {
+          "module": "Math3.A9.Ch03NilpotentSolvable",
+          "title": "A9 Chapter 3: Nilpotent and solvable Lie algebras",
+          "statements": 16
+        },
+        {
+          "module": "Math3.A9.Ch04KillingForm",
+          "title": "A9 Chapter 4: The Killing form and Cartan's criteria",
+          "statements": 15
+        },
+        {
+          "module": "Math3.A9.Ch05SemisimpleStructure",
+          "title": "A9 Chapter 5: Semisimple Lie algebras and Weyl's theorem",
+          "statements": 2
+        },
+        {
+          "module": "Math3.A9.Ch06RootSpaces",
+          "title": "A9 Chapter 6: Root space decomposition",
+          "statements": 19
+        },
+        {
+          "module": "Math3.A9.Ch07RootSystems",
+          "title": "A9 Chapter 7: Root systems",
+          "statements": 17
+        },
+        {
+          "module": "Math3.A9.Ch08WeylGroup",
+          "title": "A9 Chapter 8: The Weyl group",
+          "statements": 6
+        },
+        {
+          "module": "Math3.A9.Ch09DynkinDiagrams",
+          "title": "A9 Chapter 9: Dynkin diagrams and the classification",
+          "statements": 8
+        },
+        {
+          "module": "Math3.A9.Ch10EnvelopingAlgebras",
+          "title": "A9 Chapter 10: Universal enveloping algebras and the PBW theorem",
+          "statements": 10
+        },
+        {
+          "module": "Math3.A9.Ch11HighestWeight",
+          "title": "A9 Chapter 11: Highest weight modules",
+          "statements": 7
+        },
+        {
+          "module": "Math3.A9.Ch12WeylCharacter",
+          "title": "A9 Chapter 12: The Weyl character formula",
+          "statements": 4
+        }
+      ]
+    },
+    {
+      "code": "A10",
+      "title": "Homological algebra",
+      "intro": "Chain complexes organize maps whose successive composites vanish. Homology measures the remaining obstruction to exactness, and resolutions and spectral sequences help compute it.",
+      "wrapper": "FormalAlgebra.A10",
+      "chapters": [
+        {
+          "module": "Math3.A10.Ch01ChainComplexes",
+          "title": "A10 Homological Algebra, Chapter 1: chain complexes and homology",
+          "statements": 17
+        },
+        {
+          "module": "Math3.A10.Ch02LongExactSequences",
+          "title": "A10 Homological Algebra, Chapter 2: long exact sequences",
+          "statements": 7
+        },
+        {
+          "module": "Math3.A10.Ch03Resolutions",
+          "title": "A10 Homological Algebra, Chapter 3: resolutions",
+          "statements": 11
+        },
+        {
+          "module": "Math3.A10.Ch04DerivedFunctors",
+          "title": "A10 Homological Algebra, Chapter 4: derived functors",
+          "statements": 8
+        },
+        {
+          "module": "Math3.A10.Ch05ExtTor",
+          "title": "A10 Homological Algebra, Chapter 5: Ext and Tor",
+          "statements": 5
+        },
+        {
+          "module": "Math3.A10.Ch06GroupCohomology",
+          "title": "A10 Homological Algebra, Chapter 6: group cohomology",
+          "statements": 9
+        },
+        {
+          "module": "Math3.A10.Ch07LieHochschild",
+          "title": "A10 Homological Algebra, Chapter 7: Lie algebra and Hochschild cohomology",
+          "statements": 2
+        },
+        {
+          "module": "Math3.A10.Ch08SpectralSequences",
+          "title": "A10 Homological Algebra, Chapter 8: spectral sequences",
+          "statements": 2
+        },
+        {
+          "module": "Math3.A10.Ch09DoubleFiltered",
+          "title": "A10 Homological Algebra, Chapter 9: double complexes and filtered complexes",
+          "statements": 2
+        },
+        {
+          "module": "Math3.A10.Ch10GrothendieckSpectralSequence",
+          "title": "A10 Homological Algebra, Chapter 10: the Grothendieck spectral sequence",
+          "statements": 1
+        },
+        {
+          "module": "Math3.A10.Ch11TriangulatedCategories",
+          "title": "A10 Homological Algebra, Chapter 11: triangulated categories",
+          "statements": 12
+        },
+        {
+          "module": "Math3.A10.Ch12DerivedCategories",
+          "title": "A10 Homological Algebra, Chapter 12: derived categories",
+          "statements": 10
+        },
+        {
+          "module": "Math3.A10.Ch13TotalDerivedFunctors",
+          "title": "A10 Homological Algebra, Chapter 13: total derived functors",
+          "statements": 2
+        }
+      ]
+    }
+  ]
+}

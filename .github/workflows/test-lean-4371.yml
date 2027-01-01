@@ -34,6 +34,11 @@ jobs:
               print(s[i:i+100])
           print("END_NEW_MANIFEST")
           PY
+      - name: Inspect version-sensitive audit reports
+        run: |
+          for code in F18 F20 F21 F22; do
+            python3 "curriculum/06-research/$code/check.py" || true
+          done
       - name: Build all books and reading site
         run: python3 tools/build.py
 

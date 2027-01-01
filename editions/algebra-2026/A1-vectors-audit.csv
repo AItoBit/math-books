@@ -1,0 +1,38 @@
+source_item,lean_declaration,status
+1.6,vector_rules,formalized
+1.11,span_closed,partial
+1.11,span_generators,partial
+1.17,pythagoras,formalized
+1.18,cauchy_schwarz,partial
+1.21,triangle,formalized
+1.22,parallelogram,formalized
+1.28,cross,definition
+1.30,cross_antisymmetric,partial
+1.30,cross_add,partial
+1.30,cross_scale,partial
+1.31,cross_orthogonal,partial
+1.31,lagrange,partial
+1.33,triple_cyclic,partial
+Exercise 1.1,exercise_1_1,partial
+Exercise 1.2,exercise_1_2,partial
+Exercise 1.3,exercise_1_3,partial
+Exercise 1.4,exercise_1_4,formalized
+Exercise 1.5,exercise_1_5,partial
+Exercise 1.6,exercise_1_6,partial
+Exercise 1.7,exercise_1_7,formalized
+Exercise 1.8,exercise_1_8,partial
+Exercise 1.9,exercise_1_9,formalized
+Exercise 1.10,exercise_1_10_min,formalized
+Exercise 1.14,polarization,partial
+Exercise 1.16,triple_cross,partial
+Exercise 1.16,jacobi,partial
+Exercise 1.18,heron_polynomial,partial
+2.8,swap_equations,partial
+2.8,scale_equation,partial
+2.8,add_equation,partial
+2.22,rank_nullity,partial
+2.24,solution_structure,partial
+2.26,homogeneous_closed,partial
+Exercise 2.1,exercise_2_1a,partial
+Exercise 2.1,exercise_2_1b,partial
+Exercise 2.2,exercise_2_2,partial

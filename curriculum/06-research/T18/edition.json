@@ -1,0 +1,14 @@
+{
+  "code": "T18",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 12,
+  "chapters": 10,
+  "checked_declarations": 19,
+  "sha256": {
+    "T18.lean": "251f1336095aae58770e115b3f74c62c552ae71d837b0e2ce40d49d5bfeaeae2",
+    "T18.pdf": "95f9fbc6135410f7d32fc5c1150daec2809043061fb0ce22834c90b43c9d9b6e",
+    "T18.epub": "3ec44647d57008dd6a65f94ff1c0f1bb0765eb2ab00c65d69768fa1ebde311e1",
+    "T18.html": "c7e263b778aac3af95d733a996d843e9a432baa4b12af579bf55842b0edae1c1"
+  }
+}

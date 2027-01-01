@@ -1,0 +1,30 @@
+Checked declarations: 28
+Source SHA256: 744732ac6d5e76dd72d866adafa24d2413978e0f0466a6e168a5eeb3c3f57909
+'D23.sum_congr' depends on axioms: [propext]
+'D23.sum_add' depends on axioms: [propext, Quot.sound]
+'D23.sum_zero' depends on axioms: [propext]
+'D23.exercise_incidence' does not depend on any axioms
+'D23.sum_swap' depends on axioms: [propext, Quot.sound]
+'D23.exercise_swap' does not depend on any axioms
+'D23.count_swap' depends on axioms: [propext, Quot.sound]
+'D23.exercise_table' does not depend on any axioms
+'D23.sum_bound' depends on axioms: [propext, Quot.sound]
+'D23.mark_bound' depends on axioms: [propext, Quot.sound]
+'D23.count_bound' depends on axioms: [propext, Quot.sound]
+'D23.exercise_bound' depends on axioms: [propext, Quot.sound]
+'D23.factors_empty' does not depend on any axioms
+'D23.exercise_root' does not depend on any axioms
+'D23.factors_zero' depends on axioms: [propext, Quot.sound]
+'D23.exercise_nonroot' does not depend on any axioms
+'D23.listed_root' depends on axioms: [propext, Quot.sound]
+'D23.absent_root' depends on axioms: [propext, Quot.sound]
+'D23.exercise_listed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D23.factors_append' depends on axioms: [propext]
+'D23.exercise_product' does not depend on any axioms
+'D23.roots_contained' depends on axioms: [propext, Quot.sound]
+'D23.exercise_contained' depends on axioms: [propext, Quot.sound]
+'D23.incidence_root' depends on axioms: [propext, Quot.sound]
+'D23.exercise_incidence_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D23.separates' does not depend on any axioms
+'D23.exercise_separates' depends on axioms: [propext, Quot.sound]
+'D23.incompatible' depends on axioms: [propext, Quot.sound]

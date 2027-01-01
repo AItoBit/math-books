@@ -241,16 +241,6 @@ theorem modulate_tendsto {N : ℕ} [NeZero N] (b : ZMod N)
   exact tendsto_const_nhds.mul (h x)
 
 /-!
-# 15. Scope of the finite model
-
-The finite identities establish exact translations of Fourier
-coordinates and stability of each coefficient under pointwise
-limits. Euclidean time-frequency analysis adds windows, norms,
-localization and estimates uniform in scale. Those issues
-require further development.
--/
-
-/-!
 # 11. Fourier coefficients of linear combinations
 
 The Fourier transform preserves superposition. This follows by distributing
@@ -332,5 +322,15 @@ theorem shift_tendsto {N : ℕ} (a : ZMod N)
     (h : ∀ x, Tendsto (fun n => f n x) atTop (𝓝 (g x))) (x : ZMod N) :
     Tendsto (fun n => shift a (f n) x) atTop (𝓝 (shift a g x)) := by
   exact h (x-a)
+
+/-!
+# 15. Scope of the finite model
+
+The finite identities establish exact translations of Fourier
+coordinates and stability of each coefficient under pointwise
+limits. Euclidean time-frequency analysis adds windows, norms,
+localization and estimates uniform in scale. Those issues
+require further development.
+-/
 
 end N37

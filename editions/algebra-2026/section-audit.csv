@@ -1,0 +1,1023 @@
+volume,section,source_title,volume_study_module,statement_audit,exercise_audit
+A1,1.1,"Arrows and lists",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,1.2,"Sums and multiples",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,1.3,"Linear combinations and span",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,1.4,"Length, angle and the dot product",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,1.5,"Lines and planes",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,1.6,"The cross product",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,1.7,"Vectors with n entries",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,2.1,"Two pictures",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,2.2,"Elimination",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,2.3,"Row reduction",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,2.4,"Solution sets",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,2.5,"Homogeneous systems",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,2.6,"Networks and balances",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,2.7,"Cost and exactness",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,3.1,"Matrices as maps of R^n",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,3.2,"The product",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,3.3,"Inverses",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,3.4,"Elementary matrices",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,3.5,"Transpose and symmetric matrices",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,3.6,"Block matrices",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,3.7,"LU factorization",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,3.8,"Walks in a graph",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,4.1,"The axioms",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,4.2,"Examples",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,4.3,"Subspaces",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,4.4,"Span",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,4.5,"Column space and null space",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,4.6,"Sums and intersections",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,4.7,"Other fields",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,5.1,"Linear independence",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,5.2,"The exchange lemma",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,5.3,"Bases",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,5.4,"Dimension",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,5.5,"Coordinates",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,5.6,"The four fundamental subspaces",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,5.7,"The dimension of a sum",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,6.1,"Linear maps",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,6.2,"Kernel and image",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,6.3,"The rank-nullity theorem",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,6.4,"The matrix of a linear map",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,6.5,"Change of basis",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,6.6,"Isomorphisms",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,6.7,"Linear maps in computer graphics",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,7.1,"Area and volume",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,7.2,"The three rules",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,7.3,"Computing by elimination",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,7.4,"The formula with permutations",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,7.5,"Cofactors",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,7.6,"The product rule",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,7.7,"Cramer’s rule and the inverse",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,7.8,"Volume scaling",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,8.1,"Directions that do not turn",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,8.2,"The characteristic polynomial",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,8.3,"Eigenspaces",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,8.4,"Diagonalization",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,8.5,"Multiplicities",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,8.6,"Complex eigenvalues",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,8.7,"Linear recurrences",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,8.8,"The power method",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,9.1,"Markov chains",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,9.2,"Ranking web pages",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,9.3,"Graphs and their Laplacians",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,9.4,"Systems of differential equations",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,9.5,"The matrix exponential",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,9.6,"Stability",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,10.1,"Inner products",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,10.2,"Orthonormal bases",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,10.3,"Orthogonal complements",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,10.4,"Orthogonal projections",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,10.5,"The Gram-Schmidt process",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,10.6,"Orthogonal matrices",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,10.7,"Householder reflections",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,11.1,"When Ax = b has no solution",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,11.2,"The normal equations",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,11.3,"Fitting lines and curves",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,11.4,"Least squares by QR",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,11.5,"Approximation of functions",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,11.6,"Conditioning",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,12.1,"Real eigenvalues and perpendicular eigenvectors",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,12.2,"The spectral theorem",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,12.3,"Quadratic forms and principal axes",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,12.4,"Positive definite matrices",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,12.5,"The Cholesky factorization",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,12.6,"The Rayleigh quotient and the Jacobi method",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,13.1,"The circle and the ellipse",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,13.2,"The decomposition",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,13.3,"Reading the decomposition",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,13.4,"Norms and the condition number",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,13.5,"The pseudoinverse",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,13.6,"The best approximation of lower rank",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,13.7,"Compressing a picture",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,14.1,"Data as a matrix",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,14.2,"The covariance matrix",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,14.3,"Principal components",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,14.4,"PCA by the SVD",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,14.5,"The best subspace",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A1,14.6,"An example and its limits",MathBooks/LinearAlgebraStudy2026.lean,unreviewed,unreviewed
+A2,1.1,"Fields",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,1.2,"Vector spaces over a field",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,1.3,"Families, independence and bases",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,1.4,"Every space has a basis",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,1.5,"Dimension",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,1.6,"The space of linear maps",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,1.7,"Change of field",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,2.1,"Cosets",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,2.2,"The quotient space",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,2.3,"The first isomorphism theorem",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,2.4,"The second and third isomorphism theorems",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,2.5,"Codimension",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,2.6,"Exact sequences",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,3.1,"Linear functionals",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,3.2,"The dual basis",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,3.3,"The double dual",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,3.4,"Annihilators",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,3.5,"The dual map",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,3.6,"Rank without coordinates",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,3.7,"Hyperplanes and interpolation",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,4.1,"Direct sums of many subspaces",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,4.2,"Complements and projections",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,4.3,"Invariant subspaces",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,4.4,"Block triangular matrices",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,4.5,"Triangularization",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,4.6,"Commuting operators",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,5.1,"Polynomials over a field",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,5.2,"Evaluating at an operator",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,5.3,"The minimal polynomial",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,5.4,"The Cayley-Hamilton theorem",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,5.5,"Primary decomposition",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,5.6,"Diagonalizability",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,5.7,"Semisimple plus nilpotent",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,6.1,"Generalized eigenvectors",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,6.2,"The generalized eigenspace decomposition",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,6.3,"Nilpotent operators",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,6.4,"Existence of the Jordan form",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,6.5,"Uniqueness and similarity",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,6.6,"Computing the Jordan form",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,6.7,"Powers, exponentials and stability",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,7.1,"The module of an operator",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,7.2,"Cyclic subspaces and companion matrices",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,7.3,"Matrices over F[x] and the Smith form",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,7.4,"Invariant factors and similarity",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,7.5,"The rational canonical form",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,7.6,"Elementary divisors and the Jordan form again",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,7.7,"Similarity does not depend on the field",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,8.1,"Hermitian inner products",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,8.2,"Norms and orthonormal bases",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,8.3,"The Riesz representation",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,8.4,"The adjoint",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,8.5,"Unitary operators",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,8.6,"Self-adjoint operators",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,8.7,"Fourier sums and the discrete Fourier transform",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,9.1,"Schur’s theorem",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,9.2,"Normal operators",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,9.3,"The complex spectral theorem",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,9.4,"Real normal operators",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,9.5,"Commuting families",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,9.6,"Positive operators and square roots",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,9.7,"The polar decomposition and the SVD of an operator",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,10.1,"Bilinear forms",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,10.2,"Orthogonal bases",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,10.3,"Quadratic forms over a field",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,10.4,"Sylvester’s law of inertia",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,10.5,"Quadrics and the second derivative test",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,10.6,"Alternating forms",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,10.7,"Hermitian forms",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,11.1,"Turning bilinear maps into linear ones",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,11.2,"The tensor product",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,11.3,"Bases and rank",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,11.4,"Tensor products of maps and the Kronecker product",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,11.5,"Maps as tensors",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,11.6,"Extension of scalars",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,11.7,"Tensor rank and fast matrix multiplication",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,12.1,"Multilinear maps",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,12.2,"Exterior powers",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,12.3,"The determinant again",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,12.4,"The exterior algebra",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,12.5,"Subspaces as wedges and Plücker coordinates",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,12.6,"Volume and the Hodge star",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,12.7,"Symmetric powers",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,13.1,"Norms of matrices",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,13.2,"The spectral radius",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,13.3,"Perturbation of linear systems",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,13.4,"Where the eigenvalues are",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,13.5,"Eigenvalues of Hermitian matrices",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,13.6,"Nonnegative matrices",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,13.7,"How fast a Markov chain mixes",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,14.1,"Floating point",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,14.2,"Backward stability",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,14.3,"The QR algorithm",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,14.4,"Krylov methods",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,14.5,"Randomized methods",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A2,14.6,"Where to go next",MathBooks/AdvancedLinearStudy2026.lean,unreviewed,unreviewed
+A3,1.1,"Symmetries of a figure",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,1.2,"The axioms",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,1.3,"Groups of numbers and matrices",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,1.4,"Dihedral groups",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,1.5,"Permutations",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,1.6,"Powers and orders",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,1.7,"When two groups are the same",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,2.1,"Subgroups",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,2.2,"Generated subgroups and cyclic groups",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,2.3,"Cayley graphs",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,2.4,"Cosets",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,2.5,"Lagrange’s theorem",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,2.6,"The converse fails",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,2.7,"The lattice of subgroups",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,2.8,"Subspaces as subgroups",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,3.1,"Homomorphisms",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,3.2,"Conjugation and automorphisms",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,3.3,"Normal subgroups",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,3.4,"Quotient groups",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,3.5,"The first isomorphism theorem",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,3.6,"The second and third isomorphism theorems",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,3.7,"Commutators and the abelianization",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,3.8,"The linear case",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,4.1,"Actions",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,4.2,"Orbits and stabilizers",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,4.3,"The orbit-stabilizer theorem",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,4.4,"Cayley’s theorem",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,4.5,"Conjugacy and the class equation",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,4.6,"Counting with orbits",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,4.7,"Cauchy’s theorem",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,5.1,"The question",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,5.2,"Existence",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,5.3,"Conjugacy and the number of Sylow subgroups",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,5.4,"Sylow subgroups of matrix groups",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,5.5,"No simple group of this order",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,5.6,"The Frattini argument",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,6.1,"Cycles",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,6.2,"Cycle type and conjugacy",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,6.3,"Transpositions and the sign",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,6.4,"Puzzles and parity",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,6.5,"The alternating group",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,6.6,"Simplicity",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,6.7,"The Schreier-Sims algorithm",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,7.1,"Direct products",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,7.2,"Internal direct products",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,7.3,"Semidirect products",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,7.4,"Which twists give the same group",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,7.5,"Extensions that do not split",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,7.6,"Wreath products",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,8.1,"Abelian groups written additively",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,8.2,"Free abelian groups",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,8.3,"The Smith form over the integers",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,8.4,"The structure theorem",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,8.5,"Elementary divisors",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,8.6,"Abelian groups in practice",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,8.7,"Over a field and over the integers",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,9.1,"Breaking a group into pieces",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,9.2,"The Jordan-Hölder theorem",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,9.3,"Refinements",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,9.4,"Composition factors of familiar groups",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,9.5,"Simple groups as building blocks",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,10.1,"Solvable groups",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,10.2,"Subgroups, quotients and extensions",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,10.3,"Why the word solvable",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,10.4,"Nilpotent groups",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,10.5,"Finite nilpotent groups",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,10.6,"Two theorems beyond this book",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,11.1,"Words",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,11.2,"The free group",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,11.3,"Presentations",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,11.4,"Coset enumeration",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,11.5,"Subgroups of free groups",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,11.6,"The word problem",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,12.1,"The tools and the plan",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,12.2,"Orders p and p squared",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,12.3,"Orders 2p and pq",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,12.4,"Order 8",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,12.5,"Order 12",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,12.6,"The table",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A3,12.7,"Beyond 15",MathBooks/GroupsStudy2026.lean,unreviewed,unreviewed
+A4,1.1,"Rings",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,1.2,"Examples",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,1.3,"Units and zero divisors",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,1.4,"Subrings",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,1.5,"Ring homomorphisms",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,1.6,"Ideals",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,1.7,"Ideals and fields",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,2.1,"Quotient rings",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,2.2,"The first isomorphism theorem",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,2.3,"The correspondence of ideals",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,2.4,"Prime and maximal ideals",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,2.5,"Maximal ideals exist",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,2.6,"New fields from old",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,2.7,"Quotients of vector spaces and groups",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,3.1,"Integral domains",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,3.2,"Quadratic integer rings",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,3.3,"The characteristic",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,3.4,"The Frobenius map",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,3.5,"Fields of fractions",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,3.6,"The universal property",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,3.7,"Rings of fractions",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,4.1,"Divisibility in a domain",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,4.2,"Irreducible and prime elements",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,4.3,"Euclidean domains",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,4.4,"Principal ideal domains",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,4.5,"Unique factorization domains",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,4.6,"The Gaussian integers",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,4.7,"Where factorization fails",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,4.8,"Sums of two squares in T1",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,5.1,"Polynomial rings",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,5.2,"Division with remainder",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,5.3,"Several variables",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,5.4,"Content and primitive polynomials",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,5.5,"Gauss’s lemma",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,5.6,"R[x] is a UFD",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,5.7,"Rational roots",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,6.1,"Polynomials of small degree",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,6.2,"Reduction modulo a prime",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,6.3,"Eisenstein’s criterion",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,6.4,"Irreducible polynomials over finite fields",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,6.5,"A polynomial that factors modulo every prime",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,6.6,"Factoring in practice",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,6.7,"Cyclotomic polynomials in T1",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,7.1,"Coprime ideals",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,7.2,"The theorem",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,7.3,"Products of rings",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,7.4,"Interpolation",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,7.5,"Computing with remainders",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,7.6,"Units and idempotents of the integers modulo n",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,8.1,"Modules",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,8.2,"Submodules and quotients",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,8.3,"Homomorphisms",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,8.4,"Direct sums and products",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,8.5,"Free modules",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,8.6,"Exact sequences",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,8.7,"Torsion and annihilators",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,8.8,"Generators and relations",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,9.1,"Two Smith forms, one theorem",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,9.2,"Submodules of free modules",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,9.3,"The Smith normal form",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,9.4,"Stacked bases",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,9.5,"The structure theorem, invariant factor form",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,9.6,"The structure theorem, elementary divisor form",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,9.7,"Uniqueness",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,9.8,"Torsion, free and cyclic",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,9.9,"Abelian groups again",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,10.1,"The module of an operator",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,10.2,"The presentation by xI - A",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,10.3,"The rational canonical form",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,10.4,"Similarity",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,10.5,"The Jordan form",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,10.6,"Cayley-Hamilton and the minimal polynomial",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,10.7,"Two theorems, one proof",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,10.8,"Over finite fields",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,11.1,"The ascending chain condition",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,11.2,"Noetherian modules",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,11.3,"Hilbert’s basis theorem",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,11.4,"Monomial ideals and Dickson’s lemma",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,11.5,"Varieties and ideals",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,11.6,"Factorization in Noetherian domains",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,11.7,"Primary decomposition",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A4,11.8,"The descending chain condition",MathBooks/RingsStudy2026.lean,unreviewed,unreviewed
+A5,1.1,"Four fields to compute in",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,1.2,"Extensions and degree",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,1.3,"Adjoining elements",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,1.4,"Algebraic and transcendental elements",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,1.5,"Computing in K(α)",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,1.6,"Towers and composita",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,1.7,"Algebraic over algebraic",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,2.1,"Where are the roots?",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,2.2,"Kronecker’s construction",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,2.3,"Splitting fields",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,2.4,"Extending isomorphisms",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,2.5,"Uniqueness of splitting fields",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,2.6,"Automorphisms of an extension",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,2.7,"Symmetric polynomials",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,3.1,"The rules of the game",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,3.2,"Constructible numbers form a field",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,3.3,"The degree criterion",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,3.4,"Trisecting the angle",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,3.5,"Squaring the circle",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,3.6,"Regular polygons",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,3.7,"Where counting degrees stops",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,4.1,"Multiple roots and the derivative",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,4.2,"Separable polynomials",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,4.3,"Perfect fields",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,4.4,"Normal extensions",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,4.5,"Counting embeddings",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,4.6,"The primitive element theorem",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,5.1,"Fields with p^n elements",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,5.2,"Existence and uniqueness",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,5.3,"The multiplicative group",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,5.4,"Subfields",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,5.5,"The Frobenius automorphism",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,5.6,"Irreducible polynomials",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,5.7,"Shift registers and the field with 256 elements",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,6.1,"The Galois group",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,6.2,"Fixed fields",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,6.3,"Galois extensions",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,6.4,"The fundamental theorem",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,6.5,"Two worked examples",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,6.6,"The splitting field of x⁴ − 2",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,6.7,"First consequences",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,7.1,"Roots of unity in a field",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,7.2,"Cyclotomic polynomials",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,7.3,"Irreducibility over the rationals",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,7.4,"The Galois group",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,7.5,"Gauss periods and the 17-gon",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,7.6,"Quadratic fields and abelian extensions",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,7.7,"Cyclotomic polynomials modulo a prime",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,7.8,"Gauss sums and reciprocity in T1",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,8.1,"Solving by radicals",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,8.2,"Pure equations",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,8.3,"Cyclic extensions",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,8.4,"Hilbert’s Theorem 90",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,8.5,"Galois’s criterion",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,8.6,"The cubic and the quartic again",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,9.1,"The general polynomial",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,9.2,"The Abel-Ruffini theorem",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,9.3,"The quintic x⁵ − 4x + 2",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,9.4,"Prime degree with two nonreal roots",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,9.5,"Solvable quintics",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,9.6,"Beyond radicals",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,10.1,"The discriminant",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,10.2,"Cubics",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,10.3,"Quartics",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,10.4,"Reduction modulo p",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,10.5,"Counting primes",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,10.6,"Resolvents",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,10.7,"The inverse problem",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,11.1,"Algebraically closed fields",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,11.2,"Existence and uniqueness of an algebraic closure",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,11.3,"Countable algebraic numbers and Liouville’s theorem",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,11.4,"Algebraic independence",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,11.5,"Transcendence bases and transcendence degree",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,11.6,"Purely transcendental extensions and Lüroth’s theorem",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,12.1,"The algebraic closure of a finite field",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,12.2,"Inverse limits and profinite groups",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,12.3,"Infinite Galois groups and the Krull topology",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,12.4,"The fundamental theorem for infinite extensions",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,12.5,"Cyclotomic towers",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,12.6,"The square roots of all primes",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A5,12.7,"The absolute Galois group",MathBooks/GaloisStudy2026.lean,unreviewed,unreviewed
+A6,1.1,"Modules you have met",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,1.2,"Left modules over any ring",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,1.3,"Right modules and bimodules",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,1.4,"What carries over from A4",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,1.5,"Endomorphism rings",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,1.6,"Representations of quivers",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,1.7,"Free modules and invariant basis number",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,2.1,"Exact sequences and diagrams",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,2.2,"The five lemma",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,2.3,"The snake lemma",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,2.4,"Splitting",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,2.5,"Extensions of modules",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,2.6,"The index of a map",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,2.7,"Complexes and homology",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,3.1,"Free modules again",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,3.2,"Projective modules",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,3.3,"Projective modules that are not free",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,3.4,"An ideal that is projective and not free",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,3.5,"Idempotent matrices",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,3.6,"Stably free modules",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,3.7,"Resolutions",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,4.1,"The Smith normal form by hand",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,4.2,"Abelian groups from relations",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,4.3,"The Hermite normal form",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,4.4,"The critical group of a graph",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,4.5,"Rational and Jordan forms by hand",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,4.6,"Recurrences and differential equations",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,4.7,"Beyond principal ideal domains",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,4.8,"Spanning trees in D3",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,5.1,"Balanced maps",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,5.2,"The construction",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,5.3,"Computations over the integers",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,5.4,"Right exactness",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,5.5,"Extension of scalars",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,5.6,"Tensor products of algebras",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,5.7,"Tensor products of fields",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,5.8,"Galois extensions",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,6.1,"Hom of modules",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,6.2,"Left exactness",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,6.3,"Dual modules",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,6.4,"The tensor-Hom adjunction",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,6.5,"Extension and restriction of scalars",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,6.6,"Maps between modules of matrices",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,6.7,"What the adjunction gives",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,6.8,"Categories and functors",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,7.1,"Injective modules",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,7.2,"Baer’s criterion",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,7.3,"Divisible groups",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,7.4,"Flat modules",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,7.5,"Localization of modules",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,7.6,"Local properties",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,7.7,"A table of abelian groups",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,8.1,"The tensor algebra",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,8.2,"The symmetric algebra",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,8.3,"The exterior algebra over a ring",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,8.4,"Determinants over a commutative ring",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,8.5,"Fitting ideals",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,8.6,"Clifford algebras",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,9.1,"Chain conditions for modules",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,9.2,"Rings that are not commutative",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,9.3,"Composition series of modules",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,9.4,"Length",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,9.5,"Fitting’s lemma",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,9.6,"Local rings",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,9.7,"The Krull-Schmidt theorem",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,10.1,"Simple modules",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,10.2,"Schur’s lemma",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,10.3,"Semisimple modules",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,10.4,"Semisimple operators",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,10.5,"Group algebras of cyclic groups",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,10.6,"Isotypic components and the socle",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,10.7,"Semisimple rings",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,11.1,"Matrix rings over division rings",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,11.2,"Simple rings",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,11.3,"Wedderburn’s theorem",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,11.4,"The Artin-Wedderburn theorem",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,11.5,"Artinian rings without nilpotent ideals",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,11.6,"Group algebras by hand",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,11.7,"The commutative case",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,12.1,"The Jacobson radical",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,12.2,"Examples",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,12.3,"Nakayama’s lemma",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,12.4,"The radical of an Artinian ring",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,12.5,"The Hopkins-Levitzki theorem",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,12.6,"Lifting idempotents",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,13.1,"Quaternion algebras",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,13.2,"Central simple algebras",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,13.3,"The Skolem-Noether theorem",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,13.4,"The double centralizer theorem",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,13.5,"The Brauer group",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,13.6,"Wedderburn’s little theorem",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,13.7,"Splitting fields",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,13.8,"Crossed products",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,14.1,"Modules over a matrix ring",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,14.2,"Equivalences of module categories",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,14.3,"Progenerators",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,14.4,"The Morita theorem",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,14.5,"Morita invariants of rings",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,14.6,"Basic algebras and the Brauer group",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A6,14.7,"Equivalences of categories",MathBooks/ModulesStudy2026.lean,unreviewed,unreviewed
+A7,1.1,"The points of a ring",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,1.2,"The nilradical and the radical",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,1.3,"The Zariski topology",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,1.4,"Ideals and closed sets",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,1.5,"Irreducible sets and generic points",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,1.6,"Noetherian spaces",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,1.7,"Krull dimension",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,1.8,"Link: topological spaces",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,2.1,"Fractions in any ring",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,2.2,"Localization at an element and at a prime",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,2.3,"Ideals and primes of a localization",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,2.4,"Localization of modules",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,2.5,"Local properties",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,2.6,"Annihilator and support",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,2.7,"Residue fields and fibres",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,2.8,"Local rings and Nakayama’s lemma",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,3.1,"Chains in two directions",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,3.2,"Noetherian rings",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,3.3,"Cohen’s theorem",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,3.4,"Artinian rings",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,3.5,"Artinian means Noetherian of dimension 0",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,3.6,"The structure theorem",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,3.7,"Artinian local rings",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,4.1,"The ideal (𝑥 2 , 𝑥𝑦)",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,4.2,"Primary ideals again",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,4.3,"The first uniqueness theorem",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,4.4,"Associated primes",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,4.5,"Isolated and embedded components",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,4.6,"Modules",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,4.7,"Computing decompositions",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,5.1,"A root of 𝑥 2 − 𝑥 + 1",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,5.2,"Integral elements",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,5.3,"Integral closure",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,5.4,"Lying over and going up",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,5.5,"Going down",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,5.6,"The Gaussian integers",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,5.7,"Finiteness of integral closure",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,5.8,"Link: algebraic integers in group theory",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,6.1,"A curve with no points",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,6.2,"Zariski’s lemma",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,6.3,"The weak Nullstellensatz",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,6.4,"The strong Nullstellensatz",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,6.5,"Noether normalization",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,6.6,"The dimension of an affine algebra",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,6.7,"Jacobson rings",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,6.8,"Effective forms",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,7.1,"How many equations",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,7.2,"Prime avoidance and height",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,7.3,"The principal ideal theorem",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,7.4,"The height theorem",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,7.5,"The converse",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,7.6,"Consequences",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,7.7,"Examples",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,7.8,"Fibres",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,8.1,"Square roots of −1 modulo 5𝑛",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,8.2,"Filtrations and the adic topology",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,8.3,"Completion",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,8.4,"The Artin-Rees lemma",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,8.5,"Exactness of completion",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,8.6,"Completions are Noetherian",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,8.7,"The Krull intersection theorem",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,8.8,"Lifting roots",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,8.9,"Link: completion of metric spaces",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,9.1,"Counting monomials on a cone",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,9.2,"Graded rings and modules",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,9.3,"Hilbert’s theorem",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,9.4,"The Hilbert-Samuel function",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,9.5,"Three numbers",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,9.6,"The dimension theorem",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,9.7,"Systems of parameters",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,9.8,"Multiplicity",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,10.1,"Two factorizations of 6",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,10.2,"Valuation rings",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,10.3,"Discrete valuation rings",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,10.4,"Dedekind domains",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,10.5,"Fractional ideals and factorization",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,10.6,"The ideal class group",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,10.7,"Modules over a Dedekind domain",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,10.8,"Link: valuations in elementary number theory",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,11.1,"Smooth and singular points",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,11.2,"The Zariski cotangent space",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,11.3,"Regular local rings",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,11.4,"Regular local rings are domains",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,11.5,"The graded ring",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,11.6,"Regular systems of parameters",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,11.7,"The Jacobian criterion",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,11.8,"Regular rings",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,12.1,"Families that do not jump",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,12.2,"The ideal criterion",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,12.3,"The equational criterion",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,12.4,"Flat and locally free",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,12.5,"Faithful flatness",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,12.6,"Going down and dimension",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,12.7,"Completion is flat",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,12.8,"Flat families",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,13.1,"Division that depends on the order",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,13.2,"Monomial orders",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,13.3,"Division in several variables",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,13.4,"Gröbner bases",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,13.5,"Buchberger’s algorithm",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,13.6,"Elimination",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,13.7,"Hilbert functions from initial ideals",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A7,13.8,"What Gröbner bases decide",MathBooks/CommutativeAlgebraStudy2026.lean,unreviewed,unreviewed
+A8,1.1,"The triangle",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,1.2,"Examples",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,1.3,"Intertwining maps",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,1.4,"Representations are modules",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,1.5,"Constructions",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,1.6,"Invariant vectors and linear characters",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,1.7,"Small groups by hand",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,2.1,"A shear that will not split",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,2.2,"Maschke’s theorem",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,2.3,"The averaging operator",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,2.4,"Invariant inner products",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,2.5,"Isotypic components",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,2.6,"The group algebra over the complex numbers",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,2.7,"When the field matters",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,3.1,"The trace remembers",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,3.2,"Characters of constructions",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,3.3,"The orthogonality relations",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,3.4,"Decomposing representations",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,3.5,"Irreducible characters are a basis",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,3.6,"The center of the group algebra",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,3.7,"Virtual characters",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,3.8,"The characters of A5",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,4.1,"The table of S4",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,4.2,"Column orthogonality",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,4.3,"Kernels and normal subgroups",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,4.4,"Tables of small groups",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,4.5,"The table of A5",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,4.6,"The class algebra",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,4.7,"Computing the table",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,4.8,"What the table knows",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,5.1,"From a subgroup to the group",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,5.2,"Induced representations",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,5.3,"Frobenius reciprocity",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,5.4,"Permutation characters",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,5.5,"Character tables by induction",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,5.6,"The theorems of Artin and Brauer",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,5.7,"Induction with functions",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,6.1,"Double cosets",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,6.2,"The Mackey formula",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,6.3,"Mackey’s irreducibility criterion",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,6.4,"Clifford theory",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,6.5,"The little group method",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,6.6,"The characters of GL2 over a finite field",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,6.7,"Cuspidal characters and finite fields",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,7.1,"A theorem about orders",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,7.2,"Algebraic integers",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,7.3,"Degrees divide the order",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,7.4,"Burnside’s class lemma",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,7.5,"Burnside’s theorem",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,7.6,"Frobenius groups",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,7.7,"After Burnside",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,7.8,"Cyclotomic fields",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,8.1,"Partitions and classes",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,8.2,"Young subgroups and permutation modules",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,8.3,"The dominance order",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,8.4,"The irreducible characters",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,8.5,"Tables from permutation characters",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,8.6,"Young’s lattice",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,8.7,"The alternating groups",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,9.1,"Fillings of a diagram",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,9.2,"Polytabloids and Specht modules",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,9.3,"The submodule theorem",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,9.4,"The standard basis",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,9.5,"The branching rule and Young’s rule",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,9.6,"The hook length formula",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,9.7,"The Murnaghan-Nakayama rule",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,9.8,"Partitions and tableaux in D1 and D2",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,10.1,"Which representations are real",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,10.2,"Invariant bilinear forms",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,10.3,"The Frobenius-Schur indicator",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,10.4,"Counting square roots",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,10.5,"Real classes and real characters",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,10.6,"The real group algebra and the Schur index",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,11.1,"When p divides the order",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,11.2,"Simple and indecomposable modules",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,11.3,"Brauer’s count",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,11.4,"Brauer characters",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,11.5,"The decomposition matrix",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,11.6,"Projective modules and the Cartan matrix",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A8,11.7,"Blocks",MathBooks/RepresentationsStudy2026.lean,unreviewed,unreviewed
+A9,1.1,"Products that are not associative",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,1.2,"The definition",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,1.3,"The classical algebras",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,1.4,"Subalgebras and ideals",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,1.5,"Homomorphisms",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,1.6,"Derivations",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,1.7,"Representations and modules",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,1.8,"Lie algebras from matrix groups",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,1.9,"Link: Lie groups",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,2.1,"A ladder of monomials",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,2.2,"Weights and primitive vectors",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,2.3,"The irreducible modules",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,2.4,"Weight diagrams",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,2.5,"sl2-triples",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,2.6,"Tensor products",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,2.7,"A central operator",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,2.8,"Where the theory stops",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,2.9,"Link: unimodal sequences",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,3.1,"Brackets of triangular matrices",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,3.2,"Solvable Lie algebras",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,3.3,"Nilpotent Lie algebras",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,3.4,"Engel’s theorem",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,3.5,"Lie’s theorem",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,3.6,"Where the theorems stop",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,3.7,"Lie algebras of dimension three",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,3.8,"The radical and semisimple algebras",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,4.1,"A form from traces",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,4.2,"Trace forms and invariance",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,4.3,"Computing Killing forms",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,4.4,"Cartan’s criterion for solvability",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,4.5,"Cartan’s criterion for semisimplicity",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,4.6,"Simple ideals",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,4.7,"Derivations",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,4.8,"Real forms",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,5.1,"Diagonal and nilpotent parts",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,5.2,"The abstract Jordan decomposition",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,5.3,"Trace forms of faithful modules",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,5.4,"The Casimir element",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,5.5,"Weyl’s theorem",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,5.6,"Consequences",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,5.7,"Where the theorem fails",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,5.8,"Link: finite groups",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,6.1,"The diagonal of sl_3",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,6.2,"Toral subalgebras",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,6.3,"Weights and weight spaces",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,6.4,"Cartan subalgebras",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,6.5,"The root space decomposition",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,6.6,"The sl_2 of a root",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,6.7,"Root strings",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,6.8,"The Euclidean space of the roots",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,6.9,"The roots of the classical algebras",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,7.1,"Four pictures in the plane",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,7.2,"The axioms",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,7.3,"Pairs of roots",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,7.4,"Rank 2",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,7.5,"Bases",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,7.6,"Weyl chambers",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,7.7,"Positive roots and heights",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,7.8,"Irreducible root systems",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,7.9,"The classical root systems",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,8.1,"The symmetries of the hexagon",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,8.2,"The Weyl group",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,8.3,"Simple reflections",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,8.4,"Length",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,8.5,"The group and the chambers",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,8.6,"The longest element",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,8.7,"A presentation",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,8.8,"Orders and the Coxeter number",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,9.1,"Nine diagrams",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,9.2,"Cartan matrices",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,9.3,"Coxeter graphs and Dynkin diagrams",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,9.4,"Admissible sets",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,9.5,"The classification of the diagrams",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,9.6,"The root systems of the diagrams",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,9.7,"From root systems to Lie algebras",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,9.8,"The classification theorem",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,9.9,"The diagrams A, D and E elsewhere",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,10.1,"An associative algebra behind L",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,10.2,"The universal property",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,10.3,"Filtrations and graded algebras",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,10.4,"The Poincaré-Birkhoff-Witt theorem",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,10.5,"Computing in U(sl2)",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,10.6,"Free Lie algebras",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,10.7,"Generators and relations",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,10.8,"Where the theory goes on",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,11.1,"Pictures of modules",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,11.2,"The weight lattice",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,11.3,"Highest weight vectors",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,11.4,"Verma modules",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,11.5,"The Verma modules of sl2",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,11.6,"Modules of finite dimension",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,11.7,"Examples and duals",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,11.8,"Beyond finite dimension",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,12.1,"Counting weights",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,12.2,"Formal characters",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,12.3,"The Weyl vector and the denominator",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,12.4,"Infinitesimal characters",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,12.5,"Freudenthal’s formula",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,12.6,"The Weyl character formula",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,12.7,"The Weyl dimension formula",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,12.8,"Kostant’s partition function",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,12.9,"Tensor products",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A9,12.10,"Link: characters of groups",MathBooks/LieStudy2026.lean,unreviewed,unreviewed
+A10,1.1,"What is left when d² = 0",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,1.2,"Complexes in an abelian category",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,1.3,"Chasing by covers",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,1.4,"Homotopy",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,1.5,"Quasi-isomorphisms",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,1.6,"Shift and truncation",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,1.7,"The Hom complex and the tensor product",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,1.8,"Double complexes",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,2.1,"What does homology modulo 2 know?",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,2.2,"The long exact sequence",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,2.3,"The Bockstein sequence",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,2.4,"The cone",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,2.5,"A short exact sequence is a cone",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,2.6,"Turning the triangle",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,2.7,"Mayer-Vietoris and limits",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,3.1,"One module, three rings",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,3.2,"Projective and injective objects",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,3.3,"The comparison theorem",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,3.4,"The horseshoe lemma",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,3.5,"Enough injectives",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,3.6,"Resolving a complex",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,3.7,"The length of a resolution",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,3.8,"Injective hulls",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,4.1,"Where the lost element goes",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,4.2,"Derived functors",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,4.3,"Universal delta functors",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,4.4,"Acyclic objects",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,4.5,"The derived functor of a limit",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,4.6,"The cohomology of a sheaf",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,4.7,"Flasque sheaves and gluing",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,4.8,"The interval and the circle",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,5.1,"A lost injection and a lost surjection",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,5.2,"Tor",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,5.3,"Ext",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,5.4,"Extensions",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,5.5,"Longer extensions",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,5.6,"The Koszul complex of a sequence",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,5.7,"Global dimension",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,5.8,"Hilbert’s syzygy theorem",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,5.9,"Universal coefficients and Künneth",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,6.1,"How many groups sit over one kernel?",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,6.2,"Invariants and their derived functors",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,6.3,"Cyclic groups and free groups",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,6.4,"The first group and complements",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,6.5,"The second group and extensions",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,6.6,"Subgroups",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,6.7,"Products and limits",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,6.8,"Galois cohomology",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,6.9,"The Brauer group",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,7.1,"A product that moves",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,7.2,"Lie algebras and their enveloping algebras",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,7.3,"The Chevalley-Eilenberg complex",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,7.4,"Low degrees",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,7.5,"The lemmas of Whitehead",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,7.6,"Hochschild cohomology",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,7.7,"Deformations",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,7.8,"Polynomial rings and forms",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,7.9,"Link: semisimple Lie algebras",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,8.1,"Three layers instead of two",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,8.2,"Pages",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,8.3,"Exact couples",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,8.4,"Convergence",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,8.5,"What the low corner says",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,8.6,"The extension problem",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,9.1,"Rows first or columns first?",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,9.2,"A filtered complex",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,9.3,"A double complex",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,9.4,"Lemmas that become short",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,9.5,"Change of rings",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,9.6,"The Künneth spectral sequence",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,9.7,"When it fails",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,10.1,"Two steps to one answer",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,10.2,"Resolving a complex twice",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,10.3,"The derived functors of a composite",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,10.4,"A normal subgroup",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,10.5,"Tables",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,10.6,"Hopf’s formula",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,10.7,"Continuous maps and open covers",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,10.8,"A tower of fields",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,11.1,"Where did the kernels go?",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,11.2,"The axioms",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,11.3,"The homotopy category is triangulated",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,11.4,"Homological functors",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,11.5,"Inverting morphisms",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,11.6,"The quotient of Verdier",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,11.7,"What the axioms do not give",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,12.1,"One complex, many resolutions",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,12.2,"The derived category",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,12.3,"The abelian category inside",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,12.4,"Injective and projective complexes",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,12.5,"Unbounded complexes",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,12.6,"When cohomology is enough",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,12.7,"Truncations and hearts",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,12.8,"Perfect complexes",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,13.1,"Two algebras with one derived category",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,13.2,"The universal property",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,13.3,"Composites",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,13.4,"RHom and the derived tensor product",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,13.5,"Duality and base change",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,13.6,"Sections and direct images",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,13.7,"Tilting and derived equivalences",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A10,13.8,"What a derived category forgets",MathBooks/HomologicalStudy2026.lean,unreviewed,unreviewed
+A15,1.1,"Two shuffles of twelve cards",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,1.2,"Transitive and regular actions",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,1.3,"Blocks and primitive groups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,1.4,"Finding the blocks",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,1.5,"Orbital graphs",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,1.6,"Minimal normal subgroups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,1.7,"Multiply transitive groups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,1.8,"The theorems of Jordan",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,1.9,"Recognizing the giants",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,2.1,"How many groups are there?",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,2.2,"Commutators",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,2.3,"The Frattini subgroup",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,2.4,"Large abelian subgroups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,2.5,"Groups with a large cyclic subgroup",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,2.6,"Extraspecial groups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,2.7,"Counting p-groups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,2.8,"Maximal class",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,2.9,"The Sylow subgroups of the symmetric group",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,3.1,"Which subgroups must exist?",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,3.2,"Averaging over an abelian normal subgroup",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,3.3,"The Schur-Zassenhaus theorem",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,3.4,"Coprime action",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,3.5,"Hall subgroups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,3.6,"Hall subgroups make a group solvable",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,3.7,"Sylow systems and Carter subgroups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,3.8,"Chief series and supersolvable groups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,3.9,"Computing complements and Hall subgroups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,4.1,"The sign of a regular action",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,4.2,"The transfer",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,4.3,"Central subgroups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,4.4,"Burnside’s theorem",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,4.5,"Groups with cyclic Sylow subgroups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,4.6,"Abelian Sylow subgroups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,4.7,"The sieve of orders",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,4.8,"Central extensions and the Schur multiplier",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,4.9,"Computing the transfer",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,5.1,"One Sylow subgroup, three patterns",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,5.2,"Fusion",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,5.3,"The focal subgroup",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,5.4,"Alperin’s theorem",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,5.5,"Essential subgroups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,5.6,"The theorem of Frobenius",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,5.7,"The theorem of Thompson",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,5.8,"Fusion systems",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,5.9,"Computing fusion",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,6.1,"Nine points moved in two ways",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,6.2,"Three descriptions of a Frobenius group",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,6.3,"The theorem of Frobenius and Wielandt",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,6.4,"Which groups are complements",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,6.5,"One automorphism without fixed points",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,6.6,"Frobenius kernels are nilpotent",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,6.7,"Near-fields",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,6.8,"Exceptional characters and odd order",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,6.9,"Computing kernels and complements",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,7.1,"Which part controls the rest?",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,7.2,"The Fitting subgroup",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,7.3,"Subnormal subgroups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,7.4,"Components",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,7.5,"The generalized Fitting subgroup",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,7.6,"p-solvable groups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,7.7,"Almost simple groups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,7.8,"The solvable radical",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,7.9,"Computing the pieces",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,8.1,"One number, two groups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,8.2,"Finite fields and orders",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,8.3,"Transvections",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,8.4,"Iwasawa’s lemma and simplicity",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,8.5,"Flags and the Bruhat decomposition",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,8.6,"Small groups that are isomorphic",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,8.7,"Subgroups in dimension two",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,8.8,"Automorphisms",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,8.9,"Computing with matrices as permutations",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,9.1,"Fifteen points and fifteen lines",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,9.2,"Forms over finite fields",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,9.3,"Witt’s extension theorem",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,9.4,"The groups and their orders",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,9.5,"Symplectic groups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,9.6,"Unitary groups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,9.7,"Orthogonal groups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,9.8,"The families of Lie type",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,9.9,"Computing with forms",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,10.1,"Two groups on 25 points",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,10.2,"The socle decides",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,10.3,"Subdirect products",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,10.4,"Affine and almost simple groups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,10.5,"Diagonal type",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,10.6,"Product action",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,10.7,"Twisted wreath products",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,10.8,"The theorem",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,10.9,"Uses of the theorem",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,11.1,"Five orders that fit nowhere",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,11.2,"The statement",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,11.3,"The Mathieu groups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,11.4,"Involutions",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,11.5,"The proof in outline",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,11.6,"The sporadic groups",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,11.7,"Uses",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,11.8,"Open and solved problems",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed
+A15,11.9,"Computing",MathBooks/FiniteGroupsStudy2026.lean,unreviewed,unreviewed

@@ -2,6 +2,7 @@
 
 import json
 from pathlib import Path
+from algebra_study import BOOKS as ALGEBRA_BOOKS
 import re
 
 
@@ -311,7 +312,7 @@ def catalogue(root: Path) -> list[dict]:
     # These selective companions have their own readers in editions/.
     sources = {p.stem for p in (root / "MathBooks").glob("*.lean")} - {
         "Verification", "GroupsStudy2026", "LinearAlgebraStudy2026"
-    }
+    } - {module for _, module, _ in ALGEBRA_BOOKS}
     for module, directory in GRADUATE_MODULES.items():
         folder = root / "curriculum" / "05-graduate" / directory
         stem = "ModelTheory" if module == "ModelTheoryCourse" else module

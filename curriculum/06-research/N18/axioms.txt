@@ -1,0 +1,24 @@
+Checked declarations: 22
+Source SHA256: fe42be25df47697e88346e6084e00e285e191d6aa43a47724eb2c0b64a3749f5
+'N18.evolve_zero' does not depend on any axioms
+'N18.evolve_succ' does not depend on any axioms
+'N18.exercise_evolve' does not depend on any axioms
+'N18.evolve_add' does not depend on any axioms
+'N18.exercise_split' does not depend on any axioms
+'N18.compare_bound' does not depend on any axioms
+'N18.exercise_bound' does not depend on any axioms
+'N18.bound_linear' depends on axioms: [propext, Quot.sound]
+'N18.linear_estimate' depends on axioms: [propext, Quot.sound]
+'N18.exercise_linear' does not depend on any axioms
+'N18.bound_zero' depends on axioms: [propext]
+'N18.zero_estimate' depends on axioms: [propext, Quot.sound]
+'N18.bound_mono' does not depend on any axioms
+'N18.exercise_mono' does not depend on any axioms
+'N18.wave_energy' depends on axioms: [propext, Quot.sound]
+'N18.exercise_wave' does not depend on any axioms
+'N18.conserved' does not depend on any axioms
+'N18.wave_conserved' depends on axioms: [propext, Quot.sound]
+'N18.wave_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.wave_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.exercise_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N18.exercise_energy_split' depends on axioms: [propext, Quot.sound]

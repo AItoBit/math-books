@@ -1,0 +1,14 @@
+{
+  "code": "N50",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 9,
+  "sha256": {
+    "N50.lean": "4f5472bb9e359a430dfed85b95b61db8570db62b2b43d74440ecb9687eab12ad",
+    "N50.pdf": "df1ec259c688f16cd8c76fc7e6ceb441966b24accf06ecfa37f8a13c345f3802",
+    "N50.epub": "8b5833fc4a4953eb3d76ab048aad2bb33da16907cf25202f427c90e316a1bfb9",
+    "N50.html": "69744bfddc48f8d5b6a9f8e02ea936bb70c2f4e2717d73ceaa34fcf64224a25c"
+  }
+}

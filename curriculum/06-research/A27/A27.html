@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>The Homological Conjectures</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">The Homological Conjectures</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#the-homological-conjectures" id="toc-the-homological-conjectures">The Homological
+Conjectures</a></li>
+<li><a href="#cycles-and-boundaries" id="toc-cycles-and-boundaries">1.
+Cycles and boundaries</a></li>
+<li><a href="#exactness" id="toc-exactness">2. Exactness</a></li>
+<li><a href="#maps-of-complexes" id="toc-maps-of-complexes">3. Maps of
+complexes</a></li>
+<li><a href="#scope" id="toc-scope">4. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.LinearAlgebra.Basis.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+namespace A27</code></pre>
+<h1 id="the-homological-conjectures">The Homological Conjectures</h1>
+<p>A study edition on complexes and exactness, 2026</p>
+<p>Homological conjectures connect the behavior of modules with
+invariants built from complexes. The elementary construction here starts
+with two consecutive differentials. It develops cycles, boundaries and
+exactness at the middle term. The conjectures themselves require
+additional ring hypotheses and remain outside this edition.</p>
+<pre class="lean"><code>variable {K V W U : Type*} [Field K]
+  [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
+  [AddCommGroup U] [Module K U]</code></pre>
+<h1 id="cycles-and-boundaries">1. Cycles and boundaries</h1>
+<p>Consider maps from U to V and from V to W. A complex condition says
+their composite vanishes. Cycles are the kernel of the outgoing map and
+boundaries the range of the incoming map.</p>
+<p>Exercise 1. Show that every boundary is a cycle.</p>
+<pre class="lean"><code>def cycles (d : V →ₗ[K] W) : Submodule K V := d.ker
+
+def boundaries (d : U →ₗ[K] V) : Submodule K V := d.range
+
+def IsComplex (d₀ : U →ₗ[K] V) (d₁ : V →ₗ[K] W) : Prop :=
+  d₁.comp d₀ = 0
+
+theorem boundary_cycle (d₀ : U →ₗ[K] V) (d₁ : V →ₗ[K] W)
+    (h : IsComplex d₀ d₁) : boundaries d₀ ≤ cycles d₁ := by
+  intro x hx
+  obtain ⟨y, hy⟩ := LinearMap.mem_range.mp hx
+  change d₁ x = 0
+  rw [← hy]
+  exact congrArg (fun f : U →ₗ[K] W =&gt; f y) h
+
+theorem complex_of_inclusion (d₀ : U →ₗ[K] V) (d₁ : V →ₗ[K] W)
+    (h : boundaries d₀ ≤ cycles d₁) : IsComplex d₀ d₁ := by
+  ext x
+  have hx : d₀ x ∈ boundaries d₀ := LinearMap.mem_range.mpr ⟨x, rfl⟩
+  exact h hx</code></pre>
+<h1 id="exactness">2. Exactness</h1>
+<p>Exactness at the middle term says that every cycle is a boundary.
+Under the complex condition, this is equivalent to equality of the two
+submodules.</p>
+<p>Exercise 2. Prove the equivalence.</p>
+<pre class="lean"><code>def ExactAt (d₀ : U →ₗ[K] V) (d₁ : V →ₗ[K] W) : Prop :=
+  cycles d₁ ≤ boundaries d₀
+
+theorem exact_iff_equal (d₀ : U →ₗ[K] V) (d₁ : V →ₗ[K] W)
+    (h : IsComplex d₀ d₁) :
+    ExactAt d₀ d₁ ↔ boundaries d₀ = cycles d₁ := by
+  constructor
+  · intro he
+    exact le_antisymm (boundary_cycle d₀ d₁ h) he
+  · intro he
+    exact he.ge
+
+theorem exact_surjective_zero (d : U →ₗ[K] V)
+    (hd : Function.Surjective d) : ExactAt d (0 : V →ₗ[K] W) := by
+  intro x hx
+  exact LinearMap.mem_range.mpr (hd x)
+
+theorem exact_injective_zero (d : V →ₗ[K] W)
+    (hd : Function.Injective d) : ExactAt (0 : U →ₗ[K] V) d := by
+  intro x hx
+  have hx&#39; : d x = 0 := hx
+  have hz : x = 0 := hd (by simpa using hx&#39;)
+  rw [hz]
+  exact Submodule.zero_mem _</code></pre>
+<h1 id="maps-of-complexes">3. Maps of complexes</h1>
+<p>A commuting square carries cycles to cycles. A second commuting
+square carries boundaries to boundaries. Together they provide the
+ingredients for an induced map on homology.</p>
+<p>Exercise 3. Verify both transport statements.</p>
+<pre class="lean"><code>variable {U&#39; V&#39; W&#39; : Type*}
+  [AddCommGroup U&#39;] [Module K U&#39;] [AddCommGroup V&#39;] [Module K V&#39;]
+  [AddCommGroup W&#39;] [Module K W&#39;]
+
+theorem cycle_transport (d : V →ₗ[K] W) (d&#39; : V&#39; →ₗ[K] W&#39;)
+    (f : V →ₗ[K] V&#39;) (g : W →ₗ[K] W&#39;)
+    (h : d&#39;.comp f = g.comp d) {x : V} (hx : x ∈ cycles d) :
+    f x ∈ cycles d&#39; := by
+  change d x = 0 at hx
+  change d&#39; (f x) = 0
+  have he := congrArg (fun t : V →ₗ[K] W&#39; =&gt; t x) h
+  change d&#39; (f x) = g (d x) at he
+  rw [he, hx, map_zero]
+
+theorem boundary_transport (d : U →ₗ[K] V) (d&#39; : U&#39; →ₗ[K] V&#39;)
+    (f : V →ₗ[K] V&#39;) (g : U →ₗ[K] U&#39;)
+    (h : f.comp d = d&#39;.comp g) {x : V} (hx : x ∈ boundaries d) :
+    f x ∈ boundaries d&#39; := by
+  obtain ⟨y, hy⟩ := LinearMap.mem_range.mp hx
+  refine LinearMap.mem_range.mpr ⟨g y, ?_⟩
+  have he := congrArg (fun t : U →ₗ[K] V&#39; =&gt; t y) h
+  change f (d y) = d&#39; (g y) at he
+  exact he.symm.trans (congrArg f hy)</code></pre>
+<h1 id="scope">4. Scope</h1>
+<p>Homology is the quotient of cycles by boundaries, with boundaries
+regarded as a submodule of cycles. The present results supply the
+inclusion needed for that quotient. The study of derived functors and
+conjectures over general Noetherian rings requires further chapters.</p>
+<pre class="lean"><code>end A27</code></pre>
+</body>
+</html>

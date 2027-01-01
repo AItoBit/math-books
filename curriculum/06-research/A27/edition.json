@@ -1,0 +1,14 @@
+{
+  "code": "A27",
+  "status": "draft",
+  "target_pdf_pages": 400,
+  "pdf_pages": 6,
+  "chapters": 4,
+  "checked_declarations": 7,
+  "sha256": {
+    "A27.lean": "21264e7816ac69030397fd855b3e2c15e84c7cd58c9dd3743618b635b4faab37",
+    "A27.pdf": "3f8c3b8af6b9bb46f531d06461362967699dc0ba57f8a42b2c51137de3038a02",
+    "A27.epub": "2362c6d7bbf2f4edded5012fb64e664d6322952587b0f1f701ea7851a6cca5b6",
+    "A27.html": "01335d1d00945f5b6d3b0a5cdfaf9878274db2639e73ac8fcbe513dd13b376ac"
+  }
+}

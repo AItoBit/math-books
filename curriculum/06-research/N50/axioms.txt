@@ -1,0 +1,11 @@
+Checked declarations: 9
+Source SHA256: 4f5472bb9e359a430dfed85b95b61db8570db62b2b43d74440ecb9687eab12ad
+'N50.energy_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N50.coordinate_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N50.energy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N50.energy_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N50.energy_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N50.energy_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N50.energy_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N50.square_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N50.energy_add' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -74,13 +74,14 @@ theorem boost_inverse (a b : ℚ) (p : Point) (h : a^2-b^2=1) :
     boost a (-b) (boost a b p) = p := by
   cases p with
   | mk t x y z =>
-    apply Point.mk.injEq.mpr
-    dsimp [boost]
-    constructor
-    · linear_combination t * h
-    constructor
-    · linear_combination x * h
-    exact ⟨rfl, rfl⟩
+    have ht : a * (a*t+b*x) + (-b) * (b*t+a*x) = t := by
+      linear_combination t * h
+    have hx : (-b) * (a*t+b*x) + a * (b*t+a*x) = x := by
+      linear_combination x * h
+    change Point.mk (a*(a*t+b*x)+(-b)*(b*t+a*x))
+      ((-b)*(a*t+b*x)+a*(b*t+a*x)) y z = Point.mk t x y z
+    rw [ht, hx]
+
 
 theorem boost_identity (p : Point) : boost 1 0 p = p := by
   cases p

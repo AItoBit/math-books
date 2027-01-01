@@ -2,7 +2,7 @@
 
 [PDF](G37.pdf) · [EPUB](G37.epub) · [Verso source](G37.lean) · [HTML](G37.html) · [Proof index](proofs.md)
 
-English research study draft with 5 chapters, 10 checked declarations and 7 PDF pages. Numerical symmetries of Hodge diamonds The catalogue target is 400 pages. Independent review remains open.
+English research study draft with 5 chapters, 10 checked declarations and 7 PDF pages. Numerical symmetries of Hodge diamonds The catalogue target is 450 pages. Independent review remains open.
 
 ## Rebuild
 

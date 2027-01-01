@@ -22,11 +22,17 @@ vertical-align: middle;
 }
 .display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
-  <style type="text/css">@page {size:A4; margin:22mm 21mm; @bottom-center {content:counter(page);font:9pt sans-serif;color:#42636b}}
-body {font:11pt/1.48 'DejaVu Serif',serif;color:#17323c}
-h1,h2 {font-family:'DejaVu Sans',sans-serif;color:#175a60;line-height:1.2}
-h1 {break-before:page;font-size:19pt} h2 {font-size:14pt;break-after:avoid}
-pre {font:8pt/1.35 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f3;padding:8pt}
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -65,6 +71,8 @@ of averages under bounded coboundaries</a></li>
 <li><a href="#equal-averages-over-a-periodic-orbit" id="toc-equal-averages-over-a-periodic-orbit">15. Equal averages over a
 periodic orbit</a></li>
 <li><a href="#scope" id="toc-scope">16. Scope</a></li>
+<li><a href="#vanishing-difference-of-cohomologous-averages" id="toc-vanishing-difference-of-cohomologous-averages">17. Vanishing
+difference of cohomologous averages</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.SpecificLimits.Basic
@@ -333,7 +341,28 @@ Neither conclusion follows from the algebraic identities alone.</p>
 <p>Exercise 16. Check a constant observable.</p>
 <pre class="lean"><code>theorem constant_sum {X : Type} (f : X → X) (a : ℝ) (n : ℕ) (x : X) :
     orbitSum f (fun _ =&gt; a) n x = n*a := by
-  simp [orbitSum]
+  simp [orbitSum]</code></pre>
+<h1 id="vanishing-difference-of-cohomologous-averages">17. Vanishing
+difference of cohomologous averages</h1>
+<p>For a bounded transfer function, the difference between the averages
+of two cohomologous observables tends to zero at each point. This
+follows by reducing the difference to the average of a coboundary.</p>
+<p>Exercise 17. Prove convergence of the difference.</p>
+<p>Solution. Expand the average of the sum and cancel the original
+observable. The bounded-coboundary limit then applies.</p>
+<pre class="lean"><code>theorem cohomologous_average_difference {X : Type} (f : X → X)
+    (φ ψ : X → ℝ) (M : ℝ) (h : ∀ x, |ψ x| ≤ M) (x : X) :
+    Filter.Tendsto
+      (fun n =&gt; average f (fun y =&gt; φ y + coboundary f ψ y) n x -
+        average f φ n x) Filter.atTop (nhds 0) := by
+  have he : (fun n =&gt; average f (fun y =&gt; φ y + coboundary f ψ y) n x -
+        average f φ n x) = (fun n =&gt; average f (coboundary f ψ) n x) := by
+    funext n
+    unfold average
+    rw [sum_add]
+    ring
+  rw [he]
+  exact coboundary_tendsto f ψ M h x
 
 end N42</code></pre>
 </body>

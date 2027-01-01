@@ -27,3 +27,5 @@
 | N41.large_parameter_growth | [L291](N41.lean#L291) |
 | N41.periodic_multiple | [L308](N41.lean#L308) |
 | N41.zero_critical_orbit | [L326](N41.lean#L326) |
+| N41.periodic_offset | [L342](N41.lean#L342) |
+| N41.periodic_remainder | [L357](N41.lean#L357) |

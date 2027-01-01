@@ -22,11 +22,17 @@ vertical-align: middle;
 }
 .display.math{display: block; text-align: center; margin: 0.5rem auto;}
 </style>
-  <style type="text/css">@page {size:A4; margin:22mm 21mm; @bottom-center {content:counter(page);font:9pt sans-serif;color:#42636b}}
-body {font:11pt/1.48 'DejaVu Serif',serif;color:#17323c}
-h1,h2 {font-family:'DejaVu Sans',sans-serif;color:#175a60;line-height:1.2}
-h1 {break-before:page;font-size:19pt} h2 {font-size:14pt;break-after:avoid}
-pre {font:8pt/1.35 'DejaVu Sans Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f3;padding:8pt}
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
 </style>
 </head>
 <body>
@@ -65,9 +71,13 @@ bound for adjacent approximants</a></li>
 along the recurrence</a></li>
 <li><a href="#quantitative-simultaneous-approximation" id="toc-quantitative-simultaneous-approximation">16. Quantitative
 simultaneous approximation</a></li>
-<li><a href="#further-reading" id="toc-further-reading">17. Further
+<li><a href="#determinants-at-the-mediant" id="toc-determinants-at-the-mediant">17. Determinants at the
+mediant</a></li>
+<li><a href="#spacing-after-subdivision" id="toc-spacing-after-subdivision">18. Spacing after
+subdivision</a></li>
+<li><a href="#further-reading" id="toc-further-reading">19. Further
 reading</a></li>
-<li><a href="#scope" id="toc-scope">18. Scope</a></li>
+<li><a href="#scope" id="toc-scope">20. Scope</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.NumberTheory.DiophantineApproximation.Basic
@@ -335,14 +345,44 @@ whose entries are the two given real numbers.</p>
       |(q : ℝ)*y - (k : ℝ)| &lt; 1 / (n : ℝ) := by
   obtain ⟨j, q, hq, hqn, hj⟩ := simultaneous_pair ![x, y] n hn
   exact ⟨j 0, j 1, q, hq, hqn, hj 0, hj 1⟩</code></pre>
-<h1 id="further-reading">17. Further reading</h1>
+<h1 id="determinants-at-the-mediant">17. Determinants at the
+mediant</h1>
+<p>Inserting the mediant preserves the cross-determinant on either side.
+For positive denominators the two new intervals therefore have lengths
+equal to the reciprocal products of their denominators when the original
+determinant has absolute value one.</p>
+<p>Exercise 17. Compute both cross-determinants.</p>
+<p>Solution. Expand the numerator and denominator sums. The terms
+involving the same endpoint cancel, leaving the original
+determinant.</p>
+<pre class="lean"><code>theorem det_left_mediant (u v : Vec) : det u (mediant u v) = det u v := by
+  unfold det mediant
+  ring
+
+theorem det_mediant_right (u v : Vec) : det (mediant u v) v = det u v := by
+  unfold det mediant
+  ring</code></pre>
+<h1 id="spacing-after-subdivision">18. Spacing after subdivision</h1>
+<p>For a unit determinant the mediant splits the interval into two
+pieces. Their lengths are obtained by applying the positive spacing
+formula to each new pair.</p>
+<p>Exercise 18. Find the distance from the left endpoint to the
+mediant.</p>
+<p>Solution. The new denominator is positive and the determinant is
+unchanged. Apply the unit spacing identity.</p>
+<pre class="lean"><code>theorem left_mediant_spacing (u v : Vec) (hu : 0 &lt; u.2) (hv : 0 &lt; v.2)
+    (hd : |det u v| = 1) :
+    |value u - value (mediant u v)| = 1 / (u.2 * (u.2 + v.2)) := by
+  exact positive_spacing u (mediant u v) hu (add_pos hu hv)
+    (by rw [det_left_mediant]; exact hd)</code></pre>
+<h1 id="further-reading">19. Further reading</h1>
 <p>The determinant and mediant arguments explain local relationships
 between approximants. Dirichlet’s theorem gives existence with a
 denominator bound. The imported results in Sections 10–12 are from
 Mathlib’s Diophantine approximation development. The relation between a
 sufficiently good approximant and a continued-fraction convergent is
 Legendre’s theorem.</p>
-<h1 id="scope">18. Scope</h1>
+<h1 id="scope">20. Scope</h1>
 <p>The determinant calculation controls the spacing of adjacent
 approximants once their denominators are known. Connecting the
 recurrence to the continued fraction of an irrational number requires

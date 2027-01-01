@@ -1,5 +1,5 @@
-Checked declarations: 25
-Source SHA256: 7c60b214f0bd463ca2bd4d8fa112a6b10d24062cb289cc7f7c7d36d8d13842f6
+Checked declarations: 28
+Source SHA256: 2623957eabf30cabc268d77dc0770bc599198a99af6404e31af3b98795183c9a
 'N39.det_self' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N39.det_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N39.advance_det' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -25,3 +25,6 @@ Source SHA256: 7c60b214f0bd463ca2bd4d8fa112a6b10d24062cb289cc7f7c7d36d8d13842f6
 'N39.spacing_le_inverse_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N39.advance_den_nondecreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N39.simultaneous_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.det_left_mediant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.det_mediant_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N39.left_mediant_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]

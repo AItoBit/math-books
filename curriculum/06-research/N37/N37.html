@@ -72,17 +72,21 @@ superpositions</a></li>
 integrals and dominated convergence</a></li>
 <li><a href="#a-uniform-bound-in-frequency" id="toc-a-uniform-bound-in-frequency">19. A uniform bound in
 frequency</a></li>
-<li><a href="#the-short-time-fourier-transform" id="toc-the-short-time-fourier-transform">20. The short-time Fourier
+<li><a href="#translation-in-frequency-coordinates" id="toc-translation-in-frequency-coordinates">20. Translation in
+frequency coordinates</a></li>
+<li><a href="#limits-under-translation-in-frequency" id="toc-limits-under-translation-in-frequency">21. Limits under
+translation in frequency</a></li>
+<li><a href="#the-short-time-fourier-transform" id="toc-the-short-time-fourier-transform">22. The short-time Fourier
 transform</a></li>
-<li><a href="#scaling-a-signal" id="toc-scaling-a-signal">21. Scaling a
+<li><a href="#scaling-a-signal" id="toc-scaling-a-signal">23. Scaling a
 signal</a></li>
-<li><a href="#modulation-and-frequency-localization" id="toc-modulation-and-frequency-localization">22. Modulation and
+<li><a href="#modulation-and-frequency-localization" id="toc-modulation-and-frequency-localization">24. Modulation and
 frequency localization</a></li>
-<li><a href="#the-zero-window" id="toc-the-zero-window">23. The zero
+<li><a href="#the-zero-window" id="toc-the-zero-window">25. The zero
 window</a></li>
-<li><a href="#scaling-a-window" id="toc-scaling-a-window">24. Scaling a
+<li><a href="#scaling-a-window" id="toc-scaling-a-window">26. Scaling a
 window</a></li>
-<li><a href="#composing-frequency-shifts" id="toc-composing-frequency-shifts">25. Composing frequency
+<li><a href="#composing-frequency-shifts" id="toc-composing-frequency-shifts">27. Composing frequency
 shifts</a></li>
 </ul>
 </nav>
@@ -398,13 +402,55 @@ the circle action.</p>
     (f : V → E) (w : W) :
     ‖VectorFourier.fourierIntegral e μ L f w‖ ≤ ∫ v, ‖f v‖ ∂μ := by
   exact VectorFourier.norm_fourierIntegral_le_integral_norm e μ L f w</code></pre>
-<h1 id="the-short-time-fourier-transform">20. The short-time Fourier
+<h1 id="translation-in-frequency-coordinates">20. Translation in
+frequency coordinates</h1>
+<p>Changing variables in the finite Fourier sum shows that translating a
+signal multiplies each coefficient by a phase. The phase has a negative
+argument because the transform uses the negative character. For a point
+mass at the origin the formula predicts the character of the shift.</p>
+<p>Exercise 20. Derive the translation formula by reindexing the
+sum.</p>
+<p>Solution. Put j = i + a in the defining sum. The map i ↦ i + a is a
+permutation of the residues, and the character at −(i+a)k splits into
+the product of the characters at −ik and −ak. Factor the second term out
+of the sum.</p>
+<pre class="lean"><code>theorem fourier_shift {N : ℕ} [NeZero N] (a k : ZMod N) (f : Signal N) :
+    ZMod.dft (shift a f) k = ZMod.stdAddChar (-(a*k)) * ZMod.dft f k := by
+  simp only [ZMod.dft_apply, smul_eq_mul, shift]
+  rw [Finset.mul_sum]
+  symm
+  apply Fintype.sum_equiv (Equiv.addRight a)
+  intro j
+  change _ = ZMod.stdAddChar (-((j+a)*k)) * f ((j+a)-a)
+  rw [add_sub_cancel_right]
+  have he : -((j+a)*k) = -(a*k) + -(j*k) := by ring
+  rw [he, AddChar.map_add_eq_mul]
+  ring</code></pre>
+<h1 id="limits-under-translation-in-frequency">21. Limits under
+translation in frequency</h1>
+<p>A fixed translation multiplies the coefficient by a fixed phase. The
+coefficient limit follows from continuity of multiplication. The same
+reasoning applies to a sequence of scalars with a limit.</p>
+<p>Exercise 21. Prove convergence of the translated coefficient.</p>
+<p>Solution. Apply the product limit law to the constant phase and the
+convergent Fourier coefficient. Rewrite both the sequence and its
+proposed limit using the translation formula.</p>
+<pre class="lean"><code>theorem shifted_fourier_tendsto {N : ℕ} [NeZero N]
+    (a k : ZMod N) (f : ℕ → Signal N) (g : Signal N)
+    (h : ∀ x, Tendsto (fun n =&gt; f n x) atTop (𝓝 (g x))) :
+    Tendsto (fun n =&gt; ZMod.dft (shift a (f n)) k) atTop
+      (𝓝 (ZMod.dft (shift a g) k)) := by
+  simpa only [fourier_shift] using
+    (tendsto_const_nhds.mul (fourier_tendsto f g h k) :
+      Tendsto (fun n =&gt; ZMod.stdAddChar (-(a*k)) * ZMod.dft (f n) k)
+        atTop (𝓝 (ZMod.stdAddChar (-(a*k)) * ZMod.dft g k)))</code></pre>
+<h1 id="the-short-time-fourier-transform">22. The short-time Fourier
 transform</h1>
 <p>A window selects a neighborhood of a time coordinate. For a finite
 cyclic signal, multiply the signal by the conjugate of the translated
 window and take its discrete Fourier coefficient. The convention here
 uses counting measure and an unnormalized transform.</p>
-<p>Exercise 20. Show that the transform is additive in the signal.</p>
+<p>Exercise 22. Show that the transform is additive in the signal.</p>
 <p>Solution. Distribute the windowed product and split the finite
 sum.</p>
 <pre class="lean"><code>def stft {N : ℕ} [NeZero N] (f g : Signal N) (a k : ZMod N) : ℂ :=
@@ -413,10 +459,10 @@ sum.</p>
 theorem stft_add {N : ℕ} [NeZero N] (f h g : Signal N) (a k : ZMod N) :
     stft (f+h) g a k = stft f g a k + stft h g a k := by
   simp only [stft, Pi.add_apply, mul_add, add_mul, Finset.sum_add_distrib]</code></pre>
-<h1 id="scaling-a-signal">21. Scaling a signal</h1>
+<h1 id="scaling-a-signal">23. Scaling a signal</h1>
 <p>Scaling the signal scales every time-frequency coefficient by the
 same complex number.</p>
-<p>Exercise 21. Prove linearity under scalar multiplication.</p>
+<p>Exercise 23. Prove linearity under scalar multiplication.</p>
 <p>Solution. Move the scalar outside the finite sum using
 commutativity.</p>
 <pre class="lean"><code>theorem stft_smul {N : ℕ} [NeZero N] (c : ℂ) (f g : Signal N) (a k : ZMod N) :
@@ -425,11 +471,11 @@ commutativity.</p>
   apply Finset.sum_congr rfl
   intro x hx
   ring</code></pre>
-<h1 id="modulation-and-frequency-localization">22. Modulation and
+<h1 id="modulation-and-frequency-localization">24. Modulation and
 frequency localization</h1>
 <p>Modulating the signal shifts the frequency coordinate of its
 short-time transform. The time coordinate and the window stay fixed.</p>
-<p>Exercise 22. Prove the modulation formula.</p>
+<p>Exercise 24. Prove the modulation formula.</p>
 <p>Solution. Combine the two additive characters and simplify their
 arguments to the negative of x times the shifted frequency.</p>
 <pre class="lean"><code>theorem stft_modulate {N : ℕ} [NeZero N] (b : ZMod N) (f g : Signal N) (a k : ZMod N) :
@@ -440,18 +486,18 @@ arguments to the negative of x times the shifted frequency.</p>
   have he : -(x*k) + b*x = -(x*(k-b)) := by ring
   rw [← mul_assoc (ZMod.stdAddChar (-(x*k))) (ZMod.stdAddChar (b*x)),
     ← AddChar.map_add_eq_mul, he]</code></pre>
-<h1 id="the-zero-window">23. The zero window</h1>
+<h1 id="the-zero-window">25. The zero window</h1>
 <p>A zero window gives zero at every time-frequency coordinate.</p>
-<p>Exercise 23. Evaluate the transform with a zero window.</p>
+<p>Exercise 25. Evaluate the transform with a zero window.</p>
 <p>Solution. Every summand contains a zero factor.</p>
 <pre class="lean"><code>theorem stft_zero_window {N : ℕ} [NeZero N] (f : Signal N) (a k : ZMod N) :
     stft f 0 a k = 0 := by
   simp [stft]</code></pre>
-<h1 id="scaling-a-window">24. Scaling a window</h1>
+<h1 id="scaling-a-window">26. Scaling a window</h1>
 <p>The conjugation in the definition makes the transform conjugate
 linear in the window. In particular, scaling the window by c scales the
 coefficient by the conjugate of c.</p>
-<p>Exercise 24. Prove the window scaling law.</p>
+<p>Exercise 26. Prove the window scaling law.</p>
 <p>Solution. Conjugate the product, commute the conjugate scalar to the
 front, and factor it out of the sum.</p>
 <pre class="lean"><code>theorem stft_window_smul {N : ℕ} [NeZero N] (c : ℂ) (f g : Signal N) (a k : ZMod N) :
@@ -460,10 +506,10 @@ front, and factor it out of the sum.</p>
   apply Finset.sum_congr rfl
   intro x hx
   ring</code></pre>
-<h1 id="composing-frequency-shifts">25. Composing frequency shifts</h1>
+<h1 id="composing-frequency-shifts">27. Composing frequency shifts</h1>
 <p>The order of two fixed shifts does not affect the resulting frequency
 coordinate on a cyclic group.</p>
-<p>Exercise 25. Verify the coordinate identity used in the
+<p>Exercise 27. Verify the coordinate identity used in the
 two-modulation formula.</p>
 <p>Solution. Expand subtraction as addition of negatives and use
 associativity and commutativity.</p>

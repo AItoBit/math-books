@@ -327,4 +327,37 @@ theorem zero_critical_orbit (n : ℕ) : orbit 0 0 n = 0 := by
   apply orbit_fixed
   norm_num [step]
 
+/-!
+# 18. Periodic offsets
+
+A return at time p lets us remove any multiple of p from
+an orbit time. The orbit at a later offset therefore agrees
+with the orbit at that offset from the initial point.
+
+Exercise 18. Prove the offset identity.
+
+Solution. Split the iterate at the multiple of p and use
+persistence of the return.
+-/
+theorem periodic_offset (c z : ℂ) (p : ℕ) (h : orbit c z p = z)
+    (r k : ℕ) : orbit c z (r + p*k) = orbit c z r := by
+  rw [orbit_add, periodic_multiple c z p h k]
+
+/-!
+# 19. Reduction of periodic times
+
+Division with remainder expresses any time as a remainder plus
+a multiple of p. When p is positive the remainder is less than p,
+so only the first p values are needed to describe the orbit.
+
+Exercise 19. Reduce an arbitrary time to its remainder.
+
+Solution. Apply the offset identity to the quotient and remainder.
+-/
+theorem periodic_remainder (c z : ℂ) (p : ℕ) (h : orbit c z p = z)
+    (n : ℕ) : orbit c z n = orbit c z (n % p) := by
+  calc
+    orbit c z n = orbit c z (n % p + p * (n / p)) := by rw [Nat.mod_add_div]
+    _ = _ := periodic_offset c z p h _ _
+
 end N41

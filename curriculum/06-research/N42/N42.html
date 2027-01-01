@@ -59,10 +59,17 @@ bound</a></li>
 orbits</a></li>
 <li><a href="#reflection-as-a-worked-example" id="toc-reflection-as-a-worked-example">9. Reflection as a worked
 example</a></li>
-<li><a href="#scope" id="toc-scope">10. Scope</a></li>
+<li><a href="#uniform-decay-of-coboundary-averages" id="toc-uniform-decay-of-coboundary-averages">10. Uniform decay of
+coboundary averages</a></li>
+<li><a href="#pointwise-convergence" id="toc-pointwise-convergence">11.
+Pointwise convergence</a></li>
+<li><a href="#mean-ergodic-convergence-in-hilbert-space" id="toc-mean-ergodic-convergence-in-hilbert-space">12. Mean ergodic
+convergence in Hilbert space</a></li>
+<li><a href="#scope" id="toc-scope">13. Scope</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Analysis.InnerProductSpace.MeanErgodic
 import Mathlib.Tactic
 
 set_option warningAsError true
@@ -71,6 +78,9 @@ set_option linter.unusedTactic false
 set_option linter.unnecessarySeqFocus false
 set_option doc.verso true
 set_option doc.verso.suggestions false
+
+open Filter
+open scoped Topology
 
 noncomputable section
 namespace N42</code></pre>
@@ -213,13 +223,71 @@ theorem reflection_invariant (φ : ℝ → ℝ) (x : ℝ) :
 
 theorem reflection_period (x : ℝ) : (Neg.neg : ℝ → ℝ)^[2] x = x := by
   simp [Function.iterate_succ_apply]</code></pre>
-<h1 id="scope">10. Scope</h1>
+<h1 id="uniform-decay-of-coboundary-averages">10. Uniform decay of
+coboundary averages</h1>
+<p>The bound from Section 7 is independent of the starting point. Given
+any positive tolerance, choose an integer larger than 2M divided by that
+tolerance. Every later average is then smaller than the tolerance in
+absolute value.</p>
+<p>Exercise 10. Give a common cutoff for all starting points.</p>
+<pre class="lean"><code>theorem uniform_coboundary {X : Type} (f : X → X) (ψ : X → ℝ)
+    (M : ℝ) (h : ∀ x, |ψ x| ≤ M) :
+    ∀ ε : ℝ, 0 &lt; ε → ∃ N : ℕ, ∀ n ≥ N, ∀ x,
+      |average f (coboundary f ψ) n x| &lt; ε := by
+  intro ε hε
+  obtain ⟨N, hN⟩ := exists_nat_gt (2*M/ε)
+  refine ⟨N+1, ?_⟩
+  intro n hn x
+  have hn0 : 0 &lt; n := by omega
+  have hnR : (0 : ℝ) &lt; n := by exact_mod_cast hn0
+  have hNn : (N : ℝ) ≤ n := by exact_mod_cast (show N ≤ n by omega)
+  have he : 2*M &lt; ε*(n : ℝ) := by
+    have hh := (div_lt_iff₀ hε).mp (lt_of_lt_of_le hN hNn)
+    nlinarith
+  exact lt_of_le_of_lt (average_bound f ψ M h n hn0 x)
+    ((div_lt_iff₀ hnR).2 (by nlinarith))</code></pre>
+<h1 id="pointwise-convergence">11. Pointwise convergence</h1>
+<p>The uniform cutoff also gives convergence to zero at each starting
+point in the usual topology of the real line.</p>
+<p>Exercise 11. Translate the estimate into a limit statement.</p>
+<pre class="lean"><code>theorem coboundary_tendsto {X : Type} (f : X → X) (ψ : X → ℝ)
+    (M : ℝ) (h : ∀ x, |ψ x| ≤ M) (x : X) :
+    Filter.Tendsto (fun n =&gt; average f (coboundary f ψ) n x)
+      Filter.atTop (nhds 0) := by
+  apply Metric.tendsto_atTop.2
+  intro ε hε
+  obtain ⟨N, hN⟩ := uniform_coboundary f ψ M h ε hε
+  refine ⟨N, ?_⟩
+  intro n hn
+  simpa only [Real.dist_eq, sub_zero] using hN n hn x</code></pre>
+<h1 id="mean-ergodic-convergence-in-hilbert-space">12. Mean ergodic
+convergence in Hilbert space</h1>
+<p>For a linear contraction on a complete real inner product space, the
+averages of the iterates converge in norm to the orthogonal projection
+onto the fixed-point subspace. This is the von Neumann mean ergodic
+theorem. The statement below uses Mathlib’s Hilbert space theorem. Norm
+convergence is distinct from pointwise almost-everywhere convergence for
+a measure-preserving map.</p>
+<p>Exercise 12. Identify our scalar average with the library average,
+then state the contraction theorem.</p>
+<pre class="lean"><code>theorem average_eq_birkhoff {X : Type} (f : X → X) (φ : X → ℝ)
+    (n : ℕ) (x : X) : average f φ n x = birkhoffAverage ℝ f φ n x := by
+  simp [average, orbitSum, birkhoffAverage, birkhoffSum, div_eq_mul_inv,
+    smul_eq_mul, mul_comm]
+
+theorem hilbert_mean {E : Type} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [CompleteSpace E]
+    (T : E →L[ℝ] E) (hT : ‖T‖ ≤ 1) (x : E) :
+    Tendsto (birkhoffAverage ℝ T id · x) atTop
+      (𝓝 ((T.eqLocus (1 : E →L[ℝ] E)).orthogonalProjectionOnto x : E)) := by
+  exact T.tendsto_birkhoffAverage_orthogonalProjection hT x</code></pre>
+<h1 id="scope">13. Scope</h1>
 <p>The endpoint estimate explains why bounded coboundaries have small
 time averages. Birkhoff’s theorem for general integrable observables
 requires a measure-preserving transformation and a measure-theoretic
 argument. Smooth rigidity introduces further geometric assumptions.
 Neither conclusion follows from the algebraic identities alone.</p>
-<p>Exercise 10. Check a constant observable.</p>
+<p>Exercise 13. Check a constant observable.</p>
 <pre class="lean"><code>theorem constant_sum {X : Type} (f : X → X) (a : ℝ) (n : ℕ) (x : X) :
     orbitSum f (fun _ =&gt; a) n x = n*a := by
   simp [orbitSum]

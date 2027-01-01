@@ -168,3 +168,7 @@ These findings delimit the work still needed for an exact book-wide coverage fig
 ## Outstanding work
 
 Continue in Chapter 21 by connecting the fixed-length risk of the balanced block embedding to the real expected-miss premise, then audit the remaining partial numbered correspondences. Extend the inventory of unnumbered proofs and compare revised Lean types and arguments against the prose before completing the editorial and formal audits.
+
+## Finite blocks in Chapter 21
+
+The [finite-word supplement](Lean/UniformBlocks.md) proves the count and rational mass identities corresponding to 21.5–21.8 in a finite uniform model. The general probability-space statements and stopping-time results remain open.

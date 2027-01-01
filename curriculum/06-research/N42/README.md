@@ -2,7 +2,7 @@
 
 [PDF](N42.pdf) · [EPUB](N42.epub) · [Verso source](N42.lean) · [HTML](N42.html) · [Proof index](proofs.md)
 
-English research study draft with 10 chapters, 14 checked declarations and 12 PDF pages. The study establishes orbit-sum identities, telescoping coboundaries and a uniform bound. Measure-theoretic convergence and rigidity remain open. The catalogue target is 400 pages. Independent review remains open.
+English research study draft with 13 chapters, 18 checked declarations and 15 PDF pages. The study proves telescoping and uniform decay of bounded coboundary averages and applies the Hilbert-space mean ergodic theorem. Pointwise ergodic theory and smooth rigidity remain open. The catalogue target is 400 pages. Independent review remains open.
 
 ## Rebuild
 

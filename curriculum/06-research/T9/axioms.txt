@@ -1,0 +1,28 @@
+Checked declarations: 26
+Source SHA256: 66484fe37e002252ac808efd2d1cab59105c3229768f3f09a099b40e2dfd169f
+'T9.keep_spec' depends on axioms: [propext]
+'T9.exercise_keep' does not depend on any axioms
+'T9.exercise_sieve' does not depend on any axioms
+'T9.sieve_membership' depends on axioms: [propext, Quot.sound]
+'T9.survivor_not_multiple' depends on axioms: [propext, Quot.sound]
+'T9.exercise_removed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T9.survivor_of_tests' depends on axioms: [propext, Quot.sound]
+'T9.exercise_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T9.sieve_same_members' depends on axioms: [propext, Quot.sound]
+'T9.exercise_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T9.trials_spec' depends on axioms: [propext, Quot.sound]
+'T9.exercise_trials' does not depend on any axioms
+'T9.two_prime' depends on axioms: [propext, Quot.sound]
+'T9.exercise_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T9.prime_iff_survives' depends on axioms: [propext, Quot.sound]
+'T9.exercise_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T9.divisor_obstruction' depends on axioms: [propext, Quot.sound]
+'T9.exercise_nine' depends on axioms: [propext, Quot.sound]
+'T9.primes_below_spec' depends on axioms: [propext, Quot.sound]
+'T9.exercise_primes' does not depend on any axioms
+'T9.filter_bound' depends on axioms: [propext, Quot.sound]
+'T9.sieve_bound' depends on axioms: [propext, Quot.sound]
+'T9.exercise_bound' does not depend on any axioms
+'T9.duplicate_test' depends on axioms: [propext, Quot.sound]
+'T9.exercise_duplicate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'T9.listed_prime' depends on axioms: [propext, Quot.sound]

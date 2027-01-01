@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="AItoBit Mathematics Series" />
+  <title>Rational Approximation</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">
+@page { size: A4; margin: 22mm 21mm 22mm;
+@bottom-center { content: counter(page); font: 9pt sans-serif; color: #42636b; } }
+body { font: 11pt/1.48 "DejaVu Serif", serif; color: #17323c; max-width: 46em; margin: auto; }
+h1,h2 { font-family: "DejaVu Sans", sans-serif; color: #175a60; line-height: 1.2; }
+h1 { break-before: page; font-size: 19pt; }
+h2 { font-size: 14pt; break-after: avoid; }
+p { orphans: 3; widows: 3; }
+pre { font: 8pt/1.35 "DejaVu Sans Mono", monospace; white-space: pre-wrap;
+overflow-wrap: anywhere; background: #edf4f3; padding: 8pt; }
+a { color: #175a60; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Rational Approximation</h1>
+<p class="author">AItoBit Mathematics Series</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#rational-approximation" id="toc-rational-approximation">Rational Approximation</a></li>
+<li><a href="#numerators-and-denominators" id="toc-numerators-and-denominators">1. Numerators and
+denominators</a></li>
+<li><a href="#one-continued-fraction-step" id="toc-one-continued-fraction-step">2. One continued-fraction
+step</a></li>
+<li><a href="#iterating-the-recurrence" id="toc-iterating-the-recurrence">3. Iterating the recurrence</a></li>
+<li><a href="#alternating-orientation" id="toc-alternating-orientation">4. Alternating orientation</a></li>
+<li><a href="#spacing-of-adjacent-fractions" id="toc-spacing-of-adjacent-fractions">5. Spacing of adjacent
+fractions</a></li>
+<li><a href="#positive-denominators" id="toc-positive-denominators">6.
+Positive denominators</a></li>
+<li><a href="#the-mediant" id="toc-the-mediant">7. The mediant</a></li>
+<li><a href="#denominator-growth" id="toc-denominator-growth">8.
+Denominator growth</a></li>
+<li><a href="#a-numerical-example" id="toc-a-numerical-example">9. A
+numerical example</a></li>
+<li><a href="#dirichlet-approximation" id="toc-dirichlet-approximation">10. Dirichlet approximation</a></li>
+<li><a href="#simultaneous-approximation" id="toc-simultaneous-approximation">11. Simultaneous
+approximation</a></li>
+<li><a href="#irrationality-and-infinitely-many-approximants" id="toc-irrationality-and-infinitely-many-approximants">12.
+Irrationality and infinitely many approximants</a></li>
+<li><a href="#further-reading" id="toc-further-reading">13. Further
+reading</a></li>
+<li><a href="#scope" id="toc-scope">14. Scope</a></li>
+</ul>
+</nav>
+<pre class="lean"><code>import Mathlib.NumberTheory.DiophantineApproximation.Basic
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic
+
+set_option warningAsError true
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unnecessarySeqFocus false
+set_option doc.verso true
+set_option doc.verso.suggestions false
+
+open scoped BigOperators
+noncomputable section
+namespace N39</code></pre>
+<h1 id="rational-approximation">Rational Approximation</h1>
+<p>A study edition on continued-fraction determinants · 2026</p>
+<p>Continued fractions produce neighboring rational approximants whose
+cross-determinant has absolute value one. This edition proves the
+recurrence behind that property and derives the spacing and mediant
+identities. The analytic approximation theorems and metric theory remain
+to be formalized.</p>
+<h1 id="numerators-and-denominators">1. Numerators and denominators</h1>
+<p>Write a candidate fraction as a pair of real coordinates. For
+continued-fraction convergents these coordinates are integers, but the
+determinant identities hold over the reals as well.</p>
+<p>Exercise 1. Expand the cross-determinant.</p>
+<pre class="lean"><code>abbrev Vec := ℝ × ℝ
+def det (u v : Vec) : ℝ := u.1*v.2 - v.1*u.2
+
+theorem det_self (u : Vec) : det u u = 0 := by
+  simp [det]
+
+theorem det_swap (u v : Vec) : det v u = -det u v := by
+  unfold det
+  ring</code></pre>
+<h1 id="one-continued-fraction-step">2. One continued-fraction step</h1>
+<p>A new numerator and denominator are obtained by multiplying the
+current pair by the next partial quotient and adding the previous pair.
+The old current pair becomes the previous pair.</p>
+<p>Exercise 2. Compute the new determinant.</p>
+<pre class="lean"><code>abbrev State := Vec × Vec
+def advance (a : ℝ) (s : State) : State :=
+  ((a*s.1.1+s.2.1, a*s.1.2+s.2.2), s.1)
+
+theorem advance_det (a : ℝ) (s : State) :
+    det (advance a s).1 (advance a s).2 = -det s.1 s.2 := by
+  unfold advance det
+  ring</code></pre>
+<h1 id="iterating-the-recurrence">3. Iterating the recurrence</h1>
+<p>Each step changes the sign of the determinant. After a list of
+partial quotients, the sign depends on the parity of the list
+length.</p>
+<p>Exercise 3. Prove the determinant recurrence by induction.</p>
+<pre class="lean"><code>def run : List ℝ → State → State
+  | [], s =&gt; s
+  | a :: as, s =&gt; run as (advance a s)
+
+theorem run_det (as : List ℝ) (s : State) :
+    det (run as s).1 (run as s).2 = (-1 : ℝ)^as.length * det s.1 s.2 := by
+  induction as generalizing s with
+  | nil =&gt; simp [run]
+  | cons a as ih =&gt;
+    rw [run, ih, advance_det, List.length_cons, pow_succ]
+    ring
+
+theorem run_unit_det (as : List ℝ) (s : State) (hs : det s.1 s.2 = 1) :
+    det (run as s).1 (run as s).2 = (-1 : ℝ)^as.length := by
+  rw [run_det, hs, mul_one]</code></pre>
+<h1 id="alternating-orientation">4. Alternating orientation</h1>
+<p>The sign of the determinant alternates. Squaring removes the sign and
+expresses the unit determinant condition without a parity case
+split.</p>
+<p>Exercise 4. Prove the squared identity.</p>
+<pre class="lean"><code>theorem run_det_square (as : List ℝ) (s : State) (hs : det s.1 s.2 = 1) :
+    (det (run as s).1 (run as s).2)^2 = 1 := by
+  rw [run_unit_det as s hs, ← pow_mul, Nat.mul_comm as.length 2, pow_mul]
+  norm_num
+
+theorem det_abs_of_square (d : ℝ) (h : d^2 = 1) : |d| = 1 := by
+  have ha := sq_abs d
+  have hn := abs_nonneg d
+  nlinarith
+
+theorem run_det_abs (as : List ℝ) (s : State) (hs : det s.1 s.2 = 1) :
+    |det (run as s).1 (run as s).2| = 1 :=
+  det_abs_of_square _ (run_det_square as s hs)</code></pre>
+<h1 id="spacing-of-adjacent-fractions">5. Spacing of adjacent
+fractions</h1>
+<p>For nonzero denominators, the difference of the fractions is their
+cross-determinant divided by the product of their denominators.</p>
+<p>Exercise 5. Clear the denominators.</p>
+<pre class="lean"><code>def value (u : Vec) : ℝ := u.1 / u.2
+
+theorem difference (u v : Vec) (hu : u.2 ≠ 0) (hv : v.2 ≠ 0) :
+    value u - value v = det u v / (u.2*v.2) := by
+  unfold value det
+  field_simp [hu, hv]
+
+theorem unit_spacing (u v : Vec) (hu : u.2 ≠ 0) (hv : v.2 ≠ 0)
+    (hd : |det u v| = 1) :
+    |value u - value v| = 1 / |u.2*v.2| := by
+  rw [difference u v hu hv, abs_div, hd]</code></pre>
+<h1 id="positive-denominators">6. Positive denominators</h1>
+<p>If the denominators are positive, their product is positive. The
+absolute value in the spacing formula can then be removed.</p>
+<p>Exercise 6. Simplify the spacing.</p>
+<pre class="lean"><code>theorem positive_spacing (u v : Vec) (hu : 0 &lt; u.2) (hv : 0 &lt; v.2)
+    (hd : |det u v| = 1) :
+    |value u - value v| = 1 / (u.2*v.2) := by
+  rw [unit_spacing u v (ne_of_gt hu) (ne_of_gt hv) hd,
+      abs_of_pos (mul_pos hu hv)]</code></pre>
+<h1 id="the-mediant">7. The mediant</h1>
+<p>The mediant adds the two numerators and the two denominators. With
+positive denominators its value lies between the original fractions
+whenever those fractions are ordered.</p>
+<p>Exercise 7. Prove the two strict inequalities.</p>
+<pre class="lean"><code>def mediant (u v : Vec) : Vec := (u.1+v.1, u.2+v.2)
+
+theorem mediant_between (u v : Vec) (hu : 0 &lt; u.2) (hv : 0 &lt; v.2)
+    (h : value u &lt; value v) :
+    value u &lt; value (mediant u v) ∧ value (mediant u v) &lt; value v := by
+  have hd : u.1*v.2 &lt; v.1*u.2 :=
+    (div_lt_div_iff₀ hu hv).mp h
+  constructor
+  · apply (div_lt_div_iff₀ hu (add_pos hu hv)).2
+    dsimp [mediant] at *
+    nlinarith
+  · apply (div_lt_div_iff₀ (add_pos hu hv) hv).2
+    dsimp [mediant] at *
+    nlinarith</code></pre>
+<h1 id="denominator-growth">8. Denominator growth</h1>
+<p>Positive partial quotients preserve positivity of the current
+denominator when the previous denominator is nonnegative. The recurrence
+also gives a direct lower bound.</p>
+<p>Exercise 8. Bound the new denominator.</p>
+<pre class="lean"><code>theorem advance_den_positive (a : ℝ) (s : State)
+    (ha : 0 &lt; a) (hc : 0 &lt; s.1.2) (hp : 0 ≤ s.2.2) :
+    0 &lt; (advance a s).1.2 := by
+  exact add_pos_of_pos_of_nonneg (mul_pos ha hc) hp
+
+theorem advance_den_bound (a : ℝ) (s : State) (ha : 1 ≤ a)
+    (hc : 0 ≤ s.1.2) :
+    s.1.2 + s.2.2 ≤ (advance a s).1.2 := by
+  have h := mul_le_mul_of_nonneg_right ha hc
+  change s.1.2 + s.2.2 ≤ a*s.1.2+s.2.2
+  linarith</code></pre>
+<h1 id="a-numerical-example">9. A numerical example</h1>
+<p>Starting from adjacent pairs with unit determinant, a short sequence
+of partial quotients illustrates the sign change. The example can be
+checked by direct normalization.</p>
+<p>Exercise 9. Evaluate two steps.</p>
+<pre class="lean"><code>def initial : State := ((1,1), (0,1))
+
+theorem initial_det : det initial.1 initial.2 = 1 := by
+  norm_num [initial, det]
+
+theorem example_two : run [2,3] initial = ((7,10),(2,3)) := by
+  norm_num [run, advance, initial]
+
+theorem example_spacing :
+    |value (7,10) - value (2,3)| = (1:ℝ)/30 := by
+  norm_num [value]</code></pre>
+<h1 id="dirichlet-approximation">10. Dirichlet approximation</h1>
+<p>The pigeonhole principle gives a rational approximation with a
+controlled denominator. Mathlib supplies the pigeonhole argument. Here
+we derive the familiar strict inverse-square estimate from its
+quantitative form. The denominator of a rational is positive and the
+fraction is in lowest terms.</p>
+<p>Exercise 10. Establish the strict estimate.</p>
+<pre class="lean"><code>theorem dirichlet_square (x : ℝ) (n : ℕ) (hn : 0 &lt; n) :
+    ∃ q : ℚ, q.den ≤ n ∧ |x - (q : ℝ)| &lt; 1 / (q.den : ℝ)^2 := by
+  obtain ⟨q, hq, hqn⟩ := Real.exists_rat_abs_sub_le_and_den_le x hn
+  refine ⟨q, hqn, lt_of_le_of_lt hq ?_⟩
+  have hd : (0 : ℝ) &lt; q.den := by exact_mod_cast q.den_pos
+  have hdn : (q.den : ℝ) ≤ n := by exact_mod_cast hqn
+  apply one_div_lt_one_div_of_lt (by positivity)
+  nlinarith [mul_le_mul_of_nonneg_right hdn (le_of_lt hd)]</code></pre>
+<h1 id="simultaneous-approximation">11. Simultaneous approximation</h1>
+<p>For several real numbers a single denominator can approximate all
+coordinates at once. The price is a denominator bound that grows with
+the dimension. The following statement uses the simultaneous pigeonhole
+theorem from Mathlib.</p>
+<p>Exercise 11. Specialize the bound to two coordinates.</p>
+<pre class="lean"><code>theorem simultaneous_pair (x : Fin 2 → ℝ) (n : ℕ) (hn : 0 &lt; n) :
+    ∃ (j : Fin 2 → ℤ) (k : ℕ), 0 &lt; k ∧ k ≤ n^2 ∧
+      ∀ i, |(k : ℝ) * x i - (j i : ℝ)| &lt; 1 / (n : ℝ) := by
+  exact Real.exists_pi_nat_abs_mul_sub_lt x hn</code></pre>
+<h1 id="irrationality-and-infinitely-many-approximants">12.
+Irrationality and infinitely many approximants</h1>
+<p>The inverse-square condition distinguishes irrational numbers from
+rational numbers when it holds for infinitely many reduced fractions.
+For a rational number only finitely many reduced fractions satisfy the
+strict inequality. Mathlib establishes both directions of this
+characterization.</p>
+<p>Exercise 12. Obtain infinitude from irrationality and recover
+irrationality from infinitude.</p>
+<pre class="lean"><code>theorem good_approximants_infinite (x : ℝ) (hx : Irrational x) :
+    {q : ℚ | |x - (q : ℝ)| &lt; 1 / (q.den : ℝ)^2}.Infinite := by
+  exact Real.infinite_rat_abs_sub_lt_one_div_den_sq_of_irrational hx
+
+theorem irrational_of_good_approximants (x : ℝ)
+    (h : {q : ℚ | |x - (q : ℝ)| &lt; 1 / (q.den : ℝ)^2}.Infinite) :
+    Irrational x := by
+  exact (Real.infinite_rat_abs_sub_lt_one_div_den_sq_iff_irrational x).mp h</code></pre>
+<h1 id="further-reading">13. Further reading</h1>
+<p>The determinant and mediant arguments explain local relationships
+between approximants. Dirichlet’s theorem gives existence with a
+denominator bound. The imported results in Sections 10–12 are from
+Mathlib’s Diophantine approximation development. The relation between a
+sufficiently good approximant and a continued-fraction convergent is
+Legendre’s theorem.</p>
+<h1 id="scope">14. Scope</h1>
+<p>The determinant calculation controls the spacing of adjacent
+approximants once their denominators are known. Connecting the
+recurrence to the continued fraction of an irrational number requires
+floor functions and a convergence argument. The classical approximation
+bounds require additional hypotheses and are outside this draft.</p>
+<pre class="lean"><code>end N39</code></pre>
+</body>
+</html>

@@ -13,3 +13,4 @@
 | N44.gelfand_distance | [L157](N44.lean#L157) |
 | N44.gelfand_spectrum | [L161](N44.lean#L161) |
 | N44.gelfand_selfadjoint | [L173](N44.lean#L173) |
+| N44.gelfand_norm | [L197](N44.lean#L197) |

@@ -60,6 +60,8 @@ spectrum</a></li>
 <li><a href="#the-involution" id="toc-the-involution">9. The
 involution</a></li>
 <li><a href="#scope" id="toc-scope">10. Scope</a></li>
+<li><a href="#norm-preservation" id="toc-norm-preservation">11. Norm
+preservation</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.CStarAlgebra.GelfandDuality
@@ -195,6 +197,13 @@ self-adjoint elements give self-adjoint continuous functions.</p>
 commutative C⋆-algebra development. A classification of general simple
 or noncommutative C⋆-algebras requires additional material on ideals,
 traces and invariants.</p>
-<pre class="lean"><code>end N44</code></pre>
+<h1 id="norm-preservation">11. Norm preservation</h1>
+<p>The Gelfand transform preserves distance. Taking the second point to
+be zero gives preservation of the norm.</p>
+<p>Exercise 11. Deduce the norm identity from the distance identity.</p>
+<pre class="lean"><code>theorem gelfand_norm (a : B) : ‖gelfandTransform ℂ B a‖ = ‖a‖ := by
+  simpa using gelfand_distance a 0
+
+end N44</code></pre>
 </body>
 </html>

@@ -11,3 +11,4 @@
 | N45.projection_membership | [L108](N45.lean#L108) |
 | N45.idempotent_membership | [L121](N45.lean#L121) |
 | N45.maximal_abelian | [L136](N45.lean#L136) |
+| N45.commutant_inclusion_symm | [L164](N45.lean#L164) |

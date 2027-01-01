@@ -94,7 +94,7 @@ jobs:
           echo '33350c61038e71dfb3d45a76aed04bf5481e6d5500cb780f6e98db8bbd15a28c  epubcheck.zip' | sha256sum --check
           unzip -q epubcheck.zip
           python3 -m venv "$RUNNER_TEMP/f9-python"
-          "$RUNNER_TEMP/f9-python/bin/pip" install 'pypdf==6.5.0'
+          "$RUNNER_TEMP/f9-python/bin/pip" install 'pypdf==6.5.0' 'PyMuPDF==1.26.7'
       - name: Compile the combined module and render the review editions
         run: |
           D=library/05-graduate/foundations/F9/draft
@@ -102,6 +102,7 @@ jobs:
           "$PYTHON" "$D/print/preview_checkpoint.py"
           "$PYTHON" "$D/print/build.py"
           "$PYTHON" "$D/print/build.py" --check
+          "$PYTHON" -c 'import json; a = json.load(open("curriculum/05-graduate/F9-forcing/audit.json")); assert a["pages"] == a["target"], (a["pages"], a["target"])'
           java -jar "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" --failonwarnings curriculum/05-graduate/F9-forcing/Forcing.epub
       - name: Store the review editions
         uses: actions/upload-artifact@v4
@@ -116,6 +117,43 @@ jobs:
             curriculum/05-graduate/F9-forcing/audit.json
             library/05-graduate/foundations/F9/draft/obligations.tsv
             library/05-graduate/foundations/F9/draft/proofs/Audit.lean
+            library/05-graduate/foundations/F9/draft/print/build.py
+          if-no-files-found: error
+      - name: Generate the native Verso review site
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          config = Path("literate.toml")
+          original = config.read_text(encoding="utf-8")
+          start = original.split("[order_children]", 1)[0].rstrip()
+          config.write_text(
+              start + '\n\n[order_children]\n"MathBooks" = ["MathBooks.Forcing"]\n'
+              + '\n[modules."MathBooks.Forcing"]\ntitle = "Forcing"\n',
+              encoding="utf-8",
+          )
+          Path("MathBooks.lean").write_text(
+              "import MathBooks.Forcing\n\n/-!\n# Forcing review edition\n-/\n",
+              encoding="utf-8",
+          )
+          PY
+          lake build :literateHtml
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "tools")
+          from graduate import verify_listings
+          edition = Path("curriculum/05-graduate/F9-forcing")
+          html = Path(".lake/build/literate-html/MathBooks/Forcing/index.html")
+          source = Path("MathBooks/Forcing.lean")
+          verify_listings(source.read_text(encoding="utf-8"),
+                          html.read_text(encoding="utf-8"), edition, "Forcing")
+          print("The native Verso listings match the compiled source, reader and EPUB.")
+          PY
+      - name: Store the native Verso review site
+        uses: actions/upload-artifact@v4
+        with:
+          name: forcing-verso-review
+          path: .lake/build/literate-html/
           if-no-files-found: error
   indexes:
     runs-on: ubuntu-latest

@@ -15,6 +15,82 @@ def replace_once(text, old, new):
     return text.replace(old, new)
 
 
+def fit_print_budget():
+    """Choose additional spreads from measured whitespace in the current PDF."""
+    from collections import Counter
+    from functools import cache
+    import json
+    import pymupdf
+
+    edition = ROOT / "curriculum" / "05-graduate" / "F9-forcing"
+    audit = json.loads((edition / "audit.json").read_text(encoding="utf-8"))
+    rows = audit["sections"]
+    expected = preview_section_count() - len(rows)
+    if expected <= 0 or audit["pages"] != audit["target"]:
+        raise ValueError("The additional spreads require an on-target baseline edition.")
+
+    uses = Counter(row["page"] for row in rows)
+    geometry = {}
+    with pymupdf.open(edition / "Forcing.pdf") as pdf:
+        for i, row in enumerate(rows):
+            page = row["page"]
+            if int(row["number"].split(".")[0]) < 14:
+                continue
+            if page != row["listing_page"] or uses[page] != 1:
+                continue
+            leaf = pdf[page-1]
+            markers = leaf.search_for("LEAN 4")
+            if len(markers) != 1:
+                continue
+            bottom = max(w[3] for w in leaf.get_text("words") if w[3] < leaf.rect.height-54)
+            split = markers[0].y0
+            geometry[i] = (bottom-65, split-65, bottom-split)
+
+    groups = {}
+    for i, (a, b, c) in enumerate(zip(rows, rows[1:], rows[2:])):
+        if not all(j in geometry for j in (i,i+1,i+2)):
+            continue
+        if b["page"] != a["page"]+1 or c["page"] != b["page"]+1:
+            continue
+        if a["number"].split(".")[0] != c["number"].split(".")[0]:
+            continue
+        peak = max(geometry[i][0]+geometry[i+1][1], geometry[i+1][2]+geometry[i+2][0])
+        groups[i] = round(peak)
+
+    @cache
+    def select(i, count):
+        if count == expected:
+            return 0, ()
+        if i >= len(rows):
+            return float("inf"), ()
+        score, picked = select(i+1, count)
+        if i in groups and (rows[i]["page"]-count) % 2 == 0:
+            later, chosen = select(i+3, count+1)
+            cost = max(groups[i], later)
+            if cost < score:
+                return cost, (i, *chosen)
+        return score, picked
+
+    score, picks = select(next(i for i,row in enumerate(rows)
+                               if row["number"].startswith("14.")), 0)
+    if len(picks) != expected or score > 680:
+        raise ValueError(f"No safe layout estimate for {expected} additional spreads: {score}")
+    spreads = [tuple(row["number"] for row in rows[i:i+3]) for i in picks]
+    generator = DRAFT / "print" / "build.py"
+    source = generator.read_text(encoding="utf-8")
+    insert = "".join(f"    {spread!r},\n" for spread in spreads)
+    source = replace_once(source, "\n]\nextra = set(", "\n" + insert + "]\nextra = set(")
+    generator.write_text(source, encoding="utf-8")
+    print(f"Selected {len(spreads)} facing spreads for the added sections: {spreads}",
+          flush=True)
+
+
+def preview_section_count():
+    manuscript = ROOT / "MathBooks" / "Forcing.lean"
+    source = manuscript.read_text(encoding="utf-8")
+    return len(re.findall(r"^### \d+\.\d+[a-z]?  ", source, re.M))
+
+
 def main():
     dirty = subprocess.check_output(
         ["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, text=True
@@ -63,6 +139,7 @@ def main():
     manuscript.write_text(source, encoding="utf-8")
     ledger.write_text(current_ledger.rstrip("\n") + "\n" + "\n".join(rows) + "\n",
                       encoding="utf-8")
+    fit_print_budget()
     print("Prepared the eight new sections for print review.", flush=True)
 
 

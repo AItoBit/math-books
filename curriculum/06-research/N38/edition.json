@@ -2,13 +2,13 @@
   "code": "N38",
   "status": "draft",
   "target_pdf_pages": 400,
-  "pdf_pages": 15,
-  "chapters": 13,
-  "checked_declarations": 18,
+  "pdf_pages": 19,
+  "chapters": 17,
+  "checked_declarations": 22,
   "sha256": {
-    "N38.lean": "9c8b7efdddf8b07ace71df6b45ab1e69bf8176457fcc2d56790521756b457452",
-    "N38.pdf": "4ac32312ca00dda7807b2e13f092a537af42a98c5016bc282598aa94e54c2898",
-    "N38.epub": "d1ceef37f22295b00210ab6fedc9c097685546b1dfc0873704e05ab70931d0c7",
-    "N38.html": "e54263b3b1d53e1250dc5d919e6a1c3718843581ee590c8c98f1851b7ac4971f"
+    "N38.html": "1ae2ba12647c374f03fcae87b9dc5edca833868a5474917404c80023d0be6bf9",
+    "N38.lean": "84db87d0a4c2f094a9f81e4fa91a7f8a81ad3cb1ef5de208a882af12588d1f9b",
+    "N38.epub": "6192c74c50fcc7c2c83756c98df79e2844ed28d792be73db6436fb7809ad9e05",
+    "N38.pdf": "bbc1d15227a95d62b525d61f97c51cb75c103119f337073a02f6e9b24206cfa1"
   }
 }

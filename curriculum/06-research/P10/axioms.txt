@@ -1,0 +1,22 @@
+Checked declarations: 20
+Source SHA256: d34ea7f18c453117f492235c57f657a7cf9a05750828f216902266859f925a2c
+'P10.exercise_edge' does not depend on any axioms
+'P10.reach_trans' does not depend on any axioms
+'P10.exercise_join' does not depend on any axioms
+'P10.reach_symm' does not depend on any axioms
+'P10.exercise_reverse' does not depend on any axioms
+'P10.reach_mono' does not depend on any axioms
+'P10.exercise_mono' does not depend on any axioms
+'P10.crossing_mono' does not depend on any axioms
+'P10.exercise_crossing' does not depend on any axioms
+'P10.stays_inside' does not depend on any axioms
+'P10.no_crossing' does not depend on any axioms
+'P10.cluster_self' does not depend on any axioms
+'P10.cluster_equal_reach' does not depend on any axioms
+'P10.exercise_cluster' does not depend on any axioms
+'P10.cluster_mono' does not depend on any axioms
+'P10.exercise_same' does not depend on any axioms
+'P10.left_sub' does not depend on any axioms
+'P10.right_sub' does not depend on any axioms
+'P10.exercise_two_routes' does not depend on any axioms
+'P10.extend_connection' does not depend on any axioms

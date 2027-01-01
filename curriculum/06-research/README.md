@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 107 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 111 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -36,7 +36,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | A24 | [Asymptotic Group Theory](A24/) | 400 | 9 | [PDF](A24/A24.pdf) | [EPUB](A24/A24.epub) | [Lean 4](A24/A24.lean) | [7](A24/axioms.txt) |
 | A25 | [Hyperbolic and Cubulated Groups](A25/) | 450 | 10 | [PDF](A25/A25.pdf) | [EPUB](A25/A25.epub) | [Lean 4](A25/A25.lean) | [7](A25/axioms.txt) |
 | A26 | [Representations of Finite Groups of Lie Type](A26/) | 450 | 10 | [PDF](A26/A26.pdf) | [EPUB](A26/A26.epub) | [Lean 4](A26/A26.lean) | [6](A26/axioms.txt) |
-| A27 | The Homological Conjectures | 400 | — | — | — | — | — |
+| A27 | [The Homological Conjectures](A27/) | 400 | 6 | [PDF](A27/A27.pdf) | [EPUB](A27/A27.epub) | [Lean 4](A27/A27.lean) | [7](A27/axioms.txt) |
 | A28 | [Tensor Rank](A28/) | 350 | 350 | [PDF](A28/A28.pdf) | [EPUB](A28/A28.epub) | [Lean 4](A28/A28.lean) | [411](A28/axioms.txt) |
 | A29 | Noncommutative Projective Geometry | 400 | — | — | — | — | — |
 | A30 | Cluster Algebras | 400 | — | — | — | — | — |
@@ -65,12 +65,12 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N47 | [Random and Quasi-Periodic Schrödinger Operators](N47/) | 400 | 12 | [PDF](N47/N47.pdf) | [EPUB](N47/N47.epub) | [Lean 4](N47/N47.lean) | [19](N47/axioms.txt) |
 | N48 | [Quantum Chaos and Scattering Resonances](N48/) | 400 | 12 | [PDF](N48/N48.pdf) | [EPUB](N48/N48.epub) | [Lean 4](N48/N48.lean) | [21](N48/axioms.txt) |
 | N49 | Noncommutative Geometry | 400 | — | — | — | — | — |
-| N50 | Pluripotential Theory and Complex Monge-Ampère Equations | 400 | — | — | — | — | — |
+| N50 | [Pluripotential Theory and Complex Monge-Ampère Equations](N50/) | 400 | 6 | [PDF](N50/N50.pdf) | [EPUB](N50/N50.epub) | [Lean 4](N50/N50.lean) | [9](N50/axioms.txt) |
 | N51 | [Amenability and Property (T)](N51/) | 350 | 8 | [PDF](N51/N51.pdf) | [EPUB](N51/N51.epub) | [Lean 4](N51/N51.lean) | [8](N51/axioms.txt) |
 | N52 | [Harmonic Measure and Rectifiability](N52/) | 400 | 15 | [PDF](N52/N52.pdf) | [EPUB](N52/N52.epub) | [Lean 4](N52/N52.lean) | [20](N52/axioms.txt) |
 | G20 | [Geometric Flows](G20/) | 450 | 25 | [PDF](G20/G20.pdf) | [EPUB](G20/G20.epub) | [Lean 4](G20/G20.lean) | [44](G20/axioms.txt) |
 | G21 | Gauge Theory | 450 | — | — | — | — | — |
-| G22 | Birational Geometry | 400 | — | — | — | — | — |
+| G22 | [Birational Geometry](G22/) | 400 | 7 | [PDF](G22/G22.pdf) | [EPUB](G22/G22.epub) | [Lean 4](G22/G22.lean) | [7](G22/axioms.txt) |
 | G23 | Stacks and Moduli | 450 | — | — | — | — | — |
 | G30 | [Lattices and Rigidity](G30/) | 450 | 12 | [PDF](G30/G30.pdf) | [EPUB](G30/G30.epub) | [Lean 4](G30/G30.lean) | [10](G30/axioms.txt) |
 | G31 | Hyperbolic 3-Manifolds | 450 | — | — | — | — | — |
@@ -154,5 +154,5 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | X11 | Combinatorial Hodge Theory | 400 | — | — | — | — | — |
 | X12 | [Quantum Topology](X12/) | 400 | 400 | [PDF](X12/X12.pdf) | [EPUB](X12/X12.epub) | [Lean 4](X12/X12.lean) | [296](X12/axioms.txt) |
 | X13 | [Mathematics and Machine Learning](X13/) | 400 | 400 | [PDF](X13/X13.pdf) | [EPUB](X13/X13.epub) | [Lean 4](X13/X13.lean) | [260](X13/axioms.txt) |
-| X14 | Arithmetic Quantum Chaos | 400 | — | — | — | — | — |
+| X14 | [Arithmetic Quantum Chaos](X14/) | 400 | 6 | [PDF](X14/X14.pdf) | [EPUB](X14/X14.epub) | [Lean 4](X14/X14.lean) | [7](X14/axioms.txt) |
 | X15 | [Vertex Algebras and Moonshine](X15/) | 400 | 12 | [PDF](X15/X15.pdf) | [EPUB](X15/X15.epub) | [Lean 4](X15/X15.lean) | [22](X15/axioms.txt) |

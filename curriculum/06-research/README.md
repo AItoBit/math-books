@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 59 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 61 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -55,7 +55,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | N37 | Pointwise Convergence and Time-Frequency Analysis | 400 | — | — | — | — | — |
 | N38 | Painlevé Equations and Riemann-Hilbert Problems | 400 | — | — | — | — | — |
 | N39 | Rational Approximation | 350 | — | — | — | — | — |
-| N40 | Inverse Problems | 400 | — | — | — | — | — |
+| N40 | [Inverse Problems](N40/) | 400 | 12 | [PDF](N40/N40.pdf) | [EPUB](N40/N40.epub) | [Lean 4](N40/N40.lean) | [22](N40/axioms.txt) |
 | N41 | Holomorphic Dynamics | 400 | — | — | — | — | — |
 | N42 | Smooth Ergodic Theory and Rigidity | 400 | — | — | — | — | — |
 | N43 | [Ergodic Ramsey Theory](N43/) | 400 | 14 | [PDF](N43/N43.pdf) | [EPUB](N43/N43.epub) | [Lean 4](N43/N43.lean) | [25](N43/axioms.txt) |
@@ -98,7 +98,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | T20 | [Arithmetic Statistics](T20/) | 400 | 12 | [PDF](T20/T20.pdf) | [EPUB](T20/T20.epub) | [Lean 4](T20/T20.lean) | [20](T20/axioms.txt) |
 | T21 | Heights and Unlikely Intersections | 400 | — | — | — | — | — |
 | T22 | Transcendence and Periods | 400 | — | — | — | — | — |
-| D10 | [Structural Graph Theory](D10/) | 350 | 12 | [PDF](D10/D10.pdf) | [EPUB](D10/D10.epub) | [Lean 4](D10/D10.lean) | [17](D10/axioms.txt) |
+| D10 | [Structural Graph Theory](D10/) | 400 | 12 | [PDF](D10/D10.pdf) | [EPUB](D10/D10.epub) | [Lean 4](D10/D10.lean) | [17](D10/axioms.txt) |
 | D17 | [Ramsey Theory](D17/) | 350 | 15 | [PDF](D17/D17.pdf) | [EPUB](D17/D17.epub) | [Lean 4](D17/D17.lean) | [21](D17/axioms.txt) |
 | D18 | [Random Graphs](D18/) | 400 | 15 | [PDF](D18/D18.pdf) | [EPUB](D18/D18.epub) | [Lean 4](D18/D18.lean) | [32](D18/axioms.txt) |
 | D19 | [Designs and Decompositions](D19/) | 350 | 18 | [PDF](D19/D19.pdf) | [EPUB](D19/D19.epub) | [Lean 4](D19/D19.lean) | [33](D19/axioms.txt) |
@@ -121,7 +121,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | P18 | [Distribution-Free Inference](P18/) | 350 | 38 | [PDF](P18/P18.pdf) | [EPUB](P18/P18.epub) | [Lean 4](P18/P18.lean) | [43](P18/axioms.txt) |
 | P19 | [Modern Coding Theory](P19/) | 400 | 16 | [PDF](P19/P19.pdf) | [EPUB](P19/P19.epub) | [Lean 4](P19/P19.lean) | [34](P19/axioms.txt) |
 | C16 | Quantum Field Theory | 450 | — | — | — | — | — |
-| C25 | Finite Element Exterior Calculus | 400 | — | — | — | — | — |
+| C25 | [Finite Element Exterior Calculus](C25/) | 400 | 14 | [PDF](C25/C25.pdf) | [EPUB](C25/C25.epub) | [Lean 4](C25/C25.lean) | [27](C25/axioms.txt) |
 | C26 | [Randomized Numerical Linear Algebra](C26/) ([draft](C26/STATUS.md)) | 350 | 350 | [PDF](C26/C26.pdf) | [EPUB](C26/C26.epub) | [Lean 4](C26/C26.lean) | [501](C26/axioms.txt) |
 | C27 | [Uncertainty Quantification](C27/) | 400 | 42 | [PDF](C27/C27.pdf) | [EPUB](C27/C27.epub) | [Lean 4](C27/C27.lean) | [69](C27/axioms.txt) |
 | C28 | [Scientific Machine Learning](C28/) | 400 | 400 | [PDF](C28/C28.pdf) | [EPUB](C28/C28.epub) | [Lean 4](C28/C28.lean) | [180](C28/axioms.txt) |
@@ -134,7 +134,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | C35 | [Model Uncertainty and Rough Volatility](C35/) | 400 | 30 | [PDF](C35/C35.pdf) | [EPUB](C35/C35.epub) | [Lean 4](C35/C35.lean) | [53](C35/axioms.txt) |
 | C36 | Mathematics of Evolution | 400 | — | — | — | — | — |
 | C37 | [Reinforcement Learning](C37/) | 400 | 400 | [PDF](C37/C37.pdf) | [EPUB](C37/C37.epub) | [Lean 4](C37/C37.lean) | [260](C37/axioms.txt) |
-| C38 | [Quantum Computation](C38/) | 400 | 14 | [PDF](C38/C38.pdf) | [EPUB](C38/C38.epub) | [Lean 4](C38/C38.lean) | [31](C38/axioms.txt) |
+| C38 | [Quantum Computation](C38/) | 450 | 14 | [PDF](C38/C38.pdf) | [EPUB](C38/C38.epub) | [Lean 4](C38/C38.lean) | [31](C38/axioms.txt) |
 | C39 | Quantum Many-Body Systems | 450 | — | — | — | — | — |
 | C40 | Black Hole Stability | 450 | — | — | — | — | — |
 | C41 | Mathematics of Materials | 400 | — | — | — | — | — |

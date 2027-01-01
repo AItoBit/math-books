@@ -13,7 +13,7 @@ Two topics have additional, independently written manuscripts. Each topic has on
 - [C26 · Sketches, solvers and spectral estimates](C26-sketches/)
 - [X13 · Learning theory and graph expressivity](X13-learning-theory/)
 
-The catalogue lists 137 subjects in reading order. 47 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
+The catalogue lists 137 subjects in reading order. 48 have English working copies in this directory. PDF page counts are measured from the files. The target column is the planned length. A working copy may be shorter or still undergoing review.
 
 Open the title for its scope and provenance. The Verso column opens the literate Lean source. The check column counts theorems and lemmas checked in that source. A dash indicates that this directory has no corresponding file yet.
 
@@ -94,7 +94,7 @@ Open the title for its scope and provenance. The Verso column opens the literate
 | T15 | Iwasawa Theory | 400 | — | — | — | — | — |
 | T17 | Automorphic L-Functions | 450 | — | — | — | — | — |
 | T18 | The Riemann Zeta Function | 400 | — | — | — | — | — |
-| T19 | The Circle Method | 400 | — | — | — | — | — |
+| T19 | [The Circle Method](T19/) | 400 | 14 | [PDF](T19/T19.pdf) | [EPUB](T19/T19.epub) | [Lean 4](T19/T19.lean) | [31](T19/axioms.txt) |
 | T20 | Arithmetic Statistics | 400 | — | — | — | — | — |
 | T21 | Heights and Unlikely Intersections | 400 | — | — | — | — | — |
 | T22 | Transcendence and Periods | 400 | — | — | — | — | — |

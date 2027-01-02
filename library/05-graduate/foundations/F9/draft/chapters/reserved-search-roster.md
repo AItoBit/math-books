@@ -16,14 +16,7 @@ flowchart TD
   D --> E["Literal search on the same roster"]
 ```
 
-The [literate draft](ReservedSearchRoster.lean) contains 47 compiled declarations for [81 identified obligations](reserved-search-roster.tsv). Sections 16.224 and 16.229 each have a starred exercise, two hints and a worked solution. The replay uses the repository's Lean 4.36.0 and pinned Mathlib. The dependency audit permits only `propext`, `Quot.sound` and `Classical.choice`. The sixteen sections are awaiting print allocation and integration.
-
-```sh
-lake build MathBooks.Forcing
-lake env lean library/05-graduate/foundations/F9/draft/chapters/ReservedSearchRoster.lean
-```
-
-To repeat the dependency audit, append one `#print axioms MathBooks.Forcing.<name>` per distinct declaration in the inventory to a temporary copy. Check that the proof replay and the inventory agree.
+The [canonical literate module](../../../../../../MathBooks/Forcing.lean) contains these arguments. The [master ledger](../obligations.tsv) maps 81 obligations to 47 declarations. The exercises in Sections 16.224 and 16.229 each have a starred problem, two hints and a worked solution. See the [authoring record](../README.md) for proof replay and the [edition review](../../../../../../curriculum/05-graduate/F9-forcing/REVIEW.md) for pagination and format checks.
 
 | Author review | Evidence or open check |
 | --- | --- |
@@ -36,8 +29,8 @@ To repeat the dependency audit, append one `#print axioms MathBooks.Forcing.<nam
 | Lean | The pinned replay and dependency audit cover every declaration in the inventory. No unrestricted admission of an externally selected first range is invoked. |
 | Boundary cases | Blocks with no hit contribute no slot. The proof for a finite input family does not restrict its individual blocks. The two identity outputs are distinct even though the relation is single valued on values. |
 | Editorial | The note specifies which claims are literal tree identities and which are equalities of quotient values. |
-| Visual | The diagram gives the order of the search construction. Inspect and compare all formats after pagination. |
+| Visual | The diagram gives the order of the search construction. The author inspected print samples including the reserved profile, finite admission, and the final output exercise. |
 | Bibliography | Sections 10.59–10.67, 10.94–10.100, 16.108 and 16.202–16.213 supply the set and forcing arguments. The pinned Mathlib pairing lemma `Nat.unpair_left_le` bounds the original index. |
-| Publication | This is an author checkpoint. Independent review, pagination, format parity and integrated CI remain open. |
+| Publication | This is an author checkpoint. Independent review and integrated CI remain open. |
 
-The next source obligation is to find an enumeration admitting first ranges for the desired arbitrary families. The exact ordinal collector, the original choice-dependent output construction and the source-calculus premise still require work. Equality of evaluated output values for a partial function does not identify the literal tree selected by the original constructor.
+The [following block](ordinal-seed-roster.md) produces a countable reading retaining the actual ordinal collector value and admits literal collectors under an explicit presentation hypothesis. It leaves arbitrary first-range admission, the exact chosen output trees, and the source-calculus premise open.

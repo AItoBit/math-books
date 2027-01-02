@@ -1,5 +1,6 @@
 """Typeset the Lean listing using the embedded-font method in algebra_study.py."""
 from pathlib import Path
+import csv
 import struct
 import textwrap
 
@@ -16,6 +17,9 @@ def print_book(path, parts, font_cmap):
     sheets = [[]]
     y = 767
     code_lines = []
+    landmarks = []
+    proof_pages = {}
+    jumps = {}
     def room(height):
         nonlocal y
         if y - height < 55:
@@ -40,6 +44,7 @@ def print_book(path, parts, font_cmap):
                 room(130 + 23*len(lines))
                 if sheets[-1]:
                     y -= 13
+                landmarks.append((para[3:], len(sheets) - 1, y + 24))
                 for title in lines:
                     line("section", title, 23)
                 y -= 5
@@ -59,8 +64,30 @@ def print_book(path, parts, font_cmap):
                     raise ValueError(f"Oversized Lean line: {row}")
                 code_lines.append(row)
                 line("code", row, 11.6)
+                if row.startswith(("theorem ", "lemma ")):
+                    proof_pages[row.split()[1]] = len(sheets) - 1
             y -= 7
         y -= 7
+    # Resolve each entry after pagination so that edits can move the proofs.
+    expected = [l.strip() for _, c in parts for l in c.splitlines() if l.strip()]
+    if expected != [l.strip() for l in code_lines if l.strip()]:
+        raise ValueError("A Lean line did not reach the PDF")
+    with path.with_name("targets.csv").open(encoding="utf-8", newline="") as src:
+        exercises = [r for r in csv.DictReader(src) if r["kind"] == "Exercise"
+                     and r["status"] in {"solution", "partial"}]
+    for i, row in enumerate(exercises):
+        if i % 28 == 0:
+            sheets.append([])
+            y = 752
+            label = "Worked exercise index" if i == 0 else "Worked exercise index (continued)"
+            landmarks.append((label, len(sheets)-1, y + 24))
+            line("section", label, 30)
+            line("text", "Select an entry to open its first proof. Page numbers refer to this edition.", 32)
+        name = row["declarations"].split()[0]
+        dest = proof_pages[name]
+        entry = "Exercise " + row["number"] + ("   (partial)" if row["status"] == "partial" else "")
+        jumps.setdefault(len(sheets)-1, []).append((y, dest))
+        line("index", (entry, name, dest+1), 22)
     chars = sorted(set("".join(code_lines)))
     if len(chars) >= 65535:
         raise ValueError("Too many distinct PDF characters")
@@ -88,7 +115,7 @@ def print_book(path, parts, font_cmap):
     gids = [0] + [glyph(ord(c)) or (glyph(ord("⊥")) if c == "ᗮ" else 0) for c in chars]
     missing = [c for c, gid in zip(chars, gids[1:]) if not gid]
     if missing:
-        print("PDF code font needs alternate glyphs:", missing)
+        raise ValueError(f"PDF code font needs alternate glyphs: {missing}")
     add(stream(b"".join(struct.pack(">H", g) for g in gids)))
     cmap = ["/CIDInit /ProcSet findresource begin 12 dict begin begincmap",
             "/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def",
@@ -116,7 +143,11 @@ def print_book(path, parts, font_cmap):
                 words("STUDY EDITION     /     SELECTED RESULTS", 46, 32, 8, "B", muted),
                 words(str(number), 528, 32, 9, "B", sea)]
         for kind, at, value in sheet:
-            if kind == "code":
+            if kind == "index":
+                entry, name, dest = value
+                cmds.extend([words(entry, 46, at, 10, "B", sea), words(name, 208, at, 10, "R", ink),
+                             words(str(dest), 522, at, 10, "B", muted)])
+            elif kind == "code":
                 encoded = "".join(f"{codes[c]:04X}" for c in value)
                 cmds.append(f"0.94 0.97 0.97 rg 46 {at-3:.2f} 503 11.8 re f")
                 color = sea if value.startswith(("theorem ", "def ", "noncomputable def ")) else ink
@@ -126,10 +157,26 @@ def print_book(path, parts, font_cmap):
                                      "label": (9, "B", sea), "text": (11.8, "R", ink)}[kind]
                 cmds.append(words(value, 46, at, size, face, color))
         content = add(stream("\n".join(cmds).encode("ascii")))
-        page = add(f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] "
+        links = " ".join(
+            f"<< /Type /Annot /Subtype /Link /Rect [45 {at-4} 548 {at+12}] /Border [0 0 0] "
+            f"/Dest [{pages[dest]} 0 R /Fit] >>" for at, dest in jumps.get(number-1, [])
+        )
+        page = add(f"<< /Type /Page /Annots [{links}] /Parent 2 0 R /MediaBox [0 0 595 842] "
                    f"/Resources << /Font << /F1 3 0 R /R {regular} 0 R /B {bold} 0 R >> >> "
                    f"/Contents {content} 0 R >>")
         pages.append(page)
+    root = add("")
+    for index, (title, dest, y) in enumerate(landmarks):
+        label = ("\ufeff" + title).encode("utf-16-be").hex()
+        ref = root + index + 1
+        prev = f"/Prev {ref-1} 0 R " if index else ""
+        nxt = f"/Next {ref+1} 0 R " if index+1 < len(landmarks) else ""
+        add(f"<< /Title <{label}> /Parent {root} 0 R {prev}{nxt}"
+            f"/Dest [{pages[dest]} 0 R /XYZ null {y:.2f} null] >>")
+    objects[root-1] = (f"<< /Type /Outlines /First {root+1} 0 R /Last {root+len(landmarks)} 0 R "
+                       f"/Count {len(landmarks)} >>").encode("ascii")
+    objects[0] = (f"<< /Type /Catalog /Pages 2 0 R /Outlines {root} 0 R >>").encode("ascii")
+    print(f"PDF bookmarks: {len(landmarks)}, indexed exercises: {len(exercises)}")
     print(f"Linear Systems PDF: {len(pages)} pages and {len(code_lines)} code lines")
     objects[1] = (f"<< /Type /Pages /Count {len(pages)} /Kids ["
                   + " ".join(f"{n} 0 R" for n in pages) + "] >>").encode("ascii")

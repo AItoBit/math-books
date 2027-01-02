@@ -292,6 +292,33 @@ def illustration(module, research=False, curriculum=False):
             for i, point in enumerate(points):
                 line([point, points[i-step]], color, 3)
                 dot(point, 8, color)
+    elif module == "S1":
+        # A hundred chart with four complete tens and two extra counters.
+        for row in range(10):
+            for col in range(10):
+                filled = row * 10 + col < 42
+                dot((65 + 30*col, 25 + 30*row), 9 if filled else 6,
+                    FOIL if filled else CREAM, 1 if filled else .45)
+
+    elif module.startswith("study-A"):
+        # A polygon with two families of diagonals for the algebra editions.
+        index = int(module.removeprefix("study-A"))
+        size = index + 4
+        points = [polar(2*pi*i/size - pi/2, 139) for i in range(size)]
+        for i, point in enumerate(points):
+            line([point, points[i-1]], width=2)
+            line([point, points[(i+2) % size]], color=FOIL, opacity=.55)
+            dot(point, 5)
+
+    elif module.startswith("study-T"):
+        # Congruence classes of lattice points, with the zero class in foil.
+        modulus = int(module.removeprefix("study-T")) + 2
+        for row in range(9):
+            for col in range(11):
+                zero = (row + 2*col) % modulus == 0
+                dot((40 + 32*col, 28 + 33*row), 8 if zero else 4,
+                    FOIL if zero else CREAM, 1 if zero else .6)
+
     elif module == "F9":
         # A finite binary tree, with one branch picked out by successive bits.
         def node(depth, i):
@@ -363,6 +390,12 @@ def curriculum_cover(code, title, caption):
     position = sum((i+1)*ord(c) for i, c in enumerate(code))
     return bookplate(title, code.split("-")[0], caption, position,
                      illustration(code, curriculum=True))
+
+
+def study_cover(key, title, motif, caption):
+    """Match the library bookplates while distinguishing editions by their key."""
+    position = sum((i + 1) * ord(c) for i, c in enumerate(key))
+    return bookplate(title, "", caption, position, illustration(motif))
 
 
 def bookplate(title, badge, caption, position, art):

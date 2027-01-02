@@ -22,6 +22,8 @@ section	kind	statement	declarations
 16.180	theorem	The enumerated roster forces every formula of the theory at every condition.	coded_nat_forces_theory
 16.180	proof	Evaluation sends an admissible name assignment to an admissible set assignment.	coded_nat_forces_theory
 16.180	proof	Transport truth supplied by realization to forcing of the theory.	coded_nat_forces_theory
+16.180	converse	Forcing the theory at one condition of the coded roster gives a realization on the original range.	coded_nat_theory_iff
+16.180	proof	Use a name at position zero, the accepting filter, and the computation of the value domain to obtain the reading.	coded_nat_theory_iff
 16.180	theorem	Every realized countable transitive nonempty domain has a child-closed Nat roster with that value domain forcing the theory everywhere.	exists_coded_nat_forces_theory
 16.180	proof	Enumerate the source, transfer along the range equality, and apply the preceding results.	exists_coded_nat_forces_theory
 16.181	lemma	Every root slot of an admitted coded name has the roster guard.	coded_membership_root_guard
@@ -35,3 +37,6 @@ section	kind	statement	declarations
 16.182	proof	Use the finite-ordinal injection to show infinitude and the countable source to choose an enumeration.	coded_nat_power_without_power_closure
 16.182	proof	Transfer internal Power in the ordinal domain to forcing for every condition and admissible assignment.	coded_nat_power_without_power_closure
 16.182	solution	Combine the forcing calculation with the guard obstruction for the power constructor.	coded_nat_power_without_power_closure
+16.183	corollary	A countable transitive realization of the target theory gives a coded roster forcing the whole target and failing literal fixed closure.	coded_nat_fixed_theory_without_fixed_closure
+16.183	proof	Recover the given value domain and force the fixed sentences and schemes at every condition.	coded_nat_fixed_theory_without_fixed_closure
+16.183	counterexample	Literal fixed closure would include the power-constructor closure excluded by the guard test.	coded_nat_fixed_theory_without_fixed_closure

@@ -1,6 +1,6 @@
 # F9 · From a transitive enumeration to a roster of names
 
-Sections 16.176–16.182 extend the countable-reading
+Sections 16.176–16.183 extend the countable-reading
 argument with a construction of names. The recursion
 uses membership among the enumerated values. This makes
 children literal members of the roster, and the
@@ -12,6 +12,7 @@ and acceptance of the guard supply.
 | 16.176–16.178 | Build the roster, compare its evaluations with the original sets, and see what happens when the source omits a member | 6.22, 10.1, 16.162 |
 | 16.179–16.180 | Transfer a realized theory to forcing over the ordinary order on the natural numbers | 10.29, 16.1, 16.148, 16.150 |
 | 16.181–16.182 | Detect failure of literal power closure even when the internal Power formula is forced at every condition | 10.43, 16.123–16.124 |
+| 16.183 | Extend the comparison to all fixed sentences and schemes given a countable transitive realization | 16.24, 16.26 |
 
 ```mermaid
 flowchart TD
@@ -32,8 +33,8 @@ flowchart TD
 ```
 
 The [Lean manuscript](CodedMembershipRoster.lean)
-contains 13 declarations mapped to
-[36 mathematical obligations](coded-membership-roster.tsv).
+contains 15 declarations mapped to
+[41 mathematical obligations](coded-membership-roster.tsv).
 Both exercises have a conceptual hint, a strategy hint and a
 worked solution. The two counts measure different things.
 The inventory was checked for coverage of declaration names and
@@ -68,7 +69,7 @@ Keep both results before scheduling another compilation.
 | Editorial | Checked the section targets and the placement of the four future solution-index entries in a temporary composition with the hull. |
 | Visual | The guard comparison above has a text equivalent in the proof. Artwork, placement and visual inspection in the editions remain open. |
 | Bibliography | The proofs use the book's earlier results and pinned Mathlib's `Data.Set.Countable` and `SetTheory.ZFC.Basic`. The latter supplies the ambient well-foundedness and extensionality, while the former gives the enumeration of a nonempty countable set. |
-| Publication | The temporary composition has 662 sections, 190 exercise destinations and 1,708 inventory entries linked to 1,408 declaration names. It is a static check of structure. No updated edition was rendered or deployed. |
+| Publication | The temporary composition has 663 sections, 190 exercise destinations and 1,713 inventory entries linked to 1,410 declaration names. It is a static check of structure. No updated edition was rendered or deployed. |
 
 ## Reproduce the next checks
 
@@ -90,7 +91,7 @@ and exact listings in the reader, Verso, PDF and EPUB after the code
 and the prose have passed their checks.
 
 The smaller reading in Section 16.175 supplies an input to
-Section 16.180 once its replay has passed. Section 16.181
+Section 16.183 once its replay has passed. Section 16.181
 identifies a specific obstruction for this roster. The
 literal constructor requirements of Section 16.27 still
 need a construction, and producing the source from the

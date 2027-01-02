@@ -248,6 +248,13 @@ transitivity and realization along the range equality,
 then use the first part. The range equality also gives
 the stated value domain, and child closure holds for all
 enumerations.
+
+**Converse.** If the coded roster forces Γ at a fixed
+condition, the range of E realizes Γ. Indeed, the roster
+has a name at position zero and the all-accepting filter
+accepts the specified condition. Section 16.11 gives a
+reading of Γ in the value domain. Section 16.177
+identifies that domain with the range of E.
 -/
 
 theorem coded_nat_forces_theory (E : Nat → ZFSet.{0})
@@ -263,6 +270,25 @@ theorem coded_nat_forces_theory (E : Nat → ZFSet.{0})
       (A := fun _ : Nat => True) (b := b) trivial]
     exact ⟨k, rfl⟩
   exact (coded_nat_forces_iff E tr b p f v hv).mpr (model.2 _ adm f hf)
+
+theorem coded_nat_theory_iff (E : Nat → ZFSet.{0})
+    (tr : TransitiveDomain (Set.range E)) (b p : Nat) (Γ : Set Formula) :
+    ForcesTheory (Set.range (codedMembershipName E b)) p Γ ↔
+      Realizes (Set.range E) Γ := by
+  constructor
+  · intro forced
+    let T := Set.range (codedMembershipName E b)
+    let A : Nat → Prop := fun _ => True
+    have ne : T.Nonempty := ⟨codedMembershipName E b 0, ⟨0, rfl⟩⟩
+    have truth : UniformTruth T A :=
+      full_generic_uniform_truth nat_all_conditions_generic
+        (coded_membership_children E b)
+    have accepted : A p := trivial
+    have reading := realized_at ne forced truth accepted
+    rw [coded_membership_domain E tr (A := A) (b := b) trivial] at reading
+    exact reading
+  · intro model
+    exact coded_nat_forces_theory E tr b model p
 
 theorem exists_coded_nat_forces_theory (M : Domain) {Γ : Set Formula}
     (tr : TransitiveDomain M) (small : M.Countable) (model : Realizes M Γ) :
@@ -393,5 +419,46 @@ theorem coded_nat_power_without_power_closure :
     apply (power_read _ _).mpr
     rw [← rangeEq]
     exact ordinal_successor_domain_powers mem_collected_omega
+
+/-!
+### 16.183  The fixed sentences and schemes without literal closure
+
+Section 16.182 compares Power with its particular name
+constructor. Here the same comparison applies to the
+entire theory of Section 16.26, provided we already have
+a countable transitive realization.
+
+**Corollary.** Let M be a countable transitive domain
+realizing the union of the fixed sentences and both
+schemes. A coded roster with value domain M forces this
+union at every natural-number condition. It fails the
+literal fixed closure required in Section 16.24.
+
+**Proof.** Apply Section 16.180 to the theory in the
+hypothesis. Take the resulting roster with guard zero.
+Its value domain and theory forcing are given by that
+construction. If the roster had fixed closure, the fourth
+component of that closure would give literal power
+closure. Section 16.181 supplies a counterexample at
+condition one.
+
+This implication starts with a realization. A proof
+from a syntactic consistency premise would still need
+to obtain a source that supports the intended argument.
+-/
+
+theorem coded_nat_fixed_theory_without_fixed_closure (M : Domain)
+    (tr : TransitiveDomain M) (small : M.Countable)
+    (model : Realizes M (FixedPart ∪ SchemaPart)) :
+    ∃ E : Nat → ZFSet.{0},
+      valueDomain (fun _ : Nat => True) (Set.range (codedMembershipName E 0)) = M ∧
+      (∀ p : Nat, ForcesTheory (Set.range (codedMembershipName E 0)) p
+        (FixedPart ∪ SchemaPart)) ∧
+      ¬ FixedClosure (codedMembershipName E (0 : Nat)) := by
+  obtain ⟨E, _, _, domainEq, all⟩ := exists_coded_nat_forces_theory M tr small model
+  refine ⟨E, domainEq, all, ?_⟩
+  intro closed
+  obtain ⟨_, _, _, powers, _, _⟩ := closed
+  exact coded_nat_roster_not_power_closed E powers
 
 end MathBooks.Forcing

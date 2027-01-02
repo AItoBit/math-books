@@ -151,7 +151,7 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected, toc_
     setup = r"\begingroup\fontsize{9.0pt}{9.6pt}\selectfont\setlength\parskip{0pt}"
     if source.count(setup) != 2:
         raise ValueError("Check both contents font declarations")
-    source = source.replace(setup, setup + r"\setlength\columnsep{18pt}\begin{multicols}{2}")
+    source = source.replace(setup, setup + r"\setlength\columnsep{18pt}\setlength\multicolsep{0pt}\begin{multicols}{2}\raggedcolumns")
     source = replace_once(source, r'\endgroup\bottomline\topline{CHAPTERS AND EXERCISES}',
                           r'\end{multicols}\endgroup\bottomline\topline{CHAPTERS AND EXERCISES}')
     source = replace_once(source, r'head, *index, r"\endgroup\bottomline"',
@@ -248,7 +248,7 @@ def main():
 
     numbered = re.findall(r"^### (\d+\.\d+[a-z]?)  ", proposed, re.M)
     rank = {label: i for i, label in enumerate(numbered)}
-    for toc_savings, listings in ((4, ()), (2, ()), (4, ("16.158",))):
+    for toc_savings, listings in ((2, ()), (2, ("16.158",))):
         rejected = set()
         accepted = False
         for attempt in range(4):

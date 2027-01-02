@@ -1,4 +1,4 @@
-name: Check native Verso for the reviewed Forcing continuation
+name: Check Forcing in native Verso and replay the finite-input proofs
 
 on:
   push:
@@ -65,8 +65,23 @@ jobs:
         run: |
           lean --version
           lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic Mathlib.Data.Set.Finite.Lemmas Mathlib.Data.Set.Countable
+      - name: Check whether the candidate already passed native Verso
+        id: previous-verso
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/53278819685" --jq .conclusion)
+          if test "$conclusion" = success; then
+            echo "passed=true" >> "$GITHUB_OUTPUT"
+          elif test "$conclusion" = cancelled; then
+            echo "passed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Earlier Verso run has an unexpected conclusion: $conclusion" >&2
+            exit 1
+          fi
       - name: Generate the native Verso review site
         id: verso
+        if: steps.previous-verso.outputs.passed == 'false'
         run: |
           python3 - <<'PY'
           from pathlib import Path
@@ -97,8 +112,60 @@ jobs:
           print("The native Verso listings match the compiled source, reader and EPUB.")
           PY
       - name: Store the native Verso review site
+        if: steps.verso.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: forcing-verso-review
           path: .lake/build/literate-html/
           if-no-files-found: error
+      - name: Replay the finite-input proofs against the candidate module
+        run: |
+          lake build MathBooks.Forcing
+          lake env python3 - <<'PY'
+          from collections import Counter
+          import csv
+          from pathlib import Path
+          import re
+          import subprocess
+          import tempfile
+
+          root = Path("library/05-graduate/foundations/F9/draft/chapters")
+          source = root / "ReflectedPowerFiniteness.lean"
+          text = source.read_text(encoding="utf-8")
+          if re.search(r"\b(sorry|sorryAx|admit|axiom|native_decide)\b", text):
+              raise SystemExit("Unexpected proof placeholder or dependency")
+          marker = re.compile(r"^### (16\.\d+)  ", re.M)
+          names = re.compile(r"^(?:noncomputable )?(?:def|theorem) (\w+)", re.M)
+          sections = marker.split(text)[1:]
+          declared = {section: set(names.findall(block))
+                      for section, block in zip(sections[::2], sections[1::2])}
+          with (root / "reflected-power-finiteness.tsv").open(encoding="utf-8", newline="") as stream:
+              rows = list(csv.DictReader(stream, delimiter="\t"))
+          given = set()
+          for row in rows:
+              refs = set(row["declarations"].split())
+              if not refs or not refs <= declared[row["section"]]:
+                  raise SystemExit(f"Unmatched mathematical obligation {row}")
+              given.update(refs)
+          if given != set(names.findall(text)) or (len(given), len(rows)) != (10, 21):
+              raise SystemExit("Incomplete declaration correspondence")
+          with tempfile.TemporaryDirectory() as work:
+              check = Path(work) / "Replay.lean"
+              check.write_text(text + "\n".join(f"#print axioms MathBooks.Forcing.{n}" for n in sorted(given)) + "\n")
+              replay = subprocess.run(["lean", str(check)], capture_output=True, text=True)
+              if replay.returncode:
+                  raise SystemExit(replay.stdout + replay.stderr)
+              raw = replay.stdout
+          flat = re.sub(r"\[[^\[\]]*\]", lambda m: " ".join(m[0].split()), raw)
+          proof = re.compile(r"'MathBooks.Forcing\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[(.*?)\])")
+          counts = Counter()
+          for line in flat.splitlines():
+              m = proof.fullmatch(line)
+              if not m or set(m[2].split(", ") if m[2] else []) - {"propext", "Classical.choice", "Quot.sound"}:
+                  raise SystemExit(f"Unexpected axiom report {line}")
+              counts[m[1]] += 1
+              print(line)
+          if counts != Counter({name: 1 for name in given}):
+              raise SystemExit("Incomplete axiom audit")
+          print(f"Compiled and audited {len(given)} declarations for {len(rows)} obligations.")
+          PY

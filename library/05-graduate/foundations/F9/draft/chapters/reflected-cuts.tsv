@@ -1,0 +1,29 @@
+section	kind	statement	declarations
+16.72	definition	Direct witness reflection replaces an ambient witness by one from the smaller domain at the same condition.	DirectWitnessReflection
+16.72	definition	Dense witness reflection preserves dense availability after restricting witnesses but retaining the ambient test.	DenseWitnessReflection
+16.72	lemma	Direct witness reflection implies dense witness reflection by keeping the refinement.	dense_reflection_of_direct
+16.73	theorem	For nested domains, dense witness reflection is equivalent to forcing agreement on every admitted assignment.	dense_reflection_iff_forcing_agrees
+16.73	proof	At an existential, transfer using a witness in the smaller domain so the updated assignment remains admitted.	dense_reflection_iff_forcing_agrees
+16.73	proof	Agreement on the existential and then on its body recovers dense availability with ambient tests.	dense_reflection_iff_forcing_agrees
+16.74	corollary	Under dense reflection and child closure the two domains give the same cut tree.	cut_eq_of_dense_reflection
+16.74	proof	The test register receives an admitted child, and pointwise forcing agreement identifies the eligibility tables.	cut_eq_of_dense_reflection
+16.74	example	Dense reflection fails in the smaller gated domain because the quantified cut can change after enlarging it.	reflection_fails_for_gated_domain
+16.75	definition	Use countably branching presentations as the fixed ambient domain.	branchingAmbient
+16.75	construction	If a presented ambient witness exists choose one, and otherwise retain the first input.	chooseReflectedName
+16.75	lemma	The chosen name forces the required body when an ambient witness is available.	chosen_reflected_name_forces
+16.75	construction	The three kinds of encoded request retain an input, cut over the ambient domain, or choose an ambient witness.	AmbientRosterRequest ambientRosterOutput
+16.75	definition	Decode requested seeds and retain the first input at an invalid code.	ambientRosterSeeds
+16.76	lemma	Each encoded ambient request is included in the successor enlargement because it is one of its seeds.	ambient_request_mem
+16.76	construction	Iterate the enlargements of requested seeds and take the ranges of the resulting rounds.	reflectedRounds reflectedRoundRange
+16.76	lemma	Old entries retained at successors yield monotone round ranges.	reflected_round_mono
+16.76	construction	Decode pairs as round-entry addresses and use the round-zero seed at an invalid code.	reflectedRoster
+16.76	lemma	The final roster contains exactly the names appearing at a round.	mem_reflected_roster
+16.76	lemma	The final roster lies inside the fixed countably branching ambient domain.	reflected_subset_ambient
+16.77	lemma	A finite initial segment of the assignment admits a round at least as late as the specified starting round.	reflected_assignment_at
+16.77	proof	Pad outside the formula width and represent the resulting assignment by a finite list of indices.	reflected_assignment_at
+16.78	theorem	The final range reflects individual ambient witnesses at the very same condition.	reflected_roster_direct
+16.78	proof	Transfer ambient tests along free-register agreement, then choose the witness on the coded assignment in the next round.	reflected_roster_direct
+16.79	exercise	Prove closure under children, guarded pairs and union and inclusion of the indexed collectors.	reflected_roster_locally_closed
+16.79	solution	Retain inputs at a common successor and use its local properties to place each requested tree in the final range.	reflected_roster_locally_closed
+16.80	theorem	The reflected roster is closed under its own exact cuts for all formulas and admitted assignments.	reflected_roster_cut_closed
+16.80	proof	Place the ambient cut in a successor and use free-register agreement, child closure and dense reflection to identify it with the requested cut.	reflected_roster_cut_closed

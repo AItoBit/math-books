@@ -1,0 +1,45 @@
+name: Replay the Calculus draft proofs
+
+on:
+  push:
+    branches: [books/n1-calculus]
+    paths:
+      - '.github/workflows/n1-draft-replay.yml'
+      - 'library/04-undergraduate/analysis/N1/draft/proofs/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: n1-draft-replay
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+      - name: Record versions and fetch the pinned imports
+        run: |
+          lake env lean --version
+          python3 -c 'import json; print(next(p["rev"] for p in json.load(open("lake-manifest.json"))["packages"] if p["name"] == "mathlib"))'
+          mapfile -t imports < <(awk '/^import / {print $2}' library/04-undergraduate/analysis/N1/draft/proofs/*.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+      - name: Replay Newton and record axiom dependencies
+        run: |
+          sha256sum library/04-undergraduate/analysis/N1/draft/proofs/NewtonSquareRoot.lean
+          lake env lean library/04-undergraduate/analysis/N1/draft/proofs/NewtonSquareRoot.lean
+      - name: Replay quadrature and record axiom dependencies
+        run: |
+          sha256sum library/04-undergraduate/analysis/N1/draft/proofs/DyadicQuadrature.lean
+          lake env lean library/04-undergraduate/analysis/N1/draft/proofs/DyadicQuadrature.lean
+      - name: Check curriculum folders and indices
+        run: |
+          python3 tools/book_folders.py --check
+          python3 tools/test_curriculum.py

@@ -16,14 +16,7 @@ flowchart TD
   C --> E
 ```
 
-The [literate draft](OrdinalSeedRoster.lean) contains 30 compiled declarations for [53 identified obligations](ordinal-seed-roster.tsv). Sections 16.238 and 16.242 each have a starred exercise, two hints and a worked solution. The replay uses the repository's Lean 4.36.0 and pinned Mathlib. The dependency audit permits only `propext`, `Quot.sound` and `Classical.choice`. The thirteen sections are awaiting print allocation and integration.
-
-```sh
-lake build MathBooks.Forcing
-lake env lean library/05-graduate/foundations/F9/draft/chapters/OrdinalSeedRoster.lean
-```
-
-To repeat the dependency audit, append one `#print axioms MathBooks.Forcing.<name>` per distinct declaration in the inventory to a temporary copy. Check that the proof replay and the inventory agree.
+The [canonical literate module](../../../../../../MathBooks/Forcing.lean) contains these arguments. The [master ledger](../obligations.tsv) maps 53 obligations to 30 declarations. Sections 16.238 and 16.242 each have a starred exercise, two hints and a worked solution. See the [authoring record](../README.md) for proof replay and the [edition review](../../../../../../curriculum/05-graduate/F9-forcing/REVIEW.md) for format checks.
 
 | Author review | Evidence or open check |
 | --- | --- |
@@ -36,8 +29,8 @@ To repeat the dependency audit, append one `#print axioms MathBooks.Forcing.<nam
 | Lean | The pinned replay and dependency audit cover every declaration in the inventory. |
 | Boundary cases | The seed is nonempty for the witness construction. Failed decodings retain an earlier entry. The zero guard reduction preserves actual pre-set slot types. |
 | Editorial | The note distinguishes the seeded ordinal value from the actual check-name presentations and identifies the precise remaining hypotheses. |
-| Visual | The diagram gives the order of the construction. Inspect and compare all formats after pagination. |
+| Visual | The diagram gives the order of the construction. Inspect the printed ordinal arguments, both new exercises and the corresponding anchors in all four formats. |
 | Bibliography | Sections 10.49, 16.53, 16.122, 16.173–16.175 and 16.214–16.225 supply the required arguments. Mathlib supplies well-founded membership on `ZFSet` and the pullback of a well-founded relation. |
-| Publication | This is an author checkpoint. Independent review, pagination, format parity and integrated CI remain open. |
+| Publication | This is an author checkpoint. Independent review and the full exact-head CI remain open. |
 
-Next, verify countable branching for the representatives actually used by the finite ordinal check names, or prove countable support for their distinct descendants and extend the stage operations to that support condition. Establish first-range admission for the desired arbitrary families, handle the original literal output construction, and address the premise connecting the specified source calculus to a reading. The seed-preserving theorem already supplies the ordinal value in the displayed theory's countable transitive reading.
+The [following block](supported-name-closure.md) shows that the literal collector has countable support exactly when its actual children do. It proves preservation by the principal local constructors and builds a single admitted support for the collector family under that hypothesis. Establishing support for the actual check-name inputs, exact first-range admission and the relationship between the source calculus and a suitable reading remains open.

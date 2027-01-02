@@ -1917,3 +1917,56 @@ section	kind	statement	declarations
 16.229	proof	Prove that each constant witness forces identity at every eligible slot by the equality of evaluated sets.	nat_identity_output_distinct_choices
 16.229	proof	At the explicit slot with condition zero the first tree has a subname different from every child of the second.	nat_identity_output_distinct_choices
 16.229	proof	The identity relation is single valued, so the two evaluated outputs agree.	nat_identity_output_distinct_choices
+16.230	theorem	The collapse of a pulled-back membership relation fixes values in any covered transitive seed.	collapse_fixes_transitive_seed
+16.230	proof	Induct along pulled-back membership, using transitivity to apply the hypothesis to each predecessor.	collapse_fixes_transitive_seed
+16.230	proof	In reverse, seed coverage supplies a coded predecessor for every ambient member.	collapse_fixes_transitive_seed
+16.231	theorem	A countable transitive nonempty seed inside an ambient reading is retained in a countable transitive reading.	source_hull_keeps_transitive_reading_seed
+16.231	proof	Enumerate the seed and reflect the theory to the hull, using first indices for the collapse.	source_hull_keeps_transitive_reading_seed
+16.231	proof	Extensionality of the hull and injectivity of the coded values give extensionality of the pulled-back relation.	source_hull_keeps_transitive_reading_seed
+16.231	proof	The transitive seed stays pointwise fixed when its hull collapses.	source_hull_keeps_transitive_reading_seed
+16.232	definition	The ordinal seed contains the actual finite ordinals and their collector value.	ordinalReadingSeed
+16.232	lemma	This seed is transitive because every member of its collector is finite.	ordinal_reading_seed_transitive
+16.232	corollary	The displayed theory has a countable transitive reading containing the collector value and all finite ordinals.	book_reading_contains_ordinals
+16.232	proof	Count the finite ordinal range with one additional value and apply the seed-preserving hull theorem.	book_reading_contains_ordinals
+16.233	lemma	At any natural-number guard the literal collector evaluates to the same seeded set.	nat_collect_ord_value
+16.233	proof	The two values are identified by their finite ordinal membership tests.	nat_collect_ord_value
+16.234	lemma	Every reserved request preserves value admission for an arbitrary presented input list under the source hypotheses.	reserved_request_value_inside
+16.234	proof	Child, pair, union and trim preserve admission by their separate ambient calculations.	reserved_request_value_inside
+16.234	proof	The fixed profile has the same source range for Power, and its first-range admission handles search.	reserved_request_value_inside
+16.235	definition	Interleave the coded seeds at even indices and the extra presented seeds at odd indices.	interleavedSeed
+16.235	lemma	A doubled index reads its coded basis seed.	interleaved_seed_even
+16.235	lemma	A doubled index plus one reads its extra seed.	interleaved_seed_odd
+16.235	construction	Use the interleaved seeds at stage zero and the reserved requests at later stages.	interleavedStage
+16.235	lemma	A well-formed encoded request is realized at the next stage.	interleaved_stage_request
+16.235	lemma	Retention positions every prior entry at each later stage.	interleaved_stage_keeps
+16.235	theorem	All stages preserve admission when the extra seed values lie in the source range.	interleaved_stage_admitted
+16.235	proof	The two seed parities give the base case and the request theorem gives the successor step.	interleaved_stage_admitted
+16.236	definition	The final roster uses the reserved admission rule on the interleaved stages.	interleavedRoster
+16.236	lemma	The final value domain is exactly the source range.	interleaved_roster_domain
+16.236	lemma	Every final roster tree appears at some stage.	interleaved_roster_has_stage
+16.236	proof	Fallback basis names occur at even indices of stage zero.	interleaved_roster_has_stage
+16.236	lemma	Every extra seed with admitted value is present literally.	interleaved_roster_contains_extra
+16.236	lemma	Every successor request under the value hypotheses appears literally.	interleaved_request_present
+16.237	theorem	Child, pair and union closure hold for the same interleaved roster.	interleaved_roster_local_closures
+16.237	proof	A child comes from the optional slot code and pairing retains both inputs to one common stage.	interleaved_roster_local_closures
+16.237	theorem	Power, search and trim closure hold for that roster.	interleaved_roster_template_closures
+16.237	proof	Literal Power reads the fixed profile and search reads the fixed first-occurrence names.	interleaved_roster_template_closures
+16.237	proof	Use the source index of the second input as the payload of the trim operation scheduled after the common input stage.	interleaved_roster_template_closures
+16.238	exercise	Under the stated value, presentation and Separation hypotheses obtain FixedClosure and literal cuts on one exact roster.	interleaved_literal_collectors_fixed_closure
+16.238	solution	Use the literal collectors as extra seeds, retain all other closures and transport Separation for cuts.	interleaved_literal_collectors_fixed_closure
+16.238	proof	The admitted extra trees are the specified collectors at every guard.	interleaved_literal_collectors_fixed_closure
+16.239	lemma	Changing the guard of a constant tree preserves and reflects countable branching.	constant_tree_branching_iff
+16.239	proof	Induct on the shared pre-set and transfer countability at the unchanged root and each child.	constant_tree_branching_iff
+16.239	corollary	Literal collector branching is equivalent to branching for its actual finite ordinal check children.	literal_collector_branching_iff
+16.239	corollary	The checks at guard zero suffice for literal collector branching at every guard.	literal_collectors_branching_iff_at_zero
+16.240	definition	Countable name support means membership in a countable child-closed family.	HasCountableNameSupport
+16.240	lemma	Inserting a parent whose children were already in a child-closed family preserves child closure.	closed_names_insert_parent
+16.240	theorem	A countably branching tree has a countable child-closed support.	countably_branching_has_name_support
+16.240	proof	Take the countable union of closed child supports and add the root.	countably_branching_has_name_support
+16.241	lemma	A countable support gives a sequence hitting every literal child, with the parent as fallback.	child_requests_from_countable_support
+16.241	proof	Enumerate a nonempty closed support and retain a listed name exactly when it is a direct child.	child_requests_from_countable_support
+16.241	proof	Every actual child has an index in the support because the support is child-closed.	child_requests_from_countable_support
+16.242	exercise	Find a countably supported name with uncountable slots and compare it with a one-slot tree.	repeated_leaf_has_name_support
+16.242	solution	The repeated-leaf tree and the leaf form a child-closed support.	repeated_leaf_has_name_support
+16.242	proof	Uncountability of binary branches rules out countable branching at the repeated-leaf root.	repeated_leaf_has_name_support
+16.242	proof	The value agrees with the one-slot gate because repetition gives the same evaluated membership test.	repeated_leaf_has_name_support

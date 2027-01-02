@@ -1,6 +1,6 @@
-# Forcing · Review through Section 16.229
+# Forcing · Review through Section 16.242
 
-This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 510 rendered pages against the 510-page target. Its 710 numbered sections run from pages 8 to 505. Pages 506–509 hold the guides and indexes. Page 510 records conventions, reading routes and references.
+This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 510 rendered pages against the 510-page target. Its 723 numbered sections run from pages 8 to 505. Pages 506–509 hold the guides and indexes. Page 510 records conventions, reading routes and references.
 
 ## What the counts mean
 
@@ -23,10 +23,10 @@ The [ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) 
 | 13. Closed forcing | 63 | 63 | 50 | 9 |
 | 14. Products and iterations | 76 | 76 | 63 | 11 |
 | 15. Boolean completions | 69 | 69 | 58 | 9 |
-| 16. Relative consistency | 877 | 877 | 540 | 60 |
-| Total | 1918 | 1918 | 1523 | 199 |
+| 16. Relative consistency | 930 | 930 | 570 | 62 |
+| Total | 1971 | 1971 | 1553 | 201 |
 
-The mapping covers 1918/1918 (100%) of the tasks currently identified. This measures traceability only. For example, 10.93 has three ledger rows for one declaration, while the combined search assignment and test in 10.98 refer to several declarations. The draft has 1065 theorem declarations and 458 definitions, abbreviations or inductive types. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a small transitive ground model, internal definability of the forcing relation or the preservation of all axioms by a generic extension.
+The mapping covers 1971/1971 (100%) of the tasks currently identified. This measures traceability only. For example, 10.93 has three ledger rows for one declaration, while the combined search assignment and test in 10.98 refer to several declarations. The draft has 1090 theorem declarations and 463 definitions, abbreviations or inductive types. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a small transitive ground model, internal definability of the forcing relation or the preservation of all axioms by a generic extension.
 
 ## Inventory by obligation type
 
@@ -40,29 +40,29 @@ These are entries in the ledger. The solutions, exercises and mathematical state
 | bound | 3 |
 | boundary | 18 |
 | calculation | 40 |
-| construction | 54 |
+| construction | 55 |
 | converse | 8 |
-| corollary | 76 |
+| corollary | 79 |
 | counterexample | 44 |
-| definition | 308 |
+| definition | 312 |
 | edge-case | 2 |
 | equation | 1 |
 | equivalence | 1 |
 | example | 41 |
-| exercise | 205 |
+| exercise | 207 |
 | existence | 4 |
 | inclusion | 4 |
-| lemma | 309 |
-| proof | 251 |
+| lemma | 323 |
+| proof | 272 |
 | proposition | 70 |
 | quantifiers | 1 |
-| solution | 255 |
+| solution | 257 |
 | specialization | 1 |
 | substitution | 2 |
-| theorem | 212 |
-| Total | 1918 |
+| theorem | 218 |
+| Total | 1971 |
 
-The dependency report has 462 declarations with no axioms. The remaining reports use only `Classical.choice` (668), `propext` (992), and `Quot.sound` (947). The counts per axiom overlap. The corpus-wide correspondence between English proof methods and Lean is still under review.
+The dependency report has 465 declarations with no axioms. The remaining reports use only `Classical.choice` (692), `propext` (1016), and `Quot.sound` (974). The counts per axiom overlap. The corpus-wide correspondence between English proof methods and Lean is still under review.
 
 ## Twelve review passes
 
@@ -72,7 +72,7 @@ The dependency report has 462 declarations with no axioms. The remaining reports
 | Logical architecture | The proof of the coordinate test uses a completion on either tail, before splitting is introduced. Genericity in 2.10 uses 2.6. Reconstruction uses the length hypotheses only from 3.2 onward. The [dependency plan](STATUS.md) identifies later prerequisites. |
 | Pedagogy | The opening two-bit window recurs in 1.4 and 2.2. The diagonal example in 4.12 separates allowed sequences from outside sequences. Further exercises on this distinction are needed before the treatment of models. |
 | Proof quality | Section 2.5 checks both possible temporal orders. Section 3.10 transfers an imported ideal theorem. Section 4.8 also gives a direct indexed transfer under the stronger all-dense hypothesis. The two routes have different hypotheses. |
-| Exercises | All 199 questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
+| Exercises | All 201 questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
 | Solutions | The comparability problem can be solved by comparing lengths. In 2.2 distinct prefixes give the two hits. In 4.9 use the reversed order, where a successor is stronger. Section 4.10 supplies the final obstruction. Solutions are inline, with explicit links from each problem in the reader, PDF and EPUB. An independent solve-through is outstanding. |
 | Lean | The driver queries dependencies for every recorded declaration. An unused preorder assumption in the roster proof was removed by giving the interpretation its own unconstrained type. Verify the pinned imports and each dependency list with the commands below. The source follows the repository’s literate file convention, which can produce a module-system advisory for the Mathlib import. |
 | Counterexamples | Section 2.3 exhibits loss of a hit after padding. Section 3.4 deletes the empty list but retains both unboundedness and directedness. Section 3.5 retains weakening but loses unboundedness. Sections 4.9–4.10 show why coverage alone fails for the reverse implication. |
@@ -452,9 +452,13 @@ The [block review](../../../library/05-graduate/foundations/F9/draft/chapters/pa
 
 The [block review](../../../library/05-graduate/foundations/F9/draft/chapters/reserved-search-roster.md) records twelve author checks. The integrated ledger identifies 81 obligations linked to 47 declarations. The proofs reserve an earlier even occurrence for each odd proposal, use finite-image containment only for finite inputs, and keep the first-range admission hypothesis visible in the general literal closure theorem. The output example checks two admissible witness assignments and distinguishes the actual subnames before comparing set values. The author inspected rendered pages 7, 495–497, 500, 502, 505 and 509. Dense listings flow from the left column to the right column in print and use the same source as the digital listings. Independent review remains open.
 
+## Author review of Sections 16.230–16.242
+
+The [block review](../../../library/05-graduate/foundations/F9/draft/chapters/ordinal-seed-roster.md) records twelve author checks. The integrated ledger identifies 53 obligations linked to 30 declarations. The collapse proof needs the transitive seed to identify the predecessor set of each seeded point. The ordinal application separates the evaluated collector from its exact presentations. The repeated-slot example tests that distinction directly. PDF, EPUB, the web reader and native Verso were compared against the compiled source. The author inspected the rendered contents, the new proof and exercise pages 497–505 and the solution index. Four proof continuations begin on odd-numbered pages after repagination. Independent review remains open.
+
 ## Finding an argument
 
-Open **Results, examples and worked solutions** in the [reader](index.html#results). Search a phrase or a Lean identifier and select a category. Each record links to the corresponding argument. Its axiom list is the union of the dependencies of its declarations. Filtering by exercise gives 186 problems. The solution category indexes individual steps, including the continuation of 4.9 in 4.10. Several exercises have more than one such step. Some worked counterexamples are indexed as counterexamples.
+Open **Results, examples and worked solutions** in the [reader](index.html#results). Search a phrase or a Lean identifier and select a category. Each record links to the corresponding argument. Its axiom list is the union of the dependencies of its declarations. The exercise filter returns 207 ledger entries, which include unnumbered prompts. The solution category indexes individual steps, including the continuation of 4.9 in 4.10. Several exercises have more than one such step. Some worked counterexamples are indexed as counterexamples.
 
 Tested the local reader in Chromium at 390 and 1270 CSS pixels. Checked the identifier, kind, anchor, statement, declarations and dependencies of every entry. Verified the exercise and counterexample filters, a query with no results and a jump from the theorem search for `supply_of_atoms` to Section 16.28. This is a local browser test. The public reader still needs testing after deployment.
 
@@ -479,15 +483,15 @@ These provisional author scores cover the working manuscript. Independent review
 
 ## Reproduction and next step
 
-From the repository root, install the versions in [the authoring record](../../../library/05-graduate/foundations/F9/draft/README.md) and make the pinned Mathlib cache available. Set EPUBCHECK_JAR to the path of EPUBCheck 5.4.0.
+From the repository root, install the versions in [the authoring record](../../../library/05-graduate/foundations/F9/draft/README.md) and make the pinned Mathlib cache available. Set EPUBCHECK_JAR to the validator jar. This checkpoint used EPUBCheck 5.3.0.
 
 ```sh
 lake exe cache get Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
 lake build MathBooks.Forcing
 lake env lean library/05-graduate/foundations/F9/draft/proofs/Audit.lean
-python3 library/05-graduate/foundations/F9/draft/print/build.py
+python3 library/05-graduate/foundations/F9/draft/print/build.py --tex-engine xelatex
 python3 library/05-graduate/foundations/F9/draft/print/build.py --check
-java -jar "$EPUBCHECK_JAR" curriculum/05-graduate/F9-forcing/Forcing.epub
+java -jar "$EPUBCHECK_JAR" --failonwarnings curriculum/05-graduate/F9-forcing/Forcing.epub
 python3 tools/book_folders.py --check
 python3 tools/test_curriculum.py
 python3 tools/test_school_editions.py
@@ -495,4 +499,4 @@ python3 tools/test_research_reader.py
 python3 tools/build.py
 ```
 
-Check whether any proposed common closure construction preserves previously tested parameter rows when the enumeration changes. Repeat the argument in 16.26u with empty blocks, then explain the obstruction in 16.26x. Check the completeness of the prose inventory and the entire exercise set independently. The 510-page print allocation is filled. Further revisions should replace or refine material within that budget.
+Check whether any proposed common closure construction preserves previously tested parameter rows when the enumeration changes. Repeat the argument in 16.26u with empty blocks, then explain the obstruction in 16.26x. Check the completeness of the prose inventory and the entire exercise set independently. The 510-page print allocation is filled. Preserve the 510-page budget when incorporating the separately verified support block. The independent LaTeX replay matched the stored PDF except for the PDF trailer identifier.

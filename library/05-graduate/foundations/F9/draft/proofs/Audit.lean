@@ -1412,3 +1412,11 @@ open MathBooks.Forcing
 #print axioms MathBooks.Forcing.coded_nat_roster_not_power_closed
 #print axioms MathBooks.Forcing.coded_nat_power_without_power_closure
 #print axioms MathBooks.Forcing.coded_nat_fixed_theory_without_fixed_closure
+#print axioms MathBooks.Forcing.coded_membership_missing_pair_guard
+#print axioms MathBooks.Forcing.coded_nat_roster_not_pair_closed
+#print axioms MathBooks.Forcing.fixed_theory_forced_without_pair_or_power_closure
+#print axioms MathBooks.Forcing.selfMembershipSentence
+#print axioms MathBooks.Forcing.assumptionRules
+#print axioms MathBooks.Forcing.assumption_rules_sound
+#print axioms MathBooks.Forcing.self_membership_sentence_false
+#print axioms MathBooks.Forcing.assumption_consistent_without_reading

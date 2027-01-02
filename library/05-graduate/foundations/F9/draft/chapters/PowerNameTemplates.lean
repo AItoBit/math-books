@@ -705,4 +705,157 @@ theorem book_theory_has_power_closed_roster :
     power_template_roster_children E eTr eInter ePower, exactRoster.2,
     fun _ ht _ hs => power_template_roster_trim E eTr eInter ePower ht hs⟩
 
+/-!
+### 16.199  Read any formula at a prescribed natural-number condition
+
+The argument of Section 16.179 also works when the
+family comes from a different construction. Its
+relevant hypothesis is closure under children.
+
+**Lemma.** In a child-closed family of natural-number
+names, forcing at any given condition of an admissible
+assignment agrees with truth in the value domain of
+the all-accepting filter.
+
+**Proof.** Section 16.148 supplies uniform truth with
+the all-accepting filter. The forward implication uses
+the given condition. For the reverse implication the
+filter gives a forcing condition. Persistence gives
+forcing at zero, and this one condition witnesses
+density below every prescribed condition. Apply
+formula closure.
+-/
+
+theorem nat_roster_forcing_read (T : Set (NameTree Nat)) (closed : ClosedNames T)
+    (f : Formula) (v : Nat → NameTree Nat) (hv : OnDomain T v) (p : Nat) :
+    forcesFormula T f v p ↔
+      evaluateFormula (valueDomain (fun _ : Nat => True) T) f
+        (value (fun _ : Nat => True) ∘ v) := by
+  let A : Nat → Prop := fun _ => True
+  have truth : UniformTruth T A :=
+    full_generic_uniform_truth nat_all_conditions_generic closed
+  have read := truth f v hv
+  change (∃ q : Nat, True ∧ forcesFormula T f v q) ↔
+    evaluateFormula (valueDomain A T) f (value A ∘ v) at read
+  constructor
+  · intro yes
+    exact read.mp ⟨p, trivial, yes⟩
+  · intro yes
+    obtain ⟨q, _, force⟩ := read.mpr yes
+    have zero := formula_persistent T f v force (Nat.zero_le q)
+    exact formula_closure T f v p fun r _ => ⟨0, zero, Nat.zero_le r⟩
+
+/-!
+### 16.200  The separation witness supplies the literal cut
+
+**Theorem.** Suppose a family of natural-number names
+is child closed and contains every literal trim of
+two admitted names. If its all-accepting value domain
+satisfies Separation, the family contains every literal
+cut for a formula and an admissible assignment.
+
+**Proof.** Fix the input t and take a separation witness
+y for its value, using the evaluated assignment. Choose
+an admitted name for y. At each old slot the child
+value belongs to the domain and to the value of t.
+On this child the separation witness says exactly that
+the updated assignment satisfies the test formula.
+Section 16.199 replaces this truth assertion by the
+forcing test at any proposed new guard. Updating a
+name and then evaluating gives the same set assignment
+as evaluating and then updating, by Section 9.4.
+
+Thus the literal cut and the trim at the name for y
+use the same test at every slot and every proposed
+guard. The template of Section 16.189 identifies the
+literal trees. The trim belongs to the family.
+-/
+
+theorem nat_cut_closed_of_trim_and_separation (T : Set (NameTree Nat))
+    (closed : ClosedNames T)
+    (trims : ∀ t ∈ T, ∀ s ∈ T, trimTree T t s ∈ T)
+    (separation : SeparationScheme (valueDomain (fun _ : Nat => True) T)) :
+    CutClosed T := by
+  let A : Nat → Prop := fun _ => True
+  intro f i v hv t ht
+  have adm : ParametersIn (valueDomain A T) (value A ∘ v) :=
+    fun k => ⟨v k, hv k, rfl⟩
+  have input : value A t ∈ valueDomain A T := ⟨t, ht, rfl⟩
+  obtain ⟨y, hy, spec⟩ := separation f i (value A ∘ v) adm _ input
+  obtain ⟨s, hs, rfl⟩ := hy
+  have tests :
+      (fun (j : slots t) (q : Nat) =>
+        forcesFormula T f (assign v i (childAt t j)) q) =
+      (fun j _ => value A (childAt t j) ∈ value A s) := by
+    funext j q
+    apply propext
+    have child := closed t ht j
+    have admitted : value A (childAt t j) ∈ valueDomain A T := ⟨_, child, rfl⟩
+    have member : value A (childAt t j) ∈ value A t :=
+      (value_mem A t _).mpr ⟨j, trivial, rfl⟩
+    have read := nat_roster_forcing_read T closed f (assign v i (childAt t j))
+      (assign_domain hv i child) q
+    change forcesFormula T f (assign v i (childAt t j)) q ↔
+      evaluateFormula (valueDomain A T) f (value A ∘ assign v i (childAt t j)) at read
+    rw [value_assign] at read
+    have criterion := spec _ admitted
+    exact read.trans ⟨fun h => criterion.mpr ⟨member, h⟩, fun h => (criterion.mp h).2⟩
+  have eq : cutTree T t i f v = semanticTrimNat t (value A s) :=
+    congrArg (testTrimNat t) tests
+  rw [eq, ← nat_trim_presentation T t s]
+  exact trims t ht s hs
+
+/-!
+### 16.201  Exercise. Obtain two global closures on a single roster
+
+**Problem.** Prove that the book's displayed theory has
+a countable transitive realization and a roster with
+exactly that value domain, closed under children, all
+literal power constructions and all literal cuts.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** Use the same roster for both
+constructions. Its trim closure can be applied to a
+witness chosen inside the already fixed value domain.
+
+**Strategy.** Read Separation from the displayed
+scheme at an arbitrary admissible assignment. Transfer
+it to the value domain by the exact equality of
+domains. Invoke Section 16.200.
+
+**Solution.** Section 16.198 supplies the countable
+transitive realization and its roster with literal
+children, trims and Power. The displayed theory has
+the separation sentence for each formula and the
+fresh pair of indices. Evaluate that sentence at
+the chosen admissible assignment. Section 10.34
+converts this evaluation to the required separation
+property. It holds in precisely the roster's value
+domain. Section 16.200 then supplies literal cuts
+there, leaving the previous Power closure intact.
+The full closure premise of Section 16.27 still
+includes other constructions.
+-/
+
+theorem separation_from_displayed_theory {M : Domain}
+    (model : Realizes M (FixedPart ∪ SchemaPart)) : SeparationScheme M := by
+  intro f i a adm
+  have declared : separationF i (firstFresh f i) (firstFresh f i + 1) f ∈
+      FixedPart ∪ SchemaPart := Or.inr (Or.inl ⟨i, f, rfl⟩)
+  exact (separation_read M a (fresh_pair f i)).mp (model.2 a adm _ declared)
+
+theorem book_theory_has_power_and_cut_closed_roster :
+    ∃ (M : Domain) (L : Nat → NameTree Nat),
+      M.Countable ∧ TransitiveDomain M ∧ Realizes M (FixedPart ∪ SchemaPart) ∧
+      valueDomain (fun _ : Nat => True) (Set.range L) = M ∧
+      ClosedNames (Set.range L) ∧ PowerClosed L ∧ CutClosed (Set.range L) := by
+  obtain ⟨M, L, small, tr, model, domain, closed, powers, trims⟩ :=
+    book_theory_has_power_closed_roster
+  have separation : SeparationScheme (valueDomain (fun _ : Nat => True) (Set.range L)) := by
+    rw [domain]
+    exact separation_from_displayed_theory model
+  exact ⟨M, L, small, tr, model, domain, closed, powers,
+    nat_cut_closed_of_trim_and_separation _ closed trims separation⟩
+
 end MathBooks.Forcing

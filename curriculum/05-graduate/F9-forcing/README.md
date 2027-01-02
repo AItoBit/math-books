@@ -25,9 +25,11 @@ These sixteen chapters lead from finite binary strings to the forcing theorem, C
 
 Sections 16.167–16.175 build a witness hull, recover a countable transitive reading by collapse, and apply it to the displayed theory. Sections 16.176–16.183 construct a child-closed name roster and describe its exact value domain. Over the ordinary natural-number order, every condition forces exactly what that domain satisfies. The examples distinguish this semantic result from literal closure under the power-name constructor.
 
+Sections 16.184–16.187 exhibit a roster that forces the displayed theory but fails literal pair and power closure, and give a sound assumption calculus in which a consistent theory has no ambient reading. The examples specify exactly which reverse implications are unavailable.
+
 The [searchable mathematical index](index.html#results) connects each inventoried claim to its argument, declaration names and axiom dependencies. Choose Exercise to find complete worked problems.
 
-Pages 506–509 give the reading guides, subject index and directory of all 190 worked solutions. Page 510 collects notation and sources.
+Pages 506–509 give the reading guides, subject index and directory of all 192 worked solutions. Page 510 collects notation and sources.
 
 The [authoring directory](../../../library/05-graduate/foundations/F9/draft/) gives build instructions. The bounded interpretation in Chapter 5 and the calculations in Chapters 6–10 take place in the external universe. The fixed-condition criteria require a closed collection of names with enough generic filters. Section 9.14 uses formula-specific preparation. The simultaneous construction in Section 9.37 assumes an externally indexed closed family with a default index and encodings of both index and condition types. Section 16.27 leaves the construction of a family satisfying all the closure conditions open. No unrestricted preservation or consistency theorem for ZFC is claimed. Deployment follows integration into the main branch.
 

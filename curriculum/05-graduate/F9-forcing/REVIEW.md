@@ -1,6 +1,6 @@
-# Forcing · Review through Section 16.183
+# Forcing · Review through Section 16.187
 
-This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 510 rendered pages against the 510-page target. Its 663 numbered sections run from pages 8 to 505. Pages 506–509 hold the guides and indexes. Page 510 records conventions, reading routes and references.
+This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 510 rendered pages against the 510-page target. Its 667 numbered sections run from pages 8 to 505. Pages 506–509 hold the guides and indexes. Page 510 records conventions, reading routes and references.
 
 ## What the counts mean
 
@@ -23,10 +23,10 @@ The [ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) 
 | 13. Closed forcing | 63 | 63 | 50 | 9 |
 | 14. Products and iterations | 76 | 76 | 63 | 11 |
 | 15. Boolean completions | 69 | 69 | 58 | 9 |
-| 16. Relative consistency | 672 | 672 | 427 | 51 |
-| Total | 1713 | 1713 | 1410 | 190 |
+| 16. Relative consistency | 690 | 690 | 435 | 53 |
+| Total | 1731 | 1731 | 1418 | 192 |
 
-The mapping covers 1713/1713 (100%) of the tasks currently identified. This measures traceability only. For example, 10.93 has three ledger rows for one declaration, while the combined search assignment and test in 10.98 refer to several declarations. The draft has 978 theorem declarations and 432 definitions, abbreviations or inductive types. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a small transitive ground model, internal definability of the forcing relation or the preservation of all axioms by a generic extension.
+The mapping covers 1731/1731 (100%) of the tasks currently identified. This measures traceability only. For example, 10.93 has three ledger rows for one declaration, while the combined search assignment and test in 10.98 refer to several declarations. The draft has 984 theorem declarations and 434 definitions, abbreviations or inductive types. The ledger may still omit implicit claims. The full-volume denominator and the fraction independently reviewed remain undetermined. In particular there is no assertion here about the existence of a small transitive ground model, internal definability of the forcing relation or the preservation of all axioms by a generic extension.
 
 ## Inventory by obligation type
 
@@ -39,30 +39,30 @@ These are entries in the ledger. The solutions, exercises and mathematical state
 | application | 1 |
 | bound | 3 |
 | boundary | 13 |
-| calculation | 36 |
+| calculation | 38 |
 | construction | 50 |
 | converse | 7 |
-| corollary | 70 |
+| corollary | 71 |
 | counterexample | 44 |
-| definition | 287 |
+| definition | 289 |
 | edge-case | 2 |
 | equation | 1 |
 | equivalence | 1 |
 | example | 41 |
-| exercise | 196 |
+| exercise | 198 |
 | existence | 4 |
 | inclusion | 4 |
-| lemma | 262 |
-| proof | 171 |
+| lemma | 265 |
+| proof | 177 |
 | proposition | 70 |
 | quantifiers | 1 |
-| solution | 246 |
+| solution | 248 |
 | specialization | 1 |
 | substitution | 2 |
 | theorem | 193 |
-| Total | 1713 |
+| Total | 1731 |
 
-The dependency report has 453 declarations with no axioms. The remaining reports use only `Classical.choice` (587), `propext` (888), `Quot.sound` (843).choice` (558), `propext` (850), `Quot.sound` (805). The counts per axiom overlap. The corpus-wide correspondence between English proof methods and Lean is still under review.
+The dependency report has 455 declarations with no axioms. The remaining reports use only `Classical.choice` (588), `propext` (894), `Quot.sound` (849).choice` (587), `propext` (888), `Quot.sound` (843).choice` (558), `propext` (850), `Quot.sound` (805). The counts per axiom overlap. The corpus-wide correspondence between English proof methods and Lean is still under review.
 
 ## Twelve review passes
 
@@ -72,7 +72,7 @@ The dependency report has 453 declarations with no axioms. The remaining reports
 | Logical architecture | The proof of the coordinate test uses a completion on either tail, before splitting is introduced. Genericity in 2.10 uses 2.6. Reconstruction uses the length hypotheses only from 3.2 onward. The [dependency plan](STATUS.md) identifies later prerequisites. |
 | Pedagogy | The opening two-bit window recurs in 1.4 and 2.2. The diagonal example in 4.12 separates allowed sequences from outside sequences. Further exercises on this distinction are needed before the treatment of models. |
 | Proof quality | Section 2.5 checks both possible temporal orders. Section 3.10 transfers an imported ideal theorem. Section 4.8 also gives a direct indexed transfer under the stronger all-dense hypothesis. The two routes have different hypotheses. |
-| Exercises | All 190 questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
+| Exercises | All 192 questions have difficulty ratings, a conceptual hint and a strategy. Questions range from two to five stars. The sixth level remains open. |
 | Solutions | The comparability problem can be solved by comparing lengths. In 2.2 distinct prefixes give the two hits. In 4.9 use the reversed order, where a successor is stronger. Section 4.10 supplies the final obstruction. Solutions are inline, with explicit links from each problem in the reader, PDF and EPUB. An independent solve-through is outstanding. |
 | Lean | The driver queries dependencies for every recorded declaration. An unused preorder assumption in the roster proof was removed by giving the interpretation its own unconstrained type. Verify the pinned imports and each dependency list with the commands below. The source follows the repository’s literate file convention, which can produce a module-system advisory for the Mathlib import. |
 | Counterexamples | Section 2.3 exhibits loss of a hit after padding. Section 3.4 deletes the empty list but retains both unboundedness and directedness. Section 3.5 retains weakening but loses unboundedness. Sections 4.9–4.10 show why coverage alone fails for the reverse implication. |
@@ -422,6 +422,23 @@ The [block review](../../../library/05-graduate/foundations/F9/draft/chapters/cl
 | Visual | The 510-page layout preserves the type size of the Lean listings. It uses measured single-page treatments and two tighter prose blocks. All print listings and destinations were checked against the source. |
 | Bibliography | The annotated bibliography points to Mathlib's countable sets and well-founded membership at the pinned revision. These provide the abstract enumeration and recursion, respectively. |
 | Publication | The earlier 510-page snapshot retains its completed CI evidence. The current 510-page snapshot requires complete site and public checks at its own commit. |
+
+## Author review of Sections 16.184–16.187
+
+| Pass | Evidence or open check |
+| --- | --- |
+| Mathematical correctness | The pair counterexample uses a nonempty Boolean slot type. The absence of a reading uses membership irreflexivity at a quantified witness. |
+| Logical architecture | The roster example uses the witness hull and the evaluation bridge. The second example uses the exact definitions of a proof system and a reading from the opening of Chapter 16. |
+| Pedagogy | The first exercise distinguishes a name presentation from its value. The second separates lack of a derivation from satisfiability in a given semantics. |
+| Proof quality | Both exercises track the quantifiers on conditions and admissible assignments. The assumption rules derive the stipulated premise. |
+| Exercises | Each new problem has a difficulty rating, a conceptual hint and a strategy hint. |
+| Solutions | Both solutions are indexed and contain the compiled listing. An independent solve-through is pending. |
+| Lean | The integrated audit covers eight added declarations for 18 obligations under the pinned compiler and Mathlib. |
+| Counterexamples | The first fails the two specified literal operations for the constant-guard roster. The second tests a specified weak proof system. |
+| Editorial | The counterexamples preserve the exact scope of the conditional statement in Section 16.27. |
+| Visual | Checked each listing and destination in the XeLaTeX print run and inspected pages 377, 382, 503 and 505. |
+| Bibliography | The arguments use the book's definitions, earlier semantic results, and the pinned Mathlib theorem on irreflexivity of ambient membership. |
+| Publication | The edition stays in draft while the exact-head full build, independent review and remaining general mathematical obligations are open. |
 
 ## Finding an argument
 

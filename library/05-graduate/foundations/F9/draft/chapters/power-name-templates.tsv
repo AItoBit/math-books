@@ -42,3 +42,12 @@ section	kind	statement	declarations
 16.198	proof	Transitivity permits comparing all ambient members of the witness and of the proposed intersection.	intersections_from_theory
 16.198	corollary	A countable transitive reading of the book theory has an exact roster with literal child, trim and power closure.	book_theory_has_power_closed_roster
 16.198	proof	Enumerate the known countable realization and extract the required intersection and power properties from its theory.	book_theory_has_power_closed_roster
+16.199	lemma	In any child-closed natural-number roster forcing at a prescribed condition agrees with truth of the value assignment.	nat_roster_forcing_read
+16.199	proof	Pass from a truth witness to zero and use density at the prescribed condition.	nat_roster_forcing_read
+16.200	theorem	Literal trim closure and value-domain Separation imply literal cut closure.	nat_cut_closed_of_trim_and_separation
+16.200	proof	A child value lies in the source value and belongs to the domain of the separation witness.	nat_cut_closed_of_trim_and_separation
+16.200	proof	Compare truth after the assignment update with forcing at every proposed new guard.	nat_cut_closed_of_trim_and_separation
+16.200	proof	Identify the literal cut with the trim at a name for the separation witness.	nat_cut_closed_of_trim_and_separation
+16.201	exercise	Find a single roster with exact countable transitive value domain and literal Power and cut closure.	book_theory_has_power_and_cut_closed_roster
+16.201	lemma	The displayed scheme supplies the separation property for every admitted assignment.	separation_from_displayed_theory
+16.201	solution	Read Separation on the already constructed value domain and transfer its literal trim closure to cuts.	book_theory_has_power_and_cut_closed_roster

@@ -2,17 +2,17 @@
 
 [Working edition](../../../../../curriculum/05-graduate/F9-forcing/) · [Literate manuscript](../../../../../MathBooks/Forcing.lean) · [Axiom checks](proofs/Audit.lean)
 
-The authoritative English chapters and Lean proofs are together in the literate module. Edit that file once. The declaration map in the edition records the exact section, page and axiom dependencies for each entry. The current sixteen chapters include 190 problems with hints and complete solutions.
+The authoritative English chapters and Lean proofs are together in the literate module. Edit that file once. The declaration map in the edition records the exact section, page and axiom dependencies for each entry. The current sixteen chapters include 192 problems with hints and complete solutions.
 
 ## Reproduce the draft
 
-Run from the root with Lean 4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and Verso `6674cf83c82a2c260bf5827d44e58f26568f7cbe` from `lake-manifest.json`. The reviewed print build used DejaVu fonts, Tectonic 0.17.0, Pandoc 3.8.3, pypdf 6.5.0 and PyMuPDF 1.26.7. Set `EPUBCHECK_JAR` to the installed EPUBCheck 5.4.0 jar.
+Run from the root with Lean 4.36.0, Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and Verso `6674cf83c82a2c260bf5827d44e58f26568f7cbe` from `lake-manifest.json`. The 16.187 continuation was rendered offline with XeTeX 0.999996 from TeX Live 2025, DejaVu fonts, Pandoc 3.1.11.1 and validated with EPUBCheck 5.3.0. The edition workflow uses pypdf 6.5.0. Set `EPUBCHECK_JAR` to the validator jar.
 
 ```sh
 lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
 lake build MathBooks.Forcing
 lake env lean library/05-graduate/foundations/F9/draft/proofs/Audit.lean
-python3 library/05-graduate/foundations/F9/draft/print/build.py
+python3 library/05-graduate/foundations/F9/draft/print/build.py --tex-engine xelatex
 python3 library/05-graduate/foundations/F9/draft/print/build.py --check
 java -jar "$EPUBCHECK_JAR" --failonwarnings curriculum/05-graduate/F9-forcing/Forcing.epub
 lake build :literateHtml
@@ -27,7 +27,7 @@ Keep [the obligation ledger](obligations.tsv) in sync with each section, includi
 
 ## Continue here
 
-Chapters 1–16 and the accompanying guides span 510 pages with 1713 inventoried tasks, 978 theorem declarations and 432 other declarations. Section 8.31 establishes atomic truth. Section 9.14 gives truth for a prepared filter. Section 9.19 constructs the required supply for an externally indexed range with encodable indices and conditions. Section 9.22 applies density closure to obtain the fixed-condition criterion.
+Chapters 1–16 and the accompanying guides span 510 pages with 1731 inventoried tasks, 984 theorem declarations and 434 other declarations. Section 8.31 establishes atomic truth. Section 9.14 gives truth for a prepared filter. Section 9.19 constructs the required supply for an externally indexed range with encodable indices and conditions. Section 9.22 applies density closure to obtain the fixed-condition criterion.
 
 Sections 9.23–9.38 prove locality at free indices, give a finite encoding and obtain a simultaneous supply of filters for all formulas and admissible assignments over an externally indexed closed collection with encodable index and condition types and a default index. Sections 9.39–9.46 prove the forcing laws for derived connectives and exhibit a forced disjunction with neither disjunct forced.
 
@@ -45,4 +45,4 @@ Sections 16.160–16.161 show that any reindexing of the reflected roster with t
 
 Sections 16.167–16.175 build a witness hull, recover a countable transitive reading by collapse, and apply it to the displayed theory. Sections 16.176–16.183 construct a child-closed name roster and describe its exact value domain. Over the ordinary natural-number order, every condition forces exactly what that domain satisfies. The examples distinguish this semantic result from literal closure under the power-name constructor.
 
-Continue with [the simultaneous pair and power obstruction](chapters/forcing-theory-and-closures.md). The final edition still needs the two general obligations in Section 16.27, independent review, and the full publication checks.
+The [pair and source obstruction](chapters/forcing-theory-and-closures.md) is integrated. Continue with [literal power and cut closure](chapters/power-name-templates.md). The final edition still needs the two general obligations in Section 16.27, independent review, and the full publication checks.

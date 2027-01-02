@@ -8,7 +8,7 @@ namespace MathBooks.Forcing
 variable {P : Type} [Preorder P]
 
 /-!
-### 16.72  Reflect witnesses rather than reuse a cut
+### 16.72  Witness reflection for quantified cuts
 
 The counterexample in Section 16.62 changes a
 quantified cut by adding a witness. Equality of cuts
@@ -111,8 +111,8 @@ theorem dense_reflection_iff_forcing_agrees {T U : Set (NameTree P)} (sub : T ‚ä
 /-!
 ### 16.74  Compare the tables of quantified cuts
 
-**Corollary.** Assume child closure of T and dense
-reflection from U to T. For a cut of a T-input with
+**Corollary.** Assume T is contained in U, T is closed
+under children, and U densely reflects witnesses into T. For a cut of a T-input with
 a T-assignment, the domain can be changed from T to
 U without changing the tree.
 

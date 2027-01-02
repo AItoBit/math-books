@@ -1,0 +1,60 @@
+name: Measure the Forcing closure and collapse block in print
+
+on:
+  push:
+    branches: [books/f9-forcing]
+    paths:
+      - '.github/workflows/f9-reflection-preview.yml'
+      - 'library/05-graduate/foundations/F9/draft/chapters/preview_closure_collapse.py'
+      - 'library/05-graduate/foundations/F9/draft/chapters/ClosureAndCollapse.lean'
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: forcing-reflection-print-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Confirm the 510-page prerequisite edition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for run in 53287365020 53292013104; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
+          done
+          echo 'ab8ad1fde8050acbf1c8c38986ae4a5b88a883456ab8b13bb9e0ce5a71b80d89  MathBooks/Forcing.lean' | sha256sum --check
+          echo 'ceb8494ecc716e50d37147a5f0d87198dda9086dfc1f0619975da55440fa29cd  curriculum/05-graduate/F9-forcing/Forcing.pdf' | sha256sum --check
+          echo 'f7a0deaef2fe5d9de0a6d16138a1e2ccd37da5708f86e551b91363ed196b133c  curriculum/05-graduate/F9-forcing/audit.json' | sha256sum --check
+          echo '1fbfaa652230cd4ed1fa77f00dcbfc5a53ed63ed522bfad4d0b87fa5ca7fe3c3  library/05-graduate/foundations/F9/draft/obligations.tsv' | sha256sum --check
+          echo '7363058d3b8b0efa325ba413bbe2c1c2366892ac7eea9296798f827ce210f8f9  library/05-graduate/foundations/F9/draft/print/build.py' | sha256sum --check
+      - name: Install the pinned typesetter
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --retry 2 -fLSs 'https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz' -o tectonic.tar.gz
+          echo '8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7  tectonic.tar.gz' | sha256sum --check
+          mkdir -p f9-tools
+          tar -xzf tectonic.tar.gz -C f9-tools
+          echo "$RUNNER_TEMP/f9-tools" >> "$GITHUB_PATH"
+      - name: Check the assembled print layout
+        run: |
+          python3 -m venv "$RUNNER_TEMP/f9-python"
+          "$RUNNER_TEMP/f9-python/bin/pip" install 'pypdf==6.5.0' 'PyMuPDF==1.26.7'
+          "$RUNNER_TEMP/f9-python/bin/python" library/05-graduate/foundations/F9/draft/chapters/preview_closure_collapse.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forcing-collapse-print-layout
+          path: |
+            MathBooks/Forcing.lean
+            library/05-graduate/foundations/F9/draft/obligations.tsv
+            library/05-graduate/foundations/F9/draft/print/build.py
+            curriculum/05-graduate/F9-forcing/Forcing.pdf
+            curriculum/05-graduate/F9-forcing/Forcing.tex
+          if-no-files-found: error

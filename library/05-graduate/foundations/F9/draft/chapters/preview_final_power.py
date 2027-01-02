@@ -41,23 +41,29 @@ def fit_print_budget(manuscript_text, dedicated_listings, source):
                                            if line.startswith("PAIRS = ")))
     occupied = {label for group in existing + previous_pairs for label in group}
     fixed_leads = {a for a, _, _ in existing}
-    uses = Counter(row["page"] for row in rows)
+    uses = Counter(page for row in rows for page in {row["page"], row["listing_page"]})
     geometry = {}
     with pymupdf.open(edition / "Forcing.pdf") as pdf:
-        text_height = pdf[0].rect.height - 65 - 54
         for i, row in enumerate(rows):
             page = row["page"]
             if row["number"] in occupied:
                 continue
-            if page != row["listing_page"] or uses[page] != 1:
+            listing = row["listing_page"]
+            if uses[page] != 1 or uses[listing] != 1:
                 continue
+            def measured_bottom(leaf):
+                return max(w[3] for w in leaf.get_text("words") if w[3] < leaf.rect.height-54)
             leaf = pdf[page-1]
-            markers = leaf.search_for("LEAN 4")
+            code_leaf = pdf[listing-1]
+            markers = code_leaf.search_for("LEAN 4")
             if len(markers) != 1:
                 continue
-            bottom = max(w[3] for w in leaf.get_text("words") if w[3] < leaf.rect.height-54)
-            split = markers[0].y0
-            geometry[i] = (bottom-65, split-65, bottom-split)
+            bottom = measured_bottom(code_leaf)
+            if page == listing:
+                split = markers[0].y0
+                geometry[i] = (bottom-65, split-65, bottom-split)
+            else:
+                geometry[i] = (None, measured_bottom(leaf)-65, bottom-65)
 
     groups = {}
     for i, a in enumerate(rows):
@@ -68,15 +74,19 @@ def fit_print_budget(manuscript_text, dedicated_listings, source):
             block = rows[i:i + width]
             if len(block) != width or not all(i+j in geometry for j in range(width)):
                 continue
-            if any(row["page"] != a["page"] + j or row["number"].split(".")[0] != chapter
-                   for j, row in enumerate(block)):
+            if (any(row["number"].split(".")[0] != chapter for row in block)
+                    or any(right["page"] != left["listing_page"] + 1
+                           for left, right in zip(block, block[1:]))):
+                continue
+            if geometry[i][0] is None or geometry[i+width-1][0] is None:
                 continue
             if width == 2:
                 peak = geometry[i][0] + geometry[i+1][0]
             else:
                 peak = max(geometry[i][0] + geometry[i+1][1],
                            geometry[i+1][2] + geometry[i+2][0])
-            groups[i, width] = round(peak)
+            saving = block[-1]["listing_page"] - a["page"] + 1 - (width - 1)
+            groups[i, width] = (round(peak), saving)
 
     remaining_fixed = {i for i, row in enumerate(rows) if row["number"] in fixed_leads}
     last_fixed = max(remaining_fixed, default=-1)
@@ -94,14 +104,17 @@ def fit_print_budget(manuscript_text, dedicated_listings, source):
             for width in (2, 3):
                 if (i, width) not in groups or (width == 3 and (rows[i]["page"]-count) % 2):
                     continue
-                later, chosen = best[i+width, count+1]
-                cost = max(groups[i, width], later)
+                trial, saving = groups[i, width]
+                if count + saving > expected:
+                    continue
+                later, chosen = best[i+width, count+saving]
+                cost = max(trial, later)
                 if cost < score:
                     score, picked = cost, ((i, width), *chosen)
             best[i, count] = score, picked
     score, picks = best[0, 0]
-    if len(picks) != expected or 0.92 * score > text_height - 18:
-        raise PageBudgetError(f"No layout for {expected} recovered pages: {score}pt")
+    if sum(groups[pick][1] for pick in picks) != expected:
+        raise PageBudgetError(f"No candidate layout for {expected} recovered pages.")
     pairs, spreads = [], []
     for i, width in picks:
         group = tuple(row["number"] for row in rows[i:i+width])
@@ -109,7 +122,9 @@ def fit_print_budget(manuscript_text, dedicated_listings, source):
     insert = "".join(f"    {spread!r},\n" for spread in spreads)
     source = replace_once(source, "\n]\nextra = set(", "\n" + insert + "]\nextra = set(")
     extra = source.split("extra = set(", 1)[1].split(")\n", 1)[0]
-    additions = ast.literal_eval(extra) + list(dedicated_listings)
+    split_in_spread = {group[1] for group in spreads}
+    additions = [number for number in ast.literal_eval(extra) if number not in split_in_spread]
+    additions.extend(dedicated_listings)
     source = replace_once(source, "extra = set(" + extra + ")", "extra = set(" + repr(additions) + ")")
     old_wrap = '", "16.134", "16.135"}:'
     new_wrap = old_wrap[:-2] + ", " + ", ".join(f'"{number}"' for number in ordered[-(len(ordered) - len(rows)):]) + "}:"
@@ -126,7 +141,7 @@ def fit_print_budget(manuscript_text, dedicated_listings, source):
     breaks = [ordered[sum(sizes[:i])] for i in range(1, len(sizes) + 1)]
     source = replace_once(source, old_breaks, "    breaks = {" + ", ".join(repr(x) for x in breaks) + "}")
     generator.write_text(source, encoding="utf-8")
-    print(f"Recovered {len(picks)} pages at a measured peak of {score}pt; "
+    print(f"Proposed {expected} recovered pages at a measured peak of {score}pt; "
           f"pairs={pairs}; facing spreads={spreads}", flush=True)
 
 

@@ -19,7 +19,7 @@ class PageBudgetError(ValueError):
     """The measured page budget cannot fit the requested sections."""
 
 
-def fit_print_budget(manuscript_text, dedicated_listings, source):
+def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
     """Choose additional spreads from measured whitespace in the current PDF."""
     from collections import Counter
     import json
@@ -79,6 +79,9 @@ def fit_print_budget(manuscript_text, dedicated_listings, source):
                            for left, right in zip(block, block[1:]))):
                 continue
             if geometry[i][0] is None or geometry[i+width-1][0] is None:
+                continue
+            labels = tuple(row["number"] for row in block)
+            if labels in rejected:
                 continue
             if width == 2:
                 peak = geometry[i][0] + geometry[i+1][0]
@@ -149,6 +152,7 @@ def fit_print_budget(manuscript_text, dedicated_listings, source):
     generator.write_text(source, encoding="utf-8")
     print(f"Proposed {expected} recovered pages at a measured peak of {score}pt; "
           f"pairs={pairs}; facing spreads={spreads}", flush=True)
+    return pairs + spreads
 
 
 def rebalance_solution_index(source, expected):
@@ -232,14 +236,42 @@ def main():
                                          ledger.read_text(encoding="utf-8"), BLOCKS)
     manuscript.write_text(proposed, encoding="utf-8")
     ledger.write_text(proposed_ledger, encoding="utf-8")
-    for listings in (("16.152",), ("16.152", "16.154"), ("16.152", "16.154", "16.155")):
-        try:
-            fit_print_budget(proposed, listings, original)
-            book = runpy.run_path(str(generator))
-            lessons = list(book["sections"]())
-            pages = book["typeset"](lessons)
-        except (RuntimeError, ValueError) as issue:
-            print(f"Pagination trial with listing pages {listings} failed: {issue}", flush=True)
+    from contextlib import redirect_stdout
+    from io import StringIO
+
+    numbered = re.findall(r"^### (\d+\.\d+[a-z]?)  ", proposed, re.M)
+    rank = {label: i for i, label in enumerate(numbered)}
+    for listings in (("16.152",), (), ("16.152", "16.154")):
+        rejected = set()
+        accepted = False
+        for attempt in range(12):
+            try:
+                groups = fit_print_budget(proposed, listings, original, rejected)
+            except PageBudgetError as issue:
+                print(issue, flush=True)
+                break
+            diagnostics = StringIO()
+            try:
+                book = runpy.run_path(str(generator))
+                lessons = list(book["sections"]())
+                with redirect_stdout(diagnostics):
+                    pages = book["typeset"](lessons)
+            except (RuntimeError, ValueError) as issue:
+                print(diagnostics.getvalue(), end="", flush=True)
+                print(f"Pagination trial with listing pages {listings} failed: {issue}", flush=True)
+                shifted = re.search(r"First shifted print anchor: sec(\d+\.\d+[a-z]?)", diagnostics.getvalue())
+                before = rank[shifted[1]] if shifted else len(numbered)
+                plausible = [group for group in groups if rank[group[0]] <= before]
+                if not plausible:
+                    break
+                group = max(plausible, key=lambda group: rank[group[0]])
+                rejected.add(group)
+                print(f"Next trial excludes {group} after the first displaced anchor.", flush=True)
+                continue
+            print(diagnostics.getvalue(), end="", flush=True)
+            accepted = True
+            break
+        if not accepted:
             continue
         if (pages, len(lessons)) != (510, 635):
             raise ValueError(f"Unexpected preview size: {pages} pages, {len(lessons)} lessons")

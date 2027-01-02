@@ -144,7 +144,7 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
     source = replace_once(source, "starts, listings, guide_start = pagination()",
                           "starts, listings, guide_start = pagination()\n"
                           + "GUIDE_OFFSETS = " + repr(offsets))
-    start = source.index("    for i, (title, entries) in enumerate(study_guide(), 1):")
+    start = source.index("    for i, (title, entries) in enumerate(study_guide(), 1):", source.index("def typeset("))
     end = source.index('    appendix = r"""', start)
     old = source[start:end]
     content_start = old.index("        for para in entries:\n")

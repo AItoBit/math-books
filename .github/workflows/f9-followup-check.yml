@@ -1,4 +1,4 @@
-name: Check the Forcing ambient output continuation
+name: Check the Forcing output roster continuation
 
 on:
   push:
@@ -7,6 +7,8 @@ on:
       - '.github/workflows/f9-followup-check.yml'
       - 'library/05-graduate/foundations/F9/draft/chapters/AmbientOutputs.lean'
       - 'library/05-graduate/foundations/F9/draft/chapters/ambient-outputs.tsv'
+      - 'library/05-graduate/foundations/F9/draft/chapters/OutputRoster.lean'
+      - 'library/05-graduate/foundations/F9/draft/chapters/output-roster.tsv'
 
 permissions:
   contents: read
@@ -53,12 +55,18 @@ jobs:
           from pathlib import Path
 
           path = Path("library/05-graduate/foundations/F9/draft/chapters/AmbientOutputs.lean")
-          source = path.read_text(encoding="utf-8")
+          continuation = path.with_name("OutputRoster.lean").read_text(encoding="utf-8")
+          prefix_import = "import MathBooks.Forcing\n"
+          if not continuation.startswith(prefix_import):
+              raise SystemExit("Unexpected continuation import")
+          source = path.read_text(encoding="utf-8").rstrip() + "\n" + continuation[len(prefix_import):]
           names = re.findall(r"^(?:noncomputable )?(?:abbrev|def|inductive|theorem) (\w+)", source, re.M)
           if re.search(r"\b(sorry|sorryAx|admit|axiom|native_decide)\b", source):
               raise SystemExit("Unfinished or unauthorized proof in the candidate")
           with Path("library/05-graduate/foundations/F9/draft/chapters/ambient-outputs.tsv").open(encoding="utf-8") as file:
               rows = list(csv.DictReader(file, delimiter="\t"))
+          with path.with_name("output-roster.tsv").open(encoding="utf-8") as file:
+              rows.extend(csv.DictReader(file, delimiter="\t"))
           recorded = {name for row in rows for name in row["declarations"].split()}
           if not names or len(set(names)) != len(names) or set(names) != recorded:
               raise SystemExit("The declarations differ from the candidate ledger")

@@ -130,6 +130,12 @@ def fit_print_budget(manuscript_text, dedicated_listings, legal_paper):
     if legal_paper:
         source = replace_once(source, "paperwidth=210mm,paperheight=297mm",
                               "paperwidth=8.5in,paperheight=14in")
+    source = replace_once(
+        source,
+        "    for line in lines.splitlines():",
+        '    reports = re.sub(r"\[[^\[\]]*\]", lambda m: " ".join(m[0].split()), lines)\n'
+        "    for line in reports.splitlines():",
+    )
     generator.write_text(source, encoding="utf-8")
     print(f"Recovered {len(picks)} pages at a measured peak of {score}pt; "
           f"pairs={pairs}; facing spreads={spreads}", flush=True)

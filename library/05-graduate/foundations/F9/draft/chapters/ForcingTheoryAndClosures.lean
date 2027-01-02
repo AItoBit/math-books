@@ -99,4 +99,97 @@ theorem fixed_theory_forced_without_pair_or_power_closure :
   exact ⟨M, E, small, tr, domainEq, all, coded_nat_roster_not_pair_closed E,
     coded_nat_roster_not_power_closed E⟩
 
+/-!
+### 16.186  A consistency hypothesis needs a specific proof system
+
+Section 16.27 assumes a passage from derivability to a
+specified kind of set-theoretic reading. Soundness gives
+the implication in Section 16.3 from the existence of
+a reading to consistency. To see the difficulty in the
+reverse direction, use a sentence demanding a set that
+belongs to itself.
+
+**Definition.** The self-membership sentence binds
+register zero in the formula asserting membership of
+register zero in itself. The assumption rules derive
+exactly the sentences supplied as assumptions.
+
+**Lemma.** The assumption rules are sound. The
+self-membership sentence is false at every assignment
+over every domain of the book's ambient sets.
+
+**Proof.** Any assignment satisfying the assumptions
+satisfies a member of the assumption set. For the
+second assertion, expand the existential. A witness x
+would make the updated register zero equal to x.
+The body would therefore assert that x belongs to x.
+Well-foundedness of ambient membership rules this out.
+-/
+
+def selfMembershipSentence : Formula := .someAt 0 (.member 0 0)
+
+def assumptionRules : ProofSystem := fun Γ f => f ∈ Γ
+
+theorem assumption_rules_sound : SoundRules assumptionRules := by
+  intro Γ f premise M a _ truths
+  exact truths f premise
+
+theorem self_membership_sentence_false (M : Domain) (a : Nat → ZFSet.{0}) :
+    ¬ evaluateFormula M selfMembershipSentence a := by
+  intro holds
+  obtain ⟨x, _, body⟩ := holds
+  change assign a 0 x 0 ∈ assign a 0 x 0 at body
+  rw [assigned] at body
+  exact ZFSet.mem_irrefl x body
+
+/-!
+### 16.187  Exercise. Consistency without an ambient reading
+
+**Problem.** For the assumption rules, put only the
+self-membership sentence into the theory. Show that
+the theory is consistent in the sense of Section 16.3
+and that it has no reading in the sense of Section 16.1.
+Also show that the rules derive the stipulated
+sentence itself.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Rules can be sound even when they
+derive very few consequences of a theory.
+
+**Strategy.** A derivation of the contradiction would
+identify a negation with an existential. For a putative
+reading, use a constant assignment from its nonempty
+domain.
+
+**Solution.** The self-membership sentence belongs to
+its singleton theory and hence is derivable. The
+contradiction is a negated equality. Since the outer
+constructors of the two formulas are different, that
+formula is absent and consistency follows. If a
+reading existed, choose any x in its nonempty domain
+and assign x to every register. The assignment ranges
+in the domain. Realization would make the
+self-membership sentence true, contradicting Section
+16.186. Therefore soundness alone cannot supply
+the source-from-consistency premise of Section 16.27.
+The example makes a claim about these assumption rules
+and the displayed semantics.
+-/
+
+theorem assumption_consistent_without_reading :
+    let Γ : Set Formula := {selfMembershipSentence}
+    SoundRules assumptionRules ∧ assumptionRules Γ selfMembershipSentence ∧
+      ConsistentFor assumptionRules Γ ∧ ¬ HasReading Γ := by
+  refine ⟨assumption_rules_sound, rfl, ?_, ?_⟩
+  · intro derivation
+    have equality : crashF = selfMembershipSentence := derivation
+    cases equality
+  · rintro ⟨M, model⟩
+    obtain ⟨x, inside⟩ := model.1
+    let a : Nat → ZFSet.{0} := fun _ => x
+    have adm : ParametersIn M a := fun _ => inside
+    exact self_membership_sentence_false M a
+      (model.2 a adm selfMembershipSentence rfl)
+
 end MathBooks.Forcing

@@ -7,3 +7,13 @@ section	kind	statement	declarations
 16.185	exercise	Produce a countable transitive value domain forcing the fixed sentences and schemes with both literal closures failing.	fixed_theory_forced_without_pair_or_power_closure
 16.185	proof	Collapse the witness hull and then transfer its whole theory to the roster guarded at zero.	fixed_theory_forced_without_pair_or_power_closure
 16.185	solution	Combine the countable domain and the result for every condition with the two guard counterexamples.	fixed_theory_forced_without_pair_or_power_closure
+16.186	definition	Bind register zero in the formula asserting that the value at zero is a member of itself.	selfMembershipSentence
+16.186	definition	The assumption rules derive exactly the formulas in the input theory.	assumptionRules
+16.186	lemma	The assumption rules are sound for the book's readings.	assumption_rules_sound
+16.186	proof	Evaluate a derivable premise using the truth of every assumption.	assumption_rules_sound
+16.186	lemma	The self-membership sentence is false in every ambient domain and at every assignment.	self_membership_sentence_false
+16.186	proof	Update register zero to a proposed witness and apply irreflexivity of ambient membership.	self_membership_sentence_false
+16.187	exercise	Use the singleton self-membership theory to separate derivability of the contradiction from existence of a reading.	assumption_consistent_without_reading
+16.187	calculation	The stipulated sentence is obtainable by the assumption rules.	assumption_consistent_without_reading
+16.187	proof	Disjoint outer formula constructors rule out a derivation of the contradiction.	assumption_consistent_without_reading
+16.187	solution	A constant admissible assignment in any putative nonempty reading would make self-membership true.	assumption_consistent_without_reading

@@ -1,32 +1,10 @@
 # F9 · Closure under reindexing and the small membership collapse
 
-Sections 16.160–16.166 investigate the two outstanding hypotheses in Section 16.27. The negative result shows that no renumbering of the reflected roster can supply the literal power tree at an accepted indexed collector. The positive result embeds a small well-founded extensional relation into sets, proves preservation of every formula at corresponding assignments, and obtains a transitive reading of any theory already satisfied by that relation. The Boolean chain and the empty relation on two points test the construction and its extensionality hypothesis.
+Sections 16.160–16.161 show that any reindexing of the reflected roster with the same range still fails a specific coded closure test at an accepted collector. Sections 16.162–16.166 construct a small well-founded collapse, test it on two finite relations, and transport arbitrary formulas and theory truth to its transitive range.
 
-| Sections | Learning goal | Earlier results |
-| --- | --- | --- |
-| 16.160–16.161 | Exhibit a missing literal tree and the explicit code of a failed closure row | 10.39–10.42, 16.26d–f, 16.100, 16.149–16.150 |
-| 16.162–16.164 | Use well-founded recursion, characterize membership, recover injectivity and compare two finite examples | 6.4, 6.22 |
-| 16.165–16.166 | Transport arbitrary formulas and the entire theory into a transitive domain | 9.1–9.5, 16.1 |
+The [canonical module](../../../../../../MathBooks/Forcing.lean) and [inventory](../obligations.tsv) contain this block. Sections 16.160–16.166 occupy pages 499–505. The [pinned Lean replay](https://github.com/AItoBit/math-books/actions/runs/53292013104) audited 16 declarations linked to 35 obligations. The [510-page print check](https://github.com/AItoBit/math-books/actions/runs/53294740660) checked 646 section/listing pairs and 186 solution targets. The [format check](https://github.com/AItoBit/math-books/actions/runs/53294881541) validated PDF, HTML, EPUB and native Verso. The [author inspected 28 sampled pages](https://github.com/AItoBit/math-books/actions/runs/53294881572).
 
-```mermaid
-flowchart TD
-  A["Reindexed roster"] --> B["Missing power tree"] --> C["Failed closure row"]
-  D["Small well-founded extensional relation"] --> E["Collapse with transitive range"] --> F["Preserved theory truth"]
-```
-
-The [proposed chapter](ClosureAndCollapse.lean) contains sixteen declarations and two exercises with difficulty ratings, two hints and worked solutions. The [supplemental inventory](closure-and-collapse.tsv) records 35 obligations, including the assignment identity and the two directions of the existential argument. It is separate from the current integrated inventory.
-
-Build the current volume with `lake build MathBooks.Forcing`, then use `lake env lean library/05-graduate/foundations/F9/draft/chapters/ClosureAndCollapse.lean`. The branch's proof workflow checks each inventory row against its section and queries all sixteen declaration dependencies. The first replay identified explicit versus implicit arguments in the induction and equality cases. The revised proofs make those applications explicit where needed. The [replay](https://github.com/AItoBit/math-books/actions/runs/53292013104) then checked all sixteen declarations and audited their dependencies. The integrated print edition still has 510 pages and ends at Section 16.159.
-
-The next construction starts with a countable elementary hull in the ambient membership structure. Verify well-foundedness and extensionality on that hull, then use an encoding of its members to obtain the small index type required in Section 16.162. Such a construction supplies a reading for an explicit source. It leaves the consistency-to-source implication and the comparison with the literal name constructors as separate obligations.
-
-## Reflow and release checkpoint
-
-The integrated commit through Section 16.159 passed the [repository build and curriculum checks](https://github.com/AItoBit/math-books/actions/runs/53287365020). The first packing trial produced 514 pages and displaced the Section 16.165 anchor in its closest candidate. That trial remains recorded in [the print log](https://github.com/AItoBit/math-books/actions/runs/53292980887). Its layout adapter is preserved at [the trial commit](https://github.com/AItoBit/math-books/blob/66ed7af6b8166cc57a193c0c64ce3b146c79332b/library/05-graduate/foundations/F9/draft/chapters/preview_closure_collapse.py).
-
-The [proofing-copy workflow](https://github.com/AItoBit/math-books/actions/runs/53293321351) uses a clean checkout, preserves the existing print pagination, and gives Sections 16.164 and 16.165 dedicated listing pages. The 519-page proofing copy passed its PDF listing and anchor checks, reader and EPUB listing parity, and strict EPUBCheck. The [working proofing artifacts](https://github.com/AItoBit/math-books/actions/runs/53293321351/artifacts/18464241279) include the checked source and the 1625-entry inventory. The same workflow is running the native Verso comparison.
-
-The next layout trial should measure individual shared guide pages. Divide the 186 solution entries between two balanced physical pages while retaining the three existing guide anchors. Keep the exercise prose and full Lean listing of Section 16.164 on one page by testing a two-column prose block, then rerun the measured section pairing. The print renderer and its stored-edition checker must compute guide destinations from the same layout map before comparing all formats. Keep the 510-page publication requirement and recheck the final rendered index, every listing and every solution destination.
+Build the canonical module with `lake build MathBooks.Forcing`. Replay the inventory dependencies with `lake env lean library/05-graduate/foundations/F9/draft/proofs/Audit.lean`.
 
 ## Author review of Sections 16.160–16.166
 
@@ -41,10 +19,13 @@ The next layout trial should measure individual shared guide pages. Divide the 1
 | Lean | The pinned replay checked all sixteen mapped declarations. Three reports have no axiom dependencies. The others use only the repository-approved foundational dependencies. |
 | Boundary cases | An empty predecessor set gives the empty image. A noninjective collapse can still have transitive range. |
 | Editorial | The seven new section numbers follow the existing closing exercise. The prose separates syntax, source relation, transitive range and literal tree closure. |
-| Visual | The closest tight layout trial produced 514 pages and displaced a section anchor. Further layout, rendering and visual review are required for the release-sized edition. |
+| Visual | The closest tight layout trial produced 514 pages and displaced a section anchor. The later 510-page layout passed the print and exact-format checks. The author inspected the recomposed guide and index pages. |
 | Bibliography | Sections 16.162–16.163 prove the small-type instance of the Mostowski collapse independently in Lean. An Isabelle/ZF development also treats the collapse and uniqueness. [Archive of Formal Proofs](https://isa-afp.org/entries/Mostowski_Collapse.html) |
-| Publication | The earlier integrated edition passed the repository checks. The new block remains in the same draft awaiting a 510-page layout and complete verification of that exact edition. |
+| Publication | The earlier integrated edition passed the repository checks. The exact-format checks passed. The integrated repository checks for the updated source and independent review remain separate. |
 
 The author review is limited to this block. The [volume-wide review](../../../../../../curriculum/05-graduate/F9-forcing/REVIEW.md) records the current provisional assessment. An independent reviewer has not evaluated this block.
 
-The [balanced-index trial](https://github.com/AItoBit/math-books/actions/runs/53293751456) reduced the closest print result to 513 pages. Its first displaced section was 16.165. The next trial applies local changes to the prose and listings of Sections 16.164–16.165 and reports the expected and observed destinations across the new block and the guides. The 519-page proofing copy and the integrated 510-page checkpoint remain available while this is measured.
+
+## Next obligation
+
+The next block constructs a small extensional membership source using a witness hull over an ambient transitive reading. Section 16.27 still requires a source from the stated consistency hypothesis and a comparison with the literal name constructors. See the [source construction draft](countable-source-reading.md).

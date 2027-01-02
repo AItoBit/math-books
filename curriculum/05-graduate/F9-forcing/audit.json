@@ -7,16 +7,16 @@
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "toolchain": "leanprover/lean4:v4.36.0",
   "sha256": {
-    "Forcing.lean": "ab8ad1fde8050acbf1c8c38986ae4a5b88a883456ab8b13bb9e0ce5a71b80d89",
-    "Forcing.pdf": "ceb8494ecc716e50d37147a5f0d87198dda9086dfc1f0619975da55440fa29cd",
-    "Forcing.epub": "f31a77e4512806c17f43d6497204279a43f9bee06493fe8e42fcb30e939ff608",
-    "index.html": "12faf0023b6a4a006553580c70da11906801952f9a5e929364b25854cf901190",
-    "Forcing.tex": "4a7e9ca33edccc5d2cbb46495fbdd7f6ceaf3b431c4d406823a6399fcc1164e9"
+    "Forcing.lean": "03272000b4ceb71127f75d5df4570788595bf876db430f2df25d8f1acd341555",
+    "Forcing.pdf": "d36dd4943f8bb19e60aad7811bce250a8cb07593b6989028d1b57d94387c8001",
+    "Forcing.epub": "e509ff02dc1e144e93e594efb81de0603c737efb9c3b638c625a75a66c4fd5c2",
+    "index.html": "9163f800513e8355ee37da0d5d9484c2d75ab89f04529052ffe1588de14bb579",
+    "Forcing.tex": "37c25e0b63d752e918c7b6f1d4bf95ebc49494b5a5afb13173501c4246e433ac"
   },
   "coverage": {
     "scope": "Explicitly inventoried obligations in this draft",
-    "linked": 1590,
-    "inventoried": 1590,
+    "linked": 1625,
+    "inventoried": 1625,
     "independent_review": false,
     "whole_volume_percent": null
   },
@@ -14528,6 +14528,322 @@
         "roster_subtheory_power_independence"
       ],
       "id": "F9.16.159.4"
+    },
+    {
+      "section": "16.160",
+      "kind": "theorem",
+      "statement": "With both labels accepted the power tree at the indexed collector is outside any enumeration of the reflected range.",
+      "declarations": [
+        "reindexed_collector_power_tree_missing"
+      ],
+      "id": "F9.16.160.1"
+    },
+    {
+      "section": "16.160",
+      "kind": "proof",
+      "statement": "Transfer child closure along range equality and use the accepted filter for uniform truth.",
+      "declarations": [
+        "reindexed_collector_power_tree_missing"
+      ],
+      "id": "F9.16.160.2"
+    },
+    {
+      "section": "16.160",
+      "kind": "proof",
+      "statement": "If the tree were admitted its evaluated value would give internal subset membership in both directions.",
+      "declarations": [
+        "reindexed_collector_power_tree_missing"
+      ],
+      "id": "F9.16.160.3"
+    },
+    {
+      "section": "16.160",
+      "kind": "proof",
+      "statement": "Use the accepted collector label to contradict the absence of an internal witness.",
+      "declarations": [
+        "reindexed_collector_power_tree_missing"
+      ],
+      "id": "F9.16.160.4"
+    },
+    {
+      "section": "16.161",
+      "kind": "exercise",
+      "statement": "At any index of the collector the explicitly coded row fails.",
+      "declarations": [
+        "reindexed_collector_fails_coded_row"
+      ],
+      "id": "F9.16.161.1"
+    },
+    {
+      "section": "16.161",
+      "kind": "solution",
+      "statement": "Decode the chosen row and project its power component independently of the script and unused index.",
+      "declarations": [
+        "reindexed_collector_fails_coded_row"
+      ],
+      "id": "F9.16.161.2"
+    },
+    {
+      "section": "16.161",
+      "kind": "exercise",
+      "statement": "The natural-number instance cannot satisfy the three literal closures on any enumeration of the same range.",
+      "declarations": [
+        "reindexed_nat_roster_fails_combined_closure"
+      ],
+      "id": "F9.16.161.3"
+    },
+    {
+      "section": "16.161",
+      "kind": "solution",
+      "statement": "Choose a collector index under the all-accepting filter and contradict the forward implication of the coded closure characterization.",
+      "declarations": [
+        "reindexed_nat_roster_fails_combined_closure"
+      ],
+      "id": "F9.16.161.4"
+    },
+    {
+      "section": "16.162",
+      "kind": "definition",
+      "statement": "Use well-founded recursion with the small predecessor subtype to define the collapse.",
+      "declarations": [
+        "membershipCollapse"
+      ],
+      "id": "F9.16.162.1"
+    },
+    {
+      "section": "16.162",
+      "kind": "lemma",
+      "statement": "Membership in a collapsed value is occurrence as the image of a predecessor.",
+      "declarations": [
+        "membership_collapse_mem"
+      ],
+      "id": "F9.16.162.2"
+    },
+    {
+      "section": "16.162",
+      "kind": "proof",
+      "statement": "Unfold the fixed-point equation and apply the range membership rule in both directions.",
+      "declarations": [
+        "membership_collapse_mem"
+      ],
+      "id": "F9.16.162.3"
+    },
+    {
+      "section": "16.163",
+      "kind": "definition",
+      "statement": "Extensionality means that points with the same predecessor set are equal.",
+      "declarations": [
+        "membership_collapse_injective",
+        "membership_collapse_reflects"
+      ],
+      "id": "F9.16.163.1"
+    },
+    {
+      "section": "16.163",
+      "kind": "theorem",
+      "statement": "An extensional well-founded relation has an injective collapse.",
+      "declarations": [
+        "membership_collapse_injective"
+      ],
+      "id": "F9.16.163.2"
+    },
+    {
+      "section": "16.163",
+      "kind": "proof",
+      "statement": "Compare arbitrary opposing points by induction on the first point and use its predecessor in both inclusion proofs.",
+      "declarations": [
+        "membership_collapse_injective"
+      ],
+      "id": "F9.16.163.3"
+    },
+    {
+      "section": "16.163",
+      "kind": "theorem",
+      "statement": "The collapse preserves and reflects membership for an extensional relation.",
+      "declarations": [
+        "membership_collapse_reflects"
+      ],
+      "id": "F9.16.163.4"
+    },
+    {
+      "section": "16.163",
+      "kind": "proof",
+      "statement": "Extract a witness from the range rule and apply injectivity to identify it with the proposed point.",
+      "declarations": [
+        "membership_collapse_reflects"
+      ],
+      "id": "F9.16.163.5"
+    },
+    {
+      "section": "16.163",
+      "kind": "theorem",
+      "statement": "The collapse has transitive range without extensionality.",
+      "declarations": [
+        "membership_collapse_transitive"
+      ],
+      "id": "F9.16.163.6"
+    },
+    {
+      "section": "16.163",
+      "kind": "proof",
+      "statement": "Every member of a collapsed value is the image of a predecessor.",
+      "declarations": [
+        "membership_collapse_transitive"
+      ],
+      "id": "F9.16.163.7"
+    },
+    {
+      "section": "16.164",
+      "kind": "exercise",
+      "statement": "A point with no predecessors collapses to the empty set.",
+      "declarations": [
+        "membership_collapse_no_predecessor"
+      ],
+      "id": "F9.16.164.1"
+    },
+    {
+      "section": "16.164",
+      "kind": "solution",
+      "statement": "Use the membership lemma and extensionality of sets to establish emptiness.",
+      "declarations": [
+        "membership_collapse_no_predecessor"
+      ],
+      "id": "F9.16.164.2"
+    },
+    {
+      "section": "16.164",
+      "kind": "definition",
+      "statement": "The edge from false to true defines the two-point membership relation.",
+      "declarations": [
+        "twoPointMembership"
+      ],
+      "id": "F9.16.164.3"
+    },
+    {
+      "section": "16.164",
+      "kind": "example",
+      "statement": "The chain is well-founded.",
+      "declarations": [
+        "two_point_membership_wf"
+      ],
+      "id": "F9.16.164.4"
+    },
+    {
+      "section": "16.164",
+      "kind": "proof",
+      "statement": "Prove accessibility of the lower point and reuse it at the only predecessor of the upper point.",
+      "declarations": [
+        "two_point_membership_wf"
+      ],
+      "id": "F9.16.164.5"
+    },
+    {
+      "section": "16.164",
+      "kind": "calculation",
+      "statement": "The two collapse images are the empty set and its singleton.",
+      "declarations": [
+        "two_point_membership_collapse"
+      ],
+      "id": "F9.16.164.6"
+    },
+    {
+      "section": "16.164",
+      "kind": "solution",
+      "statement": "The upper image has exactly the collapsed lower point as a member.",
+      "declarations": [
+        "two_point_membership_collapse"
+      ],
+      "id": "F9.16.164.7"
+    },
+    {
+      "section": "16.164",
+      "kind": "counterexample",
+      "statement": "An empty relation on two points is well-founded and has a noninjective collapse.",
+      "declarations": [
+        "empty_bool_relation_not_injective"
+      ],
+      "id": "F9.16.164.8"
+    },
+    {
+      "section": "16.164",
+      "kind": "solution",
+      "statement": "Use the two empty images and the distinct Boolean points to disprove injectivity.",
+      "declarations": [
+        "empty_bool_relation_not_injective"
+      ],
+      "id": "F9.16.164.9"
+    },
+    {
+      "section": "16.165",
+      "kind": "definition",
+      "statement": "Interpret membership and equality at source points and quantify over the source type.",
+      "declarations": [
+        "evaluateMembershipRelation"
+      ],
+      "id": "F9.16.165.1"
+    },
+    {
+      "section": "16.165",
+      "kind": "theorem",
+      "statement": "Truth at every assignment is equivalent to truth in the collapse range at the mapped assignment.",
+      "declarations": [
+        "membership_collapse_reads"
+      ],
+      "id": "F9.16.165.2"
+    },
+    {
+      "section": "16.165",
+      "kind": "proof",
+      "statement": "Transfer the atoms using injectivity and reflection and propagate equivalence through conjunction and negation.",
+      "declarations": [
+        "membership_collapse_reads"
+      ],
+      "id": "F9.16.165.3"
+    },
+    {
+      "section": "16.165",
+      "kind": "proof",
+      "statement": "Updating an assignment commutes with mapping its entries when the inserted term is mapped as well.",
+      "declarations": [
+        "membership_collapse_reads"
+      ],
+      "id": "F9.16.165.4"
+    },
+    {
+      "section": "16.165",
+      "kind": "proof",
+      "statement": "The range property gives witnesses and preimages for the existential equivalence.",
+      "declarations": [
+        "membership_collapse_reads"
+      ],
+      "id": "F9.16.165.5"
+    },
+    {
+      "section": "16.166",
+      "kind": "corollary",
+      "statement": "A nonempty small well-founded extensional source satisfying a theory supplies a transitive reading.",
+      "declarations": [
+        "membership_collapse_realizes"
+      ],
+      "id": "F9.16.166.1"
+    },
+    {
+      "section": "16.166",
+      "kind": "proof",
+      "statement": "Use the image of the supplied point for nonemptiness and choose an entrywise preimage of any target assignment.",
+      "declarations": [
+        "membership_collapse_realizes"
+      ],
+      "id": "F9.16.166.2"
+    },
+    {
+      "section": "16.166",
+      "kind": "proof",
+      "statement": "Use formula transport at the chosen preimage for all the assumptions and apply range transitivity.",
+      "declarations": [
+        "membership_collapse_realizes"
+      ],
+      "id": "F9.16.166.3"
     }
   ],
   "sections": [
@@ -28058,7 +28374,7 @@
     {
       "number": "16.156",
       "title": "Read the denial at every natural-number condition",
-      "page": 497,
+      "page": 496,
       "listing_page": 497,
       "declarations": {
         "original_nat_roster_fails_power": {
@@ -28082,8 +28398,8 @@
     {
       "number": "16.157",
       "title": "Produce two readings of the same fragment",
-      "page": 498,
-      "listing_page": 498,
+      "page": 497,
+      "listing_page": 497,
       "declarations": {
         "rosterBase": {
           "kind": "def",
@@ -28110,8 +28426,8 @@
     {
       "number": "16.158",
       "title": "Close the independence argument",
-      "page": 499,
-      "listing_page": 499,
+      "page": 498,
+      "listing_page": 498,
       "declarations": {
         "roster_power_independence": {
           "kind": "theorem",
@@ -28126,10 +28442,182 @@
     {
       "number": "16.159",
       "title": "Exercise. Deleting assumptions preserves this independence",
+      "page": 498,
+      "listing_page": 498,
+      "declarations": {
+        "roster_subtheory_power_independence": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.160",
+      "title": "Test a literal power name at a live collector",
+      "page": 499,
+      "listing_page": 499,
+      "declarations": {
+        "reindexed_collector_power_tree_missing": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.161",
+      "title": "Exercise. Give the failed closure row explicitly",
       "page": 500,
       "listing_page": 500,
       "declarations": {
-        "roster_subtheory_power_independence": {
+        "reindexed_collector_fails_coded_row": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "reindexed_nat_roster_fails_combined_closure": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.162",
+      "title": "Read a small well-founded relation as membership",
+      "page": 501,
+      "listing_page": 501,
+      "declarations": {
+        "membershipCollapse": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "membership_collapse_mem": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.163",
+      "title": "Recover the relation from its collapse",
+      "page": 502,
+      "listing_page": 502,
+      "declarations": {
+        "membership_collapse_injective": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "membership_collapse_reflects": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "membership_collapse_transitive": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.164",
+      "title": "Exercise. A collapse can identify two points",
+      "page": 503,
+      "listing_page": 503,
+      "declarations": {
+        "membership_collapse_no_predecessor": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "twoPointMembership": {
+          "kind": "def",
+          "axioms": []
+        },
+        "two_point_membership_wf": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "two_point_membership_collapse": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "empty_bool_relation_not_injective": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.165",
+      "title": "Transport every formula to the transitive range",
+      "page": 504,
+      "listing_page": 504,
+      "declarations": {
+        "evaluateMembershipRelation": {
+          "kind": "def",
+          "axioms": []
+        },
+        "membership_collapse_reads": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.166",
+      "title": "Turn source truth into a book reading",
+      "page": 505,
+      "listing_page": 505,
+      "declarations": {
+        "membership_collapse_realizes": {
           "kind": "theorem",
           "axioms": [
             "propext",

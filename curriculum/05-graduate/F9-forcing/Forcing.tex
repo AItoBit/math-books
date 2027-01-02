@@ -16,6 +16,7 @@
 \raggedright
 \newcommand{\topline}[1]{{\sffamily\small\bfseries\color{sea} F9\quad / \quad FORCING\hfill #1}\par
 \vspace{-12pt}{\color{edge}\rule{\linewidth}{0.6pt}}\par}
+\newcommand{\ForcingCompactListing}{\fontsize{8.8pt}{10.0pt}\selectfont}
 \newcommand{\bottomline}{\vfill{\color{edge}\rule{\linewidth}{0.6pt}}\par
 {\sffamily\small\color{sea}\hyperlink{contents}{Contents}\hfill
 Working draft\quad / \quad Graduate foundations\hfill\thepage}\clearpage}
@@ -709,20 +710,27 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Copy the imports at the to
 \hyperlink{sec16.153}{\makebox[37pt][l]{16.153}No ambient power witness for an infinite value\hfill 494}\par
 \hyperlink{sec16.154}{\makebox[37pt][l]{16.154}Exactly the finite inputs have power witnesses\hfill 495}\par
 \hyperlink{sec16.155}{\makebox[37pt][l]{16.155}Exercise. Read finiteness from the successor rounds\hfill 496}\par
-\hyperlink{sec16.156}{\makebox[37pt][l]{16.156}Read the denial at every natural-number condition\hfill 497}\par
-\hyperlink{sec16.157}{\makebox[37pt][l]{16.157}Produce two readings of the same fragment\hfill 498}\par
-\hyperlink{sec16.158}{\makebox[37pt][l]{16.158}Close the independence argument\hfill 499}\par
-\hyperlink{sec16.159}{\makebox[37pt][l]{16.159}Exercise. Deleting assumptions preserves this independence\hfill 500}\par
+\hyperlink{sec16.156}{\makebox[37pt][l]{16.156}Read the denial at every natural-number condition\hfill 496}\par
+\hyperlink{sec16.157}{\makebox[37pt][l]{16.157}Produce two readings of the same fragment\hfill 497}\par
+\hyperlink{sec16.158}{\makebox[37pt][l]{16.158}Close the independence argument\hfill 498}\par
+\hyperlink{sec16.159}{\makebox[37pt][l]{16.159}Exercise. Deleting assumptions preserves this independence\hfill 498}\par
+\hyperlink{sec16.160}{\makebox[37pt][l]{16.160}Test a literal power name at a live collector\hfill 499}\par
+\hyperlink{sec16.161}{\makebox[37pt][l]{16.161}Exercise. Give the failed closure row explicitly\hfill 500}\par
+\hyperlink{sec16.162}{\makebox[37pt][l]{16.162}Read a small well-founded relation as membership\hfill 501}\par
+\hyperlink{sec16.163}{\makebox[37pt][l]{16.163}Recover the relation from its collapse\hfill 502}\par
+\hyperlink{sec16.164}{\makebox[37pt][l]{16.164}Exercise. A collapse can identify two points\hfill 503}\par
+\hyperlink{sec16.165}{\makebox[37pt][l]{16.165}Transport every formula to the transitive range\hfill 504}\par
+\hyperlink{sec16.166}{\makebox[37pt][l]{16.166}Turn source truth into a book reading\hfill 505}\par
 \vspace{5pt}{\sffamily\bfseries\color{sea}Study guide and indexes}\par\vspace{3pt}
-\hyperlink{guide1}{A. Which forcing theorem fits the problem?\hfill 501}\par
-\hyperlink{guide2}{B. Tracking the hypotheses in a model argument\hfill 502}\par
-\hyperlink{guide3}{C. Reading routes and source notes\hfill 503}\par
-\hyperlink{guide4}{D. Subject index, A to C\hfill 504}\par
-\hyperlink{guide5}{E. Subject index, D to H\hfill 505}\par
-\hyperlink{guide6}{F. Subject index, I to Z\hfill 506}\par
-\hyperlink{guide7}{G. Worked solutions, 1.8 to 10.28\hfill 507}\par
-\hyperlink{guide8}{H. Worked solutions, 10.31 to 14.7\hfill 508}\par
-\hyperlink{guide9}{I. Worked solutions, 14.10 to 16.159\hfill 509}\par
+\hyperlink{guide1}{A. Which forcing theorem fits the problem?\hfill 506}\par
+\hyperlink{guide2}{B. Tracking the hypotheses in a model argument\hfill 506}\par
+\hyperlink{guide3}{C. Reading routes and source notes\hfill 506}\par
+\hyperlink{guide4}{D. Subject index, A to C\hfill 507}\par
+\hyperlink{guide5}{E. Subject index, D to H\hfill 507}\par
+\hyperlink{guide6}{F. Subject index, I to Z\hfill 507}\par
+\hyperlink{guide7}{G. Worked solutions, 1.8 to 11.10\hfill 508}\par
+\hyperlink{guide8}{H. Worked solutions, 11.11 to 16.3\hfill 509}\par
+\hyperlink{guide9}{I. Worked solutions, 16.5 to 16.164\hfill 509}\par
 \end{multicols}\endgroup\bottomline
 \hypertarget{sec1.1}{}\pdfbookmark[1]{1.1 What a finite observation decides}{s1.1}
 \topline{1. Finite information}
@@ -19686,6 +19694,7 @@ theorem reflected_roster_power_iff_finite {P : Type} [Preorder P] [Encodable P]
 \end{Verbatim}
 \bottomline
 \hypertarget{sec16.155}{}\pdfbookmark[1]{16.155 Exercise. Read finiteness from the successor rounds}{s16.155}
+\begingroup\linespread{0.92}\selectfont\setlength\parskip{3pt}
 \topline{16. Relative consistency}
 {\Large\bfseries{\sffamily\color{sea} 16.155}\quad Exercise. Read finiteness from the successor rounds\par}
 \textbf{Problem.} In the setting of \hyperlink{sec16.154}{Section 16.154}, show that an input has some successor round containing names for all its admitted subsets exactly when it is finite. For an infinite input, prove that every successor round misses an admitted subset of the input. {\small\color{sea}\hyperlink{sol16.155}{See solution}}\par
@@ -19724,15 +19733,16 @@ theorem reflected_roster_infinite_round_gaps {P : Type} [Preorder P]
   intro power
   exact large ((reflected_roster_power_iff_finite p L all ht).mp power)
 \end{Verbatim}
-\bottomline
 \hypertarget{sec16.156}{}\pdfbookmark[1]{16.156 Read the denial at every natural-number condition}{s16.156}
-\topline{16. Relative consistency}
+\par\smallskip{\color{edge}\hrule}\smallskip
 {\Large\bfseries{\sffamily\color{sea} 16.156}\quad Read the denial at every natural-number condition\par}
 The witness classification concerns an input. Power is one sentence about all admitted inputs. Return to the indexed ordinal collector to turn its obstruction into the denial of the sentence.\par
 \textbf{Theorem.} Take the natural numbers in their usual order and accept every condition. For every seed list, the original reflected roster fails the internal power property. Every condition in this order forces the denial of Power for every assignment into the roster.\par
 \textbf{Proof.} The collector at label zero is admitted by \hyperlink{sec16.100}{Section 16.100}. Since zero is accepted, \hyperlink{sec16.149}{Section 16.149} excludes an internal power witness there. The universal property would produce just such a witness when tested at the collector.\par
 Now fix a condition p and an assignment. The forcing clause for denial asks us to rule out forcing Power at every refinement q of p. If such a q forced Power, q would be accepted in the filter of \hyperlink{sec16.150}{Section 16.150}. Uniform truth reads the forced assertion in the same value domain. \hyperlink{sec10.43}{Section 10.43} then gives the internal power property, which the collector has already refuted. This works for all p because the single filter accepts every q used in the test.\par
-{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\bottomline
+\topline{16. Relative consistency}
+{\sffamily\small\bfseries\color{sea} LEAN 4\quad / \quad Section 16.156\par}
 \begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 theorem original_nat_roster_fails_power (L : Nat → PresentedName Nat) :
     ¬ PowersInside (valueDomain (fun _ : Nat => True) (Set.range
@@ -19760,9 +19770,8 @@ theorem original_nat_roster_forces_denial_of_power
   have read := (good powerF v hv).mp ⟨q, trivial, yes⟩
   exact original_nat_roster_fails_power L ((power_read _ _).mp read)
 \end{Verbatim}
-\bottomline
 \hypertarget{sec16.157}{}\pdfbookmark[1]{16.157 Produce two readings of the same fragment}{s16.157}
-\topline{16. Relative consistency}
+\par\smallskip{\color{edge}\hrule}\smallskip
 {\Large\bfseries{\sffamily\color{sea} 16.157}\quad Produce two readings of the same fragment\par}
 \textbf{Definition.} The base fragment is the union of the fixed roster sentences of \hyperlink{sec16.102}{Section 16.102} and the two schemes of \hyperlink{sec16.25}{Section 16.25}. We compare this fragment with Power added and with its denial added.\par
 \textbf{Theorem.} The whole ambient domain realizes the positive extension. The natural-number roster realizes the negative extension and its value domain is transitive.\par
@@ -19806,7 +19815,9 @@ theorem nat_roster_with_denial_of_power (L : Nat → PresentedName Nat) :
   exact ⟨domain_transitive closed A, realized_at ne joint good trivial⟩
 \end{Verbatim}
 \bottomline
+\endgroup
 \hypertarget{sec16.158}{}\pdfbookmark[1]{16.158 Close the independence argument}{s16.158}
+\begingroup\linespread{0.92}\selectfont\setlength\parskip{3pt}
 \topline{16. Relative consistency}
 {\Large\bfseries{\sffamily\color{sea} 16.158}\quad Close the independence argument\par}
 \textbf{Theorem.} For any proof system sound for the readings of \hyperlink{sec16.1}{Section 16.1}, the base fragment of \hyperlink{sec16.157}{Section 16.157} derives neither Power nor its denial. Adding either alternative yields a consistent theory for that system.\par
@@ -19828,9 +19839,8 @@ theorem roster_power_independence {R : ProofSystem} (sound : SoundRules R) :
     fun d => blocks_denial yes (sound _ _ d),
     model_consistent sound yes, model_consistent sound no⟩
 \end{Verbatim}
-\bottomline
 \hypertarget{sec16.159}{}\pdfbookmark[1]{16.159 Exercise. Deleting assumptions preserves this independence}{s16.159}
-\topline{16. Relative consistency}
+\par\smallskip{\color{edge}\hrule}\smallskip
 {\Large\bfseries{\sffamily\color{sea} 16.159}\quad Exercise. Deleting assumptions preserves this independence\par}
 \textbf{Problem.} Let Γ be any subtheory of the base fragment of \hyperlink{sec16.157}{Section 16.157}. Show that the reading calculus proves neither Power nor its denial from Γ, and that both enlargements by one of these alternatives are consistent. {\small\color{sea}\hyperlink{sol16.159}{See solution}}\par
 \textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\textsf{★}\par
@@ -19861,40 +19871,365 @@ theorem roster_subtheory_power_independence {Γ : Set Formula} (sub : Γ ⊆
     model_consistent reading_sound yes, model_consistent reading_sound no⟩
 \end{Verbatim}
 \bottomline
-\hypertarget{guide1}{}\pdfbookmark[1]{A. Which forcing theorem fits the problem?}{g1}
+\endgroup
+\hypertarget{sec16.160}{}\pdfbookmark[1]{16.160 Test a literal power name at a live collector}{s16.160}
+\topline{16. Relative consistency}
+{\Large\bfseries{\sffamily\color{sea} 16.160}\quad Test a literal power name at a live collector\par}
+Sections 16.151–16.155 classify the inputs for which a semantic witness exists. To use the conditional transfer of \hyperlink{sec16.27}{Section 16.27} we need a statement about a particular tree occurring in a list. Repeating entries or moving them around leaves the range unchanged. Could this make the required tree occur?\par
+\textbf{Theorem.} Fix an encodable preorder, a starting condition and an output-reflected roster. Let a filter meet every dense set. Take any new enumeration with the same range. If the collector's label and the outer guard are both accepted, the power tree for this collector made from the new enumeration is outside the common range.\par
+\textbf{Proof.} Transfer child closure along the equality of ranges and use the accepted filter to obtain uniform truth. The collector belongs to the range by \hyperlink{sec16.100}{Section 16.100}. Suppose the indicated power tree belonged to that range. Evaluating it would give an admitted set. For an admitted object, Sections 10.39 and 10.40 identify membership in that value with ordinary subset containment in the collector's value. Transitivity makes this the same as the internal containment test. The evaluation would therefore be the internal power witness excluded by \hyperlink{sec16.149}{Section 16.149}. Both accepted labels have separate roles. Acceptance of the inner label fixes the value of the collector, while acceptance of the outer guard makes the reverse power-tree implication available.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem reindexed_collector_power_tree_missing {Q : Type} [Preorder Q] [Encodable
+  Q]
+    (start : Q) (seed : Nat → PresentedName Q) (E : Nat → NameTree Q)
+    (same : Set.range E = Set.range (outputReflectedRoster seed))
+    {A : Q → Prop} (all : RelativeGeneric A Set.univ)
+    {b p : Q} (hb : A b) (hp : A p) :
+    powerTree E p (indexedCollector b) ∉ Set.range E := by
+  let t := indexedCollector b
+  have ht : t ∈ Set.range E := by
+    rw [same]
+    exact (output_reflected_local_names start seed).2.2 b
+  have closed : ClosedNames (Set.range E) := by
+    rw [same]
+    exact output_reflected_children start seed
+  have truth := full_generic_uniform_truth all closed
+  intro admitted
+  have witness : ∃ u ∈ valueDomain A (Set.range E),
+      ∀ z ∈ valueDomain A (Set.range E), z ∈ u ↔
+        containedIn (valueDomain A (Set.range E)) z (value A t) := by
+    refine ⟨value A (powerTree E p t), ⟨_, admitted, rfl⟩, ?_⟩
+    intro z hz
+    rw [contained_iff (domain_transitive closed A) hz]
+    exact ⟨power_forward E all.1 truth closed ht,
+      power_reverse E all.1 truth closed ht hp hz⟩
+  rw [same] at witness
+  exact output_reflected_no_collector_power start seed all hb witness
+\end{Verbatim}
+\bottomline
+\hypertarget{sec16.161}{}\pdfbookmark[1]{16.161 Exercise. Give the failed closure row explicitly}{s16.161}
+\topline{16. Relative consistency}
+{\Large\bfseries{\sffamily\color{sea} 16.161}\quad Exercise. Give the failed closure row explicitly\par}
+\textbf{Problem.} In the setting of \hyperlink{sec16.160}{Section 16.160}, choose an index i of the collector. Set the condition field of the closure row to the accepted outer guard p, and set its other name index to zero. Use empty scripts and parameter lists and the zero register. Prove that the row fails at its code. Deduce that the reindexed list cannot satisfy the combined closure premise of \hyperlink{sec16.27}{Section 16.27}. Give the natural-number instance without retaining a genericity assumption as a new hypothesis. {\small\color{sea}\hyperlink{sol16.161}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} The power component of a row never reads its script or its second name.\par
+\textbf{Strategy.} Decode the chosen row by the encoder's identity, then project its power component. Use \hyperlink{sec16.26f}{Section 16.26f} to pass from the failed code to failure of closure.\par
+\hypertarget{sol16.161}{}\textbf{Solution.} The row indexed by i and guarded by p has power component asserting that the tree from \hyperlink{sec16.160}{Section 16.160} belongs to the range. If the coded test passed, it would give that assertion, so the coded test fails. The forward implication of \hyperlink{sec16.26f}{Section 16.26f} rules out the three closures together. On the natural numbers take the all-accepting filter of \hyperlink{sec16.150}{Section 16.150}, which meets every dense set, and use zero for both labels. The collector is in the range, so any enumeration of it has an index i with exactly the required equality.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem reindexed_collector_fails_coded_row {Q : Type} [Preorder Q] [Encodable Q]
+    (start : Q) (seed : Nat → PresentedName Q) (E : Nat → NameTree Q)
+    (same : Set.range E = Set.range (outputReflectedRoster seed))
+    {A : Q → Prop} (all : RelativeGeneric A Set.univ)
+    {b p : Q} (hb : A b) (hp : A p) {i : Nat} (atIndex : E i = indexedCollector b)
+      :
+    ¬ closureAt E (Encodable.encode ((p, i, 0, [], [], 0) : ClosureRow Q)) := by
+  let row : ClosureRow Q := (p, i, 0, [], [], 0)
+  intro passed
+  have test := passed row (Encodable.encodek row)
+  have present : powerTree E p (E i) ∈ Set.range E := test.2.2.2.1
+  rw [atIndex] at present
+  exact reindexed_collector_power_tree_missing start seed E same all hb hp present
+
+theorem reindexed_nat_roster_fails_combined_closure (seed : Nat → PresentedName
+  Nat)
+    (E : Nat → NameTree Nat)
+    (same : Set.range E = Set.range (outputReflectedRoster seed)) :
+    ¬ (FixedClosure E ∧ CutClosed (Set.range E) ∧ OutputClosed (Set.range E)) :=
+      by
+  have present : indexedCollector (0 : Nat) ∈ Set.range E := by
+    rw [same]
+    exact (output_reflected_local_names 0 seed).2.2 0
+  obtain ⟨i, atIndex⟩ := present
+  intro combined
+  have every := (countable_closure 0 E).mp combined
+  exact reindexed_collector_fails_coded_row 0 seed E same
+    nat_all_conditions_generic
+    (b := 0) (p := 0) trivial trivial atIndex (every _)
+\end{Verbatim}
+\bottomline
+\hypertarget{sec16.162}{}\pdfbookmark[1]{16.162 Read a small well-founded relation as membership}{s16.162}
+\topline{16. Relative consistency}
+{\Large\bfseries{\sffamily\color{sea} 16.162}\quad Read a small well-founded relation as membership\par}
+The preceding exercise rules out the original roster, up to reindexing. A different approach starts with a relation modeling membership and represents it by sets. For example, the lower point of a two-point chain can stand for the empty set and the upper point for its singleton. To make this construction for an arbitrary small type of points, use a well-founded relation r. For each point a, take the set of images of the predecessors of a. This defines the image of a by well-founded recursion since each of those images has already been defined on a smaller point.\par
+\textbf{Definition.} The membership collapse of a at r is the range of the already constructed images of all points b with r(b,a). The index set at this step is the subtype of predecessors. Keeping that type small makes its range a set in the stated universe.\par
+\textbf{Lemma.} A set z belongs to the image of a exactly when z is the image of one of its predecessors.\par
+\textbf{Proof.} Unfold the fixed point once. The recursive function consumes a predecessor and its proof of the relation. Membership in its range supplies a predecessor with the desired image equality. Conversely, pair a predecessor with the proof of its relation to a and apply the range membership rule.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+noncomputable def membershipCollapse {α : Type} {r : α → α → Prop}
+    (wf : WellFounded r) (a : α) : ZFSet.{0} :=
+  wf.fix (fun a previous =>
+    ZFSet.range (fun b : {b : α // r b a} => previous b.1 b.2)) a
+
+theorem membership_collapse_mem {α : Type} {r : α → α → Prop}
+    (wf : WellFounded r) (a : α) (z : ZFSet.{0}) :
+    z ∈ membershipCollapse wf a ↔ ∃ b, r b a ∧ membershipCollapse wf b = z
+      := by
+  rw [membershipCollapse, WellFounded.fix_eq, ZFSet.mem_range]
+  constructor
+  · rintro ⟨⟨b, hb⟩, eq⟩
+    exact ⟨b, hb, eq⟩
+  · rintro ⟨b, hb, eq⟩
+    exact ⟨⟨b, hb⟩, eq⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec16.163}{}\pdfbookmark[1]{16.163 Recover the relation from its collapse}{s16.163}
+\topline{16. Relative consistency}
+{\Large\bfseries{\sffamily\color{sea} 16.163}\quad Recover the relation from its collapse\par}
+Call r extensional if agreement of two predecessor sets forces equality of the two points. This is a property of the source relation. Every collapse already preserves forward membership. To recover membership backwards, we need the predecessor supplied by the range rule to equal the proposed point.\par
+\textbf{Theorem.} For a well-founded extensional relation the collapse is injective, preserves and reflects the relation, and has transitive range.\par
+\textbf{Proof.} Induct on the first point a, allowing the other point b to vary freely. Suppose their images coincide. A predecessor z of a gives an image member and therefore comes from some predecessor w of b. The induction hypothesis at z compares it with arbitrary w, so z equals w. For the reverse inclusion start with a predecessor of b and find a matching predecessor of a. Use induction at that matching point, which is smaller than a. Extensionality turns the equal predecessor sets into equality of points.\par
+For the relation equivalence, the forward implication is the membership lemma. In the reverse direction it gives a predecessor with the proposed image, and injectivity identifies the two points. Finally every member of an image is itself the image of a predecessor. This proves transitivity of the range. The transitivity step uses only the membership lemma and does not need extensionality.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem membership_collapse_injective {α : Type} {r : α → α → Prop}
+    (wf : WellFounded r)
+    (extensional : ∀ a b, (∀ z, r z a ↔ r z b) → a = b) :
+    Function.Injective (membershipCollapse wf) := by
+  intro a
+  induction a using wf.induction with
+  | h a ih =>
+    intro b equal
+    apply extensional a b
+    intro z
+    constructor
+    · intro hz
+      have imageMem := (membership_collapse_mem wf a _).mpr ⟨z, hz, rfl⟩
+      rw [equal] at imageMem
+      obtain ⟨w, hw, eq⟩ := (membership_collapse_mem wf b _).mp imageMem
+      have same := ih z hz eq.symm
+      rw [← same] at hw
+      exact hw
+    · intro hz
+      have imageMem := (membership_collapse_mem wf b _).mpr ⟨z, hz, rfl⟩
+      rw [← equal] at imageMem
+      obtain ⟨w, hw, eq⟩ := (membership_collapse_mem wf a _).mp imageMem
+      have same := ih w hw eq
+      rw [same] at hw
+      exact hw
+
+theorem membership_collapse_reflects {α : Type} {r : α → α → Prop}
+    (wf : WellFounded r)
+    (extensional : ∀ a b, (∀ z, r z a ↔ r z b) → a = b) (a b : α) :
+    membershipCollapse wf a ∈ membershipCollapse wf b ↔ r a b := by
+  rw [membership_collapse_mem]
+  constructor
+  · rintro ⟨c, hc, eq⟩
+    have same := membership_collapse_injective wf extensional eq
+    simpa only [same] using hc
+  · intro step
+    exact ⟨a, step, rfl⟩
+
+theorem membership_collapse_transitive {α : Type} {r : α → α → Prop}
+    (wf : WellFounded r) : TransitiveDomain (Set.range (membershipCollapse wf)) :=
+      by
+  rintro _ ⟨a, rfl⟩ z hz
+  obtain ⟨b, _, equal⟩ := (membership_collapse_mem wf a z).mp hz
+  exact ⟨b, equal⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec16.164}{}\pdfbookmark[1]{16.164 Exercise. A collapse can identify two points}{s16.164}
+\topline{16. Relative consistency}
+{\Large\bfseries{\sffamily\color{sea} 16.164}\quad Exercise. A collapse can identify two points\par}
+\begingroup\setlength\columnsep{18pt}\setlength\multicolsep{0pt}\begin{multicols}{2}\raggedcolumns
+\fontsize{10.2pt}{11.8pt}\selectfont\setlength\parskip{3pt}
+\textbf{Problem.} Prove that a point with no predecessors collapses to the empty set. Compute both images in the two-point chain, taking false as the lower point and true as the upper point. Then use an empty relation on the same two points to show that well-foundedness alone does not imply injectivity. {\small\color{sea}\hyperlink{sol16.164}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} At a predecessor-free point the range in \hyperlink{sec16.162}{Section 16.162} has no indices.\par
+\textbf{Strategy.} For the upper point use the unique lower predecessor to test membership in its image. For the empty relation compare the two points after computing their images separately.\par
+\hypertarget{sol16.164}{}\textbf{Solution.} The membership lemma excludes every set from the image of a predecessor-free point. Extensionality of sets gives the empty set. In the chain the relation holds just from false to true. An accessibility proof starts at false, with no possible predecessor, then reuses that proof at the only predecessor of true. The upper image therefore has exactly the empty set as a member, giving its singleton.\par
+In the empty relation both points are accessible with no recursive step. The two images are both empty even though the Boolean points are different. The predecessor sets are equal, which explains precisely the failure of source extensionality in this example.\par
+\end{multicols}\endgroup
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\ForcingCompactListing,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem membership_collapse_no_predecessor {α : Type} {r : α → α → Prop}
+    (wf : WellFounded r) {a : α} (empty : ∀ b, ¬ r b a) :
+    membershipCollapse wf a = ∅ := by
+  apply ZFSet.ext
+  intro z
+  rw [membership_collapse_mem]
+  constructor
+  · rintro ⟨b, hb, _⟩
+    exact (empty b hb).elim
+  · intro hz
+    exact (ZFSet.notMem_empty z hz).elim
+
+def twoPointMembership (a b : Bool) : Prop := a = false ∧ b = true
+
+theorem two_point_membership_wf : WellFounded twoPointMembership := by
+  have lower : Acc twoPointMembership false := by
+    refine Acc.intro false ?_
+    intro z h
+    exact (Bool.noConfusion h.2)
+  refine ⟨?_⟩
+  intro b
+  cases b with
+  | false => exact lower
+  | true =>
+    refine Acc.intro true ?_
+    intro z hz
+    have equal : z = false := hz.1
+    subst z
+    exact lower
+
+theorem two_point_membership_collapse :
+    membershipCollapse two_point_membership_wf false = ∅ ∧
+      membershipCollapse two_point_membership_wf true = ({∅} : ZFSet.{0}) := by
+  have lower : membershipCollapse two_point_membership_wf false = ∅ :=
+    membership_collapse_no_predecessor two_point_membership_wf
+      (fun _ hz => Bool.noConfusion hz.2)
+  refine ⟨lower, ZFSet.ext ?_⟩
+  intro z
+  rw [membership_collapse_mem, ZFSet.mem_singleton]
+  constructor
+  · rintro ⟨b, hb, eq⟩
+    have equal : b = false := hb.1
+    rw [equal, lower] at eq
+    exact eq.symm
+  · intro eq
+    exact ⟨false, ⟨rfl, rfl⟩, lower.trans eq.symm⟩
+
+theorem empty_bool_relation_not_injective :
+    ∃ wf : WellFounded (fun _ _ : Bool => False),
+      ¬ Function.Injective (membershipCollapse wf) := by
+  have wf : WellFounded (fun _ _ : Bool => False) :=
+    ⟨fun a => Acc.intro a (fun _ h => h.elim)⟩
+  refine ⟨wf, ?_⟩
+  intro injective
+  have lower : membershipCollapse wf false = ∅ :=
+    membership_collapse_no_predecessor wf (fun _ h => h)
+  have upper : membershipCollapse wf true = ∅ :=
+    membership_collapse_no_predecessor wf (fun _ h => h)
+  exact Bool.noConfusion (injective (lower.trans upper.symm))
+\end{Verbatim}
+\bottomline
+\hypertarget{sec16.165}{}\pdfbookmark[1]{16.165 Transport every formula to the transitive range}{s16.165}
+\topline{16. Relative consistency}
+{\Large\bfseries{\sffamily\color{sea} 16.165}\quad Transport every formula to the transitive range\par}
+\begingroup\setlength\columnsep{18pt}\setlength\multicolsep{0pt}\begin{multicols}{2}\raggedcolumns
+\fontsize{10.2pt}{11.8pt}\selectfont\setlength\parskip{3pt}
+An embedding of the relation handles membership atoms. A reading of a theory also uses negation and quantifies over the available points. We must verify that the quantifier in the new domain ranges over exactly the images of the old points, with the assigned register updated in the same way.\par
+\textbf{Definition.} Evaluate formulas on a small relation by interpreting membership as that relation, equality as equality of points, the Boolean constructors as the corresponding connectives, and the existential as an existential over all points.\par
+\textbf{Theorem.} For a well-founded extensional relation, a formula at an assignment of source points is true exactly when it is true at the collapsed assignment in the range of the collapse.\par
+\textbf{Proof.} Induct on the formula with the assignment arbitrary. Use \hyperlink{sec16.163}{Section 16.163} for the membership and equality cases. Conjunction and negation follow from the respective equivalences for the immediate subformulas. For the existential, first note that updating an assignment before applying the collapse agrees with updating the collapsed assignment at the same index using the collapsed witness. At that index the new entries agree. At every other index both functions return the old collapsed entry.\par
+A source witness therefore supplies its image in the range, and induction gives truth at the updated assignment. Conversely, membership of a target witness in the range gives a source preimage. Use the same assignment identity and the reverse induction implication. No ambient set outside the range is tested by this existential.\par
+\end{multicols}\endgroup
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\ForcingCompactListing,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def evaluateMembershipRelation {α : Type} (r : α → α → Prop) :
+    Formula → (Nat → α) → Prop
+  | .member i j, v => r (v i) (v j)
+  | .equal i j, v => v i = v j
+  | .both f g, v => evaluateMembershipRelation r f v ∧ evaluateMembershipRelation
+    r g v
+  | .neg f, v => ¬ evaluateMembershipRelation r f v
+  | .someAt i f, v => ∃ a : α, evaluateMembershipRelation r f (assign v i a)
+
+theorem membership_collapse_reads {α : Type} {r : α → α → Prop}
+    (wf : WellFounded r)
+    (extensional : ∀ a b, (∀ z, r z a ↔ r z b) → a = b)
+    (f : Formula) (v : Nat → α) :
+    evaluateMembershipRelation r f v ↔
+      evaluateFormula (Set.range (membershipCollapse wf)) f (membershipCollapse wf
+        ∘ v) := by
+  induction f generalizing v with
+  | member i j =>
+    exact (membership_collapse_reflects wf extensional (v i) (v j)).symm
+  | equal i j =>
+    exact ⟨fun equal => congrArg (membershipCollapse wf) equal,
+      fun equal => membership_collapse_injective wf extensional equal⟩
+  | both f g ihf ihg =>
+    exact and_congr (ihf v) (ihg v)
+  | neg f ih =>
+    exact not_congr (ih v)
+  | someAt i f ih =>
+    let collapse := membershipCollapse wf
+    let D := Set.range collapse
+    change (∃ x : α, evaluateMembershipRelation r f (assign v i x)) ↔
+      ∃ z ∈ D, evaluateFormula D f (assign (collapse ∘ v) i z)
+    have update (x : α) : assign (collapse ∘ v) i (collapse x) = collapse ∘ assign
+      v i x := by
+      funext j
+      by_cases equal : j = i <;> simp [assign, Function.comp_apply, equal]
+    constructor
+    · rintro ⟨x, hx⟩
+      refine ⟨collapse x, ⟨x, rfl⟩, ?_⟩
+      rw [update]
+      exact (ih (assign v i x)).mp hx
+    · rintro ⟨z, ⟨x, rfl⟩, hz⟩
+      refine ⟨x, (ih (assign v i x)).mpr ?_⟩
+      rw [← update]
+      exact hz
+\end{Verbatim}
+\bottomline
+\hypertarget{sec16.166}{}\pdfbookmark[1]{16.166 Turn source truth into a book reading}{s16.166}
+\topline{16. Relative consistency}
+{\Large\bfseries{\sffamily\color{sea} 16.166}\quad Turn source truth into a book reading\par}
+\textbf{Corollary.} Assume the source type has a point and every formula in a theory is true under every source assignment. For a well-founded extensional source relation, the transitive range of the collapse realizes that theory.\par
+\textbf{Proof.} The image of the chosen point proves nonemptiness. For an assignment in the range choose a source preimage for each of its entries. The collapsed assignment equals the given one by functional extensionality. Apply \hyperlink{sec16.165}{Section 16.165} separately to each assumption at this same source assignment. Transitivity was proved in \hyperlink{sec16.163}{Section 16.163}.\par
+This supplies a reading from an externally given small well-founded extensional source. To use it starting from the consistency hypothesis of \hyperlink{sec16.27}{Section 16.27}, one still needs to produce such a source. One must also verify the three literal closures of the name list for any application that uses the earlier conditional transfer.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem membership_collapse_realizes {α : Type} {r : α → α → Prop}
+    (wf : WellFounded r)
+    (extensional : ∀ a b, (∀ z, r z a ↔ r z b) → a = b)
+    (a₀ : α) (Γ : Set Formula)
+    (valid : ∀ (v : Nat → α) (f : Formula), f ∈ Γ →
+      evaluateMembershipRelation r f v) :
+    TransitiveDomain (Set.range (membershipCollapse wf)) ∧
+      Realizes (Set.range (membershipCollapse wf)) Γ := by
+  refine ⟨membership_collapse_transitive wf, ⟨_, a₀, rfl⟩, ?_⟩
+  intro a ha f hf
+  let v : Nat → α := fun i => Classical.choose (ha i)
+  have reads : membershipCollapse wf ∘ v = a := by
+    funext i
+    exact Classical.choose_spec (ha i)
+  rw [← reads]
+  exact (membership_collapse_reads wf extensional f v).mp (valid v f hf)
+\end{Verbatim}
+\bottomline
 \topline{STUDY GUIDE AND INDEXES}
-{\Large\bfseries A. Which forcing theorem fits the problem?\par}\begingroup
+\begingroup
+\setlength\columnsep{13pt}\setlength\multicolsep{0pt}\begin{multicols}{2}\raggedcolumns
+\hypertarget{guide1}{}\pdfbookmark[1]{A. Which forcing theorem fits the problem?}{g1}
+{\normalsize\bfseries A. Which forcing theorem fits the problem?\par}
+\fontsize{9.8pt}{10.8pt}\selectfont\setlength\parskip{1.1pt}
 \textbf{A fixed name and a fixed filter.} First identify the names whose values appear in the assertion. Track their children as well. In \hyperlink{sec8.24}{Section 8.24} compare the equality tests with the escape sets for matching a membership edge. Use \hyperlink{sec8.31}{Section 8.31} when the desired statement is the truth equivalence for atomic comparisons in that filter.\par
 \textbf{One formula.} Trace the formula from its outer operation to its atomic tests. \hyperlink{sec9.9}{Section 9.9} specifies the extra preparation at a denial or a binder. Read \hyperlink{sec9.14}{Section 9.14} in both directions. In one direction the input contains an accepted condition. In the other, finding that condition is the task. \hyperlink{sec9.19}{Section 9.19} is the place to check the indexing hypothesis for existence.\par
 \textbf{A fixed condition.} When the condition is prescribed before the filter, turn to \hyperlink{sec9.22}{Section 9.22}. Compare its use of a supply of filters with the use of one filter in \hyperlink{sec9.14}{Section 9.14}. For a test uniform in formulas and assignments use \hyperlink{sec9.37}{Section 9.37} and \hyperlink{sec9.38}{Section 9.38}. The conversion of infinitely many registers to finite data occupies \hyperlink{sec9.28}{Section 9.28} through \hyperlink{sec9.35}{Section 9.35}.\par
 \textbf{A whole theory.} Follow the change in quantifiers in \hyperlink{sec16.10}{Section 16.10} and \hyperlink{sec16.11}{Section 16.11}. The source of a ranging assignment is a sequence of values. The proof needs representatives of all entries before applying the forcing hypothesis. The direction back to forcing occurs in \hyperlink{sec16.12}{Section 16.12}.\par
 \textbf{A disputed implication.} Use \hyperlink{sec8.42}{Section 8.42} to locate the test missed by the filter at zero. Use \hyperlink{sec9.46}{Section 9.46} to test a proposed inference from a disjunction to one forced side. For the corresponding Boolean calculation compare \hyperlink{sec15.19}{Section 15.19} and \hyperlink{sec15.21}{Section 15.21}. When the problem involves a whole family of alternatives, examine the additional catalogue entries in \hyperlink{sec15.25}{Section 15.25}.\par
 \textbf{Proof check.} At the end of the argument label each of the names, conditions, assignments and filters as fixed or selected. Compare that list with the order of the arguments of the Lean declaration. In particular distinguish a name selected after a challenge in \hyperlink{sec15.22}{Section 15.22} from a reading selected for an entire theory in \hyperlink{sec16.26}{Section 16.26}.\par
-\endgroup\bottomline
+\medskip
 \hypertarget{guide2}{}\pdfbookmark[1]{B. Tracking the hypotheses in a model argument}{g2}
-\topline{STUDY GUIDE AND INDEXES}
-{\Large\bfseries B. Tracking the hypotheses in a model argument\par}\begingroup
+{\normalsize\bfseries B. Tracking the hypotheses in a model argument\par}
+\fontsize{9.8pt}{10.8pt}\selectfont\setlength\parskip{1.1pt}
 \textbf{The domain.} Begin with \hyperlink{sec6.22}{Section 6.22} to identify the quotient set denoted by one tree. \hyperlink{sec9.4}{Section 9.4} assembles a domain from the values of a specified collection. Check the transitivity argument of \hyperlink{sec10.1}{Section 10.1} before interpreting formulas about all members of an object. \hyperlink{sec16.1}{Section 16.1} treats nonemptiness separately.\par
 \textbf{Closure by operations.} For the fixed sentences, compare the inputs in \hyperlink{sec16.24}{Section 16.24} with the individual constructions. The pair uses two names and a label. The union construction uses two successive edges. To examine which filter laws enter the union calculation, work through \hyperlink{sec10.23a}{Section 10.23a} and \hyperlink{sec10.23f}{Section 10.23f}. For power sets, keep the index family visible throughout \hyperlink{sec10.43}{Section 10.43}.\par
 \textbf{Witnesses and parameters.} The object being cut is supplied to separation. Lookup of a parameter must survive every change of bound index. Use \hyperlink{sec10.29}{Section 10.29} for representatives and \hyperlink{sec10.35}{Section 10.35} for the fresh indices. For replacement, follow the proof of uniqueness separately from the step constructing a name. The resulting formula is used in \hyperlink{sec10.88}{Section 10.88}.\par
 \textbf{Enumeration.} In \hyperlink{sec10.58}{Section 10.58} compare an available guard for the ordinal collection with a prescribed greatest guard. For the choice argument follow the earlier failures in \hyperlink{sec10.97}{Section 10.97} and the first hit in \hyperlink{sec10.100}{Section 10.100} before returning to the final assumption in \hyperlink{sec10.109}{Section 10.109}. Record which enumeration is being used when naming a transversal.\par
 \textbf{Application.} Compare \hyperlink{sec16.18}{Section 16.18} with \hyperlink{sec16.26}{Section 16.26}. The first uses a closed collection of two names. The second asks for simultaneous closure under several specified operations. \hyperlink{sec16.22}{Section 16.22} detects the change of assumptions by testing the pairing sentence. Refer to \hyperlink{sec16.27}{Section 16.27} for the additional step needed to get a relative consistency implication from the second construction.\par
 \textbf{Scope.} The external enumeration in these arguments is part of the mathematical data. A derivation for the calculus in \hyperlink{sec16.7}{Section 16.7} is a different kind of object. Inspect \hyperlink{sec16.23}{Section 16.23} for the limited class of contexts in which the book constructs a reading from the absence of a contradiction proof.\par
-\endgroup\bottomline
+\medskip
 \hypertarget{guide3}{}\pdfbookmark[1]{C. Reading routes and source notes}{g3}
-\topline{STUDY GUIDE AND INDEXES}
-{\Large\bfseries C. Reading routes and source notes\par}\begingroup
+{\normalsize\bfseries C. Reading routes and source notes\par}
+\fontsize{9.8pt}{10.8pt}\selectfont\setlength\parskip{1.1pt}
 \textbf{A first pass through forcing.} Work through the prefix calculations in \hyperlink{sec1.4}{Section 1.4} and \hyperlink{sec1.7}{Section 1.7}. Construct the branch in \hyperlink{sec2.6}{Section 2.6}. Then read \hyperlink{sec3.10}{Section 3.10}, \hyperlink{sec5.2}{Section 5.2} and \hyperlink{sec5.6}{Section 5.6}. These proofs establish the order conventions used in all later routes.\par
 \textbf{A seminar on new reals.} Start with the diagonal argument in \hyperlink{sec2.8}{Section 2.8} and the external catalogue in \hyperlink{sec4.13}{Section 4.13}. Compare the two name calculations in \hyperlink{sec7.14}{Section 7.14} and \hyperlink{sec11.23}{Section 11.23}. Follow the avoidance argument in \hyperlink{sec11.26}{Section 11.26}. Finish with the difference between selecting digits and selecting a condition that settles them in \hyperlink{sec13.13}{Section 13.13} and \hyperlink{sec13.14}{Section 13.14}.\par
 \textbf{An order-theory route.} Compare maximality in \hyperlink{sec12.2}{Section 12.2} with thinning in \hyperlink{sec12.10}{Section 12.10}. Proceed to the splitting argument in \hyperlink{sec13.21}{Section 13.21}, the diagonal test in \hyperlink{sec14.15}{Section 14.15} and the separation criterion in \hyperlink{sec15.16}{Section 15.16}. Use \hyperlink{sec15.17}{Section 15.17} to check the limit of order reflection.\par
 \textbf{A formalization route.} Study the two levels of name interpretation in \hyperlink{sec6.5}{Section 6.5} and \hyperlink{sec6.22}{Section 6.22}. Follow the paired recursion in \hyperlink{sec8.3}{Section 8.3}, the update lemma of \hyperlink{sec9.2}{Section 9.2}, the formula decoder in \hyperlink{sec9.34}{Section 9.34} and the soundness induction in \hyperlink{sec16.8}{Section 16.8}. Compare which induction hypotheses change the assignment and which change the context.\par
 \textbf{Background reading.} Asaf Karagila’s Lecture Notes on Forcing and Symmetric Extensions give a set-theoretic treatment of names and generic extensions in sections 2.1 and 2.2, with Cohen forcing in section 3.1. Compare the model assumptions there with the explicit domains and tests in this volume.\par
 \textbf{Lean sources.} Use the pinned Mathlib revision. For dual order and generic filters, compare Mathlib.Order.Ideal with \hyperlink{sec3.10}{Section 3.10}. For names, consult Mathlib.Data.W.Basic and Mathlib.SetTheory.ZFC.PSet before Mathlib.SetTheory.ZFC.Basic. For antichain extension, compare Mathlib.Order.Zorn with \hyperlink{sec12.9}{Section 12.9}. The final reference page gives links to the main background texts.\par
+\end{multicols}
 \endgroup\bottomline
-\hypertarget{guide4}{}\pdfbookmark[1]{D. Subject index, A to C}{g4}
 \topline{STUDY GUIDE AND INDEXES}
-{\Large\bfseries D. Subject index, A to C\par}\begingroup
-\fontsize{10.2pt}{13pt}\selectfont\setlength\parskip{3.5pt}
+\begingroup
+\setlength\columnsep{13pt}\setlength\multicolsep{0pt}\begin{multicols}{2}\raggedcolumns
+\hypertarget{guide4}{}\pdfbookmark[1]{D. Subject index, A to C}{g4}
+{\normalsize\bfseries D. Subject index, A to C\par}
+\fontsize{9pt}{10.1pt}\selectfont\setlength\parskip{0.25pt}
 \textbf{Acceptance and weakening.} \hyperlink{sec3.10}{Section 3.10}, \hyperlink{sec5.3}{Section 5.3}, \hyperlink{sec14.4}{Section 14.4}.\par
 \textbf{Active guards.} \hyperlink{sec6.24}{Section 6.24}, \hyperlink{sec7.3}{Section 7.3}, \hyperlink{sec8.14}{Section 8.14}.\par
 \textbf{Admissible assignments.} \hyperlink{sec9.4}{Section 9.4}, \hyperlink{sec10.29}{Section 10.29}, \hyperlink{sec16.10}{Section 16.10}.\par
@@ -19928,11 +20263,10 @@ theorem roster_subtheory_power_independence {Γ : Set Formula} (sub : Γ ⊆
 \textbf{Countable closure.} \hyperlink{sec13.1}{Section 13.1}, \hyperlink{sec13.6}{Section 13.6}, \hyperlink{sec13.13}{Section 13.13}.\par
 \textbf{Counting values.} \hyperlink{sec12.23}{Section 12.23}, \hyperlink{sec12.25}{Section 12.25}, \hyperlink{sec12.28}{Section 12.28}.\par
 \textbf{Cylinders.} \hyperlink{sec1.7}{Section 1.7}, \hyperlink{sec11.3}{Section 11.3}, \hyperlink{sec14.6}{Section 14.6}.\par
-\endgroup\bottomline
+\medskip
 \hypertarget{guide5}{}\pdfbookmark[1]{E. Subject index, D to H}{g5}
-\topline{STUDY GUIDE AND INDEXES}
-{\Large\bfseries E. Subject index, D to H\par}\begingroup
-\fontsize{10.2pt}{13pt}\selectfont\setlength\parskip{3.5pt}
+{\normalsize\bfseries E. Subject index, D to H\par}
+\fontsize{9pt}{10.1pt}\selectfont\setlength\parskip{0.25pt}
 \textbf{Decisions.} \hyperlink{sec1.6}{Section 1.6}, \hyperlink{sec9.8}{Section 9.8}, \hyperlink{sec13.9}{Section 13.9}.\par
 \textbf{Decoding a real.} \hyperlink{sec7.14}{Section 7.14}, \hyperlink{sec11.23}{Section 11.23}, \hyperlink{sec13.12}{Section 13.12}.\par
 \textbf{Dense maps.} \hyperlink{sec5.9}{Section 5.9}, \hyperlink{sec5.11}{Section 5.11}, \hyperlink{sec12.17}{Section 12.17}.\par
@@ -19967,11 +20301,10 @@ theorem roster_subtheory_power_independence {Γ : Set Formula} (sub : Γ ⊆
 \textbf{Guards, changing labels.} \hyperlink{sec6.15}{Section 6.15}, \hyperlink{sec6.17}{Section 6.17}, \hyperlink{sec14.20}{Section 14.20}.\par
 \textbf{Hits and sections.} \hyperlink{sec14.8}{Section 14.8}, \hyperlink{sec14.25}{Section 14.25}, \hyperlink{sec15.25}{Section 15.25}.\par
 \textbf{Hypothesis discharge.} \hyperlink{sec16.4}{Section 16.4}, \hyperlink{sec16.7}{Section 16.7}.\par
-\endgroup\bottomline
+\medskip
 \hypertarget{guide6}{}\pdfbookmark[1]{F. Subject index, I to Z}{g6}
-\topline{STUDY GUIDE AND INDEXES}
-{\Large\bfseries F. Subject index, I to Z\par}\begingroup
-\fontsize{10.2pt}{13pt}\selectfont\setlength\parskip{3.5pt}
+{\normalsize\bfseries F. Subject index, I to Z\par}
+\fontsize{9pt}{10.1pt}\selectfont\setlength\parskip{0.25pt}
 \textbf{Implication.} \hyperlink{sec9.40}{Section 9.40}, \hyperlink{sec9.42}{Section 9.42}.\par
 \textbf{Independence, limited base.} \hyperlink{sec16.21}{Section 16.21}, \hyperlink{sec16.22}{Section 16.22}.\par
 \textbf{Infinity.} \hyperlink{sec10.57}{Section 10.57}, \hyperlink{sec10.58}{Section 10.58}.\par
@@ -20005,11 +20338,14 @@ theorem roster_subtheory_power_independence {Γ : Set Formula} (sub : Γ ⊆
 \textbf{Universal formula.} \hyperlink{sec9.43}{Section 9.43}, \hyperlink{sec15.23}{Section 15.23}.\par
 \textbf{Witnesses, changing registers.} \hyperlink{sec9.2}{Section 9.2}, \hyperlink{sec16.6}{Section 16.6}.\par
 \textbf{Zorn’s lemma.} \hyperlink{sec12.8}{Section 12.8}, \hyperlink{sec12.9}{Section 12.9}.\par
+\end{multicols}
 \endgroup\bottomline
-\hypertarget{guide7}{}\pdfbookmark[1]{G. Worked solutions, 1.8 to 10.28}{g7}
 \topline{STUDY GUIDE AND INDEXES}
-{\Large\bfseries G. Worked solutions, 1.8 to 10.28\par}\begingroup
-\fontsize{9.2pt}{10.8pt}\selectfont\setlength\parskip{0.4pt}
+\begingroup
+\setlength\columnsep{13pt}\setlength\multicolsep{0pt}\begin{multicols}{2}\raggedcolumns
+\hypertarget{guide7}{}\pdfbookmark[1]{G. Worked solutions, 1.8 to 11.10}{g7}
+{\normalsize\bfseries G. Worked solutions, 1.8 to 11.10\par}
+\fontsize{9.0pt}{10.0pt}\selectfont\setlength\parskip{0.4pt}
 \hyperlink{sol1.8}{\textcolor{sea}{Solution 1.8}} · \textsf{★}\textsf{★}\textsf{★} · When do cylinders intersect?\par
 \hyperlink{sol1.9}{\textcolor{sea}{Solution 1.9}} · \textsf{★}\textsf{★} · Does failure force the opposite?\par
 \hyperlink{sol2.2}{\textcolor{sea}{Solution 2.2}} · \textsf{★}\textsf{★} · Two dense sets with empty intersection\par
@@ -20071,11 +20407,6 @@ theorem roster_subtheory_power_independence {Γ : Set Formula} (sub : Γ ⊆
 \hyperlink{sol10.23a}{\textcolor{sea}{Solution 10.23a}} · \textsf{★}\textsf{★} · Is upward closure enough?\par
 \hyperlink{sol10.23d}{\textcolor{sea}{Solution 10.23d}} · \textsf{★}\textsf{★} · A failed union equation\par
 \hyperlink{sol10.28}{\textcolor{sea}{Solution 10.28}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★}\textsf{★} · An instance of separation\par
-\endgroup\bottomline
-\hypertarget{guide8}{}\pdfbookmark[1]{H. Worked solutions, 10.31 to 14.7}{g8}
-\topline{STUDY GUIDE AND INDEXES}
-{\Large\bfseries H. Worked solutions, 10.31 to 14.7\par}\begingroup
-\fontsize{9.2pt}{10.8pt}\selectfont\setlength\parskip{0.4pt}
 \hyperlink{sol10.31}{\textcolor{sea}{Solution 10.31}} · \textsf{★}\textsf{★}\textsf{★} · Reserve two indices\par
 \hyperlink{sol10.34}{\textcolor{sea}{Solution 10.34}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★} · Read the full instance\par
 \hyperlink{sol10.36}{\textcolor{sea}{Solution 10.36}} · \textsf{★}\textsf{★}\textsf{★} · Capture changes the answer\par
@@ -20108,6 +20439,14 @@ theorem roster_subtheory_power_independence {Γ : Set Formula} (sub : Γ ⊆
 \hyperlink{sol11.2}{\textcolor{sea}{Solution 11.2}} · \textsf{★}\textsf{★} · Order and completion\par
 \hyperlink{sol11.5}{\textcolor{sea}{Solution 11.5}} · \textsf{★}\textsf{★}\textsf{★} · Reflecting the order\par
 \hyperlink{sol11.10}{\textcolor{sea}{Solution 11.10}} · \textsf{★}\textsf{★}\textsf{★} · A local compatibility test\par
+\end{multicols}
+\endgroup\bottomline
+\topline{STUDY GUIDE AND INDEXES}
+\begingroup
+\setlength\columnsep{13pt}\setlength\multicolsep{0pt}\begin{multicols}{2}\raggedcolumns
+\hypertarget{guide8}{}\pdfbookmark[1]{H. Worked solutions, 11.11 to 16.3}{g8}
+{\normalsize\bfseries H. Worked solutions, 11.11 to 16.3\par}
+\fontsize{9.0pt}{10.0pt}\selectfont\setlength\parskip{0.4pt}
 \hyperlink{sol11.11}{\textcolor{sea}{Solution 11.11}} · \textsf{★}\textsf{★}\textsf{★} · Does priority matter?\par
 \hyperlink{sol11.14}{\textcolor{sea}{Solution 11.14}} · \textsf{★}\textsf{★}\textsf{★} · The wrong translation\par
 \hyperlink{sol11.19}{\textcolor{sea}{Solution 11.19}} · \textsf{★}\textsf{★}\textsf{★} · A finite collection of answers\par
@@ -20137,11 +20476,6 @@ theorem roster_subtheory_power_independence {Γ : Set Formula} (sub : Γ ⊆
 \hyperlink{sol14.3}{\textcolor{sea}{Solution 14.3}} · \textsf{★}\textsf{★} · The other projection\par
 \hyperlink{sol14.5}{\textcolor{sea}{Solution 14.5}} · \textsf{★}\textsf{★}\textsf{★} · Uniqueness of the factors\par
 \hyperlink{sol14.7}{\textcolor{sea}{Solution 14.7}} · \textsf{★}\textsf{★}\textsf{★} · Projecting genericity\par
-\endgroup\bottomline
-\hypertarget{guide9}{}\pdfbookmark[1]{I. Worked solutions, 14.10 to 16.159}{g9}
-\topline{STUDY GUIDE AND INDEXES}
-{\Large\bfseries I. Worked solutions, 14.10 to 16.159\par}\begingroup
-\fontsize{9.2pt}{10.8pt}\selectfont\setlength\parskip{0.4pt}
 \hyperlink{sol14.10}{\textcolor{sea}{Solution 14.10}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★} · When the section is empty\par
 \hyperlink{sol14.14}{\textcolor{sea}{Solution 14.14}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★}\textsf{★} · Building both factors\par
 \hyperlink{sol14.16}{\textcolor{sea}{Solution 14.16}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★} · Reusing the first filter\par
@@ -20160,6 +20494,10 @@ theorem roster_subtheory_power_independence {Γ : Set Formula} (sub : Γ ⊆
 \hyperlink{sol15.23}{\textcolor{sea}{Solution 15.23}} · \textsf{★}\textsf{★}\textsf{★} · The universal and the empty family\par
 \hyperlink{sol15.25}{\textcolor{sea}{Solution 15.25}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★}\textsf{★} · Reading an arbitrary join\par
 \hyperlink{sol16.3}{\textcolor{sea}{Solution 16.3}} · \textsf{★}\textsf{★}\textsf{★} · Soundness is a hypothesis\par
+\medskip
+\hypertarget{guide9}{}\pdfbookmark[1]{I. Worked solutions, 16.5 to 16.164}{g9}
+{\normalsize\bfseries I. Worked solutions, 16.5 to 16.164\par}
+\fontsize{9.0pt}{10.0pt}\selectfont\setlength\parskip{0.4pt}
 \hyperlink{sol16.5}{\textcolor{sea}{Solution 16.5}} · \textsf{★}\textsf{★}\textsf{★} · Changing an unused register\par
 \hyperlink{sol16.9}{\textcolor{sea}{Solution 16.9}} · \textsf{★}\textsf{★}\textsf{★} · Test the calculus\par
 \hyperlink{sol16.12}{\textcolor{sea}{Solution 16.12}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★} · One reading or all readings\par
@@ -20204,6 +20542,9 @@ theorem roster_subtheory_power_independence {Γ : Set Formula} (sub : Γ ⊆
 \hyperlink{sol16.150}{\textcolor{sea}{Solution 16.150}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★}\textsf{★} · Every successor round misses a subset\par
 \hyperlink{sol16.155}{\textcolor{sea}{Solution 16.155}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★}\textsf{★} · Read finiteness from the successor rounds\par
 \hyperlink{sol16.159}{\textcolor{sea}{Solution 16.159}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★} · Deleting assumptions preserves this independence\par
+\hyperlink{sol16.161}{\textcolor{sea}{Solution 16.161}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★} · Give the failed closure row explicitly\par
+\hyperlink{sol16.164}{\textcolor{sea}{Solution 16.164}} · \textsf{★}\textsf{★}\textsf{★} · A collapse can identify two points\par
+\end{multicols}
 \endgroup\bottomline
 \topline{REFERENCES AND NOTATION}
 {\Large\bfseries Reading the formal arguments\par}

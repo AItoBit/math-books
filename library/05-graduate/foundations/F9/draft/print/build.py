@@ -418,18 +418,19 @@ SPREADS = [
     ('16.129', '16.130', '16.131'),
     ('16.143', '16.144', '16.145'),
     ('16.146', '16.147', '16.148'),
+    ('16.155', '16.156', '16.157'),
 ]
 extra = set(['16.26j', '16.26o', '16.26q', '16.26r', '16.26u', '16.26v', '16.44', '16.50', '16.54', '16.56', '16.60', '16.62', '16.67', '16.73', '16.75', '16.76', '16.83', '16.87', '16.106', '16.116', '16.121', '16.123', '16.127', '16.132', '16.134', '16.149', '16.152'])
 lead, middle, last = map(set, zip(*SPREADS))
-PAIRS = [('16.84', '16.85'), ('2.7', '2.8'), ('2.9', '2.10'), ('3.7', '3.8'), ('3.9', '3.10'), ('5.26', '5.27'), ('5.28', '5.29'), ('6.25', '6.26'), ('6.27', '6.28'), ('8.16', '8.17'), ('8.18', '8.19'), ('9.1', '9.2'), ('9.3', '9.4'), ('9.9', '9.10'), ('9.11', '9.12'), ('10.1', '10.2'), ('10.30', '10.31'), ('10.32', '10.33'), ('12.18', '12.19'), ('16.26s', '16.26t'), ('16.47', '16.48'), ('16.52', '16.53'), ('8.1', '8.2'), ('8.3', '8.4'), ('15.10', '15.11'), ('15.12', '15.13'), ('16.117', '16.118'), ('16.119', '16.120'), ('9.37', '9.38'), ('9.39', '9.40'), ('11.25', '11.26'), ('12.1', '12.2'), ('12.29', '12.30'), ('13.1', '13.2'), ('16.136', '16.137'), ('15.23', '15.24'), ('15.25', '15.26')]
+PAIRS = [('16.84', '16.85'), ('2.7', '2.8'), ('2.9', '2.10'), ('3.7', '3.8'), ('3.9', '3.10'), ('5.26', '5.27'), ('5.28', '5.29'), ('6.25', '6.26'), ('6.27', '6.28'), ('8.16', '8.17'), ('8.18', '8.19'), ('9.1', '9.2'), ('9.3', '9.4'), ('9.9', '9.10'), ('9.11', '9.12'), ('10.1', '10.2'), ('10.30', '10.31'), ('10.32', '10.33'), ('12.18', '12.19'), ('16.26s', '16.26t'), ('16.47', '16.48'), ('16.52', '16.53'), ('8.1', '8.2'), ('8.3', '8.4'), ('15.10', '15.11'), ('15.12', '15.13'), ('16.117', '16.118'), ('16.119', '16.120'), ('9.37', '9.38'), ('9.39', '9.40'), ('11.25', '11.26'), ('12.1', '12.2'), ('12.29', '12.30'), ('13.1', '13.2'), ('16.136', '16.137'), ('15.23', '15.24'), ('15.25', '15.26'), ('16.158', '16.159')]
 pair_lead = {a for a, _ in PAIRS}
 pair_last = {b for _, b in PAIRS}
 TIGHT_START = {'1.7', '10.102', '10.37', '10.40', '10.91', '14.21', '14.24', '15.17', '15.20', '2.1', '9.31', '9.34'}
 TIGHT_END = {'1.9', '10.104', '10.39', '10.42', '10.93', '14.23', '14.26', '15.19', '15.22', '2.3', '9.33', '9.36'}
 
 
-PACKED_START = ['10.94', '10.99', '11.17', '11.20', '12.23', '12.26', '12.3', '12.8', '14.10', '14.13', '16.26k', '5.11', '5.14', '7.10', '7.13', '16.84', '4.5', '4.8', '9.23', '9.26', '11.7', '11.14', '16.18', '16.21', '16.29', '10.105', '10.108', '11.1', '11.4', '16.80', '16.92', '16.97', '16.100', '2.7', '2.9', '3.7', '3.9', '5.26', '5.28', '6.25', '6.27', '8.16', '8.18', '9.1', '9.3', '9.9', '9.11', '10.1', '10.30', '10.32', '12.18', '16.26s', '16.47', '16.52', '9.44', '12.20', '16.26x', '16.34', '16.37', '16.40', '16.57', '16.64', '16.70', '16.103', '16.107', '8.1', '8.3', '15.10', '15.12', '16.117', '16.119', '16.112', '16.129', '9.37', '9.39', '11.25', '12.1', '12.29', '13.1', '16.136', '16.143', '16.146', '15.23', '15.25']
-PACKED_END = ['10.101', '10.96', '11.19', '11.22', '12.10', '12.25', '12.28', '12.5', '14.12', '14.15', '16.26m', '5.13', '5.16', '7.12', '7.15', '16.85', '4.7', '4.10', '9.25', '9.28', '11.9', '11.16', '16.20', '16.23', '16.31', '10.107', '10.110', '11.3', '11.6', '16.82', '16.94', '16.99', '16.102', '2.8', '2.10', '3.8', '3.10', '5.27', '5.29', '6.26', '6.28', '8.17', '8.19', '9.2', '9.4', '9.10', '9.12', '10.2', '10.31', '10.33', '12.19', '16.26t', '16.48', '16.53', '9.46', '12.22', '16.28', '16.36', '16.39', '16.42', '16.59', '16.66', '16.72', '16.105', '16.109', '8.2', '8.4', '15.11', '15.13', '16.118', '16.120', '16.114', '16.131', '9.38', '9.40', '11.26', '12.2', '12.30', '13.2', '16.137', '16.145', '16.148', '15.24', '15.26']
+PACKED_START = ['10.94', '10.99', '11.17', '11.20', '12.23', '12.26', '12.3', '12.8', '14.10', '14.13', '16.26k', '5.11', '5.14', '7.10', '7.13', '16.84', '4.5', '4.8', '9.23', '9.26', '11.7', '11.14', '16.18', '16.21', '16.29', '10.105', '10.108', '11.1', '11.4', '16.80', '16.92', '16.97', '16.100', '2.7', '2.9', '3.7', '3.9', '5.26', '5.28', '6.25', '6.27', '8.16', '8.18', '9.1', '9.3', '9.9', '9.11', '10.1', '10.30', '10.32', '12.18', '16.26s', '16.47', '16.52', '9.44', '12.20', '16.26x', '16.34', '16.37', '16.40', '16.57', '16.64', '16.70', '16.103', '16.107', '8.1', '8.3', '15.10', '15.12', '16.117', '16.119', '16.112', '16.129', '9.37', '9.39', '11.25', '12.1', '12.29', '13.1', '16.136', '16.143', '16.146', '15.23', '15.25', '16.158', '16.155']
+PACKED_END = ['10.101', '10.96', '11.19', '11.22', '12.10', '12.25', '12.28', '12.5', '14.12', '14.15', '16.26m', '5.13', '5.16', '7.12', '7.15', '16.85', '4.7', '4.10', '9.25', '9.28', '11.9', '11.16', '16.20', '16.23', '16.31', '10.107', '10.110', '11.3', '11.6', '16.82', '16.94', '16.99', '16.102', '2.8', '2.10', '3.8', '3.10', '5.27', '5.29', '6.26', '6.28', '8.17', '8.19', '9.2', '9.4', '9.10', '9.12', '10.2', '10.31', '10.33', '12.19', '16.26t', '16.48', '16.53', '9.46', '12.22', '16.28', '16.36', '16.39', '16.42', '16.59', '16.66', '16.72', '16.105', '16.109', '8.2', '8.4', '15.11', '15.13', '16.118', '16.120', '16.114', '16.131', '9.38', '9.40', '11.26', '12.2', '12.30', '13.2', '16.137', '16.145', '16.148', '15.24', '15.26', '16.159', '16.157']
 
 
 def pagination():
@@ -455,6 +456,7 @@ def pagination():
 
 
 starts, listings, guide_start = pagination()
+GUIDE_OFFSETS = (0, 0, 0, 1, 1, 1, 2, 3, 3)
 
 
 def typeset(items):
@@ -476,6 +478,7 @@ def typeset(items):
 \raggedright
 \newcommand{\topline}[1]{{\sffamily\small\bfseries\color{sea} F9\quad / \quad FORCING\hfill #1}\par
 \vspace{-12pt}{\color{edge}\rule{\linewidth}{0.6pt}}\par}
+\newcommand{\ForcingCompactListing}{\fontsize{8.8pt}{10.0pt}\selectfont}
 \newcommand{\bottomline}{\vfill{\color{edge}\rule{\linewidth}{0.6pt}}\par
 {\sffamily\small\color{sea}\hyperlink{contents}{Contents}\hfill
 Working draft\quad / \quad Graduate foundations\hfill\thepage}\clearpage}
@@ -538,6 +541,10 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Copy the imports at the to
         else:
             pages.append(r"\par\smallskip{\color{edge}\hrule}\smallskip")
         pages.append(r"{\Large\bfseries{\sffamily\color{sea} " + num + r"}\quad " + title + r"\par}")
+        if num in {"16.164", "16.165"}:
+            pages.append(r"\begingroup\setlength\columnsep{18pt}\setlength\multicolsep{0pt}"
+                         r"\begin{multicols}{2}\raggedcolumns")
+            pages.append(r"\fontsize{10.2pt}{11.8pt}\selectfont\setlength\parskip{3pt}")
         for para in d["paragraphs"]:
             text = re.sub(r"Section (\d+\.\d+[a-z]?)",
                           r"\\hyperlink{sec\1}{Section \1}", tex(para))
@@ -546,6 +553,8 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Copy the imports at the to
             if para.startswith("**Solution.**"):
                 text = rf"\hypertarget{{sol{num}}}{{}}" + text
             pages.append(text + r"\par")
+        if num in {"16.164", "16.165"}:
+            pages.append(r"\end{multicols}\endgroup")
         if num == "6.26":
             pages.append(r"""\begin{center}\small\sffamily\color{sea}
 \setlength{\unitlength}{1pt}
@@ -584,7 +593,7 @@ Figure 2. Both paths give the same set z.
             )
             if len(code.splitlines()) != len(d["code"].splitlines()) + 2:
                 raise ValueError("Check both print line breaks in Section 16.44")
-        if num in {"16.48", "16.49", "16.50", "16.51", "16.52", "16.53", "16.53a", "16.54", "16.55", "16.55a", "16.56", "16.57", "16.58", "16.59", "16.60", "16.61", "16.62", "16.63", "16.64", "16.65", "16.66", "16.67", "16.68", "16.69", "16.70", "16.71", "16.72", "16.73", "16.74", "16.75", "16.76", "16.77", "16.78", "16.79", "16.80", "16.81", "16.82", "16.83", "16.84", "16.85", "16.86", "16.87", "16.88", "16.89", "16.90", "16.91", "16.92", "16.93", "16.94", "16.95", "16.96", "16.97", "16.98", "16.99", "16.100", "16.101", "16.102", "16.103", "16.104", "16.105", "16.106", "16.107", "16.108", "16.109", "16.110", "16.111", "16.112", "16.113", "16.114", "16.115", "16.116", "16.117", "16.118", "16.119", "16.120", "16.121", "16.122", "16.123", "16.124", "16.125", "16.126", "16.127", "16.128", "16.129", "16.130", "16.131", "16.132", "16.133", "16.134", "16.135", "16.136", "16.137", "16.138", "16.139", "16.140", "16.141", "16.142", "16.143", "16.144", "16.145", "16.146", "16.147", "16.148", "16.149", "16.150", "16.151", "16.152", "16.153", "16.154", "16.155", "16.156", "16.157", "16.158", "16.159"}:
+        if num in {"16.48", "16.49", "16.50", "16.51", "16.52", "16.53", "16.53a", "16.54", "16.55", "16.55a", "16.56", "16.57", "16.58", "16.59", "16.60", "16.61", "16.62", "16.63", "16.64", "16.65", "16.66", "16.67", "16.68", "16.69", "16.70", "16.71", "16.72", "16.73", "16.74", "16.75", "16.76", "16.77", "16.78", "16.79", "16.80", "16.81", "16.82", "16.83", "16.84", "16.85", "16.86", "16.87", "16.88", "16.89", "16.90", "16.91", "16.92", "16.93", "16.94", "16.95", "16.96", "16.97", "16.98", "16.99", "16.100", "16.101", "16.102", "16.103", "16.104", "16.105", "16.106", "16.107", "16.108", "16.109", "16.110", "16.111", "16.112", "16.113", "16.114", "16.115", "16.116", "16.117", "16.118", "16.119", "16.120", "16.121", "16.122", "16.123", "16.124", "16.125", "16.126", "16.127", "16.128", "16.129", "16.130", "16.131", "16.132", "16.133", "16.134", "16.135", "16.136", "16.137", "16.138", "16.139", "16.140", "16.141", "16.142", "16.143", "16.144", "16.145", "16.146", "16.147", "16.148", "16.149", "16.150", "16.151", "16.152", "16.153", "16.154", "16.155", "16.156", "16.157", "16.158", "16.159", "16.160", "16.161", "16.162", "16.163", "16.164", "16.165", "16.166"}:
             from textwrap import wrap
 
             limit = 82 if len(d["code"].splitlines()) > 21 else 76
@@ -602,6 +611,8 @@ Figure 2. Both paths give the same set z.
                     lines.append(line)
             code = "\n".join(lines)
         size = r"\footnotesize" if len(d["code"].splitlines()) > 21 else r"\small"
+        if num in {"16.164", "16.165"}:
+            size = r"\ForcingCompactListing"
         pages += [r"\begin{Verbatim}[fontsize=" + size + r",frame=leftline,framesep=7pt,"
                   r"rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]",
                   code, r"\end{Verbatim}"]
@@ -611,22 +622,32 @@ Figure 2. Both paths give the same set z.
             pages.append(r"\endgroup")
     index.append(r"\vspace{5pt}{\sffamily\bfseries\color{sea}Study guide and indexes}\par\vspace{3pt}")
     for i, (title, entries) in enumerate(study_guide(), 1):
-        page = guide_start + i - 1
+        page = guide_start + GUIDE_OFFSETS[i - 1]
         index.append(rf"\hyperlink{{guide{i}}}{{{tex(title)}\hfill {page}}}\par")
+        if i in (1, 4, 7, 8):
+            pages.append(r"\topline{STUDY GUIDE AND INDEXES}")
+            pages.append(r"\begingroup")
+            pages.append(r"\setlength\columnsep{13pt}\setlength\multicolsep{0pt}"
+                         r"\begin{multicols}{2}\raggedcolumns")
         pages.append(rf"\hypertarget{{guide{i}}}{{}}\pdfbookmark[1]{{{tex(title)}}}{{g{i}}}")
-        pages.append(r"\topline{STUDY GUIDE AND INDEXES}")
-        pages.append(r"{\Large\bfseries " + tex(title) + r"\par}\begingroup")
-        if title.startswith(("D.", "E.", "F.")):
-            pages.append(r"\fontsize{10.2pt}{13pt}\selectfont\setlength\parskip{3.5pt}")
-        if title.startswith(("G.", "H.", "I.")):
-            pages.append(r"\fontsize{9.2pt}{10.8pt}\selectfont\setlength\parskip{0.4pt}")
+        pages.append(r"{\normalsize\bfseries " + tex(title) + r"\par}")
+        if i <= 3:
+            pages.append(r"\fontsize{9.8pt}{10.8pt}\selectfont\setlength\parskip{1.1pt}")
+        elif i <= 6:
+            pages.append(r"\fontsize{9pt}{10.1pt}\selectfont\setlength\parskip{0.25pt}")
+        else:
+            pages.append(r"\fontsize{9.0pt}{10.0pt}\selectfont\setlength\parskip{0.4pt}")
         for para in entries:
             rendered = re.sub(r"Section (\d+\.\d+[a-z]?)",
                               r"\\hyperlink{sec\1}{Section \1}", tex(para))
             rendered = re.sub(r"^Solution (\d+\.\d+[a-z]?)",
                               r"\\hyperlink{sol\1}{\\textcolor{sea}{Solution \1}}", rendered)
             pages.append(rendered + r"\par")
-        pages.append(r"\endgroup\bottomline")
+        if i in (3, 6, 7, 9):
+            pages.append(r"\end{multicols}")
+            pages.append(r"\endgroup\bottomline")
+        else:
+            pages.append(r"\medskip")
     appendix = r"""\topline{REFERENCES AND NOTATION}
 {\Large\bfseries Reading the formal arguments\par}
 {\large\bfseries Conventions\par}
@@ -663,10 +684,10 @@ The order points toward weaker information. In \texttt{Extends q p}, the stronge
         from pypdf import PdfReader
         pdf = Path(work) / "Forcing.pdf"
         reader = PdfReader(str(pdf))
-        if len(reader.pages) != guide_start + len(study_guide()) or first != 8:
+        if len(reader.pages) != guide_start + max(GUIDE_OFFSETS) + 1 or first != 8:
             dest = reader.named_destinations
             for number, expected in [*starts.items(),
-                                     *((f"guide{i}", guide_start+i-1)
+                                     *((f"guide{i}", guide_start+GUIDE_OFFSETS[i-1])
                                        for i, _ in enumerate(study_guide(), 1))]:
                 key = number if number.startswith("guide") else "sec" + number
                 if key in dest:
@@ -674,6 +695,16 @@ The order points toward weaker information. In \texttt{Extends q p}, the stronge
                     if seen != expected:
                         print(f"First shifted print anchor: {key}, expected {expected}, got {seen}")
                         break
+            for label, page in (*starts.items(), *((f"guide{i}", guide_start+GUIDE_OFFSETS[i-1])
+                                                        for i, _ in enumerate(study_guide(), 1))):
+                if not (label.startswith("guide") or label.startswith("16.16")):
+                    continue
+                key = label if label.startswith("guide") else "sec" + label
+                if key in dest:
+                    print(f"Tail anchor {key}: wanted {page}, observed {reader.get_destination_page_number(dest[key]) + 1}")
+            for i, leaf in enumerate(reader.pages[guide_start-1:], guide_start):
+                tail = leaf.extract_text().splitlines()
+                print(f"Guide page {i}: {len(tail)} lines, first {tail[:3]}, last {tail[-3:]}")
             for i, leaf in enumerate(reader.pages[:15], 1):
                 words = leaf.extract_text().splitlines()
                 print(f"Print page {i}: {len(words)} lines, {words[:4]}")
@@ -766,7 +797,7 @@ def check_links(items):
             if pdf.get_destination_page_number(dest[key]) != index:
                 raise ValueError(f"Wrong PDF target for {key}")
     for i, _ in enumerate(study_guide(), 1):
-        expected = len(pdf.pages) - len(study_guide()) - 2 + i
+        expected = guide_start + GUIDE_OFFSETS[i-1] - 1
         if pdf.get_destination_page_number(dest[f"guide{i}"]) != expected:
             raise ValueError(f"Wrong guide destination {i}")
     links = [annotation.get_object()["/A"] for page in pdf.pages

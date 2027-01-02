@@ -2572,7 +2572,8 @@ theorem infinite_travel :
     (show ∀ i, 0 ≤ stepSize i from fun i => by unfold stepSize; positivity)]
   have h := mt (summable_nat_add_iff (f := fun i : ℕ => 1 / (i : ℝ)) 2).mp
     Real.not_summable_one_div_natCast
-  simpa only [stepSize, Nat.cast_add, Nat.cast_ofNat] using h
+  change ¬ Summable (fun n : ℕ => 1 / ((n : ℝ) + 2))
+  simpa only [Nat.cast_add, Nat.cast_ofNat] using h
 
 theorem finite_square_cost : Summable (fun i => (stepSize i)^2) := by
   have h := (summable_nat_add_iff (f := fun i : ℕ => 1 / (i : ℝ)^2) 2).mpr

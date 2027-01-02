@@ -315,6 +315,9 @@ if __name__ == "__main__":
         for module in re.findall(r"^import (Mathlib[\w.]*)",
                                  (ROOT / "MathBooks" / (book + ".lean")).read_text(encoding="utf-8"), re.M)
     }
+    study_imports.update(re.findall(
+        r"^import (Mathlib[\w.]*)",
+        (ROOT / "MathBooks/LinearSystems.lean").read_text(encoding="utf-8"), re.M))
     from algebra_study import BOOKS as ALGEBRA_BOOKS
     study_imports.update(
         module for _, book, _ in ALGEBRA_BOOKS
@@ -357,6 +360,8 @@ if __name__ == "__main__":
     algebra_study.stage(ROOT, OUT)
     import finite_groups_book
     finite_groups_book.stage(ROOT, OUT)
+    import linear_systems
+    linear_systems.stage(ROOT, OUT)
     formal_algebra.stage(ROOT, OUT)
     import formal_algebra_index
     formal_algebra_index.stage(ROOT, OUT)

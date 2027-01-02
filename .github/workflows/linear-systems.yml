@@ -29,3 +29,10 @@ jobs:
           lake exe cache get $(awk '/^import Mathlib\./ {print $2}' MathBooks/LinearSystems.lean)
           lake build MathBooks.LinearSystems
           python3 editions/linear-systems/check.py
+      - name: Validate the full code listing in print and EPUB
+        run: python3 tools/linear_systems.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linear-systems-reader
+          path: .lake/linear-systems-preview/read/linear-systems/
+          if-no-files-found: error

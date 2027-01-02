@@ -1,3 +1,4 @@
+import MathBooks.LinearSystems
 import MathBooks.FiniteGroupsBook2026
 import FormalAlgebra
 import MathBooks.LinearAlgebraVectors2026

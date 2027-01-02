@@ -1061,7 +1061,7 @@ pdf,kind,number,status,declarations
 540,Remark,20.2,pending,
 542,Exercise,20.1,pending,
 542,Exercise,20.2,pending,
-542,Exercise,20.3,pending,
+542,Exercise,20.3,solution,value_nonnegative one_stage unique_decision backward_pass direct_check two_step_gap
 542,Exercise,20.4,pending,
 543,Exercise,20.5,pending,
 543,Exercise,20.6,pending,
@@ -1101,7 +1101,7 @@ pdf,kind,number,status,declarations
 560,Example,21.5,pending,
 561,Example,21.6,pending,
 561,Remark,21.3,pending,
-564,Exercise,21.1,pending,
+564,Exercise,21.1,solution,root_selection scalar_dare positive_value multiplier two_branches
 564,Exercise,21.2,pending,
 564,Exercise,21.3,pending,
 564,Exercise,21.4,pending,
@@ -1134,7 +1134,7 @@ pdf,kind,number,status,declarations
 577,Proposition,22.3,pending,
 579,Theorem,22.4,pending,
 580,Example,22.4,pending,
-582,Exercise,22.1,pending,
+582,Exercise,22.1,partial,differential_square terminal_zero value_derivative unit_interval long_horizon stabilizing_limit
 582,Exercise,22.2,pending,
 582,Exercise,22.3,pending,
 582,Exercise,22.4,pending,
@@ -1187,7 +1187,7 @@ pdf,kind,number,status,declarations
 609,Problem,23.3,pending,
 609,Example,23.8,pending,
 610,Remark,23.3,pending,
-612,Exercise,23.1,pending,
+612,Exercise,23.1,solution,sample_moments sample_energy difference_variance
 612,Exercise,23.2,pending,
 612,Exercise,23.3,pending,
 612,Exercise,23.4,pending,

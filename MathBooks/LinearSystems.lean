@@ -29,6 +29,8 @@ import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Algebra.Module.Pi
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Logic.Function.Iterate
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Push
@@ -2501,6 +2503,266 @@ theorem reset_hidden (N : ℕ) : ¬ Function.Injective (record reset Prod.fst N)
   exact one_ne_zero (congrArg Prod.snd (hi he) : (1 : ℝ) = 0)
 
 end AItoBit.Systems.Kalman
+
+/-!
+## A finite regulator with an independent cost check
+
+Exercise 20.3, page 526. Let p denote the value coefficient at the next
+time. Holding the current state fixed leaves a scalar quadratic in the
+control. Completing the square gives both the minimizing gain and the
+coefficient to pass to the preceding time. The multiplier on the square
+is strictly positive even if the terminal state costs nothing.
+
+Start the recursion at the terminal weight. The first lemma ensures that
+nonnegative weights keep every iterate nonnegative. For two decisions we
+work backwards from terminal coefficient one. This
+gives three at the intermediate time and four at the start. In forward
+time the first input is negative three halves and the second is negative
+one half. A separate identity decomposes the total cost for every pair
+of inputs, providing a check on the direction of the recursion.
+-/
+
+namespace AItoBit.Systems.Regulation
+noncomputable section
+
+def valueStep (a q r p : ℝ) : ℝ := q + a^2*r*p/(r+p)
+def gainStep (a r p : ℝ) : ℝ := -a*p/(r+p)
+
+theorem value_nonnegative (a q r p : ℝ) (hq : 0 ≤ q) (hr : 0 < r) (hp : 0 ≤ p) :
+    0 ≤ valueStep a q r p := by
+  unfold valueStep
+  positivity
+
+theorem one_stage (a q r p x u : ℝ) (hr : 0 < r) (hp : 0 ≤ p) :
+    q*x^2 + r*u^2 + p*(a*x+u)^2 =
+      valueStep a q r p * x^2 + (r+p)*(u-gainStep a r p*x)^2 := by
+  have h := add_pos_of_pos_of_nonneg hr hp
+  unfold valueStep gainStep
+  field_simp
+  <;> ring
+
+theorem unique_decision (a q r p x u : ℝ) (hr : 0 < r) (hp : 0 ≤ p) :
+    q*x^2 + r*u^2 + p*(a*x+u)^2 ≤ valueStep a q r p * x^2 ↔
+      u = gainStep a r p*x := by
+  rw [one_stage a q r p x u hr hp]
+  constructor
+  · intro h
+    by_contra hn
+    have := mul_pos (add_pos_of_pos_of_nonneg hr hp)
+      (sq_pos_of_ne_zero (sub_ne_zero.mpr hn))
+    linarith
+  · intro h
+    rw [h, sub_self]
+    simp
+
+theorem backward_pass :
+    valueStep 2 1 1 1 = 3 ∧ valueStep 2 1 1 3 = 4 ∧
+    gainStep 2 1 1 = -1 ∧ gainStep 2 1 3 = -3/2 := by
+  norm_num [valueStep, gainStep]
+
+def twoStepCost (u v : ℝ) : ℝ :=
+  1 + u^2 + (2+u)^2 + v^2 + (2*(2+u)+v)^2
+
+theorem direct_check :
+    (2 + (-3/2) : ℝ) = 1/2 ∧ gainStep 2 1 1 * (1/2) = -1/2 ∧
+    (2*(1/2) - 1/2 : ℝ) = 1/2 ∧ twoStepCost (-3/2) (-1/2) = 4 := by
+  norm_num [gainStep, twoStepCost]
+
+theorem two_step_gap (u v : ℝ) :
+    twoStepCost u v = 4 + 4*(u+3/2)^2 + 2*(v+2+u)^2 := by
+  unfold twoStepCost
+  ring
+
+/-!
+## Two algebraic roots lead to different dynamics
+
+Exercise 21.1, page 548. Keep the denominator visible when clearing it.
+The feedback equation is only defined on the domain where that factor
+is nonzero. Its quadratic has positive leading coefficient and negative
+constant term. We first prove the root selection rule for this general
+sign pattern. Completing the square gives two candidates. The radical
+exceeds the absolute value of the linear coefficient, leaving precisely
+one positive candidate.
+
+In the numerical system the roots straddle zero, and both satisfy the
+algebraic equation. Substitution into the state update distinguishes
+them. The negative root produces a multiplier above one.
+-/
+
+theorem root_selection (d e f : ℝ) (hd : 0 < d) (hf : 0 < f) :
+    ∃! p : ℝ, 0 < p ∧ d*p^2 + e*p - f = 0 := by
+  let z := Real.sqrt (e^2 + 4*d*f)
+  have hz : z^2 = e^2 + 4*d*f := Real.sq_sqrt (by positivity)
+  have h0 : 0 ≤ z := Real.sqrt_nonneg _
+  have lt : |e| < z := by
+    apply (sq_lt_sq₀ (abs_nonneg _) h0).mp
+    rw [sq_abs, hz]
+    linarith [mul_pos hd hf]
+  have h1 : e < z := (le_abs_self e).trans_lt lt
+  have h2 : -e < z := (neg_le_abs e).trans_lt lt
+  refine ⟨(z-e)/(2*d), ⟨div_pos (sub_pos.mpr h1) (by positivity), ?_⟩, ?_⟩
+  · field_simp
+    <;> nlinarith [hz]
+  · rintro p ⟨hp, he⟩
+    have fact : (2*d*p + e - z) * (2*d*p + e + z) = 0 := by
+      linarith only [hz, congrArg (fun y : ℝ => 4*d*y) he]
+    have hpos : 0 < 2*d*p + e + z := by linarith [mul_pos hd hp]
+    have heq := (mul_eq_zero.mp fact).resolve_right hpos.ne'
+    apply (eq_div_iff (by positivity : 2*d ≠ 0)).mpr
+    linarith
+
+def fixedPoint (a b q r p : ℝ) : Prop :=
+  p = q + a^2*p - (a*b*p)^2/(r+b^2*p)
+
+theorem scalar_dare (a b q r p : ℝ) (h : r+b^2*p ≠ 0) :
+    fixedPoint a b q r p ↔ b^2*p^2 + (r-q*b^2-a^2*r)*p - q*r = 0 := by
+  unfold fixedPoint
+  rw [eq_sub_comm, eq_div_iff h]
+  constructor <;> intro he <;> linarith
+
+theorem positive_value (a b q r : ℝ) (hb : b ≠ 0) (hq : 0 < q) (hr : 0 < r) :
+    ∃! p : ℝ, 0 < p ∧ fixedPoint a b q r p := by
+  obtain ⟨p, ⟨hp, he⟩, only⟩ := root_selection (b^2) (r-q*b^2-a^2*r) (q*r)
+    (sq_pos_of_ne_zero hb) (mul_pos hq hr)
+  refine ⟨p, ⟨hp, (scalar_dare a b q r p (by positivity)).mpr he⟩, ?_⟩
+  rintro t ⟨ht, ht'⟩
+  exact only t ⟨ht, (scalar_dare a b q r t (by positivity)).mp ht'⟩
+
+theorem multiplier (a b r p : ℝ) (h : r+b^2*p ≠ 0) :
+    a + b * (-(a*b*p)/(r+b^2*p)) = a*r/(r+b^2*p) := by
+  field_simp
+  <;> ring
+
+theorem two_branches :
+    let z := Real.sqrt 5
+    fixedPoint 2 1 1 1 (2+z) ∧ fixedPoint 2 1 1 1 (2-z) ∧
+    2-z < 0 ∧ 2/(3+z) = (3-z)/2 ∧ 2/(3-z) = (3+z)/2 ∧
+    0 < (3-z)/2 ∧ (3-z)/2 < 1 ∧ 1 < (3+z)/2 := by
+  let z := Real.sqrt 5
+  have hz : z^2 = 5 := Real.sq_sqrt (by norm_num)
+  have hn : 0 ≤ z := Real.sqrt_nonneg _
+  have h2 : 2 < z := (sq_lt_sq₀ (by norm_num) hn).mp (by linarith)
+  have h3 : z < 3 := (sq_lt_sq₀ hn (by norm_num)).mp (by linarith)
+  change fixedPoint 2 1 1 1 (2+z) ∧ fixedPoint 2 1 1 1 (2-z) ∧
+    2-z < 0 ∧ 2/(3+z) = (3-z)/2 ∧ 2/(3-z) = (3+z)/2 ∧
+    0 < (3-z)/2 ∧ (3-z)/2 < 1 ∧ 1 < (3+z)/2
+  rw [scalar_dare _ _ _ _ _ (by linarith), scalar_dare _ _ _ _ _ (by linarith)]
+  rw [div_eq_iff (show 3 + z ≠ 0 by linarith), div_eq_iff (show 3 - z ≠ 0 by linarith)]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+
+/-!
+## A differential equation read backwards
+
+Exercise 22.1, page 566. In continuous time the value coefficient ends at
+the terminal weight. Its negative derivative is the state weight plus
+twice the drift times the coefficient, less the squared coefficient
+divided by the input weight. The feedback gain is minus the coefficient
+divided by the input weight. The first identity is the scalar completion
+of the square along a trajectory, with the derivative expanded.
+
+For unit drift, weight three on the state and unit input weight, write
+the solution in terms of an exponential of the remaining time. We check
+the derivative and terminal condition directly. The optimality conclusion
+uses Theorem 22.1 of the reference. Over the unit interval the input is
+the negative of the displayed coefficient times the current state. The
+minimum cost is the initial coefficient times the initial state squared.
+The passage from the differential identity to the general integral
+optimality theorem is outside this calculation.
+-/
+
+theorem differential_square (a q r p x u : ℝ) (hr : 0 < r) :
+    q*x^2 + r*u^2 - (q + 2*a*p - p^2/r)*x^2 + 2*p*x*(a*x+u) =
+      r*(u + p/r*x)^2 := by
+  field_simp
+  <;> ring
+
+def horizonValue (T t : ℝ) : ℝ :=
+  3*(1 - Real.exp (-4*(T-t))) / (1 + 3*Real.exp (-4*(T-t)))
+
+theorem terminal_zero (T : ℝ) : horizonValue T T = 0 := by
+  simp [horizonValue]
+
+theorem value_derivative (T t : ℝ) :
+    HasDerivAt (horizonValue T)
+      (-(3 + 2*horizonValue T t - horizonValue T t ^ 2)) t := by
+  have he : HasDerivAt (fun s : ℝ => Real.exp (-4*(T-s)))
+      (Real.exp (-4*(T-t)) * 4) t := by
+    convert (((hasDerivAt_id' t).const_sub T).const_mul (-4)).exp using 1
+    <;> ring
+  have hd : 1 + 3*Real.exp (-4*(T-t)) ≠ 0 := by positivity
+  have hn := (he.const_sub 1).const_mul 3
+  have hb := (he.const_mul 3).const_add 1
+  unfold horizonValue
+  convert hn.div hb hd using 1
+  <;> field_simp <;> ring
+
+theorem unit_interval (x₀ : ℝ) :
+    horizonValue 1 0 * x₀^2 =
+      3*(1 - Real.exp (-4))/(1+3*Real.exp (-4))*x₀^2 := by
+  simp [horizonValue]
+
+open Filter Topology
+
+theorem long_horizon :
+    Tendsto (fun T => horizonValue T 0) atTop (𝓝 3) := by
+  have h : Tendsto (fun T : ℝ => Real.exp (-(4*T))) atTop (𝓝 0) :=
+    Real.tendsto_exp_neg_atTop_nhds_zero.comp
+      (tendsto_id.const_mul_atTop (by norm_num : (0 : ℝ) < 4))
+  have g : Tendsto (fun z : ℝ => 3*(1-z)/(1+3*z)) (𝓝 0) (𝓝 3) := by
+    have hc : ContinuousAt (fun z : ℝ => 3*(1-z)/(1+3*z)) 0 := by
+      fun_prop (disch := norm_num)
+    simpa using hc.tendsto
+  simpa only [Function.comp_def, horizonValue, sub_zero, neg_mul] using g.comp h
+
+theorem stabilizing_limit :
+    (3 : ℝ) + 2*1*3 - 3^2/1 = 0 ∧ (-3/1 : ℝ) = -3 ∧
+    (1 : ℝ) + (-3) = -2 ∧ (-2 : ℝ) < 0 ∧ (0 : ℝ) < 1 := by norm_num
+
+end
+end AItoBit.Systems.Regulation
+
+/-!
+## A three-outcome experiment
+
+Exercise 23.1, page 596. Each coordinate has mean zero. We compute four
+entries, in row order, so the second moment and the covariance can be
+checked against one another. The sum of the two diagonal entries must
+match the average squared length. The difference of the two coordinates
+has variance equal to the sum of those entries less both cross terms.
+Computing it from the three observations gives an independent check.
+-/
+
+namespace AItoBit.Systems.Moments
+noncomputable section
+
+abbrev Sample := ℝ × ℝ
+
+def avg (f : Sample → ℝ) : ℝ := (f (2,0) + f (0,2) + f (-2,-2))/3
+def cov (f g : Sample → ℝ) : ℝ :=
+  avg (fun z => (f z - avg f)*(g z - avg g))
+
+theorem sample_moments :
+    (avg Prod.fst, avg Prod.snd) = (0,0) ∧
+    (avg (fun z => z.1*z.1), avg (fun z => z.1*z.2),
+     avg (fun z => z.2*z.1), avg (fun z => z.2*z.2)) = (8/3,4/3,4/3,8/3) ∧
+    (cov Prod.fst Prod.fst, cov Prod.fst Prod.snd,
+     cov Prod.snd Prod.fst, cov Prod.snd Prod.snd) = (8/3,4/3,4/3,8/3) := by
+  norm_num [avg, cov]
+
+theorem sample_energy :
+    avg (fun z => z.1^2 + z.2^2) = 16/3 ∧
+    avg (fun z => z.1^2 + z.2^2) = cov Prod.fst Prod.fst + cov Prod.snd Prod.snd := by
+  norm_num [avg, cov]
+
+theorem difference_variance :
+    let d := fun z : Sample => z.1 - z.2
+    avg d = 0 ∧ cov d d = 8/3 ∧
+    cov d d = cov Prod.fst Prod.fst - cov Prod.fst Prod.snd -
+      cov Prod.snd Prod.fst + cov Prod.snd Prod.snd := by
+  norm_num [avg, cov]
+
+end
+end AItoBit.Systems.Moments
 
 /-!
 ## A mean with one prior observation

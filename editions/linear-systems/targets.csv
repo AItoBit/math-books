@@ -69,7 +69,7 @@ pdf,kind,number,status,declarations
 41,Exercise,1.12,pending,
 42,Exercise,1.13,pending,
 42,Exercise,1.14,pending,
-42,Exercise,1.15,pending,
+42,Exercise,1.15,solution,frob_cross frob_split response_pair response_average response_iff response_injective
 43,Definition,2.1,pending,
 44,Proposition,2.1,linked,mixture_test finite_mixture
 44,Example,2.1,pending,
@@ -153,7 +153,7 @@ pdf,kind,number,status,declarations
 83,Example,3.10,pending,
 83,Problem,3.5,pending,
 85,Exercise,3.1,pending,
-85,Exercise,3.2,pending,
+85,Exercise,3.2,solution,frob_expansion frob_linear frob_symmetric frob_squares frob_nonnegative frob_definite frob_left frob_right frob_example
 85,Exercise,3.3,pending,
 85,Exercise,3.4,pending,
 85,Exercise,3.5,solution,ex35_gap ex35_optimum ex35_residual

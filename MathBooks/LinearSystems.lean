@@ -731,6 +731,165 @@ end Geometry
 end AItoBit.Systems.Spaces
 
 /-!
+## When a quadratic observation loses information
+
+Exercises 1.15 and 3.2, pages 26 and 69. A quadratic observation uses the
+same vector as input and test. Subtract the observations on two single
+coordinate vectors from the observation on their sum. The two off-diagonal
+entries survive as a pair, so this procedure recovers their average. The
+diagonal entries were already available from the single tests.
+
+For the energy calculation, flatten a matrix into a list of columns. Its
+squared length is a sum of squares. A single nonzero entry contributes a
+strictly positive term. This argument also handles the empty matrix.
+-/
+
+namespace AItoBit.Systems.Frobenius
+open Matrix AItoBit.Systems.Spaces
+open scoped Matrix
+noncomputable section
+
+variable {n : ℕ}
+
+def pairing (X Y : Square n) : ℝ := (Xᵀ * Y).trace
+
+theorem frob_expansion (X Y : Square n) :
+    pairing X Y = ∑ j, ∑ i, X i j * Y i j := by
+  simp [pairing, Matrix.trace, Matrix.mul_apply]
+
+theorem frob_linear (X Y Z : Square n) (a : ℝ) :
+    pairing (a • X + Y) Z = a * pairing X Z + pairing Y Z := by
+  simp only [frob_expansion, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
+    add_mul, mul_assoc, Finset.sum_add_distrib, Finset.mul_sum]
+
+theorem frob_symmetric (X Y : Square n) : pairing X Y = pairing Y X := by
+  simp only [frob_expansion, mul_comm]
+
+theorem frob_squares (X : Square n) :
+    pairing X X = ∑ j, ∑ i, X i j ^ 2 := by simp [frob_expansion, pow_two]
+
+theorem frob_nonnegative (X : Square n) : 0 ≤ pairing X X := by
+  rw [frob_squares]
+  positivity
+
+theorem frob_definite (X : Square n) : pairing X X = 0 ↔ X = 0 := by
+  constructor
+  · intro h
+    rw [frob_squares] at h
+    ext i j
+    have hc := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun j _ => Finset.sum_nonneg fun i _ => sq_nonneg (X i j))).mp h j (Finset.mem_univ _)
+    have he := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun i _ => sq_nonneg (X i j))).mp hc i (Finset.mem_univ _)
+    simpa using he
+  · rintro rfl
+    simp [pairing]
+
+theorem frob_cross (S A : Square n) (hs : Sᵀ = S) (ha : Aᵀ = -A) :
+    pairing S A = 0 := by
+  have h := frob_symmetric S A
+  unfold pairing at *
+  rw [hs, ha, neg_mul, trace_neg, trace_mul_comm A S] at h
+  rw [hs]
+  linarith
+
+theorem frob_split (M : Square n) :
+    pairing (average M) (contrast M) = 0 ∧
+    Real.sqrt (pairing M M) ^ 2 =
+      Real.sqrt (pairing (average M) (average M)) ^ 2 +
+      Real.sqrt (pairing (contrast M) (contrast M)) ^ 2 := by
+  obtain ⟨hs, ha, hc⟩ := Spaces.split M
+  have hz := frob_cross _ _ ((symmetric_test _).mp hs) ((skew_test _).mp ha)
+  have plus (X Y Z : Square n) : pairing (X + Y) Z = pairing X Z + pairing Y Z := by
+    simpa using frob_linear X Y Z 1
+  refine ⟨hz, ?_⟩
+  rw [Real.sq_sqrt (frob_nonnegative _), Real.sq_sqrt (frob_nonnegative _),
+    Real.sq_sqrt (frob_nonnegative _)]
+  calc
+    pairing M M = pairing (average M + contrast M) (average M + contrast M) := by rw [hc]
+    _ = _ := by
+      rw [plus, frob_symmetric (average M) (_ + _), plus,
+        frob_symmetric (contrast M) (_ + _), plus,
+        frob_symmetric (contrast M) (average M), hz, zero_add, add_zero]
+
+def response (M : Square n) (x : Fin n → ℝ) := dotProduct x (M.mulVec x)
+
+theorem response_pair (M : Square n) (i j : Fin n) :
+    let e := fun k : Fin n => Pi.single k (1 : ℝ)
+    response M (e i + e j) - response M (e i) - response M (e j) =
+      2 * average M i j := by
+  intro e
+  have cross (k l : Fin n) : dotProduct (e k) (M.mulVec (e l)) = M k l := by
+    unfold e
+    rw [Matrix.mulVec_single_one, single_dotProduct, one_mul] <;> rfl
+  simp only [response, Matrix.mulVec_add, add_dotProduct, dotProduct_add, cross,
+    average, Matrix.of_apply]
+  ring
+
+theorem response_average (M : Square n) : response M = response (average M) := by
+  funext x
+  have h : (∑ i, ∑ j, x i * (M j i * x j)) = ∑ i, ∑ j, x i * (M i j * x j) := by
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  simp only [response, dotProduct, Matrix.mulVec, average, Matrix.of_apply, Finset.mul_sum]
+  have term (i j : Fin n) : x i * ((M i j + M j i) / 2 * x j) =
+      (x i * (M i j * x j) + x i * (M j i * x j)) / 2 := by ring
+  simp only [term, ← Finset.sum_div, Finset.sum_add_distrib]
+  linarith
+
+theorem response_iff (M N : Square n) :
+    response M = response N ↔ average M = average N := by
+  constructor
+  · intro h
+    ext i j
+    have he := response_pair M i j
+    rw [h] at he
+    linarith [response_pair N i j]
+  · intro h
+    rw [response_average M, response_average N, h]
+
+theorem response_injective (S T : Square n) (hs : Sᵀ = S) (ht : Tᵀ = T)
+    (h : ∀ x, response S x = response T x) : S = T := by
+  have he := (response_iff S T).mp (funext h)
+  ext i j
+  have hij := congrArg (fun M : Square n => M i j) he
+  simp only [average, Matrix.of_apply] at hij
+  have hS : S j i = S i j := congrArg (fun M : Square n => M i j) hs
+  have hT : T j i = T i j := congrArg (fun M : Square n => M i j) ht
+  linarith
+
+/-!
+## The side of the adjoint matters
+
+Exercise 3.2 continued. Left multiplication acts separately on the columns.
+For a right multiplier, cyclic invariance of the trace moves its transpose
+to the opposite end of the product. In the numerical check only two entries
+of the product are sampled. Their contributions are two and fourteen.
+-/
+
+theorem frob_left (M X Y : Square n) : pairing (M * X) Y = pairing X (Mᵀ * Y) := by
+  rw [pairing, pairing, transpose_mul, mul_assoc]
+
+theorem frob_right (M X Y : Square n) : pairing (X * M) Y = pairing X (Y * Mᵀ) := by
+  rw [pairing, pairing, transpose_mul, mul_assoc, trace_mul_comm, mul_assoc]
+
+theorem frob_example :
+    let M : Square 2 := !![1, 2; 3, 4]
+    let X : Square 2 := !![1, 0; 1, 1]
+    let Y : Square 2 := !![0, 1; 2, 0]
+    pairing (M * X) Y = 16 ∧ pairing X (Mᵀ * Y) = 16 := by
+  intro M X Y
+  rw [← frob_left]
+  norm_num [frob_expansion, Fin.sum_univ_two, M, X, Y, Matrix.mul_fin_two]
+
+end
+end AItoBit.Systems.Frobenius
+
+/-!
 ## Linear maps and the information in a measurement
 
 A sensor can lose information even when it reports the correct reading every time.

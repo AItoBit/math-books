@@ -2,7 +2,7 @@
 
 **Status.** Draft on [PR #315](https://github.com/AItoBit/math-books/pull/315), branch `books/n1-calculus`. Year 1, Semester 1. The undergraduate catalogue assigns 550 pages. The supplied reading contains 607 PDF pages; the existing companion PDF contains 17 pages by its page tree. This draft increment has no rendered page count.
 
-**Latest block.** Read [Endpoint certificates for signed area](chapters/quadrature-endpoints.md) and [A provable trapezoid error budget](chapters/quadrature-dyadic.md) after the four Newton lessons. See the [quadrature checkpoint](#quadrature-checkpoint) for the new source, evidence and resume point.
+**Latest block.** Read [Which side of the integral is the trapezoid on?](chapters/quadrature-signed.md) after the endpoint quadrature lessons. The [signed curvature checkpoint](#signed-curvature-checkpoint) records the source, evidence and resume point.
 
 ## Source and edition audit
 
@@ -277,3 +277,52 @@ Both Lean files must use v4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf
 Author self-review only. An evidence-based final editorial score and external review remain open.
 
 **Resume.** Begin with the focused Newton replay pending from the previous checkpoint, then replay DyadicQuadrature. Inspect and save the actual axiom output and reconcile the prose and Lean declarations. If those checks pass, extract the six lessons' complete listings and integrate them into the existing N1 companion. Its next numerical-integration topic is deriving smooth-function trapezoid error bounds and explaining when the monotone endpoint certificate still applies.
+
+## Signed curvature checkpoint
+
+This increment was prepared from N1 draft commit `d357a8c4fc983fec1a7e8b398e8a3c1039adc6ec` and compared with main at `f65c1695c9d7f0345ff92d0c96e936d5f1f409ff`. The branch comparison was eight commits behind main and five ahead before this checkpoint. The concurrent changes to the site, curriculum tests and research material do not overlap this draft. The planning PDF, the semester index and `curriculum/04-undergraduate/volumes.csv` place N1 in Year 1, Semester 1 with a 550-page target. All 17 editions excluded by the planning PDF are outside this change. The existing N1 companion was merged via [#123](https://github.com/AItoBit/math-books/pull/123). Its established PDF has 17 pages by the earlier page-tree inspection. The new manuscript has no measured rendered page count.
+
+### Scope and manuscript
+
+[Which side of the integral is the trapezoid on?](chapters/quadrature-signed.md) follows the two endpoint quadrature lessons. Real Analysis §75 gives elementary trapezoid calculations, and the supplied N1 reading, §13.5, gives the standard absolute error bound. This lesson develops a two-sided signed certificate from distinct lower and upper curvature bounds. It derives the exact weighted error using integration by parts twice, carries the lower and upper bounds through dyadic subdivision and recovers a computable interval for the integral. The worked example verifies sharpness on a symmetric square that has neither direction of monotonicity on the full panel. Two graded exercises include two hints and a complete solution each.
+
+The block depends on differentiation and interval integration by parts, endpoint sums, and midpoint subdivision, in that order. The [weighted panel figure](figures/quadrature-weight.svg) supports the first two sections. Within the existing 82-page numerical-methods allocation, budget 2 pages for the weight and its integral, 3 for the signed panel theorem and full listings, 3 for subdivision and the independently calculated example, and 2 for the exercises and formal solutions. Reassess the provisional 10-page suballocation after typesetting.
+
+### Verification checkpoint
+
+The [signed registry](quadrature-signed.tsv) adds 14 obligations mapped to 12 distinct declarations in the [canonical quadrature file](proofs/DyadicQuadrature.lean). Two registry rows point to intermediate arguments inside their parent proofs. Together with the previous work, the draft inventory contains 73 obligations and 75 distinct Lean declarations. The confirmed pinned-kernel count remains 0 of 73 for the branch. Full-volume coverage remains undetermined. The existing edition's eleven declarations belong to a separate earlier check.
+
+Source checks matched the new obligation identifiers, 12 declaration names, 12 axiom queries and reciprocal exercise links. The [exact-arithmetic script](checks/quadrature.mjs) passed 546 weighted panel identities, 2,730 signed dyadic enclosures, and both symmetric-square computations. The new check compares the flat-grid formula with polynomial primitives for affine, convex, concave and sign-changing curvature on ordered rational intervals, including degenerate panels. The pre-existing 1,176 cases and two endpoint examples also passed. These checks cover arithmetic and examples. The pinned Lean kernel has yet to check this draft.
+
+The workspace executor failed to connect. The last confirmed [main Books and Pages run](https://github.com/AItoBit/math-books/actions/runs/53263204124) succeeded for both jobs. The Books workflow skips draft pull requests. The live reader and companion URLs could not be retrieved in this run.
+
+Reproduce stages in sequence, recording commit, compiler output and axiom dependencies after each command:
+
+~~~sh
+node library/04-undergraduate/analysis/N1/draft/checks/quadrature.mjs
+lake env lean library/04-undergraduate/analysis/N1/draft/proofs/NewtonSquareRoot.lean
+lake env lean library/04-undergraduate/analysis/N1/draft/proofs/DyadicQuadrature.lean
+~~~
+
+Use Lean v4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The second proof file covers both endpoint sums and the new signed curvature block. Extract complete listings from the compiled source once the focused checks pass. Clean integration still needs the applicable workflows, `lake build`, `python tools/book_folders.py --check`, `python tools/test_curriculum.py` and `python3 tools/build.py`. Check the rendered LaTeX/PDF, Verso, HTML and EPUB, with EPUBCheck, listing parity and links, before releasing the companion.
+
+### Editorial review record
+
+| Pass | Evidence or open requirement |
+| --- | --- |
+| 1. Mathematics | Checked the sign in both applications of integration by parts, the cubic scaling of the panel weight and the two sign inequalities. |
+| 2. Logical architecture | Weighted identity precedes panel comparison, which precedes child restriction and additive composition. |
+| 3. Pedagogy | The example changes direction within the panel so the role of curvature is visible. |
+| 4. Proof quality | Both integration-by-parts boundary terms and the weighted polynomial integral are derived in full. |
+| 5. Exercises | Two graded tasks with two hints each and links to their solutions. |
+| 6. Solutions | Verified the choice of bounds for a concave or affine function and checked the square against its primitive. |
+| 7. Lean | Checked relevant pinned Mathlib signatures, source identifiers and axiom queries. Elaboration, transitive axiom output and compiled semantic correspondence remain open. |
+| 8. Boundary cases | Checked zero panel width, negative second derivatives, constant curvature and curvature that changes sign. |
+| 9. Editorial quality | Reviewed the sign convention, notation and source-level references. |
+| 10. Visual quality | Reviewed the normalized weight diagram and its text alternative in source. Rendered review remains open. |
+| 11. Bibliography | Checked the supplied reading's §13.5 and Real Analysis §75 against the audited sources. Full bibliography review remains open. |
+| 12. Publication | Complete format builds, exact pagination, listing parity and public-link validation remain open. |
+
+The review is an author self-review. Final scoring and external review are pending.
+
+**Resume.** Recover the executor and begin with the pending Newton proof replay, followed by the complete quadrature file. Then integrate the seven lessons and extracted listings into the existing Calculus companion. The next authoring obligation is a composite certificate that combines separate curvature bounds on subintervals where the curvature changes sign.

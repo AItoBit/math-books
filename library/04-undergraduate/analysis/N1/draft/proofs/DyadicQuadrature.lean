@@ -184,4 +184,229 @@ theorem error_with_report {f : ℝ → ℝ} (n : ℕ) {a b report η : ℝ} (hab
 #print axioms constant_exact
 #print axioms error_with_report
 
+
+/-- The nonnegative weight inside a panel vanishes at both endpoints. -/
+noncomputable def panelWeight (a b x : ℝ) : ℝ := (x - a) * (b - x)
+
+/-- Panel order is exactly what gives both factors the desired sign. -/
+theorem panelWeight_nonneg {a b x : ℝ} (hx : x ∈ Icc a b) :
+    0 ≤ panelWeight a b x :=
+  mul_nonneg (sub_nonneg.mpr hx.1) (sub_nonneg.mpr hx.2)
+
+/-- The total weight is the cube of the panel width divided by six. -/
+theorem panelWeight_integral (a b : ℝ) :
+    (∫ x in a..b, panelWeight a b x) = (b - a) ^ 3 / 6 := by
+  have hlinear : IntervalIntegrable (fun x : ℝ => (a + b) * x) volume a b :=
+    (continuous_const.mul continuous_id).intervalIntegrable a b
+  have hsquare : IntervalIntegrable (fun x : ℝ => x ^ 2) volume a b :=
+    (continuous_id.pow 2).intervalIntegrable a b
+  have hexpand : panelWeight a b = fun x => (a + b) * x - x ^ 2 - a * b := by
+    funext x
+    unfold panelWeight
+    ring
+  change intervalIntegral (panelWeight a b) a b volume = _
+  rw [hexpand, intervalIntegral.integral_sub (hlinear.sub hsquare)
+    (intervalIntegrable_const (c := a * b) (μ := volume)),
+    intervalIntegral.integral_sub hlinear hsquare, intervalIntegral.integral_const_mul,
+    intervalIntegral.integral_id, intervalIntegral.integral_pow, intervalIntegral.integral_const]
+  simp only [smul_eq_mul]
+  norm_num <;> ring
+
+/-- Twice integrating the panel weight against the second derivative gives the signed error. -/
+theorem panel_error_identity {f f₁ g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hf : ∀ x ∈ Icc a b, HasDerivAt f (f₁ x) x)
+    (hf₁ : ∀ x ∈ Icc a b, HasDerivAt f₁ (g x) x)
+    (hg : ContinuousOn g (Icc a b)) :
+    2 * (trapezoidAverage f 0 a b - (∫ x in a..b, f x)) =
+      (∫ x in a..b, panelWeight a b x * g x) := by
+  have hfu : ∀ x ∈ uIcc a b, HasDerivAt f (f₁ x) x := by
+    simpa only [uIcc_of_le hab] using hf
+  have hf₁u : ∀ x ∈ uIcc a b, HasDerivAt f₁ (g x) x := by
+    simpa only [uIcc_of_le hab] using hf₁
+  have hweight : ∀ x ∈ uIcc a b,
+      HasDerivAt (panelWeight a b) (a + b - 2 * x) x := by
+    intro x _
+    have hl := (hasDerivAt_id' x).sub_const a
+    have hr : HasDerivAt (fun y : ℝ => b - y) (-1) x := by
+      convert (hasDerivAt_const x b).sub (hasDerivAt_id' x) using 1 <;> norm_num
+    change HasDerivAt (fun y : ℝ => (y - a) * (b - y)) (a + b - 2 * x) x
+    convert hl.mul hr using 1 <;> ring
+  have hslope : ∀ x ∈ uIcc a b,
+      HasDerivAt (fun y : ℝ => a + b - 2 * y) (-2) x := by
+    intro x _
+    convert (hasDerivAt_const x (a + b)).sub ((hasDerivAt_id' x).const_mul 2)
+      using 1 <;> norm_num
+  have hslopeInt : IntervalIntegrable (fun x : ℝ => a + b - 2 * x) volume a b :=
+    (continuous_const.sub (continuous_const.mul continuous_id)).intervalIntegrable a b
+  have hgInt : IntervalIntegrable g volume a b := ContinuousOn.intervalIntegrable_of_Icc hab hg
+  have hf₁Int : IntervalIntegrable f₁ volume a b :=
+    (HasDerivAt.continuousOn hf₁u).intervalIntegrable
+  have hfirst := intervalIntegral.integral_mul_deriv_eq_deriv_mul
+    hweight hf₁u hslopeInt hgInt
+  have hsecond := intervalIntegral.integral_mul_deriv_eq_deriv_mul
+    hslope hfu (intervalIntegrable_const (c := (-2 : ℝ)) (μ := volume)) hf₁Int
+  rw [hfirst, hsecond, intervalIntegral.integral_const_mul]
+  simp [panelWeight, trapezoidAverage, rectangles] <;> ring
+
+/-- Lower and upper curvature bounds give distinct sides of the error enclosure. -/
+theorem panel_signed_error {f f₁ g : ℝ → ℝ} {a b lower upper : ℝ} (hab : a ≤ b)
+    (hf : ∀ x ∈ Icc a b, HasDerivAt f (f₁ x) x)
+    (hf₁ : ∀ x ∈ Icc a b, HasDerivAt f₁ (g x) x)
+    (hg : ContinuousOn g (Icc a b))
+    (hcurv : ∀ x ∈ Icc a b, lower ≤ g x ∧ g x ≤ upper) :
+    lower * ((b - a) ^ 3 / 12) ≤ trapezoidAverage f 0 a b - (∫ x in a..b, f x) ∧
+      trapezoidAverage f 0 a b - (∫ x in a..b, f x) ≤ upper * ((b - a) ^ 3 / 12) := by
+  have hw : Continuous (panelWeight a b) := by
+    unfold panelWeight
+    exact (continuous_id.sub continuous_const).mul (continuous_const.sub continuous_id)
+  have hl := intervalIntegral.integral_mono_on hab
+    ((hw.mul continuous_const).intervalIntegrable a b)
+    (ContinuousOn.intervalIntegrable_of_Icc hab (hw.continuousOn.mul hg))
+    (fun x hx => mul_le_mul_of_nonneg_left (hcurv x hx).1 (panelWeight_nonneg hx))
+  have hu := intervalIntegral.integral_mono_on hab
+    (ContinuousOn.intervalIntegrable_of_Icc hab (hw.continuousOn.mul hg))
+    ((hw.mul continuous_const).intervalIntegrable a b)
+    (fun x hx => mul_le_mul_of_nonneg_left (hcurv x hx).2 (panelWeight_nonneg hx))
+  have hid := panel_error_identity hab hf hf₁ hg
+  rw [intervalIntegral.integral_mul_const, panelWeight_integral, ← hid] at hl hu
+  exact ⟨by linarith only [hl], by linarith only [hu]⟩
+
+/-- Two half-width panels add a quarter of the cubic weight at the previous depth. -/
+theorem dyadic_signed_error (n : ℕ) {f f₁ g : ℝ → ℝ} {a b lower upper : ℝ}
+    (hab : a ≤ b) (hf : ∀ x ∈ Icc a b, HasDerivAt f (f₁ x) x)
+    (hf₁ : ∀ x ∈ Icc a b, HasDerivAt f₁ (g x) x)
+    (hg : ContinuousOn g (Icc a b))
+    (hcurv : ∀ x ∈ Icc a b, lower ≤ g x ∧ g x ≤ upper) :
+    lower * ((1 / 4 : ℝ) ^ n * (b - a) ^ 3 / 12) ≤
+        trapezoidAverage f n a b - (∫ x in a..b, f x) ∧
+      trapezoidAverage f n a b - (∫ x in a..b, f x) ≤
+        upper * ((1 / 4 : ℝ) ^ n * (b - a) ^ 3 / 12) := by
+  induction n generalizing a b with
+  | zero =>
+    simpa using panel_signed_error hab hf hf₁ hg hcurv
+  | succ n ih =>
+    let m : ℝ := (a + b) / 2
+    have ham : a ≤ m := (midpoint_order hab).1
+    have hmb : m ≤ b := (midpoint_order hab).2
+    have hleft : Icc a m ⊆ Icc a b := fun _ hx => ⟨hx.1, hx.2.trans hmb⟩
+    have hright : Icc m b ⊆ Icc a b := fun _ hx => ⟨ham.trans hx.1, hx.2⟩
+    have hl := ih ham (fun x hx => hf x (hleft hx)) (fun x hx => hf₁ x (hleft hx))
+      (hg.mono hleft) (fun x hx => hcurv x (hleft hx))
+    have hr := ih hmb (fun x hx => hf x (hright hx)) (fun x hx => hf₁ x (hright hx))
+      (hg.mono hright) (fun x hx => hcurv x (hright hx))
+    have hfl : IntervalIntegrable f volume a m :=
+      ContinuousOn.intervalIntegrable_of_Icc ham
+        (fun x hx => (hf x (hleft hx)).continuousAt.continuousWithinAt)
+    have hfr : IntervalIntegrable f volume m b :=
+      ContinuousOn.intervalIntegrable_of_Icc hmb
+        (fun x hx => (hf x (hright hx)).continuousAt.continuousWithinAt)
+    have hsplit : trapezoidAverage f (n + 1) a b - (∫ x in a..b, f x) =
+        (trapezoidAverage f n a m - (∫ x in a..m, f x)) +
+        (trapezoidAverage f n m b - (∫ x in m..b, f x)) := by
+      rw [← intervalIntegral.integral_add_adjacent_intervals hfl hfr]
+      simp only [trapezoidAverage, rectangles]
+      change
+        (rectangles false f n a m + rectangles false f n m b +
+          (rectangles true f n a m + rectangles true f n m b)) / 2 - _ = _
+      ring
+    have hscale : (1 / 4 : ℝ) ^ n * (m - a) ^ 3 / 12 +
+        (1 / 4 : ℝ) ^ n * (b - m) ^ 3 / 12 =
+          (1 / 4 : ℝ) ^ (n + 1) * (b - a) ^ 3 / 12 := by
+      dsimp [m]
+      rw [pow_succ]
+      ring
+    rw [hsplit, ← hscale]
+    simp only [mul_add]
+    exact ⟨add_le_add hl.1 hr.1, add_le_add hl.2 hr.2⟩
+
+/-- Solving the signed error inequalities gives an interval for the integral itself. -/
+theorem signed_integral_enclosure (n : ℕ) {f f₁ g : ℝ → ℝ} {a b lower upper : ℝ}
+    (hab : a ≤ b) (hf : ∀ x ∈ Icc a b, HasDerivAt f (f₁ x) x)
+    (hf₁ : ∀ x ∈ Icc a b, HasDerivAt f₁ (g x) x)
+    (hg : ContinuousOn g (Icc a b))
+    (hcurv : ∀ x ∈ Icc a b, lower ≤ g x ∧ g x ≤ upper) :
+    trapezoidAverage f n a b - upper * ((1 / 4 : ℝ) ^ n * (b - a) ^ 3 / 12) ≤
+        (∫ x in a..b, f x) ∧
+      (∫ x in a..b, f x) ≤
+        trapezoidAverage f n a b - lower * ((1 / 4 : ℝ) ^ n * (b - a) ^ 3 / 12) := by
+  obtain ⟨hl, hu⟩ := dyadic_signed_error n hab hf hf₁ hg hcurv
+  exact ⟨by linarith only [hu], by linarith only [hl]⟩
+
+/-- Opposite endpoint comparisons at the midpoint rule out either monotonicity. -/
+theorem square_on_symmetric_interval :
+    ¬ MonotoneOn (fun x : ℝ => x ^ 2) (Icc (-1) 1) ∧
+      ¬ AntitoneOn (fun x : ℝ => x ^ 2) (Icc (-1) 1) := by
+  have hleft : (-1 : ℝ) ∈ Icc (-1) 1 := by constructor <;> norm_num
+  have hmid : (0 : ℝ) ∈ Icc (-1) 1 := by constructor <;> norm_num
+  have hright : (1 : ℝ) ∈ Icc (-1) 1 := by constructor <;> norm_num
+  constructor
+  · intro hm
+    have h := hm hleft hmid (by norm_num : (-1 : ℝ) ≤ 0)
+    norm_num at h
+  · intro hm
+    have h := hm hmid hright (by norm_num : (0 : ℝ) ≤ 1)
+    norm_num at h
+
+/-- For constant curvature, the two sides of the signed certificate coincide. -/
+theorem square_signed_certificate (n : ℕ) :
+    trapezoidAverage (fun x : ℝ => x ^ 2) n (-1) 1 -
+        (∫ x in (-1 : ℝ)..1, x ^ 2) = 2 * ((1 / 4 : ℝ) ^ n * (1 - (-1)) ^ 3 / 12) := by
+  have hf : ∀ x ∈ Icc (-1 : ℝ) 1, HasDerivAt (fun y : ℝ => y ^ 2) (2 * x) x := by
+    intro x _
+    simpa using (hasDerivAt_pow 2 x)
+  have hf₁ : ∀ x ∈ Icc (-1 : ℝ) 1, HasDerivAt (fun y : ℝ => 2 * y) 2 x := by
+    intro x _
+    simpa only [mul_one] using (hasDerivAt_id' x).const_mul (2 : ℝ)
+  have hg : ContinuousOn (fun _ : ℝ => (2 : ℝ)) (Icc (-1) 1) :=
+    continuous_const.continuousOn
+  have h := dyadic_signed_error n (by norm_num : (-1 : ℝ) ≤ 1) hf hf₁ hg
+    (fun _ _ => ⟨le_rfl, le_rfl⟩ : ∀ x ∈ Icc (-1 : ℝ) 1, (2 : ℝ) ≤ 2 ∧ (2 : ℝ) ≤ 2)
+  exact le_antisymm h.2 h.1
+
+/-- Independent evaluation of the square verifies the signed error at two depths. -/
+theorem square_signed_example :
+    trapezoidAverage (fun x : ℝ => x ^ 2) 0 (-1) 1 -
+        (∫ x in (-1 : ℝ)..1, x ^ 2) = 4 / 3 ∧
+      trapezoidAverage (fun x : ℝ => x ^ 2) 1 (-1) 1 -
+        (∫ x in (-1 : ℝ)..1, x ^ 2) = 1 / 3 := by
+  rw [intervalIntegral.integral_pow]
+  constructor <;> norm_num [trapezoidAverage, rectangles]
+
+/-- A nonpositive second derivative gives a trapezoid underestimate. -/
+theorem concave_underestimate (n : ℕ) {f f₁ g : ℝ → ℝ} {a b lower : ℝ}
+    (hab : a ≤ b) (hf : ∀ x ∈ Icc a b, HasDerivAt f (f₁ x) x)
+    (hf₁ : ∀ x ∈ Icc a b, HasDerivAt f₁ (g x) x)
+    (hg : ContinuousOn g (Icc a b))
+    (hcurv : ∀ x ∈ Icc a b, lower ≤ g x ∧ g x ≤ 0) :
+    trapezoidAverage f n a b ≤ (∫ x in a..b, f x) := by
+  have h := (dyadic_signed_error n hab hf hf₁ hg hcurv).2
+  exact sub_nonpos.mp (by simpa only [zero_mul] using h)
+
+/-- An affine rate integrates exactly with the trapezoid rule at every depth. -/
+theorem affine_exact (n : ℕ) {a b : ℝ} (hab : a ≤ b) (p q : ℝ) :
+    trapezoidAverage (fun x : ℝ => p * x + q) n a b =
+      (∫ x in a..b, p * x + q) := by
+  have hf : ∀ x ∈ Icc a b, HasDerivAt (fun y : ℝ => p * y + q) p x := by
+    intro x _
+    simpa only [mul_one] using (((hasDerivAt_id' x).const_mul p).add_const q)
+  have hg : ContinuousOn (fun _ : ℝ => (0 : ℝ)) (Icc a b) :=
+    continuous_const.continuousOn
+  have h := dyadic_signed_error n hab hf (fun x _ => hasDerivAt_const x p) hg
+    (fun _ _ => ⟨le_rfl, le_rfl⟩ : ∀ x ∈ Icc a b, (0 : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ 0)
+  rw [zero_mul] at h
+  exact sub_eq_zero.mp (le_antisymm h.2 h.1)
+
+#print axioms panelWeight
+#print axioms panelWeight_nonneg
+#print axioms panelWeight_integral
+#print axioms panel_error_identity
+#print axioms panel_signed_error
+#print axioms dyadic_signed_error
+#print axioms signed_integral_enclosure
+#print axioms square_on_symmetric_interval
+#print axioms square_signed_certificate
+#print axioms square_signed_example
+#print axioms concave_underestimate
+#print axioms affine_exact
+
 end MathBooks.N1.Quadrature

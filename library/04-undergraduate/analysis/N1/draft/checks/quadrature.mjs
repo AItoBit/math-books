@@ -75,3 +75,72 @@ check(eq(falseLeft, q(0n)) && eq(falseRight, q(0n)) &&
   eq(counterIntegral, q(-1n, 6n)) && !le(falseLeft, counterIntegral), "counterexample");
 
 console.log("Passed " + cases + " dyadic cases and both worked endpoint examples.");
+
+// Independent signed-error checks using exact rational polynomials.
+const evaluate = (coefficients, x) =>
+  coefficients.reduceRight((value, coefficient) => add(coefficient, mul(x, value)), q(0n));
+
+function polynomialIntegral(coefficients, a, b) {
+  const primitive = [q(0n), ...coefficients.map((coefficient, degree) =>
+    mul(coefficient, q(1n, BigInt(degree + 1))))];
+  return sub(evaluate(primitive, b), evaluate(primitive, a));
+}
+
+function polynomialProduct(left, right) {
+  const coefficients = Array.from({ length: left.length + right.length - 1 }, () => q(0n));
+  for (const [i, a] of left.entries()) {
+    for (const [j, b] of right.entries()) {
+      coefficients[i + j] = add(coefficients[i + j], mul(a, b));
+    }
+  }
+  return coefficients;
+}
+
+const casesForSignedError = [
+  { rate: [1n, -2n], lower: 0n, upper: 0n },
+  { rate: [0n, 0n, 1n], lower: 2n, upper: 2n },
+  { rate: [3n, -1n, -2n], lower: -4n, upper: -4n },
+  { rate: [1n, 0n, 0n, 1n], lower: -12n, upper: 12n },
+  { rate: [0n, -1n, 1n, 0n, 1n], lower: 2n, upper: 50n },
+  { rate: [0n, -1n, -1n, 0n, -1n], lower: -50n, upper: -2n },
+];
+
+let panelIdentities = 0;
+let signedEnclosures = 0;
+for (let start = -6n; start <= 6n; start++) {
+  for (let end = start; end <= 6n; end++) {
+    const a = q(start, 3n);
+    const b = q(end, 3n);
+    const width = sub(b, a);
+    const weight = [neg(mul(a, b)), add(a, b), q(-1n)];
+    for (const { rate, lower, upper } of casesForSignedError) {
+      const polynomial = rate.map(coefficient => q(coefficient));
+      const curvature = rate.slice(2).map((coefficient, index) =>
+        q(coefficient * BigInt((index + 2) * (index + 1))));
+      const exact = polynomialIntegral(polynomial, a, b);
+      const weightedCurvature = polynomialIntegral(polynomialProduct(weight, curvature), a, b);
+      for (let depth = 0; depth <= 4; depth++) {
+        const [leftSum, rightSum] = sums(a, b, x => evaluate(polynomial, x), depth);
+        const estimate = mul(q(1n, 2n), add(leftSum, rightSum));
+        const error = sub(estimate, exact);
+        if (depth === 0) {
+          check(eq(mul(q(2n), error), weightedCurvature), "weighted-curvature identity");
+          panelIdentities++;
+        }
+        const scale = mul(mul(width, mul(width, width)), q(1n, 12n * 4n ** BigInt(depth)));
+        check(le(mul(q(lower), scale), error) && le(error, mul(q(upper), scale)),
+          "signed curvature enclosure");
+        signedEnclosures++;
+      }
+    }
+  }
+}
+
+for (const [depth, expectedError] of [[0, q(4n, 3n)], [1, q(1n, 3n)]]) {
+  const [leftSum, rightSum] = sums(q(-1n), q(1n), x => mul(x, x), depth);
+  const error = sub(mul(q(1n, 2n), add(leftSum, rightSum)), q(2n, 3n));
+  check(eq(error, expectedError), "symmetric square example");
+}
+
+console.log("Passed " + panelIdentities + " weighted panel identities, " +
+  signedEnclosures + " signed enclosures and both symmetric-square computations.");

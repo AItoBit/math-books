@@ -1,0 +1,15 @@
+obligation	kind	title	chapter	declaration	method	prerequisites	kernel	axiom_audit	publication
+N1-QS-01	definition	Panel weight	chapters/quadrature-signed.md	MathBooks.N1.Quadrature.panelWeight	product of endpoint distances	N1-QD-01	pending	pending	draft
+N1-QS-02	lemma	Positivity on the panel	chapters/quadrature-signed.md	MathBooks.N1.Quadrature.panelWeight_nonneg	multiply two nonnegative factors	N1-QS-01	pending	pending	draft
+N1-QS-03	identity	Integral of the weight	chapters/quadrature-signed.md	MathBooks.N1.Quadrature.panelWeight_integral	polynomial expansion and termwise integration	N1-QS-01	pending	pending	draft
+N1-QS-04	calculation	Derivatives and boundary values	chapters/quadrature-signed.md	MathBooks.N1.Quadrature.panel_error_identity	product rule; affine derivative; endpoint simplification	N1-QS-01	pending	pending	draft
+N1-QS-05	theorem	Signed error identity	chapters/quadrature-signed.md	MathBooks.N1.Quadrature.panel_error_identity	two integrations by parts	N1-QS-04	pending	pending	draft
+N1-QS-06	theorem	One-panel signed enclosure	chapters/quadrature-signed.md	MathBooks.N1.Quadrature.panel_signed_error	weighted order comparison and exact integral of the weight	N1-QS-02,N1-QS-03,N1-QS-05	pending	pending	draft
+N1-QS-07	identity	Additivity of signed error	chapters/quadrature-signed.md	MathBooks.N1.Quadrature.dyadic_signed_error	split estimates and integral at the same midpoint	N1-QD-01,N1-QD-04A	pending	pending	draft
+N1-QS-08	theorem	Composite signed enclosure	chapters/quadrature-signed.md	MathBooks.N1.Quadrature.dyadic_signed_error	induction and cubic scaling at a half-width	N1-QS-06,N1-QS-07	pending	pending	draft
+N1-QS-08A	corollary	Enclosure for the integral	chapters/quadrature-signed.md	MathBooks.N1.Quadrature.signed_integral_enclosure	isolate integral in the two inequalities	N1-QS-08	pending	pending	draft
+N1-QS-09	counterexample	The square is neither nondecreasing nor nonincreasing	chapters/quadrature-signed.md	MathBooks.N1.Quadrature.square_on_symmetric_interval	compare heights successively at -1, 0 and 1	N1-QD-02	pending	pending	draft
+N1-QS-10	example	Exact square bias at every depth	chapters/quadrature-signed.md	MathBooks.N1.Quadrature.square_signed_certificate	equal lower and upper curvature bounds	N1-QS-08	pending	pending	draft
+N1-QS-10/direct	alternative calculation	Square bias at depths zero and one	chapters/quadrature-signed.md	MathBooks.N1.Quadrature.square_signed_example	evaluate the sums and the polynomial integral directly	N1-QD-04A	pending	pending	draft
+N1-QS-E1	exercise and solution	Concave underestimate	chapters/quadrature-signed.md	MathBooks.N1.Quadrature.concave_underestimate	use zero as upper curvature bound	N1-QS-08	pending	pending	draft
+N1-QS-E2	exercise and solution	Affine exactness	chapters/quadrature-signed.md	MathBooks.N1.Quadrature.affine_exact	use zero for both curvature bounds	N1-QS-08	pending	pending	draft

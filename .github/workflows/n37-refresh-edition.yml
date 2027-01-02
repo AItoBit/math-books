@@ -1,0 +1,44 @@
+name: Refresh N37 edition
+on:
+  push:
+    branches: [automation/n37-window-superposition-20270102]
+    paths: [.github/workflows/n37-refresh-edition.yml]
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          lint: false
+      - name: Install publishing tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc poppler-utils weasyprint
+      - name: Audit the Lean source and render the editions
+        run: |
+          lake env /usr/bin/python3 curriculum/06-research/N37/publish.py
+          python3 tools/research_coverage.py
+          PYTHONPATH=tools python3 -c 'from pathlib import Path; from research_reader import catalogue; catalogue(Path.cwd())'
+      - name: Commit the regenerated editions
+        run: |
+          dir=curriculum/06-research/N37
+          /usr/bin/python3 - <<'PY'
+          import json
+          from pathlib import Path
+          folder = Path("curriculum/06-research/N37")
+          pages = json.loads((folder / "edition.json").read_text())["pdf_pages"]
+          readme = folder / "README.md"
+          readme.write_text(readme.read_text().replace(
+              "36 chapters and 50 checked declarations in the source; the existing PDF remains 19 pages until the publisher regenerates it.",
+              f"36 chapters, 50 checked declarations and {pages} PDF pages.",
+          ))
+          PY
+          git add -- "$dir"/{N37.md,N37.html,N37.pdf,N37.epub,axioms.txt,proofs.md,edition.json,README.md}
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Regenerate and audit the N37 reading editions'
+          git push origin HEAD:refs/heads/automation/n37-window-superposition-20270102

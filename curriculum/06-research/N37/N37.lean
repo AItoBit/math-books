@@ -892,5 +892,24 @@ theorem stft_norm_window_add_bound {N : ℕ} [NeZero N] (f g h : Signal N) (a k 
     _ ≤ ‖stft f g a k‖ + ‖stft f h a k‖ := norm_add_le _ _
     _ ≤ (∑ x, ‖f x‖ * ‖g (x-a)‖) + (∑ x, ‖f x‖ * ‖h (x-a)‖) :=
       add_le_add (stft_norm_bound f g a k) (stft_norm_bound f h a k)
+/-!
+# 37. Scaling bound for the STFT
+
+Scaling the signal scales the STFT coefficient and its amplitude
+bound by the norm of the scalar. This combines the exact scaling
+identity with the uniform finite-cycle estimate.
+
+Exercise 37. Prove the scaled-signal bound.
+
+Solution. Rewrite the scaled transform using signal linearity and
+take the norm of the resulting product. The scalar norm is
+nonnegative, so multiplying the Chapter 31 estimate by it preserves
+the inequality.
+-/
+theorem stft_norm_smul_bound {N : ℕ} [NeZero N] (c : ℂ) (f g : Signal N) (a k : ZMod N) :
+    ‖stft (c • f) g a k‖ ≤ ‖c‖ * (∑ x, ‖f x‖ * ‖g (x-a)‖) := by
+  rw [stft_smul, norm_mul]
+  exact mul_le_mul_of_nonneg_left (stft_norm_bound f g a k) (norm_nonneg c)
+
 
 end N37

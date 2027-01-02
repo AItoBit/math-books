@@ -26781,6 +26781,511 @@ theorem arbitrarily_late_approximation_escapes {M : Domain} (tr : TransitiveDoma
   obtain ⟨n, later, hit⟩ := cover z hz subset N
   exact ⟨n, later, z, hit, absent⟩
 
+/-!
+### 16.136  Replacement collects a uniformly defined sequence
+
+Let w be an admitted set whose members are precisely
+the finite ordinals. Suppose each value S n of an
+external sequence is admitted, and a single internal
+formula with admitted parameters relates the finite
+ordinal n to exactly S n among admitted objects.
+
+**Theorem.** Under the replacement scheme, the range
+of S is admitted as one set.
+
+**Proof.** Each member of w is a finite ordinal. Under
+the formula's reading two outputs for that ordinal
+must both equal S n, so the relation is single-valued
+on w. Replacement gives an admitted image set. For a
+member of this image, choose its input in w and use
+the formula's reading to identify its value as S n.
+Conversely for any n, the corresponding input belongs
+to w, the output S n belongs to the domain, and the
+formula relates that input to the output. Thus the
+image and sequence range have the same elements.
+-/
+
+theorem replacement_collects_ordinal_sequence {M : Domain} (replace : ReplacementScheme M)
+    {w : ZFSet.{0}} (hw : w ∈ M) (read : ∀ z, z ∈ w ↔ z ∈ finitePart)
+    (S : Nat → ZFSet.{0}) (inside : ∀ n, S n ∈ M) (f : Formula)
+    (a : Nat → ZFSet.{0}) (parameters : ParametersIn M a)
+    (interprets : ∀ n y, y ∈ M → (Relates M f a (finiteOrd n) y ↔ y = S n)) :
+    ZFSet.range S ∈ M := by
+  have single : SingleOn M f a w := by
+    intro z hz y hy v hv py pv
+    obtain ⟨n, rfl⟩ := (read z).mp hz
+    exact ((interprets n y hy).mp py).trans ((interprets n v hv).mp pv).symm
+  obtain ⟨u, hu, image⟩ := replace f a parameters w hw single
+  have e : u = ZFSet.range S := by
+    apply ZFSet.ext
+    intro y
+    rw [image y, ZFSet.mem_range]
+    constructor
+    · rintro ⟨hy, z, hz, relates⟩
+      obtain ⟨n, rfl⟩ := (read z).mp hz
+      exact ⟨n, ((interprets n y hy).mp relates).symm⟩
+    · rintro ⟨n, rfl⟩
+      exact ⟨inside n, finiteOrd n, (read _).mpr ⟨n, rfl⟩,
+        (interprets n (S n) (inside n)).mpr rfl⟩
+  exact e ▸ hu
+
+/-!
+### 16.137  A uniform internal definition supplies a power witness
+
+**Corollary.** Assume a transitive domain has internal
+unions and the replacement scheme. A sequence of
+admitted approximations that is uniformly defined in
+the sense of Section 16.136 and covers all admitted
+subsets of an input has an admitted union. This union
+is an internal power witness for the input.
+
+**Proof.** Replacement at the ordinal index set gives
+the admitted collection of approximations. The
+subsets-only condition and the coverage condition
+are precisely those of Section 16.134. Apply that
+theorem. The approximation sequence need only cover
+each subset at some index, and need not be increasing.
+-/
+
+theorem power_witness_of_definable_ordinal_cover {M : Domain} (tr : TransitiveDomain M)
+    (unions : UnionsInside M) (replace : ReplacementScheme M)
+    {w : ZFSet.{0}} (hw : w ∈ M) (read : ∀ z, z ∈ w ↔ z ∈ finitePart)
+    (x : ZFSet.{0}) (S : Nat → ZFSet.{0}) (inside : ∀ n, S n ∈ M)
+    (f : Formula) (a : Nat → ZFSet.{0}) (parameters : ParametersIn M a)
+    (interprets : ∀ n y, y ∈ M → (Relates M f a (finiteOrd n) y ↔ y = S n))
+    (sound : ∀ n z, z ∈ S n → z ⊆ x)
+    (cover : ∀ z ∈ M, z ⊆ x → ∃ n, z ∈ S n) :
+    ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z x := by
+  have family := replacement_collects_ordinal_sequence replace hw read S inside f a parameters interprets
+  exact power_witness_of_approximation_collection tr unions x S family sound cover
+
+/-!
+### 16.138  Exercise. Read the constant approximation
+
+**Problem.** Suppose a transitive domain with Union
+and Replacement contains the set of all finite
+ordinals. Show that an internal power witness at x
+exists exactly when a uniformly defined covering
+sequence of admitted subsets-only approximations
+exists. For the forward direction use a constant
+sequence and give its defining formula.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** The formula may ignore the input
+register. A third register can carry a parameter.
+
+**Strategy.** Keep the witness u in register 2 and
+test equality of register 1 with register 2. Use the
+witness's membership test for the soundness and
+coverage of the constant sequence.
+
+**Solution.** The equality atom reads as equality of
+the output y with u, since assigning the input to
+register 0 and the output to register 1 leaves
+register 2 intact. This uniformly defines the
+constant sequence with value u using admitted
+parameters. If z belongs to u, transitivity
+admits z and the defining membership test makes
+it an ordinary subset of x. Conversely, an
+admitted subset belongs to u, so any index covers
+it. In the reverse direction apply Section
+16.137. The constant construction uses the very
+witness whose existence we assumed. It does not
+give an independent formula for the round-based
+approximations in Section 16.132.
+-/
+
+theorem constant_ordinal_sequence_formula (M : Domain) (u y : ZFSet.{0}) (n : Nat) :
+    Relates M (.equal 1 2) (fun _ => u) (finiteOrd n) y ↔ y = u := by
+  simp [Relates, evaluateFormula, assign]
+
+theorem internal_power_iff_definable_ordinal_cover {M : Domain} (tr : TransitiveDomain M)
+    (unions : UnionsInside M) (replace : ReplacementScheme M)
+    {w : ZFSet.{0}} (hw : w ∈ M) (read : ∀ z, z ∈ w ↔ z ∈ finitePart)
+    (x : ZFSet.{0}) :
+    (∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z x) ↔
+    ∃ (S : Nat → ZFSet.{0}) (f : Formula) (a : Nat → ZFSet.{0}),
+      (∀ n, S n ∈ M) ∧ ParametersIn M a ∧
+      (∀ n y, y ∈ M → (Relates M f a (finiteOrd n) y ↔ y = S n)) ∧
+      (∀ n z, z ∈ S n → z ⊆ x) ∧
+      ∀ z ∈ M, z ⊆ x → ∃ n, z ∈ S n := by
+  constructor
+  · rintro ⟨u, hu, witness⟩
+    refine ⟨fun _ => u, .equal 1 2, fun _ => u, fun _ => hu, fun _ => hu,
+      fun n y _ => constant_ordinal_sequence_formula M u y n, ?_, ?_⟩
+    · intro _ z hz
+      have inside := tr u hu z hz
+      exact (contained_iff tr inside).mp ((witness z inside).mp hz)
+    · intro z hz sub
+      exact ⟨0, (witness z hz).mpr ((contained_iff tr hz).mpr sub)⟩
+  · rintro ⟨S, f, a, inside, parameters, interprets, sound, cover⟩
+    exact power_witness_of_definable_ordinal_cover tr unions replace hw read x S inside
+      f a parameters interprets sound cover
+
+/-!
+### 16.139  Compare the definition criterion with the round criterion
+
+**Theorem.** In a filter with uniform truth for the
+combined roster, a fixed admitted input has a covering
+successor round exactly when it has a uniformly defined
+sequence of admitted approximations with the coverage
+above.
+
+**Proof.** The accepted indexed collector provides
+the required index set inside the value domain.
+Section 16.100 gives internal Union, and the ambient
+output construction supplies Replacement by Section
+16.85. The previous exercise therefore characterizes
+the existence of the internal witness. Section 16.130
+characterizes the same existence by a single round
+bound. Composing the two equivalences gives the claim.
+
+The two criteria isolate different obligations in a
+direct proof. The first can be checked by controlling
+where subset values appear. The second can be checked
+by supplying one internal formula with admitted
+parameters. Definability of a sequence in the
+surrounding set theory alone does not meet the
+second criterion.
+-/
+
+theorem roster_round_bound_iff_definable_cover {P : Type} [Preorder P] [Encodable P]
+    (p : P) (L : Nat → PresentedName P) {A : P → Prop} (ha : ForcingFilter A)
+    (good : UniformTruth (Set.range (outputReflectedRoster L)) A)
+    {t : NameTree P} (ht : t ∈ Set.range (outputReflectedRoster L)) :
+    let M := valueDomain A (Set.range (outputReflectedRoster L))
+    (∃ k, ∀ z ∈ M, z ⊆ value A t → z ∈ valueDomain A (outputRoundRange L (k + 1))) ↔
+    ∃ (S : Nat → ZFSet.{0}) (f : Formula) (a : Nat → ZFSet.{0}),
+      (∀ n, S n ∈ M) ∧ ParametersIn M a ∧
+      (∀ n y, y ∈ M → (Relates M f a (finiteOrd n) y ↔ y = S n)) ∧
+      (∀ n z, z ∈ S n → z ⊆ value A t) ∧
+      ∀ z ∈ M, z ⊆ value A t → ∃ n, z ∈ S n := by
+  let T := Set.range (outputReflectedRoster L)
+  let M := valueDomain A T
+  have closed : ClosedNames T := output_reflected_children p L
+  have tr : TransitiveDomain M := domain_transitive closed A
+  obtain ⟨_, unions, collectors⟩ := output_reflected_local_names p L
+  have unionLaw : UnionsInside M := domain_unions closed unions ha
+  have replace : ReplacementScheme M :=
+    replacement_of_ambient_outputs (output_reflected_subset L)
+      (dense_reflection_of_direct (output_reflected_direct p L)) ha good
+      closed (output_reflected_outputs L)
+  obtain ⟨b, hb⟩ := ha.1
+  let w := value A (indexedCollector b)
+  have hw : w ∈ M := ⟨indexedCollector b, collectors b, rfl⟩
+  have read (z : ZFSet.{0}) : z ∈ w ↔ z ∈ finitePart := by
+    change z ∈ value A (indexedCollector b) ↔ z ∈ finitePart
+    rw [indexedCollector_value hb, collectOrd_mem hb]
+  have atInput :
+      (∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z (value A t)) ↔
+      ∃ k, ∀ z ∈ M, z ⊆ value A t → z ∈ valueDomain A (outputRoundRange L (k + 1)) :=
+    roster_power_at_iff_round_bound p L ha good ht
+  exact atInput.symm.trans (internal_power_iff_definable_ordinal_cover tr unionLaw replace hw read _)
+
+/-!
+### 16.140  Name a diagonal at an accepted label
+
+Section 16.119 assumed that certain diagonal subsets
+were admitted. We now construct a different roster
+in which such admission is explicit. Throughout this
+construction the filter is fixed. The added names
+can depend on that filter.
+
+Given a sequence s of evaluated objects and an accepted
+label b, take as slots exactly the indices n for which
+the finite ordinal n is absent from s n. The child
+at a slot is the indexed name for that finite ordinal.
+
+**Lemma.** This is a countably branching name, and its
+value is the diagonal subset of the collector from
+Section 16.118.
+
+**Proof.** The slots form a subtype of the natural
+numbers, and the indexed ordinal names are countably
+branching. An accepted child evaluates to its finite
+ordinal, which belongs to the collector. The slot
+test is exactly the defining exclusion used by the
+diagonal subset. For the reverse inclusion, the
+witnessing ordinal index in the separation formula
+supplies a slot with an accepted label.
+-/
+
+noncomputable def diagonalPresented {P : Type} (b : P) (s : Nat → ZFSet.{0}) :
+    PresentedName P := by
+  let I := {n : Nat // finiteOrd n ∉ s n}
+  refine ⟨guarded (fun _ : I => b) (fun n => indexedOrdinal b n.val), ?_⟩
+  exact .node (inferInstanceAs (Countable I)) (fun n => indexedOrdinal_countably_branching b n.val)
+
+theorem diagonal_presented_value {P : Type} {A : P → Prop} {b : P} (hb : A b)
+    (s : Nat → ZFSet.{0}) :
+    value A (diagonalPresented b s).val = diagonalSubset collectedOmega s := by
+  apply ZFSet.ext
+  intro z
+  rw [value_mem]
+  change (∃ i : {n : Nat // finiteOrd n ∉ s n},
+    A b ∧ value A (indexedOrdinal b i.val) = z) ↔ z ∈ diagonalSubset collectedOmega s
+  rw [diagonalSubset, ZFSet.mem_sep]
+  constructor
+  · rintro ⟨⟨n, absent⟩, _, eq⟩
+    have e := (indexedOrdinal_value hb n).symm.trans eq
+    exact ⟨(mem_collected_omega z).mpr ⟨n, e⟩, n, e, e ▸ absent⟩
+  · rintro ⟨_, n, rfl, absent⟩
+    exact ⟨⟨n, absent⟩, hb, indexedOrdinal_value hb n⟩
+
+/-!
+### 16.141  Adjoin the next diagonal and keep the old round
+
+At each stage, evaluate the names of the current list
+under the selected filter. Put the diagonal of that
+sequence in the first position of a new seed list,
+and copy the current list into the remaining positions.
+Apply the existing local roster extension to these
+seeds. The resulting list is the successor round.
+
+**Lemma.** A successor round keeps every name of its
+predecessor and contains that predecessor's diagonal.
+It is closed under children, pairs, and unions, and
+it contains the indexed ordinal collectors.
+
+**Proof.** The initial roster extension retains every
+seed. A copied name occurs at its old natural index
+plus one, and the diagonal occurs at zero. The
+child, pair, union and collector assertions are the
+local closure results of Section 16.55a.
+-/
+
+noncomputable def diagonalExtensionSeeds {P : Type} (A : P → Prop) (b : P)
+    (R : Nat → PresentedName P) : Nat → PresentedName P
+  | 0 => diagonalPresented b (fun n => value A (R n).val)
+  | n + 1 => R n
+
+noncomputable def diagonalExtensionRound {P : Type} [Preorder P] [Encodable P]
+    (A : P → Prop) (b : P) (L : Nat → PresentedName P) :
+    Nat → Nat → PresentedName P
+  | 0 => L
+  | k + 1 => enlargePresentedRoster (diagonalExtensionSeeds A b (diagonalExtensionRound A b L k))
+
+noncomputable def diagonalRoundNames {P : Type} [Preorder P] [Encodable P]
+    (A : P → Prop) (b : P) (L : Nat → PresentedName P) (k : Nat) :
+    Set (NameTree P) :=
+  Set.range fun n => (diagonalExtensionRound A b L k n).val
+
+theorem diagonal_extension_step {P : Type} [Preorder P] [Encodable P]
+    (A : P → Prop) (b : P) (L : Nat → PresentedName P) (k : Nat) :
+    let T := diagonalRoundNames A b L (k + 1)
+    diagonalRoundNames A b L k ⊆ T ∧ ClosedNames T ∧ PairClosed T ∧
+      (∀ t ∈ T, unionTree t ∈ T) ∧ (∀ c, indexedCollector c ∈ T) ∧
+      (diagonalPresented b (fun n => value A (diagonalExtensionRound A b L k n).val)).val ∈ T := by
+  let R := diagonalExtensionRound A b L k
+  let seed := diagonalExtensionSeeds A b R
+  have keep := (initial_roster_extension b seed).1
+  obtain ⟨_, closed, paired, unions, collectors⟩ :=
+    localRoster_closed b (initialRosterSeeds seed)
+  refine ⟨?_, closed, paired, unions, collectors, ?_⟩
+  · rintro _ ⟨n, rfl⟩
+    exact keep ⟨n + 1, rfl⟩
+  · exact keep ⟨0, rfl⟩
+
+theorem diagonal_round_mono {P : Type} [Preorder P] [Encodable P]
+    (A : P → Prop) (b : P) (L : Nat → PresentedName P) :
+    Monotone (diagonalRoundNames A b L) :=
+  monotone_nat_of_le_succ fun k => (diagonal_extension_step A b L k).1
+
+/-!
+### 16.142  The union roster has the local closures
+
+Take all names occurring in any round. Index this set
+by pairs of natural numbers, first giving the round and
+then the position. It is countable for that reason.
+
+**Lemma.** The union roster is child-closed and
+has pair and union names and indexed collectors.
+Its value domain is countable.
+
+**Proof.** For children or a union, move the given
+name to the next round and use its closure property.
+For two names, move both to the greater of their
+rounds, using repeated retention. One more round
+contains their pair. The first successor round
+already contains every indexed collector. The
+value domain is a range indexed by the same
+two natural numbers, by evaluating the name
+at each index.
+-/
+
+noncomputable def diagonalExtensionNames {P : Type} [Preorder P] [Encodable P]
+    (A : P → Prop) (b : P) (L : Nat → PresentedName P) :
+    Set (NameTree P) :=
+  Set.range fun i : Nat × Nat => (diagonalExtensionRound A b L i.1 i.2).val
+
+theorem mem_diagonal_extension_names {P : Type} [Preorder P] [Encodable P]
+    (A : P → Prop) (b : P) (L : Nat → PresentedName P) (t : NameTree P) :
+    t ∈ diagonalExtensionNames A b L ↔ ∃ k, t ∈ diagonalRoundNames A b L k := by
+  constructor
+  · rintro ⟨⟨k, i⟩, e⟩
+    exact ⟨k, i, e⟩
+  · rintro ⟨k, i, e⟩
+    exact ⟨(k, i), e⟩
+
+theorem diagonal_extension_local_closure {P : Type} [Preorder P] [Encodable P]
+    (A : P → Prop) (b : P) (L : Nat → PresentedName P) :
+    let T := diagonalExtensionNames A b L
+    ClosedNames T ∧ PairClosed T ∧
+      (∀ t ∈ T, unionTree t ∈ T) ∧ (∀ c, indexedCollector c ∈ T) := by
+  let T := diagonalExtensionNames A b L
+  have later := diagonal_round_mono A b L
+  have step k := diagonal_extension_step A b L k
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro t ht i
+    obtain ⟨k, hk⟩ := (mem_diagonal_extension_names A b L t).mp ht
+    exact (mem_diagonal_extension_names A b L _).mpr ⟨k + 1,
+      (step k).2.1 t ((step k).1 hk) i⟩
+  · intro c s hs t ht
+    obtain ⟨j, hj⟩ := (mem_diagonal_extension_names A b L s).mp hs
+    obtain ⟨k, hk⟩ := (mem_diagonal_extension_names A b L t).mp ht
+    let r := max j k
+    have sr := later (le_trans (le_max_left j k) (Nat.le_succ r)) hj
+    have tr := later (le_trans (le_max_right j k) (Nat.le_succ r)) hk
+    exact (mem_diagonal_extension_names A b L _).mpr ⟨r + 1, (step r).2.2.1 c s sr t tr⟩
+  · intro t ht
+    obtain ⟨k, hk⟩ := (mem_diagonal_extension_names A b L t).mp ht
+    exact (mem_diagonal_extension_names A b L _).mpr ⟨k + 1, (step k).2.2.2.1 t ((step k).1 hk)⟩
+  · intro c
+    exact (mem_diagonal_extension_names A b L _).mpr ⟨1, (step 0).2.2.2.2.1 c⟩
+
+theorem diagonal_extension_countable_values {P : Type} [Preorder P] [Encodable P]
+    (A : P → Prop) (b : P) (L : Nat → PresentedName P) :
+    Countable (valueDomain A (diagonalExtensionNames A b L)) := by
+  have e : valueDomain A (diagonalExtensionNames A b L) =
+      Set.range (fun i : Nat × Nat => value A (diagonalExtensionRound A b L i.1 i.2).val) := by
+    ext z
+    constructor
+    · rintro ⟨t, ⟨i, rfl⟩, read⟩
+      exact ⟨i, read⟩
+    · rintro ⟨i, read⟩
+      exact ⟨_, ⟨i, rfl⟩, read⟩
+  rw [e]
+  exact Set.countable_range _
+
+/-!
+### 16.143  The collector lacks a power witness in this extension
+
+**Theorem.** At an accepted label, the value domain of
+the diagonal extension has no internal power witness
+at the ordinal collector.
+
+**Proof.** Suppose a proposed witness has a name in
+round k. The same name is present in the child-closed
+round k plus one. Read the diagonal for that successor
+round. It belongs to the final domain because its name
+is inserted at the following stage, and it is a subset
+of the collector. Transitivity converts this inclusion
+to the internal subset test, so the proposed witness
+must contain the diagonal. Reading this membership
+gives a child of the witness name evaluating to the
+diagonal. But that child belongs to round k plus one,
+whose value sequence omits its own diagonal by
+Section 16.118. This is a contradiction.
+
+The extra stage is needed for closure under children.
+The first occurrence of the proposed witness does not
+by itself ensure that its children have names in that
+round.
+-/
+
+theorem diagonal_extension_no_collector_power {P : Type} [Preorder P] [Encodable P]
+    {A : P → Prop} {b : P} (hb : A b) (L : Nat → PresentedName P) :
+    let M := valueDomain A (diagonalExtensionNames A b L)
+    ¬ ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z collectedOmega := by
+  let T := diagonalExtensionNames A b L
+  let M := valueDomain A T
+  have closed := (diagonal_extension_local_closure A b L).1
+  have tr : TransitiveDomain M := domain_transitive closed A
+  change ¬ ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z collectedOmega
+  rintro ⟨u, ⟨t, ht, ut⟩, witness⟩
+  obtain ⟨k, hk⟩ := (mem_diagonal_extension_names A b L t).mp ht
+  have step := diagonal_extension_step A b L k
+  let s : Nat → ZFSet.{0} := fun n => value A (diagonalExtensionRound A b L (k + 1) n).val
+  let z := diagonalSubset collectedOmega s
+  have next := diagonal_extension_step A b L (k + 1)
+  have diagonal : z ∈ M := by
+    refine ⟨(diagonalPresented b s).val, ?_, diagonal_presented_value hb s⟩
+    exact (mem_diagonal_extension_names A b L _).mpr
+      ⟨(k + 1) + 1, next.2.2.2.2.2⟩
+  have hit : z ∈ u := (witness z diagonal).mpr
+    ((contained_iff tr diagonal).mpr (diagonal_subset_of collectedOmega s))
+  rw [← ut] at hit
+  obtain ⟨i, _, eq⟩ := (value_mem A t z).mp hit
+  obtain ⟨n, en⟩ := step.2.1 t (step.1 hk) i
+  exact diagonal_subset_fresh collected_omega_inductive s n ((congrArg (value A) en).trans eq).symm
+
+/-!
+### 16.144  Exercise. Pairing, Union, and Infinity do not supply Power
+
+**Problem.** Exhibit a countable transitive domain
+with internal Pairing and Union and an inductive
+object, but no internal power witness at that object.
+Use the natural numbers as the order and accept every
+condition.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** The condition 0 is a common
+refinement of any two natural-number conditions.
+
+**Strategy.** Use a constant list of leaf names as
+the seed. Apply the local closure results to obtain
+the two set operations and the ordinal collector.
+
+**Solution.** The whole natural-number order is a
+filter because every pair has the common refinement 0.
+The constant leaf list is countably branching. The value domain
+of the diagonal extension is countable and transitive.
+Its name closures give internal Pairing and Union.
+The indexed collector evaluates to the inductive
+set of finite ordinals and belongs to the domain.
+Section 16.143 excludes every internal power witness
+at that object.
+
+The example verifies the named local operations. The
+extension chosen here does not come with a proof of
+the Separation, Replacement and Choice package of
+Section 16.102.
+-/
+
+theorem diagonal_extension_local_model {P : Type} [Preorder P] [Encodable P]
+    {A : P → Prop} (ha : ForcingFilter A) {b : P} (hb : A b)
+    (L : Nat → PresentedName P) :
+    let M := valueDomain A (diagonalExtensionNames A b L)
+    Countable M ∧ TransitiveDomain M ∧ PairsInside M ∧ UnionsInside M ∧
+      collectedOmega ∈ M ∧ InductiveObject collectedOmega ∧
+      ¬ PowersInside M := by
+  let T := diagonalExtensionNames A b L
+  obtain ⟨closed, pairs, unions, collectors⟩ := diagonal_extension_local_closure A b L
+  have admitted : collectedOmega ∈ valueDomain A T := by
+    refine ⟨indexedCollector b, collectors b, ?_⟩
+    apply ZFSet.ext
+    intro z
+    rw [indexedCollector_value hb, collectOrd_mem hb, mem_collected_omega]
+  refine ⟨diagonal_extension_countable_values A b L, domain_transitive closed A,
+    domain_pairs pairs ha.1, domain_unions closed unions ha,
+    admitted, collected_omega_inductive, ?_⟩
+  intro powers
+  exact diagonal_extension_no_collector_power hb L (powers _ admitted)
+
+theorem countable_transitive_local_model_without_power :
+    ∃ M : Domain, Countable M ∧ TransitiveDomain M ∧
+      PairsInside M ∧ UnionsInside M ∧ collectedOmega ∈ M ∧
+      InductiveObject collectedOmega ∧ ¬ PowersInside M := by
+  let A : Nat → Prop := fun _ => True
+  have ha : ForcingFilter A := by
+    refine ⟨⟨0, trivial⟩, fun _ _ _ _ => trivial, ?_⟩
+    intro p q _ _
+    exact ⟨0, trivial, Nat.zero_le p, Nat.zero_le q⟩
+  let L : Nat → PresentedName Nat := fun _ => ⟨leaf Nat, leaf_countably_branching Nat⟩
+  exact ⟨_, diagonal_extension_local_model ha (b := 0) trivial L⟩
+
 end MathBooks.Forcing
 
 /-!
@@ -27034,7 +27539,7 @@ end MathBooks.Forcing
 
 **Zorn’s lemma.** Section 12.8, Section 12.9.
 
-### G. Worked solutions, 1.8 to 10.23a
+### G. Worked solutions, 1.8 to 10.23d
 
 Solution 1.8 · ★★★ · When do cylinders intersect?
 
@@ -27154,9 +27659,9 @@ Solution 10.23 · ★★ · When the inner gate closes
 
 Solution 10.23a · ★★ · Is upward closure enough?
 
-### H. Worked solutions, 10.23d to 13.22
-
 Solution 10.23d · ★★ · A failed union equation
+
+### H. Worked solutions, 10.28 to 14.3
 
 Solution 10.28 · ★★★★★ · An instance of separation
 
@@ -27274,11 +27779,11 @@ Solution 13.20 · ★★★★ · Counting distinct bounds
 
 Solution 13.22 · ★★★★ · Finding enough atoms
 
-### I. Worked solutions, 13.23 to 16.135
-
 Solution 13.23 · ★★★★ · A filter meeting every dense set
 
 Solution 14.3 · ★★ · The other projection
+
+### I. Worked solutions, 14.5 to 16.144
 
 Solution 14.5 · ★★★ · Uniqueness of the factors
 
@@ -27397,4 +27902,8 @@ Solution 16.125 · ★★★★ · Stop at the same inductive input
 Solution 16.130 · ★★★★★ · Read failure one round at a time
 
 Solution 16.135 · ★★★★★ · Missing a subset and missing a collection
+
+Solution 16.138 · ★★★★ · Read the constant approximation
+
+Solution 16.144 · ★★★★ · Pairing, Union, and Infinity do not supply Power
 -/

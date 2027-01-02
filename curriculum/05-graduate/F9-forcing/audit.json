@@ -7,16 +7,16 @@
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "toolchain": "leanprover/lean4:v4.36.0",
   "sha256": {
-    "Forcing.lean": "130454d4f5da0e59f117daa2bde27963136147ac5a5b794da7eae11606b88199",
-    "Forcing.pdf": "b888cbcf84097ed1f118c7382a75d67000aa8c58e7ee4577b6f09934b6ebe48a",
-    "Forcing.epub": "8551be8b9c6c7dc202f524b949ac5a3232839024ce4500fd900e510af565cc8c",
-    "index.html": "35addf424895e5a10ea9ba3df56baf987b4a20eed9562e1f6754b4110bc1fb83",
-    "Forcing.tex": "793cdf0021f6d69e0bf825b7297b7b7f16a3024c10a8feb7351df76b05a94b72"
+    "Forcing.lean": "ed203473deec5ecac6ba5f14efd1fc1afa598e10ecc221190960811b273d8818",
+    "Forcing.pdf": "8ea968bf92f71dd7a0e2c8d185f483b8cbb99d63089cfb5d661b0de772312ac1",
+    "Forcing.epub": "19880b1259c5b5c11b6795985640a0b38eac0e9bd2d047633434d979babc221a",
+    "index.html": "1b265cd23c436df324a273c0f53d376b74ac14fc4ef06f21e731fa7d7cd2a278",
+    "Forcing.tex": "4cae773dbe7d7c4a381660349a1d0bd156aad45532026713ce82ec5a15f9bc42"
   },
   "coverage": {
     "scope": "Explicitly inventoried obligations in this draft",
-    "linked": 1499,
-    "inventoried": 1499,
+    "linked": 1532,
+    "inventoried": 1532,
     "independent_review": false,
     "whole_volume_percent": null
   },
@@ -13706,6 +13706,305 @@
         "arbitrarily_late_approximation_escapes"
       ],
       "id": "F9.16.135.4"
+    },
+    {
+      "section": "16.136",
+      "kind": "theorem",
+      "statement": "Replacement admits the range of a uniformly defined sequence indexed by the finite ordinals.",
+      "declarations": [
+        "replacement_collects_ordinal_sequence"
+      ],
+      "id": "F9.16.136.1"
+    },
+    {
+      "section": "16.136",
+      "kind": "proof",
+      "statement": "The membership rule for the index set presents every input as a finite ordinal, and the formula reading makes the relation single-valued.",
+      "declarations": [
+        "replacement_collects_ordinal_sequence"
+      ],
+      "id": "F9.16.136.2"
+    },
+    {
+      "section": "16.136",
+      "kind": "proof",
+      "statement": "The image set and the sequence range have the same elements by reading the formula in both directions.",
+      "declarations": [
+        "replacement_collects_ordinal_sequence"
+      ],
+      "id": "F9.16.136.3"
+    },
+    {
+      "section": "16.137",
+      "kind": "corollary",
+      "statement": "A uniformly defined covering sequence of approximations yields an internal power witness under Union and Replacement.",
+      "declarations": [
+        "power_witness_of_definable_ordinal_cover"
+      ],
+      "id": "F9.16.137.1"
+    },
+    {
+      "section": "16.137",
+      "kind": "proof",
+      "statement": "Use Replacement to admit the range and the internal union construction to obtain the relative powerset.",
+      "declarations": [
+        "power_witness_of_definable_ordinal_cover"
+      ],
+      "id": "F9.16.137.2"
+    },
+    {
+      "section": "16.138",
+      "kind": "exercise",
+      "statement": "Characterize internal power witnesses by uniformly defined covering sequences of admitted approximations.",
+      "declarations": [
+        "internal_power_iff_definable_ordinal_cover"
+      ],
+      "id": "F9.16.138.1"
+    },
+    {
+      "section": "16.138",
+      "kind": "calculation",
+      "statement": "Equality at registers 1 and 2 reads as equality with the fixed parameter in register 2.",
+      "declarations": [
+        "constant_ordinal_sequence_formula"
+      ],
+      "id": "F9.16.138.2"
+    },
+    {
+      "section": "16.138",
+      "kind": "solution",
+      "statement": "A power witness gives the constant sequence and its formula, with soundness and coverage from the internal subset test.",
+      "declarations": [
+        "internal_power_iff_definable_ordinal_cover",
+        "constant_ordinal_sequence_formula"
+      ],
+      "id": "F9.16.138.3"
+    },
+    {
+      "section": "16.138",
+      "kind": "solution",
+      "statement": "In the reverse direction, use the admitted ordinal set and the replacement-and-union construction.",
+      "declarations": [
+        "internal_power_iff_definable_ordinal_cover"
+      ],
+      "id": "F9.16.138.4"
+    },
+    {
+      "section": "16.139",
+      "kind": "theorem",
+      "statement": "A covering successor round is equivalent to existence of a uniformly defined covering sequence in the combined roster.",
+      "declarations": [
+        "roster_round_bound_iff_definable_cover"
+      ],
+      "id": "F9.16.139.1"
+    },
+    {
+      "section": "16.139",
+      "kind": "proof",
+      "statement": "Use an accepted indexed collector, internal Union and Replacement, then compose the two characterizations of an internal witness.",
+      "declarations": [
+        "roster_round_bound_iff_definable_cover"
+      ],
+      "id": "F9.16.139.2"
+    },
+    {
+      "section": "16.140",
+      "kind": "definition",
+      "statement": "Use countably many slots selected by the diagonal exclusion test to name an object.",
+      "declarations": [
+        "diagonalPresented"
+      ],
+      "id": "F9.16.140.1"
+    },
+    {
+      "section": "16.140",
+      "kind": "lemma",
+      "statement": "The value of an accepted diagonal name is exactly the diagonal subset of the collector.",
+      "declarations": [
+        "diagonal_presented_value"
+      ],
+      "id": "F9.16.140.2"
+    },
+    {
+      "section": "16.140",
+      "kind": "proof",
+      "statement": "Read each accepted child as a finite ordinal, and use the witnessing ordinal index in the reverse direction.",
+      "declarations": [
+        "diagonal_presented_value"
+      ],
+      "id": "F9.16.140.3"
+    },
+    {
+      "section": "16.141",
+      "kind": "definition",
+      "statement": "Prepend the named diagonal and copy the old sequence into the remaining seeds.",
+      "declarations": [
+        "diagonalExtensionSeeds"
+      ],
+      "id": "F9.16.141.1"
+    },
+    {
+      "section": "16.141",
+      "kind": "definition",
+      "statement": "Iterate the local closure after adjoining a diagonal.",
+      "declarations": [
+        "diagonalExtensionRound"
+      ],
+      "id": "F9.16.141.2"
+    },
+    {
+      "section": "16.141",
+      "kind": "definition",
+      "statement": "Regard each round as the range of its natural-number list.",
+      "declarations": [
+        "diagonalRoundNames"
+      ],
+      "id": "F9.16.141.3"
+    },
+    {
+      "section": "16.141",
+      "kind": "lemma",
+      "statement": "The successor round retains the predecessor, contains its diagonal, and has the local closures.",
+      "declarations": [
+        "diagonal_extension_step"
+      ],
+      "id": "F9.16.141.4"
+    },
+    {
+      "section": "16.141",
+      "kind": "proof",
+      "statement": "Use the old index plus one, the new seed at zero, and the existing local roster extension.",
+      "declarations": [
+        "diagonal_extension_step"
+      ],
+      "id": "F9.16.141.5"
+    },
+    {
+      "section": "16.141",
+      "kind": "corollary",
+      "statement": "Every round is retained in any later round.",
+      "declarations": [
+        "diagonal_round_mono"
+      ],
+      "id": "F9.16.141.6"
+    },
+    {
+      "section": "16.142",
+      "kind": "definition",
+      "statement": "Index the entire extension by pairs consisting of a round and a position.",
+      "declarations": [
+        "diagonalExtensionNames"
+      ],
+      "id": "F9.16.142.1"
+    },
+    {
+      "section": "16.142",
+      "kind": "lemma",
+      "statement": "Membership in the extension is equivalent to membership in a round.",
+      "declarations": [
+        "mem_diagonal_extension_names"
+      ],
+      "id": "F9.16.142.2"
+    },
+    {
+      "section": "16.142",
+      "kind": "lemma",
+      "statement": "The extension has child, pair, union and indexed collector names.",
+      "declarations": [
+        "diagonal_extension_local_closure"
+      ],
+      "id": "F9.16.142.3"
+    },
+    {
+      "section": "16.142",
+      "kind": "proof",
+      "statement": "For pairs, retain both names at the larger round and then use the next round's pair closure.",
+      "declarations": [
+        "diagonal_extension_local_closure"
+      ],
+      "id": "F9.16.142.4"
+    },
+    {
+      "section": "16.142",
+      "kind": "proof",
+      "statement": "Use one successor round for children or unions and the first successor for collectors.",
+      "declarations": [
+        "diagonal_extension_local_closure"
+      ],
+      "id": "F9.16.142.5"
+    },
+    {
+      "section": "16.142",
+      "kind": "lemma",
+      "statement": "The extension's value domain is countable.",
+      "declarations": [
+        "diagonal_extension_countable_values"
+      ],
+      "id": "F9.16.142.6"
+    },
+    {
+      "section": "16.142",
+      "kind": "proof",
+      "statement": "Identify the value domain with the range of evaluation on pairs of indices.",
+      "declarations": [
+        "diagonal_extension_countable_values"
+      ],
+      "id": "F9.16.142.7"
+    },
+    {
+      "section": "16.143",
+      "kind": "theorem",
+      "statement": "At an accepted label, the diagonal extension has no internal power witness for the collector.",
+      "declarations": [
+        "diagonal_extension_no_collector_power"
+      ],
+      "id": "F9.16.143.1"
+    },
+    {
+      "section": "16.143",
+      "kind": "proof",
+      "statement": "Move a proposed witness to a child-closed round, then use the diagonal of that round as a missing subset.",
+      "declarations": [
+        "diagonal_extension_no_collector_power"
+      ],
+      "id": "F9.16.143.2"
+    },
+    {
+      "section": "16.143",
+      "kind": "proof",
+      "statement": "The diagonal is admitted through the next round, but a membership child would put it back in the round that misses it.",
+      "declarations": [
+        "diagonal_extension_no_collector_power"
+      ],
+      "id": "F9.16.143.3"
+    },
+    {
+      "section": "16.144",
+      "kind": "exercise",
+      "statement": "Exhibit a countable transitive domain with local Pairing, Union, and an inductive object but failing internal Power.",
+      "declarations": [
+        "diagonal_extension_local_model",
+        "countable_transitive_local_model_without_power"
+      ],
+      "id": "F9.16.144.1"
+    },
+    {
+      "section": "16.144",
+      "kind": "solution",
+      "statement": "Use the always-accepting filter on the natural numbers and the constant leaf list.",
+      "declarations": [
+        "countable_transitive_local_model_without_power"
+      ],
+      "id": "F9.16.144.2"
+    },
+    {
+      "section": "16.144",
+      "kind": "solution",
+      "statement": "Use the name closures for the two operations and the collector, then apply the diagonal obstruction.",
+      "declarations": [
+        "diagonal_extension_local_model"
+      ],
+      "id": "F9.16.144.3"
     }
   ],
   "sections": [
@@ -16199,8 +16498,8 @@
     {
       "number": "8.2",
       "title": "The induction hypothesis must face both ways",
-      "page": 93,
-      "listing_page": 93,
+      "page": 92,
+      "listing_page": 92,
       "declarations": {
         "ReadyPair": {
           "kind": "def",
@@ -16215,8 +16514,8 @@
     {
       "number": "8.3",
       "title": "Two nested inductions",
-      "page": 94,
-      "listing_page": 94,
+      "page": 93,
+      "listing_page": 93,
       "declarations": {
         "ready_step": {
           "kind": "theorem",
@@ -16231,8 +16530,8 @@
     {
       "number": "8.4",
       "title": "Exercise. What must decrease?",
-      "page": 95,
-      "listing_page": 95,
+      "page": 93,
+      "listing_page": 93,
       "declarations": {
         "exchange_only_fails": {
           "kind": "theorem",
@@ -16251,8 +16550,8 @@
     {
       "number": "8.5",
       "title": "Membership needs a dense supply of witnesses",
-      "page": 96,
-      "listing_page": 96,
+      "page": 94,
+      "listing_page": 94,
       "declarations": {
         "Answers": {
           "kind": "abbrev",
@@ -16267,8 +16566,8 @@
     {
       "number": "8.6",
       "title": "Equality compares potential members",
-      "page": 96,
-      "listing_page": 97,
+      "page": 94,
+      "listing_page": 95,
       "declarations": {
         "equalStep": {
           "kind": "def",
@@ -16283,8 +16582,8 @@
     {
       "number": "8.7",
       "title": "Recovering the membership equation",
-      "page": 97,
-      "listing_page": 97,
+      "page": 95,
+      "listing_page": 95,
       "declarations": {
         "ForcedMem": {
           "kind": "def",
@@ -16303,8 +16602,8 @@
     {
       "number": "8.8",
       "title": "Exercise. Symmetry before reflexivity",
-      "page": 98,
-      "listing_page": 98,
+      "page": 96,
+      "listing_page": 96,
       "declarations": {
         "eq_clause": {
           "kind": "theorem",
@@ -16321,8 +16620,8 @@
     {
       "number": "8.9",
       "title": "Information persists",
-      "page": 98,
-      "listing_page": 99,
+      "page": 96,
+      "listing_page": 97,
       "declarations": {
         "mem_persistent": {
           "kind": "theorem",
@@ -16341,8 +16640,8 @@
     {
       "number": "8.10",
       "title": "Exercise. Is dense membership enough?",
-      "page": 99,
-      "listing_page": 99,
+      "page": 97,
+      "listing_page": 97,
       "declarations": {
         "mem_closure": {
           "kind": "theorem",
@@ -16359,8 +16658,8 @@
     {
       "number": "8.11",
       "title": "Dense equality suffices too",
-      "page": 100,
-      "listing_page": 100,
+      "page": 98,
+      "listing_page": 98,
       "declarations": {
         "eq_closure": {
           "kind": "theorem",
@@ -16371,8 +16670,8 @@
     {
       "number": "8.12",
       "title": "Reflexivity and the child rule",
-      "page": 101,
-      "listing_page": 101,
+      "page": 99,
+      "listing_page": 99,
       "declarations": {
         "slot_witness": {
           "kind": "theorem",
@@ -16397,8 +16696,8 @@
     {
       "number": "8.13",
       "title": "Exercise. When is a name forced empty?",
-      "page": 102,
-      "listing_page": 102,
+      "page": 100,
+      "listing_page": 100,
       "declarations": {
         "empty_target": {
           "kind": "theorem",
@@ -16415,8 +16714,8 @@
     {
       "number": "8.14",
       "title": "A gate under an active label",
-      "page": 102,
-      "listing_page": 103,
+      "page": 100,
+      "listing_page": 101,
       "declarations": {
         "gate_empty_iff": {
           "kind": "theorem",
@@ -16435,8 +16734,8 @@
     {
       "number": "8.15",
       "title": "Exercise. Cancel two active gates",
-      "page": 103,
-      "listing_page": 103,
+      "page": 101,
+      "listing_page": 101,
       "declarations": {
         "active_gates_iff": {
           "kind": "theorem",
@@ -16449,8 +16748,8 @@
     {
       "number": "8.16",
       "title": "A reachable guard",
-      "page": 104,
-      "listing_page": 104,
+      "page": 102,
+      "listing_page": 102,
       "declarations": {
         "ReachableBelow": {
           "kind": "def",
@@ -16467,8 +16766,8 @@
     {
       "number": "8.17",
       "title": "Exercise. A filter that reads the wrong answer",
-      "page": 104,
-      "listing_page": 104,
+      "page": 102,
+      "listing_page": 102,
       "declarations": {
         "delayed_guard": {
           "kind": "theorem",
@@ -16489,8 +16788,8 @@
     {
       "number": "8.18",
       "title": "The test a filter needs",
-      "page": 105,
-      "listing_page": 105,
+      "page": 103,
+      "listing_page": 103,
       "declarations": {
         "MatchSet": {
           "kind": "def",
@@ -16513,8 +16812,8 @@
     {
       "number": "8.19",
       "title": "Recovering a slot inside the filter",
-      "page": 105,
-      "listing_page": 105,
+      "page": 103,
+      "listing_page": 103,
       "declarations": {
         "realize_match": {
           "kind": "theorem",
@@ -16529,8 +16828,8 @@
     {
       "number": "8.20",
       "title": "Two directions of truth",
-      "page": 106,
-      "listing_page": 106,
+      "page": 104,
+      "listing_page": 104,
       "declarations": {
         "ClosedNames": {
           "kind": "def",
@@ -16559,8 +16858,8 @@
     {
       "number": "8.21",
       "title": "Turning failure into persistent failure",
-      "page": 106,
-      "listing_page": 107,
+      "page": 104,
+      "listing_page": 105,
       "declarations": {
         "persistent_failure": {
           "kind": "theorem",
@@ -16575,8 +16874,8 @@
     {
       "number": "8.22",
       "title": "Exercise. An obstruction to equality",
-      "page": 107,
-      "listing_page": 107,
+      "page": 105,
+      "listing_page": 105,
       "declarations": {
         "CounterSlot": {
           "kind": "def",
@@ -16591,8 +16890,8 @@
     {
       "number": "8.23",
       "title": "A dense test for equality",
-      "page": 108,
-      "listing_page": 108,
+      "page": 106,
+      "listing_page": 106,
       "declarations": {
         "EqualityTest": {
           "kind": "def",
@@ -16619,8 +16918,8 @@
     {
       "number": "8.24",
       "title": "Exactly which requests are used",
-      "page": 109,
-      "listing_page": 109,
+      "page": 107,
+      "listing_page": 107,
       "declarations": {
         "AtomicTests": {
           "kind": "def",
@@ -16639,8 +16938,8 @@
     {
       "number": "8.25",
       "title": "Membership from a forcing witness",
-      "page": 110,
-      "listing_page": 110,
+      "page": 108,
+      "listing_page": 108,
       "declarations": {
         "membership_sound": {
           "kind": "theorem",
@@ -16655,8 +16954,8 @@
     {
       "number": "8.26",
       "title": "Exercise. Recover a membership witness",
-      "page": 110,
-      "listing_page": 111,
+      "page": 108,
+      "listing_page": 109,
       "declarations": {
         "membership_truth": {
           "kind": "theorem",
@@ -16671,8 +16970,8 @@
     {
       "number": "8.27",
       "title": "Equality from a forcing witness",
-      "page": 111,
-      "listing_page": 111,
+      "page": 109,
+      "listing_page": 109,
       "declarations": {
         "inclusion_sound": {
           "kind": "theorem",
@@ -16695,8 +16994,8 @@
     {
       "number": "8.28",
       "title": "Why a counterexample slot cannot occur",
-      "page": 112,
-      "listing_page": 112,
+      "page": 110,
+      "listing_page": 110,
       "declarations": {
         "exclude_counter": {
           "kind": "theorem",
@@ -16711,8 +17010,8 @@
     {
       "number": "8.29",
       "title": "Exercise. Find an equality witness",
-      "page": 112,
-      "listing_page": 113,
+      "page": 110,
+      "listing_page": 111,
       "declarations": {
         "equality_truth": {
           "kind": "theorem",
@@ -16727,8 +17026,8 @@
     {
       "number": "8.30",
       "title": "The induction step",
-      "page": 113,
-      "listing_page": 113,
+      "page": 111,
+      "listing_page": 111,
       "declarations": {
         "truth_step": {
           "kind": "theorem",
@@ -16743,8 +17042,8 @@
     {
       "number": "8.31",
       "title": "The atomic truth lemma",
-      "page": 114,
-      "listing_page": 114,
+      "page": 112,
+      "listing_page": 112,
       "declarations": {
         "atomic_truth": {
           "kind": "theorem",
@@ -16759,8 +17058,8 @@
     {
       "number": "8.32",
       "title": "Listing the tests without listing subsets",
-      "page": 115,
-      "listing_page": 115,
+      "page": 113,
+      "listing_page": 113,
       "declarations": {
         "atomicRoster": {
           "kind": "def",
@@ -16778,8 +17077,8 @@
     {
       "number": "8.33",
       "title": "Filters through every condition",
-      "page": 116,
-      "listing_page": 116,
+      "page": 114,
+      "listing_page": 114,
       "declarations": {
         "EnoughFilters": {
           "kind": "def",
@@ -16798,8 +17097,8 @@
     {
       "number": "8.34",
       "title": "Exercise. From many filters to local density",
-      "page": 116,
-      "listing_page": 117,
+      "page": 114,
+      "listing_page": 115,
       "declarations": {
         "semantic_density": {
           "kind": "theorem",
@@ -16810,8 +17109,8 @@
     {
       "number": "8.35",
       "title": "What a fixed condition forces",
-      "page": 117,
-      "listing_page": 117,
+      "page": 115,
+      "listing_page": 115,
       "declarations": {
         "mem_semantics": {
           "kind": "theorem",
@@ -16826,8 +17125,8 @@
     {
       "number": "8.36",
       "title": "Exercise. Equality at the base",
-      "page": 118,
-      "listing_page": 118,
+      "page": 116,
+      "listing_page": 116,
       "declarations": {
         "eq_semantics": {
           "kind": "theorem",
@@ -16842,8 +17141,8 @@
     {
       "number": "8.37",
       "title": "Transitivity with a common family",
-      "page": 118,
-      "listing_page": 119,
+      "page": 116,
+      "listing_page": 117,
       "declarations": {
         "forced_trans": {
           "kind": "theorem",
@@ -16858,8 +17157,8 @@
     {
       "number": "8.38",
       "title": "Substitution in either place",
-      "page": 119,
-      "listing_page": 119,
+      "page": 117,
+      "listing_page": 117,
       "declarations": {
         "replace_member": {
           "kind": "theorem",
@@ -16882,8 +17181,8 @@
     {
       "number": "8.39",
       "title": "Exercise. Rule out short membership cycles",
-      "page": 120,
-      "listing_page": 120,
+      "page": 118,
+      "listing_page": 118,
       "declarations": {
         "no_self_forcing": {
           "kind": "theorem",
@@ -16906,8 +17205,8 @@
     {
       "number": "8.40",
       "title": "A closed collection of two names",
-      "page": 120,
-      "listing_page": 121,
+      "page": 118,
+      "listing_page": 119,
       "declarations": {
         "twoNames": {
           "kind": "def",
@@ -16922,8 +17221,8 @@
     {
       "number": "8.41",
       "title": "Reading reachability from filters",
-      "page": 121,
-      "listing_page": 121,
+      "page": 119,
+      "listing_page": 119,
       "declarations": {
         "reach_semantics": {
           "kind": "theorem",
@@ -16938,8 +17237,8 @@
     {
       "number": "8.42",
       "title": "Exercise. Exhibit the missing request",
-      "page": 122,
-      "listing_page": 122,
+      "page": 120,
+      "listing_page": 120,
       "declarations": {
         "missed_request": {
           "kind": "theorem",
@@ -16954,8 +17253,8 @@
     {
       "number": "9.1",
       "title": "A language for asking questions",
-      "page": 123,
-      "listing_page": 123,
+      "page": 121,
+      "listing_page": 121,
       "declarations": {
         "Formula": {
           "kind": "inductive",
@@ -16970,8 +17269,8 @@
     {
       "number": "9.2",
       "title": "Reassigning one variable",
-      "page": 123,
-      "listing_page": 123,
+      "page": 121,
+      "listing_page": 121,
       "declarations": {
         "assign": {
           "kind": "def",
@@ -17001,8 +17300,8 @@
     {
       "number": "9.3",
       "title": "Exercise. Read the bound variable",
-      "page": 124,
-      "listing_page": 124,
+      "page": 122,
+      "listing_page": 122,
       "declarations": {
         "evaluateFormula": {
           "kind": "def",
@@ -17023,8 +17322,8 @@
     {
       "number": "9.4",
       "title": "From name assignments to set assignments",
-      "page": 124,
-      "listing_page": 124,
+      "page": 122,
+      "listing_page": 122,
       "declarations": {
         "valueDomain": {
           "kind": "def",
@@ -17051,8 +17350,8 @@
     {
       "number": "9.5",
       "title": "Exercise. Pull a witness back to a name",
-      "page": 125,
-      "listing_page": 125,
+      "page": 123,
+      "listing_page": 123,
       "declarations": {
         "TrueAt": {
           "kind": "def",
@@ -17073,8 +17372,8 @@
     {
       "number": "9.6",
       "title": "The recursive forcing clauses",
-      "page": 126,
-      "listing_page": 126,
+      "page": 124,
+      "listing_page": 124,
       "declarations": {
         "Refutes": {
           "kind": "def",
@@ -17089,8 +17388,8 @@
     {
       "number": "9.7",
       "title": "Persistence by induction on formulas",
-      "page": 126,
-      "listing_page": 127,
+      "page": 124,
+      "listing_page": 125,
       "declarations": {
         "formula_persistent": {
           "kind": "theorem",
@@ -17103,8 +17402,8 @@
     {
       "number": "9.8",
       "title": "Exercise. A dense decision",
-      "page": 127,
-      "listing_page": 127,
+      "page": 125,
+      "listing_page": 125,
       "declarations": {
         "decideTest": {
           "kind": "def",
@@ -17123,8 +17422,8 @@
     {
       "number": "9.9",
       "title": "Which extra tests are needed?",
-      "page": 128,
-      "listing_page": 128,
+      "page": 126,
+      "listing_page": 126,
       "declarations": {
         "WitnessSet": {
           "kind": "def",
@@ -17139,8 +17438,8 @@
     {
       "number": "9.10",
       "title": "One condition for a conjunction",
-      "page": 128,
-      "listing_page": 128,
+      "page": 126,
+      "listing_page": 126,
       "declarations": {
         "FormulaTruth": {
           "kind": "def",
@@ -17161,8 +17460,8 @@
     {
       "number": "9.11",
       "title": "Exercise. Where negation uses a hit",
-      "page": 129,
-      "listing_page": 129,
+      "page": 127,
+      "listing_page": 127,
       "declarations": {
         "neg_truth": {
           "kind": "theorem",
@@ -17176,8 +17475,8 @@
     {
       "number": "9.12",
       "title": "Existential soundness",
-      "page": 129,
-      "listing_page": 129,
+      "page": 127,
+      "listing_page": 127,
       "declarations": {
         "existential_sound": {
           "kind": "theorem",
@@ -17192,8 +17491,8 @@
     {
       "number": "9.13",
       "title": "Recovering an existential witness",
-      "page": 130,
-      "listing_page": 130,
+      "page": 128,
+      "listing_page": 128,
       "declarations": {
         "existential_truth": {
           "kind": "theorem",
@@ -17207,8 +17506,8 @@
     {
       "number": "9.14",
       "title": "Truth for a prepared formula",
-      "page": 130,
-      "listing_page": 131,
+      "page": 128,
+      "listing_page": 129,
       "declarations": {
         "formula_truth": {
           "kind": "theorem",
@@ -17223,8 +17522,8 @@
     {
       "number": "9.15",
       "title": "How to schedule additional requests",
-      "page": 131,
-      "listing_page": 131,
+      "page": 129,
+      "listing_page": 129,
       "declarations": {
         "Visits": {
           "kind": "def",
@@ -17243,8 +17542,8 @@
     {
       "number": "9.16",
       "title": "One schedule per formula",
-      "page": 132,
-      "listing_page": 132,
+      "page": 130,
+      "listing_page": 130,
       "declarations": {
         "binderRequests": {
           "kind": "def",
@@ -17263,8 +17562,8 @@
     {
       "number": "9.17",
       "title": "Exercise. Unpack a binder schedule",
-      "page": 133,
-      "listing_page": 133,
+      "page": 131,
+      "listing_page": 131,
       "declarations": {
         "visits_split": {
           "kind": "theorem",
@@ -17279,8 +17578,8 @@
     {
       "number": "9.18",
       "title": "Visits give preparation",
-      "page": 134,
-      "listing_page": 134,
+      "page": 132,
+      "listing_page": 132,
       "declarations": {
         "visits_prepare": {
           "kind": "theorem",
@@ -17295,8 +17594,8 @@
     {
       "number": "9.19",
       "title": "Existence through every base",
-      "page": 134,
-      "listing_page": 135,
+      "page": 132,
+      "listing_page": 133,
       "declarations": {
         "ReadyThrough": {
           "kind": "def",
@@ -17315,8 +17614,8 @@
     {
       "number": "9.20",
       "title": "Exercise. Two calculations with local density",
-      "page": 135,
-      "listing_page": 135,
+      "page": 133,
+      "listing_page": 133,
       "declarations": {
         "local_compose": {
           "kind": "theorem",
@@ -17331,8 +17630,8 @@
     {
       "number": "9.21",
       "title": "Closure under dense forcing",
-      "page": 136,
-      "listing_page": 136,
+      "page": 134,
+      "listing_page": 134,
       "declarations": {
         "formula_closure": {
           "kind": "theorem",
@@ -17345,8 +17644,8 @@
     {
       "number": "9.22",
       "title": "A semantic criterion for formulas",
-      "page": 137,
-      "listing_page": 137,
+      "page": 135,
+      "listing_page": 135,
       "declarations": {
         "formula_semantics": {
           "kind": "theorem",
@@ -17361,8 +17660,8 @@
     {
       "number": "9.23",
       "title": "Which variables can be read?",
-      "page": 138,
-      "listing_page": 138,
+      "page": 136,
+      "listing_page": 136,
       "declarations": {
         "Free": {
           "kind": "def",
@@ -17383,8 +17682,8 @@
     {
       "number": "9.24",
       "title": "Exercise. Agreement below a binder",
-      "page": 138,
-      "listing_page": 139,
+      "page": 136,
+      "listing_page": 137,
       "declarations": {
         "agree_under": {
           "kind": "theorem",
@@ -17401,8 +17700,8 @@
     {
       "number": "9.25",
       "title": "Locality of evaluation",
-      "page": 139,
-      "listing_page": 139,
+      "page": 137,
+      "listing_page": 137,
       "declarations": {
         "evaluation_agrees": {
           "kind": "theorem",
@@ -17416,8 +17715,8 @@
     {
       "number": "9.26",
       "title": "Locality of forcing",
-      "page": 140,
-      "listing_page": 140,
+      "page": 138,
+      "listing_page": 138,
       "declarations": {
         "forcing_agrees": {
           "kind": "theorem",
@@ -17431,8 +17730,8 @@
     {
       "number": "9.27",
       "title": "Transporting a truth equivalence",
-      "page": 140,
-      "listing_page": 141,
+      "page": 138,
+      "listing_page": 139,
       "declarations": {
         "truth_agrees": {
           "kind": "theorem",
@@ -17446,8 +17745,8 @@
     {
       "number": "9.28",
       "title": "Exercise. An invisible and a visible change",
-      "page": 141,
-      "listing_page": 141,
+      "page": 139,
+      "listing_page": 139,
       "declarations": {
         "shadow_forcing": {
           "kind": "theorem",
@@ -17467,8 +17766,8 @@
     {
       "number": "9.29",
       "title": "A finite bound on the indices",
-      "page": 142,
-      "listing_page": 142,
+      "page": 140,
+      "listing_page": 140,
       "declarations": {
         "width": {
           "kind": "def",
@@ -17485,8 +17784,8 @@
     {
       "number": "9.30",
       "title": "Recording a finite part of an assignment",
-      "page": 143,
-      "listing_page": 143,
+      "page": 141,
+      "listing_page": 141,
       "declarations": {
         "pad": {
           "kind": "def",
@@ -17501,8 +17800,8 @@
     {
       "number": "9.31",
       "title": "Exercise. A finite representative",
-      "page": 144,
-      "listing_page": 144,
+      "page": 142,
+      "listing_page": 142,
       "declarations": {
         "represent_assignment": {
           "kind": "theorem",
@@ -17519,8 +17818,8 @@
     {
       "number": "9.32",
       "title": "A list of instructions for a formula",
-      "page": 144,
-      "listing_page": 145,
+      "page": 142,
+      "listing_page": 143,
       "declarations": {
         "Token": {
           "kind": "abbrev",
@@ -17541,8 +17840,8 @@
     {
       "number": "9.33",
       "title": "Why the decoder works",
-      "page": 145,
-      "listing_page": 145,
+      "page": 143,
+      "listing_page": 143,
       "declarations": {
         "script_stack": {
           "kind": "theorem",
@@ -17569,8 +17868,8 @@
     {
       "number": "9.34",
       "title": "Exercise. Two ways to read the same result",
-      "page": 146,
-      "listing_page": 146,
+      "page": 144,
+      "listing_page": 144,
       "declarations": {
         "sample_script": {
           "kind": "theorem",
@@ -17590,8 +17889,8 @@
     {
       "number": "9.35",
       "title": "Scheduling every finite question",
-      "page": 146,
-      "listing_page": 147,
+      "page": 144,
+      "listing_page": 145,
       "declarations": {
         "Query": {
           "kind": "abbrev",
@@ -17618,8 +17917,8 @@
     {
       "number": "9.36",
       "title": "One filter, all assignments",
-      "page": 147,
-      "listing_page": 147,
+      "page": 145,
+      "listing_page": 145,
       "declarations": {
         "UniformTruth": {
           "kind": "def",
@@ -17641,8 +17940,8 @@
     {
       "number": "9.37",
       "title": "A simultaneous existence theorem",
-      "page": 148,
-      "listing_page": 148,
+      "page": 146,
+      "listing_page": 146,
       "declarations": {
         "UniformSupply": {
           "kind": "def",
@@ -17664,8 +17963,8 @@
     {
       "number": "9.38",
       "title": "Exercise. Keeping the class of filters fixed",
-      "page": 149,
-      "listing_page": 149,
+      "page": 147,
+      "listing_page": 147,
       "declarations": {
         "uniform_semantics": {
           "kind": "theorem",
@@ -17679,8 +17978,8 @@
     {
       "number": "9.39",
       "title": "Disjunction as an abbreviation",
-      "page": 150,
-      "listing_page": 150,
+      "page": 148,
+      "listing_page": 148,
       "declarations": {
         "eitherF": {
           "kind": "def",
@@ -17707,8 +18006,8 @@
     {
       "number": "9.40",
       "title": "Exercise. Reading implication and universality",
-      "page": 151,
-      "listing_page": 151,
+      "page": 149,
+      "listing_page": 149,
       "declarations": {
         "arrow_read": {
           "kind": "theorem",
@@ -17731,8 +18030,8 @@
     {
       "number": "9.41",
       "title": "Double negation at a condition",
-      "page": 152,
-      "listing_page": 152,
+      "page": 150,
+      "listing_page": 150,
       "declarations": {
         "force_double_neg": {
           "kind": "theorem",
@@ -17747,8 +18046,8 @@
     {
       "number": "9.42",
       "title": "The scope of implication",
-      "page": 152,
-      "listing_page": 153,
+      "page": 150,
+      "listing_page": 151,
       "declarations": {
         "force_arrow": {
           "kind": "theorem",
@@ -17763,8 +18062,8 @@
     {
       "number": "9.43",
       "title": "Universal forcing and individual names",
-      "page": 153,
-      "listing_page": 153,
+      "page": 151,
+      "listing_page": 151,
       "declarations": {
         "force_every": {
           "kind": "theorem",
@@ -17779,8 +18078,8 @@
     {
       "number": "9.44",
       "title": "Exercise. What a forced alternative supplies",
-      "page": 154,
-      "listing_page": 154,
+      "page": 152,
+      "listing_page": 152,
       "declarations": {
         "force_either": {
           "kind": "theorem",
@@ -17795,8 +18094,8 @@
     {
       "number": "9.45",
       "title": "A split below the base",
-      "page": 154,
-      "listing_page": 155,
+      "page": 152,
+      "listing_page": 153,
       "declarations": {
         "excluded_middle_forced": {
           "kind": "theorem",
@@ -17821,8 +18120,8 @@
     {
       "number": "9.46",
       "title": "Exercise. Three conditions suffice",
-      "page": 155,
-      "listing_page": 155,
+      "page": 153,
+      "listing_page": 153,
       "declarations": {
         "Cell": {
           "kind": "abbrev",
@@ -17857,8 +18156,8 @@
     {
       "number": "10.1",
       "title": "What a value domain inherits",
-      "page": 156,
-      "listing_page": 156,
+      "page": 154,
+      "listing_page": 154,
       "declarations": {
         "Domain": {
           "kind": "abbrev",
@@ -17884,8 +18183,8 @@
     {
       "number": "10.2",
       "title": "Extensionality with restricted tests",
-      "page": 156,
-      "listing_page": 156,
+      "page": 154,
+      "listing_page": 154,
       "declarations": {
         "SameMembers": {
           "kind": "def",
@@ -17906,8 +18205,8 @@
     {
       "number": "10.3",
       "title": "Exercise. A missing test object",
-      "page": 157,
-      "listing_page": 157,
+      "page": 155,
+      "listing_page": 155,
       "declarations": {
         "hiddenDomain": {
           "kind": "def",
@@ -17927,8 +18226,8 @@
     {
       "number": "10.4",
       "title": "Writing the comparison in the object language",
-      "page": 158,
-      "listing_page": 158,
+      "page": 156,
+      "listing_page": 156,
       "declarations": {
         "iffF": {
           "kind": "def",
@@ -17959,8 +18258,8 @@
     {
       "number": "10.5",
       "title": "The extensionality sentence",
-      "page": 158,
-      "listing_page": 159,
+      "page": 156,
+      "listing_page": 157,
       "declarations": {
         "extensionalityF": {
           "kind": "def",
@@ -17987,8 +18286,8 @@
     {
       "number": "10.6",
       "title": "From evaluation back to forcing",
-      "page": 159,
-      "listing_page": 159,
+      "page": 157,
+      "listing_page": 157,
       "declarations": {
         "forced_extensionality": {
           "kind": "theorem",
@@ -18011,8 +18310,8 @@
     {
       "number": "10.7",
       "title": "Finding the empty set without naming it",
-      "page": 160,
-      "listing_page": 160,
+      "page": 158,
+      "listing_page": 158,
       "declarations": {
         "empty_in_transitive": {
           "kind": "theorem",
@@ -18034,8 +18333,8 @@
     {
       "number": "10.8",
       "title": "An existential sentence",
-      "page": 161,
-      "listing_page": 161,
+      "page": 159,
+      "listing_page": 159,
       "declarations": {
         "emptyF": {
           "kind": "def",
@@ -18062,8 +18361,8 @@
     {
       "number": "10.9",
       "title": "Exercise. Where is the starting object?",
-      "page": 162,
-      "listing_page": 162,
+      "page": 160,
+      "listing_page": 160,
       "declarations": {
         "forced_empty_set": {
           "kind": "theorem",
@@ -18086,8 +18385,8 @@
     {
       "number": "10.10",
       "title": "A minimal member",
-      "page": 162,
-      "listing_page": 163,
+      "page": 160,
+      "listing_page": 161,
       "declarations": {
         "MinimalIn": {
           "kind": "def",
@@ -18109,8 +18408,8 @@
     {
       "number": "10.11",
       "title": "The premise and witness of foundation",
-      "page": 163,
-      "listing_page": 163,
+      "page": 161,
+      "listing_page": 161,
       "declarations": {
         "hasEntryF": {
           "kind": "def",
@@ -18140,8 +18439,8 @@
     {
       "number": "10.12",
       "title": "Exercise. Force the foundation sentence",
-      "page": 164,
-      "listing_page": 164,
+      "page": 162,
+      "listing_page": 162,
       "declarations": {
         "foundationF": {
           "kind": "def",
@@ -18176,8 +18475,8 @@
     {
       "number": "10.13",
       "title": "Why transitivity does not give pairs",
-      "page": 165,
-      "listing_page": 165,
+      "page": 163,
+      "listing_page": 163,
       "declarations": {
         "PairsInside": {
           "kind": "def",
@@ -18205,8 +18504,8 @@
     {
       "number": "10.14",
       "title": "Building a pair under a guard",
-      "page": 166,
-      "listing_page": 166,
+      "page": 164,
+      "listing_page": 164,
       "declarations": {
         "pairTree": {
           "kind": "def",
@@ -18225,8 +18524,8 @@
     {
       "number": "10.15",
       "title": "Exercise. How much selection is needed?",
-      "page": 166,
-      "listing_page": 167,
+      "page": 164,
+      "listing_page": 165,
       "declarations": {
         "PairClosed": {
           "kind": "def",
@@ -18253,8 +18552,8 @@
     {
       "number": "10.16",
       "title": "Quantifier order for pairing",
-      "page": 167,
-      "listing_page": 167,
+      "page": 165,
+      "listing_page": 165,
       "declarations": {
         "pairSpecF": {
           "kind": "def",
@@ -18285,8 +18584,8 @@
     {
       "number": "10.17",
       "title": "Transfer of pairing",
-      "page": 168,
-      "listing_page": 168,
+      "page": 166,
+      "listing_page": 166,
       "declarations": {
         "forced_pairing": {
           "kind": "theorem",
@@ -18309,8 +18608,8 @@
     {
       "number": "10.18",
       "title": "Flattening two edges",
-      "page": 168,
-      "listing_page": 169,
+      "page": 166,
+      "listing_page": 167,
       "declarations": {
         "PathSlot": {
           "kind": "abbrev",
@@ -18333,8 +18632,8 @@
     {
       "number": "10.19",
       "title": "Recovering a flattened slot",
-      "page": 169,
-      "listing_page": 169,
+      "page": 167,
+      "listing_page": 167,
       "declarations": {
         "union_reverse": {
           "kind": "theorem",
@@ -18357,8 +18656,8 @@
     {
       "number": "10.20",
       "title": "Restricting the union witness",
-      "page": 170,
-      "listing_page": 170,
+      "page": 168,
+      "listing_page": 168,
       "declarations": {
         "UnionsInside": {
           "kind": "def",
@@ -18380,8 +18679,8 @@
     {
       "number": "10.21",
       "title": "Exercise. Keep the two witnesses separate",
-      "page": 171,
-      "listing_page": 171,
+      "page": 169,
+      "listing_page": 169,
       "declarations": {
         "inUnionF": {
           "kind": "def",
@@ -18415,8 +18714,8 @@
     {
       "number": "10.22",
       "title": "Forcing the union sentence",
-      "page": 172,
-      "listing_page": 172,
+      "page": 170,
+      "listing_page": 170,
       "declarations": {
         "union_read": {
           "kind": "theorem",
@@ -18439,8 +18738,8 @@
     {
       "number": "10.23",
       "title": "Exercise. When the inner gate closes",
-      "page": 172,
-      "listing_page": 173,
+      "page": 170,
+      "listing_page": 171,
       "declarations": {
         "two_gates_union": {
           "kind": "theorem",
@@ -18463,8 +18762,8 @@
     {
       "number": "10.23a",
       "title": "Exercise. Is upward closure enough?",
-      "page": 173,
-      "listing_page": 173,
+      "page": 171,
+      "listing_page": 171,
       "declarations": {
         "awayFromOrigin": {
           "kind": "def",
@@ -18479,8 +18778,8 @@
     {
       "number": "10.23b",
       "title": "A two-level test of the construction",
-      "page": 174,
-      "listing_page": 174,
+      "page": 172,
+      "listing_page": 172,
       "declarations": {
         "flattened_gates": {
           "kind": "theorem",
@@ -18495,8 +18794,8 @@
     {
       "number": "10.23c",
       "title": "Computing the other side",
-      "page": 174,
-      "listing_page": 175,
+      "page": 172,
+      "listing_page": 173,
       "declarations": {
         "evaluated_gates": {
           "kind": "theorem",
@@ -18511,8 +18810,8 @@
     {
       "number": "10.23d",
       "title": "Exercise. A failed union equation",
-      "page": 175,
-      "listing_page": 175,
+      "page": 173,
+      "listing_page": 173,
       "declarations": {
         "flat_counterexample": {
           "kind": "theorem",
@@ -18527,8 +18826,8 @@
     {
       "number": "10.23e",
       "title": "A characterization of filters",
-      "page": 176,
-      "listing_page": 176,
+      "page": 174,
+      "listing_page": 174,
       "declarations": {
         "gate_filter_iff": {
           "kind": "theorem",
@@ -18543,8 +18842,8 @@
     {
       "number": "10.23f",
       "title": "What the gate test cannot detect",
-      "page": 177,
-      "listing_page": 177,
+      "page": 175,
+      "listing_page": 175,
       "declarations": {
         "union_filter_iff": {
           "kind": "theorem",
@@ -18567,8 +18866,8 @@
     {
       "number": "10.24",
       "title": "Keeping the members satisfying a formula",
-      "page": 178,
-      "listing_page": 178,
+      "page": 176,
+      "listing_page": 176,
       "declarations": {
         "CutSlot": {
           "kind": "abbrev",
@@ -18583,8 +18882,8 @@
     {
       "number": "10.25",
       "title": "Why every retained member passes",
-      "page": 178,
-      "listing_page": 179,
+      "page": 176,
+      "listing_page": 177,
       "declarations": {
         "cut_forward": {
           "kind": "theorem",
@@ -18599,8 +18898,8 @@
     {
       "number": "10.26",
       "title": "Why every passing member is retained",
-      "page": 179,
-      "listing_page": 179,
+      "page": 177,
+      "listing_page": 177,
       "declarations": {
         "cut_reverse": {
           "kind": "theorem",
@@ -18615,8 +18914,8 @@
     {
       "number": "10.27",
       "title": "The exact value of a cut",
-      "page": 180,
-      "listing_page": 180,
+      "page": 178,
+      "listing_page": 178,
       "declarations": {
         "cut_value": {
           "kind": "theorem",
@@ -18631,8 +18930,8 @@
     {
       "number": "10.28",
       "title": "Exercise. An instance of separation",
-      "page": 180,
-      "listing_page": 181,
+      "page": 178,
+      "listing_page": 179,
       "declarations": {
         "Separates": {
           "kind": "def",
@@ -18654,8 +18953,8 @@
     {
       "number": "10.29",
       "title": "Representing a sequence of parameters",
-      "page": 181,
-      "listing_page": 181,
+      "page": 179,
+      "listing_page": 179,
       "declarations": {
         "ParametersIn": {
           "kind": "def",
@@ -18673,8 +18972,8 @@
     {
       "number": "10.30",
       "title": "Separation with parameters",
-      "page": 182,
-      "listing_page": 182,
+      "page": 180,
+      "listing_page": 180,
       "declarations": {
         "CutClosed": {
           "kind": "def",
@@ -18700,8 +18999,8 @@
     {
       "number": "10.31",
       "title": "Exercise. Reserve two indices",
-      "page": 182,
-      "listing_page": 182,
+      "page": 180,
+      "listing_page": 180,
       "declarations": {
         "FreshPair": {
           "kind": "def",
@@ -18722,8 +19021,8 @@
     {
       "number": "10.32",
       "title": "Which updates can the test see?",
-      "page": 183,
-      "listing_page": 183,
+      "page": 181,
+      "listing_page": 181,
       "declarations": {
         "fresh_updates": {
           "kind": "theorem",
@@ -18736,8 +19035,8 @@
     {
       "number": "10.33",
       "title": "The membership comparison for a cut",
-      "page": 183,
-      "listing_page": 183,
+      "page": 181,
+      "listing_page": 181,
       "declarations": {
         "cutSpecF": {
           "kind": "def",
@@ -18760,8 +19059,8 @@
     {
       "number": "10.34",
       "title": "Exercise. Read the full instance",
-      "page": 184,
-      "listing_page": 184,
+      "page": 182,
+      "listing_page": 182,
       "declarations": {
         "separation_read": {
           "kind": "theorem",
@@ -18776,8 +19075,8 @@
     {
       "number": "10.35",
       "title": "Forcing every separation instance",
-      "page": 184,
-      "listing_page": 185,
+      "page": 182,
+      "listing_page": 183,
       "declarations": {
         "forced_separation": {
           "kind": "theorem",
@@ -18792,8 +19091,8 @@
     {
       "number": "10.36",
       "title": "Exercise. Capture changes the answer",
-      "page": 185,
-      "listing_page": 185,
+      "page": 183,
+      "listing_page": 183,
       "declarations": {
         "capture_changes_test": {
           "kind": "theorem",
@@ -18807,8 +19106,8 @@
     {
       "number": "10.37",
       "title": "Testing inclusion inside the domain",
-      "page": 186,
-      "listing_page": 186,
+      "page": 184,
+      "listing_page": 184,
       "declarations": {
         "containedIn": {
           "kind": "def",
@@ -18829,8 +19128,8 @@
     {
       "number": "10.38",
       "title": "Exercise. Trim a candidate",
-      "page": 186,
-      "listing_page": 187,
+      "page": 184,
+      "listing_page": 185,
       "declarations": {
         "trimTree": {
           "kind": "def",
@@ -18857,8 +19156,8 @@
     {
       "number": "10.39",
       "title": "Collecting the trimmed names",
-      "page": 187,
-      "listing_page": 187,
+      "page": 185,
+      "listing_page": 185,
       "declarations": {
         "powerTree": {
           "kind": "def",
@@ -18877,8 +19176,8 @@
     {
       "number": "10.40",
       "title": "Which subsets are recovered?",
-      "page": 188,
-      "listing_page": 188,
+      "page": 186,
+      "listing_page": 186,
       "declarations": {
         "power_reverse": {
           "kind": "theorem",
@@ -18900,8 +19199,8 @@
     {
       "number": "10.41",
       "title": "Exercise. Put the witness in the domain",
-      "page": 188,
-      "listing_page": 189,
+      "page": 186,
+      "listing_page": 187,
       "declarations": {
         "PowerClosed": {
           "kind": "def",
@@ -18920,8 +19219,8 @@
     {
       "number": "10.42",
       "title": "The inner power set test",
-      "page": 189,
-      "listing_page": 189,
+      "page": 187,
+      "listing_page": 187,
       "declarations": {
         "subsetF": {
           "kind": "def",
@@ -18956,8 +19255,8 @@
     {
       "number": "10.43",
       "title": "From the witness to forcing",
-      "page": 190,
-      "listing_page": 190,
+      "page": 188,
+      "listing_page": 188,
       "declarations": {
         "power_read": {
           "kind": "theorem",
@@ -18980,8 +19279,8 @@
     {
       "number": "10.44",
       "title": "A name for each number",
-      "page": 190,
-      "listing_page": 191,
+      "page": 188,
+      "listing_page": 189,
       "declarations": {
         "finiteOrd": {
           "kind": "def",
@@ -19001,8 +19300,8 @@
     {
       "number": "10.45",
       "title": "The contents of a finite stage",
-      "page": 191,
-      "listing_page": 191,
+      "page": 189,
+      "listing_page": 189,
       "declarations": {
         "finiteOrd_mem": {
           "kind": "theorem",
@@ -19016,8 +19315,8 @@
     {
       "number": "10.46",
       "title": "Exercise. Recover the order",
-      "page": 192,
-      "listing_page": 192,
+      "page": 190,
+      "listing_page": 190,
       "declarations": {
         "finiteOrd_injective": {
           "kind": "theorem",
@@ -19038,8 +19337,8 @@
     {
       "number": "10.47",
       "title": "A transitive domain made of numbers",
-      "page": 193,
-      "listing_page": 193,
+      "page": 191,
+      "listing_page": 191,
       "declarations": {
         "finitePart": {
           "kind": "def",
@@ -19067,8 +19366,8 @@
     {
       "number": "10.48",
       "title": "Exercise. Every stage and no witness",
-      "page": 194,
-      "listing_page": 194,
+      "page": 192,
+      "listing_page": 192,
       "declarations": {
         "InductiveObject": {
           "kind": "def",
@@ -19096,8 +19395,8 @@
     {
       "number": "10.49",
       "title": "One root for all stages",
-      "page": 194,
-      "listing_page": 195,
+      "page": 192,
+      "listing_page": 193,
       "declarations": {
         "collectOrd": {
           "kind": "def",
@@ -19119,8 +19418,8 @@
     {
       "number": "10.50",
       "title": "The least inductive object",
-      "page": 195,
-      "listing_page": 195,
+      "page": 193,
+      "listing_page": 193,
       "declarations": {
         "collectOrd_inductive": {
           "kind": "theorem",
@@ -19143,8 +19442,8 @@
     {
       "number": "10.51",
       "title": "Exercise. The common label fails",
-      "page": 196,
-      "listing_page": 196,
+      "page": 194,
+      "listing_page": 194,
       "declarations": {
         "collectOrd_off": {
           "kind": "theorem",
@@ -19167,8 +19466,8 @@
     {
       "number": "10.52",
       "title": "Recognizing a successor from inside",
-      "page": 196,
-      "listing_page": 197,
+      "page": 194,
+      "listing_page": 195,
       "declarations": {
         "IsNext": {
           "kind": "def",
@@ -19189,8 +19488,8 @@
     {
       "number": "10.53",
       "title": "Recognizing the starting point",
-      "page": 197,
-      "listing_page": 197,
+      "page": 195,
+      "listing_page": 195,
       "declarations": {
         "HasZero": {
           "kind": "def",
@@ -19218,8 +19517,8 @@
     {
       "number": "10.54",
       "title": "Exercise. Where is the successor?",
-      "page": 198,
-      "listing_page": 198,
+      "page": 196,
+      "listing_page": 196,
       "declarations": {
         "steps_iff": {
           "kind": "theorem",
@@ -19240,8 +19539,8 @@
     {
       "number": "10.55",
       "title": "A register for each role",
-      "page": 198,
-      "listing_page": 199,
+      "page": 196,
+      "listing_page": 197,
       "declarations": {
         "zeroInF": {
           "kind": "def",
@@ -19272,8 +19571,8 @@
     {
       "number": "10.56",
       "title": "Binding the collection",
-      "page": 199,
-      "listing_page": 199,
+      "page": 197,
+      "listing_page": 197,
       "declarations": {
         "stepsF": {
           "kind": "def",
@@ -19304,8 +19603,8 @@
     {
       "number": "10.57",
       "title": "Exercise. Refute the sentence itself",
-      "page": 200,
-      "listing_page": 200,
+      "page": 198,
+      "listing_page": 198,
       "declarations": {
         "infinity_iff": {
           "kind": "theorem",
@@ -19328,8 +19627,8 @@
     {
       "number": "10.58",
       "title": "Two ways to force infinity",
-      "page": 200,
-      "listing_page": 201,
+      "page": 198,
+      "listing_page": 199,
       "declarations": {
         "forces_infinity": {
           "kind": "theorem",
@@ -19352,8 +19651,8 @@
     {
       "number": "10.59",
       "title": "From a predicate to its image",
-      "page": 201,
-      "listing_page": 201,
+      "page": 199,
+      "listing_page": 199,
       "declarations": {
         "Relates": {
           "kind": "def",
@@ -19381,8 +19680,8 @@
     {
       "number": "10.60",
       "title": "Exercise. Two elementary checks on an image",
-      "page": 202,
-      "listing_page": 202,
+      "page": 200,
+      "listing_page": 200,
       "declarations": {
         "image_unique": {
           "kind": "theorem",
@@ -19403,8 +19702,8 @@
     {
       "number": "10.61",
       "title": "The identity relation as a test",
-      "page": 202,
-      "listing_page": 203,
+      "page": 200,
+      "listing_page": 201,
       "declarations": {
         "diagonal_read": {
           "kind": "theorem",
@@ -19425,8 +19724,8 @@
     {
       "number": "10.62",
       "title": "Bounding the search by positions",
-      "page": 203,
-      "listing_page": 203,
+      "page": 201,
+      "listing_page": 201,
       "declarations": {
         "OutputSlot": {
           "kind": "abbrev",
@@ -19449,8 +19748,8 @@
     {
       "number": "10.63",
       "title": "Reading a chosen output",
-      "page": 204,
-      "listing_page": 204,
+      "page": 202,
+      "listing_page": 202,
       "declarations": {
         "outputTree": {
           "kind": "def",
@@ -19471,8 +19770,8 @@
     {
       "number": "10.64",
       "title": "Exercise. Exclude unwanted outputs",
-      "page": 204,
-      "listing_page": 205,
+      "page": 202,
+      "listing_page": 203,
       "declarations": {
         "output_forward": {
           "kind": "theorem",
@@ -19487,8 +19786,8 @@
     {
       "number": "10.65",
       "title": "Turning a true instance into a position",
-      "page": 205,
-      "listing_page": 205,
+      "page": 203,
+      "listing_page": 203,
       "declarations": {
         "output_slot": {
           "kind": "theorem",
@@ -19503,8 +19802,8 @@
     {
       "number": "10.66",
       "title": "Exercise. The choice need not be your witness",
-      "page": 206,
-      "listing_page": 206,
+      "page": 204,
+      "listing_page": 204,
       "declarations": {
         "output_reverse": {
           "kind": "theorem",
@@ -19519,8 +19818,8 @@
     {
       "number": "10.67",
       "title": "Exactness for a partial function",
-      "page": 206,
-      "listing_page": 207,
+      "page": 204,
+      "listing_page": 205,
       "declarations": {
         "output_image": {
           "kind": "theorem",
@@ -19535,8 +19834,8 @@
     {
       "number": "10.68",
       "title": "What remains for Replacement",
-      "page": 207,
-      "listing_page": 207,
+      "page": 205,
+      "listing_page": 205,
       "declarations": {
         "OutputClosed": {
           "kind": "def",
@@ -19564,8 +19863,8 @@
     {
       "number": "10.69",
       "title": "Exercise. The identity after arbitrary choices",
-      "page": 208,
-      "listing_page": 208,
+      "page": 206,
+      "listing_page": 206,
       "declarations": {
         "output_identity": {
           "kind": "theorem",
@@ -19580,8 +19879,8 @@
     {
       "number": "10.70",
       "title": "How much can one witness tell us?",
-      "page": 208,
-      "listing_page": 209,
+      "page": 206,
+      "listing_page": 207,
       "declarations": {
         "Collects": {
           "kind": "def",
@@ -19602,8 +19901,8 @@
     {
       "number": "10.71",
       "title": "Reading the output tree again",
-      "page": 209,
-      "listing_page": 209,
+      "page": 207,
+      "listing_page": 207,
       "declarations": {
         "output_collects": {
           "kind": "theorem",
@@ -19618,8 +19917,8 @@
     {
       "number": "10.72",
       "title": "Exercise. An alternative proof of exactness",
-      "page": 210,
-      "listing_page": 210,
+      "page": 208,
+      "listing_page": 208,
       "declarations": {
         "collected_image": {
           "kind": "theorem",
@@ -19641,8 +19940,8 @@
     {
       "number": "10.73",
       "title": "One input with many outputs",
-      "page": 211,
-      "listing_page": 211,
+      "page": 209,
+      "listing_page": 209,
       "declarations": {
         "allOutputs": {
           "kind": "def",
@@ -19667,8 +19966,8 @@
     {
       "number": "10.74",
       "title": "Exercise. A collection without an image",
-      "page": 212,
-      "listing_page": 212,
+      "page": 210,
+      "listing_page": 210,
       "declarations": {
         "small_collection": {
           "kind": "theorem",
@@ -19689,8 +19988,8 @@
     {
       "number": "10.75",
       "title": "Transferring collection",
-      "page": 212,
-      "listing_page": 213,
+      "page": 210,
+      "listing_page": 211,
       "declarations": {
         "collection_in_domain": {
           "kind": "theorem",
@@ -19705,8 +20004,8 @@
     {
       "number": "10.76",
       "title": "Two rules for moving assignments",
-      "page": 213,
-      "listing_page": 213,
+      "page": 211,
+      "listing_page": 211,
       "declarations": {
         "swap_assign": {
           "kind": "theorem",
@@ -19727,8 +20026,8 @@
     {
       "number": "10.77",
       "title": "Exercise. Reserve two registers",
-      "page": 214,
-      "listing_page": 214,
+      "page": 212,
+      "listing_page": 212,
       "declarations": {
         "Spare": {
           "kind": "def",
@@ -19752,8 +20051,8 @@
     {
       "number": "10.78",
       "title": "Compare a second output",
-      "page": 214,
-      "listing_page": 215,
+      "page": 212,
+      "listing_page": 213,
       "declarations": {
         "compareF": {
           "kind": "def",
@@ -19772,8 +20071,8 @@
     {
       "number": "10.79",
       "title": "Exercise. Save by quantifying",
-      "page": 215,
-      "listing_page": 215,
+      "page": 213,
+      "listing_page": 213,
       "declarations": {
         "saveF": {
           "kind": "def",
@@ -19792,8 +20091,8 @@
     {
       "number": "10.80",
       "title": "At most one successful candidate",
-      "page": 216,
-      "listing_page": 216,
+      "page": 214,
+      "listing_page": 214,
       "declarations": {
         "atMostF": {
           "kind": "def",
@@ -19819,8 +20118,8 @@
     {
       "number": "10.81",
       "title": "Restrict the input to the source",
-      "page": 217,
-      "listing_page": 217,
+      "page": 215,
+      "listing_page": 215,
       "declarations": {
         "singleF": {
           "kind": "def",
@@ -19839,8 +20138,8 @@
     {
       "number": "10.82",
       "title": "From visible inputs to all inputs",
-      "page": 218,
-      "listing_page": 218,
+      "page": 216,
+      "listing_page": 216,
       "declarations": {
         "single_read": {
           "kind": "theorem",
@@ -19855,8 +20154,8 @@
     {
       "number": "10.83",
       "title": "Reverse the order of the arguments",
-      "page": 218,
-      "listing_page": 219,
+      "page": 216,
+      "listing_page": 217,
       "declarations": {
         "reachesF": {
           "kind": "def",
@@ -19874,8 +20173,8 @@
     {
       "number": "10.84",
       "title": "Exercise. Recover a preimage",
-      "page": 219,
-      "listing_page": 219,
+      "page": 217,
+      "listing_page": 217,
       "declarations": {
         "reaches_read": {
           "kind": "theorem",
@@ -19889,8 +20188,8 @@
     {
       "number": "10.85",
       "title": "Read the image comparison",
-      "page": 220,
-      "listing_page": 220,
+      "page": 218,
+      "listing_page": 218,
       "declarations": {
         "imageF": {
           "kind": "def",
@@ -19909,8 +20208,8 @@
     {
       "number": "10.86",
       "title": "Exercise. Rule out invisible members",
-      "page": 220,
-      "listing_page": 221,
+      "page": 218,
+      "listing_page": 219,
       "declarations": {
         "image_read": {
           "kind": "theorem",
@@ -19925,8 +20224,8 @@
     {
       "number": "10.87",
       "title": "A single instance of Replacement",
-      "page": 221,
-      "listing_page": 221,
+      "page": 219,
+      "listing_page": 219,
       "declarations": {
         "replaceF": {
           "kind": "def",
@@ -19945,8 +20244,8 @@
     {
       "number": "10.88",
       "title": "Forcing the instance",
-      "page": 222,
-      "listing_page": 222,
+      "page": 220,
+      "listing_page": 220,
       "declarations": {
         "forced_replacement": {
           "kind": "theorem",
@@ -19961,8 +20260,8 @@
     {
       "number": "10.89",
       "title": "Exercise. Remove the supply hypothesis",
-      "page": 222,
-      "listing_page": 223,
+      "page": 220,
+      "listing_page": 221,
       "declarations": {
         "forced_replacement_encoded": {
           "kind": "theorem",
@@ -19977,8 +20276,8 @@
     {
       "number": "10.90",
       "title": "A choice set for a disjoint family",
-      "page": 223,
-      "listing_page": 223,
+      "page": 221,
+      "listing_page": 221,
       "declarations": {
         "InhabitedBlocks": {
           "kind": "def",
@@ -20013,8 +20312,8 @@
     {
       "number": "10.91",
       "title": "Exercise. Two ways to see an empty set",
-      "page": 224,
-      "listing_page": 224,
+      "page": 222,
+      "listing_page": 222,
       "declarations": {
         "empty_blocks": {
           "kind": "theorem",
@@ -20035,8 +20334,8 @@
     {
       "number": "10.92",
       "title": "A family of three blocks",
-      "page": 224,
-      "listing_page": 225,
+      "page": 222,
+      "listing_page": 223,
       "declarations": {
         "overlapFamily": {
           "kind": "def",
@@ -20063,8 +20362,8 @@
     {
       "number": "10.93",
       "title": "Exercise. Why disjointness matters",
-      "page": 225,
-      "listing_page": 225,
+      "page": 223,
+      "listing_page": 223,
       "declarations": {
         "overlap_obstruction": {
           "kind": "theorem",
@@ -20078,8 +20377,8 @@
     {
       "number": "10.94",
       "title": "A least successful index",
-      "page": 226,
-      "listing_page": 226,
+      "page": 224,
+      "listing_page": 224,
       "declarations": {
         "FirstIn": {
           "kind": "def",
@@ -20108,8 +20407,8 @@
     {
       "number": "10.95",
       "title": "From first indices to a transversal",
-      "page": 226,
-      "listing_page": 227,
+      "page": 224,
+      "listing_page": 225,
       "declarations": {
         "FirstRange": {
           "kind": "def",
@@ -20131,8 +20430,8 @@
     {
       "number": "10.96",
       "title": "Exercise. Every entry is the same",
-      "page": 227,
-      "listing_page": 227,
+      "page": 225,
+      "listing_page": 225,
       "declarations": {
         "repeat_first": {
           "kind": "theorem",
@@ -20153,8 +20452,8 @@
     {
       "number": "10.97",
       "title": "Encoding the earlier failures",
-      "page": 228,
-      "listing_page": 228,
+      "page": 226,
+      "listing_page": 226,
       "declarations": {
         "missBefore": {
           "kind": "def",
@@ -20172,8 +20471,8 @@
     {
       "number": "10.98",
       "title": "Exercise. Reading a search query",
-      "page": 229,
-      "listing_page": 229,
+      "page": 227,
+      "listing_page": 227,
       "declarations": {
         "firstTest": {
           "kind": "def",
@@ -20199,8 +20498,8 @@
     {
       "number": "10.99",
       "title": "A name for the selected entries",
-      "page": 230,
-      "listing_page": 230,
+      "page": 228,
+      "listing_page": 228,
       "declarations": {
         "SearchSlot": {
           "kind": "abbrev",
@@ -20223,8 +20522,8 @@
     {
       "number": "10.100",
       "title": "Recovering every first hit",
-      "page": 230,
-      "listing_page": 231,
+      "page": 228,
+      "listing_page": 229,
       "declarations": {
         "value_index": {
           "kind": "theorem",
@@ -20243,8 +20542,8 @@
     {
       "number": "10.101",
       "title": "Exercise. Two uses of transitivity",
-      "page": 231,
-      "listing_page": 231,
+      "page": 229,
+      "listing_page": 229,
       "declarations": {
         "blocks_covered": {
           "kind": "theorem",
@@ -20267,8 +20566,8 @@
     {
       "number": "10.102",
       "title": "Where closure enters Choice",
-      "page": 232,
-      "listing_page": 232,
+      "page": 230,
+      "listing_page": 230,
       "declarations": {
         "SearchClosed": {
           "kind": "def",
@@ -20287,8 +20586,8 @@
     {
       "number": "10.103",
       "title": "Exercise. Search over a leaf",
-      "page": 232,
-      "listing_page": 233,
+      "page": 230,
+      "listing_page": 231,
       "declarations": {
         "blank_select": {
           "kind": "theorem",
@@ -20303,8 +20602,8 @@
     {
       "number": "10.104",
       "title": "Expressing inhabitedness",
-      "page": 233,
-      "listing_page": 233,
+      "page": 231,
+      "listing_page": 231,
       "declarations": {
         "inhabitedF": {
           "kind": "def",
@@ -20323,8 +20622,8 @@
     {
       "number": "10.105",
       "title": "Translating disjointness",
-      "page": 234,
-      "listing_page": 234,
+      "page": 232,
+      "listing_page": 232,
       "declarations": {
         "disjointF": {
           "kind": "def",
@@ -20343,8 +20642,8 @@
     {
       "number": "10.106",
       "title": "Exercise. One witness and all competitors",
-      "page": 234,
-      "listing_page": 235,
+      "page": 232,
+      "listing_page": 233,
       "declarations": {
         "oneHitF": {
           "kind": "def",
@@ -20363,8 +20662,8 @@
     {
       "number": "10.107",
       "title": "One transversal for all the blocks",
-      "page": 235,
-      "listing_page": 235,
+      "page": 233,
+      "listing_page": 233,
       "declarations": {
         "transversalF": {
           "kind": "def",
@@ -20383,8 +20682,8 @@
     {
       "number": "10.108",
       "title": "The Choice sentence",
-      "page": 236,
-      "listing_page": 236,
+      "page": 234,
+      "listing_page": 234,
       "declarations": {
         "choiceF": {
           "kind": "def",
@@ -20403,8 +20702,8 @@
     {
       "number": "10.109",
       "title": "Forcing the Choice sentence",
-      "page": 236,
-      "listing_page": 237,
+      "page": 234,
+      "listing_page": 235,
       "declarations": {
         "forced_choice": {
           "kind": "theorem",
@@ -20419,8 +20718,8 @@
     {
       "number": "10.110",
       "title": "Exercise. A domain too small for pairs",
-      "page": 237,
-      "listing_page": 237,
+      "page": 235,
+      "listing_page": 235,
       "declarations": {
         "leaf_forces_choice": {
           "kind": "theorem",
@@ -20435,8 +20734,8 @@
     {
       "number": "11.1",
       "title": "Conditions with gaps",
-      "page": 238,
-      "listing_page": 238,
+      "page": 236,
+      "listing_page": 236,
       "declarations": {
         "PartialBits": {
           "kind": "abbrev",
@@ -20467,8 +20766,8 @@
     {
       "number": "11.2",
       "title": "Exercise. Order and completion",
-      "page": 238,
-      "listing_page": 239,
+      "page": 236,
+      "listing_page": 237,
       "declarations": {
         "refines_order": {
           "kind": "theorem",
@@ -20491,8 +20790,8 @@
     {
       "number": "11.3",
       "title": "Recovering the order from cylinders",
-      "page": 239,
-      "listing_page": 239,
+      "page": 237,
+      "listing_page": 237,
       "declarations": {
         "bits_test": {
           "kind": "theorem",
@@ -20511,8 +20810,8 @@
     {
       "number": "11.4",
       "title": "Turning lists into partial functions",
-      "page": 240,
-      "listing_page": 240,
+      "page": 238,
+      "listing_page": 238,
       "declarations": {
         "asBits": {
           "kind": "def",
@@ -20538,8 +20837,8 @@
     {
       "number": "11.5",
       "title": "Exercise. Reflecting the order",
-      "page": 240,
-      "listing_page": 241,
+      "page": 238,
+      "listing_page": 239,
       "declarations": {
         "as_bits_reflect": {
           "kind": "theorem",
@@ -20553,8 +20852,8 @@
     {
       "number": "11.6",
       "title": "A record outside the image",
-      "page": 241,
-      "listing_page": 241,
+      "page": 239,
+      "listing_page": 239,
       "declarations": {
         "loneBit": {
           "kind": "def",
@@ -20577,8 +20876,8 @@
     {
       "number": "11.7",
       "title": "Refinement along a prescribed branch",
-      "page": 242,
-      "listing_page": 242,
+      "page": 240,
+      "listing_page": 240,
       "declarations": {
         "initial_refinement": {
           "kind": "theorem",
@@ -20599,8 +20898,8 @@
     {
       "number": "11.8",
       "title": "Two records and one branch",
-      "page": 242,
-      "listing_page": 243,
+      "page": 240,
+      "listing_page": 241,
       "declarations": {
         "JointBits": {
           "kind": "def",
@@ -20625,8 +20924,8 @@
     {
       "number": "11.9",
       "title": "Merging without filling the gaps",
-      "page": 243,
-      "listing_page": 243,
+      "page": 241,
+      "listing_page": 241,
       "declarations": {
         "sameBits": {
           "kind": "def",
@@ -20647,8 +20946,8 @@
     {
       "number": "11.10",
       "title": "Exercise. A local compatibility test",
-      "page": 244,
-      "listing_page": 244,
+      "page": 242,
+      "listing_page": 242,
       "declarations": {
         "merge_bound": {
           "kind": "theorem",
@@ -20673,8 +20972,8 @@
     {
       "number": "11.11",
       "title": "Exercise. Does priority matter?",
-      "page": 245,
-      "listing_page": 245,
+      "page": 243,
+      "listing_page": 243,
       "declarations": {
         "merge_least": {
           "kind": "theorem",
@@ -20694,8 +20993,8 @@
     {
       "number": "11.12",
       "title": "Pulling a requirement back to lists",
-      "page": 246,
-      "listing_page": 246,
+      "page": 244,
+      "listing_page": 244,
       "declarations": {
         "BitsDense": {
           "kind": "def",
@@ -20723,8 +21022,8 @@
     {
       "number": "11.13",
       "title": "Countably many requirements revisited",
-      "page": 247,
-      "listing_page": 247,
+      "page": 245,
+      "listing_page": 245,
       "declarations": {
         "to_stems_hit": {
           "kind": "theorem",
@@ -20746,8 +21045,8 @@
     {
       "number": "11.14",
       "title": "Exercise. The wrong translation",
-      "page": 248,
-      "listing_page": 248,
+      "page": 246,
+      "listing_page": 246,
       "declarations": {
         "freeZero": {
           "kind": "def",
@@ -20764,8 +21063,8 @@
     {
       "number": "11.15",
       "title": "Filters on partial records",
-      "page": 248,
-      "listing_page": 249,
+      "page": 246,
+      "listing_page": 247,
       "declarations": {
         "RecordFilter": {
           "kind": "def",
@@ -20780,8 +21079,8 @@
     {
       "number": "11.16",
       "title": "The filter of a branch",
-      "page": 249,
-      "listing_page": 249,
+      "page": 247,
+      "listing_page": 247,
       "declarations": {
         "recordsOf": {
           "kind": "def",
@@ -20799,8 +21098,8 @@
     {
       "number": "11.17",
       "title": "Deciding individual coordinates",
-      "page": 250,
-      "listing_page": 250,
+      "page": 248,
+      "listing_page": 248,
       "declarations": {
         "recordsDecide": {
           "kind": "def",
@@ -20829,8 +21128,8 @@
     {
       "number": "11.18",
       "title": "Extracting a common reading",
-      "page": 250,
-      "listing_page": 251,
+      "page": 248,
+      "listing_page": 249,
       "declarations": {
         "records_agree": {
           "kind": "theorem",
@@ -20856,8 +21155,8 @@
     {
       "number": "11.19",
       "title": "Exercise. A finite collection of answers",
-      "page": 251,
-      "listing_page": 251,
+      "page": 249,
+      "listing_page": 249,
       "declarations": {
         "covers_initial": {
           "kind": "theorem",
@@ -20868,8 +21167,8 @@
     {
       "number": "11.20",
       "title": "The reverse inclusion",
-      "page": 252,
-      "listing_page": 252,
+      "page": 250,
+      "listing_page": 250,
       "declarations": {
         "record_recovery": {
           "kind": "theorem",
@@ -20883,8 +21182,8 @@
     {
       "number": "11.21",
       "title": "Exercise. Unique representation",
-      "page": 252,
-      "listing_page": 253,
+      "page": 250,
+      "listing_page": 251,
       "declarations": {
         "records_injective": {
           "kind": "theorem",
@@ -20906,8 +21205,8 @@
     {
       "number": "11.22",
       "title": "A name using only singleton records",
-      "page": 253,
-      "listing_page": 253,
+      "page": 251,
+      "listing_page": 251,
       "declarations": {
         "lone_read": {
           "kind": "theorem",
@@ -20936,8 +21235,8 @@
     {
       "number": "11.23",
       "title": "Exercise. Equality of the two real names",
-      "page": 254,
-      "listing_page": 254,
+      "page": 252,
+      "listing_page": 252,
       "declarations": {
         "cohen_eq_ones": {
           "kind": "theorem",
@@ -20960,8 +21259,8 @@
     {
       "number": "11.24",
       "title": "Separating two branches",
-      "page": 255,
-      "listing_page": 255,
+      "page": 253,
+      "listing_page": 253,
       "declarations": {
         "excludesBranch": {
           "kind": "def",
@@ -20987,8 +21286,8 @@
     {
       "number": "11.25",
       "title": "Meeting and then excluding",
-      "page": 256,
-      "listing_page": 256,
+      "page": 254,
+      "listing_page": 254,
       "declarations": {
         "precededBy": {
           "kind": "def",
@@ -21014,8 +21313,8 @@
     {
       "number": "11.26",
       "title": "A real outside a prescribed list",
-      "page": 257,
-      "listing_page": 257,
+      "page": 255,
+      "listing_page": 255,
       "declarations": {
         "cohen_escape": {
           "kind": "theorem",
@@ -21030,8 +21329,8 @@
     {
       "number": "12.1",
       "title": "What does maximal mean?",
-      "page": 258,
-      "listing_page": 258,
+      "page": 256,
+      "listing_page": 256,
       "declarations": {
         "ApartFamily": {
           "kind": "def",
@@ -21054,8 +21353,8 @@
     {
       "number": "12.2",
       "title": "Exercise. Inserting a missed condition",
-      "page": 259,
-      "listing_page": 259,
+      "page": 257,
+      "listing_page": 257,
       "declarations": {
         "insert_apart": {
           "kind": "theorem",
@@ -21074,8 +21373,8 @@
     {
       "number": "12.3",
       "title": "Predensity and the downward closure",
-      "page": 260,
-      "listing_page": 260,
+      "page": 258,
+      "listing_page": 258,
       "declarations": {
         "predense_global": {
           "kind": "theorem",
@@ -21090,8 +21389,8 @@
     {
       "number": "12.4",
       "title": "How a filter picks an alternative",
-      "page": 260,
-      "listing_page": 261,
+      "page": 258,
+      "listing_page": 259,
       "declarations": {
         "maximal_hit": {
           "kind": "theorem",
@@ -21106,8 +21405,8 @@
     {
       "number": "12.5",
       "title": "Exercise. Missing a maximal antichain",
-      "page": 261,
-      "listing_page": 261,
+      "page": 259,
+      "listing_page": 259,
       "declarations": {
         "one_maximal": {
           "kind": "theorem",
@@ -21122,8 +21421,8 @@
     {
       "number": "12.6",
       "title": "Two maximal antichains in one order",
-      "page": 262,
-      "listing_page": 262,
+      "page": 260,
+      "listing_page": 260,
       "declarations": {
         "cells_maximal": {
           "kind": "theorem",
@@ -21146,8 +21445,8 @@
     {
       "number": "12.7",
       "title": "Exercise. Maximality and size",
-      "page": 263,
-      "listing_page": 263,
+      "page": 261,
+      "listing_page": 261,
       "declarations": {
         "cells_distinct": {
           "kind": "theorem",
@@ -21170,8 +21469,8 @@
     {
       "number": "12.8",
       "title": "Chains of antichains",
-      "page": 264,
-      "listing_page": 264,
+      "page": 262,
+      "listing_page": 262,
       "declarations": {
         "Candidates": {
           "kind": "def",
@@ -21190,8 +21489,8 @@
     {
       "number": "12.9",
       "title": "Extending a prescribed selection",
-      "page": 264,
-      "listing_page": 265,
+      "page": 262,
+      "listing_page": 263,
       "declarations": {
         "extend_inside": {
           "kind": "theorem",
@@ -21206,8 +21505,8 @@
     {
       "number": "12.10",
       "title": "Exercise. Thinning a dense family",
-      "page": 265,
-      "listing_page": 265,
+      "page": 263,
+      "listing_page": 263,
       "declarations": {
         "maximal_in_dense": {
           "kind": "theorem",
@@ -21230,8 +21529,8 @@
     {
       "number": "12.11",
       "title": "Localizing the construction",
-      "page": 266,
-      "listing_page": 266,
+      "page": 264,
+      "listing_page": 264,
       "declarations": {
         "thin_local": {
           "kind": "theorem",
@@ -21246,8 +21545,8 @@
     {
       "number": "12.12",
       "title": "Exercise. One alternative below a base",
-      "page": 266,
-      "listing_page": 267,
+      "page": 264,
+      "listing_page": 265,
       "declarations": {
         "local_unique_hit": {
           "kind": "theorem",
@@ -21262,8 +21561,8 @@
     {
       "number": "12.13",
       "title": "The countable chain condition",
-      "page": 267,
-      "listing_page": 267,
+      "page": 265,
+      "listing_page": 265,
       "declarations": {
         "HasCCC": {
           "kind": "def",
@@ -21286,8 +21585,8 @@
     {
       "number": "12.14",
       "title": "A countable dense range suffices",
-      "page": 268,
-      "listing_page": 268,
+      "page": 266,
+      "listing_page": 266,
       "declarations": {
         "ccc_dense_range": {
           "kind": "theorem",
@@ -21300,8 +21599,8 @@
     {
       "number": "12.15",
       "title": "Transporting compatibility",
-      "page": 268,
-      "listing_page": 269,
+      "page": 266,
+      "listing_page": 267,
       "declarations": {
         "map_joint_iff": {
           "kind": "theorem",
@@ -21316,8 +21615,8 @@
     {
       "number": "12.16",
       "title": "Exercise. Countability back to the source",
-      "page": 269,
-      "listing_page": 269,
+      "page": 267,
+      "listing_page": 267,
       "declarations": {
         "ccc_source": {
           "kind": "theorem",
@@ -21328,8 +21627,8 @@
     {
       "number": "12.17",
       "title": "Countability forward to the target",
-      "page": 270,
-      "listing_page": 270,
+      "page": 268,
+      "listing_page": 268,
       "declarations": {
         "ccc_target": {
           "kind": "theorem",
@@ -21342,8 +21641,8 @@
     {
       "number": "12.18",
       "title": "Exercise. Countable alternatives for Cohen forcing",
-      "page": 271,
-      "listing_page": 271,
+      "page": 269,
+      "listing_page": 269,
       "declarations": {
         "ccc_change": {
           "kind": "theorem",
@@ -21364,8 +21663,8 @@
     {
       "number": "12.19",
       "title": "An order with too many alternatives",
-      "page": 271,
-      "listing_page": 271,
+      "page": 269,
+      "listing_page": 269,
       "declarations": {
         "BranchCell": {
           "kind": "abbrev",
@@ -21396,8 +21695,8 @@
     {
       "number": "12.20",
       "title": "Exercise. No countable dense list",
-      "page": 272,
-      "listing_page": 272,
+      "page": 270,
+      "listing_page": 270,
       "declarations": {
         "branch_cells_fail_ccc": {
           "kind": "theorem",
@@ -21420,8 +21719,8 @@
     {
       "number": "12.21",
       "title": "Counting possible answers",
-      "page": 272,
-      "listing_page": 273,
+      "page": 270,
+      "listing_page": 271,
       "declarations": {
         "ConsistentLabels": {
           "kind": "def",
@@ -21442,8 +21741,8 @@
     {
       "number": "12.22",
       "title": "Exercise. Start with the conditions instead",
-      "page": 273,
-      "listing_page": 273,
+      "page": 271,
+      "listing_page": 271,
       "declarations": {
         "thin_offers": {
           "kind": "theorem",
@@ -21458,8 +21757,8 @@
     {
       "number": "12.23",
       "title": "When a name is decided as a check value",
-      "page": 274,
-      "listing_page": 274,
+      "page": 272,
+      "listing_page": 272,
       "declarations": {
         "checkDecision": {
           "kind": "def",
@@ -21480,8 +21779,8 @@
     {
       "number": "12.24",
       "title": "Exercise. Which values are being counted?",
-      "page": 274,
-      "listing_page": 275,
+      "page": 272,
+      "listing_page": 273,
       "declarations": {
         "offered_iff_value": {
           "kind": "theorem",
@@ -21496,8 +21795,8 @@
     {
       "number": "12.25",
       "title": "Countably many admitted check values",
-      "page": 275,
-      "listing_page": 275,
+      "page": 273,
+      "listing_page": 273,
       "declarations": {
         "CandidateValues": {
           "kind": "def",
@@ -21518,8 +21817,8 @@
     {
       "number": "12.26",
       "title": "Encoding a countable family of countable types",
-      "page": 276,
-      "listing_page": 276,
+      "page": 274,
+      "listing_page": 274,
       "declarations": {
         "count_dependent_pairs": {
           "kind": "theorem",
@@ -21534,8 +21833,8 @@
     {
       "number": "12.27",
       "title": "Exercise. Forgetting the index",
-      "page": 276,
-      "listing_page": 277,
+      "page": 274,
+      "listing_page": 275,
       "declarations": {
         "AllCandidates": {
           "kind": "def",
@@ -21556,8 +21855,8 @@
     {
       "number": "12.28",
       "title": "One cover before the filter is chosen",
-      "page": 277,
-      "listing_page": 277,
+      "page": 275,
+      "listing_page": 275,
       "declarations": {
         "candidate_cover": {
           "kind": "theorem",
@@ -21572,8 +21871,8 @@
     {
       "number": "12.29",
       "title": "Exercise. A point missed in every filter",
-      "page": 278,
-      "listing_page": 278,
+      "page": 276,
+      "listing_page": 276,
       "declarations": {
         "no_cover_of_uncountable": {
           "kind": "theorem",
@@ -21588,8 +21887,8 @@
     {
       "number": "12.30",
       "title": "A uniform obstruction to cofinality",
-      "page": 279,
-      "listing_page": 279,
+      "page": 277,
+      "listing_page": 277,
       "declarations": {
         "NoSmallCofinal": {
           "kind": "def",
@@ -21608,8 +21907,8 @@
     {
       "number": "13.1",
       "title": "Can all the decisions fit into one condition?",
-      "page": 280,
-      "listing_page": 280,
+      "page": 278,
+      "listing_page": 278,
       "declarations": {
         "Falling": {
           "kind": "def",
@@ -21632,8 +21931,8 @@
     {
       "number": "13.2",
       "title": "Two orders on a familiar set",
-      "page": 281,
-      "listing_page": 281,
+      "page": 279,
+      "listing_page": 279,
       "declarations": {
         "bottom_closed": {
           "kind": "theorem",
@@ -21650,8 +21949,8 @@
     {
       "number": "13.3",
       "title": "Exercise. A sequence of shrinking tails",
-      "page": 282,
-      "listing_page": 282,
+      "page": 280,
+      "listing_page": 280,
       "declarations": {
         "tailRequest": {
           "kind": "def",
@@ -21677,8 +21976,8 @@
     {
       "number": "13.4",
       "title": "Two distinct obstructions",
-      "page": 282,
-      "listing_page": 283,
+      "page": 280,
+      "listing_page": 281,
       "declarations": {
         "filter_without_common": {
           "kind": "theorem",
@@ -21699,8 +21998,8 @@
     {
       "number": "13.5",
       "title": "Constructing the responses",
-      "page": 283,
-      "listing_page": 283,
+      "page": 281,
+      "listing_page": 281,
       "declarations": {
         "descendTo": {
           "kind": "def",
@@ -21719,8 +22018,8 @@
     {
       "number": "13.6",
       "title": "The dense intersection theorem",
-      "page": 284,
-      "listing_page": 284,
+      "page": 282,
+      "listing_page": 282,
       "declarations": {
         "meet_below": {
           "kind": "theorem",
@@ -21739,8 +22038,8 @@
     {
       "number": "13.7",
       "title": "A filter generated by one condition",
-      "page": 285,
-      "listing_page": 285,
+      "page": 283,
+      "listing_page": 283,
       "declarations": {
         "fixedAbove": {
           "kind": "def",
@@ -21761,8 +22060,8 @@
     {
       "number": "13.8",
       "title": "Exercise. Where the chain condition falls short",
-      "page": 286,
-      "listing_page": 286,
+      "page": 284,
+      "listing_page": 284,
       "declarations": {
         "principal_impossible": {
           "kind": "theorem",
@@ -21780,8 +22079,8 @@
     {
       "number": "13.9",
       "title": "Exercise. A whole sequence of yes or no answers",
-      "page": 286,
-      "listing_page": 287,
+      "page": 284,
+      "listing_page": 285,
       "declarations": {
         "StableTest": {
           "kind": "def",
@@ -21804,8 +22103,8 @@
     {
       "number": "13.10",
       "title": "The digits of a name",
-      "page": 287,
-      "listing_page": 287,
+      "page": 285,
+      "listing_page": 285,
       "declarations": {
         "bitQuery": {
           "kind": "def",
@@ -21834,8 +22133,8 @@
     {
       "number": "13.11",
       "title": "Reading one answer in a filter",
-      "page": 288,
-      "listing_page": 288,
+      "page": 286,
+      "listing_page": 286,
       "declarations": {
         "bit_positive": {
           "kind": "theorem",
@@ -21858,8 +22157,8 @@
     {
       "number": "13.12",
       "title": "Exercise. Reading an entire sequence",
-      "page": 289,
-      "listing_page": 289,
+      "page": 287,
+      "listing_page": 287,
       "declarations": {
         "answerBits": {
           "kind": "def",
@@ -21882,8 +22181,8 @@
     {
       "number": "13.13",
       "title": "One sequence before any filter is chosen",
-      "page": 290,
-      "listing_page": 290,
+      "page": 288,
+      "listing_page": 288,
       "declarations": {
         "uniform_bits_below": {
           "kind": "theorem",
@@ -21898,8 +22197,8 @@
     {
       "number": "13.14",
       "title": "Exercise. The filter has already been chosen",
-      "page": 290,
-      "listing_page": 291,
+      "page": 288,
+      "listing_page": 289,
       "declarations": {
         "listed_decisions": {
           "kind": "theorem",
@@ -21914,8 +22213,8 @@
     {
       "number": "13.15",
       "title": "An atom decides every membership test",
-      "page": 291,
-      "listing_page": 291,
+      "page": 289,
+      "listing_page": 289,
       "declarations": {
         "IsForcingAtom": {
           "kind": "def",
@@ -21944,8 +22243,8 @@
     {
       "number": "13.16",
       "title": "The absence of atoms produces a fork",
-      "page": 292,
-      "listing_page": 292,
+      "page": 290,
+      "listing_page": 290,
       "declarations": {
         "ConeBelow": {
           "kind": "abbrev",
@@ -21968,8 +22267,8 @@
     {
       "number": "13.17",
       "title": "Following the successive bits",
-      "page": 293,
-      "listing_page": 293,
+      "page": 291,
+      "listing_page": 291,
       "declarations": {
         "split_exists": {
           "kind": "theorem",
@@ -21992,8 +22291,8 @@
     {
       "number": "13.18",
       "title": "Exercise. Recover one bit",
-      "page": 294,
-      "listing_page": 294,
+      "page": 292,
+      "listing_page": 292,
       "declarations": {
         "fork_recovers": {
           "kind": "theorem",
@@ -22004,8 +22303,8 @@
     {
       "number": "13.19",
       "title": "Recovering a path from any lower bound",
-      "page": 294,
-      "listing_page": 295,
+      "page": 292,
+      "listing_page": 293,
       "declarations": {
         "shared_path": {
           "kind": "theorem",
@@ -22018,8 +22317,8 @@
     {
       "number": "13.20",
       "title": "Exercise. Counting distinct bounds",
-      "page": 295,
-      "listing_page": 295,
+      "page": 293,
+      "listing_page": 293,
       "declarations": {
         "path_antichain": {
           "kind": "theorem",
@@ -22032,8 +22331,8 @@
     {
       "number": "13.21",
       "title": "A binary tree defeats the chain condition",
-      "page": 296,
-      "listing_page": 296,
+      "page": 294,
+      "listing_page": 294,
       "declarations": {
         "split_breaks_ccc": {
           "kind": "theorem",
@@ -22048,8 +22347,8 @@
     {
       "number": "13.22",
       "title": "Exercise. Finding enough atoms",
-      "page": 296,
-      "listing_page": 297,
+      "page": 294,
+      "listing_page": 295,
       "declarations": {
         "atoms_dense": {
           "kind": "theorem",
@@ -22072,8 +22371,8 @@
     {
       "number": "13.23",
       "title": "Exercise. A filter meeting every dense set",
-      "page": 297,
-      "listing_page": 297,
+      "page": 295,
+      "listing_page": 295,
       "declarations": {
         "atom_generic": {
           "kind": "theorem",
@@ -22084,8 +22383,8 @@
     {
       "number": "13.24",
       "title": "One countable family of readings",
-      "page": 298,
-      "listing_page": 298,
+      "page": 296,
+      "listing_page": 296,
       "declarations": {
         "countable_readings": {
           "kind": "theorem",
@@ -22100,8 +22399,8 @@
     {
       "number": "14.1",
       "title": "Two observations at once",
-      "page": 299,
-      "listing_page": 299,
+      "page": 297,
+      "listing_page": 297,
       "declarations": {
         "boxFilter": {
           "kind": "def",
@@ -22116,8 +22415,8 @@
     {
       "number": "14.2",
       "title": "The left projection",
-      "page": 300,
-      "listing_page": 300,
+      "page": 298,
+      "listing_page": 298,
       "declarations": {
         "leftTrace": {
           "kind": "def",
@@ -22136,8 +22435,8 @@
     {
       "number": "14.3",
       "title": "Exercise. The other projection",
-      "page": 300,
-      "listing_page": 301,
+      "page": 298,
+      "listing_page": 299,
       "declarations": {
         "right_filter": {
           "kind": "theorem",
@@ -22148,8 +22447,8 @@
     {
       "number": "14.4",
       "title": "Reassembling the rectangle",
-      "page": 301,
-      "listing_page": 301,
+      "page": 299,
+      "listing_page": 299,
       "declarations": {
         "box_recovery": {
           "kind": "theorem",
@@ -22163,8 +22462,8 @@
     {
       "number": "14.5",
       "title": "Exercise. Uniqueness of the factors",
-      "page": 302,
-      "listing_page": 302,
+      "page": 300,
+      "listing_page": 300,
       "declarations": {
         "box_traces": {
           "kind": "theorem",
@@ -22185,8 +22484,8 @@
     {
       "number": "14.6",
       "title": "Lifting a request",
-      "page": 303,
-      "listing_page": 303,
+      "page": 301,
+      "listing_page": 301,
       "declarations": {
         "leftCylinder": {
           "kind": "def",
@@ -22209,8 +22508,8 @@
     {
       "number": "14.7",
       "title": "Exercise. Projecting genericity",
-      "page": 304,
-      "listing_page": 304,
+      "page": 302,
+      "listing_page": 302,
       "declarations": {
         "generic_traces": {
           "kind": "theorem",
@@ -22221,8 +22520,8 @@
     {
       "number": "14.8",
       "title": "The section left for the second observer",
-      "page": 304,
-      "listing_page": 305,
+      "page": 302,
+      "listing_page": 303,
       "declarations": {
         "afterFirst": {
           "kind": "def",
@@ -22244,8 +22543,8 @@
     {
       "number": "14.9",
       "title": "What should the first observer arrange?",
-      "page": 305,
-      "listing_page": 305,
+      "page": 303,
+      "listing_page": 303,
       "declarations": {
         "firstRequest": {
           "kind": "def",
@@ -22260,8 +22559,8 @@
     {
       "number": "14.10",
       "title": "Exercise. When the section is empty",
-      "page": 306,
-      "listing_page": 306,
+      "page": 304,
+      "listing_page": 304,
       "declarations": {
         "section_dense_iff": {
           "kind": "theorem",
@@ -22276,8 +22575,8 @@
     {
       "number": "14.11",
       "title": "Two successive catalogues",
-      "page": 306,
-      "listing_page": 307,
+      "page": 304,
+      "listing_page": 305,
       "declarations": {
         "firstFamily": {
           "kind": "def",
@@ -22296,8 +22595,8 @@
     {
       "number": "14.12",
       "title": "From staged choices to joint genericity",
-      "page": 307,
-      "listing_page": 307,
+      "page": 305,
+      "listing_page": 305,
       "declarations": {
         "two_stage": {
           "kind": "theorem",
@@ -22315,8 +22614,8 @@
     {
       "number": "14.13",
       "title": "An exact factorization criterion",
-      "page": 308,
-      "listing_page": 308,
+      "page": 306,
+      "listing_page": 306,
       "declarations": {
         "expandedFamily": {
           "kind": "def",
@@ -22334,8 +22633,8 @@
     {
       "number": "14.14",
       "title": "Exercise. Building both factors",
-      "page": 308,
-      "listing_page": 309,
+      "page": 306,
+      "listing_page": 307,
       "declarations": {
         "staged_supply": {
           "kind": "theorem",
@@ -22350,8 +22649,8 @@
     {
       "number": "14.15",
       "title": "Testing whether the coordinates disagree",
-      "page": 309,
-      "listing_page": 309,
+      "page": 307,
+      "listing_page": 307,
       "declarations": {
         "apartPairs": {
           "kind": "def",
@@ -22370,8 +22669,8 @@
     {
       "number": "14.16",
       "title": "Exercise. Reusing the first filter",
-      "page": 310,
-      "listing_page": 310,
+      "page": 308,
+      "listing_page": 308,
       "declarations": {
         "diagonal_misses": {
           "kind": "theorem",
@@ -22390,8 +22689,8 @@
     {
       "number": "14.17",
       "title": "A concrete failure for binary strings",
-      "page": 310,
-      "listing_page": 311,
+      "page": 308,
+      "listing_page": 309,
       "declarations": {
         "stemPreorder": {
           "kind": "abbrev",
@@ -22412,8 +22711,8 @@
     {
       "number": "14.18",
       "title": "Turning a product name into a name on the right",
-      "page": 311,
-      "listing_page": 311,
+      "page": 309,
+      "listing_page": 309,
       "declarations": {
         "freezeFirst": {
           "kind": "def",
@@ -22428,8 +22727,8 @@
     {
       "number": "14.19",
       "title": "Two readings of the same name",
-      "page": 312,
-      "listing_page": 312,
+      "page": 310,
+      "listing_page": 310,
       "declarations": {
         "read_in_stages": {
           "kind": "theorem",
@@ -22442,8 +22741,8 @@
     {
       "number": "14.20",
       "title": "Exercise. Values and a fixed companion",
-      "page": 313,
-      "listing_page": 313,
+      "page": 311,
+      "listing_page": 311,
       "declarations": {
         "value_in_stages": {
           "kind": "theorem",
@@ -22464,8 +22763,8 @@
     {
       "number": "14.21",
       "title": "When the first choice changes the second order",
-      "page": 314,
-      "listing_page": 314,
+      "page": 312,
+      "listing_page": 312,
       "declarations": {
         "OpensMore": {
           "kind": "def",
@@ -22488,8 +22787,8 @@
     {
       "number": "14.22",
       "title": "Binding the two filters",
-      "page": 314,
-      "listing_page": 315,
+      "page": 312,
+      "listing_page": 313,
       "declarations": {
         "bindStage": {
           "kind": "def",
@@ -22512,8 +22811,8 @@
     {
       "number": "14.23",
       "title": "Exercise. The missing comparison",
-      "page": 315,
-      "listing_page": 315,
+      "page": 313,
+      "listing_page": 313,
       "declarations": {
         "bind_filter": {
           "kind": "theorem",
@@ -22526,8 +22825,8 @@
     {
       "number": "14.24",
       "title": "Preparing a request near a legal pair",
-      "page": 316,
-      "listing_page": 316,
+      "page": 314,
+      "listing_page": 314,
       "declarations": {
         "priorRequest": {
           "kind": "def",
@@ -22552,8 +22851,8 @@
     {
       "number": "14.25",
       "title": "Exercise. Density in the live order",
-      "page": 316,
-      "listing_page": 317,
+      "page": 314,
+      "listing_page": 315,
       "declarations": {
         "liveSection": {
           "kind": "def",
@@ -22570,8 +22869,8 @@
     {
       "number": "14.26",
       "title": "What can be recovered after binding?",
-      "page": 317,
-      "listing_page": 317,
+      "page": 315,
+      "listing_page": 315,
       "declarations": {
         "live_hit": {
           "kind": "theorem",
@@ -22588,8 +22887,8 @@
     {
       "number": "14.27",
       "title": "A first filter that prepares every section",
-      "page": 318,
-      "listing_page": 318,
+      "page": 316,
+      "listing_page": 316,
       "declarations": {
         "prepare_live": {
           "kind": "theorem",
@@ -22604,8 +22903,8 @@
     {
       "number": "14.28",
       "title": "Exercise. A full two-step construction",
-      "page": 318,
-      "listing_page": 319,
+      "page": 316,
+      "listing_page": 317,
       "declarations": {
         "staged_iteration": {
           "kind": "theorem",
@@ -22620,8 +22919,8 @@
     {
       "number": "14.29",
       "title": "A choice revealed by a Boolean cell",
-      "page": 319,
-      "listing_page": 319,
+      "page": 317,
+      "listing_page": 317,
       "declarations": {
         "cellChoices": {
           "kind": "def",
@@ -22648,8 +22947,8 @@
     {
       "number": "14.30",
       "title": "Exercise. Which pairs can be forced together?",
-      "page": 320,
-      "listing_page": 320,
+      "page": 318,
+      "listing_page": 318,
       "declarations": {
         "chosenPairs": {
           "kind": "def",
@@ -22676,8 +22975,8 @@
     {
       "number": "15.1",
       "title": "A value for an assertion",
-      "page": 321,
-      "listing_page": 321,
+      "page": 319,
+      "listing_page": 319,
       "declarations": {
         "hullOpen": {
           "kind": "def",
@@ -22700,8 +22999,8 @@
     {
       "number": "15.2",
       "title": "Two successive density tests",
-      "page": 322,
-      "listing_page": 322,
+      "page": 320,
+      "listing_page": 320,
       "declarations": {
         "hull_mono": {
           "kind": "theorem",
@@ -22716,8 +23015,8 @@
     {
       "number": "15.3",
       "title": "Exercise. A least regular extension",
-      "page": 322,
-      "listing_page": 323,
+      "page": 320,
+      "listing_page": 321,
       "declarations": {
         "regular_iff_fixed": {
           "kind": "theorem",
@@ -22735,8 +23034,8 @@
     {
       "number": "15.4",
       "title": "Two singleton calculations",
-      "page": 323,
-      "listing_page": 323,
+      "page": 321,
+      "listing_page": 321,
       "declarations": {
         "singleton_zero_hull": {
           "kind": "theorem",
@@ -22757,8 +23056,8 @@
     {
       "number": "15.5",
       "title": "Avoidance as a complement",
-      "page": 324,
-      "listing_page": 324,
+      "page": 322,
+      "listing_page": 322,
       "declarations": {
         "avoidOpen": {
           "kind": "def",
@@ -22777,8 +23076,8 @@
     {
       "number": "15.6",
       "title": "Exercise. Avoiding avoidance",
-      "page": 325,
-      "listing_page": 325,
+      "page": 323,
+      "listing_page": 323,
       "declarations": {
         "avoid_twice": {
           "kind": "theorem",
@@ -22801,8 +23100,8 @@
     {
       "number": "15.7",
       "title": "Conjunction and exclusion",
-      "page": 326,
-      "listing_page": 326,
+      "page": 324,
+      "listing_page": 324,
       "declarations": {
         "regular_inter": {
           "kind": "theorem",
@@ -22823,8 +23122,8 @@
     {
       "number": "15.8",
       "title": "Exercise. Finding the right join",
-      "page": 326,
-      "listing_page": 327,
+      "page": 324,
+      "listing_page": 325,
       "declarations": {
         "regJoin": {
           "kind": "def",
@@ -22849,8 +23148,8 @@
     {
       "number": "15.9",
       "title": "The bounds and the complement law",
-      "page": 327,
-      "listing_page": 327,
+      "page": 325,
+      "listing_page": 325,
       "declarations": {
         "avoid_join": {
           "kind": "theorem",
@@ -22869,8 +23168,8 @@
     {
       "number": "15.10",
       "title": "Distributing a meet over a join",
-      "page": 328,
-      "listing_page": 328,
+      "page": 326,
+      "listing_page": 326,
       "declarations": {
         "inter_hull": {
           "kind": "theorem",
@@ -22891,8 +23190,8 @@
     {
       "number": "15.11",
       "title": "Exercise. Infima without a size restriction",
-      "page": 329,
-      "listing_page": 329,
+      "page": 326,
+      "listing_page": 326,
       "declarations": {
         "regMeetAll": {
           "kind": "def",
@@ -22911,8 +23210,8 @@
     {
       "number": "15.12",
       "title": "Arbitrary suprema and the empty cases",
-      "page": 330,
-      "listing_page": 330,
+      "page": 327,
+      "listing_page": 327,
       "declarations": {
         "regJoinAll": {
           "kind": "def",
@@ -22934,8 +23233,8 @@
     {
       "number": "15.13",
       "title": "How a condition enters the algebra",
-      "page": 331,
-      "listing_page": 331,
+      "page": 327,
+      "listing_page": 327,
       "declarations": {
         "coneValue": {
           "kind": "def",
@@ -22954,8 +23253,8 @@
     {
       "number": "15.14",
       "title": "Exercise. Density of the cone values",
-      "page": 332,
-      "listing_page": 332,
+      "page": 328,
+      "listing_page": 328,
       "declarations": {
         "cone_le_iff": {
           "kind": "theorem",
@@ -22974,8 +23273,8 @@
     {
       "number": "15.15",
       "title": "Compatibility without order reflection",
-      "page": 332,
-      "listing_page": 333,
+      "page": 328,
+      "listing_page": 329,
       "declarations": {
         "cone_compatible": {
           "kind": "theorem",
@@ -22986,8 +23285,8 @@
     {
       "number": "15.16",
       "title": "Exercise. When is the order reflected?",
-      "page": 333,
-      "listing_page": 333,
+      "page": 329,
+      "listing_page": 329,
       "declarations": {
         "SeparativeOrder": {
           "kind": "def",
@@ -23006,8 +23305,8 @@
     {
       "number": "15.17",
       "title": "What can collapse",
-      "page": 334,
-      "listing_page": 334,
+      "page": 330,
+      "listing_page": 330,
       "declarations": {
         "natural_collapse": {
           "kind": "theorem",
@@ -23029,8 +23328,8 @@
     {
       "number": "15.18",
       "title": "Generating every regular open value",
-      "page": 334,
-      "listing_page": 335,
+      "page": 330,
+      "listing_page": 331,
       "declarations": {
         "regular_generated": {
           "kind": "theorem",
@@ -23048,8 +23347,8 @@
     {
       "number": "15.19",
       "title": "A join larger than the union",
-      "page": 335,
-      "listing_page": 335,
+      "page": 331,
+      "listing_page": 331,
       "declarations": {
         "cell_cone": {
           "kind": "theorem",
@@ -23072,8 +23371,8 @@
     {
       "number": "15.20",
       "title": "From formulas to values",
-      "page": 336,
-      "listing_page": 336,
+      "page": 332,
+      "listing_page": 332,
       "declarations": {
         "truthOpen": {
           "kind": "def",
@@ -23096,8 +23395,8 @@
     {
       "number": "15.21",
       "title": "Exercise. Three connective laws",
-      "page": 336,
-      "listing_page": 337,
+      "page": 332,
+      "listing_page": 333,
       "declarations": {
         "truth_connectives": {
           "kind": "theorem",
@@ -23112,8 +23411,8 @@
     {
       "number": "15.22",
       "title": "The existential quantifier is a join",
-      "page": 337,
-      "listing_page": 337,
+      "page": 333,
+      "listing_page": 333,
       "declarations": {
         "instanceFamily": {
           "kind": "def",
@@ -23131,8 +23430,8 @@
     {
       "number": "15.23",
       "title": "Exercise. The universal and the empty family",
-      "page": 338,
-      "listing_page": 338,
+      "page": 334,
+      "listing_page": 334,
       "declarations": {
         "truth_universal": {
           "kind": "theorem",
@@ -23155,8 +23454,8 @@
     {
       "number": "15.24",
       "title": "What a filter can detect",
-      "page": 339,
-      "listing_page": 339,
+      "page": 335,
+      "listing_page": 335,
       "declarations": {
         "hit_inter": {
           "kind": "theorem",
@@ -23171,8 +23470,8 @@
     {
       "number": "15.25",
       "title": "Exercise. Reading an arbitrary join",
-      "page": 340,
-      "listing_page": 340,
+      "page": 336,
+      "listing_page": 336,
       "declarations": {
         "hit_join_all": {
           "kind": "theorem",
@@ -23187,8 +23486,8 @@
     {
       "number": "15.26",
       "title": "Top value and truth in every prepared reading",
-      "page": 341,
-      "listing_page": 341,
+      "page": 337,
+      "listing_page": 337,
       "declarations": {
         "boolean_semantics": {
           "kind": "theorem",
@@ -23209,8 +23508,8 @@
     {
       "number": "16.1",
       "title": "What exactly would count as a model?",
-      "page": 342,
-      "listing_page": 342,
+      "page": 338,
+      "listing_page": 338,
       "declarations": {
         "HoldsAll": {
           "kind": "def",
@@ -23245,8 +23544,8 @@
     {
       "number": "16.2",
       "title": "An impossible conclusion",
-      "page": 342,
-      "listing_page": 343,
+      "page": 338,
+      "listing_page": 339,
       "declarations": {
         "crashF": {
           "kind": "def",
@@ -23278,8 +23577,8 @@
     {
       "number": "16.3",
       "title": "Exercise. Soundness is a hypothesis",
-      "page": 343,
-      "listing_page": 343,
+      "page": 339,
+      "listing_page": 339,
       "declarations": {
         "ProofSystem": {
           "kind": "abbrev",
@@ -23315,8 +23614,8 @@
     {
       "number": "16.4",
       "title": "Discharging a denial",
-      "page": 344,
-      "listing_page": 344,
+      "page": 340,
+      "listing_page": 340,
       "declarations": {
         "context_insert": {
           "kind": "theorem",
@@ -23338,8 +23637,8 @@
     {
       "number": "16.5",
       "title": "Exercise. Changing an unused register",
-      "page": 345,
-      "listing_page": 345,
+      "page": 341,
+      "listing_page": 341,
       "declarations": {
         "update_range": {
           "kind": "theorem",
@@ -23359,8 +23658,8 @@
     {
       "number": "16.6",
       "title": "A witness and a local assumption",
-      "page": 346,
-      "listing_page": 346,
+      "page": 342,
+      "listing_page": 342,
       "declarations": {
         "witness_here": {
           "kind": "theorem",
@@ -23381,8 +23680,8 @@
     {
       "number": "16.7",
       "title": "The proof rules as finite trees",
-      "page": 346,
-      "listing_page": 347,
+      "page": 342,
+      "listing_page": 343,
       "declarations": {
         "ReadingProof": {
           "kind": "inductive",
@@ -23393,8 +23692,8 @@
     {
       "number": "16.8",
       "title": "Soundness by induction on a derivation",
-      "page": 347,
-      "listing_page": 347,
+      "page": 343,
+      "listing_page": 343,
       "declarations": {
         "reading_sound": {
           "kind": "theorem",
@@ -23409,8 +23708,8 @@
     {
       "number": "16.9",
       "title": "Exercise. Test the calculus",
-      "page": 348,
-      "listing_page": 348,
+      "page": 344,
+      "listing_page": 344,
       "declarations": {
         "proof_example": {
           "kind": "theorem",
@@ -23433,8 +23732,8 @@
     {
       "number": "16.10",
       "title": "Two ways to quantify over assignments",
-      "page": 348,
-      "listing_page": 349,
+      "page": 344,
+      "listing_page": 345,
       "declarations": {
         "values_in_range": {
           "kind": "theorem",
@@ -23453,8 +23752,8 @@
     {
       "number": "16.11",
       "title": "A reading from a single accepted condition",
-      "page": 349,
-      "listing_page": 349,
+      "page": 345,
+      "listing_page": 345,
       "declarations": {
         "ForcesTheory": {
           "kind": "def",
@@ -23473,8 +23772,8 @@
     {
       "number": "16.12",
       "title": "Exercise. One reading or all readings",
-      "page": 350,
-      "listing_page": 350,
+      "page": 346,
+      "listing_page": 346,
       "declarations": {
         "theory_criterion": {
           "kind": "theorem",
@@ -23497,8 +23796,8 @@
     {
       "number": "16.13",
       "title": "Proofs inherit the forcing bound",
-      "page": 350,
-      "listing_page": 351,
+      "page": 346,
+      "listing_page": 347,
       "declarations": {
         "consequence_transfer": {
           "kind": "theorem",
@@ -23521,8 +23820,8 @@
     {
       "number": "16.14",
       "title": "A theory small enough to test",
-      "page": 351,
-      "listing_page": 351,
+      "page": 347,
+      "listing_page": 347,
       "declarations": {
         "CoreTheory": {
           "kind": "def",
@@ -23549,8 +23848,8 @@
     {
       "number": "16.15",
       "title": "Exercise. Asking for an edge",
-      "page": 352,
-      "listing_page": 352,
+      "page": 348,
+      "listing_page": 348,
       "declarations": {
         "edgeF": {
           "kind": "def",
@@ -23572,8 +23871,8 @@
     {
       "number": "16.16",
       "title": "The range of two names",
-      "page": 352,
-      "listing_page": 353,
+      "page": 348,
+      "listing_page": 349,
       "declarations": {
         "gate_range": {
           "kind": "theorem",
@@ -23587,8 +23886,8 @@
     {
       "number": "16.17",
       "title": "Exercise. The gate controls the sentence",
-      "page": 353,
-      "listing_page": 353,
+      "page": 349,
+      "listing_page": 349,
       "declarations": {
         "edge_gate": {
           "kind": "theorem",
@@ -23603,8 +23902,8 @@
     {
       "number": "16.18",
       "title": "Opposite answers from incompatible conditions",
-      "page": 354,
-      "listing_page": 354,
+      "page": 350,
+      "listing_page": 350,
       "declarations": {
         "gate_extension": {
           "kind": "theorem",
@@ -23619,8 +23918,8 @@
     {
       "number": "16.19",
       "title": "Realizing both alternatives",
-      "page": 354,
-      "listing_page": 355,
+      "page": 350,
+      "listing_page": 351,
       "declarations": {
         "gate_readings": {
           "kind": "theorem",
@@ -23647,8 +23946,8 @@
     {
       "number": "16.20",
       "title": "Exercise. Refuting semantic entailment",
-      "page": 355,
-      "listing_page": 355,
+      "page": 351,
+      "listing_page": 351,
       "declarations": {
         "blocks_proof": {
           "kind": "theorem",
@@ -23669,8 +23968,8 @@
     {
       "number": "16.21",
       "title": "An independence result with its exact base",
-      "page": 356,
-      "listing_page": 356,
+      "page": 352,
+      "listing_page": 352,
       "declarations": {
         "core_independence": {
           "kind": "theorem",
@@ -23693,8 +23992,8 @@
     {
       "number": "16.22",
       "title": "Exercise. What pairing changes",
-      "page": 356,
-      "listing_page": 357,
+      "page": 352,
+      "listing_page": 353,
       "declarations": {
         "pairs_give_edge": {
           "kind": "theorem",
@@ -23724,8 +24023,8 @@
     {
       "number": "16.23",
       "title": "A small completeness result",
-      "page": 357,
-      "listing_page": 357,
+      "page": 353,
+      "listing_page": 353,
       "declarations": {
         "SmallFragment": {
           "kind": "def",
@@ -23744,8 +24043,8 @@
     {
       "number": "16.24",
       "title": "Reassembling the fixed sentences",
-      "page": 358,
-      "listing_page": 358,
+      "page": 354,
+      "listing_page": 354,
       "declarations": {
         "FixedPart": {
           "kind": "def",
@@ -23771,8 +24070,8 @@
     {
       "number": "16.25",
       "title": "Exercise. Joining two schemes to a theory",
-      "page": 359,
-      "listing_page": 359,
+      "page": 355,
+      "listing_page": 355,
       "declarations": {
         "SchemaPart": {
           "kind": "def",
@@ -23795,8 +24094,8 @@
     {
       "number": "16.26",
       "title": "One domain for all the instances",
-      "page": 360,
-      "listing_page": 360,
+      "page": 356,
+      "listing_page": 356,
       "declarations": {
         "combined_transfer": {
           "kind": "theorem",
@@ -23811,8 +24110,8 @@
     {
       "number": "16.26a",
       "title": "What does a closure test see?",
-      "page": 360,
-      "listing_page": 361,
+      "page": 356,
+      "listing_page": 357,
       "declarations": {
         "agrees_write": {
           "kind": "theorem",
@@ -23825,8 +24124,8 @@
     {
       "number": "16.26b",
       "title": "Equality before evaluating a cut",
-      "page": 361,
-      "listing_page": 361,
+      "page": 357,
+      "listing_page": 357,
       "declarations": {
         "cutFromTable": {
           "kind": "def",
@@ -23844,8 +24143,8 @@
     {
       "number": "16.26c",
       "title": "Exercise. Does a chosen witness remember unused parameters?",
-      "page": 362,
-      "listing_page": 362,
+      "page": 358,
+      "listing_page": 358,
       "declarations": {
         "outputFromTable": {
           "kind": "def",
@@ -23866,8 +24165,8 @@
     {
       "number": "16.26d",
       "title": "One row of the closure requirements",
-      "page": 363,
-      "listing_page": 363,
+      "page": 359,
+      "listing_page": 359,
       "declarations": {
         "ClosureRow": {
           "kind": "abbrev",
@@ -23894,8 +24193,8 @@
     {
       "number": "16.26e",
       "title": "Exercise. Recover every parameter assignment",
-      "page": 364,
-      "listing_page": 364,
+      "page": 360,
+      "listing_page": 360,
       "declarations": {
         "rows_closed": {
           "kind": "theorem",
@@ -23910,8 +24209,8 @@
     {
       "number": "16.26f",
       "title": "A countable family of obligations",
-      "page": 365,
-      "listing_page": 365,
+      "page": 361,
+      "listing_page": 361,
       "declarations": {
         "closureAt": {
           "kind": "def",
@@ -23934,8 +24233,8 @@
     {
       "number": "16.26g",
       "title": "Where does the whole list enter?",
-      "page": 366,
-      "listing_page": 366,
+      "page": 362,
+      "listing_page": 362,
       "declarations": {
         "power_child_local": {
           "kind": "theorem",
@@ -23946,8 +24245,8 @@
     {
       "number": "16.26h",
       "title": "A negative test still reads only finitely many entries",
-      "page": 366,
-      "listing_page": 367,
+      "page": 362,
+      "listing_page": 363,
       "declarations": {
         "miss_prefix": {
           "kind": "theorem",
@@ -23960,8 +24259,8 @@
     {
       "number": "16.26i",
       "title": "Which indices determine a search slot?",
-      "page": 367,
-      "listing_page": 367,
+      "page": 363,
+      "listing_page": 363,
       "declarations": {
         "eligible": {
           "kind": "def",
@@ -23978,8 +24277,8 @@
     {
       "number": "16.26j",
       "title": "Exercise. Moving a block farther out",
-      "page": 368,
-      "listing_page": 369,
+      "page": 364,
+      "listing_page": 365,
       "declarations": {
         "delayBlock": {
           "kind": "def",
@@ -24006,8 +24305,8 @@
     {
       "number": "16.26k",
       "title": "No uniform prefix for the search table",
-      "page": 370,
-      "listing_page": 370,
+      "page": 366,
+      "listing_page": 366,
       "declarations": {
         "delayed_search": {
           "kind": "theorem",
@@ -24022,8 +24321,8 @@
     {
       "number": "16.26l",
       "title": "Exercise. A detectable change in the power name",
-      "page": 370,
-      "listing_page": 371,
+      "page": 366,
+      "listing_page": 367,
       "declarations": {
         "delayed_power": {
           "kind": "theorem",
@@ -24038,8 +24337,8 @@
     {
       "number": "16.26m",
       "title": "The power value forgets the order",
-      "page": 371,
-      "listing_page": 371,
+      "page": 367,
+      "listing_page": 367,
       "declarations": {
         "power_order_invariant": {
           "kind": "theorem",
@@ -24054,8 +24353,8 @@
     {
       "number": "16.26n",
       "title": "What the search returns for a single block",
-      "page": 372,
-      "listing_page": 372,
+      "page": 368,
+      "listing_page": 368,
       "declarations": {
         "select_one": {
           "kind": "theorem",
@@ -24070,8 +24369,8 @@
     {
       "number": "16.26o",
       "title": "Exercise. Swapping two late entries",
-      "page": 373,
-      "listing_page": 374,
+      "page": 369,
+      "listing_page": 370,
       "declarations": {
         "swapB": {
           "kind": "def",
@@ -24102,8 +24401,8 @@
     {
       "number": "16.26p",
       "title": "The prefix cannot contain a hit",
-      "page": 375,
-      "listing_page": 375,
+      "page": 371,
+      "listing_page": 371,
       "declarations": {
         "late_first": {
           "kind": "theorem",
@@ -24118,8 +24417,8 @@
     {
       "number": "16.26q",
       "title": "One common filter, different search values",
-      "page": 376,
-      "listing_page": 377,
+      "page": 372,
+      "listing_page": 373,
       "declarations": {
         "late_search_diff": {
           "kind": "theorem",
@@ -24134,8 +24433,8 @@
     {
       "number": "16.26r",
       "title": "Which blocks require a choice?",
-      "page": 378,
-      "listing_page": 379,
+      "page": 374,
+      "listing_page": 375,
       "declarations": {
         "branchesAt": {
           "kind": "def",
@@ -24164,8 +24463,8 @@
     {
       "number": "16.26s",
       "title": "Exercise. Insert an old entry at a new position",
-      "page": 380,
-      "listing_page": 380,
+      "page": 376,
+      "listing_page": 376,
       "declarations": {
         "repeatAt": {
           "kind": "def",
@@ -24183,8 +24482,8 @@
     {
       "number": "16.26t",
       "title": "Every missed member can be made visible",
-      "page": 380,
-      "listing_page": 380,
+      "page": 376,
+      "listing_page": 376,
       "declarations": {
         "reveal_member": {
           "kind": "theorem",
@@ -24199,8 +24498,8 @@
     {
       "number": "16.26u",
       "title": "An exact criterion for a stable prefix",
-      "page": 381,
-      "listing_page": 382,
+      "page": 377,
+      "listing_page": 378,
       "declarations": {
         "stableAt": {
           "kind": "def",
@@ -24219,8 +24518,8 @@
     {
       "number": "16.26v",
       "title": "Finite control without counting singletons",
-      "page": 383,
-      "listing_page": 384,
+      "page": 379,
+      "listing_page": 380,
       "declarations": {
         "finite_choices": {
           "kind": "theorem",
@@ -24235,8 +24534,8 @@
     {
       "number": "16.26w",
       "title": "When does some finite prefix suffice?",
-      "page": 385,
-      "listing_page": 385,
+      "page": 381,
+      "listing_page": 381,
       "declarations": {
         "stable_some_iff": {
           "kind": "theorem",
@@ -24251,8 +24550,8 @@
     {
       "number": "16.26x",
       "title": "Exercise. The missing hypothesis",
-      "page": 386,
-      "listing_page": 386,
+      "page": 382,
+      "listing_page": 382,
       "declarations": {
         "overlap_first_range": {
           "kind": "theorem",
@@ -24267,8 +24566,8 @@
     {
       "number": "16.27",
       "title": "The exact relative consistency implication",
-      "page": 386,
-      "listing_page": 387,
+      "page": 382,
+      "listing_page": 383,
       "declarations": {
         "SuppliesConstruction": {
           "kind": "def",
@@ -24291,8 +24590,8 @@
     {
       "number": "16.28",
       "title": "A second route to simultaneous truth",
-      "page": 387,
-      "listing_page": 387,
+      "page": 383,
+      "listing_page": 383,
       "declarations": {
         "full_preparation": {
           "kind": "theorem",
@@ -24315,8 +24614,8 @@
     {
       "number": "16.29",
       "title": "Exercise. Which subsets are visible?",
-      "page": 388,
-      "listing_page": 388,
+      "page": 384,
+      "listing_page": 384,
       "declarations": {
         "ambient_domain": {
           "kind": "theorem",
@@ -24338,8 +24637,8 @@
     {
       "number": "16.30",
       "title": "Choosing in the ambient universe",
-      "page": 388,
-      "listing_page": 389,
+      "page": 384,
+      "listing_page": 385,
       "declarations": {
         "ambient_choice": {
           "kind": "theorem",
@@ -24354,8 +24653,8 @@
     {
       "number": "16.31",
       "title": "The fixed sentences without a roster",
-      "page": 389,
-      "listing_page": 389,
+      "page": 385,
+      "listing_page": 385,
       "declarations": {
         "ambient_fixed": {
           "kind": "theorem",
@@ -24370,8 +24669,8 @@
     {
       "number": "16.32",
       "title": "A consistency calculation inside Lean",
-      "page": 390,
-      "listing_page": 390,
+      "page": 386,
+      "listing_page": 386,
       "declarations": {
         "ambient_transfer": {
           "kind": "theorem",
@@ -24402,8 +24701,8 @@
     {
       "number": "16.33",
       "title": "Exercise. No countable dense list",
-      "page": 391,
-      "listing_page": 391,
+      "page": 387,
+      "listing_page": 387,
       "declarations": {
         "branch_atoms": {
           "kind": "theorem",
@@ -24426,8 +24725,8 @@
     {
       "number": "16.34",
       "title": "Exercise. Why all names cannot be listed",
-      "page": 392,
-      "listing_page": 392,
+      "page": 388,
+      "listing_page": 388,
       "declarations": {
         "misses_value": {
           "kind": "theorem",
@@ -24450,8 +24749,8 @@
     {
       "number": "16.35",
       "title": "What a prefix has already selected",
-      "page": 392,
-      "listing_page": 393,
+      "page": 388,
+      "listing_page": 389,
       "declarations": {
         "HitBefore": {
           "kind": "def",
@@ -24486,8 +24785,8 @@
     {
       "number": "16.36",
       "title": "Insert finitely many probes",
-      "page": 393,
-      "listing_page": 393,
+      "page": 389,
+      "listing_page": 389,
       "declarations": {
         "insertProbes": {
           "kind": "def",
@@ -24505,8 +24804,8 @@
     {
       "number": "16.37",
       "title": "A finite way to exclude a value",
-      "page": 394,
-      "listing_page": 394,
+      "page": 390,
+      "listing_page": 390,
       "declarations": {
         "CanAvoid": {
           "kind": "def",
@@ -24527,8 +24826,8 @@
     {
       "number": "16.38",
       "title": "Recover the probes from an omission",
-      "page": 394,
-      "listing_page": 395,
+      "page": 390,
+      "listing_page": 391,
       "declarations": {
         "omission_certificate": {
           "kind": "theorem",
@@ -24543,8 +24842,8 @@
     {
       "number": "16.39",
       "title": "An omission criterion for the search name",
-      "page": 395,
-      "listing_page": 395,
+      "page": 391,
+      "listing_page": 391,
       "declarations": {
         "search_omit_iff": {
           "kind": "theorem",
@@ -24559,8 +24858,8 @@
     {
       "number": "16.40",
       "title": "Exercise. When every continuation includes a value",
-      "page": 396,
-      "listing_page": 396,
+      "page": 392,
+      "listing_page": 392,
       "declarations": {
         "search_unavoidable_iff": {
           "kind": "theorem",
@@ -24583,8 +24882,8 @@
     {
       "number": "16.41",
       "title": "Infinitely many blocks with a common member",
-      "page": 396,
-      "listing_page": 397,
+      "page": 392,
+      "listing_page": 393,
       "declarations": {
         "companionPairs": {
           "kind": "def",
@@ -24614,8 +24913,8 @@
     {
       "number": "16.42",
       "title": "Exercise. Zero is selected without a singleton block",
-      "page": 397,
-      "listing_page": 397,
+      "page": 393,
+      "listing_page": 393,
       "declarations": {
         "zero_first_hit_of_companions": {
           "kind": "theorem",
@@ -24630,8 +24929,8 @@
     {
       "number": "16.43",
       "title": "Which values can appear?",
-      "page": 398,
-      "listing_page": 398,
+      "page": 394,
+      "listing_page": 394,
       "declarations": {
         "UnhitMember": {
           "kind": "def",
@@ -24653,8 +24952,8 @@
     {
       "number": "16.44",
       "title": "The two tests for a changing value",
-      "page": 399,
-      "listing_page": 400,
+      "page": 395,
+      "listing_page": 396,
       "declarations": {
         "search_member_is_listed": {
           "kind": "theorem",
@@ -24677,8 +24976,8 @@
     {
       "number": "16.45",
       "title": "Finite companion families",
-      "page": 401,
-      "listing_page": 401,
+      "page": 397,
+      "listing_page": 397,
       "declarations": {
         "finiteCompanionPairs": {
           "kind": "def",
@@ -24700,8 +24999,8 @@
     {
       "number": "16.46",
       "title": "Exercise. Changing the shared value with a finite family",
-      "page": 402,
-      "listing_page": 402,
+      "page": 398,
+      "listing_page": 398,
       "declarations": {
         "finite_companions_unstable": {
           "kind": "theorem",
@@ -24716,8 +25015,8 @@
     {
       "number": "16.47",
       "title": "Exercise. One missing companion",
-      "page": 403,
-      "listing_page": 403,
+      "page": 399,
+      "listing_page": 399,
       "declarations": {
         "missing_companion_first_hit": {
           "kind": "theorem",
@@ -24732,8 +25031,8 @@
     {
       "number": "16.48",
       "title": "Inheriting an unavoidable value",
-      "page": 403,
-      "listing_page": 403,
+      "page": 399,
+      "listing_page": 399,
       "declarations": {
         "restrict_avoidance": {
           "kind": "theorem",
@@ -24755,8 +25054,8 @@
     {
       "number": "16.49",
       "title": "The family of all distinct pairs",
-      "page": 404,
-      "listing_page": 404,
+      "page": 400,
+      "listing_page": 400,
       "declarations": {
         "distinctIndexPairs": {
           "kind": "def",
@@ -24779,8 +25078,8 @@
     {
       "number": "16.50",
       "title": "Exercise. Stable search with infinitely many branching blocks",
-      "page": 405,
-      "listing_page": 406,
+      "page": 401,
+      "listing_page": 402,
       "declarations": {
         "stable_distinct_pairs": {
           "kind": "theorem",
@@ -24795,8 +25094,8 @@
     {
       "number": "16.51",
       "title": "Countably branching presentations",
-      "page": 407,
-      "listing_page": 407,
+      "page": 403,
+      "listing_page": 403,
       "declarations": {
         "CountablyBranching": {
           "kind": "inductive",
@@ -24827,8 +25126,8 @@
     {
       "number": "16.52",
       "title": "Countably many paths for a union",
-      "page": 408,
-      "listing_page": 408,
+      "page": 404,
+      "listing_page": 404,
       "declarations": {
         "union_countably_branching": {
           "kind": "theorem",
@@ -24843,8 +25142,8 @@
     {
       "number": "16.53",
       "title": "A collector with explicit slot types",
-      "page": 408,
-      "listing_page": 408,
+      "page": 404,
+      "listing_page": 404,
       "declarations": {
         "indexedOrdinal": {
           "kind": "def",
@@ -24871,8 +25170,8 @@
     {
       "number": "16.53a",
       "title": "Recognizing the evaluated ordinal collector",
-      "page": 409,
-      "listing_page": 409,
+      "page": 405,
+      "listing_page": 405,
       "declarations": {
         "indexedOrdinal_value": {
           "kind": "theorem",
@@ -24895,8 +25194,8 @@
     {
       "number": "16.54",
       "title": "A queue of local construction requests",
-      "page": 410,
-      "listing_page": 411,
+      "page": 406,
+      "listing_page": 407,
       "declarations": {
         "PresentedName": {
           "kind": "abbrev",
@@ -24951,8 +25250,8 @@
     {
       "number": "16.55",
       "title": "All finite stages in one list",
-      "page": 412,
-      "listing_page": 412,
+      "page": 408,
+      "listing_page": 408,
       "declarations": {
         "localStage_lifts": {
           "kind": "theorem",
@@ -24983,8 +25282,8 @@
     {
       "number": "16.55a",
       "title": "Closing the roster under the local requests",
-      "page": 413,
-      "listing_page": 413,
+      "page": 409,
+      "listing_page": 409,
       "declarations": {
         "localRoster_closed": {
           "kind": "theorem",
@@ -24999,8 +25298,8 @@
     {
       "number": "16.56",
       "title": "Exercise. Three forced sentences on the constructed list",
-      "page": 414,
-      "listing_page": 415,
+      "page": 410,
+      "listing_page": 411,
       "declarations": {
         "localRoster_forces": {
           "kind": "theorem",
@@ -25023,8 +25322,8 @@
     {
       "number": "16.57",
       "title": "Count the slots of a cut and a power name",
-      "page": 416,
-      "listing_page": 416,
+      "page": 412,
+      "listing_page": 412,
       "declarations": {
         "cut_countably_branching": {
           "kind": "theorem",
@@ -25047,8 +25346,8 @@
     {
       "number": "16.58",
       "title": "Count the names used as children",
-      "page": 416,
-      "listing_page": 417,
+      "page": 412,
+      "listing_page": 413,
       "declarations": {
         "search_countably_branching": {
           "kind": "theorem",
@@ -25071,8 +25370,8 @@
     {
       "number": "16.59",
       "title": "Requests evaluated on the initial roster",
-      "page": 417,
-      "listing_page": 417,
+      "page": 413,
+      "listing_page": 413,
       "declarations": {
         "InitialRosterRequest": {
           "kind": "abbrev",
@@ -25107,8 +25406,8 @@
     {
       "number": "16.60",
       "title": "A countable extension for the initial requests",
-      "page": 418,
-      "listing_page": 419,
+      "page": 414,
+      "listing_page": 415,
       "declarations": {
         "initial_roster_extension": {
           "kind": "theorem",
@@ -25123,8 +25422,8 @@
     {
       "number": "16.61",
       "title": "Exercise. A single slot can hide an uncountable node",
-      "page": 420,
-      "listing_page": 420,
+      "page": 416,
+      "listing_page": 416,
       "declarations": {
         "repeatedLeaf": {
           "kind": "def",
@@ -25151,8 +25450,8 @@
     {
       "number": "16.62",
       "title": "Exercise. An enlarged domain can change a cut",
-      "page": 421,
-      "listing_page": 422,
+      "page": 417,
+      "listing_page": 418,
       "declarations": {
         "cut_changes_on_domain_extension": {
           "kind": "theorem",
@@ -25167,8 +25466,8 @@
     {
       "number": "16.63",
       "title": "Reading quantifiers with a sign",
-      "page": 423,
-      "listing_page": 423,
+      "page": 419,
+      "listing_page": 419,
       "declarations": {
         "DomainSign": {
           "kind": "def",
@@ -25187,8 +25486,8 @@
     {
       "number": "16.64",
       "title": "Forcing along domain inclusion",
-      "page": 424,
-      "listing_page": 424,
+      "page": 420,
+      "listing_page": 420,
       "declarations": {
         "forcing_domain_sign": {
           "kind": "theorem",
@@ -25199,8 +25498,8 @@
     {
       "number": "16.65",
       "title": "Quantifier-free cuts agree as trees",
-      "page": 424,
-      "listing_page": 425,
+      "page": 420,
+      "listing_page": 421,
       "declarations": {
         "forces_without_quantifiers": {
           "kind": "theorem",
@@ -25221,8 +25520,8 @@
     {
       "number": "16.66",
       "title": "Directional inclusion of evaluated cuts",
-      "page": 425,
-      "listing_page": 425,
+      "page": 421,
+      "listing_page": 421,
       "declarations": {
         "cut_value_subset_of_tables": {
           "kind": "theorem",
@@ -25245,8 +25544,8 @@
     {
       "number": "16.67",
       "title": "Exercise. An atomic output test still needs a witness domain",
-      "page": 426,
-      "listing_page": 427,
+      "page": 422,
+      "listing_page": 423,
       "declarations": {
         "output_can_change_for_atomic_test": {
           "kind": "theorem",
@@ -25261,8 +25560,8 @@
     {
       "number": "16.68",
       "title": "Iterating the roster extension",
-      "page": 428,
-      "listing_page": 428,
+      "page": 424,
+      "listing_page": 424,
       "declarations": {
         "enlargePresentedRoster": {
           "kind": "def",
@@ -25309,8 +25608,8 @@
     {
       "number": "16.69",
       "title": "A common round for finitely many parameters",
-      "page": 429,
-      "listing_page": 429,
+      "page": 425,
+      "listing_page": 425,
       "declarations": {
         "limitRoster": {
           "kind": "def",
@@ -25341,8 +25640,8 @@
     {
       "number": "16.70",
       "title": "Closing the final roster under its quantifier-free cuts",
-      "page": 430,
-      "listing_page": 430,
+      "page": 426,
+      "listing_page": 426,
       "declarations": {
         "limit_roster_quantifier_free_cut": {
           "kind": "theorem",
@@ -25357,8 +25656,8 @@
     {
       "number": "16.71",
       "title": "Exercise. Local closure at the same limit",
-      "page": 430,
-      "listing_page": 431,
+      "page": 426,
+      "listing_page": 427,
       "declarations": {
         "limit_roster_local_closure": {
           "kind": "theorem",
@@ -25373,8 +25672,8 @@
     {
       "number": "16.72",
       "title": "Witness reflection for quantified cuts",
-      "page": 431,
-      "listing_page": 431,
+      "page": 427,
+      "listing_page": 427,
       "declarations": {
         "DirectWitnessReflection": {
           "kind": "def",
@@ -25393,8 +25692,8 @@
     {
       "number": "16.73",
       "title": "The exact reflection criterion",
-      "page": 432,
-      "listing_page": 433,
+      "page": 428,
+      "listing_page": 429,
       "declarations": {
         "dense_reflection_iff_forcing_agrees": {
           "kind": "theorem",
@@ -25407,8 +25706,8 @@
     {
       "number": "16.74",
       "title": "Compare the tables of quantified cuts",
-      "page": 434,
-      "listing_page": 434,
+      "page": 430,
+      "listing_page": 430,
       "declarations": {
         "cut_eq_of_dense_reflection": {
           "kind": "theorem",
@@ -25430,8 +25729,8 @@
     {
       "number": "16.75",
       "title": "A fixed ambient domain for requests",
-      "page": 435,
-      "listing_page": 436,
+      "page": 431,
+      "listing_page": 432,
       "declarations": {
         "branchingAmbient": {
           "kind": "def",
@@ -25478,8 +25777,8 @@
     {
       "number": "16.76",
       "title": "Close each round after filling its requests",
-      "page": 437,
-      "listing_page": 438,
+      "page": 433,
+      "listing_page": 434,
       "declarations": {
         "ambient_request_mem": {
           "kind": "theorem",
@@ -25542,8 +25841,8 @@
     {
       "number": "16.77",
       "title": "Put the relevant parameters in one round",
-      "page": 439,
-      "listing_page": 439,
+      "page": 435,
+      "listing_page": 435,
       "declarations": {
         "reflected_assignment_at": {
           "kind": "theorem",
@@ -25558,8 +25857,8 @@
     {
       "number": "16.78",
       "title": "Direct reflection at the final range",
-      "page": 440,
-      "listing_page": 440,
+      "page": 436,
+      "listing_page": 436,
       "declarations": {
         "reflected_roster_direct": {
           "kind": "theorem",
@@ -25574,8 +25873,8 @@
     {
       "number": "16.79",
       "title": "Exercise. Local closure of the reflected roster",
-      "page": 441,
-      "listing_page": 441,
+      "page": 437,
+      "listing_page": 437,
       "declarations": {
         "reflected_roster_locally_closed": {
           "kind": "theorem",
@@ -25590,8 +25889,8 @@
     {
       "number": "16.80",
       "title": "Closing the same roster under quantified cuts",
-      "page": 442,
-      "listing_page": 442,
+      "page": 438,
+      "listing_page": 438,
       "declarations": {
         "reflected_roster_cut_closed": {
           "kind": "theorem",
@@ -25606,8 +25905,8 @@
     {
       "number": "16.81",
       "title": "Carry an output position into the ambient domain",
-      "page": 442,
-      "listing_page": 443,
+      "page": 438,
+      "listing_page": 439,
       "declarations": {
         "outputPositionInAmbient": {
           "kind": "def",
@@ -25626,8 +25925,8 @@
     {
       "number": "16.82",
       "title": "Recover the chosen ambient name through child closure",
-      "page": 443,
-      "listing_page": 443,
+      "page": 439,
+      "listing_page": 439,
       "declarations": {
         "selected_ambient_output": {
           "kind": "theorem",
@@ -25642,8 +25941,8 @@
     {
       "number": "16.83",
       "title": "Exercise. Read both directions of the ambient image",
-      "page": 444,
-      "listing_page": 445,
+      "page": 440,
+      "listing_page": 441,
       "declarations": {
         "ambient_output_image": {
           "kind": "theorem",
@@ -25658,8 +25957,8 @@
     {
       "number": "16.84",
       "title": "Two constructions can give one image",
-      "page": 446,
-      "listing_page": 446,
+      "page": 442,
+      "listing_page": 442,
       "declarations": {
         "ambient_output_value_agrees": {
           "kind": "theorem",
@@ -25674,8 +25973,8 @@
     {
       "number": "16.85",
       "title": "Replacement from precomputed ambient outputs",
-      "page": 446,
-      "listing_page": 446,
+      "page": 442,
+      "listing_page": 442,
       "declarations": {
         "ContainsAmbientOutputs": {
           "kind": "def",
@@ -25696,8 +25995,8 @@
     {
       "number": "16.86",
       "title": "Schedule output requests before reflecting",
-      "page": 447,
-      "listing_page": 447,
+      "page": 443,
+      "listing_page": 443,
       "declarations": {
         "OutputRosterRequest": {
           "kind": "abbrev",
@@ -25724,8 +26023,8 @@
     {
       "number": "16.87",
       "title": "Alternate the two enlargements",
-      "page": 448,
-      "listing_page": 449,
+      "page": 444,
+      "listing_page": 445,
       "declarations": {
         "outputReflectedRound": {
           "kind": "def",
@@ -25780,8 +26079,8 @@
     {
       "number": "16.88",
       "title": "Find a common round for the free registers",
-      "page": 450,
-      "listing_page": 450,
+      "page": 446,
+      "listing_page": 446,
       "declarations": {
         "output_assignment_at": {
           "kind": "theorem",
@@ -25796,8 +26095,8 @@
     {
       "number": "16.89",
       "title": "Reflect at a successor and retain the witness",
-      "page": 451,
-      "listing_page": 451,
+      "page": 447,
+      "listing_page": 447,
       "declarations": {
         "output_reflected_subset": {
           "kind": "theorem",
@@ -25820,8 +26119,8 @@
     {
       "number": "16.90",
       "title": "Exercise. Take the exact output from the common round",
-      "page": 452,
-      "listing_page": 452,
+      "page": 448,
+      "listing_page": 448,
       "declarations": {
         "output_reflected_outputs": {
           "kind": "theorem",
@@ -25844,8 +26143,8 @@
     {
       "number": "16.91",
       "title": "Replacement on the constructed value domain",
-      "page": 453,
-      "listing_page": 453,
+      "page": 449,
+      "listing_page": 449,
       "declarations": {
         "output_reflected_replacement": {
           "kind": "theorem",
@@ -25860,8 +26159,8 @@
     {
       "number": "16.92",
       "title": "Keep quantified cuts while adding the output requests",
-      "page": 454,
-      "listing_page": 454,
+      "page": 450,
+      "listing_page": 450,
       "declarations": {
         "output_reflected_cuts": {
           "kind": "theorem",
@@ -25876,8 +26175,8 @@
     {
       "number": "16.93",
       "title": "Force both schemes on the same roster",
-      "page": 454,
-      "listing_page": 455,
+      "page": 450,
+      "listing_page": 451,
       "declarations": {
         "output_reflected_forces_schemes": {
           "kind": "theorem",
@@ -25892,8 +26191,8 @@
     {
       "number": "16.94",
       "title": "The truth of a finite first-hit test is local",
-      "page": 455,
-      "listing_page": 455,
+      "page": 451,
+      "listing_page": 451,
       "declarations": {
         "eval_without_quantifiers": {
           "kind": "theorem",
@@ -25915,8 +26214,8 @@
     {
       "number": "16.95",
       "title": "Use uniform truth for the larger roster",
-      "page": 456,
-      "listing_page": 456,
+      "page": 452,
+      "listing_page": 452,
       "declarations": {
         "first_test_truth_in_earlier_list": {
           "kind": "theorem",
@@ -25930,8 +26229,8 @@
     {
       "number": "16.96",
       "title": "Exercise. Read the search over an earlier list",
-      "page": 457,
-      "listing_page": 457,
+      "page": 453,
+      "listing_page": 453,
       "declarations": {
         "earlier_search_value": {
           "kind": "theorem",
@@ -25946,8 +26245,8 @@
     {
       "number": "16.97",
       "title": "Where the earlier search tree is stored",
-      "page": 458,
-      "listing_page": 458,
+      "page": 454,
+      "listing_page": 454,
       "declarations": {
         "output_reflected_search_witness": {
           "kind": "theorem",
@@ -25962,8 +26261,8 @@
     {
       "number": "16.98",
       "title": "Choice in the value domain of the same roster",
-      "page": 458,
-      "listing_page": 459,
+      "page": 454,
+      "listing_page": 455,
       "declarations": {
         "output_reflected_choice": {
           "kind": "theorem",
@@ -25978,8 +26277,8 @@
     {
       "number": "16.99",
       "title": "Force the choice sentence over the same list",
-      "page": 459,
-      "listing_page": 459,
+      "page": 455,
+      "listing_page": 455,
       "declarations": {
         "output_reflected_forces_choice": {
           "kind": "theorem",
@@ -25994,8 +26293,8 @@
     {
       "number": "16.100",
       "title": "Keep the local operations in the combined roster",
-      "page": 460,
-      "listing_page": 460,
+      "page": 456,
+      "listing_page": 456,
       "declarations": {
         "output_reflected_local_names": {
           "kind": "theorem",
@@ -26010,8 +26309,8 @@
     {
       "number": "16.101",
       "title": "Pairing, Union, and Infinity at the same condition",
-      "page": 460,
-      "listing_page": 461,
+      "page": 456,
+      "listing_page": 457,
       "declarations": {
         "output_reflected_forces_local": {
           "kind": "theorem",
@@ -26026,8 +26325,8 @@
     {
       "number": "16.102",
       "title": "Collect the forced fragment",
-      "page": 461,
-      "listing_page": 461,
+      "page": 457,
+      "listing_page": 457,
       "declarations": {
         "RosterFixedPart": {
           "kind": "def",
@@ -26046,8 +26345,8 @@
     {
       "number": "16.103",
       "title": "Exercise. Read the fragment in one domain",
-      "page": 462,
-      "listing_page": 462,
+      "page": 458,
+      "listing_page": 458,
       "declarations": {
         "output_reflected_reading": {
           "kind": "theorem",
@@ -26070,8 +26369,8 @@
     {
       "number": "16.104",
       "title": "What an earlier power name actually enumerates",
-      "page": 462,
-      "listing_page": 463,
+      "page": 458,
+      "listing_page": 459,
       "declarations": {
         "earlier_trim_value": {
           "kind": "theorem",
@@ -26094,8 +26393,8 @@
     {
       "number": "16.105",
       "title": "An exact coverage criterion for the earlier power name",
-      "page": 463,
-      "listing_page": 463,
+      "page": 459,
+      "listing_page": 459,
       "declarations": {
         "earlier_power_criterion": {
           "kind": "theorem",
@@ -26110,8 +26409,8 @@
     {
       "number": "16.106",
       "title": "Exercise. Naming the elements can miss a subset",
-      "page": 464,
-      "listing_page": 465,
+      "page": 460,
+      "listing_page": 461,
       "declarations": {
         "finite_ordinal_trim_gap": {
           "kind": "theorem",
@@ -26125,8 +26424,8 @@
     {
       "number": "16.107",
       "title": "Build finite sets by insertion",
-      "page": 466,
-      "listing_page": 466,
+      "page": 462,
+      "listing_page": 462,
       "declarations": {
         "insertionName": {
           "kind": "def",
@@ -26153,8 +26452,8 @@
     {
       "number": "16.108",
       "title": "Admit every finite collection of admitted elements",
-      "page": 466,
-      "listing_page": 467,
+      "page": 462,
+      "listing_page": 463,
       "declarations": {
         "finite_collection_admitted": {
           "kind": "theorem",
@@ -26169,8 +26468,8 @@
     {
       "number": "16.109",
       "title": "The ambient powerset of a finite input is finite",
-      "page": 467,
-      "listing_page": 467,
+      "page": 463,
+      "listing_page": 463,
       "declarations": {
         "finite_ambient_powerset": {
           "kind": "theorem",
@@ -26185,8 +26484,8 @@
     {
       "number": "16.110",
       "title": "A full power witness for each finite admitted input",
-      "page": 468,
-      "listing_page": 468,
+      "page": 464,
+      "listing_page": 464,
       "declarations": {
         "output_reflected_finite_power": {
           "kind": "theorem",
@@ -26201,8 +26500,8 @@
     {
       "number": "16.111",
       "title": "Form the relative powerset outside the domain",
-      "page": 469,
-      "listing_page": 469,
+      "page": 465,
+      "listing_page": 465,
       "declarations": {
         "relativePower": {
           "kind": "def",
@@ -26222,8 +26521,8 @@
     {
       "number": "16.112",
       "title": "Exact condition for an internal power witness",
-      "page": 470,
-      "listing_page": 470,
+      "page": 466,
+      "listing_page": 466,
       "declarations": {
         "power_witness_eq_relative": {
           "kind": "theorem",
@@ -26244,8 +26543,8 @@
     {
       "number": "16.113",
       "title": "When a larger domain preserves the same answer",
-      "page": 471,
-      "listing_page": 471,
+      "page": 466,
+      "listing_page": 467,
       "declarations": {
         "relative_power_mono": {
           "kind": "theorem",
@@ -26266,8 +26565,8 @@
     {
       "number": "16.114",
       "title": "Exercise. Every subset is present, yet the witness is missing",
-      "page": 472,
-      "listing_page": 472,
+      "page": 467,
+      "listing_page": 467,
       "declarations": {
         "transitive_subset_domain_without_power": {
           "kind": "theorem",
@@ -26288,8 +26587,8 @@
     {
       "number": "16.115",
       "title": "Encode a branch as a subset of an inductive input",
-      "page": 473,
-      "listing_page": 473,
+      "page": 468,
+      "listing_page": 468,
       "declarations": {
         "branchSubset": {
           "kind": "def",
@@ -26323,8 +26622,8 @@
     {
       "number": "16.116",
       "title": "A countable roster cannot contain the ambient powerset here",
-      "page": 474,
-      "listing_page": 475,
+      "page": 469,
+      "listing_page": 470,
       "declarations": {
         "ambient_power_outside_countable_domain": {
           "kind": "theorem",
@@ -26355,8 +26654,8 @@
     {
       "number": "16.117",
       "title": "A power witness bounds the stages of all its subsets",
-      "page": 476,
-      "listing_page": 476,
+      "page": 471,
+      "listing_page": 471,
       "declarations": {
         "roster_power_witness_bounds_subsets": {
           "kind": "theorem",
@@ -26371,8 +26670,8 @@
     {
       "number": "16.118",
       "title": "A separate diagonal subset for each round",
-      "page": 477,
-      "listing_page": 477,
+      "page": 471,
+      "listing_page": 471,
       "declarations": {
         "diagonalSubset": {
           "kind": "def",
@@ -26407,8 +26706,8 @@
     {
       "number": "16.119",
       "title": "Exercise. Turn recurring new subsets into an obstruction",
-      "page": 478,
-      "listing_page": 478,
+      "page": 472,
+      "listing_page": 472,
       "declarations": {
         "no_roster_power_witness_of_round_diagonals": {
           "kind": "theorem",
@@ -26423,8 +26722,8 @@
     {
       "number": "16.120",
       "title": "A greatest input cannot have an internal power witness",
-      "page": 479,
-      "listing_page": 479,
+      "page": 472,
+      "listing_page": 472,
       "declarations": {
         "no_power_at_greatest_input": {
           "kind": "theorem",
@@ -26438,8 +26737,8 @@
     {
       "number": "16.121",
       "title": "For comparable objects, the successor is the power witness",
-      "page": 480,
-      "listing_page": 481,
+      "page": 473,
+      "listing_page": 474,
       "declarations": {
         "subset_iff_mem_successor_of_comparable": {
           "kind": "theorem",
@@ -26460,8 +26759,8 @@
     {
       "number": "16.122",
       "title": "The finite successors above the first infinite ordinal",
-      "page": 482,
-      "listing_page": 482,
+      "page": 475,
+      "listing_page": 475,
       "declarations": {
         "collectedOmega": {
           "kind": "def",
@@ -26504,8 +26803,8 @@
     {
       "number": "16.123",
       "title": "The domain remains countable, transitive and comparable",
-      "page": 483,
-      "listing_page": 484,
+      "page": 476,
+      "listing_page": 477,
       "declarations": {
         "ordinalSuccessorDomain": {
           "kind": "def",
@@ -26547,8 +26846,8 @@
     {
       "number": "16.124",
       "title": "Power and Infinity on one countable domain",
-      "page": 485,
-      "listing_page": 485,
+      "page": 478,
+      "listing_page": 478,
       "declarations": {
         "ordinal_successor_domain_closed": {
           "kind": "theorem",
@@ -26576,8 +26875,8 @@
     {
       "number": "16.125",
       "title": "Exercise. Stop at the same inductive input",
-      "page": 486,
-      "listing_page": 486,
+      "page": 479,
+      "listing_page": 479,
       "declarations": {
         "stopped_ordinal_domain_reads": {
           "kind": "theorem",
@@ -26592,8 +26891,8 @@
     {
       "number": "16.126",
       "title": "The two sentences do not give Pairing",
-      "page": 487,
-      "listing_page": 487,
+      "page": 480,
+      "listing_page": 480,
       "declarations": {
         "ordinal_successor_domain_no_pairs": {
           "kind": "theorem",
@@ -26607,8 +26906,8 @@
     {
       "number": "16.127",
       "title": "The same successor fails in the combined forcing roster",
-      "page": 488,
-      "listing_page": 489,
+      "page": 481,
+      "listing_page": 482,
       "declarations": {
         "combined_roster_successor_misses_subset": {
           "kind": "theorem",
@@ -26623,8 +26922,8 @@
     {
       "number": "16.128",
       "title": "A stored power name for a selected round",
-      "page": 490,
-      "listing_page": 490,
+      "page": 483,
+      "listing_page": 483,
       "declarations": {
         "output_round_admits_earlier_power": {
           "kind": "theorem",
@@ -26639,8 +26938,8 @@
     {
       "number": "16.129",
       "title": "A uniform round bound is sufficient",
-      "page": 491,
-      "listing_page": 491,
+      "page": 484,
+      "listing_page": 484,
       "declarations": {
         "roster_power_witness_of_round_bound": {
           "kind": "theorem",
@@ -26655,8 +26954,8 @@
     {
       "number": "16.130",
       "title": "Exercise. Read failure one round at a time",
-      "page": 492,
-      "listing_page": 493,
+      "page": 484,
+      "listing_page": 485,
       "declarations": {
         "roster_power_at_iff_round_bound": {
           "kind": "theorem",
@@ -26679,8 +26978,8 @@
     {
       "number": "16.131",
       "title": "A criterion for forcing the power sentence",
-      "page": 494,
-      "listing_page": 494,
+      "page": 485,
+      "listing_page": 485,
       "declarations": {
         "forces_power_iff_roster_round_bounds": {
           "kind": "theorem",
@@ -26695,8 +26994,8 @@
     {
       "number": "16.132",
       "title": "Approximate the relative powerset by admitted values",
-      "page": 495,
-      "listing_page": 496,
+      "page": 486,
+      "listing_page": 487,
       "declarations": {
         "roster_power_approximations": {
           "kind": "theorem",
@@ -26711,8 +27010,8 @@
     {
       "number": "16.133",
       "title": "Recover the exact relative powerset outside the domain",
-      "page": 497,
-      "listing_page": 497,
+      "page": 488,
+      "listing_page": 488,
       "declarations": {
         "relative_power_eq_sUnion_of_cover": {
           "kind": "theorem",
@@ -26727,8 +27026,8 @@
     {
       "number": "16.134",
       "title": "An admitted collection is sufficient",
-      "page": 498,
-      "listing_page": 499,
+      "page": 489,
+      "listing_page": 490,
       "declarations": {
         "internal_union_eq_sUnion": {
           "kind": "theorem",
@@ -26750,8 +27049,8 @@
     {
       "number": "16.135",
       "title": "Exercise. Missing a subset and missing a collection",
-      "page": 500,
-      "listing_page": 500,
+      "page": 491,
+      "listing_page": 491,
       "declarations": {
         "no_admitted_range_of_approximations_without_power": {
           "kind": "theorem",
@@ -26762,6 +27061,227 @@
           ]
         },
         "arbitrarily_late_approximation_escapes": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.136",
+      "title": "Replacement collects a uniformly defined sequence",
+      "page": 492,
+      "listing_page": 492,
+      "declarations": {
+        "replacement_collects_ordinal_sequence": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.137",
+      "title": "A uniform internal definition supplies a power witness",
+      "page": 493,
+      "listing_page": 493,
+      "declarations": {
+        "power_witness_of_definable_ordinal_cover": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.138",
+      "title": "Exercise. Read the constant approximation",
+      "page": 494,
+      "listing_page": 494,
+      "declarations": {
+        "constant_ordinal_sequence_formula": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "internal_power_iff_definable_ordinal_cover": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.139",
+      "title": "Compare the definition criterion with the round criterion",
+      "page": 495,
+      "listing_page": 495,
+      "declarations": {
+        "roster_round_bound_iff_definable_cover": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.140",
+      "title": "Name a diagonal at an accepted label",
+      "page": 496,
+      "listing_page": 496,
+      "declarations": {
+        "diagonalPresented": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "diagonal_presented_value": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.141",
+      "title": "Adjoin the next diagonal and keep the old round",
+      "page": 497,
+      "listing_page": 497,
+      "declarations": {
+        "diagonalExtensionSeeds": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "diagonalExtensionRound": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "diagonalRoundNames": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "diagonal_extension_step": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "diagonal_round_mono": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.142",
+      "title": "The union roster has the local closures",
+      "page": 498,
+      "listing_page": 498,
+      "declarations": {
+        "diagonalExtensionNames": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "mem_diagonal_extension_names": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "diagonal_extension_local_closure": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "diagonal_extension_countable_values": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.143",
+      "title": "The collector lacks a power witness in this extension",
+      "page": 499,
+      "listing_page": 499,
+      "declarations": {
+        "diagonal_extension_no_collector_power": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.144",
+      "title": "Exercise. Pairing, Union, and Infinity do not supply Power",
+      "page": 500,
+      "listing_page": 500,
+      "declarations": {
+        "diagonal_extension_local_model": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "countable_transitive_local_model_without_power": {
           "kind": "theorem",
           "axioms": [
             "propext",

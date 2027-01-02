@@ -1498,3 +1498,36 @@ section	kind	statement	declarations
 16.135	solution	Apply the union construction to hypothetical admission of the approximation range.	no_admitted_range_of_approximations_without_power
 16.135	exercise	Find a subset missed by any proposed approximation in arbitrarily late members of the sequence.	arbitrarily_late_approximation_escapes
 16.135	solution	An admitted object lacking no subset would be a witness; apply arbitrarily late coverage to a missed subset.	arbitrarily_late_approximation_escapes
+16.136	theorem	Replacement admits the range of a uniformly defined sequence indexed by the finite ordinals.	replacement_collects_ordinal_sequence
+16.136	proof	The membership rule for the index set presents every input as a finite ordinal, and the formula reading makes the relation single-valued.	replacement_collects_ordinal_sequence
+16.136	proof	The image set and the sequence range have the same elements by reading the formula in both directions.	replacement_collects_ordinal_sequence
+16.137	corollary	A uniformly defined covering sequence of approximations yields an internal power witness under Union and Replacement.	power_witness_of_definable_ordinal_cover
+16.137	proof	Use Replacement to admit the range and the internal union construction to obtain the relative powerset.	power_witness_of_definable_ordinal_cover
+16.138	exercise	Characterize internal power witnesses by uniformly defined covering sequences of admitted approximations.	internal_power_iff_definable_ordinal_cover
+16.138	calculation	Equality at registers 1 and 2 reads as equality with the fixed parameter in register 2.	constant_ordinal_sequence_formula
+16.138	solution	A power witness gives the constant sequence and its formula, with soundness and coverage from the internal subset test.	internal_power_iff_definable_ordinal_cover constant_ordinal_sequence_formula
+16.138	solution	In the reverse direction, use the admitted ordinal set and the replacement-and-union construction.	internal_power_iff_definable_ordinal_cover
+16.139	theorem	A covering successor round is equivalent to existence of a uniformly defined covering sequence in the combined roster.	roster_round_bound_iff_definable_cover
+16.139	proof	Use an accepted indexed collector, internal Union and Replacement, then compose the two characterizations of an internal witness.	roster_round_bound_iff_definable_cover
+16.140	definition	Use countably many slots selected by the diagonal exclusion test to name an object.	diagonalPresented
+16.140	lemma	The value of an accepted diagonal name is exactly the diagonal subset of the collector.	diagonal_presented_value
+16.140	proof	Read each accepted child as a finite ordinal, and use the witnessing ordinal index in the reverse direction.	diagonal_presented_value
+16.141	definition	Prepend the named diagonal and copy the old sequence into the remaining seeds.	diagonalExtensionSeeds
+16.141	definition	Iterate the local closure after adjoining a diagonal.	diagonalExtensionRound
+16.141	definition	Regard each round as the range of its natural-number list.	diagonalRoundNames
+16.141	lemma	The successor round retains the predecessor, contains its diagonal, and has the local closures.	diagonal_extension_step
+16.141	proof	Use the old index plus one, the new seed at zero, and the existing local roster extension.	diagonal_extension_step
+16.141	corollary	Every round is retained in any later round.	diagonal_round_mono
+16.142	definition	Index the entire extension by pairs consisting of a round and a position.	diagonalExtensionNames
+16.142	lemma	Membership in the extension is equivalent to membership in a round.	mem_diagonal_extension_names
+16.142	lemma	The extension has child, pair, union and indexed collector names.	diagonal_extension_local_closure
+16.142	proof	For pairs, retain both names at the larger round and then use the next round's pair closure.	diagonal_extension_local_closure
+16.142	proof	Use one successor round for children or unions and the first successor for collectors.	diagonal_extension_local_closure
+16.142	lemma	The extension's value domain is countable.	diagonal_extension_countable_values
+16.142	proof	Identify the value domain with the range of evaluation on pairs of indices.	diagonal_extension_countable_values
+16.143	theorem	At an accepted label, the diagonal extension has no internal power witness for the collector.	diagonal_extension_no_collector_power
+16.143	proof	Move a proposed witness to a child-closed round, then use the diagonal of that round as a missing subset.	diagonal_extension_no_collector_power
+16.143	proof	The diagonal is admitted through the next round, but a membership child would put it back in the round that misses it.	diagonal_extension_no_collector_power
+16.144	exercise	Exhibit a countable transitive domain with local Pairing, Union, and an inductive object but failing internal Power.	diagonal_extension_local_model countable_transitive_local_model_without_power
+16.144	solution	Use the always-accepting filter on the natural numbers and the constant leaf list.	countable_transitive_local_model_without_power
+16.144	solution	Use the name closures for the two operations and the collector, then apply the diagonal obstruction.	diagonal_extension_local_model

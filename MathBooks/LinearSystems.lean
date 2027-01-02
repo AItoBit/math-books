@@ -2575,6 +2575,117 @@ end
 end AItoBit.Systems.Interval
 
 /-!
+## How many independent directions survive?
+
+Problem 1.3 on page 13. In three dimensions let one plane discard
+the first coordinate and another discard the last. Each plane is the
+kernel of an onto scalar measurement and so has dimension two. Every
+triple splits into a vector on the first plane and one on the second.
+The sum fills space. The dimension identity therefore gives a line of
+overlap. Concretely, the free coordinate on that line is the middle one.
+-/
+
+namespace AItoBit.Systems.Planes
+open Module
+
+abbrev Triple := Fin 3 → ℝ
+
+theorem plane_example :
+    let a : Triple →ₗ[ℝ] ℝ := LinearMap.proj 0
+    let b : Triple →ₗ[ℝ] ℝ := LinearMap.proj 2
+    let U := LinearMap.ker a
+    let V := LinearMap.ker b
+    finrank ℝ U = 2 ∧ finrank ℝ V = 2 ∧ U ⊔ V = ⊤ ∧ finrank ℝ ↥(U ⊓ V) = 1 := by
+  intro a b U V
+  have dim (F : Triple →ₗ[ℝ] ℝ) (hf : Function.Surjective F) :
+      finrank ℝ (LinearMap.ker F) = 2 := by
+    have e := F.finrank_range_add_finrank_ker
+    rw [LinearMap.range_eq_top.mpr hf] at e
+    simp [Triple] at e
+    omega
+  have ha : finrank ℝ U = 2 := dim a (fun x => ⟨fun _ => x, rfl⟩)
+  have hb : finrank ℝ V = 2 := dim b (fun x => ⟨fun _ => x, rfl⟩)
+  have hs : U ⊔ V = ⊤ := by
+    apply top_unique
+    intro x _
+    apply Submodule.mem_sup.mpr
+    refine ⟨![0, x 1, x 2], ?_, ![x 0, 0, 0], ?_, ?_⟩
+    · exact LinearMap.mem_ker.mpr rfl
+    · exact LinearMap.mem_ker.mpr rfl
+    · funext i
+      fin_cases i <;> simp
+  refine ⟨ha, hb, hs, ?_⟩
+  have e := Submodule.finrank_sup_add_finrank_inf_eq U V
+  rw [ha, hb, hs] at e
+  simp [Triple] at e
+  omega
+
+end AItoBit.Systems.Planes
+
+/-!
+## Selecting a worst input for a peak measurement
+
+Proposition 2.7 on page 45. Pick a row with largest absolute sum.
+For each column send one unit with the sign of the selected entry.
+At a zero entry either choice costs the same. Every signal with peak
+at most one has output bounded by that row sum, while this signal
+reaches the bound. Thus the supremum is attained. If the input space
+has zero coordinates the only input is zero and the same bound holds.
+-/
+
+namespace AItoBit.Systems.Peak
+open Matrix
+noncomputable section
+
+variable {m n : ℕ}
+
+def rowCost (A : Matrix (Fin m) (Fin n) ℝ) (i : Fin m) := ∑ j, |A i j|
+
+def signs (A : Matrix (Fin m) (Fin n) ℝ) (i : Fin m) : Fin n → ℝ :=
+  fun j => if A i j < 0 then -1 else 1
+
+theorem signs_cost (A : Matrix (Fin m) (Fin n) ℝ) (i : Fin m) :
+    ‖signs A i‖ ≤ 1 ∧ A.mulVec (signs A i) i = rowCost A i := by
+  constructor
+  · apply (pi_norm_le_iff_of_nonneg zero_le_one).mpr
+    intro j
+    unfold signs
+    split <;> simp
+  · apply Finset.sum_congr rfl
+    intro j _
+    change A i j * (if A i j < 0 then -1 else 1) = |A i j|
+    split
+    · next h => simp [abs_of_neg h]
+    · next h => simp [abs_of_nonneg (le_of_not_gt h)]
+
+theorem highest_output (A : Matrix (Fin m) (Fin n) ℝ) [NeZero m] :
+    ∃ i, (∀ k, rowCost A k ≤ rowCost A i) ∧
+      IsGreatest {r : ℝ | ∃ x, ‖x‖ ≤ 1 ∧ r = ‖A.mulVec x‖} (rowCost A i) := by
+  obtain ⟨i, _, hi⟩ := Finset.exists_max_image Finset.univ (rowCost A) Finset.univ_nonempty
+  have hn : 0 ≤ rowCost A i := Finset.sum_nonneg fun _ _ => abs_nonneg _
+  have bound (x : Fin n → ℝ) (hx : ‖x‖ ≤ 1) : ‖A.mulVec x‖ ≤ rowCost A i := by
+    apply (pi_norm_le_iff_of_nonneg hn).mpr
+    intro k
+    rw [Real.norm_eq_abs]
+    refine le_trans ?_ (hi k (Finset.mem_univ _))
+    apply le_trans (Finset.abs_sum_le_sum_abs (fun j => A k j * x j) Finset.univ)
+    apply Finset.sum_le_sum
+    intro j _
+    rw [abs_mul]
+    exact mul_le_of_le_one_right (abs_nonneg _) (by
+      simpa only [Real.norm_eq_abs] using (norm_le_pi_norm x j).trans hx)
+  obtain ⟨hc, he⟩ := signs_cost A i
+  have lb := norm_le_pi_norm (A.mulVec (signs A i)) i
+  rw [he, Real.norm_eq_abs, abs_of_nonneg hn] at lb
+  refine ⟨i, fun k => hi k (Finset.mem_univ _),
+    ⟨signs A i, hc, le_antisymm lb (bound _ hc)⟩, ?_⟩
+  rintro r ⟨x, hx, rfl⟩
+  exact bound _ hx
+
+end
+end AItoBit.Systems.Peak
+
+/-!
 ## Measuring functions and quadratic responses
 
 Exercises 2.1c through 2.1f and 2.1h on page 47. For the function examples
@@ -3920,11 +4031,11 @@ section Gram
 variable {m n : Type*} [Fintype m] [Fintype n] (A : Matrix m n ℝ)
 
 theorem ch38_energy (x : n → ℝ) :
-    x ⬝ᵥ ((Aᵀ * A) *ᵥ x) = (A *ᵥ x) ⬝ᵥ (A *ᵥ x) := by
+    dotProduct x ((Aᵀ * A) *ᵥ x) = dotProduct (A *ᵥ x) (A *ᵥ x) := by
   rw [← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose]
 
 theorem ch38_positive (x : n → ℝ) :
-    0 ≤ x ⬝ᵥ ((Aᵀ * A) *ᵥ x) ∧ (x ⬝ᵥ ((Aᵀ * A) *ᵥ x) = 0 ↔ A *ᵥ x = 0) := by
+    0 ≤ dotProduct x ((Aᵀ * A) *ᵥ x) ∧ (dotProduct x ((Aᵀ * A) *ᵥ x) = 0 ↔ A *ᵥ x = 0) := by
   rw [ch38_energy]
   constructor
   · unfold dotProduct
@@ -4591,6 +4702,52 @@ theorem probe_rank (y v : V m) (K : ℝ) (h : Function.Injective (stack y v).mul
 
 end
 end AItoBit.Systems.Feedback
+
+/-!
+## Two ways to undo a rectangular map
+
+Corollaries 3.2 and 3.3 on pages 59 and 62. In the first case compose
+on the right with the least-energy command and the output is recovered
+exactly. In the second case the reverse map undoes the original input.
+In the other order it returns the fitted component. The earlier energy
+identities quantify what is lost in each operation.
+-/
+
+namespace AItoBit.Systems.Inverses
+open Matrix Weighted
+open scoped Matrix
+noncomputable section
+
+variable {m n : ℕ}
+
+theorem right_recovery (A : Arr m n) (h : A.rank = m) :
+    A * (Aᵀ * (A * Aᵀ)⁻¹) = 1 ∧
+    ∀ y, (Aᵀ * (A * Aᵀ)⁻¹).mulVec y = Drive.command A y := by
+  constructor
+  · rw [← Matrix.mul_assoc,
+      Matrix.mul_nonsing_inv _ ((A * Aᵀ).isUnit_iff_isUnit_det.mp (Drive.row_unit A h))]
+  · intro y
+    rw [Drive.command, Matrix.mulVec_mulVec]
+
+theorem left_recovery (A : Arr m n) (h : Function.Injective A.mulVec) :
+    let T := (Aᵀ * A)⁻¹ * Aᵀ
+    T * A = 1 ∧ A * T = Fit.proj A ∧ ∀ y x, x ≠ T.mulVec y →
+      Cost.energy (y - A.mulVec (T.mulVec y)) < Cost.energy (y - A.mulVec x) := by
+  intro T
+  have hu : IsUnit (Aᵀ * A) := by simpa using weighted_unit A 1 h (Fit.eye_positive _)
+  refine ⟨?_, ?_, ?_⟩
+  · unfold T
+    rw [Matrix.mul_assoc,
+      Matrix.nonsing_inv_mul _ ((Aᵀ * A).isUnit_iff_isUnit_det.mp hu)]
+  · exact (Matrix.mul_assoc _ _ _).symm
+  · intro y x hx
+    have e : answer A 1 y = T.mulVec y := by simp [answer, T, Matrix.mulVec_mulVec]
+    have s := weighted_strict A 1 y h (by simp) (Fit.eye_positive _) x (by rwa [e])
+    rw [e] at s
+    simpa only [objective, Matrix.one_mulVec, Cost.energy, pow_two, dotProduct] using s
+
+end
+end AItoBit.Systems.Inverses
 
 /-!
 ## 4. Finding a chain that can actually be lifted

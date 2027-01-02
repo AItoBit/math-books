@@ -222,7 +222,10 @@ theorem output_reflected_choice [Encodable P] (p : P) (L : Nat → PresentedName
     obtain ⟨s, hs, e⟩ := tr _ (tr _ atS b hb) x hx
     obtain ⟨j, eq⟩ := intoJ hs
     have value_eq := (congrArg (value A) eq).trans e
-    exact ⟨j, value_eq.symm ▸ hx⟩
+    refine ⟨j, ?_⟩
+    change value A (J j) ∈ b
+    rw [value_eq]
+    exact hx
   exact ⟨_, ⟨_, built, rfl⟩,
     first_range_transversal cover disjoint (earlier_search_value sub good (intoJ input) blocks)⟩
 

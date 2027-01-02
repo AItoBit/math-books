@@ -22,3 +22,5 @@ The two levels of iteration are used separately. Inner reflection handles witnes
 ## Checkpoint
 
 The [Lean draft](OutputRoster.lean) and [obligation ledger](output-roster.tsv) are staged with [the first output block](ambient-outputs.md). The standalone audit concatenates the two continuations after importing the digest-verified canonical edition through Section 16.80. This preserves declaration order and avoids duplicating proof bodies. Render the new sections only after this check passes.
+
+The [pinned combined audit](https://github.com/AItoBit/math-books/actions/runs/53236799938) checked Sections 16.81–16.93 at `c61d210c1acf964a3dd29fb08a3e3c2718dba9e4` against the digest-verified Section 16.80 source. It compiled and audited 24 declarations against 40 obligations. The only reported axioms are the permitted standard axioms `propext`, `Quot.sound` and `Classical.choice`. These two continuations remain outside the rendered editions. The next layout must reserve space for all thirteen sections and the two worked solutions, rerender the four formats and replay the proof inventory.

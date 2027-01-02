@@ -359,9 +359,23 @@ SPREADS = [
     ('16.6', '16.7', '16.8'),
     ('16.12', '16.13', '16.14'),
     ('16.15', '16.16', '16.17'),
+    ('1.7', '1.8', '1.9'),
+    ('2.1', '2.2', '2.3'),
+    ('9.31', '9.32', '9.33'),
+    ('9.34', '9.35', '9.36'),
+    ('10.37', '10.38', '10.39'),
+    ('10.40', '10.41', '10.42'),
+    ('10.91', '10.92', '10.93'),
+    ('10.102', '10.103', '10.104'),
+    ('14.21', '14.22', '14.23'),
+    ('14.24', '14.25', '14.26'),
+    ('15.17', '15.18', '15.19'),
+    ('15.20', '15.21', '15.22'),
 ]
-extra = set(['16.26j', '16.26o', '16.26q', '16.26r', '16.26u', '16.26v', '16.44', '16.50', '16.54', '16.56', '16.60', '16.62', '16.67'])
+extra = set(['16.26j', '16.26o', '16.26q', '16.26r', '16.26u', '16.26v', '16.44', '16.50', '16.54', '16.56', '16.60', '16.62', '16.67', '16.73', '16.75', '16.76'])
 lead, middle, last = map(set, zip(*SPREADS))
+TIGHT_START = {'1.7', '10.102', '10.37', '10.40', '10.91', '14.21', '14.24', '15.17', '15.20', '2.1', '9.31', '9.34'}
+TIGHT_END = {'1.9', '10.104', '10.39', '10.42', '10.93', '14.23', '14.26', '15.19', '15.22', '2.3', '9.33', '9.36'}
 
 
 def pagination():
@@ -439,22 +453,24 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Copy the imports at the to
 \hypertarget{contents}{}\pdfbookmark[0]{Contents}{toc}
 \topline{CHAPTERS AND EXERCISES}
 {\Large\bfseries Contents\par}
-\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}
+\begingroup\fontsize{9.0pt}{10.0pt}\selectfont\setlength\parskip{0pt}
 """
     index, pages = [], []
     prev = ""
-    breaks = {"5.1", "6.17", "8.19", "9.22", "10.22", "10.62", "10.108", "12.17", "14.8", "15.23", "16.28"}
+    breaks = {'5.6', '6.24', '8.28', '9.33', '10.28', '10.75', '11.13', '13.5', '14.29', '16.21', '16.45'}
     first = 3 + sum(d["number"] in breaks for d in items)
     for d in items:
         n = starts[d["number"]]
         if d["number"] in breaks:
-            index.append(r"\endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}")
+            index.append(r"\endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.0pt}{10.0pt}\selectfont\setlength\parskip{0pt}")
         num, title, chapter = d["number"], tex(d["title"]), tex(d["chapter"])
         if chapter != prev:
             index.append(r"\vspace{5pt}{\sffamily\bfseries\color{sea}" + chapter + r"}\par\vspace{3pt}")
             prev = chapter
         index.append(rf"\hyperlink{{sec{num}}}{{\makebox[37pt][l]{{{num}}}{title}\hfill {n}}}\par")
         pages.append(rf"\hypertarget{{sec{num}}}{{}}\pdfbookmark[1]{{{num} {title}}}{{s{num}}}")
+        if num in TIGHT_START:
+            pages.append(r"\begingroup\linespread{0.96}\selectfont\setlength\parskip{4pt}")
         if num not in middle and num not in last:
             pages.append(rf"\topline{{{chapter}}}")
         else:
@@ -506,7 +522,7 @@ Figure 2. Both paths give the same set z.
             )
             if len(code.splitlines()) != len(d["code"].splitlines()) + 2:
                 raise ValueError("Check both print line breaks in Section 16.44")
-        if num in {"16.48", "16.49", "16.50", "16.51", "16.52", "16.53", "16.53a", "16.54", "16.55", "16.55a", "16.56", "16.57", "16.58", "16.59", "16.60", "16.61", "16.62", "16.63", "16.64", "16.65", "16.66", "16.67", "16.68", "16.69", "16.70", "16.71"}:
+        if num in {"16.48", "16.49", "16.50", "16.51", "16.52", "16.53", "16.53a", "16.54", "16.55", "16.55a", "16.56", "16.57", "16.58", "16.59", "16.60", "16.61", "16.62", "16.63", "16.64", "16.65", "16.66", "16.67", "16.68", "16.69", "16.70", "16.71", "16.72", "16.73", "16.74", "16.75", "16.76", "16.77", "16.78", "16.79", "16.80"}:
             from textwrap import wrap
 
             limit = 82 if len(d["code"].splitlines()) > 21 else 76
@@ -529,6 +545,8 @@ Figure 2. Both paths give the same set z.
                   code, r"\end{Verbatim}"]
         if num not in lead and num not in middle:
             pages.append(r"\bottomline")
+        if num in TIGHT_END:
+            pages.append(r"\endgroup")
     index.append(r"\vspace{5pt}{\sffamily\bfseries\color{sea}Study guide and indexes}\par\vspace{3pt}")
     for i, (title, entries) in enumerate(study_guide(), 1):
         page = guide_start + i - 1
@@ -594,6 +612,9 @@ The order points toward weaker information. In \texttt{Extends q p}, the stronge
                     if seen != expected:
                         print(f"First shifted print anchor: {key}, expected {expected}, got {seen}")
                         break
+            for i, leaf in enumerate(reader.pages[:15], 1):
+                words = leaf.extract_text().splitlines()
+                print(f"Print page {i}: {len(words)} lines, {words[:4]}")
             raise ValueError(f"Unexpected print pagination: {len(reader.pages)}")
         for d in items:
             page = reader.pages[listings[d["number"]] - 1]

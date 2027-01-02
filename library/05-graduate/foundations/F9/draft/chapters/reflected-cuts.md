@@ -13,17 +13,18 @@ Sections 16.72–16.80 contain 23 Lean declarations and 28 inventoried obligatio
 D=library/05-graduate/foundations/F9/draft
 lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
 lake build MathBooks.Forcing
-lake env lean "$D/chapters/ReflectedCuts.lean"
+lake env lean "$D/proofs/Audit.lean"
+python3 "$D/print/build.py" --check
 ```
 
-Audit the statements and dependencies before integrating this block. In particular, check the use of the assigned witness in the formula induction, the successor-round occurrence of the chosen name, and the difference between ambient table equality and equality of a chosen output presentation. The construction establishes the cut-closure clause and the indicated local properties. The power, search and output constructions on the final roster remain separate obligations in Section 16.27.
+The canonical manuscript integrates this block. In particular, check the use of the assigned witness in the formula induction, the successor-round occurrence of the chosen name, and the difference between ambient table equality and equality of a chosen output presentation. The construction establishes the cut-closure clause and the indicated local properties. The power, search and output constructions on the final roster remain separate obligations in Section 16.27.
 
 ## Standalone Lean verification
 
-The [pinned Lean run](https://github.com/AItoBit/math-books/actions/runs/53226076010) checked this source at `1fdb5c662880e20bf76c0059fd114779778dacd3` after a successful digest check of the reviewed manuscript through Section 16.71. It compiled and audited 23 declarations against 28 recorded obligations. The audit reported only the permitted standard axioms `propext`, `Quot.sound` and `Classical.choice`. The first run exposed local-definition elaboration errors, corrected without changing the statements. This block awaits integration into the canonical manuscript and a replay of the four rendered editions.
+The [pinned Lean run](https://github.com/AItoBit/math-books/actions/runs/53226076010) checked this source at `1fdb5c662880e20bf76c0059fd114779778dacd3` after a successful digest check of the reviewed manuscript through Section 16.71. It compiled and audited 23 declarations against 28 recorded obligations. The audit reported only the permitted standard axioms `propext`, `Quot.sound` and `Classical.choice`. The first run exposed local-definition elaboration errors, corrected without changing the statements. The [edition job](https://github.com/AItoBit/math-books/actions/runs/53231822648) replayed the integrated proof source in all four formats and passed EPUBCheck. The 39 review pages were inspected before retaining the immutable edition files.
 
 
-## Next print and mathematical review
+## Layout planning record
 
 | Sections | Provisional pages | Material |
 | --- | ---: | --- |
@@ -32,7 +33,7 @@ The [pinned Lean run](https://github.com/AItoBit/math-books/actions/runs/5322607
 | 16.77–16.78 | 3 | Finite support and the witness picked at the encoded condition |
 | 16.79–16.80 | 4 | Worked local closure exercise and exact quantified cut closure |
 
-These allocations are estimates for the next layout pass. Restate the inclusion of the smaller domain in the ambient domain in the boxed cut corollary, as the Lean signature does. Keep the encodability of conditions explicit in the construction and mark choice of an ambient witness as noncomputable. Check that the book keeps both directions of the reflection equivalence together, and give the finite-support argument its own location adjacent to its listing.
+The provisional allocations guided the layout review. The verified PDF locates these sections on pages 489–500, with the longer code listings continued on their own pages. The inclusion, encodability, and noncomputable choice are explicit.
 
 ```mermaid
 flowchart LR

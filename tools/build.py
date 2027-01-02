@@ -228,6 +228,12 @@ def verify_first_semester_listings(out):
 
 def verify():
     home = Links(OUT / "index.html")
+    if ("MathBooks/LinearSystems/" not in home.links or
+            not (OUT / "MathBooks/LinearSystems/index.html").is_file()):
+        raise ValueError("Missing Linear Systems Verso page or home link")
+    reader = Links(OUT / "read/linear-systems/index.html")
+    if "../../MathBooks/LinearSystems/" not in reader.links:
+        raise ValueError("Missing Linear Systems reader link to Verso")
     if "MathBooks/Verification/" not in home.links or not (OUT / "MathBooks/Verification/index.html").is_file():
         raise ValueError("Missing second-year verification page")
     catalog = (ROOT / "README.md").read_text(encoding="utf-8")

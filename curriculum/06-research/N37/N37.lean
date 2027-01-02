@@ -916,4 +916,69 @@ theorem stft_norm_smul_signal {N : ℕ} [NeZero N] (c : ℂ)
   rw [stft_smul]
   simp [norm_mul]
 
+/-!
+# 38. Scaled-signal STFT bound
+
+The exact scaling law from Chapter 37 combines with the finite-cycle
+estimate from Chapter 31. The result isolates the effect of a signal
+gain: the coefficient is bounded by the gain norm times the original
+windowed amplitude sum.
+
+Exercise 38. Prove the scaled-signal bound.
+
+Solution. Rewrite the coefficient norm using the exact scaling law.
+Because the scalar norm is nonnegative, multiply the Chapter 31
+estimate by it.
+-/
+theorem stft_norm_smul_bound {N : ℕ} [NeZero N] (c : ℂ)
+    (f g : Signal N) (a k : ZMod N) :
+    ‖stft (c • f) g a k‖ ≤ ‖c‖ * (∑ x, ‖f x‖ * ‖g (x-a)‖) := by
+  calc
+    ‖stft (c • f) g a k‖ = ‖c‖ * ‖stft f g a k‖ :=
+      stft_norm_smul_signal c f g a k
+    _ ≤ ‖c‖ * (∑ x, ‖f x‖ * ‖g (x-a)‖) :=
+      mul_le_mul_of_nonneg_left (stft_norm_bound f g a k) (norm_nonneg c)
+
+/-!
+# 39. Scaling the analysis window
+
+The STFT is also linear in its analysis window.  A complex gain on
+the window therefore has the same exact norm law as a gain on the
+signal.  This is the dual bookkeeping identity needed when a window
+is normalized or rescaled before estimating a coefficient.
+
+Exercise 39. Show that scaling the window by a complex number scales
+the STFT norm by the modulus of that number.
+
+Solution. Apply the window-scaling identity from Chapter 27.  Taking
+norms turns the product into the product of norms, so the coefficient
+has norm `‖c‖ * ‖stft f g a k‖`, including the zero-gain case.
+-/
+theorem stft_norm_smul_window {N : ℕ} [NeZero N] (c : ℂ)
+    (f g : Signal N) (a k : ZMod N) :
+    ‖stft f (c • g) a k‖ = ‖c‖ * ‖stft f g a k‖ := by
+  rw [stft_window_smul]
+  simp [norm_mul]
+
+/-!
+# 40. Scaled-window STFT bound
+
+Combining the exact window-scaling law with the finite-cycle bound
+gives a second gain-aware estimate.  It is useful when the window is
+chosen from a normalized family and the normalization is kept explicit.
+
+Exercise 40. Bound the coefficient against a scaled analysis window.
+
+Solution. Rewrite by the exact norm law from Chapter 39 and multiply
+the Chapter 31 estimate by the nonnegative gain norm.
+-/
+theorem stft_norm_window_smul_bound {N : ℕ} [NeZero N] (c : ℂ)
+    (f g : Signal N) (a k : ZMod N) :
+    ‖stft f (c • g) a k‖ ≤ ‖c‖ * (∑ x, ‖f x‖ * ‖g (x-a)‖) := by
+  calc
+    ‖stft f (c • g) a k‖ = ‖c‖ * ‖stft f g a k‖ :=
+      stft_norm_smul_window c f g a k
+    _ ≤ ‖c‖ * (∑ x, ‖f x‖ * ‖g (x-a)‖) :=
+      mul_le_mul_of_nonneg_left (stft_norm_bound f g a k) (norm_nonneg c)
+
 end N37

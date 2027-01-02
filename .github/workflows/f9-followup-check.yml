@@ -92,7 +92,7 @@ jobs:
           queries = "".join(f"#print axioms {prefix}{name}\n" for name in names)
           with tempfile.TemporaryDirectory() as work:
               driver = Path(work) / "ForcingPowerContinuation.lean"
-              driver.write_text(source + "\n" + queries, encoding="utf-8")
+              driver.write_text(source + "\nset_option pp.width 200\n" + queries, encoding="utf-8")
               run = subprocess.run(["lake", "env", "lean", str(driver)],
                                    text=True, stdout=subprocess.PIPE)
               print(run.stdout, end="", flush=True)

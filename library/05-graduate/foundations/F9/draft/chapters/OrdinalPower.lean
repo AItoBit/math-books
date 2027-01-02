@@ -124,7 +124,7 @@ previous result. The indices less than n plus one
 are the indices less than n together with n.
 -/
 
-def collectedOmega : ZFSet.{0} :=
+noncomputable def collectedOmega : ZFSet.{0} :=
   value (fun _ : Unit => True) (collectOrd ())
 
 theorem mem_collected_omega (z : ZFSet.{0}) :
@@ -327,7 +327,7 @@ theorem stopped_ordinal_domain_reads (a : Nat → ZFSet.{0}) :
     · exact Or.inr ⟨0, rfl⟩
     · exact Or.inl finite
   have small : Countable M :=
-    (ordinal_successor_domain_countable collectedOmega : (ordinalSuccessorDomain collectedOmega).Countable).mono included
+    Set.Countable.mono (ordinal_successor_domain_countable collectedOmega) included
   have tr : TransitiveDomain M := by
     intro x hx z hz
     rcases Set.mem_insert_iff.mp hx with rfl | finite

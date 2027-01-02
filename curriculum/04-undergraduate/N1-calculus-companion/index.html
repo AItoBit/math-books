@@ -178,10 +178,35 @@ vertical-align: middle;
 companion</a></li>
 </ul></li>
 <li><a href="#the-square-function" id="toc-the-square-function">The
-square function</a></li>
-<li><a href="#quadratic-polynomials" id="toc-quadratic-polynomials">Quadratic polynomials</a></li>
+square function</a>
+<ul>
+<li><a href="#square-derivative-problems" id="toc-square-derivative-problems">Problems</a></li>
+<li><a href="#square-derivative-solutions" id="toc-square-derivative-solutions">Solutions</a>
+<ul>
+<li><a href="#square-derivative-solution-e1" id="toc-square-derivative-solution-e1">Solution E1</a></li>
+<li><a href="#square-derivative-solution-e2" id="toc-square-derivative-solution-e2">Solution E2</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#quadratic-polynomials" id="toc-quadratic-polynomials">Quadratic polynomials</a>
+<ul>
+<li><a href="#quadratic-derivative-problems" id="toc-quadratic-derivative-problems">Problems</a></li>
+<li><a href="#quadratic-derivative-solutions" id="toc-quadratic-derivative-solutions">Solutions</a>
+<ul>
+<li><a href="#quadratic-derivative-solution-e1" id="toc-quadratic-derivative-solution-e1">Solution E1</a></li>
+<li><a href="#quadratic-derivative-solution-e2" id="toc-quadratic-derivative-solution-e2">Solution E2</a></li>
+</ul></li>
+</ul></li>
 <li><a href="#a-changing-population" id="toc-a-changing-population">A
-changing population</a></li>
+changing population</a>
+<ul>
+<li><a href="#logistic-derivative-problems" id="toc-logistic-derivative-problems">Problems</a></li>
+<li><a href="#logistic-derivative-solutions" id="toc-logistic-derivative-solutions">Solutions</a>
+<ul>
+<li><a href="#logistic-derivative-solution-e1" id="toc-logistic-derivative-solution-e1">Solution E1</a></li>
+<li><a href="#logistic-derivative-solution-e2" id="toc-logistic-derivative-solution-e2">Solution E2</a></li>
+<li><a href="#logistic-derivative-solution-e3" id="toc-logistic-derivative-solution-e3">Solution E3</a></li>
+</ul></li>
+</ul></li>
 <li><a href="#squared-oscillations" id="toc-squared-oscillations">Squared oscillations</a></li>
 <li><a href="#exponential-and-linear-growth" id="toc-exponential-and-linear-growth">Exponential and linear
 growth</a></li>
@@ -431,77 +456,613 @@ every result in the source volume.</p>
 Calculus</em>, version 0.1.90 (2026), licensed CC BY-NC-SA 4.0. This
 independently written adaptation is distributed under the same
 license.</p>
+<!-- Introductory lessons begin here. -->
 <h1 id="the-square-function">The square function</h1>
-<p>A derivative measures the limiting ratio of an output change to an
-input change. For the square function, the difference quotient at
+<p>A square tile has side length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+What does its area change per unit of added side length as the addition
+gets smaller? Allowing real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and signed increments gives the same question about secant slopes on the
+graph of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>↦</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">t\mapsto t^2</annotation></semantics></math>.
+The algebra below applies even at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x=0</annotation></semantics></math>
+and to negative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+You should be able to compute the slope from either side and say exactly
+where division requires a hypothesis.</p>
+<p><strong>N1-SQ-01 · Definition.</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>ℝ</mi><mo>→</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">f:\mathbb R\to\mathbb R</annotation></semantics></math>,
+base point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+and nonzero increment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>,
+its increment quotient is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mi>h</mi></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+Q_f(x,h)=\frac{f(x+h)-f(x)}{h}.
+</annotation></semantics></math> This is the secant slope from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">x+h</annotation></semantics></math>.
+Lean uses a total quotient of type
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℝ</mi><mo>→</mo><mi>ℝ</mi></mrow><annotation encoding="application/x-tex">\mathbb R\to\mathbb R</annotation></semantics></math>
+once
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>,</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">f,x</annotation></semantics></math>
+are fixed. Every secant statement below restricts that function to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h\ne0</annotation></semantics></math>.</p>
+<p><strong>Lean 4 · N1-SQ-01</strong></p>
+<pre class="lean"><code>noncomputable def incrementQuotient (f : ℝ → ℝ) (x h : ℝ) : ℝ :=
+  (f (x + h) - f x) / h</code></pre>
+<p><svg id="svg_9302cea214c8e118c36e" alt="Figure SQ.1 — A secant through the two points on a square graph" width="600" height="245" viewBox="0 0 600 245" role="img" aria-labelledby="title desc">
+  <title id="svg_9302cea214c8e118c36e_title">Secant for a positive increment on the square graph</title>
+  <desc id="svg_9302cea214c8e118c36e_desc">The secant joins the graph at x and x plus h. The horizontal leg has length h, and the vertical leg is the difference of the two squared values.</desc>
+  <rect width="600" height="245" fill="white" />
+  <g fill="none" stroke="#313131" stroke-width="1.5">
+    <path d="M75 26v168h456 M72 32l3-6 3 6 M525 191l6 3-6 3" />
+    <path d="M75 194 Q247 194 419 46" stroke="#262626" stroke-width="3" />
+    <path d="M230 164L362 91" stroke="#414141" stroke-width="2" />
+    <path d="M230 164H362V91 M230 164v30 M362 164v30" stroke-dasharray="6 4" />
+  </g>
+  <g fill="#202020">
+    <circle cx="230" cy="164" r="4"></circle>
+    <circle cx="362" cy="91" r="4"></circle>
+    <g font-family="DejaVu Sans, sans-serif" font-size="16">
+      <text x="144" y="152">(x, x²)</text>
+      <text x="381" y="89">(x + h, (x + h)²)</text>
+      <text x="372" y="132">(x + h)² − x²</text>
+      <text x="290" y="158">h</text>
+      <text x="225" y="217">x</text>
+      <text x="342" y="217">x + h</text>
+      <text x="399" y="45">y = t²</text>
+      <text x="536" y="200">t</text>
+    </g>
+  </g>
+</svg></p>
+<p>The figure shows the sign convention for a positive increment.</p>
+<p><strong>N1-SQ-02 · Derivative criterion.</strong> The function has
+derivative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+exactly when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>→</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">Q_f(x,h)\to m</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h\to0</annotation></semantics></math>
+through nonzero real numbers. Mathlib gives the equivalent
+punctured-neighborhood criterion with the inverse increment multiplying
+the change in function value. To pass to the quotient form, rewrite
+division by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+as multiplication by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>h</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">h^{-1}</annotation></semantics></math>,
+then commute the real factors. This preserves the source and target
+neighborhoods in both directions. In the formal statement,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝒩</mi><mrow><mo stretchy="true" form="prefix">[</mo><mo>≠</mo><mo stretchy="true" form="postfix">]</mo></mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathcal N[\ne]0</annotation></semantics></math>
+denotes the punctured neighborhood filter.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-SQ-02</strong></p>
+<pre class="lean"><code>theorem hasDerivAt_iff_increment_limit (f : ℝ → ℝ) (x m : ℝ) :
+    HasDerivAt f m x ↔ Tendsto (incrementQuotient f x) (nhdsWithin 0 {0}ᶜ) (nhds m) := by
+  unfold incrementQuotient
+  simp only [hasDerivAt_iff_tendsto_slope_zero, smul_eq_mul, div_eq_mul_inv, mul_comm]</code></pre>
+<p><strong>N1-SQ-03 · Exact secant slope.</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h\ne0</annotation></semantics></math>,
+the square has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">Q_f(x,h)=2x+h</annotation></semantics></math>.
+Expanding gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><mi>x</mi><mi>h</mi><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">(x+h)^2-x^2=2xh+h^2=(2x+h)h</annotation></semantics></math>.
+Divide by the nonzero
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>.
+Lean multiplies the proposed quotient by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+to reduce the proof to precisely this polynomial identity.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-SQ-03</strong></p>
+<pre class="lean"><code>theorem square_increment (x h : ℝ) (hh : h ≠ 0) :
+    incrementQuotient (fun t =&gt; t ^ 2) x h = 2 * x + h := by
+  unfold incrementQuotient
+  apply (div_eq_iff hh).2
+  ring</code></pre>
+<p><strong>N1-SQ-04 · Derivative of the square.</strong> The derivative
+at any real
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
 is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">2x+h</annotation></semantics></math>
-whenever
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h\ne0</annotation></semantics></math>.
-Taking
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
-to zero gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math>.</p>
-<p><strong>Proof.</strong> Expand
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><annotation encoding="application/x-tex">(x+h)^2</annotation></semantics></math>
-and subtract
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>x</mi><mn>2</mn></msup><annotation encoding="application/x-tex">x^2</annotation></semantics></math>.
-Divide by
+<p><em>Proof.</em> By N1-SQ-03 the quotient agrees at every nonzero
+increment with the continuous affine function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>↦</mo><mn>2</mn><mi>x</mi><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">h\mapsto 2x+h</annotation></semantics></math>.
+Its value at zero is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math>,
+so its limit is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math>
+on all increments and hence also on the punctured neighborhood.
+Replacing the affine function by the quotient there preserves the limit.
+Apply N1-SQ-02. Lean uses continuity of a constant plus the identity,
+restricts the limit, and then checks agreement before transferring it.
+This argument establishes the derivative before the later uses of power
+and product rules.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-SQ-04</strong></p>
+<pre class="lean"><code>theorem square_derivative (x : ℝ) :
+    HasDerivAt (fun t : ℝ =&gt; t ^ 2) (2 * x) x := by
+  apply (hasDerivAt_iff_increment_limit _ _ _).2
+  have continuousAffine : Continuous (fun h : ℝ =&gt; 2 * x + h) :=
+    continuous_const.add continuous_id
+  have affineLimit : Tendsto (fun h : ℝ =&gt; 2 * x + h) (nhdsWithin 0 {0}ᶜ) (nhds (2 * x)) := by
+    simpa only [add_zero] using
+      (continuousAffine.continuousAt (x := 0)).tendsto.mono_left nhdsWithin_le_nhds
+  apply affineLimit.congr&#39;
+  exact Filter.mem_of_superset self_mem_nhdsWithin (fun h hh =&gt;
+    (square_increment x h (by simpa using hh)).symm)</code></pre>
+<p><strong>N1-SQ-05 · A failed extension.</strong> At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=3</annotation></semantics></math>
+the quotient’s total Lean definition gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mi>/</mi><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">Q_f(3,0)=0/0=0</annotation></semantics></math>,
+whereas the affine formula gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>.
+The two values differ since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">6&gt;0</annotation></semantics></math>.
+This is a counterexample to removing the nonzero-increment hypothesis
+from N1-SQ-03 for the Lean function. The derivative still uses a limit
+over the punctured domain.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-SQ-05</strong></p>
+<pre class="lean"><code>theorem square_increment_zero_fails :
+    incrementQuotient (fun t =&gt; t ^ 2) 3 0 ≠ 2 * (3 : ℝ) + 0 := by
+  norm_num [incrementQuotient]</code></pre>
+<h2 id="square-derivative-problems">Problems</h2>
+<p><strong>N1-SQ-E1 · ★ A point derivative.</strong> Find the derivative
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=3</annotation></semantics></math>.
+See <a href="#square-derivative-solution-e1">Solution E1</a>.</p>
+<ul>
+<li>Hint 1. Recall which variable in N1-SQ-04 is the base point.</li>
+<li>Hint 2. Substitute the base point for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+before simplifying.</li>
+</ul>
+<p><strong>N1-SQ-E2 · ★★ Error in a measured slope.</strong> At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=3</annotation></semantics></math>,
+prove that the absolute discrepancy between the secant slope at any
+nonzero
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
-to obtain
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">2x+h</annotation></semantics></math>.
-Its limit is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">2x</annotation></semantics></math>.
-The Lean declaration <code>square_derivative</code> uses the power
-rule.</p>
-<p><strong>Exercise.</strong> Find the derivative at
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">x=3</annotation></semantics></math>.</p>
-<p><strong>Solution.</strong> Substitution gives
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>.</p>
+and the derivative is exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>h</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|h|</annotation></semantics></math>.
+See <a href="#square-derivative-solution-e2">Solution E2</a>.</p>
+<ul>
+<li>Hint 1. Use the same error expression for positive and negative
+increments.</li>
+<li>Hint 2. Substitute the exact quotient into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><msub><mi>Q</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>6</mn><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|Q_f(3,h)-6|</annotation></semantics></math>.</li>
+</ul>
+<h2 id="square-derivative-solutions">Solutions</h2>
+<h3 id="square-derivative-solution-e1">Solution E1</h3>
+<p>For <a href="#square-derivative-problems">N1-SQ-E1</a>, N1-SQ-04
+gives a derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">2\cdot3</annotation></semantics></math>,
+which equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>6</mn><annotation encoding="application/x-tex">6</annotation></semantics></math>.
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+is the increment tending to zero and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>
+is fixed.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-SQ-E1</strong></p>
+<pre class="lean"><code>theorem square_at_three : HasDerivAt (fun t : ℝ =&gt; t ^ 2) 6 3 := by
+  convert square_derivative 3 using 1
+  norm_num</code></pre>
+<h3 id="square-derivative-solution-e2">Solution E2</h3>
+<p>For <a href="#square-derivative-problems">N1-SQ-E2</a>, N1-SQ-03
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>3</mn><mo>,</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>6</mn><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">Q_f(3,h)=6+h</annotation></semantics></math>,
+so the discrepancy is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>6</mn><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mn>6</mn><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>h</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|(6+h)-6|=|h|</annotation></semantics></math>.
+The same equality handles a secant from the left. For an error strictly
+below a positive tolerance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math>,
+one can therefore take any increment with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>h</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">0&lt;|h|&lt;\varepsilon</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-SQ-E2</strong></p>
+<pre class="lean"><code>theorem square_increment_at_three (h : ℝ) (hh : h ≠ 0) :
+    |incrementQuotient (fun t =&gt; t ^ 2) 3 h - 6| = |h| := by
+  rw [square_increment 3 h hh]
+  congr 1
+  ring</code></pre>
 <h1 id="quadratic-polynomials">Quadratic polynomials</h1>
-<p>For
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>t</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f(t)=at^2+bt+c</annotation></semantics></math>,
-the derivative at
+<p>Changing the constant coefficient lifts a parabola vertically.
+Changing the other coefficients changes its sampled slopes. We will
+compute the derivative and use two samples at opposite increments to
+recover it exactly. The rules needed here are differentiation of sums
+and constant multiples, the derivative of the identity, and
+N1-SQ-04.</p>
+<p><strong>N1-QP-01 · Quadratic derivative.</strong> For real
+coefficients
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math>
+and a real base point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+the derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mi>b</mi><mi>t</mi><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">p(t)=at^2+bt+c</annotation></semantics></math>
+at
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
 is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">2ax+b</annotation></semantics></math>.</p>
+<p><em>Proof.</em> By N1-SQ-04 the square contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a(2x)</annotation></semantics></math>
+after multiplication by the constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.
+The identity function has derivative one, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">bt</annotation></semantics></math>
+contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.
+The constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+contributes zero. Addition gives
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">2ax+b</annotation></semantics></math>.
-The constant term shifts the graph vertically and leaves its slope
-unchanged.</p>
-<p><strong>Proof.</strong> Differentiate the three summands. The power
-rule gives
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">2ax</annotation></semantics></math>,
-the linear term contributes
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
-and the derivative of the constant is zero. The formal declaration is
-<code>quadratic_derivative</code>.</p>
-<p><strong>Exercise.</strong> Differentiate
+Each step takes place at the same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+In Lean, <code>const_mul</code>, <code>add</code> and
+<code>add_const</code> build these derivatives, and ring normalization
+aligns the coefficient order. This calculation includes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=0</annotation></semantics></math>,
+where the predicted derivative is the slope
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+of the affine function.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-QP-01</strong></p>
+<pre class="lean"><code>theorem quadratic_derivative (a b c x : ℝ) :
+    HasDerivAt (fun t : ℝ =&gt; a * t ^ 2 + b * t + c) (2 * a * x + b) x := by
+  have squareTerm := (square_derivative x).const_mul a
+  have linearTerm := (hasDerivAt_id x).const_mul b
+  convert (squareTerm.add linearTerm).add_const c using 1
+  · funext t
+    rfl
+  · ring</code></pre>
+<p><strong>N1-QP-02 · One sampled slope.</strong> For real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h\ne0</annotation></semantics></math>,
+the increment quotient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>a</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">2ax+b+ah</annotation></semantics></math>.</p>
+<p><em>Proof.</em> In
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>p</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">p(x+h)-p(x)</annotation></semantics></math>,
+the constants cancel. The square term contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>x</mi><mi>h</mi><mo>+</mo><msup><mi>h</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">a(2xh+h^2)</annotation></semantics></math>
+and the linear term contributes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">bh</annotation></semantics></math>.
+Their sum is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>+</mo><mi>a</mi><mi>h</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(2ax+b+ah)</annotation></semantics></math>.
+Because
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h\ne0</annotation></semantics></math>,
+the quotient has the claimed value. The term
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">ah</annotation></semantics></math>
+is the signed error relative to the derivative in N1-QP-01. It changes
+sign when the increment changes sign.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-QP-02</strong></p>
+<pre class="lean"><code>theorem quadratic_increment (a b c x h : ℝ) (hh : h ≠ 0) :
+    incrementQuotient (fun t =&gt; a * t ^ 2 + b * t + c) x h =
+      2 * a * x + b + a * h := by
+  unfold incrementQuotient
+  apply (div_eq_iff hh).2
+  ring</code></pre>
+<h2 id="quadratic-derivative-problems">Problems</h2>
+<p><strong>N1-QP-E1 · ★ Evaluate a derivative.</strong> Find the
+derivative of
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>t</mi><mo>+</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">3t^2-4t+7</annotation></semantics></math>
 at
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t=2</annotation></semantics></math>.</p>
-<p><strong>Solution.</strong> The derivative is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>t</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">6t-4</annotation></semantics></math>,
-so the value is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math>.</p>
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">t=2</annotation></semantics></math>.
+See <a href="#quadratic-derivative-solution-e1">Solution E1</a>.</p>
+<ul>
+<li>Hint 1. Write down all three coefficients, keeping the sign of the
+linear one.</li>
+<li>Hint 2. Evaluate the slope formula in N1-QP-01.</li>
+</ul>
+<p><strong>N1-QP-E2 · ★★★ Cancel sampling error.</strong> Show that the
+arithmetic mean of the two quotients at increments
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">-h</annotation></semantics></math>,
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">h\ne0</annotation></semantics></math>,
+equals the derivative at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+for every quadratic polynomial. See <a href="#quadratic-derivative-solution-e2">Solution E2</a>.</p>
+<ul>
+<li>Hint 1. Write both slopes using the same base point.</li>
+<li>Hint 2. Compare the signed error terms in N1-QP-02.</li>
+</ul>
+<h2 id="quadratic-derivative-solutions">Solutions</h2>
+<h3 id="quadratic-derivative-solution-e1">Solution E1</h3>
+<p>For <a href="#quadratic-derivative-problems">N1-QP-E1</a>, the
+coefficients are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>,</mo><mi>−</mi><mn>4</mn><mo>,</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">3,-4,7</annotation></semantics></math>.
+The derivative as a function of the base point is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi>x</mi><mo>−</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">6x-4</annotation></semantics></math>,
+and its value at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">12-4=8</annotation></semantics></math>.
+Lean rewrites addition of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">(-4)t</annotation></semantics></math>
+as subtraction of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>t</mi></mrow><annotation encoding="application/x-tex">4t</annotation></semantics></math>
+and verifies the value.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-QP-E1</strong></p>
+<pre class="lean"><code>theorem quadratic_at_two :
+    HasDerivAt (fun t : ℝ =&gt; 3 * t ^ 2 - 4 * t + 7) 8 2 := by
+  have slope := quadratic_derivative 3 (-4) 7 2
+  convert slope using 1
+  · funext t
+    ring
+  · norm_num</code></pre>
+<h3 id="quadratic-derivative-solution-e2">Solution E2</h3>
+<p>For <a href="#quadratic-derivative-problems">N1-QP-E2</a>, both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">-h</annotation></semantics></math>
+are nonzero. The two quotients are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>a</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">(2ax+b)+ah</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>a</mi><mi>h</mi></mrow><annotation encoding="application/x-tex">(2ax+b)-ah</annotation></semantics></math>.
+Adding cancels the last terms and leaves
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">2(2ax+b)</annotation></semantics></math>.
+Dividing the sum by two gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>a</mi><mi>x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">2ax+b</annotation></semantics></math>,
+precisely the derivative in N1-QP-01. This exact cancellation depends on
+the quadratic expression for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-QP-E2</strong></p>
+<pre class="lean"><code>theorem quadratic_symmetric_sample (a b c x h : ℝ) (hh : h ≠ 0) :
+    let f := fun t =&gt; a * t ^ 2 + b * t + c
+    (incrementQuotient f x h + incrementQuotient f x (-h)) / 2 =
+      2 * a * x + b := by
+  dsimp only
+  rw [quadratic_increment a b c x h hh, quadratic_increment a b c x (-h) (neg_ne_zero.mpr hh)]
+  ring</code></pre>
 <h1 id="a-changing-population">A changing population</h1>
-<p>The function
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(t)=rt(1-t)</annotation></semantics></math>
-models a growth term that vanishes at both zero and one. Its slope
-changes sign at
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">t=1/2</annotation></semantics></math>
-when
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math>.</p>
-<p><strong>Proof.</strong> The product rule gives
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>r</mi><mi>t</mi><mo>=</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(1-t)-rt=r(1-2t)</annotation></semantics></math>.
-The formal result is <code>logistic_derivative</code>.</p>
-<p><strong>Exercise.</strong> What is the derivative at
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">t=1/2</annotation></semantics></math>?</p>
-<p><strong>Solution.</strong> It is zero for every real
+<p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">t\in[0,1]</annotation></semantics></math>
+is the occupied fraction of a resource. In a simple growth model,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">rt(1-t)</annotation></semantics></math>
+multiplies the occupied fraction by the free fraction and a fixed rate
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.
-For positive
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
-the point is a maximum because
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">t(1-t)=1/4-(t-1/2)^2</annotation></semantics></math>.</p>
+The polynomial is also defined for every real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+which lets us prove a global bound. The derivative measures how the
+growth expression responds to a change in fraction. The maximum is a
+separate question about its values.</p>
+<p><strong>N1-LG-01 · Endpoint values.</strong> For every real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>,
+the model has value zero at both endpoints. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>,
+the occupied factor is zero, and at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t=1</annotation></semantics></math>,
+the free factor is zero. In either case the product vanishes.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-LG-01</strong></p>
+<pre class="lean"><code>theorem logistic_endpoints (r : ℝ) :
+    r * 0 * (1 - 0) = 0 ∧ r * 1 * (1 - 1) = 0 := by
+  constructor &lt;;&gt; ring</code></pre>
+<p><strong>N1-LG-02 · Derivative.</strong> At any real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+the derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">g(t)=rt(1-t)</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(1-2x)</annotation></semantics></math>.</p>
+<p><em>Proof.</em> The first factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">rt</annotation></semantics></math>
+has derivative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.
+The second factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">1-t</annotation></semantics></math>
+has derivative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>,
+since 1 is constant and the identity has derivative 1. By the product
+rule the derivative is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>r</mi><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(1-x)+(rx)(-1)=r(1-2x)</annotation></semantics></math>.
+The formal proof builds the two factor derivatives separately and then
+multiplies, before aligning the algebra with the displayed formula.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-LG-02</strong></p>
+<pre class="lean"><code>theorem logistic_derivative (r x : ℝ) :
+    HasDerivAt (fun t : ℝ =&gt; r * t * (1 - t)) (r * (1 - 2 * x)) x := by
+  have rising := (hasDerivAt_id x).const_mul r
+  have falling : HasDerivAt (fun t : ℝ =&gt; 1 - t) (-1) x := by
+    simpa using (hasDerivAt_id x).const_sub 1
+  convert rising.mul falling using 1
+  · funext t
+    rfl
+  · dsimp [id]
+    ring</code></pre>
+<p><strong>N1-LG-03 · How the slope changes.</strong> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math>,
+the derivative is positive exactly when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x&lt;1/2</annotation></semantics></math>
+and negative exactly when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&gt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x&gt;1/2</annotation></semantics></math>.
+Divide each strict comparison by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math>,
+preserving its direction. Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>x</mi></mrow><annotation encoding="application/x-tex">0&lt;1-2x</annotation></semantics></math>
+is equivalent to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x&lt;1/2</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">1-2x&lt;0</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>&lt;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">1/2&lt;x</annotation></semantics></math>.
+The strict signs are meaningful on both sides of the physical interval’s
+midpoint.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-LG-03</strong></p>
+<pre class="lean"><code>theorem logistic_slope_sign (r x : ℝ) (hr : 0 &lt; r) :
+    (0 &lt; r * (1 - 2 * x) ↔ x &lt; 1 / 2) ∧
+    (r * (1 - 2 * x) &lt; 0 ↔ 1 / 2 &lt; x) := by
+  constructor
+  · rw [show (0 : ℝ) = r * 0 by ring, mul_lt_mul_iff_right₀ hr]
+    constructor &lt;;&gt; intro hx &lt;;&gt; linarith
+  · rw [show (0 : ℝ) = r * 0 by ring, mul_lt_mul_iff_right₀ hr]
+    constructor &lt;;&gt; intro hx &lt;;&gt; linarith</code></pre>
+<p><strong>N1-LG-04 · Distance from the midpoint value.</strong> For
+every real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>,</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">r,x</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>/</mi><mn>4</mn><mo>−</mo><mi>r</mi><mi>t</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><msub><mo minsize="1.2" maxsize="1.2" stretchy="false" form="prefix">|</mo><mrow><mi>t</mi><mo>=</mo><mi>x</mi></mrow></msub><mo>=</mo><mi>r</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mi>/</mi><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+r/4-rt(1-t)\big|_{t=x}=r(x-1/2)^2.
+</annotation></semantics></math> Expanding the square on the right gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>+</mo><mn>1</mn><mi>/</mi><mn>4</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(x^2-x+1/4)</annotation></semantics></math>,
+which is the left side after distributing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>r</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">-rx</annotation></semantics></math>
+in the product. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=1/2</annotation></semantics></math>
+the right side is zero, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">r/4</annotation></semantics></math>
+is attained there.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-LG-04</strong></p>
+<pre class="lean"><code>theorem logistic_midpoint_gap (r x : ℝ) :
+    r / 4 - r * x * (1 - x) = r * (x - 1 / 2) ^ 2 := by
+  ring</code></pre>
+<p><strong>N1-LG-05 · A unique maximum for positive rate.</strong> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&gt;0</annotation></semantics></math>,
+the largest value of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+over the real line is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">r/4</annotation></semantics></math>,
+attained exactly at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=1/2</annotation></semantics></math>.
+This point belongs to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>,
+so it also maximizes the model on the physical interval.</p>
+<p><em>Proof.</em> By N1-LG-04 the difference
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>/</mi><mn>4</mn><mo>−</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r/4-g(x)</annotation></semantics></math>
+is nonnegative, since it is a positive constant times a square. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x\ne1/2</annotation></semantics></math>,
+the square is positive, making the comparison strict. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=1/2</annotation></semantics></math>,
+the difference is zero. Thus both the global inequality and its equality
+case follow directly from the same identity. Lean first proves the upper
+bound and then checks the equality condition in both directions.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-LG-05</strong></p>
+<pre class="lean"><code>theorem logistic_unique_maximum (r : ℝ) (hr : 0 &lt; r) :
+    (∀ x : ℝ, r * x * (1 - x) ≤ r / 4) ∧
+    (∀ x : ℝ, r * x * (1 - x) = r / 4 ↔ x = 1 / 2) := by
+  constructor
+  · intro x
+    have nonnegative := mul_nonneg hr.le (sq_nonneg (x - 1 / 2))
+    linarith [logistic_midpoint_gap r x]
+  · intro x
+    constructor
+    · intro equal
+      by_contra different
+      have positive := mul_pos hr (sq_pos_of_ne_zero (sub_ne_zero.mpr different))
+      linarith [logistic_midpoint_gap r x]
+    · rintro rfl
+      ring</code></pre>
+<h2 id="logistic-derivative-problems">Problems</h2>
+<p><strong>N1-LG-E1 · ★ A stationary point for every rate.</strong>
+Compute the derivative at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=1/2</annotation></semantics></math>
+for arbitrary real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.
+See <a href="#logistic-derivative-solution-e1">Solution E1</a>.</p>
+<ul>
+<li>Hint 1. Use the derivative in N1-LG-02.</li>
+<li>Hint 2. Evaluate the expression in parentheses before multiplying by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.</li>
+</ul>
+<p><strong>N1-LG-E2 · ★★★ Reverse the rate.</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r&lt;0</annotation></semantics></math>,
+prove that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">r/4</annotation></semantics></math>
+is the minimum over the real line, attained only at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=1/2</annotation></semantics></math>.
+See <a href="#logistic-derivative-solution-e2">Solution E2</a>.</p>
+<ul>
+<li>Hint 1. Apply N1-LG-05 to the positive rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>r</mi></mrow><annotation encoding="application/x-tex">-r</annotation></semantics></math>.</li>
+<li>Hint 2. The new function is the negative of the old one. Negate the
+bound and trace equality separately.</li>
+</ul>
+<p><strong>N1-LG-E3 · ★ Zero rate.</strong> Find all values of the
+growth function for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r=0</annotation></semantics></math>
+and describe the set of maximizing points on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>.
+See <a href="#logistic-derivative-solution-e3">Solution E3</a>.</p>
+<ul>
+<li>Hint 1. Inspect the constant factor of the polynomial.</li>
+<li>Hint 2. Check whether any value is strictly higher than
+another.</li>
+</ul>
+<h2 id="logistic-derivative-solutions">Solutions</h2>
+<h3 id="logistic-derivative-solution-e1">Solution E1</h3>
+<p>For <a href="#logistic-derivative-problems">N1-LG-E1</a>, substitute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=1/2</annotation></semantics></math>
+into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>2</mn><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r(1-2x)</annotation></semantics></math>.
+Twice the base point is 1, so the parenthesis and therefore the
+derivative are zero. The calculation does not use a sign hypothesis on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-LG-E1</strong></p>
+<pre class="lean"><code>theorem logistic_midpoint_derivative (r : ℝ) :
+    HasDerivAt (fun t : ℝ =&gt; r * t * (1 - t)) 0 (1 / 2) := by
+  convert logistic_derivative r (1 / 2) using 1
+  ring</code></pre>
+<h3 id="logistic-derivative-solution-e2">Solution E2</h3>
+<p>For <a href="#logistic-derivative-problems">N1-LG-E2</a>, apply
+N1-LG-05 to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>r</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">-r&gt;0</annotation></semantics></math>
+to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">(-r)x(1-x)\le(-r)/4</annotation></semantics></math>.
+Negation reverses the inequality and gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mi>/</mi><mn>4</mn><mo>≤</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">r/4\le g(x)</annotation></semantics></math>.
+If equality holds, the negated equality forces
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=1/2</annotation></semantics></math>
+by the positive-rate equality case. Substituting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">x=1/2</annotation></semantics></math>
+gives equality for the original rate.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-LG-E2</strong></p>
+<pre class="lean"><code>theorem logistic_negative_minimum (r : ℝ) (hr : r &lt; 0) :
+    (∀ x : ℝ, r / 4 ≤ r * x * (1 - x)) ∧
+    (∀ x : ℝ, r * x * (1 - x) = r / 4 ↔ x = 1 / 2) := by
+  have positive := logistic_unique_maximum (-r) (neg_pos.mpr hr)
+  constructor
+  · intro x
+    linarith [positive.1 x]
+  · intro x
+    constructor
+    · intro equal
+      apply (positive.2 x).1
+      linarith
+    · rintro rfl
+      ring</code></pre>
+<h3 id="logistic-derivative-solution-e3">Solution E3</h3>
+<p>For <a href="#logistic-derivative-problems">N1-LG-E3</a>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn><mo>⋅</mo><mi>x</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g(x)=0\cdot x(1-x)=0</annotation></semantics></math>
+at every real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>,
+including all of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>.
+Thus each point in the physical interval attains the largest value,
+zero. The pointwise equality checked in Lean applies at every candidate
+and every comparison point.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-LG-E3</strong></p>
+<pre class="lean"><code>theorem logistic_zero_flat (x : ℝ) :
+    (0 : ℝ) * x * (1 - x) = 0 ∧
+    ∀ y : ℝ, (0 : ℝ) * y * (1 - y) ≤ 0 * x * (1 - x) := by
+  constructor
+  · ring
+  · intro y
+    simp</code></pre>
+<!-- Introductory lessons end here. -->
 <h1 id="squared-oscillations">Squared oscillations</h1>
 <p>The function
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mo>sin</mo><mn>2</mn></msup><mi>x</mi></mrow><annotation encoding="application/x-tex">\sin^2 x</annotation></semantics></math>
@@ -627,44 +1188,26 @@ ordering follows from negating twice. The formal declaration is
 find the integral from one to zero.</p>
 <p><strong>Solution.</strong> It is negative four.</p>
 <h1 id="formal-scope">Formal scope</h1>
-<p>The introductory examples use eleven Lean declarations. The four
-Newton lessons include their own checked definitions, proofs and
-exercise solutions. The repository pins Lean and Mathlib versions. Each
-proof is checked with those versions. A full treatment of convergence,
-the mean value theorem, Taylor expansions and the fundamental theorem of
-calculus requires further chapters and formal statements.</p>
+<p>The first three lessons and the Newton and quadrature chapters link
+registered arguments and solutions to their checked Lean declarations.
+The other introductory examples have selected Lean proofs. The
+repository pins Lean and Mathlib versions. Each proof is checked with
+those versions. A full treatment of convergence, the mean value theorem,
+Taylor expansions and the fundamental theorem of calculus requires
+further chapters and formal statements.</p>
 <p><strong>Reference.</strong> Duc-Tam Nguyen, <em>Math 3.0, Volume N1:
 Calculus</em>, version 0.1.90, 2026, CC BY-NC-SA 4.0.</p>
 <h1 id="appendix-checked-lean-declarations">Appendix: checked Lean
 declarations</h1>
 <h2 id="square_derivative">square_derivative</h2>
-<pre class="lean"><code>theorem square_derivative (x : ℝ) :
-    HasDerivAt (fun t : ℝ =&gt; t^2) (2*x) x := by
-  convert (hasDerivAt_id x).pow 2 using 1
-  · funext t
-    rfl
-  · norm_num</code></pre>
+<p><a href="#the-square-function">Read the complete proof in its
+lesson</a>.</p>
 <h2 id="quadratic_derivative">quadratic_derivative</h2>
-<pre class="lean"><code>theorem quadratic_derivative (a b c x : ℝ) :
-    HasDerivAt (fun t : ℝ =&gt; a*t^2+b*t+c) (2*a*x+b) x := by
-  have h := ((((hasDerivAt_const x a).mul (square_derivative x)).add
-    ((hasDerivAt_const x b).mul (hasDerivAt_id x))).add_const c)
-  convert h using 1
-  · funext t
-    dsimp
-  · dsimp
-    ring</code></pre>
+<p><a href="#quadratic-polynomials">Read the complete proof in its
+lesson</a>.</p>
 <h2 id="logistic_derivative">logistic_derivative</h2>
-<pre class="lean"><code>theorem logistic_derivative (r x : ℝ) :
-    HasDerivAt (fun t : ℝ =&gt; r*t*(1-t)) (r*(1-2*x)) x := by
-  have hi : HasDerivAt (fun t : ℝ =&gt; 1-t) (-1) x := by
-    simpa using (hasDerivAt_id x).const_sub 1
-  have h := ((hasDerivAt_const x r).mul (hasDerivAt_id x)).mul hi
-  convert h using 1
-  · funext t
-    dsimp
-  · dsimp
-    ring</code></pre>
+<p><a href="#a-changing-population">Read the complete proof in its
+lesson</a>.</p>
 <h2 id="sine_derivative">sine_derivative</h2>
 <pre class="lean"><code>theorem sine_derivative (x : ℝ) : HasDerivAt (fun t : ℝ =&gt; Real.sin t ^ 2)
     (2 * Real.sin x * Real.cos x) x := by

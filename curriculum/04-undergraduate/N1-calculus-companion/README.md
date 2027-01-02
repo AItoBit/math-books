@@ -1,6 +1,8 @@
 # Calculus · A proof companion
 
-An independently written study companion to N1. Eleven introductory declarations cover
+An independently written study companion to N1. The first three lessons derive the square
+from a punctured limit, explain symmetric sampling for a quadratic, and classify the
+maximum and minimum of the population model. The remaining introductory examples cover
 derivative rules, algebraic estimates and oriented interval integrals. Four Newton lessons
 develop tangent errors, nested enclosures, relative accuracy and a finite stopping guarantee.
 Seven quadrature lessons derive signed endpoint and curvature bounds, work with adjacent

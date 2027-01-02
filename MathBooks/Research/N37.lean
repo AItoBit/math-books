@@ -893,4 +893,27 @@ theorem stft_norm_window_add_bound {N : ℕ} [NeZero N] (f g h : Signal N) (a k 
     _ ≤ (∑ x, ‖f x‖ * ‖g (x-a)‖) + (∑ x, ‖f x‖ * ‖h (x-a)‖) :=
       add_le_add (stft_norm_bound f g a k) (stft_norm_bound f h a k)
 
+
+
+/-!
+# 37. Scaling the signal norm
+
+The STFT is linear in the signal, so scaling the signal scales the
+coefficient. Taking norms gives an exact amplitude law. This identity
+is a useful companion to the triangle bounds above: it records how a
+known signal gain propagates through every time-frequency coordinate.
+
+Exercise 37. Show that scaling the signal by a complex number scales
+the STFT norm by the modulus of that number.
+
+Solution. Apply the signal-scaling identity from Chapter 23. The norm
+of a product is the product of the norms, so the resulting coefficient
+has norm `‖c‖ * ‖stft f g a k‖`. The argument also covers c = 0.
+-/
+theorem stft_norm_smul_signal {N : ℕ} [NeZero N] (c : ℂ)
+    (f g : Signal N) (a k : ZMod N) :
+    ‖stft (c • f) g a k‖ = ‖c‖ * ‖stft f g a k‖ := by
+  rw [stft_smul]
+  simp [norm_mul]
+
 end N37

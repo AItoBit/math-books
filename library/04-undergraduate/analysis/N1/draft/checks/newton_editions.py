@@ -1,4 +1,4 @@
-"""Generate the numerical lessons for N1's existing reader and Verso module."""
+"""Generate registered lessons for N1's existing reader and Verso module."""
 import argparse
 import csv
 from pathlib import Path
@@ -8,12 +8,17 @@ DRAFT = Path(__file__).resolve().parents[1]
 ROOT = DRAFT.parents[4]
 EDITION = ROOT / "curriculum/04-undergraduate/N1-calculus-companion"
 STUDIES = ROOT / "MathBooks/Studies"
+COMPANION = STUDIES / "CalculusProofCompanion.lean"
+INTRO_LESSONS = {"square-derivative": "SQ", "quadratic-derivative": "QP", "logistic-derivative": "LG"}
+INTRO_PROOF_START = "-- Introductory proof declarations begin here."
+INTRO_PROOF_END = "-- Introductory proof declarations end here."
 SOURCES = {
+    "CalculusProofCompanion": COMPANION,
     "Newton": STUDIES / "CalculusNewton.lean",
     "Quadrature": STUDIES / "CalculusQuadrature.lean",
 }
 REGISTRIES = (
-    "newton-certificates.tsv", "newton-enclosures.tsv",
+    "intro-derivatives.tsv", "newton-certificates.tsv", "newton-enclosures.tsv",
     "quadrature.tsv", "quadrature-signed.tsv", "quadrature-composite.tsv",
     "quadrature-refinement.tsv", "quadrature-allocation.tsv", "quadrature-budget.tsv",
 )
@@ -53,6 +58,8 @@ def declarations():
     listings = {}
     for namespace, path in SOURCES.items():
         source = path.read_text()
+        if path == COMPANION:
+            source = source.split(INTRO_PROOF_START, 1)[1].split(INTRO_PROOF_END, 1)[0]
         bodies = re.findall(
             r"^((?:noncomputable )?(?:def|theorem|structure|inductive) ([\w.]+)\b[\s\S]+?)"
             r"(?=\n\n\S|\Z)", source, re.M,
@@ -145,23 +152,33 @@ def main():
     registry, listings = obligations(), declarations()
     if set(listings) != {name for names in registry.values() for name in names}:
         raise ValueError(f"Register and proof source disagree: {set(listings) ^ {name for names in registry.values() for name in names}}")
+    chapters = INTRO_LESSONS | CHAPTERS
     chapter_links = {
         slug: heading_id((DRAFT / "chapters" / f"{slug}.md").read_text().splitlines()[0][2:])
-        for slug in CHAPTERS
+        for slug in chapters
     }
+    intro = [lesson(slug, tag, registry, listings, chapter_links) for slug, tag in INTRO_LESSONS.items()]
     lessons = [lesson(slug, tag, registry, listings, chapter_links) for slug, tag in CHAPTERS.items()]
-    for path, marker, blocks in (
-        (EDITION / "Calculus.md", MD_MARKER, lessons),
-        (STUDIES / "CalculusProofCompanion.lean", LEAN_MARKER, [verso(ch) for ch in lessons]),
+    for path, marker, comment, introductory, numerical in (
+        (EDITION / "Calculus.md", MD_MARKER, ("<!-- ", " -->"), intro, lessons),
+        (COMPANION, LEAN_MARKER, ("-- ", ""), list(map(verso, intro)), list(map(verso, lessons))),
     ):
+        begin = f"{comment[0]}Introductory lessons begin here.{comment[1]}"
+        end = f"{comment[0]}Introductory lessons end here.{comment[1]}"
         old = path.read_text()
-        updated = old.split(marker)[0].rstrip() + f"\n\n{marker}\n\n" + "\n\n".join(blocks) + "\n"
+        before, tail = old.split(begin, 1)
+        _, middle = tail.split(end, 1)
+        middle, _ = middle.split(marker, 1)
+        updated = (
+            before + begin + "\n\n" + "\n\n".join(introductory) + "\n\n" + end
+            + middle.rstrip() + f"\n\n{marker}\n\n" + "\n\n".join(numerical) + "\n"
+        )
         if args.check:
             if updated != old:
                 raise ValueError(f"Stale generated lessons in {path}")
         else:
             path.write_text(updated)
-    print(f"{len(lessons)} lessons, {len(registry)} obligations, {len(listings)} Lean declarations")
+    print(f"{len(intro) + len(lessons)} lessons, {len(registry)} obligations, {len(listings)} Lean declarations")
 
 
 if __name__ == "__main__":

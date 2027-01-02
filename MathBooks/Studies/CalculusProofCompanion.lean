@@ -2,6 +2,7 @@ import MathBooks.Studies.CalculusNewton
 import MathBooks.Studies.CalculusQuadrature
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.Calculus.MeanValue
@@ -33,69 +34,530 @@ This short study edition explores how derivative rules, algebraic estimates and 
 The motivating source is Duc-Tam Nguyen, *Math 3.0, Volume N1: Calculus*, version 0.1.90 (2026), licensed CC BY-NC-SA 4.0. This independently written adaptation is distributed under the same license.
 -/
 
+-- Introductory proof declarations begin here.
+noncomputable def incrementQuotient (f : ℝ → ℝ) (x h : ℝ) : ℝ :=
+  (f (x + h) - f x) / h
+
+theorem hasDerivAt_iff_increment_limit (f : ℝ → ℝ) (x m : ℝ) :
+    HasDerivAt f m x ↔ Tendsto (incrementQuotient f x) (nhdsWithin 0 {0}ᶜ) (nhds m) := by
+  unfold incrementQuotient
+  simp only [hasDerivAt_iff_tendsto_slope_zero, smul_eq_mul, div_eq_mul_inv, mul_comm]
+
+theorem square_increment (x h : ℝ) (hh : h ≠ 0) :
+    incrementQuotient (fun t => t ^ 2) x h = 2 * x + h := by
+  unfold incrementQuotient
+  apply (div_eq_iff hh).2
+  ring
+
+theorem square_derivative (x : ℝ) :
+    HasDerivAt (fun t : ℝ => t ^ 2) (2 * x) x := by
+  apply (hasDerivAt_iff_increment_limit _ _ _).2
+  have continuousAffine : Continuous (fun h : ℝ => 2 * x + h) :=
+    continuous_const.add continuous_id
+  have affineLimit : Tendsto (fun h : ℝ => 2 * x + h) (nhdsWithin 0 {0}ᶜ) (nhds (2 * x)) := by
+    simpa only [add_zero] using
+      (continuousAffine.continuousAt (x := 0)).tendsto.mono_left nhdsWithin_le_nhds
+  apply affineLimit.congr'
+  exact Filter.mem_of_superset self_mem_nhdsWithin (fun h hh =>
+    (square_increment x h (by simpa using hh)).symm)
+
+theorem square_at_three : HasDerivAt (fun t : ℝ => t ^ 2) 6 3 := by
+  convert square_derivative 3 using 1
+  norm_num
+
+theorem square_increment_at_three (h : ℝ) (hh : h ≠ 0) :
+    |incrementQuotient (fun t => t ^ 2) 3 h - 6| = |h| := by
+  rw [square_increment 3 h hh]
+  congr 1
+  ring
+
+theorem square_increment_zero_fails :
+    incrementQuotient (fun t => t ^ 2) 3 0 ≠ 2 * (3 : ℝ) + 0 := by
+  norm_num [incrementQuotient]
+
+theorem quadratic_derivative (a b c x : ℝ) :
+    HasDerivAt (fun t : ℝ => a * t ^ 2 + b * t + c) (2 * a * x + b) x := by
+  have squareTerm := (square_derivative x).const_mul a
+  have linearTerm := (hasDerivAt_id x).const_mul b
+  convert (squareTerm.add linearTerm).add_const c using 1
+  · funext t
+    rfl
+  · ring
+
+theorem quadratic_increment (a b c x h : ℝ) (hh : h ≠ 0) :
+    incrementQuotient (fun t => a * t ^ 2 + b * t + c) x h =
+      2 * a * x + b + a * h := by
+  unfold incrementQuotient
+  apply (div_eq_iff hh).2
+  ring
+
+theorem quadratic_at_two :
+    HasDerivAt (fun t : ℝ => 3 * t ^ 2 - 4 * t + 7) 8 2 := by
+  have slope := quadratic_derivative 3 (-4) 7 2
+  convert slope using 1
+  · funext t
+    ring
+  · norm_num
+
+theorem quadratic_symmetric_sample (a b c x h : ℝ) (hh : h ≠ 0) :
+    let f := fun t => a * t ^ 2 + b * t + c
+    (incrementQuotient f x h + incrementQuotient f x (-h)) / 2 =
+      2 * a * x + b := by
+  dsimp only
+  rw [quadratic_increment a b c x h hh, quadratic_increment a b c x (-h) (neg_ne_zero.mpr hh)]
+  ring
+
+theorem logistic_derivative (r x : ℝ) :
+    HasDerivAt (fun t : ℝ => r * t * (1 - t)) (r * (1 - 2 * x)) x := by
+  have rising := (hasDerivAt_id x).const_mul r
+  have falling : HasDerivAt (fun t : ℝ => 1 - t) (-1) x := by
+    simpa using (hasDerivAt_id x).const_sub 1
+  convert rising.mul falling using 1
+  · funext t
+    rfl
+  · dsimp [id]
+    ring
+
+theorem logistic_endpoints (r : ℝ) :
+    r * 0 * (1 - 0) = 0 ∧ r * 1 * (1 - 1) = 0 := by
+  constructor <;> ring
+
+theorem logistic_slope_sign (r x : ℝ) (hr : 0 < r) :
+    (0 < r * (1 - 2 * x) ↔ x < 1 / 2) ∧
+    (r * (1 - 2 * x) < 0 ↔ 1 / 2 < x) := by
+  constructor
+  · rw [show (0 : ℝ) = r * 0 by ring, mul_lt_mul_iff_right₀ hr]
+    constructor <;> intro hx <;> linarith
+  · rw [show (0 : ℝ) = r * 0 by ring, mul_lt_mul_iff_right₀ hr]
+    constructor <;> intro hx <;> linarith
+
+theorem logistic_midpoint_derivative (r : ℝ) :
+    HasDerivAt (fun t : ℝ => r * t * (1 - t)) 0 (1 / 2) := by
+  convert logistic_derivative r (1 / 2) using 1
+  ring
+
+theorem logistic_midpoint_gap (r x : ℝ) :
+    r / 4 - r * x * (1 - x) = r * (x - 1 / 2) ^ 2 := by
+  ring
+
+theorem logistic_unique_maximum (r : ℝ) (hr : 0 < r) :
+    (∀ x : ℝ, r * x * (1 - x) ≤ r / 4) ∧
+    (∀ x : ℝ, r * x * (1 - x) = r / 4 ↔ x = 1 / 2) := by
+  constructor
+  · intro x
+    have nonnegative := mul_nonneg hr.le (sq_nonneg (x - 1 / 2))
+    linarith [logistic_midpoint_gap r x]
+  · intro x
+    constructor
+    · intro equal
+      by_contra different
+      have positive := mul_pos hr (sq_pos_of_ne_zero (sub_ne_zero.mpr different))
+      linarith [logistic_midpoint_gap r x]
+    · rintro rfl
+      ring
+
+theorem logistic_negative_minimum (r : ℝ) (hr : r < 0) :
+    (∀ x : ℝ, r / 4 ≤ r * x * (1 - x)) ∧
+    (∀ x : ℝ, r * x * (1 - x) = r / 4 ↔ x = 1 / 2) := by
+  have positive := logistic_unique_maximum (-r) (neg_pos.mpr hr)
+  constructor
+  · intro x
+    linarith [positive.1 x]
+  · intro x
+    constructor
+    · intro equal
+      apply (positive.2 x).1
+      linarith
+    · rintro rfl
+      ring
+
+theorem logistic_zero_flat (x : ℝ) :
+    (0 : ℝ) * x * (1 - x) = 0 ∧
+    ∀ y : ℝ, (0 : ℝ) * y * (1 - y) ≤ 0 * x * (1 - x) := by
+  constructor
+  · ring
+  · intro y
+    simp
+
+#print axioms incrementQuotient
+#print axioms hasDerivAt_iff_increment_limit
+#print axioms square_increment
+#print axioms square_derivative
+#print axioms square_at_three
+#print axioms square_increment_at_three
+#print axioms square_increment_zero_fails
+#print axioms quadratic_derivative
+#print axioms quadratic_increment
+#print axioms quadratic_at_two
+#print axioms quadratic_symmetric_sample
+#print axioms logistic_derivative
+#print axioms logistic_endpoints
+#print axioms logistic_slope_sign
+#print axioms logistic_midpoint_derivative
+#print axioms logistic_midpoint_gap
+#print axioms logistic_unique_maximum
+#print axioms logistic_negative_minimum
+#print axioms logistic_zero_flat
+-- Introductory proof declarations end here.
+
+-- Introductory lessons begin here.
+
 /-!
 # The square function
 
-A derivative measures the limiting ratio of an output change to an input change. For the square function, the difference quotient at $`x` is $`2x+h` whenever $`h\ne0`. Taking $`h` to zero gives $`2x`.
+A square tile has side length $`x`. What does its area change per unit of added side length as the addition gets smaller? Allowing real $`x` and signed increments gives the same question about secant slopes on the graph of $`t\mapsto t^2`. The algebra below applies even at $`x=0` and to negative $`x`. You should be able to compute the slope from either side and say exactly where division requires a hypothesis.
 
-**Proof.** Expand $`(x+h)^2` and subtract $`x^2`. Divide by $`h` to obtain $`2x+h`. Its limit is $`2x`. The Lean declaration `square_derivative` uses the power rule.
+**N1-SQ-01 · Definition.** For $`f:\mathbb R\to\mathbb R`, base point $`x`, and nonzero increment $`h`, its increment quotient is
+$$`Q_f(x,h)=\frac{f(x+h)-f(x)}{h}.`
+This is the secant slope from $`x` to $`x+h`. Lean uses a total quotient of type $`\mathbb R\to\mathbb R` once $`f,x` are fixed. Every secant statement below restricts that function to $`h\ne0`.
 
-**Exercise.** Find the derivative at $`x=3`.
+**Lean 4 · N1-SQ-01**
 
-**Solution.** Substitution gives $`6`.
--/
+```
+noncomputable def incrementQuotient (f : ℝ → ℝ) (x h : ℝ) : ℝ :=
+  (f (x + h) - f x) / h
+```
 
+*Figure SQ.1 — A secant through the two points on a square graph*
+
+The figure shows the sign convention for a positive increment.
+
+**N1-SQ-02 · Derivative criterion.** The function has derivative $`m` at $`x` exactly when $`Q_f(x,h)\to m` as $`h\to0` through nonzero real numbers. Mathlib gives the equivalent punctured-neighborhood criterion with the inverse increment multiplying the change in function value. To pass to the quotient form, rewrite division by $`h` as multiplication by $`h^{-1}`, then commute the real factors. This preserves the source and target neighborhoods in both directions. In the formal statement, $`\mathcal N[\ne]0` denotes the punctured neighborhood filter. $`\square`
+
+**Lean 4 · N1-SQ-02**
+
+```
+theorem hasDerivAt_iff_increment_limit (f : ℝ → ℝ) (x m : ℝ) :
+    HasDerivAt f m x ↔ Tendsto (incrementQuotient f x) (nhdsWithin 0 {0}ᶜ) (nhds m) := by
+  unfold incrementQuotient
+  simp only [hasDerivAt_iff_tendsto_slope_zero, smul_eq_mul, div_eq_mul_inv, mul_comm]
+```
+
+**N1-SQ-03 · Exact secant slope.** For $`h\ne0`, the square has $`Q_f(x,h)=2x+h`. Expanding gives $`(x+h)^2-x^2=2xh+h^2=(2x+h)h`. Divide by the nonzero $`h`. Lean multiplies the proposed quotient by $`h` to reduce the proof to precisely this polynomial identity. $`\square`
+
+**Lean 4 · N1-SQ-03**
+
+```
+theorem square_increment (x h : ℝ) (hh : h ≠ 0) :
+    incrementQuotient (fun t => t ^ 2) x h = 2 * x + h := by
+  unfold incrementQuotient
+  apply (div_eq_iff hh).2
+  ring
+```
+
+**N1-SQ-04 · Derivative of the square.** The derivative at any real $`x` is $`2x`.
+
+*Proof.* By N1-SQ-03 the quotient agrees at every nonzero increment with the continuous affine function $`h\mapsto 2x+h`. Its value at zero is $`2x`, so its limit is $`2x` on all increments and hence also on the punctured neighborhood. Replacing the affine function by the quotient there preserves the limit. Apply N1-SQ-02. Lean uses continuity of a constant plus the identity, restricts the limit, and then checks agreement before transferring it. This argument establishes the derivative before the later uses of power and product rules. $`\square`
+
+**Lean 4 · N1-SQ-04**
+
+```
 theorem square_derivative (x : ℝ) :
-    HasDerivAt (fun t : ℝ => t^2) (2*x) x := by
-  convert (hasDerivAt_id x).pow 2 using 1
-  · funext t
-    rfl
-  · norm_num
+    HasDerivAt (fun t : ℝ => t ^ 2) (2 * x) x := by
+  apply (hasDerivAt_iff_increment_limit _ _ _).2
+  have continuousAffine : Continuous (fun h : ℝ => 2 * x + h) :=
+    continuous_const.add continuous_id
+  have affineLimit : Tendsto (fun h : ℝ => 2 * x + h) (nhdsWithin 0 {0}ᶜ) (nhds (2 * x)) := by
+    simpa only [add_zero] using
+      (continuousAffine.continuousAt (x := 0)).tendsto.mono_left nhdsWithin_le_nhds
+  apply affineLimit.congr'
+  exact Filter.mem_of_superset self_mem_nhdsWithin (fun h hh =>
+    (square_increment x h (by simpa using hh)).symm)
+```
+
+**N1-SQ-05 · A failed extension.** At $`x=3` the quotient's total Lean definition gives $`Q_f(3,0)=0/0=0`, whereas the affine formula gives $`6`. The two values differ since $`6>0`. This is a counterexample to removing the nonzero-increment hypothesis from N1-SQ-03 for the Lean function. The derivative still uses a limit over the punctured domain. $`\square`
+
+**Lean 4 · N1-SQ-05**
+
+```
+theorem square_increment_zero_fails :
+    incrementQuotient (fun t => t ^ 2) 3 0 ≠ 2 * (3 : ℝ) + 0 := by
+  norm_num [incrementQuotient]
+```
+
+## Problems
+
+**N1-SQ-E1 · ★ A point derivative.** Find the derivative at $`x=3`. See Solution E1.
+
+- Hint 1. Recall which variable in N1-SQ-04 is the base point.
+- Hint 2. Substitute the base point for $`x` before simplifying.
+
+**N1-SQ-E2 · ★★ Error in a measured slope.** At $`x=3`, prove that the absolute discrepancy between the secant slope at any nonzero $`h` and the derivative is exactly $`|h|`. See Solution E2.
+
+- Hint 1. Use the same error expression for positive and negative increments.
+- Hint 2. Substitute the exact quotient into $`|Q_f(3,h)-6|`.
+
+## Solutions
+
+### Solution E1
+
+For N1-SQ-E1, N1-SQ-04 gives a derivative of $`2\cdot3`, which equals $`6`. Here $`h` is the increment tending to zero and $`3` is fixed. $`\square`
+
+**Lean 4 · N1-SQ-E1**
+
+```
+theorem square_at_three : HasDerivAt (fun t : ℝ => t ^ 2) 6 3 := by
+  convert square_derivative 3 using 1
+  norm_num
+```
+
+### Solution E2
+
+For N1-SQ-E2, N1-SQ-03 gives $`Q_f(3,h)=6+h`, so the discrepancy is $`|(6+h)-6|=|h|`. The same equality handles a secant from the left. For an error strictly below a positive tolerance $`\varepsilon`, one can therefore take any increment with $`0<|h|<\varepsilon`. $`\square`
+
+**Lean 4 · N1-SQ-E2**
+
+```
+theorem square_increment_at_three (h : ℝ) (hh : h ≠ 0) :
+    |incrementQuotient (fun t => t ^ 2) 3 h - 6| = |h| := by
+  rw [square_increment 3 h hh]
+  congr 1
+  ring
+```
+-/
 
 /-!
 # Quadratic polynomials
 
-For $`f(t)=at^2+bt+c`, the derivative at $`x` is $`2ax+b`. The constant term shifts the graph vertically and leaves its slope unchanged.
+Changing the constant coefficient lifts a parabola vertically. Changing the other coefficients changes its sampled slopes. We will compute the derivative and use two samples at opposite increments to recover it exactly. The rules needed here are differentiation of sums and constant multiples, the derivative of the identity, and N1-SQ-04.
 
-**Proof.** Differentiate the three summands. The power rule gives $`2ax`, the linear term contributes $`b`, and the derivative of the constant is zero. The formal declaration is `quadratic_derivative`.
+**N1-QP-01 · Quadratic derivative.** For real coefficients $`a,b,c` and a real base point $`x`, the derivative of $`p(t)=at^2+bt+c` at $`x` is $`2ax+b`.
 
-**Exercise.** Differentiate $`3t^2-4t+7` at $`t=2`.
+*Proof.* By N1-SQ-04 the square contributes $`a(2x)` after multiplication by the constant $`a`. The identity function has derivative one, so $`bt` contributes $`b`. The constant $`c` contributes zero. Addition gives $`2ax+b`. Each step takes place at the same $`x`. In Lean, `const_mul`, `add` and `add_const` build these derivatives, and ring normalization aligns the coefficient order. This calculation includes $`a=0`, where the predicted derivative is the slope $`b` of the affine function. $`\square`
 
-**Solution.** The derivative is $`6t-4`, so the value is $`8`.
--/
+**Lean 4 · N1-QP-01**
 
+```
 theorem quadratic_derivative (a b c x : ℝ) :
-    HasDerivAt (fun t : ℝ => a*t^2+b*t+c) (2*a*x+b) x := by
-  have h := ((((hasDerivAt_const x a).mul (square_derivative x)).add
-    ((hasDerivAt_const x b).mul (hasDerivAt_id x))).add_const c)
-  convert h using 1
+    HasDerivAt (fun t : ℝ => a * t ^ 2 + b * t + c) (2 * a * x + b) x := by
+  have squareTerm := (square_derivative x).const_mul a
+  have linearTerm := (hasDerivAt_id x).const_mul b
+  convert (squareTerm.add linearTerm).add_const c using 1
   · funext t
-    dsimp
-  · dsimp
+    rfl
+  · ring
+```
+
+**N1-QP-02 · One sampled slope.** For real $`h\ne0`, the increment quotient of $`p` is $`2ax+b+ah`.
+
+*Proof.* In $`p(x+h)-p(x)`, the constants cancel. The square term contributes $`a(2xh+h^2)` and the linear term contributes $`bh`. Their sum is $`h(2ax+b+ah)`. Because $`h\ne0`, the quotient has the claimed value. The term $`ah` is the signed error relative to the derivative in N1-QP-01. It changes sign when the increment changes sign. $`\square`
+
+**Lean 4 · N1-QP-02**
+
+```
+theorem quadratic_increment (a b c x h : ℝ) (hh : h ≠ 0) :
+    incrementQuotient (fun t => a * t ^ 2 + b * t + c) x h =
+      2 * a * x + b + a * h := by
+  unfold incrementQuotient
+  apply (div_eq_iff hh).2
+  ring
+```
+
+## Problems
+
+**N1-QP-E1 · ★ Evaluate a derivative.** Find the derivative of $`3t^2-4t+7` at $`t=2`. See Solution E1.
+
+- Hint 1. Write down all three coefficients, keeping the sign of the linear one.
+- Hint 2. Evaluate the slope formula in N1-QP-01.
+
+**N1-QP-E2 · ★★★ Cancel sampling error.** Show that the arithmetic mean of the two quotients at increments $`h` and $`-h`, for $`h\ne0`, equals the derivative at $`x` for every quadratic polynomial. See Solution E2.
+
+- Hint 1. Write both slopes using the same base point.
+- Hint 2. Compare the signed error terms in N1-QP-02.
+
+## Solutions
+
+### Solution E1
+
+For N1-QP-E1, the coefficients are $`3,-4,7`. The derivative as a function of the base point is $`6x-4`, and its value at $`2` is $`12-4=8`. Lean rewrites addition of $`(-4)t` as subtraction of $`4t` and verifies the value. $`\square`
+
+**Lean 4 · N1-QP-E1**
+
+```
+theorem quadratic_at_two :
+    HasDerivAt (fun t : ℝ => 3 * t ^ 2 - 4 * t + 7) 8 2 := by
+  have slope := quadratic_derivative 3 (-4) 7 2
+  convert slope using 1
+  · funext t
     ring
+  · norm_num
+```
+
+### Solution E2
+
+For N1-QP-E2, both $`h` and $`-h` are nonzero. The two quotients are $`(2ax+b)+ah` and $`(2ax+b)-ah`. Adding cancels the last terms and leaves $`2(2ax+b)`. Dividing the sum by two gives $`2ax+b`, precisely the derivative in N1-QP-01. This exact cancellation depends on the quadratic expression for $`p`. $`\square`
+
+**Lean 4 · N1-QP-E2**
+
+```
+theorem quadratic_symmetric_sample (a b c x h : ℝ) (hh : h ≠ 0) :
+    let f := fun t => a * t ^ 2 + b * t + c
+    (incrementQuotient f x h + incrementQuotient f x (-h)) / 2 =
+      2 * a * x + b := by
+  dsimp only
+  rw [quadratic_increment a b c x h hh, quadratic_increment a b c x (-h) (neg_ne_zero.mpr hh)]
+  ring
+```
+-/
 
 /-!
 # A changing population
 
-The function $`f(t)=rt(1-t)` models a growth term that vanishes at both zero and one. Its slope changes sign at $`t=1/2` when $`r>0`.
+Suppose $`t\in[0,1]` is the occupied fraction of a resource. In a simple growth model, $`rt(1-t)` multiplies the occupied fraction by the free fraction and a fixed rate $`r`. The polynomial is also defined for every real $`t`, which lets us prove a global bound. The derivative measures how the growth expression responds to a change in fraction. The maximum is a separate question about its values.
 
-**Proof.** The product rule gives $`r(1-t)-rt=r(1-2t)`. The formal result is `logistic_derivative`.
+**N1-LG-01 · Endpoint values.** For every real $`r`, the model has value zero at both endpoints. At $`t=0`, the occupied factor is zero, and at $`t=1`, the free factor is zero. In either case the product vanishes. $`\square`
 
-**Exercise.** What is the derivative at $`t=1/2`?
+**Lean 4 · N1-LG-01**
 
-**Solution.** It is zero for every real $`r`. For positive $`r` the point is a maximum because $`t(1-t)=1/4-(t-1/2)^2`.
+```
+theorem logistic_endpoints (r : ℝ) :
+    r * 0 * (1 - 0) = 0 ∧ r * 1 * (1 - 1) = 0 := by
+  constructor <;> ring
+```
+
+**N1-LG-02 · Derivative.** At any real $`x`, the derivative of $`g(t)=rt(1-t)` is $`r(1-2x)`.
+
+*Proof.* The first factor $`rt` has derivative $`r`. The second factor $`1-t` has derivative $`-1`, since 1 is constant and the identity has derivative 1. By the product rule the derivative is $`r(1-x)+(rx)(-1)=r(1-2x)`. The formal proof builds the two factor derivatives separately and then multiplies, before aligning the algebra with the displayed formula. $`\square`
+
+**Lean 4 · N1-LG-02**
+
+```
+theorem logistic_derivative (r x : ℝ) :
+    HasDerivAt (fun t : ℝ => r * t * (1 - t)) (r * (1 - 2 * x)) x := by
+  have rising := (hasDerivAt_id x).const_mul r
+  have falling : HasDerivAt (fun t : ℝ => 1 - t) (-1) x := by
+    simpa using (hasDerivAt_id x).const_sub 1
+  convert rising.mul falling using 1
+  · funext t
+    rfl
+  · dsimp [id]
+    ring
+```
+
+**N1-LG-03 · How the slope changes.** If $`r>0`, the derivative is positive exactly when $`x<1/2` and negative exactly when $`x>1/2`. Divide each strict comparison by $`r>0`, preserving its direction. Then $`0<1-2x` is equivalent to $`x<1/2`, and $`1-2x<0` to $`1/2<x`. The strict signs are meaningful on both sides of the physical interval's midpoint. $`\square`
+
+**Lean 4 · N1-LG-03**
+
+```
+theorem logistic_slope_sign (r x : ℝ) (hr : 0 < r) :
+    (0 < r * (1 - 2 * x) ↔ x < 1 / 2) ∧
+    (r * (1 - 2 * x) < 0 ↔ 1 / 2 < x) := by
+  constructor
+  · rw [show (0 : ℝ) = r * 0 by ring, mul_lt_mul_iff_right₀ hr]
+    constructor <;> intro hx <;> linarith
+  · rw [show (0 : ℝ) = r * 0 by ring, mul_lt_mul_iff_right₀ hr]
+    constructor <;> intro hx <;> linarith
+```
+
+**N1-LG-04 · Distance from the midpoint value.** For every real $`r,x`,
+$$`r/4-rt(1-t)\big|_{t=x}=r(x-1/2)^2.`
+Expanding the square on the right gives $`r(x^2-x+1/4)`, which is the left side after distributing $`-rx` in the product. At $`x=1/2` the right side is zero, so $`r/4` is attained there. $`\square`
+
+**Lean 4 · N1-LG-04**
+
+```
+theorem logistic_midpoint_gap (r x : ℝ) :
+    r / 4 - r * x * (1 - x) = r * (x - 1 / 2) ^ 2 := by
+  ring
+```
+
+**N1-LG-05 · A unique maximum for positive rate.** If $`r>0`, the largest value of $`g` over the real line is $`r/4`, attained exactly at $`x=1/2`. This point belongs to $`[0,1]`, so it also maximizes the model on the physical interval.
+
+*Proof.* By N1-LG-04 the difference $`r/4-g(x)` is nonnegative, since it is a positive constant times a square. If $`x\ne1/2`, the square is positive, making the comparison strict. At $`x=1/2`, the difference is zero. Thus both the global inequality and its equality case follow directly from the same identity. Lean first proves the upper bound and then checks the equality condition in both directions. $`\square`
+
+**Lean 4 · N1-LG-05**
+
+```
+theorem logistic_unique_maximum (r : ℝ) (hr : 0 < r) :
+    (∀ x : ℝ, r * x * (1 - x) ≤ r / 4) ∧
+    (∀ x : ℝ, r * x * (1 - x) = r / 4 ↔ x = 1 / 2) := by
+  constructor
+  · intro x
+    have nonnegative := mul_nonneg hr.le (sq_nonneg (x - 1 / 2))
+    linarith [logistic_midpoint_gap r x]
+  · intro x
+    constructor
+    · intro equal
+      by_contra different
+      have positive := mul_pos hr (sq_pos_of_ne_zero (sub_ne_zero.mpr different))
+      linarith [logistic_midpoint_gap r x]
+    · rintro rfl
+      ring
+```
+
+## Problems
+
+**N1-LG-E1 · ★ A stationary point for every rate.** Compute the derivative at $`x=1/2` for arbitrary real $`r`. See Solution E1.
+
+- Hint 1. Use the derivative in N1-LG-02.
+- Hint 2. Evaluate the expression in parentheses before multiplying by $`r`.
+
+**N1-LG-E2 · ★★★ Reverse the rate.** For $`r<0`, prove that $`r/4` is the minimum over the real line, attained only at $`x=1/2`. See Solution E2.
+
+- Hint 1. Apply N1-LG-05 to the positive rate $`-r`.
+- Hint 2. The new function is the negative of the old one. Negate the bound and trace equality separately.
+
+**N1-LG-E3 · ★ Zero rate.** Find all values of the growth function for $`r=0` and describe the set of maximizing points on $`[0,1]`. See Solution E3.
+
+- Hint 1. Inspect the constant factor of the polynomial.
+- Hint 2. Check whether any value is strictly higher than another.
+
+## Solutions
+
+### Solution E1
+
+For N1-LG-E1, substitute $`x=1/2` into $`r(1-2x)`. Twice the base point is 1, so the parenthesis and therefore the derivative are zero. The calculation does not use a sign hypothesis on $`r`. $`\square`
+
+**Lean 4 · N1-LG-E1**
+
+```
+theorem logistic_midpoint_derivative (r : ℝ) :
+    HasDerivAt (fun t : ℝ => r * t * (1 - t)) 0 (1 / 2) := by
+  convert logistic_derivative r (1 / 2) using 1
+  ring
+```
+
+### Solution E2
+
+For N1-LG-E2, apply N1-LG-05 to $`-r>0` to obtain $`(-r)x(1-x)\le(-r)/4`. Negation reverses the inequality and gives $`r/4\le g(x)`. If equality holds, the negated equality forces $`x=1/2` by the positive-rate equality case. Substituting $`x=1/2` gives equality for the original rate. $`\square`
+
+**Lean 4 · N1-LG-E2**
+
+```
+theorem logistic_negative_minimum (r : ℝ) (hr : r < 0) :
+    (∀ x : ℝ, r / 4 ≤ r * x * (1 - x)) ∧
+    (∀ x : ℝ, r * x * (1 - x) = r / 4 ↔ x = 1 / 2) := by
+  have positive := logistic_unique_maximum (-r) (neg_pos.mpr hr)
+  constructor
+  · intro x
+    linarith [positive.1 x]
+  · intro x
+    constructor
+    · intro equal
+      apply (positive.2 x).1
+      linarith
+    · rintro rfl
+      ring
+```
+
+### Solution E3
+
+For N1-LG-E3, $`g(x)=0\cdot x(1-x)=0` at every real $`x`, including all of $`[0,1]`. Thus each point in the physical interval attains the largest value, zero. The pointwise equality checked in Lean applies at every candidate and every comparison point. $`\square`
+
+**Lean 4 · N1-LG-E3**
+
+```
+theorem logistic_zero_flat (x : ℝ) :
+    (0 : ℝ) * x * (1 - x) = 0 ∧
+    ∀ y : ℝ, (0 : ℝ) * y * (1 - y) ≤ 0 * x * (1 - x) := by
+  constructor
+  · ring
+  · intro y
+    simp
+```
 -/
 
-theorem logistic_derivative (r x : ℝ) :
-    HasDerivAt (fun t : ℝ => r*t*(1-t)) (r*(1-2*x)) x := by
-  have hi : HasDerivAt (fun t : ℝ => 1-t) (-1) x := by
-    simpa using (hasDerivAt_id x).const_sub 1
-  have h := ((hasDerivAt_const x r).mul (hasDerivAt_id x)).mul hi
-  convert h using 1
-  · funext t
-    dsimp
-  · dsimp
-    ring
+-- Introductory lessons end here.
 
 /-!
 # Squared oscillations
@@ -233,7 +695,7 @@ theorem interval_integral_reverse (a b : ℝ) (f : ℝ → ℝ) :
 /-!
 # Formal scope
 
-The introductory examples use eleven Lean declarations. The four Newton lessons include their own checked definitions, proofs and exercise solutions. The repository pins Lean and Mathlib versions. Each proof is checked with those versions. A full treatment of convergence, the mean value theorem, Taylor expansions and the fundamental theorem of calculus requires further chapters and formal statements.
+The first three lessons and the Newton and quadrature chapters link registered arguments and solutions to their checked Lean declarations. The other introductory examples have selected Lean proofs. The repository pins Lean and Mathlib versions. Each proof is checked with those versions. A full treatment of convergence, the mean value theorem, Taylor expansions and the fundamental theorem of calculus requires further chapters and formal statements.
 
 **Reference.** Duc-Tam Nguyen, *Math 3.0, Volume N1: Calculus*, version 0.1.90, 2026, CC BY-NC-SA 4.0.
 -/

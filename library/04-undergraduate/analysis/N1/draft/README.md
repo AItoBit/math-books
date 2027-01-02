@@ -686,3 +686,105 @@ These are author self-reviews. Final scoring and independent external review rem
 build. Verify generated Verso listings, figures and navigation, then align the
 introductory proof companion's eleven sections with the published Lean proofs,
 starting at the square derivative's difference-quotient proof and its exercises.
+
+## Derivative foundations checkpoint
+
+Page 9 of the planning PDF points N1 to Real Analysis. The linked edition's
+Chapter 9, Sections 41–45 (PDF pp. 137–152), covers secants, differentiability,
+linearity, the product rule and powers. Its square-slope example treats rational
+increments. The N1 companion previously explained the difference-quotient
+argument over the reals while its checked proof invoked the power rule. Its
+first three exercises also lacked individual Lean solutions.
+
+The revised [square](chapters/square-derivative.md),
+[quadratic](chapters/quadratic-derivative.md), and
+[population](chapters/logistic-derivative.md) lessons close those gaps. They
+derive the derivative from a punctured limit, exhibit the failed extension at
+zero, recover a quadratic derivative by paired measurements, and prove the
+attainment and equality cases for positive, negative, and zero rates. Seven
+graded exercises include two hints and a worked solution each. The new
+[registry](intro-derivatives.tsv) records 19 obligations as 19 declarations,
+including prerequisite identifiers and proof methods. The notation Q denotes
+the signed increment quotient, h its increment, p a quadratic polynomial, and
+g the population growth expression. The dependency chain runs from the
+punctured limit criterion and exact quotient to the square derivative and then
+to linearity. The population maximum comes from completing the square and
+feeds the minimum exercise through negation.
+
+The existing 550-page unit budget above still applies. These lessons belong
+to Differentiation and inverse functions and Mean values and applications.
+The manuscript has 77 rendered pages, up from 71. Its 14 registered lessons
+contain 158 obligations mapped to 156 audited declarations. The remaining
+eight short introductory lessons and subsequent units lack a complete
+inventory. Whole-volume coverage is undetermined. The companion in the
+public reader has 17 pages.
+
+### Reproduce this checkpoint
+
+The comparison uses draft parent `937a1355905a` and main `1a84156db3c1`.
+Main was integrated without rewriting its files, and the changes in this
+checkpoint are confined to N1. Lean is 4.36.0 and Mathlib is pinned to
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+
+~~~sh
+draft=library/04-undergraduate/analysis/N1/draft
+sha256sum MathBooks/Studies/Calculus{Newton,Quadrature,ProofCompanion}.lean
+lake env lean --version
+lake build MathBooks.Studies.CalculusProofCompanion
+python3 "$draft/checks/newton_editions.py" --check
+node "$draft/checks/quadrature.mjs"
+bash "$draft/print/calculus-companion.sh" /tmp/n1-derivatives
+pdfinfo /tmp/n1-derivatives/Calculus.pdf
+epubcheck /tmp/n1-derivatives/Calculus.epub
+python3 "$draft/checks/companion_parity.py" /tmp/n1-derivatives
+python3 tools/book_folders.py --check
+python3 tools/test_curriculum.py
+python3 tools/build.py
+python3 "$draft/checks/companion_parity.py" /tmp/n1-derivatives --verso \
+    .lake/build/literate-html/MathBooks/Studies/CalculusProofCompanion/index.html
+~~~
+
+The focused Lake build and the exact rational quadrature replay passed. The
+[axiom log](checks/companion-axioms.txt) covers all 156 registered declarations
+and records only the approved foundations. In order, the SHA-256 values of
+the three Lean inputs are
+`4bf449299c3ba2957bdfa59e41b52f3d6615fe780e4e6ccffe8b69630d6f7cf3`,
+`1a4e38c1034741229508cb8928de4bf6f60961973b2c4d7f5c688ad7ce46e78c`, and
+`5efb721467e578f2d22532279476ad5df4bf39218d41408afb4b1e5e0e2860fa`.
+All 156 complete listings match the rendered PDF, EPUB and reader.
+EPUBCheck 5.3.0 reported zero errors and warnings. The PDF uses the existing
+LaTeX source pipeline. The selected pages show the secant diagram, the proof
+across a page break, and exercise and solution layouts. Tectonic reported a
+package UTF-8 warning and an underfull box in the existing Newton material.
+The two catalogue commands still report the same stale indexes on clean
+main and the draft (10 folder indexes and two curriculum test errors,
+including five stale placement indexes). The
+[parent replay](https://github.com/AItoBit/math-books/actions/runs/53315776574)
+finished with these catalogue failures and passed its full build step.
+Beginning deployment checks on 2 January 2027 returned HTTP 200 for the
+existing Real Analysis reader and Calculus HTML, PDF, EPUB, Verso and
+staged Lean endpoints. They serve the deployed edition.
+
+### Author review
+
+| Pass | Evidence or open issue |
+| --- | --- |
+| 1. Mathematics | Checked puncturing at zero, quotient equality, the signs of both sampled errors, and extremum equality cases. |
+| 2. Logical architecture | Introduced the increment quotient before the criterion, then proved the square derivative before using it for general quadratics. |
+| 3. Pedagogy | Followed a secant sketch with exact algebra and an explicit limit argument. Paired opposite increments in the second lesson. |
+| 4. Proof quality | Matched cancellation after multiplication in Lean; the limit proof restricts the continuous affine limit before replacing the function. |
+| 5. Exercises | Checked seven distinct tasks, each with a difficulty rating, two hints and a solution link in the reader source. |
+| 6. Solutions | Re-derived the three pointwise values, symmetric cancellation, strict sign reasoning and the negated maximum argument. |
+| 7. Lean | Focused build passed, with all 19 new or revised declarations present in the axiom log. |
+| 8. Boundary cases | Checked zero increment, zero quadratic coefficient, negative rate and constant zero rate. |
+| 9. Editorial quality | Reviewed the distinctions between derivative and secant, and between a stationary point and an extremum. |
+| 10. Visual quality | Checked the secant figure, math, and wrapped proof on printed pp. 5–6 and verified the listings in PDF, EPUB and HTML. Verso figure and link parity remain open. |
+| 11. Bibliography | Rechecked the existing attribution and the section map of the linked Real Analysis reader. Mathlib's exact slope criterion is cited in the exposition. |
+| 12. Publication | Full build and Verso HTML verification for this checkpoint, site and download audit, and independent external review remain open. |
+
+Author self-evaluation covers the three new lessons only. Final volume scoring
+depends on the remainder of the inventory, rendered Verso parity and external
+review. Resume with the full build and the generated Verso output for this
+checkpoint, then continue the introductory inventory at *Squared oscillations*.
+Formalize its period claim and the derivative at zero before expanding
+*Exponential and linear growth* and *Exact remainder*.

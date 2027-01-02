@@ -1,0 +1,15 @@
+section	kind	statement	declarations
+16.132	theorem	There is a sequence of admitted approximations containing only subsets of the input and covering each admitted subset arbitrarily late.	roster_power_approximations
+16.132	proof	At index n retain the input and the successor round, then read the admitted earlier power name as the collection of intersections.	roster_power_approximations
+16.132	proof	A named subset is unchanged by intersection with the input, so it belongs to the approximation for the selected round.	roster_power_approximations
+16.132	proof	For an arbitrary lower index, advance beyond both it and the round of the subset's name.	roster_power_approximations
+16.133	lemma	The ambient union of the approximation range equals the relative powerset.	relative_power_eq_sUnion_of_cover
+16.133	proof	Transitivity and soundness turn union membership into relative membership, and coverage gives the reverse direction.	relative_power_eq_sUnion_of_cover
+16.134	lemma	For an admitted family, an admitted internal union witness agrees with the ambient union.	internal_union_eq_sUnion
+16.134	proof	Transitivity admits the relevant family member and its member, allowing both directions of the union test.	internal_union_eq_sUnion
+16.134	theorem	Admission of the approximation collection suffices for internal Power under internal Union.	power_witness_of_approximation_collection
+16.134	proof	Identify the admitted internal union with the ambient union and then with the relative powerset.	power_witness_of_approximation_collection
+16.135	exercise	Show that the collection is absent if a witness is absent, even when each approximating value is admitted.	no_admitted_range_of_approximations_without_power
+16.135	solution	Apply the union construction to hypothetical admission of the approximation range.	no_admitted_range_of_approximations_without_power
+16.135	exercise	Find a subset missed by any proposed approximation in arbitrarily late members of the sequence.	arbitrarily_late_approximation_escapes
+16.135	solution	An admitted object lacking no subset would be a witness; apply arbitrarily late coverage to a missed subset.	arbitrarily_late_approximation_escapes

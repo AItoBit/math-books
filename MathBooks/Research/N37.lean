@@ -825,4 +825,23 @@ theorem stft_zero_signal_norm {N : ℕ} [NeZero N] (g : Signal N) (a k : ZMod N)
     ‖stft 0 g a k‖ = 0 := by
   rw [stft_zero_signal]
   simp
+
+/-!
+# 34. The norm of the zero window
+
+The zero-window identity has the dual boundary interpretation:
+regardless of the signal, a zero analysis window produces no
+time-frequency coefficient. Taking norms makes the vanishing
+quantitative and provides a useful endpoint for window estimates.
+
+Exercise 34. Deduce the norm identity from the zero-window theorem.
+
+Solution. Rewrite the coefficient with stft_zero_window. The
+remaining expression is the norm of zero, which simplifies to zero.
+-/
+theorem stft_zero_window_norm {N : ℕ} [NeZero N] (f : Signal N) (a k : ZMod N) :
+    ‖stft f 0 a k‖ = 0 := by
+  rw [stft_zero_window]
+  simp
+
 end N37

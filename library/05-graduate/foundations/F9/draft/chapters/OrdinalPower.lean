@@ -327,7 +327,7 @@ theorem stopped_ordinal_domain_reads (a : Nat → ZFSet.{0}) :
     · exact Or.inr ⟨0, rfl⟩
     · exact Or.inl finite
   have small : Countable M :=
-    Set.Countable.mono (ordinal_successor_domain_countable collectedOmega) included
+    Set.Countable.mono included (ordinal_successor_domain_countable collectedOmega)
   have tr : TransitiveDomain M := by
     intro x hx z hz
     rcases Set.mem_insert_iff.mp hx with rfl | finite

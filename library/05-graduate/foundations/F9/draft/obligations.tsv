@@ -1551,3 +1551,41 @@ section	kind	statement	declarations
 16.150	lemma	The selector accepting all natural-number conditions is a filter meeting every dense set.	nat_all_conditions_generic
 16.150	exercise	The original natural-number roster realizes the constructed fragment and has an admitted subset missing from each successor round.	original_nat_roster_has_round_gaps
 16.150	solution	Read the joint forcing result at zero by uniform truth and apply the round-gap criterion to the collector without a witness.	nat_all_conditions_generic original_nat_roster_has_round_gaps
+16.151	lemma	An infinite evaluated input has a sequence of live slots with distinct child values.	infinite_value_distinct_live_slots
+16.151	proof	Embed the natural numbers in the member type and choose a live slot for each embedded value.	infinite_value_distinct_live_slots
+16.151	proof	Equality of chosen child values identifies the original member subtypes and hence the indices.	infinite_value_distinct_live_slots
+16.152	definition	Keep the original labels and children at exactly the true-bit indices.	slotBranchPresentation
+16.152	lemma	The retained slot type is countable and inherits branching certificates from the input.	slotBranchPresentation
+16.152	lemma	Membership of the selected value is occurrence as a chosen child value at a true bit.	slot_branch_membership
+16.152	proof	A member yields an accepted restricted slot, and a true bit supplies a restricted slot via its live original label.	slot_branch_membership
+16.152	corollary	Every branch value is contained in the input.	slot_branch_subset
+16.152	proof	The original slot of a selected child witnesses membership of the input.	slot_branch_subset
+16.152	corollary	When the chosen child values are pairwise distinct, the branch-value map is injective.	slot_branch_injective
+16.152	proof	Test the nth chosen value to recover the nth bit in both directions.	slot_branch_injective
+16.152	edge-case	The branch with no true bit yields the empty set.	all_false_slot_branch
+16.153	theorem	An infinite input has no internal power witness among the countably branching ambient values.	branching_ambient_no_power_at_infinite
+16.153	proof	Every selected subset would be a member of the alleged witness, giving an injection of branches into its countable member type.	branching_ambient_no_power_at_infinite
+16.154	theorem	With a filter meeting every dense test, an original-roster value has an internal power witness exactly when its member set is finite.	reflected_roster_power_iff_finite
+16.154	proof	Reflect the power specification of the proposed witness into the branching ambient at the same evaluated assignment.	reflected_roster_power_iff_finite
+16.154	proof	For a finite admitted input the ambient powerset is already an internal witness, including at the empty input.	reflected_roster_power_iff_finite
+16.155	exercise	A uniform successor-round bound on admitted subsets is equivalent to finiteness of the input.	reflected_roster_round_bound_iff_finite
+16.155	solution	Uniform truth converts round coverage into a power witness, whose existence is equivalent to finiteness.	reflected_roster_round_bound_iff_finite
+16.155	exercise	At an infinite input every successor round omits an admitted subset of the input.	reflected_roster_infinite_round_gaps
+16.155	solution	Rule out the witness using infinitude and apply the gap direction of the round criterion.	reflected_roster_infinite_round_gaps
+16.156	theorem	The original natural-number roster fails the internal power property for every seed list.	original_nat_roster_fails_power
+16.156	proof	The admitted zero-labelled collector would require an internal witness, contrary to its verified obstruction.	original_nat_roster_fails_power
+16.156	theorem	Every natural-number condition forces the denial of Power at every roster assignment.	original_nat_roster_forces_denial_of_power
+16.156	proof	A forcing refinement is accepted by the common filter, so uniform truth would read the excluded power sentence.	original_nat_roster_forces_denial_of_power
+16.157	definition	The base is the union of the fixed roster fragment and the two schemes.	rosterBase
+16.157	theorem	The whole ambient domain realizes the base with Power.	ambient_roster_with_power
+16.157	proof	The enlarged base is included in the already verified ambient theory.	ambient_roster_with_power
+16.157	theorem	The natural-number roster realizes the base with the denial of Power in a transitive value domain.	nat_roster_with_denial_of_power
+16.157	proof	Force the enlarged theory at zero in the common filter, then apply realization and child closure.	nat_roster_with_denial_of_power
+16.158	theorem	No sound system derives Power from the stated base.	roster_power_independence
+16.158	theorem	No sound system derives the denial of Power from the stated base.	roster_power_independence
+16.158	corollary	Both enlargements are consistent for every system sound for the readings.	roster_power_independence
+16.158	proof	Opposite readings exclude opposite entailments and supply both consistency arguments.	roster_power_independence
+16.159	exercise	The reading calculus derives neither alternative from any subtheory of the base.	roster_subtheory_power_independence
+16.159	exercise	Both one-sentence enlargements of every subtheory are consistent for the reading calculus.	roster_subtheory_power_independence
+16.159	solution	Restrict the opposite readings after checking inclusion of the enlarged subtheories.	roster_subtheory_power_independence
+16.159	solution	Apply soundness and consistency from a reading to the two restrictions separately.	roster_subtheory_power_independence

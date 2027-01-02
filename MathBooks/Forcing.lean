@@ -27609,6 +27609,504 @@ theorem original_nat_roster_has_round_gaps (L : Nat → PresentedName Nat) :
   exact (roster_no_power_at_iff_round_gaps 0 L nat_all_conditions_generic.1 good collector).mp
     (output_reflected_no_collector_power 0 L nat_all_conditions_generic (b := 0) trivial)
 
+/-!
+### 16.151  Choose distinct live slots at an infinite input
+
+The ordinal collector in the preceding section came
+with its own sequence of distinct members. An arbitrary
+infinite value has a sequence as well, even when many
+of its tree slots evaluate to the same set. The sequence
+must be chosen in the value, before choosing a slot.
+
+**Lemma.** If the member set of an evaluated name is
+infinite, there is a sequence of live slots whose child
+values are pairwise distinct.
+
+**Proof.** Embed the natural numbers into the member
+set. For each member in the image, the evaluation rule
+supplies a live slot with that child value. Choose one
+such slot for each index. Equality of two chosen child
+values gives equality of the original members, including
+their subtype witnesses by proof irrelevance. Injectivity
+of the embedding then gives equality of the indices.
+The argument makes no assertion about naming the
+sequence inside the value domain.
+-/
+
+theorem infinite_value_distinct_live_slots {P : Type} {A : P → Prop}
+    {t : NameTree P} (large : (value A t).toSet.Infinite) :
+    ∃ pick : Nat → slots t, (∀ n, A (labelAt t (pick n))) ∧
+      Function.Injective (fun n => value A (childAt t (pick n))) := by
+  let e := large.natEmbedding (value A t).toSet
+  have witnesses : ∀ n : Nat, ∃ i : slots t,
+      A (labelAt t i) ∧ value A (childAt t i) = (e n).val :=
+    fun n => (value_mem A t (e n).val).mp (e n).property
+  let pick : Nat → slots t := fun n => Classical.choose (witnesses n)
+  have read n : A (labelAt t (pick n)) ∧ value A (childAt t (pick n)) = (e n).val :=
+    Classical.choose_spec (witnesses n)
+  refine ⟨pick, fun n => (read n).1, ?_⟩
+  intro n m equal
+  exact e.injective (Subtype.ext ((read n).2.symm.trans (equal.trans (read m).2)))
+
+/-!
+### 16.152  Keep only the slots selected by a branch
+
+**Definition.** Fix a sequence of slots and a binary
+branch. Use as the new slots the indices with a true
+bit. At such an index, copy the label and child of the
+corresponding original slot.
+
+**Lemma.** For a countably branching input, this is a
+countably branching name. If all the selected original
+slots are live, membership in the new value is exactly
+occurrence as a child value at a true bit. In particular
+the new value is a subset of the input.
+
+**Proof.** The new slot type is a subtype of the natural
+numbers. Its children are children of the input, so
+they retain their branching certificates. Evaluate one
+slot in each direction of the membership rule. When
+passing from the displayed index to membership, use
+the liveness of that original slot. Each retained child
+also appears at its original slot, proving containment.
+
+**Corollary.** If the chosen child values are pairwise
+distinct, different branches give different subsets.
+
+**Proof.** To read the bit at index n, test membership
+of the nth chosen child value. Any index producing
+that value must be n by injectivity. Conversely, if
+the bit at n is true then the corresponding slot
+produces the tested member. Equality of branch values
+therefore gives equality of the bits at every index.
+The all-false branch has no slots and yields the
+empty subset.
+-/
+
+noncomputable def slotBranchPresentation {P : Type}
+    {t : NameTree P} (small : CountablyBranching t)
+    (pick : Nat → slots t) (a : Branch) : PresentedName P := by
+  let I := {n : Nat // a n = true}
+  refine ⟨guarded (fun n : I => labelAt t (pick n.val))
+    (fun n : I => childAt t (pick n.val)), ?_⟩
+  exact .node (inferInstanceAs (Countable I))
+    (fun n => countably_branching_child small (pick n.val))
+
+theorem slot_branch_membership {P : Type} {A : P → Prop} {t : NameTree P}
+    (small : CountablyBranching t) (pick : Nat → slots t)
+    (live : ∀ n, A (labelAt t (pick n))) (a : Branch) (z : ZFSet.{0}) :
+    z ∈ value A (slotBranchPresentation small pick a).val ↔
+      ∃ n, a n = true ∧ value A (childAt t (pick n)) = z := by
+  rw [value_mem]
+  change (∃ i : {n : Nat // a n = true},
+    A (labelAt t (pick i.val)) ∧ value A (childAt t (pick i.val)) = z) ↔ _
+  constructor
+  · rintro ⟨⟨n, bit⟩, _, eq⟩
+    exact ⟨n, bit, eq⟩
+  · rintro ⟨n, bit, eq⟩
+    exact ⟨⟨n, bit⟩, live n, eq⟩
+
+theorem slot_branch_subset {P : Type} {A : P → Prop} {t : NameTree P}
+    (small : CountablyBranching t) (pick : Nat → slots t)
+    (live : ∀ n, A (labelAt t (pick n))) (a : Branch) :
+    value A (slotBranchPresentation small pick a).val ⊆ value A t := by
+  apply ZFSet.subset_def.mpr
+  intro z hz
+  obtain ⟨n, _, eq⟩ := (slot_branch_membership small pick live a z).mp hz
+  exact (value_mem A t z).mpr ⟨pick n, live n, eq⟩
+
+theorem slot_branch_injective {P : Type} {A : P → Prop} {t : NameTree P}
+    (small : CountablyBranching t) (pick : Nat → slots t)
+    (live : ∀ n, A (labelAt t (pick n)))
+    (distinct : Function.Injective (fun n => value A (childAt t (pick n)))) :
+    Function.Injective (fun a : Branch => value A (slotBranchPresentation small pick a).val) := by
+  intro a c equal
+  funext n
+  let z := value A (childAt t (pick n))
+  have read (q : Branch) :
+      z ∈ value A (slotBranchPresentation small pick q).val ↔ q n = true := by
+    rw [slot_branch_membership small pick live]
+    constructor
+    · rintro ⟨j, bit, eq⟩
+      exact distinct eq ▸ bit
+    · intro bit
+      exact ⟨n, bit, rfl⟩
+  change value A (slotBranchPresentation small pick a).val =
+    value A (slotBranchPresentation small pick c).val at equal
+  have test : a n = true ↔ c n = true := by
+    rw [← read a, ← read c, equal]
+  cases ha : a n <;> cases hc : c n <;> simp [ha, hc] at test ⊢
+
+theorem all_false_slot_branch {P : Type} (A : P → Prop) {t : NameTree P}
+    (small : CountablyBranching t) (pick : Nat → slots t)
+    (live : ∀ n, A (labelAt t (pick n))) :
+    value A (slotBranchPresentation small pick (fun _ => false)).val = ∅ := by
+  apply ZFSet.ext
+  intro z
+  constructor
+  · intro hz
+    obtain ⟨_, bit, _⟩ := (slot_branch_membership small pick live (fun _ => false) z).mp hz
+    cases bit
+  · intro hz
+    exact (ZFSet.notMem_empty z hz).elim
+
+/-!
+### 16.153  No ambient power witness for an infinite value
+
+**Theorem.** In the domain of countably branching
+values, an infinite admitted input has no internal
+power witness.
+
+**Proof.** Take its distinct sequence of live slots and
+form a branch subset for every binary branch. Each
+subset has a countably branching name and is contained
+in the input. If an admitted object passed the internal
+power test, its members would include all those subsets.
+Its member set is countable by Section 16.145. The
+branch-to-member map is injective by Section 16.152,
+contradicting the uncountability of the branch type.
+The bound used here is on the members of an individual
+proposed witness.
+-/
+
+theorem branching_ambient_no_power_at_infinite {P : Type} [Preorder P]
+    {A : P → Prop} {t : NameTree P}
+    (small : CountablyBranching t) (large : (value A t).toSet.Infinite) :
+    let M := valueDomain A (branchingAmbient P)
+    ¬ ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z (value A t) := by
+  let M := valueDomain A (branchingAmbient P)
+  change ¬ ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z (value A t)
+  rintro ⟨u, hu, reads⟩
+  obtain ⟨s, hs, rfl⟩ := hu
+  let : Countable (value A s).toSet := countably_branching_value_members A hs
+  obtain ⟨pick, live, distinct⟩ := infinite_value_distinct_live_slots large
+  let member (a : Branch) : ZFSet.{0} := value A (slotBranchPresentation small pick a).val
+  have accepts_branch (a : Branch) : member a ∈ value A s := by
+    let name := slotBranchPresentation small pick a
+    have admitted : member a ∈ M := ⟨name.val, name.property, rfl⟩
+    have contained : containedIn M (member a) (value A t) := by
+      intro z _ hz
+      exact ZFSet.subset_def.mp (slot_branch_subset small pick live a) hz
+    exact (reads _ admitted).mpr contained
+  let send : Branch → (value A s).toSet := fun a => ⟨member a, accepts_branch a⟩
+  have injective : Function.Injective send := by
+    intro a c equal
+    exact slot_branch_injective small pick live distinct (congrArg Subtype.val equal)
+  exact branches_not_countable injective.countable
+
+/-!
+### 16.154  Exactly the finite inputs have power witnesses
+
+**Theorem.** Fix the original output-and-reflection
+roster and a common filter that meets every dense test.
+An admitted input has an internal power witness if and
+only if its external set of members is finite.
+
+**Proof.** Suppose a witness exists at an infinite
+input. Assign register zero the input name and register
+one a name for the witness. The internal power test is
+the truth of the power specification at that assignment.
+By Section 16.148 the specification also holds in the
+branching ambient domain with the same names. The
+witness remains admitted there, which contradicts
+Section 16.153. Conversely, the ambient powerset of
+a finite admitted input already belongs to the original
+roster by Section 16.110 and passes the internal test.
+This also covers the empty input when it is admitted.
+The finite direction only needs the filter laws, while
+the reflection argument uses the stronger test family.
+-/
+
+theorem reflected_roster_power_iff_finite {P : Type} [Preorder P] [Encodable P]
+    (p : P) (L : Nat → PresentedName P) {A : P → Prop}
+    (all : RelativeGeneric A Set.univ) {t : NameTree P}
+    (ht : t ∈ Set.range (outputReflectedRoster L)) :
+    let M := valueDomain A (Set.range (outputReflectedRoster L))
+    (∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z (value A t)) ↔
+      (value A t).toSet.Finite := by
+  let T := Set.range (outputReflectedRoster L)
+  let U := branchingAmbient P
+  change (∃ u ∈ valueDomain A T, ∀ z ∈ valueDomain A T,
+    z ∈ u ↔ containedIn (valueDomain A T) z (value A t)) ↔ _
+  constructor
+  · rintro ⟨u, hu, reads⟩
+    by_contra large
+    obtain ⟨s, hs, rfl⟩ := hu
+    have sub : T ⊆ U := output_reflected_subset L
+    have reflects := dense_reflection_of_direct (output_reflected_direct p L)
+    have goodT := full_generic_uniform_truth all (output_reflected_children p L)
+    have goodU := full_generic_uniform_truth all (branching_ambient_child_closed (P := P))
+    let v : Nat → NameTree P := assign (fun _ => t) 1 s
+    have inside : OnDomain T v := assign_domain (fun _ => ht) 1 hs
+    have zero : (value A ∘ v) 0 = value A t := by simp [v, assign]
+    have one : (value A ∘ v) 1 = value A s := by simp [v, assign]
+    have small : TrueAt T A powerSpecF v := by
+      apply (power_spec_read _ _).mpr
+      rw [zero, one]
+      exact reads
+    have big := (reflected_value_truth sub reflects goodT goodU powerSpecF v inside).mp small
+    have test := (power_spec_read _ _).mp big
+    rw [zero, one] at test
+    exact branching_ambient_no_power_at_infinite (sub ht) large ⟨_, ⟨s, sub hs, rfl⟩, test⟩
+  · intro finite_input
+    have admitted : value A t ∈ valueDomain A T := ⟨t, ht, rfl⟩
+    obtain ⟨power, reads⟩ := output_reflected_finite_power p L all.1 _ admitted finite_input
+    exact ⟨_, power, reads⟩
+
+/-!
+### 16.155  Exercise. Read finiteness from the successor rounds
+
+**Problem.** In the setting of Section 16.154, show that
+an input has some successor round containing names for
+all its admitted subsets exactly when it is finite.
+For an infinite input, prove that every successor
+round misses an admitted subset of the input.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** The power witness is a bridge
+between the round criterion and the finite member test.
+The subsets in the conclusion are admitted by the
+original roster.
+
+**Strategy.** Compose Section 16.130 with the classification
+in Section 16.154. For the infinite case, first rule out
+the witness and then apply the gap direction again.
+
+**Solution.** The filter meeting every dense test gives
+uniform truth on the original roster by Section 16.148.
+The bound on the successor rounds is equivalent to an
+internal witness by Section 16.130. By Section 16.154
+the witness is equivalent to external finiteness.
+An infinite input consequently has no witness. The
+gap form of Section 16.130 yields a missing admitted
+subset for each round, without requiring the same
+subset to work at all rounds.
+-/
+
+theorem reflected_roster_round_bound_iff_finite {P : Type} [Preorder P] [Encodable P]
+    (p : P) (L : Nat → PresentedName P) {A : P → Prop}
+    (all : RelativeGeneric A Set.univ) {t : NameTree P}
+    (ht : t ∈ Set.range (outputReflectedRoster L)) :
+    let M := valueDomain A (Set.range (outputReflectedRoster L))
+    (∃ k, ∀ z ∈ M, z ⊆ value A t → z ∈ valueDomain A (outputRoundRange L (k + 1))) ↔
+      (value A t).toSet.Finite := by
+  have good := full_generic_uniform_truth all (output_reflected_children p L)
+  exact (roster_power_at_iff_round_bound p L all.1 good ht).symm.trans
+    (reflected_roster_power_iff_finite p L all ht)
+
+theorem reflected_roster_infinite_round_gaps {P : Type} [Preorder P] [Encodable P]
+    (p : P) (L : Nat → PresentedName P) {A : P → Prop}
+    (all : RelativeGeneric A Set.univ) {t : NameTree P}
+    (ht : t ∈ Set.range (outputReflectedRoster L)) (large : (value A t).toSet.Infinite) :
+    let M := valueDomain A (Set.range (outputReflectedRoster L))
+    ∀ k, ∃ z ∈ M, z ⊆ value A t ∧ z ∉ valueDomain A (outputRoundRange L (k + 1)) := by
+  have good := full_generic_uniform_truth all (output_reflected_children p L)
+  apply (roster_no_power_at_iff_round_gaps p L all.1 good ht).mp
+  intro power
+  exact large ((reflected_roster_power_iff_finite p L all ht).mp power)
+
+/-!
+### 16.156  Read the denial at every natural-number condition
+
+The witness classification concerns an input. Power is
+one sentence about all admitted inputs. Return to the
+indexed ordinal collector to turn its obstruction into
+the denial of the sentence.
+
+**Theorem.** Take the natural numbers in their usual
+order and accept every condition. For every seed list,
+the original reflected roster fails the internal power
+property. Every condition in this order forces the
+denial of Power for every assignment into the roster.
+
+**Proof.** The collector at label zero is admitted by
+Section 16.100. Since zero is accepted, Section 16.149
+excludes an internal power witness there. The universal
+property would produce just such a witness when tested at
+the collector.
+
+Now fix a condition p and an assignment. The forcing
+clause for denial asks us to rule out forcing Power
+at every refinement q of p. If such a q forced Power,
+q would be accepted in the filter of Section 16.150.
+Uniform truth reads the forced assertion in the same
+value domain. Section 10.43 then gives the internal
+power property, which the collector has already refuted.
+This works for all p because the single filter accepts
+every q used in the test.
+-/
+
+theorem original_nat_roster_fails_power (L : Nat → PresentedName Nat) :
+    ¬ PowersInside (valueDomain (fun _ : Nat => True) (Set.range (outputReflectedRoster L))) := by
+  let A : Nat → Prop := fun _ => True
+  let T := Set.range (outputReflectedRoster L)
+  let t := indexedCollector (0 : Nat)
+  have ht : t ∈ T := (output_reflected_local_names 0 L).2.2 0
+  have inside : value A t ∈ valueDomain A T := ⟨t, ht, rfl⟩
+  intro powers
+  exact output_reflected_no_collector_power 0 L nat_all_conditions_generic
+    (b := 0) trivial (powers _ inside)
+
+theorem original_nat_roster_forces_denial_of_power
+    (L : Nat → PresentedName Nat) (p : Nat) (v : Nat → NameTree Nat)
+    (hv : OnDomain (Set.range (outputReflectedRoster L)) v) :
+    forcesFormula (Set.range (outputReflectedRoster L)) (.neg powerF) v p := by
+  let A : Nat → Prop := fun _ => True
+  let T := Set.range (outputReflectedRoster L)
+  have good : UniformTruth T A :=
+    full_generic_uniform_truth nat_all_conditions_generic (output_reflected_children p L)
+  change Refutes p (forcesFormula T powerF v)
+  intro q _ yes
+  have read := (good powerF v hv).mp ⟨q, trivial, yes⟩
+  exact original_nat_roster_fails_power L ((power_read _ _).mp read)
+
+/-!
+### 16.157  Produce two readings of the same fragment
+
+**Definition.** The base fragment is the union of the
+fixed roster sentences of Section 16.102 and the two
+schemes of Section 16.25. We compare this fragment with
+Power added and with its denial added.
+
+**Theorem.** The whole ambient domain realizes the
+positive extension. The natural-number roster realizes
+the negative extension and its value domain is transitive.
+
+**Proof.** Every fixed roster sentence belongs to the
+ambient fixed part, and the same two schemes appear on
+both sides. The ambient fixed part also contains Power.
+Thus each assumption of the positive extension can
+be read in Section 16.32.
+
+For the negative extension, keep the same natural-number
+roster and the filter accepting every condition. At zero,
+Section 16.102 forces each old assumption, while Section
+16.156 forces the new denial. Uniform truth makes all
+these assertions hold in the value domain. The roster has
+an entry at zero and is closed under children, giving
+nonemptiness and transitivity.
+-/
+
+def rosterBase : Set Formula := RosterFixedPart ∪ SchemaPart
+
+theorem ambient_roster_with_power :
+    Realizes Set.univ (insert powerF rosterBase) := by
+  apply realized_smaller ambient_reading
+  intro f hf
+  rcases Set.mem_insert_iff.mp hf with rfl | old
+  · exact Or.inl (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
+  · change f ∈ RosterFixedPart ∪ SchemaPart at old
+    rcases old with fixed | scheme
+    · rcases fixed with core | rfl | rfl | rfl | rfl
+      · exact Or.inl (Or.inl core)
+      · exact Or.inl (Or.inr (Or.inl rfl))
+      · exact Or.inl (Or.inr (Or.inr (Or.inl rfl)))
+      · exact Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl rfl)))))
+      · exact Or.inl (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr rfl)))))
+    · exact Or.inr scheme
+
+theorem nat_roster_with_denial_of_power (L : Nat → PresentedName Nat) :
+    let M := valueDomain (fun _ : Nat => True) (Set.range (outputReflectedRoster L))
+    TransitiveDomain M ∧ Realizes M (insert (.neg powerF) rosterBase) := by
+  let A : Nat → Prop := fun _ => True
+  let T := Set.range (outputReflectedRoster L)
+  have closed := output_reflected_children 0 L
+  have good : UniformTruth T A :=
+    full_generic_uniform_truth nat_all_conditions_generic closed
+  have ne : T.Nonempty := ⟨outputReflectedRoster L 0, 0, rfl⟩
+  have joint : ForcesTheory T 0 (insert (.neg powerF) rosterBase) := by
+    intro f hf v hv
+    rcases Set.mem_insert_iff.mp hf with rfl | base
+    · exact original_nat_roster_forces_denial_of_power L 0 v hv
+    · exact output_reflected_forces_theory 0 L f base v hv
+  exact ⟨domain_transitive closed A, realized_at ne joint good trivial⟩
+
+/-!
+### 16.158  Close the independence argument
+
+**Theorem.** For any proof system sound for the readings
+of Section 16.1, the base fragment of Section 16.157
+derives neither Power nor its denial. Adding either
+alternative yields a consistent theory for that system.
+
+**Proof.** The ambient reading witnesses the positive
+extension. For the negative extension choose the constant
+sequence of leaf names as the starting roster and use the
+natural-number reading of Section 16.157. By Section 16.20
+the negative reading rules out entailment of Power. The
+positive reading rules out entailment of the denial. A
+derivation in a sound system would give one of the ruled-out
+entailments. Apply Section 16.3 to each enlarged theory
+with its own reading to prove the two consistency claims.
+
+In particular this applies to the explicit reading
+calculus of Section 16.8. The conclusion concerns the
+stated fragment and its interpretation in the value
+domains of this book.
+-/
+
+theorem roster_power_independence {R : ProofSystem} (sound : SoundRules R) :
+    (¬ R rosterBase powerF) ∧ (¬ R rosterBase (.neg powerF)) ∧
+    ConsistentFor R (insert powerF rosterBase) ∧
+    ConsistentFor R (insert (.neg powerF) rosterBase) := by
+  let L : Nat → PresentedName Nat :=
+    fun _ => ⟨leaf Nat, leaf_countably_branching Nat⟩
+  have yes : HasReading (insert powerF rosterBase) :=
+    ⟨Set.univ, ambient_roster_with_power⟩
+  have no : HasReading (insert (.neg powerF) rosterBase) :=
+    ⟨_, (nat_roster_with_denial_of_power L).2⟩
+  exact ⟨fun d => blocks_proof no (sound _ _ d),
+    fun d => blocks_denial yes (sound _ _ d),
+    model_consistent sound yes, model_consistent sound no⟩
+
+/-!
+### 16.159  Exercise. Deleting assumptions preserves this independence
+
+**Problem.** Let Γ be any subtheory of the base fragment
+of Section 16.157. Show that the reading calculus proves
+neither Power nor its denial from Γ, and that both
+enlargements by one of these alternatives are consistent.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Change the list of assumptions while
+keeping each of the two domains used in Section 16.158.
+
+**Strategy.** Check membership in each enlarged subtheory
+by separating its added sentence from its old members.
+Restrict the two earlier readings with those inclusions.
+
+**Solution.** In the positive case the extra sentence is
+still Power. Every other assumption belongs to the earlier
+base fragment by the inclusion hypothesis. The ambient
+reading therefore remains valid on the enlarged subtheory.
+In the negative case repeat the membership test with the
+denial and keep the natural-number reading. Apply soundness
+to each proposed proof, using the opposite reading to
+exclude its entailment. Each enlarged subtheory has its
+own reading, proving consistency by Section 16.3.
+-/
+
+theorem roster_subtheory_power_independence {Γ : Set Formula} (sub : Γ ⊆ rosterBase) :
+    (¬ ReadingProof Γ powerF) ∧ (¬ ReadingProof Γ (.neg powerF)) ∧
+    ConsistentFor ReadingProof (insert powerF Γ) ∧
+    ConsistentFor ReadingProof (insert (.neg powerF) Γ) := by
+  have included (f : Formula) : insert f Γ ⊆ insert f rosterBase := by
+    intro q hq
+    rcases Set.mem_insert_iff.mp hq with rfl | old
+    · exact Set.mem_insert _ _
+    · exact Set.mem_insert_of_mem _ (sub old)
+  let L : Nat → PresentedName Nat :=
+    fun _ => ⟨leaf Nat, leaf_countably_branching Nat⟩
+  have yes : HasReading (insert powerF Γ) :=
+    ⟨Set.univ, realized_smaller ambient_roster_with_power (included powerF)⟩
+  have no : HasReading (insert (.neg powerF) Γ) :=
+    ⟨_, realized_smaller (nat_roster_with_denial_of_power L).2 (included (.neg powerF))⟩
+  exact ⟨fun d => blocks_proof no (reading_sound _ _ d),
+    fun d => blocks_denial yes (reading_sound _ _ d),
+    model_consistent reading_sound yes, model_consistent reading_sound no⟩
+
 end MathBooks.Forcing
 
 /-!
@@ -27862,7 +28360,7 @@ end MathBooks.Forcing
 
 **Zorn’s lemma.** Section 12.8, Section 12.9.
 
-### G. Worked solutions, 1.8 to 10.23d
+### G. Worked solutions, 1.8 to 10.28
 
 Solution 1.8 · ★★★ · When do cylinders intersect?
 
@@ -27984,9 +28482,9 @@ Solution 10.23a · ★★ · Is upward closure enough?
 
 Solution 10.23d · ★★ · A failed union equation
 
-### H. Worked solutions, 10.28 to 14.3
-
 Solution 10.28 · ★★★★★ · An instance of separation
+
+### H. Worked solutions, 10.31 to 14.7
 
 Solution 10.31 · ★★★ · Reserve two indices
 
@@ -28106,11 +28604,11 @@ Solution 13.23 · ★★★★ · A filter meeting every dense set
 
 Solution 14.3 · ★★ · The other projection
 
-### I. Worked solutions, 14.5 to 16.150
-
 Solution 14.5 · ★★★ · Uniqueness of the factors
 
 Solution 14.7 · ★★★ · Projecting genericity
+
+### I. Worked solutions, 14.10 to 16.159
 
 Solution 14.10 · ★★★★ · When the section is empty
 
@@ -28231,4 +28729,8 @@ Solution 16.138 · ★★★★ · Read the constant approximation
 Solution 16.144 · ★★★★ · Pairing, Union, and Infinity do not supply Power
 
 Solution 16.150 · ★★★★★ · Every successor round misses a subset
+
+Solution 16.155 · ★★★★★ · Read finiteness from the successor rounds
+
+Solution 16.159 · ★★★★ · Deleting assumptions preserves this independence
 -/

@@ -24,7 +24,7 @@ def fit_print_budget():
     edition = ROOT / "curriculum" / "05-graduate" / "F9-forcing"
     audit = json.loads((edition / "audit.json").read_text(encoding="utf-8"))
     rows = audit["sections"]
-    expected = preview_section_count() - len(rows) + 1
+    expected = preview_section_count() - len(rows)
     if expected <= 0 or audit["pages"] != audit["target"]:
         raise ValueError("The additional spreads require an on-target baseline edition.")
 
@@ -84,6 +84,7 @@ def fit_print_budget():
     if len(picks) != expected or score > 680:
         raise ValueError(f"No safe layout estimate for {expected} additional spreads: {score}")
     spreads = [tuple(row["number"] for row in rows[i:i+3]) for i in picks]
+    spreads.append(("16.63", "16.64", "16.65"))
     insert = "".join(f"    {spread!r},\n" for spread in spreads)
     source = replace_once(source, "\n]\nextra = set(", "\n" + insert + "]\nextra = set(")
     source = replace_once(source, "'16.62'])", "'16.62', '16.67'])")

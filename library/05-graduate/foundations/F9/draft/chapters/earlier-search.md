@@ -12,6 +12,16 @@ Sections 16.94–16.103 develop the disjoint-block choice argument for the roste
 
 The earlier range S is closed under children, so its value domain is transitive. This places blocks and their members in one search list J even when later rounds add further names. The first-hit formula is quantifier-free. Its truth can therefore be borrowed from uniform truth on the final roster. A related but different requirement would be to contain the exact search tree computed with the final enumeration. The present argument uses the earlier enumeration and still establishes the same Choice sentence.
 
+```mermaid
+flowchart LR
+  S["Child-closed earlier range"] --> J["Search list containing earlier names"]
+  J --> O["Stored search tree"]
+  J --> F["Quantifier-free first-hit tests"]
+  T["Uniform truth on the final roster"] --> F
+  F --> V["Transversal in the value domain"]
+  O --> V
+```
+
 ## Checkpoint
 
 The [Lean draft](EarlierSearch.lean) and [obligation ledger](earlier-search.tsv) depend on the manuscript through Section 16.93. Compile against that exact source and replay the per-declaration audit before listing this block as verified. The layout, full repository check, and independent review remain pending. A separate construction is still needed for the relative power set.

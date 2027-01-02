@@ -14,8 +14,7 @@ variable {P : Type} [Preorder P]
 Let T be closed under children and satisfy uniform truth for
 a filter A. Fix an input name t in T and an earlier list J
 whose entries belong to T. The power name built from J has
-one slot per entry of J. Even if the list has changed since
-the power name was built, the trim test at that slot is just
+one slot per entry of J. The trim test at that slot is just
 a membership atom. Section 16.65 identifies the trim over
 the range of J with the trim over T, using the same two names.
 
@@ -273,8 +272,8 @@ so its source is finite as well.
 theorem finite_ambient_powerset (x : ZFSet.{0}) (small : x.toSet.Finite) :
     (ZFSet.powerset x).toSet.Finite := by
   let S := x.toSet
-  haveI : Finite S := Set.Finite.to_subtype small
-  haveI : Finite {t : Set ZFSet.{0} // t ⊆ S} :=
+  have : Finite S := Set.Finite.to_subtype small
+  have : Finite {t : Set ZFSet.{0} // t ⊆ S} :=
     Finite.of_equiv (Set S) (Equiv.Set.powerset S).symm
   let encode : (ZFSet.powerset x).toSet → {t : Set ZFSet.{0} // t ⊆ S} :=
     fun y => ⟨y.val.toSet, ZFSet.subset_def.mp (ZFSet.mem_powerset.mp y.property)⟩
@@ -285,7 +284,7 @@ theorem finite_ambient_powerset (x : ZFSet.{0}) (small : x.toSet.Finite) :
     intro z
     change z ∈ a.val.toSet ↔ z ∈ b.val.toSet
     exact Iff.of_eq (congrArg (fun t : Set ZFSet.{0} => z ∈ t) (congrArg Subtype.val e))
-  haveI : Finite (ZFSet.powerset x).toSet := Finite.of_injective encode injective
+  have : Finite (ZFSet.powerset x).toSet := Finite.of_injective encode injective
   exact Set.toFinite _
 
 /-!

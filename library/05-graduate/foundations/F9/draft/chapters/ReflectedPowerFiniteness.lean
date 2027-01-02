@@ -128,6 +128,8 @@ theorem slot_branch_injective {P : Type} {A : P → Prop} {t : NameTree P}
       exact distinct eq ▸ bit
     · intro bit
       exact ⟨n, bit, rfl⟩
+  change value A (slotBranchPresentation small pick a).val =
+    value A (slotBranchPresentation small pick c).val at equal
   have test : a n = true ↔ c n = true := by
     rw [← read a, ← read c, equal]
   cases ha : a n <;> cases hc : c n <;> simp [ha, hc] at test ⊢

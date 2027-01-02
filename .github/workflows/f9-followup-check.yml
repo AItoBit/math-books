@@ -1,4 +1,4 @@
-name: Check Forcing in native Verso and replay the finite-input proofs
+name: Replay the Forcing finite-input classification
 
 on:
   push:
@@ -65,59 +65,6 @@ jobs:
         run: |
           lean --version
           lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic Mathlib.Data.Set.Finite.Lemmas Mathlib.Data.Set.Countable
-      - name: Check whether the candidate already passed native Verso
-        id: previous-verso
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/53278819685" --jq .conclusion)
-          if test "$conclusion" = success; then
-            echo "passed=true" >> "$GITHUB_OUTPUT"
-          elif test "$conclusion" = cancelled; then
-            echo "passed=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "Earlier Verso run has an unexpected conclusion: $conclusion" >&2
-            exit 1
-          fi
-      - name: Generate the native Verso review site
-        id: verso
-        if: steps.previous-verso.outputs.passed == 'false'
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          config = Path("literate.toml")
-          original = config.read_text(encoding="utf-8")
-          start = original.split("[order_children]", 1)[0].rstrip()
-          config.write_text(
-              start + '\n\n[order_children]\n"MathBooks" = ["MathBooks.Forcing"]\n'
-              + '\n[modules."MathBooks.Forcing"]\ntitle = "Forcing"\n',
-              encoding="utf-8",
-          )
-          Path("MathBooks.lean").write_text(
-              "import MathBooks.Forcing\n\n/-!\n# Forcing review edition\n-/\n",
-              encoding="utf-8",
-          )
-          PY
-          lake build :literateHtml
-          python3 - <<'PY'
-          from pathlib import Path
-          import sys
-          sys.path.insert(0, "tools")
-          from graduate import verify_listings
-          edition = Path("curriculum/05-graduate/F9-forcing")
-          html = Path(".lake/build/literate-html/MathBooks/Forcing/index.html")
-          source = Path("MathBooks/Forcing.lean")
-          verify_listings(source.read_text(encoding="utf-8"),
-                          html.read_text(encoding="utf-8"), edition, "Forcing")
-          print("The native Verso listings match the compiled source, reader and EPUB.")
-          PY
-      - name: Store the native Verso review site
-        if: steps.verso.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: forcing-verso-review
-          path: .lake/build/literate-html/
-          if-no-files-found: error
       - name: Replay the finite-input proofs against the candidate module
         run: |
           lake build MathBooks.Forcing

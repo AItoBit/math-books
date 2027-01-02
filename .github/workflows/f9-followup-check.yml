@@ -1,0 +1,75 @@
+name: Replay Forcing closure and collapse proofs
+
+on:
+  push:
+    branches: [books/f9-forcing]
+    paths:
+      - '.github/workflows/f9-followup-check.yml'
+      - 'library/05-graduate/foundations/F9/draft/chapters/ClosureAndCollapse.lean'
+      - 'library/05-graduate/foundations/F9/draft/chapters/closure-and-collapse.tsv'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forcing-draft-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+      - name: Fetch the pinned dependencies
+        run: |
+          lean --version
+          lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic Mathlib.Data.Set.Finite.Lemmas Mathlib.Data.Set.Countable
+      - name: Build the integrated module
+        run: lake build MathBooks.Forcing
+      - name: Replay the new proofs and audit every mapped declaration
+        run: |
+          python3 - <<'PY'
+          import csv
+          import re
+          import subprocess
+          from pathlib import Path
+          chapter = Path("library/05-graduate/foundations/F9/draft/chapters")
+          source = chapter / "ClosureAndCollapse.lean"
+          manuscript = source.read_text(encoding="utf-8")
+          with (chapter / "closure-and-collapse.tsv").open(encoding="utf-8") as file:
+              obligations = list(csv.DictReader(file, delimiter="\t"))
+          sections = {}
+          for n, body in re.findall(r"^### (16\.\d+)  [^\n]*\n(.*?)(?=^### |\Z)", manuscript, re.M | re.S):
+              sections[n] = set(re.findall(r"^(?:noncomputable )?(?:def|theorem) (\w+)", body, re.M))
+          actual = {name for names in sections.values() for name in names}
+          mapped = {name for o in obligations for name in o["declarations"].split()}
+          assert len(sections) == 7 and len(actual) == 16 and len(obligations) == 36
+          assert actual == mapped
+          assert all(o["declarations"] and set(o["declarations"].split()) <= sections[o["section"]]
+                     for o in obligations)
+          banned = re.compile(r"\b(?:sorry|admit|sorryAx|native_decide|axiom)\b")
+          code = re.sub(r"/-.*?-/", "", manuscript, flags=re.S)
+          assert not banned.search(code)
+          audit = Path("_f9_closure_audit.lean")
+          audit.write_text(manuscript + "\n".join(f"#print axioms MathBooks.Forcing.{n}" for n in sorted(actual))
+                           + "\n", encoding="utf-8")
+          result = subprocess.run(["lake", "env", "lean", str(audit)], text=True,
+                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+          print(result.stdout, end="")
+          result.check_returncode()
+          reports = re.sub(r"\[[^\[\]]*\]", lambda m: " ".join(m[0].split()), result.stdout)
+          matches = re.findall(r"'MathBooks\.Forcing\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[(.*?)\])",
+                               reports)
+          assert {name for name, _ in matches} == actual
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          for name, deps in matches:
+              unexpected = {a.strip() for a in deps.split(",") if a.strip()} - allowed
+              assert not unexpected, (name, unexpected)
+          print(f"Compiled and audited {len(actual)} declarations for {len(obligations)} obligations.")
+          PY

@@ -32,19 +32,21 @@ def outputPositionInAmbient (sub : T ⊆ U)
     (reflection : DenseWitnessReflection T U) (closed : ClosedNames T)
     (ht : t ∈ T) (hv : OnDomain T v) (d : OutputSlot T t f v) :
     OutputSlot U t f v := by
-  obtain ⟨i, q, bound, s, hs, test⟩ := d
-  have on := assign_domain (assign_domain hv 0 (closed t ht i)) 1 hs
-  have lifted :=
-    ((dense_reflection_iff_forcing_agrees sub).mp reflection f _ on q).mp test
-  exact ⟨i, q, bound, s, sub hs, lifted⟩
+  have witness : ∃ s ∈ U, forcesFormula U f
+      (assign (assign v 0 (childAt t d.1)) 1 s) d.2.val := by
+    obtain ⟨s, hs, test⟩ := d.2.property.2
+    have on := assign_domain (assign_domain hv 0 (closed t ht d.1)) 1 hs
+    have lifted :=
+      ((dense_reflection_iff_forcing_agrees sub).mp reflection f _ on d.2.val).mp test
+    exact ⟨s, sub hs, lifted⟩
+  exact ⟨d.1, d.2.val, d.2.property.1, witness⟩
 
 theorem output_position_in_ambient_keeps_indices (sub : T ⊆ U)
     (reflection : DenseWitnessReflection T U) (closed : ClosedNames T)
     (ht : t ∈ T) (hv : OnDomain T v) (d : OutputSlot T t f v) :
     (outputPositionInAmbient sub reflection closed ht hv d).1 = d.1 ∧
-      (outputPositionInAmbient sub reflection closed ht hv d).2.val = d.2.val := by
-  rcases d with ⟨i, q, bound, witness⟩
-  exact ⟨rfl, rfl⟩
+      (outputPositionInAmbient sub reflection closed ht hv d).2.val = d.2.val :=
+  ⟨rfl, rfl⟩
 
 /-!
 ### 16.82  Recover the chosen ambient name through child closure

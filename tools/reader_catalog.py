@@ -6,6 +6,12 @@ from algebra_study import BOOKS as ALGEBRA_BOOKS
 import re
 
 
+# These companions use dedicated readers instead of semester and chapter folders.
+COMPANION_MODULES = {
+    "GroupsStudy2026", "LinearAlgebraStudy2026", "FiniteGroupsBook2026", "LinearSystems"
+}
+
+
 # Independent study editions have their own downloadable reader pages.
 STUDY_MODULES = (
     "ElementaryNumberStudy", "AlgebraicNumberStudy", "AnalyticNumberStudy",
@@ -310,9 +316,8 @@ def catalogue(root: Path) -> list[dict]:
     entries = _ENTRY.findall(readme)
     modules = [entry[1] for entry in entries]
     # These selective companions have their own readers in editions/.
-    sources = {p.stem for p in (root / "MathBooks").glob("*.lean")} - {
-        "Verification", "GroupsStudy2026", "LinearAlgebraStudy2026", "FiniteGroupsBook2026"
-    } - {module for _, module, _ in ALGEBRA_BOOKS}
+    sources = {p.stem for p in (root / "MathBooks").glob("*.lean")} - {"Verification"}
+    sources -= COMPANION_MODULES | {module for _, module, _ in ALGEBRA_BOOKS}
     for module, directory in GRADUATE_MODULES.items():
         folder = root / "curriculum" / "05-graduate" / directory
         stem = "ModelTheory" if module == "ModelTheoryCourse" else module

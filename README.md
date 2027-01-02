@@ -1,5 +1,7 @@
 # Math Books
 
+[Linear Systems in Lean](https://aitobit.github.io/math-books/read/linear-systems/) is an English study companion with selected proofs and worked exercises. [Check coverage](https://aitobit.github.io/math-books/read/linear-systems/#index) · [Verso](https://aitobit.github.io/math-books/MathBooks/LinearSystems/) · [PDF](https://aitobit.github.io/math-books/read/linear-systems/LinearSystems.pdf) · [EPUB](https://aitobit.github.io/math-books/read/linear-systems/LinearSystems.epub) · [Lean source](MathBooks/LinearSystems.lean)
+
 [Finite Groups through Actions](https://aitobit.github.io/math-books/read/finite-groups-2026/) · [Lean source](https://github.com/AItoBit/math-books/blob/main/MathBooks/FiniteGroupsBook2026.lean) is a six-chapter English study edition with exercises, Verso, PDF and EPUB.
 
 [Algebra study editions](https://aitobit.github.io/math-books/read/algebra-2026/) include selective Lean 4 studies for A2, A4–A10 and A15, with Verso, PDF and EPUB links. Full source-volume coverage remains pending.

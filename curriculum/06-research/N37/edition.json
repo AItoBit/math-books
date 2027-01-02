@@ -3,10 +3,10 @@
   "status": "draft",
   "target_pdf_pages": 400,
   "pdf_pages": 21,
-  "chapters": 40,
-  "checked_declarations": 54,
+  "chapters": 41,
+  "checked_declarations": 55,
   "sha256": {
-    "N37.lean": "dabcf85a91c221fb5290a10ad9df7beb95cb8e012c59aa7607c813a1135c0ce4",
+    "N37.lean": "6bcbacedd3b6e58a1ad0c64d8e3a73f0b2a31de377700c9d86917c884b6a3acc",
     "N37.pdf": "d5a2b4deda69955260d7c8d228ae7bf8d2e7bdbd8cbaf3307cb3f4617c2ef5e0",
     "N37.epub": "6067225f573e6ddc7ea667260939aa1e6e46b5dff5f3c9361aebe3260a8325ae",
     "N37.html": "1b4bf9b4f747aac3f27cde36522d2107bd491310c603e062421120f8bed783e5"

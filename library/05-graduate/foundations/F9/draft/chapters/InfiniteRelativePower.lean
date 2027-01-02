@@ -124,7 +124,7 @@ theorem relative_power_eq_iff {M N : Domain} (inc : M ⊆ N) (x : ZFSet.{0}) :
   · intro visible
     apply ZFSet.ext
     intro z
-    refine ⟨ZFSet.subset_def.mp (relative_power_mono inc x), ?_⟩
+    refine ⟨fun hz => ZFSet.subset_def.mp (relative_power_mono inc x) hz, ?_⟩
     intro hz
     obtain ⟨adm, sub⟩ := mem_relative_power.mp hz
     exact mem_relative_power.mpr ⟨visible z adm sub, sub⟩

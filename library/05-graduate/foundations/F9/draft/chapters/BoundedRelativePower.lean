@@ -164,7 +164,11 @@ theorem roster_no_power_at_iff_round_gaps (p : P)
     ∀ k, ∃ z ∈ M, z ⊆ value A t ∧ z ∉ valueDomain A (outputRoundRange L (k + 1)) := by
   let M := valueDomain A (Set.range (outputReflectedRoster L))
   change (¬ ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z (value A t)) ↔ _
-  rw [roster_power_at_iff_round_bound p L ha good ht]
+  have equivalent :
+      (∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z (value A t)) ↔
+      ∃ k, ∀ z ∈ M, z ⊆ value A t → z ∈ valueDomain A (outputRoundRange L (k + 1)) :=
+    roster_power_at_iff_round_bound p L ha good ht
+  rw [equivalent]
   constructor
   · intro noBound k
     by_contra noGap

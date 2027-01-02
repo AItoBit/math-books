@@ -1,0 +1,52 @@
+name: Regenerate checked N37 and F9 artifacts
+on:
+  push:
+    branches: [ci/repair-n37-f9-20270102]
+permissions:
+  contents: read
+jobs:
+  n37:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+      - name: Install publishing tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends pandoc poppler-utils fonts-dejavu
+          python3 -m venv "$RUNNER_TEMP/n37"
+          "$RUNNER_TEMP/n37/bin/pip" install weasyprint
+      - name: Compile, audit, and render
+        run: |
+          lake env "$RUNNER_TEMP/n37/bin/python" curriculum/06-research/N37/publish.py
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          folder = Path("curriculum/06-research")
+          edition = json.loads((folder / "N37/edition.json").read_text())
+          p = folder / "README.md"
+          data, count = re.subn(r"^\| N37 \| (.*?) \| 400 \| \d+ \| (.*?) \| \[\d+\]\(N37/axioms.txt\) \|$", lambda m: f"| N37 | {m[1]} | 400 | {edition['pdf_pages']} | {m[2]} | [{edition['checked_declarations']}](N37/axioms.txt) |", p.read_text(), flags=re.M)
+          assert count == 1
+          p.write_text(data)
+          PY
+          PYTHONPATH=tools python3 -c 'from pathlib import Path; import research_reader; assert research_reader.catalogue(Path("."))'
+      - name: Export generated files
+        run: |
+          git diff --name-only -z | xargs -0 -r -n 1 bash -c 'printf "FILE %s\n" "$0"; base64 -w 256 "$0"; printf "END FILE\n"'
+  f9:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ccd8a46964259bdf0b3d1e5f51dce44cc19930c2
+      - name: Refresh and test curriculum
+        run: |
+          python3 tools/book_folders.py --write
+          python3 tools/book_folders.py --check
+          python3 tools/test_curriculum.py
+      - name: Export generated indexes
+        run: |
+          git diff --name-only -z | xargs -0 -r -n 1 bash -c 'printf "FILE %s\n" "$0"; base64 -w 256 "$0"; printf "END FILE\n"'

@@ -15,7 +15,7 @@ COLORS = ("214d58", "91422d", "233f6b", "396051", "773645",
           "81432f", "295768", "3e5b3e", "3f467b")
 
 
-def illustration(module, research=False):
+def illustration(module, research=False, curriculum=False):
     art = []
     rng = Random(module)
 
@@ -292,6 +292,54 @@ def illustration(module, research=False):
             for i, point in enumerate(points):
                 line([point, points[i-step]], color, 3)
                 dot(point, 8, color)
+    elif module == "F9":
+        # A finite binary tree, with one branch picked out by successive bits.
+        def node(depth, i):
+            return 16 + 368*(i + .5)/(2**depth), 28 + 53*depth
+
+        for depth in range(1, 6):
+            for i in range(2**depth):
+                line([node(depth-1, i//2), node(depth, i)], width=1.8)
+                dot(node(depth, i), 4, CREAM)
+        branch = [node(d, 21 >> (5-d)) for d in range(6)]
+        line(branch, FOIL, 4)
+        for point in branch:
+            dot(point, 7)
+
+    elif module in {"F8", "F8-opening"}:
+        # A finite structure with an inner cycle and a matching to an outer cycle.
+        n = 9 if module == "F8" else 6
+        for radius, step in ((143, 1), (76, 2)):
+            points = [polar(2*pi*i/n-pi/2, radius) for i in range(n)]
+            for i, point in enumerate(points):
+                line([point, points[i-step]], FOIL if step == 2 else CREAM, 2.8)
+                if step == 1:
+                    line([point, polar(2*pi*i/n-pi/2, 76)], CREAM, 2)
+                dot(point, 7, FOIL if step == 2 else CREAM)
+
+    elif curriculum:
+        # Vary each plate by its catalogue number, independently of shelf order.
+        number = int(module[1:])
+        if module.startswith("P"):
+            for i in range(9):
+                spread = .085 + i*.027
+                center = .5 + .12*sin((i+1)*number)
+                curve(lambda t: (22+356*t, 284-(250-14*i)*exp(-((t-center)/spread)**2)),
+                      color=FOIL if i == 4 else CREAM, width=3 if i == 4 else 1.8)
+            line([(22, 284), (378, 284)], FOIL, 2)
+        elif module.startswith(("F", "D")):
+            n = 9 + number
+            points = [polar(2*pi*i/n-pi/2, 144) for i in range(n)]
+            for i, point in enumerate(points):
+                for step in (1, 3, n//2):
+                    line([point, points[i-step]], FOIL if step == 3 else CREAM, 1.8)
+                dot(point, 6)
+        else:
+            for i in range(9):
+                curve(lambda t: (200+160*cos(2*pi*t+i*.09),
+                                 160+130*sin((2+number%4)*pi*t+i*.17+number)),
+                      160, color=FOIL if i == 4 else CREAM, width=3 if i == 4 else 1.3)
+
     elif research:
         lobes = rng.randint(3, 8)
         for i in range(10):
@@ -308,6 +356,16 @@ def cover(book, position):
     research = "target" in book
     badge = escape(book.get("code", book["module"])) if research else f"{position:02}"
     caption = "RESEARCH   /   WORKING DRAFT" if research else f"YEAR {book['year']}   /   SEMESTER {book['semester']}"
+    return bookplate(title, badge, caption, position, illustration(book["module"], research))
+
+
+def curriculum_cover(code, title, caption):
+    position = sum((i+1)*ord(c) for i, c in enumerate(code))
+    return bookplate(title, code.split("-")[0], caption, position,
+                     illustration(code, curriculum=True))
+
+
+def bookplate(title, badge, caption, position, art):
     color = "#" + COLORS[(position-1) % len(COLORS)]
     lines = []
     for word in title.split():
@@ -332,7 +390,7 @@ def cover(book, position):
 <text x="438" y="58" font-size="19" text-anchor="end" fill="{FOIL}">{badge}</text>
 </g>
 <path d="M44 79 H436 M44 597 H436" stroke="{CREAM}" opacity=".57"/>
-<g transform="translate(40 85)" stroke-linejoin="round" stroke-linecap="round">{illustration(book["module"], research)}</g>
+<g transform="translate(40 85)" stroke-linejoin="round" stroke-linecap="round">{art}</g>
 <g font-weight="bold">{label}</g>
 <text x="44" y="637" font-size="16" letter-spacing="2.8" font-family="Arial, sans-serif">{caption}</text>
 </g></svg>'''

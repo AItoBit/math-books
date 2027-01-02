@@ -1,4 +1,4 @@
-Checked declarations: 47
+Checked declarations: 48
 Source SHA256: bf91afd26a144138bd8087db31a00683486b808608ecb3a4b7bc84d1757d1279
 'N37.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.shift_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -47,3 +47,4 @@ Source SHA256: bf91afd26a144138bd8087db31a00683486b808608ecb3a4b7bc84d1757d1279
 'N37.stft_norm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.stft_zero_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.stft_zero_signal_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.stft_zero_window_norm' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -19,7 +19,7 @@ class PageBudgetError(ValueError):
     """The measured page budget cannot fit the requested sections."""
 
 
-def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
+def fit_print_budget(manuscript_text, dedicated_listings, source, rejected, toc_savings):
     """Choose additional spreads from measured whitespace in the current PDF."""
     from collections import Counter
     import json
@@ -29,10 +29,9 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
     audit = json.loads((edition / "audit.json").read_text(encoding="utf-8"))
     rows = audit["sections"]
     ordered = re.findall(r"^### (\d+\.\d+[a-z]?)  ", manuscript_text, re.M)
-    earlier_contents_pages = 4
-    expected = len(ordered) - len(rows) + len(dedicated_listings) - earlier_contents_pages
-    if len(rows) != 630 or len(ordered) != 635 or audit["pages"] != 510:
-        raise ValueError("The continuation requires the verified 630-section, 510-page baseline.")
+    expected = len(ordered) - len(rows) + len(dedicated_listings) - toc_savings
+    if len(rows) != 635 or len(ordered) != 639 or audit["pages"] != 510:
+        raise ValueError("The continuation requires the verified 635-section, 510-page baseline.")
 
     import ast
 
@@ -130,7 +129,7 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
     additions = [number for number in ast.literal_eval(extra) if number not in split_in_spread]
     additions.extend(dedicated_listings)
     source = replace_once(source, "extra = set(" + extra + ")", "extra = set(" + repr(additions) + ")")
-    old_wrap = '", "16.149", "16.150"}:'
+    old_wrap = '", "16.154", "16.155"}:'
     new_wrap = old_wrap[:-2] + ", " + ", ".join(f'"{number}"' for number in ordered[-(len(ordered) - len(rows)):]) + "}:"
     source = replace_once(source, old_wrap, new_wrap)
 
@@ -147,15 +146,22 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
                    '        elif num in PACKED_START:\n')
     source = replace_once(source, packed, replacement)
     old_breaks = next(line for line in source.splitlines() if line.startswith("    breaks = {"))
-    sizes = [75, 81, 81, 81, 81, 81, 80]
+    sizes = [160, 161, 161] if toc_savings == 4 else [106] * 5
     breaks = [ordered[sum(sizes[:i])] for i in range(1, len(sizes) + 1)]
     source = replace_once(source, old_breaks, "    breaks = {" + ", ".join(repr(x) for x in breaks) + "}")
-    source = replace_once(source, "    current = 14\n", "    current = 10\n")
-    source = replace_once(source, "or first != 14:", "or first != 10:")
-    toc_type = r"\fontsize{9.0pt}{10.0pt}"
-    if source.count(toc_type) != 2:
+    first = 10 - toc_savings
+    source = replace_once(source, "    current = 10\n", f"    current = {first}\n")
+    source = replace_once(source, "or first != 10:", f"or first != {first}:")
+    source = replace_once(source, r"\usepackage[unicode,hidelinks]{hyperref}",
+                          r"\usepackage[unicode,hidelinks]{hyperref}" + "\n" + r"\usepackage{multicol}")
+    setup = r"\begingroup\fontsize{9.0pt}{9.6pt}\selectfont\setlength\parskip{0pt}"
+    if source.count(setup) != 2:
         raise ValueError("Check both contents font declarations")
-    source = source.replace(toc_type, r"\fontsize{9.0pt}{9.6pt}")
+    source = source.replace(setup, setup + r"\setlength\columnsep{18pt}\begin{multicols}{2}")
+    source = replace_once(source, r'\endgroup\bottomline\topline{CHAPTERS AND EXERCISES}',
+                          r'\end{multicols}\endgroup\bottomline\topline{CHAPTERS AND EXERCISES}')
+    source = replace_once(source, r'head, *index, r"\endgroup\bottomline"',
+                          r'head, *index, r"\end{multicols}\endgroup\bottomline"')
     generator.write_text(source, encoding="utf-8")
     print(f"Proposed {expected} recovered pages at a measured peak of {score}pt; "
           f"pairs={pairs}; facing spreads={spreads}", flush=True)
@@ -185,12 +191,12 @@ def rebalance_solution_index(source, expected):
     return source[:start] + "\n\n".join(pages) + "\n-/\n"
 
 
-BLOCKS = [("ReflectedPowerFiniteness", "reflected-power-finiteness", 21, 151, 155)]
+BLOCKS = [("RosterPowerIndependence", "roster-power-independence", 17, 156, 159)]
 
 
 def assemble(source, ledger, blocks):
     end = "end MathBooks.Forcing\n"
-    heading = next(line for line in source.splitlines() if line.startswith("Solution 16.150 · "))
+    heading = next(line for line in source.splitlines() if line.startswith("Solution 16.155 · "))
     exercises = []
     for name, book, obligations, first, last in blocks:
         fragment = (DRAFT / "chapters" / f"{name}.lean").read_text(encoding="utf-8")
@@ -215,7 +221,7 @@ def assemble(source, ledger, blocks):
     source = replace_once(source, heading, "\n\n".join([heading, *exercises]))
     if len(exercises) != 1:
         raise ValueError(f"Expected one new solution entry, got {len(exercises)}")
-    return rebalance_solution_index(source, 183), ledger
+    return rebalance_solution_index(source, 184), ledger
 
 
 
@@ -248,12 +254,12 @@ def main():
 
     numbered = re.findall(r"^### (\d+\.\d+[a-z]?)  ", proposed, re.M)
     rank = {label: i for i, label in enumerate(numbered)}
-    for listings in (("16.152",), (), ("16.152", "16.154")):
+    for toc_savings, listings in ((4, ()), (2, ()), (4, ("16.158",))):
         rejected = set()
         accepted = False
-        for attempt in range(5):
+        for attempt in range(4):
             try:
-                groups = fit_print_budget(proposed, listings, original, rejected)
+                groups = fit_print_budget(proposed, listings, original, rejected, toc_savings)
             except PageBudgetError as issue:
                 print(issue, flush=True)
                 break
@@ -280,7 +286,7 @@ def main():
             break
         if not accepted:
             continue
-        if (pages, len(lessons)) != (510, 635):
+        if (pages, len(lessons)) != (510, 639):
             raise ValueError(f"Unexpected preview size: {pages} pages, {len(lessons)} lessons")
         pdf = PdfReader(book["OUT"] / "Forcing.pdf")
         anchors = pdf.named_destinations
@@ -291,12 +297,12 @@ def main():
         exercises = [item["number"] for item in lessons if item["title"].startswith("Exercise.")]
         indexed = [para.split()[1] for _, paras in book["study_guide"]()
                    for para in paras if para.startswith("Solution ")]
-        if exercises != indexed or len(exercises) != 183:
+        if exercises != indexed or len(exercises) != 184:
             raise ValueError("Check the worked-solution index.")
         for number in exercises:
             if pdf.get_destination_page_number(anchors["sol" + number]) + 1 != book["starts"][number]:
                 raise ValueError(f"Check print solution target {number}")
-        print("Verified 510 pages, 635 section anchors and listings, and 183 solution targets.", flush=True)
+        print("Verified 510 pages, 639 section anchors and listings, and 184 solution targets.", flush=True)
         return
     raise SystemExit("No proposed print layout passed. Inspect the typesetting log.")
 

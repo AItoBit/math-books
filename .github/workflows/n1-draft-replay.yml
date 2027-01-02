@@ -33,10 +33,12 @@ jobs:
           mapfile -t imports < <(awk '/^import / {print $2}' library/04-undergraduate/analysis/N1/draft/proofs/*.lean | sort -u)
           lake exe cache get "${imports[@]}"
       - name: Replay Newton and record axiom dependencies
+        id: newton
         run: |
           sha256sum library/04-undergraduate/analysis/N1/draft/proofs/NewtonSquareRoot.lean
           lake env lean library/04-undergraduate/analysis/N1/draft/proofs/NewtonSquareRoot.lean
       - name: Replay quadrature and record axiom dependencies
+        id: quadrature
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: |
           sha256sum library/04-undergraduate/analysis/N1/draft/proofs/DyadicQuadrature.lean
@@ -59,3 +61,6 @@ jobs:
           cd "$RUNNER_TEMP/n1-main-catalogue"
           git rev-parse HEAD
           python3 tools/book_folders.py --check
+      - name: Run the repository's full proof and reading-site build
+        if: ${{ !cancelled() && steps.newton.outcome == 'success' && steps.quadrature.outcome == 'success' }}
+        run: python3 tools/build.py

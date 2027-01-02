@@ -271,8 +271,17 @@ theorem panel_signed_error {f f₁ g : ℝ → ℝ} {a b lower upper : ℝ} (hab
     (ContinuousOn.intervalIntegrable_of_Icc hab (hw.continuousOn.mul hg))
     ((hw.mul continuous_const).intervalIntegrable a b)
     (fun x hx => mul_le_mul_of_nonneg_left (hcurv x hx).2 (panelWeight_nonneg hx))
+  change (∫ x in a..b, panelWeight a b x * lower) ≤
+    (∫ x in a..b, panelWeight a b x * g x) at hl
+  change (∫ x in a..b, panelWeight a b x * g x) ≤
+    (∫ x in a..b, panelWeight a b x * upper) at hu
   have hid := panel_error_identity hab hf hf₁ hg
-  rw [intervalIntegral.integral_mul_const, panelWeight_integral, ← hid] at hl hu
+  rw [intervalIntegral.integral_mul_const, panelWeight_integral, ← hid] at hl
+  rw [intervalIntegral.integral_mul_const, panelWeight_integral, ← hid] at hu
+  have low : (b - a) ^ 3 / 6 * lower = 2 * (lower * ((b - a) ^ 3 / 12)) := by ring
+  have high : (b - a) ^ 3 / 6 * upper = 2 * (upper * ((b - a) ^ 3 / 12)) := by ring
+  rw [low] at hl
+  rw [high] at hu
   exact ⟨by linarith only [hl], by linarith only [hu]⟩
 
 /-- Two half-width panels add a quarter of the cubic weight at the previous depth. -/

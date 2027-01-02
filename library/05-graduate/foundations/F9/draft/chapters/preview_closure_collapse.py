@@ -148,7 +148,7 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
     end = source.index('    appendix = r"""', start)
     old = source[start:end]
     content_start = old.index("        for para in entries:\n")
-    content_end = old.index('        pages.append(r"\endgroup\bottomline")')
+    content_end = old.index(r'        pages.append(r"\endgroup\bottomline")')
     rebuild = r'''    for i, (title, entries) in enumerate(study_guide(), 1):
         page = guide_start + GUIDE_OFFSETS[i - 1]
         index.append(rf"\hyperlink{{guide{i}}}{{{tex(title)}\hfill {page}}}\par")

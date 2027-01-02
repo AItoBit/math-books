@@ -30,6 +30,11 @@ import Mathlib.LinearAlgebra.Basis.SMul
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.RingTheory.Polynomial.DegreeLT
+import Mathlib.Algebra.Polynomial.Basis
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Topology.Algebra.Polynomial
+import Mathlib.Topology.Order.ProjIcc
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.Analysis.InnerProductSpace.Adjoint
@@ -807,7 +812,13 @@ theorem spike_cost (j : Fin n) :
     let x : Fin n → ℝ := Pi.single j 1
     ‖x‖ = 1 ∧ length2 x = 1 ∧ total x = 1 := by
   intro x
-  have ht : total x = 1 := by simp [total, x, Pi.single_apply]
+  have ht : total x = 1 := by
+    unfold total
+    rw [Finset.sum_eq_single j]
+    · simp [x]
+    · intro i _ hi
+      simp [x, Pi.single_apply, hi]
+    · simp
   have hp : ‖x‖ = 1 := by simp [x, Pi.norm_single]
   exact ⟨hp, le_antisymm ((energy_total x).trans ht.le)
     (hp.ge.trans (peak_energy x)), ht⟩
@@ -841,7 +852,8 @@ theorem total_gain (A : Matrix (Fin m) (Fin n) ℝ) (K : ℝ) :
   · intro h x
     calc
       total (A.mulVec x) ≤ ∑ i, ∑ j, |A i j * x j| :=
-        Finset.sum_le_sum fun i _ => Finset.abs_sum_le_sum_abs _ _
+        Finset.sum_le_sum fun i _ =>
+          Finset.abs_sum_le_sum_abs (fun j => A i j * x j) Finset.univ
       _ = ∑ j, columnCost A j * |x j| := by
         rw [Finset.sum_comm]
         simp only [columnCost, Finset.sum_mul, abs_mul]
@@ -872,12 +884,21 @@ theorem row_energy (A : Matrix (Fin m) (Fin n) ℝ) (x : Fin n → ℝ) :
     energy (A.mulVec x) ≤ mass A * energy x := by
   unfold mass
   rw [Finset.sum_mul]
-  exact Finset.sum_le_sum fun i _ => Finset.sum_mul_sq_le_sq_mul_sq _ (A i) x
+  exact Finset.sum_le_sum fun i _ => Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (A i) x
 
 theorem frob_bound (A : Matrix (Fin m) (Fin n) ℝ) (x : Fin n → ℝ) :
     length2 (A.mulVec x) ≤ Real.sqrt (mass A) * length2 x := by
   rw [length2, length2, ← Real.sqrt_mul (show 0 ≤ mass A by unfold mass; positivity)]
   exact Real.sqrt_le_sqrt (row_energy _ _)
+
+theorem operator_sup (A : Matrix (Fin m) (Fin n) ℝ) :
+    sSup {y : ℝ | ∃ x, length2 x ≤ 1 ∧ y = length2 (A.mulVec x)} ≤
+      Real.sqrt (mass A) := by
+  apply csSup_le
+  · exact ⟨_, 0, by simp [length2, energy], rfl⟩
+  · rintro y ⟨x, hx, rfl⟩
+    exact (frob_bound A x).trans
+      (mul_le_of_le_one_right (Real.sqrt_nonneg _) hx)
 
 end
 end AItoBit.Systems.Cost
@@ -963,8 +984,9 @@ theorem signalMoments (l h a b c d e : ℝ) :
       d*(h^4-l^4)/4 + e*(h^5-l^5)/5 := by
   rw [intervalIntegral.integral_add, intervalIntegral.integral_add,
       intervalIntegral.integral_add, intervalIntegral.integral_add]
-  · simp only [intervalIntegral.integral_const_mul, intervalIntegral.integral_const,
-      smul_eq_mul, integral_pow, integral_id]
+  · rw [intervalIntegral.integral_const_mul b (fun t : ℝ => t), integral_id]
+    simp only [intervalIntegral.integral_const_mul, intervalIntegral.integral_const,
+      smul_eq_mul, integral_pow]
     norm_num
     <;> ring
   all_goals apply Continuous.intervalIntegrable <;> fun_prop
@@ -2417,6 +2439,136 @@ theorem poly_infinite_dimension : ¬ FiniteDimensional ℝ ℝ[X] := by
 end AItoBit.Systems.PolynomialMaps
 
 /-!
+## An angle and a second measure of size
+
+Exercise 1.14, page 26. The mixed moment of the two signals is one sixth.
+The individual energies are one third and one ninth. The cosine is
+therefore the square root of three divided by two. Taking the principal
+inverse cosine gives an angle of thirty degrees.
+
+For the absolute integral, continuity enters twice. It makes the integrals
+finite on the closed interval. More importantly, it makes a nonzero
+reading persist on a set of positive length, even at an endpoint.
+A signal supported at a single point would break this implication.
+-/
+
+namespace AItoBit.Systems.Interval
+open Polynomial
+open scoped Real
+noncomputable section
+
+theorem signal_angle :
+    Real.arccos ((∫ t in (0 : ℝ)..1, t * t ^ 4) /
+      (Real.sqrt (∫ t in (0 : ℝ)..1, t ^ 2) *
+       Real.sqrt (∫ t in (0 : ℝ)..1, (t ^ 4) ^ 2))) = Real.pi / 6 := by
+  have h : (∫ t in (0 : ℝ)..1, t * t ^ 4) = 1 / 6 := by
+    simp_rw [← pow_succ']
+    norm_num
+  have e : (∫ t in (0 : ℝ)..1, (t ^ 4) ^ 2) = 1 / 9 := by
+    simp_rw [← pow_mul]
+    norm_num
+  have f : (∫ t in (0 : ℝ)..1, t ^ 2) = 1 / 3 := by norm_num
+  have r : Real.sqrt (1 / 9) = 1 / 3 := by
+    rw [Real.sqrt_eq_iff_eq_sq] <;> norm_num
+  rw [h, e, f, r, Real.sqrt_div (by norm_num : (0 : ℝ) ≤ 1), Real.sqrt_one]
+  have hs : Real.sqrt 3 ≠ 0 := by positivity
+  have hc : (1 / 6) / (1 / Real.sqrt 3 * (1 / 3)) = Real.sqrt 3 / 2 := by
+    field_simp
+    <;> ring
+  rw [hc, ← Real.cos_pi_div_six]
+  exact Real.arccos_cos (by positivity) (by linarith [Real.pi_pos])
+
+abbrev UnitTime := Set.Icc (0 : ℝ) 1
+abbrev Record := C(UnitTime, ℝ)
+def sample (t : ℝ) : UnitTime := Set.projIcc 0 1 zero_le_one t
+def cost (f : Record) := ∫ t in (0 : ℝ)..1, |f (sample t)|
+
+theorem cost_nonnegative (f : Record) : 0 ≤ cost f :=
+  intervalIntegral.integral_nonneg zero_le_one (fun _ _ => abs_nonneg _)
+
+theorem sample_continuous (f : Record) :
+    Continuous (fun t => |f (sample t)|) :=
+  (f.continuous.comp continuous_projIcc).abs
+
+theorem cost_definite (f : Record) : cost f = 0 ↔ f = 0 := by
+  constructor
+  · intro h
+    ext x
+    change f x = 0
+    by_contra hx
+    have hs : sample x.val = x := by simp [sample]
+    have hp : 0 < cost f := intervalIntegral.integral_pos zero_lt_one
+      (sample_continuous f).continuousOn (fun _ _ => abs_nonneg _)
+      ⟨x.val, x.property, by rw [hs]; exact abs_pos.mpr hx⟩
+    exact hp.ne' h
+  · rintro rfl
+    simp [cost]
+
+theorem cost_scale (a : ℝ) (f : Record) : cost (a • f) = |a| * cost f := by
+  simp [cost, abs_mul, intervalIntegral.integral_const_mul]
+
+theorem cost_triangle (f g : Record) : cost (f + g) ≤ cost f + cost g := by
+  have hf := (sample_continuous f).intervalIntegrable 0 1 (μ := MeasureTheory.volume)
+  have hg := (sample_continuous g).intervalIntegrable 0 1 (μ := MeasureTheory.volume)
+  unfold cost
+  rw [← intervalIntegral.integral_add hf hg]
+  exact intervalIntegral.integral_mono_on zero_le_one
+    ((sample_continuous (f + g)).intervalIntegrable 0 1) (hf.add hg)
+    (fun t _ => abs_add_le (f (sample t)) (g (sample t)))
+
+/-!
+## A restriction that forgets no polynomial
+
+A continuous signal on a compact interval need not be a polynomial.
+Nevertheless restriction embeds the entire polynomial space. Two
+polynomials which agree there agree at infinitely many real numbers,
+so their difference vanishes identically. Transport the monomial basis
+along this injection. Every finite linear relation between the resulting
+signals is trivial. The injection would also make the polynomial space
+finite dimensional if the whole space of continuous signals were finite
+dimensional, contradicting the differentiation example in Exercise 2.13.
+-/
+
+def restrictPoly : ℝ[X] →ₗ[ℝ] Record where
+  toFun p := ⟨fun x => p.eval x.val, p.continuous.comp continuous_subtype_val⟩
+  map_add' p q := by
+    ext x
+    change (p + q).eval x.val = p.eval x.val + q.eval x.val
+    simp
+  map_smul' a p := by
+    ext x
+    change (a • p).eval x.val = a * p.eval x.val
+    simp
+
+theorem restriction_injective : Function.Injective restrictPoly := by
+  intro p q h
+  apply Polynomial.eq_of_infinite_eval_eq
+  apply (Set.Icc_infinite (show (0 : ℝ) < 1 by norm_num)).mono
+  intro x hx
+  exact congrArg (fun f : Record => f ⟨x, hx⟩) h
+
+def monomialSignal (n : ℕ) : Record := ⟨fun t => t.val ^ n, continuous_subtype_val.pow n⟩
+
+theorem signal_independent : LinearIndependent ℝ monomialSignal := by
+  have h : monomialSignal = restrictPoly ∘ (Polynomial.basisMonomials ℝ) := by
+    funext n
+    ext t
+    change t.val ^ n = ((Polynomial.basisMonomials ℝ) n).eval t.val
+    simp [Polynomial.coe_basisMonomials, Polynomial.eval_monomial]
+  rw [h]
+  exact (Polynomial.basisMonomials ℝ).linearIndependent.map'
+    restrictPoly (LinearMap.ker_eq_bot.mpr restriction_injective)
+
+theorem infinitely_many_directions : ¬ FiniteDimensional ℝ Record := by
+  intro h
+  letI : FiniteDimensional ℝ Record := h
+  exact PolynomialMaps.poly_infinite_dimension
+    (FiniteDimensional.of_injective restrictPoly restriction_injective)
+
+end
+end AItoBit.Systems.Interval
+
+/-!
 ## Measuring functions and quadratic responses
 
 Exercises 2.1c through 2.1f and 2.1h on page 47. For the function examples
@@ -2563,7 +2715,6 @@ theorem two_channel (A : PairMap) (a b d L : ℝ) (hp : a < L) (hl : 0 ≤ L)
         ((L - a) * x 0 - b * x 1) ^ 2 := by
     rw [expand, energy, Fin.sum_univ_two]
     have h := congrArg (fun t : ℝ => t * x 1 ^ 2) root
-    dsimp at h
     linarith only [h]
   constructor
   · intro x

@@ -68,7 +68,7 @@ pdf,kind,number,status,declarations
 41,Exercise,1.11,solution,signalDot_sum signalCoefficients signalSteps signalPositive signalOrthonormal
 41,Exercise,1.12,solution,signalMoments signalPair_value signalPoly_steps signalPoly_gram signalPoly_expand signalPoly_independent signalPoly_coordinates
 42,Exercise,1.13,solution,signalContinuous signalPeak_one signalEnergy signalL2_value signalDecay signalNoUniformBound
-42,Exercise,1.14,pending,
+42,Exercise,1.14,solution,signal_angle cost_nonnegative sample_continuous cost_definite cost_scale cost_triangle restriction_injective signal_independent infinitely_many_directions
 42,Exercise,1.15,solution,frob_cross frob_split response_pair response_average response_iff response_injective
 43,Definition,2.1,pending,
 44,Proposition,2.1,linked,mixture_test finite_mixture
@@ -115,7 +115,7 @@ pdf,kind,number,status,declarations
 63,Exercise,2.7,solution,axis_invariant axis_one_step axis_reachable turn_one turn_two at_rest_without_input turn_can_stop turn_simulation
 64,Exercise,2.8,solution,no_observations velocity_constant hidden_axis two_positions reconstruct_cart turn_observable
 64,Exercise,2.9,solution,total_gain maximal_column two_channel mixer_energy mixer_total mixer_peak
-64,Exercise,2.10,solution,row_energy frob_bound triangular_gain triangular_strict
+64,Exercise,2.10,solution,row_energy frob_bound operator_sup triangular_gain triangular_strict
 64,Exercise,2.11,solution,inverse_linear maps_form_space operations_pointwise map_dimension
 64,Exercise,2.12,solution,cascade_subspaces cascade_rank strict_drop
 64,Exercise,2.13,solution,full_dimension equal_dimensions poly_derivative_onto poly_derivative_not_injective poly_integral_injective poly_integral_not_onto poly_infinite_dimension

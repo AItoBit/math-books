@@ -259,3 +259,65 @@ check(le(q(3n, 8n), q(9n, 20n)) && !eq(q(3n, 8n), q(9n, 20n)), "strict rate comp
 check(eq(greedyFirst, q(23n, 20n)) && !le(greedyFirst, q(1n)) &&
   eq(alternativeFirst, q(17n, 20n)) && le(alternativeFirst, q(1n)), "budget counterexample");
 console.log("Passed " + refinementCases + " exact refinement comparisons and the budget counterexample.");
+
+// Compare the finite grid against a search that follows affordable single refinements.
+function netCost(start, extra) {
+  return 2n ** (start + extra) - 2n ** start;
+}
+
+function radiusAt(left, right, i, j) {
+  return add(mul(left, q(1n, 4n ** i)), mul(right, q(1n, 4n ** j)));
+}
+
+function bestInGrid(left, right, leftStart, rightStart, budget) {
+  let best = { i: 0n, j: 0n, radius: add(left, right) };
+  for (let i = 0n; i <= budget; i++) {
+    for (let j = 0n; j <= budget; j++) {
+      if (netCost(leftStart, i) + netCost(rightStart, j) > budget) continue;
+      const radius = radiusAt(left, right, i, j);
+      if (!le(best.radius, radius)) best = { i, j, radius };
+    }
+  }
+  return best;
+}
+
+function attainableRadii(left, right, leftPanels, rightPanels, budget) {
+  const radii = [add(left, right)];
+  if (leftPanels <= budget) {
+    radii.push(...attainableRadii(mul(left, q(1n, 4n)), right, 2n * leftPanels,
+      rightPanels, budget - leftPanels));
+  }
+  if (rightPanels <= budget) {
+    radii.push(...attainableRadii(left, mul(right, q(1n, 4n)), leftPanels,
+      2n * rightPanels, budget - rightPanels));
+  }
+  return radii;
+}
+
+let allocationCases = 0;
+for (let s = 0n; s <= 2n; s++) {
+  for (let t = 0n; t <= 2n; t++) {
+    for (const left of [q(0n), q(1n, 6n), q(2n, 3n), q(1n)]) {
+      for (const right of [q(0n), q(1n, 4n), q(3n, 5n), q(3n, 2n)]) {
+        let previous = add(left, right);
+        for (let budget = 0n; budget <= 12n; budget++) {
+          const best = bestInGrid(left, right, s, t, budget);
+          const radii = attainableRadii(left, right, 2n ** s, 2n ** t, budget);
+          check(netCost(s, best.i) + netCost(t, best.j) <= budget, "returned mesh is affordable");
+          check(eq(best.radius, radii.reduce(min)), "grid minimum equals refinement search");
+          check(le(best.radius, previous), "more budget preserves the previous certificate");
+          previous = best.radius;
+          allocationCases++;
+        }
+      }
+    }
+  }
+}
+
+const twoPanelBest = bestInGrid(q(1n), q(3n, 5n), 1n, 0n, 2n);
+check(twoPanelBest.i === 1n && twoPanelBest.j === 0n && eq(twoPanelBest.radius, q(17n, 20n)),
+  "exact two-panel optimum");
+check(netCost(0n, 2n) === netCost(1n, 1n) + netCost(0n, 1n) &&
+  eq(radiusAt(q(1n), q(3n, 5n), 0n, 2n), q(83n, 80n)) &&
+  eq(radiusAt(q(1n), q(3n, 5n), 1n, 1n), q(2n, 5n)), "equal-cost comparison");
+console.log("Passed " + allocationCases + " exact allocation comparisons and both budget examples.");

@@ -2,7 +2,7 @@
 
 **Status.** Draft on [PR #315](https://github.com/AItoBit/math-books/pull/315), branch `books/n1-calculus`. Year 1, Semester 1. The undergraduate catalogue assigns 550 pages. The supplied reading contains 607 PDF pages; the existing companion PDF contains 17 pages by its page tree. This draft increment has no rendered page count.
 
-**Latest block.** Read [Spending panels to meet an error tolerance](chapters/quadrature-refinement.md) after the composite curvature lesson. The [refinement checkpoint](#refinement-and-tolerance-checkpoint) records the source, evidence and resume point.
+**Latest block.** [Which refinements fit a fixed panel budget?](chapters/quadrature-allocation.md) and its [verification checkpoint](#finite-panel-allocation-checkpoint).
 
 ## Source and edition audit
 
@@ -427,3 +427,53 @@ The [second replay](https://github.com/AItoBit/math-books/actions/runs/532955428
 The clean folder check reported ten stale generated indexes, starting with A3. This draft does not own those catalogue files. The workflow now runs both required catalogue checks independently and compares the folder failure with a clean checkout of main. The complete format build and rendered edition checks remain pending.
 
 The [third replay](https://github.com/AItoBit/math-books/actions/runs/53295968123) again passed Newton and the arithmetic suite, and reduced the quadrature errors to one rewrite at the panel-curvature comparison. The corrected proof exposes the pointwise products before pulling out the constants, identifies the weighted integral via integration by parts, and explicitly accounts for the factor of two. A clean checkout of main `f65c1695c9d7` reproduced the ten stale generated indexes. The curriculum test on the draft also reported five stale placement indexes, starting at Year 1, Semester 2. Those generated files are shared and need their own coordinated repair. The draft's branch workflow runs the repository build only after both proof modules pass.
+
+## Finite panel allocation checkpoint
+
+[Which refinements fit a fixed panel budget?](chapters/quadrature-allocation.md) continues the signed quadrature sequence. It derives the telescoping sample cost, proves the finite grid is exhaustive, and maintains a minimizing witness under finite-set induction. It works the entire two-panel decision and gives three exercises with two hints and a complete solution each. The proof of the minimum follows the comparison argument in the lesson. The exact-rational checker independently enumerates affordable one-step paths and agrees with the grid search in 1,872 cases, including zero radii and zero budgets, plus both worked budget comparisons.
+
+Page 9 of the planning PDF points to Real Analysis. The current Year 1, Semester 1 index and the volume CSV agree on the placement and 550-page goal. The linked 273-page Real Analysis edition already proves a uniform trapezoidal error bound in lesson 75. Affordable choices across adjacent blocks with different starting depths and fixed curvature ranges are the gap addressed here. The existing N1 proof companion has 17 rendered PDF pages, 11 published declarations, and an established reader and download route. N2 is the catalogue entry for Calculus II. N3 Real Analysis and the other 16 excluded editions are outside the change.
+
+The [allocation registry](quadrature-allocation.tsv) maps 14 obligations to 14 declarations. Both draft modules compiled under Lean v4.36.0 with Mathlib at commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842. All 128 registry rows in the ten draft lessons now map to compiled declarations, and the 125 declaration-level axiom queries returned only approved foundations or no axioms. The [allocation axiom log](checks/allocation-axioms.txt) records the new results. These are counts of the current draft inventory. The remaining whole-volume inventory and semantic review are open.
+
+| Module | SHA-256 of checked source |
+| --- | --- |
+| NewtonSquareRoot.lean | 4bf449299c3ba2957bdfa59e41b52f3d6615fe780e4e6ccffe8b69630d6f7cf3 |
+| DyadicQuadrature.lean | 57687b14abd366d7b72f7272fd5a9cdae6897ab5ce45a566bd301b72e06ce59e |
+
+Reproduce the focused replay and extract the 14 complete listings alongside their prose results and solutions.
+
+~~~sh
+draft=library/04-undergraduate/analysis/N1/draft
+lake env lean --version
+python3 -c 'import json; print(next(p["rev"] for p in json.load(open("lake-manifest.json"))["packages"] if p["name"] == "mathlib"))'
+sha256sum "$draft"/proofs/*.lean
+lake exe cache get $(awk '/^import / {print $2}' "$draft"/proofs/*.lean | sort -u)
+lake env lean "$draft/proofs/NewtonSquareRoot.lean"
+lake env lean "$draft/proofs/DyadicQuadrature.lean"
+node "$draft/checks/quadrature.mjs"
+python3 "$draft/checks/allocation_listings.py" > /tmp/n1-allocation-with-listings.md
+python3 tools/book_folders.py --check
+python3 tools/test_curriculum.py
+~~~
+
+The prior [draft replay](https://github.com/AItoBit/math-books/actions/runs/53296298396/job/165051791559) passed both Lean steps and its full repository build. On a clean checkout of main at a35e52815c0ff87b17ea14b8d0e52363b078da47, the folder checker still reported ten stale indexes and the curriculum tests reported two errors, including five stale placement indexes. The [Pages reader](https://aitobit.github.io/math-books/read/calculus-proof-companion/) and its existing PDF returned HTTP 200 on January 2. This draft uses the existing PR and keeps the catalogue files outside the change.
+
+| Review | Author's evidence for the allocation lesson |
+| --- | --- |
+| 1. Mathematics | Recalculated the cost recurrence, lower bound per extra level, witness invariant and tolerance equivalence. |
+| 2. Logical architecture | Dependencies run from panel count and quartering to cost, membership, objective, minimum and tolerance. |
+| 3. Pedagogy | Starts with the failed rate example and asks the reader to recover an exact choice with the same samples and bounds. |
+| 4. Proof quality | Finite-set induction retains a witness and gains or retains it using explicit comparisons. |
+| 5. Exercises | Checked three separate tasks with reciprocal solution links and two graduated hints per task. |
+| 6. Solutions | Used the depth bound at budget zero, exact arithmetic at budget three and transitivity for nested budgets. |
+| 7. Lean | Replayed both modules, matched the registry to the axiom output and reviewed the allocation statements against the prose. |
+| 8. Boundary cases | Covered zero budget, zero radius, ties and a budget that leaves unused capacity. |
+| 9. Editorial quality | Defined all cost and radius symbols before use and distinguished the estimate from its certified radius. |
+| 10. Visual quality | Checked diagram coordinates, labels, reading order and text alternative in source. |
+| 11. Bibliography | Checked the linked N3 lesson against its PDF and the finite-extrema reference at the pinned Mathlib commit. |
+| 12. Publication | The full-volume listing and layout audit, Verso integration, PDF, EPUBCheck and deployment remain open. |
+
+This table records author self-review. Final scoring and independent external review remain open.
+
+**Resume.** Integrate the compiled numerical lessons and extracted listings into the existing companion, using one authoritative source per proof, and audit the result across formats. The next writing block is several-block allocation by remaining budget, including the recurrence's feasibility and optimality proof.

@@ -81,7 +81,7 @@ Multiply the comparison \(g_{\mathrm L}/k_{\mathrm L}\le g_{\mathrm R}/k_{\mathr
 
 [Exercise N1-QR-E3](#exercise-n1-qr-e3). With \(a\le b\) and an ordered curvature range, \(R_n(a,b;m,M)\ge0\) for every \(n\). Hence \(R_n+R_{\mathrm R}\ge R_{\mathrm R}>\varepsilon\) for every choice of depth on the left. **N1-QR-E3A.** If instead \(R_{\mathrm R}=\varepsilon\) and the left curvature bounds agree, the radius is \(0+\varepsilon=\varepsilon\) and the tolerance test passes with equality. Lean separates the strict obstruction and the equality calculation in *fixed_right_obstructs* and *refine_exact_left*. \(\square\)
 
-The [obligation registry](../quadrature-refinement.tsv) locates the canonical proofs. The following lesson will consider a finite set of blocks and a work budget under which each allowed refinement has a different integer cost.
+The [obligation registry](../quadrature-refinement.tsv) locates the canonical proofs. The [next lesson](quadrature-allocation.md) finds the best affordable allocation for two blocks with these integer costs.
 
 ## Further reading
 

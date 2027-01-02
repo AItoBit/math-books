@@ -1,5 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.Data.Finset.Max
+import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -795,5 +797,180 @@ theorem fixed_right_obstructs {a b lower upper right tolerance : ℝ}
 #print axioms refine_exact_left
 #print axioms two_refinements_required
 #print axioms fixed_right_obstructs
+
+/-- Sum the number of new midpoint samples over the requested refinements. -/
+def refinementCost (start : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | k + 1 => refinementCost start k + dyadicPanelCount (start + k)
+
+/-- Each intermediate panel count cancels between consecutive mesh sizes. -/
+theorem refinementCost_telescope (start k : ℕ) :
+    refinementCost start k + dyadicPanelCount start = dyadicPanelCount (start + k) := by
+  induction k with
+  | zero => simp [refinementCost]
+  | succ k ih =>
+      change refinementCost start k + dyadicPanelCount (start + k) +
+        dyadicPanelCount start = dyadicPanelCount (start + k) + dyadicPanelCount (start + k)
+      rw [Nat.add_right_comm, ih]
+
+/-- At each positive-length block, each level buys at least one new panel. -/
+theorem levels_le_refinementCost (start k : ℕ) : k ≤ refinementCost start k := by
+  induction k with
+  | zero => exact Nat.zero_le _
+  | succ k ih =>
+      have panels : 0 < dyadicPanelCount (start + k) := by
+        rw [dyadicPanelCount_eq_pow]
+        positivity
+      change k + 1 ≤ refinementCost start k + dyadicPanelCount (start + k)
+      omega
+
+/-- The extra depths that fit a two-block panel budget. -/
+def budgetAllocations (leftStart rightStart budget : ℕ) : Finset (ℕ × ℕ) :=
+  ((Finset.range (budget + 1)) ×ˢ (Finset.range (budget + 1))).filter
+    (fun p => refinementCost leftStart p.1 + refinementCost rightStart p.2 ≤ budget)
+
+/-- The finite grid discards no affordable allocation. -/
+theorem mem_budgetAllocations {leftStart rightStart budget : ℕ} {p : ℕ × ℕ} :
+    p ∈ budgetAllocations leftStart rightStart budget ↔
+      refinementCost leftStart p.1 + refinementCost rightStart p.2 ≤ budget := by
+  simp only [budgetAllocations, Finset.mem_filter, Finset.mem_product, Finset.mem_range]
+  constructor
+  · exact And.right
+  · intro cost
+    have left := levels_le_refinementCost leftStart p.1
+    have right := levels_le_refinementCost rightStart p.2
+    exact ⟨⟨by omega, by omega⟩, cost⟩
+
+/-- Divide each initial radius by four for every additional level on that block. -/
+noncomputable def allocationRadius (left right : ℝ) (p : ℕ × ℕ) : ℝ :=
+  left * (1 / 4) ^ p.1 + right * (1 / 4) ^ p.2
+
+/-- Increasing the depth multiplies the initial block radius by a power of one quarter. -/
+theorem blockRadius_add_depth (start k : ℕ) (a b lower upper : ℝ) :
+    blockRadius (start + k) a b lower upper =
+      blockRadius start a b lower upper * (1 / 4) ^ k := by
+  unfold blockRadius curvatureScale
+  rw [pow_add]
+  ring
+
+/-- Some affordable pair attains a radius no greater than any other affordable pair. -/
+theorem budgetAllocations_minimum (leftStart rightStart budget : ℕ) (left right : ℝ) :
+    ∃ p ∈ budgetAllocations leftStart rightStart budget,
+      ∀ q ∈ budgetAllocations leftStart rightStart budget,
+        allocationRadius left right p ≤ allocationRadius left right q := by
+  classical
+  have affordable : (budgetAllocations leftStart rightStart budget).Nonempty := by
+    refine ⟨(0, 0), mem_budgetAllocations.mpr ?_⟩
+    simp [refinementCost]
+  let radius := allocationRadius left right
+  have scan (s : Finset (ℕ × ℕ)) (nonempty : s.Nonempty) :
+      ∃ p ∈ s, ∀ q ∈ s, radius p ≤ radius q := by
+    induction s using Finset.induction_on with
+    | empty => exact (Finset.not_nonempty_empty nonempty).elim
+    | @insert next rest _ ih =>
+        by_cases more : rest.Nonempty
+        · obtain ⟨best, hbest, optimal⟩ := ih more
+          by_cases improve : radius next < radius best
+          · refine ⟨next, Finset.mem_insert_self _ _, ?_⟩
+            intro q hq
+            rcases Finset.mem_insert.mp hq with rfl | hq
+            · exact le_rfl
+            · exact improve.le.trans (optimal q hq)
+          · refine ⟨best, Finset.mem_insert_of_mem hbest, ?_⟩
+            intro q hq
+            rcases Finset.mem_insert.mp hq with rfl | hq
+            · exact le_of_not_gt improve
+            · exact optimal q hq
+        · refine ⟨next, Finset.mem_insert_self _ _, ?_⟩
+          intro q hq
+          rcases Finset.mem_insert.mp hq with rfl | hq
+          · exact le_rfl
+          · exact (more ⟨q, hq⟩).elim
+  exact scan _ affordable
+
+/-- Testing a minimizer decides whether the fixed radii can certify the tolerance. -/
+theorem optimal_allocation_tolerance {leftStart rightStart budget : ℕ}
+    {left right tolerance : ℝ} {p : ℕ × ℕ}
+    (hp : p ∈ budgetAllocations leftStart rightStart budget)
+    (best : ∀ q ∈ budgetAllocations leftStart rightStart budget,
+      allocationRadius left right p ≤ allocationRadius left right q) :
+    allocationRadius left right p ≤ tolerance ↔
+      ∃ q ∈ budgetAllocations leftStart rightStart budget,
+        allocationRadius left right q ≤ tolerance := by
+  constructor
+  · intro pass
+    exact ⟨p, hp, pass⟩
+  · rintro ⟨q, hq, pass⟩
+    exact (best q hq).trans pass
+
+/-- Enlarging the budget preserves each existing option. -/
+theorem budgetAllocations_mono (leftStart rightStart : ℕ) {small large : ℕ}
+    (h : small ≤ large) :
+    budgetAllocations leftStart rightStart small ⊆ budgetAllocations leftStart rightStart large := by
+  intro p hp
+  exact mem_budgetAllocations.mpr (mem_budgetAllocations.mp hp |>.trans h)
+
+/-- The only allocation with a zero budget makes no extra refinements. -/
+theorem zero_budget_allocation (leftStart rightStart : ℕ) {p : ℕ × ℕ} :
+    p ∈ budgetAllocations leftStart rightStart 0 ↔ p = (0, 0) := by
+  constructor
+  · intro hp
+    have cost := mem_budgetAllocations.mp hp
+    have left := levels_le_refinementCost leftStart p.1
+    have right := levels_le_refinementCost rightStart p.2
+    exact Prod.ext (by omega) (by omega)
+  · rintro rfl
+    exact mem_budgetAllocations.mpr (by simp [refinementCost])
+
+/-- Two panels permit no refinement, one additional right level, or one additional left level. -/
+theorem budget_two_options {p : ℕ × ℕ} :
+    p ∈ budgetAllocations 1 0 2 ↔ p = (0, 0) ∨ p = (0, 1) ∨ p = (1, 0) := by
+  rcases p with ⟨i, j⟩
+  rw [mem_budgetAllocations]
+  constructor
+  · intro cost
+    change refinementCost 1 i + refinementCost 0 j ≤ 2 at cost
+    have left := levels_le_refinementCost 1 i
+    have right := levels_le_refinementCost 0 j
+    have hi : i ≤ 2 := by omega
+    have hj : j ≤ 2 := by omega
+    interval_cases i <;> interval_cases j <;>
+      norm_num [refinementCost, dyadicPanelCount] at cost <;> decide
+  · rintro (h | h | h) <;> rw [Prod.mk.injEq] at h <;>
+      rcases h with ⟨rfl, rfl⟩ <;> decide
+
+/-- The minimum over all two-panel options is achieved on the left. -/
+theorem budget_two_minimum :
+    allocationRadius 1 (3 / 5) (1, 0) = 17 / 20 ∧
+      ∀ q ∈ budgetAllocations 1 0 2, 17 / 20 ≤ allocationRadius 1 (3 / 5) q := by
+  constructor
+  · norm_num [allocationRadius]
+  · intro q hq
+    rcases budget_two_options.mp hq with rfl | rfl | rfl <;> norm_num [allocationRadius]
+
+/-- At budget three, refining the right twice has the same cost as refining each once,
+but produces a strictly larger certified radius for the specified initial radii. -/
+theorem same_cost_different_radius :
+    refinementCost 1 0 + refinementCost 0 2 = 3 ∧
+      refinementCost 1 1 + refinementCost 0 1 = 3 ∧
+      allocationRadius 1 (3 / 5) (0, 2) = 83 / 80 ∧
+      allocationRadius 1 (3 / 5) (1, 1) = 2 / 5 ∧
+      allocationRadius 1 (3 / 5) (1, 1) < allocationRadius 1 (3 / 5) (0, 2) := by
+  norm_num [refinementCost, dyadicPanelCount, allocationRadius]
+
+#print axioms refinementCost
+#print axioms refinementCost_telescope
+#print axioms levels_le_refinementCost
+#print axioms budgetAllocations
+#print axioms mem_budgetAllocations
+#print axioms allocationRadius
+#print axioms blockRadius_add_depth
+#print axioms budgetAllocations_minimum
+#print axioms optimal_allocation_tolerance
+#print axioms budgetAllocations_mono
+#print axioms zero_budget_allocation
+#print axioms budget_two_options
+#print axioms budget_two_minimum
+#print axioms same_cost_different_radius
 
 end MathBooks.N1.Quadrature

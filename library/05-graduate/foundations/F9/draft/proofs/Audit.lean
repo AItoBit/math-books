@@ -1234,3 +1234,17 @@ open MathBooks.Forcing
 #print axioms MathBooks.Forcing.output_reflected_replacement
 #print axioms MathBooks.Forcing.output_reflected_cuts
 #print axioms MathBooks.Forcing.output_reflected_forces_schemes
+#print axioms MathBooks.Forcing.eval_without_quantifiers
+#print axioms MathBooks.Forcing.miss_without_quantifiers
+#print axioms MathBooks.Forcing.first_test_without_quantifiers
+#print axioms MathBooks.Forcing.first_test_truth_in_earlier_list
+#print axioms MathBooks.Forcing.earlier_search_value
+#print axioms MathBooks.Forcing.output_reflected_search_witness
+#print axioms MathBooks.Forcing.output_reflected_choice
+#print axioms MathBooks.Forcing.output_reflected_forces_choice
+#print axioms MathBooks.Forcing.output_reflected_local_names
+#print axioms MathBooks.Forcing.output_reflected_forces_local
+#print axioms MathBooks.Forcing.RosterFixedPart
+#print axioms MathBooks.Forcing.output_reflected_forces_theory
+#print axioms MathBooks.Forcing.output_reflected_reading
+#print axioms MathBooks.Forcing.output_reflected_consistency

@@ -24,13 +24,13 @@ flowchart LR
 
 ## Checkpoint
 
-The [Lean draft](EarlierSearch.lean) and [obligation ledger](earlier-search.tsv) depend on the manuscript through Section 16.93. The standalone replay uses the repository toolchain and the following commands. The validation workflow also audits each declaration against the ledger.
+These sections and their inventory now occur in the canonical manuscript and book ledger. The standalone audit used the earlier canonical manuscript through Section 16.93. The standalone replay uses the repository toolchain and the following commands. The validation workflow also audits each declaration against the ledger.
 
 ```sh
 lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
 lake build MathBooks.Forcing
-lake env lean library/05-graduate/foundations/F9/draft/chapters/EarlierSearch.lean
+lake env lean library/05-graduate/foundations/F9/draft/proofs/Audit.lean
 ``` The layout, full repository check, and independent review remain pending. A separate construction is still needed for the relative power set.
 
 
-The [pinned per-declaration audit](https://github.com/AItoBit/math-books/actions/runs/53244085076) compiled all 14 declarations against 28 inventoried obligations at 4c51969d5fd1a1cc63631b50f0028bde21763490. The SHA-256 check tied the audit to the reviewed edition through Section 16.93. Only the permitted standard axioms were reported. The cast in the block-coverage proof was made explicit after the first Lean attempt, without changing its statement. Sections 16.94–16.103 await layout and review in all four formats.
+The [pinned per-declaration audit](https://github.com/AItoBit/math-books/actions/runs/53244085076) compiled all 14 declarations against 28 inventoried obligations at 4c51969d5fd1a1cc63631b50f0028bde21763490. The SHA-256 check tied the audit to the reviewed edition through Section 16.93. Only the permitted standard axioms were reported. The cast in the block-coverage proof was made explicit after the first Lean attempt, without changing its statement. The [edition job](https://github.com/AItoBit/math-books/actions/runs/53248931795) rendered and audited the sections in all four formats. The author checked the 32 rendered review pages, including all ten new pages, both contents pages, the updated solution index, and the recomposed spreads. The displayed listings and continuation headers stayed within the page margins. The [next block](relative-power.md) treats the power-set coverage criterion and the finite-input case.

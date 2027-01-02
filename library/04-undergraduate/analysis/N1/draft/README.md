@@ -543,3 +543,26 @@ their complete listings with the canonical file. Incorporate the six checked
 quadrature lessons through the same edition after resolving format and link issues.
 The next writing obligation is the remaining-budget recurrence for allocating
 refinement among several blocks, with an attained optimum and boundary cases.
+
+### Reader and print evidence
+
+The expanded companion PDF rendered to 25 pages with Pandoc 3.1.11.1 and
+Tectonic 0.17.0. EPUBCheck 5.3.0 reported zero errors and zero warnings. Every
+one of the 51 complete Newton bodies matches the compiled source in the reader
+and EPUB, and matches the PDF after normalizing line wraps and page numbers.
+The rebuilt reader preserved all 54 pre-existing heading and navigation IDs,
+and all of its fragment links resolve. The manuscript, SVG, rendering script
+and parity checker suffice to reconstruct and compare these outputs.
+
+```sh
+draft=library/04-undergraduate/analysis/N1/draft
+python3 "$draft/checks/companion_parity.py" /tmp/n1-companion
+pdfinfo /tmp/n1-companion/Calculus.pdf
+epubcheck /tmp/n1-companion/Calculus.epub
+```
+
+[Branch proof replay](https://github.com/AItoBit/math-books/actions/runs/53308208334)
+passed both pinned proof files, their axiom queries, the focused companion module,
+and the exact rational checks. The edition is still a study draft. The rendered
+Verso parity check, full integrated build, complete book inventory, six quadrature
+sections and deployment remain open.

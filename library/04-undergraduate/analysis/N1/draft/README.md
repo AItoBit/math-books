@@ -3,9 +3,10 @@
 **Status.** Study draft on [PR #315](https://github.com/AItoBit/math-books/pull/315), branch
 `books/n1-calculus`. Year 1, Semester 1. The undergraduate catalogue assigns 550 pages.
 
-**Latest block.** [A remaining-budget recurrence for several blocks](chapters/quadrature-budget.md)
-and the [signed quadrature integration checkpoint](#signed-quadrature-integration-checkpoint).
-Earlier entries below record the state at their respective checkpoints.
+**Latest block.** [Secants and local bounds](chapters/secants-local-bounds.md) and
+[Controlling a change](chapters/controlling-change.md). See the
+[secants and change bounds checkpoint](#secants-and-change-bounds-checkpoint).
+Earlier entries below record their respective checkpoints.
 
 ## Source and edition audit
 
@@ -902,3 +903,116 @@ e262696a945350d1078000dd3b055d4efc817e25bcda7d7791dc6bed339b24bf  MathBooks/Stud
 833e68c11fbcbc4115a932726f622d84cbd037dca29cd50fe2964dbc1f3e8445  curriculum/04-undergraduate/N1-calculus-companion/Calculus.epub
 a4d8669ea0e5280f67ade14946cc55543bb2e12e80dea4024b05f913f7f156b1  curriculum/04-undergraduate/N1-calculus-companion/index.html
 ~~~
+
+## Secants and change bounds checkpoint
+
+This continuation starts at `ffc3e70408b2`, with main at `1a84156db3c1`.
+The [previous clean replay](https://github.com/AItoBit/math-books/actions/runs/53330244577)
+passed the pinned Calculus and integrated site builds. Its folder and
+curriculum checks failed, including the comparison on clean main. The
+[main build and Pages deployment](https://github.com/AItoBit/math-books/actions/runs/53320419917)
+passed. The public companion PDF still has 17 pages.
+
+Page 9 of the planning PDF points N1 to
+[Real Analysis, Chapter 11](https://aitobit.github.io/math-books/read/real-analysis/11/).
+The existing chapter covers Rolle and mean values. This checkpoint expands
+the two underdeveloped lessons in the Calculus companion, using the
+explicit secant, midpoint and sharpness arguments to connect the
+existing derivative computations to quantitative interval bounds. The
+17 excluded editions and parallel book PRs are outside the patch.
+
+| Lesson | Gap closed | Dependencies |
+| --- | --- | --- |
+| [Secants and local bounds](chapters/secants-local-bounds.md) | Two-point definition, equivalence with the increment quotient, cancellation at distinct endpoints, reversal, midpoint theorem for the square, cubic counterexample, two graded exercises | Square derivative, real algebra, product rule |
+| [Controlling a change](chapters/controlling-change.md) | Sharp constant on a bounded interval, failure of a global constant, proof of the mean value theorem by subtracting the chord, derivative-to-change bound, three graded exercises | Secant identities, triangle inequality, Rolle, endpoint order |
+
+The generated study draft has **91 rendered pages of the 550-page volume
+target**, up from 83. The two expanded lessons occupy pages 19–27,
+sharing the page where the first integration lesson begins. The existing
+page budget assigns them to differentiation and mean values. Each
+exercise has two hints, a complete solution and bidirectional references.
+The [new registry](local-bounds.tsv) maps **18 mathematical obligations to
+18 Lean declarations**, including five exercise solutions and two
+counterexamples. Across 19 registered lessons, **195 of 195 inventoried
+obligations map to 193 compiled declarations**. This measures the registered
+part of the existing study companion. The three oriented integration
+lessons and the outstanding full-volume syllabus still require inventory.
+
+### Reproduce this checkpoint
+
+Use the repository's pinned Lean 4.36.0 and Mathlib
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The focused Lake build
+completed successfully using cached dependencies at the pinned revision.
+The [axiom audit](checks/companion-axioms.txt) records only `propext`,
+`Classical.choice`, and `Quot.sound` where used. The module-system
+compatibility notices are still emitted by Lake.
+
+~~~sh
+draft=library/04-undergraduate/analysis/N1/draft
+lake env lean --version
+python3 "$draft/checks/newton_editions.py" --check
+lake build MathBooks.Studies.CalculusProofCompanion:literate verso/verso-literate-html
+node "$draft/checks/quadrature.mjs"
+preview=$(mktemp -d)
+sed '/^landing_page = /d' literate.toml > "$preview/config.toml"
+printf '%s\t%s\t%s\n' MathBooks.Studies.CalculusProofCompanion \
+  "$PWD/.lake/build/literate/MathBooks/Studies/CalculusProofCompanion.json" "$PWD" > "$preview/modules"
+.lake/packages/verso/.lake/build/bin/verso-literate-html \
+  "$preview/html" "$preview/modules" "$preview/config.toml"
+bash "$draft/print/calculus-companion.sh" "$preview/edition"
+pdfinfo "$preview/edition/Calculus.pdf"
+epubcheck "$preview/edition/Calculus.epub"
+python3 "$draft/checks/companion_parity.py" "$preview/edition" \
+  --verso "$preview/html/MathBooks/Studies/CalculusProofCompanion/index.html"
+python3 tools/book_folders.py --check
+python3 tools/test_curriculum.py
+python3 tools/build.py
+~~~
+
+The three Lean source hashes at this checkpoint are:
+
+~~~text
+46a9cbe664ace28991fb28cf4f2ff6c720e14c140c2188369ad2504158125ba1  CalculusProofCompanion.lean
+4bf449299c3ba2957bdfa59e41b52f3d6615fe780e4e6ccffe8b69630d6f7cf3  CalculusNewton.lean
+1a4e38c1034741229508cb8928de4bf6f60961973b2c4d7f5c688ad7ce46e78c  CalculusQuadrature.lean
+~~~
+
+The four readers match all 193 complete listings. Focused Verso also
+resolves 122 companion links and stages ten figures matching their editable
+sources. The HTML preserves all 377 anchors from the preceding draft.
+EPUBCheck 5.3.0 found zero errors or warnings. The isolated catalogue
+staging resolves five Calculus card targets and verifies three
+byte-identical Lean downloads. Tectonic still emits the encoding warning
+in `lineno.sty` and an underfull box in unchanged Newton prose.
+
+Both the draft and a clean checkout of main report ten stale folder
+indexes and the same two curriculum test errors out of fifteen. The local
+checks leave the shared indexes as found. Whole-site validation for the
+new head uses the existing draft replay. Inspect its terminal result
+before repeating the integrated build.
+
+### Author review
+
+| Pass | Check and evidence |
+| --- | --- |
+| 1. Mathematical correctness | Rechecked the equality of signed quotients, the sharpness witness, and conversion of the mean-value equality into a bound. |
+| 2. Logical architecture | Placed the square factorization before cancellation, the cubic derivative before its counterexample, and the chord subtraction before the general bound. |
+| 3. Pedagogy | The two-sample calculation motivates the midpoint test. The sharpness witness motivates the use of an interval, and the cubic supplies a prescribed-point counterexample. |
+| 4. Proof quality | Verified division only for distinct points and mirrored the proof of the mean value theorem in Lean by constructing the same auxiliary function. |
+| 5. Exercises | Checked all five statements, difficulty tags, two hints per problem, and solution links. |
+| 6. Solutions | Recomputed the rise and run, the symmetric slope, the radius-three bound, and the cubic and zero-rate bounds. |
+| 7. Lean 4 | Replayed and audited 193 declarations. The displayed statements and proof strategies were compared against the 18 new registry entries. |
+| 8. Boundary cases | Checked equal endpoints, radius zero, proposed negative coefficients, and derivative assumptions only on the open interval. |
+| 9. Editorial quality | Reviewed the sign conventions, named prerequisites and distinction between an attained derivative value and a prescribed midpoint. |
+| 10. Visual quality | Inspected PDF pages 20, 21, 24 and 25, including the midpoint figure and wrapped proof listings. Full-volume visual review remains open. |
+| 11. Bibliography | Rechecked the existing Real Analysis section map. The annotated formal reference is Mathlib's `Analysis/Calculus/LocalExtr/Rolle.lean` at the pinned revision, which supplies the precise equal-endpoint Rolle statement used here. The chapter's proofs, figure and exercises were written for this companion. |
+| 12. Publication | Focused format and link audits passed. Whole-volume review, integrated CI on this head, and final deployment remain pending. |
+
+This is an author self-review of two lessons. External review and a
+100-point assessment of the whole volume remain open.
+
+**Resume.** Collect the branch replay, then audit *Integrating a sum*,
+*Constant accumulation*, and *Reversing endpoints*. Record the
+interval-integrability hypotheses and orientation convention before adding
+the omitted exercise proofs, boundary cases and listings. Retain the
+existing reader path and chapter anchors.

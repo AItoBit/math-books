@@ -271,8 +271,47 @@ budget be improved?</a></li>
 <li><a href="#exact-remainder-solution-e2" id="toc-exact-remainder-solution-e2">Solution E2</a></li>
 </ul></li>
 </ul></li>
-<li><a href="#secants-and-local-bounds" id="toc-secants-and-local-bounds">Secants and local bounds</a></li>
-<li><a href="#controlling-a-change" id="toc-controlling-a-change">Controlling a change</a></li>
+<li><a href="#secants-and-local-bounds" id="toc-secants-and-local-bounds">Secants and local bounds</a>
+<ul>
+<li><a href="#secants-local-bounds-a-quotient-in-endpoint-coordinates" id="toc-secants-local-bounds-a-quotient-in-endpoint-coordinates">A
+quotient in endpoint coordinates</a></li>
+<li><a href="#secants-local-bounds-the-square-and-the-midpoint" id="toc-secants-local-bounds-the-square-and-the-midpoint">The square and
+the midpoint</a></li>
+<li><a href="#secants-local-bounds-exercises" id="toc-secants-local-bounds-exercises">Exercises</a>
+<ul>
+<li><a href="#secants-local-bounds-e1---read-the-square-at-two-and-five" id="toc-secants-local-bounds-e1---read-the-square-at-two-and-five">E1 ·
+★ Read the square at two and five</a></li>
+<li><a href="#secants-local-bounds-e2---symmetric-readings" id="toc-secants-local-bounds-e2---symmetric-readings">E2 · ★★ Symmetric
+readings</a></li>
+</ul></li>
+<li><a href="#secants-local-bounds-solutions" id="toc-secants-local-bounds-solutions">Solutions</a>
+<ul>
+<li><a href="#secants-local-bounds-solution-e1" id="toc-secants-local-bounds-solution-e1">Solution E1</a></li>
+<li><a href="#secants-local-bounds-solution-e2" id="toc-secants-local-bounds-solution-e2">Solution E2</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#controlling-a-change" id="toc-controlling-a-change">Controlling a change</a>
+<ul>
+<li><a href="#controlling-change-exact-factorization-and-uniform-control" id="toc-controlling-change-exact-factorization-and-uniform-control">Exact
+factorization and uniform control</a></li>
+<li><a href="#controlling-change-from-a-derivative-to-an-endpoint-estimate" id="toc-controlling-change-from-a-derivative-to-an-endpoint-estimate">From
+a derivative to an endpoint estimate</a></li>
+<li><a href="#controlling-change-exercises" id="toc-controlling-change-exercises">Exercises</a>
+<ul>
+<li><a href="#controlling-change-e1---calibrate-the-square" id="toc-controlling-change-e1---calibrate-the-square">E1 · ★ Calibrate
+the square</a></li>
+<li><a href="#controlling-change-e2---meter-a-cubic" id="toc-controlling-change-e2---meter-a-cubic">E2 · ★★★ Meter a
+cubic</a></li>
+<li><a href="#controlling-change-e3---a-zero-rate" id="toc-controlling-change-e3---a-zero-rate">E3 · ★★★ A zero
+rate</a></li>
+</ul></li>
+<li><a href="#controlling-change-solutions" id="toc-controlling-change-solutions">Solutions</a>
+<ul>
+<li><a href="#controlling-change-solution-e1" id="toc-controlling-change-solution-e1">Solution E1</a></li>
+<li><a href="#controlling-change-solution-e2" id="toc-controlling-change-solution-e2">Solution E2</a></li>
+<li><a href="#controlling-change-solution-e3" id="toc-controlling-change-solution-e3">Solution E3</a></li>
+</ul></li>
+</ul></li>
 <li><a href="#integrating-a-sum" id="toc-integrating-a-sum">Integrating
 a sum</a></li>
 <li><a href="#constant-accumulation" id="toc-constant-accumulation">Constant accumulation</a></li>
@@ -1617,43 +1656,622 @@ Every smaller bound therefore fails at this increment. <a href="#exact-remainder
   constructor
   · rw [abs_of_nonneg hδ]
   · rw [quadratic_remainder, abs_of_nonneg (sq_nonneg δ)]</code></pre>
-<!-- Introductory lessons end here. -->
 <h1 id="secants-and-local-bounds">Secants and local bounds</h1>
-<p>A secant slope compares values at two distinct points. For a square,
-the factorization
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y^2-x^2=(y-x)(y+x)</annotation></semantics></math>
-identifies the slope immediately.</p>
-<p><strong>Proof.</strong> Expand the product and cancel the cross
-terms. The identity <code>secant_quadratic</code> has no distinctness
-hypothesis. Division by
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y-x</annotation></semantics></math>
-does require
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x\ne y</annotation></semantics></math>.</p>
-<p><strong>Exercise.</strong> Compute the secant slope between two and
-five.</p>
-<p><strong>Solution.</strong> It equals
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">2+5=7</annotation></semantics></math>.</p>
-<h1 id="controlling-a-change">Controlling a change</h1>
-<p>If
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">|x|\leq M</annotation></semantics></math>
+<p><strong>Prerequisites.</strong> The increment quotient and the
+derivative of the square from <a href="#the-square-function">The square
+function</a>, plus the product rule. In this lesson you will recover an
+exact slope from two samples, decide whether their order matters, and
+test whether the same slope occurs at the midpoint.</p>
+<p>Two readings fix the rise and the run of a chord. For the square, the
+slope of that chord identifies where to find a parallel tangent. A cubic
+will show which part of this conclusion depends on the shape of the
+graph.</p>
+<h2 id="secants-local-bounds-a-quotient-in-endpoint-coordinates">A
+quotient in endpoint coordinates</h2>
+<p><strong>N1-SL-01 · Secant slope.</strong> For a real function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+and distinct real points
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>,
+write
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mfrac><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>y</mi><mo>−</mo><mi>x</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+S_f(x,y)=\frac{f(y)-f(x)}{y-x}.
+</annotation></semantics></math> The numerator measures the signed rise
+in function value. The denominator measures the signed horizontal
+displacement. Lean’s real division is total, so the definition can be
+evaluated at equal endpoints, though the geometric notion requires
+distinct points.</p>
+<p><strong>Lean 4 · N1-SL-01</strong></p>
+<pre class="lean"><code>noncomputable def secantSlope (f : ℝ → ℝ) (x y : ℝ) : ℝ :=
+  (f y - f x) / (y - x)</code></pre>
+<p><strong>N1-SL-02 · Two coordinates for one secant.</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x\ne y</annotation></semantics></math>,
+the secant slope is the increment quotient with base
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and increment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y-x</annotation></semantics></math>:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>Q</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_f(x,y)=Q_f(x,y-x)</annotation></semantics></math>.
+Substitute
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mi>y</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">h=y-x</annotation></semantics></math>
+in the earlier formula. Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>h</mi><mo>=</mo><mi>x</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x+h=x+(y-x)=y</annotation></semantics></math>,
+so the two numerator terms and the denominator are identical. Lean also
+verifies the algebraic equality for the total quotients at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x=y</annotation></semantics></math>.
+No geometric slope is assigned there.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-SL-02</strong></p>
+<pre class="lean"><code>theorem secant_eq_increment (f : ℝ → ℝ) (x y : ℝ) :
+    secantSlope f x y = incrementQuotient f x (y - x) := by
+  unfold secantSlope incrementQuotient
+  rw [add_sub_cancel]</code></pre>
+<p><strong>N1-SL-03 · Factorization.</strong> For all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">y^2-x^2=(y-x)(y+x)</annotation></semantics></math>.
+Expanding the product gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mi>y</mi><mi>x</mi><mo>−</mo><mi>x</mi><mi>y</mi><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">y^2+yx-xy-x^2</annotation></semantics></math>.
+The middle terms cancel by commutativity. This identity remains valid at
+equal points.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-SL-03</strong></p>
+<pre class="lean"><code>theorem secant_quadratic (x y : ℝ) :
+    y ^ 2 - x ^ 2 = (y - x) * (y + x) := by
+  ring</code></pre>
+<p><strong>N1-SL-04 · Secant of the square.</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≠</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x\ne y</annotation></semantics></math>,
+the function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">q(t)=t^2</annotation></semantics></math>
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>q</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>y</mi><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">S_q(x,y)=y+x</annotation></semantics></math>.
+Insert the factorization into the numerator and cancel the nonzero
+factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y-x</annotation></semantics></math>.
+In Lean, <code>div_eq_iff</code> makes the nonzero hypothesis explicit
+and asks for the identity after multiplication.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-SL-04</strong></p>
+<pre class="lean"><code>theorem square_secant (x y : ℝ) (hxy : x ≠ y) :
+    secantSlope (fun t =&gt; t ^ 2) x y = y + x := by
+  unfold secantSlope
+  apply (div_eq_iff (sub_ne_zero.mpr hxy.symm)).2
+  rw [secant_quadratic, mul_comm]</code></pre>
+<p><strong>N1-SL-05 · Reversing the readings.</strong> For distinct
+endpoints,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>,</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>S</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_f(y,x)=S_f(x,y)</annotation></semantics></math>.
+Reversing the endpoints negates both the numerator and the denominator.
+The two negatives cancel. Consequently, a negative run alone tells you
+nothing about the sign of a slope: inspect the rise as well. The same
+algebraic identity also holds for Lean’s total version at equal
+endpoints.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-SL-05</strong></p>
+<pre class="lean"><code>theorem secant_swap (f : ℝ → ℝ) (x y : ℝ) :
+    secantSlope f y x = secantSlope f x y := by
+  unfold secantSlope
+  rw [← neg_sub (f y), ← neg_sub y, neg_div_neg_eq]</code></pre>
+<h2 id="secants-local-bounds-the-square-and-the-midpoint">The square and
+the midpoint</h2>
+<p><strong>N1-SL-06 · A tangent parallel to the chord.</strong> Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x&lt;y</annotation></semantics></math>.
+Then the midpoint
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">m=(x+y)/2</annotation></semantics></math>
+lies strictly between the endpoints, and the derivative of the square at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>S</mi><mi>q</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S_q(x,y)</annotation></semantics></math>.
+Indeed, both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">m-x</annotation></semantics></math>
 and
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">|y|\leq M</annotation></semantics></math>,
-then
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>2</mn><mi>M</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|y^2-x^2|\leq 2M|y-x|</annotation></semantics></math>.
-The bound makes the sensitivity of the square explicit on a bounded
-interval.</p>
-<p><strong>Proof.</strong> Factor the difference and use
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>2</mn><mi>M</mi></mrow><annotation encoding="application/x-tex">|y+x|\leq |y|+|x|\leq 2M</annotation></semantics></math>.
-Multiply by the nonnegative factor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">y-m</annotation></semantics></math>
+equal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(y-x)/2&gt;0</annotation></semantics></math>.
+The square derivative at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>m</mi><mo>=</mo><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">2m=x+y</annotation></semantics></math>,
+and the secant calculation gives the same value. Lean builds the two
+strict inequalities before applying <code>square_derivative</code>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-SL-06</strong></p>
+<pre class="lean"><code>theorem square_secant_midpoint (x y : ℝ) (hxy : x &lt; y) :
+    let m := (x + y) / 2
+    m ∈ Ioo x y ∧
+      HasDerivAt (fun t =&gt; t ^ 2) (secantSlope (fun t =&gt; t ^ 2) x y) m := by
+  dsimp
+  refine ⟨⟨by linarith, by linarith⟩, ?_⟩
+  rw [square_secant x y hxy.ne, show y + x = 2 * ((x + y) / 2) by ring]
+  exact square_derivative _</code></pre>
+<p><svg id="svg_4e5e8761e65583ad42e7" alt="Figure SL.1 — Parallel chord and midpoint tangent on the square" viewBox="0 0 450 330" width="450" height="330" role="img" aria-labelledby="title desc">
+  <title id="svg_4e5e8761e65583ad42e7_title">The square with a chord and a parallel tangent</title>
+  <desc id="svg_4e5e8761e65583ad42e7_desc">The chord through (0,0) and (2,4) and the tangent at (1,1) both rise two units per horizontal unit. The dashed tangent meets the square at the midpoint coordinate.</desc>
+  <defs>
+    <marker id="svg_4e5e8761e65583ad42e7_arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4 0 8z" fill="#565656" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="450" height="330" fill="#fff" />
+  <g stroke="#565656" stroke-width="1.2" fill="none" marker-end="url(#arrow)">
+    <path d="M38 275H402" /><path d="M70 310V23" />
+  </g>
+  <path d="M46 273.08 Q193 296.6 340 32" fill="none" stroke="#181818" stroke-width="2.4" />
+  <path d="M70 275L310 83" fill="none" stroke="#435b78" stroke-width="2.6" />
+  <path d="M118 284.6L334 111.8" fill="none" stroke="#424242" stroke-width="2.4" stroke-dasharray="7 5" />
+  <path d="M190 227V275M310 83V275" fill="none" stroke="#787878" stroke-width="1.1" stroke-dasharray="2 4" />
+  <g fill="#181818">
+    <circle cx="70" cy="275" r="3.5"></circle><circle cx="190" cy="227" r="3.5"></circle><circle cx="310" cy="83" r="3.5"></circle>
+  </g>
+  <g font-family="DejaVu Sans, sans-serif" font-size="14" fill="#181818">
+    <text x="400" y="269">t</text><text x="79" y="32">q(t)</text>
+    <text x="67" y="296">0</text><text x="186" y="296">1</text><text x="306" y="296">2</text>
+    <text x="325" y="31">square</text><text x="246" y="115">chord</text>
+    <text x="339" y="114">tangent</text><text x="319" y="86">(2, 4)</text>
+    <text x="198" y="247">(1, 1)</text>
+  </g>
+</svg></p>
+<p>The figure shows the chord from zero to two and the tangent at
+one.</p>
+<p>A tempting rule is to sample the derivative at the midpoint of any
+interval to recover the average rate. Try that rule on the cubic.</p>
+<p><strong>N1-SL-07 · Derivative of the cubic.</strong> For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">g(t)=t^3</annotation></semantics></math>,
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup><mi>t</mi></mrow><annotation encoding="application/x-tex">g(t)=t^2t</annotation></semantics></math>.
+The two product-rule contributions at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">(2t)t</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>⋅</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t^2\cdot1</annotation></semantics></math>.
+Their sum is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">3t^2</annotation></semantics></math>.
+The Lean proof applies the product rule to the square and the identity
+function, then verifies the algebraic simplification.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-SL-07</strong></p>
+<pre class="lean"><code>theorem cube_derivative (x : ℝ) : HasDerivAt (fun t : ℝ =&gt; t ^ 3) (3 * x ^ 2) x := by
+  convert (square_derivative x).mul (hasDerivAt_id x) using 1
+  · funext t
+    change t ^ 3 = t ^ 2 * t
+    ring
+  · change 3 * x ^ 2 = (2 * x) * x + x ^ 2 * 1
+    ring</code></pre>
+<p><strong>N1-SL-08 · Counterexample to a prescribed midpoint.</strong>
+The cubic is continuous and differentiable everywhere by the derivative
+just obtained. On
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,2]</annotation></semantics></math>
+its secant slope is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>8</mn><mo>−</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">(8-0)/2=4</annotation></semantics></math>,
+and its derivative at the midpoint
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>.
+Their inequality disproves the midpoint rule even for a differentiable
+polynomial. The next lesson proves an existence statement that allows
+the interior point to vary.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-SL-08</strong></p>
+<pre class="lean"><code>theorem cube_secant_not_midpoint :
+    secantSlope (fun t : ℝ =&gt; t ^ 3) 0 2 = 4 ∧
+      HasDerivAt (fun t : ℝ =&gt; t ^ 3) 3 1 ∧
+      deriv (fun t : ℝ =&gt; t ^ 3) 1 ≠ secantSlope (fun t : ℝ =&gt; t ^ 3) 0 2 := by
+  have chord : secantSlope (fun t : ℝ =&gt; t ^ 3) 0 2 = 4 := by norm_num [secantSlope]
+  have tangent : HasDerivAt (fun t : ℝ =&gt; t ^ 3) 3 1 := by
+    simpa using cube_derivative 1
+  exact ⟨chord, tangent, by rw [tangent.deriv, chord]; norm_num⟩</code></pre>
+<h2 id="secants-local-bounds-exercises">Exercises</h2>
+<h3 id="secants-local-bounds-e1---read-the-square-at-two-and-five">E1 ·
+★ Read the square at two and five</h3>
+<p>Compute the secant slope of the square between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>.
+Give the displacement and the change in value. <a href="#secants-local-bounds-solution-e1">Solution</a></p>
+<p><strong>Hint 1.</strong> Subtract the endpoints in the same order in
+both differences.</p>
+<p><strong>Hint 2.</strong> Check the division using the
+factorization.</p>
+<h3 id="secants-local-bounds-e2---symmetric-readings">E2 · ★★ Symmetric
+readings</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math>.
+Compute the slope of the chord from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">-a</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+on the square. Explain why the two distinct readings give a horizontal
+chord. <a href="#secants-local-bounds-solution-e2">Solution</a></p>
+<p><strong>Hint 1.</strong> The horizontal displacement is positive.</p>
+<p><strong>Hint 2.</strong> Apply the square’s secant formula and add
+the two coordinates.</p>
+<h2 id="secants-local-bounds-solutions">Solutions</h2>
+<h3 id="secants-local-bounds-solution-e1">Solution E1</h3>
+<p>The displacement is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">5-2=3</annotation></semantics></math>
+and the rise is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>25</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">25-4=21</annotation></semantics></math>.
+By the factorization the rise is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>+</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">3(5+2)</annotation></semantics></math>,
+so the quotient is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>7</mn><annotation encoding="application/x-tex">7</annotation></semantics></math>.
+A rise of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>21</mn><annotation encoding="application/x-tex">21</annotation></semantics></math>
+over a run of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>
+agrees with seven units of rise per unit of run. <a href="#secants-local-bounds-e1---read-the-square-at-two-and-five">Exercise</a></p>
+<p><strong>Lean 4 · N1-SL-E1</strong></p>
+<pre class="lean"><code>theorem square_secant_two_five :
+    (5 : ℝ) - 2 = 3 ∧ (5 : ℝ) ^ 2 - 2 ^ 2 = 21 ∧
+      secantSlope (fun t : ℝ =&gt; t ^ 2) 2 5 = 7 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  rw [square_secant 2 5 (by norm_num)]
+  norm_num</code></pre>
+<h3 id="secants-local-bounds-solution-e2">Solution E2</h3>
+<p>Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a&gt;0</annotation></semantics></math>,
+the run
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>a</mi></mrow><annotation encoding="application/x-tex">a-(-a)=2a</annotation></semantics></math>
+is positive. The sum of the endpoints is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a+(-a)=0</annotation></semantics></math>,
+so the secant formula gives slope zero. The factorization then also
+gives zero rise. This is a horizontal chord even though the graph bends
+between its ends. <a href="#secants-local-bounds-e2---symmetric-readings">Exercise</a></p>
+<p><strong>Lean 4 · N1-SL-E2</strong></p>
+<pre class="lean"><code>theorem square_secant_symmetric (a : ℝ) (ha : 0 &lt; a) :
+    secantSlope (fun t =&gt; t ^ 2) (-a) a = 0 := by
+  rw [square_secant (-a) a (by linarith)]
+  ring</code></pre>
+<h1 id="controlling-a-change">Controlling a change</h1>
+<p><strong>Prerequisites.</strong> <a href="#secants-and-local-bounds">Secants and local bounds</a>, the
+triangle inequality and Rolle’s theorem. For Rolle’s theorem, recall
+that a function continuous on a closed interval with equal endpoint
+values and differentiable on the open interval has an interior zero
+derivative. The standard proof uses the extreme value theorem and
+Fermat’s theorem: if the function is constant every interior point
+works; otherwise a maximum above the common endpoint value or a minimum
+below it is attained inside, where Fermat’s theorem gives zero
+derivative.</p>
+<p>An input measured with error can be fed through a nonlinear function.
+How large can the resulting error in output be? You will prove a sharp
+bound for the square, exhibit what fails without an interval
+restriction, and then obtain a general bound from derivative information
+in the interior.</p>
+<h2 id="controlling-change-exact-factorization-and-uniform-control">Exact
+factorization and uniform control</h2>
+<p><strong>N1-CC-01 · A bound for the square.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">|x|,|y|\le M</annotation></semantics></math>.
+Then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>2</mn><mi>M</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|y^2-x^2|\le 2M|y-x|.
+</annotation></semantics></math> By factorization and multiplicativity
+of absolute value, the left side is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mspace width="0.167em"></mspace><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|y-x|\,|y+x|</annotation></semantics></math>.
+The triangle inequality gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>+</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>2</mn><mi>M</mi></mrow><annotation encoding="application/x-tex">|y+x|\le|y|+|x|\le 2M</annotation></semantics></math>.
+Multiply by the nonnegative
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|y-x|</annotation></semantics></math>.
-The declaration is <code>slope_bound</code>.</p>
-<p><strong>Exercise.</strong> On
+This proof covers
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x=y</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M=0</annotation></semantics></math>,
+where both sides vanish. The coefficient controls every pair on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mi>M</mi><mo>,</mo><mi>M</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-M,M]</annotation></semantics></math>.
+A coefficient of this kind is called a Lipschitz bound on that interval.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-CC-01</strong></p>
+<pre class="lean"><code>theorem slope_bound (x y M : ℝ) (hx : |x| ≤ M) (hy : |y| ≤ M) :
+    |y ^ 2 - x ^ 2| ≤ 2 * M * |y - x| := by
+  rw [secant_quadratic, abs_mul]
+  have sumBound : |y + x| ≤ 2 * M := (abs_add_le y x).trans (by linarith)
+  calc
+    |y - x| * |y + x| ≤ |y - x| * (2 * M) :=
+      mul_le_mul_of_nonneg_left sumBound (abs_nonneg _)
+    _ = _ := by ring</code></pre>
+<p><strong>N1-CC-02 · Sharpness on a bounded interval.</strong> Assume
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M&gt;0</annotation></semantics></math>.
+For every real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>&lt;</mo><mn>2</mn><mi>M</mi></mrow><annotation encoding="application/x-tex">C&lt;2M</annotation></semantics></math>,
+there is an
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mi>M</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x\in[0,M)</annotation></semantics></math>
+with
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>M</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>M</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+C|M-x|&lt;|M^2-x^2|.
+</annotation></semantics></math> To see how a pair could defeat
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>,
+notice that dividing the change by the distance gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>+</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">M+x</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">0\le x&lt;M</annotation></semantics></math>.
+Take
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mo>min</mo><mo stretchy="false" form="prefix">{</mo><mi>M</mi><mo>,</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>M</mi><mo>−</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\delta=\min\{M,(2M-C)/2\}</annotation></semantics></math>
+and set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>M</mi><mo>−</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">x=M-\delta</annotation></semantics></math>.
+Both entries in the minimum are positive, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\delta&gt;0</annotation></semantics></math>,
+while
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>≤</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">\delta\le M</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ge0</annotation></semantics></math>.
+The bound on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>+</mo><mi>x</mi><mo>=</mo><mn>2</mn><mi>M</mi><mo>−</mo><mi>δ</mi><mo>≥</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mi>M</mi><mo>+</mo><mi>C</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>/</mi><mn>2</mn><mo>&gt;</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">M+x=2M-\delta\ge (2M+C)/2&gt;C</annotation></semantics></math>.
+Multiplying by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mi>x</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M-x&gt;0</annotation></semantics></math>
+and using the factorization proves the strict inequality. Lean checks
+the witness and the sign of each absolute value before the last
+multiplication. Together with N1-CC-01 this proves that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>M</mi></mrow><annotation encoding="application/x-tex">2M</annotation></semantics></math>
+is the smallest admissible bound for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M&gt;0</annotation></semantics></math>.
+On the singleton
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">M=0</annotation></semantics></math>,
+zero is the smallest nonnegative Lipschitz bound.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-CC-02</strong></p>
+<pre class="lean"><code>theorem square_bound_sharp (M C : ℝ) (hM : 0 &lt; M) (hC : C &lt; 2 * M) :
+    ∃ x ∈ Icc 0 M, x &lt; M ∧ C * |M - x| &lt; |M ^ 2 - x ^ 2| := by
+  let δ := min M ((2 * M - C) / 2)
+  have hδ : 0 &lt; δ := lt_min hM (by linarith)
+  have δleM : δ ≤ M := min_le_left _ _
+  have gapBound : δ ≤ (2 * M - C) / 2 := min_le_right _ _
+  have xNonneg : 0 ≤ M - δ := sub_nonneg.mpr δleM
+  have xLtM : M - δ &lt; M := by linarith
+  have distancePos : 0 &lt; M - (M - δ) := sub_pos.mpr xLtM
+  have sumNonneg : 0 ≤ M + (M - δ) := add_nonneg hM.le xNonneg
+  have rate : C &lt; M + (M - δ) := by linarith
+  refine ⟨M - δ, ⟨xNonneg, xLtM.le⟩, xLtM, ?_⟩
+  rw [secant_quadratic, abs_mul, abs_of_pos distancePos, abs_of_nonneg sumNonneg]
+  rw [mul_comm C]
+  exact mul_lt_mul_of_pos_left rate distancePos</code></pre>
+<p><strong>N1-CC-03 · Counterexample to a global bound.</strong> For any
+proposed real coefficient
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>,
+set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x=|C|+1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=x+1</annotation></semantics></math>.
+Their distance is one. Both endpoints are positive, and factorization
+gives absolute change
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>+</mo><mi>x</mi><mo>=</mo><mn>2</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>+</mo><mn>3</mn><mo>&gt;</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">y+x=2|C|+3&gt;C</annotation></semantics></math>,
+since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">|C|\ge C</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>C</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">|C|\ge0</annotation></semantics></math>.
+This provides a pair defeating any proposed global coefficient, even
+when the two readings are exactly one unit apart.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-CC-03</strong></p>
+<pre class="lean"><code>theorem square_no_global_bound (C : ℝ) :
+    ∃ x y : ℝ, x &lt; y ∧ C * |y - x| &lt; |y ^ 2 - x ^ 2| := by
+  let x := |C| + 1
+  have step : (x + 1) - x = 1 := by ring
+  have sumNonneg : 0 ≤ (x + 1) + x := by dsimp [x]; linarith [abs_nonneg C]
+  refine ⟨x, x + 1, by linarith, ?_⟩
+  rw [secant_quadratic, abs_mul, step, abs_one, mul_one, one_mul, abs_of_nonneg sumNonneg]
+  dsimp [x]
+  linarith [le_abs_self C, abs_nonneg C]</code></pre>
+<h2 id="controlling-change-from-a-derivative-to-an-endpoint-estimate">From a
+derivative to an endpoint estimate</h2>
+<p><strong>N1-CC-04 · Mean value theorem.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a&lt;b</annotation></semantics></math>.
+Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is continuous on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>
+and has derivative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(t)</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t\in(a,b)</annotation></semantics></math>.
+Then some
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">c\in(a,b)</annotation></semantics></math>
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>S</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">D(c)=S_f(a,b)</annotation></semantics></math>.</p>
+<p>The proof removes the chord’s slope to create equal endpoint values.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><msub><mi>S</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m=S_f(a,b)</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">m(b-a)=f(b)-f(a)</annotation></semantics></math>.
+Define
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>m</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">g(t)=f(t)-mt</annotation></semantics></math>.
+Both terms of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+are continuous on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>m</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g(b)-g(a)=f(b)-f(a)-m(b-a)=0</annotation></semantics></math>.
+At each interior point, subtracting the derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">mt</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">g&#39;(t)=D(t)-m</annotation></semantics></math>.
+Rolle’s theorem supplies an interior
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi><mi>′</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">g&#39;(c)=0</annotation></semantics></math>,
+hence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">D(c)=m</annotation></semantics></math>.
+Lean constructs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>,
+checks continuity and its endpoint identity, and passes its derivative
+explicitly to Rolle’s theorem. No derivative at either endpoint is
+needed.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-CC-04</strong></p>
+<pre class="lean"><code>theorem secantSlope_attained {f D : ℝ → ℝ} {a b : ℝ} (hab : a &lt; b)
+    (hcont : ContinuousOn f (Icc a b))
+    (hder : ∀ t ∈ Ioo a b, HasDerivAt f (D t) t) :
+    ∃ c ∈ Ioo a b, D c = secantSlope f a b := by
+  let m := secantSlope f a b
+  let g : ℝ → ℝ := f - fun t =&gt; m * t
+  have chord : m * (b - a) = f b - f a := by
+    exact (eq_div_iff (sub_ne_zero.mpr hab.ne.symm)).mp (show m = _ from rfl)
+  have sameEndpoints : g a = g b := by
+    change f a - m * a = f b - m * b
+    rw [mul_sub] at chord
+    linarith
+  have gCont : ContinuousOn g (Icc a b) :=
+    hcont.sub (continuousOn_const.mul continuousOn_id)
+  have gDeriv (t : ℝ) (ht : t ∈ Ioo a b) : HasDerivAt g (D t - m) t := by
+    simpa [g] using (hder t ht).sub ((hasDerivAt_id t).const_mul m)
+  obtain ⟨c, hc, hzero⟩ := exists_hasDerivAt_eq_zero hab gCont sameEndpoints gDeriv
+  exact ⟨c, hc, sub_eq_zero.mp hzero⟩</code></pre>
+<p><strong>N1-CC-05 · Bounded derivative controls the change.</strong>
+Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\le b</annotation></semantics></math>.
+Under the continuity and interior derivative hypotheses above, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">|D(t)|\le K</annotation></semantics></math>
+for every
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">t\in(a,b)</annotation></semantics></math>,
+then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>K</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+|f(b)-f(a)|\le K |b-a|.
+</annotation></semantics></math> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a=b</annotation></semantics></math>,
+both sides are zero and the interior hypothesis is vacuous. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a&lt;b</annotation></semantics></math>,
+choose the point supplied by the mean value theorem. Multiplication by
+the nonzero run gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(b)-f(a)=D(c)(b-a)</annotation></semantics></math>.
+Taking absolute values and multiplying
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">|D(c)|\le K</annotation></semantics></math>
+by the nonnegative distance proves the bound. Lean makes the endpoint
+split before using the theorem and cancels no factor in the
+equal-endpoint case.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>The factorization proof for the square guides the use of this general
+result. Identify the factor that measures the distance, then bound the
+remaining rate on the whole allowed interval. The bound controls the
+output error even when the intermediate point cannot be located.</p>
+<p><strong>Lean 4 · N1-CC-05</strong></p>
+<pre class="lean"><code>theorem change_le_of_derivative_bound {f D : ℝ → ℝ} {a b K : ℝ} (hab : a ≤ b)
+    (hcont : ContinuousOn f (Icc a b))
+    (hder : ∀ t ∈ Ioo a b, HasDerivAt f (D t) t)
+    (hbound : ∀ t ∈ Ioo a b, |D t| ≤ K) :
+    |f b - f a| ≤ K * |b - a| := by
+  rcases hab.eq_or_lt with rfl | hab&#39;
+  · simp
+  obtain ⟨c, hc, hrate⟩ := secantSlope_attained hab&#39; hcont hder
+  have heq : D c * (b - a) = f b - f a :=
+    (eq_div_iff (sub_ne_zero.mpr hab&#39;.ne.symm)).mp hrate
+  rw [← heq, abs_mul]
+  exact mul_le_mul_of_nonneg_right (hbound c hc) (abs_nonneg _)</code></pre>
+<h2 id="controlling-change-exercises">Exercises</h2>
+<h3 id="controlling-change-e1---calibrate-the-square">E1 · ★ Calibrate
+the square</h3>
+<p>On
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-3,3]</annotation></semantics></math>,
-give a Lipschitz bound for the square.</p>
-<p><strong>Solution.</strong> Take
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">M=3</annotation></semantics></math>.
-The bound is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">6|y-x|</annotation></semantics></math>.</p>
+give a uniform Lipschitz bound for the square. <a href="#controlling-change-solution-e1">Solution</a></p>
+<p><strong>Hint 1.</strong> Express the interval restriction using
+absolute values.</p>
+<p><strong>Hint 2.</strong> Substitute the resulting radius in
+N1-CC-01.</p>
+<h3 id="controlling-change-e2---meter-a-cubic">E2 · ★★★ Meter a
+cubic</h3>
+<p>Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn><mo>≤</mo><mi>a</mi><mo>≤</mo><mi>b</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1\le a\le b\le 1</annotation></semantics></math>.
+Prove that the change in the cubic from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+has magnitude at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">3|b-a|</annotation></semantics></math>.
+<a href="#controlling-change-solution-e2">Solution</a></p>
+<p><strong>Hint 1.</strong> The product
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(1+t)(1-t)</annotation></semantics></math>
+is nonnegative inside the interval.</p>
+<p><strong>Hint 2.</strong> Bound the magnitude of the cubic derivative
+before using N1-CC-05.</p>
+<h3 id="controlling-change-e3---a-zero-rate">E3 · ★★★ A zero rate</h3>
+<p>Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\le b</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is continuous on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>
+and its derivative is zero on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math>.
+Prove that the endpoint values coincide, including on an interval of
+length zero. <a href="#controlling-change-solution-e3">Solution</a></p>
+<p><strong>Hint 1.</strong> Treat a zero slope as a bound on the
+magnitude of the derivative.</p>
+<p><strong>Hint 2.</strong> Use the characterization of a real number
+whose absolute value is zero.</p>
+<h2 id="controlling-change-solutions">Solutions</h2>
+<h3 id="controlling-change-solution-e1">Solution E1</h3>
+<p>Membership in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>3</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[-3,3]</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>,</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|x|,|y|\le3</annotation></semantics></math>.
+Substituting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">M=3</annotation></semantics></math>
+gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>6</mn><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|y^2-x^2|\le6|y-x|</annotation></semantics></math>.
+This one coefficient applies even if the two readings are on opposite
+sides of zero. <a href="#controlling-change-e1---calibrate-the-square">Exercise</a></p>
+<p><strong>Lean 4 · N1-CC-E1</strong></p>
+<pre class="lean"><code>theorem square_bound_three (x y : ℝ) (hx : |x| ≤ 3) (hy : |y| ≤ 3) :
+    |y ^ 2 - x ^ 2| ≤ 6 * |y - x| := by
+  simpa only [show (2 : ℝ) * 3 = 6 by norm_num] using slope_bound x y 3 hx hy</code></pre>
+<h3 id="controlling-change-solution-e2">Solution E2</h3>
+<p>The cubic is a polynomial and is continuous on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>.
+Its derivative at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">3t^2</annotation></semantics></math>,
+as established in N1-SL-07. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>t</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a&lt;t&lt;b</annotation></semantics></math>,
+both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">1+t</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">1-t</annotation></semantics></math>
+are nonnegative by the endpoint bounds. Their product equals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msup><mi>t</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">1-t^2</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>t</mi><mn>2</mn></msup><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t^2\le1</annotation></semantics></math>.
+Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>t</mi><mn>2</mn></msup><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|3t^2|=3t^2\le3</annotation></semantics></math>.
+Apply N1-CC-05 with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">K=3</annotation></semantics></math>.
+Its equal-endpoint case applies when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a=b</annotation></semantics></math>.
+<a href="#controlling-change-e2---meter-a-cubic">Exercise</a></p>
+<p><strong>Lean 4 · N1-CC-E2</strong></p>
+<pre class="lean"><code>theorem cube_bound_one (a b : ℝ) (ha : -1 ≤ a) (hb : b ≤ 1) (hab : a ≤ b) :
+    |b ^ 3 - a ^ 3| ≤ 3 * |b - a| := by
+  apply change_le_of_derivative_bound (D := fun t =&gt; 3 * t ^ 2) hab
+  · exact (continuous_id.pow 3).continuousOn
+  · intro t _
+    exact cube_derivative t
+  · intro t ht
+    have nonneg : 0 ≤ 3 * t ^ 2 := mul_nonneg (by norm_num) (sq_nonneg t)
+    have low : 0 ≤ 1 + t := by linarith [ht.1]
+    have high : 0 ≤ 1 - t := by linarith [ht.2]
+    rw [abs_of_nonneg nonneg]
+    nlinarith [mul_nonneg low high]</code></pre>
+<h3 id="controlling-change-solution-e3">Solution E3</h3>
+<p>Set
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D(t)=0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">K=0</annotation></semantics></math>
+in the derivative bound. Then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">|f(b)-f(a)|\le0</annotation></semantics></math>.
+Absolute values are nonnegative, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">|f(b)-f(a)|=0</annotation></semantics></math>,
+whence
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">f(b)-f(a)=0</annotation></semantics></math>.
+The bound already treats
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a=b</annotation></semantics></math>.
+<a href="#controlling-change-e3---a-zero-rate">Exercise</a></p>
+<p><strong>Lean 4 · N1-CC-E3</strong></p>
+<pre class="lean"><code>theorem zero_derivative_equal_values {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hcont : ContinuousOn f (Icc a b))
+    (hder : ∀ t ∈ Ioo a b, HasDerivAt f 0 t) :
+    f b = f a := by
+  have bound := change_le_of_derivative_bound (D := fun _ =&gt; 0) hab hcont hder
+    (K := 0) (by intro t _; simp)
+  have hzero : |f b - f a| = 0 := by
+    simp only [zero_mul] at bound
+    exact le_antisymm bound (abs_nonneg _)
+  exact sub_eq_zero.mp (abs_eq_zero.mp hzero)</code></pre>
+<!-- Introductory lessons end here. -->
 <h1 id="integrating-a-sum">Integrating a sum</h1>
 <p>An interval integral measures signed accumulation. Addition of
 integrable functions adds their accumulated values.</p>
@@ -1695,13 +2313,13 @@ ordering follows from negating twice. The formal declaration is
 find the integral from one to zero.</p>
 <p><strong>Solution.</strong> It is negative four.</p>
 <h1 id="formal-scope">Formal scope</h1>
-<p>The first six lessons and the Newton and quadrature chapters link
+<p>The first eight lessons and the Newton and quadrature chapters link
 registered arguments and solutions to their checked Lean declarations.
 The other introductory examples have selected Lean proofs. The
 repository pins Lean and Mathlib versions. Each proof is checked with
-those versions. A full treatment of convergence, the mean value theorem,
-Taylor expansions and the fundamental theorem of calculus requires
-further chapters and formal statements.</p>
+those versions. A full treatment of convergence, Taylor expansions and
+the fundamental theorem of calculus requires further chapters and formal
+statements.</p>
 <p><strong>Reference.</strong> Duc-Tam Nguyen, <em>Math 3.0, Volume N1:
 Calculus</em>, version 0.1.90, 2026, CC BY-NC-SA 4.0.</p>
 <h1 id="appendix-checked-lean-declarations">Appendix: checked Lean

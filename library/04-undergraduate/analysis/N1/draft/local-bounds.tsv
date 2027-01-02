@@ -1,0 +1,19 @@
+id	kind	chapter	declaration	method	dependencies
+N1-SL-01	definition	secants-local-bounds	secantSlope	signed real quotient	real division
+N1-SL-02	identity	secants-local-bounds	secant_eq_increment	substitute the signed increment	secantSlope, incrementQuotient
+N1-SL-03	lemma	secants-local-bounds	secant_quadratic	expand and cancel	real ring laws
+N1-SL-04	proposition	secants-local-bounds	square_secant	cancel the nonzero run	secant_quadratic, div_eq_iff
+N1-SL-05	proposition	secants-local-bounds	secant_swap	negate rise and run	secantSlope, neg_div_neg_eq
+N1-SL-06	theorem	secants-local-bounds	square_secant_midpoint	verify interior midpoint and compare slopes	square_derivative, square_secant
+N1-SL-07	calculation	secants-local-bounds	cube_derivative	product rule on square times identity	square_derivative, HasDerivAt.mul
+N1-SL-08	counterexample	secants-local-bounds	cube_secant_not_midpoint	compare exact secant and tangent slopes	secantSlope, cube_derivative
+N1-SL-E1	solution	secants-local-bounds	square_secant_two_five	exact rise and run with secant evaluation	square_secant
+N1-SL-E2	solution	secants-local-bounds	square_secant_symmetric	nonzero run and cancellation of coordinate sum	square_secant
+N1-CC-01	theorem	controlling-change	slope_bound	factorization and triangle inequality	secant_quadratic, abs_mul, abs_add_le
+N1-CC-02	theorem	controlling-change	square_bound_sharp	construct interior witness near right endpoint	secant_quadratic, lt_min, min_le_left, min_le_right
+N1-CC-03	counterexample	controlling-change	square_no_global_bound	unit run with arbitrarily large rise	secant_quadratic, le_abs_self
+N1-CC-04	theorem	controlling-change	secantSlope_attained	subtract the chord and invoke Rolle	secantSlope, exists_hasDerivAt_eq_zero, HasDerivAt.sub
+N1-CC-05	corollary	controlling-change	change_le_of_derivative_bound	split degenerate interval and bound attained rate	secantSlope_attained, eq_div_iff, abs_mul
+N1-CC-E1	solution	controlling-change	square_bound_three	specialize the radius	slope_bound
+N1-CC-E2	solution	controlling-change	cube_bound_one	bound derivative by factoring one minus square	cube_derivative, change_le_of_derivative_bound
+N1-CC-E3	solution	controlling-change	zero_derivative_equal_values	specialize to zero rate and use zero absolute value	change_le_of_derivative_bound, abs_eq_zero

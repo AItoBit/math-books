@@ -793,27 +793,497 @@ theorem quadratic_remainder_sharp_budget (x δ : ℝ) (hδ : 0 ≤ δ) :
   · rw [quadratic_remainder, abs_of_nonneg (sq_nonneg δ)]
 ~~~
 
-<!-- Introductory lessons end here. -->
-
 # Secants and local bounds
 
-A secant slope compares values at two distinct points. For a square, the factorization $y^2-x^2=(y-x)(y+x)$ identifies the slope immediately.
+**Prerequisites.** The increment quotient and the derivative of the square
+from [The square function](#the-square-function), plus the product rule.
+In this lesson you will recover an exact slope from two samples, decide
+whether their order matters, and test whether the same slope occurs at
+the midpoint.
 
-**Proof.** Expand the product and cancel the cross terms. The identity `secant_quadratic` has no distinctness hypothesis. Division by $y-x$ does require $x\ne y$.
+Two readings fix the rise and the run of a chord. For the square, the
+slope of that chord identifies where to find a parallel tangent. A cubic
+will show which part of this conclusion depends on the shape of the graph.
 
-**Exercise.** Compute the secant slope between two and five.
+## A quotient in endpoint coordinates {#secants-local-bounds-a-quotient-in-endpoint-coordinates}
 
-**Solution.** It equals $2+5=7$.
+**N1-SL-01 · Secant slope.** For a real function \(f\) and distinct real
+points \(x,y\), write
+\[
+S_f(x,y)=\frac{f(y)-f(x)}{y-x}.
+\]
+The numerator measures the signed rise in function value. The denominator
+measures the signed horizontal displacement. Lean's real division is
+total, so the definition can be evaluated at equal endpoints, though the
+geometric notion requires distinct points.
+
+**Lean 4 · N1-SL-01**
+
+~~~lean
+noncomputable def secantSlope (f : ℝ → ℝ) (x y : ℝ) : ℝ :=
+  (f y - f x) / (y - x)
+~~~
+
+**N1-SL-02 · Two coordinates for one secant.** For \(x\ne y\), the secant
+slope is the increment quotient with base \(x\) and increment \(y-x\):
+\(S_f(x,y)=Q_f(x,y-x)\). Substitute \(h=y-x\) in the earlier formula.
+Then \(x+h=x+(y-x)=y\), so the two numerator terms and the denominator
+are identical. Lean also verifies the algebraic equality for the total
+quotients at \(x=y\). No geometric slope is assigned there. \(\square\)
+
+**Lean 4 · N1-SL-02**
+
+~~~lean
+theorem secant_eq_increment (f : ℝ → ℝ) (x y : ℝ) :
+    secantSlope f x y = incrementQuotient f x (y - x) := by
+  unfold secantSlope incrementQuotient
+  rw [add_sub_cancel]
+~~~
+
+**N1-SL-03 · Factorization.** For all \(x,y\),
+\(y^2-x^2=(y-x)(y+x)\). Expanding the product gives
+\(y^2+yx-xy-x^2\). The middle terms cancel by commutativity. This
+identity remains valid at equal points. \(\square\)
+
+**Lean 4 · N1-SL-03**
+
+~~~lean
+theorem secant_quadratic (x y : ℝ) :
+    y ^ 2 - x ^ 2 = (y - x) * (y + x) := by
+  ring
+~~~
+
+**N1-SL-04 · Secant of the square.** For \(x\ne y\), the function
+\(q(t)=t^2\) satisfies \(S_q(x,y)=y+x\). Insert the factorization
+into the numerator and cancel the nonzero factor \(y-x\). In Lean,
+`div_eq_iff` makes the nonzero hypothesis explicit and asks for the
+identity after multiplication. \(\square\)
+
+**Lean 4 · N1-SL-04**
+
+~~~lean
+theorem square_secant (x y : ℝ) (hxy : x ≠ y) :
+    secantSlope (fun t => t ^ 2) x y = y + x := by
+  unfold secantSlope
+  apply (div_eq_iff (sub_ne_zero.mpr hxy.symm)).2
+  rw [secant_quadratic, mul_comm]
+~~~
+
+**N1-SL-05 · Reversing the readings.** For distinct endpoints,
+\(S_f(y,x)=S_f(x,y)\). Reversing the endpoints negates both the numerator
+and the denominator. The two negatives cancel. Consequently, a negative
+run alone tells you nothing about the sign of a slope: inspect the rise
+as well. The same algebraic identity also holds for Lean's total version
+at equal endpoints. \(\square\)
+
+**Lean 4 · N1-SL-05**
+
+~~~lean
+theorem secant_swap (f : ℝ → ℝ) (x y : ℝ) :
+    secantSlope f y x = secantSlope f x y := by
+  unfold secantSlope
+  rw [← neg_sub (f y), ← neg_sub y, neg_div_neg_eq]
+~~~
+
+## The square and the midpoint {#secants-local-bounds-the-square-and-the-midpoint}
+
+**N1-SL-06 · A tangent parallel to the chord.** Suppose \(x<y\). Then
+the midpoint \(m=(x+y)/2\) lies strictly between the endpoints, and the
+derivative of the square at \(m\) equals \(S_q(x,y)\). Indeed, both
+\(m-x\) and \(y-m\) equal \((y-x)/2>0\). The square derivative
+at \(m\) is \(2m=x+y\), and the secant calculation gives the same
+value. Lean builds the two strict inequalities before applying
+`square_derivative`. \(\square\)
+
+**Lean 4 · N1-SL-06**
+
+~~~lean
+theorem square_secant_midpoint (x y : ℝ) (hxy : x < y) :
+    let m := (x + y) / 2
+    m ∈ Ioo x y ∧
+      HasDerivAt (fun t => t ^ 2) (secantSlope (fun t => t ^ 2) x y) m := by
+  dsimp
+  refine ⟨⟨by linarith, by linarith⟩, ?_⟩
+  rw [square_secant x y hxy.ne, show y + x = 2 * ((x + y) / 2) by ring]
+  exact square_derivative _
+~~~
+
+![Figure SL.1 — Parallel chord and midpoint tangent on the square](secant-midpoint.svg)
+
+The figure shows the chord from zero to two and the tangent at one.
+
+A tempting rule is to sample the derivative at the midpoint of any
+interval to recover the average rate. Try that rule on the cubic.
+
+**N1-SL-07 · Derivative of the cubic.** For \(g(t)=t^3\), write
+\(g(t)=t^2t\). The two product-rule contributions at \(t\) are
+\((2t)t\) and \(t^2\cdot1\). Their sum is \(3t^2\). The Lean
+proof applies the product rule to the square and the identity function,
+then verifies the algebraic simplification. \(\square\)
+
+**Lean 4 · N1-SL-07**
+
+~~~lean
+theorem cube_derivative (x : ℝ) : HasDerivAt (fun t : ℝ => t ^ 3) (3 * x ^ 2) x := by
+  convert (square_derivative x).mul (hasDerivAt_id x) using 1
+  · funext t
+    change t ^ 3 = t ^ 2 * t
+    ring
+  · change 3 * x ^ 2 = (2 * x) * x + x ^ 2 * 1
+    ring
+~~~
+
+**N1-SL-08 · Counterexample to a prescribed midpoint.** The cubic is
+continuous and differentiable everywhere by the derivative just obtained.
+On \([0,2]\) its secant slope is \((8-0)/2=4\), and its derivative
+at the midpoint \(1\) is \(3\). Their inequality disproves the
+midpoint rule even for a differentiable polynomial. The next lesson
+proves an existence statement that allows the interior point to vary.
+\(\square\)
+
+**Lean 4 · N1-SL-08**
+
+~~~lean
+theorem cube_secant_not_midpoint :
+    secantSlope (fun t : ℝ => t ^ 3) 0 2 = 4 ∧
+      HasDerivAt (fun t : ℝ => t ^ 3) 3 1 ∧
+      deriv (fun t : ℝ => t ^ 3) 1 ≠ secantSlope (fun t : ℝ => t ^ 3) 0 2 := by
+  have chord : secantSlope (fun t : ℝ => t ^ 3) 0 2 = 4 := by norm_num [secantSlope]
+  have tangent : HasDerivAt (fun t : ℝ => t ^ 3) 3 1 := by
+    simpa using cube_derivative 1
+  exact ⟨chord, tangent, by rw [tangent.deriv, chord]; norm_num⟩
+~~~
+
+## Exercises {#secants-local-bounds-exercises}
+
+### E1 · ★ Read the square at two and five {#secants-local-bounds-e1---read-the-square-at-two-and-five}
+
+Compute the secant slope of the square between \(2\) and \(5\).
+Give the displacement and the change in value. [Solution](#secants-local-bounds-solution-e1)
+
+**Hint 1.** Subtract the endpoints in the same order in both differences.
+
+**Hint 2.** Check the division using the factorization.
+
+### E2 · ★★ Symmetric readings {#secants-local-bounds-e2---symmetric-readings}
+
+Let \(a>0\). Compute the slope of the chord from \(-a\) to \(a\)
+on the square. Explain why the two distinct readings give a horizontal
+chord. [Solution](#secants-local-bounds-solution-e2)
+
+**Hint 1.** The horizontal displacement is positive.
+
+**Hint 2.** Apply the square's secant formula and add the two coordinates.
+
+## Solutions {#secants-local-bounds-solutions}
+
+### Solution E1 {#secants-local-bounds-solution-e1}
+
+The displacement is \(5-2=3\) and the rise is \(25-4=21\).
+By the factorization the rise is \(3(5+2)\), so the quotient is
+\(7\). A rise of \(21\) over a run of \(3\) agrees with seven
+units of rise per unit of run. [Exercise](#secants-local-bounds-e1---read-the-square-at-two-and-five)
+
+**Lean 4 · N1-SL-E1**
+
+~~~lean
+theorem square_secant_two_five :
+    (5 : ℝ) - 2 = 3 ∧ (5 : ℝ) ^ 2 - 2 ^ 2 = 21 ∧
+      secantSlope (fun t : ℝ => t ^ 2) 2 5 = 7 := by
+  refine ⟨by norm_num, by norm_num, ?_⟩
+  rw [square_secant 2 5 (by norm_num)]
+  norm_num
+~~~
+
+### Solution E2 {#secants-local-bounds-solution-e2}
+
+Since \(a>0\), the run \(a-(-a)=2a\) is positive. The sum of the
+endpoints is \(a+(-a)=0\), so the secant formula gives slope zero.
+The factorization then also gives zero rise. This is a horizontal
+chord even though the graph bends between its ends.
+[Exercise](#secants-local-bounds-e2---symmetric-readings)
+
+**Lean 4 · N1-SL-E2**
+
+~~~lean
+theorem square_secant_symmetric (a : ℝ) (ha : 0 < a) :
+    secantSlope (fun t => t ^ 2) (-a) a = 0 := by
+  rw [square_secant (-a) a (by linarith)]
+  ring
+~~~
 
 # Controlling a change
 
-If $|x|\leq M$ and $|y|\leq M$, then $|y^2-x^2|\leq 2M|y-x|$. The bound makes the sensitivity of the square explicit on a bounded interval.
+**Prerequisites.** [Secants and local bounds](#secants-and-local-bounds),
+the triangle inequality and Rolle's theorem. For Rolle's theorem, recall
+that a function continuous on a closed interval with equal endpoint values
+and differentiable on the open interval has an interior zero derivative.
+The standard proof uses the extreme value theorem and Fermat's theorem:
+if the function is constant every interior point works; otherwise a
+maximum above the common endpoint value or a minimum below it is attained
+inside, where Fermat's theorem gives zero derivative.
 
-**Proof.** Factor the difference and use $|y+x|\leq |y|+|x|\leq 2M$. Multiply by the nonnegative factor $|y-x|$. The declaration is `slope_bound`.
+An input measured with error can be fed through a nonlinear function.
+How large can the resulting error in output be? You will prove a sharp
+bound for the square, exhibit what fails without an interval restriction,
+and then obtain a general bound from derivative information in the interior.
 
-**Exercise.** On $[-3,3]$, give a Lipschitz bound for the square.
+## Exact factorization and uniform control {#controlling-change-exact-factorization-and-uniform-control}
 
-**Solution.** Take $M=3$. The bound is $6|y-x|$.
+**N1-CC-01 · A bound for the square.** Let \(|x|,|y|\le M\). Then
+\[
+|y^2-x^2|\le 2M|y-x|.
+\]
+By factorization and multiplicativity of absolute value, the left side is
+\(|y-x|\,|y+x|\). The triangle inequality gives
+\(|y+x|\le|y|+|x|\le 2M\). Multiply by the nonnegative \(|y-x|\).
+This proof covers \(x=y\) and \(M=0\), where both sides vanish.
+The coefficient controls every pair on \([-M,M]\). A coefficient
+of this kind is called a Lipschitz bound on that interval. \(\square\)
+
+**Lean 4 · N1-CC-01**
+
+~~~lean
+theorem slope_bound (x y M : ℝ) (hx : |x| ≤ M) (hy : |y| ≤ M) :
+    |y ^ 2 - x ^ 2| ≤ 2 * M * |y - x| := by
+  rw [secant_quadratic, abs_mul]
+  have sumBound : |y + x| ≤ 2 * M := (abs_add_le y x).trans (by linarith)
+  calc
+    |y - x| * |y + x| ≤ |y - x| * (2 * M) :=
+      mul_le_mul_of_nonneg_left sumBound (abs_nonneg _)
+    _ = _ := by ring
+~~~
+
+**N1-CC-02 · Sharpness on a bounded interval.** Assume \(M>0\).
+For every real \(C<2M\), there is an \(x\in[0,M)\) with
+\[
+C|M-x|<|M^2-x^2|.
+\]
+To see how a pair could defeat \(C\), notice that dividing the change
+by the distance gives \(M+x\) for \(0\le x<M\). Take
+\(\delta=\min\{M,(2M-C)/2\}\) and set \(x=M-\delta\).
+Both entries in the minimum are positive, so \(\delta>0\), while
+\(\delta\le M\) gives \(x\ge0\). The bound on \(\delta\) gives
+\(M+x=2M-\delta\ge (2M+C)/2>C\).
+Multiplying by \(M-x>0\) and using the factorization proves the strict
+inequality. Lean checks the witness and the sign of each absolute value
+before the last multiplication. Together with N1-CC-01 this proves that
+\(2M\) is the smallest admissible bound for \(M>0\). On the singleton
+\(M=0\), zero is the smallest nonnegative Lipschitz bound. \(\square\)
+
+**Lean 4 · N1-CC-02**
+
+~~~lean
+theorem square_bound_sharp (M C : ℝ) (hM : 0 < M) (hC : C < 2 * M) :
+    ∃ x ∈ Icc 0 M, x < M ∧ C * |M - x| < |M ^ 2 - x ^ 2| := by
+  let δ := min M ((2 * M - C) / 2)
+  have hδ : 0 < δ := lt_min hM (by linarith)
+  have δleM : δ ≤ M := min_le_left _ _
+  have gapBound : δ ≤ (2 * M - C) / 2 := min_le_right _ _
+  have xNonneg : 0 ≤ M - δ := sub_nonneg.mpr δleM
+  have xLtM : M - δ < M := by linarith
+  have distancePos : 0 < M - (M - δ) := sub_pos.mpr xLtM
+  have sumNonneg : 0 ≤ M + (M - δ) := add_nonneg hM.le xNonneg
+  have rate : C < M + (M - δ) := by linarith
+  refine ⟨M - δ, ⟨xNonneg, xLtM.le⟩, xLtM, ?_⟩
+  rw [secant_quadratic, abs_mul, abs_of_pos distancePos, abs_of_nonneg sumNonneg]
+  rw [mul_comm C]
+  exact mul_lt_mul_of_pos_left rate distancePos
+~~~
+
+**N1-CC-03 · Counterexample to a global bound.** For any proposed real
+coefficient \(C\), set \(x=|C|+1\) and \(y=x+1\). Their distance is
+one. Both endpoints are positive, and factorization gives absolute
+change \(y+x=2|C|+3>C\), since \(|C|\ge C\) and \(|C|\ge0\).
+This provides a pair defeating any proposed global coefficient,
+even when the two readings are exactly one unit apart. \(\square\)
+
+**Lean 4 · N1-CC-03**
+
+~~~lean
+theorem square_no_global_bound (C : ℝ) :
+    ∃ x y : ℝ, x < y ∧ C * |y - x| < |y ^ 2 - x ^ 2| := by
+  let x := |C| + 1
+  have step : (x + 1) - x = 1 := by ring
+  have sumNonneg : 0 ≤ (x + 1) + x := by dsimp [x]; linarith [abs_nonneg C]
+  refine ⟨x, x + 1, by linarith, ?_⟩
+  rw [secant_quadratic, abs_mul, step, abs_one, mul_one, one_mul, abs_of_nonneg sumNonneg]
+  dsimp [x]
+  linarith [le_abs_self C, abs_nonneg C]
+~~~
+
+## From a derivative to an endpoint estimate {#controlling-change-from-a-derivative-to-an-endpoint-estimate}
+
+**N1-CC-04 · Mean value theorem.** Let \(a<b\). Suppose \(f\) is
+continuous on \([a,b]\) and has derivative \(D(t)\) for every
+\(t\in(a,b)\). Then some \(c\in(a,b)\) satisfies \(D(c)=S_f(a,b)\).
+
+The proof removes the chord's slope to create equal endpoint values.
+Write \(m=S_f(a,b)\), so \(m(b-a)=f(b)-f(a)\). Define
+\(g(t)=f(t)-mt\). Both terms of \(g\) are continuous on \([a,b]\),
+and \(g(b)-g(a)=f(b)-f(a)-m(b-a)=0\). At each interior point,
+subtracting the derivative of \(mt\) gives \(g'(t)=D(t)-m\).
+Rolle's theorem supplies an interior \(c\) with \(g'(c)=0\), hence
+\(D(c)=m\). Lean constructs \(g\), checks continuity and its endpoint
+identity, and passes its derivative explicitly to Rolle's theorem.
+No derivative at either endpoint is needed. \(\square\)
+
+**Lean 4 · N1-CC-04**
+
+~~~lean
+theorem secantSlope_attained {f D : ℝ → ℝ} {a b : ℝ} (hab : a < b)
+    (hcont : ContinuousOn f (Icc a b))
+    (hder : ∀ t ∈ Ioo a b, HasDerivAt f (D t) t) :
+    ∃ c ∈ Ioo a b, D c = secantSlope f a b := by
+  let m := secantSlope f a b
+  let g : ℝ → ℝ := f - fun t => m * t
+  have chord : m * (b - a) = f b - f a := by
+    exact (eq_div_iff (sub_ne_zero.mpr hab.ne.symm)).mp (show m = _ from rfl)
+  have sameEndpoints : g a = g b := by
+    change f a - m * a = f b - m * b
+    rw [mul_sub] at chord
+    linarith
+  have gCont : ContinuousOn g (Icc a b) :=
+    hcont.sub (continuousOn_const.mul continuousOn_id)
+  have gDeriv (t : ℝ) (ht : t ∈ Ioo a b) : HasDerivAt g (D t - m) t := by
+    simpa [g] using (hder t ht).sub ((hasDerivAt_id t).const_mul m)
+  obtain ⟨c, hc, hzero⟩ := exists_hasDerivAt_eq_zero hab gCont sameEndpoints gDeriv
+  exact ⟨c, hc, sub_eq_zero.mp hzero⟩
+~~~
+
+**N1-CC-05 · Bounded derivative controls the change.** Let \(a\le b\).
+Under the continuity and interior derivative hypotheses above, if
+\(|D(t)|\le K\) for every \(t\in(a,b)\), then
+\[
+|f(b)-f(a)|\le K |b-a|.
+\]
+If \(a=b\), both sides are zero and the interior hypothesis is vacuous.
+For \(a<b\), choose the point supplied by the mean value theorem.
+Multiplication by the nonzero run gives
+\(f(b)-f(a)=D(c)(b-a)\). Taking absolute values and multiplying
+\(|D(c)|\le K\) by the nonnegative distance proves the bound.
+Lean makes the endpoint split before using the theorem and cancels no
+factor in the equal-endpoint case. \(\square\)
+
+The factorization proof for the square guides the use of this general
+result. Identify the factor that measures the distance, then bound the
+remaining rate on the whole allowed interval. The bound controls the
+output error even when the intermediate point cannot be located.
+
+**Lean 4 · N1-CC-05**
+
+~~~lean
+theorem change_le_of_derivative_bound {f D : ℝ → ℝ} {a b K : ℝ} (hab : a ≤ b)
+    (hcont : ContinuousOn f (Icc a b))
+    (hder : ∀ t ∈ Ioo a b, HasDerivAt f (D t) t)
+    (hbound : ∀ t ∈ Ioo a b, |D t| ≤ K) :
+    |f b - f a| ≤ K * |b - a| := by
+  rcases hab.eq_or_lt with rfl | hab'
+  · simp
+  obtain ⟨c, hc, hrate⟩ := secantSlope_attained hab' hcont hder
+  have heq : D c * (b - a) = f b - f a :=
+    (eq_div_iff (sub_ne_zero.mpr hab'.ne.symm)).mp hrate
+  rw [← heq, abs_mul]
+  exact mul_le_mul_of_nonneg_right (hbound c hc) (abs_nonneg _)
+~~~
+
+## Exercises {#controlling-change-exercises}
+
+### E1 · ★ Calibrate the square {#controlling-change-e1---calibrate-the-square}
+
+On \([-3,3]\), give a uniform Lipschitz bound for the square.
+[Solution](#controlling-change-solution-e1)
+
+**Hint 1.** Express the interval restriction using absolute values.
+
+**Hint 2.** Substitute the resulting radius in N1-CC-01.
+
+### E2 · ★★★ Meter a cubic {#controlling-change-e2---meter-a-cubic}
+
+Let \(-1\le a\le b\le 1\). Prove that the change in the cubic from
+\(a\) to \(b\) has magnitude at most \(3|b-a|\).
+[Solution](#controlling-change-solution-e2)
+
+**Hint 1.** The product \((1+t)(1-t)\) is nonnegative inside the interval.
+
+**Hint 2.** Bound the magnitude of the cubic derivative before using N1-CC-05.
+
+### E3 · ★★★ A zero rate {#controlling-change-e3---a-zero-rate}
+
+Suppose \(a\le b\), \(f\) is continuous on \([a,b]\) and its
+derivative is zero on \((a,b)\). Prove that the endpoint values coincide,
+including on an interval of length zero. [Solution](#controlling-change-solution-e3)
+
+**Hint 1.** Treat a zero slope as a bound on the magnitude of the derivative.
+
+**Hint 2.** Use the characterization of a real number whose absolute value is zero.
+
+## Solutions {#controlling-change-solutions}
+
+### Solution E1 {#controlling-change-solution-e1}
+
+Membership in \([-3,3]\) gives \(|x|,|y|\le3\). Substituting
+\(M=3\) gives \(|y^2-x^2|\le6|y-x|\). This one coefficient applies
+even if the two readings are on opposite sides of zero.
+[Exercise](#controlling-change-e1---calibrate-the-square)
+
+**Lean 4 · N1-CC-E1**
+
+~~~lean
+theorem square_bound_three (x y : ℝ) (hx : |x| ≤ 3) (hy : |y| ≤ 3) :
+    |y ^ 2 - x ^ 2| ≤ 6 * |y - x| := by
+  simpa only [show (2 : ℝ) * 3 = 6 by norm_num] using slope_bound x y 3 hx hy
+~~~
+
+### Solution E2 {#controlling-change-solution-e2}
+
+The cubic is a polynomial and is continuous on \([a,b]\). Its derivative
+at \(t\) is \(3t^2\), as established in N1-SL-07. For \(a<t<b\),
+both \(1+t\) and \(1-t\) are nonnegative by the endpoint bounds.
+Their product equals \(1-t^2\), so \(t^2\le1\). Thus
+\(|3t^2|=3t^2\le3\). Apply N1-CC-05 with \(K=3\). Its equal-endpoint
+case applies when \(a=b\). [Exercise](#controlling-change-e2---meter-a-cubic)
+
+**Lean 4 · N1-CC-E2**
+
+~~~lean
+theorem cube_bound_one (a b : ℝ) (ha : -1 ≤ a) (hb : b ≤ 1) (hab : a ≤ b) :
+    |b ^ 3 - a ^ 3| ≤ 3 * |b - a| := by
+  apply change_le_of_derivative_bound (D := fun t => 3 * t ^ 2) hab
+  · exact (continuous_id.pow 3).continuousOn
+  · intro t _
+    exact cube_derivative t
+  · intro t ht
+    have nonneg : 0 ≤ 3 * t ^ 2 := mul_nonneg (by norm_num) (sq_nonneg t)
+    have low : 0 ≤ 1 + t := by linarith [ht.1]
+    have high : 0 ≤ 1 - t := by linarith [ht.2]
+    rw [abs_of_nonneg nonneg]
+    nlinarith [mul_nonneg low high]
+~~~
+
+### Solution E3 {#controlling-change-solution-e3}
+
+Set \(D(t)=0\) and \(K=0\) in the derivative bound.
+Then \(|f(b)-f(a)|\le0\). Absolute values are nonnegative, so
+\(|f(b)-f(a)|=0\), whence \(f(b)-f(a)=0\). The bound already treats
+\(a=b\). [Exercise](#controlling-change-e3---a-zero-rate)
+
+**Lean 4 · N1-CC-E3**
+
+~~~lean
+theorem zero_derivative_equal_values {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hcont : ContinuousOn f (Icc a b))
+    (hder : ∀ t ∈ Ioo a b, HasDerivAt f 0 t) :
+    f b = f a := by
+  have bound := change_le_of_derivative_bound (D := fun _ => 0) hab hcont hder
+    (K := 0) (by intro t _; simp)
+  have hzero : |f b - f a| = 0 := by
+    simp only [zero_mul] at bound
+    exact le_antisymm bound (abs_nonneg _)
+  exact sub_eq_zero.mp (abs_eq_zero.mp hzero)
+~~~
+
+<!-- Introductory lessons end here. -->
 
 # Integrating a sum
 
@@ -847,7 +1317,7 @@ An oriented interval integral changes sign when its endpoints are exchanged.
 
 # Formal scope
 
-The first six lessons and the Newton and quadrature chapters link registered arguments and solutions to their checked Lean declarations. The other introductory examples have selected Lean proofs. The repository pins Lean and Mathlib versions. Each proof is checked with those versions. A full treatment of convergence, the mean value theorem, Taylor expansions and the fundamental theorem of calculus requires further chapters and formal statements.
+The first eight lessons and the Newton and quadrature chapters link registered arguments and solutions to their checked Lean declarations. The other introductory examples have selected Lean proofs. The repository pins Lean and Mathlib versions. Each proof is checked with those versions. A full treatment of convergence, Taylor expansions and the fundamental theorem of calculus requires further chapters and formal statements.
 
 **Reference.** Duc-Tam Nguyen, *Math 3.0, Volume N1: Calculus*, version 0.1.90, 2026, CC BY-NC-SA 4.0.
 

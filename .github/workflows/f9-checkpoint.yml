@@ -4,6 +4,9 @@ on:
   push:
     branches: [books/f9-forcing]
     paths:
+      - '.github/workflows/f9-checkpoint.yml'
+      - 'curriculum/**/README.md'
+      - 'library/**/README.md'
       - 'MathBooks/Forcing.lean'
       - 'curriculum/05-graduate/F9-forcing/**'
       - 'library/05-graduate/foundations/F9/draft/obligations.tsv'

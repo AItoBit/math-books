@@ -352,3 +352,5 @@ summary::marker { font-size: .85em }
   #graduate .volume { grid-template-columns: min(38%, 10rem) minmax(0, 1fr) }
   #graduate .volume .links { font-size: .9rem }
 }
+
+.collection-description { margin: -.6rem 0 1.65rem; color: var(--muted) }

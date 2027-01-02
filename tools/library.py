@@ -12,7 +12,7 @@ from urllib.parse import urlsplit, unquote
 from xml.etree import ElementTree
 from zipfile import ZipFile
 
-from reader_art import cover, curriculum_cover
+from reader_art import cover, curriculum_cover, study_cover
 import curriculum
 import research_reader
 from reader_catalog import PREVIEW_MODULES, catalogue, slug
@@ -130,8 +130,12 @@ def stage_curriculum_covers(directory, previews, graduate):
         else:
             caption = "GRADUATE"
         image = curriculum_cover(key, edition["title"], caption)
-        ElementTree.fromstring(image)
-        write(directory / f"{key}.svg", image)
+        write_cover(directory, key, image)
+
+
+def write_cover(directory, key, image):
+    ElementTree.fromstring(image)
+    write(directory / f"{key}.svg", image)
 
 
 def edition_card(edition):
@@ -213,43 +217,77 @@ def research_cards(research, base=""):
     return cards
 
 
+def supplementary_links(links, title):
+    actions = []
+    for label, href in links.items():
+        attr = ' class="read"' if label == "Web" else " download" if label == "EPUB" else ""
+        actions.append(f'<a href="{escape(href)}"{attr} aria-label="{label} · {title}">{label}</a>')
+    return '<div class="links">' + "".join(actions) + '</div>'
+
+
+def supplementary_card(book, status):
+    title = escape(book["title"])
+    key = book["key"]
+    web = escape(book["links"]["Web"])
+    return f'''<li class="volume" data-book="{key}" data-aliases="{status}">
+<a class="front" href="{web}" aria-hidden="true" tabindex="-1">
+<span class="jacket"><img src="assets/covers/{key}.svg" width="480" height="672" loading="lazy"
+ alt="{title} cover"></span></a>
+<h3><a href="{web}">{title}</a></h3>
+<p class="count">{status}</p>
+{supplementary_links(book["links"], title)}
+</li>'''
+
+
 def elementary_drafts(out):
     verso = "MathBooks/Elementary/S1/"
-    folder = "books/S1/NumbersTo100"
-    targets = (verso + "index.html", *(folder + ext for ext in (".pdf", ".epub", ".lean")))
-    if not all((out / path).is_file() for path in targets):
+    downloads = "books/S1/NumbersTo100"
+    origin = out / verso / "index.html"
+    targets = (origin, *(out / (downloads + ext) for ext in (".pdf", ".epub", ".lean")))
+    if not all(path.is_file() for path in targets):
         return ""
-    return f'''<section id="elementary" aria-labelledby="elementary-heading">
-<h2 id="elementary-heading">Elementary books</h2>
-<article><h3>S1 · Numbers to 100</h3>
-<p class="count">Working draft</p>
-<div class="links"><a href="../{verso}">Read in Verso</a>
-<a href="../{folder}.pdf">PDF</a><a href="../{folder}.epub">EPUB</a>
-<a href="../{folder}.lean">Lean source</a></div></article></section>'''
+    title = "Numbers to 100"
+    key = "S1"
+    links = {"Web": "numbers-to-100/", "PDF": f"../{downloads}.pdf",
+             "EPUB": f"../{downloads}.epub", "Verso": f"../{verso}",
+             "Lean source": f"../{downloads}.lean"}
+    book = dict(title=f"S1 · {title}", key=key, links=links)
+    status = "Working draft"
+    asset = out / "read/assets/covers"
+    write_cover(asset, key, study_cover(key, title, "S1", "ELEMENTARY   /   WORKING DRAFT"))
+
+    # Render the original lessons and Lean listings from the staged native edition.
+    (fragment,) = sections(origin, numbered=False)
+    reading_links = {label: "../" + href for label, href in links.items() if label != "Web"}
+    body = f'''<div class="book-info">
+<div class="large"><span class="jacket">
+<img src="../assets/covers/{key}.svg" width="480" height="672" alt="{title} cover">
+</span></div>
+<div class="book-main">
+<h1>{title}</h1>
+<p class="count">{status}</p>
+{supplementary_links(reading_links, title)}
+<div class="prose">{relative(fragment, "../../")}</div>
+</div></div>'''
+    target = out / "read" / links["Web"] / "index.html"
+    write(target, page(title, "Counting, tens and ones, and the number line.", body, "book", depth=1))
+    return f'''<section class="collection" id="elementary" aria-labelledby="elementary-heading">
+<div class="collection-heading"><h2 id="elementary-heading">Elementary books</h2></div>
+<ul class="shelf">{supplementary_card(book, status)}</ul></section>'''
 
 
-def study_companions():
-    """Expose the staged study editions from the main reading catalogue."""
-    entries = [
-        ("Calculus", "calculus-proof-companion/", "Calculus", "Studies/CalculusProofCompanion",
-         "CalculusProofCompanion"),
-        ("Multivariable Calculus", "multivariable-calculus-companion/", "MultivariableCalculus",
-         "Studies/MultivariableCalculusCompanion",
-         "MultivariableCalculusCompanion"),
-        ("Measure and Integration", "measure-integration-companion/", "MeasureAndIntegration",
-         "Studies/MeasureIntegrationCompanion",
-         "MeasureIntegrationCompanion"),
-        ("Linear Algebra", "../editions/linear-algebra-2026/", "LinearAlgebraStudy2026",
-         "LinearAlgebraStudy2026", "LinearAlgebraStudy2026"),
-        ("Groups", "../editions/groups-2026/", "GroupsStudy2026",
-         "GroupsStudy2026", "GroupsStudy2026"),
-    ]
-    cards = []
+def study_editions():
+    """Keep the original reader and download URLs for every study edition."""
+    def record(key, title, motif, reader, pdf, epub, verso, source):
+        return dict(key=key, title=title, motif=motif, links={
+            "Web": reader, "PDF": pdf, "EPUB": epub, "Verso": verso,
+            "Lean source": f"{REPO}/blob/main/{source}.lean",
+        })
+
     book = "finite-groups-2026/"
-    cards.append(study_card("Finite Groups through Actions", book, book + "FiniteGroupsBook2026.pdf",
-                            book + "FiniteGroupsBook2026.epub",
-                            "../MathBooks/FiniteGroupsBook2026/",
-                            f"{REPO}/blob/main/MathBooks/FiniteGroupsBook2026.lean"))
+    yield record("FiniteGroupsBook2026", "Finite Groups through Actions", "study-A3",
+                 book, book + "FiniteGroupsBook2026.pdf", book + "FiniteGroupsBook2026.epub",
+                 "../MathBooks/FiniteGroupsBook2026/", "MathBooks/FiniteGroupsBook2026")
     for code, title in (
         ("A1", "Linear Algebra"), ("A2", "Advanced Linear Algebra"), ("A3", "Groups"),
         ("A4", "Rings"), ("A5", "Galois Theory"), ("A6", "Modules"),
@@ -257,38 +295,49 @@ def study_companions():
         ("A9", "Lie Algebras"), ("A10", "Homological Algebra"),
     ):
         base = f"formal-algebra-2026/{code}/"
-        cards.append(study_card(title + " · formal edition", base, base + code + "-formal.pdf",
-                                base + code + "-formal.epub", f"../FormalAlgebra/{code}/",
-                                f"{REPO}/blob/main/FormalAlgebra/{code}.lean"))
-    for title, reader, file, verso, source in entries:
-        cards.append(study_card(title, reader, reader + file + ".pdf", reader + file + ".epub",
-                                f"../MathBooks/{verso}/", f"{REPO}/blob/main/MathBooks/{source}.lean"))
-    for source, title in zip(
-        ("ElementaryNumberStudy", "AlgebraicNumberStudy", "AnalyticNumberStudy",
-         "EllipticCurvesStudy", "LocalFieldsStudy", "RationalApproximation",
-         "ArithmeticTranscendence", "DiophantineMethods"),
-        ("Elementary Number Theory", "Algebraic Number Theory", "Analytic Number Theory",
-         "Elliptic Curves", "Local Fields", "Rational Approximation",
-         "Arithmetic of Transcendence", "Diophantine Methods"),
+        yield record(f"{code}-formal", title + " · formal edition", f"study-{code}",
+                     base, base + code + "-formal.pdf", base + code + "-formal.epub",
+                     f"../FormalAlgebra/{code}/", f"FormalAlgebra/{code}")
+
+    for title, reader, file, verso, source, motif in (
+        ("Calculus", "calculus-proof-companion/", "Calculus", "Studies/CalculusProofCompanion",
+         "CalculusProofCompanion", "Calculus"),
+        ("Multivariable Calculus", "multivariable-calculus-companion/", "MultivariableCalculus",
+         "Studies/MultivariableCalculusCompanion", "MultivariableCalculusCompanion", "Manifolds"),
+        ("Measure and Integration", "measure-integration-companion/", "MeasureAndIntegration",
+         "Studies/MeasureIntegrationCompanion", "MeasureIntegrationCompanion", "MeasureIntegration"),
+        ("Linear Algebra", "../editions/linear-algebra-2026/", "LinearAlgebraStudy2026",
+         "LinearAlgebraStudy2026", "LinearAlgebraStudy2026", "LinearAlgebra"),
+        ("Groups", "../editions/groups-2026/", "GroupsStudy2026",
+         "GroupsStudy2026", "GroupsStudy2026", "AbstractAlgebra"),
     ):
+        yield record(source, title, motif, reader, reader + file + ".pdf", reader + file + ".epub",
+                     f"../MathBooks/{verso}/", f"MathBooks/{source}")
+
+    for index, (source, title) in enumerate((
+        ("ElementaryNumberStudy", "Elementary Number Theory"),
+        ("AlgebraicNumberStudy", "Algebraic Number Theory"),
+        ("AnalyticNumberStudy", "Analytic Number Theory"),
+        ("EllipticCurvesStudy", "Elliptic Curves"),
+        ("LocalFieldsStudy", "Local Fields"),
+        ("RationalApproximation", "Rational Approximation"),
+        ("ArithmeticTranscendence", "Arithmetic of Transcendence"),
+        ("DiophantineMethods", "Diophantine Methods"),
+    ), 1):
         base = "diophantine-2026/" + source
-        cards.append(study_card(title, base + ".html", base + ".pdf", base + ".epub",
-                                f"../MathBooks/{source}/", f"{REPO}/blob/main/MathBooks/{source}.lean"))
-    return ('<section id="study-companions" aria-labelledby="study-heading">'
-            '<h2 id="study-heading">Study editions and proof companions</h2>'
-            '<p>These editions contain selected results and exercises. Coverage varies by volume.</p>'
-            + "".join(cards) + '</section>')
+        yield record(source, title, f"study-T{index}", base + ".html", base + ".pdf", base + ".epub",
+                     f"../MathBooks/{source}/", f"MathBooks/{source}")
 
 
-def study_card(title, reader, pdf, epub, verso, source):
-    return (f'<article><h3><a href="{reader}">{escape(title)}</a></h3>'
-            '<p class="count">Study edition</p>'
-            f'<div class="links"><a href="{reader}">Read</a><a href="{pdf}">PDF</a>'
-            f'<a href="{epub}" download>EPUB</a><a href="{verso}">Verso</a>'
-            f'<a href="{source}">Lean source</a></div></article>')
+def study_companions(books):
+    cards = "".join(supplementary_card(book, "Study edition") for book in books)
+    return f'''<section class="collection" id="study-companions" aria-labelledby="study-heading">
+<div class="collection-heading"><h2 id="study-heading">Study editions and proof companions</h2></div>
+<p class="collection-description">These editions contain selected results and exercises. Coverage varies by volume.</p>
+<ul class="shelf">{cards}</ul></section>'''
 
 
-def shelf(books, graduate, previews, research=(), elementary=""):
+def shelf(books, graduate, previews, research=(), elementary="", studies=()):
     cards = []
     total = sum(len(b["chapters"]) for b in books)
     years = sorted({b['year'] for b in books})
@@ -334,7 +383,8 @@ def shelf(books, graduate, previews, research=(), elementary=""):
 {'<a class="section-link" href="#graduate">Graduate</a>' if graduate else ''}
 <a href="#undergraduate-previews">Undergraduate drafts</a>
 <a href="curriculum/?view=books">All editions</a>
-<a href="#study-companions">Study editions and proof companions</a>
+{'<a href="#elementary">Elementary books</a>' if elementary else ''}
+{'<a href="#study-companions">Study editions and proof companions</a>' if studies else ''}
 <a href="editions/">Historical works and study editions</a>
 <a href="curriculum/">Subjects and reading paths</a>
 <a href="research/">Research drafts</a>
@@ -360,7 +410,7 @@ def shelf(books, graduate, previews, research=(), elementary=""):
 {graduate_shelf(graduate)}
 {research_section}
 {elementary}
-{study_companions()}''', "library")
+{study_companions(studies) if studies else ""}''', "library")
 
 
 def contents(b, current=0):
@@ -630,9 +680,19 @@ def stage_shelf(out, volumes):
     graduate = list(staged_graduate_editions(out))
     previews = list(undergraduate_previews())
     stage_curriculum_covers(shelf_dir / "assets/covers", previews, graduate)
-    write(shelf_dir / "index.html", shelf(volumes, graduate, previews, research, elementary_drafts(out)))
+    studies = list(study_editions())
+    for book in studies:
+        title = book["title"].removesuffix(" · formal edition")
+        caption = "FORMAL STUDY EDITION" if book["key"].endswith("-formal") else "STUDY EDITION"
+        image = study_cover(book["key"], title, book["motif"], caption)
+        write_cover(shelf_dir / "assets/covers", book["key"], image)
+    elementary = elementary_drafts(out)
+    write(shelf_dir / "index.html", shelf(volumes, graduate, previews, research, elementary, studies))
+    print(f"Illustrated {len(studies)} study editions and {int(bool(elementary))} elementary books.")
     research_reader.stage(ROOT, out, research)
     LinkCheck(plan)
+    if elementary:
+        LinkCheck(shelf_dir / "numbers-to-100/index.html")
     print(f"Illustrated {len(previews)} undergraduate drafts and {len(list(graduate_volumes(graduate)))} graduate editions.")
 
 

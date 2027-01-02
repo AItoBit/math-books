@@ -154,6 +154,33 @@ class CurriculumTests(unittest.TestCase):
             self.assertTrue(record["href"].startswith("../"))
             self.assertIn("/read/" + record["href"][3:] + ")", readme)
 
+    def test_elementary_reader_preserves_unnumbered_lessons(self):
+        from tempfile import TemporaryDirectory
+        from library import elementary_drafts, write
+
+        with TemporaryDirectory() as folder:
+            out = Path(folder)
+            origin = out / "MathBooks/Elementary/S1/index.html"
+            write(origin, '<section class="code-content"><div class="verso-text mod-doc">'
+                          '<h1>Counting</h1><p>Count one group.</p><h2>Bundles</h2>'
+                          '</div></section><nav class="page-toc"></nav>')
+            for ext in ("pdf", "epub", "lean"):
+                write(out / f"books/S1/NumbersTo100.{ext}", "fixture")
+            for asset in ("mark.svg", "source-serif-4-latin-wght-normal.woff2",
+                          "library.css", "library.js"):
+                write(out / "read/assets" / asset, "fixture")
+            write(out / "index.html", "fixture")
+            write(out / "read/index.html", "fixture")
+
+            shelf = elementary_drafts(out)
+            self.assertIn('src="assets/covers/S1.svg"', shelf)
+            self.assertIn('href="numbers-to-100/"', shelf)
+            self.assertIn('href="../MathBooks/Elementary/S1/"', shelf)
+            reader = (out / "read/numbers-to-100/index.html").read_text(encoding="utf-8")
+            self.assertIn("<h2>Counting</h2>", reader)
+            self.assertIn("<h3>Bundles</h3>", reader)
+            self.assertIn("Count one group.", reader)
+
     def test_illustrated_degree_sections(self):
         from tempfile import TemporaryDirectory
         from xml.etree import ElementTree

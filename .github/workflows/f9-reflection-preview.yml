@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/f9-reflection-preview.yml'
       - 'library/05-graduate/foundations/F9/draft/chapters/preview_reflection_power.py'
+      - 'library/05-graduate/foundations/F9/draft/chapters/ReflectedPowerObstruction.lean'
 
 permissions:
   actions: read

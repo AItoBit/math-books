@@ -34,7 +34,7 @@ and range are both empty.
 theorem countably_branching_value_members {P : Type} (A : P → Prop)
     {t : NameTree P} (small : CountablyBranching t) :
     Countable (value A t).toSet := by
-  letI : Countable (slots t) := countably_branching_slots small
+  let : Countable (slots t) := countably_branching_slots small
   let read : {i : slots t // A (labelAt t i)} → ZFSet.{0} :=
     fun i => value A (childAt t i.val)
   have range_eq : (value A t).toSet = Set.range read := by
@@ -136,8 +136,10 @@ theorem branching_ambient_no_collector_power {P : Type} [Preorder P]
     ¬ ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z x := by
   let M := valueDomain A (branchingAmbient P)
   let x := value A (indexedCollector b)
-  rintro ⟨u, ⟨t, small, rfl⟩, reads⟩
-  letI : Countable (value A t).toSet := countably_branching_value_members A small
+  change ¬ ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z x
+  rintro ⟨u, hu, reads⟩
+  obtain ⟨t, small, rfl⟩ := hu
+  let : Countable (value A t).toSet := countably_branching_value_members A small
   have inductive_x : InductiveObject x := by
     change InductiveObject (value A (indexedCollector b))
     rw [indexedCollector_value hb]
@@ -242,7 +244,10 @@ theorem output_reflected_no_collector_power {P : Type} [Preorder P] [Encodable P
   let T := Set.range (outputReflectedRoster L)
   let U := branchingAmbient P
   let x := value A (indexedCollector b)
-  rintro ⟨u, ⟨s, hs, rfl⟩, reads⟩
+  change ¬ ∃ u ∈ valueDomain A T, ∀ z ∈ valueDomain A T,
+    z ∈ u ↔ containedIn (valueDomain A T) z x
+  rintro ⟨u, hu, reads⟩
+  obtain ⟨s, hs, rfl⟩ := hu
   have sub : T ⊆ U := output_reflected_subset L
   have reflects : DenseWitnessReflection T U :=
     dense_reflection_of_direct (output_reflected_direct p L)

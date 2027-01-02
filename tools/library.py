@@ -271,7 +271,6 @@ def elementary_drafts(out):
 </div></div>'''
     target = out / "read" / links["Web"] / "index.html"
     write(target, page(title, "Counting, tens and ones, and the number line.", body, "book", depth=1))
-    LinkCheck(target)
     return f'''<section class="collection" id="elementary" aria-labelledby="elementary-heading">
 <div class="collection-heading"><h2 id="elementary-heading">Elementary books</h2></div>
 <ul class="shelf">{supplementary_card(book, status)}</ul></section>'''
@@ -692,6 +691,8 @@ def stage_shelf(out, volumes):
     print(f"Illustrated {len(studies)} study editions and {int(bool(elementary))} elementary books.")
     research_reader.stage(ROOT, out, research)
     LinkCheck(plan)
+    if elementary:
+        LinkCheck(shelf_dir / "numbers-to-100/index.html")
     print(f"Illustrated {len(previews)} undergraduate drafts and {len(list(graduate_volumes(graduate)))} graduate editions.")
 
 

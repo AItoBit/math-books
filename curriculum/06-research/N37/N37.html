@@ -113,6 +113,8 @@ window</a></li>
 signals</a></li>
 <li><a href="#a-bound-for-superposed-windows" id="toc-a-bound-for-superposed-windows">36. A bound for superposed
 windows</a></li>
+<li><a href="#scaling-the-signal-norm" id="toc-scaling-the-signal-norm">37. Scaling the signal norm</a></li>
+<li><a href="#scaled-signal-stft-bound" id="toc-scaled-signal-stft-bound">38. Scaled-signal STFT bound</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Fourier.FourierTransform
@@ -844,7 +846,40 @@ each window.</p>
         ‖stft f g a k + stft f h a k‖ := by rw [stft_window_add]
     _ ≤ ‖stft f g a k‖ + ‖stft f h a k‖ := norm_add_le _ _
     _ ≤ (∑ x, ‖f x‖ * ‖g (x-a)‖) + (∑ x, ‖f x‖ * ‖h (x-a)‖) :=
-      add_le_add (stft_norm_bound f g a k) (stft_norm_bound f h a k)
+      add_le_add (stft_norm_bound f g a k) (stft_norm_bound f h a k)</code></pre>
+<h1 id="scaling-the-signal-norm">37. Scaling the signal norm</h1>
+<p>The STFT is linear in the signal, so scaling the signal scales the
+coefficient. Taking norms gives an exact amplitude law. This identity is
+a useful companion to the triangle bounds above: it records how a known
+signal gain propagates through every time-frequency coordinate.</p>
+<p>Exercise 37. Show that scaling the signal by a complex number scales
+the STFT norm by the modulus of that number.</p>
+<p>Solution. Apply the signal-scaling identity from Chapter 23. The norm
+of a product is the product of the norms, so the resulting coefficient
+has norm <code>‖c‖ * ‖stft f g a k‖</code>. The argument also covers c =
+0.</p>
+<pre class="lean"><code>theorem stft_norm_smul_signal {N : ℕ} [NeZero N] (c : ℂ)
+    (f g : Signal N) (a k : ZMod N) :
+    ‖stft (c • f) g a k‖ = ‖c‖ * ‖stft f g a k‖ := by
+  rw [stft_smul]
+  simp [norm_mul]</code></pre>
+<h1 id="scaled-signal-stft-bound">38. Scaled-signal STFT bound</h1>
+<p>The exact scaling law from Chapter 37 combines with the finite-cycle
+estimate from Chapter 31. The result isolates the effect of a signal
+gain: the coefficient is bounded by the gain norm times the original
+windowed amplitude sum.</p>
+<p>Exercise 38. Prove the scaled-signal bound.</p>
+<p>Solution. Rewrite the coefficient norm using the exact scaling law.
+Because the scalar norm is nonnegative, multiply the Chapter 31 estimate
+by it.</p>
+<pre class="lean"><code>theorem stft_norm_smul_bound {N : ℕ} [NeZero N] (c : ℂ)
+    (f g : Signal N) (a k : ZMod N) :
+    ‖stft (c • f) g a k‖ ≤ ‖c‖ * (∑ x, ‖f x‖ * ‖g (x-a)‖) := by
+  calc
+    ‖stft (c • f) g a k‖ = ‖c‖ * ‖stft f g a k‖ :=
+      stft_norm_smul_signal c f g a k
+    _ ≤ ‖c‖ * (∑ x, ‖f x‖ * ‖g (x-a)‖) :=
+      mul_le_mul_of_nonneg_left (stft_norm_bound f g a k) (norm_nonneg c)
 
 end N37</code></pre>
 </body>

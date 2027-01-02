@@ -2,7 +2,9 @@
 
 [PDF](N37.pdf) · [EPUB](N37.epub) · [Verso source](N37.lean) · [HTML](N37.html) · [Proof index](proofs.md)
 
-English research study draft with 36 chapters, 50 checked declarations and 19 PDF pages. The catalogue target is 400 pages, so this remains an incomplete draft rather than a complete book. The new Chapter 36 adds a window-superposition norm bound. The study covers translations of both signal and window, modulation, limits, a two-point example of alternating frequencies, uniform finite-cycle STFT bounds for individual and superposed signals, and the zero-signal and zero-window boundary identities. Infinite Fourier series and estimates uniform in scale remain open.
+This English study draft contains 38 chapters, [52 checked declarations](axioms.txt) and 20 of the 400 planned PDF pages. It covers finite cyclic signals, translation and modulation, Fourier coefficients, pointwise limits and the short-time Fourier transform (STFT). Infinite Fourier series and estimates uniform in scale remain open.
+
+[Chapter 37](N37.lean#L913) shows that multiplying the signal by a complex gain multiplies the magnitude of each STFT coefficient by the gain's absolute value. [Chapter 38](N37.lean#L933) applies the finite-cycle bound from Chapter 31 to the original coefficient. Multiplication by the nonnegative gain magnitude preserves the inequality, including when the gain is zero.
 
 ## Rebuild
 

@@ -53,3 +53,4 @@
 | N37.stft_norm_add_bound | [L861](N37.lean#L861) |
 | N37.stft_norm_window_add_bound | [L886](N37.lean#L886) |
 | N37.stft_norm_smul_signal | [L913](N37.lean#L913) |
+| N37.stft_norm_smul_bound | [L933](N37.lean#L933) |

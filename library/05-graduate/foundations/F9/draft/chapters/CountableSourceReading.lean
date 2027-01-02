@@ -241,11 +241,11 @@ theorem source_hull_reflects (M : Domain) (seed : Nat → ZFSet.{0})
     ReflectsMembershipWitnesses (Set.range (sourceHullList M seed)) M := by
   intro f i v params
   rintro ⟨y, hy, truth⟩
-  obtain ⟨k, indices, prefix⟩ := source_hull_common_prefix M seed inside params (width f)
+  obtain ⟨k, indices, readPrefix⟩ := source_hull_common_prefix M seed inside params (width f)
   let base := sourceHullStage M seed k
   let q : Query Nat := (script f, indices, i)
   have agree : Agrees f v (base ∘ pad 0 indices) :=
-    fun j hj => prefix j (free_lt hj)
+    fun j hj => readPrefix j (free_lt hj)
   have available : ∃ z ∈ M,
       evaluateFormula M (parseScript q.1) (assign (base ∘ pad 0 q.2.1) q.2.2 z) := by
     refine ⟨y, hy, ?_⟩

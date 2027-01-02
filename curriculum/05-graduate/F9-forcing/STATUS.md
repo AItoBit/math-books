@@ -2,7 +2,7 @@
 
 ## Baseline and scope
 
-The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.166. The transfer in Section 16.27 is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
+The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.183. The transfer in Section 16.27 is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
 
 ## Original allocation
 
@@ -32,9 +32,7 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 
 ## Actual print allocation
 
-The contents use six two-column pages. Short sections share a page and longer listings continue on the next page when necessary. The concluding sections preserve the earlier numbering. Sections 16.160–16.166 occupy pages 499–505.
-
-This draft has 510 rendered pages. Pages 1–7 give the opening guide and contents. Pages 8–505 contain the following numbered sections. The three reading guides share page 506. The 100 subject entries share page 507. The 186 worked solution entries occupy pages 508–509. Page 510 gives conventions and sources.
+The first seven pages hold the guide and contents. The earlier proof pages retain their pagination. The continuation begins on page 506. Four longer proof listings have a dedicated facing page. This draft uses 531 rendered pages against the 510-page target. It keeps the verified earlier proof pages at their existing type size. The final edition needs a new page allocation that keeps the listings readable. The guides and indexes are on pages 527–530 and the notation and references are on page 531.
 
 | Chapter | Printed pages | Sections | Exercises |
 | --- | ---: | ---: | ---: |
@@ -53,7 +51,7 @@ This draft has 510 rendered pages. Pages 1–7 give the opening guide and conten
 | 13 | 267–284 | 24 | 9 |
 | 14 | 285–306 | 30 | 11 |
 | 15 | 307–323 | 26 | 9 |
-| 16 | 324–505 | 192 | 47 |
+| 16 | 324–526 | 209 | 51 |
 
 ## Current proof map
 
@@ -292,6 +290,8 @@ The initial roster is held fixed when computing each request. The conclusion pla
 | 16.156–16.159 | Contrast the positive and negative readings of Power and derive independence for sound proof systems | original_nat_roster_fails_power, original_nat_roster_forces_denial_of_power, ambient_roster_with_power, nat_roster_with_denial_of_power, roster_power_independence, roster_subtheory_power_independence |
 | 16.160–16.161 | Exclude the literal power tree after every reindexing and identify a failed row | reindexed_collector_power_tree_missing, reindexed_collector_fails_coded_row, reindexed_nat_roster_fails_combined_closure |
 | 16.162–16.166 | Construct the collapse and transport formula truth to its transitive range | membershipCollapse, membership_collapse_mem, membership_collapse_injective, membership_collapse_reflects, membership_collapse_transitive, membership_collapse_reads, membership_collapse_realizes |
+| 16.167–16.175 | Reflect witnesses into a hull, take the first-position membership relation and collapse it | source_hull_reflects, source_hull_countable_transitive_reading, countable_transitive_fixed_theory_reading |
+| 16.176–16.183 | Construct the coded roster, compute its value domain and distinguish semantic theory forcing from literal closure | coded_membership_value, coded_nat_forces_iff, exists_coded_nat_forces_theory, coded_nat_fixed_theory_without_fixed_closure |
 
 The dependence of an output on the witness domain is distinct from the forcing test for a fixed choice of name. The limit proof uses free-register agreement to change the assignment and quantifier-free invariance to change the domain. Both equalities are needed to identify the exact requested cut.
 

@@ -2,21 +2,21 @@
   "code": "F9",
   "title": "Forcing",
   "status": "Chapter draft",
-  "pages": 510,
+  "pages": 531,
   "target": 510,
   "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "toolchain": "leanprover/lean4:v4.36.0",
   "sha256": {
-    "Forcing.lean": "03272000b4ceb71127f75d5df4570788595bf876db430f2df25d8f1acd341555",
-    "Forcing.pdf": "d36dd4943f8bb19e60aad7811bce250a8cb07593b6989028d1b57d94387c8001",
-    "Forcing.epub": "e509ff02dc1e144e93e594efb81de0603c737efb9c3b638c625a75a66c4fd5c2",
-    "index.html": "9163f800513e8355ee37da0d5d9484c2d75ab89f04529052ffe1588de14bb579",
-    "Forcing.tex": "37c25e0b63d752e918c7b6f1d4bf95ebc49494b5a5afb13173501c4246e433ac"
+    "Forcing.lean": "ab601daa3533752b830b935c24fa6cb4a730e0d3689c2bd6a0e5225584465c9a",
+    "Forcing.pdf": "385ce6f1da15d0fd053a5ea8e9e03a611f60659b2632ba593d1e062f67b8b3b7",
+    "Forcing.epub": "9290844b5bb14aceff407fa0d38b26f15d31a1a041213949017f346c8ec90e27",
+    "index.html": "135e9da21e0c7af959ccdd2ae71e2622df0d5d8793cc11693d3791c1223d82cc",
+    "Forcing.tex": "43d9ebb8b965ad028de7982da251ad45105214163d241d69c7f842632bfdd9ff"
   },
   "coverage": {
     "scope": "Explicitly inventoried obligations in this draft",
-    "linked": 1625,
-    "inventoried": 1625,
+    "linked": 1713,
+    "inventoried": 1713,
     "independent_review": false,
     "whole_volume_percent": null
   },
@@ -14844,6 +14844,799 @@
         "membership_collapse_realizes"
       ],
       "id": "F9.16.166.3"
+    },
+    {
+      "section": "16.167",
+      "kind": "definition",
+      "statement": "Decode a formula request and select an ambient witness or the first seed.",
+      "declarations": [
+        "sourceHullWitness"
+      ],
+      "id": "F9.16.167.1"
+    },
+    {
+      "section": "16.167",
+      "kind": "lemma",
+      "statement": "A successful request returns an ambient value that satisfies the stated body.",
+      "declarations": [
+        "source_hull_witness_spec"
+      ],
+      "id": "F9.16.167.2"
+    },
+    {
+      "section": "16.167",
+      "kind": "proof",
+      "statement": "Unfold the dependent conditional and read both conjuncts of the choice specification.",
+      "declarations": [
+        "source_hull_witness_spec"
+      ],
+      "id": "F9.16.167.3"
+    },
+    {
+      "section": "16.167",
+      "kind": "definition",
+      "statement": "The next list decodes natural numbers as old positions or requests.",
+      "declarations": [
+        "sourceHullNext"
+      ],
+      "id": "F9.16.167.4"
+    },
+    {
+      "section": "16.167",
+      "kind": "lemma",
+      "statement": "The next list retains old values and stays in the ambient domain.",
+      "declarations": [
+        "source_hull_next"
+      ],
+      "id": "F9.16.167.5"
+    },
+    {
+      "section": "16.167",
+      "kind": "proof",
+      "statement": "Decode old positions and separate true requests from the invalid-code and no-witness fallbacks.",
+      "declarations": [
+        "source_hull_next"
+      ],
+      "id": "F9.16.167.6"
+    },
+    {
+      "section": "16.168",
+      "kind": "definition",
+      "statement": "Iterate the witness operation from the seed.",
+      "declarations": [
+        "sourceHullStage"
+      ],
+      "id": "F9.16.168.1"
+    },
+    {
+      "section": "16.168",
+      "kind": "definition",
+      "statement": "Enumerate stages and their positions by a single natural-number code.",
+      "declarations": [
+        "sourceHullList"
+      ],
+      "id": "F9.16.168.2"
+    },
+    {
+      "section": "16.168",
+      "kind": "theorem",
+      "statement": "Each stage stays in the ambient domain.",
+      "declarations": [
+        "source_hull_stage_inside"
+      ],
+      "id": "F9.16.168.3"
+    },
+    {
+      "section": "16.168",
+      "kind": "proof",
+      "statement": "Use ambient preservation at each successor and the supplied seed membership at zero.",
+      "declarations": [
+        "source_hull_stage_inside"
+      ],
+      "id": "F9.16.168.4"
+    },
+    {
+      "section": "16.168",
+      "kind": "theorem",
+      "statement": "The stage ranges are increasing.",
+      "declarations": [
+        "source_hull_stages_increase"
+      ],
+      "id": "F9.16.168.5"
+    },
+    {
+      "section": "16.168",
+      "kind": "proof",
+      "statement": "Iterate the retention of old entries.",
+      "declarations": [
+        "source_hull_stages_increase"
+      ],
+      "id": "F9.16.168.6"
+    },
+    {
+      "section": "16.168",
+      "kind": "theorem",
+      "statement": "The witness hull is the union of the stage ranges.",
+      "declarations": [
+        "mem_source_hull_list"
+      ],
+      "id": "F9.16.168.7"
+    },
+    {
+      "section": "16.168",
+      "kind": "proof",
+      "statement": "Decode an index to a pair or the stage-zero fallback, and encode pairs for the reverse direction.",
+      "declarations": [
+        "mem_source_hull_list"
+      ],
+      "id": "F9.16.168.8"
+    },
+    {
+      "section": "16.168",
+      "kind": "corollary",
+      "statement": "The hull is an ambient subdomain containing the seed.",
+      "declarations": [
+        "source_hull_inside",
+        "source_hull_keeps_seed"
+      ],
+      "id": "F9.16.168.9"
+    },
+    {
+      "section": "16.169",
+      "kind": "exercise",
+      "statement": "Find one stage containing a whole finite prefix.",
+      "declarations": [
+        "source_hull_common_stage"
+      ],
+      "id": "F9.16.169.1"
+    },
+    {
+      "section": "16.169",
+      "kind": "solution",
+      "statement": "Use the maximum of the old stage and the stage for the last entry.",
+      "declarations": [
+        "source_hull_common_stage"
+      ],
+      "id": "F9.16.169.2"
+    },
+    {
+      "section": "16.169",
+      "kind": "exercise",
+      "statement": "Give a finite list of positions covering that prefix at the chosen stage.",
+      "declarations": [
+        "source_hull_common_prefix"
+      ],
+      "id": "F9.16.169.3"
+    },
+    {
+      "section": "16.169",
+      "kind": "solution",
+      "statement": "Pad the full assignment outside the prefix by an admitted value before using finite coding.",
+      "declarations": [
+        "source_hull_common_prefix"
+      ],
+      "id": "F9.16.169.4"
+    },
+    {
+      "section": "16.170",
+      "kind": "definition",
+      "statement": "Witness reflection keeps an ambient existential test but asks for its witness in the subdomain.",
+      "declarations": [
+        "ReflectsMembershipWitnesses"
+      ],
+      "id": "F9.16.170.1"
+    },
+    {
+      "section": "16.170",
+      "kind": "theorem",
+      "statement": "The witness hull reflects all ambient witnesses.",
+      "declarations": [
+        "source_hull_reflects"
+      ],
+      "id": "F9.16.170.2"
+    },
+    {
+      "section": "16.170",
+      "kind": "proof",
+      "statement": "Code the free registers in one stage and use the exact same overwrite on both assignments.",
+      "declarations": [
+        "source_hull_reflects"
+      ],
+      "id": "F9.16.170.3"
+    },
+    {
+      "section": "16.170",
+      "kind": "proof",
+      "statement": "The chosen request witness belongs to the successor stage and its truth transfers back by locality.",
+      "declarations": [
+        "source_hull_reflects"
+      ],
+      "id": "F9.16.170.4"
+    },
+    {
+      "section": "16.171",
+      "kind": "theorem",
+      "statement": "All formulas with smaller-domain parameters have the same truth in the two domains.",
+      "declarations": [
+        "membership_witness_test"
+      ],
+      "id": "F9.16.171.1"
+    },
+    {
+      "section": "16.171",
+      "kind": "proof",
+      "statement": "Keep the atomic comparisons and Boolean equivalences, and use inclusion and reflection in the respective existential directions.",
+      "declarations": [
+        "membership_witness_test"
+      ],
+      "id": "F9.16.171.2"
+    },
+    {
+      "section": "16.171",
+      "kind": "proof",
+      "statement": "Inserting a member of the smaller domain preserves admissibility at both the assigned and unchanged registers.",
+      "declarations": [
+        "membership_witness_test"
+      ],
+      "id": "F9.16.171.3"
+    },
+    {
+      "section": "16.171",
+      "kind": "corollary",
+      "statement": "The hull realizes the ambient theory.",
+      "declarations": [
+        "source_hull_realizes"
+      ],
+      "id": "F9.16.171.4"
+    },
+    {
+      "section": "16.171",
+      "kind": "proof",
+      "statement": "Use the first seed as a point and transfer each ambient assumption under the same assignment.",
+      "declarations": [
+        "source_hull_realizes"
+      ],
+      "id": "F9.16.171.5"
+    },
+    {
+      "section": "16.171",
+      "kind": "corollary",
+      "statement": "A transitive ambient domain gives an internally extensional hull.",
+      "declarations": [
+        "source_hull_extensional"
+      ],
+      "id": "F9.16.171.6"
+    },
+    {
+      "section": "16.171",
+      "kind": "proof",
+      "statement": "Transfer the extensionality sentence and read its same-predecessor implication inside the hull.",
+      "declarations": [
+        "source_hull_extensional"
+      ],
+      "id": "F9.16.171.7"
+    },
+    {
+      "section": "16.172",
+      "kind": "definition",
+      "statement": "A first-position code is an index minimal among all indices with the same listed value.",
+      "declarations": [
+        "SourceHullIndex"
+      ],
+      "id": "F9.16.172.1"
+    },
+    {
+      "section": "16.172",
+      "kind": "lemma",
+      "statement": "The value map from first-position codes is injective.",
+      "declarations": [
+        "source_hull_index_injective"
+      ],
+      "id": "F9.16.172.2"
+    },
+    {
+      "section": "16.172",
+      "kind": "proof",
+      "statement": "Compare the two minimality inequalities and use subtype extensionality.",
+      "declarations": [
+        "source_hull_index_injective"
+      ],
+      "id": "F9.16.172.3"
+    },
+    {
+      "section": "16.172",
+      "kind": "lemma",
+      "statement": "Every listed value has a first-position code.",
+      "declarations": [
+        "source_hull_first_index"
+      ],
+      "id": "F9.16.172.4"
+    },
+    {
+      "section": "16.172",
+      "kind": "proof",
+      "statement": "Take its least occurrence and use minimality for the subtype proof.",
+      "declarations": [
+        "source_hull_first_index"
+      ],
+      "id": "F9.16.172.5"
+    },
+    {
+      "section": "16.172",
+      "kind": "corollary",
+      "statement": "The first-position codes have exactly the original listed range.",
+      "declarations": [
+        "source_hull_index_range"
+      ],
+      "id": "F9.16.172.6"
+    },
+    {
+      "section": "16.173",
+      "kind": "exercise",
+      "statement": "Prove formula transport along an injective representative map and identify the use of injectivity.",
+      "declarations": [
+        "embedded_membership_reads"
+      ],
+      "id": "F9.16.173.1"
+    },
+    {
+      "section": "16.173",
+      "kind": "solution",
+      "statement": "Membership is a pullback and the equality equivalence uses injectivity in the reverse direction.",
+      "declarations": [
+        "embedded_membership_reads"
+      ],
+      "id": "F9.16.173.2"
+    },
+    {
+      "section": "16.173",
+      "kind": "solution",
+      "statement": "Transport the Boolean constructors along the induction equivalences.",
+      "declarations": [
+        "embedded_membership_reads"
+      ],
+      "id": "F9.16.173.3"
+    },
+    {
+      "section": "16.173",
+      "kind": "solution",
+      "statement": "Compare the two updated assignments entry by entry and use the range condition in the existential case.",
+      "declarations": [
+        "embedded_membership_reads"
+      ],
+      "id": "F9.16.173.4"
+    },
+    {
+      "section": "16.174",
+      "kind": "theorem",
+      "statement": "A theory with a transitive ambient reading has a countable transitive reading.",
+      "declarations": [
+        "source_hull_countable_transitive_reading"
+      ],
+      "id": "F9.16.174.1"
+    },
+    {
+      "section": "16.174",
+      "kind": "proof",
+      "statement": "Choose a seed from nonemptiness and inherit well-foundedness by pullback.",
+      "declarations": [
+        "source_hull_countable_transitive_reading"
+      ],
+      "id": "F9.16.174.2"
+    },
+    {
+      "section": "16.174",
+      "kind": "proof",
+      "statement": "Use code representatives for every predecessor in the hull to establish extensionality on the codes.",
+      "declarations": [
+        "source_hull_countable_transitive_reading"
+      ],
+      "id": "F9.16.174.3"
+    },
+    {
+      "section": "16.174",
+      "kind": "proof",
+      "statement": "The theory holds on the codes by the formula equivalence and the range identity.",
+      "declarations": [
+        "source_hull_countable_transitive_reading"
+      ],
+      "id": "F9.16.174.4"
+    },
+    {
+      "section": "16.174",
+      "kind": "proof",
+      "statement": "Collapse the coded relation and use countability of the range of a map on a subtype of natural numbers.",
+      "declarations": [
+        "source_hull_countable_transitive_reading"
+      ],
+      "id": "F9.16.174.5"
+    },
+    {
+      "section": "16.175",
+      "kind": "example",
+      "statement": "The fixed theory and both schemes admit a countable transitive reading in the ambient development.",
+      "declarations": [
+        "countable_transitive_fixed_theory_reading"
+      ],
+      "id": "F9.16.175.1"
+    },
+    {
+      "section": "16.175",
+      "kind": "proof",
+      "statement": "Apply the countable collapse result to the transitive ambient domain and its verified reading.",
+      "declarations": [
+        "countable_transitive_fixed_theory_reading"
+      ],
+      "id": "F9.16.175.2"
+    },
+    {
+      "section": "16.176",
+      "kind": "definition",
+      "statement": "Pull back set membership along the enumeration and use the predecessor positions as slots.",
+      "declarations": [
+        "codedMembershipName"
+      ],
+      "id": "F9.16.176.1"
+    },
+    {
+      "section": "16.176",
+      "kind": "definition",
+      "statement": "Label each root slot with the chosen guard and attach the recursively constructed child.",
+      "declarations": [
+        "codedMembershipName"
+      ],
+      "id": "F9.16.176.2"
+    },
+    {
+      "section": "16.176",
+      "kind": "lemma",
+      "statement": "Ambient membership well-foundedness allows recursion on the positions.",
+      "declarations": [
+        "codedMembershipName"
+      ],
+      "id": "F9.16.176.3"
+    },
+    {
+      "section": "16.176",
+      "kind": "equation",
+      "statement": "Unfold the recursion at an arbitrary position.",
+      "declarations": [
+        "coded_membership_name_unfold"
+      ],
+      "id": "F9.16.176.4"
+    },
+    {
+      "section": "16.177",
+      "kind": "theorem",
+      "statement": "The roster is closed under literal children.",
+      "declarations": [
+        "coded_membership_children"
+      ],
+      "id": "F9.16.177.1"
+    },
+    {
+      "section": "16.177",
+      "kind": "proof",
+      "statement": "Use the slot index to witness that the child belongs to the range.",
+      "declarations": [
+        "coded_membership_children"
+      ],
+      "id": "F9.16.177.2"
+    },
+    {
+      "section": "16.177",
+      "kind": "theorem",
+      "statement": "Every coded name evaluates to its listed value when the range is transitive and the guard accepted.",
+      "declarations": [
+        "coded_membership_value"
+      ],
+      "id": "F9.16.177.3"
+    },
+    {
+      "section": "16.177",
+      "kind": "proof",
+      "statement": "Use induction on membership and apply the induction hypothesis to an accepted child.",
+      "declarations": [
+        "coded_membership_value"
+      ],
+      "id": "F9.16.177.4"
+    },
+    {
+      "section": "16.177",
+      "kind": "proof",
+      "statement": "Use transitivity to find a slot for each member and apply the induction hypothesis at that slot.",
+      "declarations": [
+        "coded_membership_value"
+      ],
+      "id": "F9.16.177.5"
+    },
+    {
+      "section": "16.177",
+      "kind": "theorem",
+      "statement": "The value domain agrees with the range of the enumeration.",
+      "declarations": [
+        "coded_membership_domain"
+      ],
+      "id": "F9.16.177.6"
+    },
+    {
+      "section": "16.177",
+      "kind": "proof",
+      "statement": "Build the range witness from an admitted name and conversely build the name witness from the range index.",
+      "declarations": [
+        "coded_membership_domain"
+      ],
+      "id": "F9.16.177.7"
+    },
+    {
+      "section": "16.178",
+      "kind": "exercise",
+      "statement": "Compute the evaluation and test transitivity for the constant singleton enumeration under any selector.",
+      "declarations": [
+        "coded_membership_singleton_seed"
+      ],
+      "id": "F9.16.178.1"
+    },
+    {
+      "section": "16.178",
+      "kind": "counterexample",
+      "statement": "The constant singleton enumeration has a nontransitive range.",
+      "declarations": [
+        "coded_membership_singleton_seed"
+      ],
+      "id": "F9.16.178.2"
+    },
+    {
+      "section": "16.178",
+      "kind": "calculation",
+      "statement": "The constant singleton family supplies no slots because it would require self-membership.",
+      "declarations": [
+        "coded_membership_singleton_seed"
+      ],
+      "id": "F9.16.178.3"
+    },
+    {
+      "section": "16.178",
+      "kind": "solution",
+      "statement": "A member omitted by the enumeration refutes transitivity, and membership extensionality makes the evaluated name empty.",
+      "declarations": [
+        "coded_membership_singleton_seed"
+      ],
+      "id": "F9.16.178.4"
+    },
+    {
+      "section": "16.179",
+      "kind": "example",
+      "statement": "Accept every natural-number condition in the ordinary order.",
+      "declarations": [
+        "coded_nat_forces_iff"
+      ],
+      "id": "F9.16.179.1"
+    },
+    {
+      "section": "16.179",
+      "kind": "lemma",
+      "statement": "Forcing at zero gives dense forcing below any natural-number condition.",
+      "declarations": [
+        "coded_nat_forces_iff"
+      ],
+      "id": "F9.16.179.2"
+    },
+    {
+      "section": "16.179",
+      "kind": "theorem",
+      "statement": "Forcing at each condition agrees with truth on the original transitive range.",
+      "declarations": [
+        "coded_nat_forces_iff"
+      ],
+      "id": "F9.16.179.3"
+    },
+    {
+      "section": "16.179",
+      "kind": "proof",
+      "statement": "Use uniform truth, the computed value domain, and the witness supplied by the specified condition.",
+      "declarations": [
+        "coded_nat_forces_iff"
+      ],
+      "id": "F9.16.179.4"
+    },
+    {
+      "section": "16.179",
+      "kind": "proof",
+      "statement": "Move a forcing witness down to zero, then use zero to prove density below the target condition.",
+      "declarations": [
+        "coded_nat_forces_iff"
+      ],
+      "id": "F9.16.179.5"
+    },
+    {
+      "section": "16.180",
+      "kind": "theorem",
+      "statement": "The enumerated roster forces every formula of the theory at every condition.",
+      "declarations": [
+        "coded_nat_forces_theory"
+      ],
+      "id": "F9.16.180.1"
+    },
+    {
+      "section": "16.180",
+      "kind": "proof",
+      "statement": "Evaluation sends an admissible name assignment to an admissible set assignment.",
+      "declarations": [
+        "coded_nat_forces_theory"
+      ],
+      "id": "F9.16.180.2"
+    },
+    {
+      "section": "16.180",
+      "kind": "proof",
+      "statement": "Transport truth supplied by realization to forcing of the theory.",
+      "declarations": [
+        "coded_nat_forces_theory"
+      ],
+      "id": "F9.16.180.3"
+    },
+    {
+      "section": "16.180",
+      "kind": "converse",
+      "statement": "Forcing the theory at one condition of the coded roster gives a realization on the original range.",
+      "declarations": [
+        "coded_nat_theory_iff"
+      ],
+      "id": "F9.16.180.4"
+    },
+    {
+      "section": "16.180",
+      "kind": "proof",
+      "statement": "Use a name at position zero, the accepting filter, and the computation of the value domain to obtain the reading.",
+      "declarations": [
+        "coded_nat_theory_iff"
+      ],
+      "id": "F9.16.180.5"
+    },
+    {
+      "section": "16.180",
+      "kind": "theorem",
+      "statement": "Every realized countable transitive nonempty domain has a child-closed Nat roster with that value domain forcing the theory everywhere.",
+      "declarations": [
+        "exists_coded_nat_forces_theory"
+      ],
+      "id": "F9.16.180.6"
+    },
+    {
+      "section": "16.180",
+      "kind": "proof",
+      "statement": "Enumerate the source, transfer along the range equality, and apply the preceding results.",
+      "declarations": [
+        "exists_coded_nat_forces_theory"
+      ],
+      "id": "F9.16.180.7"
+    },
+    {
+      "section": "16.181",
+      "kind": "lemma",
+      "statement": "Every root slot of an admitted coded name has the roster guard.",
+      "declarations": [
+        "coded_membership_root_guard"
+      ],
+      "id": "F9.16.181.1"
+    },
+    {
+      "section": "16.181",
+      "kind": "calculation",
+      "statement": "Power-tree slot zero has the constructor guard.",
+      "declarations": [
+        "coded_membership_missing_power_guard"
+      ],
+      "id": "F9.16.181.2"
+    },
+    {
+      "section": "16.181",
+      "kind": "counterexample",
+      "statement": "Different guards rule out membership of the power tree in the roster.",
+      "declarations": [
+        "coded_membership_missing_power_guard"
+      ],
+      "id": "F9.16.181.3"
+    },
+    {
+      "section": "16.181",
+      "kind": "proof",
+      "statement": "Admitting the tree would give two distinct labels for the same slot.",
+      "declarations": [
+        "coded_membership_missing_power_guard"
+      ],
+      "id": "F9.16.181.4"
+    },
+    {
+      "section": "16.181",
+      "kind": "corollary",
+      "statement": "The Nat roster guarded at zero fails literal power closure.",
+      "declarations": [
+        "coded_nat_roster_not_power_closed"
+      ],
+      "id": "F9.16.181.5"
+    },
+    {
+      "section": "16.181",
+      "kind": "proof",
+      "statement": "Apply the constructor at one to the admitted name at position zero.",
+      "declarations": [
+        "coded_nat_roster_not_power_closed"
+      ],
+      "id": "F9.16.181.6"
+    },
+    {
+      "section": "16.182",
+      "kind": "exercise",
+      "statement": "Find an infinite source whose coded roster forces Power everywhere while failing literal power closure.",
+      "declarations": [
+        "coded_nat_power_without_power_closure"
+      ],
+      "id": "F9.16.182.1"
+    },
+    {
+      "section": "16.182",
+      "kind": "example",
+      "statement": "Use the finite ordinals and the finite successors of omega as the source.",
+      "declarations": [
+        "coded_nat_power_without_power_closure"
+      ],
+      "id": "F9.16.182.2"
+    },
+    {
+      "section": "16.182",
+      "kind": "proof",
+      "statement": "Use the finite-ordinal injection to show infinitude and the countable source to choose an enumeration.",
+      "declarations": [
+        "coded_nat_power_without_power_closure"
+      ],
+      "id": "F9.16.182.3"
+    },
+    {
+      "section": "16.182",
+      "kind": "proof",
+      "statement": "Transfer internal Power in the ordinal domain to forcing for every condition and admissible assignment.",
+      "declarations": [
+        "coded_nat_power_without_power_closure"
+      ],
+      "id": "F9.16.182.4"
+    },
+    {
+      "section": "16.182",
+      "kind": "solution",
+      "statement": "Combine the forcing calculation with the guard obstruction for the power constructor.",
+      "declarations": [
+        "coded_nat_power_without_power_closure"
+      ],
+      "id": "F9.16.182.5"
+    },
+    {
+      "section": "16.183",
+      "kind": "corollary",
+      "statement": "A countable transitive realization of the target theory gives a coded roster forcing the whole target and failing literal fixed closure.",
+      "declarations": [
+        "coded_nat_fixed_theory_without_fixed_closure"
+      ],
+      "id": "F9.16.183.1"
+    },
+    {
+      "section": "16.183",
+      "kind": "proof",
+      "statement": "Recover the given value domain and force the fixed sentences and schemes at every condition.",
+      "declarations": [
+        "coded_nat_fixed_theory_without_fixed_closure"
+      ],
+      "id": "F9.16.183.2"
+    },
+    {
+      "section": "16.183",
+      "kind": "counterexample",
+      "statement": "Literal fixed closure would include the power-constructor closure excluded by the guard test.",
+      "declarations": [
+        "coded_nat_fixed_theory_without_fixed_closure"
+      ],
+      "id": "F9.16.183.3"
     }
   ],
   "sections": [
@@ -28618,6 +29411,445 @@
       "listing_page": 505,
       "declarations": {
         "membership_collapse_realizes": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.167",
+      "title": "Schedule witnesses in the ambient membership domain",
+      "page": 506,
+      "listing_page": 507,
+      "declarations": {
+        "sourceHullWitness": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "source_hull_witness_spec": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "sourceHullNext": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "source_hull_next": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.168",
+      "title": "Put the stages in one list",
+      "page": 508,
+      "listing_page": 509,
+      "declarations": {
+        "sourceHullStage": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "sourceHullList": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "source_hull_stage_inside": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "source_hull_stages_increase": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "mem_source_hull_list": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "source_hull_inside": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "source_hull_keeps_seed": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.169",
+      "title": "Exercise. Use one stage for finitely many parameters",
+      "page": 510,
+      "listing_page": 510,
+      "declarations": {
+        "source_hull_common_stage": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "source_hull_common_prefix": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.170",
+      "title": "Witnesses are present for all finite scripts",
+      "page": 511,
+      "listing_page": 511,
+      "declarations": {
+        "ReflectsMembershipWitnesses": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "source_hull_reflects": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.171",
+      "title": "Move the entire theory into the witness hull",
+      "page": 512,
+      "listing_page": 513,
+      "declarations": {
+        "membership_witness_test": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "source_hull_realizes": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "source_hull_extensional": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.172",
+      "title": "Replace each hull element by its first position",
+      "page": 514,
+      "listing_page": 514,
+      "declarations": {
+        "SourceHullIndex": {
+          "kind": "abbrev",
+          "axioms": []
+        },
+        "source_hull_index_injective": {
+          "kind": "theorem",
+          "axioms": []
+        },
+        "source_hull_first_index": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "source_hull_index_range": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.173",
+      "title": "Exercise. Read a formula through its representative map",
+      "page": 515,
+      "listing_page": 515,
+      "declarations": {
+        "embedded_membership_reads": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.174",
+      "title": "Collapse the coded hull to a countable reading",
+      "page": 516,
+      "listing_page": 516,
+      "declarations": {
+        "source_hull_countable_transitive_reading": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.175",
+      "title": "A positive construction for the book's fixed theory",
+      "page": 517,
+      "listing_page": 517,
+      "declarations": {
+        "countable_transitive_fixed_theory_reading": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.176",
+      "title": "Build names from a transitive enumeration",
+      "page": 518,
+      "listing_page": 518,
+      "declarations": {
+        "codedMembershipName": {
+          "kind": "def",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "coded_membership_name_unfold": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.177",
+      "title": "Evaluate the names and recover the original domain",
+      "page": 519,
+      "listing_page": 519,
+      "declarations": {
+        "coded_membership_children": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "coded_membership_value": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "coded_membership_domain": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.178",
+      "title": "Exercise. A missing child changes the evaluated set",
+      "page": 520,
+      "listing_page": 520,
+      "declarations": {
+        "coded_membership_singleton_seed": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.179",
+      "title": "The least condition lets us read forcing exactly",
+      "page": 521,
+      "listing_page": 521,
+      "declarations": {
+        "coded_nat_forces_iff": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.180",
+      "title": "Lift a theory reading to forcing",
+      "page": 522,
+      "listing_page": 523,
+      "declarations": {
+        "coded_nat_forces_theory": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "coded_nat_theory_iff": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "exists_coded_nat_forces_theory": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.181",
+      "title": "A guard that the roster cannot have",
+      "page": 524,
+      "listing_page": 524,
+      "declarations": {
+        "coded_membership_root_guard": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "coded_membership_missing_power_guard": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        },
+        "coded_nat_roster_not_power_closed": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.182",
+      "title": "Exercise. Forcing Power with the constructor absent",
+      "page": 525,
+      "listing_page": 525,
+      "declarations": {
+        "coded_nat_power_without_power_closure": {
+          "kind": "theorem",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      }
+    },
+    {
+      "number": "16.183",
+      "title": "The fixed sentences and schemes without literal closure",
+      "page": 526,
+      "listing_page": 526,
+      "declarations": {
+        "coded_nat_fixed_theory_without_fixed_closure": {
           "kind": "theorem",
           "axioms": [
             "propext",

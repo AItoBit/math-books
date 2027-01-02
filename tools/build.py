@@ -228,6 +228,22 @@ def verify_first_semester_listings(out):
 
 def verify():
     home = Links(OUT / "index.html")
+    if ("MathBooks/LinearSystems/" not in home.links or
+            not (OUT / "MathBooks/LinearSystems/index.html").is_file()):
+        raise ValueError("Missing Linear Systems Verso page or home link")
+    reader = Links(OUT / "read/linear-systems/index.html")
+    if "../../MathBooks/LinearSystems/" not in reader.links:
+        raise ValueError("Missing Linear Systems reader link to Verso")
+    downloads = OUT / "read/linear-systems"
+    for name in ("LinearSystems.pdf", "LinearSystems.epub", "LinearSystems.lean",
+                 "targets.csv", "pages.csv"):
+        if name not in reader.links or not (downloads / name).is_file():
+            raise ValueError(f"Missing Linear Systems download or link: {name}")
+    if not (downloads / "LinearSystems.pdf").read_bytes().startswith(b"%PDF-"):
+        raise ValueError("Invalid Linear Systems PDF")
+    with ZipFile(downloads / "LinearSystems.epub") as epub:
+        if epub.testzip() or epub.read("mimetype") != b"application/epub+zip":
+            raise ValueError("Invalid Linear Systems EPUB")
     if "MathBooks/Verification/" not in home.links or not (OUT / "MathBooks/Verification/index.html").is_file():
         raise ValueError("Missing second-year verification page")
     catalog = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -315,6 +331,9 @@ if __name__ == "__main__":
         for module in re.findall(r"^import (Mathlib[\w.]*)",
                                  (ROOT / "MathBooks" / (book + ".lean")).read_text(encoding="utf-8"), re.M)
     }
+    study_imports.update(re.findall(
+        r"^import (Mathlib[\w.]*)",
+        (ROOT / "MathBooks/LinearSystems.lean").read_text(encoding="utf-8"), re.M))
     from algebra_study import BOOKS as ALGEBRA_BOOKS
     study_imports.update(
         module for _, book, _ in ALGEBRA_BOOKS
@@ -357,6 +376,8 @@ if __name__ == "__main__":
     algebra_study.stage(ROOT, OUT)
     import finite_groups_book
     finite_groups_book.stage(ROOT, OUT)
+    import linear_systems
+    linear_systems.stage(ROOT, OUT)
     formal_algebra.stage(ROOT, OUT)
     import formal_algebra_index
     formal_algebra_index.stage(ROOT, OUT)

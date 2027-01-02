@@ -11,3 +11,5 @@ The manuscript supplies its own statements, arguments, examples and Lean code. T
 ## Independent formal reference for the collapse
 
 - Arthur Freitas Ramos, David Barros Hulak and Ruy Jose Guerra Barretto de Queiroz, *The Mostowski Collapse Theorem*, Archive of Formal Proofs, 11 May 2026. Sections 16.162–16.163 develop the small-type instance in Lean. The Isabelle/ZF development also verifies uniqueness for its recursive equation. [Archive entry](https://isa-afp.org/entries/Mostowski_Collapse.html)
+
+- [Mathlib, countable sets](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Set/Countable.lean). The enumeration theorem needs both countability and nonemptiness. Section 16.180 uses it to form a roster indexed by the natural numbers.

@@ -1,0 +1,9 @@
+section	kind	statement	declarations
+16.184	calculation	The Boolean slot false in the pair name has guard p even when the children coincide.	coded_membership_missing_pair_guard
+16.184	lemma	A pair constructor with a guard different from the roster guard yields an absent name.	coded_membership_missing_pair_guard
+16.184	proof	Membership in the roster would identify the two guards at the slot false.	coded_membership_missing_pair_guard
+16.184	corollary	The coded Nat roster guarded at zero fails literal pair closure.	coded_nat_roster_not_pair_closed
+16.184	proof	Use the admitted name at position zero twice and apply the constructor at condition one.	coded_nat_roster_not_pair_closed
+16.185	exercise	Produce a countable transitive value domain forcing the fixed sentences and schemes with both literal closures failing.	fixed_theory_forced_without_pair_or_power_closure
+16.185	proof	Collapse the witness hull and then transfer its whole theory to the roster guarded at zero.	fixed_theory_forced_without_pair_or_power_closure
+16.185	solution	Combine the countable domain and the result for every condition with the two guard counterexamples.	fixed_theory_forced_without_pair_or_power_closure

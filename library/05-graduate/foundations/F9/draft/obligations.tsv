@@ -1624,3 +1624,91 @@ section	kind	statement	declarations
 16.166	corollary	A nonempty small well-founded extensional source satisfying a theory supplies a transitive reading.	membership_collapse_realizes
 16.166	proof	Use the image of the supplied point for nonemptiness and choose an entrywise preimage of any target assignment.	membership_collapse_realizes
 16.166	proof	Use formula transport at the chosen preimage for all the assumptions and apply range transitivity.	membership_collapse_realizes
+16.167	definition	Decode a formula request and select an ambient witness or the first seed.	sourceHullWitness
+16.167	lemma	A successful request returns an ambient value that satisfies the stated body.	source_hull_witness_spec
+16.167	proof	Unfold the dependent conditional and read both conjuncts of the choice specification.	source_hull_witness_spec
+16.167	definition	The next list decodes natural numbers as old positions or requests.	sourceHullNext
+16.167	lemma	The next list retains old values and stays in the ambient domain.	source_hull_next
+16.167	proof	Decode old positions and separate true requests from the invalid-code and no-witness fallbacks.	source_hull_next
+16.168	definition	Iterate the witness operation from the seed.	sourceHullStage
+16.168	definition	Enumerate stages and their positions by a single natural-number code.	sourceHullList
+16.168	theorem	Each stage stays in the ambient domain.	source_hull_stage_inside
+16.168	proof	Use ambient preservation at each successor and the supplied seed membership at zero.	source_hull_stage_inside
+16.168	theorem	The stage ranges are increasing.	source_hull_stages_increase
+16.168	proof	Iterate the retention of old entries.	source_hull_stages_increase
+16.168	theorem	The witness hull is the union of the stage ranges.	mem_source_hull_list
+16.168	proof	Decode an index to a pair or the stage-zero fallback, and encode pairs for the reverse direction.	mem_source_hull_list
+16.168	corollary	The hull is an ambient subdomain containing the seed.	source_hull_inside source_hull_keeps_seed
+16.169	exercise	Find one stage containing a whole finite prefix.	source_hull_common_stage
+16.169	solution	Use the maximum of the old stage and the stage for the last entry.	source_hull_common_stage
+16.169	exercise	Give a finite list of positions covering that prefix at the chosen stage.	source_hull_common_prefix
+16.169	solution	Pad the full assignment outside the prefix by an admitted value before using finite coding.	source_hull_common_prefix
+16.170	definition	Witness reflection keeps an ambient existential test but asks for its witness in the subdomain.	ReflectsMembershipWitnesses
+16.170	theorem	The witness hull reflects all ambient witnesses.	source_hull_reflects
+16.170	proof	Code the free registers in one stage and use the exact same overwrite on both assignments.	source_hull_reflects
+16.170	proof	The chosen request witness belongs to the successor stage and its truth transfers back by locality.	source_hull_reflects
+16.171	theorem	All formulas with smaller-domain parameters have the same truth in the two domains.	membership_witness_test
+16.171	proof	Keep the atomic comparisons and Boolean equivalences, and use inclusion and reflection in the respective existential directions.	membership_witness_test
+16.171	proof	Inserting a member of the smaller domain preserves admissibility at both the assigned and unchanged registers.	membership_witness_test
+16.171	corollary	The hull realizes the ambient theory.	source_hull_realizes
+16.171	proof	Use the first seed as a point and transfer each ambient assumption under the same assignment.	source_hull_realizes
+16.171	corollary	A transitive ambient domain gives an internally extensional hull.	source_hull_extensional
+16.171	proof	Transfer the extensionality sentence and read its same-predecessor implication inside the hull.	source_hull_extensional
+16.172	definition	A first-position code is an index minimal among all indices with the same listed value.	SourceHullIndex
+16.172	lemma	The value map from first-position codes is injective.	source_hull_index_injective
+16.172	proof	Compare the two minimality inequalities and use subtype extensionality.	source_hull_index_injective
+16.172	lemma	Every listed value has a first-position code.	source_hull_first_index
+16.172	proof	Take its least occurrence and use minimality for the subtype proof.	source_hull_first_index
+16.172	corollary	The first-position codes have exactly the original listed range.	source_hull_index_range
+16.173	exercise	Prove formula transport along an injective representative map and identify the use of injectivity.	embedded_membership_reads
+16.173	solution	Membership is a pullback and the equality equivalence uses injectivity in the reverse direction.	embedded_membership_reads
+16.173	solution	Transport the Boolean constructors along the induction equivalences.	embedded_membership_reads
+16.173	solution	Compare the two updated assignments entry by entry and use the range condition in the existential case.	embedded_membership_reads
+16.174	theorem	A theory with a transitive ambient reading has a countable transitive reading.	source_hull_countable_transitive_reading
+16.174	proof	Choose a seed from nonemptiness and inherit well-foundedness by pullback.	source_hull_countable_transitive_reading
+16.174	proof	Use code representatives for every predecessor in the hull to establish extensionality on the codes.	source_hull_countable_transitive_reading
+16.174	proof	The theory holds on the codes by the formula equivalence and the range identity.	source_hull_countable_transitive_reading
+16.174	proof	Collapse the coded relation and use countability of the range of a map on a subtype of natural numbers.	source_hull_countable_transitive_reading
+16.175	example	The fixed theory and both schemes admit a countable transitive reading in the ambient development.	countable_transitive_fixed_theory_reading
+16.175	proof	Apply the countable collapse result to the transitive ambient domain and its verified reading.	countable_transitive_fixed_theory_reading
+16.176	definition	Pull back set membership along the enumeration and use the predecessor positions as slots.	codedMembershipName
+16.176	definition	Label each root slot with the chosen guard and attach the recursively constructed child.	codedMembershipName
+16.176	lemma	Ambient membership well-foundedness allows recursion on the positions.	codedMembershipName
+16.176	equation	Unfold the recursion at an arbitrary position.	coded_membership_name_unfold
+16.177	theorem	The roster is closed under literal children.	coded_membership_children
+16.177	proof	Use the slot index to witness that the child belongs to the range.	coded_membership_children
+16.177	theorem	Every coded name evaluates to its listed value when the range is transitive and the guard accepted.	coded_membership_value
+16.177	proof	Use induction on membership and apply the induction hypothesis to an accepted child.	coded_membership_value
+16.177	proof	Use transitivity to find a slot for each member and apply the induction hypothesis at that slot.	coded_membership_value
+16.177	theorem	The value domain agrees with the range of the enumeration.	coded_membership_domain
+16.177	proof	Build the range witness from an admitted name and conversely build the name witness from the range index.	coded_membership_domain
+16.178	exercise	Compute the evaluation and test transitivity for the constant singleton enumeration under any selector.	coded_membership_singleton_seed
+16.178	counterexample	The constant singleton enumeration has a nontransitive range.	coded_membership_singleton_seed
+16.178	calculation	The constant singleton family supplies no slots because it would require self-membership.	coded_membership_singleton_seed
+16.178	solution	A member omitted by the enumeration refutes transitivity, and membership extensionality makes the evaluated name empty.	coded_membership_singleton_seed
+16.179	example	Accept every natural-number condition in the ordinary order.	coded_nat_forces_iff
+16.179	lemma	Forcing at zero gives dense forcing below any natural-number condition.	coded_nat_forces_iff
+16.179	theorem	Forcing at each condition agrees with truth on the original transitive range.	coded_nat_forces_iff
+16.179	proof	Use uniform truth, the computed value domain, and the witness supplied by the specified condition.	coded_nat_forces_iff
+16.179	proof	Move a forcing witness down to zero, then use zero to prove density below the target condition.	coded_nat_forces_iff
+16.180	theorem	The enumerated roster forces every formula of the theory at every condition.	coded_nat_forces_theory
+16.180	proof	Evaluation sends an admissible name assignment to an admissible set assignment.	coded_nat_forces_theory
+16.180	proof	Transport truth supplied by realization to forcing of the theory.	coded_nat_forces_theory
+16.180	converse	Forcing the theory at one condition of the coded roster gives a realization on the original range.	coded_nat_theory_iff
+16.180	proof	Use a name at position zero, the accepting filter, and the computation of the value domain to obtain the reading.	coded_nat_theory_iff
+16.180	theorem	Every realized countable transitive nonempty domain has a child-closed Nat roster with that value domain forcing the theory everywhere.	exists_coded_nat_forces_theory
+16.180	proof	Enumerate the source, transfer along the range equality, and apply the preceding results.	exists_coded_nat_forces_theory
+16.181	lemma	Every root slot of an admitted coded name has the roster guard.	coded_membership_root_guard
+16.181	calculation	Power-tree slot zero has the constructor guard.	coded_membership_missing_power_guard
+16.181	counterexample	Different guards rule out membership of the power tree in the roster.	coded_membership_missing_power_guard
+16.181	proof	Admitting the tree would give two distinct labels for the same slot.	coded_membership_missing_power_guard
+16.181	corollary	The Nat roster guarded at zero fails literal power closure.	coded_nat_roster_not_power_closed
+16.181	proof	Apply the constructor at one to the admitted name at position zero.	coded_nat_roster_not_power_closed
+16.182	exercise	Find an infinite source whose coded roster forces Power everywhere while failing literal power closure.	coded_nat_power_without_power_closure
+16.182	example	Use the finite ordinals and the finite successors of omega as the source.	coded_nat_power_without_power_closure
+16.182	proof	Use the finite-ordinal injection to show infinitude and the countable source to choose an enumeration.	coded_nat_power_without_power_closure
+16.182	proof	Transfer internal Power in the ordinal domain to forcing for every condition and admissible assignment.	coded_nat_power_without_power_closure
+16.182	solution	Combine the forcing calculation with the guard obstruction for the power constructor.	coded_nat_power_without_power_closure
+16.183	corollary	A countable transitive realization of the target theory gives a coded roster forcing the whole target and failing literal fixed closure.	coded_nat_fixed_theory_without_fixed_closure
+16.183	proof	Recover the given value domain and force the fixed sentences and schemes at every condition.	coded_nat_fixed_theory_without_fixed_closure
+16.183	counterexample	Literal fixed closure would include the power-constructor closure excluded by the guard test.	coded_nat_fixed_theory_without_fixed_closure

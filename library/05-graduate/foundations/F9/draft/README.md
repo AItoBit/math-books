@@ -2,7 +2,7 @@
 
 [Working edition](../../../../../curriculum/05-graduate/F9-forcing/) · [Literate manuscript](../../../../../MathBooks/Forcing.lean) · [Axiom checks](proofs/Audit.lean)
 
-The authoritative English chapters and Lean proofs are together in the literate module. Edit that file once. The declaration map in the edition records the exact section, page and axiom dependencies for each entry. The current sixteen chapters include 186 problems with hints and complete solutions.
+The authoritative English chapters and Lean proofs are together in the literate module. Edit that file once. The declaration map in the edition records the exact section, page and axiom dependencies for each entry. The current sixteen chapters include 190 problems with hints and complete solutions.
 
 ## Reproduce the draft
 
@@ -27,7 +27,7 @@ Keep [the obligation ledger](obligations.tsv) in sync with each section, includi
 
 ## Continue here
 
-Chapters 1–16 and the accompanying guides span 510 pages with 1625 inventoried tasks, 945 theorem declarations and 425 other declarations. Section 8.31 establishes atomic truth. Section 9.14 gives truth for a prepared filter. Section 9.19 constructs the required supply for an externally indexed range with encodable indices and conditions. Section 9.22 applies density closure to obtain the fixed-condition criterion.
+Chapters 1–16 and the accompanying guides span 531 pages with 1713 inventoried tasks, 978 theorem declarations and 432 other declarations. Section 8.31 establishes atomic truth. Section 9.14 gives truth for a prepared filter. Section 9.19 constructs the required supply for an externally indexed range with encodable indices and conditions. Section 9.22 applies density closure to obtain the fixed-condition criterion.
 
 Sections 9.23–9.38 prove locality at free indices, give a finite encoding and obtain a simultaneous supply of filters for all formulas and admissible assignments over an externally indexed closed collection with encodable index and condition types and a default index. Sections 9.39–9.46 prove the forcing laws for derived connectives and exhibit a forced disjunction with neither disjunct forced.
 
@@ -39,6 +39,10 @@ The [integrated obstruction](chapters/reflected-power-obstruction.md) studies th
 
 ## Catalogue scope
 
-The graduate registry has one F9 entry, and the 510-page working edition uses the existing `books/Forcing/` and `MathBooks/Forcing/` paths. The attributed 2026 study text is preserved at `editions/2026/F9/`. Its archive, licensing and scope are independent of this edition’s ledger. Check any previously served study links against the release deployment.
+The graduate registry has one F9 entry, and the 531-page working edition uses the existing `books/Forcing/` and `MathBooks/Forcing/` paths. The attributed 2026 study text is preserved at `editions/2026/F9/`. Its archive, licensing and scope are independent of this edition’s ledger. Check any previously served study links against the release deployment.
 
 Sections 16.160–16.161 show that any reindexing of the reflected roster with the same range still fails a specific coded closure test at an accepted collector. Sections 16.162–16.166 construct a small well-founded collapse, test it on two finite relations, and transport arbitrary formulas and theory truth to its transitive range. See the [block record](chapters/closure-and-collapse.md) and [next source construction](chapters/countable-source-reading.md).
+
+Sections 16.167–16.175 build a witness hull, recover a countable transitive reading by collapse, and apply it to the displayed theory. Sections 16.176–16.183 construct a child-closed name roster and describe its exact value domain. Over the ordinary natural-number order, every condition forces exactly what that domain satisfies. The examples distinguish this semantic result from literal closure under the power-name constructor.
+
+Continue with [the simultaneous pair and power obstruction](chapters/forcing-theory-and-closures.md). The final edition still needs the two general obligations in Section 16.27, independent review, and a print allocation meeting the 510-page target.

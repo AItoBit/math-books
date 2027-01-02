@@ -1,4 +1,6 @@
 import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Analysis.Calculus.Deriv.Add
+import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
@@ -11,10 +13,48 @@ namespace MathBooks.N1.Newton
 
 noncomputable def step (a x : ℝ) : ℝ := (x + a / x) / 2
 
+/-- The height of the tangent to the shifted square at input x, evaluated at t. -/
+noncomputable def quadTangent (a x t : ℝ) : ℝ := x ^ 2 - a + 2 * x * (t - x)
+
+/-- Subtracting the target does not change the slope of the square. -/
+theorem shifted_square_derivative (a x : ℝ) :
+    HasDerivAt (fun t : ℝ => t ^ 2 - a) (2 * x) x := by
+  have hs : HasDerivAt (fun t : ℝ => t ^ 2) (2 * x) x := by
+    convert (hasDerivAt_id x).pow 2 using 1
+    · funext t
+      rfl
+    · norm_num
+  exact hs.sub_const a
+
 theorem tangent_zero (a x : ℝ) (hx : x ≠ 0) :
     x ^ 2 - a + 2 * x * (step a x - x) = 0 := by
   unfold step
   field_simp [hx] <;> ring
+
+theorem tangent_zero_iff (a x t : ℝ) (hx : x ≠ 0) :
+    quadTangent a x t = 0 ↔ t = step a x := by
+  have hs : quadTangent a x (step a x) = 0 := tangent_zero a x hx
+  constructor
+  · intro ht
+    have hprod : 2 * x * (t - step a x) = 0 := by
+      calc
+        _ = quadTangent a x t - quadTangent a x (step a x) := by
+          unfold quadTangent
+          ring
+        _ = 0 := by rw [ht, hs, sub_self]
+    have hcoef : 2 * x ≠ 0 := mul_ne_zero (by norm_num) hx
+    exact sub_eq_zero.mp ((mul_eq_zero.mp hprod).resolve_left hcoef)
+  · rintro rfl
+    exact hs
+
+theorem tangent_at_zero (a t : ℝ) : quadTangent a 0 t = -a := by
+  simp [quadTangent]
+
+theorem tangent_at_zero_zero_iff (a t : ℝ) : quadTangent a 0 t = 0 ↔ a = 0 := by
+  rw [tangent_at_zero, neg_eq_zero]
+
+theorem two_steps_first : step 2 (3 / 2) = 17 / 12 := by
+  norm_num [step]
 
 theorem error_identity (r x : ℝ) (hx : x ≠ 0) :
     step (r ^ 2) x - r = (x - r) ^ 2 / (2 * x) := by
@@ -44,6 +84,7 @@ theorem positive_fixed_point (r : ℝ) (hr : 0 < r) : step (r ^ 2) r = r := by
   simp
 
 theorem two_steps : step 2 (step 2 (3 / 2)) = 577 / 408 := by
+  rw [two_steps_first]
   norm_num [step]
 
 theorem two_steps_certificate (r : ℝ) (hr : 0 < r) (hs : r ^ 2 = 2) :
@@ -201,6 +242,101 @@ theorem bracket_at_root (r : ℝ) (hr : 0 < r) :
   unfold lower
   field_simp [ne_of_gt hr] <;> ring
 
+/-- The next width is the square of the old width divided by four times
+    the newly computed upper endpoint. -/
+theorem enclosure_width_exact (a u : ℝ) (ha : 0 ≤ a) (hu : 0 < u) :
+    step a u - lower a (step a u) = (u - lower a u) ^ 2 / (4 * step a u) := by
+  let v := step a u
+  have hv : 0 < v := by
+    exact div_pos (add_pos_of_pos_of_nonneg hu (div_nonneg ha hu.le)) (by norm_num)
+  have hul : u * lower a u = a := by
+    unfold lower
+    field_simp [ne_of_gt hu] <;> ring
+  have hvform : v = (u + lower a u) / 2 := rfl
+  have hsquare : v ^ 2 - a = (u - lower a u) ^ 2 / 4 := by
+    calc
+      _ = ((u + lower a u) / 2) ^ 2 - u * lower a u := by rw [hul, hvform]
+      _ = _ := by ring
+  change v - a / v = (u - lower a u) ^ 2 / (4 * v)
+  calc
+    _ = (v ^ 2 - a) / v := by field_simp [ne_of_gt hv] <;> ring
+    _ = _ := by rw [hsquare]; field_simp [ne_of_gt hv] <;> ring
+
+/-- This bound uses only the old endpoints, before taking the next step. -/
+theorem enclosure_width_budget (r u : ℝ) (hr : 0 < r) (hru : r ≤ u) :
+    step (r ^ 2) u - lower (r ^ 2) (step (r ^ 2) u) ≤
+      (u - lower (r ^ 2) u) ^ 2 / (4 * lower (r ^ 2) u) := by
+  have hu := lt_of_lt_of_le hr hru
+  have hl : 0 < lower (r ^ 2) u := div_pos (pow_pos hr _) hu
+  have hrv := (upper_step r u hr hru).1
+  have hv := lt_of_lt_of_le hr hrv
+  have hlv := (lower_le_root r u hr hru).trans hrv
+  have hfour : (0 : ℝ) < 4 := by norm_num
+  rw [enclosure_width_exact _ _ (sq_nonneg r) hu]
+  apply (div_le_div_iff₀ (mul_pos hfour hv) (mul_pos hfour hl)).2
+  exact mul_le_mul_of_nonneg_left
+    (mul_le_mul_of_nonneg_left hlv hfour.le) (sq_nonneg _)
+
+/-- A positive computed lower endpoint turns absolute error into relative error. -/
+theorem midpoint_relative_error (l r u : ℝ) (hl : 0 < l) (hlr : l ≤ r) (hru : r ≤ u) :
+    |(l + u) / 2 - r| / r ≤ (u - l) / (2 * l) := by
+  have hr := lt_of_lt_of_le hl hlr
+  have hw : 0 ≤ (u - l) / 2 := by linarith only [hlr, hru]
+  calc
+    _ ≤ ((u - l) / 2) / r :=
+      div_le_div_of_nonneg_right (midpoint_error l r u hlr hru) hr.le
+    _ ≤ ((u - l) / 2) / l := by
+      apply (div_le_div_iff₀ hr hl).2
+      exact mul_le_mul_of_nonneg_left hlr hw
+    _ = _ := by field_simp [ne_of_gt hl] <;> ring
+
+theorem stop_with_relative_midpoint (l r u tolerance : ℝ) (hl : 0 < l)
+    (hlr : l ≤ r) (hru : r ≤ u) (hwidth : u - l ≤ 2 * l * tolerance) :
+    |(l + u) / 2 - r| / r ≤ tolerance := by
+  have htwo : 0 < 2 * l := mul_pos (by norm_num) hl
+  exact (midpoint_relative_error l r u hl hlr hru).trans
+    ((div_le_iff₀ htwo).2 (hwidth.trans_eq (mul_comm (2 * l) tolerance)))
+
+theorem ten_next_width :
+    lower 10 4 = 5 / 2 ∧ step 10 4 = 13 / 4 ∧
+      step 10 4 - lower 10 (step 10 4) = 9 / 52 := by
+  have hl : lower 10 4 = 5 / 2 := by norm_num [lower]
+  have hv : step 10 4 = 13 / 4 := by norm_num [step]
+  refine ⟨hl, hv, ?_⟩
+  rw [enclosure_width_exact 10 4 (by norm_num) (by norm_num), hl, hv]
+  norm_num
+
+theorem ten_next_width_direct :
+    lower 10 (13 / 4) = 40 / 13 ∧ (13 / 4 : ℝ) - 40 / 13 = 9 / 52 := by
+  norm_num [lower]
+
+theorem zero_width_relative_error (r : ℝ) (hr : 0 < r) :
+    |(r + r) / 2 - r| / r = 0 := by
+  have hm : (r + r) / 2 = r := by ring
+  rw [hm, sub_self, abs_zero, zero_div]
+
+theorem relative_budget_scale (c l u : ℝ) (hc : 0 < c) (hl : 0 < l) :
+    (c * u - c * l) / (2 * (c * l)) = (u - l) / (2 * l) := by
+  field_simp [ne_of_gt hc, ne_of_gt hl] <;> ring
+
+theorem absolute_width_relative_counterexample :
+    (0 : ℝ) < 1 / 10 ∧ (1 / 10 : ℝ) ≤ 1 / 5 ∧ (1 / 5 : ℝ) ≤ 3 / 5 ∧
+      ((3 / 5 : ℝ) - 1 / 10) / 2 ≤ 1 / 4 ∧
+      1 / 4 < |((1 / 10 + 3 / 5) / 2 : ℝ) - 1 / 5| / (1 / 5) := by
+  norm_num
+
+theorem seven_two_step_relative (r : ℝ) (hr : 0 < r) (hs : r ^ 2 = 7) :
+    |((336 / 127 + 127 / 48) / 2 : ℝ) - r| / r < 1 / 30000 := by
+  have hu := (seven_first_bracket r hr hs).2.2.2
+  have h := bracket_step r (8 / 3) hr hu
+  rw [hs] at h
+  obtain ⟨hv, hl, _⟩ := seven_two_step_stop r hr hs
+  rw [hv, hl] at h
+  calc
+    _ ≤ ((127 / 48 - 336 / 127) / (2 * (336 / 127)) : ℝ) :=
+      midpoint_relative_error _ r _ (by norm_num) h.2.1 h.2.2.1
+    _ < _ := by norm_num
+
 end MathBooks.N1.Newton
 
 #print axioms MathBooks.N1.Newton.tangent_zero
@@ -227,3 +363,20 @@ end MathBooks.N1.Newton
 #print axioms MathBooks.N1.Newton.seven_first_bracket
 #print axioms MathBooks.N1.Newton.seven_two_step_stop
 #print axioms MathBooks.N1.Newton.bracket_at_root
+
+#print axioms MathBooks.N1.Newton.quadTangent
+#print axioms MathBooks.N1.Newton.shifted_square_derivative
+#print axioms MathBooks.N1.Newton.tangent_zero_iff
+#print axioms MathBooks.N1.Newton.tangent_at_zero
+#print axioms MathBooks.N1.Newton.tangent_at_zero_zero_iff
+#print axioms MathBooks.N1.Newton.two_steps_first
+#print axioms MathBooks.N1.Newton.enclosure_width_exact
+#print axioms MathBooks.N1.Newton.enclosure_width_budget
+#print axioms MathBooks.N1.Newton.midpoint_relative_error
+#print axioms MathBooks.N1.Newton.stop_with_relative_midpoint
+#print axioms MathBooks.N1.Newton.ten_next_width
+#print axioms MathBooks.N1.Newton.ten_next_width_direct
+#print axioms MathBooks.N1.Newton.zero_width_relative_error
+#print axioms MathBooks.N1.Newton.relative_budget_scale
+#print axioms MathBooks.N1.Newton.absolute_width_relative_counterexample
+#print axioms MathBooks.N1.Newton.seven_two_step_relative

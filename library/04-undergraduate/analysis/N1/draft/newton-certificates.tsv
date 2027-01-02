@@ -1,0 +1,23 @@
+id	kind	chapter	declarations	dependencies	kernel_status	axiom_status	semantic_status
+N1-NT-01	derivative rule	newton-square-root	shifted_square_derivative	power and subtraction rules	pending	pending	author source review
+N1-NT-02	definition	newton-square-root	quadTangent	N1-NT-01	pending	pending	author source review
+N1-NT-03	definition	newton-square-root	step	positive and nonzero division	pending	pending	author source review
+N1-NT-04	existence	newton-square-root	tangent_zero	N1-NT-03	pending	pending	author source review
+N1-NT-05	characterization and uniqueness	newton-square-root	tangent_zero_iff	N1-NT-02,N1-NT-04	pending	pending	author source review
+N1-NT-06	boundary calculation	newton-square-root	tangent_at_zero	N1-NT-02	pending	pending	author source review
+N1-NT-07	boundary classification	newton-square-root	tangent_at_zero_zero_iff	N1-NT-06	pending	pending	author source review
+N1-NT-08	identity	newton-square-root	error_identity	N1-NT-03	pending	pending	author source review
+N1-NT-09	corollary	newton-square-root	step_above_root	N1-NT-08	pending	pending	author source review
+N1-NT-10	bound	newton-square-root	step_halves_upper_error	N1-NT-08	pending	pending	author source review
+N1-NT-11	counterexample	newton-square-root	negative_fixed_point	N1-NT-03	pending	pending	author source review
+N1-NT-E1	exercise and solution	newton-square-root	positive_fixed_point	N1-NT-08	pending	pending	author source review
+N1-NT-E2	exercise and solution including intermediate iterate	newton-square-root	two_steps_first,two_steps,two_steps_certificate	N1-NT-03,difference of squares	pending	pending	author source review
+N1-NC-01	theorem and square completion	newton-relative-accuracy	enclosure_width_exact	N1-NT-03,N1-NE-01	pending	pending	author source review
+N1-NC-02	quadratic upper bound	newton-relative-accuracy	enclosure_width_budget	N1-NC-01,N1-NE-02,N1-NE-03	pending	pending	author source review
+N1-NC-03	worked example and direct verification	newton-relative-accuracy	ten_next_width,ten_next_width_direct	N1-NC-01	pending	pending	author source review
+N1-NC-04	relative error bound	newton-relative-accuracy	midpoint_relative_error	N1-NE-10	pending	pending	author source review
+N1-NC-05	stopping criterion	newton-relative-accuracy	stop_with_relative_midpoint	N1-NC-04	pending	pending	author source review
+N1-NC-06	counterexample	newton-relative-accuracy	absolute_width_relative_counterexample	N1-NE-10,N1-NC-04	pending	pending	author source review
+N1-NC-E1	exercise and zero-width solution	newton-relative-accuracy	zero_width_relative_error	N1-NC-04	pending	pending	author source review
+N1-NC-E2	exercise and scaling solution	newton-relative-accuracy	relative_budget_scale	N1-NC-04	pending	pending	author source review
+N1-NC-E3	exercise and two-step tolerance certificate	newton-relative-accuracy	seven_two_step_relative	N1-NC-04,N1-NE-E3	pending	pending	author source review

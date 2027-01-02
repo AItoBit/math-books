@@ -56,3 +56,4 @@
 | N37.stft_norm_smul_bound | [L933](N37.lean#L933) |
 | N37.stft_norm_smul_window | [L957](N37.lean#L957) |
 | N37.stft_norm_window_smul_bound | [L975](N37.lean#L975) |
+| N37.stft_norm_add_three_bound | [L1002](N37.lean#L1002) |

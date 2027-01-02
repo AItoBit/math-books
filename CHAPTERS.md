@@ -979,3 +979,9 @@ Selected Lean results. The source volumes are not fully formalized.
 - **A9 · Lie algebras and brackets** · [HTML](https://aitobit.github.io/math-books/read/algebra-2026/A9/) · [PDF](https://aitobit.github.io/math-books/read/algebra-2026/A9/LieStudy2026.pdf) · [EPUB](https://aitobit.github.io/math-books/read/algebra-2026/A9/LieStudy2026.epub) · [Verso](https://aitobit.github.io/math-books/MathBooks/LieStudy2026/) · [Lean source](MathBooks/LieStudy2026.lean)
 - **A10 · Exact sequences and homology** · [HTML](https://aitobit.github.io/math-books/read/algebra-2026/A10/) · [PDF](https://aitobit.github.io/math-books/read/algebra-2026/A10/HomologicalStudy2026.pdf) · [EPUB](https://aitobit.github.io/math-books/read/algebra-2026/A10/HomologicalStudy2026.epub) · [Verso](https://aitobit.github.io/math-books/MathBooks/HomologicalStudy2026/) · [Lean source](MathBooks/HomologicalStudy2026.lean)
 - **A15 · Finite group theory · selected chapters** · [HTML](https://aitobit.github.io/math-books/read/algebra-2026/A15/) · [PDF](https://aitobit.github.io/math-books/read/algebra-2026/A15/FiniteGroupsStudy2026.pdf) · [EPUB](https://aitobit.github.io/math-books/read/algebra-2026/A15/FiniteGroupsStudy2026.epub) · [Verso](https://aitobit.github.io/math-books/MathBooks/FiniteGroupsStudy2026/) · [Lean source](MathBooks/FiniteGroupsStudy2026.lean)
+
+## Linear Systems in Lean
+
+Selected results and worked exercises. Coverage is partial.
+
+[Contents](https://aitobit.github.io/math-books/read/linear-systems/#contents) · [Numbered index](https://aitobit.github.io/math-books/read/linear-systems/#index) · [Verso](https://aitobit.github.io/math-books/MathBooks/LinearSystems/) · [PDF](https://aitobit.github.io/math-books/read/linear-systems/LinearSystems.pdf) · [EPUB](https://aitobit.github.io/math-books/read/linear-systems/LinearSystems.epub) · [Lean source](MathBooks/LinearSystems.lean)

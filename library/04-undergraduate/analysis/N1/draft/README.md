@@ -490,3 +490,7 @@ A clean test merge of the proof checkpoint into main a35e52815c0ff87b17ea14b8d0e
 This table records author self-review. Final scoring and independent external review remain open.
 
 **Resume.** Integrate the compiled numerical lessons and extracted listings into the existing companion, using one authoritative source per proof, and audit the result across formats. The next writing block is several-block allocation by remaining budget, including the recurrence's feasibility and optimality proof.
+
+### Catalogue link check
+
+The live N1 companion reader, PDF, EPUB, Lean download and Verso all returned HTTP 200. The remote PDF, EPUB and Lean download matched the checked-in files byte for byte. EPUBCheck 5.3.0 found zero errors or warnings in the existing companion EPUB. The separate Lean source link on N1's catalogue card returned HTTP 404. The card now points to the existing Studies module in the draft branch. A direct rendering check compared every study card before and after the edit and found precisely the intended N1 source URL change. The correction will reach Pages when the complete N1 edition is merged.

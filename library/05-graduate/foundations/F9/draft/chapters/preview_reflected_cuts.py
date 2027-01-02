@@ -24,7 +24,7 @@ def fit_print_budget():
     edition = ROOT / "curriculum" / "05-graduate" / "F9-forcing"
     audit = json.loads((edition / "audit.json").read_text(encoding="utf-8"))
     rows = audit["sections"]
-    dedicated_listings = ('16.73', '16.75', '16.76')
+    dedicated_listings = ('16.75', '16.76')
     expected = preview_section_count() - len(rows) + len(dedicated_listings)
     if expected <= 0 or audit["pages"] != audit["target"]:
         raise ValueError("The additional spreads require an on-target baseline edition.")

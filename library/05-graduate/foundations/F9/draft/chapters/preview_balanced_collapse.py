@@ -164,7 +164,7 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
         elif i <= 6:
             pages.append(r"\fontsize{9.2pt}{10.5pt}\selectfont\setlength\parskip{1.0pt}")
         else:
-            pages.append(r"\fontsize{9.0pt}{10.4pt}\selectfont\setlength\parskip{0.4pt}")
+            pages.append(r"\fontsize{9.0pt}{10.0pt}\selectfont\setlength\parskip{0.4pt}")
 '''
     rebuild += old[content_start:content_end]
     rebuild += r'''        if i in (3, 6, 7, 9):
@@ -181,14 +181,30 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
                           "expected = guide_start + GUIDE_OFFSETS[i-1] - 1")
     proof_start = source.index('        for para in d["paragraphs"]:', source.index("def typeset("))
     proof_end = source.index('        if num == "6.26":', proof_start)
-    source = (source[:proof_start] + r'''        if num == "16.164":
+    source = (source[:proof_start] + r'''        if num in {"16.164", "16.165"}:
             pages.append(r"\begingroup\setlength\columnsep{18pt}\setlength\multicolsep{0pt}"
                          r"\begin{multicols}{2}\raggedcolumns")
-            pages.append(r"\fontsize{10.5pt}{12.3pt}\selectfont\setlength\parskip{3pt}")
-''' + source[proof_start:proof_end] + r'''        if num == "16.164":
+            pages.append(r"\fontsize{10.2pt}{11.8pt}\selectfont\setlength\parskip{3pt}")
+''' + source[proof_start:proof_end] + r'''        if num in {"16.164", "16.165"}:
             pages.append(r"\end{multicols}\endgroup")
 ''' + source[proof_end:])
 
+    source = replace_once(source, r"\newcommand{\bottomline}",
+                          r"\newcommand{\f9compact}{\fontsize{8.8pt}{10.0pt}\selectfont}"
+                          + "\n" + r"\newcommand{\bottomline}")
+    old_size = r'''        size = r"\footnotesize" if len(d["code"].splitlines()) > 21 else r"\small"'''
+    source = replace_once(source, old_size, old_size
+                          + '\n        if num in {"16.164", "16.165"}:\n'
+                          + r'''            size = r"\f9compact"''')
+    source = replace_once(source, "            for i, leaf in enumerate(reader.pages[:15], 1):",
+                          '''            for label, page in (*starts.items(), *((f"guide{i}", guide_start+GUIDE_OFFSETS[i-1])
+                                                        for i, _ in enumerate(study_guide(), 1))):
+                if not (label.startswith("guide") or label.startswith("16.16")):
+                    continue
+                key = label if label.startswith("guide") else "sec" + label
+                if key in dest:
+                    print(f"Tail anchor {key}: wanted {page}, observed {reader.get_destination_page_number(dest[key]) + 1}")
+            for i, leaf in enumerate(reader.pages[:15], 1):''')
     generator.write_text(source, encoding="utf-8")
     print(f"Proposed {expected} recovered pages at a measured peak of {score}pt; "
           f"pairs={pairs}; facing spreads={spreads}", flush=True)
@@ -278,7 +294,7 @@ def main():
     for listings in ((), ("16.164",)):
         rejected = set()
         accepted = False
-        for attempt in range(3):
+        for attempt in range(2):
             try:
                 groups = fit_print_budget(proposed, listings, original, rejected)
             except PageBudgetError as issue:

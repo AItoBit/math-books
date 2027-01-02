@@ -46,3 +46,5 @@ The next layout trial should measure individual shared guide pages. Divide the 1
 | Publication | The earlier integrated edition passed the repository checks. The new block remains in the same draft awaiting a 510-page layout and complete verification of that exact edition. |
 
 The author review is limited to this block. The [volume-wide review](../../../../../../curriculum/05-graduate/F9-forcing/REVIEW.md) records the current provisional assessment. An independent reviewer has not evaluated this block.
+
+The [balanced-index trial](https://github.com/AItoBit/math-books/actions/runs/53293751456) reduced the closest print result to 513 pages. Its first displaced section was 16.165. The next trial applies local changes to the prose and listings of Sections 16.164–16.165 and reports the expected and observed destinations across the new block and the guides. The 519-page proofing copy and the integrated 510-page checkpoint remain available while this is measured.

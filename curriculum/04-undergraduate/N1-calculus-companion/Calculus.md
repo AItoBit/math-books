@@ -360,37 +360,440 @@ theorem logistic_zero_flat (x : ℝ) :
     simp
 ~~~
 
-<!-- Introductory lessons end here. -->
-
 # Squared oscillations
 
-The function $\sin^2 x$ has period $\pi$. Its derivative can be expressed using both sine and cosine.
+**Prerequisites.** Radian measure, the sine addition law, the identity
+\(\sin^2 x+\cos^2 x=1\), and the derivative of sine. Here \(\sin^2 x\) means
+\((\sin x)^2\). The rate has units of squared signal amplitude per radian.
 
-**Proof.** The chain rule gives $2\sin x\cos x$. The declaration `sine_derivative` checks the power rule applied to the sine derivative.
+One sensor records a signed displacement and another records its square. A half
+turn reverses the displacement while leaving the second reading unchanged. We
+will find a period of the squared signal, compute its instantaneous slope, and
+use a second sensor displaced by a quarter turn to check the calculation.
 
-**Exercise.** Find the derivative at zero.
+## A half-turn period {#squared-oscillations-a-half-turn-period}
 
-**Solution.** Since $\sin 0=0$, the derivative is zero.
+**Half-turn invariance.** **(N1-SO-01)** For every real \(x\),
+\(\sin^2(x+\pi)=\sin^2 x\). Indeed, the sine addition law with
+\(\cos\pi=-1\) and \(\sin\pi=0\) gives \(\sin(x+\pi)=-\sin x\).
+Squaring removes the minus sign. Thus \(\pi\) is a period. Establishing
+that it is the least positive period would require a separate argument.
+
+**Lean 4 · N1-SO-01**
+
+~~~lean
+theorem sine_square_period (x : ℝ) :
+    Real.sin (x + Real.pi) ^ 2 = Real.sin x ^ 2 := by
+  rw [Real.sin_add_pi]
+  ring
+~~~
+
+## Slopes and the peak {#squared-oscillations-slopes-and-the-peak}
+
+**Derivative.** **(N1-SO-02)** For every real \(x\), the derivative of
+\(t\mapsto\sin^2 t\) at \(x\) is \(2\sin x\cos x\).
+Use the power rule for the composition: the slope of the square at the
+inner value \(\sin x\) is \(2\sin x\), and the slope of the inner function
+is \(\cos x\). Multiplying these two slopes gives the formula.
+
+**Lean 4 · N1-SO-02**
+
+~~~lean
+theorem sine_derivative (x : ℝ) : HasDerivAt (fun t : ℝ => Real.sin t ^ 2)
+    (2 * Real.sin x * Real.cos x) x := by
+  convert (Real.hasDerivAt_sin x).pow 2 using 1
+  norm_num
+~~~
+
+**Exact gap from one.** **(N1-SO-03)** The identity
+\(1-\sin^2 x=\cos^2 x\) follows by moving the sine square to the other side of
+the Pythagorean identity.
+
+**Lean 4 · N1-SO-03**
+
+~~~lean
+theorem sine_square_peak_gap (x : ℝ) : 1 - Real.sin x ^ 2 = Real.cos x ^ 2 := by
+  linarith [Real.sin_sq_add_cos_sq x]
+~~~
+
+**Worked example.** **(N1-SO-04)** The largest reading is attained at
+\(x=\pi/2\). The exact gap from one is a square, so the reading is at most
+one everywhere. At \(\pi/2\) the sine equals one, so equality is attained.
+This proof establishes a global maximum directly from a value identity.
+
+**Lean 4 · N1-SO-04**
+
+~~~lean
+theorem sine_square_maximum (x : ℝ) :
+    Real.sin x ^ 2 ≤ Real.sin (Real.pi / 2) ^ 2 := by
+  rw [Real.sin_pi_div_two, one_pow]
+  linarith [sine_square_peak_gap x, sq_nonneg (Real.cos x)]
+~~~
+
+## Exercises {#squared-oscillations-exercises}
+
+### E1 · ★ A zero reading and its slope {#squared-oscillations-e1---a-zero-reading-and-its-slope}
+
+Compute the slope at zero. [Solution](#squared-oscillations-solution-e1)
+
+**Hint 1.** Start with the derivative formula at an arbitrary point.
+
+**Hint 2.** Substitute \(\sin 0=0\) before multiplying.
+
+### E2 · ★★ Two phase-shifted readings {#squared-oscillations-e2---two-phase-shifted-readings}
+
+Show that \(\sin^2 x+\sin^2(x+\pi/2)=1\) for all real \(x\).
+[Solution](#squared-oscillations-solution-e2)
+
+**Hint 1.** Use the sine addition law with a shift of \(\pi/2\).
+
+**Hint 2.** Replace the second sine by \(\cos x\) before squaring.
+
+### E3 · ★★★ Two phase-shifted slopes {#squared-oscillations-e3---two-phase-shifted-slopes}
+
+Prove that the slopes of the squared signal at \(x\) and \(x+\pi/2\)
+sum to zero. Use the individual slope formulas. [Solution](#squared-oscillations-solution-e3)
+
+**Hint 1.** Evaluate the same derivative formula at both angles.
+
+**Hint 2.** The shifted sine is \(\cos x\) and the shifted cosine is
+\(-\sin x\). Track the sign in the second product.
+
+## Solutions {#squared-oscillations-solutions}
+
+### Solution E1 {#squared-oscillations-solution-e1}
+
+The slope is \(2\sin 0\cos 0=2\cdot0\cdot\cos 0=0\). Only the sine
+value is needed. [Exercise](#squared-oscillations-e1---a-zero-reading-and-its-slope)
+
+**Lean 4 · N1-SO-E1**
+
+~~~lean
+theorem sine_square_at_zero : HasDerivAt (fun t : ℝ => Real.sin t ^ 2) 0 0 := by
+  simpa only [Real.sin_zero, mul_zero, zero_mul] using sine_derivative 0
+~~~
+
+### Solution E2 {#squared-oscillations-solution-e2}
+
+The sine addition law, with sine of the shift equal to one and cosine
+of the shift equal to zero, gives \(\sin(x+\pi/2)=\cos x\).
+The sum of squared readings therefore equals \(\sin^2 x+\cos^2 x=1\).
+[Exercise](#squared-oscillations-e2---two-phase-shifted-readings)
+
+**Lean 4 · N1-SO-E2**
+
+~~~lean
+theorem sine_square_shifted_complement (x : ℝ) :
+    Real.sin x ^ 2 + Real.sin (x + Real.pi / 2) ^ 2 = 1 := by
+  rw [Real.sin_add_pi_div_two]
+  exact Real.sin_sq_add_cos_sq x
+~~~
+
+### Solution E3 {#squared-oscillations-solution-e3}
+
+At the original phase the slope is \(2\sin x\cos x\). At the shifted
+phase it is \(2\cos x(-\sin x)\), by the sine and cosine addition laws.
+Adding the two products cancels them by commutativity of multiplication.
+The cancellation holds even when either factor vanishes.
+[Exercise](#squared-oscillations-e3---two-phase-shifted-slopes)
+
+**Lean 4 · N1-SO-E3**
+
+~~~lean
+theorem sine_square_shifted_slopes (x : ℝ) :
+    deriv (fun t : ℝ => Real.sin t ^ 2) x +
+      deriv (fun t : ℝ => Real.sin t ^ 2) (x + Real.pi / 2) = 0 := by
+  rw [(sine_derivative x).deriv, (sine_derivative (x + Real.pi / 2)).deriv,
+    Real.sin_add_pi_div_two, Real.cos_add_pi_div_two]
+  ring
+~~~
 
 # Exponential and linear growth
 
-Adding a linear trend to the exponential changes its derivative by a constant. For $f(x)=e^x+x$, the derivative is $e^x+1$.
+**Prerequisites.** Addition, subtraction and scalar multiplication of
+derivatives, strict monotonicity of the real exponential, and the identity
+\(e^{\log c}=c\) for \(c>0\). The natural logarithm is the inverse of
+the exponential on positive inputs.
 
-**Proof.** The exponential is its own derivative and the identity has derivative one. Add the two derivatives. The formal result is `exponential_derivative`.
+A recording circuit adds a linear correction \(bt\) to a unit exponential
+signal \(e^t\). How should we choose the rate \(b\) to flatten the corrected
+signal at a calibration time \(x\)? We first determine the slope and then solve
+the inverse problem. Throughout, a stationary point means one with derivative
+zero.
 
-**Exercise.** Differentiate $e^x-x$.
+## Adding a constant rate {#exponential-linear-growth-adding-a-constant-rate}
 
-**Solution.** Subtract the derivative of the identity to obtain $e^x-1$.
+**Unit trend.** **(N1-EG-01)** The function \(t\mapsto e^t+t\) has slope
+\(e^x+1\) at \(x\). The exponential term has slope \(e^x\) and the identity
+term has slope one. Add these slopes using the sum rule.
+
+**Lean 4 · N1-EG-01**
+
+~~~lean
+theorem exponential_derivative (x : ℝ) :
+    HasDerivAt (fun t : ℝ => Real.exp t + t) (Real.exp x + 1) x :=
+  (Real.hasDerivAt_exp x).add (hasDerivAt_id x)
+~~~
+
+**Variable trend coefficient.** **(N1-EG-02)** For any real \(b\),
+\(t\mapsto e^t+bt\) has slope \(e^x+b\) at \(x\).
+The constant-multiple rule changes the identity's slope to \(b\cdot1=b\).
+Apply the sum rule to this term and the exponential. The formula includes
+\(b=0\) and negative values of \(b\).
+
+**Lean 4 · N1-EG-02**
+
+~~~lean
+theorem exponential_linear_slope (b x : ℝ) :
+    HasDerivAt (fun t : ℝ => Real.exp t + b * t) (Real.exp x + b) x := by
+  have trend := (hasDerivAt_id x).const_mul b
+  convert (Real.hasDerivAt_exp x).add trend using 1
+  · funext t
+    rfl
+  · rw [mul_one]
+~~~
+
+## Designing the correction {#exponential-linear-growth-designing-the-correction}
+
+**Unique rate at a specified time.** **(N1-EG-03)** A correction of the form
+\(bt\) makes the slope at \(x\) zero exactly when \(b=-e^x\).
+If the slope \(e^x+b\) vanishes, subtract \(e^x\) from both sides to get
+the required coefficient. Conversely, substituting that coefficient cancels
+the two slope terms. This is a local design condition at the chosen time.
+The two terms can have nonzero values even when their slopes cancel.
+
+**Lean 4 · N1-EG-03**
+
+~~~lean
+theorem exponential_cancel_rate (x b : ℝ) :
+    deriv (fun t : ℝ => Real.exp t + b * t) x = 0 ↔ b = -Real.exp x := by
+  rw [(exponential_linear_slope b x).deriv]
+  constructor <;> intro h <;> linarith
+~~~
+
+## Exercises {#exponential-linear-growth-exercises}
+
+### E1 · ★ Subtract the time {#exponential-linear-growth-e1---subtract-the-time}
+
+Find the slope of \(t\mapsto e^t-t\) at an arbitrary \(x\).
+[Solution](#exponential-linear-growth-solution-e1)
+
+**Hint 1.** Separate the exponential from the identity.
+
+**Hint 2.** Apply the subtraction rule with the identity's slope equal to one.
+
+### E2 · ★★ Sign of the residual slope {#exponential-linear-growth-e2---sign-of-the-residual-slope}
+
+For the function in E1, prove that the slope is negative exactly when
+\(x<0\), and positive exactly when \(x>0\). [Solution](#exponential-linear-growth-solution-e2)
+
+**Hint 1.** Compare \(e^x\) with one.
+
+**Hint 2.** Express one as \(e^0\) and use strict monotonicity in both directions.
+
+### E3 · ★★ Find the calibration time {#exponential-linear-growth-e3---find-the-calibration-time}
+
+Let \(c>0\). For a specified correction \(-ct\), certify that the slope
+of \(e^t-ct\) is zero at \(\log c\). [Solution](#exponential-linear-growth-solution-e3)
+
+**Hint 1.** Use the arbitrary-coefficient formula with \(b=-c\).
+
+**Hint 2.** The positivity hypothesis permits cancellation through
+\(\exp(\log c)=c\).
+
+## Solutions {#exponential-linear-growth-solutions}
+
+### Solution E1 {#exponential-linear-growth-solution-e1}
+
+The exponential and identity have slopes \(e^x\) and one, respectively.
+The difference rule yields \(e^x-1\). [Exercise](#exponential-linear-growth-e1---subtract-the-time)
+
+**Lean 4 · N1-EG-E1**
+
+~~~lean
+theorem exponential_minus_identity (x : ℝ) :
+    HasDerivAt (fun t : ℝ => Real.exp t - t) (Real.exp x - 1) x :=
+  (Real.hasDerivAt_exp x).sub (hasDerivAt_id x)
+~~~
+
+### Solution E2 {#exponential-linear-growth-solution-e2}
+
+By E1, the slope is negative exactly when \(e^x<1=e^0\), which by
+strict monotonicity holds exactly when \(x<0\). It is positive exactly
+when \(e^0<e^x\), which holds exactly when \(0<x\). The inequalities
+are strict, so neither includes the equality case.
+[Exercise](#exponential-linear-growth-e2---sign-of-the-residual-slope)
+
+**Lean 4 · N1-EG-E2**
+
+~~~lean
+theorem exponential_minus_identity_sign (x : ℝ) :
+    (deriv (fun t : ℝ => Real.exp t - t) x < 0 ↔ x < 0) ∧
+    (0 < deriv (fun t : ℝ => Real.exp t - t) x ↔ 0 < x) := by
+  rw [(exponential_minus_identity x).deriv]
+  constructor
+  · rw [sub_neg, ← Real.exp_zero, Real.exp_lt_exp]
+  · rw [sub_pos, ← Real.exp_zero, Real.exp_lt_exp]
+~~~
+
+### Solution E3 {#exponential-linear-growth-solution-e3}
+
+The function is written in the formula as \(e^t+(-c)t\). At
+\(x=\log c\), its slope is \(e^{\log c}+(-c)=c-c=0\).
+Positivity of \(c\) enters precisely when replacing the exponential of
+the logarithm by \(c\). [Exercise](#exponential-linear-growth-e3---find-the-calibration-time)
+
+**Lean 4 · N1-EG-E3**
+
+~~~lean
+theorem exponential_stationary_at_log (c : ℝ) (hc : 0 < c) :
+    HasDerivAt (fun t : ℝ => Real.exp t + (-c) * t) 0 (Real.log c) := by
+  convert exponential_linear_slope (-c) (Real.log c) using 1
+  rw [Real.exp_log hc, add_neg_cancel]
+~~~
 
 # Exact remainder
 
-The first-order approximation to a square is $x^2+2xh$. The error is exactly $h^2$.
+**Prerequisites.** The derivative of the square, expansion of a binomial,
+and the order rules for absolute values and squares of nonnegative reals.
 
-**Proof.** Expand the square and cancel the constant and linear terms. This identity is checked by `quadratic_remainder`. Dividing the error by $|h|$ shows why it is negligible relative to the increment.
+A tangent-line estimate saves an evaluation of the square. A certified
+estimate also tells us how far the tangent value can lie from the true value.
+We will calculate that distance exactly, then turn a bound on the input
+increment into a bound on the output error. This gives a model for using a
+first-order approximation with a stated tolerance.
 
-**Exercise.** Approximate $(3+0.1)^2$ using the linear term.
+## Isolating the tangent error {#exact-remainder-isolating-the-tangent-error}
 
-**Solution.** The approximation is $9+0.6=9.6$. The exact value is $9.61$, leaving error $0.01$.
+At base point \(x\), the first-order prediction for the value at \(x+h\)
+is the base value \(x^2\) plus the slope \(2x\) times the signed increment
+\(h\). The remainder is the true value minus that prediction.
+
+**Exact remainder.** **(N1-ER-01)** For all real \(x,h\),
+\((x+h)^2-x^2-2xh=h^2\). Expand the first square into
+\(x^2+2xh+h^2\) and cancel the base term and linear term. In particular,
+on either side of the base point the prediction lies at or below the true
+value, because the remainder is a square. At \(h=0\) the two values coincide.
+
+**Lean 4 · N1-ER-01**
+
+~~~lean
+theorem quadratic_remainder (x h : ℝ) :
+    (x + h) ^ 2 - x ^ 2 - 2 * x * h = h ^ 2 := by ring
+~~~
+
+**Error per unit increment.** **(N1-ER-02)** For \(h\ne0\), the absolute
+remainder divided by \(|h|\) is exactly \(|h|\). By the remainder identity
+the numerator is \(|h^2|=|h|^2\). Divide by the nonzero factor \(|h|\),
+leaving one copy. This equality isolates the quantity to control when choosing a small increment.
+
+**Lean 4 · N1-ER-02**
+
+~~~lean
+theorem quadratic_remainder_over_increment (x h : ℝ) (hh : h ≠ 0) :
+    |(x + h) ^ 2 - x ^ 2 - 2 * x * h| / |h| = |h| := by
+  rw [quadratic_remainder, abs_pow]
+  apply (div_eq_iff (abs_ne_zero.mpr hh)).2
+  ring
+~~~
+
+**Uniform absolute budget.** **(N1-ER-03)** If \(|h|\le\delta\), then the
+absolute remainder is at most \(\delta^2\). Indeed, the assumption sandwiches
+\(|h|\) between zero and \(\delta\), so squaring preserves the inequality.
+The absolute remainder is exactly \(|h|^2\), giving the bound independently
+of the base point.
+
+**Lean 4 · N1-ER-03**
+
+~~~lean
+theorem quadratic_remainder_budget (x h δ : ℝ) (hh : |h| ≤ δ) :
+    |(x + h) ^ 2 - x ^ 2 - 2 * x * h| ≤ δ ^ 2 := by
+  rw [quadratic_remainder, abs_pow]
+  exact pow_le_pow_left₀ (abs_nonneg h) hh 2
+~~~
+
+## A numerical estimate {#exact-remainder-a-numerical-estimate}
+
+**Worked example.** **(N1-ER-04)** At \(x=3\), use the tangent to approximate
+\((3+1/10)^2\). The estimate is \(9+6/10=48/5=9.6\).
+The remainder is \((1/10)^2=1/100\). Adding it gives the exact
+value \(961/100=9.61\). Subtraction gives the same error with positive
+sign.
+
+**Lean 4 · N1-ER-04**
+
+~~~lean
+theorem quadratic_remainder_tenth :
+    (3 : ℝ) ^ 2 + 2 * 3 * (1 / 10) = 48 / 5 ∧
+    (3 + (1 : ℝ) / 10) ^ 2 = 961 / 100 ∧
+    (3 + (1 : ℝ) / 10) ^ 2 - (3 ^ 2 + 2 * 3 * (1 / 10)) = 1 / 100 := by
+  norm_num
+~~~
+
+![Figure 1. The square and its tangent at three](quadratic-remainder.svg)
+
+The figure shows the vertical gap at a separate sample with increment one.
+
+## Exercises {#exact-remainder-exercises}
+
+### E1 · ★ Reverse the increment {#exact-remainder-e1---reverse-the-increment}
+
+At the same base point \(x=3\), take \(h=-1/5\). Calculate the prediction,
+the true value and the signed remainder. [Solution](#exact-remainder-solution-e1)
+
+**Hint 1.** Multiply the slope by the signed increment.
+
+**Hint 2.** Add \(h^2\) to the prediction to recover the true value.
+
+### E2 · ★★ Can the budget be improved? {#exact-remainder-e2---can-the-budget-be-improved}
+
+For an arbitrary base point and a radius \(\delta\ge 0\), exhibit an
+increment with \(|h|\le\delta\) whose absolute remainder equals \(\delta^2\).
+[Solution](#exact-remainder-solution-e2)
+
+**Hint 1.** Look at the endpoints of the allowed increment interval.
+
+**Hint 2.** Take \(h=\delta\) and use nonnegativity before taking its absolute value.
+
+## Solutions {#exact-remainder-solutions}
+
+### Solution E1 {#exact-remainder-solution-e1}
+
+The tangent prediction is \(9+6(-1/5)=39/5=195/25\).
+The exact remainder is \((-1/5)^2=1/25\). Adding gives the true
+value \(196/25\), also obtained by squaring \(14/5\).
+The prediction moved down from the base value, and the true value
+still lies above the prediction. [Exercise](#exact-remainder-e1---reverse-the-increment)
+
+**Lean 4 · N1-ER-E1**
+
+~~~lean
+theorem quadratic_remainder_negative_step :
+    (3 : ℝ) ^ 2 + 2 * 3 * (-(1 / 5)) = 39 / 5 ∧
+    (3 - (1 : ℝ) / 5) ^ 2 = 196 / 25 ∧
+    (3 - (1 : ℝ) / 5) ^ 2 - (3 ^ 2 + 2 * 3 * (-(1 / 5))) = 1 / 25 := by
+  norm_num
+~~~
+
+### Solution E2 {#exact-remainder-solution-e2}
+
+Choose \(h=\delta\). Since \(\delta\ge0\), we have \(|h|=\delta\),
+so this increment is admissible, including when \(\delta=0\).
+The remainder identity gives \(\delta^2\), already nonnegative, so its
+absolute value is \(\delta^2\). Every smaller bound therefore fails
+at this increment. [Exercise](#exact-remainder-e2---can-the-budget-be-improved)
+
+**Lean 4 · N1-ER-E2**
+
+~~~lean
+theorem quadratic_remainder_sharp_budget (x δ : ℝ) (hδ : 0 ≤ δ) :
+    |δ| ≤ δ ∧ |(x + δ) ^ 2 - x ^ 2 - 2 * x * δ| = δ ^ 2 := by
+  constructor
+  · rw [abs_of_nonneg hδ]
+  · rw [quadratic_remainder, abs_of_nonneg (sq_nonneg δ)]
+~~~
+
+<!-- Introductory lessons end here. -->
 
 # Secants and local bounds
 
@@ -444,7 +847,7 @@ An oriented interval integral changes sign when its endpoints are exchanged.
 
 # Formal scope
 
-The first three lessons and the Newton and quadrature chapters link registered arguments and solutions to their checked Lean declarations. The other introductory examples have selected Lean proofs. The repository pins Lean and Mathlib versions. Each proof is checked with those versions. A full treatment of convergence, the mean value theorem, Taylor expansions and the fundamental theorem of calculus requires further chapters and formal statements.
+The first six lessons and the Newton and quadrature chapters link registered arguments and solutions to their checked Lean declarations. The other introductory examples have selected Lean proofs. The repository pins Lean and Mathlib versions. Each proof is checked with those versions. A full treatment of convergence, the mean value theorem, Taylor expansions and the fundamental theorem of calculus requires further chapters and formal statements.
 
 **Reference.** Duc-Tam Nguyen, *Math 3.0, Volume N1: Calculus*, version 0.1.90, 2026, CC BY-NC-SA 4.0.
 

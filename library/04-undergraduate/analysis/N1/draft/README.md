@@ -788,3 +788,117 @@ review. Resume with the full build and the generated Verso output for this
 checkpoint, then continue the introductory inventory at *Squared oscillations*.
 Formalize its period claim and the derivative at zero before expanding
 *Exponential and linear growth* and *Exact remainder*.
+
+## Elementary functions and error checkpoint
+
+This increment continues [PR #315](https://github.com/AItoBit/math-books/pull/315)
+from `97d6e23a7dce`, with main at `1a84156db3c1`. Page 9 of the planning
+PDF points N1 to Real Analysis. Its Chapter 10, Sections 48–49, introduces
+exponential and trigonometric differentiation, and Chapter 12, Section 59,
+introduces Taylor remainders. Those readings supply the prerequisites. In
+the existing N1 companion the claim that squared sine has period π and the
+derivative at zero lacked checked proofs. The exponential and remainder
+lessons had unregistered calculations and solutions. The N1 volume row
+sets 550 pages and the semester index places it in Year 1, Semester 1.
+The planning PDF lists 17 excluded editions. The catalogue's N3 Real
+Analysis and N2 Calculus II rows explain the separate reading and module
+names. Their editions stay outside this checkpoint.
+
+| Lesson | Gap closed | Dependencies |
+| --- | --- | --- |
+| [Squared oscillations](chapters/squared-oscillations.md) | Half-turn invariance, derivative, peak gap, attained maximum, zero slope and two phase-shift exercises | Power rule, sine derivative, trigonometric addition |
+| [Exponential and linear growth](chapters/exponential-linear-growth.md) | Exponential plus signed trend, unique cancelling coefficient, slope signs, logarithmic calibration | Sum, difference and constant-multiple rules, monotonicity of the exponential |
+| [Exact remainder](chapters/exact-remainder.md) | Signed tangent error, normalized error, sharp uniform bound, two rational evaluations and an editable diagram | Square derivative, expansion, absolute-value order |
+
+The draft renders to **83 pages of the 550-page volume target**. The six
+added pages (12–17, with the last solution carrying onto page 18) belong
+to Differentiation and inverse functions and Mean values and applications
+in the existing page budget. The sequence moves from applying derivative
+rules, to designing a zero slope, to certifying the error in using a slope.
+Eight graded exercises have two hints and a complete solution each.
+
+The [introductory registry](intro-derivatives.tsv) adds **19 obligations
+mapped to 19 compiled declarations**, including the examples and exercises.
+The registered portion of the draft contains **177 obligations, all mapped
+to 175 compiled declarations**. This denominator covers the registered
+portion. The rest of the companion and the full syllabus still require
+inventory and review. The [axiom results](checks/companion-axioms.txt) cover
+all 175 registered declarations and contain only approved foundations.
+The focused Verso, HTML reader, PDF and EPUB contain all the complete
+listings. Verso also resolves 110 companion links and includes nine SVGs
+that match the editable sources byte-for-byte. The existing public PDF is
+17 pages. The [main deployment](https://github.com/AItoBit/math-books/actions/runs/53320419917)
+passed for the recorded main SHA.
+
+### Reproduce this checkpoint
+
+~~~sh
+draft=library/04-undergraduate/analysis/N1/draft
+edition=curriculum/04-undergraduate/N1-calculus-companion
+lake env lean --version
+python3 "$draft/checks/newton_editions.py" --check
+lake build MathBooks.Studies.CalculusProofCompanion:literate verso/verso-literate-html
+node "$draft/checks/quadrature.mjs"
+preview=$(mktemp -d)
+sed '/^landing_page = /d' literate.toml > "$preview/config.toml"
+printf '%s\t%s\t%s\n' MathBooks.Studies.CalculusProofCompanion \
+  "$PWD/.lake/build/literate/MathBooks/Studies/CalculusProofCompanion.json" "$PWD" > "$preview/modules"
+.lake/packages/verso/.lake/build/bin/verso-literate-html \
+  "$preview/html" "$preview/modules" "$preview/config.toml"
+bash "$draft/print/calculus-companion.sh" "$preview/edition"
+pdfinfo "$preview/edition/Calculus.pdf"
+epubcheck "$preview/edition/Calculus.epub"
+python3 "$draft/checks/companion_parity.py" "$preview/edition" \
+  --verso "$preview/html/MathBooks/Studies/CalculusProofCompanion/index.html"
+python3 tools/book_folders.py --check
+python3 tools/test_curriculum.py
+python3 tools/build.py
+~~~
+
+Lean 4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` were
+used for the focused build. EPUBCheck 5.3.0 reported zero errors or
+warnings. PDF pages 13 and 17 were visually reviewed and pages 13–18
+contain internal link annotations. Tectonic still reports a package
+encoding warning and an underfull box in the existing Newton material.
+Clean main and the draft both produced the same 10 stale folder indexes
+and two curriculum test errors. The previous
+[clean workflow replay](https://github.com/AItoBit/math-books/actions/runs/53322954246)
+passed its repository-wide proof and site build with those separate
+catalogue failures. The new checkpoint requires its own integrated replay.
+
+### Author review
+
+| Pass | Evidence or open issue |
+| --- | --- |
+| 1. Mathematical correctness | Checked the period equality, sign in the phase shift, strict slope inequalities, and remainder orientation for both signs of the increment. |
+| 2. Logical architecture | Ordered the elementary-function rules before calibration and the error identity before the bound. |
+| 3. Pedagogy | Used sensor phase, local calibration and approximation tolerance as the three motivating questions. |
+| 4. Proof quality | Checked both directions of rate cancellation and the positive-input use of the logarithm. |
+| 5. Exercises | Checked eight graded exercise statements, two hints each, and reciprocal references. |
+| 6. Solutions | Recomputed the positive and negative step values and derived complementary slopes directly from the two products. |
+| 7. Lean 4 | Replayed the focused build and checked 175 axiom queries. Compared each new statement and its proof method with the registry. |
+| 8. Boundary cases | Checked zero increment separately, the zero trend, and the zero-radius witness for sharpness. |
+| 9. Editorial quality | Reviewed the difference between specifying a period and establishing the least positive period. Checked that rates and values remain distinct. |
+| 10. Visual quality | Checked the printed gap diagram, proof fonts and markers. EPUBCheck passed and the Verso assets match their sources. Full-book visual review remains open. |
+| 11. Bibliography | Rechecked the [Real Analysis section map](https://aitobit.github.io/math-books/read/real-analysis/) for elementary functions and Taylor approximation. The pinned Mathlib sine, exponential and power rules are cited by declaration in the registry or listings. |
+| 12. Publication | Full integrated replay, volume coverage, edition-wide link checks and release remain open. No external review has occurred. |
+
+Author self-evaluation of this block records complete evidence for 9 of
+the 12 review passes. Passes 10–12 retain whole-edition work. A final
+100-point volume score requires the missing evidence and review.
+
+**Resume.** Collect the latest GitHub replay before repeating the
+integrated build. Continue at *Secants and local bounds* and *Controlling a
+change*. Inventory the nonzero secant quotient, interval Lipschitz bound and
+the two worked exercises, then audit the three oriented integration lessons.
+
+Focused inputs and render artifacts (SHA-256):
+
+~~~
+4bf449299c3ba2957bdfa59e41b52f3d6615fe780e4e6ccffe8b69630d6f7cf3  MathBooks/Studies/CalculusNewton.lean
+1a4e38c1034741229508cb8928de4bf6f60961973b2c4d7f5c688ad7ce46e78c  MathBooks/Studies/CalculusQuadrature.lean
+e262696a945350d1078000dd3b055d4efc817e25bcda7d7791dc6bed339b24bf  MathBooks/Studies/CalculusProofCompanion.lean
+02f7252411548c79e2dccef47da8c8b744c32d09f82b84c0a23742e9bd658fb2  curriculum/04-undergraduate/N1-calculus-companion/Calculus.pdf
+833e68c11fbcbc4115a932726f622d84cbd037dca29cd50fe2964dbc1f3e8445  curriculum/04-undergraduate/N1-calculus-companion/Calculus.epub
+a4d8669ea0e5280f67ade14946cc55543bb2e12e80dea4024b05f913f7f156b1  curriculum/04-undergraduate/N1-calculus-companion/index.html
+~~~

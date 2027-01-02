@@ -179,6 +179,124 @@ theorem logistic_zero_flat (x : ℝ) :
   · intro y
     simp
 
+theorem sine_square_period (x : ℝ) :
+    Real.sin (x + Real.pi) ^ 2 = Real.sin x ^ 2 := by
+  rw [Real.sin_add_pi]
+  ring
+
+theorem sine_derivative (x : ℝ) : HasDerivAt (fun t : ℝ => Real.sin t ^ 2)
+    (2 * Real.sin x * Real.cos x) x := by
+  convert (Real.hasDerivAt_sin x).pow 2 using 1
+  norm_num
+
+theorem sine_square_peak_gap (x : ℝ) : 1 - Real.sin x ^ 2 = Real.cos x ^ 2 := by
+  linarith [Real.sin_sq_add_cos_sq x]
+
+theorem sine_square_maximum (x : ℝ) :
+    Real.sin x ^ 2 ≤ Real.sin (Real.pi / 2) ^ 2 := by
+  rw [Real.sin_pi_div_two, one_pow]
+  linarith [sine_square_peak_gap x, sq_nonneg (Real.cos x)]
+
+theorem sine_square_at_zero : HasDerivAt (fun t : ℝ => Real.sin t ^ 2) 0 0 := by
+  simpa only [Real.sin_zero, mul_zero, zero_mul] using sine_derivative 0
+
+theorem sine_square_shifted_complement (x : ℝ) :
+    Real.sin x ^ 2 + Real.sin (x + Real.pi / 2) ^ 2 = 1 := by
+  rw [Real.sin_add_pi_div_two]
+  exact Real.sin_sq_add_cos_sq x
+
+theorem sine_square_shifted_slopes (x : ℝ) :
+    deriv (fun t : ℝ => Real.sin t ^ 2) x +
+      deriv (fun t : ℝ => Real.sin t ^ 2) (x + Real.pi / 2) = 0 := by
+  rw [(sine_derivative x).deriv, (sine_derivative (x + Real.pi / 2)).deriv,
+    Real.sin_add_pi_div_two, Real.cos_add_pi_div_two]
+  ring
+
+theorem exponential_derivative (x : ℝ) :
+    HasDerivAt (fun t : ℝ => Real.exp t + t) (Real.exp x + 1) x :=
+  (Real.hasDerivAt_exp x).add (hasDerivAt_id x)
+
+theorem exponential_linear_slope (b x : ℝ) :
+    HasDerivAt (fun t : ℝ => Real.exp t + b * t) (Real.exp x + b) x := by
+  have trend := (hasDerivAt_id x).const_mul b
+  convert (Real.hasDerivAt_exp x).add trend using 1
+  · funext t
+    rfl
+  · rw [mul_one]
+
+theorem exponential_minus_identity (x : ℝ) :
+    HasDerivAt (fun t : ℝ => Real.exp t - t) (Real.exp x - 1) x :=
+  (Real.hasDerivAt_exp x).sub (hasDerivAt_id x)
+
+theorem exponential_minus_identity_sign (x : ℝ) :
+    (deriv (fun t : ℝ => Real.exp t - t) x < 0 ↔ x < 0) ∧
+    (0 < deriv (fun t : ℝ => Real.exp t - t) x ↔ 0 < x) := by
+  rw [(exponential_minus_identity x).deriv]
+  constructor
+  · rw [sub_neg, ← Real.exp_zero, Real.exp_lt_exp]
+  · rw [sub_pos, ← Real.exp_zero, Real.exp_lt_exp]
+
+theorem exponential_cancel_rate (x b : ℝ) :
+    deriv (fun t : ℝ => Real.exp t + b * t) x = 0 ↔ b = -Real.exp x := by
+  rw [(exponential_linear_slope b x).deriv]
+  constructor <;> intro h <;> linarith
+
+theorem exponential_stationary_at_log (c : ℝ) (hc : 0 < c) :
+    HasDerivAt (fun t : ℝ => Real.exp t + (-c) * t) 0 (Real.log c) := by
+  convert exponential_linear_slope (-c) (Real.log c) using 1
+  rw [Real.exp_log hc, add_neg_cancel]
+
+theorem quadratic_remainder (x h : ℝ) :
+    (x + h) ^ 2 - x ^ 2 - 2 * x * h = h ^ 2 := by ring
+
+theorem quadratic_remainder_over_increment (x h : ℝ) (hh : h ≠ 0) :
+    |(x + h) ^ 2 - x ^ 2 - 2 * x * h| / |h| = |h| := by
+  rw [quadratic_remainder, abs_pow]
+  apply (div_eq_iff (abs_ne_zero.mpr hh)).2
+  ring
+
+theorem quadratic_remainder_budget (x h δ : ℝ) (hh : |h| ≤ δ) :
+    |(x + h) ^ 2 - x ^ 2 - 2 * x * h| ≤ δ ^ 2 := by
+  rw [quadratic_remainder, abs_pow]
+  exact pow_le_pow_left₀ (abs_nonneg h) hh 2
+
+theorem quadratic_remainder_tenth :
+    (3 : ℝ) ^ 2 + 2 * 3 * (1 / 10) = 48 / 5 ∧
+    (3 + (1 : ℝ) / 10) ^ 2 = 961 / 100 ∧
+    (3 + (1 : ℝ) / 10) ^ 2 - (3 ^ 2 + 2 * 3 * (1 / 10)) = 1 / 100 := by
+  norm_num
+
+theorem quadratic_remainder_negative_step :
+    (3 : ℝ) ^ 2 + 2 * 3 * (-(1 / 5)) = 39 / 5 ∧
+    (3 - (1 : ℝ) / 5) ^ 2 = 196 / 25 ∧
+    (3 - (1 : ℝ) / 5) ^ 2 - (3 ^ 2 + 2 * 3 * (-(1 / 5))) = 1 / 25 := by
+  norm_num
+
+theorem quadratic_remainder_sharp_budget (x δ : ℝ) (hδ : 0 ≤ δ) :
+    |δ| ≤ δ ∧ |(x + δ) ^ 2 - x ^ 2 - 2 * x * δ| = δ ^ 2 := by
+  constructor
+  · rw [abs_of_nonneg hδ]
+  · rw [quadratic_remainder, abs_of_nonneg (sq_nonneg δ)]
+
+#print axioms sine_square_period
+#print axioms sine_derivative
+#print axioms sine_square_peak_gap
+#print axioms sine_square_maximum
+#print axioms sine_square_at_zero
+#print axioms sine_square_shifted_complement
+#print axioms sine_square_shifted_slopes
+#print axioms exponential_derivative
+#print axioms exponential_linear_slope
+#print axioms exponential_minus_identity
+#print axioms exponential_minus_identity_sign
+#print axioms exponential_cancel_rate
+#print axioms exponential_stationary_at_log
+#print axioms quadratic_remainder
+#print axioms quadratic_remainder_over_increment
+#print axioms quadratic_remainder_budget
+#print axioms quadratic_remainder_tenth
+#print axioms quadratic_remainder_negative_step
+#print axioms quadratic_remainder_sharp_budget
 #print axioms incrementQuotient
 #print axioms hasDerivAt_iff_increment_limit
 #print axioms square_increment
@@ -218,7 +336,7 @@ noncomputable def incrementQuotient (f : ℝ → ℝ) (x h : ℝ) : ℝ :=
   (f (x + h) - f x) / h
 ```
 
-*Figure SQ.1 — A secant through the two points on a square graph*
+![Figure SQ.1 — A secant through the two points on a square graph](../../library/04-undergraduate/analysis/N1/draft/figures/square-secant.svg)
 
 The figure shows the sign convention for a positive increment.
 
@@ -277,12 +395,12 @@ theorem square_increment_zero_fails :
 
 ## Problems
 
-**N1-SQ-E1 · ★ A point derivative.** Find the derivative at $`x=3`. See Solution E1.
+**N1-SQ-E1 · ★ A point derivative.** Find the derivative at $`x=3`. See [Solution E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1).
 
 - Hint 1. Recall which variable in N1-SQ-04 is the base point.
 - Hint 2. Substitute the base point for $`x` before simplifying.
 
-**N1-SQ-E2 · ★★ Error in a measured slope.** At $`x=3`, prove that the absolute discrepancy between the secant slope at any nonzero $`h` and the derivative is exactly $`|h|`. See Solution E2.
+**N1-SQ-E2 · ★★ Error in a measured slope.** At $`x=3`, prove that the absolute discrepancy between the secant slope at any nonzero $`h` and the derivative is exactly $`|h|`. See [Solution E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2).
 
 - Hint 1. Use the same error expression for positive and negative increments.
 - Hint 2. Substitute the exact quotient into $`|Q_f(3,h)-6|`.
@@ -291,7 +409,7 @@ theorem square_increment_zero_fails :
 
 ### Solution E1
 
-For N1-SQ-E1, N1-SQ-04 gives a derivative of $`2\cdot3`, which equals $`6`. Here $`h` is the increment tending to zero and $`3` is fixed. $`\square`
+For [N1-SQ-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Problems), N1-SQ-04 gives a derivative of $`2\cdot3`, which equals $`6`. Here $`h` is the increment tending to zero and $`3` is fixed. $`\square`
 
 **Lean 4 · N1-SQ-E1**
 
@@ -303,7 +421,7 @@ theorem square_at_three : HasDerivAt (fun t : ℝ => t ^ 2) 6 3 := by
 
 ### Solution E2
 
-For N1-SQ-E2, N1-SQ-03 gives $`Q_f(3,h)=6+h`, so the discrepancy is $`|(6+h)-6|=|h|`. The same equality handles a secant from the left. For an error strictly below a positive tolerance $`\varepsilon`, one can therefore take any increment with $`0<|h|<\varepsilon`. $`\square`
+For [N1-SQ-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Problems), N1-SQ-03 gives $`Q_f(3,h)=6+h`, so the discrepancy is $`|(6+h)-6|=|h|`. The same equality handles a secant from the left. For an error strictly below a positive tolerance $`\varepsilon`, one can therefore take any increment with $`0<|h|<\varepsilon`. $`\square`
 
 **Lean 4 · N1-SQ-E2**
 
@@ -355,12 +473,12 @@ theorem quadratic_increment (a b c x h : ℝ) (hh : h ≠ 0) :
 
 ## Problems
 
-**N1-QP-E1 · ★ Evaluate a derivative.** Find the derivative of $`3t^2-4t+7` at $`t=2`. See Solution E1.
+**N1-QP-E1 · ★ Evaluate a derivative.** Find the derivative of $`3t^2-4t+7` at $`t=2`. See [Solution E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1-1).
 
 - Hint 1. Write down all three coefficients, keeping the sign of the linear one.
 - Hint 2. Evaluate the slope formula in N1-QP-01.
 
-**N1-QP-E2 · ★★★ Cancel sampling error.** Show that the arithmetic mean of the two quotients at increments $`h` and $`-h`, for $`h\ne0`, equals the derivative at $`x` for every quadratic polynomial. See Solution E2.
+**N1-QP-E2 · ★★★ Cancel sampling error.** Show that the arithmetic mean of the two quotients at increments $`h` and $`-h`, for $`h\ne0`, equals the derivative at $`x` for every quadratic polynomial. See [Solution E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2-1).
 
 - Hint 1. Write both slopes using the same base point.
 - Hint 2. Compare the signed error terms in N1-QP-02.
@@ -369,7 +487,7 @@ theorem quadratic_increment (a b c x h : ℝ) (hh : h ≠ 0) :
 
 ### Solution E1
 
-For N1-QP-E1, the coefficients are $`3,-4,7`. The derivative as a function of the base point is $`6x-4`, and its value at $`2` is $`12-4=8`. Lean rewrites addition of $`(-4)t` as subtraction of $`4t` and verifies the value. $`\square`
+For [N1-QP-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Problems-1), the coefficients are $`3,-4,7`. The derivative as a function of the base point is $`6x-4`, and its value at $`2` is $`12-4=8`. Lean rewrites addition of $`(-4)t` as subtraction of $`4t` and verifies the value. $`\square`
 
 **Lean 4 · N1-QP-E1**
 
@@ -385,7 +503,7 @@ theorem quadratic_at_two :
 
 ### Solution E2
 
-For N1-QP-E2, both $`h` and $`-h` are nonzero. The two quotients are $`(2ax+b)+ah` and $`(2ax+b)-ah`. Adding cancels the last terms and leaves $`2(2ax+b)`. Dividing the sum by two gives $`2ax+b`, precisely the derivative in N1-QP-01. This exact cancellation depends on the quadratic expression for $`p`. $`\square`
+For [N1-QP-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Problems-1), both $`h` and $`-h` are nonzero. The two quotients are $`(2ax+b)+ah` and $`(2ax+b)-ah`. Adding cancels the last terms and leaves $`2(2ax+b)`. Dividing the sum by two gives $`2ax+b`, precisely the derivative in N1-QP-01. This exact cancellation depends on the quadratic expression for $`p`. $`\square`
 
 **Lean 4 · N1-QP-E2**
 
@@ -487,17 +605,17 @@ theorem logistic_unique_maximum (r : ℝ) (hr : 0 < r) :
 
 ## Problems
 
-**N1-LG-E1 · ★ A stationary point for every rate.** Compute the derivative at $`x=1/2` for arbitrary real $`r`. See Solution E1.
+**N1-LG-E1 · ★ A stationary point for every rate.** Compute the derivative at $`x=1/2` for arbitrary real $`r`. See [Solution E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1-2).
 
 - Hint 1. Use the derivative in N1-LG-02.
 - Hint 2. Evaluate the expression in parentheses before multiplying by $`r`.
 
-**N1-LG-E2 · ★★★ Reverse the rate.** For $`r<0`, prove that $`r/4` is the minimum over the real line, attained only at $`x=1/2`. See Solution E2.
+**N1-LG-E2 · ★★★ Reverse the rate.** For $`r<0`, prove that $`r/4` is the minimum over the real line, attained only at $`x=1/2`. See [Solution E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2-2).
 
 - Hint 1. Apply N1-LG-05 to the positive rate $`-r`.
 - Hint 2. The new function is the negative of the old one. Negate the bound and trace equality separately.
 
-**N1-LG-E3 · ★ Zero rate.** Find all values of the growth function for $`r=0` and describe the set of maximizing points on $`[0,1]`. See Solution E3.
+**N1-LG-E3 · ★ Zero rate.** Find all values of the growth function for $`r=0` and describe the set of maximizing points on $`[0,1]`. See [Solution E3](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E3).
 
 - Hint 1. Inspect the constant factor of the polynomial.
 - Hint 2. Check whether any value is strictly higher than another.
@@ -506,7 +624,7 @@ theorem logistic_unique_maximum (r : ℝ) (hr : 0 < r) :
 
 ### Solution E1
 
-For N1-LG-E1, substitute $`x=1/2` into $`r(1-2x)`. Twice the base point is 1, so the parenthesis and therefore the derivative are zero. The calculation does not use a sign hypothesis on $`r`. $`\square`
+For [N1-LG-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Problems-2), substitute $`x=1/2` into $`r(1-2x)`. Twice the base point is 1, so the parenthesis and therefore the derivative are zero. The calculation does not use a sign hypothesis on $`r`. $`\square`
 
 **Lean 4 · N1-LG-E1**
 
@@ -519,7 +637,7 @@ theorem logistic_midpoint_derivative (r : ℝ) :
 
 ### Solution E2
 
-For N1-LG-E2, apply N1-LG-05 to $`-r>0` to obtain $`(-r)x(1-x)\le(-r)/4`. Negation reverses the inequality and gives $`r/4\le g(x)`. If equality holds, the negated equality forces $`x=1/2` by the positive-rate equality case. Substituting $`x=1/2` gives equality for the original rate. $`\square`
+For [N1-LG-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Problems-2), apply N1-LG-05 to $`-r>0` to obtain $`(-r)x(1-x)\le(-r)/4`. Negation reverses the inequality and gives $`r/4\le g(x)`. If equality holds, the negated equality forces $`x=1/2` by the positive-rate equality case. Substituting $`x=1/2` gives equality for the original rate. $`\square`
 
 **Lean 4 · N1-LG-E2**
 
@@ -542,7 +660,7 @@ theorem logistic_negative_minimum (r : ℝ) (hr : r < 0) :
 
 ### Solution E3
 
-For N1-LG-E3, $`g(x)=0\cdot x(1-x)=0` at every real $`x`, including all of $`[0,1]`. Thus each point in the physical interval attains the largest value, zero. The pointwise equality checked in Lean applies at every candidate and every comparison point. $`\square`
+For [N1-LG-E3](MathBooks/Studies/CalculusProofCompanion/index.html#Problems-2), $`g(x)=0\cdot x(1-x)=0` at every real $`x`, including all of $`[0,1]`. Thus each point in the physical interval attains the largest value, zero. The pointwise equality checked in Lean applies at every candidate and every comparison point. $`\square`
 
 **Lean 4 · N1-LG-E3**
 
@@ -557,55 +675,446 @@ theorem logistic_zero_flat (x : ℝ) :
 ```
 -/
 
--- Introductory lessons end here.
-
 /-!
 # Squared oscillations
 
-The function $`\sin^2 x` has period $`\pi`. Its derivative can be expressed using both sine and cosine.
+**Prerequisites.** Radian measure, the sine addition law, the identity
+$`\sin^2 x+\cos^2 x=1`, and the derivative of sine. Here $`\sin^2 x` means
+$`(\sin x)^2`. The rate has units of squared signal amplitude per radian.
 
-**Proof.** The chain rule gives $`2\sin x\cos x`. The declaration `sine_derivative` checks the power rule applied to the sine derivative.
+One sensor records a signed displacement and another records its square. A half
+turn reverses the displacement while leaving the second reading unchanged. We
+will find a period of the squared signal, compute its instantaneous slope, and
+use a second sensor displaced by a quarter turn to check the calculation.
 
-**Exercise.** Find the derivative at zero.
+## A half-turn period
 
-**Solution.** Since $`\sin 0=0`, the derivative is zero.
--/
+**Half-turn invariance.** **(N1-SO-01)** For every real $`x`,
+$`\sin^2(x+\pi)=\sin^2 x`. Indeed, the sine addition law with
+$`\cos\pi=-1` and $`\sin\pi=0` gives $`\sin(x+\pi)=-\sin x`.
+Squaring removes the minus sign. Thus $`\pi` is a period. Establishing
+that it is the least positive period would require a separate argument.
 
+**Lean 4 · N1-SO-01**
+
+```
+theorem sine_square_period (x : ℝ) :
+    Real.sin (x + Real.pi) ^ 2 = Real.sin x ^ 2 := by
+  rw [Real.sin_add_pi]
+  ring
+```
+
+## Slopes and the peak
+
+**Derivative.** **(N1-SO-02)** For every real $`x`, the derivative of
+$`t\mapsto\sin^2 t` at $`x` is $`2\sin x\cos x`.
+Use the power rule for the composition: the slope of the square at the
+inner value $`\sin x` is $`2\sin x`, and the slope of the inner function
+is $`\cos x`. Multiplying these two slopes gives the formula.
+
+**Lean 4 · N1-SO-02**
+
+```
 theorem sine_derivative (x : ℝ) : HasDerivAt (fun t : ℝ => Real.sin t ^ 2)
     (2 * Real.sin x * Real.cos x) x := by
   convert (Real.hasDerivAt_sin x).pow 2 using 1
   norm_num
+```
+
+**Exact gap from one.** **(N1-SO-03)** The identity
+$`1-\sin^2 x=\cos^2 x` follows by moving the sine square to the other side of
+the Pythagorean identity.
+
+**Lean 4 · N1-SO-03**
+
+```
+theorem sine_square_peak_gap (x : ℝ) : 1 - Real.sin x ^ 2 = Real.cos x ^ 2 := by
+  linarith [Real.sin_sq_add_cos_sq x]
+```
+
+**Worked example.** **(N1-SO-04)** The largest reading is attained at
+$`x=\pi/2`. The exact gap from one is a square, so the reading is at most
+one everywhere. At $`\pi/2` the sine equals one, so equality is attained.
+This proof establishes a global maximum directly from a value identity.
+
+**Lean 4 · N1-SO-04**
+
+```
+theorem sine_square_maximum (x : ℝ) :
+    Real.sin x ^ 2 ≤ Real.sin (Real.pi / 2) ^ 2 := by
+  rw [Real.sin_pi_div_two, one_pow]
+  linarith [sine_square_peak_gap x, sq_nonneg (Real.cos x)]
+```
+
+## Exercises
+
+### E1 · ★ A zero reading and its slope
+
+Compute the slope at zero. [Solution](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1-3)
+
+**Hint 1.** Start with the derivative formula at an arbitrary point.
+
+**Hint 2.** Substitute $`\sin 0=0` before multiplying.
+
+### E2 · ★★ Two phase-shifted readings
+
+Show that $`\sin^2 x+\sin^2(x+\pi/2)=1` for all real $`x`.
+[Solution](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2-3)
+
+**Hint 1.** Use the sine addition law with a shift of $`\pi/2`.
+
+**Hint 2.** Replace the second sine by $`\cos x` before squaring.
+
+### E3 · ★★★ Two phase-shifted slopes
+
+Prove that the slopes of the squared signal at $`x` and $`x+\pi/2`
+sum to zero. Use the individual slope formulas. [Solution](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E3-1)
+
+**Hint 1.** Evaluate the same derivative formula at both angles.
+
+**Hint 2.** The shifted sine is $`\cos x` and the shifted cosine is
+$`-\sin x`. Track the sign in the second product.
+
+## Solutions
+
+### Solution E1
+
+The slope is $`2\sin 0\cos 0=2\cdot0\cdot\cos 0=0`. Only the sine
+value is needed. [Exercise](MathBooks/Studies/CalculusProofCompanion/index.html#E1-___-___-A-zero-reading-and-its-slope)
+
+**Lean 4 · N1-SO-E1**
+
+```
+theorem sine_square_at_zero : HasDerivAt (fun t : ℝ => Real.sin t ^ 2) 0 0 := by
+  simpa only [Real.sin_zero, mul_zero, zero_mul] using sine_derivative 0
+```
+
+### Solution E2
+
+The sine addition law, with sine of the shift equal to one and cosine
+of the shift equal to zero, gives $`\sin(x+\pi/2)=\cos x`.
+The sum of squared readings therefore equals $`\sin^2 x+\cos^2 x=1`.
+[Exercise](MathBooks/Studies/CalculusProofCompanion/index.html#E2-___-______-Two-phase-shifted-readings)
+
+**Lean 4 · N1-SO-E2**
+
+```
+theorem sine_square_shifted_complement (x : ℝ) :
+    Real.sin x ^ 2 + Real.sin (x + Real.pi / 2) ^ 2 = 1 := by
+  rw [Real.sin_add_pi_div_two]
+  exact Real.sin_sq_add_cos_sq x
+```
+
+### Solution E3
+
+At the original phase the slope is $`2\sin x\cos x`. At the shifted
+phase it is $`2\cos x(-\sin x)`, by the sine and cosine addition laws.
+Adding the two products cancels them by commutativity of multiplication.
+The cancellation holds even when either factor vanishes.
+[Exercise](MathBooks/Studies/CalculusProofCompanion/index.html#E3-___-_________-Two-phase-shifted-slopes)
+
+**Lean 4 · N1-SO-E3**
+
+```
+theorem sine_square_shifted_slopes (x : ℝ) :
+    deriv (fun t : ℝ => Real.sin t ^ 2) x +
+      deriv (fun t : ℝ => Real.sin t ^ 2) (x + Real.pi / 2) = 0 := by
+  rw [(sine_derivative x).deriv, (sine_derivative (x + Real.pi / 2)).deriv,
+    Real.sin_add_pi_div_two, Real.cos_add_pi_div_two]
+  ring
+```
+-/
 
 /-!
 # Exponential and linear growth
 
-Adding a linear trend to the exponential changes its derivative by a constant. For $`f(x)=e^x+x`, the derivative is $`e^x+1`.
+**Prerequisites.** Addition, subtraction and scalar multiplication of
+derivatives, strict monotonicity of the real exponential, and the identity
+$`e^{\log c}=c` for $`c>0`. The natural logarithm is the inverse of
+the exponential on positive inputs.
 
-**Proof.** The exponential is its own derivative and the identity has derivative one. Add the two derivatives. The formal result is `exponential_derivative`.
+A recording circuit adds a linear correction $`bt` to a unit exponential
+signal $`e^t`. How should we choose the rate $`b` to flatten the corrected
+signal at a calibration time $`x`? We first determine the slope and then solve
+the inverse problem. Throughout, a stationary point means one with derivative
+zero.
 
-**Exercise.** Differentiate $`e^x-x`.
+## Adding a constant rate
 
-**Solution.** Subtract the derivative of the identity to obtain $`e^x-1`.
--/
+**Unit trend.** **(N1-EG-01)** The function $`t\mapsto e^t+t` has slope
+$`e^x+1` at $`x`. The exponential term has slope $`e^x` and the identity
+term has slope one. Add these slopes using the sum rule.
 
+**Lean 4 · N1-EG-01**
+
+```
 theorem exponential_derivative (x : ℝ) :
     HasDerivAt (fun t : ℝ => Real.exp t + t) (Real.exp x + 1) x :=
   (Real.hasDerivAt_exp x).add (hasDerivAt_id x)
+```
+
+**Variable trend coefficient.** **(N1-EG-02)** For any real $`b`,
+$`t\mapsto e^t+bt` has slope $`e^x+b` at $`x`.
+The constant-multiple rule changes the identity's slope to $`b\cdot1=b`.
+Apply the sum rule to this term and the exponential. The formula includes
+$`b=0` and negative values of $`b`.
+
+**Lean 4 · N1-EG-02**
+
+```
+theorem exponential_linear_slope (b x : ℝ) :
+    HasDerivAt (fun t : ℝ => Real.exp t + b * t) (Real.exp x + b) x := by
+  have trend := (hasDerivAt_id x).const_mul b
+  convert (Real.hasDerivAt_exp x).add trend using 1
+  · funext t
+    rfl
+  · rw [mul_one]
+```
+
+## Designing the correction
+
+**Unique rate at a specified time.** **(N1-EG-03)** A correction of the form
+$`bt` makes the slope at $`x` zero exactly when $`b=-e^x`.
+If the slope $`e^x+b` vanishes, subtract $`e^x` from both sides to get
+the required coefficient. Conversely, substituting that coefficient cancels
+the two slope terms. This is a local design condition at the chosen time.
+The two terms can have nonzero values even when their slopes cancel.
+
+**Lean 4 · N1-EG-03**
+
+```
+theorem exponential_cancel_rate (x b : ℝ) :
+    deriv (fun t : ℝ => Real.exp t + b * t) x = 0 ↔ b = -Real.exp x := by
+  rw [(exponential_linear_slope b x).deriv]
+  constructor <;> intro h <;> linarith
+```
+
+## Exercises
+
+### E1 · ★ Subtract the time
+
+Find the slope of $`t\mapsto e^t-t` at an arbitrary $`x`.
+[Solution](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1-4)
+
+**Hint 1.** Separate the exponential from the identity.
+
+**Hint 2.** Apply the subtraction rule with the identity's slope equal to one.
+
+### E2 · ★★ Sign of the residual slope
+
+For the function in E1, prove that the slope is negative exactly when
+$`x<0`, and positive exactly when $`x>0`. [Solution](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2-4)
+
+**Hint 1.** Compare $`e^x` with one.
+
+**Hint 2.** Express one as $`e^0` and use strict monotonicity in both directions.
+
+### E3 · ★★ Find the calibration time
+
+Let $`c>0`. For a specified correction $`-ct`, certify that the slope
+of $`e^t-ct` is zero at $`\log c`. [Solution](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E3-2)
+
+**Hint 1.** Use the arbitrary-coefficient formula with $`b=-c`.
+
+**Hint 2.** The positivity hypothesis permits cancellation through
+$`\exp(\log c)=c`.
+
+## Solutions
+
+### Solution E1
+
+The exponential and identity have slopes $`e^x` and one, respectively.
+The difference rule yields $`e^x-1`. [Exercise](MathBooks/Studies/CalculusProofCompanion/index.html#E1-___-___-Subtract-the-time)
+
+**Lean 4 · N1-EG-E1**
+
+```
+theorem exponential_minus_identity (x : ℝ) :
+    HasDerivAt (fun t : ℝ => Real.exp t - t) (Real.exp x - 1) x :=
+  (Real.hasDerivAt_exp x).sub (hasDerivAt_id x)
+```
+
+### Solution E2
+
+By E1, the slope is negative exactly when $`e^x<1=e^0`, which by
+strict monotonicity holds exactly when $`x<0`. It is positive exactly
+when $`e^0<e^x`, which holds exactly when $`0<x`. The inequalities
+are strict, so neither includes the equality case.
+[Exercise](MathBooks/Studies/CalculusProofCompanion/index.html#E2-___-______-Sign-of-the-residual-slope)
+
+**Lean 4 · N1-EG-E2**
+
+```
+theorem exponential_minus_identity_sign (x : ℝ) :
+    (deriv (fun t : ℝ => Real.exp t - t) x < 0 ↔ x < 0) ∧
+    (0 < deriv (fun t : ℝ => Real.exp t - t) x ↔ 0 < x) := by
+  rw [(exponential_minus_identity x).deriv]
+  constructor
+  · rw [sub_neg, ← Real.exp_zero, Real.exp_lt_exp]
+  · rw [sub_pos, ← Real.exp_zero, Real.exp_lt_exp]
+```
+
+### Solution E3
+
+The function is written in the formula as $`e^t+(-c)t`. At
+$`x=\log c`, its slope is $`e^{\log c}+(-c)=c-c=0`.
+Positivity of $`c` enters precisely when replacing the exponential of
+the logarithm by $`c`. [Exercise](MathBooks/Studies/CalculusProofCompanion/index.html#E3-___-______-Find-the-calibration-time)
+
+**Lean 4 · N1-EG-E3**
+
+```
+theorem exponential_stationary_at_log (c : ℝ) (hc : 0 < c) :
+    HasDerivAt (fun t : ℝ => Real.exp t + (-c) * t) 0 (Real.log c) := by
+  convert exponential_linear_slope (-c) (Real.log c) using 1
+  rw [Real.exp_log hc, add_neg_cancel]
+```
+-/
 
 /-!
 # Exact remainder
 
-The first-order approximation to a square is $`x^2+2xh`. The error is exactly $`h^2`.
+**Prerequisites.** The derivative of the square, expansion of a binomial,
+and the order rules for absolute values and squares of nonnegative reals.
 
-**Proof.** Expand the square and cancel the constant and linear terms. This identity is checked by `quadratic_remainder`. Dividing the error by $`|h|` shows why it is negligible relative to the increment.
+A tangent-line estimate saves an evaluation of the square. A certified
+estimate also tells us how far the tangent value can lie from the true value.
+We will calculate that distance exactly, then turn a bound on the input
+increment into a bound on the output error. This gives a model for using a
+first-order approximation with a stated tolerance.
 
-**Exercise.** Approximate $`(3+0.1)^2` using the linear term.
+## Isolating the tangent error
 
-**Solution.** The approximation is $`9+0.6=9.6`. The exact value is $`9.61`, leaving error $`0.01`.
+At base point $`x`, the first-order prediction for the value at $`x+h`
+is the base value $`x^2` plus the slope $`2x` times the signed increment
+$`h`. The remainder is the true value minus that prediction.
+
+**Exact remainder.** **(N1-ER-01)** For all real $`x,h`,
+$`(x+h)^2-x^2-2xh=h^2`. Expand the first square into
+$`x^2+2xh+h^2` and cancel the base term and linear term. In particular,
+on either side of the base point the prediction lies at or below the true
+value, because the remainder is a square. At $`h=0` the two values coincide.
+
+**Lean 4 · N1-ER-01**
+
+```
+theorem quadratic_remainder (x h : ℝ) :
+    (x + h) ^ 2 - x ^ 2 - 2 * x * h = h ^ 2 := by ring
+```
+
+**Error per unit increment.** **(N1-ER-02)** For $`h\ne0`, the absolute
+remainder divided by $`|h|` is exactly $`|h|`. By the remainder identity
+the numerator is $`|h^2|=|h|^2`. Divide by the nonzero factor $`|h|`,
+leaving one copy. This equality isolates the quantity to control when choosing a small increment.
+
+**Lean 4 · N1-ER-02**
+
+```
+theorem quadratic_remainder_over_increment (x h : ℝ) (hh : h ≠ 0) :
+    |(x + h) ^ 2 - x ^ 2 - 2 * x * h| / |h| = |h| := by
+  rw [quadratic_remainder, abs_pow]
+  apply (div_eq_iff (abs_ne_zero.mpr hh)).2
+  ring
+```
+
+**Uniform absolute budget.** **(N1-ER-03)** If $`|h|\le\delta`, then the
+absolute remainder is at most $`\delta^2`. Indeed, the assumption sandwiches
+$`|h|` between zero and $`\delta`, so squaring preserves the inequality.
+The absolute remainder is exactly $`|h|^2`, giving the bound independently
+of the base point.
+
+**Lean 4 · N1-ER-03**
+
+```
+theorem quadratic_remainder_budget (x h δ : ℝ) (hh : |h| ≤ δ) :
+    |(x + h) ^ 2 - x ^ 2 - 2 * x * h| ≤ δ ^ 2 := by
+  rw [quadratic_remainder, abs_pow]
+  exact pow_le_pow_left₀ (abs_nonneg h) hh 2
+```
+
+## A numerical estimate
+
+**Worked example.** **(N1-ER-04)** At $`x=3`, use the tangent to approximate
+$`(3+1/10)^2`. The estimate is $`9+6/10=48/5=9.6`.
+The remainder is $`(1/10)^2=1/100`. Adding it gives the exact
+value $`961/100=9.61`. Subtraction gives the same error with positive
+sign.
+
+**Lean 4 · N1-ER-04**
+
+```
+theorem quadratic_remainder_tenth :
+    (3 : ℝ) ^ 2 + 2 * 3 * (1 / 10) = 48 / 5 ∧
+    (3 + (1 : ℝ) / 10) ^ 2 = 961 / 100 ∧
+    (3 + (1 : ℝ) / 10) ^ 2 - (3 ^ 2 + 2 * 3 * (1 / 10)) = 1 / 100 := by
+  norm_num
+```
+
+![Figure 1. The square and its tangent at three](../../library/04-undergraduate/analysis/N1/draft/figures/quadratic-remainder.svg)
+
+The figure shows the vertical gap at a separate sample with increment one.
+
+## Exercises
+
+### E1 · ★ Reverse the increment
+
+At the same base point $`x=3`, take $`h=-1/5`. Calculate the prediction,
+the true value and the signed remainder. [Solution](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1-5)
+
+**Hint 1.** Multiply the slope by the signed increment.
+
+**Hint 2.** Add $`h^2` to the prediction to recover the true value.
+
+### E2 · ★★ Can the budget be improved?
+
+For an arbitrary base point and a radius $`\delta\ge 0`, exhibit an
+increment with $`|h|\le\delta` whose absolute remainder equals $`\delta^2`.
+[Solution](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2-5)
+
+**Hint 1.** Look at the endpoints of the allowed increment interval.
+
+**Hint 2.** Take $`h=\delta` and use nonnegativity before taking its absolute value.
+
+## Solutions
+
+### Solution E1
+
+The tangent prediction is $`9+6(-1/5)=39/5=195/25`.
+The exact remainder is $`(-1/5)^2=1/25`. Adding gives the true
+value $`196/25`, also obtained by squaring $`14/5`.
+The prediction moved down from the base value, and the true value
+still lies above the prediction. [Exercise](MathBooks/Studies/CalculusProofCompanion/index.html#E1-___-___-Reverse-the-increment)
+
+**Lean 4 · N1-ER-E1**
+
+```
+theorem quadratic_remainder_negative_step :
+    (3 : ℝ) ^ 2 + 2 * 3 * (-(1 / 5)) = 39 / 5 ∧
+    (3 - (1 : ℝ) / 5) ^ 2 = 196 / 25 ∧
+    (3 - (1 : ℝ) / 5) ^ 2 - (3 ^ 2 + 2 * 3 * (-(1 / 5))) = 1 / 25 := by
+  norm_num
+```
+
+### Solution E2
+
+Choose $`h=\delta`. Since $`\delta\ge0`, we have $`|h|=\delta`,
+so this increment is admissible, including when $`\delta=0`.
+The remainder identity gives $`\delta^2`, already nonnegative, so its
+absolute value is $`\delta^2`. Every smaller bound therefore fails
+at this increment. [Exercise](MathBooks/Studies/CalculusProofCompanion/index.html#E2-___-______-Can-the-budget-be-improved___)
+
+**Lean 4 · N1-ER-E2**
+
+```
+theorem quadratic_remainder_sharp_budget (x δ : ℝ) (hδ : 0 ≤ δ) :
+    |δ| ≤ δ ∧ |(x + δ) ^ 2 - x ^ 2 - 2 * x * δ| = δ ^ 2 := by
+  constructor
+  · rw [abs_of_nonneg hδ]
+  · rw [quadratic_remainder, abs_of_nonneg (sq_nonneg δ)]
+```
 -/
 
-theorem quadratic_remainder (x h : ℝ) :
-    (x+h)^2-x^2-2*x*h = h^2 := by ring
+-- Introductory lessons end here.
 
 /-!
 # Secants and local bounds
@@ -695,7 +1204,7 @@ theorem interval_integral_reverse (a b : ℝ) (f : ℝ → ℝ) :
 /-!
 # Formal scope
 
-The first three lessons and the Newton and quadrature chapters link registered arguments and solutions to their checked Lean declarations. The other introductory examples have selected Lean proofs. The repository pins Lean and Mathlib versions. Each proof is checked with those versions. A full treatment of convergence, the mean value theorem, Taylor expansions and the fundamental theorem of calculus requires further chapters and formal statements.
+The first six lessons and the Newton and quadrature chapters link registered arguments and solutions to their checked Lean declarations. The other introductory examples have selected Lean proofs. The repository pins Lean and Mathlib versions. Each proof is checked with those versions. A full treatment of convergence, the mean value theorem, Taylor expansions and the fundamental theorem of calculus requires further chapters and formal statements.
 
 **Reference.** Duc-Tam Nguyen, *Math 3.0, Volume N1: Calculus*, version 0.1.90, 2026, CC BY-NC-SA 4.0.
 -/
@@ -818,7 +1327,7 @@ theorem step_above_root (r x : ℝ) (hx : 0 < x) :
   exact div_nonneg (sq_nonneg _) (mul_nonneg (by norm_num) hx.le)
 ```
 
-**N1-NT-10 · The upper error at least halves.** If $`x\ge r>0`, set $`e=x-r`. Then $`0\le e\le x`, hence $`e^2\le xe` by multiplication by $`e`. Dividing by $`2x>0` gives $`N_{r^2}(x)-r\le e/2`. This estimate uses the unknown root. The next lesson derives an analogous bound from two endpoints that the reader can compute.
+**N1-NT-10 · The upper error at least halves.** If $`x\ge r>0`, set $`e=x-r`. Then $`0\le e\le x`, hence $`e^2\le xe` by multiplication by $`e`. Dividing by $`2x>0` gives $`N_{r^2}(x)-r\le e/2`. This estimate uses the unknown root. The [next lesson](MathBooks/Studies/CalculusProofCompanion/index.html#Guaranteed-accuracy-from-two-Newton-endpoints) derives an analogous bound from two endpoints that the reader can compute.
 
 **Lean 4 · N1-NT-10**
 
@@ -843,12 +1352,12 @@ theorem negative_fixed_point : step 4 (-2) = -2 := by
 
 ## Problems
 
-**N1-NT-E1 · ★ Fixed point.** With $`r>0`, show that a step leaves the positive root of target $`r^2` fixed. See Solution E1.
+**N1-NT-E1 · ★ Fixed point.** With $`r>0`, show that a step leaves the positive root of target $`r^2` fixed. See [Solution E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1-6).
 
 - Hint 1. Use the error formula at $`x=r`.
 - Hint 2. Evaluate the square in the numerator.
 
-**N1-NT-E2 · ★★ Two steps for $`\sqrt{2}`.** Starting at $`3/2`, compute two steps and prove the second is an upper estimate less than $`1/1000` above the positive root. See Solution E2.
+**N1-NT-E2 · ★★ Two steps for $`\sqrt{2}`.** Starting at $`3/2`, compute two steps and prove the second is an upper estimate less than $`1/1000` above the positive root. See [Solution E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2-6).
 
 - Hint 1. The first average combines $`3/2` and $`4/3`.
 - Hint 2. After the second step, compute the difference of the squares and factor it.
@@ -857,7 +1366,7 @@ theorem negative_fixed_point : step 4 (-2) = -2 := by
 
 ### Solution E1
 
-For N1-NT-E1, the error identity gives $`N_{r^2}(r)-r=0/(2r)=0`. The denominator is positive because $`r>0`. Thus $`N_{r^2}(r)=r`.
+For [N1-NT-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Problems-3), the error identity gives $`N_{r^2}(r)-r=0/(2r)=0`. The denominator is positive because $`r>0`. Thus $`N_{r^2}(r)=r`.
 
 **Lean 4 · N1-NT-E1**
 
@@ -870,7 +1379,7 @@ theorem positive_fixed_point (r : ℝ) (hr : 0 < r) : step (r ^ 2) r = r := by
 
 ### Solution E2
 
-For N1-NT-E2, the first step is the average of $`3/2` and $`4/3`, giving $`17/12`. The second step is the average of $`17/12` and $`24/17`. Their sum has numerator $`17^2+2\cdot12^2=577` over $`12\cdot17=204`, so the average is $`y=577/408`. These are the intermediate and final values registered in the formal solution.
+For [N1-NT-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Problems-3), the first step is the average of $`3/2` and $`4/3`, giving $`17/12`. The second step is the average of $`17/12` and $`24/17`. Their sum has numerator $`17^2+2\cdot12^2=577` over $`12\cdot17=204`, so the average is $`y=577/408`. These are the intermediate and final values registered in the formal solution.
 
 For $`r>0` with $`r^2=2`, we have $`y^2-r^2=(577^2-2\cdot408^2)/408^2=1/166464>0`. Write the left side as $`(y-r)(y+r)`. Because $`y>1` and $`r>0`, the sum $`y+r` is greater than one. Dividing by it gives $`0<y-r<1/166464<1/1000`, as required.
 
@@ -912,7 +1421,7 @@ theorem two_steps_certificate (r : ℝ) (hr : 0 < r) (hs : r ^ 2 = 2) :
 /-!
 # Guaranteed accuracy from two Newton endpoints
 
-How can a calculator prove it is finished when it does not know the root it is approximating? In the previous lesson we measured a Newton step against the unknown root. Here both endpoints can be computed without knowing it. The distance between them gives an error certificate.
+How can a calculator prove it is finished when it does not know the root it is approximating? In the [previous lesson](MathBooks/Studies/CalculusProofCompanion/index.html#A-tangent-step-with-an-exact-error) we measured a Newton step against the unknown root. Here both endpoints can be computed without knowing it. The distance between them gives an error certificate.
 
 **Prerequisites.** Positive division, the tangent-step identity from the previous lesson, and induction on the natural numbers. Fix a positive target $`a` and its positive square root $`r`, so $`r^2=a`. An *upper estimate* $`u` satisfies $`u\ge r`; in particular $`u>0`. In the algorithm $`r` occurs only in the proof. The input supplies $`a` and a positive starting value.
 
@@ -991,7 +1500,7 @@ theorem bracket_step (r u : ℝ) (hr : 0 < r) (hru : r ≤ u) :
     (lt_of_lt_of_le hr hrv) hvu, lower_le_root r _ hr hrv, hrv, hvu⟩
 ```
 
-*Schematic order on a line from left to right: the old lower endpoint, the new lower endpoint, the root, the new upper endpoint, and the old upper endpoint.*
+![Schematic order on a line from left to right: the old lower endpoint, the new lower endpoint, the root, the new upper endpoint, and the old upper endpoint.](../../library/04-undergraduate/analysis/N1/draft/figures/newton-enclosures.svg)
 
 **Figure N1-NE-F1.** The new interval lies inside the old one. The diagram encodes order, and its horizontal spacing has no numerical meaning.
 
@@ -1112,17 +1621,17 @@ theorem seven_first_bracket (r : ℝ) (hr : 0 < r) (hs : r ^ 2 = 7) :
 
 ### Problems
 
-**N1-NE-E1 · ★ Exact input.** Suppose the first upper endpoint equals $`r`. Find both endpoints after one step. See Solution E1.
+**N1-NE-E1 · ★ Exact input.** Suppose the first upper endpoint equals $`r`. Find both endpoints after one step. See [Solution E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1-7).
 
 - Hint 1. Substitute $`u=r` into the reciprocal endpoint.
 - Hint 2. Use $`r>0` to cancel a factor of $`r`, then use the fixed-point result.
 
-**N1-NE-E2 · ★★ Start below the root.** Assume $`0<x<r`. Prove that $`N_a(x)>r`. See Solution E2.
+**N1-NE-E2 · ★★ Start below the root.** Assume $`0<x<r`. Prove that $`N_a(x)>r`. See [Solution E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2-7).
 
 - Hint 1. Use the exact error identity from the previous lesson.
 - Hint 2. The numerator is a square of a nonzero number. Check the denominator separately.
 
-**N1-NE-E3 · ★★★ Choose an output for $`\sqrt7`.** Continue the worked example for one step. Give a rational midpoint with absolute error strictly less than $`1/10000`, using no decimal approximations to the root. See Solution E3.
+**N1-NE-E3 · ★★★ Choose an output for $`\sqrt7`.** Continue the worked example for one step. Give a rational midpoint with absolute error strictly less than $`1/10000`, using no decimal approximations to the root. See [Solution E3](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E3-3).
 
 - Hint 1. Average $`8/3` and $`21/8` first, then divide $`7` by the resulting upper endpoint.
 - Hint 2. Use a common denominator for the width. Compare half that width with $`1/10000` by cross-multiplication.
@@ -1131,7 +1640,7 @@ theorem seven_first_bracket (r : ℝ) (hr : 0 < r) (hs : r ^ 2 = 7) :
 
 #### Solution E1
 
-For N1-NE-E1, $`L_a(r)=r^2/r=r` because $`r>0`. The fixed-point property gives $`N_a(r)=r`; hence the newly paired lower endpoint is again $`L_a(r)=r`. Both endpoints coincide. This is the zero-width boundary case.
+For [N1-NE-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Problems-4), $`L_a(r)=r^2/r=r` because $`r>0`. The fixed-point property gives $`N_a(r)=r`; hence the newly paired lower endpoint is again $`L_a(r)=r`. Both endpoints coincide. This is the zero-width boundary case.
 
 **Lean 4 · N1-NE-E1**
 
@@ -1145,7 +1654,7 @@ theorem bracket_at_root (r : ℝ) (hr : 0 < r) :
 
 #### Solution E2
 
-For N1-NE-E2, $`x-r<0`, so its square is strictly positive. The denominator $`2x` is strictly positive because $`x>0`. The exact identity gives $`N_a(x)-r=(x-r)^2/(2x)>0`. Thus the first step from a positive underestimate produces a strict upper estimate and supplies a valid starting point for the interval construction.
+For [N1-NE-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Problems-4), $`x-r<0`, so its square is strictly positive. The denominator $`2x` is strictly positive because $`x>0`. The exact identity gives $`N_a(x)-r=(x-r)^2/(2x)>0`. Thus the first step from a positive underestimate produces a strict upper estimate and supplies a valid starting point for the interval construction.
 
 **Lean 4 · N1-NE-E2**
 
@@ -1166,7 +1675,7 @@ theorem first_step_from_below (r x : ℝ) (hx : 0 < x)
 
 #### Solution E3
 
-For N1-NE-E3, the next upper endpoint is $`(8/3+21/8)/2=127/48`, and its reciprocal lower endpoint is $`7/(127/48)=336/127`. The nested interval theorem encloses $`r` between them. The width is
+For [N1-NE-E3](MathBooks/Studies/CalculusProofCompanion/index.html#Problems-4), the next upper endpoint is $`(8/3+21/8)/2=127/48`, and its reciprocal lower endpoint is $`7/(127/48)=336/127`. The nested interval theorem encloses $`r` between them. The width is
 $$`\frac{127}{48}-\frac{336}{127} =\frac{127^2-48\cdot336}{48\cdot127} =\frac{1}{6096}.`
 Return $`m=(336/127+127/48)/2`. Its error is at most $`1/12192<1/10000` by the midpoint certificate. The strict comparison follows by cross-multiplying the positive denominators. A comparison of consecutive upper iterates alone would omit the step that turns the numbers into a bound on the unknown root.
 
@@ -1195,7 +1704,7 @@ theorem seven_two_step_stop (r : ℝ) (hr : 0 < r) (hs : r ^ 2 = 7) :
 
 A bracket of width $`10^{-3}` is narrow on a metre scale and wide on a micrometre scale. This lesson develops two ways to decide what an interval means for an answer. One predicts the width of the **next** interval from the current computations. The other turns the width of the **current** interval into an error bound measured as a fraction of the root.
 
-**Prerequisites and objectives.** Use the tangent update and bracket construction. Given a positive target $`a=r^2`, a positive root $`r`, and an upper estimate $`u\ge r`, set $`l=L_a(u)=a/u` and $`v=N_a(u)=(u+l)/2`. The new lower endpoint is $`l'=L_a(v)`. By N1-NE-05, $`l\le l'\le r\le v\le u`. The endpoints in Figure N1-NE-F1 of the previous lesson have this order. The goals are to derive the next width from the arithmetic mean, choose an error tolerance relative to $`r`, and verify that the tolerance test is independent of the unit of measurement.
+**Prerequisites and objectives.** Use the [tangent update](MathBooks/Studies/CalculusProofCompanion/index.html#A-tangent-step-with-an-exact-error) and [bracket construction](MathBooks/Studies/CalculusProofCompanion/index.html#Guaranteed-accuracy-from-two-Newton-endpoints). Given a positive target $`a=r^2`, a positive root $`r`, and an upper estimate $`u\ge r`, set $`l=L_a(u)=a/u` and $`v=N_a(u)=(u+l)/2`. The new lower endpoint is $`l'=L_a(v)`. By N1-NE-05, $`l\le l'\le r\le v\le u`. The endpoints in Figure N1-NE-F1 of the previous lesson have this order. The goals are to derive the next width from the arithmetic mean, choose an error tolerance relative to $`r`, and verify that the tolerance test is independent of the unit of measurement.
 
 ## The width contracts quadratically
 
@@ -1323,17 +1832,17 @@ theorem absolute_width_relative_counterexample :
 
 ## Problems
 
-**N1-NC-E1 · ★ Collapsed interval.** For $`l=r=u>0`, calculate the relative error of the midpoint. This checks the case of zero width. See Solution E1.
+**N1-NC-E1 · ★ Collapsed interval.** For $`l=r=u>0`, calculate the relative error of the midpoint. This checks the case of zero width. See [Solution E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1-8).
 
 - Hint 1. Substitute $`r` for both endpoints in the midpoint.
 - Hint 2. Keep the positive denominator when dividing the final error.
 
-**N1-NC-E2 · ★★ Change units.** Let $`c>0` and $`l>0`. Prove that the certificate $`(u-l)/(2l)` is unchanged when the endpoints are replaced by $`cl,cu`. See Solution E2.
+**N1-NC-E2 · ★★ Change units.** Let $`c>0` and $`l>0`. Prove that the certificate $`(u-l)/(2l)` is unchanged when the endpoints are replaced by $`cl,cu`. See [Solution E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2-8).
 
 - Hint 1. Factor the common scale out of the new width.
 - Hint 2. Justify cancellation by checking $`c\ne0` and $`l\ne0`.
 
-**N1-NC-E3 · ★★★ Certify a fraction of the target length.** Use the two-step bracket from N1-NE-E3 to show that its midpoint has relative error below $`1/30000` for $`\sqrt7`. See Solution E3.
+**N1-NC-E3 · ★★★ Certify a fraction of the target length.** Use the two-step bracket from N1-NE-E3 to show that its midpoint has relative error below $`1/30000` for $`\sqrt7`. See [Solution E3](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E3-4).
 
 - Hint 1. The exact lower endpoint $`336/127` is positive, which is needed for N1-NC-04.
 - Hint 2. Divide the previously computed width $`1/6096` by twice that lower endpoint. Cancel the common factor $`127` before comparing fractions.
@@ -1342,7 +1851,7 @@ theorem absolute_width_relative_counterexample :
 
 ### Solution E1
 
-For N1-NC-E1, the midpoint is $`(r+r)/2=r`. The relative error is $`|r-r|/r=0/r=0`. No limiting argument is needed.
+For [N1-NC-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Problems-5), the midpoint is $`(r+r)/2=r`. The relative error is $`|r-r|/r=0/r=0`. No limiting argument is needed.
 
 **Lean 4 · N1-NC-E1**
 
@@ -1355,7 +1864,7 @@ theorem zero_width_relative_error (r : ℝ) (_hr : 0 < r) :
 
 ### Solution E2
 
-For N1-NC-E2, the new numerator is $`cu-cl=c(u-l)` and the new denominator is $`2cl=c(2l)`. Both $`c` and $`2l` are nonzero. After cancellation the ratio is exactly $`(u-l)/(2l)`. The numerical certificate therefore compares lengths in the same units even if the endpoints themselves change.
+For [N1-NC-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Problems-5), the new numerator is $`cu-cl=c(u-l)` and the new denominator is $`2cl=c(2l)`. Both $`c` and $`2l` are nonzero. After cancellation the ratio is exactly $`(u-l)/(2l)`. The numerical certificate therefore compares lengths in the same units even if the endpoints themselves change.
 
 **Lean 4 · N1-NC-E2**
 
@@ -1367,7 +1876,7 @@ theorem relative_budget_scale (c l u : ℝ) (hc : 0 < c) (hl : 0 < l) :
 
 ### Solution E3
 
-For N1-NC-E3, start with N1-NE-12 and apply the nesting theorem once. The endpoint calculations in N1-NE-E3 give $`l=336/127` and $`u=127/48`, with $`u-l=1/6096`. The ordered bracket and $`l>0` justify the application of N1-NC-04. Its bound is
+For [N1-NC-E3](MathBooks/Studies/CalculusProofCompanion/index.html#Problems-5), start with N1-NE-12 and apply the nesting theorem once. The endpoint calculations in N1-NE-E3 give $`l=336/127` and $`u=127/48`, with $`u-l=1/6096`. The ordered bracket and $`l>0` justify the application of N1-NC-04. Its bound is
 $$`\frac{1/6096}{2(336/127)} =\frac{1}{48\cdot672} =\frac{1}{32256} <\frac{1}{30000}.`
 The cancellation uses $`6096=48\cdot127`, and the last comparison reverses the positive denominators. The bound also explains why the earlier absolute stopping test and the new relative test have different conclusions for the same rational midpoint.
 
@@ -1395,7 +1904,7 @@ theorem seven_two_step_relative (r : ℝ) (hr : 0 < r) (hs : r ^ 2 = 7) :
 
 A stopping test can tell us that a computed answer is accurate. A termination proof tells us that the test will eventually succeed. We now prove termination for both the absolute and relative midpoint tests, using only the widths and endpoint estimates developed in the preceding lessons.
 
-**Prerequisites.** Positive division, induction, the Archimedean property of the real numbers, and the enclosure and relative accuracy lessons. Fix $`r>0`, $`a=r^2`, and an initial upper estimate $`u_0\ge r`. Use N1-NE-07 for $`u_n`, N1-NE-01 for $`l_n=L_a(u_n)`, and let $`w_n=u_n-l_n` denote their difference. These widths are nonnegative by N1-NE-08. A positive starting value below the root can be converted to an upper estimate by a single Newton step (N1-NT-09), before indexing this lesson's brackets. The nested-endpoints diagram shows the ordering behind the proof.
+**Prerequisites.** Positive division, induction, the Archimedean property of the real numbers, and [the enclosure](MathBooks/Studies/CalculusProofCompanion/index.html#Guaranteed-accuracy-from-two-Newton-endpoints) and [relative accuracy](MathBooks/Studies/CalculusProofCompanion/index.html#Quadratic-width-and-relative-accuracy) lessons. Fix $`r>0`, $`a=r^2`, and an initial upper estimate $`u_0\ge r`. Use N1-NE-07 for $`u_n`, N1-NE-01 for $`l_n=L_a(u_n)`, and let $`w_n=u_n-l_n` denote their difference. These widths are nonnegative by N1-NE-08. A positive starting value below the root can be converted to an upper estimate by a single Newton step (N1-NT-09), before indexing this lesson's brackets. The [nested-endpoints diagram](MathBooks/Studies/CalculusProofCompanion/index.html#Guaranteed-accuracy-from-two-Newton-endpoints) shows the ordering behind the proof.
 
 **Objectives.** Find an advance bound on the number of updates, derive simultaneous absolute and relative stopping guarantees, and explain when the quadratic estimate improves the global halving estimate. The termination argument uses exact real arithmetic. It provides the mathematical test that a finite-precision implementation would have to certify with its own rounding analysis.
 
@@ -1444,7 +1953,7 @@ theorem iterates_width_at_budget (r u goal : ℝ) (hr : 0 < r) (hru : r ≤ u)
     _ = goal := one_mul _
 ```
 
-**N1-NS-03 · Attainment of a positive width.** For $`g>0`, there is a natural number $`N` such that $`w_n\le g` for every $`n\ge N`. By the Archimedean property, choose $`N>w_0/g`. Then $`w_0/g<n+1` for every $`n\ge N`. Multiply by the positive $`g` and apply N1-NS-02. Lean uses Mathlib's Archimedean property for this choice and the separately proved dyadic bound for the convergence estimate. The positivity assumption belongs to the division and witness selection and will be examined in Exercise N1-NS-E3. $`\square`
+**N1-NS-03 · Attainment of a positive width.** For $`g>0`, there is a natural number $`N` such that $`w_n\le g` for every $`n\ge N`. By the Archimedean property, choose $`N>w_0/g`. Then $`w_0/g<n+1` for every $`n\ge N`. Multiply by the positive $`g` and apply N1-NS-02. Lean uses Mathlib's Archimedean property for this choice and the separately proved dyadic bound for the convergence estimate. The positivity assumption belongs to the division and witness selection and will be examined in [Exercise N1-NS-E3](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-NS-E3). $`\square`
 
 **Lean 4 · N1-NS-03**
 
@@ -1519,7 +2028,7 @@ theorem eventually_newton_midpoint (r u absolute relative : ℝ)
 
 ## What the quadratic bound improves
 
-**N1-NS-06 · A narrow bracket gains a factor of four.** If the current width $`w=u-l` satisfies $`w\le l`, then the next width is at most $`w/4`. To see this, multiply $`w\le l` by $`w\ge0` to get $`w^2\le wl`. The bound N1-NC-02 gives $`w_{\mathrm{next}}\le w^2/(4l)\le wl/(4l)=w/4`, using $`l>0` to divide and cancel. The proof applies to a collapsed bracket as well. If the width is still large compared to the lower endpoint, the earlier halving estimate supplies the global guarantee. Exercise N1-NS-E2 establishes that the narrow-bracket hypothesis persists. $`\square`
+**N1-NS-06 · A narrow bracket gains a factor of four.** If the current width $`w=u-l` satisfies $`w\le l`, then the next width is at most $`w/4`. To see this, multiply $`w\le l` by $`w\ge0` to get $`w^2\le wl`. The bound N1-NC-02 gives $`w_{\mathrm{next}}\le w^2/(4l)\le wl/(4l)=w/4`, using $`l>0` to divide and cancel. The proof applies to a collapsed bracket as well. If the width is still large compared to the lower endpoint, the earlier halving estimate supplies the global guarantee. [Exercise N1-NS-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-NS-E2) establishes that the narrow-bracket hypothesis persists. $`\square`
 
 **Lean 4 · N1-NS-06**
 
@@ -1589,7 +2098,7 @@ theorem two_one_step_both_certificates (r : ℝ) (hr : 0 < r) (hs : r ^ 2 = 2) :
 
 *Hint 2.* Substitute both endpoints before evaluating the absolute value.
 
-Solution N1-NS-E1
+[Solution N1-NS-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-NS-E1)
 
 ### Exercise N1-NS-E2
 
@@ -1599,7 +2108,7 @@ Solution N1-NS-E1
 
 *Hint 2.* Use N1-NE-05 to compare the lower endpoints.
 
-Solution N1-NS-E2
+[Solution N1-NS-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-NS-E2)
 
 ### Exercise N1-NS-E3
 
@@ -1609,7 +2118,7 @@ Solution N1-NS-E2
 
 *Hint 2.* Combine strict upper comparison with the weak lower comparison in N1-NE-08.
 
-Solution N1-NS-E3
+[Solution N1-NS-E3](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-NS-E3)
 
 ## Solutions
 
@@ -1617,7 +2126,7 @@ Solution N1-NS-E3
 
 The upper endpoint is $`r` because $`u_0` is the initial estimate. The lower endpoint is $`r` by N1-NE-E1. Their midpoint is $`(r+r)/2=r`, giving absolute error $`0`. The relative error is $`0/r=0`, with nonzero denominator because $`r>0`. Thus the first certificate is already exact. $`\square`
 
-Back to Exercise N1-NS-E1
+[Back to Exercise N1-NS-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-NS-E1)
 
 **Lean 4 · N1-NS-E1**
 
@@ -1637,7 +2146,7 @@ theorem initial_exact_root_midpoint (r : ℝ) (hr : 0 < r) :
 
 Write $`w,l` for the old width and lower endpoint and $`w',l'` for the new ones. Since $`w\ge0`, the estimate in N1-NS-06 gives $`w'\le w/4\le w`. The hypothesis gives $`w\le l` and the enclosure nesting gives $`l\le l'`. Consequently $`w'\le l'`. This shows that the condition can be used again after taking the next step. $`\square`
 
-Back to Exercise N1-NS-E2
+[Back to Exercise N1-NS-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-NS-E2)
 
 **Lean 4 · N1-NS-E2**
 
@@ -1656,7 +2165,7 @@ theorem narrow_bracket_persists (r u : ℝ) (hr : 0 < r) (hru : r ≤ u)
 
 The initial strict comparison is assumed. Suppose $`u_n>r>0`. The difference $`u_n-r` is positive, so its square is positive. Since $`2u_n>0`, N1-NT-08 gives $`u_{n+1}-r=(u_n-r)^2/(2u_n)>0`. This proves $`u_n>r` at all finite indices by induction. The weak comparison $`l_n\le r` now gives $`l_n\le r<u_n`, hence $`w_n=u_n-l_n>0`. Therefore a width-based test with zero goal need not succeed at any finite step, even though arbitrarily small positive width goals are attainable. $`\square`
 
-Back to Exercise N1-NS-E3
+[Back to Exercise N1-NS-E3](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-NS-E3)
 
 **Lean 4 · N1-NS-E3**
 
@@ -1685,7 +2194,7 @@ theorem strictly_positive_iterate_width (r u : ℝ) (hr : 0 < r) (hru : r < u) (
 /-!
 # Endpoint certificates for signed area
 
-The Newton lessons used two endpoints to locate an unknown number. Can sampled heights do the same for the integral of a function? Suppose a sensor records a nondecreasing rate $`f` over an interval $`[a,b]`. The height at the start gives a conservative total, and the height at the end gives an upper total. This inference uses the order of the intervening heights. The rate may be negative, as happens when a tank is draining.
+The [Newton lessons](MathBooks/Studies/CalculusProofCompanion/index.html#When-a-Newton-computation-is-guaranteed-to-stop) used two endpoints to locate an unknown number. Can sampled heights do the same for the integral of a function? Suppose a sensor records a nondecreasing rate $`f` over an interval $`[a,b]`. The height at the start gives a conservative total, and the height at the end gives an upper total. This inference uses the order of the intervening heights. The rate may be negative, as happens when a tank is draining.
 
 We assume $`a\le b`, and write $`I=\int_a^b f(x)\,dx`, with $`f` integrable on the interval. Use order preservation of integration and the formula $`\int_a^b c\,dx=(b-a)c` for a constant. These are the only integral rules needed for the single-panel bound. The formal source uses Mathlib's real interval integral with volume measure. For the continuous examples here this is the usual definite integral.
 
@@ -1729,7 +2238,7 @@ theorem panel_encloses {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     by simpa [rectangles, smul_eq_mul] using hu⟩
 ```
 
-*Figure N1-QE-F1*
+![Figure N1-QE-F1](../../library/04-undergraduate/analysis/N1/draft/figures/quadrature-endpoints.svg)
 
 The figure shows the comparison for a positive increasing graph. The proof uses the same inequalities when a height lies below the axis. In that case the products represent signed contributions.
 
@@ -1764,13 +2273,13 @@ theorem equal_endpoints_counterexample :
 
 *Hint 2.* Find the midpoint of $`[a,a]` before applying the recursion.
 
-Solution N1-QE-E1
+[Solution N1-QE-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QE-E1)
 
 ### Solution N1-QE-E1
 
-Exercise N1-QE-E1. At depth $`0` the width is $`a-a=0`, and multiplying either sample by zero gives zero. At depth $`n+1` the midpoint is $`(a+a)/2=a`. Both child sums are depth-$`n` sums on $`[a,a]`, so both are zero by induction. The integral with equal endpoints is zero by the definition of the oriented integral. This conclusion needs no order hypothesis on $`f`. $`\square`
+[Exercise N1-QE-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QE-E1). At depth $`0` the width is $`a-a=0`, and multiplying either sample by zero gives zero. At depth $`n+1` the midpoint is $`(a+a)/2=a`. Both child sums are depth-$`n` sums on $`[a,a]`, so both are zero by induction. The integral with equal endpoints is zero by the definition of the oriented integral. This conclusion needs no order hypothesis on $`f`. $`\square`
 
-Continue to a provable trapezoid error budget to choose a refinement depth and to account for error introduced by evaluation or arithmetic.
+Continue to [a provable trapezoid error budget](MathBooks/Studies/CalculusProofCompanion/index.html#A-provable-trapezoid-error-budget) to choose a refinement depth and to account for error introduced by evaluation or arithmetic.
 
 **Lean 4 · N1-QE-E1**
 
@@ -1791,7 +2300,7 @@ theorem degenerate_panel (f : ℝ → ℝ) (n : ℕ) (a : ℝ) :
 
 A single panel can give a safe yet wide enclosure. Midpoint refinement adds samples while preserving the proof of enclosure. For equally sized panels the difference between the two sums depends only on the two outermost heights. We will use that cancellation to pick a depth before sampling the interior, and then combine the resulting certificate with an independent estimate of arithmetic error.
 
-**Prerequisites.** Endpoint sums and the one-panel enclosure, additivity of the interval integral, induction and the triangle inequality. Keep $`a\le b`, $`f` integrable on $`[a,b]` and $`f` nondecreasing there whenever we use the enclosure. In $`L_n(a,b)` and $`U_n(a,b)` the function $`f` is fixed. Here $`n` counts rounds of simultaneous bisection. The actual integral stays the same through all rounds.
+**Prerequisites.** [Endpoint sums and the one-panel enclosure](MathBooks/Studies/CalculusProofCompanion/index.html#Endpoint-certificates-for-signed-area), additivity of the interval integral, induction and the triangle inequality. Keep $`a\le b`, $`f` integrable on $`[a,b]` and $`f` nondecreasing there whenever we use the enclosure. In $`L_n(a,b)` and $`U_n(a,b)` the function $`f` is fixed. Here $`n` counts rounds of simultaneous bisection. The actual integral stays the same through all rounds.
 
 ## Enclosure through subdivision
 
@@ -1941,7 +2450,7 @@ theorem shifted_square_example :
 
 *Hint 2.* Apply N1-QD-04 and evaluate the integral of $`c`.
 
-Solution N1-QD-E1
+[Solution N1-QD-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QD-E1)
 
 ### Exercise N1-QD-E2
 
@@ -1951,11 +2460,11 @@ Solution N1-QD-E1
 
 *Hint 2.* Use the triangle inequality and then N1-QD-04.
 
-Solution N1-QD-E2
+[Solution N1-QD-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QD-E2)
 
 ### Solution N1-QD-E1
 
-Exercise N1-QD-E1. A constant is integrable and nondecreasing on the interval. Its endpoint difference is $`c-c=0`. N1-QD-04 gives $`|T_n-I|\le0`, which implies $`T_n=I` because the absolute value is nonnegative and vanishes only at zero. The constant integral is $`(b-a)c`, giving the asserted exactness. This proof includes $`a=b`. $`\square`
+[Exercise N1-QD-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QD-E1). A constant is integrable and nondecreasing on the interval. Its endpoint difference is $`c-c=0`. N1-QD-04 gives $`|T_n-I|\le0`, which implies $`T_n=I` because the absolute value is nonnegative and vanishes only at zero. The constant integral is $`(b-a)c`, giving the asserted exactness. This proof includes $`a=b`. $`\square`
 
 **Lean 4 · N1-QD-E1**
 
@@ -1973,7 +2482,7 @@ theorem constant_exact (n : ℕ) (a b c : ℝ) (hab : a ≤ b) :
 
 ### Solution N1-QD-E2
 
-Exercise N1-QD-E2. The identity $`R-I=(R-T_n)+(T_n-I)` is obtained by adding and subtracting $`T_n`. The triangle inequality gives
+[Exercise N1-QD-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QD-E2). The identity $`R-I=(R-T_n)+(T_n-I)` is obtained by adding and subtracting $`T_n`. The triangle inequality gives
 $$`|R-I|\le |R-T_n|+|T_n-I|\le \eta+B_n .`
 The two summands in the final bound come from different sources. The first is a bound on computing the estimate, and the second is a bound on replacing the integral by that exact estimate. Both are needed to certify the reported number. $`\square`
 
@@ -2004,7 +2513,7 @@ Duc-Tam Nguyen, *Math 3.0, Volume N1: Calculus*, v0.1.90 (2026), §§10.2–10.5
 
 An integrating instrument reports a rate at equally spaced times. The recorded heights give a trapezoid estimate of the accumulated quantity. If the rate first decreases and then increases, the two endpoint rectangles need not enclose the integral. Yet a bound on how quickly the slope bends can still locate the integral and can sometimes determine which way the instrument's estimate is biased.
 
-**Prerequisites.** Derivatives of products, the fundamental theorem of calculus, integration by parts and the dyadic trapezoid estimate. In this lesson $`a\le b`, $`f:\mathbb R\to\mathbb R`, $`f_1` is the derivative of $`f` at each point of $`[a,b]`, and $`g` is the derivative of $`f_1` there. Assume $`g` is continuous on that interval. All integral comparisons use this ordered interval. The error is $`T_n-I`, where $`T_n` is the trapezoid estimate at bisection depth $`n`, and $`I=\int_a^b f(x)\,dx`. A positive error gives an upper estimate of $`I`.
+**Prerequisites.** Derivatives of products, the fundamental theorem of calculus, integration by parts and the [dyadic trapezoid estimate](MathBooks/Studies/CalculusProofCompanion/index.html#A-provable-trapezoid-error-budget). In this lesson $`a\le b`, $`f:\mathbb R\to\mathbb R`, $`f_1` is the derivative of $`f` at each point of $`[a,b]`, and $`g` is the derivative of $`f_1` there. Assume $`g` is continuous on that interval. All integral comparisons use this ordered interval. The error is $`T_n-I`, where $`T_n` is the trapezoid estimate at bisection depth $`n`, and $`I=\int_a^b f(x)\,dx`. A positive error gives an upper estimate of $`I`.
 
 After this lesson you should be able to derive the one-panel signed error, use separate lower and upper bounds on $`g`, and explain the factor of four in the guaranteed error budget when the mesh is halved.
 
@@ -2028,7 +2537,7 @@ theorem panelWeight_nonneg {a b x : ℝ} (hx : x ∈ Icc a b) :
   mul_nonneg (sub_nonneg.mpr hx.1) (sub_nonneg.mpr hx.2)
 ```
 
-*A parabolic weight that is zero at both endpoints and positive between them.*
+![A parabolic weight that is zero at both endpoints and positive between them.](../../library/04-undergraduate/analysis/N1/draft/figures/quadrature-weight.svg)
 
 *Figure N1-QS-1. The weight over the normalized panel $`[0,2]`. Its peak is $`1`, and the dashed line shows the midpoint. The shading indicates where the curvature enters the signed error.*
 
@@ -2317,7 +2826,7 @@ theorem dyadic_signed_error (n : ℕ) {f f₁ g : ℝ → ℝ} {a b lower upper 
     exact ⟨add_le_add hl.1 hr.1, add_le_add hl.2 hr.2⟩
 ```
 
-**N1-QS-08A · Enclosure for the integral.** This enclosure describes the signed error using $`[LC_n,UC_n]`. The enclosure for the integral itself is $`[T_n-UC_n,T_n-LC_n]`, obtained by solving the two inequalities for $`I`. Reversing the sign on subtracting the error also exchanges the roles of the lower and upper curvature bounds. An arithmetic error in the reported $`T_n` can be charged separately as in N1-QD-E2.
+**N1-QS-08A · Enclosure for the integral.** This enclosure describes the signed error using $`[LC_n,UC_n]`. The enclosure for the integral itself is $`[T_n-UC_n,T_n-LC_n]`, obtained by solving the two inequalities for $`I`. Reversing the sign on subtracting the error also exchanges the roles of the lower and upper curvature bounds. An arithmetic error in the reported $`T_n` can be charged separately as in [N1-QD-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QD-E2).
 
 **Lean 4 · N1-QS-08A**
 
@@ -2402,7 +2911,7 @@ theorem square_signed_example :
 
 *Hint 2.* Put that value into the upper error inequality and isolate $`T_n`.
 
-Solution N1-QS-E1
+[Solution N1-QS-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QS-E1)
 
 ### Exercise N1-QS-E2
 
@@ -2412,11 +2921,11 @@ Solution N1-QS-E1
 
 *Hint 2.* Use the same lower and upper curvature bound.
 
-Solution N1-QS-E2
+[Solution N1-QS-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QS-E2)
 
 ### Solution N1-QS-E1
 
-Exercise N1-QS-E1. Take $`U=0` and use N1-QS-08. Its right inequality is $`T_n-I\le 0\cdot C_n=0`. Adding $`I` to both sides gives $`T_n\le I`. Taking the absolute value at the start would erase the sign needed for this conclusion. $`\square`
+[Exercise N1-QS-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QS-E1). Take $`U=0` and use N1-QS-08. Its right inequality is $`T_n-I\le 0\cdot C_n=0`. Adding $`I` to both sides gives $`T_n\le I`. Taking the absolute value at the start would erase the sign needed for this conclusion. $`\square`
 
 **Lean 4 · N1-QS-E1**
 
@@ -2433,7 +2942,7 @@ theorem concave_underestimate (n : ℕ) {f f₁ g : ℝ → ℝ} {a b lower : �
 
 ### Solution N1-QS-E2
 
-Exercise N1-QS-E2. Differentiating $`px+q` gives $`p`, and differentiating the constant $`p` gives the continuous second derivative $`0`. Set both curvature bounds to zero in N1-QS-08. The enclosed error is simultaneously nonnegative and nonpositive, hence zero. This argument permits $`p=0`, because the second derivative remains zero. It also permits $`a=b`, because N1-QS-08 includes equality of the endpoints. Lean proves the two derivative premises for the affine rate before using the two sides of the error bound. $`\square`
+[Exercise N1-QS-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QS-E2). Differentiating $`px+q` gives $`p`, and differentiating the constant $`p` gives the continuous second derivative $`0`. Set both curvature bounds to zero in N1-QS-08. The enclosed error is simultaneously nonnegative and nonpositive, hence zero. This argument permits $`p=0`, because the second derivative remains zero. It also permits $`a=b`, because N1-QS-08 includes equality of the endpoints. Lean proves the two derivative premises for the affine rate before using the two sides of the error bound. $`\square`
 
 **Lean 4 · N1-QS-E2**
 
@@ -2466,7 +2975,7 @@ The Lean replay and listing extraction are pending.
 
 The preceding lesson gave a signed trapezoid error bound from two bounds on the second derivative. Here a single interval contains a concave stretch followed by a convex one. Where should we place the breakpoints, and how should we spend an extra refinement? We will combine separate intervals of possible error. Our decision will depend on the widths of those intervals and on the panel lengths.
 
-**Prerequisites.** Use the interval integral of a continuous function, additivity of integrals over adjacent intervals, and the signed dyadic bound N1-QS-08 from the preceding lesson. A *block* below is a closed subinterval of the original interval. On each block we use a dyadic mesh: depth $`n` means bisecting every panel $`n` times, then adding the endpoint trapezoids. Different blocks may use different depths.
+**Prerequisites.** Use the interval integral of a continuous function, additivity of integrals over adjacent intervals, and the signed dyadic bound N1-QS-08 from [the preceding lesson](MathBooks/Studies/CalculusProofCompanion/index.html#Which-side-of-the-integral-is-the-trapezoid-on___). A *block* below is a closed subinterval of the original interval. On each block we use a dyadic mesh: depth $`n` means bisecting every panel $`n` times, then adding the endpoint trapezoids. Different blocks may use different depths.
 
 After this lesson you should be able to compose certificates without dropping their signs, turn a signed error range into an estimate and a radius, and compare the benefit of refining two different blocks.
 
@@ -2606,7 +3115,7 @@ theorem SignedCertificate.widen {f : ℝ → ℝ} {a b s lower upper lo hi : ℝ
 
 We want a certified integral of $`f(x)=x^3` over $`[-2,1]`. The second derivative $`g(x)=6x` changes sign at zero. Use depth $`1` on $`[-2,0]` and depth $`0` on $`[0,1]`.
 
-*Number line with quadrature nodes at minus two, minus one, zero and one. The two left panels share bounds minus twelve and zero on curvature. The right panel has bounds zero and six.*
+![Number line with quadrature nodes at minus two, minus one, zero and one. The two left panels share bounds minus twelve and zero on curvature. The right panel has bounds zero and six.](../../library/04-undergraduate/analysis/N1/draft/figures/quadrature-split.svg)
 
 *Figure N1-QC-F1. Sample locations and curvature ranges for the split at zero. Tick marks are equally spaced. The labels above the line describe whole blocks, not sampled curvature values.*
 
@@ -2769,7 +3278,7 @@ theorem cubic_coarse_budget :
 
 *Hint 2.* The two primitive endpoints of the interval integral coincide, so the two contributions in its oriented definition cancel.
 
-Solution N1-QC-E1
+[Solution N1-QC-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QC-E1)
 
 ### Exercise N1-QC-E2
 
@@ -2779,7 +3288,7 @@ Solution N1-QC-E1
 
 *Hint 2.* Use the same power integral on the whole interval that was used in the worked example.
 
-Solution N1-QC-E2
+[Solution N1-QC-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QC-E2)
 
 ### Exercise N1-QC-E3
 
@@ -2789,11 +3298,11 @@ Solution N1-QC-E2
 
 *Hint 2.* Recompute the signed range before taking half of its width.
 
-Solution N1-QC-E3
+[Solution N1-QC-E3](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QC-E3)
 
 ### Solution N1-QC-E1
 
-Exercise N1-QC-E1. The depth-zero trapezoid is $`(a-a)(f(a)+f(a))/2=0`. The oriented integral is a difference of two integrals over the same empty half-open interval, so it is zero for every $`f`. The scale is $`(a-a)^3/(12\cdot4^n)=0`, since the denominator is positive and the numerator vanishes. The formal solution is `zero_width_panel`. $`\square`
+[Exercise N1-QC-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QC-E1). The depth-zero trapezoid is $`(a-a)(f(a)+f(a))/2=0`. The oriented integral is a difference of two integrals over the same empty half-open interval, so it is zero for every $`f`. The scale is $`(a-a)^3/(12\cdot4^n)=0`, since the denominator is positive and the numerator vanishes. The formal solution is `zero_width_panel`. $`\square`
 
 **Lean 4 · N1-QC-E1**
 
@@ -2809,7 +3318,7 @@ theorem zero_width_panel (f : ℝ → ℝ) (a : ℝ) :
 
 ### Solution N1-QC-E2
 
-Exercise N1-QC-E2. The trapezoid on $`[-1,0]` gives $`-1/2`. The right-hand panels have width $`1/2`, with successive heights $`0,1/8,1`. Their combined contribution is $`(0+1/8+1/8+1)/4=5/16`. Adding the left contribution gives $`-3/16`. The exact integral is $`(1^4-(-1)^4)/4=0`. The reflected right-hand node $`1/2` has no counterpart at $`-1/2` on this mesh. Pairwise cancellation of weighted samples would require both reflected nodes and matching weights. Lean computes the sample sum and integral in `cubic_asymmetric_mesh`. $`\square`
+[Exercise N1-QC-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QC-E2). The trapezoid on $`[-1,0]` gives $`-1/2`. The right-hand panels have width $`1/2`, with successive heights $`0,1/8,1`. Their combined contribution is $`(0+1/8+1/8+1)/4=5/16`. Adding the left contribution gives $`-3/16`. The exact integral is $`(1^4-(-1)^4)/4=0`. The reflected right-hand node $`1/2` has no counterpart at $`-1/2` on this mesh. Pairwise cancellation of weighted samples would require both reflected nodes and matching weights. Lean computes the sample sum and integral in `cubic_asymmetric_mesh`. $`\square`
 
 **Lean 4 · N1-QC-E2**
 
@@ -2826,7 +3335,7 @@ theorem cubic_asymmetric_mesh :
 
 ### Solution N1-QC-E3
 
-Exercise N1-QC-E3. With the extra depth on the left, its factor becomes $`1/24`, so the new lower bound is $`-12/24=-1/2`. The upper bound from the right stays at $`1/2`. The radius is $`(1/2-(-1/2))/2=1/2`. With the extra depth on the right, the lower bound stays at $`-2`, while the upper bound becomes $`6/48=1/8`. The radius is $`(1/8+2)/2=17/16>1/2`. Choose the left refinement for the smaller certified radius. This compares the two choices under the stated depth rule. In terms of the number of new panels, the choices use different budgets, since the left block started at depth $`1`. Lean checks both radii and the strict comparison in `cubic_refinement_radii`. $`\square`
+[Exercise N1-QC-E3](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QC-E3). With the extra depth on the left, its factor becomes $`1/24`, so the new lower bound is $`-12/24=-1/2`. The upper bound from the right stays at $`1/2`. The radius is $`(1/2-(-1/2))/2=1/2`. With the extra depth on the right, the lower bound stays at $`-2`, while the upper bound becomes $`6/48=1/8`. The radius is $`(1/8+2)/2=17/16>1/2`. Choose the left refinement for the smaller certified radius. This compares the two choices under the stated depth rule. In terms of the number of new panels, the choices use different budgets, since the left block started at depth $`1`. Lean checks both radii and the strict comparison in `cubic_refinement_radii`. $`\square`
 
 **Lean 4 · N1-QC-E3**
 
@@ -2852,7 +3361,7 @@ Complete listing extraction follows the pinned Lean replay and semantic comparis
 
 A controller accumulates a signed rate over two time intervals. It already has a trapezoid table for each interval, with a bound on the second derivative on each block. One extra level of refinement costs more samples on a block whose table is already finer. How should the controller spend a limited budget, and how can it tell whether an answer is accurate enough?
 
-Use the signed certificate and midpoint correction from Integrating across a change of curvature. Throughout this lesson the block endpoints and their certified curvature ranges stay fixed. Only the dyadic depths change. After the lesson you should be able to compute both the gain in certified accuracy and the cost of a refinement, stop at a requested tolerance, and identify where a comparison of gains per sample is insufficient.
+Use the signed certificate and midpoint correction from [Integrating across a change of curvature](MathBooks/Studies/CalculusProofCompanion/index.html#Integrating-across-a-change-of-curvature). Throughout this lesson the block endpoints and their certified curvature ranges stay fixed. Only the dyadic depths change. After the lesson you should be able to compute both the gain in certified accuracy and the cost of a refinement, stop at a requested tolerance, and identify where a comparison of gains per sample is insufficient.
 
 ## A radius that can be budgeted
 
@@ -2949,7 +3458,7 @@ theorem refinement_tolerance (left right tolerance : ℝ) :
   constructor <;> constructor <;> intro h <;> linarith only [h]
 ```
 
-*Two adjacent blocks. The left has two panels and costs two added midpoint samples to refine once. The right has one panel and costs one added midpoint sample.*
+![Two adjacent blocks. The left has two panels and costs two added midpoint samples to refine once. The right has one panel and costs one added midpoint sample.](../../library/04-undergraduate/analysis/N1/draft/figures/quadrature-refinement.svg)
 
 *Figure N1-QR-1.* Each old panel receives one midpoint. Circles are old nodes. The marked crosses are the new nodes for the corresponding refinement. The geometry is schematic.
 
@@ -3106,7 +3615,7 @@ theorem greedy_zero_derivatives (x : ℝ) :
 
 *Hint 2.* The right radius appears unchanged in both sums.
 
-Solution N1-QR-E1
+[Solution N1-QR-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QR-E1)
 
 ### Exercise N1-QR-E2
 
@@ -3116,7 +3625,7 @@ Solution N1-QR-E1
 
 *Hint 2.* Compare all three resulting totals with $`1/2` by using denominator 20.
 
-Solution N1-QR-E2
+[Solution N1-QR-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QR-E2)
 
 ### Exercise N1-QR-E3
 
@@ -3126,11 +3635,11 @@ Solution N1-QR-E2
 
 *Hint 2.* If the left radius vanishes and $`R_{\mathrm R}=\varepsilon`, substitute into the weak stopping test.
 
-Solution N1-QR-E3
+[Solution N1-QR-E3](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QR-E3)
 
 ### Solution N1-QR-E1
 
-Exercise N1-QR-E1. The old left radius vanishes because its curvature spread is zero. Its new radius is $`0/4=0`, so the total equals the right radius both times. This proof includes the case where that radius is zero. Lean verifies the comparison in `refine_exact_left`. $`\square`
+[Exercise N1-QR-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QR-E1). The old left radius vanishes because its curvature spread is zero. Its new radius is $`0/4=0`, so the total equals the right radius both times. This proof includes the case where that radius is zero. Lean verifies the comparison in `refine_exact_left`. $`\square`
 
 **Lean 4 · N1-QR-E1**
 
@@ -3143,7 +3652,7 @@ theorem refine_exact_left (n : ℕ) (a b lower right : ℝ) :
 
 ### Solution N1-QR-E2
 
-Exercise N1-QR-E2. Left-only refinement leaves $`3/20+2/5=11/20>1/2`. Right-only refinement leaves $`3/5+1/10=7/10>1/2`. Refining both gives $`3/20+1/10=1/4\le1/2`. These comparisons use certified bounds alone. Lean checks the three cases in `two_refinements_required`. $`\square`
+[Exercise N1-QR-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QR-E2). Left-only refinement leaves $`3/20+2/5=11/20>1/2`. Right-only refinement leaves $`3/5+1/10=7/10>1/2`. Refining both gives $`3/20+1/10=1/4\le1/2`. These comparisons use certified bounds alone. Lean checks the three cases in `two_refinements_required`. $`\square`
 
 **Lean 4 · N1-QR-E2**
 
@@ -3157,9 +3666,9 @@ theorem two_refinements_required :
 
 ### Solution N1-QR-E3
 
-Exercise N1-QR-E3. With $`a\le b` and an ordered curvature range, $`R_n(a,b;m,M)\ge0` for every $`n`. Hence $`R_n+R_{\mathrm R}\ge R_{\mathrm R}>\varepsilon` for every choice of depth on the left. **N1-QR-E3A.** If instead $`R_{\mathrm R}=\varepsilon` and the left curvature bounds agree, the radius is $`0+\varepsilon=\varepsilon` and the tolerance test passes with equality. Lean separates the strict obstruction and the equality calculation in `fixed_right_obstructs` and `refine_exact_left`. $`\square`
+[Exercise N1-QR-E3](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QR-E3). With $`a\le b` and an ordered curvature range, $`R_n(a,b;m,M)\ge0` for every $`n`. Hence $`R_n+R_{\mathrm R}\ge R_{\mathrm R}>\varepsilon` for every choice of depth on the left. **N1-QR-E3A.** If instead $`R_{\mathrm R}=\varepsilon` and the left curvature bounds agree, the radius is $`0+\varepsilon=\varepsilon` and the tolerance test passes with equality. Lean separates the strict obstruction and the equality calculation in `fixed_right_obstructs` and `refine_exact_left`. $`\square`
 
-The next lesson finds the best affordable allocation for two blocks with these integer costs.
+The [next lesson](MathBooks/Studies/CalculusProofCompanion/index.html#Which-refinements-fit-a-fixed-panel-budget___) finds the best affordable allocation for two blocks with these integer costs.
 
 **Lean 4 · N1-QR-E3**
 
@@ -3188,7 +3697,7 @@ theorem refine_exact_left (n : ℕ) (a b lower right : ℝ) :
 /-!
 # Which refinements fit a fixed panel budget?
 
-A signed quadrature certificate tells us how much uncertainty remains after we sample a block. Suppose two tables are already in memory and we can afford only two more evaluations. In the previous lesson, choosing the refinement with the greatest gain per evaluation could leave us unable to reach an attainable tolerance. Here we will find an allocation with the smallest certified radius by accounting for every feasible choice.
+A signed quadrature certificate tells us how much uncertainty remains after we sample a block. Suppose two tables are already in memory and we can afford only two more evaluations. In the [previous lesson](MathBooks/Studies/CalculusProofCompanion/index.html#Compare-gain-and-cost), choosing the refinement with the greatest gain per evaluation could leave us unable to reach an attainable tolerance. Here we will find an allocation with the smallest certified radius by accounting for every feasible choice.
 
 The prerequisites are the centered two-block estimate, the quartering law, and the dyadic panel count from the previous lesson. The adjacent blocks have positive length, and the curvature bounds used for their certificates are fixed. An old table retains its nodes when refined. Our budget counts *new* evaluations of the integrand at those nodes, with the shared endpoint already stored. The initial depths and the numbers of further levels are nonnegative integers. The initial radii are nonnegative real numbers.
 
@@ -3276,7 +3785,7 @@ noncomputable def allocationRadius (left right : ℝ) (p : ℕ × ℕ) : ℝ :=
   left * (1 / 4) ^ p.1 + right * (1 / 4) ^ p.2
 ```
 
-**N1-QA-07 · Shifting the initial depth.** A local radius at depth $`s+k` is the local radius at depth $`s` times $`(1/4)^k`: the curvature factor contains $`(1/4)^{s+k}=(1/4)^s(1/4)^k`, with the width and curvature spread unchanged. Lean proves the identity by expanding the local radius and distributing the power over the sum of exponents. The two-block result from the previous lesson adds those local radii. The corrected estimate for the chosen pair uses the samples and signed certificate *at that pair*, so one cannot take the radius from one row and attach it to the value from another. $`\square`
+**N1-QA-07 · Shifting the initial depth.** A local radius at depth $`s+k` is the local radius at depth $`s` times $`(1/4)^k`: the curvature factor contains $`(1/4)^{s+k}=(1/4)^s(1/4)^k`, with the width and curvature spread unchanged. Lean proves the identity by expanding the local radius and distributing the power over the sum of exponents. The two-block result from [the previous lesson](MathBooks/Studies/CalculusProofCompanion/index.html#A-radius-that-can-be-budgeted) adds those local radii. The corrected estimate for the chosen pair uses the samples and signed certificate *at that pair*, so one cannot take the radius from one row and attach it to the value from another. $`\square`
 
 **Lean 4 · N1-QA-07**
 
@@ -3375,11 +3884,11 @@ theorem budget_two_options {p : ℕ × ℕ} :
       rcases h with ⟨rfl, rfl⟩ <;> decide
 ```
 
-*Feasible depth pairs for budget two: the origin and one step along each axis. The other six grid points exceed the budget.*
+![Feasible depth pairs for budget two: the origin and one step along each axis. The other six grid points exceed the budget.](../../library/04-undergraduate/analysis/N1/draft/figures/quadrature-allocation.svg)
 
 *Figure N1-QA-1.* Rows count additional levels on the right and columns count additional levels on the left. The label on each point is its total cost in new evaluations. Filled dots mark affordable choices.
 
-**N1-QA-11 · Minimal radius.** Doing nothing gives $`1+3/5=8/5`. Refining the right once gives $`1+3/20=23/20`. Refining the left once gives $`1/4+3/5=17/20`. Since $`17/20\le23/20` and $`17/20\le8/5`, the left-only choice minimizes the radius over the feasible grid. In particular it passes tolerance $`1`, as checked in the rate counterexample. The finite search proves in addition that no allocation can certify a smaller radius with two new panels. $`\square`
+**N1-QA-11 · Minimal radius.** Doing nothing gives $`1+3/5=8/5`. Refining the right once gives $`1+3/20=23/20`. Refining the left once gives $`1/4+3/5=17/20`. Since $`17/20\le23/20` and $`17/20\le8/5`, the left-only choice minimizes the radius over the feasible grid. In particular it passes tolerance $`1`, as checked in the [rate counterexample](MathBooks/Studies/CalculusProofCompanion/index.html#Compare-gain-and-cost). The finite search proves in addition that no allocation can certify a smaller radius with two new panels. $`\square`
 
 **Lean 4 · N1-QA-11**
 
@@ -3403,7 +3912,7 @@ theorem budget_two_minimum :
 
 *Hint 2.* Compare the sum of the two costs with zero, then bound each depth by its cost.
 
-Solution N1-QA-E1
+[Solution N1-QA-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QA-E1)
 
 ### Exercise N1-QA-E2
 
@@ -3413,7 +3922,7 @@ Solution N1-QA-E1
 
 *Hint 2.* For $`(0,2)`, apply the quartering factor twice to $`3/5`. For $`(1,1)`, apply it once to both radii.
 
-Solution N1-QA-E2
+[Solution N1-QA-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QA-E2)
 
 ### Exercise N1-QA-E3
 
@@ -3423,11 +3932,11 @@ Solution N1-QA-E2
 
 *Hint 2.* Apply the converse direction of N1-QA-05 at the larger budget.
 
-Solution N1-QA-E3
+[Solution N1-QA-E3](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QA-E3)
 
 ### Solution N1-QA-E1
 
-Exercise N1-QA-E1. An affordable pair has total cost at most zero. Each cost is a nonnegative integer, so each must vanish. Each depth is bounded above by its cost and therefore also vanishes. Conversely the two zero depths give zero cost by the recurrence. The Lean proof uses the depth bounds and the combined cost before concluding equality of pairs. $`\square`
+[Exercise N1-QA-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QA-E1). An affordable pair has total cost at most zero. Each cost is a nonnegative integer, so each must vanish. Each depth is bounded above by its cost and therefore also vanishes. Conversely the two zero depths give zero cost by the recurrence. The Lean proof uses the depth bounds and the combined cost before concluding equality of pairs. $`\square`
 
 **Lean 4 · N1-QA-E1**
 
@@ -3446,7 +3955,7 @@ theorem zero_budget_allocation (leftStart rightStart : ℕ) {p : ℕ × ℕ} :
 
 ### Solution N1-QA-E2
 
-Exercise N1-QA-E2. The cost of $`(0,2)` is $`0+1+2=3`, and the cost of $`(1,1)` is $`2+1=3`. Their radii are $`1+(3/5)(1/4)^2=83/80` and $`1/4+3/20=2/5`, respectively. Since $`2/5=32/80<83/80`, the balanced choice gives the smaller certificate. The comparison illustrates why the count of new evaluations alone does not identify a mesh. Lean evaluates the same cost recurrences and rational arithmetic. $`\square`
+[Exercise N1-QA-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QA-E2). The cost of $`(0,2)` is $`0+1+2=3`, and the cost of $`(1,1)` is $`2+1=3`. Their radii are $`1+(3/5)(1/4)^2=83/80` and $`1/4+3/20=2/5`, respectively. Since $`2/5=32/80<83/80`, the balanced choice gives the smaller certificate. The comparison illustrates why the count of new evaluations alone does not identify a mesh. Lean evaluates the same cost recurrences and rational arithmetic. $`\square`
 
 **Lean 4 · N1-QA-E2**
 
@@ -3462,9 +3971,9 @@ theorem same_cost_different_radius :
 
 ### Solution N1-QA-E3
 
-Exercise N1-QA-E3. If $`(i,j)` is available at budget $`B`, its cost satisfies $`C_s(i)+C_t(j)\le B\le B'`. By the reverse membership implication of N1-QA-05, $`(i,j)` belongs to $`F_{s,t}(B')`. This establishes set inclusion, so the certificate attached to the original pair remains available. The Lean proof applies transitivity to the same inequalities. $`\square`
+[Exercise N1-QA-E3](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QA-E3). If $`(i,j)` is available at budget $`B`, its cost satisfies $`C_s(i)+C_t(j)\le B\le B'`. By the reverse membership implication of N1-QA-05, $`(i,j)` belongs to $`F_{s,t}(B')`. This establishes set inclusion, so the certificate attached to the original pair remains available. The Lean proof applies transitivity to the same inequalities. $`\square`
 
-A remaining-budget recurrence for several adjacent blocks can keep a table indexed by the remaining budget and the number of blocks already considered. [Mathlib’s finite extrema chapter](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Max.lean) gives a reusable minimum lemma for any real-valued score on a nonempty finite set.
+A [remaining-budget recurrence](MathBooks/Studies/CalculusProofCompanion/index.html#A-remaining-budget-recurrence-for-several-blocks) for several adjacent blocks can keep a table indexed by the remaining budget and the number of blocks already considered. [Mathlib’s finite extrema chapter](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Max.lean) gives a reusable minimum lemma for any real-valued score on a nonempty finite set.
 
 **Lean 4 · N1-QA-E3**
 
@@ -3483,7 +3992,7 @@ theorem budgetAllocations_mono (leftStart rightStart : ℕ) {small large : ℕ}
 Suppose a measurement is split into many adjacent blocks. Each block comes with
 its own starting dyadic mesh and curvature bounds. One extra level might cost
 one new evaluation on a coarse block and eight on an already refined block.
-The two-block search in the previous lesson
+The two-block search in [the previous lesson](MathBooks/Studies/CalculusProofCompanion/index.html#Which-refinements-fit-a-fixed-panel-budget___)
 examined complete depth pairs. For many blocks, a shorter question can recur
 several times: what can the same suffix of blocks achieve with the same
 remaining budget?
@@ -3575,7 +4084,7 @@ noncomputable def bestBudgetRadius : List (ℕ × ℝ) → ℕ → ℝ
       exact (choices.image score).min' (Finset.Nonempty.image ⟨0, zeroAffordable⟩ _)
 ```
 
-*A budget state branches to two tail states. Leaving the block unchanged preserves the budget; choosing an affordable extra depth subtracts its cost.*
+![A budget state branches to two tail states. Leaving the block unchanged preserves the budget; choosing an affordable extra depth subtracts its cost.](../../library/04-undergraduate/analysis/N1/draft/figures/quadrature-budget.svg)
 
 *Figure N1-QB-F1.* A transition always drops one block, even when it spends
 nothing. Each eligible extra depth has a transition of the second form.
@@ -3700,7 +4209,7 @@ depths and has radius zero, even when the remaining budget is positive.
 
 **Hint 2.** A step requires a first block.
 
-Solution
+[Solution](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QB-E1)
 
 ### Exercise N1-QB-E2
 
@@ -3711,7 +4220,7 @@ zero is zero and its radius is the sum of the starting radii.
 
 **Hint 2.** After choosing zero, apply induction to the tail at zero budget.
 
-Solution
+[Solution](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QB-E2)
 
 ### Exercise N1-QB-E3
 
@@ -3723,7 +4232,7 @@ depths and radius. Deduce $`V(L,b')\le V(L,b)`.
 
 **Hint 2.** Apply the result to an attaining witness at the smaller budget.
 
-Solution
+[Solution](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QB-E3)
 
 ### Exercise N1-QB-E4
 
@@ -3734,11 +4243,11 @@ radius at most $`\varepsilon` if and only if $`V(L,b)\le\varepsilon`.
 
 **Hint 2.** In one direction choose its witness. In the other use transitivity.
 
-Solution
+[Solution](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-N1-QB-E4)
 
 ### Solution N1-QB-E1
 
-Exercise N1-QB-E1. The step rule has a nonempty
+[Exercise N1-QB-E1](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QB-E1). The step rule has a nonempty
 input list, so it cannot produce a plan for the empty list. The empty
 rule gives exactly $`[]` and radius zero, independently of the budget.
 Lean eliminates the impossibility by case analysis on the plan. $`\square`
@@ -3754,7 +4263,7 @@ theorem empty_budget_plan (budget : ℕ) {depths : List ℕ} {radius : ℝ}
 
 ### Solution N1-QB-E2
 
-Exercise N1-QB-E2. Induct through the rules of the
+[Exercise N1-QB-E2](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QB-E2). Induct through the rules of the
 plan. The empty rule has no depths and the empty sum is zero. At a step,
 $`k\le C_s(k)\le 0`, so $`k=0`. The remaining budget is zero and
 the local radius is $`r(1/4)^0=r`. Induction gives zero depths in the
@@ -3780,7 +4289,7 @@ theorem zero_budget_plan {blocks : List (ℕ × ℝ)} {depths : List ℕ} {radiu
 
 ### Solution N1-QB-E3
 
-Exercise N1-QB-E3. Induct through the plan. The
+[Exercise N1-QB-E3](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QB-E3). Induct through the plan. The
 empty case admits any budget. At a step the same first depth is
 affordable because $`C_s(k)\le b\le b'`, and subtracting the same
 natural number preserves the order of the budgets. The tail induction
@@ -3811,7 +4320,7 @@ theorem bestBudgetRadius_antitone (blocks : List (ℕ × ℝ)) {small large : �
 
 ### Solution N1-QB-E4
 
-Exercise N1-QB-E4. If the value passes the test,
+[Exercise N1-QB-E4](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-N1-QB-E4). If the value passes the test,
 the attaining plan in N1-QB-06 passes with that exact radius. If some
 plan of radius $`q` passes, then the lower-bound property gives
 $`V(L,b)\le q\le\varepsilon`. A failed test excludes feasible

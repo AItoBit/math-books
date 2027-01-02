@@ -18,3 +18,22 @@ N1-LG-05	theorem	logistic-derivative	logistic_unique_maximum	use nonnegativity a
 N1-LG-E1	exercise and solution	logistic-derivative	logistic_midpoint_derivative	evaluate the derivative formula	N1-LG-02
 N1-LG-E2	exercise and solution	logistic-derivative	logistic_negative_minimum	negate a positive-rate bound and its equality case	N1-LG-05
 N1-LG-E3	exercise and solution	logistic-derivative	logistic_zero_flat	evaluate the zero-rate function	none
+N1-SO-01	identity	squared-oscillations	sine_square_period	sine addition at a half turn and squaring	Real.sin_add_pi
+N1-SO-02	theorem	squared-oscillations	sine_derivative	power rule on sine	Real.hasDerivAt_sin
+N1-SO-03	identity	squared-oscillations	sine_square_peak_gap	move a term in the Pythagorean identity	Real.sin_sq_add_cos_sq
+N1-SO-04	worked example	squared-oscillations	sine_square_maximum	square gap and quarter-turn value	N1-SO-03
+N1-SO-E1	exercise and solution	squared-oscillations	sine_square_at_zero	evaluate the general derivative at zero	N1-SO-02
+N1-SO-E2	exercise and solution	squared-oscillations	sine_square_shifted_complement	use the quarter-turn sine and Pythagorean identity	N1-SO-03
+N1-SO-E3	exercise and solution	squared-oscillations	sine_square_shifted_slopes	add the two slope products using quarter-turn identities	N1-SO-02
+N1-EG-01	theorem	exponential-linear-growth	exponential_derivative	sum rule for the exponential and identity	Real.hasDerivAt_exp
+N1-EG-02	theorem	exponential-linear-growth	exponential_linear_slope	constant-multiple and sum rules	N1-EG-01
+N1-EG-03	theorem	exponential-linear-growth	exponential_cancel_rate	solve the linear equation for the cancelling coefficient	N1-EG-02
+N1-EG-E1	exercise and solution	exponential-linear-growth	exponential_minus_identity	subtraction rule on the exponential and identity	Real.hasDerivAt_exp
+N1-EG-E2	exercise and solution	exponential-linear-growth	exponential_minus_identity_sign	compare with exp 0 using strict monotonicity	N1-EG-E1
+N1-EG-E3	exercise and solution	exponential-linear-growth	exponential_stationary_at_log	evaluate the general formula using exp_log on a positive input	N1-EG-02
+N1-ER-01	identity	exact-remainder	quadratic_remainder	expand the square and cancel	N1-SQ-04
+N1-ER-02	theorem	exact-remainder	quadratic_remainder_over_increment	cancel a nonzero absolute increment	N1-ER-01
+N1-ER-03	theorem	exact-remainder	quadratic_remainder_budget	square an inequality between nonnegative numbers	N1-ER-01
+N1-ER-04	worked example	exact-remainder	quadratic_remainder_tenth	exact rational evaluation of prediction and remainder	N1-ER-01
+N1-ER-E1	exercise and solution	exact-remainder	quadratic_remainder_negative_step	exact rational evaluation with a negative step	N1-ER-04
+N1-ER-E2	exercise and solution	exact-remainder	quadratic_remainder_sharp_budget	take the positive endpoint and use the exact remainder	N1-ER-01,N1-ER-03

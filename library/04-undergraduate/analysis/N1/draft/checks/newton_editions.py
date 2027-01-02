@@ -9,7 +9,14 @@ ROOT = DRAFT.parents[4]
 EDITION = ROOT / "curriculum/04-undergraduate/N1-calculus-companion"
 STUDIES = ROOT / "MathBooks/Studies"
 COMPANION = STUDIES / "CalculusProofCompanion.lean"
-INTRO_LESSONS = {"square-derivative": "SQ", "quadratic-derivative": "QP", "logistic-derivative": "LG"}
+INTRO_LESSONS = {
+    "square-derivative": "SQ",
+    "quadratic-derivative": "QP",
+    "logistic-derivative": "LG",
+    "squared-oscillations": "SO",
+    "exponential-linear-growth": "EG",
+    "exact-remainder": "ER",
+}
 INTRO_PROOF_START = "-- Introductory proof declarations begin here."
 INTRO_PROOF_END = "-- Introductory proof declarations end here."
 SOURCES = {
@@ -134,11 +141,37 @@ def lesson(slug, tag, registry, listings, chapter_links):
     ).rstrip()
 
 
-def verso(markdown):
+def verso_anchors(markdown_sections):
+    """Match the pinned Verso literate renderer's ordered heading IDs."""
+    targets, used = {}, set()
+    for markdown in markdown_sections:
+        for title, anchor in re.findall(r"^#{1,4} (.*?)(?: \{#([^}]+)\})?$", markdown, re.M):
+            base = re.sub(
+                r"[^A-Za-z0-9_-]",
+                lambda m: "-" if m[0].isspace() else "___", title,
+            )
+            ident = base
+            suffix = 1
+            while ident in used:
+                ident = f"{base}-{suffix}"
+                suffix += 1
+            used.add(ident)
+            targets[anchor or heading_id(title)] = ident
+    return targets
+
+
+def verso(markdown, targets):
     markdown = re.sub(r" \{#[^}]+\}", "", markdown)
-    markdown = re.sub(r"\[([^\[\]\n]+)\]\(#[^\n)]+\)", r"\1", markdown)
-    markdown = re.sub(r"!\[([^\]\n]+)\]\([^)]+\)", r"*\1*", markdown)
-    markdown = re.sub(r"\[nested-endpoints diagram\]\([^)]+\)", "nested-endpoints diagram", markdown)
+    # Verso uses a site-root <base>, so bare fragments resolve to the landing page.
+    module_url = COMPANION.relative_to(ROOT).with_suffix("").as_posix() + "/index.html"
+    markdown = re.sub(
+        r"\]\(#([^\n)]+)\)", lambda m: f"]({module_url}#{targets[m[1]]})", markdown,
+    )
+    markdown = re.sub(
+        r"(!\[[^\]\n]+\]\()([\w-]+\.svg)\)",
+        lambda m: f"{m[1]}../../{DRAFT.relative_to(ROOT).as_posix()}/figures/{m[2]})",
+        markdown,
+    )
     markdown = re.sub(r"\\\[\s*(.*?)\s*\\\]",
                       lambda m: "$$`" + " ".join(m[1].splitlines()) + "`", markdown, flags=re.S)
     markdown = re.sub(r"\\\((.*?)\\\)", lambda m: "$`" + m[1] + "`", markdown)
@@ -159,9 +192,17 @@ def main():
     }
     intro = [lesson(slug, tag, registry, listings, chapter_links) for slug, tag in INTRO_LESSONS.items()]
     lessons = [lesson(slug, tag, registry, listings, chapter_links) for slug, tag in CHAPTERS.items()]
+    md_path = EDITION / "Calculus.md"
+    md = md_path.read_text()
+    front, md_tail = md.split("<!-- Introductory lessons begin here. -->", 1)
+    _, md_middle = md_tail.split("<!-- Introductory lessons end here. -->", 1)
+    md_middle, _ = md_middle.split(MD_MARKER, 1)
+    targets = verso_anchors([front, *intro, md_middle, *lessons])
     for path, marker, comment, introductory, numerical in (
-        (EDITION / "Calculus.md", MD_MARKER, ("<!-- ", " -->"), intro, lessons),
-        (COMPANION, LEAN_MARKER, ("-- ", ""), list(map(verso, intro)), list(map(verso, lessons))),
+        (md_path, MD_MARKER, ("<!-- ", " -->"), intro, lessons),
+        (COMPANION, LEAN_MARKER, ("-- ", ""),
+         [verso(chapter, targets) for chapter in intro],
+         [verso(chapter, targets) for chapter in lessons]),
     ):
         begin = f"{comment[0]}Introductory lessons begin here.{comment[1]}"
         end = f"{comment[0]}Introductory lessons end here.{comment[1]}"

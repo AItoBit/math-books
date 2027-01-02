@@ -1,156 +1,176 @@
-'MathBooks.N1.Newton.tangent_zero' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.error_identity' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.step_above_root' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.step_halves_upper_error' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.negative_fixed_point' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.positive_fixed_point' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.two_steps' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.two_steps_certificate' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.step' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.lower' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.lower_le_root' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.upper_step' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.lower_mono_as_upper_decreases' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.bracket_step' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.width_halves' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.iterates' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.iterates_enclose' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.iterates_width' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.midpoint_error' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.stop_with_midpoint' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.first_step_from_below' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.seven_first_bracket' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.seven_two_step_stop' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.bracket_at_root' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.quadTangent' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.shifted_square_derivative' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.tangent_zero_iff' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.tangent_at_zero' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.tangent_at_zero_zero_iff' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.two_steps_first' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.enclosure_width_exact' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.enclosure_width_budget' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.midpoint_relative_error' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.stop_with_relative_midpoint' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.ten_next_width' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.ten_next_width_direct' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.zero_width_relative_error' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.relative_budget_scale' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.absolute_width_relative_counterexample' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.seven_two_step_relative' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.dyadic_linear_budget' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.iterates_width_at_budget' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.eventually_iterates_width' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.iterates_lower_ge_initial' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.eventually_newton_midpoint' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.width_quarters_of_narrow' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.two_one_step_both_certificates' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.initial_exact_root_midpoint' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.narrow_bracket_persists' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.strict_upper_iterate' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Newton.strictly_positive_iterate_width' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.rectangles' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.trapezoidAverage' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.panel_encloses' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.midpoint_order' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.dyadic_encloses' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.dyadic_width' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.trapezoid_error' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.degenerate_panel' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.equal_endpoints_counterexample' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.shifted_square_example' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.constant_exact' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.error_with_report' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.panelWeight' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.panelWeight_nonneg' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.panelWeight_integral' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.panel_error_identity' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.panel_signed_error' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.dyadic_signed_error' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.signed_integral_enclosure' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.square_on_symmetric_interval' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.square_signed_certificate' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.square_signed_example' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.concave_underestimate' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.affine_exact' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.curvatureScale' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.SignedCertificate' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.dyadic_certificate' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.SignedCertificate.append' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.SignedCertificate.integral_bounds' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.SignedCertificate.centered' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.SignedCertificate.widen' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.cubic_derivatives' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.cubic_split_certificate' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.cubic_panel_values' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.cubic_split_values' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.cubic_split_enclosure' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.zero_width_panel' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.cubic_asymmetric_mesh' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.cubic_coarse_budget' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.cubic_refinement_radii' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.blockRadius' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.blockRadius_nonneg' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.blockRadius_vanishes' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.curvatureScale_succ' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.blockRadius_refine' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.dyadic_split_centered' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.refinement_tolerance' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.dyadicPanelCount' does not depend on any axioms
-'MathBooks.N1.Quadrature.dyadicPanelCount_eq_pow' depends on axioms: [propext]
-'MathBooks.N1.Quadrature.dyadicPanelCount_added' depends on axioms: [propext]
-'MathBooks.N1.Quadrature.midpoint_nodes_distinct' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.gain_rate_iff' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.gain_rate_equal_cost' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.cubic_refinement_tolerance' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.greedy_example_radii' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.greedy_zero_derivatives' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.greedy_rate_counterexample' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.refine_exact_left' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.two_refinements_required' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.fixed_right_obstructs' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.refinementCost' does not depend on any axioms
-'MathBooks.N1.Quadrature.refinementCost_telescope' depends on axioms: [propext]
-'MathBooks.N1.Quadrature.levels_le_refinementCost' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.budgetAllocations' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.mem_budgetAllocations' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.allocationRadius' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.blockRadius_add_depth' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.budgetAllocations_minimum' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.optimal_allocation_tolerance' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.budgetAllocations_mono' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.zero_budget_allocation' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.budget_two_options' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.budget_two_minimum' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.same_cost_different_radius' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.affordableDepths' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.mem_affordableDepths' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.BudgetPlan' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.bestBudgetRadius' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.bestBudgetRadius_step' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.bestBudgetRadius_spec' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.empty_budget_plan' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.zero_budget_plan' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.budgetPlan_mono' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.bestBudgetRadius_antitone' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.three_block_witness' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.N1.Quadrature.bestBudgetRadius_tolerance' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.incrementQuotient' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.hasDerivAt_iff_increment_limit' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.square_increment' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.square_derivative' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.square_at_three' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.square_increment_at_three' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.square_increment_zero_fails' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.quadratic_derivative' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.quadratic_increment' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.quadratic_at_two' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.quadratic_symmetric_sample' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.logistic_derivative' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.logistic_endpoints' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.logistic_slope_sign' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.logistic_midpoint_derivative' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.logistic_midpoint_gap' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.logistic_unique_maximum' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.logistic_negative_minimum' depends on axioms: [Classical.choice, Quot.sound, propext]
-'MathBooks.CalculusProofCompanion.logistic_zero_flat' depends on axioms: [Classical.choice, Quot.sound, propext]
+# Lean 4.36.0 · Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+MathBooks.CalculusProofCompanion.exponential_cancel_rate: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.exponential_derivative: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.exponential_linear_slope: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.exponential_minus_identity: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.exponential_minus_identity_sign: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.exponential_stationary_at_log: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.hasDerivAt_iff_increment_limit: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.incrementQuotient: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.logistic_derivative: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.logistic_endpoints: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.logistic_midpoint_derivative: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.logistic_midpoint_gap: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.logistic_negative_minimum: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.logistic_slope_sign: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.logistic_unique_maximum: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.logistic_zero_flat: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.quadratic_at_two: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.quadratic_derivative: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.quadratic_increment: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.quadratic_remainder: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.quadratic_remainder_budget: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.quadratic_remainder_negative_step: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.quadratic_remainder_over_increment: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.quadratic_remainder_sharp_budget: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.quadratic_remainder_tenth: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.quadratic_symmetric_sample: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.sine_derivative: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.sine_square_at_zero: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.sine_square_maximum: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.sine_square_peak_gap: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.sine_square_period: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.sine_square_shifted_complement: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.sine_square_shifted_slopes: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.square_at_three: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.square_derivative: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.square_increment: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.square_increment_at_three: Classical.choice, Quot.sound, propext
+MathBooks.CalculusProofCompanion.square_increment_zero_fails: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.absolute_width_relative_counterexample: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.bracket_at_root: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.bracket_step: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.dyadic_linear_budget: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.enclosure_width_budget: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.enclosure_width_exact: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.error_identity: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.eventually_iterates_width: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.eventually_newton_midpoint: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.first_step_from_below: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.initial_exact_root_midpoint: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.iterates: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.iterates_enclose: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.iterates_lower_ge_initial: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.iterates_width: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.iterates_width_at_budget: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.lower: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.lower_le_root: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.lower_mono_as_upper_decreases: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.midpoint_error: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.midpoint_relative_error: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.narrow_bracket_persists: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.negative_fixed_point: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.positive_fixed_point: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.quadTangent: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.relative_budget_scale: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.seven_first_bracket: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.seven_two_step_relative: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.seven_two_step_stop: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.shifted_square_derivative: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.step: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.step_above_root: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.step_halves_upper_error: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.stop_with_midpoint: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.stop_with_relative_midpoint: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.strict_upper_iterate: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.strictly_positive_iterate_width: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.tangent_at_zero: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.tangent_at_zero_zero_iff: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.tangent_zero: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.tangent_zero_iff: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.ten_next_width: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.ten_next_width_direct: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.two_one_step_both_certificates: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.two_steps: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.two_steps_certificate: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.two_steps_first: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.upper_step: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.width_halves: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.width_quarters_of_narrow: Classical.choice, Quot.sound, propext
+MathBooks.N1.Newton.zero_width_relative_error: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.BudgetPlan: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.SignedCertificate: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.SignedCertificate.append: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.SignedCertificate.centered: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.SignedCertificate.integral_bounds: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.SignedCertificate.widen: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.affine_exact: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.affordableDepths: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.allocationRadius: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.bestBudgetRadius: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.bestBudgetRadius_antitone: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.bestBudgetRadius_spec: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.bestBudgetRadius_step: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.bestBudgetRadius_tolerance: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.blockRadius: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.blockRadius_add_depth: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.blockRadius_nonneg: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.blockRadius_refine: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.blockRadius_vanishes: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.budgetAllocations: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.budgetAllocations_minimum: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.budgetAllocations_mono: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.budgetPlan_mono: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.budget_two_minimum: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.budget_two_options: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.concave_underestimate: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.constant_exact: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.cubic_asymmetric_mesh: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.cubic_coarse_budget: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.cubic_derivatives: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.cubic_panel_values: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.cubic_refinement_radii: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.cubic_refinement_tolerance: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.cubic_split_certificate: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.cubic_split_enclosure: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.cubic_split_values: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.curvatureScale: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.curvatureScale_succ: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.degenerate_panel: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.dyadicPanelCount: none
+MathBooks.N1.Quadrature.dyadicPanelCount_added: propext
+MathBooks.N1.Quadrature.dyadicPanelCount_eq_pow: propext
+MathBooks.N1.Quadrature.dyadic_certificate: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.dyadic_encloses: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.dyadic_signed_error: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.dyadic_split_centered: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.dyadic_width: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.empty_budget_plan: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.equal_endpoints_counterexample: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.error_with_report: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.fixed_right_obstructs: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.gain_rate_equal_cost: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.gain_rate_iff: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.greedy_example_radii: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.greedy_rate_counterexample: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.greedy_zero_derivatives: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.levels_le_refinementCost: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.mem_affordableDepths: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.mem_budgetAllocations: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.midpoint_nodes_distinct: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.midpoint_order: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.optimal_allocation_tolerance: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.panelWeight: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.panelWeight_integral: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.panelWeight_nonneg: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.panel_encloses: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.panel_error_identity: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.panel_signed_error: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.rectangles: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.refine_exact_left: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.refinementCost: none
+MathBooks.N1.Quadrature.refinementCost_telescope: propext
+MathBooks.N1.Quadrature.refinement_tolerance: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.same_cost_different_radius: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.shifted_square_example: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.signed_integral_enclosure: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.square_on_symmetric_interval: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.square_signed_certificate: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.square_signed_example: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.three_block_witness: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.trapezoidAverage: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.trapezoid_error: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.two_refinements_required: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.zero_budget_allocation: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.zero_budget_plan: Classical.choice, Quot.sound, propext
+MathBooks.N1.Quadrature.zero_width_panel: Classical.choice, Quot.sound, propext

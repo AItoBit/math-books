@@ -19,7 +19,7 @@ class PageBudgetError(ValueError):
     """The measured page budget cannot fit the requested sections."""
 
 
-def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
+def fit_print_budget(manuscript_text, dedicated_listings, source, rejected, compact):
     """Choose additional spreads from measured whitespace in the current PDF."""
     from collections import Counter
     import json
@@ -155,17 +155,20 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
         if i in (1, 4, 7, 8):
             pages.append(r"\topline{STUDY GUIDE AND INDEXES}")
             pages.append(r"\begingroup")
-            pages.append(r"\setlength\columnsep{18pt}\setlength\multicolsep{0pt}"
+            pages.append(r"\setlength\columnsep{13pt}\setlength\multicolsep{0pt}"
                          r"\begin{multicols}{2}\raggedcolumns")
         pages.append(rf"\hypertarget{{guide{i}}}{{}}\pdfbookmark[1]{{{tex(title)}}}{{g{i}}}")
         pages.append(r"{\normalsize\bfseries " + tex(title) + r"\par}")
         if i <= 3:
-            pages.append(r"\fontsize{10pt}{11.4pt}\selectfont\setlength\parskip{2.3pt}")
+            pages.append(r"\fontsize{9.8pt}{10.8pt}\selectfont\setlength\parskip{1.1pt}")
         elif i <= 6:
-            pages.append(r"\fontsize{9.2pt}{10.5pt}\selectfont\setlength\parskip{1.0pt}")
+            pages.append(r"\fontsize{9pt}{10.1pt}\selectfont\setlength\parskip{0.25pt}")
         else:
             pages.append(r"\fontsize{9.0pt}{10.0pt}\selectfont\setlength\parskip{0.4pt}")
 '''
+    if compact:
+        rebuild = rebuild.replace("9.8pt}{10.8pt", "9.5pt}{10.4pt")
+        rebuild = rebuild.replace("9pt}{10.1pt", "8.8pt}{9.8pt")
     rebuild += old[content_start:content_end]
     rebuild += r'''        if i in (3, 6, 7, 9):
             pages.append(r"\end{multicols}")
@@ -204,6 +207,9 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
                 key = label if label.startswith("guide") else "sec" + label
                 if key in dest:
                     print(f"Tail anchor {key}: wanted {page}, observed {reader.get_destination_page_number(dest[key]) + 1}")
+            for i, leaf in enumerate(reader.pages[guide_start-1:], guide_start):
+                tail = leaf.extract_text().splitlines()
+                print(f"Guide page {i}: {len(tail)} lines, first {tail[:3]}, last {tail[-3:]}")
             for i, leaf in enumerate(reader.pages[:15], 1):''')
     generator.write_text(source, encoding="utf-8")
     print(f"Proposed {expected} recovered pages at a measured peak of {score}pt; "
@@ -291,12 +297,13 @@ def main():
 
     numbered = re.findall(r"^### (\d+\.\d+[a-z]?)  ", proposed, re.M)
     rank = {label: i for i, label in enumerate(numbered)}
-    for listings in ((), ("16.164",)):
+    for compact in (False, True):
+        listings = ()
         rejected = set()
         accepted = False
         for attempt in range(2):
             try:
-                groups = fit_print_budget(proposed, listings, original, rejected)
+                groups = fit_print_budget(proposed, listings, original, rejected, compact)
             except PageBudgetError as issue:
                 print(issue, flush=True)
                 break
@@ -310,6 +317,8 @@ def main():
                 print(diagnostics.getvalue(), end="", flush=True)
                 print(f"Pagination trial with listing pages {listings} failed: {issue}", flush=True)
                 shifted = re.search(r"First shifted print anchor: sec(\d+\.\d+[a-z]?)", diagnostics.getvalue())
+                if "First shifted print anchor: guide" in diagnostics.getvalue():
+                    break
                 before = rank[shifted[1]] if shifted else len(numbered)
                 plausible = [group for group in groups if rank[group[0]] <= before]
                 if not plausible:

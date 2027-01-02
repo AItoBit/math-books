@@ -1,6 +1,6 @@
 # N1 · Calculus review
 
-**Status.** Draft on [PR #315](https://github.com/AItoBit/math-books/pull/315), branch `books/n1-calculus`. Year 1, Semester 1. The undergraduate catalogue assigns 550 pages. The supplied reading contains 607 PDF pages; the existing companion PDF contains 17 pages by its page tree. This draft increment has no rendered page count.
+**Status.** Draft on [PR #315](https://github.com/AItoBit/math-books/pull/315), branch `books/n1-calculus`. Year 1, Semester 1. The undergraduate catalogue assigns 550 pages. The supplied reading contains 607 PDF pages; the existing companion PDF contains 17 pages by its page tree. The allocation lesson has a seven-page rendered preview. The full draft has no established page count.
 
 **Latest block.** [Which refinements fit a fixed panel budget?](chapters/quadrature-allocation.md) and its [verification checkpoint](#finite-panel-allocation-checkpoint).
 
@@ -470,9 +470,22 @@ The prior [draft replay](https://github.com/AItoBit/math-books/actions/runs/5329
 | 7. Lean | Replayed both modules, matched the registry to the axiom output and reviewed the allocation statements against the prose. |
 | 8. Boundary cases | Covered zero budget, zero radius, ties and a budget that leaves unused capacity. |
 | 9. Editorial quality | Defined all cost and radius symbols before use and distinguished the estimate from its certified radius. |
-| 10. Visual quality | Checked diagram coordinates, labels, reading order and text alternative in source. |
+| 10. Visual quality | Reviewed all seven rendered preview pages, the diagram, stars and code glyphs. Compared PDF code with the source after normalizing wrapping and whitespace. |
 | 11. Bibliography | Checked the linked N3 lesson against its PDF and the finite-extrema reference at the pinned Mathlib commit. |
 | 12. Publication | The full-volume listing and layout audit, Verso integration, PDF, EPUBCheck and deployment remain open. |
+
+### Standalone preview and clean integration
+
+The [preview builder](print/allocation-preview.sh) produces HTML, EPUB and LaTeX/PDF from the same extracted listings. This preview covers the allocation lesson within the N1 draft. It does not replace the live companion or a project-generated Verso edition. The clean render used Pandoc 3.1.11.1, Tectonic 0.17.0, Inkscape and the DejaVu Sans fonts. The PDF has seven pages. The log had no missing document glyphs or overfull boxes. EPUBCheck 5.3.0 found zero errors and zero warnings. All fourteen complete proof listings matched the canonical extraction in HTML and EPUB verbatim, and in PDF after ignoring indentation and line wrapping. The HTML has anchors for all three exercises and all three solutions. A final typography pass and link check in the companion itself remain open.
+
+~~~sh
+draft=library/04-undergraduate/analysis/N1/draft
+bash "$draft/print/allocation-preview.sh" /tmp/n1-allocation-preview
+pdfinfo /tmp/n1-allocation-preview/Allocation.pdf
+epubcheck /tmp/n1-allocation-preview/Allocation.epub
+~~~
+
+A clean test merge of the proof checkpoint into main a35e52815c0ff87b17ea14b8d0e52363b078da47 had no conflicts. Both catalogue checks reproduced the same errors seen on the clean main checkout. The later preview changes leave the audited Lean sources unchanged. The [GitHub proof replay](https://github.com/AItoBit/math-books/actions/runs/53301989688) passed both modules, the axiom output steps and the exact arithmetic, and also reported the shared catalogue failures.
 
 This table records author self-review. Final scoring and independent external review remain open.
 

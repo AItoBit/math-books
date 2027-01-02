@@ -313,9 +313,63 @@ rate</a></li>
 </ul></li>
 </ul></li>
 <li><a href="#integrating-a-sum" id="toc-integrating-a-sum">Integrating
-a sum</a></li>
-<li><a href="#constant-accumulation" id="toc-constant-accumulation">Constant accumulation</a></li>
-<li><a href="#reversing-endpoints" id="toc-reversing-endpoints">Reversing endpoints</a></li>
+a sum</a>
+<ul>
+<li><a href="#integrating-a-sum-the-interval-and-its-direction" id="toc-integrating-a-sum-the-interval-and-its-direction">The interval
+and its direction</a></li>
+<li><a href="#integrating-a-sum-addition-on-each-slice" id="toc-integrating-a-sum-addition-on-each-slice">Addition on each
+slice</a></li>
+<li><a href="#integrating-a-sum-exercises" id="toc-integrating-a-sum-exercises">Exercises</a>
+<ul>
+<li><a href="#integrating-a-sum-e1---combine-two-readings" id="toc-integrating-a-sum-e1---combine-two-readings">E1 · ★ Combine two
+readings</a></li>
+<li><a href="#integrating-a-sum-e2---subtract-a-background-rate" id="toc-integrating-a-sum-e2---subtract-a-background-rate">E2 · ★★★
+Subtract a background rate</a></li>
+</ul></li>
+<li><a href="#integrating-a-sum-solutions" id="toc-integrating-a-sum-solutions">Solutions</a>
+<ul>
+<li><a href="#integrating-a-sum-solution-e1" id="toc-integrating-a-sum-solution-e1">Solution E1</a></li>
+<li><a href="#integrating-a-sum-solution-e2" id="toc-integrating-a-sum-solution-e2">Solution E2</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#constant-accumulation" id="toc-constant-accumulation">Constant accumulation</a>
+<ul>
+<li><a href="#constant-accumulation-a-rectangle-with-a-signed-width" id="toc-constant-accumulation-a-rectangle-with-a-signed-width">A
+rectangle with a signed width</a></li>
+<li><a href="#constant-accumulation-exercises" id="toc-constant-accumulation-exercises">Exercises</a>
+<ul>
+<li><a href="#constant-accumulation-e1---correct-a-biased-meter" id="toc-constant-accumulation-e1---correct-a-biased-meter">E1 · ★★
+Correct a biased meter</a></li>
+<li><a href="#constant-accumulation-e2---a-zero-length-calibration-test" id="toc-constant-accumulation-e2---a-zero-length-calibration-test">E2 ·
+★★ A zero-length calibration test</a></li>
+</ul></li>
+<li><a href="#constant-accumulation-solutions" id="toc-constant-accumulation-solutions">Solutions</a>
+<ul>
+<li><a href="#constant-accumulation-solution-e1" id="toc-constant-accumulation-solution-e1">Solution E1</a></li>
+<li><a href="#constant-accumulation-solution-e2" id="toc-constant-accumulation-solution-e2">Solution E2</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#reversing-endpoints" id="toc-reversing-endpoints">Reversing endpoints</a>
+<ul>
+<li><a href="#reversing-endpoints-reversal-and-cancellation" id="toc-reversing-endpoints-reversal-and-cancellation">Reversal and
+cancellation</a></li>
+<li><a href="#reversing-endpoints-splitting-a-path" id="toc-reversing-endpoints-splitting-a-path">Splitting a path</a></li>
+<li><a href="#reversing-endpoints-exercises" id="toc-reversing-endpoints-exercises">Exercises</a>
+<ul>
+<li><a href="#reversing-endpoints-e1---use-a-reversed-reading" id="toc-reversing-endpoints-e1---use-a-reversed-reading">E1 · ★ Use a
+reversed reading</a></li>
+<li><a href="#reversing-endpoints-e2---separate-magnitude-from-direction" id="toc-reversing-endpoints-e2---separate-magnitude-from-direction">E2 ·
+★★ Separate magnitude from direction</a></li>
+<li><a href="#reversing-endpoints-e3---recover-a-partial-measurement" id="toc-reversing-endpoints-e3---recover-a-partial-measurement">E3 · ★★★
+Recover a partial measurement</a></li>
+</ul></li>
+<li><a href="#reversing-endpoints-solutions" id="toc-reversing-endpoints-solutions">Solutions</a>
+<ul>
+<li><a href="#reversing-endpoints-solution-e1" id="toc-reversing-endpoints-solution-e1">Solution E1</a></li>
+<li><a href="#reversing-endpoints-solution-e2" id="toc-reversing-endpoints-solution-e2">Solution E2</a></li>
+<li><a href="#reversing-endpoints-solution-e3" id="toc-reversing-endpoints-solution-e3">Solution E3</a></li>
+</ul></li>
+</ul></li>
 <li><a href="#formal-scope" id="toc-formal-scope">Formal scope</a></li>
 <li><a href="#appendix-checked-lean-declarations" id="toc-appendix-checked-lean-declarations">Appendix: checked Lean
 declarations</a>
@@ -2271,55 +2325,650 @@ The bound already treats
     simp only [zero_mul] at bound
     exact le_antisymm bound (abs_nonneg _)
   exact sub_eq_zero.mp (abs_eq_zero.mp hzero)</code></pre>
-<!-- Introductory lessons end here. -->
 <h1 id="integrating-a-sum">Integrating a sum</h1>
-<p>An interval integral measures signed accumulation. Addition of
-integrable functions adds their accumulated values.</p>
-<p><strong>Proof.</strong> For integrable functions, linearity of the
-integral gives the identity. The declaration
-<code>interval_integral_sum</code> states the result for
-interval-integrable real functions.</p>
-<p><strong>Exercise.</strong> If the two integrals over
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,1]</annotation></semantics></math>
-are two and three, what is the integral of the sum?</p>
-<p><strong>Solution.</strong> It is five.</p>
-<h1 id="constant-accumulation">Constant accumulation</h1>
-<p>For a constant
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>,
-the signed integral from
+<p><strong>Prerequisites.</strong> Real intervals and signed
+accumulation on a set. We use two facts about the ordinary integral as
+background: the integral over the empty set is zero, and integration on
+a fixed set is additive for two functions integrable on that set. Here
+integrability means measurability up to a set of length zero and finite
+integral of the absolute value. All integrals use length measure.</p>
+<p>Suppose two meters record rates at the same time. It is often easier
+to integrate their readings separately. We will state precisely when
+this is allowed and prove that the calculation still works when the
+readings are accumulated along a reversed interval.</p>
+<h2 id="integrating-a-sum-the-interval-and-its-direction">The interval
+and its direction</h2>
+<p><strong>N1-IA-01 · Interval integrability.</strong> For real
+endpoints
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>,
+write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>x</mi><mo>:</mo><mi>a</mi><mo>&lt;</mo><mi>x</mi><mo>≤</mo><mi>b</mi><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">(a,b]=\{x:a&lt;x\le b\}</annotation></semantics></math>.
+A real-valued function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is <em>interval integrable</em> from
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
 to
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+when it is integrable on both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(a,b]</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(b,a]</annotation></semantics></math>.
+At least one of these sets is empty. The condition on the empty slice is
+automatic, so only the slice with increasing endpoints needs an
+integrability argument. Lean’s
+<code>IntervalIntegrable f MeasureTheory.volume a b</code> is this
+conjunction by definition.</p>
+<p><strong>Lean 4 · N1-IA-01</strong></p>
+<pre class="lean"><code>theorem interval_integrable_on_both (f : ℝ → ℝ) (a b : ℝ) :
+    IntervalIntegrable f MeasureTheory.volume a b ↔
+      MeasureTheory.IntegrableOn f (Ioc a b) ∧
+        MeasureTheory.IntegrableOn f (Ioc b a) :=
+  Iff.rfl</code></pre>
+<p><strong>N1-IA-02 · The signed interval integral.</strong> We write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I_f(a,b)</annotation></semantics></math>
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>a</mi><mi>b</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">\int_a^b f(x)\,dx</annotation></semantics></math>,
+where
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∫</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mi>f</mi><mo>−</mo><msub><mo>∫</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mi>f</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+I_f(a,b)=\int_{(a,b]} f-\int_{(b,a]} f.
+</annotation></semantics></math> The two ordinary integrals on the right
+involve sets. Their order in the subtraction records the direction of
+travel. Lean’s interval integral notation unfolds to this exact
+difference. In applications, we establish integrability before
+interpreting the value as accumulated change.</p>
+<p><strong>Lean 4 · N1-IA-02</strong></p>
+<pre class="lean"><code>theorem interval_integral_as_difference (f : ℝ → ℝ) (a b : ℝ) :
+    (∫ x in a..b, f x) =
+      (∫ x in Ioc a b, f x) - ∫ x in Ioc b a, f x :=
+  rfl</code></pre>
+<p><strong>N1-IA-03 · Increasing endpoints.</strong> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\le b</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mo>∫</mo><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow></msub><mi>f</mi></mrow><annotation encoding="application/x-tex">I_f(a,b)=\int_{(a,b]}f</annotation></semantics></math>.
+Indeed, membership in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(b,a]</annotation></semantics></math>
+would require
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&lt;</mo><mi>x</mi><mo>≤</mo><mi>a</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">b&lt;x\le a\le b</annotation></semantics></math>,
+which is impossible. The second ordinary integral therefore vanishes.
+This includes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a=b</annotation></semantics></math>,
+when both slices are empty.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-IA-03</strong></p>
+<pre class="lean"><code>theorem interval_integral_in_order (f : ℝ → ℝ) {a b : ℝ} (hab : a ≤ b) :
+    (∫ x in a..b, f x) = ∫ x in Ioc a b, f x := by
+  rw [interval_integral_as_difference, Ioc_eq_empty (not_lt.mpr hab)]
+  simp</code></pre>
+<h2 id="integrating-a-sum-addition-on-each-slice">Addition on each
+slice</h2>
+<p><strong>N1-IA-04 · Integrating a sum.</strong> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+are interval integrable from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>,
+then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>f</mi><mo>+</mo><mi>g</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>I</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>,</mo><mspace width="2.0em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mo>+</mo><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>g</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+I_{f+g}(a,b)=I_f(a,b)+I_g(a,b),
+\qquad (f+g)(x)=f(x)+g(x).
+</annotation></semantics></math> On each of the two slices, apply
+ordinary additivity to the two integrability hypotheses on that slice.
+Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mo>+</mo></msub><annotation encoding="application/x-tex">F_+</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mo>+</mo></msub><annotation encoding="application/x-tex">G_+</annotation></semantics></math>
+for the resulting integrals of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>g</mi><annotation encoding="application/x-tex">g</annotation></semantics></math>
+over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(a,b]</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mo>−</mo></msub><annotation encoding="application/x-tex">F_-</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>G</mi><mo>−</mo></msub><annotation encoding="application/x-tex">G_-</annotation></semantics></math>
+for those over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(b,a]</annotation></semantics></math>.
+The signed integral of the sum is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>F</mi><mo>+</mo></msub><mo>+</mo><msub><mi>G</mi><mo>+</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>F</mi><mo>−</mo></msub><mo>+</mo><msub><mi>G</mi><mo>−</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(F_++G_+)-(F_-+G_-)</annotation></semantics></math>.
+Rearranging gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>F</mi><mo>+</mo></msub><mo>−</mo><msub><mi>F</mi><mo>−</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>G</mi><mo>+</mo></msub><mo>−</mo><msub><mi>G</mi><mo>−</mo></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(F_+-F_-)+(G_+-G_-)</annotation></semantics></math>,
+as required. The Lean proof applies the two ordinary integral identities
+separately before running the final algebraic rearrangement.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p>The argument distinguishes a sum of rates on the <em>same</em>
+interval from a sum of measurements on <em>different</em> intervals. For
+the latter, the partition law in <a href="#reversing-endpoints">Reversing endpoints</a> supplies different
+conditions.</p>
+<p><strong>Lean 4 · N1-IA-04</strong></p>
+<pre class="lean"><code>theorem interval_integral_sum {a b : ℝ} {f g : ℝ → ℝ}
+    (hf : IntervalIntegrable f MeasureTheory.volume a b)
+    (hg : IntervalIntegrable g MeasureTheory.volume a b) :
+    (∫ x in a..b, f x + g x) = (∫ x in a..b, f x) + ∫ x in a..b, g x := by
+  simp only [interval_integral_as_difference,
+    MeasureTheory.integral_add hf.1 hg.1, MeasureTheory.integral_add hf.2 hg.2]
+  ring</code></pre>
+<h2 id="integrating-a-sum-exercises">Exercises</h2>
+<h3 id="integrating-a-sum-e1---combine-two-readings">E1 · ★ Combine two
+readings</h3>
+<p>Two interval-integrable rates have integrals
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.
+Find the integral of their sum on that interval. <a href="#integrating-a-sum-solution-e1">Solution</a></p>
+<p><strong>Hint 1.</strong> Keep the same endpoints for both rates.</p>
+<p><strong>Hint 2.</strong> Apply N1-IA-04 before substituting the
+measured values.</p>
+<h3 id="integrating-a-sum-e2---subtract-a-background-rate">E2 · ★★★
+Subtract a background rate</h3>
+<p>Under the hypotheses of N1-IA-04, prove
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>f</mi><mo>−</mo><mi>g</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>I</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I_{f-g}(a,b)=I_f(a,b)-I_g(a,b)</annotation></semantics></math>.
+Use ordinary integrability and integration under multiplication by the
+scalar
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
+as background. <a href="#integrating-a-sum-solution-e2">Solution</a></p>
+<p><strong>Hint 1.</strong> Treat subtraction as a sum with a negated
+rate.</p>
+<p><strong>Hint 2.</strong> Multiplication by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math>
+preserves the absolute value on both slices, and multiplication by that
+scalar also passes through the ordinary integral.</p>
+<h2 id="integrating-a-sum-solutions">Solutions</h2>
+<h3 id="integrating-a-sum-solution-e1">Solution E1</h3>
+<p>The two hypotheses permit addition on the same pair of endpoints.
+Substitute the two integral values into N1-IA-04 to obtain
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">2+3=5</annotation></semantics></math>.
+<a href="#integrating-a-sum-e1---combine-two-readings">Exercise</a></p>
+<p><strong>Lean 4 · N1-IA-E1</strong></p>
+<pre class="lean"><code>theorem interval_integral_readings {f g : ℝ → ℝ}
+    (hf : IntervalIntegrable f MeasureTheory.volume 0 1)
+    (hg : IntervalIntegrable g MeasureTheory.volume 0 1)
+    (hfirst : (∫ x in (0 : ℝ)..1, f x) = 2)
+    (hsecond : (∫ x in (0 : ℝ)..1, g x) = 3) :
+    (∫ x in (0 : ℝ)..1, f x + g x) = 5 := by
+  rw [interval_integral_sum hf hg, hfirst, hsecond]
+  norm_num</code></pre>
+<h3 id="integrating-a-sum-solution-e2">Solution E2</h3>
+<p>On each slice,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi>g</mi></mrow><annotation encoding="application/x-tex">-g</annotation></semantics></math>
+is integrable because scalar multiplication preserves integrability.
+Ordinary scalar multiplication of the integral gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>−</mi><mi>g</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><msub><mi>I</mi><mi>g</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I_{-g}(a,b)=-I_g(a,b)</annotation></semantics></math>:
+negate both ordinary integrals and factor out the minus sign from their
+difference. Now write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>−</mo><mi>g</mi><mo>=</mo><mi>f</mi><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mi>g</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f-g=f+(-g)</annotation></semantics></math>
+and apply N1-IA-04. The Lean proof uses Mathlib’s interval negation
+identity for the scalar step after applying the proved sum rule. <a href="#integrating-a-sum-e2---subtract-a-background-rate">Exercise</a></p>
+<p><strong>Lean 4 · N1-IA-E2</strong></p>
+<pre class="lean"><code>theorem interval_integral_measurement_difference {a b : ℝ} {f g : ℝ → ℝ}
+    (hf : IntervalIntegrable f MeasureTheory.volume a b)
+    (hg : IntervalIntegrable g MeasureTheory.volume a b) :
+    (∫ x in a..b, f x - g x) = (∫ x in a..b, f x) - ∫ x in a..b, g x := by
+  simpa only [sub_eq_add_neg, intervalIntegral.integral_neg] using
+    (interval_integral_sum hf hg.neg)</code></pre>
+<h1 id="constant-accumulation">Constant accumulation</h1>
+<p><strong>Prerequisites.</strong> <a href="#integrating-a-sum">Integrating a sum</a>, especially the formula
+for increasing endpoints. We use the ordinary integral of a constant
+over a set of finite length: the value is its length times the constant.
+In Lean this is <code>MeasureTheory.setIntegral_const</code> after
+converting the real scalar action to multiplication.</p>
+<p>A meter has an offset that stays fixed throughout a measurement. We
+want to quantify the accumulated error and determine whether a
+measurement can recover that offset.</p>
+<h2 id="constant-accumulation-a-rectangle-with-a-signed-width">A
+rectangle with a signed width</h2>
+<p><strong>N1-CA-01 · The ordinary rectangle.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\le b</annotation></semantics></math>.
+For any real constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>,
+the ordinary integral of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(a,b]</annotation></semantics></math>
 is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">(b-a)c</annotation></semantics></math>.
-The sign of the interval length handles reversed endpoints.</p>
-<p><strong>Proof.</strong> The area of a rectangle is width times height
-when
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\leq b</annotation></semantics></math>.
-The oriented integral extends this formula to all endpoints. Lean checks
-the identity as <code>interval_integral_constant</code>.</p>
-<p><strong>Exercise.</strong> Compute the integral of three from five to
-two.</p>
-<p><strong>Solution.</strong> The value is
-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn><mo>=</mo><mi>−</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">(2-5)3=-9</annotation></semantics></math>.</p>
+Its length is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b-a</annotation></semantics></math>,
+which is nonnegative by the endpoint hypothesis. Multiply this length by
+the constant. Lean uses the half-open interval length formula and
+discharges the nonnegativity condition when converting the length to a
+real number.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-CA-01</strong></p>
+<pre class="lean"><code>theorem constant_on_ordered_slice (a b c : ℝ) (hab : a ≤ b) :
+    (∫ _ in Ioc a b, c) = (b - a) * c := by
+  rw [MeasureTheory.setIntegral_const, MeasureTheory.measureReal_def, Real.volume_Ioc,
+    ENNReal.toReal_ofReal (sub_nonneg.mpr hab), smul_eq_mul]</code></pre>
+<p><strong>N1-CA-02 · The oriented rectangle.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math>
+be real. Then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>x</mi><mo>↦</mo><mi>c</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>c</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+I_{x\mapsto c}(a,b)=(b-a)c.
+</annotation></semantics></math> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\le b</annotation></semantics></math>,
+N1-IA-03 reduces the integral to N1-CA-01. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>≤</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b\le a</annotation></semantics></math>,
+the forward slice
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(a,b]</annotation></semantics></math>
+is empty. N1-IA-02 therefore gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>−</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>c</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">0-(a-b)c=(b-a)c</annotation></semantics></math>
+by N1-CA-01 on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(b,a]</annotation></semantics></math>.
+These computations agree when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a=b</annotation></semantics></math>
+and both give zero. This argument is valid with a negative constant as
+well, because the ordinary integral is signed.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-CA-02</strong></p>
+<pre class="lean"><code>theorem interval_integral_constant (a b c : ℝ) :
+    (∫ _ in a..b, c) = (b - a) * c := by
+  rcases le_total a b with hab | hba
+  · rw [interval_integral_in_order _ hab, constant_on_ordered_slice a b c hab]
+  · rw [interval_integral_as_difference, Ioc_eq_empty (not_lt.mpr hba),
+      MeasureTheory.setIntegral_empty, constant_on_ordered_slice b a c hba]
+    ring</code></pre>
+<p><strong>N1-CA-03 · Recovering a constant rate.</strong> Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≠</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\ne b</annotation></semantics></math>
+and the accumulated reading is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>.
+A constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+has this reading if and only if
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mfrac><mi>A</mi><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">
+c=\frac{A}{b-a}.
+</annotation></semantics></math> N1-CA-02 turns the reading into the
+equation
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>c</mi><mo>=</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">(b-a)c=A</annotation></semantics></math>.
+The width is nonzero. Division proves necessity, and multiplying the
+proposed rate by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b-a</annotation></semantics></math>
+proves sufficiency. The sign of a reversed width is carried through the
+same equation.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-CA-03</strong></p>
+<pre class="lean"><code>theorem interval_integral_constant_calibration {a b A c : ℝ} (hab : a ≠ b) :
+    (∫ _ in a..b, c) = A ↔ c = A / (b - a) := by
+  have hwidth : b - a ≠ 0 := sub_ne_zero.mpr hab.symm
+  rw [interval_integral_constant, mul_comm, eq_div_iff hwidth]</code></pre>
+<p><strong>N1-CA-04 · Worked example.</strong> For a constant rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>
+traversed from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>,
+the answer is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>3</mn><mo>=</mo><mi>−</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">(2-5)3=(-3)3=-9</annotation></semantics></math>.
+If this value is used as the accumulated reading, division by the signed
+width
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">-3</annotation></semantics></math>
+recovers the positive rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>
+by N1-CA-03. A positive rate and a negative reading are compatible.</p>
+<p><strong>Lean 4 · N1-CA-04</strong></p>
+<pre class="lean"><code>theorem interval_integral_const_reverse_example :
+    (∫ _ in (5 : ℝ)..2, (3 : ℝ)) = -9 ∧ (-9 : ℝ) / (2 - 5) = 3 := by
+  constructor
+  · rw [interval_integral_constant]
+    norm_num
+  · norm_num</code></pre>
+<h2 id="constant-accumulation-exercises">Exercises</h2>
+<h3 id="constant-accumulation-e1---correct-a-biased-meter">E1 · ★★
+Correct a biased meter</h3>
+<p>An interval-integrable signal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is reported as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>↦</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">x\mapsto f(x)+c</annotation></semantics></math>,
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+is constant. Prove that the recorded integral equals the original plus
+the signed amount
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">(b-a)c</annotation></semantics></math>.
+<a href="#constant-accumulation-solution-e1">Solution</a></p>
+<p><strong>Hint 1.</strong> A constant is continuous and hence
+integrable on each bounded slice.</p>
+<p><strong>Hint 2.</strong> Combine N1-IA-04 with N1-CA-02.</p>
+<h3 id="constant-accumulation-e2---a-zero-length-calibration-test">E2 ·
+★★ A zero-length calibration test</h3>
+<p>Show that when both endpoints coincide, any two constant rates give
+the same reading. Explain how this defeats uniqueness in N1-CA-03
+without its endpoint restriction. <a href="#constant-accumulation-solution-e2">Solution</a></p>
+<p><strong>Hint 1.</strong> Identify the common signed width.</p>
+<p><strong>Hint 2.</strong> Apply N1-CA-02 to each rate separately.</p>
+<h2 id="constant-accumulation-solutions">Solutions</h2>
+<h3 id="constant-accumulation-solution-e1">Solution E1</h3>
+<p>The hypotheses give interval integrability of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>,
+and continuity on a compact interval gives it for the constant rate. By
+N1-IA-04 the recorded integral is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>I</mi><mrow><mi>x</mi><mo>↦</mo><mi>c</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I_f(a,b)+I_{x\mapsto c}(a,b)</annotation></semantics></math>.
+The second term is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">(b-a)c</annotation></semantics></math>
+by N1-CA-02. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a=b</annotation></semantics></math>
+the offset contributes zero. For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&lt;</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b&lt;a</annotation></semantics></math>
+the correction still uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b-a</annotation></semantics></math>.
+<a href="#constant-accumulation-e1---correct-a-biased-meter">Exercise</a></p>
+<p><strong>Lean 4 · N1-CA-E1</strong></p>
+<pre class="lean"><code>theorem interval_integral_bias {f : ℝ → ℝ} {a b : ℝ}
+    (hf : IntervalIntegrable f MeasureTheory.volume a b) (c : ℝ) :
+    (∫ x in a..b, f x + c) = (∫ x in a..b, f x) + (b - a) * c := by
+  rw [interval_integral_sum hf (continuous_const.intervalIntegrable a b),
+    interval_integral_constant]</code></pre>
+<h3 id="constant-accumulation-solution-e2">Solution E2</h3>
+<p>With both endpoints equal to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+N1-CA-02 gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mrow><mi>x</mi><mo>↦</mo><mi>c</mi></mrow></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">I_{x\mapsto c}(a,a)=(a-a)c=0</annotation></semantics></math>
+for any constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.
+Thus the two readings agree even if the constants differ. A reading of
+zero on this interval cannot single out a rate. <a href="#constant-accumulation-e2---a-zero-length-calibration-test">Exercise</a></p>
+<p><strong>Lean 4 · N1-CA-E2</strong></p>
+<pre class="lean"><code>theorem interval_integral_constant_same_data (a c d : ℝ) :
+    (∫ _ in a..a, c) = (∫ _ in a..a, d) := by
+  rw [interval_integral_constant, interval_integral_constant, sub_self, zero_mul, zero_mul]</code></pre>
 <h1 id="reversing-endpoints">Reversing endpoints</h1>
-<p>An oriented interval integral changes sign when its endpoints are
-exchanged.</p>
-<p><strong>Proof.</strong> For increasing endpoints the reversed
-integral is defined with a negative sign. The same relation for either
-ordering follows from negating twice. The formal declaration is
-<code>interval_integral_reverse</code>.</p>
-<p><strong>Exercise.</strong> If the integral from zero to one is four,
-find the integral from one to zero.</p>
-<p><strong>Solution.</strong> It is negative four.</p>
+<p><strong>Prerequisites.</strong> <a href="#integrating-a-sum">Integrating a sum</a> and <a href="#constant-accumulation">Constant accumulation</a>. We also use the
+ordinary integral over a disjoint union: if both parts are measurable
+and the function is integrable on each, the integral over the union is
+the sum. Restricting an integrable function to a measurable subset
+preserves integrability.</p>
+<p>If a procedure walks beyond its target before returning to it, which
+measurements have to be subtracted? The signed interval integral answers
+this without asking the integrand to be nonnegative.</p>
+<h2 id="reversing-endpoints-reversal-and-cancellation">Reversal and
+cancellation</h2>
+<p><strong>N1-RE-01 · Reversal.</strong> For any real endpoints and any
+interval-integrable real rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>−</mi><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+I_f(b,a)=-I_f(a,b).
+</annotation></semantics></math> Reversing the endpoints switches the
+two ordinary integrals in N1-IA-02, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>−</mo><mi>U</mi><mo>=</mo><mi>−</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>U</mi><mo>−</mo><mi>V</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">V-U=-(U-V)</annotation></semantics></math>
+for any real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>,</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">U,V</annotation></semantics></math>.
+Lean rewrites both occurrences by N1-IA-02 and applies this identity.
+The algebraic equality of the formal expressions holds for every real
+function without an integrability hypothesis.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-RE-01</strong></p>
+<pre class="lean"><code>theorem interval_integral_reverse (a b : ℝ) (f : ℝ → ℝ) :
+    (∫ x in b..a, f x) = -(∫ x in a..b, f x) := by
+  simp only [interval_integral_as_difference, neg_sub]</code></pre>
+<p><strong>N1-RE-02 · An out-and-back path.</strong> For any real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>,
+the accumulated value on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>→</mo><mi>b</mi><mo>→</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">a\to b\to a</annotation></semantics></math>
+is zero. Add
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I_f(a,b)</annotation></semantics></math>
+to its negative using N1-RE-01. No sign hypothesis on the rate enters
+the cancellation.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-RE-02</strong></p>
+<pre class="lean"><code>theorem interval_integral_closed_path (f : ℝ → ℝ) (a b : ℝ) :
+    (∫ x in a..b, f x) + (∫ x in b..a, f x) = 0 := by
+  rw [interval_integral_reverse a b f, add_neg_cancel]</code></pre>
+<p><strong>N1-RE-03 · An interval of zero width.</strong> For any real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+the value
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I_f(a,a)</annotation></semantics></math>
+is zero. Both ordinary integrals in N1-IA-02 are the same, so their
+difference is zero. This argument applies to every real function and
+requires no division by the width.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-RE-03</strong></p>
+<pre class="lean"><code>theorem interval_integral_zero_width (a : ℝ) (f : ℝ → ℝ) :
+    (∫ x in a..a, f x) = 0 := by
+  rw [interval_integral_as_difference, sub_self]</code></pre>
+<p><strong>N1-RE-04 · Counterexample to positivity without endpoint
+order.</strong> The constant rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+is positive at every real input and is integrable on bounded slices. Its
+integral from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>−</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mn>1</mn><mo>=</mo><mi>−</mi><mn>2</mn><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">(0-2)1=-2&lt;0</annotation></semantics></math>
+by N1-CA-02. Positivity of the rate therefore does not imply positivity
+of the signed result with unrestricted endpoints. For increasing
+endpoints the ordinary integral of a nonnegative integrable rate is
+nonnegative, which is the signed statement after applying N1-IA-03.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-RE-04</strong></p>
+<pre class="lean"><code>theorem interval_integral_positive_rate_negative :
+    IntervalIntegrable (fun _ : ℝ =&gt; (1 : ℝ)) MeasureTheory.volume 2 0 ∧
+      (∀ x : ℝ, 0 &lt; (fun _ : ℝ =&gt; (1 : ℝ)) x) ∧
+      (∫ _ in (2 : ℝ)..0, (1 : ℝ)) &lt; 0 := by
+  refine ⟨continuous_const.intervalIntegrable 2 0, ?_, ?_⟩
+  · intro x
+    exact zero_lt_one
+  · rw [interval_integral_constant]
+    norm_num</code></pre>
+<h2 id="reversing-endpoints-splitting-a-path">Splitting a path</h2>
+<p><strong>N1-RE-05 · An ordered partition.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>b</mi><mo>≤</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a\le b\le c</annotation></semantics></math>
+and suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is interval integrable from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.
+Then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+I_f(a,b)+I_f(b,c)=I_f(a,c).
+</annotation></semantics></math> By N1-IA-03 all three integrals can be
+taken over the corresponding half-open slices. Both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(a,b]</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(b,c]</annotation></semantics></math>
+are subsets of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(a,c]</annotation></semantics></math>,
+giving integrability on each. They are disjoint because membership in
+both would require
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≤</mo><mi>b</mi><mo>&lt;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">x\le b&lt;x</annotation></semantics></math>.
+Their union is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">(a,c]</annotation></semantics></math>:
+a point in the full slice belongs to the first piece when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">x\le b</annotation></semantics></math>,
+and to the second when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&lt;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">b&lt;x</annotation></semantics></math>.
+Membership in either piece implies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>x</mi><mo>≤</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a&lt;x\le c</annotation></semantics></math>
+by the endpoint order. Apply disjoint-union additivity. Lean uses the
+standard half-open union identity and supplies the integrability of both
+restrictions explicitly. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">b=a</annotation></semantics></math>
+or
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">b=c</annotation></semantics></math>,
+one of the intervals is empty and the proof still applies.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-RE-05</strong></p>
+<pre class="lean"><code>theorem interval_integral_split_ordered {f : ℝ → ℝ} {a b c : ℝ}
+    (hab : a ≤ b) (hbc : b ≤ c)
+    (hf : IntervalIntegrable f MeasureTheory.volume a c) :
+    (∫ x in a..b, f x) + (∫ x in b..c, f x) = ∫ x in a..c, f x := by
+  have hleft : MeasureTheory.IntegrableOn f (Ioc a b) :=
+    hf.1.mono_set (Ioc_subset_Ioc_right hbc)
+  have hright : MeasureTheory.IntegrableOn f (Ioc b c) :=
+    hf.1.mono_set (Ioc_subset_Ioc_left hab)
+  have hdisjoint : Disjoint (Ioc a b) (Ioc b c) := by
+    refine disjoint_left.2 ?_
+    intro x hleftMem hrightMem
+    exact (not_lt_of_ge hleftMem.2) hrightMem.1
+  rw [interval_integral_in_order f hab, interval_integral_in_order f hbc,
+    interval_integral_in_order f (hab.trans hbc), ← Ioc_union_Ioc_eq_Ioc hab hbc]
+  exact (MeasureTheory.setIntegral_union hdisjoint measurableSet_Ioc hleft hright).symm</code></pre>
+<p><strong>N1-RE-06 · A path that overshoots.</strong> Under the same
+hypotheses,
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">
+I_f(a,c)+I_f(c,b)=I_f(a,b).
+</annotation></semantics></math> Substitute the right side of N1-RE-05
+for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I_f(a,c)</annotation></semantics></math>
+and use N1-RE-01 to turn
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">I_f(c,b)</annotation></semantics></math>
+into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">-I_f(b,c)</annotation></semantics></math>.
+The two contributions on the overshoot cancel. This is the identity
+pictured in Figure RE.1.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-RE-06</strong></p>
+<pre class="lean"><code>theorem interval_integral_split_backtrack {f : ℝ → ℝ} {a b c : ℝ}
+    (hab : a ≤ b) (hbc : b ≤ c)
+    (hf : IntervalIntegrable f MeasureTheory.volume a c) :
+    (∫ x in a..c, f x) + (∫ x in c..b, f x) = ∫ x in a..b, f x := by
+  rw [interval_integral_reverse b c f, ← interval_integral_split_ordered hab hbc hf]
+  ring</code></pre>
+<p><svg id="svg_e361517ee437df5488ed" alt="Figure RE.1" width="560" height="168" viewBox="0 0 560 168" role="img" aria-labelledby="title description">
+  <title id="svg_e361517ee437df5488ed_title">An oriented integral with an overshoot</title>
+  <desc id="svg_e361517ee437df5488ed_description">A forward arrow from a to c and a backward arrow from c to b combine to give the direct forward arrow from a to b.</desc>
+  <rect x="1" y="1" width="558" height="166" fill="#fff" stroke="#525252" />
+  <defs>
+    <marker id="svg_e361517ee437df5488ed_arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#222" />
+    </marker>
+  </defs>
+  <path d="M140 31 V140 M315 31 V140 M490 31 V140" fill="none" stroke="#777" stroke-dasharray="3 4" />
+  <g fill="none" stroke="#222" stroke-width="2.4" marker-end="url(#arrow)">
+    <path d="M140 48 H489" />
+    <path d="M490 85 H316" stroke-dasharray="8 4" />
+    <path d="M140 122 H314" />
+  </g>
+  <g fill="#222" font-family="DejaVu Sans, sans-serif" font-size="15">
+    <text x="20" y="53">Outward</text><text x="20" y="90">Return</text><text x="20" y="127">Direct</text>
+    <text x="136" y="156">a</text><text x="311" y="156">b</text><text x="486" y="156">c</text>
+  </g>
+</svg></p>
+<p>The figure shows the forward path to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+and the return to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+relative to the direct path.</p>
+<h2 id="reversing-endpoints-exercises">Exercises</h2>
+<h3 id="reversing-endpoints-e1---use-a-reversed-reading">E1 · ★ Use a
+reversed reading</h3>
+<p>If the integral of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>,
+find its integral from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>.
+<a href="#reversing-endpoints-solution-e1">Solution</a></p>
+<p><strong>Hint 1.</strong> The rate is unchanged.</p>
+<p><strong>Hint 2.</strong> Apply N1-RE-01 before substituting the
+reading.</p>
+<h3 id="reversing-endpoints-e2---separate-magnitude-from-direction">E2 ·
+★★ Separate magnitude from direction</h3>
+<p>Show that exchanging the endpoints preserves the magnitude of the
+accumulated reading, including if that reading is zero. <a href="#reversing-endpoints-solution-e2">Solution</a></p>
+<p><strong>Hint 1.</strong> Express the new reading in terms of the old
+one.</p>
+<p><strong>Hint 2.</strong> Compare the absolute value of a real number
+and of its additive inverse.</p>
+<h3 id="reversing-endpoints-e3---recover-a-partial-measurement">E3 · ★★★
+Recover a partial measurement</h3>
+<p>An interval-integrable rate on the slice from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+accumulates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>11</mn><annotation encoding="application/x-tex">11</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">-7</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>.
+Recover the integral from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>.
+<a href="#reversing-endpoints-solution-e3">Solution</a></p>
+<p><strong>Hint 1.</strong> The intermediate target
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+lies between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>.</p>
+<p><strong>Hint 2.</strong> Apply N1-RE-06 with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mn>0</mn><mo>,</mo><mi>b</mi><mo>=</mo><mn>2</mn><mo>,</mo><mi>c</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">a=0,b=2,c=5</annotation></semantics></math>.
+The return measurement already has its direction recorded in its
+sign.</p>
+<h2 id="reversing-endpoints-solutions">Solutions</h2>
+<h3 id="reversing-endpoints-solution-e1">Solution E1</h3>
+<p>By N1-RE-01 the integral from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+is the additive inverse of the integral from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>.
+Its value is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">-4</annotation></semantics></math>.
+<a href="#reversing-endpoints-e1---use-a-reversed-reading">Exercise</a></p>
+<p><strong>Lean 4 · N1-RE-E1</strong></p>
+<pre class="lean"><code>theorem interval_integral_reverse_four (f : ℝ → ℝ)
+    (h : (∫ x in (0 : ℝ)..1, f x) = 4) :
+    (∫ x in (1 : ℝ)..0, f x) = -4 := by
+  rw [interval_integral_reverse, h]</code></pre>
+<h3 id="reversing-endpoints-solution-e2">Solution E2</h3>
+<p>Taking absolute values in N1-RE-01 gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>b</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">|</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>−</mi><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">|</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert I_f(b,a)\rvert=\lvert -I_f(a,b)\rvert=\lvert I_f(a,b)\rvert</annotation></semantics></math>.
+The second equality uses
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mi>z</mi><mo stretchy="false" form="postfix">|</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">\lvert-z\rvert=\lvert z\rvert</annotation></semantics></math>
+for every real
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>,
+so no separate nonzero assumption is needed. <a href="#reversing-endpoints-e2---separate-magnitude-from-direction">Exercise</a></p>
+<p><strong>Lean 4 · N1-RE-E2</strong></p>
+<pre class="lean"><code>theorem interval_integral_abs_reverse (f : ℝ → ℝ) (a b : ℝ) :
+    |∫ x in b..a, f x| = |∫ x in a..b, f x| := by
+  rw [interval_integral_reverse, abs_neg]</code></pre>
+<h3 id="reversing-endpoints-solution-e3">Solution E3</h3>
+<p>The hypothesis provides integrability on the entire slice required by
+N1-RE-06. Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mn>2</mn><mo>≤</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">0\le2\le5</annotation></semantics></math>,
+this result gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>5</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msub><mi>I</mi><mi>f</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>11</mn><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>−</mi><mn>7</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">I_f(0,2)=I_f(0,5)+I_f(5,2)=11+(-7)=4</annotation></semantics></math>.
+<a href="#reversing-endpoints-e3---recover-a-partial-measurement">Exercise</a></p>
+<p><strong>Lean 4 · N1-RE-E3</strong></p>
+<pre class="lean"><code>theorem interval_integral_detour_reading {f : ℝ → ℝ}
+    (hf : IntervalIntegrable f MeasureTheory.volume 0 5)
+    (htotal : (∫ x in (0 : ℝ)..5, f x) = 11)
+    (hreturn : (∫ x in (5 : ℝ)..2, f x) = -7) :
+    (∫ x in (0 : ℝ)..2, f x) = 4 := by
+  have h := interval_integral_split_backtrack (by norm_num : (0 : ℝ) ≤ 2)
+    (by norm_num : (2 : ℝ) ≤ 5) hf
+  rw [htotal, hreturn] at h
+  linarith</code></pre>
+<!-- Introductory lessons end here. -->
 <h1 id="formal-scope">Formal scope</h1>
-<p>The first eight lessons and the Newton and quadrature chapters link
-registered arguments and solutions to their checked Lean declarations.
-The other introductory examples have selected Lean proofs. The
-repository pins Lean and Mathlib versions. Each proof is checked with
-those versions. A full treatment of convergence, Taylor expansions and
-the fundamental theorem of calculus requires further chapters and formal
-statements.</p>
+<p>The introductory lessons and the Newton and quadrature chapters link
+their registered arguments and solutions to checked Lean declarations.
+The repository pins Lean and Mathlib versions. Each proof is checked
+with those versions. A full treatment of convergence, Taylor expansions
+and the fundamental theorem of calculus requires further chapters and
+formal statements.</p>
 <p><strong>Reference.</strong> Duc-Tam Nguyen, <em>Math 3.0, Volume N1:
 Calculus</em>, version 0.1.90, 2026, CC BY-NC-SA 4.0.</p>
 <h1 id="appendix-checked-lean-declarations">Appendix: checked Lean
@@ -2349,19 +2998,14 @@ lesson</a>.</p>
 <p><a href="#controlling-a-change">Read the complete proof in its
 lesson</a>.</p>
 <h2 id="interval_integral_sum">interval_integral_sum</h2>
-<pre class="lean"><code>theorem interval_integral_sum {a b : ℝ} {f g : ℝ → ℝ}
-    (hf : IntervalIntegrable f MeasureTheory.volume a b)
-    (hg : IntervalIntegrable g MeasureTheory.volume a b) :
-    (∫ x in a..b, f x + g x) = (∫ x in a..b, f x) + ∫ x in a..b, g x :=
-  intervalIntegral.integral_add hf hg</code></pre>
+<p><a href="#integrating-a-sum">Read the complete proof in its
+lesson</a>.</p>
 <h2 id="interval_integral_constant">interval_integral_constant</h2>
-<pre class="lean"><code>theorem interval_integral_constant (a b c : ℝ) :
-    (∫ _ in a..b, c) = (b-a)*c := by
-  simp [smul_eq_mul]</code></pre>
+<p><a href="#constant-accumulation">Read the complete proof in its
+lesson</a>.</p>
 <h2 id="interval_integral_reverse">interval_integral_reverse</h2>
-<pre class="lean"><code>theorem interval_integral_reverse (a b : ℝ) (f : ℝ → ℝ) :
-    (∫ x in b..a, f x) = -(∫ x in a..b, f x) :=
-  intervalIntegral.integral_symm a b</code></pre>
+<p><a href="#reversing-endpoints">Read the complete proof in its
+lesson</a>.</p>
 <!-- Newton lessons are generated below. -->
 <h1 id="a-tangent-step-with-an-exact-error">A tangent step with an exact
 error</h1>

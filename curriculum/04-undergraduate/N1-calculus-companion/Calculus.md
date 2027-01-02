@@ -1283,41 +1283,564 @@ theorem zero_derivative_equal_values {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ 
   exact sub_eq_zero.mp (abs_eq_zero.mp hzero)
 ~~~
 
-<!-- Introductory lessons end here. -->
-
 # Integrating a sum
 
-An interval integral measures signed accumulation. Addition of integrable functions adds their accumulated values.
+**Prerequisites.** Real intervals and signed accumulation on a set. We
+use two facts about the ordinary integral as background: the integral
+over the empty set is zero, and integration on a fixed set is additive
+for two functions integrable on that set. Here integrability means
+measurability up to a set of length zero and finite integral of the
+absolute value. All integrals use length measure.
 
-**Proof.** For integrable functions, linearity of the integral gives the identity. The declaration `interval_integral_sum` states the result for interval-integrable real functions.
+Suppose two meters record rates at the same time. It is often easier to
+integrate their readings separately. We will state precisely when this
+is allowed and prove that the calculation still works when the readings
+are accumulated along a reversed interval.
 
-**Exercise.** If the two integrals over $[0,1]$ are two and three, what is the integral of the sum?
+## The interval and its direction {#integrating-a-sum-the-interval-and-its-direction}
 
-**Solution.** It is five.
+**N1-IA-01 · Interval integrability.** For real endpoints \(a,b\), write
+\((a,b]=\{x:a<x\le b\}\). A real-valued function \(f\) is *interval
+integrable* from \(a\) to \(b\) when it is integrable on both \((a,b]\)
+and \((b,a]\). At least one of these sets is empty. The condition on
+the empty slice is automatic, so only the slice with increasing
+endpoints needs an integrability argument. Lean's
+`IntervalIntegrable f MeasureTheory.volume a b` is this conjunction
+by definition.
+
+**Lean 4 · N1-IA-01**
+
+~~~lean
+theorem interval_integrable_on_both (f : ℝ → ℝ) (a b : ℝ) :
+    IntervalIntegrable f MeasureTheory.volume a b ↔
+      MeasureTheory.IntegrableOn f (Ioc a b) ∧
+        MeasureTheory.IntegrableOn f (Ioc b a) :=
+  Iff.rfl
+~~~
+
+**N1-IA-02 · The signed interval integral.** We write \(I_f(a,b)\)
+for \(\int_a^b f(x)\,dx\), where
+\[
+I_f(a,b)=\int_{(a,b]} f-\int_{(b,a]} f.
+\]
+The two ordinary integrals on the right involve sets. Their order in
+the subtraction records the direction of travel. Lean's interval
+integral notation unfolds to this exact difference. In applications,
+we establish integrability before interpreting the value as accumulated
+change.
+
+**Lean 4 · N1-IA-02**
+
+~~~lean
+theorem interval_integral_as_difference (f : ℝ → ℝ) (a b : ℝ) :
+    (∫ x in a..b, f x) =
+      (∫ x in Ioc a b, f x) - ∫ x in Ioc b a, f x :=
+  rfl
+~~~
+
+**N1-IA-03 · Increasing endpoints.** If \(a\le b\), then
+\(I_f(a,b)=\int_{(a,b]}f\). Indeed, membership in \((b,a]\) would
+require \(b<x\le a\le b\), which is impossible. The second ordinary
+integral therefore vanishes. This includes \(a=b\), when both slices
+are empty. \(\square\)
+
+**Lean 4 · N1-IA-03**
+
+~~~lean
+theorem interval_integral_in_order (f : ℝ → ℝ) {a b : ℝ} (hab : a ≤ b) :
+    (∫ x in a..b, f x) = ∫ x in Ioc a b, f x := by
+  rw [interval_integral_as_difference, Ioc_eq_empty (not_lt.mpr hab)]
+  simp
+~~~
+
+## Addition on each slice {#integrating-a-sum-addition-on-each-slice}
+
+**N1-IA-04 · Integrating a sum.** If \(f\) and \(g\) are interval
+integrable from \(a\) to \(b\), then
+\[
+I_{f+g}(a,b)=I_f(a,b)+I_g(a,b),
+\qquad (f+g)(x)=f(x)+g(x).
+\]
+On each of the two slices, apply ordinary additivity to the two
+integrability hypotheses on that slice. Write \(F_+\) and \(G_+\) for
+the resulting integrals of \(f\) and \(g\) over \((a,b]\), and \(F_-\)
+and \(G_-\) for those over \((b,a]\). The signed integral of the sum is
+\((F_++G_+)-(F_-+G_-)\). Rearranging gives
+\((F_+-F_-)+(G_+-G_-)\), as required. The Lean proof applies the
+two ordinary integral identities separately before running the final
+algebraic rearrangement. \(\square\)
+
+The argument distinguishes a sum of rates on the *same* interval from a
+sum of measurements on *different* intervals. For the latter, the
+partition law in [Reversing endpoints](#reversing-endpoints) supplies
+different conditions.
+
+**Lean 4 · N1-IA-04**
+
+~~~lean
+theorem interval_integral_sum {a b : ℝ} {f g : ℝ → ℝ}
+    (hf : IntervalIntegrable f MeasureTheory.volume a b)
+    (hg : IntervalIntegrable g MeasureTheory.volume a b) :
+    (∫ x in a..b, f x + g x) = (∫ x in a..b, f x) + ∫ x in a..b, g x := by
+  simp only [interval_integral_as_difference,
+    MeasureTheory.integral_add hf.1 hg.1, MeasureTheory.integral_add hf.2 hg.2]
+  ring
+~~~
+
+## Exercises {#integrating-a-sum-exercises}
+
+### E1 · ★ Combine two readings {#integrating-a-sum-e1---combine-two-readings}
+
+Two interval-integrable rates have integrals \(2\) and \(3\) from \(0\)
+to \(1\). Find the integral of their sum on that interval.
+[Solution](#integrating-a-sum-solution-e1)
+
+**Hint 1.** Keep the same endpoints for both rates.
+
+**Hint 2.** Apply N1-IA-04 before substituting the measured values.
+
+### E2 · ★★★ Subtract a background rate {#integrating-a-sum-e2---subtract-a-background-rate}
+
+Under the hypotheses of N1-IA-04, prove
+\(I_{f-g}(a,b)=I_f(a,b)-I_g(a,b)\). Use ordinary integrability and
+integration under multiplication by the scalar \(-1\) as background.
+[Solution](#integrating-a-sum-solution-e2)
+
+**Hint 1.** Treat subtraction as a sum with a negated rate.
+
+**Hint 2.** Multiplication by \(-1\) preserves the absolute value on
+both slices, and multiplication by that scalar also passes through the
+ordinary integral.
+
+## Solutions {#integrating-a-sum-solutions}
+
+### Solution E1 {#integrating-a-sum-solution-e1}
+
+The two hypotheses permit addition on the same pair of endpoints.
+Substitute the two integral values into N1-IA-04 to obtain \(2+3=5\).
+[Exercise](#integrating-a-sum-e1---combine-two-readings)
+
+**Lean 4 · N1-IA-E1**
+
+~~~lean
+theorem interval_integral_readings {f g : ℝ → ℝ}
+    (hf : IntervalIntegrable f MeasureTheory.volume 0 1)
+    (hg : IntervalIntegrable g MeasureTheory.volume 0 1)
+    (hfirst : (∫ x in (0 : ℝ)..1, f x) = 2)
+    (hsecond : (∫ x in (0 : ℝ)..1, g x) = 3) :
+    (∫ x in (0 : ℝ)..1, f x + g x) = 5 := by
+  rw [interval_integral_sum hf hg, hfirst, hsecond]
+  norm_num
+~~~
+
+### Solution E2 {#integrating-a-sum-solution-e2}
+
+On each slice, \(-g\) is integrable because scalar multiplication
+preserves integrability. Ordinary scalar multiplication of the
+integral gives \(I_{-g}(a,b)=-I_g(a,b)\): negate both ordinary integrals
+and factor out the minus sign from their difference. Now write
+\(f-g=f+(-g)\) and apply N1-IA-04. The Lean proof uses Mathlib's
+interval negation identity for the scalar step after applying the
+proved sum rule. [Exercise](#integrating-a-sum-e2---subtract-a-background-rate)
+
+**Lean 4 · N1-IA-E2**
+
+~~~lean
+theorem interval_integral_measurement_difference {a b : ℝ} {f g : ℝ → ℝ}
+    (hf : IntervalIntegrable f MeasureTheory.volume a b)
+    (hg : IntervalIntegrable g MeasureTheory.volume a b) :
+    (∫ x in a..b, f x - g x) = (∫ x in a..b, f x) - ∫ x in a..b, g x := by
+  simpa only [sub_eq_add_neg, intervalIntegral.integral_neg] using
+    (interval_integral_sum hf hg.neg)
+~~~
 
 # Constant accumulation
 
-For a constant $c$, the signed integral from $a$ to $b$ is $(b-a)c$. The sign of the interval length handles reversed endpoints.
+**Prerequisites.** [Integrating a sum](#integrating-a-sum), especially
+the formula for increasing endpoints. We use the ordinary integral
+of a constant over a set of finite length: the value is its length
+times the constant. In Lean this is `MeasureTheory.setIntegral_const`
+after converting the real scalar action to multiplication.
 
-**Proof.** The area of a rectangle is width times height when $a\leq b$. The oriented integral extends this formula to all endpoints. Lean checks the identity as `interval_integral_constant`.
+A meter has an offset that stays fixed throughout a measurement. We
+want to quantify the accumulated error and determine whether a
+measurement can recover that offset.
 
-**Exercise.** Compute the integral of three from five to two.
+## A rectangle with a signed width {#constant-accumulation-a-rectangle-with-a-signed-width}
 
-**Solution.** The value is $(2-5)3=-9$.
+**N1-CA-01 · The ordinary rectangle.** Let \(a\le b\). For any real
+constant \(c\), the ordinary integral of \(c\) over \((a,b]\) is
+\((b-a)c\). Its length is \(b-a\), which is nonnegative by the
+endpoint hypothesis. Multiply this length by the constant. Lean uses
+the half-open interval length formula and discharges the nonnegativity
+condition when converting the length to a real number. \(\square\)
+
+**Lean 4 · N1-CA-01**
+
+~~~lean
+theorem constant_on_ordered_slice (a b c : ℝ) (hab : a ≤ b) :
+    (∫ _ in Ioc a b, c) = (b - a) * c := by
+  rw [MeasureTheory.setIntegral_const, MeasureTheory.measureReal_def, Real.volume_Ioc,
+    ENNReal.toReal_ofReal (sub_nonneg.mpr hab), smul_eq_mul]
+~~~
+
+**N1-CA-02 · The oriented rectangle.** Let \(a,b,c\) be real. Then
+\[
+I_{x\mapsto c}(a,b)=(b-a)c.
+\]
+If \(a\le b\), N1-IA-03 reduces the integral to N1-CA-01. If
+\(b\le a\), the forward slice \((a,b]\) is empty. N1-IA-02 therefore
+gives \(0-(a-b)c=(b-a)c\) by N1-CA-01 on \((b,a]\).
+These computations agree when \(a=b\) and both give zero. This argument
+is valid with a negative constant as well, because the ordinary
+integral is signed. \(\square\)
+
+**Lean 4 · N1-CA-02**
+
+~~~lean
+theorem interval_integral_constant (a b c : ℝ) :
+    (∫ _ in a..b, c) = (b - a) * c := by
+  rcases le_total a b with hab | hba
+  · rw [interval_integral_in_order _ hab, constant_on_ordered_slice a b c hab]
+  · rw [interval_integral_as_difference, Ioc_eq_empty (not_lt.mpr hba),
+      MeasureTheory.setIntegral_empty, constant_on_ordered_slice b a c hba]
+    ring
+~~~
+
+**N1-CA-03 · Recovering a constant rate.** Suppose \(a\ne b\) and
+the accumulated reading is \(A\). A constant \(c\) has this reading
+if and only if
+\[
+c=\frac{A}{b-a}.
+\]
+N1-CA-02 turns the reading into the equation \((b-a)c=A\).
+The width is nonzero. Division proves necessity, and multiplying the
+proposed rate by \(b-a\) proves sufficiency. The sign of a reversed
+width is carried through the same equation. \(\square\)
+
+**Lean 4 · N1-CA-03**
+
+~~~lean
+theorem interval_integral_constant_calibration {a b A c : ℝ} (hab : a ≠ b) :
+    (∫ _ in a..b, c) = A ↔ c = A / (b - a) := by
+  have hwidth : b - a ≠ 0 := sub_ne_zero.mpr hab.symm
+  rw [interval_integral_constant, mul_comm, eq_div_iff hwidth]
+~~~
+
+**N1-CA-04 · Worked example.** For a constant rate \(3\) traversed
+from \(5\) to \(2\), the answer is \((2-5)3=(-3)3=-9\).
+If this value is used as the accumulated reading, division by the
+signed width \(-3\) recovers the positive rate \(3\) by N1-CA-03.
+A positive rate and a negative reading are compatible.
+
+**Lean 4 · N1-CA-04**
+
+~~~lean
+theorem interval_integral_const_reverse_example :
+    (∫ _ in (5 : ℝ)..2, (3 : ℝ)) = -9 ∧ (-9 : ℝ) / (2 - 5) = 3 := by
+  constructor
+  · rw [interval_integral_constant]
+    norm_num
+  · norm_num
+~~~
+
+## Exercises {#constant-accumulation-exercises}
+
+### E1 · ★★ Correct a biased meter {#constant-accumulation-e1---correct-a-biased-meter}
+
+An interval-integrable signal \(f\) is reported as \(x\mapsto f(x)+c\),
+where \(c\) is constant. Prove that the recorded integral equals the
+original plus the signed amount \((b-a)c\). [Solution](#constant-accumulation-solution-e1)
+
+**Hint 1.** A constant is continuous and hence integrable on each bounded
+slice.
+
+**Hint 2.** Combine N1-IA-04 with N1-CA-02.
+
+### E2 · ★★ A zero-length calibration test {#constant-accumulation-e2---a-zero-length-calibration-test}
+
+Show that when both endpoints coincide, any two constant rates give the
+same reading. Explain how this defeats uniqueness in N1-CA-03 without
+its endpoint restriction. [Solution](#constant-accumulation-solution-e2)
+
+**Hint 1.** Identify the common signed width.
+
+**Hint 2.** Apply N1-CA-02 to each rate separately.
+
+## Solutions {#constant-accumulation-solutions}
+
+### Solution E1 {#constant-accumulation-solution-e1}
+
+The hypotheses give interval integrability of \(f\), and continuity on
+a compact interval gives it for the constant rate. By N1-IA-04 the
+recorded integral is \(I_f(a,b)+I_{x\mapsto c}(a,b)\). The second
+term is \((b-a)c\) by N1-CA-02. For \(a=b\) the offset contributes
+zero. For \(b<a\) the correction still uses \(b-a\).
+[Exercise](#constant-accumulation-e1---correct-a-biased-meter)
+
+**Lean 4 · N1-CA-E1**
+
+~~~lean
+theorem interval_integral_bias {f : ℝ → ℝ} {a b : ℝ}
+    (hf : IntervalIntegrable f MeasureTheory.volume a b) (c : ℝ) :
+    (∫ x in a..b, f x + c) = (∫ x in a..b, f x) + (b - a) * c := by
+  rw [interval_integral_sum hf (continuous_const.intervalIntegrable a b),
+    interval_integral_constant]
+~~~
+
+### Solution E2 {#constant-accumulation-solution-e2}
+
+With both endpoints equal to \(a\), N1-CA-02 gives
+\(I_{x\mapsto c}(a,a)=(a-a)c=0\) for any constant \(c\).
+Thus the two readings agree even if the constants differ. A reading
+of zero on this interval cannot single out a rate.
+[Exercise](#constant-accumulation-e2---a-zero-length-calibration-test)
+
+**Lean 4 · N1-CA-E2**
+
+~~~lean
+theorem interval_integral_constant_same_data (a c d : ℝ) :
+    (∫ _ in a..a, c) = (∫ _ in a..a, d) := by
+  rw [interval_integral_constant, interval_integral_constant, sub_self, zero_mul, zero_mul]
+~~~
 
 # Reversing endpoints
 
-An oriented interval integral changes sign when its endpoints are exchanged.
+**Prerequisites.** [Integrating a sum](#integrating-a-sum) and
+[Constant accumulation](#constant-accumulation). We also use the
+ordinary integral over a disjoint union: if both parts are measurable
+and the function is integrable on each, the integral over the union
+is the sum. Restricting an integrable function to a measurable subset
+preserves integrability.
 
-**Proof.** For increasing endpoints the reversed integral is defined with a negative sign. The same relation for either ordering follows from negating twice. The formal declaration is `interval_integral_reverse`.
+If a procedure walks beyond its target before returning to it, which
+measurements have to be subtracted? The signed interval integral answers
+this without asking the integrand to be nonnegative.
 
-**Exercise.** If the integral from zero to one is four, find the integral from one to zero.
+## Reversal and cancellation {#reversing-endpoints-reversal-and-cancellation}
 
-**Solution.** It is negative four.
+**N1-RE-01 · Reversal.** For any real endpoints and any interval-integrable
+real rate \(f\),
+\[
+I_f(b,a)=-I_f(a,b).
+\]
+Reversing the endpoints switches the two ordinary integrals in N1-IA-02,
+and \(V-U=-(U-V)\) for any real \(U,V\). Lean rewrites both occurrences
+by N1-IA-02 and applies this identity. The algebraic equality of the
+formal expressions holds for every real function without an
+integrability hypothesis. \(\square\)
+
+**Lean 4 · N1-RE-01**
+
+~~~lean
+theorem interval_integral_reverse (a b : ℝ) (f : ℝ → ℝ) :
+    (∫ x in b..a, f x) = -(∫ x in a..b, f x) := by
+  simp only [interval_integral_as_difference, neg_sub]
+~~~
+
+**N1-RE-02 · An out-and-back path.** For any real \(a,b\), the accumulated
+value on \(a\to b\to a\) is zero. Add \(I_f(a,b)\) to its negative
+using N1-RE-01. No sign hypothesis on the rate enters the cancellation.
+\(\square\)
+
+**Lean 4 · N1-RE-02**
+
+~~~lean
+theorem interval_integral_closed_path (f : ℝ → ℝ) (a b : ℝ) :
+    (∫ x in a..b, f x) + (∫ x in b..a, f x) = 0 := by
+  rw [interval_integral_reverse a b f, add_neg_cancel]
+~~~
+
+**N1-RE-03 · An interval of zero width.** For any real \(a\), the value
+\(I_f(a,a)\) is zero. Both ordinary integrals in N1-IA-02 are the
+same, so their difference is zero. This argument applies to every real
+function and requires no division by the width. \(\square\)
+
+**Lean 4 · N1-RE-03**
+
+~~~lean
+theorem interval_integral_zero_width (a : ℝ) (f : ℝ → ℝ) :
+    (∫ x in a..a, f x) = 0 := by
+  rw [interval_integral_as_difference, sub_self]
+~~~
+
+**N1-RE-04 · Counterexample to positivity without endpoint order.**
+The constant rate \(1\) is positive at every real input and is integrable
+on bounded slices. Its integral from \(2\) to \(0\) is \((0-2)1=-2<0\)
+by N1-CA-02. Positivity of the rate therefore does not imply positivity
+of the signed result with unrestricted endpoints. For increasing
+endpoints the ordinary integral of a nonnegative integrable rate is
+nonnegative, which is the signed statement after applying N1-IA-03.
+\(\square\)
+
+**Lean 4 · N1-RE-04**
+
+~~~lean
+theorem interval_integral_positive_rate_negative :
+    IntervalIntegrable (fun _ : ℝ => (1 : ℝ)) MeasureTheory.volume 2 0 ∧
+      (∀ x : ℝ, 0 < (fun _ : ℝ => (1 : ℝ)) x) ∧
+      (∫ _ in (2 : ℝ)..0, (1 : ℝ)) < 0 := by
+  refine ⟨continuous_const.intervalIntegrable 2 0, ?_, ?_⟩
+  · intro x
+    exact zero_lt_one
+  · rw [interval_integral_constant]
+    norm_num
+~~~
+
+## Splitting a path {#reversing-endpoints-splitting-a-path}
+
+**N1-RE-05 · An ordered partition.** Let \(a\le b\le c\) and suppose
+\(f\) is interval integrable from \(a\) to \(c\). Then
+\[
+I_f(a,b)+I_f(b,c)=I_f(a,c).
+\]
+By N1-IA-03 all three integrals can be taken over the corresponding
+half-open slices. Both \((a,b]\) and \((b,c]\) are subsets of
+\((a,c]\), giving integrability on each. They are disjoint because
+membership in both would require \(x\le b<x\). Their union is
+\((a,c]\): a point in the full slice belongs to the first piece when
+\(x\le b\), and to the second when \(b<x\). Membership in either
+piece implies \(a<x\le c\) by the endpoint order. Apply disjoint-union
+additivity. Lean uses the standard half-open union identity and supplies
+the integrability of both restrictions explicitly. At \(b=a\) or
+\(b=c\), one of the intervals is empty and the proof still applies.
+\(\square\)
+
+**Lean 4 · N1-RE-05**
+
+~~~lean
+theorem interval_integral_split_ordered {f : ℝ → ℝ} {a b c : ℝ}
+    (hab : a ≤ b) (hbc : b ≤ c)
+    (hf : IntervalIntegrable f MeasureTheory.volume a c) :
+    (∫ x in a..b, f x) + (∫ x in b..c, f x) = ∫ x in a..c, f x := by
+  have hleft : MeasureTheory.IntegrableOn f (Ioc a b) :=
+    hf.1.mono_set (Ioc_subset_Ioc_right hbc)
+  have hright : MeasureTheory.IntegrableOn f (Ioc b c) :=
+    hf.1.mono_set (Ioc_subset_Ioc_left hab)
+  have hdisjoint : Disjoint (Ioc a b) (Ioc b c) := by
+    refine disjoint_left.2 ?_
+    intro x hleftMem hrightMem
+    exact (not_lt_of_ge hleftMem.2) hrightMem.1
+  rw [interval_integral_in_order f hab, interval_integral_in_order f hbc,
+    interval_integral_in_order f (hab.trans hbc), ← Ioc_union_Ioc_eq_Ioc hab hbc]
+  exact (MeasureTheory.setIntegral_union hdisjoint measurableSet_Ioc hleft hright).symm
+~~~
+
+**N1-RE-06 · A path that overshoots.** Under the same hypotheses,
+\[
+I_f(a,c)+I_f(c,b)=I_f(a,b).
+\]
+Substitute the right side of N1-RE-05 for \(I_f(a,c)\) and use N1-RE-01
+to turn \(I_f(c,b)\) into \(-I_f(b,c)\). The two contributions on the
+overshoot cancel. This is the identity pictured in Figure RE.1. \(\square\)
+
+**Lean 4 · N1-RE-06**
+
+~~~lean
+theorem interval_integral_split_backtrack {f : ℝ → ℝ} {a b c : ℝ}
+    (hab : a ≤ b) (hbc : b ≤ c)
+    (hf : IntervalIntegrable f MeasureTheory.volume a c) :
+    (∫ x in a..c, f x) + (∫ x in c..b, f x) = ∫ x in a..b, f x := by
+  rw [interval_integral_reverse b c f, ← interval_integral_split_ordered hab hbc hf]
+  ring
+~~~
+
+![Figure RE.1](integral-detour.svg)
+
+The figure shows the forward path to \(c\) and the return to \(b\) relative to the direct path.
+
+## Exercises {#reversing-endpoints-exercises}
+
+### E1 · ★ Use a reversed reading {#reversing-endpoints-e1---use-a-reversed-reading}
+
+If the integral of \(f\) from \(0\) to \(1\) is \(4\), find its
+integral from \(1\) to \(0\). [Solution](#reversing-endpoints-solution-e1)
+
+**Hint 1.** The rate is unchanged.
+
+**Hint 2.** Apply N1-RE-01 before substituting the reading.
+
+### E2 · ★★ Separate magnitude from direction {#reversing-endpoints-e2---separate-magnitude-from-direction}
+
+Show that exchanging the endpoints preserves the magnitude of the
+accumulated reading, including if that reading is zero.
+[Solution](#reversing-endpoints-solution-e2)
+
+**Hint 1.** Express the new reading in terms of the old one.
+
+**Hint 2.** Compare the absolute value of a real number and of its
+additive inverse.
+
+### E3 · ★★★ Recover a partial measurement {#reversing-endpoints-e3---recover-a-partial-measurement}
+
+An interval-integrable rate on the slice from \(0\) to \(5\) accumulates
+\(11\) from \(0\) to \(5\) and \(-7\) from \(5\) to \(2\). Recover the
+integral from \(0\) to \(2\). [Solution](#reversing-endpoints-solution-e3)
+
+**Hint 1.** The intermediate target \(2\) lies between \(0\) and \(5\).
+
+**Hint 2.** Apply N1-RE-06 with \(a=0,b=2,c=5\). The return measurement
+already has its direction recorded in its sign.
+
+## Solutions {#reversing-endpoints-solutions}
+
+### Solution E1 {#reversing-endpoints-solution-e1}
+
+By N1-RE-01 the integral from \(1\) to \(0\) is the additive inverse of
+the integral from \(0\) to \(1\). Its value is \(-4\).
+[Exercise](#reversing-endpoints-e1---use-a-reversed-reading)
+
+**Lean 4 · N1-RE-E1**
+
+~~~lean
+theorem interval_integral_reverse_four (f : ℝ → ℝ)
+    (h : (∫ x in (0 : ℝ)..1, f x) = 4) :
+    (∫ x in (1 : ℝ)..0, f x) = -4 := by
+  rw [interval_integral_reverse, h]
+~~~
+
+### Solution E2 {#reversing-endpoints-solution-e2}
+
+Taking absolute values in N1-RE-01 gives
+\(\lvert I_f(b,a)\rvert=\lvert -I_f(a,b)\rvert=\lvert I_f(a,b)\rvert\).
+The second equality uses \(\lvert-z\rvert=\lvert z\rvert\) for every
+real \(z\), so no separate nonzero assumption is needed.
+[Exercise](#reversing-endpoints-e2---separate-magnitude-from-direction)
+
+**Lean 4 · N1-RE-E2**
+
+~~~lean
+theorem interval_integral_abs_reverse (f : ℝ → ℝ) (a b : ℝ) :
+    |∫ x in b..a, f x| = |∫ x in a..b, f x| := by
+  rw [interval_integral_reverse, abs_neg]
+~~~
+
+### Solution E3 {#reversing-endpoints-solution-e3}
+
+The hypothesis provides integrability on the entire slice required by
+N1-RE-06. Since \(0\le2\le5\), this result gives
+\(I_f(0,2)=I_f(0,5)+I_f(5,2)=11+(-7)=4\).
+[Exercise](#reversing-endpoints-e3---recover-a-partial-measurement)
+
+**Lean 4 · N1-RE-E3**
+
+~~~lean
+theorem interval_integral_detour_reading {f : ℝ → ℝ}
+    (hf : IntervalIntegrable f MeasureTheory.volume 0 5)
+    (htotal : (∫ x in (0 : ℝ)..5, f x) = 11)
+    (hreturn : (∫ x in (5 : ℝ)..2, f x) = -7) :
+    (∫ x in (0 : ℝ)..2, f x) = 4 := by
+  have h := interval_integral_split_backtrack (by norm_num : (0 : ℝ) ≤ 2)
+    (by norm_num : (2 : ℝ) ≤ 5) hf
+  rw [htotal, hreturn] at h
+  linarith
+~~~
+
+<!-- Introductory lessons end here. -->
 
 # Formal scope
 
-The first eight lessons and the Newton and quadrature chapters link registered arguments and solutions to their checked Lean declarations. The other introductory examples have selected Lean proofs. The repository pins Lean and Mathlib versions. Each proof is checked with those versions. A full treatment of convergence, Taylor expansions and the fundamental theorem of calculus requires further chapters and formal statements.
+The introductory lessons and the Newton and quadrature chapters link their registered arguments and solutions to checked Lean declarations. The repository pins Lean and Mathlib versions. Each proof is checked with those versions. A full treatment of convergence, Taylor expansions and the fundamental theorem of calculus requires further chapters and formal statements.
 
 **Reference.** Duc-Tam Nguyen, *Math 3.0, Volume N1: Calculus*, version 0.1.90, 2026, CC BY-NC-SA 4.0.
 
@@ -1357,29 +1880,15 @@ The first eight lessons and the Newton and quadrature chapters link registered a
 
 ## interval_integral_sum
 
-~~~lean
-theorem interval_integral_sum {a b : ℝ} {f g : ℝ → ℝ}
-    (hf : IntervalIntegrable f MeasureTheory.volume a b)
-    (hg : IntervalIntegrable g MeasureTheory.volume a b) :
-    (∫ x in a..b, f x + g x) = (∫ x in a..b, f x) + ∫ x in a..b, g x :=
-  intervalIntegral.integral_add hf hg
-~~~
+[Read the complete proof in its lesson](#integrating-a-sum).
 
 ## interval_integral_constant
 
-~~~lean
-theorem interval_integral_constant (a b c : ℝ) :
-    (∫ _ in a..b, c) = (b-a)*c := by
-  simp [smul_eq_mul]
-~~~
+[Read the complete proof in its lesson](#constant-accumulation).
 
 ## interval_integral_reverse
 
-~~~lean
-theorem interval_integral_reverse (a b : ℝ) (f : ℝ → ℝ) :
-    (∫ x in b..a, f x) = -(∫ x in a..b, f x) :=
-  intervalIntegral.integral_symm a b
-~~~
+[Read the complete proof in its lesson](#reversing-endpoints).
 
 <!-- Newton lessons are generated below. -->
 

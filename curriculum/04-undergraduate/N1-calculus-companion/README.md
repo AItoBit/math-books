@@ -5,8 +5,8 @@ from a punctured limit, explain symmetric sampling for a quadratic, and classify
 maximum and minimum of the population model. Three further lessons derive slope and period
 identities for squared sine, calibrate an exponential signal with a linear correction, and
 turn an exact tangent remainder into a sharp error budget. Two lessons derive secant
-slopes, sharp variation bounds and the mean value theorem. The remaining introductory
-examples cover oriented interval integrals. Four Newton lessons
+slopes, sharp variation bounds and the mean value theorem. Three integration lessons prove linearity, calibrate constant rates and use
+oriented interval splitting to account for a reversed segment. Four Newton lessons
 develop tangent errors, nested enclosures, relative accuracy and a finite stopping guarantee.
 Seven quadrature lessons derive signed endpoint and curvature bounds, work with adjacent
 blocks, and prove that a remaining-budget recurrence finds an attainable certificate.

@@ -1016,3 +1016,116 @@ This is an author self-review of two lessons. External review and a
 interval-integrability hypotheses and orientation convention before adding
 the omitted exercise proofs, boundary cases and listings. Retain the
 existing reader path and chapter anchors.
+
+## Oriented integration checkpoint
+
+This increment resumes [draft PR #315](https://github.com/AItoBit/math-books/pull/315)
+at `e127acbd59d5`. The current main comparison is `67e79c99988f`.
+Main advanced through the N37 merge. Its changed paths do not overlap this
+companion, and a Git three-way merge simulation reported no conflict.
+The undergraduate volume catalogue contains all 37 assigned titles and all
+17 excluded codes. Its N1 row specifies Year 1 and 550 pages, and the semester
+index places the volume in Semester 1. This increment edits N1 only.
+
+Page 9 of the planning PDF points to
+[Real Analysis, Chapter 13, From samples to integrals](https://aitobit.github.io/math-books/read/real-analysis/13/).
+The existing N1 companion had three one-page-or-shorter lessons with thin
+arguments, three declarations without local complete listings, and three
+one-line exercise answers. The Real Analysis material provides the reading
+route into integration. The N1 gap here is the explicit connection between
+the signed definition and proofs about addition, calibration and endpoint
+partition. These lessons use ordinary integration on sets as declared
+background. They belong to the existing 100-page budget for integral calculus.
+
+| Lesson | Objective and dependencies |
+| --- | --- |
+| [Integrating a sum](chapters/integrating-a-sum.md) | Distinguish interval integrability from orientation, reduce an increasing interval to a single slice, and prove addition and subtraction from ordinary integral rules. |
+| [Constant accumulation](chapters/constant-accumulation.md) | Compute the contribution of a constant using interval length, recover a rate from nonzero signed width, and diagnose loss of identifiability at width zero. |
+| [Reversing endpoints](chapters/reversing-endpoints.md) | Prove reversal and cancellation, give a positive-rate counterexample, and prove the ordered partition and overshoot laws from disjoint half-open slices. |
+
+The [obligation inventory](oriented-integration.tsv) records **21
+obligations**, including seven graded exercises with two hints, complete
+solutions, and links in both directions. Three rows strengthen and connect
+existing declarations. The accumulated register has **216 obligations
+mapped to 214 distinct declaration bodies** in 22 lessons. This count
+covers the registered manuscript and does not measure unwritten syllabus.
+
+The locally rendered candidate is **98 of 550 PDF pages**, up from 91.
+The new lessons occupy pages 27–35, sharing page 35 with the scope statement.
+HTML, PDF and EPUB each contain all 214 extracted bodies. The updated
+reader preserves all 417 prior HTML anchors and contains 471 in total.
+EPUBCheck 5.3.0 reported zero errors and warnings. Representative PDF pages
+were visually inspected for mathematical typography, wrapped code and the
+detour diagram. A first Pandoc process was killed; the same pinned print
+workflow completed with `GHCRTS=-M450m`. The print script generates
+reproducible LaTeX and vector diagrams.
+
+### Reproduce and track remaining review
+
+Use the commands in the preceding checkpoint and run the existing
+`checks/newton_editions.py --check` before rendering. Keep the integrated
+replay separate from the focused Lean and render steps.
+The [previous GitHub replay](https://github.com/AItoBit/math-books/actions/runs/53336946054)
+passed the focused proof and full site build steps and failed the two
+catalogue checks. In this execution both the new candidate and a clean
+checkout of main reproduced ten stale folder indexes and two curriculum
+test errors out of fifteen. The exact numerical reference checks passed.
+The public N1 reader, PDF, EPUB and Verso routes responded successfully;
+the deployed PDF still has 17 pages. The new draft requires its own CI
+result. No release or merge has been requested for this incomplete edition.
+
+The mathematical checks use the repository's Lean 4.36.0 and Mathlib
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Mathlib's
+[pinned interval integral source](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean)
+gives the exact signed definition and assumptions of `IntervalIntegrable`.
+Its [set integral definitions and union laws](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/Bochner/Set.lean)
+specify the ordinary integration laws used in the proofs. The applied
+examples, exercises and diagram are original to this continuation.
+Whole-volume bibliography and proof-coverage review remain open.
+
+### Author review
+
+| Pass | Evidence or open requirement |
+| --- | --- |
+| 1. Mathematical correctness | Rechecked the slice support, algebra of signs, nonzero signed width and recovery of the direct reading. |
+| 2. Logical architecture | Put integrability and orientation before addition, constant calibration before its exercises, and ordered splitting before backtracking. |
+| 3. Pedagogy | The two-meter example motivates addition, the bias task distinguishes rate from accumulated offset, and the diagram shows which segment cancels. |
+| 4. Proof quality | Decomposed addition into ordinary slice integrals and gave the disjointness and union arguments explicitly. |
+| 5. Exercises | Checked seven prompts, individual difficulty tags, two progressively revealing hints and bidirectional anchors. |
+| 6. Solutions | Recomputed the reversed value, the zero-width degeneracy and the detour reading; traced each calculation back to its hypotheses. |
+| 7. Lean 4 | See the current replay evidence below. The inventory records statements and proof strategies separately from declaration counts. |
+| 8. Boundary cases | Checked equal endpoints, empty slices, reversal of a positive constant, and a partition point at either endpoint. |
+| 9. Editorial quality | Reviewed the sign and endpoint vocabulary, mathematical definitions and chapter links. |
+| 10. Visual quality | Checked pages 27, 29, 31, 33 and 35 for formula rendering, listings, white space and the grayscale figure. Whole-volume review is pending. |
+| 11. Bibliography | Compared the relevant Real Analysis reading and the exact definitions and theorem hypotheses in pinned Mathlib. |
+| 12. Publication | The local PDF, EPUB and HTML agree with the source listings. The new integrated CI result, full release audit and deployment remain open. |
+
+This table records author self-review of the increment. Independent review
+and a whole-volume assessment against the 100-point standard remain open.
+
+**Resume.** Collect the latest GitHub replay before starting another
+integrated build. Then teach the fundamental theorem of calculus from the
+accumulation function: first derive the difference-of-integrals formula,
+then prove the continuity-to-derivative step with a local bound and
+complete its one-sided endpoint cases and exercises. Compare with
+Real Analysis before extending the chapter. Keep N1 on this branch and PR.
+
+### Verification handoff
+
+The isolated site check resolved the HTML, PDF and EPUB paths and staged
+three byte-identical Lean downloads at their existing paths. The Calculus
+card points to the companion module and its Verso route. Full cross-format
+parity includes a new Verso replay, which is pending for this checkpoint.
+
+The first focused Lake session exited 124 while inspecting the reused
+dependency worktrees. Their Git heads match the lockfile. A direct compiler
+retry uses the pinned toolchain and the previous verified Newton and
+quadrature dependencies, whose source hashes did not change.
+The draft-only workflow runs the clean replay and integrated build.
+The declared source SHA-256 values for this checkpoint are:
+
+~~~text
+a8132d47966c59c6850c3673b0bb0abc3563ddf1db910a279cb602095c3b60fc  CalculusProofCompanion.lean
+4bf449299c3ba2957bdfa59e41b52f3d6615fe780e4e6ccffe8b69630d6f7cf3  CalculusNewton.lean
+1a4e38c1034741229508cb8928de4bf6f60961973b2c4d7f5c688ad7ce46e78c  CalculusQuadrature.lean
+~~~

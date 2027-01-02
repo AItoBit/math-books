@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="168" viewBox="0 0 560 168" role="img" aria-labelledby="title description">
+  <title id="title">An oriented integral with an overshoot</title>
+  <desc id="description">A forward arrow from a to c and a backward arrow from c to b combine to give the direct forward arrow from a to b.</desc>
+  <rect x="1" y="1" width="558" height="166" fill="#fff" stroke="#525252"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#222"/>
+    </marker>
+  </defs>
+  <path d="M140 31 V140 M315 31 V140 M490 31 V140" fill="none" stroke="#777" stroke-dasharray="3 4"/>
+  <g fill="none" stroke="#222" stroke-width="2.4" marker-end="url(#arrow)">
+    <path d="M140 48 H489"/>
+    <path d="M490 85 H316" stroke-dasharray="8 4"/>
+    <path d="M140 122 H314"/>
+  </g>
+  <g fill="#222" font-family="DejaVu Sans, sans-serif" font-size="15">
+    <text x="20" y="53">Outward</text><text x="20" y="90">Return</text><text x="20" y="127">Direct</text>
+    <text x="136" y="156">a</text><text x="311" y="156">b</text><text x="486" y="156">c</text>
+  </g>
+</svg>

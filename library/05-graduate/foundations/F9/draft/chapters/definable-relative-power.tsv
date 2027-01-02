@@ -1,0 +1,12 @@
+section	kind	statement	declarations
+16.136	theorem	Replacement admits the range of a uniformly defined sequence indexed by the finite ordinals.	replacement_collects_ordinal_sequence
+16.136	proof	The membership rule for the index set presents every input as a finite ordinal, and the formula reading makes the relation single-valued.	replacement_collects_ordinal_sequence
+16.136	proof	The image set and the sequence range have the same elements by reading the formula in both directions.	replacement_collects_ordinal_sequence
+16.137	corollary	A uniformly defined covering sequence of approximations yields an internal power witness under Union and Replacement.	power_witness_of_definable_ordinal_cover
+16.137	proof	Use Replacement to admit the range and the internal union construction to obtain the relative powerset.	power_witness_of_definable_ordinal_cover
+16.138	exercise	Characterize internal power witnesses by uniformly defined covering sequences of admitted approximations.	internal_power_iff_definable_ordinal_cover
+16.138	calculation	Equality at registers 1 and 2 reads as equality with the fixed parameter in register 2.	constant_ordinal_sequence_formula
+16.138	solution	A power witness gives the constant sequence and its formula, with soundness and coverage from the internal subset test.	internal_power_iff_definable_ordinal_cover constant_ordinal_sequence_formula
+16.138	solution	In the reverse direction, use the admitted ordinal set and the replacement-and-union construction.	internal_power_iff_definable_ordinal_cover
+16.139	theorem	A covering successor round is equivalent to existence of a uniformly defined covering sequence in the combined roster.	roster_round_bound_iff_definable_cover
+16.139	proof	Use an accepted indexed collector, internal Union and Replacement, then compose the two characterizations of an internal witness.	roster_round_bound_iff_definable_cover

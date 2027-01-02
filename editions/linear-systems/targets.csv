@@ -166,7 +166,7 @@ pdf,kind,number,status,declarations
 86,Exercise,3.12,solution,control_sum unfold_controls row_unit reaches_target command_gap least_command ex312_energy ex312_target ex312_unique
 86,Exercise,3.13,solution,delayed_inputs tap_injection noiseless_fit tap_residual tap_gap
 86,Exercise,3.14,solution,euclidean_fit single_fit sample_cost distinct_times too_few_times sample_residual sample_gap
-86,Exercise,3.15,pending,
+86,Exercise,3.15,solution,gram_sum predict identify ambiguous single_channel feedback_rank feedback_gap feedback_optima closed_family no_excitation exact_closed_law probe_recovers probe_rank
 87,Definition,4.1,pending,
 88,Example,4.1,pending,
 88,Example,4.2,pending,

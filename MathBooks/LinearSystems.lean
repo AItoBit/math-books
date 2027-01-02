@@ -3539,7 +3539,7 @@ theorem ch3_kernel (v : Fin 2 → ℝ) : ch3_A.mulVec v = 0 ↔ v = 0 := by
   · intro h
     have h₀ := congrFun h 0
     have h₂ := congrFun h 2
-    simp [ch3_A, Matrix.mulVec, Matrix.vec2_dotProduct] at h₀ h₂
+    simp [ch3_A, Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h₀ h₂
     funext i
     fin_cases i <;> simp <;> linarith
   · rintro rfl
@@ -3569,7 +3569,7 @@ theorem ch3_left_kernel (v : Fin 3 → ℝ) :
   · intro h
     have h₀ := congrFun h 0
     have h₁ := congrFun h 1
-    simp [ch3_A, Matrix.mulVec, Matrix.vec3_dotProduct] at h₀ h₁
+    simp [ch3_A, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] at h₀ h₁
     funext i
     fin_cases i <;> simp <;> linarith
   · intro h
@@ -3577,7 +3577,7 @@ theorem ch3_left_kernel (v : Fin 3 → ℝ) :
     have h₂ := congrFun h 2
     simp at h₀ h₂
     funext i
-    fin_cases i <;> simp [ch3_A, Matrix.mulVec, Matrix.vec3_dotProduct] <;> linarith
+    fin_cases i <;> simp [ch3_A, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] <;> linarith
 
 theorem ch3_basis_coordinates (a b c : ℝ) :
     let v : Fin 3 → ℝ := a • ![(1 : ℝ), 2, 0] + b • ![(0 : ℝ), 0, 1]
@@ -3602,7 +3602,7 @@ theorem ch3_range_perp (v : Fin 3 → ℝ) :
     have h₁ := h ![0, 1]
     simp [Matrix.vec3_dotProduct, ch3_A, Matrix.mulVec, Matrix.vec2_dotProduct] at h₀ h₁
     funext i
-    fin_cases i <;> simp [ch3_A, Matrix.mulVec, Matrix.vec3_dotProduct] <;> linarith
+    fin_cases i <;> simp [ch3_A, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] <;> linarith
   · intro h u
     rw [← Matrix.dotProduct_transpose_mulVec, h]
     simp
@@ -3654,6 +3654,7 @@ the required level. Every feasible displacement from this point is orthogonal to
 the normal. The Pythagorean identity therefore proves minimality and uniqueness.
 -/
 
+open scoped InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 noncomputable def ch3_nearest (a : E) (y : ℝ) : E :=
@@ -3714,8 +3715,9 @@ theorem ch36_moments (a b c d e g : ℝ) :
   rw [intervalIntegral.integral_add, intervalIntegral.integral_add,
       intervalIntegral.integral_add, intervalIntegral.integral_add,
       intervalIntegral.integral_add]
-  · simp only [intervalIntegral.integral_const_mul, intervalIntegral.integral_const,
-      smul_eq_mul, integral_pow, integral_id]
+  · rw [intervalIntegral.integral_const_mul b (fun t : ℝ => t), integral_id]
+    simp only [intervalIntegral.integral_const_mul, intervalIntegral.integral_const,
+      smul_eq_mul, integral_pow]
     norm_num <;> ring
   all_goals apply Continuous.intervalIntegrable <;> fun_prop
 
@@ -4054,8 +4056,8 @@ from the third to recover the last coefficient in the noise-free case.
 
 With noise, all five rows matter. The normal matrix has diagonal
 entries three, three and two. Every off-diagonal entry is one.
-In units of one hundred and twentieths, the changes in the three
-coefficients are thirteen, minus five and minus ten. The estimate
+Multiplying the changes in the three coefficients by 120 gives
+13, minus 5 and minus 10, respectively. The estimate
 below is certified by an exact expression for its excess cost at
 every competing triple.
 -/
@@ -4283,7 +4285,8 @@ theorem residual_projection (A : Arr m n) (h : Function.Injective A.mulVec) :
   · apply le_antisymm
     · rintro _ ⟨y, rfl⟩
       rw [LinearMap.mem_ker, Matrix.mulVecLin_apply, Matrix.mulVecLin_apply,
-        Matrix.mulVec_mulVec, mul_sub, mul_one, proj_right A h, sub_self, Matrix.zero_mulVec]
+        Matrix.mulVec_mulVec, Matrix.mul_sub, Matrix.mul_one, proj_right A h,
+        sub_self, Matrix.zero_mulVec]
     · intro y hy
       rw [← (proj_spaces A h).2, LinearMap.mem_ker, Matrix.mulVecLin_apply] at hy
       exact ⟨y, by rw [Matrix.mulVecLin_apply, Matrix.sub_mulVec, Matrix.one_mulVec,
@@ -4358,7 +4361,7 @@ end
 end AItoBit.Systems.Fit
 
 /-!
-## The first input is the oldest column
+## Why the newest input comes first
 
 Exercise 3.12, page 70. One more step multiplies every previous response
 by the state matrix and adds one fresh input. The first column thus
@@ -4444,6 +4447,150 @@ theorem least_command (C : Arr m n) (h : C.rank = m) (y : V m) (u : V n)
 
 end
 end AItoBit.Systems.Drive
+
+/-!
+## Learning a law from a closed loop
+
+Exercise 3.15, page 70. Stack the current outputs and inputs in two
+columns. Here y records current outputs and u records the inputs.
+The response z records the next outputs. The Gram
+matrix sums a two by two outer product from every observation. Full
+column rank gives a unique estimate. If the columns are dependent,
+a nonzero null vector can be added to any minimizer.
+
+Under fixed feedback only one combination of the two gains survives.
+When y is nonzero its estimate is the correlation with the next
+output divided by the energy of the present output. All points on
+the resulting affine line are optimal. If every current sample is
+zero then every parameter pair is optimal. A probe restores the
+two gains when its samples and the current output are independent.
+-/
+
+namespace AItoBit.Systems.Feedback
+open Matrix Weighted
+open scoped Matrix
+noncomputable section
+
+variable {m : ℕ}
+
+def stack (y u : V m) : Arr m 2 := Matrix.of fun i => ![y i, u i]
+
+theorem gram_sum (y u : V m) (i j : Fin 2) :
+    ((stack y u)ᵀ * stack y u) i j =
+      ∑ k, (![y k, u k] : V 2) i * (![y k, u k] : V 2) j := by
+  rfl
+
+theorem predict (y u : V m) (x : V 2) (i : Fin m) :
+    (stack y u).mulVec x i = y i * x 0 + u i * x 1 := by
+  simp [stack, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+theorem identify (y u z : V m) (h : Function.Injective (stack y u).mulVec) :
+    let A := stack y u
+    let x := ((Aᵀ * A)⁻¹).mulVec (Aᵀ.mulVec z)
+    ∀ w, w ≠ x → Cost.energy (z - A.mulVec x) < Cost.energy (z - A.mulVec w) := by
+  intro A x w hw
+  have he : answer A 1 z = x := by simp [answer, x]
+  have e := weighted_strict A 1 z h (by simp) (Fit.eye_positive _) w (by rwa [he])
+  rw [he] at e
+  simpa only [objective, Matrix.one_mulVec, Cost.energy, pow_two, dotProduct] using e
+
+theorem ambiguous (A : Arr m 2) (h : ¬ Function.Injective A.mulVec) (x : V 2) :
+    ∃ w, w ≠ x ∧ A.mulVec w = A.mulVec x := by
+  have hk : LinearMap.ker A.mulVecLin ≠ ⊥ := fun e => h (LinearMap.ker_eq_bot.mp e)
+  obtain ⟨v, hv, hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hk
+  have hz : A.mulVec v = 0 := LinearMap.mem_ker.mp hv
+  exact ⟨x + v, by simpa using hn, by rw [Matrix.mulVec_add, hz, add_zero]⟩
+
+def closed (K : ℝ) (x : V 2) : ℝ := x 0 + K * x 1
+
+theorem single_channel (y : V m) (K : ℝ) (x : V 2) :
+    (stack y (K • y)).mulVec x = closed K x • y := by
+  funext i
+  rw [predict]
+  simp [closed]
+  <;> ring
+
+theorem feedback_rank (y : V m) (K : ℝ) : (stack y (K • y)).rank ≤ 1 := by
+  let L : Arr m 1 := Matrix.of fun i _ => y i
+  let R : Arr 1 2 := !![1,K]
+  have e : stack y (K • y) = L * R := by
+    ext i j
+    fin_cases j <;> simp [stack, L, R, Matrix.mul_apply, mul_comm]
+  rw [e]
+  exact (Matrix.rank_mul_le_left L R).trans L.rank_le_width
+
+def factor (y z : V m) : ℝ := dotProduct y z / dotProduct y y
+
+theorem feedback_gap (y z : V m) (K : ℝ) (x : V 2) (hy : y ≠ 0) :
+    Cost.energy (z - (stack y (K • y)).mulVec x) =
+      Cost.energy (z - factor y z • y) +
+      (closed K x - factor y z) ^ 2 * dotProduct y y := by
+  have hn : dotProduct y y ≠ 0 := mt dotProduct_self_eq_zero.mp hy
+  have eq (w : V m) : Cost.energy w = dotProduct w w := by simp [Cost.energy, sq, dotProduct]
+  rw [single_channel, eq, eq]
+  simp only [sub_dotProduct, dotProduct_sub, smul_dotProduct, dotProduct_smul,
+    smul_eq_mul, dotProduct_comm z y, factor]
+  field_simp
+  <;> ring
+
+theorem feedback_optima (y z : V m) (K : ℝ) (x : V 2) (hy : y ≠ 0) :
+    (∀ w : V 2, Cost.energy (z - (stack y (K • y)).mulVec x) ≤
+      Cost.energy (z - (stack y (K • y)).mulVec w)) ↔ closed K x = factor y z := by
+  have hp : 0 < dotProduct y y := by
+    simpa only [Matrix.one_mulVec] using Fit.eye_positive m y hy
+  constructor
+  · intro h
+    let w : V 2 := ![factor y z, 0]
+    have hw : closed K w = factor y z := by simp [closed, w]
+    have hh := h w
+    rw [feedback_gap y z K x hy, feedback_gap y z K w hy, hw, sub_self] at hh
+    by_contra hn
+    have pos := mul_pos (sq_pos_of_ne_zero (sub_ne_zero.mpr hn)) hp
+    linarith
+  · intro he w
+    rw [feedback_gap y z K x hy, feedback_gap y z K w hy, he, sub_self]
+    linarith [mul_nonneg (sq_nonneg (closed K w - factor y z)) hp.le]
+
+theorem closed_family (s K b : ℝ) : closed K ![s - K*b, b] = s := by
+  simp [closed]
+
+theorem no_excitation (z : V m) (K : ℝ) (x : V 2) :
+    Cost.energy (z - (stack 0 (K • (0 : V m))).mulVec x) = Cost.energy z := by
+  rw [single_channel]
+  simp
+
+theorem exact_closed_law (y : V m) (hy : y ≠ 0) (K : ℝ) (x : V 2) :
+    factor y ((stack y (K • y)).mulVec x) = closed K x := by
+  have hn : dotProduct y y ≠ 0 := mt dotProduct_self_eq_zero.mp hy
+  rw [single_channel, factor, dotProduct_smul, smul_eq_mul, mul_div_cancel_right₀ _ hn]
+
+theorem probe_recovers (y v : V m) (K : ℝ) (h : Function.Injective (stack y v).mulVec) :
+    Function.Injective (stack y (K • y + v)).mulVec := by
+  intro x w he
+  let changePair := fun a : V 2 => (![closed K a, a 1] : V 2)
+  have hc (a : V 2) : (stack y v).mulVec (changePair a) =
+      (stack y (K • y + v)).mulVec a := by
+    funext i
+    rw [predict, predict]
+    simp [changePair, closed]
+    <;> ring
+  have hpair := h ((hc x).trans (he.trans (hc w).symm))
+  have h1 : x 1 = w 1 := congrFun hpair 1
+  have h0 : closed K x = closed K w := congrFun hpair 0
+  unfold closed at h0
+  rw [h1] at h0
+  funext i
+  fin_cases i
+  · exact add_right_cancel h0
+  · exact h1
+
+theorem probe_rank (y v : V m) (K : ℝ) (h : Function.Injective (stack y v).mulVec) :
+    (stack y (K • y + v)).rank = 2 := by
+  rw [Matrix.rank, LinearMap.finrank_range_of_inj (probe_recovers y v K h)]
+  simp
+
+end
+end AItoBit.Systems.Feedback
 
 /-!
 ## 4. Finding a chain that can actually be lifted

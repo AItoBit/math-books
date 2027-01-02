@@ -1328,3 +1328,14 @@ open MathBooks.Forcing
 #print axioms MathBooks.Forcing.diagonal_extension_no_collector_power
 #print axioms MathBooks.Forcing.diagonal_extension_local_model
 #print axioms MathBooks.Forcing.countable_transitive_local_model_without_power
+#print axioms MathBooks.Forcing.countably_branching_value_members
+#print axioms MathBooks.Forcing.branching_ambient_child_closed
+#print axioms MathBooks.Forcing.branching_ambient_transitive
+#print axioms MathBooks.Forcing.branchPresentedName
+#print axioms MathBooks.Forcing.branch_presented_name_value
+#print axioms MathBooks.Forcing.branching_ambient_no_collector_power
+#print axioms MathBooks.Forcing.full_generic_uniform_truth
+#print axioms MathBooks.Forcing.reflected_value_truth
+#print axioms MathBooks.Forcing.output_reflected_no_collector_power
+#print axioms MathBooks.Forcing.nat_all_conditions_generic
+#print axioms MathBooks.Forcing.original_nat_roster_has_round_gaps

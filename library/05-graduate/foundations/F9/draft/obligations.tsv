@@ -1531,3 +1531,23 @@ section	kind	statement	declarations
 16.144	exercise	Exhibit a countable transitive domain with local Pairing, Union, and an inductive object but failing internal Power.	diagonal_extension_local_model countable_transitive_local_model_without_power
 16.144	solution	Use the always-accepting filter on the natural numbers and the constant leaf list.	countable_transitive_local_model_without_power
 16.144	solution	Use the name closures for the two operations and the collector, then apply the diagonal obstruction.	diagonal_extension_local_model
+16.145	lemma	Each value of a countably branching name has a countable type of members.	countably_branching_value_members
+16.145	proof	Its member type is the range of the values of the accepted child slots.	countably_branching_value_members
+16.145	edge-case	The range argument also applies when no slot is accepted, including leaves.	countably_branching_value_members
+16.145	lemma	Every child of a branching ambient name is a branching ambient name.	branching_ambient_child_closed
+16.145	corollary	The branching ambient value domain is transitive.	branching_ambient_transitive
+16.146	definition	The branch name has exactly the true-bit indices as slots.	branchPresentedName
+16.146	lemma	The branch constructor has a branching certificate from its countable slot type and ordinal children.	branchPresentedName
+16.146	lemma	At an accepted label the branch name evaluates to the corresponding subset of the indexed collector.	branch_presented_name_value
+16.146	proof	Recover the Boolean bit from a slot and conversely build an accepted slot from subset membership.	branch_presented_name_value
+16.147	theorem	The branching ambient has no internal power witness for the collector at an accepted label.	branching_ambient_no_collector_power
+16.147	proof	Every branch subset would be a member of the proposed witness, giving an injection into a countable type.	branching_ambient_no_collector_power
+16.148	lemma	A filter meeting every dense set gives uniform truth on any child-closed name collection.	full_generic_uniform_truth
+16.148	proof	Restrict the atomic tests, prepare each formula with the full family and apply the truth theorem.	full_generic_uniform_truth
+16.148	theorem	Dense reflection plus uniform truth on both domains transfers evaluated formula truth for every smaller-domain assignment.	reflected_value_truth
+16.148	proof	Translate both directions through the same forcing condition in the same filter.	reflected_value_truth
+16.149	theorem	The original output-and-reflection roster lacks an internal power witness at an indexed collector for a fully generic filter.	output_reflected_no_collector_power
+16.149	proof	Use the roster assignment naming the collector and the witness and transport the power specification to the ambient domain.	output_reflected_no_collector_power
+16.150	lemma	The selector accepting all natural-number conditions is a filter meeting every dense set.	nat_all_conditions_generic
+16.150	exercise	The original natural-number roster realizes the constructed fragment and has an admitted subset missing from each successor round.	original_nat_roster_has_round_gaps
+16.150	solution	Read the joint forcing result at zero by uniform truth and apply the round-gap criterion to the collector without a witness.	nat_all_conditions_generic original_nat_roster_has_round_gaps

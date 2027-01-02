@@ -2,7 +2,7 @@
 
 [Working edition](../../../../../curriculum/05-graduate/F9-forcing/) · [Literate manuscript](../../../../../MathBooks/Forcing.lean) · [Axiom checks](proofs/Audit.lean)
 
-The authoritative English chapters and Lean proofs are together in the literate module. Edit that file once. The declaration map in the edition records the exact section, page and axiom dependencies for each entry. The current sixteen chapters include 181 problems with hints and complete solutions.
+The authoritative English chapters and Lean proofs are together in the literate module. Edit that file once. The declaration map in the edition records the exact section, page and axiom dependencies for each entry. The current sixteen chapters include 182 problems with hints and complete solutions.
 
 ## Reproduce the draft
 
@@ -26,7 +26,7 @@ Keep [the obligation ledger](obligations.tsv) in sync with each section, includi
 
 ## Continue here
 
-Chapters 1–16 and the accompanying guides span 510 pages with 1532 inventoried tasks, 907 theorem declarations and 419 other declarations. Section 8.31 establishes atomic truth. Section 9.14 gives truth for a prepared filter. Section 9.19 constructs the required supply for an externally indexed range with encodable indices and conditions. Section 9.22 applies density closure to obtain the fixed-condition criterion.
+Chapters 1–16 and the accompanying guides span 510 pages with 1552 inventoried tasks, 917 theorem declarations and 420 other declarations. Section 8.31 establishes atomic truth. Section 9.14 gives truth for a prepared filter. Section 9.19 constructs the required supply for an externally indexed range with encodable indices and conditions. Section 9.22 applies density closure to obtain the fixed-condition criterion.
 
 Sections 9.23–9.38 prove locality at free indices, give a finite encoding and obtain a simultaneous supply of filters for all formulas and admissible assignments over an externally indexed closed collection with encodable index and condition types and a default index. Sections 9.39–9.46 prove the forcing laws for derived connectives and exhibit a forced disjunction with neither disjunct forced.
 
@@ -34,4 +34,4 @@ Sections 10.1–10.28 transfer extensionality, the empty set, foundation, pairin
 
 See the [dependency map](../../../../../curriculum/05-graduate/F9-forcing/STATUS.md) and [author review](../../../../../curriculum/05-graduate/F9-forcing/REVIEW.md). Keep the edition in draft until its full mathematics, external review, formats and site are ready.
 
-The [obstruction draft](chapters/reflected-power-obstruction.md) studies the original roster at a filter meeting every dense set. Its proofs and inventory are tracked separately until the format checks are complete.
+The [integrated obstruction](chapters/reflected-power-obstruction.md) studies the original roster at a filter meeting every dense set. The [finite-input classification draft](chapters/reflected-power-finiteness.md) extends the test to arbitrary inputs in the original roster.

@@ -11,7 +11,7 @@ variable {P : Type} [Preorder P]
 /-!
 ### 16.104  What an earlier power name actually enumerates
 
-Let T be closed under children and admit uniform truth for
+Let T be closed under children and satisfy uniform truth for
 a filter A. Fix an input name t in T and an earlier list J
 whose entries belong to T. The power name built from J has
 one slot per entry of J. Even if the list has changed since
@@ -85,7 +85,8 @@ theorem earlier_power_criterion {I : Type} {T : Set (NameTree P)} {A : P → Pro
   · intro cover z hz
     rw [contained_iff tr hz, earlier_power_membership J sub ha good closed ht hb z]
     constructor
-    · rintro ⟨j, rfl⟩
+    · rintro ⟨j, e⟩
+      rw [← e]
       exact ZFSet.subset_def.mpr fun _ h => (ZFSet.mem_inter.mp h).1
     · exact cover z hz
 
@@ -127,7 +128,6 @@ theorem finite_ordinal_trim_gap :
       v ∈ T ∧ v ⊆ finiteOrd 2 ∧ ∀ y ∈ S, finiteOrd 2 ∩ y ≠ v := by
   dsimp only
   let S : Domain := {y | ∃ n < 3, finiteOrd n = y}
-  let v : ZFSet.{0} := {finiteOrd 1}
   have tr : TransitiveDomain S := by
     rintro _ ⟨n, hn, rfl⟩ y hy
     obtain ⟨k, hk, e⟩ := (finiteOrd_mem y n).mp hy
@@ -234,8 +234,9 @@ theorem finite_collection_admitted (M : Domain) (empty : (∅ : ZFSet.{0}) ∈ M
       have e : z = ∅ := by
         apply ZFSet.ext
         intro a
-        exact ⟨fun h => False.elim (by simpa using (read a).mp h),
-          fun h => False.elim (ZFSet.notMem_empty a h)⟩
+        have missing : a ∉ (∅ : Finset ZFSet.{0}) := by simp
+        exact ⟨fun h => (missing ((read a).mp h)).elim,
+          fun h => (ZFSet.notMem_empty a h).elim⟩
       rw [e]
       exact empty
     | @insert b s _ ih =>
@@ -283,7 +284,7 @@ theorem finite_ambient_powerset (x : ZFSet.{0}) (small : x.toSet.Finite) :
     apply ZFSet.ext
     intro z
     change z ∈ a.val.toSet ↔ z ∈ b.val.toSet
-    exact Set.ext_iff.mp (congrArg Subtype.val e) z
+    exact Iff.of_eq (congrArg (fun t : Set ZFSet.{0} => z ∈ t) (congrArg Subtype.val e))
   haveI : Finite (ZFSet.powerset x).toSet := Finite.of_injective encode injective
   exact Set.toFinite _
 

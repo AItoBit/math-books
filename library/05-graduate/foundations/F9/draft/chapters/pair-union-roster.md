@@ -16,14 +16,7 @@ flowchart TD
 
 Sections 16.211–16.213 identify which literal name presentations a search can see. A first hit must be at the first occurrence of its value. At a singleton the converse holds. The search slot test consequently depends only on the indexed values, while literal equality of the children requires agreement at first occurrences. Chapter 16 now has a precise condition under which additional names at later positions leave a literal search unchanged.
 
-The [literate draft](PairUnionRoster.lean) contains 30 compiled declarations for [54 identified obligations](pair-union-roster.tsv). The exercises in Sections 16.210 and 16.213 each have two hints, a complete solution and a Lean theorem. The replay uses the repository's Lean 4.36.0 and pinned Mathlib. The dependency audit permits only `propext`, `Quot.sound` and `Classical.choice`. The twelve sections have yet to be paginated.
-
-```sh
-lake build MathBooks.Forcing
-lake env lean library/05-graduate/foundations/F9/draft/chapters/PairUnionRoster.lean
-```
-
-To repeat the dependency audit, append one `#print axioms MathBooks.Forcing.<name>` per distinct declaration in the inventory to a temporary copy. Check that the reports match the inventory and the compiler reports no other dependencies.
+The [canonical literate module](../../../../../../MathBooks/Forcing.lean) contains these arguments. The [master ledger](../obligations.tsv) maps 54 obligations to 30 declarations. The exercises in Sections 16.210 and 16.213 each have two hints and a worked solution. See the [authoring record](../README.md) for proof replay and the [edition review](../../../../../../curriculum/05-graduate/F9-forcing/REVIEW.md) for the pagination and format checks.
 
 | Author review | Evidence or open check |
 | --- | --- |
@@ -36,8 +29,8 @@ To repeat the dependency audit, append one `#print axioms MathBooks.Forcing.<nam
 | Lean | The pinned replay and dependency audit cover all 30 named declarations. The code counts presented slots, including the subtype used by a trim. |
 | Boundary cases | The empty union has no intermediate witness, the diagonal pair is a singleton, and a failed request retains its designated entry. |
 | Editorial | The note distinguishes the set represented by a name from the literal tree that is admitted. |
-| Visual | The diagram gives the order of the construction. Page inspection and four-format listing parity for these sections are pending. |
+| Visual | The diagram gives the order of the construction. The author inspected the shared print pages and the solution index. The edition compares all four listings to the canonical source. |
 | Bibliography | Sections 10.15–10.20, 16.54, 16.175 and 16.188–16.201 supply the earlier arguments. The Lean proof uses the pinned Mathlib membership, extensionality, dependent countability and encoding lemmas. |
-| Publication | This is an author checkpoint. Independent review, pagination, format parity and integrated CI remain open. |
+| Publication | This is an author checkpoint. Independent review and integrated CI remain open. |
 
-The next step is to reserve each first occurrence for its original coded presentation and add the search request. This requires showing that the evaluated search value stays in the source domain and that there are enough later positions to keep all generated entries. Sections 16.211–16.213 verify literal invariance under the required reservation. The exact ordinal collector and the witness choices for the literal output operation still need separate arguments. The source-from-consistency premise must be tied to a specified source calculus.
+The [following block](reserved-search-roster.md) reserves the first occurrences, proves finite-family search admission and adds exact literal search under an explicit first-range admission hypothesis. The general value-admission condition, collecting and exact output trees, and the source premise in Section 16.27 still require separate arguments.

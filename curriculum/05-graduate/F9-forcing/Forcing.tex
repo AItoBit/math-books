@@ -17,9 +17,18 @@
 \newcommand{\topline}[1]{{\sffamily\small\bfseries\color{sea} F9\quad / \quad FORCING\hfill #1}\par
 \vspace{-12pt}{\color{edge}\rule{\linewidth}{0.6pt}}\par}
 \newcommand{\ForcingCompactListing}{\fontsize{8.8pt}{10.0pt}\selectfont}
-\newcommand{\bottomline}{\vfill{\color{edge}\rule{\linewidth}{0.6pt}}\par
-{\sffamily\small\color{sea}\hyperlink{contents}{Contents}\hfill
-Working draft\quad / \quad Graduate foundations\hfill\thepage}\clearpage}
+\setlength{\footskip}{18pt}
+\makeatletter
+\def\ps@forcing{\let\@oddhead\@empty\let\@evenhead\@empty
+\def\@oddfoot{\vbox{\offinterlineskip
+\hbox to\textwidth{{\color{edge}\rule{\textwidth}{0.6pt}}}
+\vskip 3pt
+\hbox to\textwidth{\sffamily\small\color{sea}\hyperlink{contents}{Contents}\hfill
+Working draft\quad / \quad Graduate foundations\hfill\thepage}}}
+\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{forcing}
+\newcommand{\bottomline}{\clearpage}
 \begin{document}
 \color{ink}
 \topline{GRADUATE FOUNDATIONS}
@@ -557,207 +566,219 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Copy the imports at the to
 \hyperlink{sec16.26a}{\makebox[37pt][l]{16.26a}What does a closure test see?\hfill 340}\par
 \hyperlink{sec16.26b}{\makebox[37pt][l]{16.26b}Equality before evaluating a cut\hfill 341}\par
 \hyperlink{sec16.26c}{\makebox[37pt][l]{16.26c}Exercise. Does a chosen witness remember unused parameters?\hfill 342}\par
-\hyperlink{sec16.26d}{\makebox[37pt][l]{16.26d}One row of the closure requirements\hfill 343}\par
-\hyperlink{sec16.26e}{\makebox[37pt][l]{16.26e}Exercise. Recover every parameter assignment\hfill 344}\par
-\hyperlink{sec16.26f}{\makebox[37pt][l]{16.26f}A countable family of obligations\hfill 345}\par
-\hyperlink{sec16.26g}{\makebox[37pt][l]{16.26g}Where does the whole list enter?\hfill 346}\par
-\hyperlink{sec16.26h}{\makebox[37pt][l]{16.26h}A negative test still reads only finitely many entries\hfill 346}\par
-\hyperlink{sec16.26i}{\makebox[37pt][l]{16.26i}Which indices determine a search slot?\hfill 347}\par
-\hyperlink{sec16.26j}{\makebox[37pt][l]{16.26j}Exercise. Moving a block farther out\hfill 348}\par
-\hyperlink{sec16.26k}{\makebox[37pt][l]{16.26k}No uniform prefix for the search table\hfill 350}\par
-\hyperlink{sec16.26l}{\makebox[37pt][l]{16.26l}Exercise. A detectable change in the power name\hfill 350}\par
-\hyperlink{sec16.26m}{\makebox[37pt][l]{16.26m}The power value forgets the order\hfill 351}\par
-\hyperlink{sec16.26n}{\makebox[37pt][l]{16.26n}What the search returns for a single block\hfill 352}\par
-\hyperlink{sec16.26o}{\makebox[37pt][l]{16.26o}Exercise. Swapping two late entries\hfill 353}\par
-\hyperlink{sec16.26p}{\makebox[37pt][l]{16.26p}The prefix cannot contain a hit\hfill 354}\par
-\hyperlink{sec16.26q}{\makebox[37pt][l]{16.26q}One common filter, different search values\hfill 355}\par
-\hyperlink{sec16.26r}{\makebox[37pt][l]{16.26r}Which blocks require a choice?\hfill 356}\par
-\hyperlink{sec16.26s}{\makebox[37pt][l]{16.26s}Exercise. Insert an old entry at a new position\hfill 357}\par
-\hyperlink{sec16.26t}{\makebox[37pt][l]{16.26t}Every missed member can be made visible\hfill 357}\par
-\hyperlink{sec16.26u}{\makebox[37pt][l]{16.26u}An exact criterion for a stable prefix\hfill 358}\par
-\hyperlink{sec16.26v}{\makebox[37pt][l]{16.26v}Finite control without counting singletons\hfill 359}\par
-\hyperlink{sec16.26w}{\makebox[37pt][l]{16.26w}When does some finite prefix suffice?\hfill 359}\par
-\hyperlink{sec16.26x}{\makebox[37pt][l]{16.26x}Exercise. The missing hypothesis\hfill 360}\par
-\hyperlink{sec16.27}{\makebox[37pt][l]{16.27}The exact relative consistency implication\hfill 360}\par
-\hyperlink{sec16.28}{\makebox[37pt][l]{16.28}A second route to simultaneous truth\hfill 361}\par
-\hyperlink{sec16.29}{\makebox[37pt][l]{16.29}Exercise. Which subsets are visible?\hfill 362}\par
-\hyperlink{sec16.30}{\makebox[37pt][l]{16.30}Choosing in the ambient universe\hfill 362}\par
-\hyperlink{sec16.31}{\makebox[37pt][l]{16.31}The fixed sentences without a roster\hfill 363}\par
-\hyperlink{sec16.32}{\makebox[37pt][l]{16.32}A consistency calculation inside Lean\hfill 364}\par
-\hyperlink{sec16.33}{\makebox[37pt][l]{16.33}Exercise. No countable dense list\hfill 365}\par
-\hyperlink{sec16.34}{\makebox[37pt][l]{16.34}Exercise. Why all names cannot be listed\hfill 366}\par
-\hyperlink{sec16.35}{\makebox[37pt][l]{16.35}What a prefix has already selected\hfill 366}\par
-\hyperlink{sec16.36}{\makebox[37pt][l]{16.36}Insert finitely many probes\hfill 367}\par
-\hyperlink{sec16.37}{\makebox[37pt][l]{16.37}A finite way to exclude a value\hfill 368}\par
-\hyperlink{sec16.38}{\makebox[37pt][l]{16.38}Recover the probes from an omission\hfill 368}\par
-\hyperlink{sec16.39}{\makebox[37pt][l]{16.39}An omission criterion for the search name\hfill 369}\par
-\hyperlink{sec16.40}{\makebox[37pt][l]{16.40}Exercise. When every continuation includes a value\hfill 370}\par
-\hyperlink{sec16.41}{\makebox[37pt][l]{16.41}Infinitely many blocks with a common member\hfill 370}\par
-\hyperlink{sec16.42}{\makebox[37pt][l]{16.42}Exercise. Zero is selected without a singleton block\hfill 371}\par
-\hyperlink{sec16.43}{\makebox[37pt][l]{16.43}Which values can appear?\hfill 372}\par
-\hyperlink{sec16.44}{\makebox[37pt][l]{16.44}The two tests for a changing value\hfill 373}\par
-\hyperlink{sec16.45}{\makebox[37pt][l]{16.45}Finite companion families\hfill 374}\par
-\hyperlink{sec16.46}{\makebox[37pt][l]{16.46}Exercise. Changing the shared value with a finite family\hfill 375}\par
-\hyperlink{sec16.47}{\makebox[37pt][l]{16.47}Exercise. One missing companion\hfill 376}\par
-\hyperlink{sec16.48}{\makebox[37pt][l]{16.48}Inheriting an unavoidable value\hfill 376}\par
-\hyperlink{sec16.49}{\makebox[37pt][l]{16.49}The family of all distinct pairs\hfill 377}\par
-\hyperlink{sec16.50}{\makebox[37pt][l]{16.50}Exercise. Stable search with infinitely many branching blocks\hfill 378}\par
-\hyperlink{sec16.51}{\makebox[37pt][l]{16.51}Countably branching presentations\hfill 379}\par
-\hyperlink{sec16.52}{\makebox[37pt][l]{16.52}Countably many paths for a union\hfill 380}\par
-\hyperlink{sec16.53}{\makebox[37pt][l]{16.53}A collector with explicit slot types\hfill 380}\par
-\hyperlink{sec16.53a}{\makebox[37pt][l]{16.53a}Recognizing the evaluated ordinal collector\hfill 381}\par
-\hyperlink{sec16.54}{\makebox[37pt][l]{16.54}A queue of local construction requests\hfill 382}\par
-\hyperlink{sec16.55}{\makebox[37pt][l]{16.55}All finite stages in one list\hfill 383}\par
-\hyperlink{sec16.55a}{\makebox[37pt][l]{16.55a}Closing the roster under the local requests\hfill 384}\par
-\hyperlink{sec16.56}{\makebox[37pt][l]{16.56}Exercise. Three forced sentences on the constructed list\hfill 385}\par
-\hyperlink{sec16.57}{\makebox[37pt][l]{16.57}Count the slots of a cut and a power name\hfill 386}\par
-\hyperlink{sec16.58}{\makebox[37pt][l]{16.58}Count the names used as children\hfill 386}\par
-\hyperlink{sec16.59}{\makebox[37pt][l]{16.59}Requests evaluated on the initial roster\hfill 387}\par
-\hyperlink{sec16.60}{\makebox[37pt][l]{16.60}A countable extension for the initial requests\hfill 388}\par
-\hyperlink{sec16.61}{\makebox[37pt][l]{16.61}Exercise. A single slot can hide an uncountable node\hfill 389}\par
-\hyperlink{sec16.62}{\makebox[37pt][l]{16.62}Exercise. An enlarged domain can change a cut\hfill 390}\par
-\hyperlink{sec16.63}{\makebox[37pt][l]{16.63}Reading quantifiers with a sign\hfill 391}\par
-\hyperlink{sec16.64}{\makebox[37pt][l]{16.64}Forcing along domain inclusion\hfill 392}\par
-\hyperlink{sec16.65}{\makebox[37pt][l]{16.65}Quantifier-free cuts agree as trees\hfill 392}\par
-\hyperlink{sec16.66}{\makebox[37pt][l]{16.66}Directional inclusion of evaluated cuts\hfill 393}\par
-\hyperlink{sec16.67}{\makebox[37pt][l]{16.67}Exercise. An atomic output test still needs a witness domain\hfill 394}\par
-\hyperlink{sec16.68}{\makebox[37pt][l]{16.68}Iterating the roster extension\hfill 396}\par
-\hyperlink{sec16.69}{\makebox[37pt][l]{16.69}A common round for finitely many parameters\hfill 397}\par
-\hyperlink{sec16.70}{\makebox[37pt][l]{16.70}Closing the final roster under its quantifier-free cuts\hfill 398}\par
-\hyperlink{sec16.71}{\makebox[37pt][l]{16.71}Exercise. Local closure at the same limit\hfill 398}\par
-\hyperlink{sec16.72}{\makebox[37pt][l]{16.72}Witness reflection for quantified cuts\hfill 399}\par
-\hyperlink{sec16.73}{\makebox[37pt][l]{16.73}The exact reflection criterion\hfill 400}\par
-\hyperlink{sec16.74}{\makebox[37pt][l]{16.74}Compare the tables of quantified cuts\hfill 401}\par
-\hyperlink{sec16.75}{\makebox[37pt][l]{16.75}A fixed ambient domain for requests\hfill 402}\par
-\hyperlink{sec16.76}{\makebox[37pt][l]{16.76}Close each round after filling its requests\hfill 403}\par
-\hyperlink{sec16.77}{\makebox[37pt][l]{16.77}Put the relevant parameters in one round\hfill 404}\par
-\hyperlink{sec16.78}{\makebox[37pt][l]{16.78}Direct reflection at the final range\hfill 405}\par
-\hyperlink{sec16.79}{\makebox[37pt][l]{16.79}Exercise. Local closure of the reflected roster\hfill 405}\par
-\hyperlink{sec16.80}{\makebox[37pt][l]{16.80}Closing the same roster under quantified cuts\hfill 406}\par
-\hyperlink{sec16.81}{\makebox[37pt][l]{16.81}Carry an output position into the ambient domain\hfill 406}\par
-\hyperlink{sec16.82}{\makebox[37pt][l]{16.82}Recover the chosen ambient name through child closure\hfill 407}\par
-\hyperlink{sec16.83}{\makebox[37pt][l]{16.83}Exercise. Read both directions of the ambient image\hfill 408}\par
-\hyperlink{sec16.84}{\makebox[37pt][l]{16.84}Two constructions can give one image\hfill 409}\par
-\hyperlink{sec16.85}{\makebox[37pt][l]{16.85}Replacement from precomputed ambient outputs\hfill 409}\par
-\hyperlink{sec16.86}{\makebox[37pt][l]{16.86}Schedule output requests before reflecting\hfill 410}\par
-\hyperlink{sec16.87}{\makebox[37pt][l]{16.87}Alternate the two enlargements\hfill 411}\par
-\hyperlink{sec16.88}{\makebox[37pt][l]{16.88}Find a common round for the free registers\hfill 412}\par
-\hyperlink{sec16.89}{\makebox[37pt][l]{16.89}Reflect at a successor and retain the witness\hfill 412}\par
-\hyperlink{sec16.90}{\makebox[37pt][l]{16.90}Exercise. Take the exact output from the common round\hfill 413}\par
-\hyperlink{sec16.91}{\makebox[37pt][l]{16.91}Replacement on the constructed value domain\hfill 413}\par
+\hyperlink{sec16.26d}{\makebox[37pt][l]{16.26d}One row of the closure requirements\hfill 342}\par
+\hyperlink{sec16.26e}{\makebox[37pt][l]{16.26e}Exercise. Recover every parameter assignment\hfill 343}\par
+\hyperlink{sec16.26f}{\makebox[37pt][l]{16.26f}A countable family of obligations\hfill 343}\par
+\hyperlink{sec16.26g}{\makebox[37pt][l]{16.26g}Where does the whole list enter?\hfill 344}\par
+\hyperlink{sec16.26h}{\makebox[37pt][l]{16.26h}A negative test still reads only finitely many entries\hfill 344}\par
+\hyperlink{sec16.26i}{\makebox[37pt][l]{16.26i}Which indices determine a search slot?\hfill 345}\par
+\hyperlink{sec16.26j}{\makebox[37pt][l]{16.26j}Exercise. Moving a block farther out\hfill 346}\par
+\hyperlink{sec16.26k}{\makebox[37pt][l]{16.26k}No uniform prefix for the search table\hfill 348}\par
+\hyperlink{sec16.26l}{\makebox[37pt][l]{16.26l}Exercise. A detectable change in the power name\hfill 348}\par
+\hyperlink{sec16.26m}{\makebox[37pt][l]{16.26m}The power value forgets the order\hfill 349}\par
+\hyperlink{sec16.26n}{\makebox[37pt][l]{16.26n}What the search returns for a single block\hfill 350}\par
+\hyperlink{sec16.26o}{\makebox[37pt][l]{16.26o}Exercise. Swapping two late entries\hfill 351}\par
+\hyperlink{sec16.26p}{\makebox[37pt][l]{16.26p}The prefix cannot contain a hit\hfill 352}\par
+\hyperlink{sec16.26q}{\makebox[37pt][l]{16.26q}One common filter, different search values\hfill 353}\par
+\hyperlink{sec16.26r}{\makebox[37pt][l]{16.26r}Which blocks require a choice?\hfill 354}\par
+\hyperlink{sec16.26s}{\makebox[37pt][l]{16.26s}Exercise. Insert an old entry at a new position\hfill 355}\par
+\hyperlink{sec16.26t}{\makebox[37pt][l]{16.26t}Every missed member can be made visible\hfill 355}\par
+\hyperlink{sec16.26u}{\makebox[37pt][l]{16.26u}An exact criterion for a stable prefix\hfill 356}\par
+\hyperlink{sec16.26v}{\makebox[37pt][l]{16.26v}Finite control without counting singletons\hfill 357}\par
+\hyperlink{sec16.26w}{\makebox[37pt][l]{16.26w}When does some finite prefix suffice?\hfill 357}\par
+\hyperlink{sec16.26x}{\makebox[37pt][l]{16.26x}Exercise. The missing hypothesis\hfill 358}\par
+\hyperlink{sec16.27}{\makebox[37pt][l]{16.27}The exact relative consistency implication\hfill 358}\par
+\hyperlink{sec16.28}{\makebox[37pt][l]{16.28}A second route to simultaneous truth\hfill 359}\par
+\hyperlink{sec16.29}{\makebox[37pt][l]{16.29}Exercise. Which subsets are visible?\hfill 360}\par
+\hyperlink{sec16.30}{\makebox[37pt][l]{16.30}Choosing in the ambient universe\hfill 360}\par
+\hyperlink{sec16.31}{\makebox[37pt][l]{16.31}The fixed sentences without a roster\hfill 361}\par
+\hyperlink{sec16.32}{\makebox[37pt][l]{16.32}A consistency calculation inside Lean\hfill 362}\par
+\hyperlink{sec16.33}{\makebox[37pt][l]{16.33}Exercise. No countable dense list\hfill 363}\par
+\hyperlink{sec16.34}{\makebox[37pt][l]{16.34}Exercise. Why all names cannot be listed\hfill 364}\par
+\hyperlink{sec16.35}{\makebox[37pt][l]{16.35}What a prefix has already selected\hfill 364}\par
+\hyperlink{sec16.36}{\makebox[37pt][l]{16.36}Insert finitely many probes\hfill 365}\par
+\hyperlink{sec16.37}{\makebox[37pt][l]{16.37}A finite way to exclude a value\hfill 366}\par
+\hyperlink{sec16.38}{\makebox[37pt][l]{16.38}Recover the probes from an omission\hfill 366}\par
+\hyperlink{sec16.39}{\makebox[37pt][l]{16.39}An omission criterion for the search name\hfill 367}\par
+\hyperlink{sec16.40}{\makebox[37pt][l]{16.40}Exercise. When every continuation includes a value\hfill 368}\par
+\hyperlink{sec16.41}{\makebox[37pt][l]{16.41}Infinitely many blocks with a common member\hfill 368}\par
+\hyperlink{sec16.42}{\makebox[37pt][l]{16.42}Exercise. Zero is selected without a singleton block\hfill 369}\par
+\hyperlink{sec16.43}{\makebox[37pt][l]{16.43}Which values can appear?\hfill 370}\par
+\hyperlink{sec16.44}{\makebox[37pt][l]{16.44}The two tests for a changing value\hfill 371}\par
+\hyperlink{sec16.45}{\makebox[37pt][l]{16.45}Finite companion families\hfill 372}\par
+\hyperlink{sec16.46}{\makebox[37pt][l]{16.46}Exercise. Changing the shared value with a finite family\hfill 373}\par
+\hyperlink{sec16.47}{\makebox[37pt][l]{16.47}Exercise. One missing companion\hfill 374}\par
+\hyperlink{sec16.48}{\makebox[37pt][l]{16.48}Inheriting an unavoidable value\hfill 374}\par
+\hyperlink{sec16.49}{\makebox[37pt][l]{16.49}The family of all distinct pairs\hfill 375}\par
+\hyperlink{sec16.50}{\makebox[37pt][l]{16.50}Exercise. Stable search with infinitely many branching blocks\hfill 376}\par
+\hyperlink{sec16.51}{\makebox[37pt][l]{16.51}Countably branching presentations\hfill 377}\par
+\hyperlink{sec16.52}{\makebox[37pt][l]{16.52}Countably many paths for a union\hfill 378}\par
+\hyperlink{sec16.53}{\makebox[37pt][l]{16.53}A collector with explicit slot types\hfill 378}\par
+\hyperlink{sec16.53a}{\makebox[37pt][l]{16.53a}Recognizing the evaluated ordinal collector\hfill 379}\par
+\hyperlink{sec16.54}{\makebox[37pt][l]{16.54}A queue of local construction requests\hfill 380}\par
+\hyperlink{sec16.55}{\makebox[37pt][l]{16.55}All finite stages in one list\hfill 381}\par
+\hyperlink{sec16.55a}{\makebox[37pt][l]{16.55a}Closing the roster under the local requests\hfill 382}\par
+\hyperlink{sec16.56}{\makebox[37pt][l]{16.56}Exercise. Three forced sentences on the constructed list\hfill 383}\par
+\hyperlink{sec16.57}{\makebox[37pt][l]{16.57}Count the slots of a cut and a power name\hfill 384}\par
+\hyperlink{sec16.58}{\makebox[37pt][l]{16.58}Count the names used as children\hfill 384}\par
+\hyperlink{sec16.59}{\makebox[37pt][l]{16.59}Requests evaluated on the initial roster\hfill 385}\par
+\hyperlink{sec16.60}{\makebox[37pt][l]{16.60}A countable extension for the initial requests\hfill 386}\par
+\hyperlink{sec16.61}{\makebox[37pt][l]{16.61}Exercise. A single slot can hide an uncountable node\hfill 387}\par
+\hyperlink{sec16.62}{\makebox[37pt][l]{16.62}Exercise. An enlarged domain can change a cut\hfill 388}\par
+\hyperlink{sec16.63}{\makebox[37pt][l]{16.63}Reading quantifiers with a sign\hfill 389}\par
+\hyperlink{sec16.64}{\makebox[37pt][l]{16.64}Forcing along domain inclusion\hfill 390}\par
+\hyperlink{sec16.65}{\makebox[37pt][l]{16.65}Quantifier-free cuts agree as trees\hfill 390}\par
+\hyperlink{sec16.66}{\makebox[37pt][l]{16.66}Directional inclusion of evaluated cuts\hfill 391}\par
+\hyperlink{sec16.67}{\makebox[37pt][l]{16.67}Exercise. An atomic output test still needs a witness domain\hfill 392}\par
+\hyperlink{sec16.68}{\makebox[37pt][l]{16.68}Iterating the roster extension\hfill 394}\par
+\hyperlink{sec16.69}{\makebox[37pt][l]{16.69}A common round for finitely many parameters\hfill 395}\par
+\hyperlink{sec16.70}{\makebox[37pt][l]{16.70}Closing the final roster under its quantifier-free cuts\hfill 396}\par
+\hyperlink{sec16.71}{\makebox[37pt][l]{16.71}Exercise. Local closure at the same limit\hfill 396}\par
+\hyperlink{sec16.72}{\makebox[37pt][l]{16.72}Witness reflection for quantified cuts\hfill 397}\par
+\hyperlink{sec16.73}{\makebox[37pt][l]{16.73}The exact reflection criterion\hfill 398}\par
+\hyperlink{sec16.74}{\makebox[37pt][l]{16.74}Compare the tables of quantified cuts\hfill 399}\par
+\hyperlink{sec16.75}{\makebox[37pt][l]{16.75}A fixed ambient domain for requests\hfill 400}\par
+\hyperlink{sec16.76}{\makebox[37pt][l]{16.76}Close each round after filling its requests\hfill 401}\par
+\hyperlink{sec16.77}{\makebox[37pt][l]{16.77}Put the relevant parameters in one round\hfill 402}\par
+\hyperlink{sec16.78}{\makebox[37pt][l]{16.78}Direct reflection at the final range\hfill 403}\par
+\hyperlink{sec16.79}{\makebox[37pt][l]{16.79}Exercise. Local closure of the reflected roster\hfill 403}\par
+\hyperlink{sec16.80}{\makebox[37pt][l]{16.80}Closing the same roster under quantified cuts\hfill 404}\par
+\hyperlink{sec16.81}{\makebox[37pt][l]{16.81}Carry an output position into the ambient domain\hfill 404}\par
+\hyperlink{sec16.82}{\makebox[37pt][l]{16.82}Recover the chosen ambient name through child closure\hfill 405}\par
+\hyperlink{sec16.83}{\makebox[37pt][l]{16.83}Exercise. Read both directions of the ambient image\hfill 406}\par
+\hyperlink{sec16.84}{\makebox[37pt][l]{16.84}Two constructions can give one image\hfill 407}\par
+\hyperlink{sec16.85}{\makebox[37pt][l]{16.85}Replacement from precomputed ambient outputs\hfill 407}\par
+\hyperlink{sec16.86}{\makebox[37pt][l]{16.86}Schedule output requests before reflecting\hfill 408}\par
+\hyperlink{sec16.87}{\makebox[37pt][l]{16.87}Alternate the two enlargements\hfill 409}\par
+\hyperlink{sec16.88}{\makebox[37pt][l]{16.88}Find a common round for the free registers\hfill 410}\par
+\hyperlink{sec16.89}{\makebox[37pt][l]{16.89}Reflect at a successor and retain the witness\hfill 410}\par
+\hyperlink{sec16.90}{\makebox[37pt][l]{16.90}Exercise. Take the exact output from the common round\hfill 411}\par
+\hyperlink{sec16.91}{\makebox[37pt][l]{16.91}Replacement on the constructed value domain\hfill 411}\par
 \end{multicols}\endgroup\bottomline\topline{CHAPTERS AND EXERCISES}\begingroup\fontsize{9.0pt}{9.6pt}\selectfont\setlength\parskip{0pt}\setlength\columnsep{18pt}\setlength\multicolsep{0pt}\begin{multicols}{2}\raggedcolumns
-\fontsize{8.5pt}{8.8pt}\selectfont
-\hyperlink{sec16.92}{\makebox[37pt][l]{16.92}Keep quantified cuts while adding the output requests\hfill 414}\par
-\hyperlink{sec16.93}{\makebox[37pt][l]{16.93}Force both schemes on the same roster\hfill 414}\par
-\hyperlink{sec16.94}{\makebox[37pt][l]{16.94}The truth of a finite first-hit test is local\hfill 415}\par
-\hyperlink{sec16.95}{\makebox[37pt][l]{16.95}Use uniform truth for the larger roster\hfill 416}\par
-\hyperlink{sec16.96}{\makebox[37pt][l]{16.96}Exercise. Read the search over an earlier list\hfill 417}\par
-\hyperlink{sec16.97}{\makebox[37pt][l]{16.97}Where the earlier search tree is stored\hfill 418}\par
-\hyperlink{sec16.98}{\makebox[37pt][l]{16.98}Choice in the value domain of the same roster\hfill 418}\par
-\hyperlink{sec16.99}{\makebox[37pt][l]{16.99}Force the choice sentence over the same list\hfill 419}\par
-\hyperlink{sec16.100}{\makebox[37pt][l]{16.100}Keep the local operations in the combined roster\hfill 420}\par
-\hyperlink{sec16.101}{\makebox[37pt][l]{16.101}Pairing, Union, and Infinity at the same condition\hfill 420}\par
-\hyperlink{sec16.102}{\makebox[37pt][l]{16.102}Collect the forced fragment\hfill 421}\par
-\hyperlink{sec16.103}{\makebox[37pt][l]{16.103}Exercise. Read the fragment in one domain\hfill 422}\par
-\hyperlink{sec16.104}{\makebox[37pt][l]{16.104}What an earlier power name actually enumerates\hfill 422}\par
-\hyperlink{sec16.105}{\makebox[37pt][l]{16.105}An exact coverage criterion for the earlier power name\hfill 423}\par
-\hyperlink{sec16.106}{\makebox[37pt][l]{16.106}Exercise. Naming the elements can miss a subset\hfill 424}\par
-\hyperlink{sec16.107}{\makebox[37pt][l]{16.107}Build finite sets by insertion\hfill 426}\par
-\hyperlink{sec16.108}{\makebox[37pt][l]{16.108}Admit every finite collection of admitted elements\hfill 426}\par
-\hyperlink{sec16.109}{\makebox[37pt][l]{16.109}The ambient powerset of a finite input is finite\hfill 427}\par
-\hyperlink{sec16.110}{\makebox[37pt][l]{16.110}A full power witness for each finite admitted input\hfill 428}\par
-\hyperlink{sec16.111}{\makebox[37pt][l]{16.111}Form the relative powerset outside the domain\hfill 429}\par
-\hyperlink{sec16.112}{\makebox[37pt][l]{16.112}Exact condition for an internal power witness\hfill 430}\par
-\hyperlink{sec16.113}{\makebox[37pt][l]{16.113}When a larger domain preserves the same answer\hfill 430}\par
-\hyperlink{sec16.114}{\makebox[37pt][l]{16.114}Exercise. Every subset is present, yet the witness is missing\hfill 431}\par
-\hyperlink{sec16.115}{\makebox[37pt][l]{16.115}Encode a branch as a subset of an inductive input\hfill 432}\par
-\hyperlink{sec16.116}{\makebox[37pt][l]{16.116}A countable roster cannot contain the ambient powerset here\hfill 433}\par
-\hyperlink{sec16.117}{\makebox[37pt][l]{16.117}A power witness bounds the stages of all its subsets\hfill 434}\par
-\hyperlink{sec16.118}{\makebox[37pt][l]{16.118}A separate diagonal subset for each round\hfill 434}\par
-\hyperlink{sec16.119}{\makebox[37pt][l]{16.119}Exercise. Turn recurring new subsets into an obstruction\hfill 435}\par
-\hyperlink{sec16.120}{\makebox[37pt][l]{16.120}A greatest input cannot have an internal power witness\hfill 435}\par
-\hyperlink{sec16.121}{\makebox[37pt][l]{16.121}For comparable objects, the successor is the power witness\hfill 436}\par
-\hyperlink{sec16.122}{\makebox[37pt][l]{16.122}The finite successors above the first infinite ordinal\hfill 437}\par
-\hyperlink{sec16.123}{\makebox[37pt][l]{16.123}The domain remains countable, transitive and comparable\hfill 438}\par
-\hyperlink{sec16.124}{\makebox[37pt][l]{16.124}Power and Infinity on one countable domain\hfill 439}\par
-\hyperlink{sec16.125}{\makebox[37pt][l]{16.125}Exercise. Stop at the same inductive input\hfill 440}\par
-\hyperlink{sec16.126}{\makebox[37pt][l]{16.126}The two sentences do not give Pairing\hfill 441}\par
-\hyperlink{sec16.127}{\makebox[37pt][l]{16.127}The same successor fails in the combined forcing roster\hfill 442}\par
-\hyperlink{sec16.128}{\makebox[37pt][l]{16.128}A stored power name for a selected round\hfill 443}\par
-\hyperlink{sec16.129}{\makebox[37pt][l]{16.129}A uniform round bound is sufficient\hfill 444}\par
-\hyperlink{sec16.130}{\makebox[37pt][l]{16.130}Exercise. Read failure one round at a time\hfill 444}\par
-\hyperlink{sec16.131}{\makebox[37pt][l]{16.131}A criterion for forcing the power sentence\hfill 445}\par
-\hyperlink{sec16.132}{\makebox[37pt][l]{16.132}Approximate the relative powerset by admitted values\hfill 446}\par
-\hyperlink{sec16.133}{\makebox[37pt][l]{16.133}Recover the exact relative powerset outside the domain\hfill 447}\par
-\hyperlink{sec16.134}{\makebox[37pt][l]{16.134}An admitted collection is sufficient\hfill 448}\par
-\hyperlink{sec16.135}{\makebox[37pt][l]{16.135}Exercise. Missing a subset and missing a collection\hfill 449}\par
-\hyperlink{sec16.136}{\makebox[37pt][l]{16.136}Replacement collects a uniformly defined sequence\hfill 450}\par
-\hyperlink{sec16.137}{\makebox[37pt][l]{16.137}A uniform internal definition supplies a power witness\hfill 450}\par
-\hyperlink{sec16.138}{\makebox[37pt][l]{16.138}Exercise. Read the constant approximation\hfill 451}\par
-\hyperlink{sec16.139}{\makebox[37pt][l]{16.139}Compare the definition criterion with the round criterion\hfill 452}\par
-\hyperlink{sec16.140}{\makebox[37pt][l]{16.140}Name a diagonal at an accepted label\hfill 453}\par
-\hyperlink{sec16.141}{\makebox[37pt][l]{16.141}Adjoin the next diagonal and keep the old round\hfill 454}\par
-\hyperlink{sec16.142}{\makebox[37pt][l]{16.142}The union roster has the local closures\hfill 455}\par
-\hyperlink{sec16.143}{\makebox[37pt][l]{16.143}The collector lacks a power witness in this extension\hfill 456}\par
-\hyperlink{sec16.144}{\makebox[37pt][l]{16.144}Exercise. Pairing, Union, and Infinity do not supply Power\hfill 456}\par
-\hyperlink{sec16.145}{\makebox[37pt][l]{16.145}Count the members of an ambient value\hfill 457}\par
-\hyperlink{sec16.146}{\makebox[37pt][l]{16.146}Every branch gives an ambient subset\hfill 458}\par
-\hyperlink{sec16.147}{\makebox[37pt][l]{16.147}The ambient collector has no power witness\hfill 458}\par
-\hyperlink{sec16.148}{\makebox[37pt][l]{16.148}Translate reflection into truth of formulas\hfill 459}\par
-\hyperlink{sec16.149}{\makebox[37pt][l]{16.149}The original roster also lacks a witness\hfill 460}\par
-\hyperlink{sec16.150}{\makebox[37pt][l]{16.150}Exercise. Every successor round misses a subset\hfill 461}\par
-\hyperlink{sec16.151}{\makebox[37pt][l]{16.151}Choose distinct live slots at an infinite input\hfill 462}\par
-\hyperlink{sec16.152}{\makebox[37pt][l]{16.152}Keep only the slots selected by a branch\hfill 463}\par
-\hyperlink{sec16.153}{\makebox[37pt][l]{16.153}No ambient power witness for an infinite value\hfill 464}\par
-\hyperlink{sec16.154}{\makebox[37pt][l]{16.154}Exactly the finite inputs have power witnesses\hfill 465}\par
-\hyperlink{sec16.155}{\makebox[37pt][l]{16.155}Exercise. Read finiteness from the successor rounds\hfill 466}\par
-\hyperlink{sec16.156}{\makebox[37pt][l]{16.156}Read the denial at every natural-number condition\hfill 466}\par
-\hyperlink{sec16.157}{\makebox[37pt][l]{16.157}Produce two readings of the same fragment\hfill 467}\par
-\hyperlink{sec16.158}{\makebox[37pt][l]{16.158}Close the independence argument\hfill 468}\par
-\hyperlink{sec16.159}{\makebox[37pt][l]{16.159}Exercise. Deleting assumptions preserves this independence\hfill 468}\par
-\hyperlink{sec16.160}{\makebox[37pt][l]{16.160}Test a literal power name at a live collector\hfill 469}\par
-\hyperlink{sec16.161}{\makebox[37pt][l]{16.161}Exercise. Give the failed closure row explicitly\hfill 470}\par
-\hyperlink{sec16.162}{\makebox[37pt][l]{16.162}Read a small well-founded relation as membership\hfill 470}\par
-\hyperlink{sec16.163}{\makebox[37pt][l]{16.163}Recover the relation from its collapse\hfill 471}\par
-\hyperlink{sec16.164}{\makebox[37pt][l]{16.164}Exercise. A collapse can identify two points\hfill 472}\par
-\hyperlink{sec16.165}{\makebox[37pt][l]{16.165}Transport every formula to the transitive range\hfill 473}\par
-\hyperlink{sec16.166}{\makebox[37pt][l]{16.166}Turn source truth into a book reading\hfill 474}\par
-\hyperlink{sec16.167}{\makebox[37pt][l]{16.167}Schedule witnesses in the ambient membership domain\hfill 475}\par
-\hyperlink{sec16.168}{\makebox[37pt][l]{16.168}Put the stages in one list\hfill 476}\par
-\hyperlink{sec16.169}{\makebox[37pt][l]{16.169}Exercise. Use one stage for finitely many parameters\hfill 477}\par
-\hyperlink{sec16.170}{\makebox[37pt][l]{16.170}Witnesses are present for all finite scripts\hfill 478}\par
-\hyperlink{sec16.171}{\makebox[37pt][l]{16.171}Move the entire theory into the witness hull\hfill 479}\par
-\hyperlink{sec16.172}{\makebox[37pt][l]{16.172}Replace each hull element by its first position\hfill 480}\par
-\hyperlink{sec16.173}{\makebox[37pt][l]{16.173}Exercise. Read a formula through its representative map\hfill 480}\par
-\hyperlink{sec16.174}{\makebox[37pt][l]{16.174}Collapse the coded hull to a countable reading\hfill 481}\par
-\hyperlink{sec16.175}{\makebox[37pt][l]{16.175}A positive construction for the book's fixed theory\hfill 482}\par
-\hyperlink{sec16.176}{\makebox[37pt][l]{16.176}Build names from a transitive enumeration\hfill 482}\par
-\hyperlink{sec16.177}{\makebox[37pt][l]{16.177}Evaluate the names and recover the original domain\hfill 483}\par
-\hyperlink{sec16.178}{\makebox[37pt][l]{16.178}Exercise. A missing child changes the evaluated set\hfill 484}\par
-\hyperlink{sec16.179}{\makebox[37pt][l]{16.179}The least condition lets us read forcing exactly\hfill 484}\par
-\hyperlink{sec16.180}{\makebox[37pt][l]{16.180}Lift a theory reading to forcing\hfill 485}\par
-\hyperlink{sec16.181}{\makebox[37pt][l]{16.181}A guard that the roster cannot have\hfill 486}\par
-\hyperlink{sec16.182}{\makebox[37pt][l]{16.182}Exercise. Forcing Power with the constructor absent\hfill 486}\par
-\hyperlink{sec16.183}{\makebox[37pt][l]{16.183}The fixed sentences and schemes without literal closure\hfill 487}\par
-\hyperlink{sec16.184}{\makebox[37pt][l]{16.184}An absent pair name for an admitted pair of values\hfill 487}\par
-\hyperlink{sec16.185}{\makebox[37pt][l]{16.185}Exercise. A roster that forces every sentence of the displayed theory\hfill 488}\par
-\hyperlink{sec16.186}{\makebox[37pt][l]{16.186}A consistency hypothesis needs a specific proof system\hfill 489}\par
-\hyperlink{sec16.187}{\makebox[37pt][l]{16.187}Exercise. Consistency without an ambient reading\hfill 489}\par
-\hyperlink{sec16.188}{\makebox[37pt][l]{16.188}Read an atomic membership test at a prescribed condition\hfill 490}\par
-\hyperlink{sec16.189}{\makebox[37pt][l]{16.189}Replace each trim test without changing the tree\hfill 491}\par
-\hyperlink{sec16.190}{\makebox[37pt][l]{16.190}What must remain fixed in a power request?\hfill 492}\par
-\hyperlink{sec16.191}{\makebox[37pt][l]{16.191}Exercise. A changed guard with the same power tree\hfill 493}\par
-\hyperlink{sec16.192}{\makebox[37pt][l]{16.192}Read one such template\hfill 494}\par
-\hyperlink{sec16.193}{\makebox[37pt][l]{16.193}The relative power witness is a value of the template\hfill 495}\par
-\hyperlink{sec16.194}{\makebox[37pt][l]{16.194}Reserve an index for each presentation of a value\hfill 496}\par
-\hyperlink{sec16.195}{\makebox[37pt][l]{16.195}Keep every prescribed value and retain every stage entry\hfill 498}\par
-\hyperlink{sec16.196}{\makebox[37pt][l]{16.196}Exercise. Close the literal Power operation over one roster\hfill 499}\par
-\hyperlink{sec16.197}{\makebox[37pt][l]{16.197}The same roster contains all literal children\hfill 500}\par
-\hyperlink{sec16.197a}{\makebox[37pt][l]{16.197a}Every requested trim is present literally\hfill 502}\par
-\hyperlink{sec16.198}{\makebox[37pt][l]{16.198}Obtain the construction from the displayed theory\hfill 503}\par
-\hyperlink{sec16.199}{\makebox[37pt][l]{16.199}Read any formula at a prescribed natural-number condition\hfill 504}\par
-\hyperlink{sec16.200}{\makebox[37pt][l]{16.200}The separation witness supplies the literal cut\hfill 504}\par
-\hyperlink{sec16.201}{\makebox[37pt][l]{16.201}Exercise. Obtain two global closures on a single roster\hfill 505}\par
+\fontsize{8.3pt}{8.0pt}\selectfont\setlength\columnsep{14pt}
+\hyperlink{sec16.92}{\makebox[37pt][l]{16.92}Keep quantified cuts while adding the output requests\hfill 412}\par
+\hyperlink{sec16.93}{\makebox[37pt][l]{16.93}Force both schemes on the same roster\hfill 412}\par
+\hyperlink{sec16.94}{\makebox[37pt][l]{16.94}The truth of a finite first-hit test is local\hfill 413}\par
+\hyperlink{sec16.95}{\makebox[37pt][l]{16.95}Use uniform truth for the larger roster\hfill 414}\par
+\hyperlink{sec16.96}{\makebox[37pt][l]{16.96}Exercise. Read the search over an earlier list\hfill 415}\par
+\hyperlink{sec16.97}{\makebox[37pt][l]{16.97}Where the earlier search tree is stored\hfill 416}\par
+\hyperlink{sec16.98}{\makebox[37pt][l]{16.98}Choice in the value domain of the same roster\hfill 416}\par
+\hyperlink{sec16.99}{\makebox[37pt][l]{16.99}Force the choice sentence over the same list\hfill 417}\par
+\hyperlink{sec16.100}{\makebox[37pt][l]{16.100}Keep the local operations in the combined roster\hfill 418}\par
+\hyperlink{sec16.101}{\makebox[37pt][l]{16.101}Pairing, Union, and Infinity at the same condition\hfill 418}\par
+\hyperlink{sec16.102}{\makebox[37pt][l]{16.102}Collect the forced fragment\hfill 419}\par
+\hyperlink{sec16.103}{\makebox[37pt][l]{16.103}Exercise. Read the fragment in one domain\hfill 420}\par
+\hyperlink{sec16.104}{\makebox[37pt][l]{16.104}What an earlier power name actually enumerates\hfill 420}\par
+\hyperlink{sec16.105}{\makebox[37pt][l]{16.105}An exact coverage criterion for the earlier power name\hfill 421}\par
+\hyperlink{sec16.106}{\makebox[37pt][l]{16.106}Exercise. Naming the elements can miss a subset\hfill 422}\par
+\hyperlink{sec16.107}{\makebox[37pt][l]{16.107}Build finite sets by insertion\hfill 424}\par
+\hyperlink{sec16.108}{\makebox[37pt][l]{16.108}Admit every finite collection of admitted elements\hfill 424}\par
+\hyperlink{sec16.109}{\makebox[37pt][l]{16.109}The ambient powerset of a finite input is finite\hfill 425}\par
+\hyperlink{sec16.110}{\makebox[37pt][l]{16.110}A full power witness for each finite admitted input\hfill 426}\par
+\hyperlink{sec16.111}{\makebox[37pt][l]{16.111}Form the relative powerset outside the domain\hfill 427}\par
+\hyperlink{sec16.112}{\makebox[37pt][l]{16.112}Exact condition for an internal power witness\hfill 428}\par
+\hyperlink{sec16.113}{\makebox[37pt][l]{16.113}When a larger domain preserves the same answer\hfill 428}\par
+\hyperlink{sec16.114}{\makebox[37pt][l]{16.114}Exercise. Every subset is present, yet the witness is missing\hfill 429}\par
+\hyperlink{sec16.115}{\makebox[37pt][l]{16.115}Encode a branch as a subset of an inductive input\hfill 430}\par
+\hyperlink{sec16.116}{\makebox[37pt][l]{16.116}A countable roster cannot contain the ambient powerset here\hfill 431}\par
+\hyperlink{sec16.117}{\makebox[37pt][l]{16.117}A power witness bounds the stages of all its subsets\hfill 432}\par
+\hyperlink{sec16.118}{\makebox[37pt][l]{16.118}A separate diagonal subset for each round\hfill 432}\par
+\hyperlink{sec16.119}{\makebox[37pt][l]{16.119}Exercise. Turn recurring new subsets into an obstruction\hfill 433}\par
+\hyperlink{sec16.120}{\makebox[37pt][l]{16.120}A greatest input cannot have an internal power witness\hfill 433}\par
+\hyperlink{sec16.121}{\makebox[37pt][l]{16.121}For comparable objects, the successor is the power witness\hfill 434}\par
+\hyperlink{sec16.122}{\makebox[37pt][l]{16.122}The finite successors above the first infinite ordinal\hfill 435}\par
+\hyperlink{sec16.123}{\makebox[37pt][l]{16.123}The domain remains countable, transitive and comparable\hfill 436}\par
+\hyperlink{sec16.124}{\makebox[37pt][l]{16.124}Power and Infinity on one countable domain\hfill 437}\par
+\hyperlink{sec16.125}{\makebox[37pt][l]{16.125}Exercise. Stop at the same inductive input\hfill 438}\par
+\hyperlink{sec16.126}{\makebox[37pt][l]{16.126}The two sentences do not give Pairing\hfill 439}\par
+\hyperlink{sec16.127}{\makebox[37pt][l]{16.127}The same successor fails in the combined forcing roster\hfill 440}\par
+\hyperlink{sec16.128}{\makebox[37pt][l]{16.128}A stored power name for a selected round\hfill 441}\par
+\hyperlink{sec16.129}{\makebox[37pt][l]{16.129}A uniform round bound is sufficient\hfill 442}\par
+\hyperlink{sec16.130}{\makebox[37pt][l]{16.130}Exercise. Read failure one round at a time\hfill 442}\par
+\hyperlink{sec16.131}{\makebox[37pt][l]{16.131}A criterion for forcing the power sentence\hfill 443}\par
+\hyperlink{sec16.132}{\makebox[37pt][l]{16.132}Approximate the relative powerset by admitted values\hfill 444}\par
+\hyperlink{sec16.133}{\makebox[37pt][l]{16.133}Recover the exact relative powerset outside the domain\hfill 445}\par
+\hyperlink{sec16.134}{\makebox[37pt][l]{16.134}An admitted collection is sufficient\hfill 446}\par
+\hyperlink{sec16.135}{\makebox[37pt][l]{16.135}Exercise. Missing a subset and missing a collection\hfill 447}\par
+\hyperlink{sec16.136}{\makebox[37pt][l]{16.136}Replacement collects a uniformly defined sequence\hfill 448}\par
+\hyperlink{sec16.137}{\makebox[37pt][l]{16.137}A uniform internal definition supplies a power witness\hfill 448}\par
+\hyperlink{sec16.138}{\makebox[37pt][l]{16.138}Exercise. Read the constant approximation\hfill 449}\par
+\hyperlink{sec16.139}{\makebox[37pt][l]{16.139}Compare the definition criterion with the round criterion\hfill 450}\par
+\hyperlink{sec16.140}{\makebox[37pt][l]{16.140}Name a diagonal at an accepted label\hfill 451}\par
+\hyperlink{sec16.141}{\makebox[37pt][l]{16.141}Adjoin the next diagonal and keep the old round\hfill 452}\par
+\hyperlink{sec16.142}{\makebox[37pt][l]{16.142}The union roster has the local closures\hfill 453}\par
+\hyperlink{sec16.143}{\makebox[37pt][l]{16.143}The collector lacks a power witness in this extension\hfill 454}\par
+\hyperlink{sec16.144}{\makebox[37pt][l]{16.144}Exercise. Pairing, Union, and Infinity do not supply Power\hfill 454}\par
+\hyperlink{sec16.145}{\makebox[37pt][l]{16.145}Count the members of an ambient value\hfill 455}\par
+\hyperlink{sec16.146}{\makebox[37pt][l]{16.146}Every branch gives an ambient subset\hfill 456}\par
+\hyperlink{sec16.147}{\makebox[37pt][l]{16.147}The ambient collector has no power witness\hfill 456}\par
+\hyperlink{sec16.148}{\makebox[37pt][l]{16.148}Translate reflection into truth of formulas\hfill 457}\par
+\hyperlink{sec16.149}{\makebox[37pt][l]{16.149}The original roster also lacks a witness\hfill 458}\par
+\hyperlink{sec16.150}{\makebox[37pt][l]{16.150}Exercise. Every successor round misses a subset\hfill 459}\par
+\hyperlink{sec16.151}{\makebox[37pt][l]{16.151}Choose distinct live slots at an infinite input\hfill 459}\par
+\hyperlink{sec16.152}{\makebox[37pt][l]{16.152}Keep only the slots selected by a branch\hfill 460}\par
+\hyperlink{sec16.153}{\makebox[37pt][l]{16.153}No ambient power witness for an infinite value\hfill 461}\par
+\hyperlink{sec16.154}{\makebox[37pt][l]{16.154}Exactly the finite inputs have power witnesses\hfill 461}\par
+\hyperlink{sec16.155}{\makebox[37pt][l]{16.155}Exercise. Read finiteness from the successor rounds\hfill 462}\par
+\hyperlink{sec16.156}{\makebox[37pt][l]{16.156}Read the denial at every natural-number condition\hfill 462}\par
+\hyperlink{sec16.157}{\makebox[37pt][l]{16.157}Produce two readings of the same fragment\hfill 463}\par
+\hyperlink{sec16.158}{\makebox[37pt][l]{16.158}Close the independence argument\hfill 464}\par
+\hyperlink{sec16.159}{\makebox[37pt][l]{16.159}Exercise. Deleting assumptions preserves this independence\hfill 464}\par
+\hyperlink{sec16.160}{\makebox[37pt][l]{16.160}Test a literal power name at a live collector\hfill 465}\par
+\hyperlink{sec16.161}{\makebox[37pt][l]{16.161}Exercise. Give the failed closure row explicitly\hfill 466}\par
+\hyperlink{sec16.162}{\makebox[37pt][l]{16.162}Read a small well-founded relation as membership\hfill 466}\par
+\hyperlink{sec16.163}{\makebox[37pt][l]{16.163}Recover the relation from its collapse\hfill 467}\par
+\hyperlink{sec16.164}{\makebox[37pt][l]{16.164}Exercise. A collapse can identify two points\hfill 468}\par
+\hyperlink{sec16.165}{\makebox[37pt][l]{16.165}Transport every formula to the transitive range\hfill 469}\par
+\hyperlink{sec16.166}{\makebox[37pt][l]{16.166}Turn source truth into a book reading\hfill 470}\par
+\hyperlink{sec16.167}{\makebox[37pt][l]{16.167}Schedule witnesses in the ambient membership domain\hfill 471}\par
+\hyperlink{sec16.168}{\makebox[37pt][l]{16.168}Put the stages in one list\hfill 472}\par
+\hyperlink{sec16.169}{\makebox[37pt][l]{16.169}Exercise. Use one stage for finitely many parameters\hfill 473}\par
+\hyperlink{sec16.170}{\makebox[37pt][l]{16.170}Witnesses are present for all finite scripts\hfill 474}\par
+\hyperlink{sec16.171}{\makebox[37pt][l]{16.171}Move the entire theory into the witness hull\hfill 475}\par
+\hyperlink{sec16.172}{\makebox[37pt][l]{16.172}Replace each hull element by its first position\hfill 476}\par
+\hyperlink{sec16.173}{\makebox[37pt][l]{16.173}Exercise. Read a formula through its representative map\hfill 476}\par
+\hyperlink{sec16.174}{\makebox[37pt][l]{16.174}Collapse the coded hull to a countable reading\hfill 477}\par
+\hyperlink{sec16.175}{\makebox[37pt][l]{16.175}A positive construction for the book's fixed theory\hfill 478}\par
+\hyperlink{sec16.176}{\makebox[37pt][l]{16.176}Build names from a transitive enumeration\hfill 478}\par
+\hyperlink{sec16.177}{\makebox[37pt][l]{16.177}Evaluate the names and recover the original domain\hfill 479}\par
+\hyperlink{sec16.178}{\makebox[37pt][l]{16.178}Exercise. A missing child changes the evaluated set\hfill 480}\par
+\hyperlink{sec16.179}{\makebox[37pt][l]{16.179}The least condition lets us read forcing exactly\hfill 480}\par
+\hyperlink{sec16.180}{\makebox[37pt][l]{16.180}Lift a theory reading to forcing\hfill 481}\par
+\hyperlink{sec16.181}{\makebox[37pt][l]{16.181}A guard that the roster cannot have\hfill 482}\par
+\hyperlink{sec16.182}{\makebox[37pt][l]{16.182}Exercise. Forcing Power with the constructor absent\hfill 482}\par
+\hyperlink{sec16.183}{\makebox[37pt][l]{16.183}The fixed sentences and schemes without literal closure\hfill 483}\par
+\hyperlink{sec16.184}{\makebox[37pt][l]{16.184}An absent pair name for an admitted pair of values\hfill 483}\par
+\hyperlink{sec16.185}{\makebox[37pt][l]{16.185}Exercise. A roster that forces every sentence of the displayed theory\hfill 484}\par
+\hyperlink{sec16.186}{\makebox[37pt][l]{16.186}A consistency hypothesis needs a specific proof system\hfill 485}\par
+\hyperlink{sec16.187}{\makebox[37pt][l]{16.187}Exercise. Consistency without an ambient reading\hfill 485}\par
+\hyperlink{sec16.188}{\makebox[37pt][l]{16.188}Read an atomic membership test at a prescribed condition\hfill 486}\par
+\hyperlink{sec16.189}{\makebox[37pt][l]{16.189}Replace each trim test without changing the tree\hfill 486}\par
+\hyperlink{sec16.190}{\makebox[37pt][l]{16.190}What must remain fixed in a power request?\hfill 487}\par
+\hyperlink{sec16.191}{\makebox[37pt][l]{16.191}Exercise. A changed guard with the same power tree\hfill 487}\par
+\hyperlink{sec16.192}{\makebox[37pt][l]{16.192}Read one such template\hfill 488}\par
+\hyperlink{sec16.193}{\makebox[37pt][l]{16.193}The relative power witness is a value of the template\hfill 488}\par
+\hyperlink{sec16.194}{\makebox[37pt][l]{16.194}Reserve an index for each presentation of a value\hfill 489}\par
+\hyperlink{sec16.195}{\makebox[37pt][l]{16.195}Keep every prescribed value and retain every stage entry\hfill 490}\par
+\hyperlink{sec16.196}{\makebox[37pt][l]{16.196}Exercise. Close the literal Power operation over one roster\hfill 491}\par
+\hyperlink{sec16.197}{\makebox[37pt][l]{16.197}The same roster contains all literal children\hfill 492}\par
+\hyperlink{sec16.197a}{\makebox[37pt][l]{16.197a}Every requested trim is present literally\hfill 493}\par
+\hyperlink{sec16.198}{\makebox[37pt][l]{16.198}Obtain the construction from the displayed theory\hfill 494}\par
+\hyperlink{sec16.199}{\makebox[37pt][l]{16.199}Read any formula at a prescribed natural-number condition\hfill 495}\par
+\hyperlink{sec16.200}{\makebox[37pt][l]{16.200}The separation witness supplies the literal cut\hfill 495}\par
+\hyperlink{sec16.201}{\makebox[37pt][l]{16.201}Exercise. Obtain two global closures on a single roster\hfill 496}\par
+\hyperlink{sec16.202}{\makebox[37pt][l]{16.202}Read the ambient pair inside a transitive domain\hfill 497}\par
+\hyperlink{sec16.203}{\makebox[37pt][l]{16.203}Read the ambient union inside the same domain\hfill 497}\par
+\hyperlink{sec16.204}{\makebox[37pt][l]{16.204}Present the coded seeds and the two value templates\hfill 498}\par
+\hyperlink{sec16.205}{\makebox[37pt][l]{16.205}Interleave child, pair, union, trim, and power requests\hfill 498}\par
+\hyperlink{sec16.206}{\makebox[37pt][l]{16.206}Every new request preserves the value domain\hfill 499}\par
+\hyperlink{sec16.207}{\makebox[37pt][l]{16.207}Turn six kinds of requests into one literal roster\hfill 500}\par
+\hyperlink{sec16.208}{\makebox[37pt][l]{16.208}Close the local constructors together\hfill 501}\par
+\hyperlink{sec16.209}{\makebox[37pt][l]{16.209}The enlarged roster still contains the literal power trees\hfill 502}\par
+\hyperlink{sec16.210}{\makebox[37pt][l]{16.210}Exercise. Obtain five literal closures in one reading\hfill 503}\par
+\hyperlink{sec16.211}{\makebox[37pt][l]{16.211}A first hit uses a first occurrence of its value\hfill 504}\par
+\hyperlink{sec16.212}{\makebox[37pt][l]{16.212}Read the search slots in the natural-number order\hfill 504}\par
+\hyperlink{sec16.213}{\makebox[37pt][l]{16.213}Exercise. Changing only later copies preserves the literal search\hfill 505}\par
 \vspace{5pt}{\sffamily\bfseries\color{sea}Study guide and indexes}\par\vspace{3pt}
 \hyperlink{guide1}{A. Which forcing theorem fits the problem?\hfill 506}\par
 \hyperlink{guide2}{B. Tracking the hypotheses in a model argument\hfill 506}\par
@@ -767,7 +788,7 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Copy the imports at the to
 \hyperlink{guide6}{F. Subject index, I to Z\hfill 507}\par
 \hyperlink{guide7}{G. Worked solutions, 1.8 to 11.19\hfill 508}\par
 \hyperlink{guide8}{H. Worked solutions, 11.21 to 16.15\hfill 509}\par
-\hyperlink{guide9}{I. Worked solutions, 16.17 to 16.201\hfill 509}\par
+\hyperlink{guide9}{I. Worked solutions, 16.17 to 16.213\hfill 509}\par
 \end{multicols}\endgroup\bottomline
 \hypertarget{sec1.1}{}\pdfbookmark[1]{1.1 What a finite observation decides}{s1.1}
 \topline{1. Finite information}
@@ -13799,8 +13820,9 @@ theorem cut_tree_local {P : Type} [Preorder P]
 \end{Verbatim}
 \bottomline
 \hypertarget{sec16.26c}{}\pdfbookmark[1]{16.26c Exercise. Does a chosen witness remember unused parameters?}{s16.26c}
+\begingroup\linespread{0.93}\fontsize{10pt}{11.1pt}\selectfont\setlength\parskip{2.7pt}
 \topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.26c}\quad Exercise. Does a chosen witness remember unused parameters?\par}
+{\large\bfseries{\sffamily\color{sea} 16.26c}\quad Exercise. Does a chosen witness remember unused parameters?\par}
 \textbf{Problem.} Establish the same locality for the output tree in \hyperlink{sec10.63}{Section 10.63}. Explain why comparing only the eligibility of slots does not suffice. {\small\color{sea}\hyperlink{sol16.26c}{See solution}}\par
 \textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\textsf{★}\textsf{★}\par
 \textbf{Conceptual hint.} At a slot, knowing that some output exists gives less information than knowing the predicate from which it is chosen.\par
@@ -13808,7 +13830,7 @@ theorem cut_tree_local {P : Type} [Preorder P]
 \hypertarget{sol16.26c}{}\textbf{Solution.} Two nonempty sets of possible outputs can be disjoint. Both pass the existence test, but no choice from one can be a choice from the other. Accordingly use the full table R(j,q,s) of forcing tests. Eligibility of (j,q) asks that q strengthen the guard and that some s in T pass the test. The child is the chosen s.\par
 For fixed j, q and s write child j at zero, then s at one. \hyperlink{sec16.26a}{Section 16.26a} preserves agreement twice. \hyperlink{sec9.26}{Section 9.26} identifies the test on the two assignments. As in \hyperlink{sec16.26b}{Section 16.26b}, extensionality gives equality of the entire tables. The tree builder is one fixed function of this table, including its use of choice. Congruence gives equal trees. Nothing requires uniqueness of the witness to an existential statement. □\par
 {\sffamily\small\bfseries\color{sea} LEAN 4\par}
-\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 noncomputable def outputFromTable {P : Type} [Preorder P]
     (T : Set (NameTree P)) (t : NameTree P)
     (R : slots t → P → NameTree P → Prop) : NameTree P :=
@@ -13830,16 +13852,15 @@ theorem output_tree_local {P : Type} [Preorder P]
       (agrees_write (agrees_write h 0 (childAt t j)) 1 s) q)
   exact congrArg (outputFromTable T t) eq
 \end{Verbatim}
-\bottomline
 \hypertarget{sec16.26d}{}\pdfbookmark[1]{16.26d One row of the closure requirements}{s16.26d}
-\topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.26d}\quad One row of the closure requirements\par}
+\par\smallskip{\color{edge}\hrule}\smallskip
+{\large\bfseries{\sffamily\color{sea} 16.26d}\quad One row of the closure requirements\par}
 Fix a list L of names. A row is indexed by a condition p, two natural numbers m and n, a finite script, a finite list of parameter indices and a register i. Decode the script as in \hyperlink{sec9.33}{Section 9.33}. Pad the list with index zero as in \hyperlink{sec9.31}{Section 9.31}. Put t = L m.\par
 The row requires membership in the range of L for the following names. Take all children of t, the pair of t and L n guarded by p, the union of t, its power tree guarded by p, the collection of finite ordinals guarded by p and the search tree for t. Finally include the cut at i and the output tree for the decoded formula with the padded parameters. Both use t as input.\par
 \textbf{Lemma 16.26d.} The three closure hypotheses in \hyperlink{sec16.26}{Section 16.26} imply every row.\par
 \textbf{Proof.} Each padded parameter is an entry of L, even beyond the end of the list. The input t and the second name are also entries. Apply the six components of fixed closure, then cut closure and output closure, to precisely these data. □\par
 {\sffamily\small\bfseries\color{sea} LEAN 4\par}
-\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 abbrev ClosureRow (P : Type) := P × Nat × Nat × Query Nat
 
 def rowHolds {P : Type} [Preorder P] (L : Nat → NameTree P)
@@ -13870,16 +13891,18 @@ theorem closed_row {P : Type} [Preorder P] {L : Nat → NameTree P}
     outputs _ hm (parseScript ts) _ hv⟩
 \end{Verbatim}
 \bottomline
+\endgroup
 \hypertarget{sec16.26e}{}\pdfbookmark[1]{16.26e Exercise. Recover every parameter assignment}{s16.26e}
+\begingroup\linespread{0.93}\fontsize{10pt}{11.1pt}\selectfont\setlength\parskip{2.7pt}
 \topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.26e}\quad Exercise. Recover every parameter assignment\par}
+{\large\bfseries{\sffamily\color{sea} 16.26e}\quad Exercise. Recover every parameter assignment\par}
 \textbf{Problem.} Suppose a condition p exists. Recover all three closure hypotheses from the validity of every row. Why is it permissible for only the parameters to be replaced by finite data? {\small\color{sea}\hyperlink{sol16.26e}{See solution}}\par
 \textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\textsf{★}\par
 \textbf{Conceptual hint.} Use a separate row for each formula. The collection over which its quantifiers range is fixed.\par
 \textbf{Strategy.} First use empty lists and zero as dummy fields. Next use the script of the desired formula and choose a list representing its assignment at the free registers.\par
 \hypertarget{sol16.26e}{}\textbf{Solution.} Select an index m of the input and, for pairing, an index n of the second name. With arbitrary dummy fields the first six parts of the corresponding rows give fixed closure. For cuts and outputs take the script and list just described. Parsing recovers the formula. The list from \hyperlink{sec9.31}{Section 9.31} gives agreement on the free registers. Sections 16.26b and 16.26c therefore return the very trees we wanted. Throughout this reduction the collection of names is the original range of L. Replacing it by a finite prefix would change the domain of the quantifiers. □\par
 {\sffamily\small\bfseries\color{sea} LEAN 4\par}
-\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 theorem rows_closed {P : Type} [Preorder P] (p : P)
     {L : Nat → NameTree P} (all : ∀ r, rowHolds L r) :
     FixedClosure L ∧ CutClosed (Set.range L) ∧
@@ -13910,15 +13933,14 @@ theorem rows_closed {P : Type} [Preorder P] (p : P)
     rw [output_tree_local _ _ agree]
     simpa only [parse_script] using test
 \end{Verbatim}
-\bottomline
 \hypertarget{sec16.26f}{}\pdfbookmark[1]{16.26f A countable family of obligations}{s16.26f}
-\topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.26f}\quad A countable family of obligations\par}
+\par\smallskip{\color{edge}\hrule}\smallskip
+{\large\bfseries{\sffamily\color{sea} 16.26f}\quad A countable family of obligations\par}
 \textbf{Theorem 16.26f.} For an encodable nonempty preorder and a proposed list L, there is a family of propositions indexed by natural numbers whose simultaneous truth is equivalent to all the closure requirements of \hyperlink{sec16.26}{Section 16.26}.\par
 \textbf{Proof.} A row uses finite lists of natural numbers and triples of natural numbers, some individual natural numbers and one condition. These data have a natural number encoding. At a code that decodes to a row ask for that row. At an invalid code impose no requirement. The forward implication follows from \hyperlink{sec16.26d}{Section 16.26d}. Conversely use the code of each desired row, whose decoding returns that row. Apply \hyperlink{sec16.26e}{Section 16.26e}. □\par
 Countably many propositions can still be hard to satisfy. A single row can quantify over all children, and the power and search constructions consult the entire proposed list. This theorem neither decides a row nor asserts that any one list passes them all.\par
 {\sffamily\small\bfseries\color{sea} LEAN 4\par}
-\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 def closureAt {P : Type} [Preorder P] [Encodable P]
     (L : Nat → NameTree P) (n : Nat) : Prop :=
   ∀ r : ClosureRow P, Encodable.decode n = some r → rowHolds L r
@@ -13935,6 +13957,7 @@ theorem countable_closure {P : Type} [Preorder P] [Encodable P]
       (Encodable.encodek r)
 \end{Verbatim}
 \bottomline
+\endgroup
 \hypertarget{sec16.26g}{}\pdfbookmark[1]{16.26g Where does the whole list enter?}{s16.26g}
 \topline{16. Relative consistency}
 {\Large\bfseries{\sffamily\color{sea} 16.26g}\quad Where does the whole list enter?\par}
@@ -19477,15 +19500,16 @@ theorem output_reflected_no_collector_power {P : Type} [Preorder P] [Encodable P
 \bottomline
 \endgroup
 \hypertarget{sec16.150}{}\pdfbookmark[1]{16.150 Exercise. Every successor round misses a subset}{s16.150}
+\begingroup\linespread{0.93}\fontsize{10pt}{11.1pt}\selectfont\setlength\parskip{2.7pt}
 \topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.150}\quad Exercise. Every successor round misses a subset\par}
+{\large\bfseries{\sffamily\color{sea} 16.150}\quad Exercise. Every successor round misses a subset\par}
 \textbf{Problem.} Take the natural numbers in their usual order, accept every condition and use any seed list. Prove that the value domain of the original roster realizes the fragment of \hyperlink{sec16.102}{Section 16.102}. At the indexed collector with label zero, prove there is an admitted subset missing from each specified successor round. {\small\color{sea}\hyperlink{sol16.150}{See solution}}\par
 \textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\textsf{★}\textsf{★}\par
 \textbf{Conceptual hint.} At the least condition every dense set is reached. Use the same filter for truth on the roster and the ambient domain.\par
 \textbf{Strategy.} Read the forced fragment at condition zero via uniform truth. For the missing subsets, use the reverse step from a purported round bound to a power witness in \hyperlink{sec16.129}{Section 16.129}.\par
 \hypertarget{sol16.150}{}\textbf{Solution.} Zero refines every pair of conditions, so accepting the whole order gives a filter. A dense set supplies a refinement at zero, and this condition is accepted. The resulting filter gives uniform truth by \hyperlink{sec16.148}{Section 16.148}. Apply the joint forcing theorem of \hyperlink{sec16.102}{Section 16.102} at zero. The roster is nonempty since it has an entry at index zero. Thus its value domain realizes the fragment. \hyperlink{sec16.149}{Section 16.149} excludes the power witness at the indexed collector. The collector has a name in the roster, so \hyperlink{sec16.130}{Section 16.130} gives an admitted subset missing from each successor round. The chosen subset can depend on the round.\par
 {\sffamily\small\bfseries\color{sea} LEAN 4\par}
-\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 theorem nat_all_conditions_generic :
     RelativeGeneric (fun _ : Nat => True) Set.univ := by
   refine ⟨⟨⟨0, trivial⟩, fun _ _ _ _ => trivial, ?_⟩, ?_⟩
@@ -19516,15 +19540,14 @@ theorem original_nat_roster_has_round_gaps (L : Nat → PresentedName Nat) :
     (output_reflected_no_collector_power 0 L nat_all_conditions_generic (b := 0)
       trivial)
 \end{Verbatim}
-\bottomline
 \hypertarget{sec16.151}{}\pdfbookmark[1]{16.151 Choose distinct live slots at an infinite input}{s16.151}
-\topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.151}\quad Choose distinct live slots at an infinite input\par}
+\par\smallskip{\color{edge}\hrule}\smallskip
+{\large\bfseries{\sffamily\color{sea} 16.151}\quad Choose distinct live slots at an infinite input\par}
 The ordinal collector in the preceding section came with its own sequence of distinct members. An arbitrary infinite value has a sequence as well, even when many of its tree slots evaluate to the same set. The sequence must be chosen in the value, before choosing a slot.\par
 \textbf{Lemma.} If the member set of an evaluated name is infinite, there is a sequence of live slots whose child values are pairwise distinct.\par
 \textbf{Proof.} Embed the natural numbers into the member set. For each member in the image, the evaluation rule supplies a live slot with that child value. Choose one such slot for each index. Equality of two chosen child values gives equality of the original members, including their subtype witnesses by proof irrelevance. Injectivity of the embedding then gives equality of the indices. The argument makes no assertion about naming the sequence inside the value domain.\par
 {\sffamily\small\bfseries\color{sea} LEAN 4\par}
-\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 theorem infinite_value_distinct_live_slots {P : Type} {A : P → Prop}
     {t : NameTree P} (large : (value A t).toSet.Infinite) :
     ∃ pick : Nat → slots t, (∀ n, A (labelAt t (pick n))) ∧
@@ -19543,6 +19566,7 @@ theorem infinite_value_distinct_live_slots {P : Type} {A : P → Prop}
     m).2)))
 \end{Verbatim}
 \bottomline
+\endgroup
 \hypertarget{sec16.152}{}\pdfbookmark[1]{16.152 Keep only the slots selected by a branch}{s16.152}
 \begingroup\linespread{0.95}\fontsize{10pt}{11.4pt}\selectfont\setlength\parskip{2.8pt}
 \topline{16. Relative consistency}
@@ -19626,12 +19650,13 @@ theorem all_false_slot_branch {P : Type} (A : P → Prop) {t : NameTree P}
 \bottomline
 \endgroup
 \hypertarget{sec16.153}{}\pdfbookmark[1]{16.153 No ambient power witness for an infinite value}{s16.153}
+\begingroup\linespread{0.93}\fontsize{10pt}{11.1pt}\selectfont\setlength\parskip{2.7pt}
 \topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.153}\quad No ambient power witness for an infinite value\par}
+{\large\bfseries{\sffamily\color{sea} 16.153}\quad No ambient power witness for an infinite value\par}
 \textbf{Theorem.} In the domain of countably branching values, an infinite admitted input has no internal power witness.\par
 \textbf{Proof.} Take its distinct sequence of live slots and form a branch subset for every binary branch. Each subset has a countably branching name and is contained in the input. If an admitted object passed the internal power test, its members would include all those subsets. Its member set is countable by \hyperlink{sec16.145}{Section 16.145}. The branch-to-member map is injective by \hyperlink{sec16.152}{Section 16.152}, contradicting the uncountability of the branch type. The bound used here is on the members of an individual proposed witness.\par
 {\sffamily\small\bfseries\color{sea} LEAN 4\par}
-\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{8.8pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 theorem branching_ambient_no_power_at_infinite {P : Type} [Preorder P]
     {A : P → Prop} {t : NameTree P}
     (small : CountablyBranching t) (large : (value A t).toSet.Infinite) :
@@ -19659,14 +19684,13 @@ theorem branching_ambient_no_power_at_infinite {P : Type} [Preorder P]
       equal)
   exact branches_not_countable injective.countable
 \end{Verbatim}
-\bottomline
 \hypertarget{sec16.154}{}\pdfbookmark[1]{16.154 Exactly the finite inputs have power witnesses}{s16.154}
-\topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.154}\quad Exactly the finite inputs have power witnesses\par}
+\par\smallskip{\color{edge}\hrule}\smallskip
+{\large\bfseries{\sffamily\color{sea} 16.154}\quad Exactly the finite inputs have power witnesses\par}
 \textbf{Theorem.} Fix the original output-and-reflection roster and a common filter that meets every dense test. An admitted input has an internal power witness if and only if its external set of members is finite.\par
 \textbf{Proof.} Suppose a witness exists at an infinite input. Assign register zero the input name and register one a name for the witness. The internal power test is the truth of the power specification at that assignment. By \hyperlink{sec16.148}{Section 16.148} the specification also holds in the branching ambient domain with the same names. The witness remains admitted there, which contradicts \hyperlink{sec16.153}{Section 16.153}. Conversely, the ambient powerset of a finite admitted input already belongs to the original roster by \hyperlink{sec16.110}{Section 16.110} and passes the internal test. This also covers the empty input when it is admitted. The finite direction only needs the filter laws, while the reflection argument uses the stronger test family.\par
 {\sffamily\small\bfseries\color{sea} LEAN 4\par}
-\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{8.8pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 theorem reflected_roster_power_iff_finite {P : Type} [Preorder P] [Encodable P]
     (p : P) (L : Nat → PresentedName P) {A : P → Prop}
     (all : RelativeGeneric A Set.univ) {t : NameTree P}
@@ -19708,6 +19732,7 @@ theorem reflected_roster_power_iff_finite {P : Type} [Preorder P] [Encodable P]
     exact ⟨_, power, reads⟩
 \end{Verbatim}
 \bottomline
+\endgroup
 \hypertarget{sec16.155}{}\pdfbookmark[1]{16.155 Exercise. Read finiteness from the successor rounds}{s16.155}
 \begingroup\linespread{0.92}\selectfont\setlength\parskip{3pt}
 \topline{16. Relative consistency}
@@ -21013,13 +21038,14 @@ theorem assumption_consistent_without_reading :
 \bottomline
 \endgroup
 \hypertarget{sec16.188}{}\pdfbookmark[1]{16.188 Read an atomic membership test at a prescribed condition}{s16.188}
+\begingroup\linespread{0.93}\fontsize{10pt}{11.1pt}\selectfont\setlength\parskip{2.7pt}
 \topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.188}\quad Read an atomic membership test at a prescribed condition\par}
+{\large\bfseries{\sffamily\color{sea} 16.188}\quad Read an atomic membership test at a prescribed condition\par}
 In the ordinary natural-number order, let the selector accept every condition. The atomic tests can be read on the family of all names. This family is closed under children, and the selector meets every dense test by \hyperlink{sec16.150}{Section 16.150}.\par
 \textbf{Lemma.} For any two natural-number names and any condition p, forced membership at p agrees with membership of the two values.\par
 \textbf{Proof.} \hyperlink{sec8.31}{Section 8.31} gives equivalence between value membership and the existence of an accepted forcing condition. If p forces membership it supplies that witness. Conversely move a witness down to zero by persistence. For each q below p, zero refines q and still forces membership. Density closure at p gives the desired assertion.\par
 {\sffamily\small\bfseries\color{sea} LEAN 4\par}
-\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 theorem nat_forced_membership_read (s t : NameTree Nat) (p : Nat) :
     ForcedMem p s t ↔
       value (fun _ : Nat => True) s ∈ value (fun _ : Nat => True) t := by
@@ -21038,16 +21064,15 @@ theorem nat_forced_membership_read (s t : NameTree Nat) (p : Nat) :
     have zero := mem_persistent forced (Nat.zero_le q)
     exact mem_closure (fun r _ => ⟨0, zero, Nat.zero_le r⟩)
 \end{Verbatim}
-\bottomline
 \hypertarget{sec16.189}{}\pdfbookmark[1]{16.189 Replace each trim test without changing the tree}{s16.189}
-\topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.189}\quad Replace each trim test without changing the tree\par}
+\par\smallskip{\color{edge}\hrule}\smallskip
+{\large\bfseries{\sffamily\color{sea} 16.189}\quad Replace each trim test without changing the tree\par}
 \textbf{Definition.} A trim template takes a tree and a test of its old slots and the proposed new guards. Each new slot records an old slot i and a new guard q. It exists when q refines the old guard and the test succeeds. Its child is the old child at i.\par
 For the ordinary order on the natural numbers, take the test that the old child value belongs to a given set y. This specifies a tree using y in place of a name for y.\par
 \textbf{Theorem.} For any family of names T and names t and s, trimming t by s gives literally this template with y equal to the value of s.\par
 \textbf{Proof.} The atomic formula in the trim is membership of register zero in register one. Updating register zero puts the old child there and leaves the name s in register one. \hyperlink{sec16.188}{Section 16.188} replaces the forced test by value membership at each q. Propositional extensionality identifies the tests and hence the whole slot specification. The new guard and child functions are the same in the two descriptions.\par
 {\sffamily\small\bfseries\color{sea} LEAN 4\par}
-\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 def testTrimNat (t : NameTree Nat) (test : slots t → Nat → Prop) : NameTree Nat :=
   guarded
     (fun d : Σ i : slots t, {q : Nat // q ≤ labelAt t i ∧ test i q} => d.2.val)
@@ -21076,15 +21101,17 @@ theorem nat_trim_presentation (T : Set (NameTree Nat)) (t s : NameTree Nat) :
   exact congrArg (testTrimNat t) tests
 \end{Verbatim}
 \bottomline
+\endgroup
 \hypertarget{sec16.190}{}\pdfbookmark[1]{16.190 What must remain fixed in a power request?}{s16.190}
+\begingroup\linespread{0.93}\fontsize{10pt}{11.1pt}\selectfont\setlength\parskip{2.7pt}
 \topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.190}\quad What must remain fixed in a power request?\par}
+{\large\bfseries{\sffamily\color{sea} 16.190}\quad What must remain fixed in a power request?\par}
 \textbf{Definition.} Given a sequence E of ambient sets, put a slot at every natural-number index in the power template. Label each slot by p, and at slot j use the trim template for t tested against E(j).\par
 \textbf{Theorem.} For every name enumeration L, its power tree over the ordinary natural-number order is the power template for the sequence of values of L. Consequently, replacing entries by names with the same value at each index preserves the literal power tree.\par
 \textbf{Proof.} Match the two roots at each index. \hyperlink{sec16.189}{Section 16.189} identifies the two children there, while their guards are both p. The constructor applied to these equal child functions gives the first identity. For the second, the pointwise equality of the value sequences identifies the trim templates at each index in the same way.\par
 This statement keeps the order of the values fixed. A later closure construction would need a way to add new presentations without changing that indexed sequence.\par
 {\sffamily\small\bfseries\color{sea} LEAN 4\par}
-\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 def semanticPowerNat (E : Nat → ZFSet.{0}) (p : Nat) (t : NameTree Nat) :
     NameTree Nat :=
   guarded (fun _ : Nat => p) (fun j => semanticTrimNat t (E j))
@@ -21103,17 +21130,16 @@ theorem nat_power_unchanged_under_representatives (L K : Nat → NameTree Nat)
   rw [nat_power_presentation L, nat_power_presentation K]
   exact congrArg (fun E => semanticPowerNat E p t) (funext same)
 \end{Verbatim}
-\bottomline
 \hypertarget{sec16.191}{}\pdfbookmark[1]{16.191 Exercise. A changed guard with the same power tree}{s16.191}
-\topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.191}\quad Exercise. A changed guard with the same power tree\par}
+\par\smallskip{\color{edge}\hrule}\smallskip
+{\large\bfseries{\sffamily\color{sea} 16.191}\quad Exercise. A changed guard with the same power tree\par}
 \textbf{Problem.} Let one roster consist constantly of the leaf with a gate at zero and the other of the leaf with a gate at one. Prove that their first trees differ, while their power constructions agree at every input tree and condition. {\small\color{sea}\hyperlink{sol16.191}{See solution}}\par
 \textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\textsf{★}\par
 \textbf{Conceptual hint.} Compare a root label to distinguish the two names. Then evaluate both names using the selector that accepts both labels.\par
 \textbf{Strategy.} The same child at the unique slot gives the same singleton value. Apply the pointwise criterion of \hyperlink{sec16.190}{Section 16.190}.\par
 \hypertarget{sol16.191}{}\textbf{Solution.} The root of the first name has label zero at its sole slot. An equality of names would force the root of the second name to have the same label, contrary to its label one. Both gates read the singleton of the leaf value because the two guards are accepted. Thus the two sequences of values agree everywhere. The literal power trees agree by \hyperlink{sec16.190}{Section 16.190}, even though their index zero presents different names.\par
 {\sffamily\small\bfseries\color{sea} LEAN 4\par}
-\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 theorem changed_guard_same_power_template :
     let L := fun _ : Nat => gate (0 : Nat) (leaf Nat)
     let K := fun _ : Nat => gate (1 : Nat) (leaf Nat)
@@ -21137,13 +21163,15 @@ theorem changed_guard_same_power_template :
     rfl
 \end{Verbatim}
 \bottomline
+\endgroup
 \hypertarget{sec16.192}{}\pdfbookmark[1]{16.192 Read one such template}{s16.192}
+\begingroup\linespread{0.93}\fontsize{10pt}{11.1pt}\selectfont\setlength\parskip{2.7pt}
 \topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.192}\quad Read one such template\par}
+{\large\bfseries{\sffamily\color{sea} 16.192}\quad Read one such template\par}
 \textbf{Lemma.} The value of the trim template for t tested against y is the intersection of the value of t with y.\par
 \textbf{Proof.} A selected trim slot uses an old slot i. Its child value supplies membership in the value of t, since the all-accepting selector also accepts the old guard. The template's test gives membership in y. Conversely take a member z of both sets. Its membership in the value of t supplies the old slot i. Use the old guard itself as the new guard, by reflexivity. Membership in y supplies the test and the same child reads z.\par
 {\sffamily\small\bfseries\color{sea} LEAN 4\par}
-\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 theorem nat_semantic_trim_value (t : NameTree Nat) (y : ZFSet.{0}) :
     value (fun _ : Nat => True) (semanticTrimNat t y) =
       value (fun _ : Nat => True) t ∩ y := by
@@ -21166,16 +21194,15 @@ theorem nat_semantic_trim_value (t : NameTree Nat) (y : ZFSet.{0}) :
     exact (value_mem A _ z).mpr
       ⟨⟨i, ⟨labelAt t i, le_rfl, test⟩⟩, trivial, eq⟩
 \end{Verbatim}
-\bottomline
 \hypertarget{sec16.193}{}\pdfbookmark[1]{16.193 The relative power witness is a value of the template}{s16.193}
-\topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.193}\quad The relative power witness is a value of the template\par}
+\par\smallskip{\color{edge}\hrule}\smallskip
+{\large\bfseries{\sffamily\color{sea} 16.193}\quad The relative power witness is a value of the template\par}
 \textbf{Definition.} A domain has ambient intersections if the intersection of every two admitted sets belongs to the domain.\par
 \textbf{Theorem.} Suppose M is transitive, has ambient intersections and has internal power witnesses. Let E enumerate M. If the value of t belongs to M, the value of its power template over E belongs to M.\par
 \textbf{Proof.} Let u be an internal power witness for the value x of t. Compare arbitrary ambient members. Every member of the template value is an intersection of x with an enumerated set. By the intersection hypothesis it belongs to M and is a subset of x. \hyperlink{sec10.37}{Section 10.37} converts that subset statement into internal containment, so the member belongs to u.\par
 Conversely every member z of u belongs to M by transitivity. The witness property and \hyperlink{sec10.37}{Section 10.37} give that z is a subset of x. Choose an enumeration position for z. At that slot the trim reads the intersection of x with z, which is z. Thus the template reads exactly u.\par
 {\sffamily\small\bfseries\color{sea} LEAN 4\par}
-\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 def IntersectionsInside (M : Domain) : Prop :=
   ∀ x ∈ M, ∀ y ∈ M, x ∩ y ∈ M
 
@@ -21215,16 +21242,16 @@ theorem nat_semantic_power_inside (E : Nat → ZFSet.{0})
   exact hu
 \end{Verbatim}
 \bottomline
+\endgroup
 \hypertarget{sec16.194}{}\pdfbookmark[1]{16.194 Reserve an index for each presentation of a value}{s16.194}
+\begingroup\linespread{0.93}\fontsize{10pt}{11.1pt}\selectfont\setlength\parskip{2.7pt}
 \topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.194}\quad Reserve an index for each presentation of a value\par}
+{\large\bfseries{\sffamily\color{sea} 16.194}\quad Reserve an index for each presentation of a value\par}
 \textbf{Definition.} Decode an index as a triple (n, k, i). Its prescribed value is E(n), independently of the other two coordinates. A failed decoding prescribes E(0). This sequence has the same range as E: every value is read from the first coordinate, and each original index n is available at the code of (n, 0, 0).\par
 \textbf{Construction.} At stage zero use the coded names for E with guard zero. Use the other two coordinates of a request for input and data. A tag zero retains a name, a tag one trims that name at a set in E, and any larger tag constructs a power template at the specified guard. The power template uses the fixed sequence of prescribed values. A failed request retains entry zero.\par
 \textbf{Lemma.} Under the hypotheses of \hyperlink{sec16.193}{Section 16.193}, the value of every stage entry belongs to the source range. At stage zero use \hyperlink{sec16.177}{Section 16.177}. At a later stage retention and a failed request use the preceding stage. A trim uses ambient intersection by \hyperlink{sec16.192}{Section 16.192}. A power uses \hyperlink{sec16.193}{Section 16.193} since the prescribed sequence has exactly the source range.\par
-\bottomline
-\topline{16. Relative consistency}
-{\sffamily\small\bfseries\color{sea} LEAN 4\quad / \quad Section 16.194\par}
-\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 def repeatedPowerValues (E : Nat → ZFSet.{0}) (j : Nat) : ZFSet.{0} :=
   match (Encodable.decode j : Option (Nat × Nat × Nat)) with
   | none => E 0
@@ -21286,6 +21313,7 @@ theorem power_template_stage_inside (E : Nat → ZFSet.{0})
           rwa [same] at out
 \end{Verbatim}
 \bottomline
+\endgroup
 \hypertarget{sec16.195}{}\pdfbookmark[1]{16.195 Keep every prescribed value and retain every stage entry}{s16.195}
 \topline{16. Relative consistency}
 {\Large\bfseries{\sffamily\color{sea} 16.195}\quad Keep every prescribed value and retain every stage entry\par}
@@ -21392,15 +21420,14 @@ theorem power_template_roster_exact (E : Nat → ZFSet.{0})
 \end{Verbatim}
 \bottomline
 \hypertarget{sec16.197}{}\pdfbookmark[1]{16.197 The same roster contains all literal children}{s16.197}
+\begingroup\linespread{0.93}\fontsize{10pt}{11.1pt}\selectfont\setlength\parskip{2.7pt}
 \topline{16. Relative consistency}
-{\Large\bfseries{\sffamily\color{sea} 16.197}\quad The same roster contains all literal children\par}
+{\large\bfseries{\sffamily\color{sea} 16.197}\quad The same roster contains all literal children\par}
 A retained tree has the children it had at the preceding stage. A trim has only children of its input. The children of a power template are themselves trim templates, so these too can be requested one at a time.\par
 \textbf{Theorem.} Under the hypotheses of \hyperlink{sec16.193}{Section 16.193}, the final roster is closed under children.\par
 \textbf{Proof.} Induct on the stage of a parent. The child of a seed is another seed indexed by the membership slot of \hyperlink{sec16.176}{Section 16.176}. Retention and failed requests use the induction hypothesis. For a trim the old child is covered by the same hypothesis. For a power template choose an original position for the prescribed value at the slot. Request the corresponding trim of the input. This child is now a stage entry and belongs to the final roster by Sections 16.194 and 16.195.\par
-\bottomline
-\topline{16. Relative consistency}
-{\sffamily\small\bfseries\color{sea} LEAN 4\quad / \quad Section 16.197\par}
-\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
 theorem power_template_roster_children (E : Nat → ZFSet.{0})
     (tr : TransitiveDomain (Set.range E))
     (intersections : IntersectionsInside (Set.range E))
@@ -21472,6 +21499,7 @@ theorem power_template_roster_children (E : Nat → ZFSet.{0})
   exact every k i
 \end{Verbatim}
 \bottomline
+\endgroup
 \hypertarget{sec16.197a}{}\pdfbookmark[1]{16.197a Every requested trim is present literally}{s16.197a}
 \topline{16. Relative consistency}
 {\Large\bfseries{\sffamily\color{sea} 16.197a}\quad Every requested trim is present literally\par}
@@ -21667,6 +21695,553 @@ theorem book_theory_has_power_and_cut_closed_roster :
     exact separation_from_displayed_theory model
   exact ⟨M, L, small, tr, model, domain, closed, powers,
     nat_cut_closed_of_trim_and_separation _ closed trims separation⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec16.202}{}\pdfbookmark[1]{16.202 Read the ambient pair inside a transitive domain}{s16.202}
+\begingroup\linespread{0.93}\fontsize{10pt}{11.1pt}\selectfont\setlength\parskip{2.7pt}
+\topline{16. Relative consistency}
+{\large\bfseries{\sffamily\color{sea} 16.202}\quad Read the ambient pair inside a transitive domain\par}
+\textbf{Lemma.} In a transitive domain with the internal pairing property, the actual unordered pair of any two admitted sets belongs to the domain.\par
+\textbf{Proof.} Obtain the internal witness. Every member of that witness belongs to the domain by transitivity. Every member of the ambient pair is one of the inputs and is therefore also admitted. The witness test can be applied in both directions. Extensionality then identifies the witness with the ambient pair.\par
+The same calculation applies to a diagonal pair. The disjunction in its membership test becomes a single equality. Thus internally admitted pairing also admits the ambient singleton of each input.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem ambient_pair_admitted {M : Domain} (tr : TransitiveDomain M)
+    (pairs : PairsInside M) {x y : ZFSet.{0}} (hx : x ∈ M) (hy : y ∈ M) :
+    ({x, y} : ZFSet.{0}) ∈ M := by
+  obtain ⟨w, hw, spec⟩ := pairs x hx y hy
+  have eq : w = {x, y} := by
+    apply ZFSet.ext
+    intro z
+    rw [ZFSet.mem_pair]
+    constructor
+    · intro hz
+      exact (spec z (tr w hw z hz)).mp hz
+    · intro hz
+      have inside : z ∈ M := hz.elim (fun h => h.symm ▸ hx) (fun h => h.symm
+        ▸ hy)
+      exact (spec z inside).mpr hz
+  exact eq ▸ hw
+
+theorem ambient_singleton_admitted {M : Domain} (tr : TransitiveDomain M)
+    (pairs : PairsInside M) {x : ZFSet.{0}} (hx : x ∈ M) :
+    ({x} : ZFSet.{0}) ∈ M := by
+  simpa only [ZFSet.pair_eq_singleton] using ambient_pair_admitted tr pairs
+    hx hx
+\end{Verbatim}
+\hypertarget{sec16.203}{}\pdfbookmark[1]{16.203 Read the ambient union inside the same domain}{s16.203}
+\par\smallskip{\color{edge}\hrule}\smallskip
+{\large\bfseries{\sffamily\color{sea} 16.203}\quad Read the ambient union inside the same domain\par}
+\textbf{Lemma.} In a transitive domain satisfying the internal union property, the ambient union of each admitted set also belongs to the domain.\par
+\textbf{Proof.} Let u be an internal witness for x. If z belongs to u, transitivity admits z, so the witness test gives an intermediate set y with z in y and y in x. Conversely an ambient intermediate set y is admitted because it belongs to x. Then its member z is admitted by a second application of transitivity. The witness test consequently puts z in u. Extensionality completes the calculation.\par
+At an admitted empty input the ambient union is empty. There is no intermediate set, which is exactly the failure required by the membership test.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem ambient_union_admitted {M : Domain} (tr : TransitiveDomain M)
+    (unions : UnionsInside M) {x : ZFSet.{0}} (hx : x ∈ M) :
+    ZFSet.sUnion x ∈ M := by
+  obtain ⟨u, hu, spec⟩ := unions x hx
+  have eq : u = ZFSet.sUnion x := by
+    apply ZFSet.ext
+    intro z
+    rw [ZFSet.mem_sUnion]
+    constructor
+    · intro hz
+      obtain ⟨y, _, hy, hzy⟩ := (spec z (tr u hu z hz)).mp hz
+      exact ⟨y, hy, hzy⟩
+    · rintro ⟨y, hy, hzy⟩
+      have yInside := tr x hx y hy
+      exact (spec z (tr y yInside z hzy)).mpr ⟨y, yInside, hy, hzy⟩
+  exact eq ▸ hu
+
+theorem ambient_union_of_empty :
+    ZFSet.sUnion (∅ : ZFSet.{0}) = ∅ := by
+  apply ZFSet.ext
+  intro z
+  rw [ZFSet.mem_sUnion]
+  constructor
+  · rintro ⟨y, hy, _⟩
+    exact (ZFSet.notMem_empty y hy).elim
+  · exact fun hz => (ZFSet.notMem_empty z hz).elim
+\end{Verbatim}
+\bottomline
+\endgroup
+\hypertarget{sec16.204}{}\pdfbookmark[1]{16.204 Present the coded seeds and the two value templates}{s16.204}
+\begingroup\linespread{0.93}\fontsize{10pt}{11.1pt}\selectfont\setlength\parskip{2.7pt}
+\topline{16. Relative consistency}
+{\large\bfseries{\sffamily\color{sea} 16.204}\quad Present the coded seeds and the two value templates\par}
+A presentation supplies countability evidence for every slot family. The coded seed for E(n) of \hyperlink{sec16.176}{Section 16.176} has a subtype of natural numbers as its slot type. Well-founded induction on membership in E(n) supplies the presentations for each child.\par
+The semantic trim of \hyperlink{sec16.189}{Section 16.189} uses a subtype of the product of the old slots and the natural-number conditions. Its child at such a slot is a child already presented by the input. The semantic Power template of \hyperlink{sec16.190}{Section 16.190} has natural-number slots and these trims as its children. The logical tests may be undecidable; countability uses only the types in which the indices lie.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{8.8pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem coded_membership_countably_branching (E : Nat → ZFSet.{0})
+    (b i : Nat) : CountablyBranching (codedMembershipName E b i) := by
+  let rel : Nat → Nat → Prop := fun j k => E j ∈ E k
+  have wf : WellFounded rel := InvImage.wf E ZFSet.mem_wf
+  refine wf.induction (C := fun j => CountablyBranching (codedMembershipName E b
+    j)) i ?_
+  intro n ih
+  rw [coded_membership_name_unfold]
+  refine .node (inferInstanceAs (Countable {j : Nat // E j ∈ E n})) ?_
+  intro j
+  change {k : Nat // E k ∈ E n} at j
+  exact ih j.val j.property
+
+theorem semantic_trim_countably_branching {t : NameTree Nat}
+    (ht : CountablyBranching t) (y : ZFSet.{0}) :
+    CountablyBranching (semanticTrimNat t y) := by
+  let : Countable (slots t) := countably_branching_slots ht
+  let I := Σ i : slots t,
+    {q : Nat // q ≤ labelAt t i ∧ value (fun _ : Nat => True) (childAt t i) ∈ y}
+  refine .node (inferInstanceAs (Countable I)) ?_
+  intro j
+  change I at j
+  exact countably_branching_child ht j.1
+
+theorem semantic_power_countably_branching {t : NameTree Nat}
+    (ht : CountablyBranching t) (E : Nat → ZFSet.{0}) (p : Nat) :
+    CountablyBranching (semanticPowerNat E p t) := by
+  refine .node (inferInstanceAs (Countable Nat)) ?_
+  intro j
+  change Nat at j
+  exact semantic_trim_countably_branching ht (E j)
+\end{Verbatim}
+\hypertarget{sec16.205}{}\pdfbookmark[1]{16.205 Interleave child, pair, union, trim, and power requests}{s16.205}
+\par\smallskip{\color{edge}\hrule}\smallskip
+{\large\bfseries{\sffamily\color{sea} 16.205}\quad Interleave child, pair, union, trim, and power requests\par}
+\textbf{Definition.} A request carries a tag, a guard, and two data indices. Tag zero keeps an entry. Tag one uses the optional slot enumeration of \hyperlink{sec16.54}{Section 16.54} to request a child. Tag two takes a union. Tag three takes a pair of earlier entries at the stated guard. Tag four uses the second data index in the source enumeration to request a trim. Larger tags request the power template at the given guard. Power uses the fixed repeated sequence of \hyperlink{sec16.194}{Section 16.194}.\par
+\textbf{Construction.} Stage zero consists of coded names at guard zero. At each successor stage decode the index as a request on the preceding stage. A failed decoding returns entry zero of that stage.\par
+Keeping all earlier entries allows a pair request to use two names originally obtained at different stages. The two inputs can first be moved to a common stage.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{8.8pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+noncomputable def saturatingRequest (E : Nat → ZFSet.{0})
+    (L : Nat → PresentedName Nat) : LocalRequest Nat → PresentedName Nat
+  | (0, b, i, j) => localOutput L (0, b, i, j)
+  | (1, b, i, j) => localOutput L (1, b, i, j)
+  | (2, b, i, j) => localOutput L (2, b, i, j)
+  | (3, b, i, j) => localOutput L (3, b, i, j)
+  | (4, _, i, j) => ⟨semanticTrimNat (L i).val (E j),
+      semantic_trim_countably_branching (L i).property (E j)⟩
+  | (_ + 5, p, i, _) => ⟨semanticPowerNat (repeatedPowerValues E) p (L i).val,
+      semantic_power_countably_branching (L i).property (repeatedPowerValues E) p⟩
+
+noncomputable def saturatedStage (E : Nat → ZFSet.{0}) : Nat → Nat → PresentedName
+  Nat
+  | 0 => fun i => ⟨codedMembershipName E 0 i, coded_membership_countably_branching
+    E 0 i⟩
+  | k + 1 => fun n =>
+    match Encodable.decode n with
+    | none => saturatedStage E k 0
+    | some request => saturatingRequest E (saturatedStage E k) request
+
+theorem saturated_stage_request (E : Nat → ZFSet.{0}) (k : Nat)
+    (request : LocalRequest Nat) :
+    saturatedStage E (k + 1) (Encodable.encode request) =
+      saturatingRequest E (saturatedStage E k) request := by
+  simp only [saturatedStage, Encodable.encodek]
+
+theorem saturated_stage_retained (E : Nat → ZFSet.{0}) {k l : Nat} (h : k ≤ l)
+    (i : Nat) : ∃ j, saturatedStage E l j = saturatedStage E k i := by
+  induction h with
+  | refl => exact ⟨i, rfl⟩
+  | @step l _ ih =>
+    obtain ⟨j, hj⟩ := ih
+    let request : LocalRequest Nat := (0, 0, j, 0)
+    refine ⟨Encodable.encode request, ?_⟩
+    rw [saturated_stage_request]
+    exact hj
+\end{Verbatim}
+\bottomline
+\endgroup
+\hypertarget{sec16.206}{}\pdfbookmark[1]{16.206 Every new request preserves the value domain}{s16.206}
+\topline{16. Relative consistency}
+{\Large\bfseries{\sffamily\color{sea} 16.206}\quad Every new request preserves the value domain\par}
+A child request either keeps its input or returns a literal child. In the latter case the all-accepting selector puts the child value in its parent value. Transitivity therefore admits the result.\par
+\textbf{Theorem.} Assume transitivity, ambient intersections, internal Pairing, Union, and Power for the range of E. Every stage entry has value in that range.\par
+\textbf{Proof.} Coded evaluation supplies the base stage. At a successor stage examine the decoded tag. Retention and failure use the induction hypothesis. Children use the preceding transitivity argument. The union and pair evaluations are admitted by Sections 16.202 and 16.203. Trims use the ambient intersection property. Powers use \hyperlink{sec16.193}{Section 16.193} and the equality of ranges for the fixed repeated value sequence. This completes the induction uniformly for every request index.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\fontsize{8.8pt}{10.1pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem listed_child_value_admitted {M : Domain} (tr : TransitiveDomain M)
+    (t : PresentedName Nat) (i : Nat)
+    (ht : value (fun _ : Nat => True) t.val ∈ M) :
+    value (fun _ : Nat => True) (listedChild t i).val ∈ M := by
+  let : Countable (slots t.val) := countably_branching_slots t.property
+  let pick := Classical.choose (exists_surjective_nat (Option (slots t.val)))
+  cases get : pick i with
+  | none =>
+    have read : Classical.choose (exists_surjective_nat (Option (slots t.val))) i
+      = none := get
+    simpa only [listedChild, read] using ht
+  | some j =>
+    have child : (listedChild t i).val = childAt t.val j := by
+      have read : Classical.choose (exists_surjective_nat (Option (slots t.val)))
+        i = some j := get
+      simp only [listedChild, read]
+    rw [child]
+    apply tr _ ht
+    apply (value_mem (fun _ : Nat => True) t.val _).mpr
+    exact ⟨j, trivial, rfl⟩
+
+theorem saturated_stage_admitted (E : Nat → ZFSet.{0})
+    (tr : TransitiveDomain (Set.range E)) (pairs : PairsInside (Set.range E))
+    (unions : UnionsInside (Set.range E)) (intersections : IntersectionsInside
+      (Set.range E))
+    (powers : PowersInside (Set.range E)) (k i : Nat) :
+    value (fun _ : Nat => True) (saturatedStage E k i).val ∈ Set.range E := by
+  induction k generalizing i with
+  | zero =>
+    change value (fun _ : Nat => True) (codedMembershipName E 0 i) ∈ Set.range E
+    rw [coded_membership_value E tr trivial]
+    exact ⟨i, rfl⟩
+  | succ k ih =>
+    cases row : (Encodable.decode i : Option (LocalRequest Nat)) with
+    | none => simpa only [saturatedStage, row] using ih 0
+    | some request =>
+      rcases request with ⟨tag, b, j, l⟩
+      simp only [saturatedStage, row]
+      match tag with
+      | 0 => exact ih j
+      | 1 => exact listed_child_value_admitted tr _ l (ih j)
+      | 2 =>
+        change value (fun _ : Nat => True) (unionTree (saturatedStage E k j).val)
+          ∈ Set.range E
+        rw [union_value nat_all_conditions_generic.1]
+        exact ambient_union_admitted tr unions (ih j)
+      | 3 =>
+        change value (fun _ : Nat => True)
+          (pairTree b (saturatedStage E k j).val (saturatedStage E k l).val) ∈
+            Set.range E
+        rw [pair_value (A := fun _ : Nat => True) trivial]
+        exact ambient_pair_admitted tr pairs (ih j) (ih l)
+      | 4 =>
+        change value (fun _ : Nat => True)
+          (semanticTrimNat (saturatedStage E k j).val (E l)) ∈ Set.range E
+        rw [nat_semantic_trim_value]
+        exact intersections _ (ih j) _ ⟨l, rfl⟩
+      | n + 5 =>
+        change value (fun _ : Nat => True)
+          (semanticPowerNat (repeatedPowerValues E) b (saturatedStage E k j).val)
+            ∈ Set.range E
+        have same := repeated_power_values_range E
+        have inside := nat_semantic_power_inside (repeatedPowerValues E)
+          (by rwa [same]) (by rwa [same]) (by rwa [same]) b
+          (saturatedStage E k j).val (by rw [same]; exact ih j)
+        rwa [same] at inside
+\end{Verbatim}
+\bottomline
+\hypertarget{sec16.207}{}\pdfbookmark[1]{16.207 Turn six kinds of requests into one literal roster}{s16.207}
+\topline{16. Relative consistency}
+{\Large\bfseries{\sffamily\color{sea} 16.207}\quad Turn six kinds of requests into one literal roster\par}
+\textbf{Definition.} At the code of (n, k, i) accept the proposed stage entry if its value equals E(n). Otherwise use the coded seed for E(n); at a failed decoding use the seed for E(0). This is the same admission rule as \hyperlink{sec16.195}{Section 16.195} with a larger request language.\par
+\textbf{Lemma.} The roster has the fixed repeated value sequence, and every roster entry is a stage entry. Indeed the value test guarantees the prescribed value on acceptance. Both fallbacks occur at stage zero and read the prescribed sets.\par
+\textbf{Lemma.} Every stage entry whose value is admitted is actually present in the roster. Choose an original position n for that value. At the code of (n, k, i) its proposal passes the value test. In particular every well-formed successor request with admitted output has its literal output in the roster.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+noncomputable def saturatedRoster (E : Nat → ZFSet.{0}) (j : Nat) : NameTree Nat
+  := by
+  classical
+  exact match (Encodable.decode j : Option (Nat × Nat × Nat)) with
+    | none => codedMembershipName E 0 0
+    | some (n, k, i) =>
+      if value (fun _ : Nat => True) (saturatedStage E k i).val = E n then
+        (saturatedStage E k i).val
+      else codedMembershipName E 0 n
+
+theorem saturated_roster_value (E : Nat → ZFSet.{0})
+    (tr : TransitiveDomain (Set.range E)) (i : Nat) :
+    value (fun _ : Nat => True) (saturatedRoster E i) = repeatedPowerValues E i :=
+      by
+  classical
+  cases row : (Encodable.decode i : Option (Nat × Nat × Nat)) with
+  | none =>
+    simpa only [saturatedRoster, repeatedPowerValues, row] using
+      coded_membership_value E tr (A := fun _ : Nat => True) (b := 0) trivial 0
+  | some data =>
+    rcases data with ⟨n, k, j⟩
+    simp only [saturatedRoster, repeatedPowerValues, row]
+    split
+    · assumption
+    · exact coded_membership_value E tr (A := fun _ : Nat => True) (b := 0)
+      trivial n
+
+theorem saturated_roster_has_stage (E : Nat → ZFSet.{0}) {t : NameTree Nat}
+    (ht : t ∈ Set.range (saturatedRoster E)) :
+    ∃ k i, (saturatedStage E k i).val = t := by
+  classical
+  obtain ⟨n, rfl⟩ := ht
+  cases row : (Encodable.decode n : Option (Nat × Nat × Nat)) with
+  | none => exact ⟨0, 0, by simp only [saturatedStage, saturatedRoster, row]⟩
+  | some data =>
+    rcases data with ⟨v, k, i⟩
+    by_cases e : value (fun _ : Nat => True) (saturatedStage E k i).val = E v
+    · exact ⟨k, i, by simp only [saturatedRoster, row, ite_eq_left e]⟩
+    · exact ⟨0, v, by simp only [saturatedStage, saturatedRoster, row,
+      ite_eq_right e]⟩
+
+theorem saturated_stage_listed (E : Nat → ZFSet.{0}) (k i : Nat)
+    (inside : value (fun _ : Nat => True) (saturatedStage E k i).val ∈ Set.range
+      E) :
+    (saturatedStage E k i).val ∈ Set.range (saturatedRoster E) := by
+  classical
+  obtain ⟨n, eq⟩ := inside
+  refine ⟨Encodable.encode (n, k, i), ?_⟩
+  simp only [saturatedRoster, Encodable.encodek, ite_eq_left eq.symm]
+\end{Verbatim}
+\bottomline
+\hypertarget{sec16.208}{}\pdfbookmark[1]{16.208 Close the local constructors together}{s16.208}
+\topline{16. Relative consistency}
+{\Large\bfseries{\sffamily\color{sea} 16.208}\quad Close the local constructors together\par}
+\textbf{Theorem.} Under the hypotheses of \hyperlink{sec16.206}{Section 16.206}, the saturated roster has exactly the source value domain. Its range is closed under literal children, pairs and unions.\par
+\textbf{Proof.} Each roster position reads its prescribed value, and the prescribed sequence enumerates exactly the source. For each requested child, take a stage entry for the parent and a slot code given by \hyperlink{sec16.54}{Section 16.54}. A tag-one request then produces the literal child. For a pair take stages for the two inputs and retain them up to the maximum of those stages. The tag-three request there produces the requested tree. The tag-two union request needs only the stage of its one input. In every case \hyperlink{sec16.206}{Section 16.206} admits the value of the output, so \hyperlink{sec16.207}{Section 16.207} puts its name in the roster.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem saturated_roster_value_domain (E : Nat → ZFSet.{0})
+    (tr : TransitiveDomain (Set.range E)) :
+    valueDomain (fun _ : Nat => True) (Set.range (saturatedRoster E)) = Set.range
+      E := by
+  rw [← repeated_power_values_range E]
+  ext z
+  constructor
+  · rintro ⟨_, ⟨i, rfl⟩, eq⟩
+    exact ⟨i, (saturated_roster_value E tr i).symm.trans eq⟩
+  · rintro ⟨i, rfl⟩
+    exact ⟨_, ⟨i, rfl⟩, saturated_roster_value E tr i⟩
+
+theorem saturated_request_listed (E : Nat → ZFSet.{0})
+    (tr : TransitiveDomain (Set.range E)) (pairs : PairsInside (Set.range E))
+    (unions : UnionsInside (Set.range E)) (intersections : IntersectionsInside
+      (Set.range E))
+    (powers : PowersInside (Set.range E)) (k : Nat) (request : LocalRequest Nat) :
+    (saturatingRequest E (saturatedStage E k) request).val ∈ Set.range
+      (saturatedRoster E) := by
+  rw [← saturated_stage_request]
+  exact saturated_stage_listed E _ _
+    (saturated_stage_admitted E tr pairs unions intersections powers _ _)
+
+theorem saturated_roster_local_closures (E : Nat → ZFSet.{0})
+    (tr : TransitiveDomain (Set.range E)) (pairs : PairsInside (Set.range E))
+    (unions : UnionsInside (Set.range E)) (intersections : IntersectionsInside
+      (Set.range E))
+    (powers : PowersInside (Set.range E)) :
+    ClosedNames (Set.range (saturatedRoster E)) ∧ PairClosed (Set.range
+      (saturatedRoster E)) ∧
+      ∀ t ∈ Set.range (saturatedRoster E), unionTree t ∈ Set.range
+        (saturatedRoster E) := by
+  have request := saturated_request_listed E tr pairs unions intersections powers
+  refine ⟨?_, ?_, ?_⟩
+  · intro t ht
+    obtain ⟨k, i, rfl⟩ := saturated_roster_has_stage E ht
+    intro slot
+    obtain ⟨j, hit⟩ := listedChild_hits (saturatedStage E k i) slot
+    rw [← hit]
+    exact request k (1, 0, i, j)
+  · intro p s hs t ht
+    obtain ⟨k, i, si⟩ := saturated_roster_has_stage E hs
+    obtain ⟨l, j, tj⟩ := saturated_roster_has_stage E ht
+    obtain ⟨u, su⟩ := saturated_stage_retained E (le_max_left k l) i
+    obtain ⟨v, tv⟩ := saturated_stage_retained E (le_max_right k l) j
+    rw [← (congrArg Subtype.val su).trans si, ← (congrArg Subtype.val tv).trans
+      tj]
+    exact request (max k l) (3, p, u, v)
+  · intro t ht
+    obtain ⟨k, i, rfl⟩ := saturated_roster_has_stage E ht
+    exact request k (2, 0, i, 0)
+\end{Verbatim}
+\bottomline
+\hypertarget{sec16.209}{}\pdfbookmark[1]{16.209 The enlarged roster still contains the literal power trees}{s16.209}
+\topline{16. Relative consistency}
+{\Large\bfseries{\sffamily\color{sea} 16.209}\quad The enlarged roster still contains the literal power trees\par}
+\textbf{Theorem.} In the same roster, every literal trim and every literal Power name are present.\par
+\textbf{Proof.} Use a stage for the first input in a trim. Its second input has value in the source by \hyperlink{sec16.208}{Section 16.208}. Pick a source index reading that value. The tag-four request produces the literal trim by \hyperlink{sec16.189}{Section 16.189}. For Power, a tag-five request uses the fixed repeated value sequence. This sequence is the list of values of the new roster position by position, by \hyperlink{sec16.207}{Section 16.207}. \hyperlink{sec16.190}{Section 16.190} therefore identifies the output with the exact Power tree for the new roster. The argument uses no permanence claim about the old roster's presentations.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem saturated_roster_trim_and_power (E : Nat → ZFSet.{0})
+    (tr : TransitiveDomain (Set.range E)) (pairs : PairsInside (Set.range E))
+    (unions : UnionsInside (Set.range E)) (intersections : IntersectionsInside
+      (Set.range E))
+    (powers : PowersInside (Set.range E)) :
+    PowerClosed (saturatedRoster E) ∧
+      ∀ t ∈ Set.range (saturatedRoster E), ∀ s ∈ Set.range (saturatedRoster E),
+        trimTree (Set.range (saturatedRoster E)) t s ∈ Set.range (saturatedRoster
+          E) := by
+  have request := saturated_request_listed E tr pairs unions intersections powers
+  constructor
+  · intro p t ht
+    obtain ⟨k, i, rfl⟩ := saturated_roster_has_stage E ht
+    rw [nat_power_presentation]
+    have seq : value (fun _ : Nat => True) ∘ saturatedRoster E =
+      repeatedPowerValues E :=
+      funext (saturated_roster_value E tr)
+    rw [seq]
+    exact request k (5, p, i, 0)
+  · intro t ht s hs
+    obtain ⟨k, i, rfl⟩ := saturated_roster_has_stage E ht
+    have inside : value (fun _ : Nat => True) s ∈ Set.range E := by
+      rw [← saturated_roster_value_domain E tr]
+      exact ⟨s, hs, rfl⟩
+    obtain ⟨n, read⟩ := inside
+    rw [nat_trim_presentation, ← read]
+    exact request k (4, 0, i, n)
+\end{Verbatim}
+\bottomline
+\hypertarget{sec16.210}{}\pdfbookmark[1]{16.210 Exercise. Obtain five literal closures in one reading}{s16.210}
+\topline{16. Relative consistency}
+{\Large\bfseries{\sffamily\color{sea} 16.210}\quad Exercise. Obtain five literal closures in one reading\par}
+\textbf{Problem.} Produce a countable transitive reading of the displayed fixed theory and schemes, and a roster over the natural-number conditions whose value domain is exactly that reading. Require simultaneous literal closure under children, pairs, unions, Power, and cuts. {\small\color{sea}\hyperlink{sol16.210}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} Use the countable reading of \hyperlink{sec16.175}{Section 16.175}. The roster changes the objects used to name sets without changing which sets are obtained.\par
+\textbf{Strategy.} Read Pairing, Union, and Power theorems of the language in the source domain. Use the fixed enumeration of its sets in \hyperlink{sec16.205}{Section 16.205} and save Separation for the very end.\par
+\hypertarget{sol16.210}{}\textbf{Solution.} Take the countable transitive reading and choose an enumeration of its nonempty domain. The sentences for Pairing, Union and Power give the three internal closure properties. \hyperlink{sec16.198}{Section 16.198} supplies ambient intersections. Apply Sections 16.208 and 16.209 to this enumeration. The resulting roster has exactly the source value domain. It already contains literal trims of its entries, so apply \hyperlink{sec16.200}{Section 16.200} with the Separation scheme of the same domain. This gives every literal cut without changing the roster.\par
+The conclusion leaves the particular ordinal collector of \hyperlink{sec10.49}{Section 10.49} and the search and output constructions open. For the latter constructions the choice or order of an actual name can matter, even when its value is already present.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\footnotesize,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem book_theory_has_local_saturated_roster :
+    ∃ (M : Domain) (L : Nat → NameTree Nat),
+      M.Countable ∧ TransitiveDomain M ∧ Realizes M (FixedPart ∪ SchemaPart) ∧
+      valueDomain (fun _ : Nat => True) (Set.range L) = M ∧
+      ClosedNames (Set.range L) ∧ PairClosed (Set.range L) ∧
+      (∀ t ∈ Set.range L, unionTree t ∈ Set.range L) ∧
+      PowerClosed L ∧ CutClosed (Set.range L) := by
+  obtain ⟨M, small, tr, model⟩ := countable_transitive_fixed_theory_reading
+  obtain ⟨b, hb⟩ := model.1
+  let a : Nat → ZFSet.{0} := fun _ => b
+  have pairIn : pairingF ∈ FixedPart ∪ SchemaPart := Or.inl (Or.inr (Or.inl rfl))
+  have unionIn : unionF ∈ FixedPart ∪ SchemaPart := Or.inl (Or.inr (Or.inr (Or.inl
+    rfl)))
+  have powerIn : powerF ∈ FixedPart ∪ SchemaPart :=
+    Or.inl (Or.inr (Or.inr (Or.inr (Or.inl rfl))))
+  have pairs := (pairing_read M a).mp (model.2 a (fun _ => hb) pairingF pairIn)
+  have unions := (union_read M a).mp (model.2 a (fun _ => hb) unionF unionIn)
+  have powers := (power_read M a).mp (model.2 a (fun _ => hb) powerF powerIn)
+  obtain ⟨E, rangeEq⟩ := small.exists_eq_range model.1
+  have eTr : TransitiveDomain (Set.range E) := by rwa [← rangeEq]
+  have ePairs : PairsInside (Set.range E) := by rwa [← rangeEq]
+  have eUnions : UnionsInside (Set.range E) := by rwa [← rangeEq]
+  have eInter : IntersectionsInside (Set.range E) := by
+    rw [← rangeEq]
+    exact intersections_from_theory tr model
+  have ePower : PowersInside (Set.range E) := by rwa [← rangeEq]
+  have exactDomain := (saturated_roster_value_domain E eTr).trans rangeEq.symm
+  obtain ⟨children, pairClosed, unionClosed⟩ :=
+    saturated_roster_local_closures E eTr ePairs eUnions eInter ePower
+  obtain ⟨powerClosed, trims⟩ :=
+    saturated_roster_trim_and_power E eTr ePairs eUnions eInter ePower
+  have separation : SeparationScheme
+      (valueDomain (fun _ : Nat => True) (Set.range (saturatedRoster E))) := by
+    rw [exactDomain]
+    exact separation_from_displayed_theory model
+  exact ⟨M, saturatedRoster E, small, tr, model, exactDomain,
+    children, pairClosed, unionClosed, powerClosed,
+    nat_cut_closed_of_trim_and_separation _ children trims separation⟩
+\end{Verbatim}
+\bottomline
+\hypertarget{sec16.211}{}\pdfbookmark[1]{16.211 A first hit uses a first occurrence of its value}{s16.211}
+\begingroup\linespread{0.93}\fontsize{10pt}{11.1pt}\selectfont\setlength\parskip{2.7pt}
+\topline{16. Relative consistency}
+{\large\bfseries{\sffamily\color{sea} 16.211}\quad A first hit uses a first occurrence of its value\par}
+\textbf{Definition.} Position n is a first occurrence in a sequence E if no earlier position has value E(n).\par
+\textbf{Lemma.} A first hit in a set is a first occurrence. If an earlier position had the same value it would also belong to the set, contradicting firstness.\par
+\textbf{Lemma.} At the singleton of E(n), the converse holds. The entry n is an element of this singleton. An earlier entry could belong to it only by having the same value. Consequently the singleton tests exactly which positions can occur as first hits for some set.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+def FirstOccurrence (E : Nat → ZFSet.{0}) (n : Nat) : Prop :=
+  ∀ j < n, E j ≠ E n
+
+theorem first_in_is_first_occurrence {E : Nat → ZFSet.{0}} {b : ZFSet.{0}}
+  {n : Nat}
+    (hit : FirstIn E b n) : FirstOccurrence E n := by
+  intro j hj eq
+  exact hit.2 j hj (eq ▸ hit.1)
+
+theorem singleton_first_iff_first_occurrence (E : Nat → ZFSet.{0}) (n : Nat)
+  :
+    FirstIn E ({E n} : ZFSet.{0}) n ↔ FirstOccurrence E n := by
+  refine ⟨first_in_is_first_occurrence, ?_⟩
+  intro first
+  refine ⟨ZFSet.mem_singleton.mpr rfl, ?_⟩
+  intro j hj member
+  exact first j hj (ZFSet.mem_singleton.mp member)
+\end{Verbatim}
+\hypertarget{sec16.212}{}\pdfbookmark[1]{16.212 Read the search slots in the natural-number order}{s16.212}
+\par\smallskip{\color{edge}\hrule}\smallskip
+{\large\bfseries{\sffamily\color{sea} 16.212}\quad Read the search slots in the natural-number order\par}
+\textbf{Lemma.} Fix an admitted input t of a child-closed roster L. At any condition p, a search slot with indices m and n is eligible exactly when the value of L(m) is a block in the value of t and n is its first hit in the indexed value sequence.\par
+\textbf{Proof.} The search assignment lies in the roster by \hyperlink{sec10.98}{Section 10.98}. \hyperlink{sec16.199}{Section 16.199} reads the forced search test as the evaluation of its formula. \hyperlink{sec10.98}{Section 10.98} identifies this evaluation with the membership and first-hit tests. The resulting condition is independent of p.\par
+\textbf{Definition.} The semantic search tree takes a value sequence, a supplied name at each position, and the value of the input. Its slots are the two indices and an arbitrary condition satisfying the tests just read. Its child is the supplied name at the second index.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\fontsize{8.5pt}{9.3pt}\selectfont,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem nat_search_test_read (L : Nat → NameTree Nat)
+    (closed : ClosedNames (Set.range L)) {t : NameTree Nat} (ht : t ∈ Set.range L)
+    (m n p : Nat) :
+    forcesFormula (Set.range L) (firstTest n) (searchEnv L t m) p ↔
+      value (fun _ : Nat => True) (L m) ∈ value (fun _ : Nat => True) t ∧
+        FirstIn (value (fun _ : Nat => True) ∘ L) (value (fun _ : Nat => True) (L
+          m)) n := by
+  exact (nat_roster_forcing_read _ closed _ _ (search_on ht m) p).trans
+    (first_test_read L t (fun _ : Nat => True) n m)
+
+def semanticSearchNat (E : Nat → ZFSet.{0}) (names : Nat → NameTree Nat)
+    (x : ZFSet.{0}) : NameTree Nat :=
+  guarded
+    (fun d : Σ m : Nat, Σ n : Nat, {_p : Nat // E m ∈ x ∧ FirstIn E (E m) n} =>
+      d.2.2.val)
+    (fun d => names d.2.1)
+
+theorem nat_search_presentation (L : Nat → NameTree Nat)
+    (closed : ClosedNames (Set.range L)) {t : NameTree Nat} (ht : t ∈ Set.range L)
+      :
+    selectTree L t =
+      semanticSearchNat (value (fun _ : Nat => True) ∘ L) L (value (fun _ : Nat =>
+        True) t) := by
+  let A : Nat → Prop := fun _ => True
+  have table :
+      (fun (m n p : Nat) => forcesFormula (Set.range L) (firstTest n) (searchEnv L
+        t m) p) =
+      fun m n _ => value A (L m) ∈ value A t ∧ FirstIn (value A ∘ L) (value A (L
+        m)) n := by
+    funext m n p
+    exact propext (nat_search_test_read L closed ht m n p)
+  let tree (test : Nat → Nat → Nat → Prop) : NameTree Nat :=
+    guarded (fun d : Σ m : Nat, Σ n : Nat, {p : Nat // test m n p} => d.2.2.val)
+      (fun d => L d.2.1)
+  exact congrArg tree table
+\end{Verbatim}
+\bottomline
+\endgroup
+\hypertarget{sec16.213}{}\pdfbookmark[1]{16.213 Exercise. Changing only later copies preserves the literal search}{s16.213}
+\topline{16. Relative consistency}
+{\Large\bfseries{\sffamily\color{sea} 16.213}\quad Exercise. Changing only later copies preserves the literal search\par}
+\textbf{Problem.} Suppose two child-closed rosters L and K have identical value sequences. Suppose also that L(n) and K(n) are the same literal tree at every first occurrence in this sequence. Let t be an admitted input in L and u an admitted input in K, of equal value. Prove that the two search trees are identical. {\small\color{sea}\hyperlink{sol16.213}{See solution}}\par
+\textbf{Difficulty.} \textsf{★}\textsf{★}\textsf{★}\textsf{★}\textsf{★}\par
+\textbf{Conceptual hint.} Equality of value sequences fixes the slot tests, but it does not by itself identify the child trees.\par
+\textbf{Strategy.} Use the semantic presentation of \hyperlink{sec16.212}{Section 16.212} first. Then apply the first-occurrence result to the second index of an eligible slot.\par
+\hypertarget{sol16.213}{}\textbf{Solution.} The semantic trees have the same slots and the same guards because their value sequences and input values coincide. An eligible slot carries the proof that its second index is a first hit. \hyperlink{sec16.211}{Section 16.211} turns this into a first-occurrence certificate. The hypothesis on literal representatives identifies the children at that index. Equality of the two child functions proves equality of the guarded trees.\par
+This explains which reserved positions must be kept fixed before issuing literal search requests. It does not by itself put the resulting search tree into the range of either roster.\par
+{\sffamily\small\bfseries\color{sea} LEAN 4\par}
+\begin{Verbatim}[fontsize=\small,frame=leftline,framesep=7pt,rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]
+theorem semantic_search_first_occurrence_congr (E : Nat → ZFSet.{0})
+    {L K : Nat → NameTree Nat} (h : ∀ n, FirstOccurrence E n → L n = K n)
+    (x : ZFSet.{0}) :
+    semanticSearchNat E L x = semanticSearchNat E K x := by
+  unfold semanticSearchNat
+  congr 1
+  funext slot
+  exact h slot.2.1 (first_in_is_first_occurrence slot.2.2.property.2)
+
+theorem literal_search_first_occurrence_congr {L K : Nat → NameTree Nat}
+    (lClosed : ClosedNames (Set.range L)) (kClosed : ClosedNames (Set.range
+      K))
+    (same : value (fun _ : Nat => True) ∘ L = value (fun _ : Nat => True) ∘
+      K)
+    (fixed : ∀ n, FirstOccurrence (value (fun _ : Nat => True) ∘ L) n → L n
+      = K n)
+    {t u : NameTree Nat} (ht : t ∈ Set.range L) (hu : u ∈ Set.range K)
+    (input : value (fun _ : Nat => True) t = value (fun _ : Nat => True) u)
+      :
+    selectTree L t = selectTree K u := by
+  rw [nat_search_presentation L lClosed ht, nat_search_presentation K
+    kClosed hu, ← same, input]
+  exact semantic_search_first_occurrence_congr _ fixed _
 \end{Verbatim}
 \bottomline
 \topline{STUDY GUIDE AND INDEXES}
@@ -21978,8 +22553,8 @@ theorem book_theory_has_power_and_cut_closed_roster :
 \hyperlink{sol16.12}{\textcolor{sea}{Solution 16.12}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★} · One reading or all readings\par
 \hyperlink{sol16.15}{\textcolor{sea}{Solution 16.15}} · \textsf{★}\textsf{★} · Asking for an edge\par
 \medskip
-\hypertarget{guide9}{}\pdfbookmark[1]{I. Worked solutions, 16.17 to 16.201}{g9}
-{\normalsize\bfseries I. Worked solutions, 16.17 to 16.201\par}
+\hypertarget{guide9}{}\pdfbookmark[1]{I. Worked solutions, 16.17 to 16.213}{g9}
+{\normalsize\bfseries I. Worked solutions, 16.17 to 16.213\par}
 \fontsize{8.8pt}{9.8pt}\selectfont\setlength\parskip{0.4pt}
 \hyperlink{sol16.17}{\textcolor{sea}{Solution 16.17}} · \textsf{★}\textsf{★}\textsf{★} · The gate controls the sentence\par
 \hyperlink{sol16.20}{\textcolor{sea}{Solution 16.20}} · \textsf{★}\textsf{★}\textsf{★} · Refuting semantic entailment\par
@@ -22032,6 +22607,8 @@ theorem book_theory_has_power_and_cut_closed_roster :
 \hyperlink{sol16.191}{\textcolor{sea}{Solution 16.191}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★} · A changed guard with the same power tree\par
 \hyperlink{sol16.196}{\textcolor{sea}{Solution 16.196}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★}\textsf{★} · Close the literal Power operation over one roster\par
 \hyperlink{sol16.201}{\textcolor{sea}{Solution 16.201}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★}\textsf{★} · Obtain two global closures on a single roster\par
+\hyperlink{sol16.210}{\textcolor{sea}{Solution 16.210}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★}\textsf{★} · Obtain five literal closures in one reading\par
+\hyperlink{sol16.213}{\textcolor{sea}{Solution 16.213}} · \textsf{★}\textsf{★}\textsf{★}\textsf{★}\textsf{★} · Changing only later copies preserves the literal search\par
 \end{multicols}
 \endgroup\bottomline
 \topline{REFERENCES AND NOTATION}

@@ -2,7 +2,7 @@
 
 ## Baseline and scope
 
-The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.201. The transfer in Section 16.27 is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
+The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.213. The transfer in Section 16.27 is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
 
 ## Original allocation
 
@@ -32,7 +32,7 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 
 ## Actual print allocation
 
-The first seven pages hold the guide and contents. Sections 16.188–16.201 occupy pages 490–505. The guides and indexes occupy pages 506–509 and notation and references are on page 510.
+The first seven pages hold the guide and contents. Sections 16.202–16.213 occupy pages 497–505. The guides and indexes occupy pages 506–509 and notation and references are on page 510.
 
 | Chapter | Printed pages | Sections | Exercises |
 | --- | ---: | ---: | ---: |
@@ -51,7 +51,7 @@ The first seven pages hold the guide and contents. Sections 16.188–16.201 occu
 | 13 | 265–282 | 24 | 9 |
 | 14 | 283–304 | 30 | 11 |
 | 15 | 305–321 | 26 | 9 |
-| 16 | 322–505 | 228 | 56 |
+| 16 | 322–505 | 240 | 58 |
 
 ## Current proof map
 
@@ -296,6 +296,9 @@ The initial roster is held fixed when computing each request. The conclusion pla
 | 16.188–16.193 | Identify literal trim and power templates and evaluate them over the source range | nat_trim_presentation, nat_power_presentation, nat_semantic_trim_value, nat_semantic_power_inside |
 | 16.194–16.198 | Reserve indices, prove exact values and close the roster under children, trims and Power | power_template_roster_exact, power_template_roster_children, power_template_roster_trim, book_theory_has_power_closed_roster |
 | 16.199–16.201 | Transfer the Separation test to every literal cut on the same roster | nat_roster_forcing_read, nat_cut_closed_of_trim_and_separation, book_theory_has_power_and_cut_closed_roster |
+| 16.202–16.206 | Read ambient pairs and unions, present the templates, and preserve the admitted values of all stage entries | ambient_pair_admitted, ambient_union_admitted, coded_membership_countably_branching, saturated_stage_admitted |
+| 16.207–16.210 | Obtain exact literal child, Pair, Union, Power and Cut closure on one roster for the displayed theory | saturated_roster_has_stage, saturated_roster_local_closures, saturated_roster_trim_and_power, book_theory_has_local_saturated_roster |
+| 16.211–16.213 | Determine which literal presentations a search can see | first_in_is_first_occurrence, nat_search_presentation, literal_search_first_occurrence_congr |
 
 The dependence of an output on the witness domain is distinct from the forcing test for a fixed choice of name. The limit proof uses free-register agreement to change the assignment and quantifier-free invariance to change the domain. Both equalities are needed to identify the exact requested cut.
 

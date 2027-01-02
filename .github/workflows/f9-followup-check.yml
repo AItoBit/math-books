@@ -1,0 +1,53 @@
+name: Measure the final Forcing continuation in print
+
+on:
+  push:
+    branches: [books/f9-forcing]
+    paths:
+      - '.github/workflows/f9-followup-check.yml'
+      - 'library/05-graduate/foundations/F9/draft/chapters/preview_final_power.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forcing-print-review-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Confirm the exact previously audited sources
+        run: |
+          test "$(git hash-object 'MathBooks/Forcing.lean')" = edea85f1b827f5337288308086e0c2f81795bb47
+          test "$(git hash-object 'library/05-graduate/foundations/F9/draft/chapters/DefinableRelativePower.lean')" = 9b93de5cb7220627a176b53233586c86e68c1efc
+          test "$(git hash-object 'library/05-graduate/foundations/F9/draft/chapters/DiagonalLocalPower.lean')" = c950241a942ceface37ee7ddad2b6ebc222e2987
+          test "$(git hash-object 'library/05-graduate/foundations/F9/draft/chapters/definable-relative-power.tsv')" = 6bd0ceb356eb4273ee923720b6c460918b3664eb
+          test "$(git hash-object 'library/05-graduate/foundations/F9/draft/chapters/diagonal-local-power.tsv')" = e95db821d90ab91186b6206c3c93d36bb5b75fbc
+      - name: Install the pinned typesetter
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --retry 2 -fLSs 'https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz' -o tectonic.tar.gz
+          echo '8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7  tectonic.tar.gz' | sha256sum --check
+          mkdir -p f9-tools
+          tar -xzf tectonic.tar.gz -C f9-tools
+          echo "$RUNNER_TEMP/f9-tools" >> "$GITHUB_PATH"
+      - name: Check the assembled print layout
+        run: |
+          python3 -m venv "$RUNNER_TEMP/f9-python"
+          "$RUNNER_TEMP/f9-python/bin/pip" install 'pypdf==6.5.0' 'PyMuPDF==1.26.7'
+          "$RUNNER_TEMP/f9-python/bin/python" library/05-graduate/foundations/F9/draft/chapters/preview_final_power.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forcing-final-print-layout
+          path: |
+            MathBooks/Forcing.lean
+            library/05-graduate/foundations/F9/draft/obligations.tsv
+            library/05-graduate/foundations/F9/draft/print/build.py
+            curriculum/05-graduate/F9-forcing/Forcing.pdf
+            curriculum/05-graduate/F9-forcing/Forcing.tex
+          if-no-files-found: error

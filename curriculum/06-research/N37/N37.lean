@@ -916,4 +916,27 @@ theorem stft_norm_smul_signal {N : ℕ} [NeZero N] (c : ℂ)
   rw [stft_smul]
   simp [norm_mul]
 
+/-!
+# 38. Scaled-signal STFT bound
+
+The exact scaling law from Chapter 37 combines with the finite-cycle
+estimate from Chapter 31. The result isolates the effect of a signal
+gain: the coefficient is bounded by the gain norm times the original
+windowed amplitude sum.
+
+Exercise 38. Prove the scaled-signal bound.
+
+Solution. Rewrite the coefficient norm using the exact scaling law.
+Because the scalar norm is nonnegative, multiply the Chapter 31
+estimate by it.
+-/
+theorem stft_norm_smul_bound {N : ℕ} [NeZero N] (c : ℂ)
+    (f g : Signal N) (a k : ZMod N) :
+    ‖stft (c • f) g a k‖ ≤ ‖c‖ * (∑ x, ‖f x‖ * ‖g (x-a)‖) := by
+  calc
+    ‖stft (c • f) g a k‖ = ‖c‖ * ‖stft f g a k‖ :=
+      stft_norm_smul_signal c f g a k
+    _ ≤ ‖c‖ * (∑ x, ‖f x‖ * ‖g (x-a)‖) :=
+      mul_le_mul_of_nonneg_left (stft_norm_bound f g a k) (norm_nonneg c)
+
 end N37

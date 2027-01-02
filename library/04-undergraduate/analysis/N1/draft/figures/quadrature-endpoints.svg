@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="254" viewBox="0 0 520 254" role="img" aria-labelledby="figure-title figure-desc">
+  <title id="figure-title">Endpoint heights bound the graph on one panel</title>
+  <desc id="figure-desc">A rising curve on the panel from a to b touches the lower dashed horizontal line at a and the upper dashed horizontal line at b. Vertical dotted lines align the endpoints with the horizontal input axis.</desc>
+  <rect x="0" y="0" width="520" height="254" fill="#fff"/>
+  <path d="M92 207V28 M65 192H475" fill="none" stroke="#262626" stroke-width="1.5"/>
+  <path d="M130 57H405 M130 145H405" fill="none" stroke="#424242" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <path d="M130 145V192 M405 57V192" fill="none" stroke="#666" stroke-width="1.4" stroke-dasharray="2 4"/>
+  <path d="M130 145 C208 139 311 111 405 57" fill="none" stroke="#111" stroke-width="3"/>
+  <circle cx="130" cy="145" r="3.5" fill="#111"/>
+  <circle cx="405" cy="57" r="3.5" fill="#111"/>
+  <g fill="#222" font-family="serif" font-size="17">
+    <text x="77" y="38">height</text>
+    <text x="127" y="214">a</text>
+    <text x="401" y="214">b</text>
+    <text x="469" y="215">x</text>
+    <text x="416" y="61">f(b)</text>
+    <text x="416" y="150">f(a)</text>
+    <text x="280" y="101">f(x)</text>
+  </g>
+</svg>

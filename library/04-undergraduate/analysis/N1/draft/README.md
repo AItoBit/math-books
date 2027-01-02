@@ -2,6 +2,8 @@
 
 **Status.** Draft on [PR #315](https://github.com/AItoBit/math-books/pull/315), branch `books/n1-calculus`. Year 1, Semester 1. The undergraduate catalogue assigns 550 pages. The supplied reading contains 607 PDF pages; the existing companion PDF contains 17 pages by its page tree. This draft increment has no rendered page count.
 
+**Latest block.** Read [Endpoint certificates for signed area](chapters/quadrature-endpoints.md) and [A provable trapezoid error budget](chapters/quadrature-dyadic.md) after the four Newton lessons. See the [quadrature checkpoint](#quadrature-checkpoint) for the new source, evidence and resume point.
+
 ## Source and edition audit
 
 - Page 9 of the planning PDF assigns [Real Analysis](https://aitobit.github.io/math-books/read/real-analysis/) to N1. The current [semester index](https://github.com/AItoBit/math-books/blob/7616f4c757950f272fb74bf5e982810bc2edcc12/curriculum/04-undergraduate/year-1/semester-1/README.md) agrees. Its chapters 7–15 already provide a route from limits through differentiation, mean values, integration and quadrature. Its N3 edition is excluded from this editing queue.
@@ -224,3 +226,54 @@ PY
 This increment received author self-review. An external review and a release score remain pending until the evidence for the full rubric is available.
 
 **Resume from Lean replay.** Use the focused command under the pinned Lean and Mathlib versions above. Save the actual compiler and axiom output against the tested SHA. Correct any elaboration failures and rerun the source map before extracting the four Newton lessons' complete listings into the existing companion. Review the rendered result before making catalogue changes. The next editorial section after that checkpoint is an audit of which numerical-integration error arguments remain uncovered by the companion and the semester reading.
+
+
+## Quadrature checkpoint
+
+**Source base.** Continued from `18519f116595aa8ccb8df2e3c7248de49d097f44` after comparing it with main `87c3fa567c55394ca029c604ca48db766debf0cf`. Main's intervening research and shared reader changes are outside the N1 paths. The current [main Books run](https://github.com/AItoBit/math-books/actions/runs/53274170438) was in progress at inspection. The previous [Books and Pages run](https://github.com/AItoBit/math-books/actions/runs/53263204124) succeeded for main `8dea0758677e`. Direct reader fetches could not be confirmed here. The prior [draft Books run](https://github.com/AItoBit/math-books/actions/runs/53270538263) skipped the Books job.
+
+**Scope check.** Page 9 of the planning PDF points N1 to Real Analysis. The supplied 607-page N1 course PDF lists integration, quadrature and the later chapters on elementary functions and introductory differential equations. Its §§10.2–10.5 and 13.5 locate the relevant course prerequisites and quadrature section. On main, the [Calculus Proof Companion](https://github.com/AItoBit/math-books/blob/87c3fa567c55394ca029c604ca48db766debf0cf/curriculum/04-undergraduate/N1-calculus-companion/Calculus.md) gives integral linearity, the constant integral and reversal. The [Real Analysis module](https://github.com/AItoBit/math-books/blob/87c3fa567c55394ca029c604ca48db766debf0cf/MathBooks/RealAnalysis.lean) covers the Darboux gap, order of integration, finite sample comparisons, and exact trapezoid calculations for identity and square examples. This block adds a dyadic error certificate for a monotone integrable function, an explicit failure for a continuous nonmonotone function, and a separate bound for the reported approximation. The legacy `curriculum/04-undergraduate/N1/` folder links the related N2 Calculus II artifacts. The volume CSV assigns N1, Year 1, 550 pages with F1 as prerequisite. The 17 editions excluded in the planning PDF remain outside this branch.
+
+**New lessons.**
+
+1. [Endpoint certificates for signed area](chapters/quadrature-endpoints.md) establishes the single-panel enclosure, computes a counterexample and solves the degenerate-panel exercise.
+2. [A provable trapezoid error budget](chapters/quadrature-dyadic.md) proves the dyadic enclosure by restriction and additivity, exploits cancellation of interior samples, and derives an error bound with a signed worked example and two further exercises. Each of the three exercises has two hints and a linked complete solution.
+
+The dependency order is endpoint recursion → constant integral comparison → midpoint split → ordered enclosure and exact width → trapezoid error → combined error. The endpoint diagram is [editable SVG](figures/quadrature-endpoints.svg) with an embedded text description. These lessons use the existing numerical-methods page allocation. The companion PDF has 17 rendered pages against 550 for the intended volume. The additional manuscript has no measured page count.
+
+### Evidence and reproduction
+
+The [quadrature inventory](quadrature.tsv) has 12 obligations mapped to 12 declarations and 12 axiom queries in the [canonical Lean file](proofs/DyadicQuadrature.lean). Two declarations define the sums and estimate. The other ten state results including the counterexample, worked example and exercise solutions. Across all six lessons, the draft now has 59 registered obligations and 63 distinct declarations. Source identifiers, exercise links, and axiom-query presence were checked. Kernel and transitive axiom audit results remain at 0/59. The source review does not certify elaborated statement correspondence. The full-volume mathematical inventory is incomplete.
+
+The [exact rational check](checks/quadrature.mjs) ran successfully against 1,176 flat-grid cases, including zero-length intervals, constant rates and negative signed heights, plus both worked endpoint examples. It compared each enclosure with a polynomial primitive, checked the exact width and tested the two error budgets. It does not evaluate Lean.
+
+From a clean checkout, reproduce the checks in phases. Save the SHA and logs after each phase.
+
+~~~sh
+node library/04-undergraduate/analysis/N1/draft/checks/quadrature.mjs
+lake env lean library/04-undergraduate/analysis/N1/draft/proofs/NewtonSquareRoot.lean
+lake env lean library/04-undergraduate/analysis/N1/draft/proofs/DyadicQuadrature.lean
+~~~
+
+Both Lean files must use v4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The current checkout environment was unavailable. The pinned source signatures for interval monotonicity, restriction, additivity, constants, and polynomial integrals were inspected. The focused checks, actual axiom logs, and semantic review of each elaborated proof remain open. After integration into the existing companion, separately run `lake build`, `python tools/book_folders.py --check`, `python tools/test_curriculum.py` and `python3 tools/build.py` against current main. Build and inspect LaTeX/PDF, Verso, HTML and EPUB, run EPUBCheck and check listing parity and links. Insert the listings directly from the compiled source.
+
+### Review record
+
+| Pass | Evidence or open requirement |
+| --- | --- |
+| 1. Mathematics | Checked interval inclusion and signed comparisons. The exact test used values from a polynomial primitive. |
+| 2. Logical architecture | Checked that endpoint sums precede their enclosure and cancellation precedes the final budget. |
+| 3. Pedagogy | Reviewed the transition from Newton brackets to integral brackets, including what the samples can certify. |
+| 4. Proof quality | Reviewed the two interval restrictions and the equality of child widths used for cancellation. |
+| 5. Exercises | Checked three distinct tasks with exercise identifiers, two hints and reciprocal solution links. |
+| 6. Solutions | Reviewed the degenerate recursion, exactness for constants, and composition with arithmetic error. |
+| 7. Lean | Checked the source registry and pinned library signatures. Kernel replay, axiom output and elaborated correspondence are open. |
+| 8. Boundary cases | Checked zero-length intervals and constants. The polynomial counterexample distinguishes endpoint agreement from order of the interior. |
+| 9. Editorial quality | Reviewed notation, headings and progression at source level. |
+| 10. Visual quality | Checked diagram labels and text alternative in source. Rendered-format review is open. |
+| 11. Bibliography | Checked the course PDF section numbers and the existing companion's attribution. Full bibliography review is open. |
+| 12. Publication | PDF, EPUBCheck, catalogue integration, listing parity and public-link validation for this draft are open. |
+
+Author self-review only. An evidence-based final editorial score and external review remain open.
+
+**Resume.** Begin with the focused Newton replay pending from the previous checkpoint, then replay DyadicQuadrature. Inspect and save the actual axiom output and reconcile the prose and Lean declarations. If those checks pass, extract the six lessons' complete listings and integrate them into the existing N1 companion. Its next numerical-integration topic is deriving smooth-function trapezoid error bounds and explaining when the monotone endpoint certificate still applies.

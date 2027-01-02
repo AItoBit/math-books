@@ -24,7 +24,7 @@ def fit_print_budget():
     edition = ROOT / "curriculum" / "05-graduate" / "F9-forcing"
     audit = json.loads((edition / "audit.json").read_text(encoding="utf-8"))
     rows = audit["sections"]
-    expected = preview_section_count() - len(rows)
+    expected = preview_section_count() - len(rows) + 1
     if expected <= 0 or audit["pages"] != audit["target"]:
         raise ValueError("The additional spreads require an on-target baseline edition.")
 
@@ -38,6 +38,7 @@ def fit_print_budget():
     uses = Counter(row["page"] for row in rows)
     geometry = {}
     with pymupdf.open(edition / "Forcing.pdf") as pdf:
+        text_height = pdf[0].rect.height - 65 - 54
         for i, row in enumerate(rows):
             page = row["page"]
             if row["number"] in occupied:
@@ -63,12 +64,14 @@ def fit_print_budget():
         peak = max(geometry[i][0]+geometry[i+1][1], geometry[i+1][2]+geometry[i+2][0])
         groups[i] = round(peak)
 
+    remaining_fixed = {i for i, row in enumerate(rows) if row["number"] in fixed_leads}
+    last_fixed = max(remaining_fixed, default=-1)
     best = {}
     unreachable = float("inf"), ()
     for i in range(len(rows), -1, -1):
         for count in range(expected, -1, -1):
             if count == expected:
-                best[i, count] = 0, ()
+                best[i, count] = unreachable if count % 2 and i <= last_fixed else (0, ())
                 continue
             if i == len(rows) or (rows[i]["number"] in fixed_leads and count % 2):
                 best[i, count] = unreachable
@@ -81,10 +84,10 @@ def fit_print_budget():
                     score, picked = cost, (i, *chosen)
             best[i, count] = score, picked
     score, picks = best[0, 0]
-    if len(picks) != expected or score > 680:
+    # Reserve space for the separation between consecutive sections.
+    if len(picks) != expected or score > text_height - 30:
         raise ValueError(f"No safe layout estimate for {expected} additional spreads: {score}")
     spreads = [tuple(row["number"] for row in rows[i:i+3]) for i in picks]
-    spreads.append(("16.63", "16.64", "16.65"))
     insert = "".join(f"    {spread!r},\n" for spread in spreads)
     source = replace_once(source, "\n]\nextra = set(", "\n" + insert + "]\nextra = set(")
     source = replace_once(source, "'16.62'])", "'16.62', '16.67'])")

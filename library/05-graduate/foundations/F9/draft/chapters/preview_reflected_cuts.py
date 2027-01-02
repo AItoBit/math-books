@@ -24,7 +24,7 @@ def fit_print_budget():
     edition = ROOT / "curriculum" / "05-graduate" / "F9-forcing"
     audit = json.loads((edition / "audit.json").read_text(encoding="utf-8"))
     rows = audit["sections"]
-    dedicated_listings = ('16.75', '16.76')
+    dedicated_listings = ('16.73', '16.75', '16.76')
     expected = preview_section_count() - len(rows) + len(dedicated_listings)
     if expected <= 0 or audit["pages"] != audit["target"]:
         raise ValueError("The additional spreads require an on-target baseline edition.")
@@ -86,8 +86,11 @@ def fit_print_budget():
             best[i, count] = score, picked
     score, picks = best[0, 0]
     # Reserve space for the separation between consecutive sections.
-    if len(picks) != expected or score > text_height - 30:
-        raise ValueError(f"No safe layout estimate for {expected} additional spreads: {score}")
+    if len(picks) != expected or score > text_height - 18:
+        raise ValueError(f"No layout with the required spread parity: {expected} spreads, {score}pt")
+    # Keep the text size and margins. Tighten the baseline and inter-paragraph
+    # spacing only on these additional two-page spreads. The full PDF build
+    # and page inspection verify the resulting placement at the final size.
     spreads = [tuple(row["number"] for row in rows[i:i+3]) for i in picks]
     insert = "".join(f"    {spread!r},\n" for spread in spreads)
     source = replace_once(source, "\n]\nextra = set(", "\n" + insert + "]\nextra = set(")
@@ -111,6 +114,22 @@ def fit_print_budget():
         r'                         + r"\selectfont\setlength\parskip{0pt}")'
     )
     source = replace_once(source, line, new_line)
+    layout_line = "lead, middle, last = map(set, zip(*SPREADS))"
+    source = replace_once(
+        source, layout_line, layout_line
+        + "\nTIGHT_START = " + repr({a for a, _, _ in spreads})
+        + "\nTIGHT_END = " + repr({c for _, _, c in spreads}),
+    )
+    list_start = '        if num not in middle and num not in last:'
+    start_spacing = (
+        '        if num in TIGHT_START:\n'
+        r'            pages.append(r"\begingroup\linespread{0.96}\selectfont\setlength\parskip{4pt}")'
+        + "\n" + list_start
+    )
+    source = replace_once(source, list_start, start_spacing)
+    list_end = '        if num not in lead and num not in middle:\n' + r'            pages.append(r"\bottomline")'
+    end_spacing = list_end + '\n        if num in TIGHT_END:\n' + r'            pages.append(r"\endgroup")'
+    source = replace_once(source, list_end, end_spacing)
     generator.write_text(source, encoding="utf-8")
     print(f"Selected {len(spreads)} facing spreads for the added sections: {spreads}",
           flush=True)

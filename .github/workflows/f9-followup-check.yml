@@ -161,7 +161,7 @@ jobs:
           generator = root / "library/05-graduate/foundations/F9/draft/print/build.py"
           print_source = generator.read_text()
           spreads = ast.literal_eval(print_source.split("SPREADS = ", 1)[1].split("\nextra = ", 1)[0].strip())
-          starts = {a for a, _, _ in spreads[-11:]}
+          starts = {a for a, _, _ in spreads[-12:]}
           new = {f"16.{i}" for i in range(72, 81)}
           with pymupdf.open(book / "Forcing.pdf") as pdf:
               if len(pdf) != 510:

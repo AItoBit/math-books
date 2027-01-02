@@ -409,4 +409,181 @@ theorem affine_exact (n : ℕ) {a b : ℝ} (hab : a ≤ b) (p q : ℝ) :
 #print axioms concave_underestimate
 #print axioms affine_exact
 
+
+/-- Width-dependent curvature factor for a depth-n dyadic block. -/
+noncomputable def curvatureScale (n : ℕ) (a b : ℝ) : ℝ :=
+  (1 / 4 : ℝ) ^ n * (b - a) ^ 3 / 12
+
+/-- An integrable interval, an estimate, and bounds on estimate minus integral. -/
+structure SignedCertificate (f : ℝ → ℝ) (a b estimate lower upper : ℝ) : Prop where
+  integrable : IntervalIntegrable f volume a b
+  lower_le : lower ≤ estimate - (∫ x in a..b, f x)
+  le_upper : estimate - (∫ x in a..b, f x) ≤ upper
+
+/-- Turn the preceding signed dyadic bound into a certificate for one block. -/
+theorem dyadic_certificate (n : ℕ) {f f₁ g : ℝ → ℝ} {a b lower upper : ℝ}
+    (hab : a ≤ b) (hf : ∀ x ∈ Icc a b, HasDerivAt f (f₁ x) x)
+    (hf₁ : ∀ x ∈ Icc a b, HasDerivAt f₁ (g x) x)
+    (hg : ContinuousOn g (Icc a b))
+    (hcurv : ∀ x ∈ Icc a b, lower ≤ g x ∧ g x ≤ upper) :
+    SignedCertificate f a b (trapezoidAverage f n a b)
+      (lower * curvatureScale n a b) (upper * curvatureScale n a b) := by
+  have hfcont : ContinuousOn f (Icc a b) :=
+    fun x hx => (hf x hx).continuousAt.continuousWithinAt
+  have hb := dyadic_signed_error n hab hf hf₁ hg hcurv
+  exact ⟨ContinuousOn.intervalIntegrable_of_Icc hab hfcont, hb.1, hb.2⟩
+
+/-- Adjacent signed certificates compose by adding estimates and bounds. -/
+theorem SignedCertificate.append {f : ℝ → ℝ}
+    {a b c s t lo₁ hi₁ lo₂ hi₂ : ℝ}
+    (left : SignedCertificate f a b s lo₁ hi₁)
+    (right : SignedCertificate f b c t lo₂ hi₂) :
+    SignedCertificate f a c (s + t) (lo₁ + lo₂) (hi₁ + hi₂) := by
+  have hadd := intervalIntegral.integral_add_adjacent_intervals
+    left.integrable right.integrable
+  have herr :
+      s + t - (∫ x in a..c, f x) =
+        (s - (∫ x in a..b, f x)) + (t - (∫ x in b..c, f x)) := by
+    rw [← hadd]
+    ring
+  refine ⟨left.integrable.trans right.integrable, ?_, ?_⟩
+  · rw [herr]
+    exact add_le_add left.lower_le right.lower_le
+  · rw [herr]
+    exact add_le_add left.le_upper right.le_upper
+
+/-- Solving the signed inequalities gives bounds on the integral. -/
+theorem SignedCertificate.integral_bounds {f : ℝ → ℝ} {a b s lower upper : ℝ}
+    (cert : SignedCertificate f a b s lower upper) :
+    s - upper ≤ (∫ x in a..b, f x) ∧ (∫ x in a..b, f x) ≤ s - lower := by
+  exact ⟨by linarith only [cert.le_upper], by linarith only [cert.lower_le]⟩
+
+/-- Correct by the midpoint of the error range and retain half its width. -/
+theorem SignedCertificate.centered {f : ℝ → ℝ} {a b s lower upper : ℝ}
+    (cert : SignedCertificate f a b s lower upper) :
+    |(s - (lower + upper) / 2) - (∫ x in a..b, f x)| ≤
+      (upper - lower) / 2 := by
+  apply abs_le.mpr
+  exact ⟨by linarith only [cert.lower_le], by linarith only [cert.le_upper]⟩
+
+/-- Widening both bounds preserves a certificate for the same estimate. -/
+theorem SignedCertificate.widen {f : ℝ → ℝ} {a b s lower upper lo hi : ℝ}
+    (cert : SignedCertificate f a b s lower upper)
+    (hl : lo ≤ lower) (hu : upper ≤ hi) :
+    SignedCertificate f a b s lo hi :=
+  ⟨cert.integrable, hl.trans cert.lower_le, cert.le_upper.trans hu⟩
+
+/-- The two derivatives of the cubic used in the split example. -/
+theorem cubic_derivatives (x : ℝ) :
+    HasDerivAt (fun y : ℝ => y ^ 3) (3 * x ^ 2) x ∧
+      HasDerivAt (fun y : ℝ => 3 * y ^ 2) (6 * x) x := by
+  constructor
+  · convert hasDerivAt_pow 3 x using 1 <;> ring
+  · convert (hasDerivAt_pow 2 x).const_mul (3 : ℝ) using 1 <;> ring
+
+/-- Separate curvature bounds for the cubic on the two sides of zero. -/
+theorem cubic_split_certificate (leftDepth rightDepth : ℕ) :
+    SignedCertificate (fun x : ℝ => x ^ 3) (-2) 1
+      (trapezoidAverage (fun x : ℝ => x ^ 3) leftDepth (-2) 0 +
+        trapezoidAverage (fun x : ℝ => x ^ 3) rightDepth 0 1)
+      ((-12) * curvatureScale leftDepth (-2) 0) (6 * curvatureScale rightDepth 0 1) := by
+  have hg : Continuous (fun x : ℝ => 6 * x) := continuous_const.mul continuous_id
+  have left := dyadic_certificate (f := fun x : ℝ => x ^ 3) leftDepth
+    (by norm_num : (-2 : ℝ) ≤ 0) (fun x _ => (cubic_derivatives x).1)
+    (fun x _ => (cubic_derivatives x).2) hg.continuousOn
+    (fun x hx => show (-12 : ℝ) ≤ 6 * x ∧ 6 * x ≤ 0 from
+      ⟨by linarith only [hx.1], by linarith only [hx.2]⟩)
+  have right := dyadic_certificate (f := fun x : ℝ => x ^ 3) rightDepth
+    (by norm_num : (0 : ℝ) ≤ 1) (fun x _ => (cubic_derivatives x).1)
+    (fun x _ => (cubic_derivatives x).2) hg.continuousOn
+    (fun x hx => show (0 : ℝ) ≤ 6 * x ∧ 6 * x ≤ 6 from
+      ⟨by linarith only [hx.1], by linarith only [hx.2]⟩)
+  simpa only [zero_mul, add_zero, zero_add] using left.append right
+
+/-- Evaluate the contribution of each of the three sampled panels. -/
+theorem cubic_panel_values :
+    trapezoidAverage (fun x : ℝ => x ^ 3) 0 (-2) (-1) = -9 / 2 ∧
+      trapezoidAverage (fun x : ℝ => x ^ 3) 0 (-1) 0 = -1 / 2 ∧
+      trapezoidAverage (fun x : ℝ => x ^ 3) 0 0 1 = 1 / 2 := by
+  norm_num [trapezoidAverage, rectangles]
+
+/-- Independently compute the estimate and the integral for the worked example. -/
+theorem cubic_split_values :
+    trapezoidAverage (fun x : ℝ => x ^ 3) 1 (-2) 0 +
+        trapezoidAverage (fun x : ℝ => x ^ 3) 0 0 1 = -9 / 2 ∧
+      (∫ x in (-2 : ℝ)..1, x ^ 3) = -15 / 4 ∧
+      trapezoidAverage (fun x : ℝ => x ^ 3) 1 (-2) 0 +
+        trapezoidAverage (fun x : ℝ => x ^ 3) 0 0 1 - (∫ x in (-2 : ℝ)..1, x ^ 3) =
+        -3 / 4 := by
+  have hs : trapezoidAverage (fun x : ℝ => x ^ 3) 1 (-2) 0 +
+      trapezoidAverage (fun x : ℝ => x ^ 3) 0 0 1 = -9 / 2 := by
+    norm_num [trapezoidAverage, rectangles]
+  have hi : (∫ x in (-2 : ℝ)..1, x ^ 3) = -15 / 4 := by
+    rw [intervalIntegral.integral_pow]
+    norm_num
+  exact ⟨hs, hi, by rw [hs, hi]; norm_num⟩
+
+/-- The integral interval, its center, and the certified radius in the example. -/
+theorem cubic_split_enclosure :
+    (-5 : ℝ) ≤ (∫ x in (-2 : ℝ)..1, x ^ 3) ∧
+      (∫ x in (-2 : ℝ)..1, x ^ 3) ≤ -5 / 2 ∧
+      |(-15 / 4 : ℝ) - (∫ x in (-2 : ℝ)..1, x ^ 3)| ≤ 5 / 4 := by
+  have cb := cubic_split_certificate 1 0
+  rw [cubic_split_values.1] at cb
+  have hb := cb.integral_bounds
+  have hc := cb.centered
+  norm_num [curvatureScale] at hb hc
+  exact ⟨hb.1, hb.2, hc⟩
+
+/-- A zero-width panel contributes neither sampled area, integral nor cubic weight. -/
+theorem zero_width_panel (f : ℝ → ℝ) (a : ℝ) :
+    trapezoidAverage f 0 a a = 0 ∧ (∫ x in a..a, f x) = 0 ∧
+      ∀ n : ℕ, curvatureScale n a a = 0 := by
+  refine ⟨?_, intervalIntegral.integral_same, ?_⟩
+  · simp [trapezoidAverage, rectangles]
+  · intro n
+    simp [curvatureScale]
+
+/-- Oddness does not force cancellation on an asymmetric mesh. -/
+theorem cubic_asymmetric_mesh :
+    trapezoidAverage (fun x : ℝ => x ^ 3) 0 (-1) 0 +
+        trapezoidAverage (fun x : ℝ => x ^ 3) 1 0 1 = -3 / 16 ∧
+      (∫ x in (-1 : ℝ)..1, x ^ 3) = 0 := by
+  constructor
+  · norm_num [trapezoidAverage, rectangles]
+  · rw [intervalIntegral.integral_pow]
+    norm_num
+
+/-- A common curvature range gives a strictly wider interval on the same mesh. -/
+theorem cubic_coarse_budget :
+    (-12 : ℝ) * (curvatureScale 1 (-2) 0 + curvatureScale 0 0 1) = -3 ∧
+      6 * (curvatureScale 1 (-2) 0 + curvatureScale 0 0 1) = (3 / 2 : ℝ) ∧
+      (-3 : ℝ) < -2 ∧ (1 / 2 : ℝ) < 3 / 2 := by
+  norm_num [curvatureScale]
+
+/-- One extra bisection on the wider block reduces the certified radius more. -/
+theorem cubic_refinement_radii :
+    (6 * curvatureScale 0 0 1 - (-12) * curvatureScale 2 (-2) 0) / 2 =
+        (1 / 2 : ℝ) ∧
+      (6 * curvatureScale 1 0 1 - (-12) * curvatureScale 1 (-2) 0) / 2 = 17 / 16 ∧
+      (1 / 2 : ℝ) < 17 / 16 := by
+  norm_num [curvatureScale]
+
+#print axioms curvatureScale
+#print axioms SignedCertificate
+#print axioms dyadic_certificate
+#print axioms SignedCertificate.append
+#print axioms SignedCertificate.integral_bounds
+#print axioms SignedCertificate.centered
+#print axioms SignedCertificate.widen
+#print axioms cubic_derivatives
+#print axioms cubic_split_certificate
+#print axioms cubic_panel_values
+#print axioms cubic_split_values
+#print axioms cubic_split_enclosure
+#print axioms zero_width_panel
+#print axioms cubic_asymmetric_mesh
+#print axioms cubic_coarse_budget
+#print axioms cubic_refinement_radii
+
 end MathBooks.N1.Quadrature

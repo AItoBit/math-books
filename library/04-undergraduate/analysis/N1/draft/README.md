@@ -2,7 +2,7 @@
 
 **Status.** Draft on [PR #315](https://github.com/AItoBit/math-books/pull/315), branch `books/n1-calculus`. Year 1, Semester 1. The undergraduate catalogue assigns 550 pages. The supplied reading contains 607 PDF pages; the existing companion PDF contains 17 pages by its page tree. This draft increment has no rendered page count.
 
-**Latest block.** Read [Which side of the integral is the trapezoid on?](chapters/quadrature-signed.md) after the endpoint quadrature lessons. The [signed curvature checkpoint](#signed-curvature-checkpoint) records the source, evidence and resume point.
+**Latest block.** Read [Integrating across a change of curvature](chapters/quadrature-composite.md) after the signed curvature lesson. The [local curvature checkpoint](#local-curvature-checkpoint) records the source, evidence and resume point.
 
 ## Source and edition audit
 
@@ -326,3 +326,55 @@ Use Lean v4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The sec
 The review is an author self-review. Final scoring and external review are pending.
 
 **Resume.** Recover the executor and begin with the pending Newton proof replay, followed by the complete quadrature file. Then integrate the seven lessons and extracted listings into the existing Calculus companion. The next authoring obligation is a composite certificate that combines separate curvature bounds on subintervals where the curvature changes sign.
+
+
+## Local curvature checkpoint
+
+This draft builds on `f318117d6180d559ed07b178bb156cf517232feb`. Main was `f65c1695c9d7f0345ff92d0c96e936d5f1f409ff` at the comparison. The starting draft was six commits ahead and eight behind main. The paths changed on main and the draft are disjoint. The F9 work remains on [its own branch and PR](https://github.com/AItoBit/math-books/pull/113). The [undergraduate catalogue](../../../../../curriculum/04-undergraduate/volumes.csv) confirms the 550-page N1 target and the 17 exclusions listed in the planning PDF. The sole existing N1 edition remains the 17-page companion merged in [#123](https://github.com/AItoBit/math-books/pull/123). The new material has no measured rendered page count.
+
+### Scope and lesson
+
+[Integrating across a change of curvature](chapters/quadrature-composite.md) addresses a gap in the existing N1 companion and its related Real Analysis reading. It proves that signed estimates with separate curvature ranges compose over adjacent blocks, derives the midpoint correction with a certified error radius, and compares local against global ranges on an identical mesh. The worked cubic checks the example directly by integration. Three exercises with two hints each cover a zero-width block, failure of odd cancellation on a nonsymmetric mesh, and comparison of two refinements.
+
+This block depends on interval integrability and additivity, the signed dyadic theorem, then block composition and centering. The editable [sample diagram](figures/quadrature-split.svg) shows the curvature regions and quadrature nodes. Allocate 2 pages for definitions and prerequisites, 3 for the composition and centering proofs with listings, 3 for the cubic and diagram, and 3 for exercises, solutions and corresponding listings within the 82-page numerical-methods budget. These allocations are provisional until the editions render.
+
+### Verification and reproducibility
+
+The [local curvature registry](quadrature-composite.tsv) maps 19 mathematical obligations to 16 new declarations and axiom queries in the existing [canonical quadrature file](proofs/DyadicQuadrature.lean). The draft has 92 inventoried obligations and 91 distinct Lean declarations. Confirmed kernel coverage is 0 of 92 for this draft. Full-volume coverage remains undetermined. Source checks matched the 19 identifiers to the prose, the 16 declaration and query names to the registry, and exercise anchors to reciprocal solution links. The existing published companion's prior checking is separate.
+
+The [exact rational check](checks/quadrature.mjs) passed 7,425 composite cases for five affine or polynomial rates on adjacent blocks of independently chosen depth, including degenerate blocks and sign changes in curvature. It computed the integral from a polynomial primitive and checked the signed and centered inequalities and the nesting relative to a single curvature range. The worked cubic split, odd cubic on an asymmetric mesh, and two refinement choices passed. The same execution also passed the previous 1,176 endpoint cases, 546 weighted identities, 2,730 signed enclosures and the earlier worked checks.
+
+Reproduce in this order on the pinned checkout and save a separate log at each stage:
+
+~~~sh
+node library/04-undergraduate/analysis/N1/draft/checks/quadrature.mjs
+lake env lean library/04-undergraduate/analysis/N1/draft/proofs/NewtonSquareRoot.lean
+lake env lean library/04-undergraduate/analysis/N1/draft/proofs/DyadicQuadrature.lean
+lake build
+python tools/book_folders.py --check
+python tools/test_curriculum.py
+python3 tools/build.py
+~~~
+
+The executor failed before a shell was available. The branch's draft workflow [skipped at the parent](https://github.com/AItoBit/math-books/actions/runs/53282672372). The [Books and Pages run on main](https://github.com/AItoBit/math-books/actions/runs/53280789921) succeeded for both jobs. Direct retrieval of the live reader and companion failed in this execution. Lean stays pinned at v4.36.0 and Mathlib at `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The pinned signatures of adjacent-interval integrability, integral additivity, the integral of a power, and the derivative of a power were inspected. The focused compilations, actual axiom logs, clean project checks and new formats are still open.
+
+### Review record
+
+| Pass | Evidence or open requirement |
+| --- | --- |
+| 1. Mathematics | Checked sign orientation, shared-endpoint additivity, translation to the center, and interval nesting against exact arithmetic. |
+| 2. Logical architecture | Ordered the curvature factor, certificate, construction, composition, and recovery of the integral. |
+| 3. Pedagogy | Held the samples fixed when comparing local and global bounds. Distinguished a depth budget from a panel-count budget. |
+| 4. Proof quality | Both bounds are added separately. The signed certificate retains the integrability premise used by interval additivity. |
+| 5. Exercises | Checked three different tasks, with difficulty, two hints, and reciprocal solution links. |
+| 6. Solutions | Recomputed the cubic by integration and arithmetic, and computed both radii from the corresponding signed bounds. |
+| 7. Lean | Checked the registry and pinned library source. Kernel, transitive axiom and elaborated correspondence reviews are pending. |
+| 8. Counterexamples and boundary cases | Checked zero widths, a sign change in curvature, and an odd cubic on a mesh without reflection symmetry. |
+| 9. Editorial quality | Reviewed the sign convention and extended the previous chapter's notation and ordering. |
+| 10. Visual quality | Checked diagram coordinates, labels and description in source. Rendered review remains pending. |
+| 11. Bibliography | Checked the pinned Mathlib source and the catalogue's Real Analysis link. Full reference audit is pending. |
+| 12. Publication | Full builds, listing extraction, exact pagination, PDF inspection, EPUBCheck, listing parity and live links remain pending. |
+
+These are author self-reviews. External review and final editorial scoring are open.
+
+**Resume.** Begin with the pending pinned Lean replay of NewtonSquareRoot, then replay DyadicQuadrature with the local curvature results. Fix elaboration issues and save the actual axiom logs. Next integrate the eight lessons and complete extracted listings into the existing companion and run the project and format checks. The next unwritten numerical-methods section is a tolerance-based refinement rule that compares the reduction in certified radius against the number of new panels.

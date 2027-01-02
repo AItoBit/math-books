@@ -144,3 +144,77 @@ for (const [depth, expectedError] of [[0, q(4n, 3n)], [1, q(1n, 3n)]]) {
 
 console.log("Passed " + panelIdentities + " weighted panel identities, " +
   signedEnclosures + " signed enclosures and both symmetric-square computations.");
+
+// Attach independently computed certificates for adjacent cubic blocks.
+const cubics = [
+  [1n, -2n, 0n, 0n],
+  [0n, -1n, 1n, 0n],
+  [0n, 0n, 0n, 1n],
+  [1n, 0n, -2n, -1n],
+  [-2n, 1n, 3n, 2n],
+];
+const min = (a, b) => le(a, b) ? a : b;
+const max = (a, b) => le(a, b) ? b : a;
+const average = (a, b) => mul(q(1n, 2n), add(a, b));
+
+function curvatureBlock(coefficients, curvature, a, b, depth) {
+  const width = sub(b, a);
+  const scale = mul(mul(width, mul(width, width)), q(1n, 12n * 4n ** BigInt(depth)));
+  const [leftSum, rightSum] = sums(a, b, x => evaluate(coefficients, x), depth);
+  const start = evaluate(curvature, a);
+  const end = evaluate(curvature, b);
+  return { scale, estimate: average(leftSum, rightSum), low: min(start, end), high: max(start, end) };
+}
+
+function checkSplit(raw, a, b, c, leftDepth, rightDepth) {
+  const polynomial = raw.map(coefficient => q(coefficient));
+  const curvature = [q(2n * raw[2]), q(6n * raw[3])];
+  const left = curvatureBlock(polynomial, curvature, a, b, leftDepth);
+  const right = curvatureBlock(polynomial, curvature, b, c, rightDepth);
+  const estimate = add(left.estimate, right.estimate);
+  const lower = add(mul(left.low, left.scale), mul(right.low, right.scale));
+  const upper = add(mul(left.high, left.scale), mul(right.high, right.scale));
+  const integral = polynomialIntegral(polynomial, a, c);
+  const corrected = sub(estimate, average(lower, upper));
+  const radius = average(sub(upper, lower), q(0n));
+  const combinedScale = add(left.scale, right.scale);
+  const globalLower = mul(min(left.low, right.low), combinedScale);
+  const globalUpper = mul(max(left.high, right.high), combinedScale);
+  check(le(lower, sub(estimate, integral)) && le(sub(estimate, integral), upper),
+    "local certificate composition");
+  check(le(abs(sub(corrected, integral)), radius), "centered certificate");
+  check(le(globalLower, lower) && le(upper, globalUpper), "global range contains local range");
+  return { estimate, lower, upper, integral, corrected, radius, globalLower, globalUpper };
+}
+
+let splitCases = 0;
+for (let i = -4n; i <= 4n; i++) {
+  for (let j = i; j <= 4n; j++) {
+    for (let k = j; k <= 4n; k++) {
+      for (const cubic of cubics) {
+        for (let leftDepth = 0; leftDepth <= 2; leftDepth++) {
+          for (let rightDepth = 0; rightDepth <= 2; rightDepth++) {
+            checkSplit(cubic, q(i, 2n), q(j, 2n), q(k, 2n), leftDepth, rightDepth);
+            splitCases++;
+          }
+        }
+      }
+    }
+  }
+}
+
+const splitCubic = [0n, 0n, 0n, 1n];
+const splitExample = checkSplit(splitCubic, q(-2n), q(0n), q(1n), 1, 0);
+check(eq(splitExample.estimate, q(-9n, 2n)) && eq(splitExample.integral, q(-15n, 4n)) &&
+  eq(splitExample.lower, q(-2n)) && eq(splitExample.upper, q(1n, 2n)) &&
+  eq(splitExample.corrected, q(-15n, 4n)) && eq(splitExample.radius, q(5n, 4n)) &&
+  eq(splitExample.globalLower, q(-3n)) && eq(splitExample.globalUpper, q(3n, 2n)),
+"worked cubic split example");
+const asymmetricOdd = checkSplit(splitCubic, q(-1n), q(0n), q(1n), 0, 1);
+check(eq(asymmetricOdd.estimate, q(-3n, 16n)) && eq(asymmetricOdd.integral, q(0n)),
+"odd cubic asymmetric mesh");
+const refineLeft = checkSplit(splitCubic, q(-2n), q(0n), q(1n), 2, 0);
+const refineRight = checkSplit(splitCubic, q(-2n), q(0n), q(1n), 1, 1);
+check(eq(refineLeft.radius, q(1n, 2n)) && eq(refineRight.radius, q(17n, 16n)),
+"refinement comparison");
+console.log("Passed " + splitCases + " composite certificates and three worked comparisons.");

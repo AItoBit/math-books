@@ -1,4 +1,4 @@
-name: Review the Forcing inductive power editions
+name: Inspect the rendered Forcing power edition
 
 on:
   push:
@@ -12,136 +12,27 @@ permissions:
   contents: read
 
 concurrency:
-  group: forcing-draft-${{ github.ref }}
+  group: forcing-visual-review-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
-  checkpoint:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Confirm the preceding integrated site verification
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for run in 53261992063 53268167350; do
-            conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)
-            echo "Preceding run $run: $conclusion"
-            test "$conclusion" = success
-          done
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-      - name: Confirm the exact previously audited manuscript and proof sources
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          echo '3dc782600602af8d906881ce0c0d6326057bf8c8b2358d37d71f66bf7b802ab0  MathBooks/Forcing.lean' | sha256sum --check
-          manifest="$RUNNER_TEMP/forcing-audit-tree.json"
-          gh api "repos/$GITHUB_REPOSITORY/git/trees/dbe5788d018c6eef9de377d0d5b6ed8dea6da711?recursive=1" > "$manifest"
-          base=library/05-graduate/foundations/F9/draft/chapters
-          for name in InfiniteRelativePower.lean OrdinalPower.lean BoundedRelativePower.lean ApproximatingRelativePower.lean infinite-relative-power.tsv ordinal-power.tsv bounded-relative-power.tsv approximating-relative-power.tsv; do
-            path="$base/$name"
-            expected=$(jq -er --arg path "$path" '.tree[] | select(.path == $path) | .sha' "$manifest")
-            test "$(git hash-object "$path")" = "$expected"
-          done
-      - uses: leanprover/lean-action@v1
-        with:
-          build: false
-          test: false
-      - name: Build Forcing with the repository toolchain
-        run: |
-          lean --version
-          lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic Mathlib.Data.Set.Finite.Lemmas Mathlib.Data.Set.Countable
-          lake build MathBooks.Forcing
-      - name: Install pinned tools for the review editions
-        run: |
-          cd "$RUNNER_TEMP"
-          curl --retry 2 -fLSs 'https://github.com/jgm/pandoc/releases/download/3.8.3/pandoc-3.8.3-linux-amd64.tar.gz' -o pandoc.tar.gz
-          echo 'c224fab89f827d3623380ecb7c1078c163c769c849a14ac27e8d3bfbb914c9b4  pandoc.tar.gz' | sha256sum --check
-          tar -xzf pandoc.tar.gz
-          echo "$RUNNER_TEMP/pandoc-3.8.3/bin" >> "$GITHUB_PATH"
-          curl --retry 2 -fLSs 'https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz' -o tectonic.tar.gz
-          echo '8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7  tectonic.tar.gz' | sha256sum --check
-          mkdir -p f9-tools
-          tar -xzf tectonic.tar.gz -C f9-tools
-          echo "$RUNNER_TEMP/f9-tools" >> "$GITHUB_PATH"
-          curl --retry 2 -fLSs 'https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip' -o epubcheck.zip
-          echo '33350c61038e71dfb3d45a76aed04bf5481e6d5500cb780f6e98db8bbd15a28c  epubcheck.zip' | sha256sum --check
-          unzip -q epubcheck.zip
-          python3 -m venv "$RUNNER_TEMP/f9-python"
-          "$RUNNER_TEMP/f9-python/bin/pip" install 'pypdf==6.5.0' 'PyMuPDF==1.26.7'
-      - name: Compile the combined module and render the review editions
-        run: |
-          D=library/05-graduate/foundations/F9/draft
-          PYTHON="$RUNNER_TEMP/f9-python/bin/python"
-          "$PYTHON" "$D/chapters/preview_inductive_power.py"
-          "$PYTHON" "$D/print/build.py"
-          "$PYTHON" "$D/print/build.py" --check
-          "$PYTHON" -c 'import json; a = json.load(open("curriculum/05-graduate/F9-forcing/audit.json")); assert a["pages"] == a["target"], (a["pages"], a["target"])'
-          java -jar "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" --failonwarnings curriculum/05-graduate/F9-forcing/Forcing.epub
-      - name: Store the review editions
-        uses: actions/upload-artifact@v4
-        with:
-          name: forcing-review-editions
-          path: |
-            MathBooks/Forcing.lean
-            curriculum/05-graduate/F9-forcing/Forcing.pdf
-            curriculum/05-graduate/F9-forcing/Forcing.tex
-            curriculum/05-graduate/F9-forcing/Forcing.epub
-            curriculum/05-graduate/F9-forcing/index.html
-            curriculum/05-graduate/F9-forcing/audit.json
-            library/05-graduate/foundations/F9/draft/obligations.tsv
-            library/05-graduate/foundations/F9/draft/proofs/Audit.lean
-            library/05-graduate/foundations/F9/draft/print/build.py
-          if-no-files-found: error
-      - name: Generate the native Verso review site
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          config = Path("literate.toml")
-          original = config.read_text(encoding="utf-8")
-          start = original.split("[order_children]", 1)[0].rstrip()
-          config.write_text(
-              start + '\n\n[order_children]\n"MathBooks" = ["MathBooks.Forcing"]\n'
-              + '\n[modules."MathBooks.Forcing"]\ntitle = "Forcing"\n',
-              encoding="utf-8",
-          )
-          Path("MathBooks.lean").write_text(
-              "import MathBooks.Forcing\n\n/-!\n# Forcing review edition\n-/\n",
-              encoding="utf-8",
-          )
-          PY
-          lake build :literateHtml
-          python3 - <<'PY'
-          from pathlib import Path
-          import sys
-          sys.path.insert(0, "tools")
-          from graduate import verify_listings
-          edition = Path("curriculum/05-graduate/F9-forcing")
-          html = Path(".lake/build/literate-html/MathBooks/Forcing/index.html")
-          source = Path("MathBooks/Forcing.lean")
-          verify_listings(source.read_text(encoding="utf-8"),
-                          html.read_text(encoding="utf-8"), edition, "Forcing")
-          print("The native Verso listings match the compiled source, reader and EPUB.")
-          PY
-      - name: Store the native Verso review site
-        uses: actions/upload-artifact@v4
-        with:
-          name: forcing-verso-review
-          path: .lake/build/literate-html/
-          if-no-files-found: error
   review-files:
-    needs: checkpoint
     runs-on: ubuntu-latest
     permissions:
       actions: read
       contents: write
     steps:
+      - name: Confirm the validated pagination and EPUB checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/164963072973" --jq '.steps[] | select(.name == "Compile the combined module and render the review editions") | .conclusion')
+          test "$conclusion" = success
       - name: Download the immutable review artifact
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: ${{ github.run_id }}
+          run-id: 53268211941
           name: forcing-review-editions
           path: review
       - name: Verify the artifact and render changed pages

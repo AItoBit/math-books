@@ -162,10 +162,10 @@ pdf,kind,number,status,declarations
 85,Exercise,3.8,partial,gram_energy gram_zero gram_spaces rank_chain
 85,Exercise,3.9,solution,ex39_fibre ex39_projection ex39_only
 85,Exercise,3.10,pending,
-85,Exercise,3.11,partial,ex311_weighted ex311_optimum
+85,Exercise,3.11,solution,weighted_unit weighted_normal weighted_gap weighted_strict ex311_weighted ex311_optimum
 86,Exercise,3.12,partial,ex312_energy ex312_target ex312_unique
-86,Exercise,3.13,pending,
-86,Exercise,3.14,pending,
+86,Exercise,3.13,solution,delayed_inputs tap_injection noiseless_fit tap_residual tap_gap
+86,Exercise,3.14,partial,sample_cost distinct_times too_few_times sample_residual sample_gap
 86,Exercise,3.15,pending,
 87,Definition,4.1,pending,
 88,Example,4.1,pending,

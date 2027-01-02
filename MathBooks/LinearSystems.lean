@@ -42,6 +42,7 @@ import Mathlib.LinearAlgebra.Isomorphisms
 import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
@@ -1168,9 +1169,11 @@ one of the two bounds required for equivalence of norms.
 -/
 
 theorem signalDecay :
-    Tendsto (fun k : ℕ => signalL2 (signalSpike k)) atTop (𝓝 0) := by
-  have h : Tendsto (fun k : ℕ => Real.sqrt ((1/(k : ℝ))/3)) atTop (𝓝 0) := by
-    simpa using ((tendsto_one_div_atTop_nhds_zero_nat (𝕜 := ℝ)).div_const (3 : ℝ)).sqrt
+    Tendsto (fun k : ℕ => signalL2 (signalSpike k)) atTop (nhds 0) := by
+  have h : Tendsto (fun k : ℕ => Real.sqrt ((1/(k : ℝ))/3)) atTop (nhds 0) := by
+    have q : Tendsto (fun k : ℕ => 1 / (k : ℝ)) atTop (nhds 0) :=
+      tendsto_one_div_atTop_nhds_zero_nat
+    simpa using (q.div_const (3 : ℝ)).sqrt
   apply h.congr'
   exact (eventually_ge_atTop (1 : ℕ)).mono fun k hk => (signalL2_value k hk).symm
 
@@ -2894,7 +2897,7 @@ theorem unit_coordinates (e : Vec n ≃ₗ[ℝ] Vec n) :
     rw [Matrix.toLin'_mul, Matrix.toLin'_toMatrix', Matrix.toLin'_toMatrix',
       Matrix.toLin'_one]
     exact LinearMap.ext e.apply_symm_apply
-  exact Matrix.isUnit_iff_isUnit_det.mpr (Matrix.isUnit_det_of_right_inverse h)
+  exact (Matrix.isUnit_iff_isUnit_det _).mpr (Matrix.isUnit_det_of_right_inverse h)
 
 /-!
 ## Comparing two sets of sensors
@@ -3396,6 +3399,242 @@ theorem ex312_unique (a b c : ℝ) (hp : 2*a+b = 1) (hv : a+b+c = 0)
   constructor <;> linarith
 
 end AItoBit.Systems.LeastSquares
+
+/-!
+## A metric changes which residual is invisible
+
+Exercise 3.11 on page 69. A symmetric positive definite weight changes
+the normal equation. A residual is now acceptable precisely when its
+weighted version is invisible to every column of the design. To prove
+that the solution is unique, compare the cost at a candidate with the
+cost at a competitor. The linear term vanishes by that equation. What
+remains is the positive cost of the change in predicted output.
+
+We first record that a positive quadratic form has a trivial nullspace.
+This lets the calculation use the genuine inverse even in a library
+where inversion is a total function.
+-/
+
+namespace AItoBit.Systems.Weighted
+open Matrix
+open scoped Matrix
+noncomputable section
+
+abbrev V (n : ℕ) := Fin n → ℝ
+abbrev Arr (m n : ℕ) := Matrix (Fin m) (Fin n) ℝ
+variable {m n : ℕ}
+
+def positive (W : Arr m m) := ∀ z : V m, z ≠ 0 → 0 < dotProduct z (W.mulVec z)
+def objective (A : Arr m n) (W : Arr m m) (y : V m) (x : V n) :=
+  dotProduct (y - A.mulVec x) (W.mulVec (y - A.mulVec x))
+def answer (A : Arr m n) (W : Arr m m) (y : V m) :=
+  ((Aᵀ * W * A)⁻¹).mulVec (Aᵀ.mulVec (W.mulVec y))
+
+theorem weighted_unit (A : Arr m n) (W : Arr m m)
+    (ha : Function.Injective A.mulVec) (hw : positive W) :
+    IsUnit (Aᵀ * W * A) := by
+  apply Matrix.mulVec_injective_iff_isUnit.mp
+  intro x y he
+  by_contra hn
+  have hnz : A.mulVec (x-y) ≠ 0 := by
+    intro hz
+    exact hn (sub_eq_zero.mp (ha (hz.trans (Matrix.mulVec_zero A).symm)))
+  have hz : (Aᵀ * W * A).mulVec (x-y) = 0 := by rw [Matrix.mulVec_sub, he, sub_self]
+  have h := congrArg (dotProduct (x-y)) hz
+  rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, Matrix.dotProduct_transpose_mulVec,
+    dotProduct_zero, dotProduct_comm] at h
+  exact (hw _ hnz).ne' h
+
+theorem weighted_normal (A : Arr m n) (W : Arr m m) (y : V m)
+    (ha : Function.Injective A.mulVec) (hw : positive W) :
+    Aᵀ.mulVec (W.mulVec (y - A.mulVec (answer A W y))) = 0 := by
+  have h := (Matrix.isUnit_iff_isUnit_det _).mp (weighted_unit A W ha hw)
+  rw [Matrix.mulVec_sub, Matrix.mulVec_sub, Matrix.mulVec_mulVec,
+    Matrix.mulVec_mulVec, answer, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ h,
+    Matrix.one_mulVec, sub_self]
+
+theorem weighted_gap (A : Arr m n) (W : Arr m m) (y : V m) (u x : V n)
+    (hs : Wᵀ = W) (hu : Aᵀ.mulVec (W.mulVec (y - A.mulVec u)) = 0) :
+    objective A W y x = objective A W y u +
+      dotProduct (A.mulVec (u-x)) (W.mulVec (A.mulVec (u-x))) := by
+  let r := y - A.mulVec u
+  let d := A.mulVec (u-x)
+  have he : y - A.mulVec x = r + d := by
+    unfold r d
+    rw [Matrix.mulVec_sub]
+    abel
+  have h1 : dotProduct (W.mulVec r) d = 0 := by
+    unfold d
+    rw [← Matrix.dotProduct_transpose_mulVec]
+    change dotProduct (u-x) (Aᵀ.mulVec (W.mulVec (y - A.mulVec u))) = 0
+    rw [hu, dotProduct_zero]
+  have h2 : dotProduct r (W.mulVec d) = 0 := by
+    have e := Matrix.dotProduct_transpose_mulVec W r d
+    rw [hs, dotProduct_comm d, h1] at e
+    exact e
+  unfold objective
+  rw [he, Matrix.mulVec_add, add_dotProduct, dotProduct_add, dotProduct_add,
+    h2, dotProduct_comm d (W.mulVec r), h1, add_zero, zero_add]
+
+theorem weighted_strict (A : Arr m n) (W : Arr m m) (y : V m)
+    (ha : Function.Injective A.mulVec) (hs : Wᵀ = W) (hw : positive W)
+    (x : V n) (hx : x ≠ answer A W y) :
+    objective A W y (answer A W y) < objective A W y x := by
+  rw [weighted_gap A W y _ x hs (weighted_normal A W y ha hw)]
+  apply lt_add_of_pos_right
+  apply hw
+  intro hz
+  exact hx (sub_eq_zero.mp (ha (hz.trans (Matrix.mulVec_zero A).symm))).symm
+
+end
+end AItoBit.Systems.Weighted
+
+/-!
+## Recovering three taps from five readings
+
+Exercise 3.13, page 70. Zero input before the first sample makes the
+design matrix lower triangular in its first three rows. Its columns
+are the original input, a delay by one, and a delay by two. The first
+two observations reveal two coefficients. Subtract the first reading
+from the third to recover the last coefficient in the noise-free case.
+
+With noise, all five rows matter. The normal matrix has diagonal
+entries three, three and two. Every off-diagonal entry is one.
+In units of one hundred and twentieths, the changes in the three
+coefficients are thirteen, minus five and minus ten. The estimate
+below is certified by an exact expression for its excess cost at
+every competing triple.
+-/
+
+namespace AItoBit.Systems.Sampling
+open Matrix
+open scoped Matrix
+noncomputable section
+
+abbrev V (n : ℕ) := Fin n → ℝ
+abbrev ArrayMap (m n : ℕ) := Matrix (Fin m) (Fin n) ℝ
+
+def taps : ArrayMap 5 3 := !![1,0,0; 0,1,0; 1,0,1; 1,1,0; 0,1,1]
+def trial : V 5 := ![1,0,1,1,0]
+def truth : V 3 := ![1,2,-1]
+def measured : V 5 := ![11/10,19/10,0,31/10,9/10]
+def estimate : V 3 := ![133/120,235/120,-130/120]
+def leftover : V 5 := ![-1/120,-7/120,-3/120,4/120,3/120]
+
+theorem delayed_inputs (i : Fin 5) (j : Fin 3) :
+    taps i j = if h : j.val ≤ i.val then trial ⟨i.val-j.val, by omega⟩ else 0 := by
+  fin_cases i <;> fin_cases j <;> norm_num [taps, trial]
+
+theorem tap_injection : Function.Injective taps.mulVec := by
+  intro x y he
+  have h (i : Fin 5) := congrFun he i
+  have a := h 0
+  have b := h 1
+  have c := h 2
+  norm_num [taps, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] at a b c
+  funext i
+  fin_cases i <;> norm_num <;> linarith
+
+theorem noiseless_fit :
+    taps.mulVec truth = ![1,2,0,3,1] ∧
+    ∀ x, taps.mulVec x = ![1,2,0,3,1] → x = truth := by
+  have h : taps.mulVec truth = ![1,2,0,3,1] := by
+    funext i
+    fin_cases i <;> norm_num [truth, taps, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+  exact ⟨h, fun _ e => tap_injection (e.trans h.symm)⟩
+
+theorem tap_residual :
+    measured - taps.mulVec estimate = leftover ∧ tapsᵀ.mulVec leftover = 0 ∧
+    estimate - truth = ![13/120,-5/120,-10/120] := by
+  refine ⟨?_, ?_, ?_⟩ <;> funext i <;> fin_cases i <;>
+    norm_num [taps, measured, truth, estimate, leftover, Matrix.mulVec,
+      dotProduct, Fin.sum_univ_succ]
+
+theorem tap_gap (x : V 3) :
+    Cost.energy (measured - taps.mulVec x) =
+      7 / 1200 + Cost.energy (taps.mulVec (x - estimate)) := by
+  norm_num [Cost.energy, measured, taps, estimate, Matrix.mulVec, dotProduct,
+    Fin.sum_univ_succ]
+  <;> ring
+
+/-!
+## Distinguishing polynomials from samples
+
+Exercise 3.14 on page 70. Column j records the jth power of the
+observation time. Multiplying the design by the coefficient vector
+evaluates a polynomial at every time. The objective is the sum of
+squared differences between those evaluations and the readings.
+
+Select the first p plus one samples. Distinct times make this square
+Vandermonde matrix invertible. Additional samples preserve injectivity.
+With at most p samples the kernel contains a nonzero vector, so adding
+that vector leaves every prediction unchanged.
+
+The five-point example has normal matrix with rows (5,0,10), (0,10,0)
+and (10,0,34). The right side is (16,2,48). The odd term is immediately
+one fifth. Solving the remaining two equations gives the constant and
+quadratic terms. The residual is orthogonal to every sampled monomial.
+-/
+
+variable {m p : ℕ}
+
+def design (p : ℕ) (t : V m) : ArrayMap m (p+1) :=
+  Matrix.of fun i j => t i ^ j.val
+
+theorem sample_cost (t y : V m) (x : V (p+1)) :
+    Cost.energy (y - (design p t).mulVec x) =
+      ∑ i, (y i - ∑ j, t i ^ j.val * x j) ^ 2 := by
+  rfl
+
+theorem distinct_times (t : V m) (ht : Function.Injective t) (h : p+1 ≤ m) :
+    Function.Injective (design p t).mulVec := by
+  let u := fun j : Fin (p+1) => t (Fin.castLE h j)
+  have hu : Function.Injective u := by
+    intro i j e
+    exact Fin.ext (congrArg Fin.val (ht e))
+  have hd := Matrix.det_vandermonde_ne_zero_iff.mpr hu
+  have hi := Matrix.mulVec_injective_iff_isUnit.mpr
+    ((Matrix.vandermonde u).isUnit_iff_isUnit_det.mpr (isUnit_iff_ne_zero.mpr hd))
+  intro x y e
+  apply hi
+  funext i
+  exact congrFun e (Fin.castLE h i)
+
+theorem too_few_times (t : V m) (h : m ≤ p) :
+    ∃ z : V (p+1), z ≠ 0 ∧ ∀ x : V (p+1), (design p t).mulVec (x + z) =
+      (design p t).mulVec x := by
+  obtain ⟨z, hz, hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot
+    (Maps.too_many_inputs (design p t).mulVecLin (by simp [V]; omega)).1
+  refine ⟨z, hn, fun x => ?_⟩
+  have he : (design p t).mulVec z = 0 := LinearMap.mem_ker.mp hz
+  rw [Matrix.mulVec_add, he, add_zero]
+
+def times : V 5 := ![-2,-1,0,1,2]
+def values : V 5 := ![5,2,1,2,6]
+def fitted : V 3 := ![32/35,1/5,8/7]
+def errors : V 5 := ![-3/35,5/35,3/35,-9/35,4/35]
+
+theorem sample_residual :
+    values - (design 2 times).mulVec fitted = errors ∧
+    (design 2 times)ᵀ.mulVec errors = 0 ∧ Cost.energy errors = 4/35 := by
+  refine ⟨?_, ?_, ?_⟩
+  · funext i
+    fin_cases i <;> norm_num [design, times, values, fitted, errors,
+      Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+  · funext i
+    fin_cases i <;> norm_num [design, times, errors, Matrix.mulVec,
+      dotProduct, Fin.sum_univ_succ]
+  · norm_num [Cost.energy, errors, Fin.sum_univ_succ]
+
+theorem sample_gap (x : V 3) :
+    Cost.energy (values - (design 2 times).mulVec x) =
+      4/35 + Cost.energy ((design 2 times).mulVec (x - fitted)) := by
+  norm_num [Cost.energy, values, times, design, fitted, Matrix.mulVec, dotProduct,
+    Fin.sum_univ_succ]
+  <;> ring
+
+end
+end AItoBit.Systems.Sampling
 
 /-!
 ## 4. Finding a chain that can actually be lifted

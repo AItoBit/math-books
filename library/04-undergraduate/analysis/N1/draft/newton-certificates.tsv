@@ -21,3 +21,13 @@ N1-NC-06	counterexample	newton-relative-accuracy	absolute_width_relative_counter
 N1-NC-E1	exercise and zero-width solution	newton-relative-accuracy	zero_width_relative_error	N1-NC-04	pending	pending	author source review
 N1-NC-E2	exercise and scaling solution	newton-relative-accuracy	relative_budget_scale	N1-NC-04	pending	pending	author source review
 N1-NC-E3	exercise and two-step tolerance certificate	newton-relative-accuracy	seven_two_step_relative	N1-NC-04,N1-NE-E3	pending	pending	author source review
+N1-NS-01	lemma and inductive comparison	newton-stopping	dyadic_linear_budget	natural-number induction	pending	pending	author source review
+N1-NS-02	proposition	newton-stopping	iterates_width_at_budget	N1-NE-09,N1-NS-01	pending	pending	author source review
+N1-NS-03	theorem and Archimedean witness	newton-stopping	eventually_iterates_width	N1-NS-02; exists_nat_gt	pending	pending	author source review
+N1-NS-04	lemma and positivity consequence	newton-stopping	iterates_lower_ge_initial	N1-NE-01,N1-NE-05,N1-NE-07; positive division	pending	pending	author source review
+N1-NS-05	theorem and stopping condition	newton-stopping	eventually_newton_midpoint	N1-NS-03,N1-NS-04,N1-NE-08,N1-NE-11,N1-NC-05	pending	pending	author source review
+N1-NS-06	corollary and comparison	newton-stopping	width_quarters_of_narrow	N1-NC-02,N1-NE-02	pending	pending	author source review
+N1-NS-07	worked example and exact calculations	newton-stopping	two_one_step_both_certificates	N1-NT-E2,N1-NE-05,N1-NE-11,N1-NC-05	pending	pending	author source review
+N1-NS-E1	exercise and solution	newton-stopping	initial_exact_root_midpoint	N1-NE-E1	pending	pending	author source review
+N1-NS-E2	exercise and solution	newton-stopping	narrow_bracket_persists	N1-NS-06,N1-NE-02,N1-NE-05	pending	pending	author source review
+N1-NS-E3	exercise and solution including strict upper induction	newton-stopping	strict_upper_iterate,strictly_positive_iterate_width	N1-NT-08,N1-NE-08	pending	pending	author source review

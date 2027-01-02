@@ -1,3 +1,4 @@
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -310,7 +311,7 @@ theorem ten_next_width_direct :
     lower 10 (13 / 4) = 40 / 13 ∧ (13 / 4 : ℝ) - 40 / 13 = 9 / 52 := by
   norm_num [lower]
 
-theorem zero_width_relative_error (r : ℝ) (hr : 0 < r) :
+theorem zero_width_relative_error (r : ℝ) (_hr : 0 < r) :
     |(r + r) / 2 - r| / r = 0 := by
   have hm : (r + r) / 2 = r := by ring
   rw [hm, sub_self, abs_zero, zero_div]
@@ -336,6 +337,163 @@ theorem seven_two_step_relative (r : ℝ) (hr : 0 < r) (hs : r ^ 2 = 7) :
     _ ≤ ((127 / 48 - 336 / 127) / (2 * (336 / 127)) : ℝ) :=
       midpoint_relative_error _ r _ (by norm_num) h.2.1 h.2.2.1
     _ < _ := by norm_num
+
+
+/-- The factor 2⁻ⁿ is at most 1/(n+1), expressed without inversion. -/
+theorem dyadic_linear_budget (n : ℕ) :
+    (1 / 2 : ℝ) ^ n * ((n : ℝ) + 1) ≤ 1 := by
+  induction n with
+  | zero => norm_num
+  | succ n ih =>
+      have hn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
+      have hfactor : ((n : ℝ) + 1 + 1) / 2 ≤ (n : ℝ) + 1 := by
+        linarith only [hn]
+      rw [Nat.cast_succ, pow_succ]
+      calc
+        _ = (1 / 2 : ℝ) ^ n * (((n : ℝ) + 1 + 1) / 2) := by ring
+        _ ≤ (1 / 2 : ℝ) ^ n * ((n : ℝ) + 1) :=
+          mul_le_mul_of_nonneg_left hfactor (pow_nonneg (by norm_num) n)
+        _ ≤ 1 := ih
+
+/-- A sufficient step count using the initial width and the requested width. -/
+theorem iterates_width_at_budget (r u goal : ℝ) (hr : 0 < r) (hru : r ≤ u)
+    (hgoal : 0 ≤ goal) (n : ℕ)
+    (hbudget : u - lower (r ^ 2) u ≤ ((n : ℝ) + 1) * goal) :
+    iterates (r ^ 2) u n - lower (r ^ 2) (iterates (r ^ 2) u n) ≤ goal := by
+  calc
+    _ ≤ (1 / 2 : ℝ) ^ n * (u - lower (r ^ 2) u) := iterates_width r u hr hru n
+    _ ≤ (1 / 2 : ℝ) ^ n * (((n : ℝ) + 1) * goal) :=
+      mul_le_mul_of_nonneg_left hbudget (pow_nonneg (by norm_num) n)
+    _ = ((1 / 2 : ℝ) ^ n * ((n : ℝ) + 1)) * goal := by rw [mul_assoc]
+    _ ≤ 1 * goal := mul_le_mul_of_nonneg_right (dyadic_linear_budget n) hgoal
+    _ = goal := one_mul _
+
+/-- Every step at or beyond some finite index meets a positive width goal. -/
+theorem eventually_iterates_width (r u goal : ℝ) (hr : 0 < r) (hru : r ≤ u)
+    (hgoal : 0 < goal) :
+    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      iterates (r ^ 2) u n - lower (r ^ 2) (iterates (r ^ 2) u n) ≤ goal := by
+  obtain ⟨N, hN⟩ := exists_nat_gt ((u - lower (r ^ 2) u) / goal)
+  refine ⟨N, fun n hn => iterates_width_at_budget r u goal hr hru hgoal.le n ?_⟩
+  have hn' : (N : ℝ) ≤ (n : ℝ) := Nat.cast_le.mpr hn
+  apply (div_le_iff₀ hgoal).1
+  linarith only [hN, hn']
+
+/-- The initial lower endpoint remains a lower bound for all lower endpoints. -/
+theorem iterates_lower_ge_initial (r u : ℝ) (hr : 0 < r) (hru : r ≤ u) (n : ℕ) :
+    lower (r ^ 2) u ≤ lower (r ^ 2) (iterates (r ^ 2) u n) := by
+  induction n with
+  | zero => exact le_rfl
+  | succ n ih =>
+      let v := iterates (r ^ 2) u n
+      have hrv : r ≤ v := (iterates_enclose r u hr hru n).2
+      exact ih.trans (bracket_step r v hr hrv).1
+
+/-- A single finite index suffices for both midpoint certificates. -/
+theorem eventually_newton_midpoint (r u absolute relative : ℝ)
+    (hr : 0 < r) (hru : r ≤ u) (habs : 0 < absolute) (hrel : 0 < relative) :
+    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+      let v := iterates (r ^ 2) u n
+      let l := lower (r ^ 2) v
+      |(l + v) / 2 - r| ≤ absolute ∧ |(l + v) / 2 - r| / r ≤ relative := by
+  have hu := lt_of_lt_of_le hr hru
+  have hinit : 0 < lower (r ^ 2) u := div_pos (pow_pos hr 2) hu
+  have htwo : (0 : ℝ) < 2 := by norm_num
+  let goal := min (2 * absolute) (2 * lower (r ^ 2) u * relative)
+  have hgoal : 0 < goal := lt_min (mul_pos htwo habs) (mul_pos (mul_pos htwo hinit) hrel)
+  obtain ⟨N, hN⟩ := eventually_iterates_width r u goal hr hru hgoal
+  refine ⟨N, ?_⟩
+  intro n hn
+  dsimp only
+  let v := iterates (r ^ 2) u n
+  let l := lower (r ^ 2) v
+  have hold : lower (r ^ 2) u ≤ l := iterates_lower_ge_initial r u hr hru n
+  have hw : v - l ≤ goal := hN n hn
+  obtain ⟨hl, hv⟩ := iterates_enclose r u hr hru n
+  have ha : v - l ≤ 2 * absolute := hw.trans (min_le_left _ _)
+  have hbase : 2 * lower (r ^ 2) u * relative ≤ 2 * l * relative :=
+    mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hold htwo.le) hrel.le
+  have hb : v - l ≤ 2 * l * relative := (hw.trans (min_le_right _ _)).trans hbase
+  exact ⟨stop_with_midpoint l r v absolute hl hv ha,
+    stop_with_relative_midpoint l r v relative (hinit.trans_le hold) hl hv hb⟩
+
+/-- A narrow bracket gains a factor of at least four per update. -/
+theorem width_quarters_of_narrow (r u : ℝ) (hr : 0 < r) (hru : r ≤ u)
+    (hnarrow : u - lower (r ^ 2) u ≤ lower (r ^ 2) u) :
+    step (r ^ 2) u - lower (r ^ 2) (step (r ^ 2) u) ≤
+      (u - lower (r ^ 2) u) / 4 := by
+  let l := lower (r ^ 2) u
+  let w := u - l
+  have hl : 0 < l := div_pos (pow_pos hr 2) (hr.trans_le hru)
+  have hw : 0 ≤ w := sub_nonneg.mpr ((lower_le_root r u hr hru).trans hru)
+  have hfour : 0 < 4 * l := mul_pos (by norm_num) hl
+  have hsquare : w ^ 2 ≤ w * l := by
+    rw [pow_two]
+    exact mul_le_mul_of_nonneg_left hnarrow hw
+  calc
+    _ ≤ w ^ 2 / (4 * l) := enclosure_width_budget r u hr hru
+    _ ≤ w / 4 := (div_le_iff₀ hfour).2 (by nlinarith only [hsquare])
+
+theorem two_one_step_both_certificates (r : ℝ) (hr : 0 < r) (hs : r ^ 2 = 2) :
+    (3 / 2 : ℝ) - lower 2 (3 / 2) = 1 / 6 ∧
+    lower 2 (17 / 12) = 24 / 17 ∧
+    (17 / 12 : ℝ) - 24 / 17 = 1 / 204 ∧
+    (1 / 204 : ℝ) / 2 = 1 / 408 ∧
+    (1 / 204 : ℝ) / (2 * (24 / 17)) = 1 / 576 ∧
+    (2 * (1 / 400) : ℝ) < 1 / 6 ∧
+    (2 * (4 / 3) * (1 / 560) : ℝ) < 1 / 6 ∧
+    |((24 / 17 + 17 / 12) / 2 : ℝ) - r| ≤ 1 / 400 ∧
+    |((24 / 17 + 17 / 12) / 2 : ℝ) - r| / r ≤ 1 / 560 := by
+  have hu : r ≤ (3 / 2 : ℝ) := by
+    by_contra h
+    have hlt : (3 / 2 : ℝ) < r := lt_of_not_ge h
+    have hp := mul_pos (sub_pos.mpr hlt)
+      (show 0 < r + 3 / 2 by linarith only [hr])
+    nlinarith only [hp, hs]
+  have hb := bracket_step r (3 / 2) hr hu
+  rw [hs, two_steps_first] at hb
+  have hl : lower 2 (17 / 12) = 24 / 17 := by norm_num [lower]
+  rw [hl] at hb
+  refine ⟨by norm_num [lower], hl, by norm_num, by norm_num, by norm_num,
+    by norm_num, by norm_num, ?_, ?_⟩
+  · exact stop_with_midpoint _ r _ _ hb.2.1 hb.2.2.1 (by norm_num)
+  · exact stop_with_relative_midpoint _ r _ _ (by norm_num) hb.2.1 hb.2.2.1 (by norm_num)
+
+theorem initial_exact_root_midpoint (r : ℝ) (hr : 0 < r) :
+    |(lower (r ^ 2) (iterates (r ^ 2) r 0) + iterates (r ^ 2) r 0) / 2 - r| = 0 ∧
+    |(lower (r ^ 2) (iterates (r ^ 2) r 0) + iterates (r ^ 2) r 0) / 2 - r| / r = 0 := by
+  have hl := (bracket_at_root r hr).1
+  change |(lower (r ^ 2) r + r) / 2 - r| = 0 ∧
+    |(lower (r ^ 2) r + r) / 2 - r| / r = 0
+  rw [hl]
+  have hm : (r + r) / 2 = r := by ring
+  simp [hm]
+
+theorem narrow_bracket_persists (r u : ℝ) (hr : 0 < r) (hru : r ≤ u)
+    (hnarrow : u - lower (r ^ 2) u ≤ lower (r ^ 2) u) :
+    step (r ^ 2) u - lower (r ^ 2) (step (r ^ 2) u) ≤
+      lower (r ^ 2) (step (r ^ 2) u) := by
+  have hbox := bracket_step r u hr hru
+  have hw := width_quarters_of_narrow r u hr hru hnarrow
+  have hle : lower (r ^ 2) u ≤ u := (lower_le_root r u hr hru).trans hru
+  linarith only [hbox.1, hw, hle, hnarrow]
+
+theorem strict_upper_iterate (r u : ℝ) (hr : 0 < r) (hru : r < u) (n : ℕ) :
+    r < iterates (r ^ 2) u n := by
+  induction n with
+  | zero => exact hru
+  | succ n ih =>
+      let v := iterates (r ^ 2) u n
+      have hv : 0 < v := hr.trans ih
+      change r < step (r ^ 2) v
+      apply sub_pos.mp
+      rw [error_identity r v (ne_of_gt hv)]
+      exact div_pos (pow_pos (sub_pos.mpr ih) 2) (mul_pos (by norm_num) hv)
+
+theorem strictly_positive_iterate_width (r u : ℝ) (hr : 0 < r) (hru : r < u) (n : ℕ) :
+    0 < iterates (r ^ 2) u n - lower (r ^ 2) (iterates (r ^ 2) u n) := by
+  have hlow := (iterates_enclose r u hr hru.le n).1
+  exact sub_pos.mpr (hlow.trans_lt (strict_upper_iterate r u hr hru n))
 
 end MathBooks.N1.Newton
 
@@ -380,3 +538,15 @@ end MathBooks.N1.Newton
 #print axioms MathBooks.N1.Newton.relative_budget_scale
 #print axioms MathBooks.N1.Newton.absolute_width_relative_counterexample
 #print axioms MathBooks.N1.Newton.seven_two_step_relative
+
+#print axioms MathBooks.N1.Newton.dyadic_linear_budget
+#print axioms MathBooks.N1.Newton.iterates_width_at_budget
+#print axioms MathBooks.N1.Newton.eventually_iterates_width
+#print axioms MathBooks.N1.Newton.iterates_lower_ge_initial
+#print axioms MathBooks.N1.Newton.eventually_newton_midpoint
+#print axioms MathBooks.N1.Newton.width_quarters_of_narrow
+#print axioms MathBooks.N1.Newton.two_one_step_both_certificates
+#print axioms MathBooks.N1.Newton.initial_exact_root_midpoint
+#print axioms MathBooks.N1.Newton.narrow_bracket_persists
+#print axioms MathBooks.N1.Newton.strict_upper_iterate
+#print axioms MathBooks.N1.Newton.strictly_positive_iterate_width

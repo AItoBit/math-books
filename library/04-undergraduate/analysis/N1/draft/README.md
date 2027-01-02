@@ -145,3 +145,82 @@ The Lean source uses the power and constant-subtraction rules from the pinned Ma
 This is author self-review. The numerical and static checks do not replace Lean. No independent review or final editorial score is recorded.
 
 **First pending check.** Replay the single Newton module under the pinned toolchain with the command above and retain the actual output for the branch SHA. Audit the results before reusing them in the existing companion. For the next writing block, use the width bound to prove a finite stopping guarantee for positive tolerances and compare it with the quadratic width estimate, handling a collapsed interval separately. Then continue the semantic audit and integrate exact extracted listings into all formats once the source compiles.
+
+## Finite stopping checkpoint
+
+The fourth lesson, [When a Newton computation is guaranteed to stop](chapters/newton-stopping.md), proves that one finite index suffices for both midpoint tolerances. It derives a positive width goal from the initial lower endpoint, proves eventual attainment with induction and the Archimedean property, and explains when the quadratic bound improves the global halving factor. It includes a two-tolerance example, three graded exercises with two hints and linked full solutions, and a counterexample to promising a finite zero-width certificate. The dependency path is the existing width invariant → dyadic comparison → positive width attainment → both midpoint certificates. The local rate comparison branches from the earlier quadratic width estimate and rejoins the exercise set through the nested-bracket invariant.
+
+### Basis reviewed
+
+- The planning PDF's page 9 points N1 to Real Analysis. The supplied Calculus PDF's page 9 is a contents page. The previously audited §13.4 remains the scope reference for the numerical-methods sequence.
+- The [N1 directory on main](https://github.com/AItoBit/math-books/tree/8dea0758677e7400957c6d65aa0a6ca6815b2ed6/curriculum/04-undergraduate/N1) contains a 216-page Calculus II snapshot. Its Lean file has the same blob as the [canonical Calculus II source](https://github.com/AItoBit/math-books/blob/8dea0758677e7400957c6d65aa0a6ca6815b2ed6/MathBooks/Calculus.lean). The Year 1, Semester 2 index and module catalogue assign that edition to N2. The existing N1 proof companion is the 17-page study PDF, whose eleven named results do not cover the Newton stopping argument.
+- The undergraduate volume catalogue specifies 550 pages and F1 as prerequisite. All seventeen exclusions from the planning PDF are present in the undergraduate volume catalogue and edition directories. This checkpoint compares draft parent b1d2a96846406c93af8eb55396d1b03088689dcb to main 8dea0758677e7400957c6d65aa0a6ca6815b2ed6. Their changed paths are disjoint. The F9 draft uses its own PR #113.
+- The [main Books and Pages jobs](https://github.com/AItoBit/math-books/actions/runs/53263204124) succeeded for that main revision. Direct checks of the public reader URLs were unavailable. At the parent SHA the [draft PR's Books job](https://github.com/AItoBit/math-books/actions/runs/53263925059) was skipped by the draft condition.
+
+### Inventory and reproducibility
+
+The two TSV registries now track 47 mathematical obligations mapped to 51 distinct declarations in the same canonical Newton file. The fourth lesson adds 10 obligations and 11 declarations, including two declarations for the final exercise's proof. Source checks accounted for all 51 declarations and axiom-query lines and matched the new lesson identifiers and exercise anchors. No proof placeholders, new axioms or native decision shortcuts were found in the Lean source. For the draft, pinned-kernel verification remains at **0/47 obligations**. The complete-volume denominator remains undetermined. The existing companion measures **17 rendered pages** against the **550-page N1 target**. The augmented draft has no new rendered page count.
+
+An exact rational cross-check used 192 root/initial-estimate pairs, including 12 brackets collapsed at the initial step. The largest stopping index in this grid was six. The check included the dyadic comparison for indices 0 through 40, lower and upper enclosure, strict width for nonexact starts, each available halving and quarter-width check, the two returned midpoint errors, and the worked certificate for the target 2. Equivalent arithmetic can be reproduced from the draft checkout as follows.
+
+~~~sh
+python3 - <<'PY'
+from fractions import Fraction as Q
+
+def step(target, upper):
+    return (upper + target / upper) / 2
+
+for n in range(41):
+    assert Q(n + 1, 2**n) <= 1
+
+maximum = 0
+for i in range(1, 13):
+    for j in range(16):
+        r = Q(i, 8)
+        target = r * r
+        upper = r + Q(j, 8)
+        lower = initial_lower = target / upper
+        goal = min(Q(1, 80), 2 * initial_lower * Q(1, 25))
+        for n in range(9):
+            width = upper - lower
+            assert initial_lower <= lower <= r <= upper
+            assert (width == 0) if j == 0 else (width > 0)
+            if width <= goal:
+                break
+            next_upper = step(target, upper)
+            next_lower = target / next_upper
+            next_width = next_upper - next_lower
+            assert next_width <= width / 2
+            if width <= lower:
+                assert next_width <= width / 4 and next_width <= next_lower
+            upper, lower = next_upper, next_lower
+        else:
+            raise AssertionError("The grid case exceeded its check budget")
+        error = abs((lower + upper) / 2 - r)
+        assert error <= Q(1, 160) and error / r <= Q(1, 25)
+        maximum = max(maximum, n)
+assert maximum == 6
+
+upper = step(Q(2), Q(3, 2))
+lower = Q(2) / upper
+width = upper - lower
+assert (lower, upper, width) == (Q(24, 17), Q(17, 12), Q(1, 204))
+assert width / 2 <= Q(1, 400) and width / (2 * lower) <= Q(1, 560)
+assert Q(2, 400) < Q(1, 6) and 2 * Q(4, 3) * Q(1, 560) < Q(1, 6)
+PY
+~~~
+
+### Editorial and verification record
+
+| Review | Evidence for this increment |
+| --- | --- |
+| Mathematics, logic and proof | Checked the induction at zero and successor, the monotonicity of division at positive denominators, and the two uses of the minimum. Checked the proof chain against the manuscript order. |
+| Pedagogy and editing | Checked the distinction between certificate success and actual error. Reviewed notation and the exercise/solution links. |
+| Exercises, solutions and boundary cases | Recomputed the rational worked example, reviewed the zero-width and strict-width cases, and checked persistence of the quarter-width hypothesis. |
+| Lean | Inspected the Archimedean import and witness signature at the pinned Mathlib revision and matched the source registry. The executor was unavailable. No elaboration, kernel or transitive-axiom result is recorded. |
+| Visual and bibliographic review | Confirmed the source-level reference to the existing bracket diagram and the previous reading attribution. The rendered diagram, typography and book-wide bibliography remain open. |
+| Publication | Still a draft. The clean-build checks, exact listing extraction, rendered PDF inspection, EPUBCheck, listing parity and live URL checks for the new material remain open. |
+
+This increment received author self-review. An external review and a release score remain pending until the evidence for the full rubric is available.
+
+**Resume from Lean replay.** Use the focused command under the pinned Lean and Mathlib versions above. Save the actual compiler and axiom output against the tested SHA. Correct any elaboration failures and rerun the source map before extracting the four Newton lessons' complete listings into the existing companion. Review the rendered result before making catalogue changes. The next editorial section after that checkpoint is an audit of which numerical-integration error arguments remain uncovered by the companion and the semester reading.

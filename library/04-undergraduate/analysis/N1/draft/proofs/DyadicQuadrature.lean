@@ -123,8 +123,8 @@ theorem equal_endpoints_counterexample :
   have hi : IntervalIntegrable (fun x : ℝ => x) volume 0 1 :=
     continuous_id.intervalIntegrable 0 1
   refine ⟨by norm_num [rectangles], by norm_num [rectangles], ?_⟩
-  rw [intervalIntegral.integral_sub hs hi, intervalIntegral.integral_pow,
-    intervalIntegral.integral_id]
+  rw [intervalIntegral.integral_sub hs hi, integral_pow,
+    integral_id]
   norm_num
 
 /-- Two panels certify the integral of a shifted square even where the heights are negative. -/
@@ -143,7 +143,7 @@ theorem shifted_square_example :
   refine ⟨by norm_num [rectangles], by norm_num [rectangles], ?_⟩
   have h := trapezoid_error 1 (by norm_num : (0 : ℝ) ≤ 1)
     (hf.intervalIntegrable 0 1) hm
-  norm_num at h
+  norm_num at h ⊢
   exact h
 
 /-- A constant produces a zero-width enclosure at every depth. -/
@@ -208,9 +208,9 @@ theorem panelWeight_integral (a b : ℝ) :
   rw [hexpand, intervalIntegral.integral_sub (hlinear.sub hsquare)
     (intervalIntegrable_const (c := a * b) (μ := volume)),
     intervalIntegral.integral_sub hlinear hsquare, intervalIntegral.integral_const_mul,
-    intervalIntegral.integral_id, intervalIntegral.integral_pow, intervalIntegral.integral_const]
+    integral_id, integral_pow, intervalIntegral.integral_const]
   simp only [smul_eq_mul]
-  norm_num <;> ring
+  ring
 
 /-- Twice integrating the panel weight against the second derivative gives the signed error. -/
 theorem panel_error_identity {f f₁ g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
@@ -228,14 +228,17 @@ theorem panel_error_identity {f f₁ g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b
     intro x _
     have hl := (hasDerivAt_id' x).sub_const a
     have hr : HasDerivAt (fun y : ℝ => b - y) (-1) x := by
-      convert (hasDerivAt_const x b).sub (hasDerivAt_id' x) using 1 <;> norm_num
+      convert (hasDerivAt_const x b).sub (hasDerivAt_id' x) using 1
+      norm_num
     change HasDerivAt (fun y : ℝ => (y - a) * (b - y)) (a + b - 2 * x) x
-    convert hl.mul hr using 1 <;> ring
+    convert hl.mul hr using 1
+    ring
   have hslope : ∀ x ∈ uIcc a b,
       HasDerivAt (fun y : ℝ => a + b - 2 * y) (-2) x := by
     intro x _
     convert (hasDerivAt_const x (a + b)).sub ((hasDerivAt_id' x).const_mul 2)
-      using 1 <;> norm_num
+      using 1
+    norm_num
   have hslopeInt : IntervalIntegrable (fun x : ℝ => a + b - 2 * x) volume a b :=
     (continuous_const.sub (continuous_const.mul continuous_id)).intervalIntegrable a b
   have hgInt : IntervalIntegrable g volume a b := ContinuousOn.intervalIntegrable_of_Icc hab hg
@@ -246,7 +249,8 @@ theorem panel_error_identity {f f₁ g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b
   have hsecond := intervalIntegral.integral_mul_deriv_eq_deriv_mul
     hslope hfu (intervalIntegrable_const (c := (-2 : ℝ)) (μ := volume)) hf₁Int
   rw [hfirst, hsecond, intervalIntegral.integral_const_mul]
-  simp [panelWeight, trapezoidAverage, rectangles] <;> ring
+  simp [panelWeight, trapezoidAverage, rectangles]
+  ring
 
 /-- Lower and upper curvature bounds give distinct sides of the error enclosure. -/
 theorem panel_signed_error {f f₁ g : ℝ → ℝ} {a b lower upper : ℝ} (hab : a ≤ b)
@@ -259,11 +263,11 @@ theorem panel_signed_error {f f₁ g : ℝ → ℝ} {a b lower upper : ℝ} (hab
   have hw : Continuous (panelWeight a b) := by
     unfold panelWeight
     exact (continuous_id.sub continuous_const).mul (continuous_const.sub continuous_id)
-  have hl := intervalIntegral.integral_mono_on hab
+  have hl := intervalIntegral.integral_mono_on (μ := volume) hab
     ((hw.mul continuous_const).intervalIntegrable a b)
     (ContinuousOn.intervalIntegrable_of_Icc hab (hw.continuousOn.mul hg))
     (fun x hx => mul_le_mul_of_nonneg_left (hcurv x hx).1 (panelWeight_nonneg hx))
-  have hu := intervalIntegral.integral_mono_on hab
+  have hu := intervalIntegral.integral_mono_on (μ := volume) hab
     (ContinuousOn.intervalIntegrable_of_Icc hab (hw.continuousOn.mul hg))
     ((hw.mul continuous_const).intervalIntegrable a b)
     (fun x hx => mul_le_mul_of_nonneg_left (hcurv x hx).2 (panelWeight_nonneg hx))
@@ -369,7 +373,7 @@ theorem square_signed_example :
         (∫ x in (-1 : ℝ)..1, x ^ 2) = 4 / 3 ∧
       trapezoidAverage (fun x : ℝ => x ^ 2) 1 (-1) 1 -
         (∫ x in (-1 : ℝ)..1, x ^ 2) = 1 / 3 := by
-  rw [intervalIntegral.integral_pow]
+  rw [integral_pow]
   constructor <;> norm_num [trapezoidAverage, rectangles]
 
 /-- A nonpositive second derivative gives a trapezoid underestimate. -/
@@ -478,8 +482,9 @@ theorem cubic_derivatives (x : ℝ) :
     HasDerivAt (fun y : ℝ => y ^ 3) (3 * x ^ 2) x ∧
       HasDerivAt (fun y : ℝ => 3 * y ^ 2) (6 * x) x := by
   constructor
-  · convert hasDerivAt_pow 3 x using 1 <;> ring
-  · convert (hasDerivAt_pow 2 x).const_mul (3 : ℝ) using 1 <;> ring
+  · exact hasDerivAt_pow 3 x
+  · convert (hasDerivAt_pow 2 x).const_mul (3 : ℝ) using 1
+    ring
 
 /-- Separate curvature bounds for the cubic on the two sides of zero. -/
 theorem cubic_split_certificate (leftDepth rightDepth : ℕ) :
@@ -519,7 +524,7 @@ theorem cubic_split_values :
       trapezoidAverage (fun x : ℝ => x ^ 3) 0 0 1 = -9 / 2 := by
     norm_num [trapezoidAverage, rectangles]
   have hi : (∫ x in (-2 : ℝ)..1, x ^ 3) = -15 / 4 := by
-    rw [intervalIntegral.integral_pow]
+    rw [integral_pow]
     norm_num
   exact ⟨hs, hi, by rw [hs, hi]; norm_num⟩
 
@@ -528,11 +533,18 @@ theorem cubic_split_enclosure :
     (-5 : ℝ) ≤ (∫ x in (-2 : ℝ)..1, x ^ 3) ∧
       (∫ x in (-2 : ℝ)..1, x ^ 3) ≤ -5 / 2 ∧
       |(-15 / 4 : ℝ) - (∫ x in (-2 : ℝ)..1, x ^ 3)| ≤ 5 / 4 := by
-  have cb := cubic_split_certificate 1 0
-  rw [cubic_split_values.1] at cb
-  have hb := cb.integral_bounds
-  have hc := cb.centered
-  norm_num [curvatureScale] at hb hc
+  have low : (-12 : ℝ) * curvatureScale 1 (-2) 0 = -2 := by norm_num [curvatureScale]
+  have high : (6 : ℝ) * curvatureScale 0 0 1 = 1 / 2 := by norm_num [curvatureScale]
+  have typed : SignedCertificate (fun x : ℝ => x ^ 3) (-2) 1 (-9 / 2) (-2) (1 / 2) := by
+    simpa only [cubic_split_values.1, low, high] using cubic_split_certificate 1 0
+  have hb := typed.integral_bounds
+  have hc := typed.centered
+  have left : (-9 / 2 : ℝ) - 1 / 2 = -5 := by norm_num
+  have right : (-9 / 2 : ℝ) - (-2) = -5 / 2 := by norm_num
+  have center : (-9 / 2 : ℝ) - (-2 + 1 / 2) / 2 = -15 / 4 := by norm_num
+  have radius : (1 / 2 - (-2) : ℝ) / 2 = 5 / 4 := by norm_num
+  rw [left, right] at hb
+  rw [center, radius] at hc
   exact ⟨hb.1, hb.2, hc⟩
 
 /-- A zero-width panel contributes neither sampled area, integral nor cubic weight. -/
@@ -551,7 +563,7 @@ theorem cubic_asymmetric_mesh :
       (∫ x in (-1 : ℝ)..1, x ^ 3) = 0 := by
   constructor
   · norm_num [trapezoidAverage, rectangles]
-  · rw [intervalIntegral.integral_pow]
+  · rw [integral_pow]
     norm_num
 
 /-- A common curvature range gives a strictly wider interval on the same mesh. -/
@@ -666,7 +678,19 @@ theorem dyadicPanelCount_added (n : ℕ) :
     change dyadicPanelCount n + dyadicPanelCount n = dyadicPanelCount n + 2 ^ n
     exact congrArg (dyadicPanelCount n + ·) (dyadicPanelCount_eq_pow n)
   rw [h]
-  omega
+  exact Nat.add_sub_cancel_left _ _
+
+/-- Each new midpoint is interior, and the midpoint of a later panel is distinct. -/
+theorem midpoint_nodes_distinct {a b c d : ℝ}
+    (hab : a < b) (hbc : b ≤ c) (hcd : c < d) :
+    a < (a + b) / 2 ∧ (a + b) / 2 < b ∧
+    c < (c + d) / 2 ∧ (c + d) / 2 < d ∧ (a + b) / 2 < (c + d) / 2 := by
+  have first : a < (a + b) / 2 ∧ (a + b) / 2 < b :=
+    ⟨by linarith only [hab], by linarith only [hab]⟩
+  have second : c < (c + d) / 2 ∧ (c + d) / 2 < d :=
+    ⟨by linarith only [hcd], by linarith only [hcd]⟩
+  exact ⟨first.1, first.2, second.1, second.2,
+    first.2.trans (hbc.trans_lt second.1)⟩
 
 /-- Positive panel costs allow comparison of gains without division. -/
 theorem gain_rate_iff (left right leftCost rightCost : ℝ)
@@ -696,6 +720,12 @@ theorem cubic_refinement_tolerance :
       blockRadius 2 (-2) 0 (-12) 0 + blockRadius 0 0 1 0 6 ≤ 3 / 4 ∧
       3 / 4 < blockRadius 1 (-2) 0 (-12) 0 + blockRadius 1 0 1 0 6 := by
   norm_num [blockRadius, curvatureScale, dyadicPanelCount]
+
+/-- The constant example has zero first and second derivative. -/
+theorem greedy_zero_derivatives (x : ℝ) :
+    HasDerivAt (fun _ : ℝ => (0 : ℝ)) 0 x ∧
+    HasDerivAt (fun _ : ℝ => (0 : ℝ)) 0 x :=
+  ⟨hasDerivAt_const x 0, hasDerivAt_const x 0⟩
 
 /-- Unit blocks with valid loose curvature ranges realize the two initial radii. -/
 theorem greedy_example_radii :
@@ -746,10 +776,12 @@ theorem fixed_right_obstructs {a b lower upper right tolerance : ℝ}
 #print axioms dyadicPanelCount
 #print axioms dyadicPanelCount_eq_pow
 #print axioms dyadicPanelCount_added
+#print axioms midpoint_nodes_distinct
 #print axioms gain_rate_iff
 #print axioms gain_rate_equal_cost
 #print axioms cubic_refinement_tolerance
 #print axioms greedy_example_radii
+#print axioms greedy_zero_derivatives
 #print axioms greedy_rate_counterexample
 #print axioms refine_exact_left
 #print axioms two_refinements_required

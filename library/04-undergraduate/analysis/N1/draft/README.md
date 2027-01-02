@@ -419,3 +419,9 @@ python tools/test_curriculum.py
 | 12. Publication | Awaiting full project build, code extraction, cross-format validation and public links |
 
 The review is by the author. Full scoring awaits measured editions and pinned Lean evidence. External review is pending. Reconcile the first replay of the current SHA, including the axiom output, before extracting listings. The next writing obligation is a finite collection of blocks with integer costs and an exact allocation of a prescribed panel budget.
+
+### Pinned replay repair
+
+The [second replay](https://github.com/AItoBit/math-books/actions/runs/53295542813) compiled the Newton module successfully and reported only the standard foundational axioms. The quadrature module reported outdated integral names, a missing explicit measure, a mismatch between normalized and unnormalized statements, redundant tactics, and one natural-number subtraction goal. The fixes preserve the statements. The new midpoint ordering and zero-integrand derivative proofs bring this block to 22 obligations and 20 declarations, for 114 obligations and 111 declarations in the draft. Recheck quadrature and its axiom output before extracting listings. The exact numerical suite passed in the same run.
+
+The clean folder check reported ten stale generated indexes, starting with A3. This draft does not own those catalogue files. The workflow now runs both required catalogue checks independently and compares the folder failure with a clean checkout of main. The complete format build and rendered edition checks remain pending.

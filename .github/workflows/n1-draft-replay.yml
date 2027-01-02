@@ -44,8 +44,18 @@ jobs:
       - name: Compare exact rational calculations
         if: ${{ !cancelled() }}
         run: node library/04-undergraduate/analysis/N1/draft/checks/quadrature.mjs
-      - name: Check curriculum folders and indices
+      - name: Check curriculum folders
+        id: index
         if: ${{ !cancelled() }}
+        run: python3 tools/book_folders.py --check
+      - name: Test curriculum metadata
+        if: ${{ !cancelled() }}
+        run: python3 tools/test_curriculum.py
+      - name: Check whether the catalogue failure is present on main
+        if: ${{ !cancelled() && steps.index.outcome == 'failure' }}
         run: |
+          git fetch origin main
+          git worktree add --detach "$RUNNER_TEMP/n1-main-catalogue" FETCH_HEAD
+          cd "$RUNNER_TEMP/n1-main-catalogue"
+          git rev-parse HEAD
           python3 tools/book_folders.py --check
-          python3 tools/test_curriculum.py

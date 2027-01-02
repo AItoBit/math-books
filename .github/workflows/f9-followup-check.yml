@@ -1,0 +1,105 @@
+name: Check native Verso for the finite-input edition
+
+on:
+  push:
+    branches: [books/f9-forcing]
+    paths:
+      - '.github/workflows/f9-followup-check.yml'
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: forcing-draft-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Confirm the prior integrated checks and print proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for run in 53281269179 53281036082; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
+          done
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: forcing-review-editions
+          github-token: ${{ github.token }}
+          run-id: 53281036082
+          path: .f9-reviewed
+      - name: Verify the exact candidate archive and install reviewed files
+        run: |
+          echo 'd52474fd535ba989be9041845e0924bce9b25cce12410b8437e8fa1d4f112825  .f9-reviewed/MathBooks/Forcing.lean' | sha256sum --check
+          echo 'ff230448e4d1f87acd41a3fcaa4d04c1d8a0d1c1d0ee4ad1e007401e803073b4  .f9-reviewed/curriculum/05-graduate/F9-forcing/Forcing.pdf' | sha256sum --check
+          echo 'c662021093d16c83ec242dcb14dcc7a0d8d49a47c0bbb457218b238687eff595  .f9-reviewed/curriculum/05-graduate/F9-forcing/Forcing.tex' | sha256sum --check
+          echo '445db07b3b44f401939f7677371c5a58bbfd95c551fe6465e7a79ff47fddbad5  .f9-reviewed/curriculum/05-graduate/F9-forcing/Forcing.epub' | sha256sum --check
+          echo 'dc4c3d0a14f4983b24c20ef5548b63150037a99ac3cc32ad36d8d0ad4df3c8d3  .f9-reviewed/curriculum/05-graduate/F9-forcing/index.html' | sha256sum --check
+          echo 'a0d746608b0caed465014dd76aa78595b0f75ffaeb00e7ada8fbd18fd9b5148e  .f9-reviewed/curriculum/05-graduate/F9-forcing/audit.json' | sha256sum --check
+          echo '1aff2290c35d4b71e84b4baf4e92d565cc949981f51b132ce3fbfd260899a9e6  .f9-reviewed/library/05-graduate/foundations/F9/draft/obligations.tsv' | sha256sum --check
+          echo '86f86b77423d0d17c8ad3f5a8a82f05c1b82077857a94afa9fdaf9ac28960810  .f9-reviewed/library/05-graduate/foundations/F9/draft/proofs/Audit.lean' | sha256sum --check
+          echo '1cfdae77c9cc8c5a140b5295006f0bebf43be98c6ecf5eeb25da02b6077f9c60  .f9-reviewed/library/05-graduate/foundations/F9/draft/print/build.py' | sha256sum --check
+          cp '.f9-reviewed/MathBooks/Forcing.lean' 'MathBooks/Forcing.lean'
+          cp '.f9-reviewed/curriculum/05-graduate/F9-forcing/Forcing.pdf' 'curriculum/05-graduate/F9-forcing/Forcing.pdf'
+          cp '.f9-reviewed/curriculum/05-graduate/F9-forcing/Forcing.tex' 'curriculum/05-graduate/F9-forcing/Forcing.tex'
+          cp '.f9-reviewed/curriculum/05-graduate/F9-forcing/Forcing.epub' 'curriculum/05-graduate/F9-forcing/Forcing.epub'
+          cp '.f9-reviewed/curriculum/05-graduate/F9-forcing/index.html' 'curriculum/05-graduate/F9-forcing/index.html'
+          cp '.f9-reviewed/curriculum/05-graduate/F9-forcing/audit.json' 'curriculum/05-graduate/F9-forcing/audit.json'
+          cp '.f9-reviewed/library/05-graduate/foundations/F9/draft/obligations.tsv' 'library/05-graduate/foundations/F9/draft/obligations.tsv'
+          cp '.f9-reviewed/library/05-graduate/foundations/F9/draft/proofs/Audit.lean' 'library/05-graduate/foundations/F9/draft/proofs/Audit.lean'
+          cp '.f9-reviewed/library/05-graduate/foundations/F9/draft/print/build.py' 'library/05-graduate/foundations/F9/draft/print/build.py'
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+      - name: Fetch the pinned Lean dependencies
+        run: |
+          lean --version
+          lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic Mathlib.Data.Set.Finite.Lemmas Mathlib.Data.Set.Countable
+      - name: Generate the native Verso review site
+        id: verso
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          config = Path("literate.toml")
+          original = config.read_text(encoding="utf-8")
+          start = original.split("[order_children]", 1)[0].rstrip()
+          config.write_text(
+              start + '\n\n[order_children]\n"MathBooks" = ["MathBooks.Forcing"]\n'
+              + '\n[modules."MathBooks.Forcing"]\ntitle = "Forcing"\n',
+              encoding="utf-8",
+          )
+          Path("MathBooks.lean").write_text(
+              "import MathBooks.Forcing\n\n/-!\n# Forcing review edition\n-/\n",
+              encoding="utf-8",
+          )
+          PY
+          lake build :literateHtml
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "tools")
+          from graduate import verify_listings
+          edition = Path("curriculum/05-graduate/F9-forcing")
+          html = Path(".lake/build/literate-html/MathBooks/Forcing/index.html")
+          source = Path("MathBooks/Forcing.lean")
+          verify_listings(source.read_text(encoding="utf-8"),
+                          html.read_text(encoding="utf-8"), edition, "Forcing")
+          print("The native Verso listings match the compiled source, reader and EPUB.")
+          PY
+      - name: Store the native Verso review site
+        if: steps.verso.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: forcing-verso-review
+          path: .lake/build/literate-html/
+          if-no-files-found: error

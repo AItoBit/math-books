@@ -1,4 +1,4 @@
-name: Check native Verso for the finite-input edition
+name: Replay the Forcing independence conclusion
 
 on:
   push:
@@ -25,7 +25,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for run in 53281269179 53281036082; do
+          for run in 53281269179 53281036082 53284899253; do
             test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
           done
       - uses: actions/checkout@v6
@@ -65,41 +65,54 @@ jobs:
         run: |
           lean --version
           lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic Mathlib.Data.Set.Finite.Lemmas Mathlib.Data.Set.Countable
-      - name: Generate the native Verso review site
-        id: verso
+      - name: Replay the independence proofs against the candidate module
         run: |
-          python3 - <<'PY'
+          lake build MathBooks.Forcing
+          lake env python3 - <<'PY'
+          from collections import Counter
+          import csv
           from pathlib import Path
-          config = Path("literate.toml")
-          original = config.read_text(encoding="utf-8")
-          start = original.split("[order_children]", 1)[0].rstrip()
-          config.write_text(
-              start + '\n\n[order_children]\n"MathBooks" = ["MathBooks.Forcing"]\n'
-              + '\n[modules."MathBooks.Forcing"]\ntitle = "Forcing"\n',
-              encoding="utf-8",
-          )
-          Path("MathBooks.lean").write_text(
-              "import MathBooks.Forcing\n\n/-!\n# Forcing review edition\n-/\n",
-              encoding="utf-8",
-          )
+          import re
+          import subprocess
+          import tempfile
+
+          root = Path("library/05-graduate/foundations/F9/draft/chapters")
+          source = root / "RosterPowerIndependence.lean"
+          text = source.read_text(encoding="utf-8")
+          if re.search(r"\b(sorry|sorryAx|admit|axiom|native_decide)\b", text):
+              raise SystemExit("Unexpected proof placeholder or dependency")
+          marker = re.compile(r"^### (16\.\d+)  ", re.M)
+          names = re.compile(r"^(?:noncomputable )?(?:def|theorem) (\w+)", re.M)
+          sections = marker.split(text)[1:]
+          declared = {section: set(names.findall(block))
+                      for section, block in zip(sections[::2], sections[1::2])}
+          with (root / "roster-power-independence.tsv").open(encoding="utf-8", newline="") as stream:
+              rows = list(csv.DictReader(stream, delimiter="\t"))
+          given = set()
+          for row in rows:
+              refs = set(row["declarations"].split())
+              if not refs or not refs <= declared[row["section"]]:
+                  raise SystemExit(f"Unmatched mathematical obligation {row}")
+              given.update(refs)
+          if given != set(names.findall(text)) or (len(given), len(rows)) != (7, 17):
+              raise SystemExit("Incomplete declaration correspondence")
+          with tempfile.TemporaryDirectory() as work:
+              check = Path(work) / "Replay.lean"
+              check.write_text(text + "\n".join(f"#print axioms MathBooks.Forcing.{n}" for n in sorted(given)) + "\n")
+              replay = subprocess.run(["lean", str(check)], capture_output=True, text=True)
+              if replay.returncode:
+                  raise SystemExit(replay.stdout + replay.stderr)
+              raw = replay.stdout
+          flat = re.sub(r"\[[^\[\]]*\]", lambda m: " ".join(m[0].split()), raw)
+          proof = re.compile(r"'MathBooks.Forcing\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[(.*?)\])")
+          counts = Counter()
+          for line in flat.splitlines():
+              m = proof.fullmatch(line)
+              if not m or set(m[2].split(", ") if m[2] else []) - {"propext", "Classical.choice", "Quot.sound"}:
+                  raise SystemExit(f"Unexpected axiom report {line}")
+              counts[m[1]] += 1
+              print(line)
+          if counts != Counter({name: 1 for name in given}):
+              raise SystemExit("Incomplete axiom audit")
+          print(f"Compiled and audited {len(given)} declarations for {len(rows)} obligations.")
           PY
-          lake build :literateHtml
-          python3 - <<'PY'
-          from pathlib import Path
-          import sys
-          sys.path.insert(0, "tools")
-          from graduate import verify_listings
-          edition = Path("curriculum/05-graduate/F9-forcing")
-          html = Path(".lake/build/literate-html/MathBooks/Forcing/index.html")
-          source = Path("MathBooks/Forcing.lean")
-          verify_listings(source.read_text(encoding="utf-8"),
-                          html.read_text(encoding="utf-8"), edition, "Forcing")
-          print("The native Verso listings match the compiled source, reader and EPUB.")
-          PY
-      - name: Store the native Verso review site
-        if: steps.verso.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: forcing-verso-review
-          path: .lake/build/literate-html/
-          if-no-files-found: error

@@ -1375,3 +1375,23 @@ section	kind	statement	declarations
 16.103	exercise	Obtain a transitive reading at any starting condition and use it to derive consistency for the sound calculus.	output_reflected_reading output_reflected_consistency
 16.103	solution	Use the first index, child closure, and the prepared filter to obtain a transitive reading of the jointly forced fragment.	output_reflected_reading
 16.103	solution	Use soundness and the existence of the reading to exclude derivability of the contradiction.	output_reflected_consistency
+16.104	lemma	Each trim computed from an earlier list evaluates to the intersection of the input value and that entry.	earlier_trim_value
+16.104	proof	Use the quantifier-free transport of the membership cut and uniform truth in the admitted domain.	earlier_trim_value
+16.104	lemma	If the label is accepted, the earlier power value consists precisely of the earlier intersections.	earlier_power_membership
+16.104	proof	Read the slot index in one direction and supply that slot in the other.	earlier_power_membership
+16.105	theorem	The internal power test for the earlier value is equivalent to coverage of all admitted subsets by earlier intersections.	earlier_power_criterion
+16.105	proof	Use transitivity to identify internal containment and observe that every intersection is a subset.	earlier_power_criterion
+16.106	exercise	Exhibit transitive domains where the smaller contains the input and its elements but misses a new subset in the larger domain.	finite_ordinal_trim_gap
+16.106	solution	Use the first three finite ordinals and enlarge by the singleton of one; both domains are transitive.	finite_ordinal_trim_gap
+16.106	solution	Every earlier intersection containing one also contains zero, so none equals the added singleton.	finite_ordinal_trim_gap
+16.107	definition	Construct insertion by a singleton, an unordered pair, and a union.	insertionName
+16.107	lemma	At an accepted guard the insertion name has the expected insertion value.	insertion_name_value
+16.107	proof	Pair evaluation reduces membership to membership of the singleton or the old set.	insertion_name_value
+16.107	corollary	Pair and union closure in the roster give insertion closure in the value domain.	domain_insertion
+16.108	lemma	Every finite collection of admitted elements belongs to a domain closed under empty and insertion.	finite_collection_admitted
+16.108	proof	Induct on a finset enumeration, separate off the new element, and reconstruct the input by extensionality.	finite_collection_admitted
+16.109	lemma	The ambient powerset of a finite input is finite.	finite_ambient_powerset
+16.109	proof	Inject the members of the powerset into the finite type of subsets of the member type.	finite_ambient_powerset
+16.110	theorem	The actual ambient power set of a finite admitted value is admitted in the combined roster.	output_reflected_finite_power
+16.110	proof	Admit every subset individually, then admit the finite collection of those subsets.	output_reflected_finite_power
+16.110	corollary	The resulting witness has the exact internal power test for that finite input.	output_reflected_finite_power

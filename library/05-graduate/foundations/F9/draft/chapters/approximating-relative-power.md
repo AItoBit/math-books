@@ -1,6 +1,6 @@
 # F9 · Collecting the earlier power approximations
 
-Sections 16.132–16.135 assemble admitted approximations at arbitrarily late indices and identify their ambient union. They separate the availability of the approximation sequence member by member from admission of its range as one object. The [Lean draft](ApproximatingRelativePower.lean) contains six declarations. The [ledger](approximating-relative-power.tsv) records fourteen obligations. This block awaits pinned compilation, axiom replay, and edition review.
+Sections 16.132–16.135 assemble admitted approximations at arbitrarily late indices and identify their ambient union. They separate the availability of the approximation sequence member by member from admission of its range as one object. The [Lean draft](ApproximatingRelativePower.lean) contains six declarations. The [ledger](approximating-relative-power.tsv) records fourteen obligations. The pinned standalone compilation and axiom replay passed. This block awaits edition review.
 
 | Sections | Learning goal | Earlier results |
 | --- | --- | --- |
@@ -20,3 +20,5 @@ flowchart TD
 The exercise has two hints, a five-star rating, and a worked solution. The argument does not infer a set of approximations from an external sequence. The unresolved obligation is to show a uniform round bound, or an equivalent collection principle, for the indexed inductive input, or to show that the bound fails for a specified verified roster and filter.
 
 When the canonical module contains the prerequisite declarations through Section 16.131, run `lake build MathBooks.Forcing` and `lake env lean library/05-graduate/foundations/F9/draft/chapters/ApproximatingRelativePower.lean` in the same pinned checkout. Replay one fully qualified Lean axiom query per ledger declaration. The native layout, PDF pages, and independent mathematical review for this new block have not been measured.
+
+The [pinned combined proof replay](https://github.com/AItoBit/math-books/actions/runs/53261717440) compiled all 6 declarations for 14 inventoried obligations in this block against the reviewed manuscript through Section 16.110. Its [workflow at the audited revision](https://github.com/AItoBit/math-books/blob/30ae271fe3fba2350db595407403a24720c42ece/.github/workflows/f9-followup-check.yml) records the source digest and axiom allowlist. Typesetting and rendered listing parity for this block remain pending.

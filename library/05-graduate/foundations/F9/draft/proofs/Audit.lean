@@ -1248,3 +1248,13 @@ open MathBooks.Forcing
 #print axioms MathBooks.Forcing.output_reflected_forces_theory
 #print axioms MathBooks.Forcing.output_reflected_reading
 #print axioms MathBooks.Forcing.output_reflected_consistency
+#print axioms MathBooks.Forcing.earlier_trim_value
+#print axioms MathBooks.Forcing.earlier_power_membership
+#print axioms MathBooks.Forcing.earlier_power_criterion
+#print axioms MathBooks.Forcing.finite_ordinal_trim_gap
+#print axioms MathBooks.Forcing.insertionName
+#print axioms MathBooks.Forcing.insertion_name_value
+#print axioms MathBooks.Forcing.domain_insertion
+#print axioms MathBooks.Forcing.finite_collection_admitted
+#print axioms MathBooks.Forcing.finite_ambient_powerset
+#print axioms MathBooks.Forcing.output_reflected_finite_power

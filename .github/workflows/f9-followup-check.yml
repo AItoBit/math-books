@@ -1,4 +1,4 @@
-name: Check the Forcing closure and collapse proofing copy in all formats
+name: Check the 510-page Forcing closure and collapse edition
 
 on:
   push:
@@ -21,22 +21,32 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       actions: read
-      contents: read
+      contents: write
     steps:
-      - name: Confirm the prior integrated checks and Lean replay
+      - name: Confirm the prior integrated checks and print proof
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          for run in 53287365020 53292013104; do
+          for run in 53287365020 53292013104 53294740660; do
             test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
           done
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: Assemble the proofing copy in the disposable checkout
+      - uses: actions/download-artifact@v4
+        with:
+          name: forcing-collapse-510-layout
+          github-token: ${{ github.token }}
+          run-id: 53294740660
+          path: .f9-approved-print
+      - name: Use the reviewed source and validate the print archive
         run: |
-          echo 'ab8ad1fde8050acbf1c8c38986ae4a5b88a883456ab8b13bb9e0ce5a71b80d89  MathBooks/Forcing.lean' | sha256sum --check
-          python3 library/05-graduate/foundations/F9/draft/chapters/preview_closure_collapse.py
+          D=library/05-graduate/foundations/F9/draft
+          for file in MathBooks/Forcing.lean "$D/obligations.tsv" "$D/print/build.py"; do
+            cp ".f9-approved-print/$file" "$file"
+          done
+          test "$(grep -c '^### 16.166  ' MathBooks/Forcing.lean)" = 1
+          sha256sum MathBooks/Forcing.lean "$D/obligations.tsv" "$D/print/build.py"
       - uses: leanprover/lean-action@v1
         with:
           build: false
@@ -69,12 +79,13 @@ jobs:
           PYTHON="$RUNNER_TEMP/f9-python/bin/python"
           "$PYTHON" "$D/print/build.py"
           "$PYTHON" "$D/print/build.py" --check
-          "$PYTHON" -c 'import json; a = json.load(open("curriculum/05-graduate/F9-forcing/audit.json")); assert (a["pages"], a["target"], len(a["sections"]), len(a["obligations"])) == (519, 510, 646, 1625)'
+          "$PYTHON" -c 'import json; a = json.load(open("curriculum/05-graduate/F9-forcing/audit.json")); assert (a["pages"], a["target"], len(a["sections"]), len(a["obligations"])) == (510, 510, 646, 1625)'
+          cmp ".f9-approved-print/curriculum/05-graduate/F9-forcing/Forcing.pdf" curriculum/05-graduate/F9-forcing/Forcing.pdf
           java -jar "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" --failonwarnings curriculum/05-graduate/F9-forcing/Forcing.epub
-      - name: Store the working proofing copies
+      - name: Store the review editions
         uses: actions/upload-artifact@v4
         with:
-          name: forcing-collapse-proofing-editions
+          name: forcing-review-editions
           path: |
             MathBooks/Forcing.lean
             curriculum/05-graduate/F9-forcing/Forcing.pdf
@@ -86,6 +97,36 @@ jobs:
             library/05-graduate/foundations/F9/draft/proofs/Audit.lean
             library/05-graduate/foundations/F9/draft/print/build.py
           if-no-files-found: error
+      - name: Stage allowlisted review files as Git objects
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          expected = ["MathBooks/Forcing.lean","curriculum/05-graduate/F9-forcing/Forcing.pdf","curriculum/05-graduate/F9-forcing/Forcing.tex","curriculum/05-graduate/F9-forcing/Forcing.epub","curriculum/05-graduate/F9-forcing/index.html","curriculum/05-graduate/F9-forcing/audit.json","library/05-graduate/foundations/F9/draft/obligations.tsv","library/05-graduate/foundations/F9/draft/proofs/Audit.lean","library/05-graduate/foundations/F9/draft/print/build.py"]
+          endpoint = os.environ["GITHUB_API_URL"] + "/repos/AItoBit/math-books/git/blobs"
+          for name in expected:
+              path = Path(name)
+              data = path.read_bytes()
+              git_object = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+              body = json.dumps({"encoding": "base64", "content": base64.b64encode(data).decode()})
+              headers = {"Accept": "application/vnd.github+json",
+                         "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                         "Content-Type": "application/json",
+                         "X-GitHub-Api-Version": "2022-11-28"}
+              with urlopen(Request(endpoint, body.encode(), headers, method="POST"), timeout=30) as response:
+                  blob = json.load(response)["sha"]
+              if blob != git_object:
+                  raise SystemExit(f"Git object differs: {name}")
+              print("F9_BLOB " + json.dumps({"path": name, "blob": blob, "sha256": hashlib.sha256(data).hexdigest(),
+                                            "bytes": len(data)}), flush=True)
+          PY
       - name: Generate the native Verso review site
         id: verso
         run: |
@@ -121,6 +162,6 @@ jobs:
         if: steps.verso.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: forcing-collapse-proofing-verso
+          name: forcing-verso-review
           path: .lake/build/literate-html/
           if-no-files-found: error

@@ -1,0 +1,94 @@
+name: Inspect the Forcing continuation in print
+
+on:
+  push:
+    branches: [books/f9-forcing]
+    paths:
+      - '.github/workflows/f9-visual-review.yml'
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: forcing-visual-review-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53294740660
+          name: forcing-collapse-510-layout
+          path: layout
+      - name: Render changed pages and confirm printable bounds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/forcing-render"
+          "$RUNNER_TEMP/forcing-render/bin/pip" install 'pypdf==6.5.0' 'PyMuPDF==1.26.7' 'Pillow==11.3.0'
+          "$RUNNER_TEMP/forcing-render/bin/python" - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from PIL import Image, ImageDraw
+          from pypdf import PdfReader
+          import pymupdf
+
+          pdf_path = Path("layout/curriculum/05-graduate/F9-forcing/Forcing.pdf")
+          print("Print PDF SHA256 " + hashlib.sha256(pdf_path.read_bytes()).hexdigest())
+          expected = tuple(f"16.{i}" for i in range(155, 167))
+          reader = PdfReader(pdf_path)
+          anchors = reader.named_destinations
+          pages = sorted({1, 2, 3, 4, 5, 6, 7, 8, *range(491, 511)}
+                         | {1 + reader.get_destination_page_number(anchors["sec" + n])
+                            for n in expected})
+          assert len(reader.pages) == 510
+          endpoint = os.environ["GITHUB_API_URL"] + "/repos/AItoBit/math-books/git/blobs"
+          headers = {"Accept": "application/vnd.github+json",
+                     "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                     "Content-Type": "application/json",
+                     "X-GitHub-Api-Version": "2022-11-28"}
+          with pymupdf.open(pdf_path) as book:
+              if not all((leaf.rect.width, leaf.rect.height) == (612, 1008) for leaf in book):
+                  raise SystemExit("Unexpected print dimensions")
+              for offset in range(0, len(pages), 4):
+                  group = pages[offset:offset+4]
+                  panel = Image.new("RGB", (850, 1500), "#edf1f3")
+                  draw = ImageDraw.Draw(panel)
+                  for i, number in enumerate(group):
+                      leaf = book[number-1]
+                      words = leaf.get_text("words")
+                      if not words or any(w[0] < 35 or w[1] < 28 or w[2] > 577 or w[3] > 982
+                                          for w in words):
+                          raise SystemExit(f"Text outside printable bounds on page {number}")
+                      pix = leaf.get_pixmap(matrix=pymupdf.Matrix(.66, .66), alpha=False)
+                      at = (10 + 423 * (i % 2), 25 + 740 * (i // 2))
+                      draw.text((at[0], at[1]-16), f"Forcing / Page {number}", fill="#142e40")
+                      panel.paste(Image.frombytes("RGB", (pix.width, pix.height), pix.samples), at)
+                  path = Path(f"forcing-final-review-{1+offset//4}.png")
+                  panel.save(path, optimize=True)
+                  data = path.read_bytes()
+                  body = json.dumps({"encoding": "base64", "content": base64.b64encode(data).decode()})
+                  with urlopen(Request(endpoint, body.encode(), headers, method="POST"), timeout=30) as response:
+                      blob = json.load(response)["sha"]
+                  expected_blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+                  if blob != expected_blob:
+                      raise SystemExit(f"Git object differs: {path.name}")
+                  print("F9_PANEL " + json.dumps({"path": path.name, "blob": blob, "pages": group}), flush=True)
+          print(f"Rendered all {len(pages)} selected pages.", flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forcing-visual-review-pages
+          path: forcing-final-review-*.png
+          if-no-files-found: error

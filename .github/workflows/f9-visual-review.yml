@@ -24,8 +24,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 53273101128
-          name: forcing-final-print-layout
+          run-id: 53274729471
+          name: forcing-reflection-print-layout
           path: layout
       - name: Render changed pages and confirm printable bounds
         env:
@@ -46,12 +46,12 @@ jobs:
 
           pdf_path = Path("layout/curriculum/05-graduate/F9-forcing/Forcing.pdf")
           print("Print PDF SHA256 " + hashlib.sha256(pdf_path.read_bytes()).hexdigest())
-          expected = ("8.1", "8.2", "8.3", "8.4", "15.10", "15.11", "15.12", "15.13",
-                      "16.112", "16.113", "16.114", "16.117", "16.118", "16.119", "16.120",
-                      "16.129", "16.130", "16.131", *(f"16.{i}" for i in range(136, 145)))
+          expected = ("9.37", "9.38", "9.39", "9.40", "11.25", "11.26", "12.1", "12.2",
+                      "12.29", "12.30", "13.1", "13.2", "16.136", "16.137",
+                      *(f"16.{i}" for i in range(145, 151)))
           reader = PdfReader(pdf_path)
           anchors = reader.named_destinations
-          pages = sorted({1, 2, 12, 13, 506, 507, 508, 509, 510}
+          pages = sorted({12, 13, 496, 497, 498, 499, 500, 507, 508, 509, 510}
                          | {1 + reader.get_destination_page_number(anchors["sec" + n])
                             for n in expected})
           assert len(reader.pages) == 510

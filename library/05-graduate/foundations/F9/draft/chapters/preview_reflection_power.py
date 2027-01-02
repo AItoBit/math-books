@@ -140,7 +140,7 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected, toc_
         previous = ast.literal_eval(old.split(" = ", 1)[1])
         source = replace_once(source, old, label + " = " + repr(previous + fresh))
     old_breaks = next(line for line in source.splitlines() if line.startswith("    breaks = {"))
-    sizes = [160, 161, 161] if toc_savings == 4 else [106] * 5
+    sizes = [160, 161, 161] if toc_savings == 4 else [111] * 5
     breaks = [ordered[sum(sizes[:i])] for i in range(1, len(sizes) + 1)]
     source = replace_once(source, old_breaks, "    breaks = {" + ", ".join(repr(x) for x in breaks) + "}")
     first = 10 - toc_savings

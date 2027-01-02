@@ -29,3 +29,22 @@ lake env lean library/05-graduate/foundations/F9/draft/chapters/BoundedRelativeP
 ```
 
 Replay one fully qualified Lean axiom query per declaration. Before starting that check, collect the existing format review and inductive-audit results. Independent review, print pages for this draft block, and parity of its listings remain pending.
+
+## Author review of Sections 16.120–16.131
+
+These are author checks on the manuscript source. The validation run and independent mathematical review remain separate.
+
+| Review | Evidence and limits |
+| --- | --- |
+| Mathematical correctness | Checked the two inclusions for the successor test. Reverse membership is ruled out by irreflexivity. The round equivalence uses transitivity and uniform truth only in the directions that require them. |
+| Logical architecture | The stage membership formula precedes transitivity and comparability. The forcing criterion depends on a stored name and the earlier exact membership test. No bound is assumed in the necessary direction. |
+| Pedagogical quality | The stopped domain and the unbounded successor domain use the same inductive input. The forcing example then exposes the limit of reusing the ordinal witness. |
+| Proof quality | Both directions of the stage criterion are explicit. The forward proof follows children of the witness. The reverse proof identifies each named subset as an intersection. |
+| Exercises | Sections 16.125 and 16.130 ask the reader to vary the domain or proposed round. Each supplies a conceptual hint and a separate strategy. |
+| Solutions | Rechecked the obstruction by testing the input at its own witness. Rechecked the negative stage criterion by taking the proposed bound itself as the index of the missing subset. |
+| Lean 4 | Source and ledger names were compared mechanically. Pinned elaboration and the dependency audit for these new sections are pending. |
+| Counterexamples and boundary cases | The stopped domain retains Infinity. The successor domain fails Pairing. The singleton of the ordinal 1 supplies an admitted subset outside the ordinal successor in the actual combined roster. |
+| Editorial quality | The text distinguishes an ambient powerset, a relative witness, and the ordinal successor, and states separately which object each example excludes. |
+| Visual quality | Source diagrams show the two domains and the directions of the round criterion. Review of the rendered code, diagrams, tables, links, and print pages is pending. |
+| Bibliography | The arguments use the book's previously established set and roster results. The cross-references were checked against the source section numbers. The final bibliography audit remains pending. |
+| Final publication audit | The draft is still missing verification and layout for these sections. The exact unresolved mathematical obligation is the existence or failure of the uniform round bound at the inductive collector. No release score has been assigned to the unfinished blocks. |

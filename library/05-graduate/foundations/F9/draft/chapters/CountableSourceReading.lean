@@ -49,7 +49,7 @@ theorem source_hull_witness_spec (M : Domain) (base : Nat → ZFSet.{0})
         (assign (base ∘ pad 0 q.2.1) q.2.2 (sourceHullWitness M base q)) := by
   classical
   unfold sourceHullWitness
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact Classical.choose_spec h
 
 noncomputable def sourceHullNext (M : Domain) (base : Nat → ZFSet.{0})
@@ -78,7 +78,7 @@ theorem source_hull_next (M : Domain) (base : Nat → ZFSet.{0})
         by_cases hit : ∃ z ∈ M, evaluateFormula M (parseScript q.1)
           (assign (base ∘ pad 0 q.2.1) q.2.2 z)
         · exact (source_hull_witness_spec M base q hit).1
-        · simpa only [sourceHullWitness, dif_neg hit] using inside 0
+        · simpa only [sourceHullWitness, dite_eq_right hit] using inside 0
 
 /-!
 ### 16.168  Put the stages in one list
@@ -197,7 +197,7 @@ theorem source_hull_common_stage (M : Domain) (seed : Nat → ZFSet.{0})
 theorem source_hull_common_prefix (M : Domain) (seed : Nat → ZFSet.{0})
     (inside : ParametersIn M seed) {v : Nat → ZFSet.{0}}
     (params : ParametersIn (Set.range (sourceHullList M seed)) v) (n : Nat) :
-    ∃ k (indices : List Nat), ∀ j < n, v j = sourceHullStage M seed k (pad 0 indices j) := by
+    ∃ (k : Nat) (indices : List Nat), ∀ j < n, v j = sourceHullStage M seed k (pad 0 indices j) := by
   obtain ⟨k, common⟩ := source_hull_common_stage M seed inside params n
   let base := sourceHullStage M seed k
   let adjusted := fun j => if j < n then v j else base 0

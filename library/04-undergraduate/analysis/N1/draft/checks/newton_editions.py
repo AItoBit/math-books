@@ -21,6 +21,7 @@ INTRO_LESSONS = {
     "integrating-a-sum": "IA",
     "constant-accumulation": "CA",
     "reversing-endpoints": "RE",
+    "differentiating-accumulation": "DA",
 }
 INTRO_PROOF_START = "-- Introductory proof declarations begin here."
 INTRO_PROOF_END = "-- Introductory proof declarations end here."
@@ -30,7 +31,8 @@ SOURCES = {
     "Quadrature": STUDIES / "CalculusQuadrature.lean",
 }
 REGISTRIES = (
-    "intro-derivatives.tsv", "local-bounds.tsv", "oriented-integration.tsv", "newton-certificates.tsv", "newton-enclosures.tsv",
+    "intro-derivatives.tsv", "local-bounds.tsv", "oriented-integration.tsv",
+    "accumulation.tsv", "newton-certificates.tsv", "newton-enclosures.tsv",
     "quadrature.tsv", "quadrature-signed.tsv", "quadrature-composite.tsv",
     "quadrature-refinement.tsv", "quadrature-allocation.tsv", "quadrature-budget.tsv",
 )

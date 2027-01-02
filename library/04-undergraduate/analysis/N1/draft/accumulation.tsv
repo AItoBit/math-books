@@ -1,0 +1,13 @@
+id	kind	chapter	declaration	method	dependencies
+N1-DA-01	definition	differentiating-accumulation	accumulatedRate	fix the initial endpoint of the oriented integral	intervalIntegral
+N1-DA-02	lemma	differentiating-accumulation	accumulatedRate_change	split the oriented path and cancel its initial segment	intervalIntegral.integral_add_adjacent_intervals
+N1-DA-03	lemma	differentiating-accumulation	distance_le_of_between	split by the order of the endpoints and remove the absolute values	mem_uIcc, Real.dist_eq
+N1-DA-04	theorem	differentiating-accumulation	accumulatedRate_slope_bound	subtract the constant rate inside the integral and bound the numerator	accumulatedRate_change, interval_integral_measurement_difference, interval_integral_constant, intervalIntegral.norm_integral_le_of_norm_le_const
+N1-DA-05	theorem	differentiating-accumulation	accumulatedRate_derivative_on	use the continuity radius for every point in the segment and bound the slope	accumulatedRate_slope_bound, distance_le_of_between, hasDerivWithinAt_iff_tendsto_slope
+N1-DA-06	lemma	differentiating-accumulation	closed_interval_endpoint_directions	remove equality in the two ordered endpoint comparisons	lt_of_le_of_ne
+N1-DA-06A	boundary case	differentiating-accumulation	closed_interval_punctured_singleton	remove the singleton from itself	Icc_self, sdiff_self
+N1-DA-07	corollary	differentiating-accumulation	accumulatedRate_derivative_inside	transfer the within-derivative using the open interior neighborhood	accumulatedRate_derivative_on, Ioo_mem_nhds
+N1-DA-08	example	differentiating-accumulation	accumulatedRate_endpoint_values	evaluate the affine rate at each endpoint	accumulatedRate_derivative_on
+N1-DA-E1	solution	differentiating-accumulation	accumulatedRate_reanchor	equate the two changes and regroup	accumulatedRate_change
+N1-DA-E2	solution	differentiating-accumulation	accumulatedRate_constant_slope	integrate the constant rate and cancel the nonzero width	accumulatedRate_change, interval_integral_constant
+N1-DA-E3	solution	differentiating-accumulation	accumulatedRate_quadratic_rate_at_one	apply the interior derivative to the continuous polynomial rate	accumulatedRate_derivative_inside

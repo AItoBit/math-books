@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="244" viewBox="0 0 510 244" role="img" aria-labelledby="title description">
+  <title id="title">Figure DA.1. A local bound on the rate</title>
+  <desc id="description">On the segment from y on the left to x on the right, the rate curve stays in the strip between f(x) minus K and f(x) plus K. The horizontal line through f(x) meets the rate at x.</desc>
+  <rect x="0" y="0" width="510" height="244" fill="white"/>
+  <rect x="99" y="36" width="286" height="112" fill="#ededed"/>
+  <path d="M66 183H430 M99 36H385 M99 148H385 M99 92H385 M99 36V183 M385 36V183"
+        fill="none" stroke="#616161" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <path d="M99 118C172 124 241 54 302 64C337 69 360 89 385 92"
+        fill="none" stroke="#161616" stroke-width="3"/>
+  <circle cx="385" cy="92" r="4" fill="#161616"/>
+  <g fill="#222" font-family="DejaVu Sans, sans-serif" font-size="15">
+    <text x="400" y="41">f(x) + K</text>
+    <text x="400" y="97">f(x)</text>
+    <text x="400" y="153">f(x) − K</text>
+    <text x="95" y="206">y</text>
+    <text x="381" y="206">x</text>
+    <text x="190" y="231">Observation time</text>
+  </g>
+</svg>

@@ -370,6 +370,26 @@ Recover a partial measurement</a></li>
 <li><a href="#reversing-endpoints-solution-e3" id="toc-reversing-endpoints-solution-e3">Solution E3</a></li>
 </ul></li>
 </ul></li>
+<li><a href="#differentiating-accumulation" id="toc-differentiating-accumulation">Differentiating accumulation</a>
+<ul>
+<li><a href="#differentiating-accumulation-the-derivative-at-an-observation-point" id="toc-differentiating-accumulation-the-derivative-at-an-observation-point">The
+derivative at an observation point</a></li>
+<li><a href="#differentiating-accumulation-exercises" id="toc-differentiating-accumulation-exercises">Exercises</a>
+<ul>
+<li><a href="#differentiating-accumulation-exercise-e1--move-the-reference-point-" id="toc-differentiating-accumulation-exercise-e1--move-the-reference-point-">Exercise
+E1 — Move the reference point ★★★</a></li>
+<li><a href="#differentiating-accumulation-exercise-e2--a-constant-rate-" id="toc-differentiating-accumulation-exercise-e2--a-constant-rate-">Exercise
+E2 — A constant rate ★★</a></li>
+<li><a href="#differentiating-accumulation-exercise-e3--a-negative-instantaneous-rate-" id="toc-differentiating-accumulation-exercise-e3--a-negative-instantaneous-rate-">Exercise
+E3 — A negative instantaneous rate ★★</a></li>
+</ul></li>
+<li><a href="#differentiating-accumulation-solutions" id="toc-differentiating-accumulation-solutions">Solutions</a>
+<ul>
+<li><a href="#differentiating-accumulation-solution-e1" id="toc-differentiating-accumulation-solution-e1">Solution E1</a></li>
+<li><a href="#differentiating-accumulation-solution-e2" id="toc-differentiating-accumulation-solution-e2">Solution E2</a></li>
+<li><a href="#differentiating-accumulation-solution-e3" id="toc-differentiating-accumulation-solution-e3">Solution E3</a></li>
+</ul></li>
+</ul></li>
 <li><a href="#formal-scope" id="toc-formal-scope">Formal scope</a></li>
 <li><a href="#appendix-checked-lean-declarations" id="toc-appendix-checked-lean-declarations">Appendix: checked Lean
 declarations</a>
@@ -2510,8 +2530,12 @@ identity for the scalar step after applying the proved sum rule. <a href="#integ
     (hf : IntervalIntegrable f MeasureTheory.volume a b)
     (hg : IntervalIntegrable g MeasureTheory.volume a b) :
     (∫ x in a..b, f x - g x) = (∫ x in a..b, f x) - ∫ x in a..b, g x := by
-  simpa only [sub_eq_add_neg, intervalIntegral.integral_neg] using
-    (interval_integral_sum hf hg.neg)</code></pre>
+  calc
+    (∫ x in a..b, f x - g x) =
+        (∫ x in a..b, f x) + ∫ x in a..b, -g x := by
+      simpa only [sub_eq_add_neg, Pi.neg_apply] using (interval_integral_sum hf hg.neg)
+    _ = (∫ x in a..b, f x) - ∫ x in a..b, g x := by
+      rw [intervalIntegral.integral_neg, ← sub_eq_add_neg]</code></pre>
 <h1 id="constant-accumulation">Constant accumulation</h1>
 <p><strong>Prerequisites.</strong> <a href="#integrating-a-sum">Integrating a sum</a>, especially the formula
 for increasing endpoints. We use the ordinary integral of a constant
@@ -2961,6 +2985,550 @@ this result gives
     (by norm_num : (2 : ℝ) ≤ 5) hf
   rw [htotal, hreturn] at h
   linarith</code></pre>
+<h1 id="differentiating-accumulation">Differentiating accumulation</h1>
+<p>A flow meter records a rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(t)</annotation></semantics></math>,
+while a counter records the net amount that has passed since the initial
+time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>.
+Can you recover the rate at time
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+by watching the counter over a short interval? The interval can end
+before
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+At the start or end of the observation you can approach from only one
+side. This lesson turns both facts into a single slope estimate.</p>
+<p>You will need the secant slope from <a href="#the-square-function">The square function</a>, subtraction of
+interval integrals from <a href="#integrating-a-sum">Integrating a
+sum</a>, the rectangle formula from <a href="#constant-accumulation">Constant accumulation</a>, and the signed
+partition rule from <a href="#reversing-endpoints">Reversing
+endpoints</a>. We use the ordinary integral bound that an integrand of
+absolute value at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>
+on a set of length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math>
+has an integral of absolute value at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mi>L</mi></mrow><annotation encoding="application/x-tex">KL</annotation></semantics></math>.
+It follows from the triangle inequality for integrals followed by
+comparison with the constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>.</p>
+<p><strong>N1-DA-01 · Definition.</strong> For a real rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+and a reference point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>,
+let
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mi>a</mi><mi>x</mi></msubsup><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+A_a(x)=\int_a^x f(t)\,dt.
+</annotation></semantics></math> We use the oriented integral. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>&lt;</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x&lt;a</annotation></semantics></math>,
+interchange endpoints and change the sign. Integrability requirements
+belong to the results that use this function. Lean represents it as a
+total function on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ℝ</mi><annotation encoding="application/x-tex">\mathbb R</annotation></semantics></math>,
+so its type alone supplies no integrability assumption.</p>
+<p><strong>Lean 4 · N1-DA-01</strong></p>
+<pre class="lean"><code>noncomputable def accumulatedRate (f : ℝ → ℝ) (a x : ℝ) : ℝ :=
+  ∫ t in a..x, f t</code></pre>
+<p><strong>N1-DA-02 · Local change.</strong> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is interval-integrable from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msubsup><mo>∫</mo><mi>x</mi><mi>y</mi></msubsup><mi>f</mi></mrow><annotation encoding="application/x-tex">A_a(y)-A_a(x)=\int_x^y f</annotation></semantics></math>.</p>
+<p><em>Proof.</em> Signed interval additivity applies to the two
+consecutive segments
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>→</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">a\to x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x\to y</annotation></semantics></math>.
+It also covers overlapping segments traversed in opposite directions,
+since their contributions cancel. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msubsup><mo>∫</mo><mi>x</mi><mi>y</mi></msubsup><mi>f</mi><mo>=</mo><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A_a(x)+\int_x^y f=A_a(y)</annotation></semantics></math>.
+Subtract
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A_a(x)</annotation></semantics></math>.
+The Lean proof rewrites with the arbitrary-order version of the
+partition law and cancels that same term.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-DA-02</strong></p>
+<pre class="lean"><code>theorem accumulatedRate_change {f : ℝ → ℝ} {a x y : ℝ}
+    (hax : IntervalIntegrable f MeasureTheory.volume a x)
+    (hxy : IntervalIntegrable f MeasureTheory.volume x y) :
+    accumulatedRate f a y - accumulatedRate f a x = ∫ t in x..y, f t := by
+  unfold accumulatedRate
+  have split := intervalIntegral.integral_add_adjacent_intervals hax hxy
+  rw [← split]
+  ring</code></pre>
+<p><strong>N1-DA-03 · Distance inside a segment.</strong> If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+belongs to the closed segment with endpoints
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>t</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">|t-x|\le |y-x|</annotation></semantics></math>.</p>
+<p><em>Proof.</em> When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x\le t\le y</annotation></semantics></math>,
+both differences are nonnegative and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mi>x</mi><mo>≤</mo><mi>y</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">t-x\le y-x</annotation></semantics></math>.
+When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≤</mo><mi>t</mi><mo>≤</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y\le t\le x</annotation></semantics></math>,
+the absolute values are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">x-t</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x-y</annotation></semantics></math>,
+respectively, and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>−</mo><mi>t</mi><mo>≤</mo><mi>x</mi><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x-t\le x-y</annotation></semantics></math>.
+Lean splits the membership proposition into these two orders.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-DA-03</strong></p>
+<pre class="lean"><code>theorem distance_le_of_between {x y t : ℝ} (ht : t ∈ uIcc x y) :
+    dist t x ≤ dist y x := by
+  rw [Real.dist_eq, Real.dist_eq]
+  rcases mem_uIcc.mp ht with ⟨hxt, hty⟩ | ⟨hyt, htx⟩
+  · rw [abs_of_nonneg (sub_nonneg.mpr hxt), abs_of_nonneg (sub_nonneg.mpr (hxt.trans hty))]
+    exact sub_le_sub_right hty x
+  · rw [abs_of_nonpos (sub_nonpos.mpr htx), abs_of_nonpos (sub_nonpos.mpr (hyt.trans htx))]
+    linarith</code></pre>
+<p><svg id="svg_054f9a64d1226ab996ac" alt="Figure DA.1 — A short interval to the left of the observation point and the strip of rates within K of f(x)" width="510" height="244" viewBox="0 0 510 244" role="img" aria-labelledby="title description">
+  <title id="svg_054f9a64d1226ab996ac_title">Figure DA.1. A local bound on the rate</title>
+  <desc id="svg_054f9a64d1226ab996ac_description">On the segment from y on the left to x on the right, the rate curve stays in the strip between f(x) minus K and f(x) plus K. The horizontal line through f(x) meets the rate at x.</desc>
+  <rect x="0" y="0" width="510" height="244" fill="white" />
+  <rect x="99" y="36" width="286" height="112" fill="#ededed" />
+  <path d="M66 183H430 M99 36H385 M99 148H385 M99 92H385 M99 36V183 M385 36V183" fill="none" stroke="#616161" stroke-width="1.5" stroke-dasharray="6 4" />
+  <path d="M99 118C172 124 241 54 302 64C337 69 360 89 385 92" fill="none" stroke="#161616" stroke-width="3" />
+  <circle cx="385" cy="92" r="4" fill="#161616"></circle>
+  <g fill="#222" font-family="DejaVu Sans, sans-serif" font-size="15">
+    <text x="400" y="41">f(x) + K</text>
+    <text x="400" y="97">f(x)</text>
+    <text x="400" y="153">f(x) − K</text>
+    <text x="95" y="206">y</text>
+    <text x="381" y="206">x</text>
+    <text x="190" y="231">Observation time</text>
+  </g>
+</svg></p>
+<p>The figure shows the comparison with the horizontal line of height
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>.</p>
+<p><strong>N1-DA-04 · Error in a secant reading.</strong> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≠</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y\ne x</annotation></semantics></math>,
+and assume the two integrability hypotheses of N1-DA-02. If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">|f(t)-f(x)|\le K</annotation></semantics></math>
+throughout the closed segment with endpoints
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>,
+then
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mfrac><mrow><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><mrow><mi>y</mi><mo>−</mo><mi>x</mi></mrow></mfrac><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mi>K</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\left|\frac{A_a(y)-A_a(x)}{y-x}-f(x)\right|\le K.
+</annotation></semantics></math></p>
+<p><em>Proof.</em> Replace the change in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>a</mi></msub><annotation encoding="application/x-tex">A_a</annotation></semantics></math>
+by the integral over
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x\to y</annotation></semantics></math>.
+Put
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>
+over the common denominator and recognise the product
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">(y-x)f(x)</annotation></semantics></math>
+as the oriented integral of the constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>.
+Subtraction passes inside the integral, giving the quotient of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>x</mi><mi>y</mi></msubsup><mrow><mo stretchy="true" form="prefix">(</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="0.167em"></mspace><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\int_x^y(f(t)-f(x))\,dt</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y-x</annotation></semantics></math>.
+The absolute value of this numerator is at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow></mrow><annotation encoding="application/x-tex">K|y-x|</annotation></semantics></math>.
+Indeed, orientation disappears under absolute value, and the half-open
+slice between the endpoints has length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|y-x|</annotation></semantics></math>
+and is inside the closed segment in the hypothesis. Divide by the
+strictly positive number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|y-x|</annotation></semantics></math>.
+Lean follows these steps with the integral subtraction lemma, the
+constant formula, and Mathlib’s integral norm bound. Using the absolute
+width at the last step handles decreasing endpoints without reversing an
+inequality.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-DA-04</strong></p>
+<pre class="lean"><code>theorem accumulatedRate_slope_bound {f : ℝ → ℝ} {a x y K : ℝ}
+    (hax : IntervalIntegrable f MeasureTheory.volume a x)
+    (hxy : IntervalIntegrable f MeasureTheory.volume x y) (hyx : y ≠ x)
+    (hbound : ∀ t ∈ uIcc x y, |f t - f x| ≤ K) :
+    |slope (accumulatedRate f a) x y - f x| ≤ K := by
+  have hwidth : y - x ≠ 0 := sub_ne_zero.mpr hyx
+  have hpositive : 0 &lt; |y - x| := abs_pos.mpr hwidth
+  have herr :
+      (∫ t in x..y, f t - f x) = (∫ t in x..y, f t) - (y - x) * f x := by
+    rw [interval_integral_measurement_difference hxy (continuous_const.intervalIntegrable x y),
+      interval_integral_constant]
+  rw [slope_def_field, accumulatedRate_change hax hxy, div_sub&#39; hwidth,
+    ← herr, abs_div]
+  apply (div_le_iff₀ hpositive).2
+  simpa only [Real.norm_eq_abs] using
+    (intervalIntegral.norm_integral_le_of_norm_le_const
+      (f := fun t =&gt; f t - f x) (fun t ht =&gt; by
+        rw [Real.norm_eq_abs]
+        exact hbound t (uIoc_subset_uIcc ht)))</code></pre>
+<h2 id="differentiating-accumulation-the-derivative-at-an-observation-point">The
+derivative at an observation point</h2>
+<p><strong>N1-DA-05 · Differentiating within a closed interval.</strong>
+Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+is continuous on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>,
+and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">x\in[a,b]</annotation></semantics></math>.
+The slope of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>a</mi></msub><annotation encoding="application/x-tex">A_a</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+tends to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>
+as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>→</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y\to x</annotation></semantics></math>
+through
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">y\in[a,b]</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≠</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y\ne x</annotation></semantics></math>.
+Equivalently,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>a</mi></msub><annotation encoding="application/x-tex">A_a</annotation></semantics></math>
+has derivative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>
+within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p>
+<p><em>Proof.</em> Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon&gt;0</annotation></semantics></math>.
+Continuity within
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+supplies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\delta&gt;0</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mi>ε</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">|f(t)-f(x)|&lt;\varepsilon/2</annotation></semantics></math>
+whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">t\in[a,b]</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>t</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">|t-x|&lt;\delta</annotation></semantics></math>.
+Pick
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+in the punctured interval with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">|y-x|&lt;\delta</annotation></semantics></math>.
+The segments joining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+lie inside
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>.
+The restrictions of the continuous rate to these compact segments are
+integrable. Each
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+between
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+obeys
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mo stretchy="true" form="prefix">|</mo><mi>t</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>≤</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo>&lt;</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">|t-x|\le |y-x|&lt;\delta</annotation></semantics></math>
+by N1-DA-03. Apply N1-DA-04 with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mi>ε</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">K=\varepsilon/2</annotation></semantics></math>.
+The slope differs from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>
+by at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mi>/</mi><mn>2</mn><mo>&lt;</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">\varepsilon/2&lt;\varepsilon</annotation></semantics></math>,
+which is the claimed limit. Lean opens the metric definitions of
+continuity and convergence to keep the same
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>
+and restricts the continuity hypothesis to the segments that supply
+integrability.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-DA-05</strong></p>
+<pre class="lean"><code>theorem accumulatedRate_derivative_on {f : ℝ → ℝ} {a b x : ℝ}
+    (hx : x ∈ Icc a b) (hcont : ContinuousOn f (Icc a b)) :
+    HasDerivWithinAt (accumulatedRate f a) (f x) (Icc a b) x := by
+  apply hasDerivWithinAt_iff_tendsto_slope.2
+  apply Metric.tendsto_nhdsWithin_nhds.2
+  intro ε hε
+  obtain ⟨δ, hδ, hosc⟩ := Metric.continuousWithinAt_iff.1 (hcont x hx)
+    (ε / 2) (half_pos hε)
+  refine ⟨δ, hδ, ?_⟩
+  intro y hy hydist
+  have ha : a ∈ Icc a b := ⟨le_rfl, hx.1.trans hx.2⟩
+  have hax : IntervalIntegrable f MeasureTheory.volume a x :=
+    (hcont.mono (uIcc_subset_Icc ha hx)).intervalIntegrable
+  have hsegment := uIcc_subset_Icc hx hy.1
+  have hxy : IntervalIntegrable f MeasureTheory.volume x y :=
+    (hcont.mono hsegment).intervalIntegrable
+  have hyx : y ≠ x := fun heq =&gt; hy.2 (mem_singleton_iff.mpr heq)
+  rw [Real.dist_eq]
+  apply lt_of_le_of_lt (accumulatedRate_slope_bound hax hxy hyx ?_) (half_lt_self hε)
+  intro t ht
+  have htx := lt_of_le_of_lt (distance_le_of_between ht) hydist
+  exact le_of_lt (by simpa only [Real.dist_eq] using hosc (hsegment ht) htx)</code></pre>
+<p><strong>N1-DA-06 · Direction at the endpoints.</strong> A point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">y\in[a,b]</annotation></semantics></math>
+distinct from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y-a&gt;0</annotation></semantics></math>.
+A point
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">y\in[a,b]</annotation></semantics></math>
+distinct from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+satisfies
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>b</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y-b&lt;0</annotation></semantics></math>.</p>
+<p><em>Proof.</em> Membership gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>≤</mo><mi>y</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a\le y\le b</annotation></semantics></math>.
+In the first case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≠</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">y\ne a</annotation></semantics></math>
+makes the lower inequality strict. In the second case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≠</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">y\ne b</annotation></semantics></math>
+makes the upper inequality strict. Subtract the corresponding endpoint.
+Thus for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a&lt;b</annotation></semantics></math>,
+N1-DA-05 gives the right derivative at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+and the left derivative at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-DA-06</strong></p>
+<pre class="lean"><code>theorem closed_interval_endpoint_directions {a b : ℝ} :
+    (∀ y ∈ Icc a b \ {a}, 0 &lt; y - a) ∧ (∀ y ∈ Icc a b \ {b}, y - b &lt; 0) := by
+  constructor
+  · intro y hy
+    exact sub_pos.mpr (lt_of_le_of_ne hy.1.1 (fun h =&gt; hy.2 (mem_singleton_iff.mpr h.symm)))
+  · intro y hy
+    exact sub_neg.mpr (lt_of_le_of_ne hy.1.2 (fun h =&gt; hy.2 (mem_singleton_iff.mpr h)))</code></pre>
+<p><strong>N1-DA-06A · The degenerate observation interval.</strong>
+Deleting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,a]</annotation></semantics></math>
+leaves the empty set.</p>
+<p><em>Proof.</em> Membership in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>a</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,a]</annotation></semantics></math>
+forces equality to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+by antisymmetry, and the deleted singleton contains exactly that point.
+There are no admissible secants, so the slope limit condition in
+N1-DA-05 supplies no information about the rate in this case.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-DA-06A</strong></p>
+<pre class="lean"><code>theorem closed_interval_punctured_singleton (a : ℝ) :
+    Icc a a \ {a} = ∅ := by
+  rw [Icc_self, sdiff_self]</code></pre>
+<p><strong>N1-DA-07 · Interior derivative.</strong> Under the same
+continuity hypothesis, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&lt;</mo><mi>x</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a&lt;x&lt;b</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>a</mi></msub><annotation encoding="application/x-tex">A_a</annotation></semantics></math>
+has the ordinary two-sided derivative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">f(x)</annotation></semantics></math>.</p>
+<p><em>Proof.</em> The open interval
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math>
+is a neighborhood of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+contained in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[a,b]</annotation></semantics></math>.
+Points on either side sufficiently close to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+therefore satisfy the same conditions used in N1-DA-05. The slope limit
+within that interval is the ordinary punctured limit. Lean transfers the
+within-derivative using the neighborhood inclusion.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-DA-07</strong></p>
+<pre class="lean"><code>theorem accumulatedRate_derivative_inside {f : ℝ → ℝ} {a b x : ℝ}
+    (hx : x ∈ Ioo a b) (hcont : ContinuousOn f (Icc a b)) :
+    HasDerivAt (accumulatedRate f a) (f x) x := by
+  have hinterior : Icc a b ∈ nhds x :=
+    mem_of_superset (Ioo_mem_nhds hx.1 hx.2) Ioo_subset_Icc_self
+  exact (accumulatedRate_derivative_on ⟨hx.1.le, hx.2.le⟩ hcont).hasDerivAt hinterior</code></pre>
+<p><strong>N1-DA-08 · Worked example.</strong> Start a counter at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+and feed it the affine rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>2</mn><mi>t</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">f(t)=2t+1</annotation></semantics></math>
+on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,2]</annotation></semantics></math>.
+Its right derivative at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>,
+and its left derivative at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>.</p>
+<p><em>Solution.</em> An affine function is continuous because the
+identity and the constants are continuous and addition and
+multiplication preserve continuity. Evaluate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2(0)+1=1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">2(2)+1=5</annotation></semantics></math>.
+Apply N1-DA-05 at each endpoint. At
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math>,
+the numerator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>A</mi><mn>0</mn></msub><mrow><mo stretchy="true" form="prefix">(</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A_0(y)-A_0(2)</annotation></semantics></math>
+is taken in the direction of decreasing time. The denominator
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">y-2</annotation></semantics></math>
+has the same direction. The result is a rate expressed per unit of
+increasing time, so the endpoint value is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><strong>Lean 4 · N1-DA-08</strong></p>
+<pre class="lean"><code>theorem accumulatedRate_endpoint_values :
+    HasDerivWithinAt (accumulatedRate (fun t =&gt; 2 * t + 1) 0) 1 (Icc 0 2) 0 ∧
+    HasDerivWithinAt (accumulatedRate (fun t =&gt; 2 * t + 1) 0) 5 (Icc 0 2) 2 := by
+  have hcont : Continuous (fun t : ℝ =&gt; 2 * t + 1) :=
+    (continuous_const.mul continuous_id).add continuous_const
+  constructor
+  · have hx : (0 : ℝ) ∈ Icc 0 2 := ⟨le_rfl, by norm_num⟩
+    simpa only [mul_zero, zero_add] using
+      (accumulatedRate_derivative_on hx hcont.continuousOn)
+  · have hx : (2 : ℝ) ∈ Icc 0 2 := ⟨by norm_num, le_rfl⟩
+    simpa only [show (2 : ℝ) * 2 + 1 = 5 by norm_num] using
+      (accumulatedRate_derivative_on hx hcont.continuousOn)</code></pre>
+<h2 id="differentiating-accumulation-exercises">Exercises</h2>
+<h3 id="differentiating-accumulation-exercise-e1--move-the-reference-point-">Exercise
+E1 — Move the reference point ★★★</h3>
+<p>Take two anchors
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math>
+and two observation points
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>.
+Assume interval integrability on the segments
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>→</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">a\to x</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>→</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">b\to x</annotation></semantics></math>,
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x\to y</annotation></semantics></math>.
+Prove
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>A</mi><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>A</mi><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A_a(y)-A_b(y)=A_a(x)-A_b(x)</annotation></semantics></math>.</p>
+<p><em>Hint 1.</em> Compare the two changes before expanding the
+individual amounts.</p>
+<p><em>Hint 2.</em> Apply N1-DA-02 twice to the same segment
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>→</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x\to y</annotation></semantics></math>.</p>
+<p><a href="#differentiating-accumulation-solution-e1">Solution
+E1</a></p>
+<h3 id="differentiating-accumulation-exercise-e2--a-constant-rate-">Exercise
+E2 — A constant rate ★★</h3>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">f(t)=c</annotation></semantics></math>,
+prove that the secant slope of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>a</mi></msub><annotation encoding="application/x-tex">A_a</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+is exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>≠</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y\ne x</annotation></semantics></math>.
+Include the case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>&lt;</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y&lt;x</annotation></semantics></math>.</p>
+<p><em>Hint 1.</em> Write the numerator as one signed integral.</p>
+<p><em>Hint 2.</em> Use the rectangle formula with signed width
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y-x</annotation></semantics></math>.</p>
+<p><a href="#differentiating-accumulation-solution-e2">Solution
+E2</a></p>
+<h3 id="differentiating-accumulation-exercise-e3--a-negative-instantaneous-rate-">Exercise
+E3 — A negative instantaneous rate ★★</h3>
+<p>For
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">f(t)=t^2-3</annotation></semantics></math>
+and anchor
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>,
+show that the ordinary derivative of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mn>0</mn></msub><annotation encoding="application/x-tex">A_0</annotation></semantics></math>
+at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>.</p>
+<p><em>Hint 1.</em> Find a closed observation interval containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+in its interior.</p>
+<p><em>Hint 2.</em> Prove continuity of the rate using the power and
+subtraction rules for continuous functions.</p>
+<p><a href="#differentiating-accumulation-solution-e3">Solution
+E3</a></p>
+<h2 id="differentiating-accumulation-solutions">Solutions</h2>
+<h3 id="differentiating-accumulation-solution-e1">Solution E1</h3>
+<p>The two changes
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A_a(y)-A_a(x)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>A</mi><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A_b(y)-A_b(x)</annotation></semantics></math>
+are both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mo>∫</mo><mi>x</mi><mi>y</mi></msubsup><mi>f</mi></mrow><annotation encoding="application/x-tex">\int_x^y f</annotation></semantics></math>
+by N1-DA-02. Subtract these equations. The difference is zero, so
+regrouping gives
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>A</mi><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>A</mi><mi>b</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A_a(y)-A_b(y)=A_a(x)-A_b(x)</annotation></semantics></math>.
+The initial reference shifts the value of the counter by a constant over
+such a comparison.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><a href="#differentiating-accumulation-exercise-e1--move-the-reference-point-">Exercise
+E1</a></p>
+<p><strong>Lean 4 · N1-DA-E1</strong></p>
+<pre class="lean"><code>theorem accumulatedRate_reanchor {f : ℝ → ℝ} {a b x y : ℝ}
+    (hax : IntervalIntegrable f MeasureTheory.volume a x)
+    (hbx : IntervalIntegrable f MeasureTheory.volume b x)
+    (hxy : IntervalIntegrable f MeasureTheory.volume x y) :
+    accumulatedRate f a y - accumulatedRate f b y =
+      accumulatedRate f a x - accumulatedRate f b x := by
+  have ha := accumulatedRate_change hax hxy
+  have hb := accumulatedRate_change hbx hxy
+  linarith</code></pre>
+<h3 id="differentiating-accumulation-solution-e2">Solution E2</h3>
+<p>The constant rate is continuous and hence integrable on each of the
+segments. N1-DA-02 and the constant formula give
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><msub><mi>A</mi><mi>a</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">A_a(y)-A_a(x)=(y-x)c</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>x</mi><mo>≠</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y-x\ne0</annotation></semantics></math>,
+division yields
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>.
+If the interval is traversed from right to left,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>x</mi><mo>&lt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">y-x&lt;0</annotation></semantics></math>,
+and the same factor cancels. No positivity hypothesis on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math>
+or on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y-x</annotation></semantics></math>
+is needed.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><a href="#differentiating-accumulation-exercise-e2--a-constant-rate-">Exercise
+E2</a></p>
+<p><strong>Lean 4 · N1-DA-E2</strong></p>
+<pre class="lean"><code>theorem accumulatedRate_constant_slope (a c x y : ℝ) (hyx : y ≠ x) :
+    slope (accumulatedRate (fun _ =&gt; c) a) x y = c := by
+  have hc : Continuous (fun _ : ℝ =&gt; c) := continuous_const
+  rw [slope_def_field,
+    accumulatedRate_change (hc.intervalIntegrable a x) (hc.intervalIntegrable x y),
+    interval_integral_constant]
+  exact (div_eq_iff (sub_ne_zero.mpr hyx)).2 (mul_comm _ _)</code></pre>
+<h3 id="differentiating-accumulation-solution-e3">Solution E3</h3>
+<p>On
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">[0,2]</annotation></semantics></math>
+the function
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>↦</mo><msup><mi>t</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">t\mapsto t^2-3</annotation></semantics></math>
+is continuous as the difference of the square of the continuous identity
+and the constant
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>.
+Since
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mn>1</mn><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">0&lt;1&lt;2</annotation></semantics></math>,
+N1-DA-07 gives the two-sided derivative
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>1</mn><mn>2</mn></msup><mo>−</mo><mn>3</mn><mo>=</mo><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1^2-3=-2</annotation></semantics></math>.
+The sign describes the local direction of change and can be found
+without evaluating the total accumulated amount.
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>▫</mi><annotation encoding="application/x-tex">\square</annotation></semantics></math></p>
+<p><a href="#differentiating-accumulation-exercise-e3--a-negative-instantaneous-rate-">Exercise
+E3</a></p>
+<p><strong>Lean 4 · N1-DA-E3</strong></p>
+<pre class="lean"><code>theorem accumulatedRate_quadratic_rate_at_one :
+    HasDerivAt (accumulatedRate (fun t =&gt; t ^ 2 - 3) 0) (-2) 1 := by
+  have hc : Continuous (fun t : ℝ =&gt; t ^ 2 - 3) :=
+    (continuous_id.pow 2).sub continuous_const
+  have hx : (1 : ℝ) ∈ Ioo 0 2 := ⟨by norm_num, by norm_num⟩
+  simpa only [show (1 : ℝ) ^ 2 - 3 = -2 by norm_num] using
+    (accumulatedRate_derivative_inside hx hc.continuousOn)</code></pre>
 <!-- Introductory lessons end here. -->
 <h1 id="formal-scope">Formal scope</h1>
 <p>The introductory lessons and the Newton and quadrature chapters link

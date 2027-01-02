@@ -531,8 +531,12 @@ theorem interval_integral_measurement_difference {a b : ℝ} {f g : ℝ → ℝ}
     (hf : IntervalIntegrable f MeasureTheory.volume a b)
     (hg : IntervalIntegrable g MeasureTheory.volume a b) :
     (∫ x in a..b, f x - g x) = (∫ x in a..b, f x) - ∫ x in a..b, g x := by
-  simpa only [sub_eq_add_neg, intervalIntegral.integral_neg] using
-    (interval_integral_sum hf hg.neg)
+  calc
+    (∫ x in a..b, f x - g x) =
+        (∫ x in a..b, f x) + ∫ x in a..b, -g x := by
+      simpa only [sub_eq_add_neg, Pi.neg_apply] using (interval_integral_sum hf hg.neg)
+    _ = (∫ x in a..b, f x) - ∫ x in a..b, g x := by
+      rw [intervalIntegral.integral_neg, ← sub_eq_add_neg]
 
 theorem constant_on_ordered_slice (a b c : ℝ) (hab : a ≤ b) :
     (∫ _ in Ioc a b, c) = (b - a) * c := by
@@ -654,6 +658,142 @@ theorem interval_integral_detour_reading {f : ℝ → ℝ}
 #print axioms interval_integral_reverse_four
 #print axioms interval_integral_abs_reverse
 #print axioms interval_integral_detour_reading
+
+
+noncomputable def accumulatedRate (f : ℝ → ℝ) (a x : ℝ) : ℝ :=
+  ∫ t in a..x, f t
+
+theorem accumulatedRate_change {f : ℝ → ℝ} {a x y : ℝ}
+    (hax : IntervalIntegrable f MeasureTheory.volume a x)
+    (hxy : IntervalIntegrable f MeasureTheory.volume x y) :
+    accumulatedRate f a y - accumulatedRate f a x = ∫ t in x..y, f t := by
+  unfold accumulatedRate
+  have split := intervalIntegral.integral_add_adjacent_intervals hax hxy
+  rw [← split]
+  ring
+
+theorem distance_le_of_between {x y t : ℝ} (ht : t ∈ uIcc x y) :
+    dist t x ≤ dist y x := by
+  rw [Real.dist_eq, Real.dist_eq]
+  rcases mem_uIcc.mp ht with ⟨hxt, hty⟩ | ⟨hyt, htx⟩
+  · rw [abs_of_nonneg (sub_nonneg.mpr hxt), abs_of_nonneg (sub_nonneg.mpr (hxt.trans hty))]
+    exact sub_le_sub_right hty x
+  · rw [abs_of_nonpos (sub_nonpos.mpr htx), abs_of_nonpos (sub_nonpos.mpr (hyt.trans htx))]
+    linarith
+
+theorem accumulatedRate_slope_bound {f : ℝ → ℝ} {a x y K : ℝ}
+    (hax : IntervalIntegrable f MeasureTheory.volume a x)
+    (hxy : IntervalIntegrable f MeasureTheory.volume x y) (hyx : y ≠ x)
+    (hbound : ∀ t ∈ uIcc x y, |f t - f x| ≤ K) :
+    |slope (accumulatedRate f a) x y - f x| ≤ K := by
+  have hwidth : y - x ≠ 0 := sub_ne_zero.mpr hyx
+  have hpositive : 0 < |y - x| := abs_pos.mpr hwidth
+  have herr :
+      (∫ t in x..y, f t - f x) = (∫ t in x..y, f t) - (y - x) * f x := by
+    rw [interval_integral_measurement_difference hxy (continuous_const.intervalIntegrable x y),
+      interval_integral_constant]
+  rw [slope_def_field, accumulatedRate_change hax hxy, div_sub' hwidth,
+    ← herr, abs_div]
+  apply (div_le_iff₀ hpositive).2
+  simpa only [Real.norm_eq_abs] using
+    (intervalIntegral.norm_integral_le_of_norm_le_const
+      (f := fun t => f t - f x) (fun t ht => by
+        rw [Real.norm_eq_abs]
+        exact hbound t (uIoc_subset_uIcc ht)))
+
+theorem accumulatedRate_derivative_on {f : ℝ → ℝ} {a b x : ℝ}
+    (hx : x ∈ Icc a b) (hcont : ContinuousOn f (Icc a b)) :
+    HasDerivWithinAt (accumulatedRate f a) (f x) (Icc a b) x := by
+  apply hasDerivWithinAt_iff_tendsto_slope.2
+  apply Metric.tendsto_nhdsWithin_nhds.2
+  intro ε hε
+  obtain ⟨δ, hδ, hosc⟩ := Metric.continuousWithinAt_iff.1 (hcont x hx)
+    (ε / 2) (half_pos hε)
+  refine ⟨δ, hδ, ?_⟩
+  intro y hy hydist
+  have ha : a ∈ Icc a b := ⟨le_rfl, hx.1.trans hx.2⟩
+  have hax : IntervalIntegrable f MeasureTheory.volume a x :=
+    (hcont.mono (uIcc_subset_Icc ha hx)).intervalIntegrable
+  have hsegment := uIcc_subset_Icc hx hy.1
+  have hxy : IntervalIntegrable f MeasureTheory.volume x y :=
+    (hcont.mono hsegment).intervalIntegrable
+  have hyx : y ≠ x := fun heq => hy.2 (mem_singleton_iff.mpr heq)
+  rw [Real.dist_eq]
+  apply lt_of_le_of_lt (accumulatedRate_slope_bound hax hxy hyx ?_) (half_lt_self hε)
+  intro t ht
+  have htx := lt_of_le_of_lt (distance_le_of_between ht) hydist
+  exact le_of_lt (by simpa only [Real.dist_eq] using hosc (hsegment ht) htx)
+
+theorem closed_interval_endpoint_directions {a b : ℝ} :
+    (∀ y ∈ Icc a b \ {a}, 0 < y - a) ∧ (∀ y ∈ Icc a b \ {b}, y - b < 0) := by
+  constructor
+  · intro y hy
+    exact sub_pos.mpr (lt_of_le_of_ne hy.1.1 (fun h => hy.2 (mem_singleton_iff.mpr h.symm)))
+  · intro y hy
+    exact sub_neg.mpr (lt_of_le_of_ne hy.1.2 (fun h => hy.2 (mem_singleton_iff.mpr h)))
+
+theorem closed_interval_punctured_singleton (a : ℝ) :
+    Icc a a \ {a} = ∅ := by
+  rw [Icc_self, sdiff_self]
+
+theorem accumulatedRate_derivative_inside {f : ℝ → ℝ} {a b x : ℝ}
+    (hx : x ∈ Ioo a b) (hcont : ContinuousOn f (Icc a b)) :
+    HasDerivAt (accumulatedRate f a) (f x) x := by
+  have hinterior : Icc a b ∈ nhds x :=
+    mem_of_superset (Ioo_mem_nhds hx.1 hx.2) Ioo_subset_Icc_self
+  exact (accumulatedRate_derivative_on ⟨hx.1.le, hx.2.le⟩ hcont).hasDerivAt hinterior
+
+theorem accumulatedRate_endpoint_values :
+    HasDerivWithinAt (accumulatedRate (fun t => 2 * t + 1) 0) 1 (Icc 0 2) 0 ∧
+    HasDerivWithinAt (accumulatedRate (fun t => 2 * t + 1) 0) 5 (Icc 0 2) 2 := by
+  have hcont : Continuous (fun t : ℝ => 2 * t + 1) :=
+    (continuous_const.mul continuous_id).add continuous_const
+  constructor
+  · have hx : (0 : ℝ) ∈ Icc 0 2 := ⟨le_rfl, by norm_num⟩
+    simpa only [mul_zero, zero_add] using
+      (accumulatedRate_derivative_on hx hcont.continuousOn)
+  · have hx : (2 : ℝ) ∈ Icc 0 2 := ⟨by norm_num, le_rfl⟩
+    simpa only [show (2 : ℝ) * 2 + 1 = 5 by norm_num] using
+      (accumulatedRate_derivative_on hx hcont.continuousOn)
+
+theorem accumulatedRate_reanchor {f : ℝ → ℝ} {a b x y : ℝ}
+    (hax : IntervalIntegrable f MeasureTheory.volume a x)
+    (hbx : IntervalIntegrable f MeasureTheory.volume b x)
+    (hxy : IntervalIntegrable f MeasureTheory.volume x y) :
+    accumulatedRate f a y - accumulatedRate f b y =
+      accumulatedRate f a x - accumulatedRate f b x := by
+  have ha := accumulatedRate_change hax hxy
+  have hb := accumulatedRate_change hbx hxy
+  linarith
+
+theorem accumulatedRate_constant_slope (a c x y : ℝ) (hyx : y ≠ x) :
+    slope (accumulatedRate (fun _ => c) a) x y = c := by
+  have hc : Continuous (fun _ : ℝ => c) := continuous_const
+  rw [slope_def_field,
+    accumulatedRate_change (hc.intervalIntegrable a x) (hc.intervalIntegrable x y),
+    interval_integral_constant]
+  exact (div_eq_iff (sub_ne_zero.mpr hyx)).2 (mul_comm _ _)
+
+theorem accumulatedRate_quadratic_rate_at_one :
+    HasDerivAt (accumulatedRate (fun t => t ^ 2 - 3) 0) (-2) 1 := by
+  have hc : Continuous (fun t : ℝ => t ^ 2 - 3) :=
+    (continuous_id.pow 2).sub continuous_const
+  have hx : (1 : ℝ) ∈ Ioo 0 2 := ⟨by norm_num, by norm_num⟩
+  simpa only [show (1 : ℝ) ^ 2 - 3 = -2 by norm_num] using
+    (accumulatedRate_derivative_inside hx hc.continuousOn)
+
+#print axioms accumulatedRate
+#print axioms accumulatedRate_change
+#print axioms distance_le_of_between
+#print axioms accumulatedRate_slope_bound
+#print axioms accumulatedRate_derivative_on
+#print axioms closed_interval_endpoint_directions
+#print axioms closed_interval_punctured_singleton
+#print axioms accumulatedRate_derivative_inside
+#print axioms accumulatedRate_endpoint_values
+#print axioms accumulatedRate_reanchor
+#print axioms accumulatedRate_constant_slope
+#print axioms accumulatedRate_quadratic_rate_at_one
 
 -- Introductory proof declarations end here.
 
@@ -2102,8 +2242,12 @@ theorem interval_integral_measurement_difference {a b : ℝ} {f g : ℝ → ℝ}
     (hf : IntervalIntegrable f MeasureTheory.volume a b)
     (hg : IntervalIntegrable g MeasureTheory.volume a b) :
     (∫ x in a..b, f x - g x) = (∫ x in a..b, f x) - ∫ x in a..b, g x := by
-  simpa only [sub_eq_add_neg, intervalIntegral.integral_neg] using
-    (interval_integral_sum hf hg.neg)
+  calc
+    (∫ x in a..b, f x - g x) =
+        (∫ x in a..b, f x) + ∫ x in a..b, -g x := by
+      simpa only [sub_eq_add_neg, Pi.neg_apply] using (interval_integral_sum hf hg.neg)
+    _ = (∫ x in a..b, f x) - ∫ x in a..b, g x := by
+      rw [intervalIntegral.integral_neg, ← sub_eq_add_neg]
 ```
 -/
 
@@ -2483,6 +2627,279 @@ theorem interval_integral_detour_reading {f : ℝ → ℝ}
 ```
 -/
 
+/-!
+# Differentiating accumulation
+
+A flow meter records a rate $`f(t)`, while a counter records the net amount that has passed since the initial time $`a`. Can you recover the rate at time $`x` by watching the counter over a short interval? The interval can end before $`x`. At the start or end of the observation you can approach from only one side. This lesson turns both facts into a single slope estimate.
+
+You will need the secant slope from [The square function](MathBooks/Studies/CalculusProofCompanion/index.html#The-square-function), subtraction of interval integrals from [Integrating a sum](MathBooks/Studies/CalculusProofCompanion/index.html#Integrating-a-sum), the rectangle formula from [Constant accumulation](MathBooks/Studies/CalculusProofCompanion/index.html#Constant-accumulation), and the signed partition rule from [Reversing endpoints](MathBooks/Studies/CalculusProofCompanion/index.html#Reversing-endpoints). We use the ordinary integral bound that an integrand of absolute value at most $`K` on a set of length $`L` has an integral of absolute value at most $`KL`. It follows from the triangle inequality for integrals followed by comparison with the constant $`K`.
+
+**N1-DA-01 · Definition.** For a real rate $`f` and a reference point $`a`, let
+$$`A_a(x)=\int_a^x f(t)\,dt.`
+We use the oriented integral. If $`x<a`, interchange endpoints and change the sign. Integrability requirements belong to the results that use this function. Lean represents it as a total function on $`\mathbb R`, so its type alone supplies no integrability assumption.
+
+**Lean 4 · N1-DA-01**
+
+```
+noncomputable def accumulatedRate (f : ℝ → ℝ) (a x : ℝ) : ℝ :=
+  ∫ t in a..x, f t
+```
+
+**N1-DA-02 · Local change.** If $`f` is interval-integrable from $`a` to $`x` and from $`x` to $`y`, then $`A_a(y)-A_a(x)=\int_x^y f`.
+
+*Proof.* Signed interval additivity applies to the two consecutive segments $`a\to x` and $`x\to y`. It also covers overlapping segments traversed in opposite directions, since their contributions cancel. Thus $`A_a(x)+\int_x^y f=A_a(y)`. Subtract $`A_a(x)`. The Lean proof rewrites with the arbitrary-order version of the partition law and cancels that same term. $`\square`
+
+**Lean 4 · N1-DA-02**
+
+```
+theorem accumulatedRate_change {f : ℝ → ℝ} {a x y : ℝ}
+    (hax : IntervalIntegrable f MeasureTheory.volume a x)
+    (hxy : IntervalIntegrable f MeasureTheory.volume x y) :
+    accumulatedRate f a y - accumulatedRate f a x = ∫ t in x..y, f t := by
+  unfold accumulatedRate
+  have split := intervalIntegral.integral_add_adjacent_intervals hax hxy
+  rw [← split]
+  ring
+```
+
+**N1-DA-03 · Distance inside a segment.** If $`t` belongs to the closed segment with endpoints $`x,y`, then $`|t-x|\le |y-x|`.
+
+*Proof.* When $`x\le t\le y`, both differences are nonnegative and $`t-x\le y-x`. When $`y\le t\le x`, the absolute values are $`x-t` and $`x-y`, respectively, and $`x-t\le x-y`. Lean splits the membership proposition into these two orders. $`\square`
+
+**Lean 4 · N1-DA-03**
+
+```
+theorem distance_le_of_between {x y t : ℝ} (ht : t ∈ uIcc x y) :
+    dist t x ≤ dist y x := by
+  rw [Real.dist_eq, Real.dist_eq]
+  rcases mem_uIcc.mp ht with ⟨hxt, hty⟩ | ⟨hyt, htx⟩
+  · rw [abs_of_nonneg (sub_nonneg.mpr hxt), abs_of_nonneg (sub_nonneg.mpr (hxt.trans hty))]
+    exact sub_le_sub_right hty x
+  · rw [abs_of_nonpos (sub_nonpos.mpr htx), abs_of_nonpos (sub_nonpos.mpr (hyt.trans htx))]
+    linarith
+```
+
+![Figure DA.1 — A short interval to the left of the observation point and the strip of rates within K of f(x)](../../library/04-undergraduate/analysis/N1/draft/figures/accumulation-local-strip.svg)
+
+The figure shows the comparison with the horizontal line of height $`f(x)`.
+
+**N1-DA-04 · Error in a secant reading.** Let $`y\ne x`, and assume the two integrability hypotheses of N1-DA-02. If $`|f(t)-f(x)|\le K` throughout the closed segment with endpoints $`x,y`, then
+$$`\left|\frac{A_a(y)-A_a(x)}{y-x}-f(x)\right|\le K.`
+
+*Proof.* Replace the change in $`A_a` by the integral over $`x\to y`. Put $`f(x)` over the common denominator and recognise the product $`(y-x)f(x)` as the oriented integral of the constant $`f(x)`. Subtraction passes inside the integral, giving the quotient of $`\int_x^y(f(t)-f(x))\,dt` by $`y-x`. The absolute value of this numerator is at most $`K|y-x|`. Indeed, orientation disappears under absolute value, and the half-open slice between the endpoints has length $`|y-x|` and is inside the closed segment in the hypothesis. Divide by the strictly positive number $`|y-x|`. Lean follows these steps with the integral subtraction lemma, the constant formula, and Mathlib's integral norm bound. Using the absolute width at the last step handles decreasing endpoints without reversing an inequality. $`\square`
+
+**Lean 4 · N1-DA-04**
+
+```
+theorem accumulatedRate_slope_bound {f : ℝ → ℝ} {a x y K : ℝ}
+    (hax : IntervalIntegrable f MeasureTheory.volume a x)
+    (hxy : IntervalIntegrable f MeasureTheory.volume x y) (hyx : y ≠ x)
+    (hbound : ∀ t ∈ uIcc x y, |f t - f x| ≤ K) :
+    |slope (accumulatedRate f a) x y - f x| ≤ K := by
+  have hwidth : y - x ≠ 0 := sub_ne_zero.mpr hyx
+  have hpositive : 0 < |y - x| := abs_pos.mpr hwidth
+  have herr :
+      (∫ t in x..y, f t - f x) = (∫ t in x..y, f t) - (y - x) * f x := by
+    rw [interval_integral_measurement_difference hxy (continuous_const.intervalIntegrable x y),
+      interval_integral_constant]
+  rw [slope_def_field, accumulatedRate_change hax hxy, div_sub' hwidth,
+    ← herr, abs_div]
+  apply (div_le_iff₀ hpositive).2
+  simpa only [Real.norm_eq_abs] using
+    (intervalIntegral.norm_integral_le_of_norm_le_const
+      (f := fun t => f t - f x) (fun t ht => by
+        rw [Real.norm_eq_abs]
+        exact hbound t (uIoc_subset_uIcc ht)))
+```
+
+## The derivative at an observation point
+
+**N1-DA-05 · Differentiating within a closed interval.** Suppose $`f` is continuous on $`[a,b]`, and let $`x\in[a,b]`. The slope of $`A_a` from $`x` to $`y` tends to $`f(x)` as $`y\to x` through $`y\in[a,b]` with $`y\ne x`. Equivalently, $`A_a` has derivative $`f(x)` within $`[a,b]` at $`x`.
+
+*Proof.* Let $`\varepsilon>0`. Continuity within $`[a,b]` at $`x` supplies $`\delta>0` such that $`|f(t)-f(x)|<\varepsilon/2` whenever $`t\in[a,b]` and $`|t-x|<\delta`. Pick $`y` in the punctured interval with $`|y-x|<\delta`. The segments joining $`a` to $`x` and $`x` to $`y` lie inside $`[a,b]`. The restrictions of the continuous rate to these compact segments are integrable. Each $`t` between $`x` and $`y` obeys $`|t-x|\le |y-x|<\delta` by N1-DA-03. Apply N1-DA-04 with $`K=\varepsilon/2`. The slope differs from $`f(x)` by at most $`\varepsilon/2<\varepsilon`, which is the claimed limit. Lean opens the metric definitions of continuity and convergence to keep the same $`\delta` and restricts the continuity hypothesis to the segments that supply integrability. $`\square`
+
+**Lean 4 · N1-DA-05**
+
+```
+theorem accumulatedRate_derivative_on {f : ℝ → ℝ} {a b x : ℝ}
+    (hx : x ∈ Icc a b) (hcont : ContinuousOn f (Icc a b)) :
+    HasDerivWithinAt (accumulatedRate f a) (f x) (Icc a b) x := by
+  apply hasDerivWithinAt_iff_tendsto_slope.2
+  apply Metric.tendsto_nhdsWithin_nhds.2
+  intro ε hε
+  obtain ⟨δ, hδ, hosc⟩ := Metric.continuousWithinAt_iff.1 (hcont x hx)
+    (ε / 2) (half_pos hε)
+  refine ⟨δ, hδ, ?_⟩
+  intro y hy hydist
+  have ha : a ∈ Icc a b := ⟨le_rfl, hx.1.trans hx.2⟩
+  have hax : IntervalIntegrable f MeasureTheory.volume a x :=
+    (hcont.mono (uIcc_subset_Icc ha hx)).intervalIntegrable
+  have hsegment := uIcc_subset_Icc hx hy.1
+  have hxy : IntervalIntegrable f MeasureTheory.volume x y :=
+    (hcont.mono hsegment).intervalIntegrable
+  have hyx : y ≠ x := fun heq => hy.2 (mem_singleton_iff.mpr heq)
+  rw [Real.dist_eq]
+  apply lt_of_le_of_lt (accumulatedRate_slope_bound hax hxy hyx ?_) (half_lt_self hε)
+  intro t ht
+  have htx := lt_of_le_of_lt (distance_le_of_between ht) hydist
+  exact le_of_lt (by simpa only [Real.dist_eq] using hosc (hsegment ht) htx)
+```
+
+**N1-DA-06 · Direction at the endpoints.** A point $`y\in[a,b]` distinct from $`a` satisfies $`y-a>0`. A point $`y\in[a,b]` distinct from $`b` satisfies $`y-b<0`.
+
+*Proof.* Membership gives $`a\le y\le b`. In the first case $`y\ne a` makes the lower inequality strict. In the second case $`y\ne b` makes the upper inequality strict. Subtract the corresponding endpoint. Thus for $`a<b`, N1-DA-05 gives the right derivative at $`a` and the left derivative at $`b`. $`\square`
+
+**Lean 4 · N1-DA-06**
+
+```
+theorem closed_interval_endpoint_directions {a b : ℝ} :
+    (∀ y ∈ Icc a b \ {a}, 0 < y - a) ∧ (∀ y ∈ Icc a b \ {b}, y - b < 0) := by
+  constructor
+  · intro y hy
+    exact sub_pos.mpr (lt_of_le_of_ne hy.1.1 (fun h => hy.2 (mem_singleton_iff.mpr h.symm)))
+  · intro y hy
+    exact sub_neg.mpr (lt_of_le_of_ne hy.1.2 (fun h => hy.2 (mem_singleton_iff.mpr h)))
+```
+
+**N1-DA-06A · The degenerate observation interval.** Deleting $`a` from $`[a,a]` leaves the empty set.
+
+*Proof.* Membership in $`[a,a]` forces equality to $`a` by antisymmetry, and the deleted singleton contains exactly that point. There are no admissible secants, so the slope limit condition in N1-DA-05 supplies no information about the rate in this case. $`\square`
+
+**Lean 4 · N1-DA-06A**
+
+```
+theorem closed_interval_punctured_singleton (a : ℝ) :
+    Icc a a \ {a} = ∅ := by
+  rw [Icc_self, sdiff_self]
+```
+
+**N1-DA-07 · Interior derivative.** Under the same continuity hypothesis, if $`a<x<b`, then $`A_a` has the ordinary two-sided derivative $`f(x)`.
+
+*Proof.* The open interval $`(a,b)` is a neighborhood of $`x` contained in $`[a,b]`. Points on either side sufficiently close to $`x` therefore satisfy the same conditions used in N1-DA-05. The slope limit within that interval is the ordinary punctured limit. Lean transfers the within-derivative using the neighborhood inclusion. $`\square`
+
+**Lean 4 · N1-DA-07**
+
+```
+theorem accumulatedRate_derivative_inside {f : ℝ → ℝ} {a b x : ℝ}
+    (hx : x ∈ Ioo a b) (hcont : ContinuousOn f (Icc a b)) :
+    HasDerivAt (accumulatedRate f a) (f x) x := by
+  have hinterior : Icc a b ∈ nhds x :=
+    mem_of_superset (Ioo_mem_nhds hx.1 hx.2) Ioo_subset_Icc_self
+  exact (accumulatedRate_derivative_on ⟨hx.1.le, hx.2.le⟩ hcont).hasDerivAt hinterior
+```
+
+**N1-DA-08 · Worked example.** Start a counter at $`0` and feed it the affine rate $`f(t)=2t+1` on $`[0,2]`. Its right derivative at $`0` is $`1`, and its left derivative at $`2` is $`5`.
+
+*Solution.* An affine function is continuous because the identity and the constants are continuous and addition and multiplication preserve continuity. Evaluate $`2(0)+1=1` and $`2(2)+1=5`. Apply N1-DA-05 at each endpoint. At $`2`, the numerator $`A_0(y)-A_0(2)` is taken in the direction of decreasing time. The denominator $`y-2` has the same direction. The result is a rate expressed per unit of increasing time, so the endpoint value is $`5`. $`\square`
+
+**Lean 4 · N1-DA-08**
+
+```
+theorem accumulatedRate_endpoint_values :
+    HasDerivWithinAt (accumulatedRate (fun t => 2 * t + 1) 0) 1 (Icc 0 2) 0 ∧
+    HasDerivWithinAt (accumulatedRate (fun t => 2 * t + 1) 0) 5 (Icc 0 2) 2 := by
+  have hcont : Continuous (fun t : ℝ => 2 * t + 1) :=
+    (continuous_const.mul continuous_id).add continuous_const
+  constructor
+  · have hx : (0 : ℝ) ∈ Icc 0 2 := ⟨le_rfl, by norm_num⟩
+    simpa only [mul_zero, zero_add] using
+      (accumulatedRate_derivative_on hx hcont.continuousOn)
+  · have hx : (2 : ℝ) ∈ Icc 0 2 := ⟨by norm_num, le_rfl⟩
+    simpa only [show (2 : ℝ) * 2 + 1 = 5 by norm_num] using
+      (accumulatedRate_derivative_on hx hcont.continuousOn)
+```
+
+## Exercises
+
+### Exercise E1 — Move the reference point ★★★
+
+Take two anchors $`a,b` and two observation points $`x,y`. Assume interval integrability on the segments $`a\to x`, $`b\to x`, and $`x\to y`. Prove $`A_a(y)-A_b(y)=A_a(x)-A_b(x)`.
+
+*Hint 1.* Compare the two changes before expanding the individual amounts.
+
+*Hint 2.* Apply N1-DA-02 twice to the same segment $`x\to y`.
+
+[Solution E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1-11)
+
+### Exercise E2 — A constant rate ★★
+
+For $`f(t)=c`, prove that the secant slope of $`A_a` from $`x` to $`y` is exactly $`c` whenever $`y\ne x`. Include the case $`y<x`.
+
+*Hint 1.* Write the numerator as one signed integral.
+
+*Hint 2.* Use the rectangle formula with signed width $`y-x`.
+
+[Solution E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2-11)
+
+### Exercise E3 — A negative instantaneous rate ★★
+
+For $`f(t)=t^2-3` and anchor $`0`, show that the ordinary derivative of $`A_0` at $`1` is $`-2`.
+
+*Hint 1.* Find a closed observation interval containing $`1` in its interior.
+
+*Hint 2.* Prove continuity of the rate using the power and subtraction rules for continuous functions.
+
+[Solution E3](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E3-5)
+
+## Solutions
+
+### Solution E1
+
+The two changes $`A_a(y)-A_a(x)` and $`A_b(y)-A_b(x)` are both $`\int_x^y f` by N1-DA-02. Subtract these equations. The difference is zero, so regrouping gives $`A_a(y)-A_b(y)=A_a(x)-A_b(x)`. The initial reference shifts the value of the counter by a constant over such a comparison. $`\square`
+
+[Exercise E1](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-E1-___-Move-the-reference-point-_________)
+
+**Lean 4 · N1-DA-E1**
+
+```
+theorem accumulatedRate_reanchor {f : ℝ → ℝ} {a b x y : ℝ}
+    (hax : IntervalIntegrable f MeasureTheory.volume a x)
+    (hbx : IntervalIntegrable f MeasureTheory.volume b x)
+    (hxy : IntervalIntegrable f MeasureTheory.volume x y) :
+    accumulatedRate f a y - accumulatedRate f b y =
+      accumulatedRate f a x - accumulatedRate f b x := by
+  have ha := accumulatedRate_change hax hxy
+  have hb := accumulatedRate_change hbx hxy
+  linarith
+```
+
+### Solution E2
+
+The constant rate is continuous and hence integrable on each of the segments. N1-DA-02 and the constant formula give $`A_a(y)-A_a(x)=(y-x)c`. Since $`y-x\ne0`, division yields $`c`. If the interval is traversed from right to left, $`y-x<0`, and the same factor cancels. No positivity hypothesis on $`c` or on $`y-x` is needed. $`\square`
+
+[Exercise E2](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-E2-___-A-constant-rate-______)
+
+**Lean 4 · N1-DA-E2**
+
+```
+theorem accumulatedRate_constant_slope (a c x y : ℝ) (hyx : y ≠ x) :
+    slope (accumulatedRate (fun _ => c) a) x y = c := by
+  have hc : Continuous (fun _ : ℝ => c) := continuous_const
+  rw [slope_def_field,
+    accumulatedRate_change (hc.intervalIntegrable a x) (hc.intervalIntegrable x y),
+    interval_integral_constant]
+  exact (div_eq_iff (sub_ne_zero.mpr hyx)).2 (mul_comm _ _)
+```
+
+### Solution E3
+
+On $`[0,2]` the function $`t\mapsto t^2-3` is continuous as the difference of the square of the continuous identity and the constant $`3`. Since $`0<1<2`, N1-DA-07 gives the two-sided derivative $`1^2-3=-2`. The sign describes the local direction of change and can be found without evaluating the total accumulated amount. $`\square`
+
+[Exercise E3](MathBooks/Studies/CalculusProofCompanion/index.html#Exercise-E3-___-A-negative-instantaneous-rate-______)
+
+**Lean 4 · N1-DA-E3**
+
+```
+theorem accumulatedRate_quadratic_rate_at_one :
+    HasDerivAt (accumulatedRate (fun t => t ^ 2 - 3) 0) (-2) 1 := by
+  have hc : Continuous (fun t : ℝ => t ^ 2 - 3) :=
+    (continuous_id.pow 2).sub continuous_const
+  have hx : (1 : ℝ) ∈ Ioo 0 2 := ⟨by norm_num, by norm_num⟩
+  simpa only [show (1 : ℝ) ^ 2 - 3 = -2 by norm_num] using
+    (accumulatedRate_derivative_inside hx hc.continuousOn)
+```
+-/
+
 -- Introductory lessons end here.
 
 /-!
@@ -2636,12 +3053,12 @@ theorem negative_fixed_point : step 4 (-2) = -2 := by
 
 ## Problems
 
-**N1-NT-E1 · ★ Fixed point.** With $`r>0`, show that a step leaves the positive root of target $`r^2` fixed. See [Solution E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1-11).
+**N1-NT-E1 · ★ Fixed point.** With $`r>0`, show that a step leaves the positive root of target $`r^2` fixed. See [Solution E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1-12).
 
 - Hint 1. Use the error formula at $`x=r`.
 - Hint 2. Evaluate the square in the numerator.
 
-**N1-NT-E2 · ★★ Two steps for $`\sqrt{2}`.** Starting at $`3/2`, compute two steps and prove the second is an upper estimate less than $`1/1000` above the positive root. See [Solution E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2-11).
+**N1-NT-E2 · ★★ Two steps for $`\sqrt{2}`.** Starting at $`3/2`, compute two steps and prove the second is an upper estimate less than $`1/1000` above the positive root. See [Solution E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2-12).
 
 - Hint 1. The first average combines $`3/2` and $`4/3`.
 - Hint 2. After the second step, compute the difference of the squares and factor it.
@@ -2905,17 +3322,17 @@ theorem seven_first_bracket (r : ℝ) (hr : 0 < r) (hs : r ^ 2 = 7) :
 
 ### Problems
 
-**N1-NE-E1 · ★ Exact input.** Suppose the first upper endpoint equals $`r`. Find both endpoints after one step. See [Solution E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1-12).
+**N1-NE-E1 · ★ Exact input.** Suppose the first upper endpoint equals $`r`. Find both endpoints after one step. See [Solution E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1-13).
 
 - Hint 1. Substitute $`u=r` into the reciprocal endpoint.
 - Hint 2. Use $`r>0` to cancel a factor of $`r`, then use the fixed-point result.
 
-**N1-NE-E2 · ★★ Start below the root.** Assume $`0<x<r`. Prove that $`N_a(x)>r`. See [Solution E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2-12).
+**N1-NE-E2 · ★★ Start below the root.** Assume $`0<x<r`. Prove that $`N_a(x)>r`. See [Solution E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2-13).
 
 - Hint 1. Use the exact error identity from the previous lesson.
 - Hint 2. The numerator is a square of a nonzero number. Check the denominator separately.
 
-**N1-NE-E3 · ★★★ Choose an output for $`\sqrt7`.** Continue the worked example for one step. Give a rational midpoint with absolute error strictly less than $`1/10000`, using no decimal approximations to the root. See [Solution E3](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E3-5).
+**N1-NE-E3 · ★★★ Choose an output for $`\sqrt7`.** Continue the worked example for one step. Give a rational midpoint with absolute error strictly less than $`1/10000`, using no decimal approximations to the root. See [Solution E3](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E3-6).
 
 - Hint 1. Average $`8/3` and $`21/8` first, then divide $`7` by the resulting upper endpoint.
 - Hint 2. Use a common denominator for the width. Compare half that width with $`1/10000` by cross-multiplication.
@@ -3116,17 +3533,17 @@ theorem absolute_width_relative_counterexample :
 
 ## Problems
 
-**N1-NC-E1 · ★ Collapsed interval.** For $`l=r=u>0`, calculate the relative error of the midpoint. This checks the case of zero width. See [Solution E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1-13).
+**N1-NC-E1 · ★ Collapsed interval.** For $`l=r=u>0`, calculate the relative error of the midpoint. This checks the case of zero width. See [Solution E1](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E1-14).
 
 - Hint 1. Substitute $`r` for both endpoints in the midpoint.
 - Hint 2. Keep the positive denominator when dividing the final error.
 
-**N1-NC-E2 · ★★ Change units.** Let $`c>0` and $`l>0`. Prove that the certificate $`(u-l)/(2l)` is unchanged when the endpoints are replaced by $`cl,cu`. See [Solution E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2-13).
+**N1-NC-E2 · ★★ Change units.** Let $`c>0` and $`l>0`. Prove that the certificate $`(u-l)/(2l)` is unchanged when the endpoints are replaced by $`cl,cu`. See [Solution E2](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E2-14).
 
 - Hint 1. Factor the common scale out of the new width.
 - Hint 2. Justify cancellation by checking $`c\ne0` and $`l\ne0`.
 
-**N1-NC-E3 · ★★★ Certify a fraction of the target length.** Use the two-step bracket from N1-NE-E3 to show that its midpoint has relative error below $`1/30000` for $`\sqrt7`. See [Solution E3](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E3-6).
+**N1-NC-E3 · ★★★ Certify a fraction of the target length.** Use the two-step bracket from N1-NE-E3 to show that its midpoint has relative error below $`1/30000` for $`\sqrt7`. See [Solution E3](MathBooks/Studies/CalculusProofCompanion/index.html#Solution-E3-7).
 
 - Hint 1. The exact lower endpoint $`336/127` is positive, which is needed for N1-NC-04.
 - Hint 2. Divide the previously computed width $`1/6096` by twice that lower endpoint. Cancel the common factor $`127` before comparing fractions.

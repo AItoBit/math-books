@@ -977,6 +977,53 @@ The three Lean source hashes at this checkpoint are:
 1a4e38c1034741229508cb8928de4bf6f60961973b2c4d7f5c688ad7ce46e78c  CalculusQuadrature.lean
 ~~~
 
+## Differentiating accumulation checkpoint
+
+N1 resumes in [draft PR #315](https://github.com/AItoBit/math-books/pull/315). Page 9 of the planning PDF points to [Real Analysis](https://aitobit.github.io/math-books/read/real-analysis/14/). Its Chapter 14 covers differentiating accumulated area and the two directions of calculus. The N1 companion previously stopped at signed partition and backtracking. The new lesson develops the secant error estimate, derives the derivative directly from the continuity radius, and treats both endpoints and the degenerate observation interval. It uses the existing 100-page integration allocation.
+
+The [previous replay](https://github.com/AItoBit/math-books/actions/runs/53344798267) reported a type mismatch in the subtraction proof. The revised argument normalizes pointwise negation at the sum step, then explicitly rewrites the integral of the negated function. The mathematical statement and the argument from interval addition are preserved.
+
+[The lesson](chapters/differentiating-accumulation.md) adds an original diagram, three graded exercises with two hints each, and complete linked solutions. Its [inventory](accumulation.tsv) has 12 new obligations mapped to 12 declaration bodies. In the 23 registered lessons, 228 obligations map to 226 distinct declaration bodies. These are inventory and extraction counts. Lean and axiom coverage for this head require a successful pinned replay. The direct local compiler run for the subtraction fix timed out after 240 seconds without diagnostics.
+
+The draft renders to **104 of 550 PDF pages**, with the new lesson on pages 35–41. The reader preserves all 471 previous anchors. The HTML, EPUB and PDF contain all 226 complete source listings. The public companion still has 17 pages. Both the draft and clean main at `67e79c99988f` reproduce ten stale folder indexes and two curriculum test errors out of 15 tests. The catalogue contains the 37 assigned titles and all 17 excluded editions. The three-way integration check with main had no conflicts.
+
+### Reproduction and author review
+
+Use Lean 4.36.0 and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+
+~~~sh
+draft=library/04-undergraduate/analysis/N1/draft
+python3 "$draft/checks/newton_editions.py" --check
+lake build MathBooks.Studies.CalculusProofCompanion:literate verso/verso-literate-html
+GHCRTS=-M450m bash "$draft/print/calculus-companion.sh" /tmp/n1-edition
+python3 "$draft/checks/companion_parity.py" /tmp/n1-edition
+epubcheck /tmp/n1-edition/Calculus.epub
+python3 tools/book_folders.py --check
+python3 tools/test_curriculum.py
+python3 tools/build.py
+~~~
+
+Use the one-module Verso command from the derivative foundations checkpoint to audit generated listings, lesson links and the figure against the same source. The draft branch workflow runs the pinned focused proof and full repository build.
+
+| Author review pass | Evidence or open requirement |
+| --- | --- |
+| Mathematical correctness | Checked the increment identity, common denominator, sign of signed width, and cancellation for both endpoint orders. |
+| Logical architecture | Integrability and local change precede the secant estimate and the epsilon proof. |
+| Pedagogy | A rate meter and a counter distinguish the instantaneous rate from the accumulated quantity. |
+| Proof quality | The epsilon proof shows why each point of the segment lies inside the continuity radius. |
+| Exercises | Reanchoring, a constant rate and a polynomial at an interior point use different parts of the development. |
+| Solutions | Rechecked the equality after reanchoring, the nonzero factor in the constant case, and the polynomial value at one. |
+| Lean 4 | Extracted declarations and axiom queries. Verify elaboration and foundation dependencies on the exact branch head. |
+| Counterexamples and boundary cases | Checked both endpoint directions and inventoried the empty punctured domain when the endpoints coincide. |
+| Editorial quality | Reviewed the difference between signed width and absolute width and linked the chapter prerequisites. |
+| Visual quality | Checked listing extraction across three formats. Whole-volume visual review remains open. |
+| Bibliography | [Real Analysis, Chapter 14](https://aitobit.github.io/math-books/read/real-analysis/14/) provides the coverage comparison. The [pinned Mathlib integral source](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean) gives the integrability, segment-additivity and norm-bound hypotheses. The exposition and exercises are original. |
+| Publication | Draft artifact parity is checked. Full Verso, CI, independent review and Pages deployment remain pending. |
+
+The table records author self-review. The whole-volume rubric and external review are pending.
+
+**Resume.** Collect the exact-head replay and resolve any Lean or Verso failures. Then develop evaluation by antiderivatives from the accumulated-rate derivative and the zero-derivative comparison. Include a worked definite integral in both endpoint orders.
+
 The four readers match all 193 complete listings. Focused Verso also
 resolves 122 companion links and stages ten figures matching their editable
 sources. The HTML preserves all 377 anchors from the preceding draft.

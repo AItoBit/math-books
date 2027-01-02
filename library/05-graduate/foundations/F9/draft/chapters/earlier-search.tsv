@@ -17,3 +17,13 @@ section	kind	statement	declarations
 16.98	proof	Obtain the transversal from its first-hit range and verify admission of its name.	output_reflected_choice
 16.99	corollary	The same final roster forces the disjoint-block choice sentence for all admitted assignments.	output_reflected_forces_choice
 16.99	proof	Obtain uniform supply, interpret the choice sentence by transitivity, and apply the forcing criterion.	output_reflected_forces_choice
+16.100	lemma	The combined roster is closed under guarded pairs and unions and contains the indexed ordinal collectors.	output_reflected_local_names
+16.100	proof	Pass the required inputs to a common successor and use its inner local closure.	output_reflected_local_names
+16.101	theorem	Pairing, Union, and Infinity are forced on the combined roster at each condition.	output_reflected_forces_local
+16.101	proof	Apply the local closure criteria and evaluate an indexed collector at a label in the prepared filter.	output_reflected_forces_local
+16.102	definition	Collect the core, Pairing, Union, Infinity and Choice into a fixed fragment to join with both schemes.	RosterFixedPart
+16.102	theorem	All sentences and all schema instances in the fragment are forced on the combined roster.	output_reflected_forces_theory
+16.102	proof	Case-split the finite and schema parts and appeal to the results on the same roster.	output_reflected_forces_theory
+16.103	exercise	Obtain a transitive reading at any starting condition and use it to derive consistency for the sound calculus.	output_reflected_reading output_reflected_consistency
+16.103	solution	Use the first index, child closure, and the prepared filter to obtain a transitive reading of the jointly forced fragment.	output_reflected_reading
+16.103	solution	Use soundness and the existence of the reading to exclude derivability of the contradiction.	output_reflected_consistency

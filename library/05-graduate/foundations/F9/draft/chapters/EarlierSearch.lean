@@ -136,9 +136,9 @@ theorem earlier_search_value {T : Set (NameTree P)} {A : P → Prop}
 
 **Theorem.** For each source name in the output-and-reflection
 roster, find an earlier closed range S and a search list J
-such that S contains the input, S is contained in the range of
-J, and both J and its search tree for the input belong to the
-final roster.
+such that S contains the input and lies in the range of J.
+Every entry of J and its search tree for the input belongs
+to the final roster.
 
 **Proof.** Start one outer round after a round containing the
 input. This is an inner reflected roster and is closed under
@@ -256,5 +256,158 @@ theorem output_reflected_forces_choice [Encodable P] (p : P)
   apply (uniform_semantics supply hv _ p).mpr
   intro B _ good _
   exact (choice_read (domain_transitive closed B) _).mpr (output_reflected_choice p L good)
+
+/-!
+### 16.100  Keep the local operations in the combined roster
+
+**Lemma.** The roster containing the ambient outputs and
+the earlier searches is closed under guarded pairs and
+unions, and it contains each indexed ordinal collector.
+
+**Proof.** Two admitted inputs occur together in the
+larger of their two stages. Its successor is an inner
+reflected roster. Use its pair closure on the retained
+inputs. For a union, use the successor of a stage containing
+the input. The first successor already supplies each
+ordinal collector, independently of any input stage.
+The outer enumeration retains each of these trees.
+-/
+
+theorem output_reflected_local_names [Encodable P] (p : P)
+    (L : Nat → PresentedName P) :
+    let T := Set.range (outputReflectedRoster L)
+    PairClosed T ∧ (∀ t ∈ T, unionTree t ∈ T) ∧ (∀ b, indexedCollector b ∈ T) := by
+  have next k : PairClosed (outputRoundRange L (k + 1)) ∧
+      (∀ t ∈ outputRoundRange L (k + 1), unionTree t ∈ outputRoundRange L (k + 1)) ∧
+      (∀ b, indexedCollector b ∈ outputRoundRange L (k + 1)) :=
+    (reflected_roster_locally_closed p (outputRosterSeeds (outputReflectedRound L k))).2
+  refine ⟨?_, ?_, ?_⟩
+  · intro b s hs t ht
+    obtain ⟨k, hk⟩ := (mem_output_reflected_roster L).mp hs
+    obtain ⟨m, hm⟩ := (mem_output_reflected_roster L).mp ht
+    let n := max k m
+    have sn := output_round_mono L (le_trans (le_max_left k m) (Nat.le_succ n)) hk
+    have tn := output_round_mono L (le_trans (le_max_right k m) (Nat.le_succ n)) hm
+    exact (mem_output_reflected_roster L).mpr ⟨n + 1, (next n).1 b s sn t tn⟩
+  · intro t ht
+    obtain ⟨k, hk⟩ := (mem_output_reflected_roster L).mp ht
+    exact (mem_output_reflected_roster L).mpr
+      ⟨k + 1, (next k).2.1 t (output_round_mono L (Nat.le_succ k) hk)⟩
+  · intro b
+    exact (mem_output_reflected_roster L).mpr ⟨1, (next 0).2.2 b⟩
+
+/-!
+### 16.101  Pairing, Union, and Infinity at the same condition
+
+**Theorem.** Every condition forces the three local
+sentences on this roster for every admitted assignment.
+Pairing and Union use the accepted labels and tree
+closures already checked in Chapter 10. For Infinity,
+fix one of the prepared filters through the condition.
+It contains a label b, so the roster's indexed collector
+for b evaluates to the inductive set of Section 10.53.
+Use the reading of Infinity in the transitive value
+domain and apply the uniform truth criterion.
+-/
+
+theorem output_reflected_forces_local [Encodable P] (p : P)
+    (L : Nat → PresentedName P) {v : Nat → NameTree P}
+    (hv : OnDomain (Set.range (outputReflectedRoster L)) v) :
+    let T := Set.range (outputReflectedRoster L)
+    forcesFormula T pairingF v p ∧ forcesFormula T unionF v p ∧ forcesFormula T infinityF v p := by
+  let T := Set.range (outputReflectedRoster L)
+  have closed : ClosedNames T := output_reflected_children p L
+  have supply : UniformSupply T := uniform_supply (outputReflectedRoster L) 0 closed
+  obtain ⟨pairs, unions, collectors⟩ := output_reflected_local_names p L
+  refine ⟨forced_pairing pairs supply hv p, forced_union closed unions supply hv p, ?_⟩
+  apply (uniform_semantics supply hv _ p).mpr
+  intro B gen _ _
+  obtain ⟨b, hb⟩ := gen.1.1
+  apply (infinity_iff (domain_transitive closed B) _).mpr
+  refine ⟨_, ⟨indexedCollector b, collectors b, rfl⟩, ?_⟩
+  rw [indexedCollector_value hb]
+  exact collectOrd_inductive hb
+
+/-!
+### 16.102  Collect the forced fragment
+
+**Definition.** Form one theory from the core sentences,
+Pairing, Union, Infinity, the disjoint-block choice sentence
+and the Separation and Replacement schemes of Section
+16.25. Leave the power set sentence as a separate task.
+
+**Theorem.** Every member of that theory is forced by
+every condition on the combined roster. For the finite
+part, the core follows from child closure and uniform
+supply. Use Section 16.101 for the three local sentences
+and Section 16.99 for Choice. For a scheme instance,
+identify its formula using its index and body and apply
+the corresponding branch of Section 16.93. All of these
+applications use the same domain and condition.
+-/
+
+def RosterFixedPart : Set Formula :=
+  {f | f ∈ CoreTheory ∨ f = pairingF ∨ f = unionF ∨ f = infinityF ∨ f = choiceF}
+
+theorem output_reflected_forces_theory [Encodable P] (p : P)
+    (L : Nat → PresentedName P) :
+    ForcesTheory (Set.range (outputReflectedRoster L)) p (RosterFixedPart ∪ SchemaPart) := by
+  let T := Set.range (outputReflectedRoster L)
+  have closed : ClosedNames T := output_reflected_children p L
+  have supply : UniformSupply T := uniform_supply (outputReflectedRoster L) 0 closed
+  apply (theory_union RosterFixedPart SchemaPart p).mpr
+  constructor
+  · rintro f (core | rfl | rfl | rfl | rfl) v hv
+    · exact core_forced closed supply p f core v hv
+    · exact (output_reflected_forces_local p L hv).1
+    · exact (output_reflected_forces_local p L hv).2.1
+    · exact (output_reflected_forces_local p L hv).2.2
+    · exact output_reflected_forces_choice p L hv
+  · rintro g (⟨i, f, rfl⟩ | ⟨f, rfl⟩) v hv
+    · exact (output_reflected_forces_schemes p L v hv i f f).1
+    · exact (output_reflected_forces_schemes p L v hv 0 f f).2
+
+/-!
+### 16.103  Exercise. Read the fragment in one domain
+
+**Problem.** For any seed list and condition, give a
+transitive reading of the whole fragment of Section 16.102.
+Use it to derive consistency for the sound calculus of
+Section 16.8.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Use one filter through the given
+condition. Its truth for the roster is uniform in the
+formula and assignment.
+
+**Strategy.** Use the first index to show that the name
+range is nonempty. Apply Section 16.11 to the joint forcing
+statement before invoking soundness.
+
+**Solution.** Uniform supply gives a filter through the
+condition. The range of names is nonempty because it is a
+list with an entry at zero. Child closure makes the value
+domain transitive, and the joint forcing result plus
+uniform truth makes it a reading of the fragment.
+By Section 16.3 there is no derivation of the contradiction
+from a theory with such a reading in a sound calculus.
+This application realizes the stated fragment and
+does not supply a power set axiom.
+-/
+
+theorem output_reflected_reading [Encodable P] (p : P) (L : Nat → PresentedName P) :
+    ∃ M : Domain, TransitiveDomain M ∧ Realizes M (RosterFixedPart ∪ SchemaPart) := by
+  let T := Set.range (outputReflectedRoster L)
+  have ne : T.Nonempty := ⟨outputReflectedRoster L 0, 0, rfl⟩
+  have closed : ClosedNames T := output_reflected_children p L
+  obtain ⟨B, _, truth, hp⟩ := uniform_supply (outputReflectedRoster L) 0 closed p
+  exact ⟨_, domain_transitive closed B,
+    realized_at ne (output_reflected_forces_theory p L) truth hp⟩
+
+theorem output_reflected_consistency [Encodable P] (p : P) (L : Nat → PresentedName P) :
+    ConsistentFor ReadingProof (RosterFixedPart ∪ SchemaPart) := by
+  obtain ⟨M, _, reading⟩ := output_reflected_reading p L
+  exact model_consistent reading_sound ⟨M, reading⟩
 
 end MathBooks.Forcing

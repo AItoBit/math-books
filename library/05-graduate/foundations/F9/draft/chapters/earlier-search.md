@@ -1,6 +1,6 @@
 # F9 · A transversal from an earlier search list
 
-Sections 16.94–16.99 develop the disjoint-block choice argument for the roster that already forces Separation and Replacement. The draft has nine Lean declarations and 18 inventoried obligations, including a five-star exercise with two hints and a worked solution.
+Sections 16.94–16.103 develop the disjoint-block choice argument for the roster that already forces Separation and Replacement. The draft has 14 Lean declarations and 28 inventoried obligations, including two graded exercises with two hints each and worked solutions.
 
 | Sections | Role | Earlier results |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ Sections 16.94–16.99 develop the disjoint-block choice argument for the roster
 | 16.96 | Read both directions of membership in the earlier search value | Sections 10.99–10.101 |
 | 16.97 | Locate the earlier closed range, the search list and its tree inside the final roster | Sections 16.60, 16.76 and 16.87 |
 | 16.98–16.99 | Verify value-domain Choice and force its displayed sentence on the common roster | Sections 10.95, 10.108 and 16.93 |
+| 16.100–16.103 | Keep local closure, assemble the forced fragment and obtain one transitive reading | Sections 16.11, 16.24, 16.56 and 16.93 |
 
 The earlier range S is closed under children, so its value domain is transitive. This places blocks and their members in one search list J even when later rounds add further names. The first-hit formula is quantifier-free. Its truth can therefore be borrowed from uniform truth on the final roster. A related but different requirement would be to contain the exact search tree computed with the final enumeration. The present argument uses the earlier enumeration and still establishes the same Choice sentence.
 

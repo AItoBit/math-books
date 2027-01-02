@@ -1,0 +1,3936 @@
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.Matrix.Basis
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
+import Mathlib.Analysis.SpecialFunctions.Exp
+import Mathlib.Analysis.PSeries
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.Analysis.Normed.Operator.NormedSpace
+import Mathlib.Algebra.Module.Prod
+import Mathlib.Tactic.Abel
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.Topology.ContinuousMap.Algebra
+import Mathlib.LinearAlgebra.Matrix.Symmetric
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Tactic.Convert
+import Mathlib.LinearAlgebra.Prod
+import Mathlib.Algebra.Module.LinearMap.End
+import Mathlib.Algebra.Module.Pi
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.Push
+import Mathlib.Logic.Function.Iterate
+import Mathlib.Analysis.Calculus.Deriv.Inv
+
+/-!
+# Linear Systems in Lean
+
+An independent proof companion in English. This is a partial edition. Numbers in
+the text locate results and exercises in George J. Pappas, Linear Systems Theory,
+Pella Press, 2027, DOI 10.5281/zenodo.23087184. Page references use printed
+numbers. Add sixteen to find the corresponding sheet in the original PDF.
+
+A useful first question about a set of possible states is whether we may
+superpose two experiments. A second question is whether a measurement can
+distinguish their initial conditions. The first leads to subspaces. The second
+turns the same algebra into an instrument for studying a system over time.
+
+Each proof below has a name. The small calculations use real scalars, even
+when the data happen to be integers. Where the argument only uses the field
+laws the scalar field is a parameter.
+-/
+
+namespace AItoBit.Systems.Spaces
+
+open Module
+open scoped Matrix RealInnerProductSpace
+
+section Algebra
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
+
+/-!
+## A cancellation argument worth reusing
+
+Proposition 1.1 and Exercise 1.1, pages 4 and 25. An additive identity is
+determined by its effect on zero. Two proposed inverses give equal sums
+after adding the same vector, so cancellation identifies them.
+
+To study a scalar acting on the zero vector, expand the zero vector as a
+sum of two zeros. The resulting vector is equal to twice itself. Cancelling
+one copy gives the answer. There is a parallel argument with zero as a
+scalar. Keeping the two roles of zero separate matters when we invert a
+nonzero scalar in the final step.
+-/
+
+theorem identity_unique (e : V) (h : ∀ x : V, e + x = x) : e = 0 := by
+  simpa only [add_zero] using h 0
+
+theorem inverse_unique (x y z : V) (hy : x + y = 0) (hz : x + z = 0) :
+    y = z :=
+  add_left_cancel (hy.trans hz.symm)
+
+theorem scalar_zero (K : Type*) [Field K] [Module K V] (x : V) :
+    (0 : K) • x = 0 := by
+  have h : (0 : K) • x + (0 : K) • x = (0 : K) • x + 0 := by
+    rw [← add_smul, add_zero, add_zero]
+  exact add_left_cancel h
+
+theorem negative_unit (K : Type*) [Field K] [Module K V] (x : V) :
+    (-1 : K) • x = -x := by
+  apply inverse_unique x
+  · calc
+      x + (-1 : K) • x = (1 : K) • x + (-1 : K) • x := by rw [one_smul]
+      _ = 0 := by rw [← add_smul, add_neg_cancel, scalar_zero K]
+  · exact add_neg_cancel x
+
+theorem scale_origin (a : K) : a • (0 : V) = 0 := by
+  have h : a • (0 : V) + a • (0 : V) = a • (0 : V) + 0 := by
+    rw [← smul_add, add_zero, add_zero]
+  exact add_left_cancel h
+
+theorem zero_product (a : K) (x : V) (h : a • x = 0) : a = 0 ∨ x = 0 := by
+  by_cases ha : a = 0
+  · exact Or.inl ha
+  right
+  calc
+    x = (a⁻¹ * a) • x := by rw [inv_mul_cancel₀ ha, one_smul]
+    _ = 0 := by rw [mul_smul, h, scale_origin]
+
+/-!
+## When does a collection of states form a subspace?
+
+Theorem 1.1, page 7. A set of vectors is represented by a predicate. We
+ask for an actual submodule with precisely that predicate as its carrier.
+The witness of nonemptiness is essential. The empty set passes both
+universal closure tests. Multiplication by zero turns the witness into
+the missing origin.
+
+Example 1.11, page 8. The same test distinguishes a plane given by a
+homogeneous equation from its displaced copies. Evaluating at the origin
+already rules out every nonzero displacement.
+-/
+
+def Realized (K : Type*) [Field K] [Module K V] (s : Set V) : Prop :=
+  ∃ W : Submodule K V, (W : Set V) = s
+
+theorem closure_test (K : Type*) [Field K] [Module K V] (s : Set V)
+    (hs : s.Nonempty) :
+    Realized K s ↔
+      (∀ x ∈ s, ∀ y ∈ s, x + y ∈ s) ∧ (∀ a : K, ∀ x ∈ s, a • x ∈ s) := by
+  constructor
+  · rintro ⟨W, rfl⟩
+    exact ⟨fun _ hx _ hy => W.add_mem hx hy, fun a _ hx => W.smul_mem a hx⟩
+  · rintro ⟨add, scale⟩
+    obtain ⟨z, hz⟩ := hs
+    have h0 := scale 0 z hz
+    rw [zero_smul] at h0
+    exact ⟨{ carrier := s
+             zero_mem' := h0
+             add_mem' := fun {x y} hx hy => add x hx y hy
+             smul_mem' := fun a {x} hx => scale a x hx }, rfl⟩
+
+theorem plane_test (d : ℝ) :
+    Realized ℝ {x : ℝ × ℝ × ℝ | x.1 + 2 * x.2.1 - x.2.2 = d} ↔ d = 0 := by
+  constructor
+  · rintro ⟨W, hW⟩
+    have h : (0 : ℝ × ℝ × ℝ) ∈ (W : Set _) := W.zero_mem
+    rw [hW] at h
+    change (0 : ℝ) + 2 * 0 - 0 = d at h
+    simpa using h.symm
+  · rintro rfl
+    let s := {x : ℝ × ℝ × ℝ | x.1 + 2 * x.2.1 - x.2.2 = 0}
+    have hs : s.Nonempty := ⟨0, by change (0 : ℝ) + 2 * 0 - 0 = 0; norm_num⟩
+    apply (closure_test ℝ s hs).2
+    constructor
+    · intro x hx y hy
+      change x.1 + 2 * x.2.1 - x.2.2 = 0 at hx
+      change y.1 + 2 * y.2.1 - y.2.2 = 0 at hy
+      change x.1 + y.1 + 2 * (x.2.1 + y.2.1) - (x.2.2 + y.2.2) = 0
+      linarith
+    · intro a x hx
+      change x.1 + 2 * x.2.1 - x.2.2 = 0 at hx
+      change a * x.1 + 2 * (a * x.2.1) - a * x.2.2 = 0
+      linarith only [congrArg (fun t : ℝ => a * t) hx]
+
+/-!
+## Combining state constraints
+
+Propositions 1.2 and 1.3, pages 8 to 11. Intersection means meeting both
+constraints. The sum permits an independent choice from each space. The
+membership equivalence below identifies this description with the lattice
+join. The span has an analogous universal property.
+
+Exercise 1.4. Choose one vector exclusive to each space. If the union were
+closed, their sum would lie on one side. Subtract the vector from that side.
+The other one would have to belong there too. Conversely, under inclusion
+the larger space already is the union.
+-/
+
+theorem intersection_test (U W : Submodule K V) (x : V) :
+    x ∈ U ⊓ W ↔ x ∈ U ∧ x ∈ W := Iff.rfl
+
+theorem sum_test (U W : Submodule K V) (x : V) :
+    x ∈ U ⊔ W ↔ ∃ u ∈ U, ∃ w ∈ W, u + w = x :=
+  Submodule.mem_sup
+
+theorem least_span (s : Set V) (U : Submodule K V) :
+    Submodule.span K s ≤ U ↔ s ⊆ (U : Set V) :=
+  Submodule.span_le
+
+theorem union_test (U W : Submodule K V) :
+    Realized K ((U : Set V) ∪ (W : Set V)) ↔ U ≤ W ∨ W ≤ U := by
+  constructor
+  · rintro ⟨S, hS⟩
+    by_cases h : U ≤ W
+    · exact Or.inl h
+    right
+    obtain ⟨u, hu, hnu⟩ := Set.not_subset.mp (show ¬(U : Set V) ⊆ W from h)
+    intro w hw
+    have us : u ∈ (S : Set V) := by rw [hS]; exact Or.inl hu
+    have ws : w ∈ (S : Set V) := by rw [hS]; exact Or.inr hw
+    have sum : u + w ∈ (S : Set V) := S.add_mem us ws
+    rw [hS] at sum
+    rcases sum with left | right
+    · simpa using U.sub_mem left hu
+    · exact (hnu (by simpa using W.sub_mem right hw)).elim
+  · rintro (h | h)
+    · exact ⟨W, (Set.union_eq_self_of_subset_left h).symm⟩
+    · exact ⟨U, (Set.union_eq_self_of_subset_right h).symm⟩
+
+/-!
+## Counting directions and recovering coefficients
+
+Theorem 1.2 and Exercise 1.6. For a finite ambient space the sum counts
+the common directions only once. The addition identity precedes subtraction
+so that truncation of natural numbers cannot mask an error.
+
+Proposition 1.4. A basis identifies the space with finitely supported
+coefficients. Inverting the coordinate map constructs a vector. Applying
+the map again proves uniqueness of its coefficients.
+-/
+
+theorem finite_from_generators {m : ℕ} (f : Fin m → V)
+    (hf : Submodule.span K (Set.range f) = ⊤) : FiniteDimensional K V := by
+  change Module.Finite K V
+  rw [Module.finite_def, Submodule.fg_def]
+  exact ⟨Set.range f, Set.finite_range f, hf⟩
+
+theorem exchange_bound {m : ℕ} (f : Fin m → V)
+    (hf : Submodule.span K (Set.range f) = ⊤) (g : Fin (m + 1) → V) :
+    ¬ LinearIndependent K g := by
+  letI := finite_from_generators f hf
+  have bound : finrank K (Submodule.span K (Set.range f)) ≤ Fintype.card (Fin m) :=
+    finrank_range_le_card (R := K) f
+  rw [hf, finrank_top, Fintype.card_fin] at bound
+  intro hg
+  have lower := hg.fintype_card_le_finrank
+  rw [Fintype.card_fin] at lower
+  exact Nat.not_succ_le_self m (lower.trans bound)
+
+theorem independent_size_iff_span [FiniteDimensional K V] {m : ℕ} (g : Fin m → V)
+    (hg : LinearIndependent K g) :
+    Submodule.span K (Set.range g) = ⊤ ↔ m = finrank K V := by
+  have dim := finrank_span_eq_card hg
+  rw [Fintype.card_fin] at dim
+  constructor
+  · intro h
+    rw [h, finrank_top] at dim
+    exact dim.symm
+  · intro h
+    exact Submodule.eq_top_of_finrank_eq (dim.trans h)
+
+theorem dimension_cardinal (U : Submodule K V) : Module.rank K U ≤ Module.rank K V :=
+  U.rank_le
+
+theorem dimension_bound [FiniteDimensional K V] (U : Submodule K V) :
+    finrank K U ≤ finrank K V := U.finrank_le
+
+theorem count_directions [FiniteDimensional K V] (U W : Submodule K V) :
+    finrank K (U ⊔ W : Submodule K V) =
+      finrank K U + finrank K W - finrank K (U ⊓ W : Submodule K V) := by
+  rw [← Submodule.finrank_sup_add_finrank_inf_eq U W, Nat.add_sub_cancel]
+
+theorem unique_coordinates {ι : Type*} (b : Basis ι K V) (x : V) :
+    ∃! c : ι →₀ K, b.repr.symm c = x := by
+  refine ⟨b.repr x, b.repr.symm_apply_apply x, ?_⟩
+  intro c hc
+  exact b.repr.symm.injective (hc.trans (b.repr.symm_apply_apply x).symm)
+
+end Algebra
+
+/-!
+## Four tests for families of square matrices
+
+Problem 1.1 and Exercise 1.2, pages 6 and 25. In positive size every
+subspace contains a matrix that cannot be inverted, namely zero. For
+singular matrices choose a diagonal projection onto one coordinate and a
+second projection onto all remaining coordinates. If at least two coordinates
+exist, each projection loses a direction. Their sum recovers every direction.
+
+The small sizes are different. In size one only zero is singular. In size
+zero the empty identity is the only matrix and it is invertible. Upper
+triangularity imposes homogeneous equations on individual entries. Vanishing
+trace imposes a single homogeneous equation on the diagonal.
+-/
+
+section Matrices
+open Matrix
+abbrev Square (n : ℕ) := Matrix (Fin n) (Fin n) ℝ
+
+theorem units_exclude_origin (n : ℕ) [NeZero n] :
+    ¬ Realized ℝ {M : Square n | IsUnit M} := by
+  rintro ⟨W, hW⟩
+  have h : (0 : Square n) ∈ (W : Set _) := W.zero_mem
+  rw [hW] at h
+  exact not_isUnit_zero h
+
+theorem empty_size :
+    Realized ℝ {M : Square 0 | IsUnit M} ∧
+    ¬ Realized ℝ {M : Square 0 | ¬ IsUnit M} := by
+  have all_units (M : Square 0) : IsUnit M := by
+    rw [Subsingleton.elim M (1 : Square 0)]
+    exact isUnit_one
+  constructor
+  · refine ⟨⊤, ?_⟩
+    ext M
+    exact ⟨fun _ => all_units M, fun _ => Submodule.mem_top⟩
+  · rintro ⟨W, hW⟩
+    have h : (0 : Square 0) ∈ (W : Set _) := W.zero_mem
+    rw [hW] at h
+    exact (show ¬ IsUnit (0 : Square 0) from h) (all_units 0)
+
+theorem singular_one : Realized ℝ {M : Square 1 | ¬ IsUnit M} := by
+  refine ⟨⊥, ?_⟩
+  ext M
+  change M ∈ (⊥ : Submodule ℝ (Square 1)) ↔ ¬ IsUnit M
+  rw [Submodule.mem_bot, Matrix.isUnit_iff_isUnit_det, det_fin_one, isUnit_iff_ne_zero,
+    not_not]
+  constructor
+  · rintro rfl
+    rfl
+  · intro h
+    ext i j
+    rw [Subsingleton.elim i 0, Subsingleton.elim j 0]
+    exact h
+
+theorem singular_addition_fails {n : ℕ} (hn : 2 ≤ n) :
+    ¬ Realized ℝ {M : Square n | ¬ IsUnit M} := by
+  let i : Fin n := ⟨0, by omega⟩
+  let j : Fin n := ⟨1, by omega⟩
+  have hji : j ≠ i := by
+    intro e
+    have bad : (1 : ℕ) = 0 := congrArg Fin.val e
+    omega
+  let a := fun k : Fin n => if k = i then (1 : ℝ) else 0
+  let b := fun k : Fin n => if k = i then (0 : ℝ) else 1
+  have loses (v : Fin n → ℝ) (k : Fin n) (hk : v k = 0) :
+      ¬ IsUnit (diagonal v) := by
+    rw [Matrix.isUnit_iff_isUnit_det, det_diagonal,
+      Finset.prod_eq_zero (Finset.mem_univ k) hk]
+    exact not_isUnit_zero
+  have restores : diagonal a + diagonal b = (1 : Square n) := by
+    ext r c
+    by_cases he : r = c
+    · subst c
+      by_cases hr : r = i <;> simp [Matrix.diagonal_apply, a, b, hr]
+    · simp [Matrix.diagonal_apply, Matrix.one_apply, he]
+  rintro ⟨W, hW⟩
+  have ha : diagonal a ∈ (W : Set _) := by
+    rw [hW]
+    exact loses a j (by simp [a, hji])
+  have hb : diagonal b ∈ (W : Set _) := by
+    rw [hW]
+    exact loses b i (by simp [b])
+  have bad : diagonal a + diagonal b ∈ (W : Set _) := W.add_mem ha hb
+  rw [hW, restores] at bad
+  exact (show ¬ IsUnit (1 : Square n) from bad) isUnit_one
+
+theorem triangular (n : ℕ) :
+    Realized ℝ {M : Square n | ∀ i j, j < i → M i j = 0} := by
+  refine ⟨{ carrier := {M : Square n | ∀ i j, j < i → M i j = 0}
+            zero_mem' := fun _ _ _ => rfl
+            add_mem' := ?_
+            smul_mem' := ?_ }, rfl⟩
+  · intro A B hA hB i j hij
+    change A i j + B i j = 0
+    rw [hA i j hij, hB i j hij, add_zero]
+  · intro a A hA i j hij
+    change a * A i j = 0
+    rw [hA i j hij, mul_zero]
+
+theorem traceless (n : ℕ) :
+    Realized ℝ {M : Square n | M.trace = 0} :=
+  ⟨LinearMap.ker (traceLinearMap (Fin n) ℝ ℝ), rfl⟩
+
+/-!
+## Reading a matrix in two directions
+
+Problem 1.2 and Exercise 1.3. Transposition exchanges two off-diagonal
+entries. The average stays fixed and the half difference changes sign.
+This gives a direct sum without choosing an ordering of the off-diagonal
+pairs. To recover either component from a proposed split, compare both
+entries and add or subtract the equations.
+
+The dimensions can also be counted on paper. There are n diagonal slots
+and one free slot for every unordered pair of distinct indices in the
+symmetric part. Skew symmetry forces a zero diagonal and leaves just those
+pairs. The respective dimensions are n times its successor over two and n
+times its predecessor over two. We will certify both counts after
+proving uniqueness of the decomposition.
+-/
+
+noncomputable def mirror (n : ℕ) (s : ℝ) : Submodule ℝ (Square n) where
+  carrier := {M | ∀ i j, M j i = s * M i j}
+  zero_mem' := by intro i j; simp
+  add_mem' := by
+    intro A B hA hB i j
+    change A j i + B j i = s * (A i j + B i j)
+    rw [hA i j, hB i j, mul_add]
+  smul_mem' := by
+    intro a A hA i j
+    change a * A j i = s * (a * A i j)
+    rw [hA i j]
+    ring
+
+variable {n : ℕ}
+
+theorem symmetric_test (M : Square n) : M ∈ mirror n 1 ↔ Mᵀ = M := by
+  change (∀ i j, M j i = 1 * M i j) ↔ _
+  simp only [one_mul]
+  constructor
+  · intro h
+    exact Matrix.ext h
+  · intro h i j
+    exact congrArg (fun N : Square n => N i j) h
+
+theorem skew_test (M : Square n) : M ∈ mirror n (-1) ↔ Mᵀ = -M := by
+  change (∀ i j, M j i = -1 * M i j) ↔ _
+  simp only [neg_one_mul]
+  constructor
+  · intro h
+    exact Matrix.ext h
+  · intro h i j
+    exact congrArg (fun N : Square n => N i j) h
+
+noncomputable def average (M : Square n) : Square n :=
+  Matrix.of fun i j => (M i j + M j i) / 2
+
+noncomputable def contrast (M : Square n) : Square n :=
+  Matrix.of fun i j => (M i j - M j i) / 2
+
+theorem split (M : Square n) :
+    average M ∈ mirror n 1 ∧ contrast M ∈ mirror n (-1) ∧
+    average M + contrast M = M := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro i j
+    change (M j i + M i j) / 2 = 1 * ((M i j + M j i) / 2)
+    ring
+  · intro i j
+    change (M j i - M i j) / 2 = -1 * ((M i j - M j i) / 2)
+    ring
+  · ext i j
+    simp only [Matrix.add_apply, average, contrast, Matrix.of_apply]
+    ring
+
+theorem split_unique (M S A : Square n) (hs : S ∈ mirror n 1)
+    (ha : A ∈ mirror n (-1)) (h : S + A = M) :
+    S = average M ∧ A = contrast M := by
+  subst M
+  change ∀ i j, S j i = 1 * S i j at hs
+  change ∀ i j, A j i = -1 * A i j at ha
+  constructor <;> ext i j <;>
+    simp only [average, contrast, Matrix.of_apply, Matrix.add_apply, hs i j, ha i j] <;> ring
+
+theorem direct_split (n : ℕ) :
+    mirror n 1 ⊔ mirror n (-1) = ⊤ ∧ mirror n 1 ⊓ mirror n (-1) = ⊥ := by
+  constructor
+  · apply top_unique
+    intro M _
+    exact Submodule.mem_sup.mpr
+      ⟨average M, (split M).1, contrast M, (split M).2.1, (split M).2.2⟩
+  · apply bot_unique
+    intro M h
+    obtain ⟨hs, ha⟩ := (intersection_test _ _ M).mp h
+    rw [Submodule.mem_bot]
+    ext i j
+    have a : M j i = 1 * M i j := hs i j
+    have b : M j i = -1 * M i j := ha i j
+    change M i j = 0
+    linarith
+/-!
+## Counting the free entries without enumerating pairs
+
+To finish Exercise 1.3, encode a symmetric matrix by its diagonal and a
+skew matrix. Copy its strict upper triangle into the skew matrix, put zero
+on the diagonal, and fill the lower triangle by negating the transpose.
+In the reverse direction keep the same upper triangle but reflect it
+without a sign change. These linear coordinates show that the two dimensions
+differ by n. The direct sum already proved shows that they add up to the
+square of n. Solving these two equations also works for the empty matrix.
+-/
+
+noncomputable def foldUpper (n : ℕ) :
+    ((Fin n → ℝ) × mirror n (-1)) →ₗ[ℝ] mirror n 1 where
+  toFun p := ⟨Matrix.of fun i j =>
+    if i = j then p.1 i else p.2.val (min i j) (max i j), by
+      intro i j
+      simp only [Matrix.of_apply, one_mul]
+      by_cases e : i = j
+      · subst j
+        rfl
+      · simp [e, Ne.symm e, min_comm j i, max_comm j i]⟩
+  map_add' := by
+    intro x y
+    apply Subtype.ext
+    ext i j
+    by_cases h : i = j <;> simp [h]
+  map_smul' := by
+    intro a x
+    apply Subtype.ext
+    ext i j
+    by_cases h : i = j <;> simp [h]
+
+theorem fold_entries (p : (Fin n → ℝ) × mirror n (-1)) (i j : Fin n) :
+    (foldUpper n p).val i j =
+      if i = j then p.1 i else p.2.val (min i j) (max i j) := rfl
+
+theorem fold_bijective (n : ℕ) : Function.Bijective (foldUpper n) := by
+  constructor
+  · intro p q eq
+    have same (i j : Fin n) := congrArg (fun M : mirror n 1 => M.val i j) eq
+    have upper (i j : Fin n) (h : i < j) : p.2.val i j = q.2.val i j := by
+      simpa only [fold_entries, ite_eq_right h.ne, min_eq_left h.le,
+        max_eq_right h.le] using same i j
+    apply Prod.ext
+    · funext i
+      simpa [fold_entries] using same i i
+    · apply Subtype.ext
+      ext i j
+      have hp : p.2.val i j = -1 * p.2.val j i := p.2.property j i
+      have hq : q.2.val i j = -1 * q.2.val j i := q.2.property j i
+      rcases lt_trichotomy i j with h | h | h
+      · exact upper i j h
+      · subst j
+        linarith
+      · rw [hp, hq, upper j i h]
+  · intro S
+    let A : Square n := Matrix.of fun i j =>
+      if i < j then S.val i j else if j < i then -S.val j i else 0
+    have ha : A ∈ mirror n (-1) := by
+      intro i j
+      change A j i = -1 * A i j
+      rcases lt_trichotomy i j with h | h | h
+      · simp [A, h, h.not_gt]
+      · subst j
+        simp [A]
+      · simp [A, h, h.not_gt]
+    refine ⟨(fun i => S.val i i, ⟨A, ha⟩), ?_⟩
+    apply Subtype.ext
+    ext i j
+    rw [fold_entries]
+    rcases lt_trichotomy i j with h | h | h
+    · simp [A, h, h.ne, min_eq_left h.le, max_eq_right h.le]
+    · subst j
+      simp
+    · have hs : S.val i j = 1 * S.val j i := S.property j i
+      simp [A, h, h.ne', min_eq_right h.le, max_eq_left h.le, hs]
+
+theorem mirror_dimensions (n : ℕ) :
+    finrank ℝ (mirror n 1) = n * (n + 1) / 2 ∧
+    finrank ℝ (mirror n (-1)) = n * (n - 1) / 2 := by
+  have diff := (LinearEquiv.ofBijective (foldUpper n) (fold_bijective n)).finrank_eq
+  rw [Module.finrank_prod, Module.finrank_pi, Fintype.card_fin] at diff
+  have total := Submodule.finrank_sup_add_finrank_inf_eq (mirror n 1) (mirror n (-1))
+  rw [(direct_split n).1, (direct_split n).2, finrank_top, finrank_bot, add_zero] at total
+  have dim : finrank ℝ (Square n) = n*n := by simp [Square, Module.finrank_matrix]
+  rw [dim] at total
+  rw [Nat.mul_add, Nat.mul_sub, Nat.mul_one]
+  omega
+
+end Matrices
+
+/-!
+## Three samples decide independence
+
+Exercise 1.5, page 25. Suppose the signal combination vanishes at every
+nonnegative time. Cancel the common positive exponential. The remaining
+affine part has zero second difference on the samples at zero, one and two.
+The last signal contributes a multiple of the square of a nonzero difference.
+Its coefficient must vanish. Two samples now determine the affine part.
+-/
+
+theorem signal_independence (a b c : ℝ)
+    (h : ∀ t : ℝ, 0 ≤ t →
+      a * Real.exp (-t) + b * (t * Real.exp (-t)) + c * Real.exp (-2*t) = 0) :
+    a = 0 ∧ b = 0 ∧ c = 0 := by
+  have reduced (t : ℝ) (ht : 0 ≤ t) : a + b*t + c*Real.exp (-t) = 0 := by
+    exact (mul_eq_zero.mp (show (a + b*t + c*Real.exp (-t)) * Real.exp (-t) = 0 by
+      have e := h t ht
+      rw [show -2*t = -t + -t by ring, Real.exp_add] at e
+      linarith only [e])).resolve_right (Real.exp_pos _).ne'
+  have e0 := reduced 0 le_rfl
+  have e1 := reduced 1 (by norm_num)
+  have e2 := reduced 2 (by norm_num)
+  rw [show -(2 : ℝ) = -1 + -1 by norm_num, Real.exp_add] at e2
+  norm_num at e0 e1
+  have nz : 1 - Real.exp (-1) ≠ 0 :=
+    (sub_pos.mpr (Real.exp_lt_one_iff.mpr (by norm_num))).ne'
+  have product : c * (1 - Real.exp (-1)) ^ 2 = 0 := by
+    linarith only [e0, e1, e2]
+  have hc := (mul_eq_zero.mp product).resolve_right (pow_ne_zero 2 nz)
+  exact ⟨by linarith, by rw [hc] at e1; linarith, hc⟩
+
+/-!
+## A change of basis is a decoding problem
+
+Exercise 1.7 and Example 1.18. A triple represents the constant, linear
+and quadratic coefficients in that order. The new generators have nested
+initial segments of ones. To encode, add suffixes. To decode, subtract
+successive coefficients and keep the last one. Thus the rows of the change
+matrix are the first two consecutive differences and the last coordinate.
+The two inverse identities prove that no coefficient is lost. Evaluation
+at an arbitrary real argument checks the polynomial interpretation.
+-/
+
+noncomputable section
+
+def encode (z : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
+  (z.1 + z.2.1 + z.2.2, z.2.1 + z.2.2, z.2.2)
+
+def decode (z : ℝ × ℝ × ℝ) : ℝ × ℝ × ℝ :=
+  (z.1 - z.2.1, z.2.1 - z.2.2, z.2.2)
+
+theorem coordinates_roundtrip (z : ℝ × ℝ × ℝ) :
+    encode (decode z) = z ∧ decode (encode z) = z := by
+  rcases z with ⟨a,b,c⟩
+  simp [encode, decode] <;> ring
+
+theorem polynomial_value (a b c t : ℝ) :
+    (decode (a,b,c)).1 + (decode (a,b,c)).2.1 * (1+t) +
+      (decode (a,b,c)).2.2 * (1+t+t^2) = a + b*t + c*t^2 := by
+  dsimp [decode]
+  ring
+
+theorem polynomial_example :
+    decode (3,0,-1) = (3,1,-1) ∧ encode (3,1,-1) = (3,0,-1) := by
+  norm_num [encode, decode]
+
+/-!
+Exercise 1.8, page 25. The entry in row i and column j is the ith
+standard coordinate of basis vector j. Multiplication by this matrix
+assembles a vector. To read off its new coordinates we therefore multiply
+by the inverse. For the two diagonal directions of Example 1.20 the rows
+of that inverse take half the sum and half the difference.
+-/
+
+theorem column_entry {n : ℕ} (b : Basis (Fin n) ℝ (Fin n → ℝ)) (i j : Fin n) :
+    (Pi.basisFun ℝ (Fin n)).toMatrix b i j = b j i := by
+  simp [Basis.toMatrix_apply]
+
+theorem basis_coordinates {n : ℕ} (b : Basis (Fin n) ℝ (Fin n → ℝ))
+    (x : Fin n → ℝ) :
+    ((Pi.basisFun ℝ (Fin n)).toMatrix b)⁻¹ *ᵥ x = (b.repr x : Fin n → ℝ) := by
+  let e := Pi.basisFun ℝ (Fin n)
+  rw [Matrix.inv_eq_left_inv (b.toMatrix_mul_toMatrix_flip e)]
+  exact Basis.toMatrix_mulVec_repr (b := e) (b' := b) x
+
+theorem diagonal_coordinates (u v a b : ℝ) :
+    (a + b = u ∧ a - b = v) ↔ (a = (u+v)/2 ∧ b = (u-v)/2) := by
+  constructor <;> rintro ⟨h,k⟩ <;> constructor <;> linarith
+
+theorem diagonal_example :
+    ((3 + 1) / 2, (3 - 1) / 2) = ((2,1) : ℝ × ℝ) ∧
+    ((2 + 1, 2 - 1) : ℝ × ℝ) = (3,1) := by norm_num
+
+end
+
+/-!
+## How the norm remembers the inner product
+
+Theorem 1.3, Problem 1.4 and Exercise 1.10. Equality in the absolute
+Cauchy–Schwarz bound includes negative multiples. If the first vector is
+zero the other vector is unrestricted. Expand the squared norm of the
+sum and bound its cross term. Monotonicity of squaring on nonnegative
+numbers gives the triangle inequality. Adding the corresponding expansion
+for the difference instead cancels that cross term exactly.
+
+In the maximum norm, both coordinate axes have unit length. Their sum and
+difference also have unit length. The two sides of the parallelogram formula
+would consequently be two and four. The contradiction rules out every
+inner product compatible with this specific norm.
+-/
+
+section Geometry
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+theorem schwarz (x y : E) :
+    |inner ℝ x y| ≤ ‖x‖ * ‖y‖ ∧
+    (|inner ℝ x y| = ‖x‖ * ‖y‖ ↔ x = 0 ∨ ∃ r : ℝ, y = r • x) := by
+  refine ⟨abs_real_inner_le_norm x y, ?_⟩
+  simpa only [Real.norm_eq_abs] using (norm_inner_eq_norm_tfae ℝ x y).out 1 3
+
+theorem triangle_from_inner (x y : E) : ‖x + y‖ ≤ ‖x‖ + ‖y‖ := by
+  apply (sq_le_sq₀ (norm_nonneg _) (add_nonneg (norm_nonneg x) (norm_nonneg y))).mp
+  rw [norm_add_sq_real]
+  linarith only [real_inner_le_norm x y]
+
+theorem parallelogram (x y : E) :
+    ‖x + y‖ ^ 2 + ‖x - y‖ ^ 2 = 2 * ‖x‖ ^ 2 + 2 * ‖y‖ ^ 2 := by
+  rw [norm_add_sq_real, norm_sub_sq_real]
+  ring
+
+theorem maximum_plane : ¬ Nonempty (InnerProductSpace ℝ (ℝ × ℝ)) := by
+  rintro ⟨ip⟩
+  letI := ip
+  have h := parallelogram ((1,0) : ℝ × ℝ) (0,1)
+  norm_num [Prod.norm_def, Real.norm_eq_abs, max_def, Prod.mk_add_mk, Prod.mk_sub_mk] at h
+
+/-!
+## Orthonormalization preserves the whole sequence of spans
+
+Proposition 1.5 and Theorem 1.4. Use the ordered index set of a finite
+list. No residual can vanish because that would express a new input in
+the preceding span. Normalization changes each residual by a nonzero
+factor. First remove those factors, then use triangularity to compare
+each initial segment with the corresponding input segment. The statement
+about each prefix is stronger than an equality for the final span alone.
+-/
+
+open InnerProductSpace
+
+theorem independent_frame {n : ℕ} {f : Fin n → E} (h : Orthonormal ℝ f) :
+    LinearIndependent ℝ f := h.linearIndependent
+
+theorem all_prefixes {n : ℕ} (v : Fin n → E) (h : LinearIndependent ℝ v) :
+    (∀ i, gramSchmidt ℝ v i ≠ 0) ∧ Orthonormal ℝ (gramSchmidtNormed ℝ v) ∧
+    ∀ j, Submodule.span ℝ (gramSchmidtNormed ℝ v '' Set.Iic j) =
+      Submodule.span ℝ (v '' Set.Iic j) := by
+  refine ⟨fun i => gramSchmidt_ne_zero i h, gramSchmidtNormed_orthonormal h, ?_⟩
+  intro j
+  rw [span_gramSchmidtNormed, span_gramSchmidt_Iic]
+
+end Geometry
+end AItoBit.Systems.Spaces
+
+/-!
+## Linear maps and the information in a measurement
+
+A sensor can lose information even when it reports the correct reading every time.
+For instance, three sensors may record two independent quantities and their sum.
+The third reading checks consistency. It cannot resolve a state ambiguity left by the
+other two. This chapter separates those two issues, then uses them to design inputs
+and to compare sensors. References are to pages 27 through 48 in the printed edition.
+
+Start with Proposition 2.1 on page 28. Given a function with no extra structure,
+test it on a mixture of two vectors. We recover addition by setting both weights
+to one, and scaling by suppressing the second term. Lean can then bundle the
+function with its two laws. For a finite sum we use the additive law on the whole
+sum before taking each scalar outside the map.
+-/
+
+namespace AItoBit.Systems.Maps
+
+open Module
+
+section Linear
+variable {X Y Z : Type*}
+variable [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
+variable [AddCommGroup Z] [Module ℝ Z]
+
+theorem mixture_test (f : X → Y) :
+    (∃ A : X →ₗ[ℝ] Y, ∀ x, A x = f x) ↔
+    ∀ (a b : ℝ) (x y : X), f (a • x + b • y) = a • f x + b • f y := by
+  constructor
+  · rintro ⟨A, hA⟩ a b x y
+    rw [← hA, ← hA, ← hA, map_add, map_smul, map_smul]
+  · intro h
+    refine ⟨{ toFun := f, map_add' := ?_, map_smul' := ?_ }, fun _ => rfl⟩
+    · intro x y
+      simpa using h 1 1 x y
+    · intro a x
+      simpa using h a 0 x 0
+
+theorem finite_mixture (A : X →ₗ[ℝ] Y) {ι : Type*} (s : Finset ι)
+    (a : ι → ℝ) (v : ι → X) :
+    A (∑ i ∈ s, a i • v i) = ∑ i ∈ s, a i • A (v i) := by
+  simp only [map_sum, map_smul]
+
+/-!
+## A quick test for offsets
+
+Exercises 2.1a and 2.1b on page 47. A fixed bias is visible with a zero input.
+Conversely, removing that bias leaves the original linear map. The argument
+applies to any real linear map, including a rectangular matrix acting on vectors.
+-/
+
+theorem bias_test (A : X →ₗ[ℝ] Y) (b : Y) :
+    (∃ F : X →ₗ[ℝ] Y, ∀ x, F x = A x + b) ↔ b = 0 := by
+  constructor
+  · rintro ⟨F, h⟩
+    simpa using (h 0).symm
+  · rintro rfl
+    exact ⟨A, fun x => (add_zero (A x)).symm⟩
+
+theorem shifted_scalar :
+    ¬ ∃ F : ℝ →ₗ[ℝ] ℝ, ∀ x, F x = x + 5 := by
+  rintro ⟨F, h⟩
+  have hc := h 0
+  norm_num at hc
+
+/-!
+## What survives a cascade
+
+Propositions 2.2 and 2.3 on pages 29 and 30. A cascade is itself a linear
+map. Its kernel and range are already submodules in Mathlib. We check the
+membership rules explicitly, so the two ambient spaces remain visible.
+Theorem 2.1 on page 32 then reduces injectivity to a test on the zero reading.
+-/
+
+theorem cascade (A : X →ₗ[ℝ] Y) (B : Y →ₗ[ℝ] Z) :
+    ∃ C : X →ₗ[ℝ] Z, ∀ x, C x = B (A x) :=
+  ⟨B.comp A, fun _ => rfl⟩
+
+theorem kernel_subspace (A : X →ₗ[ℝ] Y) :
+    ∃ K : Submodule ℝ X, ∀ x, x ∈ K ↔ A x = 0 :=
+  ⟨LinearMap.ker A, fun _ => LinearMap.mem_ker⟩
+
+theorem range_subspace (A : X →ₗ[ℝ] Y) :
+    ∃ S : Submodule ℝ Y, ∀ y, y ∈ S ↔ ∃ x, A x = y :=
+  ⟨LinearMap.range A, fun _ => LinearMap.mem_range⟩
+
+theorem injectivity (A : X →ₗ[ℝ] Y) :
+    Function.Injective A ↔ LinearMap.ker A = ⊥ :=
+  LinearMap.ker_eq_bot.symm
+
+/-!
+## Count the missing directions
+
+Lemma 2.1 and Theorem 2.2 on page 33. Extend the independent set to a basis.
+In finite dimension its cardinality is the dimension. Starting with a basis of
+the kernel, only the new directions can contribute to the range. If a mixture of
+their images vanishes, its preimage belongs to the kernel, so independence of the
+extended basis forces all the new coefficients to vanish. This explains the
+rank formula we invoke from Mathlib. The codomain need not be finite dimensional.
+
+Corollary 2.1 on page 34 and Exercises 2.13a and 2.13b on page 48 compare both
+dimensions. The conclusions include zero dimensions.
+-/
+
+theorem extend_independent_set (s : Set X) (h : LinearIndepOn ℝ id s) :
+    ∃ t : Set X, s ⊆ t ∧ ∃ b : Basis t ℝ X, ∀ i, b i = (i : X) :=
+  ⟨_, Basis.subset_extend h, Basis.extend h, Basis.extend_apply_self h⟩
+
+theorem rank_nullity [FiniteDimensional ℝ X] (A : X →ₗ[ℝ] Y) :
+    finrank ℝ (LinearMap.range A) + finrank ℝ (LinearMap.ker A) = finrank ℝ X :=
+  A.finrank_range_add_finrank_ker
+
+theorem size_bound [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+    (A : X →ₗ[ℝ] Y) :
+    finrank ℝ (LinearMap.range A) ≤ min (finrank ℝ Y) (finrank ℝ X) :=
+  le_min (Submodule.finrank_le _) (LinearMap.finrank_range_le A)
+
+theorem too_many_inputs [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+    (A : X →ₗ[ℝ] Y) (h : finrank ℝ Y < finrank ℝ X) :
+    LinearMap.ker A ≠ ⊥ ∧ ¬ Function.Injective A := by
+  have hk : LinearMap.ker A ≠ ⊥ := LinearMap.ker_ne_bot_of_finrank_lt h
+  exact ⟨hk, fun hi => hk ((injectivity A).mp hi)⟩
+
+theorem too_many_outputs [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+    (A : X →ₗ[ℝ] Y) (h : finrank ℝ X < finrank ℝ Y) :
+    ¬ Function.Surjective A :=
+  fun hs => (not_le_of_gt h) (LinearMap.finrank_le_finrank_of_surjective hs)
+
+theorem full_dimension [FiniteDimensional ℝ X] (U : Submodule ℝ X)
+    (h : finrank ℝ U = finrank ℝ X) : U = ⊤ :=
+  Submodule.eq_top_of_finrank_eq h
+
+theorem equal_dimensions [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+    (A : X →ₗ[ℝ] Y) (h : finrank ℝ X = finrank ℝ Y) :
+    Function.Injective A ↔ Function.Surjective A :=
+  LinearMap.injective_iff_surjective_of_finrank_eq_finrank h
+
+/-!
+## Coordinates and the direction of a basis change
+
+Theorems 2.3 and 2.4 and Proposition 2.4 on pages 35 through 38. The first
+index of a matrix selects an output coordinate. In a product the middle bases
+must agree. To change the input basis we first decode the new coordinates
+in the old basis. On the output side we do the reverse. Both conversion
+matrices represent the identity between different coordinate descriptions.
+For Proposition 2.5 we check the numerical invariance of rank.
+-/
+
+section Coordinates
+variable {I J K : Type*} [Fintype I] [Fintype J] [Fintype K]
+variable [DecidableEq I] [DecidableEq J]
+variable (u : Basis I ℝ X) (v : Basis J ℝ Y) (w : Basis K ℝ Z)
+
+theorem matrix_entry (A : X →ₗ[ℝ] Y) (i : J) (j : I) :
+    LinearMap.toMatrix u v A i j = v.repr (A (u j)) i :=
+  LinearMap.toMatrix_apply u v A i j
+
+theorem matrix_action (A : X →ₗ[ℝ] Y) (x : X) :
+    (LinearMap.toMatrix u v A).mulVec (u.repr x) = v.repr (A x) :=
+  LinearMap.toMatrix_mulVec_repr u v A x
+
+theorem matrix_cascade (A : X →ₗ[ℝ] Y) (B : Y →ₗ[ℝ] Z) :
+    LinearMap.toMatrix u w (B.comp A) =
+      LinearMap.toMatrix v w B * LinearMap.toMatrix u v A :=
+  LinearMap.toMatrix_comp u v w B A
+
+theorem coordinate_change (u' : Basis I ℝ X) (v' : Basis J ℝ Y)
+    (A : X →ₗ[ℝ] Y) :
+    LinearMap.toMatrix u' v' A =
+      LinearMap.toMatrix v v' LinearMap.id * LinearMap.toMatrix u v A *
+      LinearMap.toMatrix u' u LinearMap.id := by
+  rw [← LinearMap.toMatrix_comp, ← LinearMap.toMatrix_comp] <;> rfl
+
+theorem conversion_inverse (u' : Basis I ℝ X) :
+    LinearMap.toMatrix u u' LinearMap.id * LinearMap.toMatrix u' u LinearMap.id
+      = 1 := by
+  rw [← LinearMap.toMatrix_comp] <;> exact LinearMap.toMatrix_id u'
+
+theorem rank_in_coordinates (A : X →ₗ[ℝ] Y) :
+    (LinearMap.toMatrix u v A).rank = finrank ℝ (LinearMap.range A) := by
+  rw [Matrix.rank_eq_finrank_range_toLin _ v u, Matrix.toLin_toMatrix]
+
+end Coordinates
+
+/-!
+## Solve one equation completely
+
+Theorem 2.5 on pages 39 and 40. The range test comes first. Once we have a
+solution, subtract it from a second solution and observe that the difference
+has zero image. In the reverse direction a kernel vector changes the input
+without changing the output. For infinitely many solutions we need distinct
+inputs. Adding all real multiples of a nonzero kernel vector gives an injection
+from the real line into the solution set.
+-/
+
+theorem solvable (A : X →ₗ[ℝ] Y) (y : Y) :
+    (∃ x, A x = y) ↔ y ∈ LinearMap.range A :=
+  LinearMap.mem_range.symm
+
+theorem fibre (A : X →ₗ[ℝ] Y) (x₀ : X) (y : Y) (h : A x₀ = y) (x : X) :
+    A x = y ↔ ∃ z ∈ LinearMap.ker A, x = x₀ + z := by
+  constructor
+  · intro hx
+    refine ⟨x - x₀, LinearMap.mem_ker.mpr ?_, ?_⟩
+    · rw [map_sub, hx, h, sub_self]
+    · rw [add_comm, sub_add_cancel]
+  · rintro ⟨z, hz, rfl⟩
+    rw [map_add, h, LinearMap.mem_ker.mp hz, add_zero]
+
+theorem one_solution (A : X →ₗ[ℝ] Y) (x₀ : X) (y : Y) (h : A x₀ = y) :
+    (∃! x, A x = y) ↔ LinearMap.ker A = ⊥ := by
+  constructor
+  · intro hu
+    apply LinearMap.ker_eq_bot'.mpr
+    intro z hz
+    have he : x₀ + z = x₀ := hu.unique (by rw [map_add, hz, add_zero, h]) h
+    exact add_left_cancel (he.trans (add_zero x₀).symm)
+  · intro hk
+    exact ⟨x₀, h, fun x hx => (injectivity A).mpr hk (hx.trans h.symm)⟩
+
+theorem infinitely_many (A : X →ₗ[ℝ] Y) (x₀ : X) (y : Y) (h : A x₀ = y)
+    (hk : LinearMap.ker A ≠ ⊥) : {x | A x = y}.Infinite := by
+  classical
+  have he : ∃ z, A z = 0 ∧ z ≠ 0 := by
+    by_contra hnone
+    apply hk
+    apply LinearMap.ker_eq_bot'.mpr
+    intro z hz
+    by_contra hn
+    exact hnone ⟨z, hz, hn⟩
+  obtain ⟨z, hz, hn⟩ := he
+  apply Set.infinite_of_injective_forall_mem (f := fun t : ℝ => x₀ + t • z)
+  · intro a b hab
+    exact smul_left_injective ℝ hn (add_left_cancel hab)
+  · intro t
+    change A (x₀ + t • z) = y
+    rw [map_add, map_smul, hz, smul_zero, add_zero, h]
+
+/-!
+## Inverse maps and the size of the space of maps
+
+Exercise 2.11 on page 48. Bundle a bijection as a linear equivalence and
+take its inverse. Operations on maps act separately at each input. A map
+is specified by one output for every input basis vector, so the number
+of free scalar coordinates is the product of the two dimensions.
+-/
+
+theorem inverse_linear (A : X →ₗ[ℝ] Y) (h : Function.Bijective A) :
+    ∃ B : Y →ₗ[ℝ] X, (∀ x, B (A x) = x) ∧ (∀ y, A (B y) = y) := by
+  let e := LinearEquiv.ofBijective A h
+  exact ⟨e.symm.toLinearMap, e.symm_apply_apply, e.apply_symm_apply⟩
+
+theorem maps_form_space : Nonempty (Module ℝ (X →ₗ[ℝ] Y)) :=
+  ⟨inferInstance⟩
+
+theorem operations_pointwise (A B : X →ₗ[ℝ] Y) (a : ℝ) (x : X) :
+    (A + B) x = A x + B x ∧ (a • A) x = a • A x :=
+  ⟨rfl, rfl⟩
+
+theorem map_dimension [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y] :
+    finrank ℝ (X →ₗ[ℝ] Y) = finrank ℝ X * finrank ℝ Y :=
+  Module.finrank_linearMap ℝ ℝ X Y
+
+/-!
+## Why the rank can fall twice
+
+Exercise 2.12 on page 48. A second map cannot distinguish inputs already
+identified by the first. Its image of the intermediate range has dimension
+at most that of the intermediate range and lies inside the final range.
+In the strict example the first projection keeps only the first coordinate.
+The second keeps only the second, so no information survives the pair.
+-/
+
+theorem cascade_subspaces (A : X →ₗ[ℝ] Y) (B : Y →ₗ[ℝ] Z) :
+    LinearMap.ker A ≤ LinearMap.ker (B.comp A) ∧
+    LinearMap.range (B.comp A) ≤ LinearMap.range B :=
+  ⟨LinearMap.ker_le_ker_comp A B, LinearMap.range_comp_le_range A B⟩
+
+theorem cascade_rank [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+    (A : X →ₗ[ℝ] Y) (B : Y →ₗ[ℝ] Z) :
+    finrank ℝ (LinearMap.range (B.comp A)) ≤
+      min (finrank ℝ (LinearMap.range A)) (finrank ℝ (LinearMap.range B)) := by
+  refine le_min ?_ (Submodule.finrank_mono (cascade_subspaces A B).2)
+  rw [LinearMap.range_comp]
+  exact Submodule.finrank_map_le B (LinearMap.range A)
+
+theorem strict_drop :
+    ∃ A B : Matrix (Fin 2) (Fin 2) ℝ, (B * A).rank < min A.rank B.rank := by
+  classical
+  let a : Fin 2 → ℝ := fun i => if i = 0 then 1 else 0
+  let b : Fin 2 → ℝ := fun i => if i = 0 then 0 else 1
+  refine ⟨Matrix.diagonal a, Matrix.diagonal b, ?_⟩
+  have hz : (fun i => b i * a i) = (0 : Fin 2 → ℝ) := by
+    funext i
+    by_cases h : i = 0 <;> simp [a, b, h]
+  rw [Matrix.diagonal_mul_diagonal, hz, Matrix.diagonal_zero', Matrix.rank_zero,
+    Matrix.rank_diagonal, Matrix.rank_diagonal]
+  exact lt_min (Fintype.card_pos_iff.mpr ⟨⟨0, by simp [a]⟩⟩)
+    (Fintype.card_pos_iff.mpr ⟨⟨1, by simp [b]⟩⟩)
+
+end Linear
+
+/-!
+## Steering and sensing with two coordinates
+
+Exercise 2.7 on page 47. The state is a pair of real numbers. We count the
+number of updates. A run of length zero always returns its initial state.
+The input index is chronological, starting at zero. In the first system
+the second coordinate doubles regardless of every control choice. It can
+vanish in finite time only if it was zero initially. In that case the
+first update can cancel the first coordinate.
+-/
+
+section Control
+
+abbrev State := ℝ × ℝ
+
+noncomputable def axisRun (s : State) (u : ℕ → ℝ) : ℕ → State
+  | 0 => s
+  | t + 1 => ((axisRun s u t).1 + u t, 2 * (axisRun s u t).2)
+
+theorem axis_invariant (s : State) (u : ℕ → ℝ) (t : ℕ) :
+    (axisRun s u t).2 = 2 ^ t * s.2 := by
+  induction t with
+  | zero => simp [axisRun]
+  | succ t ih =>
+    change 2 * (axisRun s u t).2 = 2 ^ (t + 1) * s.2
+    rw [ih, pow_succ]
+    ring
+
+theorem axis_one_step (s : State) (u : ℕ → ℝ) :
+    axisRun s u 1 = 0 ↔ u 0 = -s.1 ∧ s.2 = 0 := by
+  change (s.1 + u 0, 2 * s.2) = ((0 : ℝ), (0 : ℝ)) ↔ _
+  rw [Prod.mk.injEq]
+  constructor <;> rintro ⟨h, k⟩ <;> constructor <;> linarith
+
+theorem axis_reachable (s : State) :
+    (∃ (u : ℕ → ℝ) (t : ℕ), axisRun s u t = 0) ↔ s.2 = 0 := by
+  constructor
+  · rintro ⟨u, t, ht⟩
+    have hz : (2 : ℝ) ^ t * s.2 = 0 := by
+      exact (axis_invariant s u t).symm.trans (congrArg Prod.snd ht)
+    exact (mul_eq_zero.mp hz).resolve_left (pow_ne_zero _ (by norm_num))
+  · intro hs
+    exact ⟨fun _ => -s.1, 1, (axis_one_step _ _).mpr ⟨rfl, hs⟩⟩
+
+/-!
+## The rotating system
+
+Now the second coordinate moves into the first slot on each update.
+For a state with coordinates x and y the next state is y paired with the
+difference between the input and x. A second update sends the pair to zero
+precisely when the controls arrive in order x, y. Consequently a nonzero
+initial second coordinate forces two steps. The requested simulation
+uses two unit inputs.
+-/
+
+noncomputable def turn (s : State) (u : ℝ) : State :=
+  (s.2, -s.1 + u)
+
+theorem turn_one (s : State) (u : ℝ) :
+    turn s u = 0 ↔ s.2 = 0 ∧ u = s.1 := by
+  change (s.2, -s.1 + u) = ((0 : ℝ), (0 : ℝ)) ↔ _
+  rw [Prod.mk.injEq]
+  constructor <;> rintro ⟨h, k⟩ <;> exact ⟨h, by linarith⟩
+
+theorem turn_two (s : State) (u v : ℝ) :
+    turn (turn s u) v = 0 ↔ u = s.1 ∧ v = s.2 := by
+  rw [turn_one]
+  change (-s.1 + u = 0 ∧ v = s.2) ↔ _
+  constructor <;> rintro ⟨h, k⟩ <;> exact ⟨by linarith, k⟩
+
+theorem at_rest_without_input (s : State) :
+    (∃ u : ℕ → ℝ, axisRun s u 0 = 0) ↔ s = 0 :=
+  ⟨fun ⟨_, h⟩ => h, fun h => ⟨fun _ => 0, h⟩⟩
+
+theorem turn_can_stop (s : State) : ∃ u v, turn (turn s u) v = 0 :=
+  ⟨s.1, s.2, (turn_two _ _ _).mpr ⟨rfl, rfl⟩⟩
+
+theorem turn_simulation :
+    turn (1, 1) 1 = (1, 0) ∧ turn (turn (1, 1) 1) 1 = 0 :=
+  ⟨by simp [turn], (turn_two _ _ _).mpr ⟨rfl, rfl⟩⟩
+
+/-!
+## What a sensor misses
+
+Exercise 2.8 on page 48. A silent state gives a zero reading at each time
+strictly below the horizon. At horizon zero every state is silent. For a cart
+with constant velocity, the velocity sensor misses precisely the position axis
+as soon as we take at least one sample. The position sensor sees the starting
+position first and the sum of position and velocity next. Subtraction recovers
+the velocity. Under a quarter turn the first coordinates already give both
+unknowns in order.
+-/
+
+noncomputable def coast (s : State) : ℕ → State
+  | 0 => s
+  | t + 1 => ((coast s t).1 + (coast s t).2, (coast s t).2)
+
+def silent (sensor : State → ℝ) (s : State) (N : ℕ) : Prop :=
+  ∀ t : ℕ, t < N → sensor (coast s t) = 0
+
+theorem no_observations (C : State → ℝ) (s : State) : silent C s 0 :=
+  fun t ht => (Nat.not_lt_zero t ht).elim
+
+theorem velocity_constant (s : State) (t : ℕ) : (coast s t).2 = s.2 := by
+  induction t with
+  | zero => rfl
+  | succ t ih => exact ih
+
+theorem hidden_axis (s : State) (N : ℕ) (hN : 0 < N) :
+    silent Prod.snd s N ↔ ∃ a : ℝ, s = a • ((1 : ℝ), (0 : ℝ)) := by
+  constructor
+  · intro h
+    have hv : s.2 = 0 := h 0 hN
+    exact ⟨s.1, Prod.ext (by simp) (by simp [hv])⟩
+  · rintro ⟨a, rfl⟩ t _
+    rw [velocity_constant]
+    simp
+
+theorem two_positions (s : State) (N : ℕ) (hN : 2 ≤ N) :
+    silent Prod.fst s N ↔ s = 0 := by
+  constructor
+  · intro h
+    have hp : s.1 = 0 := h 0 (lt_of_lt_of_le (by decide : 0 < 2) hN)
+    have hq : s.1 + s.2 = 0 := h 1 hN
+    exact Prod.ext hp (by simpa [hp] using hq)
+  · rintro rfl t ht
+    clear ht
+    have hz : coast 0 t = 0 := by
+      induction t with
+      | zero => rfl
+      | succ t ih =>
+        rw [coast, ih]
+        exact Prod.ext (zero_add _) rfl
+    exact congrArg Prod.fst hz
+
+theorem reconstruct_cart (s : State) :
+    ((coast s 0).1, (coast s 1).1 - (coast s 0).1) = s := by
+  change (s.1, s.1 + s.2 - s.1) = s
+  exact Prod.ext rfl (add_sub_cancel_left _ _)
+
+theorem turn_observable :
+    Function.Injective (fun s : State => (s.1, (turn s 0).1)) :=
+  fun _ _ h => h
+
+end Control
+
+/-!
+## Size of a cascade
+
+Proposition 2.6 on page 44. In Mathlib a continuous linear map between
+normed spaces has the operator norm. Apply its bound to a single input,
+then to the output of the first map in a composition. The remaining
+inequalities concern the space of maps itself.
+-/
+
+section Bounds
+variable {E F G : Type*}
+variable [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable [NormedAddCommGroup F] [NormedSpace ℝ F]
+variable [NormedAddCommGroup G] [NormedSpace ℝ G]
+
+theorem gain (A : E →L[ℝ] F) (x : E) : ‖A x‖ ≤ ‖A‖ * ‖x‖ :=
+  A.le_opNorm x
+
+theorem sum_gain (A B : E →L[ℝ] F) : ‖A + B‖ ≤ ‖A‖ + ‖B‖ :=
+  norm_add_le A B
+
+theorem scale_gain (A : E →L[ℝ] F) (a : ℝ) : ‖a • A‖ = |a| * ‖A‖ := by
+  rw [norm_smul, Real.norm_eq_abs]
+
+theorem cascade_gain (A : E →L[ℝ] F) (B : F →L[ℝ] G) :
+    ‖B.comp A‖ ≤ ‖B‖ * ‖A‖ :=
+  B.opNorm_comp_le A
+
+theorem zero_gain (A : E →L[ℝ] F) : 0 ≤ ‖A‖ ∧ (‖A‖ = 0 ↔ A = 0) :=
+  ⟨norm_nonneg A, norm_eq_zero⟩
+
+/-!
+## An even function cannot detect a sign
+
+Exercise 2.1g on page 47. A norm takes the same value at a vector and its
+negative. A linear functional must return opposite values. The proof uses
+a nonzero vector, as the norm on the zero space really is linear.
+-/
+
+theorem norm_is_not_linear [Nontrivial E] :
+    ¬ ∃ A : E →ₗ[ℝ] ℝ, ∀ x, A x = ‖x‖ := by
+  rintro ⟨A, h⟩
+  obtain ⟨x, hx⟩ := exists_ne (0 : E)
+  have he := h (-x)
+  rw [map_neg, h, norm_neg] at he
+  have hp := norm_pos_iff.mpr hx
+  linarith
+
+end Bounds
+
+/-!
+## Rearranging products
+
+Exercises 2.6a and 2.6b on page 47. A rectangular product and its reversed
+product can have different sizes, yet their diagonal sums agree. Under
+similarity, cycling the factors makes the two inverse matrices adjacent.
+The determinant argument uses multiplicativity and cancellation in the
+scalar field.
+-/
+
+section Matrices
+variable {m n : ℕ}
+
+theorem cycle_trace (A : Matrix (Fin m) (Fin n) ℝ)
+    (B : Matrix (Fin n) (Fin m) ℝ) :
+    Matrix.trace (A * B) = Matrix.trace (B * A) :=
+  Matrix.trace_mul_comm A B
+
+theorem similarity (A T : Matrix (Fin n) (Fin n) ℝ) (h : IsUnit T) :
+    (T * A * T⁻¹).trace = A.trace ∧ (T * A * T⁻¹).det = A.det := by
+  have hd := T.isUnit_iff_isUnit_det.mp h
+  constructor
+  · rw [Matrix.trace_mul_cycle, T.nonsing_inv_mul hd, one_mul]
+  · rw [Matrix.det_mul, Matrix.det_mul, mul_comm T.det A.det, mul_assoc,
+      ← Matrix.det_mul, T.mul_nonsing_inv hd, Matrix.det_one, mul_one]
+
+/-!
+## Inverses and commutators
+
+Exercise 2.14 on page 48. Move the factor B across the difference of the
+identity and a product. The resulting factor cancels the known inverse.
+For the second identity subtract each matrix from the identity. The two
+differences multiply to the identity, so their product in reverse order
+must also be the identity for finite square matrices.
+
+Finally the trace of a commutator vanishes. The identity has positive
+trace in positive dimension. The dimension restriction is essential because
+in dimension zero the unique matrix is both zero and the identity.
+-/
+
+theorem reverse_product_inverse (A B : Matrix (Fin n) (Fin n) ℝ)
+    (h : IsUnit (1 - A * B)) :
+    IsUnit (1 - B * A) ∧ (1 - B * A)⁻¹ = 1 + B * (1 - A * B)⁻¹ * A := by
+  have hs : (1 - B * A) * B = B * (1 - A * B) := by
+    rw [sub_mul, one_mul, mul_sub, mul_one, mul_assoc]
+  have hi := (1 - A * B).mul_nonsing_inv ((1 - A * B).isUnit_iff_isUnit_det.mp h)
+  have hc : (1 - B * A) * (1 + B * (1 - A * B)⁻¹ * A) = 1 := by
+    rw [mul_add, mul_one, ← mul_assoc, ← mul_assoc, hs, mul_assoc B (1 - A * B),
+      hi, mul_one, sub_add_cancel]
+  exact ⟨(1 - B * A).isUnit_iff_isUnit_det.mpr
+    (Matrix.isUnit_det_of_right_inverse hc), Matrix.inv_eq_right_inv hc⟩
+
+theorem sum_equals_product (A B : Matrix (Fin n) (Fin n) ℝ)
+    (h : A + B = A * B) : A * B = B * A := by
+  have hk : (1 - A) * (1 - B) = 1 := by
+    rw [sub_mul, one_mul, mul_sub, mul_one, ← h]
+    abel
+  have hl : (1 - B) * (1 - A) = 1 :=
+    (Matrix.mul_eq_one_comm_of_equiv (Equiv.refl (Fin n))).mp hk
+  rw [sub_mul, one_mul, mul_sub, mul_one] at hl
+  calc
+    A * B = A + B := h.symm
+    _ = (1 - (1 - A - (B - B * A))) + B * A := by abel
+    _ = B * A := by rw [hl, sub_self, zero_add]
+
+theorem no_identity_commutator (hn : 0 < n) (A X : Matrix (Fin n) (Fin n) ℝ) :
+    A * X - X * A ≠ 1 := by
+  intro h
+  have he := congrArg Matrix.trace h
+  rw [Matrix.trace_sub, cycle_trace A X, sub_self, Matrix.trace_one,
+    Fintype.card_fin] at he
+  exact (Nat.cast_ne_zero.mpr (Nat.ne_of_gt hn) : (n : ℝ) ≠ 0) he.symm
+
+end Matrices
+
+end AItoBit.Systems.Maps
+
+/-!
+## Four unknowns and three reports
+
+Exercise 2.2 on page 47. We write each matrix as its row action on a tuple.
+The last report is the sum of the first two. Every pair of initial readings
+is possible, so this single consistency check is decisive. To describe the
+kernel, use the last two inputs as free variables. Solving backwards gives
+the two coordinates that cancel their effects.
+
+The two parameter maps below encode bases. The kernel directions have
+coordinates (2, −1, 1, 0) and (1, −1, 0, 1). The output directions are
+(1, 0, 1) and (0, 1, 1). We prove that both parameter maps are injective
+and that their images are the required subspaces. This checks independence
+and spanning separately.
+-/
+
+namespace AItoBit.Systems.Maps.Worked
+
+open Module
+
+abbrev Four := ℝ × ℝ × ℝ × ℝ
+abbrev Three := ℝ × ℝ × ℝ
+abbrev Two := ℝ × ℝ
+
+noncomputable def reports : Four →ₗ[ℝ] Three where
+  toFun x := (x.1 + 2 * x.2.1 + x.2.2.2,
+    x.2.1 + x.2.2.1 + x.2.2.2, x.1 + 3 * x.2.1 + x.2.2.1 + 2 * x.2.2.2)
+  map_add' := by intro x y; ext <;> simp <;> ring
+  map_smul' := by intro a x; ext <;> simp <;> ring
+
+noncomputable def nullCoords : Two →ₗ[ℝ] Four where
+  toFun p := (2 * p.1 + p.2, -p.1 - p.2, p.1, p.2)
+  map_add' := by intro x y; ext <;> simp <;> ring
+  map_smul' := by intro a x; ext <;> simp <;> ring
+
+noncomputable def planeCoords : Two →ₗ[ℝ] Three where
+  toFun p := (p.1, p.2, p.1 + p.2)
+  map_add' := by intro x y; ext <;> simp <;> ring
+  map_smul' := by intro a x; ext <;> simp <;> ring
+
+theorem null_independent : Function.Injective nullCoords := by
+  intro p q h
+  exact congrArg (fun x : Four => x.2.2) h
+
+theorem plane_independent : Function.Injective planeCoords := by
+  intro p q h
+  exact congrArg (fun x : Three => (x.1, x.2.1)) h
+
+theorem all_hidden_directions :
+    LinearMap.ker reports = LinearMap.range nullCoords := by
+  apply Submodule.ext
+  rintro ⟨a, b, c, d⟩
+  rw [LinearMap.mem_ker, LinearMap.mem_range]
+  constructor
+  · intro h
+    change (a + 2*b + d, b + c + d, a + 3*b + c + 2*d) =
+      ((0 : ℝ), (0 : ℝ), (0 : ℝ)) at h
+    simp only [Prod.mk.injEq] at h
+    obtain ⟨h₁, h₂, _⟩ := h
+    refine ⟨(c, d), ?_⟩
+    change (2*c + d, -c - d, c, d) = (a, b, c, d)
+    exact Prod.ext (by dsimp; linarith) (Prod.ext (by dsimp; linarith) rfl)
+  · rintro ⟨⟨s, t⟩, h⟩
+    rw [← h]
+    change (2*s + t + 2*(-s - t) + t, -s - t + s + t,
+      2*s + t + 3*(-s - t) + s + 2*t) = ((0 : ℝ), (0 : ℝ), (0 : ℝ))
+    simp only [Prod.mk.injEq]
+    exact ⟨by ring, by ring, by ring⟩
+
+theorem all_outputs : LinearMap.range reports = LinearMap.range planeCoords := by
+  apply Submodule.ext
+  intro y
+  rw [LinearMap.mem_range, LinearMap.mem_range]
+  constructor
+  · rintro ⟨⟨a, b, c, d⟩, rfl⟩
+    refine ⟨(a + 2*b + d, b + c + d), ?_⟩
+    exact Prod.ext rfl (Prod.ext rfl (by
+      change a + 2*b + d + (b + c + d) = a + 3*b + c + 2*d
+      ring))
+  · rintro ⟨⟨s, t⟩, rfl⟩
+    refine ⟨(s - 2*t, t, 0, 0), ?_⟩
+    change (s - 2*t + 2*t + 0, t + 0 + 0, s - 2*t + 3*t + 0 + 2*0) =
+      (s, t, s + t)
+    simp only [Prod.mk.injEq]
+    exact ⟨by ring, by ring, by ring⟩
+
+theorem report_dimensions :
+    finrank ℝ (LinearMap.range reports) = 2 ∧ finrank ℝ (LinearMap.ker reports) = 2 ∧
+    finrank ℝ (LinearMap.range reports) + finrank ℝ (LinearMap.ker reports) =
+      finrank ℝ Four := by
+  refine ⟨?_, ?_, reports.finrank_range_add_finrank_ker⟩
+  · rw [all_outputs, LinearMap.finrank_range_of_inj plane_independent]
+    norm_num [Two]
+  · rw [all_hidden_directions, LinearMap.finrank_range_of_inj null_independent]
+    norm_num [Two]
+
+theorem consistency (a b c : ℝ) :
+    (a, b, c) ∈ LinearMap.range reports ↔ a + b = c := by
+  rw [all_outputs, LinearMap.mem_range]
+  constructor
+  · rintro ⟨⟨s, t⟩, h⟩
+    change (s, t, s+t) = (a, b, c) at h
+    simp only [Prod.mk.injEq] at h
+    exact (congrArg₂ (· + ·) h.1.symm h.2.1.symm).trans h.2.2
+  · intro h
+    exact ⟨(a,b), Prod.ext rfl (Prod.ext rfl h)⟩
+
+theorem inconsistent_triple : ¬ ∃ x, reports x = (1, 1, 1) := by
+  intro h
+  have he := (consistency 1 1 1).mp (LinearMap.mem_range.mpr h)
+  norm_num at he
+
+/-!
+## Reconstruct the matrix from its columns
+
+Exercise 2.5 on page 47. The columns in the domain form cumulative sums
+of coordinate vectors, so recover coefficients by successive differences.
+In the codomain the coefficients are half the sum and half the difference.
+We test the transformations in both directions. The row action in the new
+coordinates gives rows (1/2, 2, 5/2) and (1/2, 1, 1/2). Each column can
+also be found independently by sending the matching basis vector through
+the original map and then changing only the output coordinates.
+-/
+
+noncomputable def toInput (x : Three) : Three :=
+  (x.1 - x.2.1, x.2.1 - x.2.2, x.2.2)
+
+noncomputable def fromInput (p : Three) : Three :=
+  (p.1 + p.2.1 + p.2.2, p.2.1 + p.2.2, p.2.2)
+
+noncomputable def toOutput (y : Two) : Two :=
+  ((y.1 + y.2)/2, (y.1 - y.2)/2)
+
+noncomputable def fromOutput (p : Two) : Two :=
+  (p.1 + p.2, p.1 - p.2)
+
+noncomputable def device (x : Three) : Two :=
+  (x.1 + 2*x.2.1, x.2.1 + x.2.2)
+
+theorem input_inverse (x : Three) :
+    toInput (fromInput x) = x ∧ fromInput (toInput x) = x := by
+  constructor <;> ext <;> simp [toInput, fromInput] <;> ring
+
+theorem output_inverse (y : Two) :
+    toOutput (fromOutput y) = y ∧ fromOutput (toOutput y) = y := by
+  constructor <;> ext <;> simp [toOutput, fromOutput] <;> ring
+
+theorem new_rows (a b c : ℝ) :
+    toOutput (device (fromInput (a,b,c))) =
+      (a/2 + 2*b + 5*c/2, a/2 + b + c/2) := by
+  ext <;> simp [toOutput, device, fromInput] <;> ring
+
+theorem columns_separately :
+    toOutput (device (1,0,0)) = (1/2, 1/2) ∧
+    toOutput (device (1,1,0)) = (2, 1) ∧
+    toOutput (device (1,1,1)) = (5/2, 1/2) := by
+  norm_num [toOutput, device]
+
+end AItoBit.Systems.Maps.Worked
+
+/-!
+## Measuring functions and quadratic responses
+
+Exercises 2.1c through 2.1f and 2.1h on page 47. For the function examples
+take the closed unit interval as the domain and its left endpoint as the
+sample point. The proof works with any topological domain equipped with a point.
+Reading the value at that point respects linear combinations. Squaring a
+signal fails even on the two constant signals of opposite unit amplitude.
+Transposition permutes the entries linearly, and a diagonal sum is a
+linear functional.
+
+A quadratic response retains its value when the input changes sign.
+Linearity would force every response to vanish. To recover an entry of the
+symmetric matrix, probe the sum of two coordinate vectors and subtract the
+individual responses. The difference equals twice the entry. This argument
+also works when the two indices coincide.
+-/
+
+namespace AItoBit.Systems.Maps.Tests
+
+section Signals
+variable {D : Type*} [TopologicalSpace D]
+
+theorem sample_linear (t : D) :
+    ∃ E : C(D, ℝ) →ₗ[ℝ] ℝ, ∀ f, E f = f t :=
+  ⟨(ContinuousMap.evalCLM ℝ (M := ℝ) t).toLinearMap, fun _ => rfl⟩
+
+theorem square_fails (t : D) :
+    ¬ ∃ S : C(D, ℝ) →ₗ[ℝ] C(D, ℝ), ∀ f, S f = f ^ 2 := by
+  rintro ⟨S, h⟩
+  have he := h (-1)
+  rw [map_neg, h] at he
+  have hz := congrArg (fun f : C(D, ℝ) => f t) he
+  norm_num at hz
+
+end Signals
+
+section Arrays
+variable (n : ℕ)
+
+theorem transpose_linear :
+    ∃ T : Matrix (Fin n) (Fin n) ℝ →ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ,
+      ∀ X, T X = X.transpose :=
+  ⟨(Matrix.transposeLinearEquiv (Fin n) (Fin n) ℝ ℝ).toLinearMap, fun _ => rfl⟩
+
+theorem trace_linear :
+    ∃ L : Matrix (Fin n) (Fin n) ℝ →ₗ[ℝ] ℝ, ∀ X, L X = X.trace :=
+  ⟨Matrix.traceLinearMap (Fin n) ℝ ℝ, fun _ => rfl⟩
+
+theorem quadratic_fails (P : Matrix (Fin n) (Fin n) ℝ) (hs : P.IsSymm)
+    (hp : P ≠ 0) :
+    ¬ ∃ L : (Fin n → ℝ) →ₗ[ℝ] ℝ, ∀ x, L x = dotProduct x (P.mulVec x) := by
+  rintro ⟨L, h⟩
+  have hz (x : Fin n → ℝ) : dotProduct x (P.mulVec x) = 0 := by
+    have he := h (-x)
+    rw [map_neg, h, Matrix.mulVec_neg, neg_dotProduct_neg] at he
+    linarith
+  let e (i : Fin n) : Fin n → ℝ := Pi.single i 1
+  have cross (i j : Fin n) : dotProduct (e i) (P.mulVec (e j)) = P i j := by
+    unfold e
+    rw [Matrix.mulVec_single_one, single_dotProduct, one_mul] <;> rfl
+  apply hp
+  ext i j
+  have hsum := hz (e i + e j)
+  rw [Matrix.mulVec_add, add_dotProduct, dotProduct_add, dotProduct_add,
+    hz (e i), hz (e j), cross i j, cross j i, hs.apply i j] at hsum
+  change P i j = 0
+  linarith
+
+end Arrays
+
+/-!
+## Matching invariants can miss a shear
+
+Exercises 2.6c and 2.6d on page 47. A unit shear conjugates the first
+example to an upper triangular matrix whose off-diagonal entry is two.
+The same shear, considered as a transformation itself, shares three
+numerical invariants with the identity. But every conjugate of the
+identity fixes every vector, whereas the shear moves the second
+coordinate vector.
+-/
+
+abbrev Square := Matrix (Fin 2) (Fin 2) ℝ
+
+noncomputable def shear : Square := !![1, 1; 0, 1]
+
+theorem conjugate_example :
+    shear * (!![2, 1; 0, 3] : Square) * shear⁻¹ = !![2, 2; 0, 3] := by
+  have hi : shear⁻¹ = !![1, -1; 0, 1] := by
+    apply Matrix.inv_eq_right_inv
+    rw [Matrix.one_fin_two]
+    norm_num [shear, Matrix.mul_fin_two]
+  rw [hi]
+  norm_num [shear, Matrix.mul_fin_two]
+
+theorem matching_data :
+    shear.rank = (1 : Square).rank ∧ shear.trace = (1 : Square).trace ∧
+    shear.det = (1 : Square).det := by
+  have hd : shear.det = 1 := by norm_num [shear, Matrix.det_fin_two_of]
+  have hn : shear.det ≠ 0 := by rw [hd]; exact one_ne_zero
+  refine ⟨?_, ?_, ?_⟩
+  · rw [Matrix.rank_of_det_ne_zero hn, Matrix.rank_one]
+  · norm_num [shear, Matrix.trace_fin_two_of, Matrix.trace_one]
+  · rw [hd, Matrix.det_one]
+
+theorem distinct_orbits :
+    ¬ ∃ T : Square, IsUnit T ∧ T * 1 * T⁻¹ = shear := by
+  rintro ⟨T, ht, he⟩
+  rw [mul_one, T.mul_nonsing_inv (T.isUnit_iff_isUnit_det.mp ht)] at he
+  have hc := congrArg (fun M : Square => M 0 1) he
+  norm_num [shear, Matrix.one_apply] at hc
+
+end AItoBit.Systems.Maps.Tests
+
+/-!
+## Moving an operator across a pairing
+
+A reading companion to the results on printed pages 50 to 55. All inner products
+here are real. To identify an adjoint, test a candidate against every pair of
+vectors. This both constructs a uniqueness argument and explains why reversing
+a chain of maps reverses the order of its adjoints.
+
+The first result treats Definition 3.1 and Proposition 3.1 together. Mathlib
+supplies the finite dimensional adjoint. The universal equation is the test
+that rules out every other candidate.
+-/
+
+namespace AItoBit.Systems.LeastSquares
+
+open scoped InnerProductSpace
+
+section Geometry
+
+variable {X Y Z : Type*}
+variable [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+variable [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+variable [NormedAddCommGroup Z] [InnerProductSpace ℝ Z]
+
+section Adjoint
+
+variable [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y] [FiniteDimensional ℝ Z]
+variable (A : X →ₗ[ℝ] Y)
+
+theorem one_adjoint :
+    ∃! B : Y →ₗ[ℝ] X, ∀ y x, ⟪B y, x⟫_ℝ = ⟪y, A x⟫_ℝ :=
+  ⟨A.adjoint, fun y x => A.adjoint_inner_left x y,
+    fun B h => (LinearMap.eq_adjoint_iff B A).mpr h⟩
+
+theorem adjoint_laws (B : X →ₗ[ℝ] Y) (C : Y →ₗ[ℝ] Z) (a : ℝ) :
+    (A + B).adjoint = A.adjoint + B.adjoint ∧
+    (a • A).adjoint = a • A.adjoint ∧
+    (C.comp A).adjoint = A.adjoint.comp C.adjoint ∧
+    A.adjoint.adjoint = A := by
+  refine ⟨by rw [map_add], ?_, C.adjoint_comp A, A.adjoint_adjoint⟩
+  symm
+  apply (LinearMap.eq_adjoint_iff _ _).mpr
+  intro y x
+  rw [LinearMap.smul_apply, real_inner_smul_left, LinearMap.smul_apply,
+      real_inner_smul_right, LinearMap.adjoint_inner_left]
+
+theorem perpendicular_split (M : Submodule ℝ X) :
+    M ⊓ Mᗮ = ⊥ ∧ IsCompl M Mᗮ ∧
+    Module.finrank ℝ M + Module.finrank ℝ Mᗮ = Module.finrank ℝ X ∧ Mᗮᗮ = M :=
+  ⟨M.inf_orthogonal_eq_bot, M.isCompl_orthogonal,
+   M.finrank_add_finrank_orthogonal, M.orthogonal_orthogonal⟩
+
+/-!
+## What survives a Gram product
+
+Theorem 3.1 and Corollary 3.1 on printed pages 55 to 58 compare four spaces.
+The null space records the directions that the experiment cannot distinguish.
+Its perpendicular complement consists precisely of the adjoint images. On the
+output side, unseen residuals form the kernel of the adjoint.
+
+The Gram product measures the squared length of the image. A vanishing image
+is the only way this quadratic form can vanish. This observation also supplies
+the geometric part of Exercise 3.8 on printed page 69.
+-/
+
+theorem gram_energy (x : X) :
+    ⟪x, A.adjoint (A x)⟫_ℝ = ‖A x‖ ^ 2 := by
+  rw [LinearMap.adjoint_inner_right, real_inner_self_eq_norm_sq]
+
+theorem gram_zero (x : X) :
+    0 ≤ ⟪x, A.adjoint (A x)⟫_ℝ ∧ (⟪x, A.adjoint (A x)⟫_ℝ = 0 ↔ A x = 0) := by
+  rw [LinearMap.adjoint_inner_right]
+  exact ⟨real_inner_self_nonneg, inner_self_eq_zero⟩
+
+theorem gram_symmetric :
+    (A.comp A.adjoint).adjoint = A.comp A.adjoint ∧
+    (A.adjoint.comp A).adjoint = A.adjoint.comp A := by
+  simp only [LinearMap.adjoint_comp, LinearMap.adjoint_adjoint, and_self]
+
+theorem fundamental_pairs :
+    A.kerᗮ = A.adjoint.range ∧ A.rangeᗮ = A.adjoint.ker ∧
+    IsCompl A.ker A.adjoint.range ∧ IsCompl A.adjoint.ker A.range := by
+  refine ⟨A.orthogonal_ker, A.orthogonal_range, ?_, ?_⟩
+  · rw [← A.orthogonal_ker]
+    exact A.ker.isCompl_orthogonal
+  · rw [← A.orthogonal_range]
+    exact A.range.isCompl_orthogonal.symm
+
+theorem gram_spaces :
+    (A.comp A.adjoint).ker = A.adjoint.ker ∧
+    (A.comp A.adjoint).range = A.range ∧
+    (A.adjoint.comp A).ker = A.ker ∧
+    (A.adjoint.comp A).range = A.adjoint.range :=
+  ⟨A.ker_self_comp_adjoint, A.range_self_comp_adjoint,
+   A.ker_adjoint_comp_self, A.range_adjoint_comp_self⟩
+
+theorem rank_chain :
+    Module.finrank ℝ A.adjoint.range = Module.finrank ℝ A.range ∧
+    Module.finrank ℝ (A.comp A.adjoint).range = Module.finrank ℝ A.range ∧
+    Module.finrank ℝ (A.adjoint.comp A).range = Module.finrank ℝ A.range ∧
+    Module.finrank ℝ A.range + Module.finrank ℝ A.ker = Module.finrank ℝ X := by
+  rw [A.range_self_comp_adjoint, A.range_adjoint_comp_self]
+  exact ⟨A.finrank_range_adjoint, rfl, A.finrank_range_adjoint,
+    A.finrank_range_add_finrank_ker⟩
+
+theorem left_gram :
+    Function.Bijective (A.adjoint.comp A) ↔ Function.Injective A := by
+  have h := LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+    (f := A.adjoint.comp A) rfl
+  constructor
+  · exact fun hb => A.adjoint_comp_self_injective_iff.mp hb.1
+  · intro hi
+    have inj := A.adjoint_comp_self_injective_iff.mpr hi
+    exact ⟨inj, h.mp inj⟩
+
+theorem right_gram :
+    Function.Bijective (A.comp A.adjoint) ↔ Function.Surjective A := by
+  have h := LinearMap.injective_iff_surjective_of_finrank_eq_finrank
+    (f := A.comp A.adjoint) rfl
+  have e : Function.Surjective (A.comp A.adjoint) ↔ Function.Surjective A := by
+    rw [← LinearMap.range_eq_top, ← LinearMap.range_eq_top, A.range_self_comp_adjoint]
+  exact ⟨fun hb => e.mp hb.2, fun hs => ⟨h.mpr (e.mpr hs), e.mpr hs⟩⟩
+
+end Adjoint
+
+/-!
+## The cost of missing the foot of the perpendicular
+
+Theorem 3.3 on printed pages 61 and 62 needs only the target subspace to be
+finite dimensional. The ambient space may be much larger. The cost difference
+is exactly the squared length of the displacement inside that subspace.
+The strict comparison below establishes uniqueness, including the case of the
+zero subspace. The last identity gives the coordinates in an orthonormal basis.
+-/
+
+variable (M : Submodule ℝ X) [FiniteDimensional ℝ M]
+
+theorem projection_test (x p : X) (hp : p ∈ M) :
+    M.starProjection x = p ↔ x - p ∈ Mᗮ := by
+  constructor
+  · intro e
+    rw [← e]
+    exact Submodule.sub_starProjection_mem_orthogonal x
+  · exact Submodule.eq_starProjection_of_mem_orthogonal hp
+
+theorem projection_gap (x z : X) (hz : z ∈ M) :
+    ‖x - z‖ ^ 2 =
+      ‖x - M.starProjection x‖ ^ 2 + ‖M.starProjection x - z‖ ^ 2 := by
+  have hp := M.sub_mem (M.starProjection_apply_mem x) hz
+  have h : ⟪x - M.starProjection x, M.starProjection x - z⟫_ℝ = 0 :=
+    Submodule.starProjection_inner_eq_zero x _ hp
+  simpa only [sub_add_sub_cancel, pow_two] using
+    norm_add_sq_eq_norm_sq_add_norm_sq_real h
+
+theorem projection_strict (x z : X) (hz : z ∈ M) (hne : M.starProjection x ≠ z) :
+    ‖x - M.starProjection x‖ ^ 2 < ‖x - z‖ ^ 2 := by
+  rw [projection_gap M x z hz]
+  exact lt_add_of_pos_right _ (pow_pos (norm_pos_iff.mpr (sub_ne_zero.mpr hne)) 2)
+
+theorem unique_projection (x : X) :
+    ∃! p : X, p ∈ M ∧ ∀ z ∈ M, ‖x - p‖ ≤ ‖x - z‖ := by
+  refine ⟨M.starProjection x, ⟨M.starProjection_apply_mem x, ?_⟩, ?_⟩
+  · intro z hz
+    apply (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+    rw [projection_gap M x z hz]
+    exact le_add_of_nonneg_right (sq_nonneg _)
+  · rintro p ⟨hp, h⟩
+    by_contra hn
+    have e := (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mpr
+      (h _ (M.starProjection_apply_mem x))
+    exact (not_lt_of_ge e) (projection_strict M x p hp (Ne.symm hn))
+
+theorem basis_projection {ι : Type*} [Fintype ι]
+    (b : OrthonormalBasis ι ℝ M) (x : X) :
+    M.orthogonalProjectionOnto x = ∑ i, ⟪(b i : X), x⟫_ℝ • b i :=
+  b.orthogonalProjectionOnto_apply_eq_sum x
+
+/-!
+## Recovering an exact target with the least effort
+
+For Theorem 3.2 on printed pages 58 and 59, turn the bijective output Gram
+map into an equivalence. Its inverse is defined everywhere. Pull the resulting
+vector back by the adjoint to obtain the desired state.
+
+Exercise 3.9 on printed page 69 asks for the entire solution set. Every feasible
+state differs from the preferred state by a kernel vector. Projecting it onto
+the range of the adjoint removes that difference. This proves that just one
+feasible state lies in the adjoint range.
+-/
+
+section Solvers
+
+variable [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y] (A : X →ₗ[ℝ] Y)
+
+noncomputable def recovery (h : Function.Surjective A) (y : Y) : X :=
+  A.adjoint ((LinearEquiv.ofBijective (A.comp A.adjoint)
+    ((right_gram A).mpr h)).symm y)
+
+theorem recovery_exact (h : Function.Surjective A) (y : Y) :
+    A (recovery A h y) = y :=
+  (LinearEquiv.ofBijective (A.comp A.adjoint) ((right_gram A).mpr h)).apply_symm_apply y
+
+theorem ex39_fibre (h : Function.Surjective A) (y : Y) (x : X) :
+    A x = y ↔ x - recovery A h y ∈ A.ker := by
+  rw [LinearMap.mem_ker, map_sub, recovery_exact, sub_eq_zero]
+
+theorem ex39_projection (h : Function.Surjective A) (y : Y) (x : X) (hx : A x = y) :
+    A.adjoint.range.starProjection x = recovery A h y := by
+  apply Submodule.eq_starProjection_of_mem_orthogonal
+  · exact ⟨(LinearEquiv.ofBijective (A.comp A.adjoint) ((right_gram A).mpr h)).symm y, rfl⟩
+  · rw [← A.orthogonal_ker, Submodule.orthogonal_orthogonal]
+    exact (ex39_fibre A h y x).mp hx
+
+theorem ex39_only (h : Function.Surjective A) (y : Y) (x : X) (hx : A x = y)
+    (hr : x ∈ A.adjoint.range) : x = recovery A h y := by
+  exact ((Submodule.starProjection_eq_self_iff.mpr hr).symm).trans
+    (ex39_projection A h y x hx)
+
+theorem recovery_strict (h : Function.Surjective A) (y : Y) (x : X) (hx : A x = y)
+    (hne : x ≠ recovery A h y) : ‖recovery A h y‖ < ‖x‖ := by
+  have hn := (ex39_fibre A h y x).mp hx
+  have hr : recovery A h y ∈ A.kerᗮ := by
+    rw [A.orthogonal_ker]
+    exact ⟨(LinearEquiv.ofBijective (A.comp A.adjoint) ((right_gram A).mpr h)).symm y, rfl⟩
+  have ho := Submodule.inner_left_of_mem_orthogonal hn hr
+  have gap : ‖x‖ ^ 2 = ‖recovery A h y‖ ^ 2 + ‖x - recovery A h y‖ ^ 2 := by
+    simpa only [pow_two, add_sub_cancel] using
+      norm_add_sq_eq_norm_sq_add_norm_sq_real ho
+  apply (sq_lt_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
+  rw [gap]
+  exact lt_add_of_pos_right _ (pow_pos (norm_pos_iff.mpr (sub_ne_zero.mpr hne)) 2)
+
+/-!
+## Fitting an unattainable observation
+
+Theorem 3.4 on printed page 62 uses the input Gram map instead. Applying
+the adjoint to the residual gives zero by the inverse equation. The fitted
+observation is consequently the orthogonal projection. Two distinct
+parameters give distinct fitted observations by injectivity. This last step
+is precisely where parameter uniqueness enters the argument.
+-/
+
+noncomputable def fit (h : Function.Injective A) (y : Y) : X :=
+  (LinearEquiv.ofBijective (A.adjoint.comp A)
+    ((left_gram A).mpr h)).symm (A.adjoint y)
+
+theorem fit_normal (h : Function.Injective A) (y : Y) :
+    A.adjoint (A (fit A h y)) = A.adjoint y :=
+  (LinearEquiv.ofBijective (A.adjoint.comp A)
+    ((left_gram A).mpr h)).apply_symm_apply (A.adjoint y)
+
+theorem fit_residual (h : Function.Injective A) (y : Y) :
+    y - A (fit A h y) ∈ A.rangeᗮ := by
+  rw [A.orthogonal_range, LinearMap.mem_ker, map_sub, fit_normal, sub_self]
+
+theorem fit_projection (h : Function.Injective A) (y : Y) :
+    A.range.starProjection y = A (fit A h y) :=
+  Submodule.eq_starProjection_of_mem_orthogonal ⟨fit A h y, rfl⟩ (fit_residual A h y)
+
+theorem fit_strict (h : Function.Injective A) (y : Y) (x : X) (hne : x ≠ fit A h y) :
+    ‖y - A (fit A h y)‖ ^ 2 < ‖y - A x‖ ^ 2 := by
+  rw [← fit_projection A h y]
+  refine projection_strict A.range y (A x) ⟨x, rfl⟩ ?_
+  rw [fit_projection A h y]
+  exact fun e => hne (h e.symm)
+
+end Solvers
+end Geometry
+
+/-!
+## A fitted line and its residual
+
+Exercise 3.5 on printed page 69. The residual must have zero sum and zero
+first moment. Thus four times the intercept plus twice the slope equals
+eight. Twice the intercept plus six times the slope equals eleven.
+Eliminating the intercept gives slope seven fifths and intercept thirteen
+tenths. Completing the square gives an independent certificate of optimality.
+-/
+
+noncomputable def lineCost (a b : ℝ) :=
+  (0 - (a - b))^2 + (1 - a)^2 + (3 - (a+b))^2 + (4 - (a+2*b))^2
+
+theorem ex35_gap (a b : ℝ) :
+    lineCost a b = 1/5 + (2*(a - 13/10) + (b - 7/5))^2 + 5*(b - 7/5)^2 := by
+  unfold lineCost
+  ring
+
+theorem ex35_optimum (a b : ℝ) :
+    lineCost a b ≤ 1/5 ↔ a = 13/10 ∧ b = 7/5 := by
+  rw [ex35_gap]
+  constructor
+  · intro h
+    have e : (b - 7/5)^2 = 0 := by
+      linarith [sq_nonneg (2*(a - 13/10) + (b - 7/5)), sq_nonneg (b - 7/5)]
+    have hb : b = 7/5 := sub_eq_zero.mp (sq_eq_zero_iff.mp e)
+    have d : (2*(a - 13/10) + (b - 7/5))^2 = 0 := by
+      linarith [sq_nonneg (2*(a - 13/10) + (b - 7/5))]
+    exact ⟨by linarith [sq_eq_zero_iff.mp d], hb⟩
+  · rintro ⟨rfl, rfl⟩
+    norm_num
+
+theorem ex35_residual :
+    let a : ℝ := 13/10
+    let b : ℝ := 7/5
+    let r := 0 - (a - b)
+    let s := 1 - a
+    let t := 3 - (a+b)
+    let u := 4 - (a+2*b)
+    (r, s, t, u) = (1/10, -3/10, 3/10, -1/10) ∧
+    r+s+t+u = 0 ∧ -r+t+2*u = 0 ∧
+    Real.sqrt (r^2+s^2+t^2+u^2) = Real.sqrt (1/5) := by
+  norm_num
+
+/-!
+## A weighted observation and a three step cart
+
+Exercise 3.11 part b on printed page 69 gives the second reading three times
+the weight of the first. Its weighted average lies three quarters of the way
+from the first reading to the second. The gap vanishes only at that average.
+
+In Exercise 3.12 part c on printed page 70, list the controls in chronological
+order. Accelerating on the first step contributes twice to final position,
+accelerating on the second contributes once, and accelerating on the third
+contributes only to velocity. The two terminal equations leave one free
+variable. Eliminating the other two reduces the energy to a single square.
+The reversed control stack thus starts with negative one half and ends with
+positive one half.
+-/
+
+theorem ex311_weighted (x : ℝ) :
+    (1-x)^2 + 3*(3-x)^2 = 3 + 4*(x-5/2)^2 := by ring
+
+theorem ex311_optimum (x : ℝ) :
+    (1-x)^2 + 3*(3-x)^2 ≤ 3 ↔ x = 5/2 := by
+  rw [ex311_weighted]
+  constructor
+  · intro h
+    have e : (x-5/2)^2 = 0 := by linarith [sq_nonneg (x-5/2)]
+    exact sub_eq_zero.mp (sq_eq_zero_iff.mp e)
+  · rintro rfl
+    norm_num
+
+theorem ex312_energy (a b c : ℝ) (hp : 2*a+b = 1) (hv : a+b+c = 0) :
+    a^2+b^2+c^2 = 1/2 + 6*(a-1/2)^2 := by
+  have hb : b = 1-2*a := by linarith
+  have hc : c = a-1 := by linarith
+  rw [hb, hc]
+  ring
+
+theorem ex312_target :
+    let a : ℝ := 1/2
+    let b : ℝ := 0
+    let c : ℝ := -1/2
+    (2*a+b, a+b+c) = (1, 0) ∧ a^2+b^2+c^2 = 1/2 := by
+  norm_num
+
+theorem ex312_unique (a b c : ℝ) (hp : 2*a+b = 1) (hv : a+b+c = 0)
+    (he : a^2+b^2+c^2 ≤ 1/2) : a = 1/2 ∧ b = 0 ∧ c = -1/2 := by
+  rw [ex312_energy a b c hp hv] at he
+  have e : (a-1/2)^2 = 0 := by linarith [sq_nonneg (a-1/2)]
+  have ha := sq_eq_zero_iff.mp e
+  constructor
+  · linarith
+  constructor <;> linarith
+
+end AItoBit.Systems.LeastSquares
+
+/-!
+## 4. Finding a chain that can actually be lifted
+
+Exercise 4.6 on page 100. Subtract the eigenvalue minus one from the
+diagonal. The three rows of the resulting operator coincide. Its image
+is the line through (1, 1, 1), and it kills every vector on that line.
+The vector (1, 1, 0) belongs to its kernel but has no predecessor.
+Starting with (0, 1, 0) instead gives the correct chain endpoint.
+Complete the basis with (0, 0, 1).
+
+The determinant calculation gives a triple root. The coordinate map and
+its inverse below certify a basis. Conjugation gives one block of size
+two and one block of size one. This also shows that the geometric
+multiplicity is two.
+-/
+
+namespace AItoBit.Systems.Analysis
+
+abbrev Coord3 := ℝ × ℝ × ℝ
+abbrev Coord2 := ℝ × ℝ
+
+noncomputable def ch4_motion (p : Coord3) : Coord3 :=
+  (-2*p.1 + p.2.1, -p.1, -p.1 + p.2.1 - p.2.2)
+
+noncomputable def ch4_basis (p : Coord3) : Coord3 :=
+  (p.1, p.1 + p.2.1, p.1 + p.2.2)
+
+noncomputable def ch4_coords (p : Coord3) : Coord3 :=
+  (p.1, p.2.1 - p.1, p.2.2 - p.1)
+
+theorem ch4_characteristic (s : ℝ) :
+    Matrix.det !![s+2, -1, 0; 1, s, 0; 1, -1, s+1] = (s+1)^3 := by
+  rw [Matrix.det_fin_three]
+  change (s+2)*s*(s+1) - (s+2)*0*(-1) - (-1)*1*(s+1) +
+    (-1)*0*1 + 0*1*(-1) - 0*s*1 = (s+1)^3
+  ring
+
+theorem ch4_only_root (s : ℝ) : (s+1)^3 = 0 ↔ s = -1 := by
+  constructor
+  · intro h
+    have hz : s + 1 = 0 := by
+      by_contra hn
+      exact pow_ne_zero 3 hn h
+    linarith
+  · rintro rfl
+    norm_num
+
+theorem ch4_basis_inverse (p : Coord3) :
+    ch4_coords (ch4_basis p) = p ∧ ch4_basis (ch4_coords p) = p := by
+  constructor <;> ext <;> simp [ch4_coords, ch4_basis] <;> ring
+
+theorem ch4_jordan (a b c : ℝ) :
+    ch4_coords (ch4_motion (ch4_basis (a,b,c))) = (-a+b, -b, -c) := by
+  ext <;> simp [ch4_coords, ch4_basis, ch4_motion] <;> ring
+
+theorem ch4_chain_obstruction :
+    ch4_motion (1,1,0) = (-1,-1,0) ∧
+    ¬ ∃ p : Coord3, ch4_motion p + p = (1,1,0) := by
+  constructor
+  · norm_num [ch4_motion]
+  · rintro ⟨⟨x,y,z⟩, h⟩
+    change (-2*x+y+x, -x+y, -x+y-z+z) = ((1 : ℝ), (1 : ℝ), (0 : ℝ)) at h
+    simp only [Prod.mk.injEq] at h
+    obtain ⟨_,h₂,h₃⟩ := h
+    linarith
+
+/-!
+## 5. Encode a recurrence and check the fitted system
+
+Exercise 5.1 on page 126. Use the output and successive derivatives
+as state coordinates for the third order equation. The first two rows
+shift the coordinates. The final row solves for the highest derivative.
+
+In discrete time, store two consecutive observations. The first output
+coordinate is read directly, with no instantaneous input term. The next
+coordinate pair matches the shifted observations exactly when the
+scalar recurrence holds. The fitted coefficients of Example 5.16 give
+a second row with two halves and input coefficient one.
+-/
+
+theorem ch5_third_order (y dy ddy dddy u : ℝ) :
+    dddy + 6*ddy + 11*dy + 6*y = 2*u ↔
+      (dy, ddy, dddy) = (dy, ddy, -6*y - 11*dy - 6*ddy + 2*u) := by
+  simp
+  constructor <;> intro h <;> linarith
+
+noncomputable def ch5_step (a b c : ℝ) (p : Coord2) (u : ℝ) : Coord2 :=
+  (p.2, -a*p.1 - b*p.2 + c*u)
+
+theorem ch5_recurrence (a b c : ℝ) (y u : ℕ → ℝ) :
+    (∀ n, y (n+2) + b*y (n+1) + a*y n = c*u n) ↔
+    (∀ n, (y (n+1), y (n+2)) = ch5_step a b c (y n, y (n+1)) (u n)) := by
+  apply forall_congr'
+  intro n
+  simp [ch5_step]
+  constructor <;> intro h <;> linarith
+
+theorem ch5_fitted (x y u : ℝ) :
+    ch5_step (-1/2) (-1/2) 1 (x,y) u = (y, x/2 + y/2 + u) := by
+  simp [ch5_step] <;> ring
+
+/-!
+## 5. Why the cruise controller leaves an offset
+
+Exercise 5.2 on page 126. In the closed loop the gap derivative fixes
+the follower speed at the lead speed. The speed error then contributes
+nothing to the engine command. A positive gap error must supply the
+force balancing drag at a positive cruising speed. Our model uses the
+gap and speed as the two states, with lead speed and desired gap as
+independent external inputs. We read both states directly, so the output
+matrix is the identity and the direct feedthrough vanishes.
+-/
+
+theorem ch5_closed_loop (d v lead goal : ℝ) :
+    (lead-v, -v/10 + ((d-goal)/2 + (lead-v))) =
+      (-v + lead, d/2 - 11*v/10 + lead - goal/2) := by
+  simp only [Prod.mk.injEq]
+  constructor <;> ring
+
+theorem ch5_equilibrium (d v lead goal : ℝ) :
+    (-v + lead = 0 ∧ d/2 - 11*v/10 + lead - goal/2 = 0) ↔
+      d = goal + lead/5 ∧ v = lead := by
+  constructor <;> rintro ⟨h,k⟩ <;> constructor <;> linarith
+
+end AItoBit.Systems.Analysis
+
+/-!
+## Two independent causes of an output
+
+Compare Definition 6.2, Proposition 6.2 and Theorem 6.1 on printed pages 133 and 134.
+Think of X as the initial state, U as a whole input record and Y as a whole output
+record. A test of superposition must scale each initial state together with its own
+input. Testing only one cause at a time would fail to detect a product of the two.
+
+Take both weights equal to one to recover addition. A zero second weight then
+isolates scaling. Conversely, first separate the two terms by addition and then
+move each scalar outside the response.
+-/
+
+namespace AItoBit.Systems.Dynamics
+
+section Theory
+
+variable {K X U Y : Type*} [Field K]
+variable [AddCommGroup X] [Module K X] [AddCommGroup U] [Module K U]
+variable [AddCommGroup Y] [Module K Y]
+
+def superposes (R : Type*) [Field R] {V W : Type*}
+    [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
+    (f : V → W) : Prop :=
+  ∀ (a b : R) (p q : V), f (a • p + b • q) = a • f p + b • f q
+
+theorem superposes_iff (f : X → Y) :
+    superposes K f ↔
+      (∀ p q, f (p + q) = f p + f q) ∧ (∀ (a : K) p, f (a • p) = a • f p) := by
+  constructor
+  · intro h
+    exact ⟨fun p q => by simpa using h 1 1 p q,
+           fun a p => by simpa using h a 0 p p⟩
+  · rintro ⟨ha, hs⟩ a b p q
+    rw [ha, hs, hs]
+
+theorem silent_origin (f : X → Y) (h : superposes K f) : f 0 = 0 := by
+  simpa using h 0 0 0 0
+
+/-!
+For the split, embed each space along its own axis in the product. Restricting
+a linear response to these embeddings yields two linear maps. Their values sum
+to the original output, and a sum of maps acting on different coordinates gives
+the converse. Evaluating with a zero component identifies each map uniquely.
+-/
+
+theorem separate_causes (f : X × U → Y) :
+    superposes K f ↔
+      ∃ (L : X →ₗ[K] Y) (M : U →ₗ[K] Y), ∀ x u, f (x, u) = L x + M u := by
+  constructor
+  · intro h
+    obtain ⟨ha, hs⟩ := (superposes_iff (K := K) f).mp h
+    let F : (X × U) →ₗ[K] Y := { toFun := f, map_add' := ha, map_smul' := hs }
+    refine ⟨F.comp (LinearMap.inl K X U), F.comp (LinearMap.inr K X U), ?_⟩
+    intro x u
+    change f (x, u) = f (x, 0) + f (0, u)
+    rw [← ha, Prod.mk_add_mk, add_zero, zero_add]
+  · rintro ⟨L, M, e⟩
+    have eq : f = ⇑(L.coprod M) := by
+      funext p
+      exact e p.1 p.2
+    rw [eq]
+    intro a b p q
+    rw [map_add, map_smul, map_smul]
+
+theorem axes_values (f : X × U → Y) (L : X →ₗ[K] Y) (M : U →ₗ[K] Y)
+    (e : ∀ x u, f (x, u) = L x + M u) (x : X) (u : U) :
+    f (x, 0) = L x ∧ f (0, u) = M u ∧ f (x, u) = f (x, 0) + f (0, u) := by
+  simp [e]
+
+/-!
+## A clock and a product of maps
+
+Definition 8.1 and Proposition 8.1, parts one to three, appear on printed
+pages 190 and 191. Choose any initial instant as the origin and use elapsed
+ticks for all subscripts. The transition takes its start first and its end
+second. Only forward intervals carry a dynamical meaning. For a reversed
+interval the recursion returns the identity as a convention.
+
+The newest update acts on the entire previous product. Thus splitting an
+interval at an intermediate tick places the later segment on the left.
+No cancellation is involved, so a singular update is allowed.
+-/
+
+variable (A : ℕ → Module.End K X) (B : ℕ → U →ₗ[K] X)
+variable (C : ℕ → X →ₗ[K] Y) (D : ℕ → U →ₗ[K] Y)
+
+def transport (s : ℕ) : ℕ → Module.End K X
+  | 0 => 1
+  | t + 1 => if s ≤ t then (A t).comp (transport s t) else 1
+
+theorem transport_same (s : ℕ) : transport A s s = 1 := by
+  cases s with
+  | zero => rfl
+  | succ s => rw [transport, ite_eq_right (by omega : ¬ s + 1 ≤ s)]
+
+theorem transport_step {s t : ℕ} (h : s ≤ t) :
+    transport A s (t + 1) = (A t).comp (transport A s t) := by
+  rw [transport, ite_eq_left h]
+
+theorem transport_join {r s t : ℕ} (hrs : r ≤ s) (hst : s ≤ t) (x : X) :
+    transport A s t (transport A r s x) = transport A r t x := by
+  induction t, hst using Nat.le_induction with
+  | base => rw [transport_same, Module.End.one_eq_id, LinearMap.id_apply]
+  | succ t ht ih =>
+    rw [transport_step A ht, transport_step A (hrs.trans ht),
+        LinearMap.comp_apply, LinearMap.comp_apply, ih]
+
+theorem constant_transport (F : Module.End K X) (s t : ℕ) :
+    transport (fun _ => F) s t = F ^ (t - s) := by
+  induction t with
+  | zero => simp [transport]
+  | succ t ih =>
+    rw [transport]
+    by_cases h : s ≤ t
+    · have e : t + 1 - s = t - s + 1 := by omega
+      rw [ite_eq_left h, ih, e, pow_succ', Module.End.mul_eq_comp]
+    · have e : t + 1 - s = 0 := by omega
+      rw [ite_eq_right h, e, pow_zero]
+
+/-!
+## Tracking every injection
+
+We measure elapsed ticks from the initial time in Theorem 8.1 on page 190. An input
+at tick k first contributes to the state at the following tick. Its transition
+therefore starts one tick later than the input. To pass to the next horizon,
+extend each existing term and add the newest injection with an identity
+transition. The empty range at the origin leaves only the initial state.
+-/
+
+def state (x : X) (u : ℕ → U) : ℕ → X
+  | 0 => x
+  | t + 1 => A t (state x u t) + B t (u t)
+
+def output (p : X × (ℕ → U)) (t : ℕ) : Y :=
+  C t (state A B p.1 p.2 t) + D t (p.2 t)
+
+theorem state_formula (x : X) (u : ℕ → U) (t : ℕ) :
+    state A B x u t = transport A 0 t x +
+      ∑ k ∈ Finset.range t, transport A (k + 1) t (B k (u k)) := by
+  induction t with
+  | zero => simp [state, transport]
+  | succ t ih =>
+    rw [state, ih, map_add, map_sum, Finset.sum_range_succ,
+        transport_step A (Nat.zero_le t), transport_same, LinearMap.comp_apply,
+        ← add_assoc]
+    have e : (∑ k ∈ Finset.range t, A t (transport A (k + 1) t (B k (u k)))) =
+        ∑ k ∈ Finset.range t, transport A (k + 1) (t + 1) (B k (u k)) := by
+      refine Finset.sum_congr rfl ?_
+      intro k hk
+      have h : k + 1 ≤ t := Finset.mem_range.mp hk
+      rw [transport_step A h, LinearMap.comp_apply]
+    rw [e, Module.End.one_eq_id, LinearMap.id_apply]
+
+theorem output_formula (x : X) (u : ℕ → U) (t : ℕ) :
+    output A B C D (x, u) t = C t (transport A 0 t x) +
+      (∑ k ∈ Finset.range t, C t (transport A (k + 1) t (B k (u k)))) +
+      D t (u t) := by
+  unfold output
+  rw [state_formula, map_add, map_sum]
+
+/-!
+The current input reaches the output immediately only through D. In the
+state recursion equal past records force equal current states. This second
+proof uses induction directly and checks the horizon independently of the sum.
+-/
+
+theorem past_suffices (x : X) (u v : ℕ → U) (t : ℕ)
+    (h : ∀ k < t, u k = v k) : state A B x u t = state A B x v t := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    rw [state, state, ih (fun k hk => h k (Nat.lt_succ_of_lt hk)),
+        h t (Nat.lt_succ_self t)]
+
+theorem state_mix (a b : K) (x z : X) (u v : ℕ → U) (t : ℕ) :
+    state A B (a • x + b • z) (a • u + b • v) t =
+      a • state A B x u t + b • state A B z v t := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+    simp only [state, ih, Pi.add_apply, Pi.smul_apply, map_add, map_smul, smul_add]
+    exact add_add_add_comm _ _ _ _
+
+theorem output_mix : superposes K (output A B C D) := by
+  intro a b p q
+  funext t
+  change C t (state A B (a • p.1 + b • q.1) (a • p.2 + b • q.2) t) +
+    D t (a • p.2 t + b • q.2 t) =
+    a • (C t (state A B p.1 p.2 t) + D t (p.2 t)) +
+    b • (C t (state A B q.1 q.2 t) + D t (q.2 t))
+  rw [state_mix]
+  simp only [map_add, map_smul, smul_add]
+  exact add_add_add_comm _ _ _ _
+
+theorem output_split (x : X) (u : ℕ → U) :
+    output A B C D (x, u) = output A B C D (x, 0) + output A B C D (0, u) := by
+  obtain ⟨L, M, e⟩ := (separate_causes (K := K) (output A B C D)).mp
+    (output_mix A B C D)
+  exact (axes_values _ L M e x u).2.2
+
+/-!
+## The constant clock
+
+Proposition 6.1 on printed pages 130 and 131 is obtained by replacing
+every ordered product with a power. The exponent after the last injection
+is zero. A readout without feedthrough only sees the preceding inputs.
+-/
+
+theorem constant_state (F : Module.End K X) (G : U →ₗ[K] X)
+    (x : X) (u : ℕ → U) (t : ℕ) :
+    state (fun _ => F) (fun _ => G) x u t =
+      (F ^ t) x + ∑ k ∈ Finset.range t, (F ^ (t - (k + 1))) (G (u k)) := by
+  rw [state_formula]
+  simp only [constant_transport, Nat.sub_zero]
+
+theorem constant_output (F : Module.End K X) (G : U →ₗ[K] X) (H : X →ₗ[K] Y)
+    (x : X) (u : ℕ → U) (t : ℕ) :
+    H (state (fun _ => F) (fun _ => G) x u t) =
+      H ((F ^ t) x) + ∑ k ∈ Finset.range t, H ((F ^ (t - (k + 1))) (G (u k))) := by
+  rw [constant_state, map_add, map_sum]
+
+end Theory
+
+/-!
+## A readout with a delay
+
+Exercise 6.1 on printed page 158 uses a two dimensional state. The first
+coordinate is the readout. Each injection changes only the second coordinate,
+so the current update cannot change the immediately following readout.
+
+Represent an operator by its action on an arbitrary coordinate pair. The two
+identities for its square and cube determine both columns at once. The direct
+calculation and the expansion by input times yield the same final state. The
+first component consequently gives the required final output in both methods.
+-/
+
+noncomputable section
+
+def plant (z : ℝ × ℝ) : ℝ × ℝ := (z.2, -2 * z.1 - 3 * z.2)
+
+def inject (a : ℝ) : ℝ × ℝ := (0, a)
+
+def tick (z : ℝ × ℝ) (a : ℝ) : ℝ × ℝ := plant z + inject a
+
+def readFour (z : ℝ × ℝ) (a b c : ℝ) : ℝ × ℝ × ℝ × ℝ :=
+  (z.1, (tick z a).1, (tick (tick z a) b).1, (tick (tick (tick z a) b) c).1)
+
+theorem ex61_states :
+    tick (1, 0) 1 = (0, -1) ∧
+    tick (tick (1, 0) 1) 0 = (-1, 3) ∧
+    tick (tick (tick (1, 0) 1) 0) 1 = (3, -6) := by
+  norm_num [tick, plant, inject, Prod.mk_add_mk]
+
+theorem ex61_readout : readFour (1, 0) 1 0 1 = (1, 0, -1, 3) := by
+  norm_num [readFour, tick, plant, inject, Prod.mk_add_mk]
+
+theorem ex61_powers (x y : ℝ) :
+    plant (plant (x, y)) = (-2*x - 3*y, 6*x + 7*y) ∧
+    plant (plant (plant (x, y))) = (6*x + 7*y, -14*x - 15*y) := by
+  constructor <;> apply Prod.ext <;> dsimp [plant] <;> ring
+
+theorem ex61_by_injection :
+    plant (plant (plant (1, 0))) + plant (plant (inject 1)) +
+      plant (inject 0) + inject 1 = (3, -6) := by
+  norm_num [plant, inject, Prod.mk_add_mk]
+
+/-!
+The free trace reaches six at tick three, while the applied input contributes
+negative three. Looking only at the sum would conceal the size of the two
+components. The final identity checks all four times together.
+-/
+
+theorem ex61_components :
+    readFour (1, 0) 0 0 0 = (1, 0, -2, 6) ∧
+    readFour (0, 0) 1 0 1 = (0, 0, 1, -3) := by
+  norm_num [readFour, tick, plant, inject, Prod.mk_add_mk]
+
+theorem ex61_addition :
+    readFour (1, 0) 1 0 1 = readFour (1, 0) 0 0 0 + readFour (0, 0) 1 0 1 := by
+  rw [ex61_readout, ex61_components.1, ex61_components.2]
+  norm_num [Prod.mk_add_mk]
+
+/-!
+## Reversing the order changes the answer
+
+For Exercise 8.1 on printed page 215, let the first map shear the horizontal
+coordinate, the next shear the vertical coordinate, and the last double the
+horizontal coordinate. The notation leg20 refers to a trip from zero to two.
+
+A product in reverse chronological action sends the first basis vector to a
+vector with first coordinate four. For every possible forward segment among
+these three updates that coordinate is either one or two. One test vector
+therefore distinguishes the wrong product from every legal transition.
+-/
+
+def shearX (z : ℝ × ℝ) : ℝ × ℝ := (z.1 + z.2, z.2)
+def shearY (z : ℝ × ℝ) : ℝ × ℝ := (z.1, z.1 + z.2)
+def doubleX (z : ℝ × ℝ) : ℝ × ℝ := (2*z.1, z.2)
+
+def leg20 (z : ℝ × ℝ) := shearY (shearX z)
+def leg31 (z : ℝ × ℝ) := doubleX (shearY z)
+def leg30 (z : ℝ × ℝ) := doubleX (leg20 z)
+def backwardsOrder (z : ℝ × ℝ) := shearX (shearY (doubleX z))
+
+theorem ex81_forward (x y : ℝ) :
+    leg20 (x, y) = (x+y, x+2*y) ∧
+    leg31 (x, y) = (2*x, x+y) ∧
+    leg30 (x, y) = (2*x+2*y, x+2*y) := by
+  refine ⟨?_, ?_, ?_⟩ <;> apply Prod.ext <;>
+    dsimp [leg30, leg31, leg20, shearX, shearY, doubleX] <;> ring
+
+theorem ex81_composition (z : ℝ × ℝ) : leg31 (shearX z) = leg30 z := rfl
+
+theorem ex81_reversal (x y : ℝ) : backwardsOrder (x, y) = (4*x+y, 2*x+y) := by
+  apply Prod.ext <;> dsimp [backwardsOrder, shearX, shearY, doubleX] <;> ring
+
+theorem ex81_exclusion (F : ℝ × ℝ → ℝ × ℝ)
+    (h : F ∈ [id, shearX, shearY, doubleX, leg20, leg31, leg30]) :
+    backwardsOrder ≠ F := by
+  intro e
+  have t := congrArg (fun g : ℝ × ℝ → ℝ × ℝ => (g (1, 0)).1) e
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at h
+  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    norm_num [backwardsOrder, leg20, leg31, leg30, shearX, shearY, doubleX] at t
+
+/-!
+For the forced run, count the three injections separately. The earliest
+one travels through two more operators. The latest one never travels at all.
+For reversal of the state evolution, first undo the scale and then undo each
+shear. The determinant is computed from the images of both basis vectors.
+-/
+
+theorem ex81_direct :
+    doubleX (shearY (shearX (1, 0) + inject 1) + inject 1) + inject 1 = (2, 4) := by
+  norm_num [doubleX, shearY, shearX, inject, Prod.mk_add_mk]
+
+theorem ex81_by_injection :
+    leg30 (1, 0) + leg31 (inject 1) + doubleX (inject 1) + inject 1 = (2, 4) := by
+  norm_num [leg30, leg31, leg20, doubleX, shearY, shearX, inject, Prod.mk_add_mk]
+
+def undo30 (z : ℝ × ℝ) := (z.1 - z.2, z.2 - z.1 / 2)
+
+theorem ex81_inverse (z : ℝ × ℝ) : undo30 (leg30 z) = z ∧ leg30 (undo30 z) = z := by
+  constructor <;> apply Prod.ext <;>
+    dsimp [undo30, leg30, leg20, doubleX, shearY, shearX] <;> ring
+
+theorem ex81_determinant :
+    (leg30 (1, 0)).1 * (leg30 (0, 1)).2 - (leg30 (1, 0)).2 * (leg30 (0, 1)).1 =
+      2 := by
+  norm_num [leg30, leg20, doubleX, shearY, shearX]
+
+end
+
+end AItoBit.Systems.Dynamics
+
+namespace AItoBit.Systems.Analysis
+
+/-!
+## 7. A step response without overshoot
+
+Exercise 7.7 on page 186. The constant particular solution is one half
+with zero velocity. The two decaying modes have rates one and two.
+Combining them to start at rest gives half the square of one minus
+the slower exponential. Starting at unit displacement instead reflects
+the position about one half and reverses the velocity. We check the
+two differential equations and initial data for each response.
+
+The squared factor increases from zero to one. The final value equals
+the static displacement obtained by setting both derivatives to zero.
+
+Here is the calculation using the exponential from Exercise 6.15. Put e
+equal to the exponential of negative time. The line interpolating the
+exponential at the two eigenvalues has intercept twice e less its square
+and slope e less its square. Evaluate that line at the state matrix to
+obtain the action below. Subtract the static equilibrium, propagate the
+difference, then add the equilibrium back. We check the resulting formulas
+independently by differentiation. The static check also evaluates the
+negative inverse applied to the input vector.
+-/
+
+open Filter
+open scoped Topology
+
+noncomputable def ch7_pos (t : ℝ) : ℝ :=
+  (1/2) * ((1 - Real.exp (-t)) * (1 - Real.exp (-t)))
+
+noncomputable def ch7_vel (t : ℝ) : ℝ :=
+  (1 - Real.exp (-t)) * Real.exp (-t)
+
+noncomputable def ch7_flow (t : ℝ) (x v : ℝ) : ℝ × ℝ :=
+  let e := Real.exp (-t)
+  ((2*e-e^2)*x + (e-e^2)*v, (-2*e+2*e^2)*x + (-e+2*e^2)*v)
+
+theorem ch7_interpolation (t x v : ℝ) :
+    let e := Real.exp (-t)
+    (2*e-e^2) + (e-e^2)*(-1) = e ∧
+    (2*e-e^2) + (e-e^2)*(-2) = Real.exp (-2*t) ∧
+    ch7_flow t x v = (2*e-e^2) • (x,v) + (e-e^2) • (v,-2*x-3*v) := by
+  dsimp only
+  refine ⟨by ring, ?_, ?_⟩
+  · rw [show -2*t = -t + -t by ring, Real.exp_add]
+    ring
+  · apply Prod.ext <;> simp [ch7_flow] <;> ring
+
+theorem ch7_step_formula (t : ℝ) :
+    ((1/2,0) : ℝ × ℝ) + ch7_flow t (-1/2) 0 = (ch7_pos t, ch7_vel t) ∧
+    ((1/2,0) : ℝ × ℝ) + ch7_flow t (1/2) 0 = (1-ch7_pos t, -ch7_vel t) := by
+  constructor <;> apply Prod.ext <;> simp [ch7_flow, ch7_pos, ch7_vel] <;> ring
+
+theorem ch7_inverse (q v : ℝ) :
+    let inv := fun x y : ℝ => (-(3*x+y)/2,x)
+    inv v (-2*q-3*v) = (q,v) ∧ -inv 0 1 = ((1/2,0) : ℝ × ℝ) := by
+  norm_num [Prod.mk.injEq] <;> ring
+
+theorem ch7_decay (t : ℝ) :
+    HasDerivAt (fun s : ℝ => Real.exp (-s)) (-Real.exp (-t)) t := by
+  convert! (hasDerivAt_id t).neg.exp using 1 <;> simp
+
+theorem ch7_position_derivative (t : ℝ) :
+    HasDerivAt ch7_pos (ch7_vel t) t := by
+  have h := (ch7_decay t).const_sub (1 : ℝ)
+  convert! (h.mul h).const_mul ((1 : ℝ)/2) using 1 <;> simp [ch7_vel, ch7_pos] <;> ring
+
+theorem ch7_velocity_derivative (t : ℝ) :
+    HasDerivAt ch7_vel (-2*ch7_pos t - 3*ch7_vel t + 1) t := by
+  have h := ch7_decay t
+  convert! (h.const_sub 1).mul h using 1 <;> simp [ch7_vel, ch7_pos] <;> ring
+
+theorem ch7_initial : ch7_pos 0 = 0 ∧ ch7_vel 0 = 0 := by
+  simp [ch7_pos, ch7_vel]
+
+theorem ch7_no_overshoot : MonotoneOn ch7_pos (Set.Ici 0) := by
+  intro s hs t _ hst
+  have hs' : 0 ≤ s := hs
+  have h₀ : 0 ≤ 1 - Real.exp (-s) :=
+    sub_nonneg.mpr (by simpa using Real.exp_le_exp.mpr (neg_nonpos.mpr hs'))
+  have h₁ : 1 - Real.exp (-s) ≤ 1 - Real.exp (-t) :=
+    sub_le_sub_left (Real.exp_le_exp.mpr (neg_le_neg hst)) 1
+  unfold ch7_pos
+  exact mul_le_mul_of_nonneg_left (mul_le_mul h₁ h₁ h₀ (h₀.trans h₁)) (by norm_num)
+
+theorem ch7_limit : Tendsto ch7_pos atTop (nhds (1/2)) := by
+  have h := (tendsto_const_nhds (x := (1 : ℝ))).sub Real.tendsto_exp_neg_atTop_nhds_zero
+  have hh := (tendsto_const_nhds (x := (1 : ℝ)/2)).mul (h.mul h)
+  change Tendsto (fun t : ℝ => (1/2) * ((1-Real.exp (-t)) * (1-Real.exp (-t))))
+    atTop (nhds (1/2))
+  simpa using hh
+
+theorem ch7_static (q v : ℝ) :
+    (v = 0 ∧ -2*q - 3*v + 1 = 0) ↔ q = 1/2 ∧ v = 0 := by
+  constructor <;> rintro ⟨h,k⟩ <;> constructor <;> linarith
+
+theorem ch7_unit_start (t : ℝ) :
+    (1 - ch7_pos 0 = 1 ∧ -ch7_vel 0 = 0) ∧
+    HasDerivAt (fun s => 1 - ch7_pos s) (-ch7_vel t) t ∧
+    HasDerivAt (fun s => -ch7_vel s) (-2*(1 - ch7_pos t) - 3*(-ch7_vel t) + 1) t := by
+  refine ⟨by simp [ch7_initial.1, ch7_initial.2],
+    (ch7_position_derivative t).const_sub 1, ?_⟩
+  rw [show -2*(1 - ch7_pos t) - 3*(-ch7_vel t) + 1 =
+    -(-2*ch7_pos t - 3*ch7_vel t + 1) by ring]
+  exact (ch7_velocity_derivative t).neg
+
+end AItoBit.Systems.Analysis
+
+/-!
+## A mean with one prior observation
+
+Exercise 8.2, page 215. It is easier to evolve the total than the mean.
+The mean after t arrivals has weight t plus one because we counted the prior
+once. The next arrival adds one unit of weight. With the new datum set to
+zero, every transition is a ratio of successive weights. Across a whole
+interval the intermediate weights cancel.
+
+The innovation form uses the difference between the new datum and the old
+estimate. The gain sequence is a tail of the harmonic sequence. Its partial
+sums grow without bound, whereas its squares have a finite sum. We prove
+the two assertions separately.
+-/
+
+namespace AItoBit.Systems.Estimation
+open Filter Finset
+noncomputable section
+
+def stepSize (t : ℕ) : ℝ := 1 / ((t : ℝ) + 2)
+
+def updateMean (t : ℕ) (x u : ℝ) : ℝ := (((t : ℝ) + 1) * x + u) / (t + 2)
+
+def running (prior : ℝ) (u : ℕ → ℝ) : ℕ → ℝ
+  | 0 => prior
+  | t + 1 => updateMean t (running prior u t) (u t)
+
+theorem mean_coefficients (t : ℕ) (x u : ℝ) :
+    updateMean t x u = ((t : ℝ) + 1) / (t + 2) * x + stepSize t * u ∧
+    updateMean t x u = x + stepSize t * (u - x) := by
+  unfold updateMean stepSize
+  constructor <;> field_simp <;> ring
+
+def transition (s : ℕ) : ℕ → ℝ
+  | 0 => 1
+  | t + 1 => if s ≤ t then updateMean t (transition s t) 0 else 1
+
+theorem mean_transition (s t : ℕ) (h : s ≤ t) :
+    transition s t = ((s : ℝ) + 1) / (t + 1) := by
+  induction t, h using Nat.le_induction with
+  | base =>
+    have e : transition s s = 1 := by
+      cases s with
+      | zero => rfl
+      | succ k => simp [transition]
+    rw [e, div_self (by positivity)]
+  | succ t ht ih =>
+    rw [transition, ite_eq_left ht, ih]
+    unfold updateMean
+    push_cast
+    field_simp
+    <;> ring
+
+theorem running_total (prior : ℝ) (u : ℕ → ℝ) (t : ℕ) :
+    running prior u t = (prior + ∑ k ∈ range t, u k) / ((t : ℝ) + 1) := by
+  induction t with
+  | zero => simp [running]
+  | succ t ih =>
+    rw [running, ih, sum_range_succ]
+    unfold updateMean
+    push_cast
+    field_simp
+    <;> ring
+
+theorem infinite_travel :
+    Filter.Tendsto (fun n => ∑ i ∈ range n, stepSize i) Filter.atTop Filter.atTop := by
+  rw [← not_summable_iff_tendsto_nat_atTop_of_nonneg
+    (show ∀ i, 0 ≤ stepSize i from fun i => by unfold stepSize; positivity)]
+  have h := mt (summable_nat_add_iff (f := fun i : ℕ => 1 / (i : ℝ)) 2).mp
+    Real.not_summable_one_div_natCast
+  change ¬ Summable (fun n : ℕ => 1 / ((n : ℝ) + 2))
+  simpa only [Nat.cast_add, Nat.cast_ofNat] using h
+
+theorem finite_square_cost : Summable (fun i => (stepSize i)^2) := by
+  have h := (summable_nat_add_iff (f := fun i : ℕ => 1 / (i : ℝ)^2) 2).mpr
+    (Real.summable_one_div_nat_pow.mpr (by decide : 1 < (2 : ℕ)))
+  simpa only [stepSize, Nat.cast_add, Nat.cast_ofNat, div_pow, one_pow] using h
+
+/-!
+Three readings of one pull a prior of three down to one and a half. In the
+continuous model of Example 8.10 a constant unit signal has accumulated
+area three at the same time. The numerator and the total weight agree.
+-/
+
+theorem prior_example : running 3 (fun _ => 1) 3 = 3/2 ∧
+    running 3 (fun _ => 1) 3 = (3+3)/(1+3) := by
+  norm_num [running, updateMean]
+
+end
+end AItoBit.Systems.Estimation
+
+namespace AItoBit.Systems.Analysis
+
+open Filter
+open scoped Topology
+
+/-!
+## 9. Find the equilibria before choosing an energy
+
+Exercise 9.1 on page 242. Linear dependence gives a line of equilibria
+in the first model. A factored cubic gives three isolated states in the
+second. In discrete time we solve a fixed point equation. For a varying
+matrix a constant state must work at every time, so testing time zero
+already forces both coordinates to vanish. Finally translate the
+positive equilibrium of the cubic system by writing the position as
+one plus a new displacement.
+-/
+
+theorem ch9_line (x y : ℝ) :
+    (x + 2*y = 0 ∧ 2*x + 4*y = 0) ↔ x = -2*y := by
+  constructor
+  · rintro ⟨h,_⟩
+    linarith
+  · intro h
+    constructor <;> linarith
+
+theorem ch9_cubic (x y : ℝ) :
+    (y = 0 ∧ -x + x^3 = 0) ↔ y = 0 ∧ (x = 0 ∨ x = 1 ∨ x = -1) := by
+  rw [show -x + x^3 = x * ((x-1)*(x+1)) by ring, mul_eq_zero, mul_eq_zero,
+    sub_eq_zero, show (x+1 = 0) ↔ x = -1 by constructor <;> intro h <;> linarith]
+
+theorem ch9_fixed (x : ℝ) : x^2 = x ↔ x = 0 ∨ x = 1 := by
+  rw [← sub_eq_zero, show x^2-x = x*(x-1) by ring, mul_eq_zero, sub_eq_zero]
+
+theorem ch9_all_times (x y : ℝ) :
+    (∀ t : ℝ, 0 ≤ t → Real.cos t*x = 0 ∧ y = 0) ↔ x = 0 ∧ y = 0 := by
+  constructor
+  · intro h
+    simpa using h 0 le_rfl
+  · rintro ⟨rfl,rfl⟩ t _
+    simp
+
+theorem ch9_translate (z v : ℝ) :
+    (v, -(1+z) + (1+z)^3) = (v, 2*z + 3*z^2 + z^3) := by
+  simp <;> ring
+
+/-!
+## 10. A diagonal energy misses a direction
+
+Exercise 10.2 on page 267. With diagonal weights p and r the symmetric
+Lyapunov matrix has zero upper left entry, off-diagonal entries p minus
+twice r, and lower right entry minus six times r. The first coordinate
+axis rules out strict decrease. Choosing weights two and one kills the
+mixed term. This is a stability certificate by Theorem 10.1.
+
+The non-diagonal choice from Example 10.4 adds a mixed term. Completing
+the square proves positivity, and now the energy decreases strictly at
+each nonzero state. The same theorem gives exponential stability.
+-/
+
+noncomputable def ch10_rate (p q r x y : ℝ) : ℝ :=
+  2*(p*x + q*y)*y + 2*(q*x + r*y)*(-2*x - 3*y)
+
+theorem ch10_diagonal (p r x y : ℝ) :
+    ch10_rate p 0 r x y = 2*(p - 2*r)*x*y - 6*r*y^2 := by
+  unfold ch10_rate
+  ring
+
+theorem ch10_obstruction (p r : ℝ) :
+    ¬ ∀ x y, (x ≠ 0 ∨ y ≠ 0) → ch10_rate p 0 r x y < 0 := by
+  intro h
+  have he := h 1 0 (Or.inl one_ne_zero)
+  norm_num [ch10_rate] at he
+
+theorem ch10_weak (x y : ℝ) (h : x ≠ 0 ∨ y ≠ 0) :
+    0 < 2*x^2 + y^2 ∧ ch10_rate 2 0 1 x y ≤ 0 := by
+  rw [ch10_diagonal]
+  constructor
+  · rcases h with hx | hy
+    · nlinarith [sq_pos_of_ne_zero hx, sq_nonneg y]
+    · nlinarith [sq_pos_of_ne_zero hy, sq_nonneg x]
+  · nlinarith [sq_nonneg y]
+
+theorem ch10_strict (x y : ℝ) (h : x ≠ 0 ∨ y ≠ 0) :
+    0 < 5/4*x^2 + 1/2*x*y + 1/4*y^2 ∧
+      ch10_rate (5/4) (1/4) (1/4) x y = -(x^2 + y^2) ∧ -(x^2 + y^2) < 0 := by
+  have hp : 0 < x^2 + y^2 := by
+    rcases h with hx | hy
+    · nlinarith [sq_pos_of_ne_zero hx, sq_nonneg y]
+    · nlinarith [sq_pos_of_ne_zero hy, sq_nonneg x]
+  refine ⟨?_, by unfold ch10_rate; ring, by linarith⟩
+  nlinarith [sq_nonneg (2*x + y), sq_nonneg x]
+
+/-!
+## 11. One certificate for every positive speed
+
+Exercise 11.6 on page 294. Call the two controller gains k and d. Write
+the symmetric energy matrix as three entries p, q, r in row order.
+The first diagonal equation fixes q, the second fixes r, and the
+mixed equation fixes p. Substitution checks all three equations
+without approximating either gain.
+
+For gains two and three this is precisely the strict certificate in the
+previous section. The speed profile two plus cosine is at least one,
+so the energy derivative is bounded above by minus the squared norm.
+Using the eigenvalue bounds from Example 11.5 in Theorem 11.5 gives
+overshoot factor (3 + sqrt(5)) / 2 and rate 2 / (3 + sqrt(5)). The distance
+estimate in Example 11.4 gives rate one and factor 2 sqrt(10). The common
+energy bound controls every direction at once and sacrifices decay
+rate in return for a smaller prefactor.
+-/
+
+theorem ch11_robot (k d : ℝ) (hk : 0 < k) (hd : 0 < d) :
+    let q := 1/(2*k)
+    let r := (1+k)/(2*k*d)
+    let p := d*q + k*r
+    (-2*k*q = -1 ∧ p - d*q - k*r = 0 ∧ 2*q - 2*d*r = -1) := by
+  have hk' := ne_of_gt hk
+  have hd' := ne_of_gt hd
+  dsimp
+  constructor
+  · field_simp <;> ring
+  · constructor
+    · ring
+    · field_simp <;> ring
+
+theorem ch11_specialization :
+    let q : ℝ := 1/(2*2)
+    let r : ℝ := (1+2)/(2*2*3)
+    let p := 3*q + 2*r
+    (p,q,r) = ((5/4 : ℝ), (1/4 : ℝ), (1/4 : ℝ)) := by
+  norm_num
+
+theorem ch11_speed_bound (t x y : ℝ) :
+    (2 + Real.cos t) * ch10_rate (5/4) (1/4) (1/4) x y ≤ -(x^2 + y^2) := by
+  have he : ch10_rate (5/4) (1/4) (1/4) x y = -(x^2 + y^2) := by
+    unfold ch10_rate
+    ring
+  rw [he]
+  have hv : 0 ≤ 1 + Real.cos t := by linarith [Real.neg_one_le_cos t]
+  have hs : 0 ≤ x^2 + y^2 := add_nonneg (sq_nonneg x) (sq_nonneg y)
+  linarith [mul_nonneg hv hs]
+
+/-!
+## 12. Energy gain and the feedback denominator
+
+Exercise 12.12 on page 320. Work with norms of signals on a finite
+interval. The first two proofs use only norm inequalities, so they also
+apply to square-integrable signals on each observation interval. A series
+connection multiplies the bounds. A parallel connection uses the
+triangle inequality before adding them.
+
+For a stable scalar pole with decay rate a, the sharp candidate is
+one over a. Completing the square in the storage coefficient p shows
+that every smaller positive gain leaves a strictly positive residual.
+No choice of storage coefficient can repair that failure.
+
+Finally substitute the two error estimates into one another. The product
+of the gains must be strictly below one so that division preserves the
+inequality. Applying the estimates on every finite interval gives a
+uniform bound there. The passage to an infinite interval uses monotone
+convergence of the squared norms.
+-/
+
+section Gains
+variable {E F G : Type*}
+variable [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G]
+
+theorem ch12_series (f : E → F) (g : F → G) (a b : ℝ) (hb : 0 ≤ b)
+    (hf : ∀ x, ‖f x‖ ≤ a * ‖x‖) (hg : ∀ y, ‖g y‖ ≤ b * ‖y‖) (x : E) :
+    ‖g (f x)‖ ≤ (a*b) * ‖x‖ := by
+  calc
+    ‖g (f x)‖ ≤ b * ‖f x‖ := hg _
+    _ ≤ b * (a * ‖x‖) := mul_le_mul_of_nonneg_left (hf x) hb
+    _ = (a*b) * ‖x‖ := by ring
+
+theorem ch12_parallel (f g : E → F) (a b : ℝ)
+    (hf : ∀ x, ‖f x‖ ≤ a * ‖x‖) (hg : ∀ x, ‖g x‖ ≤ b * ‖x‖) (x : E) :
+    ‖f x + g x‖ ≤ (a+b)*‖x‖ := by
+  rw [add_mul]
+  exact (norm_add_le _ _).trans (add_le_add (hf x) (hg x))
+
+end Gains
+
+theorem ch12_sharp (a : ℝ) (ha : 0 < a) :
+    -2*a*(1/a) + 1 + (1/a)^2/(1/a)^2 = 0 := by
+  have ha' := ne_of_gt ha
+  field_simp <;> ring
+
+theorem ch12_impossible (a g p : ℝ) (ha : 0 < a) (hg : 0 < g) (ht : g < 1/a) :
+    0 < -2*a*p + 1 + p^2/g^2 := by
+  have hl : 0 < 1 - a*g := by linarith [(lt_div_iff₀ ha).mp ht]
+  have he : -2*a*p + 1 + p^2/g^2 =
+      (p - a*g^2)^2/g^2 + (1 - a*g)*(1 + a*g) := by
+    have hg' := ne_of_gt hg
+    field_simp <;> ring
+  rw [he]
+  exact add_pos_of_nonneg_of_pos (div_nonneg (sq_nonneg _) (sq_nonneg _))
+    (mul_pos hl (by positivity))
+
+theorem ch12_feedback (a b e f r s : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hprod : a*b < 1) (he : e ≤ r + b*f) (hf : f ≤ s + a*e) :
+    e ≤ (r + b*s)/(1 - a*b) ∧ f ≤ (s + a*r)/(1 - a*b) := by
+  have hp := sub_pos.mpr hprod
+  constructor
+  · apply (le_div_iff₀ hp).mpr
+    linarith [mul_le_mul_of_nonneg_left hf hb]
+  · apply (le_div_iff₀ hp).mpr
+    linarith [mul_le_mul_of_nonneg_left he ha]
+
+end AItoBit.Systems.Analysis
+
+/-!
+## Build the reachability columns before testing them
+
+A control designer asks whether independent input amplitudes can generate
+a specified displacement. The Kalman matrix collects the direction supplied
+directly by the actuator and its successive images under the dynamics.
+Its action takes one amplitude block per power in increasing order.
+
+For Exercise 13.1 on page 347, we compute this action directly using real
+tuples. Surjectivity proves full row rank by exhibiting coefficients for
+every target. In each deficient case an equation describes the entire range,
+and an excluded target shows that the equation is a genuine restriction.
+The interpretation for continuous trajectories invokes Theorem 13.6 on
+page 336. The formal proofs here establish the algebraic tests. They do
+not derive the continuous trajectory theorem from the differential equation.
+-/
+
+namespace AItoBit.Systems.Kalman
+
+abbrev Pair := ℝ × ℝ
+abbrev Triple := ℝ × ℝ × ℝ
+
+def columnsTwo {X U : Type*} [Add X] (A : X → X) (B : U → X) (p : U × U) : X :=
+  B p.1 + A (B p.2)
+
+def columnsThree {X U : Type*} [Add X] (A : X → X) (B : U → X)
+    (p : U × U × U) : X :=
+  B p.1 + A (B p.2.1) + A (A (B p.2.2))
+
+noncomputable def decay (p : Pair) : Pair := (-p.1, -2*p.2)
+noncomputable def repeatDecay (p : Pair) : Pair := (-p.1, -p.2)
+noncomputable def coupled (p : Pair) : Pair := (p.1 + p.2, p.2)
+noncomputable def shared (a : ℝ) : Pair := (a, a)
+noncomputable def horizontal (a : ℝ) : Pair := (a, 0)
+
+theorem reach_a : Function.Surjective (columnsTwo decay shared) := by
+  rintro ⟨x, y⟩
+  refine ⟨(2*x - y, x - y), ?_⟩
+  change (2*x - y + -(x - y), 2*x - y + -2*(x - y)) = (x,y)
+  simp only [Prod.mk.injEq]
+  constructor <;> ring
+
+/-!
+## Two distinct causes of rank loss
+
+In part b both entries of every column agree. Any point on the diagonal
+is produced by the first column alone. In part c the actuator lies along
+an invariant axis. Mixing columns can never supply the second coordinate.
+-/
+
+theorem reach_b_range (x y : ℝ) :
+    (∃ p, columnsTwo repeatDecay shared p = (x,y)) ↔ x = y := by
+  constructor
+  · rintro ⟨⟨a,b⟩, h⟩
+    change (a + -b, a + -b) = (x,y) at h
+    rw [Prod.mk.injEq] at h
+    exact h.1.symm.trans h.2
+  · intro h
+    refine ⟨(x,0), ?_⟩
+    change (x + -(0 : ℝ), x + -(0 : ℝ)) = (x,y)
+    simp [h]
+
+theorem reach_b : ¬ Function.Surjective (columnsTwo repeatDecay shared) := by
+  intro h
+  exact one_ne_zero ((reach_b_range 1 0).mp (h (1,0)))
+
+theorem reach_c_range (x y : ℝ) :
+    (∃ p, columnsTwo coupled horizontal p = (x,y)) ↔ y = 0 := by
+  constructor
+  · rintro ⟨⟨a,b⟩, h⟩
+    change (a + (b + 0), (0 : ℝ) + 0) = (x,y) at h
+    simpa using (congrArg Prod.snd h).symm
+  · rintro rfl
+    refine ⟨(x,0), ?_⟩
+    change (x + (0 + 0), (0 : ℝ) + 0) = (x, (0 : ℝ))
+    simp
+
+theorem reach_c : ¬ Function.Surjective (columnsTwo coupled horizontal) := by
+  intro h
+  exact one_ne_zero ((reach_c_range 0 1).mp (h (0,1)))
+
+/-!
+## Solving backwards in three dimensions
+
+In part d the last column is the only one with a nonzero first entry.
+Its coefficient must therefore be the requested first coordinate.
+The next two equations give the other coefficients without division.
+Part e supplies six coefficients for a vector of length three. Three
+suffice. We leave the last three at zero and solve for the rest.
+-/
+
+noncomputable def chainMotion (p : Triple) : Triple :=
+  (p.2.1, p.2.2, -6*p.1 - 11*p.2.1 - 6*p.2.2)
+
+noncomputable def lastAxis (u : ℝ) : Triple := (0, 0, u)
+
+noncomputable def threeRates (p : Triple) : Triple := (-p.1, -p.2.1, -2*p.2.2)
+
+noncomputable def paired (u : Pair) : Triple := (u.1, u.2, u.1 + u.2)
+
+theorem reach_d : Function.Surjective (columnsThree chainMotion lastAxis) := by
+  rintro ⟨x,y,z⟩
+  refine ⟨(z + 6*y + 11*x, y + 6*x, x), ?_⟩
+  ext <;> simp [columnsThree, chainMotion, lastAxis] <;> ring
+
+theorem reach_e : Function.Surjective (columnsThree threeRates paired) := by
+  rintro ⟨x,y,z⟩
+  refine ⟨((2*x + y - z, y), (x + y - z, 0), (0,0)), ?_⟩
+  ext <;> simp [columnsThree, threeRates, paired] <;> ring
+
+/-!
+## Reconstruct a state from the rows
+
+Exercise 14.1 on page 377 reverses the question. Stack the readings of the
+state and its successive images. These rows act on a single unknown state.
+Injectivity tests full column rank. For continuous time the rows represent
+successive derivatives at zero, as discussed on pages 364 and 365. The
+algebraic computations below use the rank criterion of Theorem 14.6.
+
+In part a, subtracting two records gives two equations with distinct
+weights. In part b only the sum can be measured, so every pair with
+opposite coordinates is silent. In part c every pair on the first axis
+is silent. In either deficient case we also display a collision.
+-/
+
+def rowsTwo {X Y : Type*} (A : X → X) (C : X → Y) (s : X) : Y × Y :=
+  (C s, C (A s))
+
+def rowsThree {X Y : Type*} (A : X → X) (C : X → Y) (s : X) : Y × Y × Y :=
+  (C s, C (A s), C (A (A s)))
+
+noncomputable def total (p : Pair) : ℝ := p.1 + p.2
+
+theorem sense_a : Function.Injective (rowsTwo decay total) := by
+  rintro ⟨x,y⟩ ⟨u,v⟩ h
+  simp only [rowsTwo, decay, total, Prod.mk.injEq] at h ⊢
+  obtain ⟨h₁,h₂⟩ := h
+  constructor <;> linarith
+
+theorem sense_b_kernel (x y : ℝ) :
+    rowsTwo repeatDecay total (x,y) = (0,0) ↔ x + y = 0 := by
+  simp only [rowsTwo, repeatDecay, total, Prod.mk.injEq]
+  exact ⟨And.left, fun h => ⟨h, by linarith⟩⟩
+
+theorem sense_b : ¬ Function.Injective (rowsTwo repeatDecay total) := by
+  intro h
+  have he := h (((sense_b_kernel 1 (-1)).mpr (by norm_num)).trans
+    ((sense_b_kernel 0 0).mpr (by norm_num)).symm)
+  exact one_ne_zero (congrArg Prod.fst he : (1 : ℝ) = 0)
+
+theorem sense_c_kernel (x y : ℝ) :
+    rowsTwo coupled Prod.snd (x,y) = (0,0) ↔ y = 0 := by
+  simp [rowsTwo, coupled]
+
+theorem sense_c : ¬ Function.Injective (rowsTwo coupled Prod.snd) := by
+  intro h
+  have he := h (show rowsTwo coupled Prod.snd (1,0) =
+      rowsTwo coupled Prod.snd (0,0) from rfl)
+  exact one_ne_zero (congrArg Prod.fst he : (1 : ℝ) = 0)
+
+/-!
+## When a repeated rate remains visible
+
+In part d, read the first coordinate, then use it to eliminate the known
+term from the next row. The third row completes the reconstruction.
+In part e the first two readings contain a common unknown. The faster
+decay of that common term lets us isolate it using just one additional
+reading. Hence the two sensors resolve all three coordinates.
+-/
+
+noncomputable def sensorMotion (p : Triple) : Triple :=
+  (-6*p.1 + p.2.1, -11*p.1 + p.2.2, -6*p.1)
+
+noncomputable def twoSensors (p : Triple) : Pair :=
+  (p.1 + p.2.2, p.2.1 + p.2.2)
+
+theorem sense_d : Function.Injective (rowsThree sensorMotion Prod.fst) := by
+  rintro ⟨x,y,z⟩ ⟨u,v,w⟩ h
+  simp only [rowsThree, sensorMotion, Prod.mk.injEq] at h ⊢
+  obtain ⟨h₁,h₂,h₃⟩ := h
+  exact ⟨h₁, by linarith, by linarith⟩
+
+theorem sense_e : Function.Injective (rowsThree threeRates twoSensors) := by
+  rintro ⟨x,y,z⟩ ⟨u,v,w⟩ h
+  simp only [rowsThree, threeRates, twoSensors, Prod.mk.injEq] at h ⊢
+  obtain ⟨⟨h₁,h₂⟩, ⟨h₃,_⟩, _⟩ := h
+  exact ⟨by linarith, by linarith, by linarith⟩
+
+/-!
+## The role of invertible dynamics
+
+Exercises 13.4 and 14.6 on pages 347 and 377. At a fixed horizon the
+state consists of free motion plus the response from rest. We derive
+this identity by induction. An invertible state update makes free motion
+onto, so the ability to cancel every free endpoint supplies every target
+from rest. In the sensing problem only injectivity of free motion is
+needed. If equal records imply equal endpoints, invertibility forces
+equal starting states.
+-/
+
+section Horizon
+
+variable {X U Y : Type*}
+
+def drive [Add X] (A : X → X) (B : U → X) (s : X) (u : ℕ → U) : ℕ → X
+  | 0 => s
+  | t + 1 => A (drive A B s u t) + B (u t)
+
+def record (A : X → X) (C : X → Y) (N : ℕ) (s : X) (t : Fin N) : Y :=
+  C (A^[t.val] s)
+
+theorem final_vs_initial (A : X → X) (C : X → Y) (N : ℕ)
+    (hi : Function.Injective A) :
+    (∀ x y, record A C N x = record A C N y → A^[N] x = A^[N] y) ↔
+      Function.Injective (record A C N) := by
+  constructor
+  · intro h x y he
+    exact hi.iterate N (h x y he)
+  · intro h x y he
+    exact congrArg (A^[N]) (h he)
+
+variable [AddCommGroup X] [Module ℝ X]
+
+theorem split_motion (A : X →ₗ[ℝ] X) (B : U → X) (s : X) (u : ℕ → U) (N : ℕ) :
+    drive A B s u N = A^[N] s + drive A B 0 u N := by
+  induction N with
+  | zero => exact (add_zero s).symm
+  | succ N ih =>
+    change A (drive A B s u N) + B (u N) =
+      A^[N.succ] s + (A (drive A B 0 u N) + B (u N))
+    rw [ih, Function.iterate_succ_apply', map_add, add_assoc]
+
+theorem null_vs_reach (A : X →ₗ[ℝ] X) (B : U → X) (N : ℕ)
+    (ha : Function.Surjective A) :
+    (∀ x, ∃ u, drive A B x u N = 0) ↔
+      (∀ y, ∃ u, drive A B 0 u N = y) := by
+  constructor
+  · intro h y
+    obtain ⟨x, hx⟩ := ha.iterate N (-y)
+    obtain ⟨u, hu⟩ := h x
+    rw [split_motion, hx] at hu
+    exact ⟨u, add_left_cancel (hu.trans (neg_add_cancel y).symm)⟩
+  · intro h x
+    obtain ⟨u, hu⟩ := h (-(A^[N] x))
+    exact ⟨u, by rw [split_motion, hu, add_neg_cancel]⟩
+
+end Horizon
+
+/-!
+## A singular update that forgets everything
+
+Take the zero transition on the plane. The actuator writes its scalar
+input to the first coordinate, and the sensor reads that coordinate.
+Both devices respond to a unit signal. Two zero inputs erase any state,
+yet starting from rest can never produce a nonzero second coordinate.
+Every free endpoint after two updates is zero. Initial states differing
+only in the second coordinate produce the same record at every horizon.
+-/
+
+noncomputable def reset (_ : Pair) : Pair := (0,0)
+
+theorem active_devices :
+    horizontal 1 ≠ 0 ∧ ((1,0) : Pair).1 ≠ 0 := by
+  exact ⟨fun h => one_ne_zero (congrArg Prod.fst h : (1 : ℝ) = 0), one_ne_zero⟩
+
+theorem reset_stops (s : Pair) :
+    drive reset horizontal s (fun _ => 0) 2 = 0 := by
+  change (0 : Pair) + 0 = 0
+  exact zero_add _
+
+theorem reset_misses (N : ℕ) (u : ℕ → ℝ) :
+    drive reset horizontal 0 u N ≠ (0,1) := by
+  have h : (drive reset horizontal 0 u N).2 = 0 := by
+    cases N with
+    | zero => rfl
+    | succ t => exact zero_add (0 : ℝ)
+  intro he
+  rw [he] at h
+  exact one_ne_zero h
+
+theorem reset_reconstructible (x y : Pair)
+    (_he : record reset Prod.fst 2 x = record reset Prod.fst 2 y) :
+    reset^[2] x = reset^[2] y := by
+  rfl
+
+theorem reset_hidden (N : ℕ) : ¬ Function.Injective (record reset Prod.fst N) := by
+  intro hi
+  have he : record reset Prod.fst N (0,1) = record reset Prod.fst N (0,0) := by
+    funext t
+    unfold record
+    cases t.val with
+    | zero => rfl
+    | succ k => simp only [Function.iterate_succ_apply', reset]
+  exact one_ne_zero (congrArg Prod.snd (hi he) : (1 : ℝ) = 0)
+
+end AItoBit.Systems.Kalman
+
+/-!
+## A sensor that misses one decaying mode
+
+Exercise 15.6 on printed page 402. Use coordinates in the order of the
+two visible directions followed by the hidden one. The first two columns
+are the first and third standard vectors. The last column is the vector
+with entries one, minus one and minus one. The inverse coordinate map
+below recovers the three coefficients from a physical state.
+
+In these coordinates the dynamics are diagonal. The sensor adds the first
+two coordinates. A zero reading together with a zero first derivative
+already forces both visible coordinates to vanish. The second derivative
+adds no constraint. The remaining eigenvalue is minus two, so the pair
+is detectable even though the last coordinate cannot be recovered.
+-/
+
+namespace AItoBit.Systems.Feedback
+
+noncomputable section
+
+def ch15_plant (x : ℝ × ℝ × ℝ) :=
+  (-x.1 + x.2.1, -2*x.2.1, x.2.1 - 3*x.2.2)
+
+def ch15_read (x : ℝ × ℝ × ℝ) := x.1 + x.2.2
+
+def ch15_basis (z : ℝ × ℝ × ℝ) := (z.1 + z.2.2, -z.2.2, z.2.1 - z.2.2)
+
+def ch15_coords (x : ℝ × ℝ × ℝ) := (x.1 + x.2.1, x.2.2 - x.2.1, -x.2.1)
+
+theorem ch15_inverse (x : ℝ × ℝ × ℝ) :
+    ch15_basis (ch15_coords x) = x ∧ ch15_coords (ch15_basis x) = x := by
+  constructor
+  · apply Prod.ext
+    · dsimp [ch15_basis, ch15_coords] <;> ring
+    · apply Prod.ext <;> dsimp [ch15_basis, ch15_coords] <;> ring
+  · apply Prod.ext
+    · dsimp [ch15_basis, ch15_coords] <;> ring
+    · apply Prod.ext <;> dsimp [ch15_basis, ch15_coords] <;> ring
+
+theorem ch15_blocks (a b c : ℝ) :
+    ch15_coords (ch15_plant (ch15_basis (a,b,c))) = (-a,-3*b,-2*c) ∧
+    ch15_read (ch15_basis (a,b,c)) = a+b := by
+  constructor
+  · apply Prod.ext
+    · dsimp [ch15_coords, ch15_plant, ch15_basis]
+      ring
+    · apply Prod.ext <;> dsimp [ch15_coords, ch15_plant, ch15_basis] <;> ring
+  · dsimp [ch15_read, ch15_basis]
+    ring
+
+theorem ch15_unseen (a b c : ℝ) :
+    let x := ch15_basis (a,b,c)
+    (ch15_read x = 0 ∧ ch15_read (ch15_plant x) = 0 ∧
+      ch15_read (ch15_plant (ch15_plant x)) = 0) ↔ a = 0 ∧ b = 0 := by
+  dsimp [ch15_read, ch15_plant, ch15_basis]
+  constructor
+  · rintro ⟨h, j, _⟩
+    constructor <;> linarith
+  · rintro ⟨rfl, rfl⟩
+    refine ⟨?_, ?_, ?_⟩ <;> ring
+
+theorem ch15_hidden_mode (c : ℝ) :
+    ch15_plant (ch15_basis (0,0,c)) = ch15_basis (0,0,-2*c) ∧ (-2 : ℝ) < 0 := by
+  constructor
+  · apply Prod.ext
+    · dsimp [ch15_plant, ch15_basis]
+      ring
+    · apply Prod.ext <;> dsimp [ch15_plant, ch15_basis] <;> ring
+  · norm_num
+
+/-!
+## Two states recovered from six measurements
+
+Exercise 16.5 on printed page 428 uses the data of Example 16.2 on page
+411. In each Hankel array, the last row is minus twice the first row minus
+three times the second row. The leading minor of the unshifted array is
+minus four. That gives two independent rows and a recipe for a full rank
+factorization.
+
+Use the first two rows for the reachability factor. The observation
+factor appends the dependent third row. Its left inverse drops the third
+coordinate. For a right inverse of the reachability factor, solve the
+leading two equations with the last input fixed to zero. Checking the
+maps on arbitrary vectors verifies the complete matrix identities.
+-/
+
+def ch16_reach (z : ℝ × ℝ × ℝ) :=
+  (2*z.2.1 - 6*z.2.2, 2*z.1 - 6*z.2.1 + 14*z.2.2)
+
+def ch16_observe (x : ℝ × ℝ) := (x.1, x.2, -2*x.1 - 3*x.2)
+
+def ch16_left (z : ℝ × ℝ × ℝ) := (z.1, z.2.1)
+
+def ch16_right (x : ℝ × ℝ) := ((3*x.1 + x.2)/2, x.1/2, (0 : ℝ))
+
+def ch16_shift (z : ℝ × ℝ × ℝ) :=
+  (2*z.1 - 6*z.2.1 + 14*z.2.2, -6*z.1 + 14*z.2.1 - 30*z.2.2,
+    14*z.1 - 30*z.2.1 + 62*z.2.2)
+
+def ch16_update (x : ℝ × ℝ) := (x.2, -2*x.1 - 3*x.2)
+
+theorem ch16_hankel (a b c : ℝ) :
+    ch16_observe (ch16_reach (a,b,c)) =
+      (2*b-6*c, 2*a-6*b+14*c, -6*a+14*b-30*c) := by
+  apply Prod.ext
+  · rfl
+  · apply Prod.ext
+    · rfl
+    · dsimp [ch16_observe, ch16_reach]
+      ring
+
+theorem ch16_inverses (x : ℝ × ℝ) :
+    ch16_left (ch16_observe x) = x ∧ ch16_reach (ch16_right x) = x := by
+  refine ⟨rfl, ?_⟩
+  apply Prod.ext <;> dsimp [ch16_reach, ch16_right] <;> ring
+
+theorem ch16_compress (x : ℝ × ℝ) :
+    ch16_left (ch16_shift (ch16_right x)) = ch16_update x := by
+  apply Prod.ext <;> dsimp [ch16_left, ch16_shift, ch16_right, ch16_update] <;> ring
+
+theorem ch16_shifted (z : ℝ × ℝ × ℝ) :
+    ch16_observe (ch16_update (ch16_reach z)) = ch16_shift z := by
+  apply Prod.ext
+  · rfl
+  · apply Prod.ext <;>
+      dsimp [ch16_observe, ch16_update, ch16_reach, ch16_shift] <;> ring
+
+/-!
+Read the input column from the reachability factor and the output row
+from the observation factor. To compare with the tank model, reconstruct
+the average tank level by adding half the second coordinate to the first.
+The first coordinate alone gives the sump level. The intertwining identity
+checks the dynamics, and the final two tests check the input and readout.
+-/
+
+def ch16_tanks (x : ℝ × ℝ) := (-x.1, 2*x.1 - 2*x.2)
+def ch16_toTanks (x : ℝ × ℝ) := (x.1 + x.2/2, x.1)
+def ch16_fromTanks (x : ℝ × ℝ) := (x.2, 2*x.1 - 2*x.2)
+
+theorem ch16_change (x : ℝ × ℝ) :
+    ch16_toTanks (ch16_fromTanks x) = x ∧ ch16_fromTanks (ch16_toTanks x) = x := by
+  constructor <;> apply Prod.ext <;> dsimp [ch16_toTanks, ch16_fromTanks] <;> ring
+
+theorem ch16_similarity (x : ℝ × ℝ) :
+    ch16_tanks (ch16_toTanks x) = ch16_toTanks (ch16_update x) := by
+  apply Prod.ext <;> dsimp [ch16_tanks, ch16_toTanks, ch16_update] <;> ring
+
+theorem ch16_io (x : ℝ × ℝ) :
+    ch16_reach (1,0,0) = (0,2) ∧ ch16_toTanks (0,2) = (1,0) ∧
+    (ch16_observe x).1 = (ch16_toTanks x).2 := by
+  norm_num [ch16_reach, ch16_observe, ch16_toTanks]
+
+/-!
+## Keeping one pole fixed
+
+Exercise 17.1 on printed page 456. Expand the determinant after adding
+the same feedback row to both rows of the diagonal plant. Testing at
+minus two kills every term except the one in the first gain. The second
+test at zero fixes the other gain. Substitution then checks the polynomial
+at every argument.
+
+For the independent calculation by Ackermann's formula, the last row of
+the inverse reachability matrix must send the input to zero and its first
+image to one. The desired polynomial on the original diagonal plant has
+diagonal entries zero and the square of nineteen tenths. Negating
+the row product recovers the same gain.
+-/
+
+def ch17_poly (p q s : ℝ) :=
+  (s+2-p)*(s+1/10-q) - p*q
+
+theorem ch17_at_pole (p q : ℝ) : ch17_poly p q (-2) = 19*p/10 := by
+  unfold ch17_poly
+  ring
+
+theorem ch17_repeated (p q : ℝ) :
+    (∀ s : ℝ, ch17_poly p q s = (s+2)^2) ↔ p = 0 ∧ q = -19/10 := by
+  constructor
+  · intro h
+    have e := h (-2)
+    rw [ch17_at_pole] at e
+    have hp : p = 0 := by linarith
+    have f := h 0
+    rw [hp] at f
+    unfold ch17_poly at f
+    exact ⟨hp, by linarith⟩
+  · rintro ⟨rfl, rfl⟩ s
+    unfold ch17_poly
+    ring
+
+theorem ch17_ackermann :
+    let a : ℝ := -10/19
+    let b : ℝ := 10/19
+    a+b = 0 ∧ -2*a-b/10 = 1 ∧
+      (-(a*(-2+2)^2), -(b*(-1/10+2)^2)) = (0, -19/10) := by
+  norm_num
+
+/-!
+## A sign condition on proportional feedback
+
+Exercise 17.2 on printed page 456 uses position and velocity in that
+order. Their derivatives are velocity and the applied force minus position
+minus one fifth of velocity. This is the companion form with the input
+in the last coordinate. The two feedback gains change the constant and
+linear coefficients independently.
+
+Part d needs a qualification. With a nonnegative proportional gain, the
+natural frequency cannot decrease and the damping ratio cannot increase
+when the derivative gain is zero. Allowing a negative proportional gain
+changes the answer. Taking minus three quarters leaves positive stiffness
+and doubles the damping ratio. The last check records that counterexample.
+-/
+
+def ch17_oscillator (p d s : ℝ) := s*(s+1/5+d) + (1+p)
+
+theorem ch17_state (x v p d : ℝ) :
+    (v, -x-v/5 + (-p*x-d*v)) = (v, -(1+p)*x - (1/5+d)*v) := by
+  apply Prod.ext
+  · rfl
+  · dsimp
+    ring
+
+theorem ch17_design (w z s : ℝ) :
+    ch17_oscillator (w^2-1) (2*z*w-1/5) s = s^2+2*z*w*s+w^2 := by
+  unfold ch17_oscillator
+  ring
+
+theorem ch17_specification (s : ℝ) :
+    ch17_oscillator 3 (9/5) s = s^2 + 2*(1/2)*2*s + 2^2 := by
+  unfold ch17_oscillator
+  ring
+
+theorem ch17_ratio (p w z : ℝ) (hp : 0 ≤ p) (hw : 0 < w)
+    (hf : w^2 = 1+p) (hz : 2*z*w = 1/5) : z ≤ 1/10 := by
+  have hw1 : 1 ≤ w := by
+    by_contra h
+    nlinarith [mul_pos (sub_pos.mpr (lt_of_not_ge h)) (show 0 < 1+w by linarith)]
+  by_contra h
+  nlinarith [mul_pos (sub_pos.mpr (lt_of_not_ge h)) hw]
+
+theorem ch17_counterexample (s : ℝ) :
+    ch17_oscillator (-3/4) 0 s = s^2 + 2*(1/5)*(1/2)*s + (1/2)^2 ∧
+    (0 : ℝ) < 1/2 ∧ (1/10 : ℝ) < 1/5 := by
+  constructor
+  · unfold ch17_oscillator
+    ring
+  · norm_num
+
+/-!
+## What does one extra measurement buy?
+
+Exercise 18.7 on printed page 481 uses the sampled cart of Example 18.7
+on page 479. The error is the estimate minus the state. If the new
+measurement is already available, first predict and then subtract the
+predicted position error from both components. The current observer gain
+therefore has both entries equal to one. The remaining velocity
+error is the negative of the previous position error. One more update
+removes it.
+
+For the prediction observer, subtract the correction before moving to the
+next measurement. The determinant test at zero and one fixes the two
+gains for a repeated pole at one half.
+-/
+
+def ch18_current (e : ℝ × ℝ) :=
+  let r := e.1 + e.2
+  (r-r, e.2-r)
+
+theorem ch18_current_error (q v : ℝ) :
+    ch18_current (q,v) = (0,-q) ∧ ch18_current (ch18_current (q,v)) = (0,0) := by
+  constructor <;> apply Prod.ext <;> dsimp [ch18_current] <;> ring
+
+def ch18_predictionPoly (a b s : ℝ) := (s-1+a)*(s-1)+b
+
+theorem ch18_prediction_gain (a b : ℝ) :
+    (∀ s : ℝ, ch18_predictionPoly a b s = (s-1/2)^2) ↔ a = 1 ∧ b = 1/4 := by
+  constructor
+  · intro h
+    have h0 := h 0
+    have h1 := h 1
+    unfold ch18_predictionPoly at h0 h1
+    constructor <;> linarith
+  · rintro ⟨rfl, rfl⟩ s
+    unfold ch18_predictionPoly
+    ring
+
+/-!
+The four entries of a record are position, velocity and the two error
+components. The feedback uses the estimated state. A zero estimate delays
+the first move by one tick. At the second tick the estimate is exact but
+the state still needs two moves. With the true state available from the
+beginning the same regulator needs only two moves in total.
+-/
+
+def ch18_control (z : ℝ × ℝ × ℝ × ℝ) :=
+  -(z.1 + z.2.2.1) - 3/2*(z.2.1 + z.2.2.2)
+
+def ch18_step (z : ℝ × ℝ × ℝ × ℝ) :=
+  let u := ch18_control z
+  let e := z.2.2.2 - z.2.2.1
+  (z.1 + z.2.1 + u/2, z.2.1 + u, e, e)
+
+theorem ch18_estimated :
+    let z := ((1 : ℝ), (0 : ℝ), (-1 : ℝ), (0 : ℝ))
+    ch18_control z = 0 ∧ ch18_step z = (1,0,1,1) ∧
+    ch18_control (1,0,1,1) = -7/2 ∧ ch18_step (1,0,1,1) = (-3/4,-7/2,0,0) ∧
+    ch18_control (-3/4,-7/2,0,0) = 6 ∧ ch18_step (-3/4,-7/2,0,0) = (-5/4,5/2,0,0) ∧
+    ch18_control (-5/4,5/2,0,0) = -5/2 ∧ ch18_step (-5/4,5/2,0,0) = (0,0,0,0) := by
+  norm_num [ch18_step, ch18_control]
+
+theorem ch18_full_state :
+    ch18_control (1,0,0,0) = -1 ∧ ch18_step (1,0,0,0) = (1/2,-1,0,0) ∧
+    ch18_control (1/2,-1,0,0) = 1 ∧ ch18_step (1/2,-1,0,0) = (0,0,0,0) := by
+  norm_num [ch18_step, ch18_control]
+
+/-!
+## A controller that remembers an offset
+
+Exercise 19.2 on printed page 509. With no disturbance, holding the cart
+at the reference requires zero velocity and zero input. Position feedback
+of minus one therefore requires a feedforward gain of one. A constant
+force shifts the resulting equilibrium by exactly that force. In particular,
+the reference minus the observed position equals the negative of the force.
+
+Use the integral of position minus reference as the third state, following
+Definition 19.3 on page 492. Before feedback the drift takes position,
+velocity and integral to velocity, zero and position. Its successive images
+of the input column permute the coordinate basis. The reachability map
+is therefore its own inverse.
+-/
+
+theorem ch19_regulator (q v u r : ℝ) :
+    ((v, u, q) = (0, 0, r)) ↔ q = r ∧ v = 0 ∧ u = 0 := by
+  constructor
+  · intro e
+    exact ⟨congrArg (fun z : ℝ × ℝ × ℝ => z.2.2) e,
+           congrArg Prod.fst e, congrArg (fun z : ℝ × ℝ × ℝ => z.2.1) e⟩
+  · rintro ⟨rfl, rfl, rfl⟩
+    rfl
+
+theorem ch19_feedforward (n : ℝ) :
+    (∀ r : ℝ, -r - 2*0 + n*r = 0) ↔ n = 1 := by
+  constructor
+  · intro h
+    linarith [h 1]
+  · rintro rfl r
+    ring
+
+theorem ch19_offset (q v r d : ℝ) :
+    (v = 0 ∧ -q-2*v+r+d = 0) ↔ v = 0 ∧ r-q = -d := by
+  constructor <;> rintro ⟨hv, h⟩ <;> exact ⟨hv, by linarith⟩
+
+def ch19_drift (x : ℝ × ℝ × ℝ) := (x.2.1, (0 : ℝ), x.1)
+
+theorem ch19_columns :
+    let b := ((0 : ℝ), (1 : ℝ), (0 : ℝ))
+    ch19_drift b = (1,0,0) ∧ ch19_drift (ch19_drift b) = (0,0,1) :=
+  ⟨rfl, rfl⟩
+
+theorem ch19_reachable (q v s : ℝ) :
+    ∃ a b c : ℝ, a • ((0 : ℝ), (1 : ℝ), (0 : ℝ)) +
+      b • ((1 : ℝ), (0 : ℝ), (0 : ℝ)) +
+      c • ((0 : ℝ), (0 : ℝ), (1 : ℝ)) = (q,v,s) := by
+  refine ⟨v,q,s,?_⟩
+  simp [Prod.smul_mk, Prod.mk_add_mk]
+
+/-!
+Expand the characteristic determinant along its first row. Matching the
+cube with root minus one gives gains minus three on position and velocity
+and minus one on the integral. The integrator stops changing only at
+the reference. Its equilibrium stores the correction that balances both
+the unknown force and the position term of the feedback.
+-/
+
+def ch19_det (p v i s : ℝ) := s*((s-v)*s) + ((-p)*s - (-i)*(-1))
+
+theorem ch19_placement (s : ℝ) : ch19_det (-3) (-3) (-1) s = (s+1)^3 := by
+  unfold ch19_det
+  ring
+
+theorem ch19_equilibrium (q v z r d : ℝ) :
+    (v = 0 ∧ -3*q-3*v-z+d = 0 ∧ q-r = 0) ↔
+      q = r ∧ v = 0 ∧ z = d-3*r := by
+  constructor
+  · rintro ⟨hv, hu, hi⟩
+    exact ⟨by linarith, hv, by linarith⟩
+  · rintro ⟨hq, hv, hz⟩
+    exact ⟨hv, by linarith, by linarith⟩
+
+end
+end AItoBit.Systems.Feedback
+
+/-!
+## A finite regulator with an independent cost check
+
+Exercise 20.3, page 526. Let p denote the value coefficient at the next
+time. Holding the current state fixed leaves a scalar quadratic in the
+control. Completing the square gives both the minimizing gain and the
+coefficient to pass to the preceding time. The multiplier on the square
+is strictly positive even if the terminal state costs nothing.
+
+Start the recursion at the terminal weight. The first lemma ensures that
+nonnegative weights keep every iterate nonnegative. For two decisions we
+work backwards from terminal coefficient one. This
+gives three at the intermediate time and four at the start. In forward
+time the first input is negative three halves and the second is negative
+one half. A separate identity decomposes the total cost for every pair
+of inputs, providing a check on the direction of the recursion.
+-/
+
+namespace AItoBit.Systems.Regulation
+noncomputable section
+
+def valueStep (a q r p : ℝ) : ℝ := q + a^2*r*p/(r+p)
+def gainStep (a r p : ℝ) : ℝ := -a*p/(r+p)
+
+theorem value_nonnegative (a q r p : ℝ) (hq : 0 ≤ q) (hr : 0 < r) (hp : 0 ≤ p) :
+    0 ≤ valueStep a q r p := by
+  unfold valueStep
+  positivity
+
+theorem one_stage (a q r p x u : ℝ) (hr : 0 < r) (hp : 0 ≤ p) :
+    q*x^2 + r*u^2 + p*(a*x+u)^2 =
+      valueStep a q r p * x^2 + (r+p)*(u-gainStep a r p*x)^2 := by
+  have h := add_pos_of_pos_of_nonneg hr hp
+  unfold valueStep gainStep
+  field_simp
+  <;> ring
+
+theorem unique_decision (a q r p x u : ℝ) (hr : 0 < r) (hp : 0 ≤ p) :
+    q*x^2 + r*u^2 + p*(a*x+u)^2 ≤ valueStep a q r p * x^2 ↔
+      u = gainStep a r p*x := by
+  rw [one_stage a q r p x u hr hp]
+  constructor
+  · intro h
+    by_contra hn
+    have := mul_pos (add_pos_of_pos_of_nonneg hr hp)
+      (sq_pos_of_ne_zero (sub_ne_zero.mpr hn))
+    linarith
+  · intro h
+    rw [h, sub_self]
+    simp
+
+theorem backward_pass :
+    valueStep 2 1 1 1 = 3 ∧ valueStep 2 1 1 3 = 4 ∧
+    gainStep 2 1 1 = -1 ∧ gainStep 2 1 3 = -3/2 := by
+  norm_num [valueStep, gainStep]
+
+def twoStepCost (u v : ℝ) : ℝ :=
+  1 + u^2 + (2+u)^2 + v^2 + (2*(2+u)+v)^2
+
+theorem direct_check :
+    (2 + (-3/2) : ℝ) = 1/2 ∧ gainStep 2 1 1 * (1/2) = -1/2 ∧
+    (2*(1/2) - 1/2 : ℝ) = 1/2 ∧ twoStepCost (-3/2) (-1/2) = 4 := by
+  norm_num [gainStep, twoStepCost]
+
+theorem two_step_gap (u v : ℝ) :
+    twoStepCost u v = 4 + 4*(u+3/2)^2 + 2*(v+2+u)^2 := by
+  unfold twoStepCost
+  ring
+
+/-!
+## Two algebraic roots lead to different dynamics
+
+Exercise 21.1, page 548. Keep the denominator visible when clearing it.
+The feedback equation is only defined on the domain where that factor
+is nonzero. Its quadratic has positive leading coefficient and negative
+constant term. We first prove the root selection rule for this general
+sign pattern. Completing the square gives two candidates. The radical
+exceeds the absolute value of the linear coefficient, leaving precisely
+one positive candidate.
+
+In the numerical system the roots straddle zero, and both satisfy the
+algebraic equation. Substitution into the state update distinguishes
+them. The negative root produces a multiplier above one.
+-/
+
+theorem root_selection (d e f : ℝ) (hd : 0 < d) (hf : 0 < f) :
+    ∃! p : ℝ, 0 < p ∧ d*p^2 + e*p - f = 0 := by
+  let z := Real.sqrt (e^2 + 4*d*f)
+  have hz : z^2 = e^2 + 4*d*f := Real.sq_sqrt (by positivity)
+  have h0 : 0 ≤ z := Real.sqrt_nonneg _
+  have lt : |e| < z := by
+    apply (sq_lt_sq₀ (abs_nonneg _) h0).mp
+    rw [sq_abs, hz]
+    linarith [mul_pos hd hf]
+  have h1 : e < z := (le_abs_self e).trans_lt lt
+  have h2 : -e < z := (neg_le_abs e).trans_lt lt
+  refine ⟨(z-e)/(2*d), ⟨div_pos (sub_pos.mpr h1) (by positivity), ?_⟩, ?_⟩
+  · field_simp
+    <;> nlinarith [hz]
+  · rintro p ⟨hp, he⟩
+    have fact : (2*d*p + e - z) * (2*d*p + e + z) = 0 := by
+      linarith only [hz, congrArg (fun y : ℝ => 4*d*y) he]
+    have hpos : 0 < 2*d*p + e + z := by linarith [mul_pos hd hp]
+    have heq := (mul_eq_zero.mp fact).resolve_right hpos.ne'
+    apply (eq_div_iff (by positivity : 2*d ≠ 0)).mpr
+    linarith
+
+def fixedPoint (a b q r p : ℝ) : Prop :=
+  p = q + a^2*p - (a*b*p)^2/(r+b^2*p)
+
+theorem scalar_dare (a b q r p : ℝ) (h : r+b^2*p ≠ 0) :
+    fixedPoint a b q r p ↔ b^2*p^2 + (r-q*b^2-a^2*r)*p - q*r = 0 := by
+  unfold fixedPoint
+  have rearrange (x y z : ℝ) : x = y - z ↔ z = y - x := by
+    constructor <;> intro he <;> linarith
+  rw [rearrange, div_eq_iff h]
+  constructor <;> intro he <;> linarith
+
+theorem positive_value (a b q r : ℝ) (hb : b ≠ 0) (hq : 0 < q) (hr : 0 < r) :
+    ∃! p : ℝ, 0 < p ∧ fixedPoint a b q r p := by
+  obtain ⟨p, ⟨hp, he⟩, only⟩ := root_selection (b^2) (r-q*b^2-a^2*r) (q*r)
+    (sq_pos_of_ne_zero hb) (mul_pos hq hr)
+  refine ⟨p, ⟨hp, (scalar_dare a b q r p (by positivity)).mpr he⟩, ?_⟩
+  rintro t ⟨ht, ht'⟩
+  exact only t ⟨ht, (scalar_dare a b q r t (by positivity)).mp ht'⟩
+
+theorem multiplier (a b r p : ℝ) (h : r+b^2*p ≠ 0) :
+    a + b * (-(a*b*p)/(r+b^2*p)) = a*r/(r+b^2*p) := by
+  field_simp
+  <;> ring
+
+theorem two_branches :
+    let z := Real.sqrt 5
+    fixedPoint 2 1 1 1 (2+z) ∧ fixedPoint 2 1 1 1 (2-z) ∧
+    2-z < 0 ∧ 2/(3+z) = (3-z)/2 ∧ 2/(3-z) = (3+z)/2 ∧
+    0 < (3-z)/2 ∧ (3-z)/2 < 1 ∧ 1 < (3+z)/2 := by
+  let z := Real.sqrt 5
+  have hz : z^2 = 5 := Real.sq_sqrt (by norm_num)
+  have hn : 0 ≤ z := Real.sqrt_nonneg _
+  have h2 : 2 < z := (sq_lt_sq₀ (by norm_num) hn).mp (by linarith)
+  have h3 : z < 3 := (sq_lt_sq₀ hn (by norm_num)).mp (by linarith)
+  change fixedPoint 2 1 1 1 (2+z) ∧ fixedPoint 2 1 1 1 (2-z) ∧
+    2-z < 0 ∧ 2/(3+z) = (3-z)/2 ∧ 2/(3-z) = (3+z)/2 ∧
+    0 < (3-z)/2 ∧ (3-z)/2 < 1 ∧ 1 < (3+z)/2
+  rw [scalar_dare _ _ _ _ _ (by linarith), scalar_dare _ _ _ _ _ (by linarith)]
+  rw [div_eq_iff (show 3 + z ≠ 0 by linarith), div_eq_iff (show 3 - z ≠ 0 by linarith)]
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+
+/-!
+## A differential equation read backwards
+
+Exercise 22.1, page 566. In continuous time the value coefficient ends at
+the terminal weight. Its negative derivative is the state weight plus
+twice the drift times the coefficient, less the squared coefficient
+divided by the input weight. The feedback gain is minus the coefficient
+divided by the input weight. The first identity is the scalar completion
+of the square along a trajectory, with the derivative expanded.
+
+For unit drift, weight three on the state and unit input weight, write
+the solution in terms of an exponential of the remaining time. We check
+the derivative and terminal condition directly. The optimality conclusion
+uses Theorem 22.1 of the reference. Over the unit interval the input is
+the negative of the displayed coefficient times the current state. The
+minimum cost is the initial coefficient times the initial state squared.
+The passage from the differential identity to the general integral
+optimality theorem is outside this calculation.
+-/
+
+theorem differential_square (a q r p x u : ℝ) (hr : 0 < r) :
+    q*x^2 + r*u^2 - (q + 2*a*p - p^2/r)*x^2 + 2*p*x*(a*x+u) =
+      r*(u + p/r*x)^2 := by
+  field_simp
+  <;> ring
+
+def horizonValue (T t : ℝ) : ℝ :=
+  3*(1 - Real.exp (-4*(T-t))) / (1 + 3*Real.exp (-4*(T-t)))
+
+theorem terminal_zero (T : ℝ) : horizonValue T T = 0 := by
+  simp [horizonValue]
+
+theorem value_derivative (T t : ℝ) :
+    HasDerivAt (horizonValue T)
+      (-(3 + 2*horizonValue T t - horizonValue T t ^ 2)) t := by
+  have he : HasDerivAt (fun s : ℝ => Real.exp (-4*(T-s)))
+      (Real.exp (-4*(T-t)) * 4) t := by
+    convert (((hasDerivAt_id' t).const_sub T).const_mul (-4)).exp using 1
+    <;> ring
+  have hd : 1 + 3*Real.exp (-4*(T-t)) ≠ 0 := by positivity
+  have hn := (he.const_sub 1).const_mul 3
+  have hb := (he.const_mul 3).const_add 1
+  unfold horizonValue
+  convert hn.div hb hd using 1
+  <;> field_simp <;> ring
+
+theorem unit_interval (x₀ : ℝ) :
+    horizonValue 1 0 * x₀^2 =
+      3*(1 - Real.exp (-4))/(1+3*Real.exp (-4))*x₀^2 := by
+  simp [horizonValue]
+
+open Filter Topology
+
+theorem long_horizon :
+    Tendsto (fun T => horizonValue T 0) atTop (nhds 3) := by
+  have h : Tendsto (fun T : ℝ => Real.exp (-(4*T))) atTop (nhds 0) :=
+    Real.tendsto_exp_neg_atTop_nhds_zero.comp
+      (tendsto_id.const_mul_atTop (by norm_num : (0 : ℝ) < 4))
+  have g : Tendsto (fun z : ℝ => 3*(1-z)/(1+3*z)) (nhds 0) (nhds 3) := by
+    have hc : ContinuousAt (fun z : ℝ => 3*(1-z)/(1+3*z)) 0 := by
+      fun_prop (disch := norm_num)
+    simpa using hc.tendsto
+  simpa only [Function.comp_def, horizonValue, sub_zero, neg_mul] using g.comp h
+
+theorem stabilizing_limit :
+    (3 : ℝ) + 2*1*3 - 3^2/1 = 0 ∧ (-3/1 : ℝ) = -3 ∧
+    (1 : ℝ) + (-3) = -2 ∧ (-2 : ℝ) < 0 ∧ (0 : ℝ) < 1 := by norm_num
+
+end
+end AItoBit.Systems.Regulation
+
+/-!
+## A three-outcome experiment
+
+Exercise 23.1, page 596. Each coordinate has mean zero. We compute four
+entries, in row order, so the second moment and the covariance can be
+checked against one another. The sum of the two diagonal entries must
+match the average squared length. The difference of the two coordinates
+has variance equal to the sum of those entries less both cross terms.
+Computing it from the three observations gives an independent check.
+-/
+
+namespace AItoBit.Systems.Moments
+noncomputable section
+
+abbrev Sample := ℝ × ℝ
+
+def avg (f : Sample → ℝ) : ℝ := (f (2,0) + f (0,2) + f (-2,-2))/3
+def cov (f g : Sample → ℝ) : ℝ :=
+  avg (fun z => (f z - avg f)*(g z - avg g))
+
+theorem sample_moments :
+    (avg Prod.fst, avg Prod.snd) = (0,0) ∧
+    (avg (fun z => z.1*z.1), avg (fun z => z.1*z.2),
+     avg (fun z => z.2*z.1), avg (fun z => z.2*z.2)) = (8/3,4/3,4/3,8/3) ∧
+    (cov Prod.fst Prod.fst, cov Prod.fst Prod.snd,
+     cov Prod.snd Prod.fst, cov Prod.snd Prod.snd) = (8/3,4/3,4/3,8/3) := by
+  norm_num [avg, cov]
+
+theorem sample_energy :
+    avg (fun z => z.1^2 + z.2^2) = 16/3 ∧
+    avg (fun z => z.1^2 + z.2^2) = cov Prod.fst Prod.fst + cov Prod.snd Prod.snd := by
+  norm_num [avg, cov]
+
+theorem difference_variance :
+    let d := fun z : Sample => z.1 - z.2
+    avg d = 0 ∧ cov d d = 8/3 ∧
+    cov d d = cov Prod.fst Prod.fst - cov Prod.fst Prod.snd -
+      cov Prod.snd Prod.fst + cov Prod.snd Prod.snd := by
+  norm_num [avg, cov]
+
+end
+end AItoBit.Systems.Moments
+
+namespace AItoBit.Systems.Estimation
+noncomputable section
+
+/-!
+## A scalar sensor and the cost of a wrong gain
+
+Exercises 24.1 and 24.2, page 619. Work directly with second moments.
+Let p and r be the two variances, c their covariance, and k the gain
+applied to the centered observation. The mean is put back after scaling.
+Expanding the square of the centered estimation error gives the quadratic
+below. When the measured variance is positive, the excess over the optimum
+is that variance times the square of the gain error. This gives a global
+minimum with an equality test. No distributional model is required for
+the algebra. The reduction from random variables to moments is explained
+here and is outside the formal calculation.
+-/
+
+def loss (p r c k : ℝ) : ℝ := p - 2*k*c + k^2*r
+
+def estimate (mx my k y : ℝ) : ℝ := mx + k*(y-my)
+
+theorem complete_square (p r c k : ℝ) (hr : 0 < r) :
+    loss p r c k = p - c^2/r + r*(k-c/r)^2 := by
+  unfold loss
+  field_simp
+  <;> ring
+
+theorem best_gain (p r c k : ℝ) (hr : 0 < r) :
+    loss p r c (c/r) ≤ loss p r c k ∧
+    (loss p r c (c/r) = loss p r c k ↔ k = c/r) := by
+  rw [complete_square _ _ _ _ hr, complete_square _ _ _ _ hr, sub_self]
+  rw [zero_pow (by decide : (2 : ℕ) ≠ 0), mul_zero, add_zero]
+  constructor
+  · exact le_add_of_nonneg_right (by positivity)
+  · constructor
+    · intro he
+      by_contra hn
+      have hp : 0 < r * (k - c/r)^2 :=
+        mul_pos hr (sq_pos_of_ne_zero (sub_ne_zero.mpr hn))
+      linarith
+    · rintro rfl
+      ring
+
+/-!
+With independent or merely uncorrelated additive noise of variance v,
+the observed variance is p plus v and the cross covariance is p. For
+the two noise levels the gains are four fifths and one half. The corresponding
+error variances are four fifths and two. The strict comparison uses positive
+variances. It would be false with a noiseless sensor.
+-/
+
+theorem additive_noise (p v : ℝ) (hp : 0 < p) (hv : 0 < v) :
+    loss p (p+v) p (p/(p+v)) = p*v/(p+v) ∧
+    p*v/(p+v) < p ∧ p*v/(p+v) < v := by
+  have h := add_pos hp hv
+  refine ⟨?_, (div_lt_iff₀ h).mpr ?_, (div_lt_iff₀ h).mpr ?_⟩
+  · unfold loss
+    field_simp
+    <;> ring
+  · nlinarith [sq_pos_of_pos hp]
+  · nlinarith [sq_pos_of_pos hv]
+
+theorem two_noise_levels (y : ℝ) :
+    estimate 2 3 (4/(4+1)) y = 2 + 4/5*(y-3) ∧ loss 4 5 4 (4/5) = 4/5 ∧
+    estimate 2 3 (4/(4+4)) y = 2 + 1/2*(y-3) ∧ loss 4 8 4 (1/2) = 2 := by
+  norm_num [estimate, loss] <;> ring
+
+/-!
+For the sum sensor, the cross covariance is three and the observation
+variance is five. The best gain makes the error uncorrelated with the
+measurement. The resulting error variance is one fifth. The sum retains
+direct information about the first component which would be lost if we
+kept just the second.
+-/
+
+theorem sum_sensor (y : ℝ) :
+    estimate 2 (2+1) ((2+1)/(2+2*1+1)) y = 2 + 3/5*(y-3) ∧
+    (3 : ℝ) - 3/5*5 = 0 ∧ loss 2 5 3 (3/5) = 1/5 ∧
+    loss 2 5 3 (3/5) < loss 2 1 1 1 := by
+  norm_num [estimate, loss] <;> ring
+
+/-!
+## Three corrections of a random walk
+
+Exercise 25.3, page 644. A pair stores a predicted mean followed by its
+variance. Each row returns the gain, corrected mean, corrected variance,
+next mean and next variance. The update discounts the innovation according
+to the uncertainty in the prior. One unit of fresh process noise is then
+added to the variance. In particular, the second measurement pulls the
+mean down by three tenths. The gain of three fifths is above one half
+because the prior variance exceeds the measurement variance. A noisy
+measurement still receives less than full weight.
+-/
+
+def filterRow (m p y : ℝ) : ℝ × ℝ × ℝ × ℝ × ℝ :=
+  let k := p / (p+1)
+  let z := m + k*(y-m)
+  let v := (1-k)*p
+  (k,z,v,z,v+1)
+
+theorem walk_table :
+    filterRow 0 1 1 = (1/2,1/2,1/2,1/2,3/2) ∧
+    filterRow (1/2) (3/2) 0 = (3/5,1/5,3/5,1/5,8/5) ∧
+    filterRow (1/5) (8/5) 2 = (8/13,17/13,8/13,17/13,21/13) := by
+  norm_num [filterRow]
+
+theorem correction_size :
+    (1/5 : ℝ) - 1/2 = -3/10 ∧ (1/2 : ℝ) < 3/5 ∧ (3/5 : ℝ) < 1 := by
+  norm_num
+
+theorem below_equilibrium : (21/13 : ℝ) < (1 + Real.sqrt 5)/2 := by
+  have hp := Real.sqrt_nonneg 5
+  have hs := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)
+  have h : (29/13 : ℝ) < Real.sqrt 5 := by
+    by_contra! contra
+    nlinarith [mul_nonneg (sub_nonneg.mpr contra) (show 0 ≤ 29/13 + Real.sqrt 5 by positivity)]
+  linarith
+
+/-!
+## Moving the update across the prediction
+
+Exercise 26.3, page 668. The two products can have different kernels.
+Trying to conjugate by a factor would therefore require an unjustified
+inverse. The polynomial identity for swapped products works for singular
+factors too. It records multiplicities, including the multiplicity at zero.
+Substituting the correction and prediction matrices then identifies both
+error spectra. The sensor is allowed to be rectangular.
+-/
+
+open Matrix
+
+theorem swap_characteristic {n : ℕ} (E H : Matrix (Fin n) (Fin n) ℝ) (t : ℝ) :
+    (Matrix.scalar (Fin n) t - E*H).det = (Matrix.scalar (Fin n) t - H*E).det ∧
+    (E*H).charpoly = (H*E).charpoly := by
+  refine ⟨?_, Matrix.charpoly_mul_comm E H⟩
+  rw [← Matrix.eval_charpoly, ← Matrix.eval_charpoly, Matrix.charpoly_mul_comm E H]
+
+theorem error_spectra {n p : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    (M : Matrix (Fin n) (Fin p) ℝ) (C : Matrix (Fin p) (Fin n) ℝ) :
+    ((1 - M*C)*A).charpoly = (A - (A*M)*C).charpoly := by
+  rw [Matrix.charpoly_mul_comm, mul_sub, mul_one, Matrix.mul_assoc]
+
+end
+end AItoBit.Systems.Estimation

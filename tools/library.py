@@ -284,6 +284,11 @@ def study_editions():
             "Lean source": f"{REPO}/blob/main/{source}.lean",
         })
 
+    systems = "linear-systems/"
+    yield record("LinearSystems", "Linear Systems in Lean", "LinearAlgebra",
+                 systems, systems + "LinearSystems.pdf", systems + "LinearSystems.epub",
+                 "../MathBooks/LinearSystems/", "MathBooks/LinearSystems")
+
     book = "finite-groups-2026/"
     yield record("FiniteGroupsBook2026", "Finite Groups through Actions", "study-A3",
                  book, book + "FiniteGroupsBook2026.pdf", book + "FiniteGroupsBook2026.epub",

@@ -95,7 +95,7 @@ def fit_print_budget():
                     score, picked = cost, ((i, width), *chosen)
             best[i, count] = score, picked
     score, picks = best[0, 0]
-    if len(picks) != expected or score > text_height - 18:
+    if len(picks) != expected or 0.92 * score > text_height - 18:
         raise ValueError(f"No layout for {expected} recovered pages: {score}pt")
     pairs, spreads = [], []
     for i, width in picks:
@@ -110,15 +110,18 @@ def fit_print_budget():
     new_wrap = old_wrap[:-2] + ", " + ", ".join(f'"16.{i}"' for i in range(81, 94)) + "}:"
     source = replace_once(source, old_wrap, new_wrap)
 
-    def set_constant(label, additions):
-        nonlocal source
-        old = next(line for line in source.splitlines() if line.startswith(label + " = "))
-        previous = ast.literal_eval(old.split(" = ", 1)[1])
-        new = "{" + ", ".join(repr(p) for p in sorted(previous | set(additions))) + "}"
-        source = replace_once(source, old, label + " = " + new)
-
-    set_constant("TIGHT_START", [group[0] for group in pairs + spreads])
-    set_constant("TIGHT_END", [group[-1] for group in pairs + spreads])
+    packed_starts = sorted(group[0] for group in pairs + spreads)
+    packed_ends = sorted(group[-1] for group in pairs + spreads)
+    source = replace_once(source, "\ndef pagination():",
+        "\nPACKED_START = " + repr(packed_starts)
+        + "\nPACKED_END = " + repr(packed_ends) + "\n\n\ndef pagination():")
+    anchor_spacing = "        if num in TIGHT_START:"
+    source = replace_once(source, anchor_spacing,
+        '        if num in PACKED_START:\n'
+        r'            pages.append(r"\begingroup\linespread{0.92}\selectfont\setlength\parskip{3pt}")'
+        + "\n" + anchor_spacing)
+    source = replace_once(source, "        if num in TIGHT_END:",
+        "        if num in TIGHT_END or num in PACKED_END:")
     anchor = "lead, middle, last = map(set, zip(*SPREADS))"
     source = replace_once(source, anchor, anchor + "\nPAIRS = " + repr(pairs)
         + "\npair_lead = {a for a, _ in PAIRS}\npair_last = {b for _, b in PAIRS}")

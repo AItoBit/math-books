@@ -120,7 +120,7 @@ pdf,kind,number,status,declarations
 64,Exercise,2.12,solution,cascade_subspaces cascade_rank strict_drop
 64,Exercise,2.13,solution,full_dimension equal_dimensions poly_derivative_onto poly_derivative_not_injective poly_integral_injective poly_integral_not_onto poly_infinite_dimension
 64,Exercise,2.14,solution,reverse_product_inverse sum_equals_product no_identity_commutator
-64,Exercise,2.15,pending,
+64,Exercise,2.15,solution,rank_coordinates unit_coordinates same_rank_iff cut_pad normal_entry normal_rank reduce_rectangular separate_blocks block_rank
 66,Example,3.1,pending,
 66,Definition,3.1,pending,
 66,Proposition,3.1,linked,one_adjoint

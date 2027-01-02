@@ -37,6 +37,9 @@ import Mathlib.Topology.Order.ProjIcc
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.LinearAlgebra.Matrix.Symmetric
+import Mathlib.LinearAlgebra.Projection
+import Mathlib.LinearAlgebra.Isomorphisms
+import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -2813,6 +2816,219 @@ theorem triangular_strict : mass triangularMap = 14 ∧
 
 end
 end AItoBit.Systems.Cost
+
+/-!
+## A rectangular array in its own coordinates
+
+Exercise 2.15, page 48. A sensor has r independent outputs. Split its
+input space into a complement of the kernel followed by the kernel,
+and split the output space into the image followed by a complement.
+The first isomorphism theorem identifies the first input block with
+the first output block. Choose the same coordinates on both copies of
+the image. In these coordinates the map keeps the first r entries and
+writes zero in all other output slots.
+
+Writing the two blocks as a product makes the sizes explicit even when
+one block is empty. The change of coordinates on the input side decodes
+coordinates. The change on the output side encodes measurements. Reversing
+either convention would put the wrong inverse in the matrix formula.
+-/
+
+namespace AItoBit.Systems.NormalForm
+open Matrix Module
+noncomputable section
+
+abbrev Vec (n : ℕ) := Fin n → ℝ
+abbrev Rect (m n : ℕ) := Matrix (Fin m) (Fin n) ℝ
+
+variable {m n r : ℕ}
+
+theorem rank_coordinates (A : Rect m n) (hr : A.rank = r) :
+    ∃ (U : (Vec r × Vec (n-r)) ≃ₗ[ℝ] Vec n)
+      (V : Vec m ≃ₗ[ℝ] (Vec r × Vec (m-r))),
+      ∀ x, V (A.mulVecLin (U x)) = (x.1, 0) := by
+  let f := A.mulVecLin
+  have hr' : finrank ℝ (LinearMap.range f) = r := hr
+  obtain ⟨C, hC⟩ := Submodule.exists_isCompl (LinearMap.ker f)
+  obtain ⟨D, hD⟩ := Submodule.exists_isCompl (LinearMap.range f)
+  let c : C ≃ₗ[ℝ] LinearMap.range f :=
+    ((LinearMap.ker f).quotientEquivOfIsCompl C hC).symm.trans f.quotKerEquivRange
+  have hc (z : C) : (c z : Vec m) = f z := by
+    exact f.quotKerEquivRange_apply_mk z
+  let a := C.prodEquivOfIsCompl (LinearMap.ker f) hC.symm
+  let b := (LinearMap.range f).prodEquivOfIsCompl D hD
+  have hd : finrank ℝ D = m - r := by
+    have e := b.finrank_eq
+    rw [Module.finrank_prod, hr'] at e
+    simp [Vec] at e
+    omega
+  have hk : finrank ℝ (LinearMap.ker f) = n - r := by
+    have e := f.finrank_range_add_finrank_ker
+    rw [hr'] at e
+    simp [Vec] at e
+    omega
+  let v : LinearMap.range f ≃ₗ[ℝ] Vec r :=
+    LinearEquiv.ofFinrankEq _ _ (by simp [Vec, hr'])
+  let w : LinearMap.ker f ≃ₗ[ℝ] Vec (n-r) :=
+    LinearEquiv.ofFinrankEq _ _ (by simp [Vec, hk])
+  let t : D ≃ₗ[ℝ] Vec (m-r) :=
+    LinearEquiv.ofFinrankEq _ _ (by simp [Vec, hd])
+  refine ⟨(((v.symm.trans c.symm).prodCongr w.symm).trans a),
+    b.symm.trans (v.prodCongr t), ?_⟩
+  rintro ⟨y, z⟩
+  have hf : f (a (c.symm (v.symm y), w.symm z)) = (v.symm y : Vec m) := by
+    change f ((c.symm (v.symm y) : Vec n) + (w.symm z : Vec n)) = _
+    rw [map_add, LinearMap.mem_ker.mp (w.symm z).property, add_zero, ← hc,
+      c.apply_symm_apply]
+  change (v.prodCongr t) (b.symm (f (a (c.symm (v.symm y), w.symm z)))) = (y, 0)
+  rw [hf]
+  have hb : b.symm (v.symm y : Vec m) = (v.symm y, 0) :=
+    Submodule.prodEquivOfIsCompl_symm_apply_left _ _ hD _
+  rw [hb, LinearEquiv.prodCongr_apply, v.apply_symm_apply, map_zero]
+
+theorem unit_coordinates (e : Vec n ≃ₗ[ℝ] Vec n) :
+    IsUnit (LinearMap.toMatrix' e.toLinearMap) := by
+  have h : LinearMap.toMatrix' e.toLinearMap * LinearMap.toMatrix' e.symm.toLinearMap =
+      (1 : Rect n n) := by
+    apply Matrix.toLin'.injective
+    rw [Matrix.toLin'_mul, Matrix.toLin'_toMatrix', Matrix.toLin'_toMatrix',
+      Matrix.toLin'_one]
+    exact LinearMap.ext e.apply_symm_apply
+  exact Matrix.isUnit_iff_isUnit_det.mpr (Matrix.isUnit_det_of_right_inverse h)
+
+/-!
+## Comparing two sets of sensors
+
+Once both arrays have the same normal form, use the decoder of the first
+after the inverse decoder of the second. Feed its result through the first
+array. Encode that output and undo the second output convention. This is
+the second array on every vector. Conversely an invertible multiplier
+on either side preserves the rank, so unequal ranks are conclusive.
+-/
+
+def equivalent (A B : Rect m n) : Prop :=
+  ∃ (P : Rect m m) (Q : Rect n n), IsUnit P ∧ IsUnit Q ∧ P * A * Q = B
+
+theorem same_rank_iff (A B : Rect m n) : equivalent A B ↔ A.rank = B.rank := by
+  constructor
+  · rintro ⟨P, Q, hp, hq, rfl⟩
+    rw [Matrix.rank_mul_eq_left_of_isUnit_det Q _ (Q.isUnit_iff_isUnit_det.mp hq),
+      Matrix.rank_mul_eq_right_of_isUnit_det P _ (P.isUnit_iff_isUnit_det.mp hp)]
+  · intro h
+    obtain ⟨ua, va, ha⟩ := rank_coordinates A h
+    obtain ⟨ub, vb, hb⟩ := rank_coordinates B rfl
+    let p := va.trans vb.symm
+    let q := ub.symm.trans ua
+    refine ⟨_, _, unit_coordinates p, unit_coordinates q, ?_⟩
+    apply Matrix.toLin'.injective
+    apply LinearMap.ext
+    intro x
+    rw [Matrix.toLin'_mul_apply, Matrix.toLin'_mul_apply, Matrix.toLin'_toMatrix',
+      Matrix.toLin'_toMatrix']
+    change vb.symm (va (A.mulVecLin (ua (ub.symm x)))) = B.mulVecLin x
+    apply vb.injective
+    rw [vb.apply_symm_apply, ha, ← hb (ub.symm x), ub.apply_symm_apply]
+
+/-!
+## A leading identity block, including rank zero
+
+Truncate the input to r slots, then append zeros to get the output size.
+The truncation has a right inverse and the padding has a left inverse.
+The range is exactly the padded space. This supplies a fixed rectangular
+representative of each class defined by the preceding calculation.
+-/
+
+def cut (h : r ≤ n) : Vec n →ₗ[ℝ] Vec r where
+  toFun x i := x (Fin.castLE h i)
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+def pad (r m : ℕ) : Vec r →ₗ[ℝ] Vec m where
+  toFun x i := if hi : i.val < r then x ⟨i.val, hi⟩ else 0
+  map_add' x y := by
+    funext i
+    by_cases h : i.val < r <;> simp [h]
+  map_smul' a x := by
+    funext i
+    by_cases h : i.val < r <;> simp [h]
+
+theorem cut_pad (h : r ≤ n) (x : Vec r) : cut h (pad r n x) = x := by
+  funext i
+  simp [cut, pad, i.isLt]
+
+def normal (m : ℕ) (h : r ≤ n) : Rect m n :=
+  LinearMap.toMatrix' ((pad r m).comp (cut h))
+
+theorem normal_entry (h : r ≤ n) (i : Fin m) (j : Fin n) :
+    normal m h i j = if i.val < r ∧ i.val = j.val then 1 else 0 := by
+  rw [normal, LinearMap.toMatrix'_apply, LinearMap.comp_apply]
+  by_cases hi : i.val < r
+  · simp [pad, cut, hi, Pi.single_apply, Fin.ext_iff]
+  · simp [pad, hi]
+
+theorem normal_rank (h : r ≤ n) (k : r ≤ m) : (normal m h).rank = r := by
+  have inj : Function.Injective (pad r m) :=
+    (show Function.LeftInverse (cut k) (pad r m) from cut_pad k).injective
+  have sur : Function.Surjective (cut h) := fun x => ⟨pad r n x, cut_pad h x⟩
+  have he : (normal m h).mulVecLin = (pad r m).comp (cut h) :=
+    Matrix.toLin'_toMatrix' _
+  rw [Matrix.rank, he, LinearMap.range_comp_of_range_eq_top _
+    (LinearMap.range_eq_top.mpr sur), LinearMap.finrank_range_of_inj inj]
+  simp [Vec]
+
+theorem reduce_rectangular (A : Rect m n) : equivalent A (normal m A.rank_le_width) :=
+  (same_rank_iff _ _).mpr (normal_rank _ A.rank_le_height).symm
+
+/-!
+## Independent instruments have additive ranks
+
+The stacked output of two independent experiments splits into its upper
+and lower parts. On the reachable outputs this split is injective, since
+it reads every coordinate. It is surjective because two separate inputs
+can be joined without changing either measurement. Taking dimensions of
+this explicit isomorphism proves the rank formula.
+-/
+
+variable {p q : ℕ}
+
+theorem separate_blocks (A : Rect m n) (B : Rect p q)
+    (x : (Fin n ⊕ Fin q) → ℝ) :
+    (Matrix.fromBlocks A 0 0 B).mulVecLin x =
+      Sum.elim (A.mulVecLin (x ∘ Sum.inl)) (B.mulVecLin (x ∘ Sum.inr)) := by
+  funext i
+  cases i <;> simp [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, Fintype.sum_sum_type]
+
+theorem block_rank (A : Rect m n) (B : Rect p q) :
+    (Matrix.fromBlocks A 0 0 B).rank = A.rank + B.rank := by
+  let F := (Matrix.fromBlocks A 0 0 B).mulVecLin
+  let splitOutput : LinearMap.range F →ₗ[ℝ]
+      LinearMap.range A.mulVecLin × LinearMap.range B.mulVecLin :=
+    { toFun := fun y =>
+        (⟨y.val ∘ Sum.inl, by
+          obtain ⟨x, hx⟩ := y.property
+          exact ⟨x ∘ Sum.inl, by rw [← hx]; unfold F; rw [separate_blocks]; rfl⟩⟩,
+         ⟨y.val ∘ Sum.inr, by
+          obtain ⟨x, hx⟩ := y.property
+          exact ⟨x ∘ Sum.inr, by rw [← hx]; unfold F; rw [separate_blocks]; rfl⟩⟩)
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+  have bij : Function.Bijective splitOutput := by
+    constructor
+    · intro y z h
+      apply Subtype.ext
+      funext i
+      cases i with
+      | inl j => exact congrArg (fun t => t.1.val j) h
+      | inr j => exact congrArg (fun t => t.2.val j) h
+    · rintro ⟨⟨y, x, rfl⟩, ⟨z, w, rfl⟩⟩
+      refine ⟨⟨Sum.elim (A.mulVecLin x) (B.mulVecLin w), ?_⟩, rfl⟩
+      exact ⟨Sum.elim x w, by unfold F; rw [separate_blocks]; rfl⟩
+  have dim := (LinearEquiv.ofBijective splitOutput bij).finrank_eq
+  rw [Module.finrank_prod] at dim
+  exact dim
+
+end
+end AItoBit.Systems.NormalForm
 
 /-!
 ## Moving an operator across a pairing

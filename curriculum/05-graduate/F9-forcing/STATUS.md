@@ -32,7 +32,7 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 
 ## Actual print allocation
 
-The first seven pages hold the guide and contents. The earlier proof pages retain their pagination. The continuation begins on page 506. Four longer proof listings have a dedicated facing page. This draft uses 531 rendered pages against the 510-page target. It keeps the verified earlier proof pages at their existing type size. The final edition needs a new page allocation that keeps the listings readable. The guides and indexes are on pages 527–530 and the notation and references are on page 531.
+The first seven pages hold the guide and contents. The compact layout preserves the chapter order and Lean type sizes. Twenty sections now place the exposition and code together on one page. Sections 16.175 and 16.176 also share a page. The continuation begins on page 490. The guides and indexes occupy pages 506–509 and notation and references are on page 510.
 
 | Chapter | Printed pages | Sections | Exercises |
 | --- | ---: | ---: | ---: |
@@ -51,7 +51,7 @@ The first seven pages hold the guide and contents. The earlier proof pages retai
 | 13 | 267–284 | 24 | 9 |
 | 14 | 285–306 | 30 | 11 |
 | 15 | 307–323 | 26 | 9 |
-| 16 | 324–526 | 209 | 51 |
+| 16 | 324–505 | 209 | 51 |
 
 ## Current proof map
 

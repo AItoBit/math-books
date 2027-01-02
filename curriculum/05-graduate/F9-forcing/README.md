@@ -1,6 +1,6 @@
 # F9 · Forcing
 
-**Chapter draft** · Graduate foundations · 531 rendered pages · 510-page target
+**Chapter draft** · Graduate foundations · 510 of 510 target pages
 
 [PDF](Forcing.pdf) · [LaTeX](Forcing.tex) · [EPUB](Forcing.epub) · [Web reader source](index.html) · [Literate Lean 4 for Verso](../../../MathBooks/Forcing.lean) · [Declaration map and axioms](audit.json) · [Scope and roadmap](STATUS.md) · [Review record](REVIEW.md)
 
@@ -27,7 +27,7 @@ Sections 16.167–16.175 build a witness hull, recover a countable transitive re
 
 The [searchable mathematical index](index.html#results) connects each inventoried claim to its argument, declaration names and axiom dependencies. Choose Exercise to find complete worked problems.
 
-Pages 527–530 give the reading guides, subject index and directory of all 190 worked solutions. Page 531 collects notation and sources.
+Pages 506–509 give the reading guides, subject index and directory of all 190 worked solutions. Page 510 collects notation and sources.
 
 The [authoring directory](../../../library/05-graduate/foundations/F9/draft/) gives build instructions. The bounded interpretation in Chapter 5 and the calculations in Chapters 6–10 take place in the external universe. The fixed-condition criteria require a closed collection of names with enough generic filters. Section 9.14 uses formula-specific preparation. The simultaneous construction in Section 9.37 assumes an externally indexed closed family with a default index and encodings of both index and condition types. Section 16.27 leaves the construction of a family satisfying all the closure conditions open. No unrestricted preservation or consistency theorem for ZFC is claimed. Deployment follows integration into the main branch.
 

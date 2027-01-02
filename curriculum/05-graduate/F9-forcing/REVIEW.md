@@ -1,6 +1,6 @@
 # Forcing · Review through Section 16.183
 
-This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 531 rendered pages against the 510-page target. Its 663 numbered sections run from pages 8 to 526. Pages 527–530 hold the guides and indexes. Page 531 records conventions, reading routes and references.
+This is an author’s review of the working text. Independent mathematical, pedagogical and copy reviews are still open. The PDF has 510 rendered pages against the 510-page target. Its 663 numbered sections run from pages 8 to 505. Pages 506–509 hold the guides and indexes. Page 510 records conventions, reading routes and references.
 
 ## What the counts mean
 
@@ -419,9 +419,9 @@ The [block review](../../../library/05-graduate/foundations/F9/draft/chapters/cl
 | Lean | The integrated audit covers 40 new declarations for 88 inventoried obligations. The three deprecated conditional lemmas were replaced with the pinned toolchain's current equivalents. |
 | Counterexamples | The absence of a particular constructed power name is deduced from a root guard. The infinite example still satisfies the internal formula at every condition. |
 | Editorial | The argument preserves the meaning and scope of the conditional statement in Section 16.27. Its two general source and closure obligations are still open. |
-| Visual | The proofing edition preserves the existing type size and gives four long listings an additional page. The author inspected print pages 7, 507, 510, 523, 525 and 530. The 21-page difference from the target remains a layout task. |
+| Visual | The 510-page layout preserves the type size of the Lean listings. It uses measured single-page treatments and two tighter prose blocks. All print listings and destinations were checked against the source. |
 | Bibliography | The annotated bibliography points to Mathlib's countable sets and well-founded membership at the pinned revision. These provide the abstract enumeration and recursion, respectively. |
-| Publication | The earlier 510-page snapshot retains its completed CI evidence. The 531-page snapshot requires complete site and public checks at its own commit. |
+| Publication | The earlier 510-page snapshot retains its completed CI evidence. The current 510-page snapshot requires complete site and public checks at its own commit. |
 
 ## Finding an argument
 

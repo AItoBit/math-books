@@ -1,4 +1,4 @@
-name: Measure the Forcing reflection argument in print
+name: Measure the Forcing finite-input classification in print
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
     paths:
       - '.github/workflows/f9-reflection-preview.yml'
       - 'library/05-graduate/foundations/F9/draft/chapters/preview_reflection_power.py'
-      - 'library/05-graduate/foundations/F9/draft/chapters/ReflectedPowerObstruction.lean'
+      - 'library/05-graduate/foundations/F9/draft/chapters/ReflectedPowerFiniteness.lean'
 
 permissions:
   actions: read
@@ -27,14 +27,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/164979279683" --jq '.steps[] | select(.name == "Compile the integrated source and check its PDF, HTML and EPUB") | .conclusion')
+          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/164984334728" --jq '.steps[] | select(.name == "Compile the integrated source and check its PDF, HTML and EPUB") | .conclusion')
           test "$conclusion" = success
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 53273450236
+          run-id: 53275022033
           name: forcing-review-editions
           path: .f9-checked-edition
+      - name: Verify the prerequisite edition hashes
+        run: |
+          echo 'e41cb321806cb8185f534bcaa09245cb132f822eeb923bd532cdfd65ed906dba  .f9-checked-edition/MathBooks/Forcing.lean' | sha256sum --check
+          echo '8e2e0de1c4d5d27eb14c7b583678ccab9f31463ac133c328ef18fd7ec0477581  .f9-checked-edition/curriculum/05-graduate/F9-forcing/Forcing.pdf' | sha256sum --check
+          echo 'f99997eb83c7c75748760598e8da455d7e6e55137b864ce60881040dfa69936a  .f9-checked-edition/curriculum/05-graduate/F9-forcing/audit.json' | sha256sum --check
+          echo '5e22eca5efc0ed261dff397f12429a2240d41c491d9cd47b76975ebe61c28a0e  .f9-checked-edition/library/05-graduate/foundations/F9/draft/obligations.tsv' | sha256sum --check
+          echo '067ea693415776c1cad66011677c377a33c0ab2b83e0fa763217075a0688f612  .f9-checked-edition/library/05-graduate/foundations/F9/draft/print/build.py' | sha256sum --check
       - name: Install the pinned typesetter
         run: |
           cd "$RUNNER_TEMP"
@@ -50,7 +57,7 @@ jobs:
           "$RUNNER_TEMP/f9-python/bin/python" library/05-graduate/foundations/F9/draft/chapters/preview_reflection_power.py .f9-checked-edition
       - uses: actions/upload-artifact@v4
         with:
-          name: forcing-reflection-print-layout
+          name: forcing-finiteness-print-layout
           path: |
             MathBooks/Forcing.lean
             library/05-graduate/foundations/F9/draft/obligations.tsv

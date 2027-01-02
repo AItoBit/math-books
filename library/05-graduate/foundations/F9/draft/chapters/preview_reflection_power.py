@@ -30,8 +30,8 @@ def fit_print_budget(manuscript_text, dedicated_listings, source):
     rows = audit["sections"]
     ordered = re.findall(r"^### (\d+\.\d+[a-z]?)  ", manuscript_text, re.M)
     expected = len(ordered) - len(rows) + len(dedicated_listings)
-    if len(rows) != 624 or len(ordered) != 630 or audit["pages"] != 510:
-        raise ValueError("The continuation requires the verified 624-section, 510-page baseline.")
+    if len(rows) != 630 or len(ordered) != 635 or audit["pages"] != 510:
+        raise ValueError("The continuation requires the verified 630-section, 510-page baseline.")
 
     import ast
 
@@ -126,7 +126,7 @@ def fit_print_budget(manuscript_text, dedicated_listings, source):
     additions = [number for number in ast.literal_eval(extra) if number not in split_in_spread]
     additions.extend(dedicated_listings)
     source = replace_once(source, "extra = set(" + extra + ")", "extra = set(" + repr(additions) + ")")
-    old_wrap = '", "16.143", "16.144"}:'
+    old_wrap = '", "16.149", "16.150"}:'
     new_wrap = old_wrap[:-2] + ", " + ", ".join(f'"{number}"' for number in ordered[-(len(ordered) - len(rows)):]) + "}:"
     source = replace_once(source, old_wrap, new_wrap)
 
@@ -168,12 +168,12 @@ def rebalance_solution_index(source, expected):
     return source[:start] + "\n\n".join(pages) + "\n-/\n"
 
 
-BLOCKS = [("ReflectedPowerObstruction", "reflected-power-obstruction", 20, 145, 150)]
+BLOCKS = [("ReflectedPowerFiniteness", "reflected-power-finiteness", 21, 151, 155)]
 
 
 def assemble(source, ledger, blocks):
     end = "end MathBooks.Forcing\n"
-    heading = next(line for line in source.splitlines() if line.startswith("Solution 16.144 · "))
+    heading = next(line for line in source.splitlines() if line.startswith("Solution 16.150 · "))
     exercises = []
     for name, book, obligations, first, last in blocks:
         fragment = (DRAFT / "chapters" / f"{name}.lean").read_text(encoding="utf-8")
@@ -198,7 +198,7 @@ def assemble(source, ledger, blocks):
     source = replace_once(source, heading, "\n\n".join([heading, *exercises]))
     if len(exercises) != 1:
         raise ValueError(f"Expected one new solution entry, got {len(exercises)}")
-    return rebalance_solution_index(source, 182), ledger
+    return rebalance_solution_index(source, 183), ledger
 
 
 
@@ -226,7 +226,7 @@ def main():
                                          ledger.read_text(encoding="utf-8"), BLOCKS)
     manuscript.write_text(proposed, encoding="utf-8")
     ledger.write_text(proposed_ledger, encoding="utf-8")
-    for listings in ((), ("16.149",), ("16.147", "16.149", "16.150")):
+    for listings in (("16.152",), ("16.152", "16.154"), ("16.152", "16.154", "16.155")):
         try:
             fit_print_budget(proposed, listings, original)
             book = runpy.run_path(str(generator))
@@ -235,7 +235,7 @@ def main():
         except (RuntimeError, ValueError) as issue:
             print(f"Pagination trial with listing pages {listings} failed: {issue}", flush=True)
             continue
-        if (pages, len(lessons)) != (510, 630):
+        if (pages, len(lessons)) != (510, 635):
             raise ValueError(f"Unexpected preview size: {pages} pages, {len(lessons)} lessons")
         pdf = PdfReader(book["OUT"] / "Forcing.pdf")
         anchors = pdf.named_destinations
@@ -246,12 +246,12 @@ def main():
         exercises = [item["number"] for item in lessons if item["title"].startswith("Exercise.")]
         indexed = [para.split()[1] for _, paras in book["study_guide"]()
                    for para in paras if para.startswith("Solution ")]
-        if exercises != indexed or len(exercises) != 182:
+        if exercises != indexed or len(exercises) != 183:
             raise ValueError("Check the worked-solution index.")
         for number in exercises:
             if pdf.get_destination_page_number(anchors["sol" + number]) + 1 != book["starts"][number]:
                 raise ValueError(f"Check print solution target {number}")
-        print("Verified 510 pages, 630 section anchors and listings, and 182 solution targets.", flush=True)
+        print("Verified 510 pages, 635 section anchors and listings, and 183 solution targets.", flush=True)
         return
     raise SystemExit("No proposed print layout passed. Inspect the typesetting log.")
 

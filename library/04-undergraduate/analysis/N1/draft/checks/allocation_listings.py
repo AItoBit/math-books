@@ -10,7 +10,7 @@ CHAPTER = DRAFT / "chapters/quadrature-allocation.md"
 
 
 def main() -> None:
-    source = (DRAFT / "proofs/DyadicQuadrature.lean").read_text()
+    source = (DRAFT.parents[4] / "MathBooks/Studies/CalculusQuadrature.lean").read_text()
     chapter = CHAPTER.read_text()
     with (DRAFT / "quadrature-allocation.tsv").open() as registry:
         for row in csv.DictReader(registry, delimiter="\t"):

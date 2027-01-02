@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="232" viewBox="0 0 640 232"
+     role="img" aria-labelledby="title description">
+  <title id="title">Two first choices and the remaining budget</title>
+  <desc id="description">Leave the first block alone and send the full budget to the tail.
+    Alternatively choose an affordable depth k and subtract its cost before using the tail.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#263238"/>
+    </marker>
+  </defs>
+  <rect x="190" y="12" width="260" height="49" rx="8" fill="#f3f5f6" stroke="#263238"/>
+  <rect x="12" y="163" width="285" height="49" rx="8" fill="#f3f5f6" stroke="#263238"/>
+  <rect x="343" y="163" width="285" height="49" rx="8" fill="#f3f5f6" stroke="#263238"/>
+  <path d="M292 61 L152 162 M349 61 L486 162" fill="none" stroke="#263238"
+        stroke-width="2" marker-end="url(#arrow)"/>
+  <g font-family="DejaVu Sans,sans-serif" font-size="17" text-anchor="middle" fill="#182228">
+    <text x="320" y="43">First block and tail, budget b</text>
+    <text x="144" y="112">Leave unchanged</text>
+    <text x="492" y="112">Choose affordable depth k</text>
+    <text x="155" y="193">Tail, budget b</text>
+    <text x="485" y="193">Tail, budget b − cost(k)</text>
+  </g>
+</svg>

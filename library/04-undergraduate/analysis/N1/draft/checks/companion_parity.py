@@ -1,4 +1,4 @@
-"""Audit the complete Newton proof bodies in the rendered Calculus companion."""
+"""Audit the complete numerical proof bodies in the rendered Calculus companion."""
 import argparse
 from collections import Counter
 from html.parser import HTMLParser
@@ -43,7 +43,7 @@ def require_proofs(label, text, proofs):
     missing = [name for name, body in proofs.items() if "".join(body.split()) not in compact]
     if missing:
         raise ValueError(f"{label} lacks full bodies for {', '.join(missing)}")
-    print(f"{label}: matched all {len(proofs)} Newton declarations")
+    print(f"{label}: matched all {len(proofs)} declarations")
 
 
 def main():

@@ -407,6 +407,8 @@ For [N1-NT-E2](#newton-square-root-problems), the first step is the average of \
 
 For \(r>0\) with \(r^2=2\), we have \(y^2-r^2=(577^2-2\cdot408^2)/408^2=1/166464>0\). Write the left side as \((y-r)(y+r)\). Because \(y>1\) and \(r>0\), the sum \(y+r\) is greater than one. Dividing by it gives \(0<y-r<1/166464<1/1000\), as required.
 
+com/AItoBit/math-books/blob/main/MathBooks/Studies/CalculusNewton.lean).
+
 **Lean 4 · N1-NT-E2**
 
 ~~~lean
@@ -711,6 +713,8 @@ For [N1-NE-E3](#newton-enclosures-problems), the next upper endpoint is \((8/3+2
 \]
 Return \(m=(336/127+127/48)/2\). Its error is at most \(1/12192<1/10000\) by the midpoint certificate. The strict comparison follows by cross-multiplying the positive denominators. A comparison of consecutive upper iterates alone would omit the step that turns the numbers into a bound on the unknown root.
 
+com/AItoBit/math-books/blob/main/MathBooks/Studies/CalculusNewton.lean). It is also the extraction map for the inline listings when the companion is assembled.
+
 **Lean 4 · N1-NE-E3**
 
 ~~~lean
@@ -921,6 +925,8 @@ For [N1-NC-E3](#newton-relative-accuracy-problems), start with N1-NE-12 and appl
 <\frac{1}{30000}.
 \]
 The cancellation uses \(6096=48\cdot127\), and the last comparison reverses the positive denominators. The bound also explains why the earlier absolute stopping test and the new relative test have different conclusions for the same rational midpoint.
+
+com/AItoBit/math-books/blob/main/MathBooks/Studies/CalculusNewton.lean). For the next section, compare how long a halving budget and a quadratic budget take to guarantee the same tolerance.
 
 **Lean 4 · N1-NC-E3**
 
@@ -1234,4 +1240,2213 @@ theorem strictly_positive_iterate_width (r u : ℝ) (hr : 0 < r) (hru : r < u) (
     0 < iterates (r ^ 2) u n - lower (r ^ 2) (iterates (r ^ 2) u n) := by
   have hlow := (iterates_enclose r u hr hru.le n).1
   exact sub_pos.mpr (hlow.trans_lt (strict_upper_iterate r u hr hru n))
+~~~
+
+# Endpoint certificates for signed area
+
+The [Newton lessons](#when-a-newton-computation-is-guaranteed-to-stop) used two endpoints to locate an unknown number. Can sampled heights do the same for the integral of a function? Suppose a sensor records a nondecreasing rate \(f\) over an interval \([a,b]\). The height at the start gives a conservative total, and the height at the end gives an upper total. This inference uses the order of the intervening heights. The rate may be negative, as happens when a tank is draining.
+
+We assume \(a\le b\), and write \(I=\int_a^b f(x)\,dx\), with \(f\) integrable on the interval. Use order preservation of integration and the formula \(\int_a^b c\,dx=(b-a)c\) for a constant. These are the only integral rules needed for the single-panel bound. The formal source uses Mathlib's real interval integral with volume measure. For the continuous examples here this is the usual definite integral.
+
+After this lesson you should be able to certify an interval from ordered samples, explain why signed areas cause no change in the inequalities, and construct an example in which equal endpoint readings fail to certify the integral.
+
+## The first panel {#quadrature-endpoints-the-first-panel}
+
+**N1-QE-01 · Endpoint sums.** Start with one panel, the interval \([a,b]\). Its left and right rectangle contributions are
+\[
+L_0(a,b)=(b-a)f(a),\qquad U_0(a,b)=(b-a)f(b).
+\]
+For \(n+1\) rounds, split the interval at \(m=(a+b)/2\) and apply \(n\) more rounds in each half. Thus
+\[
+L_{n+1}(a,b)=L_n(a,m)+L_n(m,b),\qquad
+U_{n+1}(a,b)=U_n(a,m)+U_n(m,b).
+\]
+This recursion defines both sums for every natural number \(n\), including \(0\). The first argument of Lean's `rectangles` chooses the sampled endpoint in the base case.
+
+**Lean 4 · N1-QE-01**
+
+~~~lean
+noncomputable def rectangles (right : Bool) (f : ℝ → ℝ) : ℕ → ℝ → ℝ → ℝ
+  | 0, a, b => (b - a) * (if right then f b else f a)
+  | n + 1, a, b =>
+      rectangles right f n a ((a + b) / 2) + rectangles right f n ((a + b) / 2) b
+~~~
+
+**N1-QE-02 · One-panel enclosure.** If \(f\) is nondecreasing on \([a,b]\), then \(L_0(a,b)\le I\le U_0(a,b)\).
+
+*Proof.* Every \(x\in[a,b]\) satisfies \(a\le x\le b\). All three points belong to the interval. The hypothesis therefore gives \(f(a)\le f(x)\le f(b)\). Integrate each inequality on the same oriented interval with \(a\le b\). The two constant integrals are \((b-a)f(a)\) and \((b-a)f(b)\), which gives the enclosure. The Lean proof constructs both pointwise comparisons before applying order preservation of integration. \(\square\)
+
+**Lean 4 · N1-QE-02**
+
+~~~lean
+theorem panel_encloses {f : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hf : IntervalIntegrable f volume a b) (hm : MonotoneOn f (Icc a b)) :
+    rectangles false f 0 a b ≤ (∫ x in a..b, f x) ∧
+      (∫ x in a..b, f x) ≤ rectangles true f 0 a b := by
+  have ha : a ∈ Icc a b := ⟨le_rfl, hab⟩
+  have hb : b ∈ Icc a b := ⟨hab, le_rfl⟩
+  have hl := intervalIntegral.integral_mono_on hab
+    (intervalIntegrable_const (c := f a)) hf (fun x hx => hm ha hx hx.1)
+  have hu := intervalIntegral.integral_mono_on hab hf
+    (intervalIntegrable_const (c := f b)) (fun x hx => hm hx hb hx.2)
+  exact ⟨by simpa [rectangles, smul_eq_mul] using hl,
+    by simpa [rectangles, smul_eq_mul] using hu⟩
+~~~
+
+![Figure N1-QE-F1](quadrature-endpoints.svg)
+
+The figure shows the comparison for a positive increasing graph. The proof uses the same inequalities when a height lies below the axis. In that case the products represent signed contributions.
+
+## Why the ordering assumption matters {#quadrature-endpoints-why-the-ordering-assumption-matters}
+
+**N1-QE-03 · Equal readings with nonzero integral.** Let \(f(x)=x^2-x\) on \([0,1]\). Both endpoint readings are \(0\), so the two rectangle sums are \(0\). The function is a continuous polynomial. By linearity and the power rule for integration,
+\[
+\int_0^1 (x^2-x)\,dx
+=\left[\frac{x^3}{3}\right]_0^1-\left[\frac{x^2}{2}\right]_0^1
+=\frac13-\frac12=-\frac16 .
+\]
+Thus the single point supplied by the two endpoint sums fails to enclose this integral. Endpoint agreement constrains two values of \(f\). Monotonicity supplies the comparisons throughout the interval, which is exactly the step that requires a hypothesis beyond integrability. The Lean proof checks the endpoint arithmetic and computes the two integrals separately. \(\square\)
+
+**Lean 4 · N1-QE-03**
+
+~~~lean
+theorem equal_endpoints_counterexample :
+    rectangles false (fun x : ℝ => x ^ 2 - x) 0 0 1 = 0 ∧
+      rectangles true (fun x : ℝ => x ^ 2 - x) 0 0 1 = 0 ∧
+      (∫ x in (0 : ℝ)..1, x ^ 2 - x) = -(1 / 6 : ℝ) := by
+  have hs : IntervalIntegrable (fun x : ℝ => x ^ 2) volume 0 1 :=
+    (continuous_id.pow 2).intervalIntegrable 0 1
+  have hi : IntervalIntegrable (fun x : ℝ => x) volume 0 1 :=
+    continuous_id.intervalIntegrable 0 1
+  refine ⟨by norm_num [rectangles], by norm_num [rectangles], ?_⟩
+  rw [intervalIntegral.integral_sub hs hi, integral_pow,
+    integral_id]
+  norm_num
+~~~
+
+### Exercise N1-QE-E1 {#quadrature-endpoints-exercise-n1-qe-e1}
+
+★ · Degenerate interval. Suppose both endpoints equal \(a\). Show that every left and right rectangle sum and the integral are zero at all refinement depths.
+
+*Hint 1.* Begin with the width of the sole panel.
+
+*Hint 2.* Find the midpoint of \([a,a]\) before applying the recursion.
+
+[Solution N1-QE-E1](#quadrature-endpoints-solution-n1-qe-e1)
+
+### Solution N1-QE-E1 {#quadrature-endpoints-solution-n1-qe-e1}
+
+[Exercise N1-QE-E1](#quadrature-endpoints-exercise-n1-qe-e1). At depth \(0\) the width is \(a-a=0\), and multiplying either sample by zero gives zero. At depth \(n+1\) the midpoint is \((a+a)/2=a\). Both child sums are depth-\(n\) sums on \([a,a]\), so both are zero by induction. The integral with equal endpoints is zero by the definition of the oriented integral. This conclusion needs no order hypothesis on \(f\). \(\square\)
+
+Continue to [a provable trapezoid error budget](#a-provable-trapezoid-error-budget) to choose a refinement depth and to account for error introduced by evaluation or arithmetic.
+
+**Lean 4 · N1-QE-E1**
+
+~~~lean
+theorem degenerate_panel (f : ℝ → ℝ) (n : ℕ) (a : ℝ) :
+    rectangles false f n a a = 0 ∧ rectangles true f n a a = 0 ∧
+      (∫ x in a..a, f x) = 0 := by
+  induction n with
+  | zero => simp [rectangles]
+  | succ n ih =>
+    have hm : (a + a) / 2 = a := by ring
+    simp [rectangles, hm, ih.1, ih.2.1]
+~~~
+
+# A provable trapezoid error budget
+
+A single panel can give a safe yet wide enclosure. Midpoint refinement adds samples while preserving the proof of enclosure. For equally sized panels the difference between the two sums depends only on the two outermost heights. We will use that cancellation to pick a depth before sampling the interior, and then combine the resulting certificate with an independent estimate of arithmetic error.
+
+**Prerequisites.** [Endpoint sums and the one-panel enclosure](#endpoint-certificates-for-signed-area), additivity of the interval integral, induction and the triangle inequality. Keep \(a\le b\), \(f\) integrable on \([a,b]\) and \(f\) nondecreasing there whenever we use the enclosure. In \(L_n(a,b)\) and \(U_n(a,b)\) the function \(f\) is fixed. Here \(n\) counts rounds of simultaneous bisection. The actual integral stays the same through all rounds.
+
+## Enclosure through subdivision {#quadrature-dyadic-enclosure-through-subdivision}
+
+**N1-QD-01 · Order of the cut.** If \(a\le b\) and \(m=(a+b)/2\), then \(a\le m\le b\). Indeed, \(m-a=(b-a)/2=b-m\), and the common value is nonnegative. \(\square\)
+
+**Lean 4 · N1-QD-01**
+
+~~~lean
+theorem midpoint_order {a b : ℝ} (hab : a ≤ b) :
+    a ≤ (a + b) / 2 ∧ (a + b) / 2 ≤ b := by
+  constructor <;> linarith
+~~~
+
+**N1-QD-02 · Integral enclosure at depth \(n\).** At every depth,
+\[
+L_n(a,b)\le \int_a^b f(x)\,dx\le U_n(a,b).
+\]
+
+*Proof.* At depth \(0\) apply N1-QE-02. Suppose the claim holds at depth \(n\) on every ordered interval where the hypotheses hold. The cut given by N1-QD-01 makes \([a,m]\) and \([m,b]\) subintervals of \([a,b]\). Restriction preserves integrability and the inequalities defining monotonicity on each child. By the induction hypothesis, the integrals on each child lie between the respective left and right sums. Add the lower inequalities and the upper inequalities separately. The two child integrals add to \(\int_a^b f(x)\,dx\), and the sums add as in N1-QE-01. This proves the claim at depth \(n+1\). Lean generalizes the two interval endpoints during induction so that the same hypothesis can be applied to both children. \(\square\)
+
+**Lean 4 · N1-QD-02**
+
+~~~lean
+theorem dyadic_encloses {f : ℝ → ℝ} (n : ℕ) {a b : ℝ} (hab : a ≤ b)
+    (hf : IntervalIntegrable f volume a b) (hm : MonotoneOn f (Icc a b)) :
+    rectangles false f n a b ≤ (∫ x in a..b, f x) ∧
+      (∫ x in a..b, f x) ≤ rectangles true f n a b := by
+  induction n generalizing a b with
+  | zero => exact panel_encloses hab hf hm
+  | succ n ih =>
+    let m : ℝ := (a + b) / 2
+    have ham : a ≤ m := (midpoint_order hab).1
+    have hmb : m ≤ b := (midpoint_order hab).2
+    have hleft : Icc a m ⊆ Icc a b := fun _ hx => ⟨hx.1, hx.2.trans hmb⟩
+    have hright : Icc m b ⊆ Icc a b := fun _ hx => ⟨ham.trans hx.1, hx.2⟩
+    have hfl : IntervalIntegrable f volume a m := hf.mono_set (by
+      rw [uIcc_of_le ham, uIcc_of_le hab]
+      exact hleft)
+    have hfr : IntervalIntegrable f volume m b := hf.mono_set (by
+      rw [uIcc_of_le hmb, uIcc_of_le hab]
+      exact hright)
+    have hl := ih ham hfl (hm.mono hleft)
+    have hr := ih hmb hfr (hm.mono hright)
+    have hadd := intervalIntegral.integral_add_adjacent_intervals hfl hfr
+    change rectangles false f n a m + rectangles false f n m b ≤
+        (∫ x in a..b, f x) ∧
+      (∫ x in a..b, f x) ≤ rectangles true f n a m + rectangles true f n m b
+    rw [← hadd]
+    exact ⟨add_le_add hl.1 hr.1, add_le_add hl.2 hr.2⟩
+~~~
+
+## Why the interior cancels {#quadrature-dyadic-why-the-interior-cancels}
+
+**N1-QD-03 · Exact width.** For every \(n\) the signed difference of the endpoint sums is
+\[
+U_n(a,b)-L_n(a,b)=2^{-n}(b-a)\bigl(f(b)-f(a)\bigr),
+\qquad 2^{-n}=(1/2)^n.
+\]
+This identity is algebraic and holds for arbitrary real endpoints and any function \(f:\mathbb R\to\mathbb R\). For the enclosure of N1-QD-02, the signed difference is its nonnegative width.
+
+*Proof.* At depth \(0\) factor out \(b-a\) from the difference. At depth \(n+1\), subtract the two sums by first subtracting the child contributions on each side of the cut. By induction the result is
+\[
+2^{-n}(m-a)(f(m)-f(a))+
+2^{-n}(b-m)(f(b)-f(m)).
+\]
+Use \(m-a=b-m=(b-a)/2\) to factor out \(2^{-n}(b-a)/2\). The two remaining terms add to \(f(b)-f(a)\). This yields the claimed expression. In the formal argument, rewriting the two half-widths makes the cancellation a ring identity. Unequal weights would prevent that cancellation in this proof. \(\square\)
+
+**Lean 4 · N1-QD-03**
+
+~~~lean
+theorem dyadic_width (f : ℝ → ℝ) (n : ℕ) (a b : ℝ) :
+    rectangles true f n a b - rectangles false f n a b =
+      (1 / 2 : ℝ) ^ n * (b - a) * (f b - f a) := by
+  induction n generalizing a b with
+  | zero =>
+    simp [rectangles]
+    ring
+  | succ n ih =>
+    let m : ℝ := (a + b) / 2
+    change (rectangles true f n a m + rectangles true f n m b) -
+      (rectangles false f n a m + rectangles false f n m b) = _
+    calc
+      _ = (rectangles true f n a m - rectangles false f n a m) +
+          (rectangles true f n m b - rectangles false f n m b) := by ring
+      _ = (1 / 2 : ℝ) ^ n * (m - a) * (f m - f a) +
+          (1 / 2 : ℝ) ^ n * (b - m) * (f b - f m) := by rw [ih a m, ih m b]
+      _ = (1 / 2 : ℝ) ^ (n + 1) * (b - a) * (f b - f a) := by
+        have hleft : m - a = (b - a) / 2 := by dsimp [m]; ring
+        have hright : b - m = (b - a) / 2 := by dsimp [m]; ring
+        rw [hleft, hright, pow_succ]
+        ring
+~~~
+
+**N1-QD-04A · Center estimate.** Define the composite trapezoid estimate as \(T_n=(L_n+U_n)/2\). Each panel contributes its width times the average of its two heights, since averaging distributes over the sums of the panel contributions.
+
+**Lean 4 · N1-QD-04A**
+
+~~~lean
+noncomputable def trapezoidAverage (f : ℝ → ℝ) (n : ℕ) (a b : ℝ) : ℝ :=
+  (rectangles false f n a b + rectangles true f n a b) / 2
+~~~
+
+**N1-QD-04 · Certified error.** With the hypotheses of N1-QD-02,
+\[
+\left|T_n-\int_a^b f(x)\,dx\right|
+\le \frac{2^{-n}(b-a)(f(b)-f(a))}{2}.
+\]
+Indeed, if \(I\) lies between \(L_n\) and \(U_n\), then \(T_n-I\le T_n-L_n=(U_n-L_n)/2\), and \(T_n-I\ge T_n-U_n=-(U_n-L_n)/2\). The absolute-value inequality follows, and N1-QD-03 gives its displayed right-hand side. The code proves the two one-sided estimates after rewriting by the exact width. To certify an absolute tolerance, choose a depth at which the displayed budget is at most that tolerance. Only the two original endpoint heights enter this test. \(\square\)
+
+**Lean 4 · N1-QD-04**
+
+~~~lean
+theorem trapezoid_error {f : ℝ → ℝ} (n : ℕ) {a b : ℝ} (hab : a ≤ b)
+    (hf : IntervalIntegrable f volume a b) (hm : MonotoneOn f (Icc a b)) :
+    |trapezoidAverage f n a b - (∫ x in a..b, f x)| ≤
+      ((1 / 2 : ℝ) ^ n * (b - a) * (f b - f a)) / 2 := by
+  have h := dyadic_encloses n hab hf hm
+  rw [← dyadic_width f n a b, abs_le]
+  unfold trapezoidAverage
+  constructor
+  · linarith [h.2]
+  · linarith [h.1]
+~~~
+
+## A signed example {#quadrature-dyadic-a-signed-example}
+
+**N1-QD-05 · A shifted square on \([0,1]\).** Let \(f(x)=x^2-1\). This polynomial is continuous. If \(0\le x\le y\le1\), then \((y-x)(y+x)\ge0\), and expansion gives \(x^2-1\le y^2-1\). Thus the hypotheses hold despite the negative samples. After one round the sample heights are \(-1\), \(-3/4\) and \(0\). The left sum is \((-1-3/4)/2=-7/8\), while the right sum is \((-3/4+0)/2=-3/8\). The estimate is the average of these sums, so its possible error is at most \(({-3/8}+7/8)/2=1/4\). The proof in Lean evaluates the two sums and applies N1-QD-04 using the factored monotonicity argument. \(\square\)
+
+**Lean 4 · N1-QD-05**
+
+~~~lean
+theorem shifted_square_example :
+    rectangles false (fun x : ℝ => x ^ 2 - 1) 1 0 1 = -(7 / 8 : ℝ) ∧
+      rectangles true (fun x : ℝ => x ^ 2 - 1) 1 0 1 = -(3 / 8 : ℝ) ∧
+      |trapezoidAverage (fun x : ℝ => x ^ 2 - 1) 1 0 1 -
+        (∫ x in (0 : ℝ)..1, x ^ 2 - 1)| ≤ 1 / 4 := by
+  have hf : Continuous (fun x : ℝ => x ^ 2 - 1) :=
+    (continuous_id.pow 2).sub continuous_const
+  have hm : MonotoneOn (fun x : ℝ => x ^ 2 - 1) (Icc 0 1) := by
+    intro x hx y hy hxy
+    have hp := mul_nonneg (sub_nonneg.mpr hxy) (add_nonneg hy.1 hx.1)
+    change x ^ 2 - 1 ≤ y ^ 2 - 1
+    nlinarith only [hp]
+  refine ⟨by norm_num [rectangles], by norm_num [rectangles], ?_⟩
+  have h := trapezoid_error 1 (by norm_num : (0 : ℝ) ≤ 1)
+    (hf.intervalIntegrable 0 1) hm
+  norm_num at h ⊢
+  exact h
+~~~
+
+## Exercises {#quadrature-dyadic-exercises}
+
+### Exercise N1-QD-E1 {#quadrature-dyadic-exercise-n1-qd-e1}
+
+★★ · Exactness. Prove that for a constant function \(f(x)=c\), the estimate \(T_n\) equals \((b-a)c\) at any depth on an ordered interval.
+
+*Hint 1.* Compute the factor \(f(b)-f(a)\) in N1-QD-03.
+
+*Hint 2.* Apply N1-QD-04 and evaluate the integral of \(c\).
+
+[Solution N1-QD-E1](#quadrature-dyadic-solution-n1-qd-e1)
+
+### Exercise N1-QD-E2 {#quadrature-dyadic-exercise-n1-qd-e2}
+
+★★★ · Error composition. Write \(B_n=2^{-n}(b-a)(f(b)-f(a))/2\). Under the hypotheses of N1-QD-02, suppose a reported value \(R\) satisfies \(|R-T_n|\le\eta\). Show that \(|R-I|\le\eta+B_n\). The premise is a bound supplied by an evaluation or arithmetic analysis.
+
+*Hint 1.* Insert \(T_n\) into the difference \(R-I\).
+
+*Hint 2.* Use the triangle inequality and then N1-QD-04.
+
+[Solution N1-QD-E2](#quadrature-dyadic-solution-n1-qd-e2)
+
+### Solution N1-QD-E1 {#quadrature-dyadic-solution-n1-qd-e1}
+
+[Exercise N1-QD-E1](#quadrature-dyadic-exercise-n1-qd-e1). A constant is integrable and nondecreasing on the interval. Its endpoint difference is \(c-c=0\). N1-QD-04 gives \(|T_n-I|\le0\), which implies \(T_n=I\) because the absolute value is nonnegative and vanishes only at zero. The constant integral is \((b-a)c\), giving the asserted exactness. This proof includes \(a=b\). \(\square\)
+
+**Lean 4 · N1-QD-E1**
+
+~~~lean
+theorem constant_exact (n : ℕ) (a b c : ℝ) (hab : a ≤ b) :
+    trapezoidAverage (fun _ : ℝ => c) n a b = (b - a) * c := by
+  have hm : MonotoneOn (fun _ : ℝ => c) (Icc a b) :=
+    fun _ _ _ _ _ => le_rfl
+  have h := trapezoid_error n hab (intervalIntegrable_const (c := c) (μ := volume)) hm
+  have hz : |trapezoidAverage (fun _ : ℝ => c) n a b - (b - a) * c| ≤ 0 := by
+    simpa [smul_eq_mul] using h
+  have he := le_antisymm hz (abs_nonneg _)
+  exact sub_eq_zero.mp (abs_eq_zero.mp he)
+~~~
+
+### Solution N1-QD-E2 {#quadrature-dyadic-solution-n1-qd-e2}
+
+[Exercise N1-QD-E2](#quadrature-dyadic-exercise-n1-qd-e2). The identity \(R-I=(R-T_n)+(T_n-I)\) is obtained by adding and subtracting \(T_n\). The triangle inequality gives
+\[
+|R-I|\le |R-T_n|+|T_n-I|\le \eta+B_n .
+\]
+The two summands in the final bound come from different sources. The first is a bound on computing the estimate, and the second is a bound on replacing the integral by that exact estimate. Both are needed to certify the reported number. \(\square\)
+
+**Lean 4 · N1-QD-E2**
+
+~~~lean
+theorem error_with_report {f : ℝ → ℝ} (n : ℕ) {a b report η : ℝ} (hab : a ≤ b)
+    (hf : IntervalIntegrable f volume a b) (hm : MonotoneOn f (Icc a b))
+    (hreport : |report - trapezoidAverage f n a b| ≤ η) :
+    |report - (∫ x in a..b, f x)| ≤
+      η + ((1 / 2 : ℝ) ^ n * (b - a) * (f b - f a)) / 2 := by
+  let value := ∫ x in a..b, f x
+  change |report - value| ≤ η + _
+  have split : report - value =
+      (report - trapezoidAverage f n a b) + (trapezoidAverage f n a b - value) := by
+    ring
+  rw [split]
+  exact (abs_add_le _ _).trans (add_le_add hreport (trapezoid_error n hab hf hm))
+~~~
+
+## Reading notes {#quadrature-dyadic-reading-notes}
+
+Duc-Tam Nguyen, *Math 3.0, Volume N1: Calculus*, v0.1.90 (2026), §§10.2–10.5 and 13.5, provides the surrounding course sequence on partitions, order of integration and trapezoidal quadrature. See the [reading's license](https://creativecommons.org/licenses/by-nc-sa/4.0/). The companion's [Real Analysis reading](https://aitobit.github.io/math-books/read/real-analysis/) supplies examples of signed integration, Darboux gaps and trapezoidal calculations. The lessons above develop their certificate through the same interval-enclosure reasoning as the earlier Newton lessons.
+
+# Which side of the integral is the trapezoid on?
+
+An integrating instrument reports a rate at equally spaced times. The recorded heights give a trapezoid estimate of the accumulated quantity. If the rate first decreases and then increases, the two endpoint rectangles need not enclose the integral. Yet a bound on how quickly the slope bends can still locate the integral and can sometimes determine which way the instrument's estimate is biased.
+
+**Prerequisites.** Derivatives of products, the fundamental theorem of calculus, integration by parts and the [dyadic trapezoid estimate](#a-provable-trapezoid-error-budget). In this lesson \(a\le b\), \(f:\mathbb R\to\mathbb R\), \(f_1\) is the derivative of \(f\) at each point of \([a,b]\), and \(g\) is the derivative of \(f_1\) there. Assume \(g\) is continuous on that interval. All integral comparisons use this ordered interval. The error is \(T_n-I\), where \(T_n\) is the trapezoid estimate at bisection depth \(n\), and \(I=\int_a^b f(x)\,dx\). A positive error gives an upper estimate of \(I\).
+
+After this lesson you should be able to derive the one-panel signed error, use separate lower and upper bounds on \(g\), and explain the factor of four in the guaranteed error budget when the mesh is halved.
+
+## The weight carried by one panel {#quadrature-signed-the-weight-carried-by-one-panel}
+
+**N1-QS-01 · Definition.** Set \(w(x)=(x-a)(b-x)\). Each factor is the distance from \(x\) to one endpoint when \(x\in[a,b]\). The product makes the endpoint contributions of \(w\) vanish when integrating by parts, while retaining the effect of curvature in the interior.
+
+**Lean 4 · N1-QS-01**
+
+~~~lean
+noncomputable def panelWeight (a b x : ℝ) : ℝ := (x - a) * (b - x)
+~~~
+
+**N1-QS-02 · Positivity.** If \(a\le x\le b\), then both \(x-a\) and \(b-x\) are nonnegative, so \(w(x)\ge0\). This allows us to multiply a pointwise lower or upper curvature bound by \(w(x)\) without reversing the inequality. The proof in Lean uses exactly the two inequalities from interval membership.
+
+**Lean 4 · N1-QS-02**
+
+~~~lean
+theorem panelWeight_nonneg {a b x : ℝ} (hx : x ∈ Icc a b) :
+    0 ≤ panelWeight a b x :=
+  mul_nonneg (sub_nonneg.mpr hx.1) (sub_nonneg.mpr hx.2)
+~~~
+
+![A parabolic weight that is zero at both endpoints and positive between them.](quadrature-weight.svg)
+
+*Figure N1-QS-1. The weight over the normalized panel \([0,2]\). Its peak is \(1\), and the dashed line shows the midpoint. The shading indicates where the curvature enters the signed error.*
+
+**N1-QS-03 · Total weight.** For real endpoints,
+\[
+\int_a^b w(x)\,dx=\frac{(b-a)^3}{6}.
+\]
+Expand \(w(x)\) to \((a+b)x-x^2-ab\). Use the integrals of \(x\), \(x^2\) and the constant \(ab\) to get
+\[
+\frac{(a+b)(b^2-a^2)}2-\frac{b^3-a^3}3-ab(b-a).
+\]
+Writing each difference of powers with a factor \(b-a\) gives
+\[
+(b-a)\left(\frac{(a+b)^2}{2}-\frac{b^2+ab+a^2}{3}-ab\right)
+=(b-a)\frac{b^2-2ab+a^2}{6}.
+\]
+The last numerator is \((b-a)^2\), giving the formula. The Lean proof uses the same polynomial expansion and integrates its three terms separately. \(\square\)
+
+**Lean 4 · N1-QS-03**
+
+~~~lean
+theorem panelWeight_integral (a b : ℝ) :
+    (∫ x in a..b, panelWeight a b x) = (b - a) ^ 3 / 6 := by
+  have hlinear : IntervalIntegrable (fun x : ℝ => (a + b) * x) volume a b :=
+    (continuous_const.mul continuous_id).intervalIntegrable a b
+  have hsquare : IntervalIntegrable (fun x : ℝ => x ^ 2) volume a b :=
+    (continuous_id.pow 2).intervalIntegrable a b
+  have hexpand : panelWeight a b = fun x => (a + b) * x - x ^ 2 - a * b := by
+    funext x
+    unfold panelWeight
+    ring
+  change intervalIntegral (panelWeight a b) a b volume = _
+  rw [hexpand, intervalIntegral.integral_sub (hlinear.sub hsquare)
+    (intervalIntegrable_const (c := a * b) (μ := volume)),
+    intervalIntegral.integral_sub hlinear hsquare, intervalIntegral.integral_const_mul,
+    integral_id, integral_pow, intervalIntegral.integral_const]
+  simp only [smul_eq_mul]
+  ring
+~~~
+
+## How the curvature determines the error {#quadrature-signed-how-the-curvature-determines-the-error}
+
+**N1-QS-04 · Derivatives and boundary values.** The product rule gives
+\(w'(x)=1\cdot(b-x)+(x-a)(-1)=a+b-2x\). Differentiating this affine expression gives \(w''(x)=-2\). Also \(w(a)=w(b)=0\), \(w'(a)=b-a\), and \(w'(b)=-(b-a)\). These are the derivative and endpoint rewrites inside the proof below.
+
+**Lean 4 · N1-QS-04**
+
+~~~lean
+theorem panel_error_identity {f f₁ g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hf : ∀ x ∈ Icc a b, HasDerivAt f (f₁ x) x)
+    (hf₁ : ∀ x ∈ Icc a b, HasDerivAt f₁ (g x) x)
+    (hg : ContinuousOn g (Icc a b)) :
+    2 * (trapezoidAverage f 0 a b - (∫ x in a..b, f x)) =
+      (∫ x in a..b, panelWeight a b x * g x) := by
+  have hfu : ∀ x ∈ uIcc a b, HasDerivAt f (f₁ x) x := by
+    simpa only [uIcc_of_le hab] using hf
+  have hf₁u : ∀ x ∈ uIcc a b, HasDerivAt f₁ (g x) x := by
+    simpa only [uIcc_of_le hab] using hf₁
+  have hweight : ∀ x ∈ uIcc a b,
+      HasDerivAt (panelWeight a b) (a + b - 2 * x) x := by
+    intro x _
+    have hl := (hasDerivAt_id' x).sub_const a
+    have hr : HasDerivAt (fun y : ℝ => b - y) (-1) x := by
+      convert (hasDerivAt_const x b).sub (hasDerivAt_id' x) using 1
+      norm_num
+    change HasDerivAt (fun y : ℝ => (y - a) * (b - y)) (a + b - 2 * x) x
+    convert hl.mul hr using 1
+    ring
+  have hslope : ∀ x ∈ uIcc a b,
+      HasDerivAt (fun y : ℝ => a + b - 2 * y) (-2) x := by
+    intro x _
+    convert (hasDerivAt_const x (a + b)).sub ((hasDerivAt_id' x).const_mul 2)
+      using 1
+    norm_num
+  have hslopeInt : IntervalIntegrable (fun x : ℝ => a + b - 2 * x) volume a b :=
+    (continuous_const.sub (continuous_const.mul continuous_id)).intervalIntegrable a b
+  have hgInt : IntervalIntegrable g volume a b := ContinuousOn.intervalIntegrable_of_Icc hab hg
+  have hf₁Int : IntervalIntegrable f₁ volume a b :=
+    (HasDerivAt.continuousOn hf₁u).intervalIntegrable
+  have hfirst := intervalIntegral.integral_mul_deriv_eq_deriv_mul
+    hweight hf₁u hslopeInt hgInt
+  have hsecond := intervalIntegral.integral_mul_deriv_eq_deriv_mul
+    hslope hfu (intervalIntegrable_const (c := (-2 : ℝ)) (μ := volume)) hf₁Int
+  rw [hfirst, hsecond, intervalIntegral.integral_const_mul]
+  simp [panelWeight, trapezoidAverage, rectangles]
+  ring
+~~~
+
+**N1-QS-05 · Signed error identity.** With the hypotheses given above,
+\[
+2\left(T_0-I\right)=\int_a^b w(x)g(x)\,dx.
+\]
+To discover the identity, look for a weight that removes endpoint derivatives on the first integration by parts. A quadratic vanishing at the two ends does that, and its constant second derivative then leaves a multiple of \(I\).
+
+*Proof.* The first integration by parts gives
+\[
+\int_a^b w(x)g(x)\,dx
+=[wf_1]_a^b-\int_a^b w'(x)f_1(x)\,dx
+=-\int_a^b w'(x)f_1(x)\,dx.
+\]
+Use integration by parts again, with \(w'\) and \(f\), and substitute \(w''=-2\). The result is
+\[
+-[w'f]_a^b+\int_a^b w''(x)f(x)\,dx
+=(b-a)\bigl(f(a)+f(b)\bigr)-2I.
+\]
+Since \(T_0=(b-a)(f(a)+f(b))/2\) by the endpoint-sum definition, this is \(2(T_0-I)\). In Lean, the witnesses for the derivatives of \(w\) and \(w'\) come before the two integration-by-parts calls. Differentiability gives continuity of \(f\) and \(f_1\) on the panel, and continuity of \(g\) supplies the remaining integrability condition. The derivation also covers \(a=b\), with zero interval integral and zero trapezoid estimate. \(\square\)
+
+**Lean 4 · N1-QS-05**
+
+~~~lean
+theorem panel_error_identity {f f₁ g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
+    (hf : ∀ x ∈ Icc a b, HasDerivAt f (f₁ x) x)
+    (hf₁ : ∀ x ∈ Icc a b, HasDerivAt f₁ (g x) x)
+    (hg : ContinuousOn g (Icc a b)) :
+    2 * (trapezoidAverage f 0 a b - (∫ x in a..b, f x)) =
+      (∫ x in a..b, panelWeight a b x * g x) := by
+  have hfu : ∀ x ∈ uIcc a b, HasDerivAt f (f₁ x) x := by
+    simpa only [uIcc_of_le hab] using hf
+  have hf₁u : ∀ x ∈ uIcc a b, HasDerivAt f₁ (g x) x := by
+    simpa only [uIcc_of_le hab] using hf₁
+  have hweight : ∀ x ∈ uIcc a b,
+      HasDerivAt (panelWeight a b) (a + b - 2 * x) x := by
+    intro x _
+    have hl := (hasDerivAt_id' x).sub_const a
+    have hr : HasDerivAt (fun y : ℝ => b - y) (-1) x := by
+      convert (hasDerivAt_const x b).sub (hasDerivAt_id' x) using 1
+      norm_num
+    change HasDerivAt (fun y : ℝ => (y - a) * (b - y)) (a + b - 2 * x) x
+    convert hl.mul hr using 1
+    ring
+  have hslope : ∀ x ∈ uIcc a b,
+      HasDerivAt (fun y : ℝ => a + b - 2 * y) (-2) x := by
+    intro x _
+    convert (hasDerivAt_const x (a + b)).sub ((hasDerivAt_id' x).const_mul 2)
+      using 1
+    norm_num
+  have hslopeInt : IntervalIntegrable (fun x : ℝ => a + b - 2 * x) volume a b :=
+    (continuous_const.sub (continuous_const.mul continuous_id)).intervalIntegrable a b
+  have hgInt : IntervalIntegrable g volume a b := ContinuousOn.intervalIntegrable_of_Icc hab hg
+  have hf₁Int : IntervalIntegrable f₁ volume a b :=
+    (HasDerivAt.continuousOn hf₁u).intervalIntegrable
+  have hfirst := intervalIntegral.integral_mul_deriv_eq_deriv_mul
+    hweight hf₁u hslopeInt hgInt
+  have hsecond := intervalIntegral.integral_mul_deriv_eq_deriv_mul
+    hslope hfu (intervalIntegrable_const (c := (-2 : ℝ)) (μ := volume)) hf₁Int
+  rw [hfirst, hsecond, intervalIntegral.integral_const_mul]
+  simp [panelWeight, trapezoidAverage, rectangles]
+  ring
+~~~
+
+**N1-QS-06 · One-panel signed enclosure.** If \(L\le g(x)\le U\) for each \(x\in[a,b]\), then
+\[
+L\frac{(b-a)^3}{12}\le T_0-I\le U\frac{(b-a)^3}{12}.
+\]
+Indeed, N1-QS-02 gives \(Lw(x)\le w(x)g(x)\le Uw(x)\). The integral preserves both pointwise inequalities. Pull \(L,U\) out of their integrals, substitute N1-QS-03 for the total weight, and divide by \(2\) using N1-QS-05. The two comparisons in the code follow the lower and upper inequalities individually. When \(L\) is positive and \(a<b\), the lower bound is positive and certifies the direction of the bias. \(\square\)
+
+**Lean 4 · N1-QS-06**
+
+~~~lean
+theorem panel_signed_error {f f₁ g : ℝ → ℝ} {a b lower upper : ℝ} (hab : a ≤ b)
+    (hf : ∀ x ∈ Icc a b, HasDerivAt f (f₁ x) x)
+    (hf₁ : ∀ x ∈ Icc a b, HasDerivAt f₁ (g x) x)
+    (hg : ContinuousOn g (Icc a b))
+    (hcurv : ∀ x ∈ Icc a b, lower ≤ g x ∧ g x ≤ upper) :
+    lower * ((b - a) ^ 3 / 12) ≤ trapezoidAverage f 0 a b - (∫ x in a..b, f x) ∧
+      trapezoidAverage f 0 a b - (∫ x in a..b, f x) ≤ upper * ((b - a) ^ 3 / 12) := by
+  have hw : Continuous (panelWeight a b) := by
+    unfold panelWeight
+    exact (continuous_id.sub continuous_const).mul (continuous_const.sub continuous_id)
+  have hl := intervalIntegral.integral_mono_on (μ := volume) hab
+    ((hw.mul continuous_const).intervalIntegrable a b)
+    (ContinuousOn.intervalIntegrable_of_Icc hab (hw.continuousOn.mul hg))
+    (fun x hx => mul_le_mul_of_nonneg_left (hcurv x hx).1 (panelWeight_nonneg hx))
+  have hu := intervalIntegral.integral_mono_on (μ := volume) hab
+    (ContinuousOn.intervalIntegrable_of_Icc hab (hw.continuousOn.mul hg))
+    ((hw.mul continuous_const).intervalIntegrable a b)
+    (fun x hx => mul_le_mul_of_nonneg_left (hcurv x hx).2 (panelWeight_nonneg hx))
+  change (∫ x in a..b, panelWeight a b x * lower) ≤
+    (∫ x in a..b, panelWeight a b x * g x) at hl
+  change (∫ x in a..b, panelWeight a b x * g x) ≤
+    (∫ x in a..b, panelWeight a b x * upper) at hu
+  have hid := panel_error_identity hab hf hf₁ hg
+  rw [intervalIntegral.integral_mul_const, panelWeight_integral, ← hid] at hl
+  rw [intervalIntegral.integral_mul_const, panelWeight_integral, ← hid] at hu
+  have low : (b - a) ^ 3 / 6 * lower = 2 * (lower * ((b - a) ^ 3 / 12)) := by ring
+  have high : (b - a) ^ 3 / 6 * upper = 2 * (upper * ((b - a) ^ 3 / 12)) := by ring
+  rw [low] at hl
+  rw [high] at hu
+  exact ⟨by linarith only [hl], by linarith only [hu]⟩
+~~~
+
+## Carry the sign through bisection {#quadrature-signed-carry-the-sign-through-bisection}
+
+**N1-QS-07 · Additivity of the signed error.** Cut at \(m=(a+b)/2\). The depth-\(n+1\) endpoint sums add the two depth-\(n\) sums of the children. Averaging the lower and upper sums therefore gives the sum of the two depth-\(n\) trapezoid estimates. Since the two child integrals add to the parent integral, subtracting gives
+\[
+T_{n+1}(a,b)-I(a,b)=\bigl(T_n(a,m)-I(a,m)\bigr)+\bigl(T_n(m,b)-I(m,b)\bigr),
+\]
+where the signal \(f\) is fixed. The Lean proof shows this equality before adding the inductive bounds. \(\square\)
+
+**Lean 4 · N1-QS-07**
+
+~~~lean
+theorem dyadic_signed_error (n : ℕ) {f f₁ g : ℝ → ℝ} {a b lower upper : ℝ}
+    (hab : a ≤ b) (hf : ∀ x ∈ Icc a b, HasDerivAt f (f₁ x) x)
+    (hf₁ : ∀ x ∈ Icc a b, HasDerivAt f₁ (g x) x)
+    (hg : ContinuousOn g (Icc a b))
+    (hcurv : ∀ x ∈ Icc a b, lower ≤ g x ∧ g x ≤ upper) :
+    lower * ((1 / 4 : ℝ) ^ n * (b - a) ^ 3 / 12) ≤
+        trapezoidAverage f n a b - (∫ x in a..b, f x) ∧
+      trapezoidAverage f n a b - (∫ x in a..b, f x) ≤
+        upper * ((1 / 4 : ℝ) ^ n * (b - a) ^ 3 / 12) := by
+  induction n generalizing a b with
+  | zero =>
+    simpa using panel_signed_error hab hf hf₁ hg hcurv
+  | succ n ih =>
+    let m : ℝ := (a + b) / 2
+    have ham : a ≤ m := (midpoint_order hab).1
+    have hmb : m ≤ b := (midpoint_order hab).2
+    have hleft : Icc a m ⊆ Icc a b := fun _ hx => ⟨hx.1, hx.2.trans hmb⟩
+    have hright : Icc m b ⊆ Icc a b := fun _ hx => ⟨ham.trans hx.1, hx.2⟩
+    have hl := ih ham (fun x hx => hf x (hleft hx)) (fun x hx => hf₁ x (hleft hx))
+      (hg.mono hleft) (fun x hx => hcurv x (hleft hx))
+    have hr := ih hmb (fun x hx => hf x (hright hx)) (fun x hx => hf₁ x (hright hx))
+      (hg.mono hright) (fun x hx => hcurv x (hright hx))
+    have hfl : IntervalIntegrable f volume a m :=
+      ContinuousOn.intervalIntegrable_of_Icc ham
+        (fun x hx => (hf x (hleft hx)).continuousAt.continuousWithinAt)
+    have hfr : IntervalIntegrable f volume m b :=
+      ContinuousOn.intervalIntegrable_of_Icc hmb
+        (fun x hx => (hf x (hright hx)).continuousAt.continuousWithinAt)
+    have hsplit : trapezoidAverage f (n + 1) a b - (∫ x in a..b, f x) =
+        (trapezoidAverage f n a m - (∫ x in a..m, f x)) +
+        (trapezoidAverage f n m b - (∫ x in m..b, f x)) := by
+      rw [← intervalIntegral.integral_add_adjacent_intervals hfl hfr]
+      simp only [trapezoidAverage, rectangles]
+      change
+        (rectangles false f n a m + rectangles false f n m b +
+          (rectangles true f n a m + rectangles true f n m b)) / 2 - _ = _
+      ring
+    have hscale : (1 / 4 : ℝ) ^ n * (m - a) ^ 3 / 12 +
+        (1 / 4 : ℝ) ^ n * (b - m) ^ 3 / 12 =
+          (1 / 4 : ℝ) ^ (n + 1) * (b - a) ^ 3 / 12 := by
+      dsimp [m]
+      rw [pow_succ]
+      ring
+    rw [hsplit, ← hscale]
+    simp only [mul_add]
+    exact ⟨add_le_add hl.1 hr.1, add_le_add hl.2 hr.2⟩
+~~~
+
+**N1-QS-08 · Composite signed enclosure.** Under the same hypotheses as N1-QS-06, let \(C_n=4^{-n}(b-a)^3/12\), with \(4^{-n}=(1/4)^n\). Then
+\[
+LC_n\le T_n-I\le UC_n.
+\]
+
+*Proof.* The one-panel result supplies the base case. For the inductive step, both child intervals inherit the derivative, continuity and curvature hypotheses by restriction. The two lower bounds can be added, as can the two upper bounds, because N1-QS-07 says the errors themselves add. The two children have the same width, \((b-a)/2\), so their two weight factors sum to
+\[
+\frac{4^{-n}}{12}\left(\left(\frac{b-a}{2}\right)^3+
+                         \left(\frac{b-a}{2}\right)^3\right)
+=\frac{4^{-(n+1)}(b-a)^3}{12}=C_{n+1}.
+\]
+Factoring out \(L\) and \(U\) gives the two asserted bounds at depth \(n+1\). Lean generalizes the interval endpoints before induction so the induction hypothesis can be applied to either child. \(\square\)
+
+**Lean 4 · N1-QS-08**
+
+~~~lean
+theorem dyadic_signed_error (n : ℕ) {f f₁ g : ℝ → ℝ} {a b lower upper : ℝ}
+    (hab : a ≤ b) (hf : ∀ x ∈ Icc a b, HasDerivAt f (f₁ x) x)
+    (hf₁ : ∀ x ∈ Icc a b, HasDerivAt f₁ (g x) x)
+    (hg : ContinuousOn g (Icc a b))
+    (hcurv : ∀ x ∈ Icc a b, lower ≤ g x ∧ g x ≤ upper) :
+    lower * ((1 / 4 : ℝ) ^ n * (b - a) ^ 3 / 12) ≤
+        trapezoidAverage f n a b - (∫ x in a..b, f x) ∧
+      trapezoidAverage f n a b - (∫ x in a..b, f x) ≤
+        upper * ((1 / 4 : ℝ) ^ n * (b - a) ^ 3 / 12) := by
+  induction n generalizing a b with
+  | zero =>
+    simpa using panel_signed_error hab hf hf₁ hg hcurv
+  | succ n ih =>
+    let m : ℝ := (a + b) / 2
+    have ham : a ≤ m := (midpoint_order hab).1
+    have hmb : m ≤ b := (midpoint_order hab).2
+    have hleft : Icc a m ⊆ Icc a b := fun _ hx => ⟨hx.1, hx.2.trans hmb⟩
+    have hright : Icc m b ⊆ Icc a b := fun _ hx => ⟨ham.trans hx.1, hx.2⟩
+    have hl := ih ham (fun x hx => hf x (hleft hx)) (fun x hx => hf₁ x (hleft hx))
+      (hg.mono hleft) (fun x hx => hcurv x (hleft hx))
+    have hr := ih hmb (fun x hx => hf x (hright hx)) (fun x hx => hf₁ x (hright hx))
+      (hg.mono hright) (fun x hx => hcurv x (hright hx))
+    have hfl : IntervalIntegrable f volume a m :=
+      ContinuousOn.intervalIntegrable_of_Icc ham
+        (fun x hx => (hf x (hleft hx)).continuousAt.continuousWithinAt)
+    have hfr : IntervalIntegrable f volume m b :=
+      ContinuousOn.intervalIntegrable_of_Icc hmb
+        (fun x hx => (hf x (hright hx)).continuousAt.continuousWithinAt)
+    have hsplit : trapezoidAverage f (n + 1) a b - (∫ x in a..b, f x) =
+        (trapezoidAverage f n a m - (∫ x in a..m, f x)) +
+        (trapezoidAverage f n m b - (∫ x in m..b, f x)) := by
+      rw [← intervalIntegral.integral_add_adjacent_intervals hfl hfr]
+      simp only [trapezoidAverage, rectangles]
+      change
+        (rectangles false f n a m + rectangles false f n m b +
+          (rectangles true f n a m + rectangles true f n m b)) / 2 - _ = _
+      ring
+    have hscale : (1 / 4 : ℝ) ^ n * (m - a) ^ 3 / 12 +
+        (1 / 4 : ℝ) ^ n * (b - m) ^ 3 / 12 =
+          (1 / 4 : ℝ) ^ (n + 1) * (b - a) ^ 3 / 12 := by
+      dsimp [m]
+      rw [pow_succ]
+      ring
+    rw [hsplit, ← hscale]
+    simp only [mul_add]
+    exact ⟨add_le_add hl.1 hr.1, add_le_add hl.2 hr.2⟩
+~~~
+
+**N1-QS-08A · Enclosure for the integral.** This enclosure describes the signed error using \([LC_n,UC_n]\). The enclosure for the integral itself is \([T_n-UC_n,T_n-LC_n]\), obtained by solving the two inequalities for \(I\). Reversing the sign on subtracting the error also exchanges the roles of the lower and upper curvature bounds. An arithmetic error in the reported \(T_n\) can be charged separately as in [N1-QD-E2](#quadrature-dyadic-exercise-n1-qd-e2).
+
+**Lean 4 · N1-QS-08A**
+
+~~~lean
+theorem signed_integral_enclosure (n : ℕ) {f f₁ g : ℝ → ℝ} {a b lower upper : ℝ}
+    (hab : a ≤ b) (hf : ∀ x ∈ Icc a b, HasDerivAt f (f₁ x) x)
+    (hf₁ : ∀ x ∈ Icc a b, HasDerivAt f₁ (g x) x)
+    (hg : ContinuousOn g (Icc a b))
+    (hcurv : ∀ x ∈ Icc a b, lower ≤ g x ∧ g x ≤ upper) :
+    trapezoidAverage f n a b - upper * ((1 / 4 : ℝ) ^ n * (b - a) ^ 3 / 12) ≤
+        (∫ x in a..b, f x) ∧
+      (∫ x in a..b, f x) ≤
+        trapezoidAverage f n a b - lower * ((1 / 4 : ℝ) ^ n * (b - a) ^ 3 / 12) := by
+  obtain ⟨hl, hu⟩ := dyadic_signed_error n hab hf hf₁ hg hcurv
+  exact ⟨by linarith only [hu], by linarith only [hl]⟩
+~~~
+
+## Worked example. A bowl without monotonicity {#quadrature-signed-worked-example-a-bowl-without-monotonicity}
+
+**N1-QS-09 · The monotone certificate is inapplicable.** For \(f(x)=x^2\) on \([-1,1]\), compare \(-1\) with \(0\) to disprove nondecreasing behavior: \(1>0\). Compare \(0\) with \(1\) to disprove nonincreasing behavior: \(0<1\). The two failures correspond to the two comparisons in the Lean proof.
+
+**Lean 4 · N1-QS-09**
+
+~~~lean
+theorem square_on_symmetric_interval :
+    ¬ MonotoneOn (fun x : ℝ => x ^ 2) (Icc (-1) 1) ∧
+      ¬ AntitoneOn (fun x : ℝ => x ^ 2) (Icc (-1) 1) := by
+  have hleft : (-1 : ℝ) ∈ Icc (-1) 1 := by constructor <;> norm_num
+  have hmid : (0 : ℝ) ∈ Icc (-1) 1 := by constructor <;> norm_num
+  have hright : (1 : ℝ) ∈ Icc (-1) 1 := by constructor <;> norm_num
+  constructor
+  · intro hm
+    have h := hm hleft hmid (by norm_num : (-1 : ℝ) ≤ 0)
+    norm_num at h
+  · intro hm
+    have h := hm hmid hright (by norm_num : (0 : ℝ) ≤ 1)
+    norm_num at h
+~~~
+
+**N1-QS-10 · The signed certificate can be exact.** Differentiating \(x^2\) gives \(2x\), whose derivative is the continuous function \(2\). Take \(L=U=2\). The two bounds coincide at every depth, proving \(T_n-I=2C_n\). This predicts an error of \(2(2^3/12)=4/3\) at depth \(0\) and \(1/3\) at depth \(1\).
+
+**Lean 4 · N1-QS-10**
+
+~~~lean
+theorem square_signed_certificate (n : ℕ) :
+    trapezoidAverage (fun x : ℝ => x ^ 2) n (-1) 1 -
+        (∫ x in (-1 : ℝ)..1, x ^ 2) = 2 * ((1 / 4 : ℝ) ^ n * (1 - (-1)) ^ 3 / 12) := by
+  have hf : ∀ x ∈ Icc (-1 : ℝ) 1, HasDerivAt (fun y : ℝ => y ^ 2) (2 * x) x := by
+    intro x _
+    simpa using (hasDerivAt_pow 2 x)
+  have hf₁ : ∀ x ∈ Icc (-1 : ℝ) 1, HasDerivAt (fun y : ℝ => 2 * y) 2 x := by
+    intro x _
+    simpa only [mul_one] using (hasDerivAt_id' x).const_mul (2 : ℝ)
+  have hg : ContinuousOn (fun _ : ℝ => (2 : ℝ)) (Icc (-1) 1) :=
+    continuous_const.continuousOn
+  have h := dyadic_signed_error n (by norm_num : (-1 : ℝ) ≤ 1) hf hf₁ hg
+    (fun _ _ => ⟨le_rfl, le_rfl⟩ : ∀ x ∈ Icc (-1 : ℝ) 1, (2 : ℝ) ≤ 2 ∧ (2 : ℝ) ≤ 2)
+  exact le_antisymm h.2 h.1
+~~~
+
+**N1-QS-10/direct · Direct calculation.** The antiderivative \(x^3/3\) gives \(I=2/3\). The original panel of width \(2\) samples height \(1\) at both endpoints and gives \(T_0=2\). The two child panels have width \(1\) and endpoint heights \(1,0\) and \(0,1\), giving \(T_1=1/2+1/2=1\). Subtracting \(2/3\) gives \(4/3\) and \(1/3\) respectively. The Lean example computes the integral and the trapezoid estimates independently, leaving the composite theorem available as a separate proof of the predicted values.
+
+**Lean 4 · N1-QS-10/direct**
+
+~~~lean
+theorem square_signed_example :
+    trapezoidAverage (fun x : ℝ => x ^ 2) 0 (-1) 1 -
+        (∫ x in (-1 : ℝ)..1, x ^ 2) = 4 / 3 ∧
+      trapezoidAverage (fun x : ℝ => x ^ 2) 1 (-1) 1 -
+        (∫ x in (-1 : ℝ)..1, x ^ 2) = 1 / 3 := by
+  rw [integral_pow]
+  constructor <;> norm_num [trapezoidAverage, rectangles]
+~~~
+
+## Exercises {#quadrature-signed-exercises}
+
+### Exercise N1-QS-E1 {#quadrature-signed-exercise-n1-qs-e1}
+
+★★ · Direction of the bias. Under the derivative and continuity hypotheses of this lesson, suppose \(L\le g(x)\le0\) throughout \([a,b]\) for a specified real number \(L\). Show that every \(T_n\) is a lower estimate of the integral.
+
+*Hint 1.* Identify the upper curvature bound in the composite enclosure.
+
+*Hint 2.* Put that value into the upper error inequality and isolate \(T_n\).
+
+[Solution N1-QS-E1](#quadrature-signed-solution-n1-qs-e1)
+
+### Exercise N1-QS-E2 {#quadrature-signed-exercise-n1-qs-e2}
+
+★★★ · An exact accumulation. Let \(f(x)=p x+q\) on \([a,b]\), where \(p,q\) are real. Use the signed enclosure to show \(T_n=I\) for every \(n\). Include a constant rate and a zero-width interval in your argument.
+
+*Hint 1.* Differentiate twice. The sign of \(p\) does not enter the second derivative.
+
+*Hint 2.* Use the same lower and upper curvature bound.
+
+[Solution N1-QS-E2](#quadrature-signed-solution-n1-qs-e2)
+
+### Solution N1-QS-E1 {#quadrature-signed-solution-n1-qs-e1}
+
+[Exercise N1-QS-E1](#quadrature-signed-exercise-n1-qs-e1). Take \(U=0\) and use N1-QS-08. Its right inequality is \(T_n-I\le 0\cdot C_n=0\). Adding \(I\) to both sides gives \(T_n\le I\). Taking the absolute value at the start would erase the sign needed for this conclusion. \(\square\)
+
+**Lean 4 · N1-QS-E1**
+
+~~~lean
+theorem concave_underestimate (n : ℕ) {f f₁ g : ℝ → ℝ} {a b lower : ℝ}
+    (hab : a ≤ b) (hf : ∀ x ∈ Icc a b, HasDerivAt f (f₁ x) x)
+    (hf₁ : ∀ x ∈ Icc a b, HasDerivAt f₁ (g x) x)
+    (hg : ContinuousOn g (Icc a b))
+    (hcurv : ∀ x ∈ Icc a b, lower ≤ g x ∧ g x ≤ 0) :
+    trapezoidAverage f n a b ≤ (∫ x in a..b, f x) := by
+  have h := (dyadic_signed_error n hab hf hf₁ hg hcurv).2
+  exact sub_nonpos.mp (by simpa only [zero_mul] using h)
+~~~
+
+### Solution N1-QS-E2 {#quadrature-signed-solution-n1-qs-e2}
+
+[Exercise N1-QS-E2](#quadrature-signed-exercise-n1-qs-e2). Differentiating \(px+q\) gives \(p\), and differentiating the constant \(p\) gives the continuous second derivative \(0\). Set both curvature bounds to zero in N1-QS-08. The enclosed error is simultaneously nonnegative and nonpositive, hence zero. This argument permits \(p=0\), because the second derivative remains zero. It also permits \(a=b\), because N1-QS-08 includes equality of the endpoints. Lean proves the two derivative premises for the affine rate before using the two sides of the error bound. \(\square\)
+
+**Lean 4 · N1-QS-E2**
+
+~~~lean
+theorem affine_exact (n : ℕ) {a b : ℝ} (hab : a ≤ b) (p q : ℝ) :
+    trapezoidAverage (fun x : ℝ => p * x + q) n a b =
+      (∫ x in a..b, p * x + q) := by
+  have hf : ∀ x ∈ Icc a b, HasDerivAt (fun y : ℝ => p * y + q) p x := by
+    intro x _
+    simpa only [mul_one] using (((hasDerivAt_id' x).const_mul p).add_const q)
+  have hg : ContinuousOn (fun _ : ℝ => (0 : ℝ)) (Icc a b) :=
+    continuous_const.continuousOn
+  have h := dyadic_signed_error n hab hf (fun x _ => hasDerivAt_const x p) hg
+    (fun _ _ => ⟨le_rfl, le_rfl⟩ : ∀ x ∈ Icc a b, (0 : ℝ) ≤ 0 ∧ (0 : ℝ) ≤ 0)
+  rw [zero_mul] at h
+  exact sub_eq_zero.mp (le_antisymm h.2 h.1)
+~~~
+
+## Reading notes {#quadrature-signed-reading-notes}
+
+- The [Real Analysis reading](https://aitobit.github.io/math-books/read/real-analysis/) introduces trapezoidal quadrature in §75 and evaluates the positive square-function bias on \([0,1]\). The symmetric-panel example above removes monotonicity and illustrates a two-sided certificate based on curvature.
+- Duc-Tam Nguyen, *Math 3.0, Volume N1: Calculus*, v0.1.90 (2026), §13.5, gives the standard absolute-error treatment. The [reading’s license](https://creativecommons.org/licenses/by-nc-sa/4.0/) is CC BY-NC-SA 4.0.
+- The [pinned Mathlib integration-by-parts source](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/IntervalIntegral/IntegrationByParts.lean) supplies the interval integration-by-parts lemma. The manuscript derives the signed identity and estimates from it.
+
+The Lean replay and listing extraction are pending.
+
+# Integrating across a change of curvature
+
+The preceding lesson gave a signed trapezoid error bound from two bounds on the second derivative. Here a single interval contains a concave stretch followed by a convex one. Where should we place the breakpoints, and how should we spend an extra refinement? We will combine separate intervals of possible error. Our decision will depend on the widths of those intervals and on the panel lengths.
+
+**Prerequisites.** Use the interval integral of a continuous function, additivity of integrals over adjacent intervals, and the signed dyadic bound N1-QS-08 from [the preceding lesson](#which-side-of-the-integral-is-the-trapezoid-on). A *block* below is a closed subinterval of the original interval. On each block we use a dyadic mesh: depth \(n\) means bisecting every panel \(n\) times, then adding the endpoint trapezoids. Different blocks may use different depths.
+
+After this lesson you should be able to compose certificates without dropping their signs, turn a signed error range into an estimate and a radius, and compare the benefit of refining two different blocks.
+
+## A certificate for one block {#quadrature-composite-a-certificate-for-one-block}
+
+**N1-QC-01 · The scale.** For a depth \(n\ge0\) on an ordered block \([a,b]\), write
+\[
+C_n(a,b)=\frac{(b-a)^3}{12\cdot4^n}.
+\]
+It is the factor that multiplies a curvature bound to give a bound in units of area. Lean writes the factor as \((1/4)^n(b-a)^3/12\) in the definition of *curvatureScale*.
+
+**Lean 4 · N1-QC-01**
+
+~~~lean
+noncomputable def curvatureScale (n : ℕ) (a b : ℝ) : ℝ :=
+  (1 / 4 : ℝ) ^ n * (b - a) ^ 3 / 12
+~~~
+
+**N1-QC-02 · The signed certificate.** Let \(f\) be interval integrable, \(S\) an estimate, and \(\ell,u\) two real numbers. A certificate on \([a,b]\) consists of the integrability of \(f\) there and the two inequalities
+\[
+\ell\le S-\int_a^b f(x)\,dx\le u.
+\]
+We use the convention “estimate minus integral” throughout. **N1-QC-02A.** Thus the same certificate gives \(S-u\le\int_a^b f\le S-\ell\), by subtracting each inequality from \(S\). Lean proves this conversion in `SignedCertificate.integral_bounds`. The definition records integrability because we will need that premise when removing a shared endpoint. Lean's *SignedCertificate* has one field for each of the three premises.
+
+**Lean 4 · N1-QC-02**
+
+~~~lean
+structure SignedCertificate (f : ℝ → ℝ) (a b estimate lower upper : ℝ) : Prop where
+  integrable : IntervalIntegrable f volume a b
+  lower_le : lower ≤ estimate - (∫ x in a..b, f x)
+  le_upper : estimate - (∫ x in a..b, f x) ≤ upper
+~~~
+
+**Lean 4 · N1-QC-02A**
+
+~~~lean
+theorem SignedCertificate.integral_bounds {f : ℝ → ℝ} {a b s lower upper : ℝ}
+    (cert : SignedCertificate f a b s lower upper) :
+    s - upper ≤ (∫ x in a..b, f x) ∧ (∫ x in a..b, f x) ≤ s - lower := by
+  exact ⟨by linarith only [cert.le_upper], by linarith only [cert.lower_le]⟩
+~~~
+
+**N1-QC-03 · Constructing a block certificate.** Suppose \(a\le b\), \(f\) has derivative \(f_1\) at each point of \([a,b]\), \(f_1\) has continuous derivative \(g\) there, and \(L\le g(x)\le U\) throughout \([a,b]\). Differentiability gives continuity of \(f\) at each point and hence continuity on the block. The function is therefore interval integrable. The signed dyadic bound gives the other two fields, with estimate \(T_n\), lower bound \(LC_n(a,b)\), and upper bound \(UC_n(a,b)\). The Lean proof `dyadic_certificate` explicitly obtains continuity before applying the previous bound. \(\square\)
+
+**Lean 4 · N1-QC-03**
+
+~~~lean
+theorem dyadic_certificate (n : ℕ) {f f₁ g : ℝ → ℝ} {a b lower upper : ℝ}
+    (hab : a ≤ b) (hf : ∀ x ∈ Icc a b, HasDerivAt f (f₁ x) x)
+    (hf₁ : ∀ x ∈ Icc a b, HasDerivAt f₁ (g x) x)
+    (hg : ContinuousOn g (Icc a b))
+    (hcurv : ∀ x ∈ Icc a b, lower ≤ g x ∧ g x ≤ upper) :
+    SignedCertificate f a b (trapezoidAverage f n a b)
+      (lower * curvatureScale n a b) (upper * curvatureScale n a b) := by
+  have hfcont : ContinuousOn f (Icc a b) :=
+    fun x hx => (hf x hx).continuousAt.continuousWithinAt
+  have hb := dyadic_signed_error n hab hf hf₁ hg hcurv
+  exact ⟨ContinuousOn.intervalIntegrable_of_Icc hab hfcont, hb.1, hb.2⟩
+~~~
+
+## How adjacent certificates combine {#quadrature-composite-how-adjacent-certificates-combine}
+
+**N1-QC-04 · Composition.** Suppose that the left block \([a,b]\) has a certificate with estimate \(S_1\) and error bounds \([\ell_1,u_1]\), and that the right block \([b,c]\) has one with estimate \(S_2\) and bounds \([\ell_2,u_2]\). A certificate on \([a,c]\) has estimate \(S_1+S_2\) and bounds \([\ell_1+\ell_2,u_1+u_2]\).
+
+**Proof.** Integrability on the two adjacent blocks gives integrability on the combined interval. **N1-QC-04A.** Additivity gives
+\[
+(S_1+S_2)-\int_a^c f
+ =\left(S_1-\int_a^b f\right)+\left(S_2-\int_b^c f\right).
+\]
+Add the two lower inequalities and, separately, the two upper inequalities. Substituting the displayed equality puts the two sums around the combined error. The proof in *SignedCertificate.append* mirrors this order. The shared point must be the same endpoint in both certificates for the integrals to add in this way. \(\square\)
+
+**Lean 4 · N1-QC-04**
+
+~~~lean
+theorem SignedCertificate.append {f : ℝ → ℝ}
+    {a b c s t lo₁ hi₁ lo₂ hi₂ : ℝ}
+    (left : SignedCertificate f a b s lo₁ hi₁)
+    (right : SignedCertificate f b c t lo₂ hi₂) :
+    SignedCertificate f a c (s + t) (lo₁ + lo₂) (hi₁ + hi₂) := by
+  have hadd := intervalIntegral.integral_add_adjacent_intervals
+    left.integrable right.integrable
+  have herr :
+      s + t - (∫ x in a..c, f x) =
+        (s - (∫ x in a..b, f x)) + (t - (∫ x in b..c, f x)) := by
+    rw [← hadd]
+    ring
+  refine ⟨left.integrable.trans right.integrable, ?_, ?_⟩
+  · rw [herr]
+    exact add_le_add left.lower_le right.lower_le
+  · rw [herr]
+    exact add_le_add left.le_upper right.le_upper
+~~~
+
+**Lean 4 · N1-QC-04A**
+
+~~~lean
+theorem SignedCertificate.append {f : ℝ → ℝ}
+    {a b c s t lo₁ hi₁ lo₂ hi₂ : ℝ}
+    (left : SignedCertificate f a b s lo₁ hi₁)
+    (right : SignedCertificate f b c t lo₂ hi₂) :
+    SignedCertificate f a c (s + t) (lo₁ + lo₂) (hi₁ + hi₂) := by
+  have hadd := intervalIntegral.integral_add_adjacent_intervals
+    left.integrable right.integrable
+  have herr :
+      s + t - (∫ x in a..c, f x) =
+        (s - (∫ x in a..b, f x)) + (t - (∫ x in b..c, f x)) := by
+    rw [← hadd]
+    ring
+  refine ⟨left.integrable.trans right.integrable, ?_, ?_⟩
+  · rw [herr]
+    exact add_le_add left.lower_le right.lower_le
+  · rw [herr]
+    exact add_le_add left.le_upper right.le_upper
+~~~
+
+**N1-QC-05 · A centered estimate.** Suppose \(\ell\le S-I\le u\) for the integral \(I\). Report \(S-(\ell+u)/2\) and take the radius \((u-\ell)/2\). Subtracting \((\ell+u)/2\) from both sides of the error range gives
+\[
+-\frac{u-\ell}{2}
+ \le S-\frac{\ell+u}{2}-I
+ \le\frac{u-\ell}{2}.
+\]
+This is the asserted absolute error bound. In *SignedCertificate.centered*, the absolute-value bound is opened into the same pair of inequalities. \(\square\)
+
+**Lean 4 · N1-QC-05**
+
+~~~lean
+theorem SignedCertificate.centered {f : ℝ → ℝ} {a b s lower upper : ℝ}
+    (cert : SignedCertificate f a b s lower upper) :
+    |(s - (lower + upper) / 2) - (∫ x in a..b, f x)| ≤
+      (upper - lower) / 2 := by
+  apply abs_le.mpr
+  exact ⟨by linarith only [cert.lower_le], by linarith only [cert.le_upper]⟩
+~~~
+
+**N1-QC-06 · Using coarser bounds.** If \(\ell'\le\ell\) and \(u\le u'\), chaining inequalities on both sides gives the certificate \([\ell',u']\) for the same estimate. The integrability field is independent of the two error bounds. The Lean proof *SignedCertificate.widen* uses both chains directly. \(\square\)
+
+**Lean 4 · N1-QC-06**
+
+~~~lean
+theorem SignedCertificate.widen {f : ℝ → ℝ} {a b s lower upper lo hi : ℝ}
+    (cert : SignedCertificate f a b s lower upper)
+    (hl : lo ≤ lower) (hu : upper ≤ hi) :
+    SignedCertificate f a b s lo hi :=
+  ⟨cert.integrable, hl.trans cert.lower_le, cert.le_upper.trans hu⟩
+~~~
+
+## Worked example · A cubic with unequal refinement {#quadrature-composite-worked-example--a-cubic-with-unequal-refinement}
+
+We want a certified integral of \(f(x)=x^3\) over \([-2,1]\). The second derivative \(g(x)=6x\) changes sign at zero. Use depth \(1\) on \([-2,0]\) and depth \(0\) on \([0,1]\).
+
+![Number line with quadrature nodes at minus two, minus one, zero and one. The two left panels share bounds minus twelve and zero on curvature. The right panel has bounds zero and six.](quadrature-split.svg)
+
+*Figure N1-QC-F1. Sample locations and curvature ranges for the split at zero. Tick marks are equally spaced. The labels above the line describe whole blocks, not sampled curvature values.*
+
+**N1-QC-07 · Derivatives and local ranges.** The power rule gives \(f_1(x)=3x^2\), and applying the power and constant-multiple rules again gives \(g(x)=6x\), a continuous linear function. **N1-QC-07A.** Multiplying \(-2\le x\le0\) by the positive constant \(6\) gives \(-12\le 6x\le0\). Multiplying \(0\le x\le1\) by the same constant gives \(0\le 6x\le6\). The formal proof of the derivatives is `cubic_derivatives`. The range comparisons are inside `cubic_split_certificate`.
+
+**Lean 4 · N1-QC-07**
+
+~~~lean
+theorem cubic_derivatives (x : ℝ) :
+    HasDerivAt (fun y : ℝ => y ^ 3) (3 * x ^ 2) x ∧
+      HasDerivAt (fun y : ℝ => 3 * y ^ 2) (6 * x) x := by
+  constructor
+  · exact hasDerivAt_pow 3 x
+  · convert (hasDerivAt_pow 2 x).const_mul (3 : ℝ) using 1
+    ring
+~~~
+
+**Lean 4 · N1-QC-07A**
+
+~~~lean
+theorem cubic_split_certificate (leftDepth rightDepth : ℕ) :
+    SignedCertificate (fun x : ℝ => x ^ 3) (-2) 1
+      (trapezoidAverage (fun x : ℝ => x ^ 3) leftDepth (-2) 0 +
+        trapezoidAverage (fun x : ℝ => x ^ 3) rightDepth 0 1)
+      ((-12) * curvatureScale leftDepth (-2) 0) (6 * curvatureScale rightDepth 0 1) := by
+  have hg : Continuous (fun x : ℝ => 6 * x) := continuous_const.mul continuous_id
+  have left := dyadic_certificate (f := fun x : ℝ => x ^ 3) leftDepth
+    (by norm_num : (-2 : ℝ) ≤ 0) (fun x _ => (cubic_derivatives x).1)
+    (fun x _ => (cubic_derivatives x).2) hg.continuousOn
+    (fun x hx => show (-12 : ℝ) ≤ 6 * x ∧ 6 * x ≤ 0 from
+      ⟨by linarith only [hx.1], by linarith only [hx.2]⟩)
+  have right := dyadic_certificate (f := fun x : ℝ => x ^ 3) rightDepth
+    (by norm_num : (0 : ℝ) ≤ 1) (fun x _ => (cubic_derivatives x).1)
+    (fun x _ => (cubic_derivatives x).2) hg.continuousOn
+    (fun x hx => show (0 : ℝ) ≤ 6 * x ∧ 6 * x ≤ 6 from
+      ⟨by linarith only [hx.1], by linarith only [hx.2]⟩)
+  simpa only [zero_mul, add_zero, zero_add] using left.append right
+~~~
+
+**N1-QC-08 · Local signed error.** **N1-QC-08A.** On the left block, \(C_1(-2,0)=2^3/(12\cdot4)=1/6\), so the error lies in \([-12/6,0]=[-2,0]\). On the right, \(C_0(0,1)=1/12\), so the error lies in \([0,6/12]=[0,1/2]\). Composition gives \([-2,1/2]\) for the error of the sum. The two signs alone do not tell us the sign of that sum. `cubic_split_certificate` establishes the composed bound with both depths as parameters. `cubic_split_enclosure` substitutes the chosen depths and evaluates the constants.
+
+**Lean 4 · N1-QC-08**
+
+~~~lean
+theorem cubic_split_certificate (leftDepth rightDepth : ℕ) :
+    SignedCertificate (fun x : ℝ => x ^ 3) (-2) 1
+      (trapezoidAverage (fun x : ℝ => x ^ 3) leftDepth (-2) 0 +
+        trapezoidAverage (fun x : ℝ => x ^ 3) rightDepth 0 1)
+      ((-12) * curvatureScale leftDepth (-2) 0) (6 * curvatureScale rightDepth 0 1) := by
+  have hg : Continuous (fun x : ℝ => 6 * x) := continuous_const.mul continuous_id
+  have left := dyadic_certificate (f := fun x : ℝ => x ^ 3) leftDepth
+    (by norm_num : (-2 : ℝ) ≤ 0) (fun x _ => (cubic_derivatives x).1)
+    (fun x _ => (cubic_derivatives x).2) hg.continuousOn
+    (fun x hx => show (-12 : ℝ) ≤ 6 * x ∧ 6 * x ≤ 0 from
+      ⟨by linarith only [hx.1], by linarith only [hx.2]⟩)
+  have right := dyadic_certificate (f := fun x : ℝ => x ^ 3) rightDepth
+    (by norm_num : (0 : ℝ) ≤ 1) (fun x _ => (cubic_derivatives x).1)
+    (fun x _ => (cubic_derivatives x).2) hg.continuousOn
+    (fun x hx => show (0 : ℝ) ≤ 6 * x ∧ 6 * x ≤ 6 from
+      ⟨by linarith only [hx.1], by linarith only [hx.2]⟩)
+  simpa only [zero_mul, add_zero, zero_add] using left.append right
+~~~
+
+**Lean 4 · N1-QC-08A**
+
+~~~lean
+theorem cubic_split_enclosure :
+    (-5 : ℝ) ≤ (∫ x in (-2 : ℝ)..1, x ^ 3) ∧
+      (∫ x in (-2 : ℝ)..1, x ^ 3) ≤ -5 / 2 ∧
+      |(-15 / 4 : ℝ) - (∫ x in (-2 : ℝ)..1, x ^ 3)| ≤ 5 / 4 := by
+  have low : (-12 : ℝ) * curvatureScale 1 (-2) 0 = -2 := by norm_num [curvatureScale]
+  have high : (6 : ℝ) * curvatureScale 0 0 1 = 1 / 2 := by norm_num [curvatureScale]
+  have typed : SignedCertificate (fun x : ℝ => x ^ 3) (-2) 1 (-9 / 2) (-2) (1 / 2) := by
+    simpa only [cubic_split_values.1, low, high] using cubic_split_certificate 1 0
+  have hb := typed.integral_bounds
+  have hc := typed.centered
+  have left : (-9 / 2 : ℝ) - 1 / 2 = -5 := by norm_num
+  have right : (-9 / 2 : ℝ) - (-2) = -5 / 2 := by norm_num
+  have center : (-9 / 2 : ℝ) - (-2 + 1 / 2) / 2 = -15 / 4 := by norm_num
+  have radius : (1 / 2 - (-2) : ℝ) / 2 = 5 / 4 := by norm_num
+  rw [left, right] at hb
+  rw [center, radius] at hc
+  exact ⟨hb.1, hb.2, hc⟩
+~~~
+
+**N1-QC-09 · The samples and an independent check.** **N1-QC-09A.** The three unit-width panels have endpoint heights \((-8,-1)\), \((-1,0)\), and \((0,1)\). Their areas are \(-9/2,-1/2,1/2\), with sum \(S=-9/2\). Independently, the power integral gives \(I=[x^4/4]_{-2}^1=(1-16)/4=-15/4\). The actual signed error is \(S-I=-3/4\). Lean evaluates the three panel contributions in `cubic_panel_values`, then computes the sum and the power integral independently in `cubic_split_values`.
+
+**Lean 4 · N1-QC-09**
+
+~~~lean
+theorem cubic_split_values :
+    trapezoidAverage (fun x : ℝ => x ^ 3) 1 (-2) 0 +
+        trapezoidAverage (fun x : ℝ => x ^ 3) 0 0 1 = -9 / 2 ∧
+      (∫ x in (-2 : ℝ)..1, x ^ 3) = -15 / 4 ∧
+      trapezoidAverage (fun x : ℝ => x ^ 3) 1 (-2) 0 +
+        trapezoidAverage (fun x : ℝ => x ^ 3) 0 0 1 - (∫ x in (-2 : ℝ)..1, x ^ 3) =
+        -3 / 4 := by
+  have hs : trapezoidAverage (fun x : ℝ => x ^ 3) 1 (-2) 0 +
+      trapezoidAverage (fun x : ℝ => x ^ 3) 0 0 1 = -9 / 2 := by
+    norm_num [trapezoidAverage, rectangles]
+  have hi : (∫ x in (-2 : ℝ)..1, x ^ 3) = -15 / 4 := by
+    rw [integral_pow]
+    norm_num
+  exact ⟨hs, hi, by rw [hs, hi]; norm_num⟩
+~~~
+
+**Lean 4 · N1-QC-09A**
+
+~~~lean
+theorem cubic_panel_values :
+    trapezoidAverage (fun x : ℝ => x ^ 3) 0 (-2) (-1) = -9 / 2 ∧
+      trapezoidAverage (fun x : ℝ => x ^ 3) 0 (-1) 0 = -1 / 2 ∧
+      trapezoidAverage (fun x : ℝ => x ^ 3) 0 0 1 = 1 / 2 := by
+  norm_num [trapezoidAverage, rectangles]
+~~~
+
+**N1-QC-10 · Converting the certificate.** From \(S=-9/2\) and \([\ell,u]=[-2,1/2]\) we get \([S-u,S-\ell]=[-5,-5/2]\). The midpoint correction uses \((\ell+u)/2=-3/4\) and gives \(-15/4\) with radius \((u-\ell)/2=5/4\). Its exact agreement with the integral in this example is established independently by N1-QC-09. The error bound required only derivative ranges and samples.
+
+**Lean 4 · N1-QC-10**
+
+~~~lean
+theorem cubic_split_enclosure :
+    (-5 : ℝ) ≤ (∫ x in (-2 : ℝ)..1, x ^ 3) ∧
+      (∫ x in (-2 : ℝ)..1, x ^ 3) ≤ -5 / 2 ∧
+      |(-15 / 4 : ℝ) - (∫ x in (-2 : ℝ)..1, x ^ 3)| ≤ 5 / 4 := by
+  have low : (-12 : ℝ) * curvatureScale 1 (-2) 0 = -2 := by norm_num [curvatureScale]
+  have high : (6 : ℝ) * curvatureScale 0 0 1 = 1 / 2 := by norm_num [curvatureScale]
+  have typed : SignedCertificate (fun x : ℝ => x ^ 3) (-2) 1 (-9 / 2) (-2) (1 / 2) := by
+    simpa only [cubic_split_values.1, low, high] using cubic_split_certificate 1 0
+  have hb := typed.integral_bounds
+  have hc := typed.centered
+  have left : (-9 / 2 : ℝ) - 1 / 2 = -5 := by norm_num
+  have right : (-9 / 2 : ℝ) - (-2) = -5 / 2 := by norm_num
+  have center : (-9 / 2 : ℝ) - (-2 + 1 / 2) / 2 = -15 / 4 := by norm_num
+  have radius : (1 / 2 - (-2) : ℝ) / 2 = 5 / 4 := by norm_num
+  rw [left, right] at hb
+  rw [center, radius] at hc
+  exact ⟨hb.1, hb.2, hc⟩
+~~~
+
+**N1-QC-11 · Comparing the same samples with a global range.** The coarser curvature bounds \(-12\le6x\le6\) apply on each block. Using them, the scale is \(1/6+1/12=1/4\), and the combined error range is \([-12/4,6/4]=[-3,3/2]\). This strictly contains the local range \([-2,1/2]\) because \(-3<-2\) and \(1/2<3/2\). Thus the improvement comes from supplying separate bounds. The sample locations and trapezoid estimate are identical. `cubic_coarse_budget` checks the two endpoints and the two strict comparisons.
+
+**Lean 4 · N1-QC-11**
+
+~~~lean
+theorem cubic_coarse_budget :
+    (-12 : ℝ) * (curvatureScale 1 (-2) 0 + curvatureScale 0 0 1) = -3 ∧
+      6 * (curvatureScale 1 (-2) 0 + curvatureScale 0 0 1) = (3 / 2 : ℝ) ∧
+      (-3 : ℝ) < -2 ∧ (1 / 2 : ℝ) < 3 / 2 := by
+  norm_num [curvatureScale]
+~~~
+
+## Exercises {#quadrature-composite-exercises}
+
+### Exercise N1-QC-E1 {#quadrature-composite-exercise-n1-qc-e1}
+
+★ · Inserting a zero-width block. For a real function \(f\) and a point \(a\), show that the depth-zero trapezoid on \([a,a]\), the integral there, and the factor \(C_n(a,a)\) for any depth \(n\) all vanish. Use the definitions, including the zero-width case of the oriented integral.
+
+*Hint 1.* Both endpoint samples are multiplied by the panel width.
+
+*Hint 2.* The two primitive endpoints of the interval integral coincide, so the two contributions in its oriented definition cancel.
+
+[Solution N1-QC-E1](#quadrature-composite-solution-n1-qc-e1)
+
+### Exercise N1-QC-E2 {#quadrature-composite-exercise-n1-qc-e2}
+
+★★ · Oddness on an asymmetric mesh. Show that \(x^3\) has integral zero over \([-1,1]\) but its composite trapezoid estimate is \(-3/16\) if the depths on \([-1,0]\) and \([0,1]\) are \(0\) and \(1\), respectively. Explain which hypothesis a symmetry argument for the sampled sum would require.
+
+*Hint 1.* The nodes on the right are \(0,1/2,1\).
+
+*Hint 2.* Use the same power integral on the whole interval that was used in the worked example.
+
+[Solution N1-QC-E2](#quadrature-composite-solution-n1-qc-e2)
+
+### Exercise N1-QC-E3 {#quadrature-composite-exercise-n1-qc-e3}
+
+★★★ · Spend one level of refinement. Start from the depths \((1,0)\) in the worked example. Using the same curvature bounds, compare the certified radii for depths \((2,0)\) and \((1,1)\). Choose the smaller radius under this restriction of one extra level in one block.
+
+*Hint 1.* Each extra depth divides that block's curvature factor by \(4\).
+
+*Hint 2.* Recompute the signed range before taking half of its width.
+
+[Solution N1-QC-E3](#quadrature-composite-solution-n1-qc-e3)
+
+### Solution N1-QC-E1 {#quadrature-composite-solution-n1-qc-e1}
+
+[Exercise N1-QC-E1](#quadrature-composite-exercise-n1-qc-e1). The depth-zero trapezoid is \((a-a)(f(a)+f(a))/2=0\). The oriented integral is a difference of two integrals over the same empty half-open interval, so it is zero for every \(f\). The scale is \((a-a)^3/(12\cdot4^n)=0\), since the denominator is positive and the numerator vanishes. The formal solution is `zero_width_panel`. \(\square\)
+
+**Lean 4 · N1-QC-E1**
+
+~~~lean
+theorem zero_width_panel (f : ℝ → ℝ) (a : ℝ) :
+    trapezoidAverage f 0 a a = 0 ∧ (∫ x in a..a, f x) = 0 ∧
+      ∀ n : ℕ, curvatureScale n a a = 0 := by
+  refine ⟨?_, intervalIntegral.integral_same, ?_⟩
+  · simp [trapezoidAverage, rectangles]
+  · intro n
+    simp [curvatureScale]
+~~~
+
+### Solution N1-QC-E2 {#quadrature-composite-solution-n1-qc-e2}
+
+[Exercise N1-QC-E2](#quadrature-composite-exercise-n1-qc-e2). The trapezoid on \([-1,0]\) gives \(-1/2\). The right-hand panels have width \(1/2\), with successive heights \(0,1/8,1\). Their combined contribution is \((0+1/8+1/8+1)/4=5/16\). Adding the left contribution gives \(-3/16\). The exact integral is \((1^4-(-1)^4)/4=0\). The reflected right-hand node \(1/2\) has no counterpart at \(-1/2\) on this mesh. Pairwise cancellation of weighted samples would require both reflected nodes and matching weights. Lean computes the sample sum and integral in `cubic_asymmetric_mesh`. \(\square\)
+
+**Lean 4 · N1-QC-E2**
+
+~~~lean
+theorem cubic_asymmetric_mesh :
+    trapezoidAverage (fun x : ℝ => x ^ 3) 0 (-1) 0 +
+        trapezoidAverage (fun x : ℝ => x ^ 3) 1 0 1 = -3 / 16 ∧
+      (∫ x in (-1 : ℝ)..1, x ^ 3) = 0 := by
+  constructor
+  · norm_num [trapezoidAverage, rectangles]
+  · rw [integral_pow]
+    norm_num
+~~~
+
+### Solution N1-QC-E3 {#quadrature-composite-solution-n1-qc-e3}
+
+[Exercise N1-QC-E3](#quadrature-composite-exercise-n1-qc-e3). With the extra depth on the left, its factor becomes \(1/24\), so the new lower bound is \(-12/24=-1/2\). The upper bound from the right stays at \(1/2\). The radius is \((1/2-(-1/2))/2=1/2\). With the extra depth on the right, the lower bound stays at \(-2\), while the upper bound becomes \(6/48=1/8\). The radius is \((1/8+2)/2=17/16>1/2\). Choose the left refinement for the smaller certified radius. This compares the two choices under the stated depth rule. In terms of the number of new panels, the choices use different budgets, since the left block started at depth \(1\). Lean checks both radii and the strict comparison in `cubic_refinement_radii`. \(\square\)
+
+**Lean 4 · N1-QC-E3**
+
+~~~lean
+theorem cubic_refinement_radii :
+    (6 * curvatureScale 0 0 1 - (-12) * curvatureScale 2 (-2) 0) / 2 =
+        (1 / 2 : ℝ) ∧
+      (6 * curvatureScale 1 0 1 - (-12) * curvatureScale 1 (-2) 0) / 2 = 17 / 16 ∧
+      (1 / 2 : ℝ) < 17 / 16 := by
+  norm_num [curvatureScale]
+~~~
+
+## Notes for further reading {#quadrature-composite-notes-for-further-reading}
+
+- [Real Analysis, §75](https://aitobit.github.io/math-books/read/real-analysis/) supplies examples of composite quadrature and the usual uniform-mesh setup. This lesson carries distinct signed ranges over adjacent blocks.
+- The [pinned Mathlib interval-integral source](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/MeasureTheory/Integral/IntervalIntegral/Basic.lean) gives integrability across adjacent intervals and interval-integral additivity. These are the library ingredients in the composition proof.
+
+Complete listing extraction follows the pinned Lean replay and semantic comparison.
+
+# Spending panels to meet an error tolerance
+
+A controller accumulates a signed rate over two time intervals. It already has a trapezoid table for each interval, with a bound on the second derivative on each block. One extra level of refinement costs more samples on a block whose table is already finer. How should the controller spend a limited budget, and how can it tell whether an answer is accurate enough?
+
+Use the signed certificate and midpoint correction from [Integrating across a change of curvature](#integrating-across-a-change-of-curvature). Throughout this lesson the block endpoints and their certified curvature ranges stay fixed. Only the dyadic depths change. After the lesson you should be able to compute both the gain in certified accuracy and the cost of a refinement, stop at a requested tolerance, and identify where a comparison of gains per sample is insufficient.
+
+## A radius that can be budgeted {#quadrature-refinement-a-radius-that-can-be-budgeted}
+
+**N1-QR-01 · Block radius.** On a block \([a,b]\), write \(m\le f''(x)\le M\) for the certified range of the second derivative. With \(a\le b\), \(m\le M\), and depth \(n\), the radius contributed by this block is
+\[
+ R_n(a,b;m,M)=\frac{M-m}{2}\,C_n(a,b),
+ \qquad C_n(a,b)=\frac{(b-a)^3}{12}\left(\frac14\right)^n .
+\]
+**N1-QR-01A.** This is half the width of the block's signed error interval, obtained by subtracting \(m C_n\) from \(M C_n\) and dividing by two. The width is nonnegative because both \(C_n\) and \(M-m\) are nonnegative. **N1-QR-01B.** It is zero on a collapsed block or when the two curvature bounds coincide. These cases are checked by `blockRadius_nonneg` and `blockRadius_vanishes`.
+
+**Lean 4 · N1-QR-01**
+
+~~~lean
+noncomputable def blockRadius (n : ℕ) (a b lower upper : ℝ) : ℝ :=
+  (upper - lower) * curvatureScale n a b / 2
+~~~
+
+**Lean 4 · N1-QR-01A**
+
+~~~lean
+theorem blockRadius_nonneg (n : ℕ) {a b lower upper : ℝ}
+    (hab : a ≤ b) (hcurv : lower ≤ upper) :
+    0 ≤ blockRadius n a b lower upper := by
+  have hwidth : 0 ≤ b - a := sub_nonneg.mpr hab
+  have hspread : 0 ≤ upper - lower := sub_nonneg.mpr hcurv
+  unfold blockRadius curvatureScale
+  positivity
+~~~
+
+**Lean 4 · N1-QR-01B**
+
+~~~lean
+theorem blockRadius_vanishes (n : ℕ) (a b lower upper : ℝ) :
+    blockRadius n a a lower upper = 0 ∧ blockRadius n a b lower lower = 0 := by
+  simp [blockRadius, curvatureScale]
+~~~
+
+**N1-QR-02 · One level buys three quarters of the old radius.** With the same endpoints and curvature range, \(R_{n+1}=R_n/4\). **N1-QR-02A.** The new factor \(C_{n+1}\) equals \(C_n/4\) by the power law, and the curvature spread is fixed. Subtract the new radius from the old to obtain a gain of \(3R_n/4\). A zero radius also satisfies these equalities. The Lean proof rewrites the power in `curvatureScale_succ` and then substitutes that identity into `blockRadius_refine`. \(\square\)
+
+**Lean 4 · N1-QR-02**
+
+~~~lean
+theorem blockRadius_refine (n : ℕ) (a b lower upper : ℝ) :
+    blockRadius (n + 1) a b lower upper = blockRadius n a b lower upper / 4 ∧
+      blockRadius n a b lower upper - blockRadius (n + 1) a b lower upper =
+        3 * blockRadius n a b lower upper / 4 := by
+  have h : blockRadius (n + 1) a b lower upper = blockRadius n a b lower upper / 4 := by
+    unfold blockRadius
+    rw [curvatureScale_succ]
+    ring
+  exact ⟨h, by rw [h]; ring⟩
+~~~
+
+**Lean 4 · N1-QR-02A**
+
+~~~lean
+theorem curvatureScale_succ (n : ℕ) (a b : ℝ) :
+    curvatureScale (n + 1) a b = curvatureScale n a b / 4 := by
+  simp only [curvatureScale, pow_succ]
+  ring
+~~~
+
+**N1-QR-03 · The whole interval has the sum of the two radii.** For adjacent blocks \([a,b]\), \([b,c]\), suppose each satisfies the hypotheses of the signed dyadic theorem, including twice differentiability with a continuous second derivative there. Let \(S\) be the sum of the sampled trapezoids and \(\ell,u\) the sums of the signed lower and upper error bounds. The corrected value is \(A=S-(\ell+u)/2\). The signed certificate encloses the integral \(I\) with \(|A-I|\le R_{\mathrm L}+R_{\mathrm R}\). To see this, append the local certificates, apply the centered bound \(|A-I|\le(u-\ell)/2\), and regroup the difference of the two endpoint sums as the sum of the two local widths. Here \(R_{\mathrm L}\) and \(R_{\mathrm R}\) denote the local radii at their current depths. Lean carries out these three steps in `dyadic_split_centered`. \(\square\)
+
+**Lean 4 · N1-QR-03**
+
+~~~lean
+theorem dyadic_split_centered {f : ℝ → ℝ} {a b c s t lo₁ hi₁ lo₂ hi₂ : ℝ}
+    {n k : ℕ}
+    (left : SignedCertificate f a b s
+      (lo₁ * curvatureScale n a b) (hi₁ * curvatureScale n a b))
+    (right : SignedCertificate f b c t
+      (lo₂ * curvatureScale k b c) (hi₂ * curvatureScale k b c)) :
+    |(s + t -
+        ((lo₁ * curvatureScale n a b + lo₂ * curvatureScale k b c) +
+          (hi₁ * curvatureScale n a b + hi₂ * curvatureScale k b c)) / 2) -
+      (∫ x in a..c, f x)| ≤ blockRadius n a b lo₁ hi₁ + blockRadius k b c lo₂ hi₂ := by
+  have composed := (left.append right).centered
+  have regroup :
+      (hi₁ * curvatureScale n a b + hi₂ * curvatureScale k b c -
+        (lo₁ * curvatureScale n a b + lo₂ * curvatureScale k b c)) / 2 =
+        blockRadius n a b lo₁ hi₁ + blockRadius k b c lo₂ hi₂ := by
+    unfold blockRadius
+    ring
+  rw [regroup] at composed
+  exact composed
+~~~
+
+**N1-QR-04 · A stopping and rejection test for the bound.** For a tolerance \(\varepsilon\ge0\), \(R_{\mathrm L}+R_{\mathrm R}\le\varepsilon\) certifies the current corrected value. If only the left-hand block is refined once, the new test is \(R_{\mathrm L}/4+R_{\mathrm R}\le\varepsilon\). Equivalently, \(3R_{\mathrm L}/4\ge R_{\mathrm L}+R_{\mathrm R}-\varepsilon\), by subtracting the new radius from the old total. Interchanging the blocks gives the right-hand test. A failed test only says that these curvature ranges and depths have failed to certify the tolerance. The integral may still lie close to the corrected sample value.
+
+**Lean 4 · N1-QR-04**
+
+~~~lean
+theorem refinement_tolerance (left right tolerance : ℝ) :
+    (left / 4 + right ≤ tolerance ↔ left + right - tolerance ≤ 3 * left / 4) ∧
+    (left + right / 4 ≤ tolerance ↔ left + right - tolerance ≤ 3 * right / 4) := by
+  constructor <;> constructor <;> intro h <;> linarith only [h]
+~~~
+
+![Two adjacent blocks. The left has two panels and costs two added midpoint samples to refine once. The right has one panel and costs one added midpoint sample.](quadrature-refinement.svg)
+
+*Figure N1-QR-1.* Each old panel receives one midpoint. Circles are old nodes. The marked crosses are the new nodes for the corresponding refinement. The geometry is schematic.
+
+## Compare gain and cost {#quadrature-refinement-compare-gain-and-cost}
+
+**N1-QR-05 · New panels.** **N1-QR-05A.** At depth zero the panel count is one. Each increase in depth splits every current panel in two. **N1-QR-05B.** Thus the panel count at depth \(n\) is \(2^n\) by induction, and the number of added panels is \(2^{n+1}-2^n=2^n\). **N1-QR-05C.** For a panel \([u,v]\) with \(u<v\), the midpoint lies strictly between the endpoints because both gaps equal \((v-u)/2>0\). If a second panel has left endpoint \(w\ge v\), its midpoint is strictly beyond \(w\). Thus the new nodes of distinct panels are distinct, and each falls between consecutive old nodes. A table containing the old nodes uses exactly one new evaluation per old panel. Lean makes the strict order explicit in `midpoint_nodes_distinct`. Skip collapsed blocks when counting operations on distinct nodes. Lean proves the doubling and net increase in `dyadicPanelCount_eq_pow` and `dyadicPanelCount_added`.
+
+**Lean 4 · N1-QR-05**
+
+~~~lean
+theorem dyadicPanelCount_added (n : ℕ) :
+    dyadicPanelCount (n + 1) - dyadicPanelCount n = 2 ^ n := by
+  have h : dyadicPanelCount (n + 1) = dyadicPanelCount n + 2 ^ n := by
+    change dyadicPanelCount n + dyadicPanelCount n = dyadicPanelCount n + 2 ^ n
+    exact congrArg (dyadicPanelCount n + ·) (dyadicPanelCount_eq_pow n)
+  rw [h]
+  exact Nat.add_sub_cancel_left _ _
+~~~
+
+**Lean 4 · N1-QR-05A**
+
+~~~lean
+def dyadicPanelCount : ℕ → ℕ
+  | 0 => 1
+  | n + 1 => dyadicPanelCount n + dyadicPanelCount n
+~~~
+
+**Lean 4 · N1-QR-05B**
+
+~~~lean
+theorem dyadicPanelCount_eq_pow (n : ℕ) : dyadicPanelCount n = 2 ^ n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      change dyadicPanelCount n + dyadicPanelCount n = 2 ^ (n + 1)
+      rw [ih, pow_succ, mul_two]
+~~~
+
+**Lean 4 · N1-QR-05C**
+
+~~~lean
+theorem midpoint_nodes_distinct {a b c d : ℝ}
+    (hab : a < b) (hbc : b ≤ c) (hcd : c < d) :
+    a < (a + b) / 2 ∧ (a + b) / 2 < b ∧
+    c < (c + d) / 2 ∧ (c + d) / 2 < d ∧ (a + b) / 2 < (c + d) / 2 := by
+  have first : a < (a + b) / 2 ∧ (a + b) / 2 < b :=
+    ⟨by linarith only [hab], by linarith only [hab]⟩
+  have second : c < (c + d) / 2 ∧ (c + d) / 2 < d :=
+    ⟨by linarith only [hcd], by linarith only [hcd]⟩
+  exact ⟨first.1, first.2, second.1, second.2,
+    first.2.trans (hbc.trans_lt second.1)⟩
+~~~
+
+**N1-QR-06 · One-step efficiency.** Write \(k_{\mathrm L},k_{\mathrm R}>0\) for the two costs, measured in added panels, and let \(g_i=3R_i/4\) be the corresponding decrease in radius. The right refinement has at least as much certificate gain per panel as the left exactly when
+\[
+ R_{\mathrm L} k_{\mathrm R}\le R_{\mathrm R} k_{\mathrm L}.
+\]
+Multiply the comparison \(g_{\mathrm L}/k_{\mathrm L}\le g_{\mathrm R}/k_{\mathrm R}\) by the positive product \(k_{\mathrm L}k_{\mathrm R}\), then cancel \(3/4\). The converse reverses the same operations. With unequal costs, this is a rate comparison. An absolute tolerance and a budget require separate checks. **N1-QR-06A.** If the costs are equal, one compares the two radii directly, because multiplying by their common positive cost preserves and reflects order. \(\square\)
+
+**Lean 4 · N1-QR-06**
+
+~~~lean
+theorem gain_rate_iff (left right leftCost rightCost : ℝ)
+    (hleft : 0 < leftCost) (hright : 0 < rightCost) :
+    (3 * left / 4) / leftCost ≤ (3 * right / 4) / rightCost ↔
+      left * rightCost ≤ right * leftCost := by
+  rw [div_le_div_iff₀ hleft hright]
+  constructor <;> intro h <;> nlinarith only [h]
+~~~
+
+**Lean 4 · N1-QR-06A**
+
+~~~lean
+theorem gain_rate_equal_cost (left right cost : ℝ) (hcost : 0 < cost) :
+    (3 * left / 4) / cost ≤ (3 * right / 4) / cost ↔ left ≤ right := by
+  rw [gain_rate_iff left right cost cost hcost hcost]
+  constructor
+  · intro h
+    by_contra hn
+    exact (not_lt_of_ge h) (mul_lt_mul_of_pos_right (lt_of_not_ge hn) hcost)
+  · intro h
+    exact mul_le_mul_of_nonneg_right h hcost.le
+~~~
+
+**N1-QR-07 · Stop the cubic calculation at tolerance \(3/4\).** Keep the example \(f(x)=x^3\) on \([-2,1]\), split at zero with depths \((1,0)\). **N1-QR-07A.** The left spread is 12 and its factor is \(1/6\), so its radius is \(12(1/6)/2=1\). The right spread is 6 and its factor is \(1/12\), giving radius \(1/4\). One left refinement costs two panels and gives a radius of \(1/4+1/4=1/2\). One right refinement costs one panel and gives \(1+1/16=17/16\). The rate of gain is \(3/8\) for the left and \(3/16\) for the right. With two extra panels available, the left choice reaches tolerance \(3/4\) since \(1/2\le3/4\), whereas \(17/16>3/4\). The conclusion certifies the corrected estimate using the new samples.
+
+**Lean 4 · N1-QR-07**
+
+~~~lean
+theorem cubic_refinement_tolerance :
+    blockRadius 1 (-2) 0 (-12) 0 = 1 ∧ blockRadius 0 0 1 0 6 = 1 / 4 ∧
+      dyadicPanelCount 1 = 2 ∧ dyadicPanelCount 0 = 1 ∧
+      (3 * blockRadius 1 (-2) 0 (-12) 0 / 4) / 2 = 3 / 8 ∧
+      (3 * blockRadius 0 0 1 0 6 / 4) / 1 = 3 / 16 ∧
+      blockRadius 2 (-2) 0 (-12) 0 + blockRadius 0 0 1 0 6 ≤ 3 / 4 ∧
+      3 / 4 < blockRadius 1 (-2) 0 (-12) 0 + blockRadius 1 0 1 0 6 := by
+  norm_num [blockRadius, curvatureScale, dyadicPanelCount]
+~~~
+
+**Lean 4 · N1-QR-07A**
+
+~~~lean
+theorem cubic_refinement_tolerance :
+    blockRadius 1 (-2) 0 (-12) 0 = 1 ∧ blockRadius 0 0 1 0 6 = 1 / 4 ∧
+      dyadicPanelCount 1 = 2 ∧ dyadicPanelCount 0 = 1 ∧
+      (3 * blockRadius 1 (-2) 0 (-12) 0 / 4) / 2 = 3 / 8 ∧
+      (3 * blockRadius 0 0 1 0 6 / 4) / 1 = 3 / 16 ∧
+      blockRadius 2 (-2) 0 (-12) 0 + blockRadius 0 0 1 0 6 ≤ 3 / 4 ∧
+      3 / 4 < blockRadius 1 (-2) 0 (-12) 0 + blockRadius 1 0 1 0 6 := by
+  norm_num [blockRadius, curvatureScale, dyadicPanelCount]
+~~~
+
+**N1-QR-08 · A counterexample to spending a whole budget by rate.** Consider two blocks with initial radii \(1\) and \(3/5\) and respective depths 1 and 0. **N1-QR-08A.** Such radii can arise even for \(f=0\) on two unit intervals. For the constant function both derivatives vanish by the constant derivative rule (**N1-QR-08B**, `greedy_zero_derivatives`). Take a lower curvature bound of zero on each and upper bounds \(96\) and \(72/5\), respectively. The factors \(1/48\) and \(1/12\) give the specified radii. The gains per new panel are \(3/8\) and \(9/20\). A rule that spends first on the higher rate chooses the right block and spends one of its two available panels. Both blocks then cost two panels to refine once, so the remaining single panel permits no further refinement under the rule. The resulting radius is \(1+3/20=23/20\). Spending the original two panels on the left gives \(1/4+3/5=17/20\), which is strictly smaller and passes tolerance \(1\). The failed greedy choice is a consequence of indivisible refinement steps. This compares the specified certificates with their fixed, deliberately loose curvature bounds. \(\square\)
+
+**Lean 4 · N1-QR-08**
+
+~~~lean
+theorem greedy_rate_counterexample :
+    (3 * (1 : ℝ) / 4) / 2 = 3 / 8 ∧
+    (3 * (3 / 5 : ℝ) / 4) / 1 = 9 / 20 ∧ (3 / 8 : ℝ) < 9 / 20 ∧
+    dyadicPanelCount 1 ≤ 2 ∧ 1 < dyadicPanelCount 1 ∧
+    (1 : ℝ) + (3 / 5) / 4 = 23 / 20 ∧ (1 : ℝ) < 23 / 20 ∧
+    (1 : ℝ) / 4 + 3 / 5 = 17 / 20 ∧ (17 / 20 : ℝ) ≤ 1 := by
+  norm_num [dyadicPanelCount]
+~~~
+
+**Lean 4 · N1-QR-08A**
+
+~~~lean
+theorem greedy_example_radii :
+    (∀ x ∈ Icc (0 : ℝ) 1, (0 : ℝ) ≤ (fun _ : ℝ => 0) x ∧
+      (fun _ : ℝ => 0) x ≤ 96) ∧
+    (∀ x ∈ Icc (1 : ℝ) 2, (0 : ℝ) ≤ (fun _ : ℝ => 0) x ∧
+      (fun _ : ℝ => 0) x ≤ 72 / 5) ∧
+    blockRadius 1 0 1 0 96 = 1 ∧ blockRadius 0 1 2 0 (72 / 5) = 3 / 5 := by
+  refine ⟨fun _ _ => ⟨le_rfl, by norm_num⟩, fun _ _ => ⟨le_rfl, by norm_num⟩, ?_, ?_⟩
+  all_goals norm_num [blockRadius, curvatureScale]
+~~~
+
+**Lean 4 · N1-QR-08B**
+
+~~~lean
+theorem greedy_zero_derivatives (x : ℝ) :
+    HasDerivAt (fun _ : ℝ => (0 : ℝ)) 0 x ∧
+    HasDerivAt (fun _ : ℝ => (0 : ℝ)) 0 x :=
+  ⟨hasDerivAt_const x 0, hasDerivAt_const x 0⟩
+~~~
+
+## Exercises {#quadrature-refinement-exercises}
+
+### Exercise N1-QR-E1 {#quadrature-refinement-exercise-n1-qr-e1}
+
+★ · Zero gain. If the curvature bounds agree on the left, prove that refining the left block once leaves the composite radius unchanged, including when both blocks have zero radius.
+
+*Hint 1.* Substitute \(M=m\) into the left radius.
+
+*Hint 2.* The right radius appears unchanged in both sums.
+
+[Solution N1-QR-E1](#quadrature-refinement-solution-n1-qr-e1)
+
+### Exercise N1-QR-E2 {#quadrature-refinement-exercise-n1-qr-e2}
+
+★★ · A tolerance without the integral. The current component radii are \(3/5\) and \(2/5\) with tolerance \(1/2\). Show that neither single refinement certifies the tolerance, but refining both blocks once does.
+
+*Hint 1.* A block quartering its radius leaves the other block's radius unchanged.
+
+*Hint 2.* Compare all three resulting totals with \(1/2\) by using denominator 20.
+
+[Solution N1-QR-E2](#quadrature-refinement-solution-n1-qr-e2)
+
+### Exercise N1-QR-E3 {#quadrature-refinement-exercise-n1-qr-e3}
+
+★★★ · An impossible one-sided budget. Prove that if the right-hand contribution \(R_{\mathrm R}\) exceeds the tolerance, refining the left block to any depth with its fixed curvature range cannot certify the tolerance. Show why the strict inequality matters by considering a left block whose curvature bounds agree.
+
+*Hint 1.* Use the nonnegativity of the left radius at arbitrary depth.
+
+*Hint 2.* If the left radius vanishes and \(R_{\mathrm R}=\varepsilon\), substitute into the weak stopping test.
+
+[Solution N1-QR-E3](#quadrature-refinement-solution-n1-qr-e3)
+
+### Solution N1-QR-E1 {#quadrature-refinement-solution-n1-qr-e1}
+
+[Exercise N1-QR-E1](#quadrature-refinement-exercise-n1-qr-e1). The old left radius vanishes because its curvature spread is zero. Its new radius is \(0/4=0\), so the total equals the right radius both times. This proof includes the case where that radius is zero. Lean verifies the comparison in `refine_exact_left`. \(\square\)
+
+**Lean 4 · N1-QR-E1**
+
+~~~lean
+theorem refine_exact_left (n : ℕ) (a b lower right : ℝ) :
+    blockRadius n a b lower lower + right = right ∧
+      blockRadius (n + 1) a b lower lower + right = right := by
+  simp [blockRadius, curvatureScale]
+~~~
+
+### Solution N1-QR-E2 {#quadrature-refinement-solution-n1-qr-e2}
+
+[Exercise N1-QR-E2](#quadrature-refinement-exercise-n1-qr-e2). Left-only refinement leaves \(3/20+2/5=11/20>1/2\). Right-only refinement leaves \(3/5+1/10=7/10>1/2\). Refining both gives \(3/20+1/10=1/4\le1/2\). These comparisons use certified bounds alone. Lean checks the three cases in `two_refinements_required`. \(\square\)
+
+**Lean 4 · N1-QR-E2**
+
+~~~lean
+theorem two_refinements_required :
+    (1 / 2 : ℝ) < (3 / 5) / 4 + 2 / 5 ∧
+    (1 / 2 : ℝ) < 3 / 5 + (2 / 5) / 4 ∧
+    (3 / 5 : ℝ) / 4 + (2 / 5) / 4 ≤ 1 / 2 := by
+  norm_num
+~~~
+
+### Solution N1-QR-E3 {#quadrature-refinement-solution-n1-qr-e3}
+
+[Exercise N1-QR-E3](#quadrature-refinement-exercise-n1-qr-e3). With \(a\le b\) and an ordered curvature range, \(R_n(a,b;m,M)\ge0\) for every \(n\). Hence \(R_n+R_{\mathrm R}\ge R_{\mathrm R}>\varepsilon\) for every choice of depth on the left. **N1-QR-E3A.** If instead \(R_{\mathrm R}=\varepsilon\) and the left curvature bounds agree, the radius is \(0+\varepsilon=\varepsilon\) and the tolerance test passes with equality. Lean separates the strict obstruction and the equality calculation in `fixed_right_obstructs` and `refine_exact_left`. \(\square\)
+
+The [next lesson](#which-refinements-fit-a-fixed-panel-budget) finds the best affordable allocation for two blocks with these integer costs.
+
+**Lean 4 · N1-QR-E3**
+
+~~~lean
+theorem fixed_right_obstructs {a b lower upper right tolerance : ℝ}
+    (hab : a ≤ b) (hcurv : lower ≤ upper) (h : tolerance < right) (n : ℕ) :
+    tolerance < blockRadius n a b lower upper + right := by
+  have nonneg := blockRadius_nonneg n hab hcurv
+  linarith only [h, nonneg]
+~~~
+
+**Lean 4 · N1-QR-E3A**
+
+~~~lean
+theorem refine_exact_left (n : ℕ) (a b lower right : ℝ) :
+    blockRadius n a b lower lower + right = right ∧
+      blockRadius (n + 1) a b lower lower + right = right := by
+  simp [blockRadius, curvatureScale]
+~~~
+
+## Further reading {#quadrature-refinement-further-reading}
+
+- [Mathlib, ordered-field division at the repository's pinned revision](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Algebra/Order/GroupWithZero/Basic.lean). The declaration `div_le_div_iff₀` gives the cross-multiplication step and states both positivity hypotheses.
+
+# Which refinements fit a fixed panel budget?
+
+A signed quadrature certificate tells us how much uncertainty remains after we sample a block. Suppose two tables are already in memory and we can afford only two more evaluations. In the [previous lesson](#quadrature-refinement-compare-gain-and-cost), choosing the refinement with the greatest gain per evaluation could leave us unable to reach an attainable tolerance. Here we will find an allocation with the smallest certified radius by accounting for every feasible choice.
+
+The prerequisites are the centered two-block estimate, the quartering law, and the dyadic panel count from the previous lesson. The adjacent blocks have positive length, and the curvature bounds used for their certificates are fixed. An old table retains its nodes when refined. Our budget counts *new* evaluations of the integrand at those nodes, with the shared endpoint already stored. The initial depths and the numbers of further levels are nonnegative integers. The initial radii are nonnegative real numbers.
+
+## From depths to a finite search {#quadrature-allocation-from-depths-to-a-finite-search}
+
+**N1-QA-01 · The cost of reaching a deeper mesh.** Write \(P(n)=2^n\) for the number of panels at depth \(n\). Let \(C_s(k)\) count the additions needed to go from the initial depth \(s\) to \(s+k\). Define
+\[
+C_s(0)=0,\qquad C_s(k+1)=C_s(k)+P(s+k).
+\]
+The term \(P(s+k)\) counts the distinct midpoint evaluations at the last step. Earlier levels have already supplied all the other nodes.
+
+**Lean 4 · N1-QA-01**
+
+~~~lean
+def refinementCost (start : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | k + 1 => refinementCost start k + dyadicPanelCount (start + k)
+~~~
+
+**N1-QA-02 · Telescoping cost.** For all \(s,k\ge0\), \(C_s(k)+P(s)=P(s+k)\). When \(k=0\) the identity reads \(0+P(s)=P(s)\). If it holds for \(k\), add \(P(s+k)\) to both sides. The left side becomes \(C_s(k+1)+P(s)\) by the cost recurrence. The right side becomes \(2P(s+k)=P(s+k+1)\) by doubling. This proves the identity by induction. Lean keeps the panel counts as natural numbers and normalizes addition after applying the induction hypothesis. \(\square\)
+
+**Lean 4 · N1-QA-02**
+
+~~~lean
+theorem refinementCost_telescope (start k : ℕ) :
+    refinementCost start k + dyadicPanelCount start = dyadicPanelCount (start + k) := by
+  induction k with
+  | zero => simp [refinementCost]
+  | succ k ih =>
+      change refinementCost start k + dyadicPanelCount (start + k) +
+        dyadicPanelCount start = dyadicPanelCount (start + k) + dyadicPanelCount (start + k)
+      rw [Nat.add_right_comm, ih]
+~~~
+
+**N1-QA-03 · Bounding the search by the budget.** Every step adds at least one node because \(P(s+k)=2^{s+k}\ge1\). Consequently \(k\le C_s(k)\): start with \(0\le C_s(0)\), and add at least one to the upper bound whenever the number of levels grows by one. This remains a cost bound when a block's radius is zero, because that does not change its mesh. \(\square\)
+
+**Lean 4 · N1-QA-03**
+
+~~~lean
+theorem levels_le_refinementCost (start k : ℕ) : k ≤ refinementCost start k := by
+  induction k with
+  | zero => exact Nat.zero_le _
+  | succ k ih =>
+      have panels : 0 < dyadicPanelCount (start + k) := by
+        rw [dyadicPanelCount_eq_pow]
+        positivity
+      change k + 1 ≤ refinementCost start k + dyadicPanelCount (start + k)
+      omega
+~~~
+
+**N1-QA-04 · Affordable pairs.** Let \(s,t\) be the initial left and right depths and \(B\) the available budget. Define \(F_{s,t}(B)\) by taking all pairs \((i,j)\) from \(\{0,\ldots,B\}^2\) and keeping the ones with \(C_s(i)+C_t(j)\le B\). The coordinates describe *extra* levels.
+
+**Lean 4 · N1-QA-04**
+
+~~~lean
+def budgetAllocations (leftStart rightStart budget : ℕ) : Finset (ℕ × ℕ) :=
+  ((Finset.range (budget + 1)) ×ˢ (Finset.range (budget + 1))).filter
+    (fun p => refinementCost leftStart p.1 + refinementCost rightStart p.2 ≤ budget)
+~~~
+
+**N1-QA-05 · Completeness of the filter.** A pair of extra depths is in \(F_{s,t}(B)\) exactly when its combined cost is at most \(B\). Membership supplies the inequality by definition. For the converse, each individual cost is at most the combined cost because both costs are nonnegative. By N1-QA-03 each depth is at most the corresponding cost, so \(i,j\le B\) and the grid contains the pair. Lean uses the same bounds when introducing membership in the product of ranges. \(\square\)
+
+**Lean 4 · N1-QA-05**
+
+~~~lean
+theorem mem_budgetAllocations {leftStart rightStart budget : ℕ} {p : ℕ × ℕ} :
+    p ∈ budgetAllocations leftStart rightStart budget ↔
+      refinementCost leftStart p.1 + refinementCost rightStart p.2 ≤ budget := by
+  simp only [budgetAllocations, Finset.mem_filter, Finset.mem_product, Finset.mem_range]
+  constructor
+  · exact And.right
+  · intro cost
+    have left := levels_le_refinementCost leftStart p.1
+    have right := levels_le_refinementCost rightStart p.2
+    exact ⟨⟨by omega, by omega⟩, cost⟩
+~~~
+
+## What the minimum certifies {#quadrature-allocation-what-the-minimum-certifies}
+
+**N1-QA-06 · Radius at an allocation.** Write \(r_{\mathrm L},r_{\mathrm R}\) for the two starting radii. At extra depths \((i,j)\), use the radius
+\[
+Q(i,j)=r_{\mathrm L}(1/4)^i+r_{\mathrm R}(1/4)^j.
+\]
+
+**Lean 4 · N1-QA-06**
+
+~~~lean
+noncomputable def allocationRadius (left right : ℝ) (p : ℕ × ℕ) : ℝ :=
+  left * (1 / 4) ^ p.1 + right * (1 / 4) ^ p.2
+~~~
+
+**N1-QA-07 · Shifting the initial depth.** A local radius at depth \(s+k\) is the local radius at depth \(s\) times \((1/4)^k\): the curvature factor contains \((1/4)^{s+k}=(1/4)^s(1/4)^k\), with the width and curvature spread unchanged. Lean proves the identity by expanding the local radius and distributing the power over the sum of exponents. The two-block result from [the previous lesson](#quadrature-refinement-a-radius-that-can-be-budgeted) adds those local radii. The corrected estimate for the chosen pair uses the samples and signed certificate *at that pair*, so one cannot take the radius from one row and attach it to the value from another. \(\square\)
+
+**Lean 4 · N1-QA-07**
+
+~~~lean
+theorem blockRadius_add_depth (start k : ℕ) (a b lower upper : ℝ) :
+    blockRadius (start + k) a b lower upper =
+      blockRadius start a b lower upper * (1 / 4) ^ k := by
+  unfold blockRadius curvatureScale
+  rw [pow_add]
+  ring
+~~~
+
+**N1-QA-08 · A minimum exists and can be found by a scan.** There is an affordable pair \(p\) for which \(Q(p)\le Q(q)\) for every affordable pair \(q\). In fact \((0,0)\) is affordable. Put \((0,0)\) first and record its radius as the least radius seen so far. Visit each remaining affordable pair once. If its radius is smaller, keep the new pair. Otherwise keep the saved pair, which covers equality. After each visit the register still contains a visited pair, and its radius is at most every visited radius. This holds initially. After a replacement it holds by transitivity through the old minimum, and without replacement it holds by the comparison that kept the old minimum. The finite scan ends at the stated minimizer. Lean uses the same invariant in finite-set induction. It treats a singleton as the starting case and compares a newly inserted pair with the minimum of the other pairs. With rational input radii these comparisons can be implemented exactly. For arbitrary real input the mathematical existence statement does not promise that exact real comparisons can be performed on rounded data. \(\square\)
+
+**Lean 4 · N1-QA-08**
+
+~~~lean
+theorem budgetAllocations_minimum (leftStart rightStart budget : ℕ) (left right : ℝ) :
+    ∃ p ∈ budgetAllocations leftStart rightStart budget,
+      ∀ q ∈ budgetAllocations leftStart rightStart budget,
+        allocationRadius left right p ≤ allocationRadius left right q := by
+  classical
+  have affordable : (budgetAllocations leftStart rightStart budget).Nonempty := by
+    refine ⟨(0, 0), mem_budgetAllocations.mpr ?_⟩
+    simp [refinementCost]
+  let radius := allocationRadius left right
+  have scan (s : Finset (ℕ × ℕ)) (nonempty : s.Nonempty) :
+      ∃ p ∈ s, ∀ q ∈ s, radius p ≤ radius q := by
+    induction s using Finset.induction_on with
+    | empty => exact (Finset.not_nonempty_empty nonempty).elim
+    | @insert next rest _ ih =>
+        by_cases more : rest.Nonempty
+        · obtain ⟨best, hbest, optimal⟩ := ih more
+          by_cases improve : radius next < radius best
+          · refine ⟨next, Finset.mem_insert_self _ _, ?_⟩
+            intro q hq
+            rcases Finset.mem_insert.mp hq with rfl | hq
+            · exact le_rfl
+            · exact improve.le.trans (optimal q hq)
+          · refine ⟨best, Finset.mem_insert_of_mem hbest, ?_⟩
+            intro q hq
+            rcases Finset.mem_insert.mp hq with rfl | hq
+            · exact le_of_not_gt improve
+            · exact optimal q hq
+        · refine ⟨next, Finset.mem_insert_self _ _, ?_⟩
+          intro q hq
+          rcases Finset.mem_insert.mp hq with rfl | hq
+          · exact le_rfl
+          · exact (more ⟨q, hq⟩).elim
+  exact scan _ affordable
+~~~
+
+**N1-QA-09 · The optimal tolerance test.** Given a minimizer \(p\) and tolerance \(\varepsilon\), an affordable certificate reaches that tolerance exactly when \(Q(p)\le\varepsilon\). If the inequality holds, \(p\) is a witness. If an affordable \(q\) reaches the tolerance, \(Q(p)\le Q(q)\le\varepsilon\). If the test fails, every affordable pair fails for these particular curvature bounds. A smaller actual integration error or a tighter certificate with different bounds remains possible. \(\square\)
+
+**Lean 4 · N1-QA-09**
+
+~~~lean
+theorem optimal_allocation_tolerance {leftStart rightStart budget : ℕ}
+    {left right tolerance : ℝ} {p : ℕ × ℕ}
+    (hp : p ∈ budgetAllocations leftStart rightStart budget)
+    (best : ∀ q ∈ budgetAllocations leftStart rightStart budget,
+      allocationRadius left right p ≤ allocationRadius left right q) :
+    allocationRadius left right p ≤ tolerance ↔
+      ∃ q ∈ budgetAllocations leftStart rightStart budget,
+        allocationRadius left right q ≤ tolerance := by
+  constructor
+  · intro pass
+    exact ⟨p, hp, pass⟩
+  · rintro ⟨q, hq, pass⟩
+    exact (best q hq).trans pass
+~~~
+
+## Worked example — use the full two-panel decision {#quadrature-allocation-worked-example--use-the-full-two-panel-decision}
+
+Continue with initial depths \((1,0)\) and radii \((1,3/5)\) from the earlier example. Use \(B=2\), so the left block's first increment costs \(2\) and the right block's costs \(1\). The left block's second increment costs \(4\) and the right block's costs \(2\).
+
+**N1-QA-10 · The feasible grid.** Two steps on the left cost \(2+4=6\). Two steps on the right cost \(1+2=3\). A step on each costs \(2+1=3\). Thus the affordable pairs are exactly \((0,0),(0,1),(1,0)\). Lean uses \(i,j\le2\) from the budget inequality and evaluates the resulting nine cases.
+
+**Lean 4 · N1-QA-10**
+
+~~~lean
+theorem budget_two_options {p : ℕ × ℕ} :
+    p ∈ budgetAllocations 1 0 2 ↔ p = (0, 0) ∨ p = (0, 1) ∨ p = (1, 0) := by
+  rcases p with ⟨i, j⟩
+  rw [mem_budgetAllocations]
+  constructor
+  · intro cost
+    change refinementCost 1 i + refinementCost 0 j ≤ 2 at cost
+    have left := levels_le_refinementCost 1 i
+    have right := levels_le_refinementCost 0 j
+    have hi : i ≤ 2 := by omega
+    have hj : j ≤ 2 := by omega
+    interval_cases i <;> interval_cases j <;>
+      norm_num [refinementCost, dyadicPanelCount] at cost <;> decide
+  · rintro (h | h | h) <;> rw [Prod.mk.injEq] at h <;>
+      rcases h with ⟨rfl, rfl⟩ <;> decide
+~~~
+
+![Feasible depth pairs for budget two: the origin and one step along each axis. The other six grid points exceed the budget.](quadrature-allocation.svg)
+
+*Figure N1-QA-1.* Rows count additional levels on the right and columns count additional levels on the left. The label on each point is its total cost in new evaluations. Filled dots mark affordable choices.
+
+**N1-QA-11 · Minimal radius.** Doing nothing gives \(1+3/5=8/5\). Refining the right once gives \(1+3/20=23/20\). Refining the left once gives \(1/4+3/5=17/20\). Since \(17/20\le23/20\) and \(17/20\le8/5\), the left-only choice minimizes the radius over the feasible grid. In particular it passes tolerance \(1\), as checked in the [rate counterexample](#quadrature-refinement-compare-gain-and-cost). The finite search proves in addition that no allocation can certify a smaller radius with two new panels. \(\square\)
+
+**Lean 4 · N1-QA-11**
+
+~~~lean
+theorem budget_two_minimum :
+    allocationRadius 1 (3 / 5) (1, 0) = 17 / 20 ∧
+      ∀ q ∈ budgetAllocations 1 0 2, 17 / 20 ≤ allocationRadius 1 (3 / 5) q := by
+  constructor
+  · norm_num [allocationRadius]
+  · intro q hq
+    rcases budget_two_options.mp hq with rfl | rfl | rfl <;> norm_num [allocationRadius]
+~~~
+
+## Exercises {#quadrature-allocation-exercises}
+
+### Exercise N1-QA-E1 {#quadrature-allocation-exercise-n1-qa-e1}
+
+★ · No remaining sample budget. Prove that the only affordable pair for \(B=0\) is \((0,0)\), regardless of the initial depths.
+
+*Hint 1.* Apply the completeness of the filter to an arbitrary affordable pair.
+
+*Hint 2.* Compare the sum of the two costs with zero, then bound each depth by its cost.
+
+[Solution N1-QA-E1](#quadrature-allocation-solution-n1-qa-e1)
+
+### Exercise N1-QA-E2 {#quadrature-allocation-exercise-n1-qa-e2}
+
+★★ · Same cost, different mesh. In the worked example, compare \((0,2)\) with \((1,1)\) under a budget of three. Show they have the same cost and determine which certifies the smaller radius.
+
+*Hint 1.* The two successive right refinements cost \(1\) and \(2\).
+
+*Hint 2.* For \((0,2)\), apply the quartering factor twice to \(3/5\). For \((1,1)\), apply it once to both radii.
+
+[Solution N1-QA-E2](#quadrature-allocation-solution-n1-qa-e2)
+
+### Exercise N1-QA-E3 {#quadrature-allocation-exercise-n1-qa-e3}
+
+★★★ · Carry a certificate forward. For the same initial depths show that every affordable candidate at budget \(B\) is still available at budget \(B'\ge B\), even though the grid and the minimizing pair may change.
+
+*Hint 1.* Work with the cost inequality in N1-QA-05.
+
+*Hint 2.* Apply the converse direction of N1-QA-05 at the larger budget.
+
+[Solution N1-QA-E3](#quadrature-allocation-solution-n1-qa-e3)
+
+### Solution N1-QA-E1 {#quadrature-allocation-solution-n1-qa-e1}
+
+[Exercise N1-QA-E1](#quadrature-allocation-exercise-n1-qa-e1). An affordable pair has total cost at most zero. Each cost is a nonnegative integer, so each must vanish. Each depth is bounded above by its cost and therefore also vanishes. Conversely the two zero depths give zero cost by the recurrence. The Lean proof uses the depth bounds and the combined cost before concluding equality of pairs. \(\square\)
+
+**Lean 4 · N1-QA-E1**
+
+~~~lean
+theorem zero_budget_allocation (leftStart rightStart : ℕ) {p : ℕ × ℕ} :
+    p ∈ budgetAllocations leftStart rightStart 0 ↔ p = (0, 0) := by
+  constructor
+  · intro hp
+    have cost := mem_budgetAllocations.mp hp
+    have left := levels_le_refinementCost leftStart p.1
+    have right := levels_le_refinementCost rightStart p.2
+    exact Prod.ext (by omega) (by omega)
+  · rintro rfl
+    exact mem_budgetAllocations.mpr (by simp [refinementCost])
+~~~
+
+### Solution N1-QA-E2 {#quadrature-allocation-solution-n1-qa-e2}
+
+[Exercise N1-QA-E2](#quadrature-allocation-exercise-n1-qa-e2). The cost of \((0,2)\) is \(0+1+2=3\), and the cost of \((1,1)\) is \(2+1=3\). Their radii are \(1+(3/5)(1/4)^2=83/80\) and \(1/4+3/20=2/5\), respectively. Since \(2/5=32/80<83/80\), the balanced choice gives the smaller certificate. The comparison illustrates why the count of new evaluations alone does not identify a mesh. Lean evaluates the same cost recurrences and rational arithmetic. \(\square\)
+
+**Lean 4 · N1-QA-E2**
+
+~~~lean
+theorem same_cost_different_radius :
+    refinementCost 1 0 + refinementCost 0 2 = 3 ∧
+      refinementCost 1 1 + refinementCost 0 1 = 3 ∧
+      allocationRadius 1 (3 / 5) (0, 2) = 83 / 80 ∧
+      allocationRadius 1 (3 / 5) (1, 1) = 2 / 5 ∧
+      allocationRadius 1 (3 / 5) (1, 1) < allocationRadius 1 (3 / 5) (0, 2) := by
+  norm_num [refinementCost, dyadicPanelCount, allocationRadius]
+~~~
+
+### Solution N1-QA-E3 {#quadrature-allocation-solution-n1-qa-e3}
+
+[Exercise N1-QA-E3](#quadrature-allocation-exercise-n1-qa-e3). If \((i,j)\) is available at budget \(B\), its cost satisfies \(C_s(i)+C_t(j)\le B\le B'\). By the reverse membership implication of N1-QA-05, \((i,j)\) belongs to \(F_{s,t}(B')\). This establishes set inclusion, so the certificate attached to the original pair remains available. The Lean proof applies transitivity to the same inequalities. \(\square\)
+
+A [remaining-budget recurrence](#a-remaining-budget-recurrence-for-several-blocks) for several adjacent blocks can keep a table indexed by the remaining budget and the number of blocks already considered. [Mathlib’s finite extrema chapter](https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Max.lean) gives a reusable minimum lemma for any real-valued score on a nonempty finite set.
+
+**Lean 4 · N1-QA-E3**
+
+~~~lean
+theorem budgetAllocations_mono (leftStart rightStart : ℕ) {small large : ℕ}
+    (h : small ≤ large) :
+    budgetAllocations leftStart rightStart small ⊆ budgetAllocations leftStart rightStart large := by
+  intro p hp
+  exact mem_budgetAllocations.mpr (mem_budgetAllocations.mp hp |>.trans h)
+~~~
+
+# A remaining-budget recurrence for several blocks
+
+Suppose a measurement is split into many adjacent blocks. Each block comes with
+its own starting dyadic mesh and curvature bounds. One extra level might cost
+one new evaluation on a coarse block and eight on an already refined block.
+The two-block search in [the previous lesson](#which-refinements-fit-a-fixed-panel-budget)
+examined complete depth pairs. For many blocks, a shorter question can recur
+several times: what can the same suffix of blocks achieve with the same
+remaining budget?
+
+Use the local quartering law and the telescoping refinement cost from
+N1-QA-02 and N1-QA-07. The input is a list of pairs \((s,r)\), where \(s\) is
+a starting depth and \(r\) is the corresponding certified radius. The
+result allocates extra levels. Once the levels are chosen, obtain the
+numerical estimate from the samples at those levels and the corresponding
+signed corrections. Here we optimize the radius of that certificate.
+After this lesson you should be able to construct an optimality argument
+by cutting a plan into its first decision and the remaining decisions.
+
+## A decision and its remainder {#quadrature-budget-a-decision-and-its-remainder}
+
+**N1-QB-01 · Affordable first depths.** For starting depth \(s\) and
+budget \(b\), take \(k\) from \(0,\ldots,b\) and keep it when
+\(C_s(k)\le b\). Here \(C_s(k)\) counts the added midpoints needed for
+\(k\) extra levels. The set always contains zero because \(C_s(0)=0\).
+
+**Lean 4 · N1-QB-01**
+
+~~~lean
+def affordableDepths (start budget : ℕ) : Finset ℕ :=
+  (Finset.range (budget + 1)).filter (fun k => refinementCost start k ≤ budget)
+~~~
+
+**N1-QB-02 · Why the filter is exhaustive.** A chosen \(k\) is in this
+filter exactly when its cost fits. Membership gives the inequality. In the
+opposite direction N1-QA-03 gives \(k\le C_s(k)\), so \(C_s(k)\le b\)
+also places \(k\) in the initial range. This argument also applies if a
+zero-radius block has an unused refinement budget. \(\square\)
+
+**Lean 4 · N1-QB-02**
+
+~~~lean
+theorem mem_affordableDepths {start budget k : ℕ} :
+    k ∈ affordableDepths start budget ↔ refinementCost start k ≤ budget := by
+  simp only [affordableDepths, Finset.mem_filter, Finset.mem_range]
+  exact ⟨And.right, fun cost =>
+    ⟨Nat.lt_succ_of_le ((levels_le_refinementCost start k).trans cost), cost⟩⟩
+~~~
+
+**N1-QB-03 · A feasible plan and its achieved radius.** The empty list has
+plan \([]\) and radius zero for every budget. For a first block \((s,r)\)
+followed by \(L\), first choose \(k\) with \(C_s(k)\le b\). Take a plan
+for \(L\) at the remaining budget \(b-C_s(k)\), with achieved radius
+\(q\). Prepend \(k\) to that plan. The new achieved radius is
+\(r(1/4)^k+q\). These two rules generate the feasible plans. The
+subtraction on natural numbers is safe because the first rule for a
+nonempty list requires the cost check. The sum uses the local radius law
+at each step.
+
+**Lean 4 · N1-QB-03**
+
+~~~lean
+inductive BudgetPlan : List (ℕ × ℝ) → ℕ → List ℕ → ℝ → Prop
+  | empty (budget : ℕ) : BudgetPlan [] budget [] 0
+  | step {start budget k : ℕ} {r tailRadius : ℝ} {blocks : List (ℕ × ℝ)}
+      {depths : List ℕ} (cost : refinementCost start k ≤ budget)
+      (tail : BudgetPlan blocks (budget - refinementCost start k) depths tailRadius) :
+      BudgetPlan ((start, r) :: blocks) budget (k :: depths)
+        (r * (1 / 4) ^ k + tailRadius)
+~~~
+
+**N1-QB-04 · The recurrence.** Write \(V(L,b)\) for the value obtained by
+the following rule. For the empty list put \(V([],b)=0\). For a nonempty
+list put
+\[
+V([(s,r)]\mathbin{+\!+}L,b)=
+\min_{k\, :\, C_s(k)\le b}
+\left(r(1/4)^k+V(L,b-C_s(k))\right).
+\]
+The minimum is over the finite filter of N1-QB-01. The predecessor
+state uses the tail, even when \(k=0\) leaves the budget unchanged. One
+can fill a table from the empty suffix toward the full list and save any
+minimizing first depth at each state. Following those saved depths from
+the initial state recovers a plan. The mathematical recurrence takes
+minima of exact reals. In computations with rational radii the same
+comparisons may use rational arithmetic.
+
+**Lean 4 · N1-QB-04**
+
+~~~lean
+noncomputable def bestBudgetRadius : List (ℕ × ℝ) → ℕ → ℝ
+  | [], _ => 0
+  | (start, r) :: blocks, budget => by
+      classical
+      let choices := affordableDepths start budget
+      let score := fun k => r * (1 / 4 : ℝ) ^ k +
+        bestBudgetRadius blocks (budget - refinementCost start k)
+      have zeroAffordable : 0 ∈ choices := mem_affordableDepths.mpr (by simp [refinementCost])
+      exact (choices.image score).min' (Finset.Nonempty.image ⟨0, zeroAffordable⟩ _)
+~~~
+
+![A budget state branches to two tail states. Leaving the block unchanged preserves the budget; choosing an affordable extra depth subtracts its cost.](quadrature-budget.svg)
+
+*Figure N1-QB-F1.* A transition always drops one block, even when it spends
+nothing. Each eligible extra depth has a transition of the second form.
+
+**N1-QB-05 · A first decision attains the minimum.** The candidates form a
+nonempty finite set of real scores. In Lean this is the image of the
+affordable depths under the scoring function. Its minimum belongs to the
+image, so it has at least one preimage \(k\). Because the minimum is
+at most every score in the image, the value is also at most the score for
+each affordable \(k\). A tie may supply more than one first decision. \(\square\)
+
+**Lean 4 · N1-QB-05**
+
+~~~lean
+theorem bestBudgetRadius_step (start : ℕ) (r : ℝ) (blocks : List (ℕ × ℝ)) (budget : ℕ) :
+    (∃ k ∈ affordableDepths start budget,
+      bestBudgetRadius ((start, r) :: blocks) budget =
+        r * (1 / 4) ^ k + bestBudgetRadius blocks (budget - refinementCost start k)) ∧
+    (∀ k ∈ affordableDepths start budget,
+      bestBudgetRadius ((start, r) :: blocks) budget ≤
+        r * (1 / 4) ^ k + bestBudgetRadius blocks (budget - refinementCost start k)) := by
+  classical
+  let score (k : ℕ) : ℝ :=
+    r * (1 / 4) ^ k + bestBudgetRadius blocks (budget - refinementCost start k)
+  let scores := (affordableDepths start budget).image score
+  have zeroAffordable : 0 ∈ affordableDepths start budget :=
+    mem_affordableDepths.mpr (by simp [refinementCost])
+  have nonempty : scores.Nonempty := ⟨score 0, Finset.mem_image_of_mem score zeroAffordable⟩
+  have unfoldValue : bestBudgetRadius ((start, r) :: blocks) budget = scores.min' nonempty := by
+    rw [bestBudgetRadius]
+  rw [unfoldValue]
+  constructor
+  · have attained := Finset.min'_mem scores nonempty
+    rcases Finset.mem_image.mp attained with ⟨k, hk, value⟩
+    exact ⟨k, hk, value.symm⟩
+  · intro k hk
+    exact Finset.min'_le scores (score k) (Finset.mem_image_of_mem score hk)
+~~~
+
+**N1-QB-06 · Optimality with a witness.** For every list and budget,
+some feasible plan attains \(V\), and every feasible plan has radius at
+least \(V\). Prove the statements together by induction on the list,
+keeping the budget arbitrary. For the empty list the only plan has
+radius zero. In the nonempty case take an affordable \(k\) attaining
+the least candidate. At the budget left after \(k\), the induction
+hypothesis gives a tail plan attaining the tail value. Prefixing \(k\)
+gives an attainable radius equal to the least candidate. Now take any
+feasible plan and let its first depth be \(j\). Its tail radius is at
+least the value at budget \(b-C_s(j)\). Adding the same local radius to
+both sides shows that the plan's radius is at least the candidate for
+\(j\). The minimum is at most that candidate. These two inequalities
+prove the lower bound. The Lean proof uses the plan constructors in
+exactly these two directions. \(\square\)
+
+**Lean 4 · N1-QB-06**
+
+~~~lean
+theorem bestBudgetRadius_spec (blocks : List (ℕ × ℝ)) (budget : ℕ) :
+    (∃ depths, BudgetPlan blocks budget depths (bestBudgetRadius blocks budget)) ∧
+    (∀ depths radius, BudgetPlan blocks budget depths radius →
+      bestBudgetRadius blocks budget ≤ radius) := by
+  induction blocks generalizing budget with
+  | nil =>
+      refine ⟨⟨[], .empty budget⟩, ?_⟩
+      intro depths radius plan
+      cases plan
+      exact le_rfl
+  | cons block rest ih =>
+      obtain ⟨start, r⟩ := block
+      have split := bestBudgetRadius_step start r rest budget
+      constructor
+      · obtain ⟨k, hk, value⟩ := split.1
+        obtain ⟨depths, tail⟩ := (ih (budget - refinementCost start k)).1
+        exact ⟨k :: depths, value.symm ▸ BudgetPlan.step (mem_affordableDepths.mp hk) tail⟩
+      · intro depths radius plan
+        cases plan with
+        | @step _ _ k _ tailRadius _ tailDepths cost tail =>
+            exact (split.2 k (mem_affordableDepths.mpr cost)).trans
+              (add_le_add_right ((ih _).2 tailDepths tailRadius tail) _)
+~~~
+
+## Worked example {#quadrature-budget-worked-example}
+
+**N1-QB-07 · Where can one new midpoint go?** Take starting depths
+\((0,1,1)\), initial radii \((1,2,3)\), and budget one. A first
+refinement on either of the last two blocks costs two, so we can buy a
+refinement only on the first block. The feasible plan \([1,0,0]\) costs
+one there and zero on the suffix. Build the suffix from the last block,
+with radius \(3\), then prepend the second block, giving \(2+3=5\).
+The first block's radius becomes \(1/4\), giving \(21/4\) for the
+whole interval. The witness is enough to certify a tolerance of \(11/2\),
+since \(21/4\le11/2\). The Lean calculation constructs the plan from
+its last block forward.
+
+**Lean 4 · N1-QB-07**
+
+~~~lean
+theorem three_block_witness :
+    BudgetPlan [(0, 1), (1, 2), (1, 3)] 1 [1, 0, 0] (21 / 4) ∧ (21 : ℝ) / 4 ≤ 11 / 2 := by
+  refine ⟨?_, by norm_num⟩
+  have third : BudgetPlan [(1, 3)] 0 [0] 3 := by
+    simpa [refinementCost] using
+      (BudgetPlan.step (start := 1) (k := 0) (r := 3)
+        (by simp [refinementCost]) (BudgetPlan.empty 0))
+  have second : BudgetPlan [(1, 2), (1, 3)] 0 [0, 0] 5 := by
+    simpa [refinementCost, show (2 : ℝ) + 3 = 5 by norm_num] using
+      (BudgetPlan.step (start := 1) (k := 0) (r := 2)
+        (by simp [refinementCost]) third)
+  have pay : refinementCost 0 1 ≤ 1 := by decide
+  convert BudgetPlan.step (r := 1) pay second using 1
+  norm_num
+~~~
+
+## Exercises {#quadrature-budget-exercises}
+
+### Exercise N1-QB-E1 {#quadrature-budget-exercise-n1-qb-e1}
+
+★ · Empty plan. Prove that any feasible plan for an empty list has no
+depths and has radius zero, even when the remaining budget is positive.
+
+**Hint 1.** Look at the input list in each plan rule.
+
+**Hint 2.** A step requires a first block.
+
+[Solution](#quadrature-budget-solution-n1-qb-e1)
+
+### Exercise N1-QB-E2 {#quadrature-budget-exercise-n1-qb-e2}
+
+★★ · Zero budget. Prove that every depth of a feasible plan at budget
+zero is zero and its radius is the sum of the starting radii.
+
+**Hint 1.** A first choice satisfies \(k\le C_s(k)\).
+
+**Hint 2.** After choosing zero, apply induction to the tail at zero budget.
+
+[Solution](#quadrature-budget-solution-n1-qb-e2)
+
+### Exercise N1-QB-E3 {#quadrature-budget-exercise-n1-qb-e3}
+
+★★★ · An extra evaluation. Prove that every plan feasible under budget
+\(b\) remains feasible under any larger budget \(b'\), with the same
+depths and radius. Deduce \(V(L,b')\le V(L,b)\).
+
+**Hint 1.** Compare the two remaining budgets after paying the same cost.
+
+**Hint 2.** Apply the result to an attaining witness at the smaller budget.
+
+[Solution](#quadrature-budget-solution-n1-qb-e3)
+
+### Exercise N1-QB-E4 {#quadrature-budget-exercise-n1-qb-e4}
+
+★★★ · An exact tolerance test. Show that some feasible plan attains a
+radius at most \(\varepsilon\) if and only if \(V(L,b)\le\varepsilon\).
+
+**Hint 1.** Use the two parts of the optimality theorem for different implications.
+
+**Hint 2.** In one direction choose its witness. In the other use transitivity.
+
+[Solution](#quadrature-budget-solution-n1-qb-e4)
+
+### Solution N1-QB-E1 {#quadrature-budget-solution-n1-qb-e1}
+
+[Exercise N1-QB-E1](#quadrature-budget-exercise-n1-qb-e1). The step rule has a nonempty
+input list, so it cannot produce a plan for the empty list. The empty
+rule gives exactly \([]\) and radius zero, independently of the budget.
+Lean eliminates the impossibility by case analysis on the plan. \(\square\)
+
+**Lean 4 · N1-QB-E1**
+
+~~~lean
+theorem empty_budget_plan (budget : ℕ) {depths : List ℕ} {radius : ℝ}
+    (plan : BudgetPlan [] budget depths radius) : depths = [] ∧ radius = 0 := by
+  cases plan
+  exact ⟨rfl, rfl⟩
+~~~
+
+### Solution N1-QB-E2 {#quadrature-budget-solution-n1-qb-e2}
+
+[Exercise N1-QB-E2](#quadrature-budget-exercise-n1-qb-e2). Induct through the rules of the
+plan. The empty rule has no depths and the empty sum is zero. At a step,
+\(k\le C_s(k)\le 0\), so \(k=0\). The remaining budget is zero and
+the local radius is \(r(1/4)^0=r\). Induction gives zero depths in the
+tail and the sum of its starting radii. Prefixing zero and adding \(r\)
+proves both assertions. \(\square\)
+
+**Lean 4 · N1-QB-E2**
+
+~~~lean
+theorem zero_budget_plan {blocks : List (ℕ × ℝ)} {depths : List ℕ} {radius : ℝ}
+    (plan : BudgetPlan blocks 0 depths radius) :
+    depths = List.replicate blocks.length 0 ∧ radius = (blocks.map Prod.snd).sum := by
+  generalize hbudget : (0 : ℕ) = budget at plan
+  induction plan with
+  | empty => simp
+  | @step start budget k r tailRadius blocks depths cost tail ih =>
+      subst budget
+      have hk : k = 0 := Nat.eq_zero_of_le_zero ((levels_le_refinementCost start k).trans cost)
+      subst k
+      have h := ih (by simp [refinementCost])
+      simp [h.1, h.2, List.replicate_succ]
+~~~
+
+### Solution N1-QB-E3 {#quadrature-budget-solution-n1-qb-e3}
+
+[Exercise N1-QB-E3](#quadrature-budget-exercise-n1-qb-e3). Induct through the plan. The
+empty case admits any budget. At a step the same first depth is
+affordable because \(C_s(k)\le b\le b'\), and subtracting the same
+natural number preserves the order of the budgets. The tail induction
+hypothesis therefore keeps the old depths and radius at the new
+remainder. The step rule then keeps the total radius. In particular use
+a plan attaining \(V(L,b)\) and regard it as feasible at \(b'\).
+The lower-bound half of N1-QB-06 at budget \(b'\) gives the claimed
+inequality. \(\square\)
+
+**Lean 4 · N1-QB-E3**
+
+~~~lean
+theorem budgetPlan_mono {blocks : List (ℕ × ℝ)} {small large : ℕ}
+    {depths : List ℕ} {radius : ℝ} (plan : BudgetPlan blocks small depths radius)
+    (grow : small ≤ large) : BudgetPlan blocks large depths radius := by
+  induction plan generalizing large with
+  | empty => exact .empty large
+  | step cost tail ih =>
+      exact .step (cost.trans grow) (ih (Nat.sub_le_sub_right grow _))
+~~~
+
+~~~lean
+theorem bestBudgetRadius_antitone (blocks : List (ℕ × ℝ)) {small large : ℕ}
+    (grow : small ≤ large) : bestBudgetRadius blocks large ≤ bestBudgetRadius blocks small := by
+  obtain ⟨depths, plan⟩ := (bestBudgetRadius_spec blocks small).1
+  exact (bestBudgetRadius_spec blocks large).2 depths _ (budgetPlan_mono plan grow)
+~~~
+
+### Solution N1-QB-E4 {#quadrature-budget-solution-n1-qb-e4}
+
+[Exercise N1-QB-E4](#quadrature-budget-exercise-n1-qb-e4). If the value passes the test,
+the attaining plan in N1-QB-06 passes with that exact radius. If some
+plan of radius \(q\) passes, then the lower-bound property gives
+\(V(L,b)\le q\le\varepsilon\). A failed test excludes feasible
+certificates with these inputs. It leaves open whether tighter curvature
+bounds would yield a different answer. \(\square\)
+
+**Lean 4 · N1-QB-E4**
+
+~~~lean
+theorem bestBudgetRadius_tolerance (blocks : List (ℕ × ℝ)) (budget : ℕ) (ε : ℝ) :
+    bestBudgetRadius blocks budget ≤ ε ↔
+      ∃ depths radius, BudgetPlan blocks budget depths radius ∧ radius ≤ ε := by
+  obtain ⟨⟨depths, best⟩, lower⟩ := bestBudgetRadius_spec blocks budget
+  constructor
+  · intro pass
+    exact ⟨depths, _, best, pass⟩
+  · rintro ⟨other, radius, plan, pass⟩
+    exact (lower other radius plan).trans pass
 ~~~

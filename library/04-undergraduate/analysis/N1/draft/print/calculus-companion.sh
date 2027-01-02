@@ -14,8 +14,12 @@ args=(--standalone -f markdown+tex_math_single_backslash-implicit_figures --no-h
   -M title=Calculus -M lang=en --toc --resource-path "$draft/figures")
 pandoc "${args[@]}" --mathml --embed-resources "$edition/Calculus.md" -o index.html
 pandoc "${args[@]}" --mathml "$edition/Calculus.md" -o Calculus.epub
-inkscape "$draft/figures/newton-enclosures.svg" --export-type=pdf --export-filename=newton-enclosures.pdf
-sed 's|](newton-enclosures.svg)|](newton-enclosures.pdf)|g' "$edition/Calculus.md" > Calculus-print.md
+cp "$edition/Calculus.md" Calculus-print.md
+for figure in "$draft"/figures/*.svg; do
+  name=$(basename "$figure" .svg)
+  inkscape "$figure" --export-type=pdf --export-filename="$name.pdf"
+  sed -i "s|](${name}.svg)|](${name}.pdf)|g" Calculus-print.md
+done
 cat > lean-typography.tex <<'TEX'
 \usepackage{fvextra}
 \AtBeginDocument{\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,fontsize=\small}}

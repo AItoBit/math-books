@@ -88,7 +88,9 @@ Factoring out \(L\) and \(U\) gives the two asserted bounds at depth \(n+1\). Le
 
 **N1-QS-09 · The monotone certificate is inapplicable.** For \(f(x)=x^2\) on \([-1,1]\), compare \(-1\) with \(0\) to disprove nondecreasing behavior: \(1>0\). Compare \(0\) with \(1\) to disprove nonincreasing behavior: \(0<1\). The two failures correspond to the two comparisons in the Lean proof.
 
-**N1-QS-10 · The signed certificate can be exact.** Differentiating \(x^2\) gives \(2x\), whose derivative is the continuous function \(2\). Take \(L=U=2\). The two bounds coincide at every depth, proving \(T_n-I=2C_n\). This predicts an error of \(2(2^3/12)=4/3\) at depth \(0\) and \(1/3\) at depth \(1\). For an independent check, the antiderivative \(x^3/3\) gives \(I=2/3\). The original panel of width \(2\) samples height \(1\) at both endpoints and gives \(T_0=2\). The two child panels have width \(1\) and endpoint heights \(1,0\) and \(0,1\), giving \(T_1=1/2+1/2=1\). Subtracting \(2/3\) gives \(4/3\) and \(1/3\) respectively. The Lean example computes the integral and the trapezoid estimates independently, leaving the composite theorem available as a separate proof of the predicted values.
+**N1-QS-10 · The signed certificate can be exact.** Differentiating \(x^2\) gives \(2x\), whose derivative is the continuous function \(2\). Take \(L=U=2\). The two bounds coincide at every depth, proving \(T_n-I=2C_n\). This predicts an error of \(2(2^3/12)=4/3\) at depth \(0\) and \(1/3\) at depth \(1\).
+
+**N1-QS-10/direct · Direct calculation.** The antiderivative \(x^3/3\) gives \(I=2/3\). The original panel of width \(2\) samples height \(1\) at both endpoints and gives \(T_0=2\). The two child panels have width \(1\) and endpoint heights \(1,0\) and \(0,1\), giving \(T_1=1/2+1/2=1\). Subtracting \(2/3\) gives \(4/3\) and \(1/3\) respectively. The Lean example computes the integral and the trapezoid estimates independently, leaving the composite theorem available as a separate proof of the predicted values.
 
 ## Exercises
 

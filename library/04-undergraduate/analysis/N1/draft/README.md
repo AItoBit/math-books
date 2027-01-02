@@ -1,8 +1,11 @@
 # N1 · Calculus review
 
-**Status.** Draft on [PR #315](https://github.com/AItoBit/math-books/pull/315), branch `books/n1-calculus`. Year 1, Semester 1. The undergraduate catalogue assigns 550 pages. The supplied reading contains 607 PDF pages; the existing companion PDF contains 17 pages by its page tree. The allocation lesson has a seven-page rendered preview. The full draft has no established page count.
+**Status.** Study draft on [PR #315](https://github.com/AItoBit/math-books/pull/315), branch
+`books/n1-calculus`. Year 1, Semester 1. The undergraduate catalogue assigns 550 pages.
 
-**Latest block.** [Which refinements fit a fixed panel budget?](chapters/quadrature-allocation.md) and its [verification checkpoint](#finite-panel-allocation-checkpoint).
+**Latest block.** [A remaining-budget recurrence for several blocks](chapters/quadrature-budget.md)
+and the [signed quadrature integration checkpoint](#signed-quadrature-integration-checkpoint).
+Earlier entries below record the state at their respective checkpoints.
 
 ## Source and edition audit
 
@@ -566,3 +569,120 @@ passed both pinned proof files, their axiom queries, the focused companion modul
 and the exact rational checks. The edition is still a study draft. The rendered
 Verso parity check, full integrated build, complete book inventory, six quadrature
 sections and deployment remain open.
+
+## Signed quadrature integration checkpoint
+
+The six previously checked quadrature lessons are part of the existing companion
+in both reader Markdown and the project's Verso source. The sequence starts with
+integral monotonicity and endpoint cancellation, adds a signed curvature enclosure,
+then combines adjacent blocks and allocates an integer sample budget. Their one
+authoritative proof file is now [CalculusQuadrature.lean](../../../../../MathBooks/Studies/CalculusQuadrature.lean).
+The branch retains the established URLs and includes that module in its scheduled
+Pages staging alongside the companion and Newton sources.
+
+The seventh quadrature lesson develops the feasible-plan rules and proves an attained
+optimum by induction over the suffix of blocks. It includes a three-block witness, a
+diagram, and four graded exercises with two hints, complete solutions and reciprocal
+links. The [registry](quadrature-budget.tsv) maps 11 obligations to 12 declarations.
+It is a separate count from the declarations surfaced in the generated editions.
+The insert generator maps 139 registered obligations to 137 declarations over eleven
+lessons. The whole-volume denominator, including the eleven introductory sections'
+unregistered arguments and exercises, is still open.
+
+### Architecture and provisional print budget
+
+| Unit in reading order | Learning objective | Prerequisite | Target pages |
+| --- | --- | --- | ---: |
+| Real numbers, functions and notation | Work with intervals, rates, bounds and estimates | School algebra | 30 |
+| Limits and continuity | Quantify approximation and use continuity for existence | Real order and algebra | 72 |
+| Differentiation and inverse functions | Derive the rules from local linearity and justify inverse differentiation | Limits and continuity | 79 |
+| Mean values and applications | Prove monotonicity, uniqueness and global bounds from derivatives | Differentiation | 66 |
+| Taylor expansion and numerical roots | Control remainders and certify iterations | Mean values and polynomial algebra | 88 |
+| Integration and accumulation | Construct the signed integral and apply both calculus theorems | Limits, continuity and differentiation | 90 |
+| Quadrature and computed certificates | Control discretization and choose samples with a budget | Oriented integration, mean values and curvature | 69 |
+| Series and approximation | Establish convergence tests and justify their use in approximation | Limits and Taylor expansion | 38 |
+| References, notation and indexes | Trace arguments, solutions and proof declarations | All units | 18 |
+| Total | | | 550 |
+
+Each unit's provisional budget includes its exercises and solutions. Reconcile this
+plan with the existing introductory material and the linked Real Analysis edition
+before writing a new unit. The new dependency chain is the local radius law and the
+cost bound, followed by affordable first depths, the plan rules, finite minima,
+optimality with a witness, and the tolerance criterion. The symbols (s,r,k,b,L,V)
+are introduced in the chapter before they are used in the recurrence.
+
+### Checks and restart
+
+The comparison base is main `673ef476171b5c0d5617d2a4b2c409c049e25aff`; the
+previous draft head was `058c596e2a79980fc2b7885b6566153397e8a2ff`. Page 9 of
+the planning PDF identified Real Analysis as the linked reading. Its live reader
+and the 17-page public companion PDF returned HTTP 200 on 2 January 2027.
+The two catalogue commands reproduced the same failures on clean main and the
+draft: ten stale folder indexes and five stale placement indexes among two
+curriculum test errors. The affected generated directories belong to multiple
+volumes. The [published base build](https://github.com/AItoBit/math-books/actions/runs/53304365464)
+succeeded.
+
+Run from the root with Lean 4.36.0 and Mathlib pinned to
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+
+~~~sh
+draft=library/04-undergraduate/analysis/N1/draft
+sha256sum MathBooks/Studies/Calculus{Newton,Quadrature,ProofCompanion}.lean
+lake env lean --version
+lake build MathBooks.Studies.CalculusProofCompanion
+node "$draft/checks/quadrature.mjs"
+python3 "$draft/checks/newton_editions.py" --check
+bash "$draft/print/calculus-companion.sh" /tmp/n1-companion
+pdfinfo /tmp/n1-companion/Calculus.pdf
+epubcheck /tmp/n1-companion/Calculus.epub
+python3 "$draft/checks/companion_parity.py" /tmp/n1-companion
+python3 tools/book_folders.py --check
+python3 tools/test_curriculum.py
+python3 tools/build.py
+python3 "$draft/checks/companion_parity.py" /tmp/n1-companion --verso \
+  .lake/build/literate-html/MathBooks/Studies/CalculusProofCompanion/index.html
+~~~
+
+
+The focused Lake build succeeded. It checked the imported proof modules and the
+assembled Verso source. All 137 declaration-level queries in the [axiom log](checks/companion-axioms.txt)
+returned `propext`, `Classical.choice`, and `Quot.sound` as applicable, or no
+axioms. The exact-rational checker added 65 comparisons of suffix tabulation
+with independent refinement-step searches and the three-block example.
+
+The generated study draft has **71 rendered PDF pages** against the 550-page goal.
+All 137 complete declared definitions and proofs in the inserts matched their
+canonical source in HTML, EPUB and PDF. The reader retained all 126 IDs from
+the previous draft. EPUBCheck 5.3.0 found zero errors and zero warnings. A sampled
+visual review checked the formula layout and wrapped listings in four pages of the
+new chapter and five pages of the preceding integration preview. Final whole-volume
+rendering and project-generated Verso parity are separate checks.
+
+| Checked input | SHA-256 |
+| --- | --- |
+| `CalculusNewton.lean` | `4bf449299c3ba2957bdfa59e41b52f3d6615fe780e4e6ccffe8b69630d6f7cf3` |
+| `CalculusQuadrature.lean` | `1a4e38c1034741229508cb8928de4bf6f60961973b2c4d7f5c688ad7ce46e78c` |
+| `CalculusProofCompanion.lean` | `5c97146d48d53a6e551d7f0eb72fc975ec7c817174ff267d4dc26f71dde3edd9` |
+
+| Review | Author's evidence and outstanding checks |
+| --- | --- |
+| 1. Mathematics | Recomputed the three-block witness as (1/4+2+3=21/4). Checked the direction of the radius criterion and inequalities under enlarged budgets. |
+| 2. Logical architecture | Reused the established cost and radius laws. Recursion decreases the suffix length, including at a zero-cost transition. |
+| 3. Pedagogy | Starts with costly and cheap blocks, introduces a state diagram, then makes the attainment argument precede exercises about budget changes. |
+| 4. Proof quality | The optimality proof constructs a witness before bounding an arbitrary plan. Checked the need to keep the budget arbitrary in the induction. |
+| 5. Exercises | Checked one empty-list task, one boundary proof, and two applications. Each has two hints and a reciprocal solution reference. |
+| 6. Solutions | Worked the cases through the plan rules, checked budget subtraction, and verified the two tolerance implications separately. |
+| 7. Lean | The registry links each new obligation to a declaration. The focused replay and axiom log report the checked state. |
+| 8. Boundary cases | Empty suffix and zero budget are exercises, and equal candidate scores are allowed. The arithmetic comparison includes zero radii. |
+| 9. Editorial quality | Reviewed the recurrence, notation and wording for the distinction between certificate radius and actual error. |
+| 10. Visual quality | Check the print, web and EPUB listings and the figure against the generated assets. Final Verso figure and cross-reference parity remains open. |
+| 11. Bibliography | Reused the pinned Mathlib finite-minimum definitions and the Real Analysis quadrature reading; no historical claims were added. |
+| 12. Publication | Full project validation, whole-volume coverage and public deployment remain release gates. |
+
+These are author self-reviews. Final scoring and independent external review remain open.
+
+**Resume.** Read the full-build results for the latest SHA before starting a new
+build. Verify generated Verso listings, figures and navigation, then align the
+introductory proof companion's eleven sections with the published Lean proofs,
+starting at the square derivative's difference-quotient proof and its exercises.

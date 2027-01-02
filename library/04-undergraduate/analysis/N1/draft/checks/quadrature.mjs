@@ -321,3 +321,55 @@ check(netCost(0n, 2n) === netCost(1n, 1n) + netCost(0n, 1n) &&
   eq(radiusAt(q(1n), q(3n, 5n), 0n, 2n), q(83n, 80n)) &&
   eq(radiusAt(q(1n), q(3n, 5n), 1n, 1n), q(2n, 5n)), "equal-cost comparison");
 console.log("Passed " + allocationCases + " exact allocation comparisons and both budget examples.");
+
+// Compare tabulation with individual refinements in any order.
+function tabulatedPlan(blocks, budget) {
+  let suffix = Array.from({ length: budget + 1 }, () => ({ depths: [], radius: q(0n) }));
+  for (const [start, radius] of blocks.slice().reverse()) {
+    suffix = suffix.map((_, remaining) => {
+      let best = null;
+      for (let k = 0n; netCost(start, k) <= BigInt(remaining); k++) {
+        const tail = suffix[remaining - Number(netCost(start, k))];
+        const value = add(mul(radius, q(1n, 4n ** k)), tail.radius);
+        if (best === null || !le(best.radius, value)) {
+          best = { depths: [k, ...tail.depths], radius: value };
+        }
+      }
+      return best;
+    });
+  }
+  return suffix[budget];
+}
+
+function optimumBySteps(blocks, budget) {
+  let value = blocks.map(([, radius]) => radius).reduce(add, q(0n));
+  for (const [index, [depth, radius]] of blocks.entries()) {
+    const cost = Number(2n ** depth);
+    if (cost > budget) continue;
+    const updated = blocks.map((block, i) => i === index ? [depth + 1n, mul(radius, q(1n, 4n))] : block);
+    value = min(value, optimumBySteps(updated, budget - cost));
+  }
+  return value;
+}
+
+let recurrenceCases = 0;
+for (const blocks of [
+  [],
+  [[0n, q(0n)]],
+  [[0n, q(1n)], [1n, q(2n)], [1n, q(3n)]],
+  [[0n, q(0n)], [0n, q(1n, 3n)], [0n, q(1n, 3n)]],
+  [[2n, q(5n, 8n)], [0n, q(3n, 7n)], [3n, q(4n)], [1n, q(9n, 4n)]],
+]) {
+  for (let budget = 0; budget <= 12; budget++) {
+    const { depths, radius } = tabulatedPlan(blocks, budget);
+    const total = blocks.reduce((cost, [start], i) => cost + netCost(start, depths[i]), 0n);
+    const rebuilt = blocks.reduce((value, [, r], i) => add(value, mul(r, q(1n, 4n ** depths[i]))), q(0n));
+    check(depths.length === blocks.length && total <= BigInt(budget), "feasible tabulated plan");
+    check(eq(radius, rebuilt) && eq(radius, optimumBySteps(blocks, budget)), "tabulated optimum");
+    recurrenceCases++;
+  }
+}
+const threeBlock = tabulatedPlan([[0n, q(1n)], [1n, q(2n)], [1n, q(3n)]], 1);
+check(threeBlock.depths.join() === "1,0,0" && eq(threeBlock.radius, q(21n, 4n)),
+  "three-block worked example");
+console.log("Passed " + recurrenceCases + " exact suffix-table comparisons and the three-block example.");

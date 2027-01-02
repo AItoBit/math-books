@@ -1,4 +1,4 @@
-"""Generate the Newton insert for N1's existing reader and Verso module."""
+"""Generate the numerical lessons for N1's existing reader and Verso module."""
 import argparse
 import csv
 from pathlib import Path
@@ -8,40 +8,62 @@ DRAFT = Path(__file__).resolve().parents[1]
 ROOT = DRAFT.parents[4]
 EDITION = ROOT / "curriculum/04-undergraduate/N1-calculus-companion"
 STUDIES = ROOT / "MathBooks/Studies"
-SOURCE = STUDIES / "CalculusNewton.lean"
+SOURCES = {
+    "Newton": STUDIES / "CalculusNewton.lean",
+    "Quadrature": STUDIES / "CalculusQuadrature.lean",
+}
+REGISTRIES = (
+    "newton-certificates.tsv", "newton-enclosures.tsv",
+    "quadrature.tsv", "quadrature-signed.tsv", "quadrature-composite.tsv",
+    "quadrature-refinement.tsv", "quadrature-allocation.tsv", "quadrature-budget.tsv",
+)
 CHAPTERS = {
     "newton-square-root": "NT",
     "newton-enclosures": "NE",
     "newton-relative-accuracy": "NC",
     "newton-stopping": "NS",
+    "quadrature-endpoints": "QE",
+    "quadrature-dyadic": "QD",
+    "quadrature-signed": "QS",
+    "quadrature-composite": "QC",
+    "quadrature-refinement": "QR",
+    "quadrature-allocation": "QA",
+    "quadrature-budget": "QB",
 }
 MD_MARKER = "<!-- Newton lessons are generated below. -->"
 LEAN_MARKER = "-- Newton lessons are generated below."
-FIGURE = "newton-enclosures.svg"
+ID = r"N1-[A-Z]+-E?\d{1,2}[A-Z]?(?:/direct)?"
 
 
 def obligations():
     register = {}
-    for filename in ("newton-certificates.tsv", "newton-enclosures.tsv"):
+    for filename in REGISTRIES:
         with (DRAFT / filename).open() as stream:
             for row in csv.DictReader(stream, delimiter="\t"):
                 names = row.get("declarations") or row["declaration"]
-                register[row["id"]] = [name.split(".")[-1] for name in names.split(",")]
+                ident = row.get("id") or row["obligation"]
+                if ident in register:
+                    raise ValueError(f"Duplicate obligation {ident}")
+                register[ident] = [re.sub(r"^MathBooks\.N1\.\w+\.", "", name.strip())
+                                   for name in names.split(",")]
     return register
 
 
 def declarations():
-    source = SOURCE.read_text()
-    bodies = re.findall(
-        r"^((?:noncomputable )?(?:def|theorem) (\w+)\b[\s\S]+?)(?=\n\n\S|\Z)",
-        source, re.M,
-    )
-    listings = {name: body.rstrip() for body, name in bodies}
-    if len(listings) != len(bodies):
-        raise ValueError("Duplicate Newton declarations")
-    for name in listings:
-        if f"#print axioms MathBooks.N1.Newton.{name}\n" not in source:
-            raise ValueError(f"No axiom query for {name}")
+    listings = {}
+    for namespace, path in SOURCES.items():
+        source = path.read_text()
+        bodies = re.findall(
+            r"^((?:noncomputable )?(?:def|theorem|structure|inductive) ([\w.]+)\b[\s\S]+?)"
+            r"(?=\n\n\S|\Z)", source, re.M,
+        )
+        for body, name in bodies:
+            if name in listings:
+                raise ValueError(f"Duplicate declaration {name}")
+            if not re.search(rf"^#print axioms (?:MathBooks\.N1\.{namespace}\.)?"
+                             rf"{re.escape(name)}$", source, re.M):
+                raise ValueError(f"No axiom query for {name}")
+            listings[name] = body.rstrip()
     return listings
 
 
@@ -52,16 +74,20 @@ def heading_id(title):
 def lesson(slug, tag, registry, listings, chapter_links):
     def link(match):
         target = match[1]
-        if target.endswith(".md") and target[:-3] in chapter_links:
-            return f"](#{chapter_links[target[:-3]]})"
+        path, _, fragment = target.partition("#")
+        if path.endswith(".md") and path[:-3] in chapter_links:
+            section = f"{path[:-3]}-{fragment}" if fragment else chapter_links[path[:-3]]
+            return f"](#{section})"
         if target.startswith("#"):
-            return f"](#{slug}-{target[1:]})"
-        if target.endswith(FIGURE):
-            return f"]({FIGURE})"
+            return f"](#{slug}-{fragment})"
+        if target.startswith("../figures/"):
+            return f"]({Path(target).name})"
         return match[0]
 
     text = (DRAFT / "chapters" / f"{slug}.md").read_text()
-    text = re.sub(r"^The \[obligation registry\][^\n]*\n", "", text, flags=re.M)
+    text = re.sub(r"^The \[obligation registry\]\([^)]*\)[^.]*\. *", "", text, flags=re.M)
+    text = re.sub(r"(?m)^(\[Figure [^]]+\])\((\.\./figures/[^)]+)\) shows ([^.]+)\.",
+                  r"!\1(\2)\n\nThe figure shows \3.", text)
     text = re.sub(r"\]\(([^)]+)\)", link, text)
     text = re.sub(r"^(#{2,4}) (.+)$", lambda m: (
         f"{m[1]} {m[2]} {{#{slug}-{heading_id(m[2])}}}"
@@ -71,7 +97,7 @@ def lesson(slug, tag, registry, listings, chapter_links):
     chunks = re.split(r"\n\n(?=\S)", text)
     positions = {}
     for index, chunk in enumerate(chunks):
-        ids = re.findall(r"\*\*\(?(N1-[A-Z]+-\d\d)\)?(?=\*\*| ·|\.)", chunk)
+        ids = re.findall(rf"\*\*\(?({ID})\)?(?=\*\*| ·|\.)", chunk)
         for ident in ids:
             if ident in registry:
                 positions[ident] = index
@@ -81,7 +107,7 @@ def lesson(slug, tag, registry, listings, chapter_links):
                          if chunks[i].startswith("#")), len(chunks))
             positions[f"N1-{tag}-{match[1]}"] = stop - 1
     for ident, index in list(positions.items()):
-        if "-E" in ident:
+        if re.search(r"-E\d+$", ident):
             continue
         while index + 1 < len(chunks) and not re.search(
             r"^(?:#|\*\*N1-|!\[)|\*\*\(N1-", chunks[index + 1]
@@ -118,7 +144,7 @@ def main():
     args = parser.parse_args()
     registry, listings = obligations(), declarations()
     if set(listings) != {name for names in registry.values() for name in names}:
-        raise ValueError("The Newton register and proof source disagree")
+        raise ValueError(f"Register and proof source disagree: {set(listings) ^ {name for names in registry.values() for name in names}}")
     chapter_links = {
         slug: heading_id((DRAFT / "chapters" / f"{slug}.md").read_text().splitlines()[0][2:])
         for slug in CHAPTERS

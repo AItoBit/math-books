@@ -1,8 +1,13 @@
 # Calculus · A proof companion
 
-An independently written study companion to N1. Eleven introductory declarations cover derivative rules, algebraic estimates and oriented interval integrals. Four Newton lessons extend that core with exact tangent errors, nested enclosures, relative accuracy and a finite stopping guarantee. They include eleven graded exercises with two hints and a complete solution each. The source volume's full treatment of convergence, the mean value theorem, Taylor expansions and the fundamental theorem of calculus remains outside this companion.
+An independently written study companion to N1. Eleven introductory declarations cover
+derivative rules, algebraic estimates and oriented interval integrals. Four Newton lessons
+develop tangent errors, nested enclosures, relative accuracy and a finite stopping guarantee.
+Seven quadrature lessons derive signed endpoint and curvature bounds, work with adjacent
+blocks, and prove that a remaining-budget recurrence finds an attainable certificate.
+The full syllabus and volume-wide proof inventory remain in development.
 
-[PDF](Calculus.pdf) · [EPUB](Calculus.epub) · [Markdown](Calculus.md) · [Lean and Verso source](../../../MathBooks/Studies/CalculusProofCompanion.lean) · [Newton proof source](../../../MathBooks/Studies/CalculusNewton.lean) · [Web reader](https://aitobit.github.io/math-books/read/calculus-proof-companion/)
+[PDF](Calculus.pdf) · [EPUB](Calculus.epub) · [Markdown](Calculus.md) · [Lean and Verso source](../../../MathBooks/Studies/CalculusProofCompanion.lean) · [Newton proof source](../../../MathBooks/Studies/CalculusNewton.lean) · [Quadrature proof source](../../../MathBooks/Studies/CalculusQuadrature.lean) · [Web reader](https://aitobit.github.io/math-books/read/calculus-proof-companion/)
 
 ## Attribution
 

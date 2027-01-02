@@ -973,4 +973,158 @@ theorem same_cost_different_radius :
 #print axioms budget_two_minimum
 #print axioms same_cost_different_radius
 
+/-- Affordable extra depths on the first block include the option to leave it alone. -/
+def affordableDepths (start budget : ℕ) : Finset ℕ :=
+  (Finset.range (budget + 1)).filter (fun k => refinementCost start k ≤ budget)
+
+theorem mem_affordableDepths {start budget k : ℕ} :
+    k ∈ affordableDepths start budget ↔ refinementCost start k ≤ budget := by
+  simp only [affordableDepths, Finset.mem_filter, Finset.mem_range]
+  exact ⟨And.right, fun cost =>
+    ⟨Nat.lt_succ_of_le ((levels_le_refinementCost start k).trans cost), cost⟩⟩
+
+/-- A plan records one depth per block and the radius obtained at those depths. -/
+inductive BudgetPlan : List (ℕ × ℝ) → ℕ → List ℕ → ℝ → Prop
+  | empty (budget : ℕ) : BudgetPlan [] budget [] 0
+  | step {start budget k : ℕ} {r tailRadius : ℝ} {blocks : List (ℕ × ℝ)}
+      {depths : List ℕ} (cost : refinementCost start k ≤ budget)
+      (tail : BudgetPlan blocks (budget - refinementCost start k) depths tailRadius) :
+      BudgetPlan ((start, r) :: blocks) budget (k :: depths)
+        (r * (1 / 4) ^ k + tailRadius)
+
+/-- Exact-real recurrence. Each candidate adds a local radius to a smaller list's optimum. -/
+noncomputable def bestBudgetRadius : List (ℕ × ℝ) → ℕ → ℝ
+  | [], _ => 0
+  | (start, r) :: blocks, budget => by
+      classical
+      let choices := affordableDepths start budget
+      let score := fun k => r * (1 / 4 : ℝ) ^ k +
+        bestBudgetRadius blocks (budget - refinementCost start k)
+      have zeroAffordable : 0 ∈ choices := mem_affordableDepths.mpr (by simp [refinementCost])
+      exact (choices.image score).min' (Finset.Nonempty.image ⟨0, zeroAffordable⟩ _)
+
+/-- A least candidate is attained and is a lower bound for every candidate. -/
+theorem bestBudgetRadius_step (start : ℕ) (r : ℝ) (blocks : List (ℕ × ℝ)) (budget : ℕ) :
+    (∃ k ∈ affordableDepths start budget,
+      bestBudgetRadius ((start, r) :: blocks) budget =
+        r * (1 / 4) ^ k + bestBudgetRadius blocks (budget - refinementCost start k)) ∧
+    (∀ k ∈ affordableDepths start budget,
+      bestBudgetRadius ((start, r) :: blocks) budget ≤
+        r * (1 / 4) ^ k + bestBudgetRadius blocks (budget - refinementCost start k)) := by
+  classical
+  let score (k : ℕ) : ℝ :=
+    r * (1 / 4) ^ k + bestBudgetRadius blocks (budget - refinementCost start k)
+  let scores := (affordableDepths start budget).image score
+  have zeroAffordable : 0 ∈ affordableDepths start budget :=
+    mem_affordableDepths.mpr (by simp [refinementCost])
+  have nonempty : scores.Nonempty := ⟨score 0, Finset.mem_image_of_mem score zeroAffordable⟩
+  have unfoldValue : bestBudgetRadius ((start, r) :: blocks) budget = scores.min' nonempty := by
+    rw [bestBudgetRadius]
+  rw [unfoldValue]
+  constructor
+  · have attained := Finset.min'_mem scores nonempty
+    rcases Finset.mem_image.mp attained with ⟨k, hk, value⟩
+    exact ⟨k, hk, value.symm⟩
+  · intro k hk
+    exact Finset.min'_le scores (score k) (Finset.mem_image_of_mem score hk)
+
+/-- The recurrence attains the best certificate radius with a feasible vector of depths. -/
+theorem bestBudgetRadius_spec (blocks : List (ℕ × ℝ)) (budget : ℕ) :
+    (∃ depths, BudgetPlan blocks budget depths (bestBudgetRadius blocks budget)) ∧
+    (∀ depths radius, BudgetPlan blocks budget depths radius →
+      bestBudgetRadius blocks budget ≤ radius) := by
+  induction blocks generalizing budget with
+  | nil =>
+      refine ⟨⟨[], .empty budget⟩, ?_⟩
+      intro depths radius plan
+      cases plan
+      exact le_rfl
+  | cons block rest ih =>
+      obtain ⟨start, r⟩ := block
+      have split := bestBudgetRadius_step start r rest budget
+      constructor
+      · obtain ⟨k, hk, value⟩ := split.1
+        obtain ⟨depths, tail⟩ := (ih (budget - refinementCost start k)).1
+        exact ⟨k :: depths, value.symm ▸ BudgetPlan.step (mem_affordableDepths.mp hk) tail⟩
+      · intro depths radius plan
+        cases plan with
+        | @step _ _ k _ tailRadius _ tailDepths cost tail =>
+            exact (split.2 k (mem_affordableDepths.mpr cost)).trans
+              (add_le_add_right ((ih _).2 tailDepths tailRadius tail) _)
+
+/-- The empty suffix costs nothing and has radius zero for every remaining budget. -/
+theorem empty_budget_plan (budget : ℕ) {depths : List ℕ} {radius : ℝ}
+    (plan : BudgetPlan [] budget depths radius) : depths = [] ∧ radius = 0 := by
+  cases plan
+  exact ⟨rfl, rfl⟩
+
+/-- At zero budget every block keeps its original depth. -/
+theorem zero_budget_plan {blocks : List (ℕ × ℝ)} {depths : List ℕ} {radius : ℝ}
+    (plan : BudgetPlan blocks 0 depths radius) :
+    depths = List.replicate blocks.length 0 ∧ radius = (blocks.map Prod.snd).sum := by
+  generalize hbudget : (0 : ℕ) = budget at plan
+  induction plan with
+  | empty => simp
+  | @step start budget k r tailRadius blocks depths cost tail ih =>
+      subst budget
+      have hk : k = 0 := Nat.eq_zero_of_le_zero ((levels_le_refinementCost start k).trans cost)
+      subst k
+      have h := ih (by simp [refinementCost])
+      simp [h.1, h.2, List.replicate_succ]
+
+/-- More available samples preserve every plan and its radius. -/
+theorem budgetPlan_mono {blocks : List (ℕ × ℝ)} {small large : ℕ}
+    {depths : List ℕ} {radius : ℝ} (plan : BudgetPlan blocks small depths radius)
+    (grow : small ≤ large) : BudgetPlan blocks large depths radius := by
+  induction plan generalizing large with
+  | empty => exact .empty large
+  | step cost tail ih =>
+      exact .step (cost.trans grow) (ih (Nat.sub_le_sub_right grow _))
+
+theorem bestBudgetRadius_antitone (blocks : List (ℕ × ℝ)) {small large : ℕ}
+    (grow : small ≤ large) : bestBudgetRadius blocks large ≤ bestBudgetRadius blocks small := by
+  obtain ⟨depths, plan⟩ := (bestBudgetRadius_spec blocks small).1
+  exact (bestBudgetRadius_spec blocks large).2 depths _ (budgetPlan_mono plan grow)
+
+#print axioms affordableDepths
+#print axioms mem_affordableDepths
+#print axioms BudgetPlan
+#print axioms bestBudgetRadius
+#print axioms bestBudgetRadius_step
+#print axioms bestBudgetRadius_spec
+#print axioms empty_budget_plan
+#print axioms zero_budget_plan
+#print axioms budgetPlan_mono
+#print axioms bestBudgetRadius_antitone
+
+/-- This plan uses the entire budget on the sole block that can split. -/
+theorem three_block_witness :
+    BudgetPlan [(0, 1), (1, 2), (1, 3)] 1 [1, 0, 0] (21 / 4) ∧ (21 : ℝ) / 4 ≤ 11 / 2 := by
+  refine ⟨?_, by norm_num⟩
+  have third : BudgetPlan [(1, 3)] 0 [0] 3 := by
+    simpa [refinementCost] using
+      (BudgetPlan.step (start := 1) (k := 0) (r := 3)
+        (by simp [refinementCost]) (BudgetPlan.empty 0))
+  have second : BudgetPlan [(1, 2), (1, 3)] 0 [0, 0] 5 := by
+    simpa [refinementCost, show (2 : ℝ) + 3 = 5 by norm_num] using
+      (BudgetPlan.step (start := 1) (k := 0) (r := 2)
+        (by simp [refinementCost]) third)
+  have pay : refinementCost 0 1 ≤ 1 := by decide
+  convert BudgetPlan.step (r := 1) pay second using 1
+  norm_num
+
+/-- An affordable plan meets the tolerance exactly when the optimum does. -/
+theorem bestBudgetRadius_tolerance (blocks : List (ℕ × ℝ)) (budget : ℕ) (ε : ℝ) :
+    bestBudgetRadius blocks budget ≤ ε ↔
+      ∃ depths radius, BudgetPlan blocks budget depths radius ∧ radius ≤ ε := by
+  obtain ⟨⟨depths, best⟩, lower⟩ := bestBudgetRadius_spec blocks budget
+  constructor
+  · intro pass
+    exact ⟨depths, _, best, pass⟩
+  · rintro ⟨other, radius, plan, pass⟩
+    exact (lower other radius plan).trans pass
+
+#print axioms three_block_witness
+#print axioms bestBudgetRadius_tolerance
+
 end MathBooks.N1.Quadrature

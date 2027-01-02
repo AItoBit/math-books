@@ -29,7 +29,8 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
     audit = json.loads((edition / "audit.json").read_text(encoding="utf-8"))
     rows = audit["sections"]
     ordered = re.findall(r"^### (\d+\.\d+[a-z]?)  ", manuscript_text, re.M)
-    expected = len(ordered) - len(rows) + len(dedicated_listings)
+    earlier_contents_pages = 4
+    expected = len(ordered) - len(rows) + len(dedicated_listings) - earlier_contents_pages
     if len(rows) != 630 or len(ordered) != 635 or audit["pages"] != 510:
         raise ValueError("The continuation requires the verified 630-section, 510-page baseline.")
 
@@ -146,9 +147,11 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
                    '        elif num in PACKED_START:\n')
     source = replace_once(source, packed, replacement)
     old_breaks = next(line for line in source.splitlines() if line.startswith("    breaks = {"))
-    sizes = [52] * 11
+    sizes = [80] * 7
     breaks = [ordered[sum(sizes[:i])] for i in range(1, len(sizes) + 1)]
     source = replace_once(source, old_breaks, "    breaks = {" + ", ".join(repr(x) for x in breaks) + "}")
+    source = replace_once(source, "    current = 14\n", "    current = 10\n")
+    source = replace_once(source, "or first != 14:", "or first != 10:")
     generator.write_text(source, encoding="utf-8")
     print(f"Proposed {expected} recovered pages at a measured peak of {score}pt; "
           f"pairs={pairs}; facing spreads={spreads}", flush=True)
@@ -244,7 +247,7 @@ def main():
     for listings in (("16.152",), (), ("16.152", "16.154")):
         rejected = set()
         accepted = False
-        for attempt in range(12):
+        for attempt in range(5):
             try:
                 groups = fit_print_budget(proposed, listings, original, rejected)
             except PageBudgetError as issue:

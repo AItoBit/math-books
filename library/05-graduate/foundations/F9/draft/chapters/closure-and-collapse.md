@@ -24,6 +24,25 @@ The next construction starts with a countable elementary hull in the ambient mem
 
 The integrated commit through Section 16.159 passed the [repository build and curriculum checks](https://github.com/AItoBit/math-books/actions/runs/53287365020). The first packing trial produced 514 pages and displaced the Section 16.165 anchor in its closest candidate. That trial remains recorded in [the print log](https://github.com/AItoBit/math-books/actions/runs/53292980887). Its layout adapter is preserved at [the trial commit](https://github.com/AItoBit/math-books/blob/66ed7af6b8166cc57a193c0c64ce3b146c79332b/library/05-graduate/foundations/F9/draft/chapters/preview_closure_collapse.py).
 
-The [proofing-copy workflow](https://github.com/AItoBit/math-books/actions/runs/53293321351) uses a clean checkout, preserves the existing print pagination, and gives Sections 16.164 and 16.165 dedicated listing pages. It checks the PDF, reader, EPUB and native Verso independently of the unsuccessful 510-page layout trial. Its outputs are review artifacts.
+The [proofing-copy workflow](https://github.com/AItoBit/math-books/actions/runs/53293321351) uses a clean checkout, preserves the existing print pagination, and gives Sections 16.164 and 16.165 dedicated listing pages. The 519-page proofing copy passed its PDF listing and anchor checks, reader and EPUB listing parity, and strict EPUBCheck. The [working proofing artifacts](https://github.com/AItoBit/math-books/actions/runs/53293321351/artifacts/18464241279) include the checked source and the 1625-entry inventory. The same workflow is running the native Verso comparison.
 
 The next layout trial should measure individual shared guide pages. Divide the 186 solution entries between two balanced physical pages while retaining the three existing guide anchors. Keep the exercise prose and full Lean listing of Section 16.164 on one page by testing a two-column prose block, then rerun the measured section pairing. The print renderer and its stored-edition checker must compute guide destinations from the same layout map before comparing all formats. Keep the 510-page publication requirement and recheck the final rendered index, every listing and every solution destination.
+
+## Author review of Sections 16.160–16.166
+
+| Pass | Evidence and limits |
+| --- | --- |
+| Mathematical correctness | The collector label and the outer guard are separately accepted. The nonempty source for a reading is supplied explicitly. |
+| Logical architecture | The failed literal closure test precedes the independent collapse of a source relation. The formula induction uses the verified membership and equality equivalences. |
+| Pedagogy | The Boolean chain and the empty relation isolate the purpose of source extensionality. |
+| Proof quality | Both injectivity directions use induction at a predecessor of the first point. Existential transport uses the range rule in each direction and checks the updated register. |
+| Exercises | The closure problem has four stars. The collapse calculation has three. Both have a conceptual hint and a separate strategy. |
+| Solutions | The solution for the coded row identifies its unused fields. The finite collapse calculation computes both images and discharges well-foundedness. Independent solve-through is pending. |
+| Lean | The pinned replay checked all sixteen mapped declarations. Three reports have no axiom dependencies. The others use only the repository-approved foundational dependencies. |
+| Boundary cases | An empty predecessor set gives the empty image. A noninjective collapse can still have transitive range. |
+| Editorial | The seven new section numbers follow the existing closing exercise. The prose separates syntax, source relation, transitive range and literal tree closure. |
+| Visual | The closest tight layout trial produced 514 pages and displaced a section anchor. Further layout, rendering and visual review are required for the release-sized edition. |
+| Bibliography | Sections 16.162–16.163 prove the small-type instance of the Mostowski collapse independently in Lean. An Isabelle/ZF development also treats the collapse and uniqueness. [Archive of Formal Proofs](https://isa-afp.org/entries/Mostowski_Collapse.html) |
+| Publication | The earlier integrated edition passed the repository checks. The new block remains in the same draft awaiting a 510-page layout and complete verification of that exact edition. |
+
+The author review is limited to this block. The [volume-wide review](../../../../../../curriculum/05-graduate/F9-forcing/REVIEW.md) records the current provisional assessment. An independent reviewer has not evaluated this block.

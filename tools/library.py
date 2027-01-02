@@ -304,9 +304,13 @@ def study_editions():
                      base, base + code + "-formal.pdf", base + code + "-formal.epub",
                      f"../FormalAlgebra/{code}/", f"FormalAlgebra/{code}")
 
+    calculus = "calculus-proof-companion/"
+    yield record("CalculusProofCompanion", "Calculus", "Calculus", calculus,
+                 calculus + "Calculus.pdf", calculus + "Calculus.epub",
+                 "../MathBooks/Studies/CalculusProofCompanion/",
+                 "MathBooks/Studies/CalculusProofCompanion")
+
     for title, reader, file, verso, source, motif in (
-        ("Calculus", "calculus-proof-companion/", "Calculus", "Studies/CalculusProofCompanion",
-         "CalculusProofCompanion", "Calculus"),
         ("Multivariable Calculus", "multivariable-calculus-companion/", "MultivariableCalculus",
          "Studies/MultivariableCalculusCompanion", "MultivariableCalculusCompanion", "Manifolds"),
         ("Measure and Integration", "measure-integration-companion/", "MeasureAndIntegration",

@@ -1,0 +1,12 @@
+id	kind	chapter	declarations	dependencies	method
+N1-QB-01	definition	quadrature-budget	affordableDepths	N1-QA-01	filter a finite range
+N1-QB-02	equivalence	quadrature-budget	mem_affordableDepths	N1-QB-01,N1-QA-03	derive range membership from affordability
+N1-QB-03	definition	quadrature-budget	BudgetPlan	N1-QA-01,N1-QA-07	construct a feasible plan and radius recursively
+N1-QB-04	definition and recurrence	quadrature-budget	bestBudgetRadius	N1-QB-01,N1-QB-02	recurse on the tail and minimize a nonempty finite image
+N1-QB-05	lemma	quadrature-budget	bestBudgetRadius_step	N1-QB-04	recover a preimage of the minimum and compare all image scores
+N1-QB-06	theorem and proof	quadrature-budget	bestBudgetRadius_spec	N1-QB-03,N1-QB-05	induct on the list holding the budget arbitrary
+N1-QB-07	worked example	quadrature-budget	three_block_witness	N1-QB-03	build a feasible witness from its suffix and verify the tolerance
+N1-QB-E1	exercise and solution	quadrature-budget	empty_budget_plan	N1-QB-03	eliminate the nonempty constructor
+N1-QB-E2	exercise and solution	quadrature-budget	zero_budget_plan	N1-QB-03,N1-QA-03	induct and force each extra depth to zero
+N1-QB-E3	exercise and solution	quadrature-budget	budgetPlan_mono,bestBudgetRadius_antitone	N1-QB-03,N1-QB-06	reuse the attaining plan after widening the budget
+N1-QB-E4	exercise and solution	quadrature-budget	bestBudgetRadius_tolerance	N1-QB-06	use the attaining witness and the lower bound in opposite directions

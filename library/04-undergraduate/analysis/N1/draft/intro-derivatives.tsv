@@ -1,0 +1,39 @@
+id	kind	chapter	declaration	method	dependencies
+N1-SQ-01	definition	square-derivative	incrementQuotient	real division	none
+N1-SQ-02	criterion	square-derivative	hasDerivAt_iff_increment_limit	rewrite the Mathlib punctured-limit criterion	N1-SQ-01
+N1-SQ-03	identity	square-derivative	square_increment	factor and cancel a nonzero increment	N1-SQ-01
+N1-SQ-04	theorem	square-derivative	square_derivative	restrict an affine limit and transfer along eventual equality	N1-SQ-02,N1-SQ-03
+N1-SQ-05	counterexample	square-derivative	square_increment_zero_fails	evaluate at zero in the total real quotient	N1-SQ-01
+N1-SQ-E1	exercise and solution	square-derivative	square_at_three	specialize the square derivative	N1-SQ-04
+N1-SQ-E2	exercise and solution	square-derivative	square_increment_at_three	substitute and subtract	N1-SQ-03
+N1-QP-01	theorem	quadratic-derivative	quadratic_derivative	derive summands then add	N1-SQ-04
+N1-QP-02	identity	quadratic-derivative	quadratic_increment	expand then cancel a nonzero increment	N1-SQ-01
+N1-QP-E1	exercise and solution	quadratic-derivative	quadratic_at_two	specialize the coefficient formula	N1-QP-01
+N1-QP-E2	exercise and solution	quadratic-derivative	quadratic_symmetric_sample	cancel opposite linear errors	N1-QP-02
+N1-LG-01	example	logistic-derivative	logistic_endpoints	evaluate the two factors	none
+N1-LG-02	theorem	logistic-derivative	logistic_derivative	differentiate each factor and apply the product rule	none
+N1-LG-03	corollary	logistic-derivative	logistic_slope_sign	cancel a positive multiplier in strict comparisons	N1-LG-02
+N1-LG-04	identity	logistic-derivative	logistic_midpoint_gap	complete the square	none
+N1-LG-05	theorem	logistic-derivative	logistic_unique_maximum	use nonnegativity and strict positivity of a nonzero square	N1-LG-04
+N1-LG-E1	exercise and solution	logistic-derivative	logistic_midpoint_derivative	evaluate the derivative formula	N1-LG-02
+N1-LG-E2	exercise and solution	logistic-derivative	logistic_negative_minimum	negate a positive-rate bound and its equality case	N1-LG-05
+N1-LG-E3	exercise and solution	logistic-derivative	logistic_zero_flat	evaluate the zero-rate function	none
+N1-SO-01	identity	squared-oscillations	sine_square_period	sine addition at a half turn and squaring	Real.sin_add_pi
+N1-SO-02	theorem	squared-oscillations	sine_derivative	power rule on sine	Real.hasDerivAt_sin
+N1-SO-03	identity	squared-oscillations	sine_square_peak_gap	move a term in the Pythagorean identity	Real.sin_sq_add_cos_sq
+N1-SO-04	worked example	squared-oscillations	sine_square_maximum	square gap and quarter-turn value	N1-SO-03
+N1-SO-E1	exercise and solution	squared-oscillations	sine_square_at_zero	evaluate the general derivative at zero	N1-SO-02
+N1-SO-E2	exercise and solution	squared-oscillations	sine_square_shifted_complement	use the quarter-turn sine and Pythagorean identity	N1-SO-03
+N1-SO-E3	exercise and solution	squared-oscillations	sine_square_shifted_slopes	add the two slope products using quarter-turn identities	N1-SO-02
+N1-EG-01	theorem	exponential-linear-growth	exponential_derivative	sum rule for the exponential and identity	Real.hasDerivAt_exp
+N1-EG-02	theorem	exponential-linear-growth	exponential_linear_slope	constant-multiple and sum rules	N1-EG-01
+N1-EG-03	theorem	exponential-linear-growth	exponential_cancel_rate	solve the linear equation for the cancelling coefficient	N1-EG-02
+N1-EG-E1	exercise and solution	exponential-linear-growth	exponential_minus_identity	subtraction rule on the exponential and identity	Real.hasDerivAt_exp
+N1-EG-E2	exercise and solution	exponential-linear-growth	exponential_minus_identity_sign	compare with exp 0 using strict monotonicity	N1-EG-E1
+N1-EG-E3	exercise and solution	exponential-linear-growth	exponential_stationary_at_log	evaluate the general formula using exp_log on a positive input	N1-EG-02
+N1-ER-01	identity	exact-remainder	quadratic_remainder	expand the square and cancel	N1-SQ-04
+N1-ER-02	theorem	exact-remainder	quadratic_remainder_over_increment	cancel a nonzero absolute increment	N1-ER-01
+N1-ER-03	theorem	exact-remainder	quadratic_remainder_budget	square an inequality between nonnegative numbers	N1-ER-01
+N1-ER-04	worked example	exact-remainder	quadratic_remainder_tenth	exact rational evaluation of prediction and remainder	N1-ER-01
+N1-ER-E1	exercise and solution	exact-remainder	quadratic_remainder_negative_step	exact rational evaluation with a negative step	N1-ER-04
+N1-ER-E2	exercise and solution	exact-remainder	quadratic_remainder_sharp_budget	take the positive endpoint and use the exact remainder	N1-ER-01,N1-ER-03

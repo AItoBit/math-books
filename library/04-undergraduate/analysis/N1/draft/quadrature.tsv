@@ -1,0 +1,13 @@
+id	kind	chapter	declarations	dependencies	kernel_status	axiom_status	semantic_status
+N1-QE-01	definition and recursive construction	quadrature-endpoints	rectangles	ordered intervals and midpoint subdivision	pending	pending	author source review
+N1-QE-02	theorem and pointwise bounds	quadrature-endpoints	panel_encloses	N1-QE-01,integral monotonicity and constant integral	pending	pending	author source review
+N1-QE-03	counterexample and endpoint and integral calculations	quadrature-endpoints	equal_endpoints_counterexample	N1-QE-01,linearity and power rule for integration	pending	pending	author source review
+N1-QE-E1	exercise and induction solution	quadrature-endpoints	degenerate_panel	N1-QE-01,equal-endpoint integral	pending	pending	author source review
+N1-QD-01	lemma and half-width calculation	quadrature-dyadic	midpoint_order	ordered field arithmetic	pending	pending	author source review
+N1-QD-02	theorem and induction	quadrature-dyadic	dyadic_encloses	N1-QE-01,N1-QE-02,N1-QD-01,interval restriction and integral additivity	pending	pending	author source review
+N1-QD-03	identity and cancellation proof	quadrature-dyadic	dyadic_width	N1-QE-01,induction and equal child lengths	pending	pending	author source review
+N1-QD-04A	definition	quadrature-dyadic	trapezoidAverage	N1-QE-01	pending	pending	author source review
+N1-QD-04	absolute error theorem and two one-sided estimates	quadrature-dyadic	trapezoid_error	N1-QD-02,N1-QD-03,N1-QD-04A	pending	pending	author source review
+N1-QD-05	worked example and monotonicity and sample calculations	quadrature-dyadic	shifted_square_example	N1-QD-04,difference of squares	pending	pending	author source review
+N1-QD-E1	exercise and exactness solution	quadrature-dyadic	constant_exact	N1-QD-04,constant integral	pending	pending	author source review
+N1-QD-E2	exercise and error composition solution	quadrature-dyadic	error_with_report	N1-QD-04,triangle inequality	pending	pending	author source review

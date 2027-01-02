@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="230" viewBox="0 0 460 230" role="img" aria-labelledby="title description">
+  <title id="title">Quadratic weight on a normalized panel</title>
+  <desc id="description">On the panel from 0 to 2, the graph of x times (2 minus x) is zero at both ends, with midpoint height 1. The area under the curve is shaded.</desc>
+  <rect x="0" y="0" width="460" height="230" fill="white"/>
+  <path d="M75 175 Q230 -65 385 175 Z" fill="#dbe4ec"/>
+  <path d="M52 175 H410 M75 180 V38" fill="none" stroke="#42474c" stroke-width="1.5"/>
+  <path d="M230 55 V175 M75 55 H228" fill="none" stroke="#686d72" stroke-dasharray="5 5"/>
+  <path d="M75 175 Q230 -65 385 175" fill="none" stroke="#1b374b" stroke-width="3"/>
+  <g fill="#202830" font-family="sans-serif" font-size="16">
+    <text x="43" y="60">1</text>
+    <text x="70" y="202">0</text>
+    <text x="225" y="202">1</text>
+    <text x="380" y="202">2</text>
+    <text x="414" y="180">x</text>
+    <text x="251" y="54">w(x) = x(2 − x)</text>
+  </g>
+</svg>

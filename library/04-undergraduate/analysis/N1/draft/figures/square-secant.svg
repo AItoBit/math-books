@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="245" viewBox="0 0 600 245" role="img" aria-labelledby="title desc">
+  <title id="title">Secant for a positive increment on the square graph</title>
+  <desc id="desc">The secant joins the graph at x and x plus h. The horizontal leg has length h, and the vertical leg is the difference of the two squared values.</desc>
+  <rect width="600" height="245" fill="white"/>
+  <g fill="none" stroke="#313131" stroke-width="1.5">
+    <path d="M75 26v168h456 M72 32l3-6 3 6 M525 191l6 3-6 3"/>
+    <path d="M75 194 Q247 194 419 46" stroke="#262626" stroke-width="3"/>
+    <path d="M230 164L362 91" stroke="#414141" stroke-width="2"/>
+    <path d="M230 164H362V91 M230 164v30 M362 164v30" stroke-dasharray="6 4"/>
+  </g>
+  <g fill="#202020">
+    <circle cx="230" cy="164" r="4"/>
+    <circle cx="362" cy="91" r="4"/>
+    <g font-family="DejaVu Sans, sans-serif" font-size="16">
+      <text x="144" y="152">(x, x²)</text>
+      <text x="381" y="89">(x + h, (x + h)²)</text>
+      <text x="372" y="132">(x + h)² − x²</text>
+      <text x="290" y="158">h</text>
+      <text x="225" y="217">x</text>
+      <text x="342" y="217">x + h</text>
+      <text x="399" y="45">y = t²</text>
+      <text x="536" y="200">t</text>
+    </g>
+  </g>
+</svg>

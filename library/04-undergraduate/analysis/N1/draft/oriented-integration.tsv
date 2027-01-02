@@ -1,0 +1,22 @@
+id	kind	chapter	declaration	method	dependencies
+N1-IA-01	definition	integrating-a-sum	interval_integrable_on_both	unfold the two integrability conditions	IntervalIntegrable
+N1-IA-02	definition	integrating-a-sum	interval_integral_as_difference	unfold the difference of slice integrals	intervalIntegral
+N1-IA-03	lemma	integrating-a-sum	interval_integral_in_order	eliminate the empty backward slice	interval_integral_as_difference, Ioc_eq_empty
+N1-IA-04	theorem	integrating-a-sum	interval_integral_sum	add on each slice and regroup	interval_integral_as_difference, MeasureTheory.integral_add
+N1-IA-E1	solution	integrating-a-sum	interval_integral_readings	substitute the two measured values	interval_integral_sum
+N1-IA-E2	solution	integrating-a-sum	interval_integral_measurement_difference	apply sum with the negated second rate	interval_integral_sum, IntervalIntegrable.neg, intervalIntegral.integral_neg
+N1-CA-01	lemma	constant-accumulation	constant_on_ordered_slice	apply the ordinary rectangle formula	MeasureTheory.setIntegral_const, Real.volume_Ioc
+N1-CA-02	theorem	constant-accumulation	interval_integral_constant	split by endpoint order and remove the empty slice	constant_on_ordered_slice, interval_integral_as_difference, interval_integral_in_order
+N1-CA-03	proposition	constant-accumulation	interval_integral_constant_calibration	divide by nonzero signed width	interval_integral_constant, eq_div_iff
+N1-CA-04	example	constant-accumulation	interval_integral_const_reverse_example	evaluate the reversed rectangle and recover the rate	interval_integral_constant
+N1-CA-E1	solution	constant-accumulation	interval_integral_bias	separate the constant offset	interval_integral_sum, interval_integral_constant, Continuous.intervalIntegrable
+N1-CA-E2	solution	constant-accumulation	interval_integral_constant_same_data	zero width gives equal products	interval_integral_constant
+N1-RE-01	theorem	reversing-endpoints	interval_integral_reverse	exchange the two slice integrals	interval_integral_as_difference, neg_sub
+N1-RE-02	corollary	reversing-endpoints	interval_integral_closed_path	add the opposite reading	interval_integral_reverse
+N1-RE-03	boundary case	reversing-endpoints	interval_integral_zero_width	subtract the same integral from itself	interval_integral_as_difference
+N1-RE-04	counterexample	reversing-endpoints	interval_integral_positive_rate_negative	test the positive constant on a reversed interval	interval_integral_constant, Continuous.intervalIntegrable
+N1-RE-05	theorem	reversing-endpoints	interval_integral_split_ordered	apply disjoint union additivity to restricted intervals	interval_integral_in_order, Ioc_union_Ioc_eq_Ioc, MeasureTheory.setIntegral_union
+N1-RE-06	corollary	reversing-endpoints	interval_integral_split_backtrack	reverse and cancel the overshoot	interval_integral_reverse, interval_integral_split_ordered
+N1-RE-E1	solution	reversing-endpoints	interval_integral_reverse_four	substitute the reading after reversal	interval_integral_reverse
+N1-RE-E2	solution	reversing-endpoints	interval_integral_abs_reverse	take absolute values on reversal	interval_integral_reverse, abs_neg
+N1-RE-E3	solution	reversing-endpoints	interval_integral_detour_reading	apply cancellation in a concrete detour	interval_integral_split_backtrack

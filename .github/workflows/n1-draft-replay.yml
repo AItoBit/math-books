@@ -1,0 +1,84 @@
+name: Replay the Calculus draft proofs
+
+on:
+  push:
+    branches: [books/n1-calculus]
+    paths:
+      - '.github/workflows/n1-draft-replay.yml'
+      - 'library/04-undergraduate/analysis/N1/draft/**'
+      - 'MathBooks/Studies/Calculus*.lean'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: n1-draft-replay
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+      - name: Record versions and fetch the pinned imports
+        id: dependencies
+        run: |
+          lake env lean --version
+          python3 -c 'import json; print(next(p["rev"] for p in json.load(open("lake-manifest.json"))["packages"] if p["name"] == "mathlib"))'
+          mapfile -t imports < <(awk '/^import / {print $2}' MathBooks/Studies/Calculus{Newton,Quadrature}.lean | sort -u)
+          lake exe cache get "${imports[@]}"
+      - name: Replay Newton and record axiom dependencies
+        id: newton
+        run: |
+          sha256sum MathBooks/Studies/CalculusNewton.lean
+          lake env lean MathBooks/Studies/CalculusNewton.lean
+      - name: Check the assembled Calculus lessons and their Verso module
+        if: ${{ !cancelled() && steps.newton.outcome == 'success' }}
+        run: |
+          python3 library/04-undergraduate/analysis/N1/draft/checks/newton_editions.py --check
+          sha256sum MathBooks/Studies/CalculusProofCompanion.lean
+          lake build MathBooks.Studies.CalculusProofCompanion
+      - name: Replay quadrature and record axiom dependencies
+        id: quadrature
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: |
+          sha256sum MathBooks/Studies/CalculusQuadrature.lean
+          lake env lean MathBooks/Studies/CalculusQuadrature.lean
+      - name: Compare exact rational calculations
+        if: ${{ !cancelled() }}
+        run: node library/04-undergraduate/analysis/N1/draft/checks/quadrature.mjs
+      - name: Check curriculum folders
+        id: index
+        if: ${{ !cancelled() }}
+        run: python3 tools/book_folders.py --check
+      - name: Test curriculum metadata
+        if: ${{ !cancelled() }}
+        run: python3 tools/test_curriculum.py
+      - name: Check whether the catalogue failure is present on main
+        if: ${{ !cancelled() && steps.index.outcome == 'failure' }}
+        run: |
+          git fetch origin main
+          git worktree add --detach "$RUNNER_TEMP/n1-main-catalogue" FETCH_HEAD
+          cd "$RUNNER_TEMP/n1-main-catalogue"
+          git rev-parse HEAD
+          python3 tools/book_folders.py --check
+      - name: Run the repository's full proof and reading-site build
+        id: integrated
+        if: ${{ !cancelled() && steps.newton.outcome == 'success' && steps.quadrature.outcome == 'success' }}
+        run: python3 tools/build.py
+      - name: Compare the Calculus proof listings across formats
+        if: ${{ !cancelled() && steps.integrated.outcome == 'success' }}
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+          python3 library/04-undergraduate/analysis/N1/draft/checks/companion_parity.py \
+            curriculum/04-undergraduate/N1-calculus-companion \
+            --verso .lake/build/literate-html/MathBooks/Studies/CalculusProofCompanion/index.html

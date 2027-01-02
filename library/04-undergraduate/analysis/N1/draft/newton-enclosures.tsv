@@ -1,0 +1,16 @@
+id	kind	declaration	dependencies	kernel_status	semantic_status
+N1-NE-01	definition	MathBooks.N1.Newton.lower		pending	author reviewed
+N1-NE-02	lemma	MathBooks.N1.Newton.lower_le_root	01	pending	author reviewed
+N1-NE-03	proposition	MathBooks.N1.Newton.upper_step	02; step_above_root	pending	author reviewed
+N1-NE-04	lemma	MathBooks.N1.Newton.lower_mono_as_upper_decreases	01	pending	author reviewed
+N1-NE-05	theorem and diagram	MathBooks.N1.Newton.bracket_step	02,03,04	pending	author reviewed
+N1-NE-06	proposition and calculation	MathBooks.N1.Newton.width_halves	05	pending	author reviewed
+N1-NE-07	recursive definition	MathBooks.N1.Newton.iterates	step	pending	author reviewed
+N1-NE-08	invariant and positivity consequence	MathBooks.N1.Newton.iterates_enclose	02,05,07; hr and transitivity	pending	author reviewed
+N1-NE-09	theorem	MathBooks.N1.Newton.iterates_width	06,07,08	pending	author reviewed
+N1-NE-10	lemma and two linear bounds	MathBooks.N1.Newton.midpoint_error		pending	author reviewed
+N1-NE-11	corollary	MathBooks.N1.Newton.stop_with_midpoint	10	pending	author reviewed
+N1-NE-12	worked example and endpoint calculations	MathBooks.N1.Newton.seven_first_bracket	02; step_above_root	pending	author reviewed
+N1-NE-E1	exercise and solution	MathBooks.N1.Newton.bracket_at_root	01; positive_fixed_point	pending	author reviewed
+N1-NE-E2	exercise and solution	MathBooks.N1.Newton.first_step_from_below	error_identity	pending	author reviewed
+N1-NE-E3	exercise and solution	MathBooks.N1.Newton.seven_two_step_stop	05,10,12; exact rational comparisons	pending	author reviewed

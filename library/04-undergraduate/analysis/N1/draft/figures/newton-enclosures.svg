@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="130" viewBox="0 0 640 130" role="img" aria-labelledby="name description">
+  <title id="name">Nested Newton brackets</title>
+  <desc id="description">Old lower endpoint, new lower endpoint, root, new upper endpoint, old upper endpoint. The positions are schematic.</desc>
+  <g fill="none" stroke="#262626" stroke-width="2">
+    <path d="M55 65H585"/>
+    <path d="M75 56V74 M195 56V74 M305 56V74 M420 56V74 M565 56V74"/>
+    <path d="M195 42V32H420V42" stroke-width="3"/>
+  </g>
+  <g fill="#262626" font-family="serif" font-size="17" text-anchor="middle">
+    <text x="75" y="101">Lₐ(u)</text>
+    <text x="195" y="101">Lₐ(v)</text>
+    <text x="305" y="101">r</text>
+    <text x="420" y="101">v</text>
+    <text x="565" y="101">u</text>
+    <text x="307" y="22">New bracket</text>
+  </g>
+</svg>

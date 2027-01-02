@@ -152,20 +152,20 @@ pdf,kind,number,status,declarations
 81,Problem,3.4,pending,
 83,Example,3.10,pending,
 83,Problem,3.5,pending,
-85,Exercise,3.1,pending,
+85,Exercise,3.1,solution,ch3_symm ch3_linear ch3_pos ch3_adjoint_identity ch3_probe ch3_transpose_test
 85,Exercise,3.2,solution,frob_expansion frob_linear frob_symmetric frob_squares frob_nonnegative frob_definite frob_left frob_right frob_example
-85,Exercise,3.3,pending,
-85,Exercise,3.4,pending,
+85,Exercise,3.3,solution,ch3_small_gram ch3_large_gram ch3_rank ch3_gram_ranks ch3_dimensions ch3_kernel ch3_rows ch3_columns ch3_left_kernel ch3_basis_coordinates ch3_kernel_perp ch3_range_perp
+85,Exercise,3.4,solution,ch3_plane ch3_unit_solution ch3_plane_gap ch3_plane_minimum ch3_feasible ch3_normal ch3_gap ch3_unique_minimum
 85,Exercise,3.5,solution,ex35_gap ex35_optimum ex35_residual
-85,Exercise,3.6,pending,
-85,Exercise,3.7,pending,
-85,Exercise,3.8,partial,gram_energy gram_zero gram_spaces rank_chain
+85,Exercise,3.6,solution,ch36_moments ch36_test ch36_normal ch36_pair ch36_center ch36_orthogonal ch36_cubic ch36_coordinates ch36_agreement ch36_decomposition ch36_distance ch36_unique
+85,Exercise,3.7,solution,ch37_sum ch37_scale ch37_product ch37_twice ch37_identity ch37_inverse
+85,Exercise,3.8,solution,ch38_energy ch38_positive ch38_kernel ch38_rank ch38_columns gram_energy gram_zero gram_spaces rank_chain
 85,Exercise,3.9,solution,ex39_fibre ex39_projection ex39_only
-85,Exercise,3.10,pending,
+85,Exercise,3.10,solution,eye_positive proj_symmetric proj_left proj_right proj_idempotent proj_spaces residual_projection orthogonal_test proj_energy four_point_fit
 85,Exercise,3.11,solution,weighted_unit weighted_normal weighted_gap weighted_strict ex311_weighted ex311_optimum
-86,Exercise,3.12,partial,ex312_energy ex312_target ex312_unique
+86,Exercise,3.12,solution,control_sum unfold_controls row_unit reaches_target command_gap least_command ex312_energy ex312_target ex312_unique
 86,Exercise,3.13,solution,delayed_inputs tap_injection noiseless_fit tap_residual tap_gap
-86,Exercise,3.14,partial,sample_cost distinct_times too_few_times sample_residual sample_gap
+86,Exercise,3.14,solution,euclidean_fit single_fit sample_cost distinct_times too_few_times sample_residual sample_gap
 86,Exercise,3.15,pending,
 87,Definition,4.1,pending,
 88,Example,4.1,pending,

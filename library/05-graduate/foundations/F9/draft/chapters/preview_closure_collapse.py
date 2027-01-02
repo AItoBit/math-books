@@ -29,7 +29,7 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
     audit = json.loads((edition / "audit.json").read_text(encoding="utf-8"))
     rows = audit["sections"]
     ordered = re.findall(r"^### (\d+\.\d+[a-z]?)  ", manuscript_text, re.M)
-    expected = len(ordered) - len(rows) + len(dedicated_listings)
+    expected = len(ordered) - len(rows) + len(dedicated_listings) - 5
     if len(rows) != 639 or len(ordered) != 646 or audit["pages"] != 510:
         raise ValueError("The continuation requires the verified 639-section, 510-page baseline.")
 
@@ -139,6 +139,45 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
         old = next(line for line in source.splitlines() if line.startswith(label + " = "))
         previous = ast.literal_eval(old.split(" = ", 1)[1])
         source = replace_once(source, old, label + " = " + repr(previous + fresh))
+    # Keep every named guide and solution target while sharing index pages.
+    offsets = (0, 0, 0, 1, 1, 1, 2, 2, 3)
+    source = replace_once(source, "starts, listings, guide_start = pagination()",
+                          "starts, listings, guide_start = pagination()\n"
+                          + "GUIDE_OFFSETS = " + repr(offsets))
+    start = source.index("    for i, (title, entries) in enumerate(study_guide(), 1):")
+    end = source.index('    appendix = r"""', start)
+    old = source[start:end]
+    content_start = old.index("        for para in entries:\n")
+    content_end = old.index('        pages.append(r"\endgroup\bottomline")')
+    rebuild = r'''    for i, (title, entries) in enumerate(study_guide(), 1):
+        page = guide_start + GUIDE_OFFSETS[i - 1]
+        index.append(rf"\hyperlink{{guide{i}}}{{{tex(title)}\hfill {page}}}\par")
+        if i in (1, 4, 7, 9):
+            pages.append(r"\topline{STUDY GUIDE AND INDEXES}")
+            pages.append(r"\begingroup")
+            if i != 9:
+                pages.append(r"\setlength\columnsep{18pt}\setlength\multicolsep{0pt}"
+                             r"\begin{multicols}{2}\raggedcolumns")
+        pages.append(rf"\hypertarget{{guide{i}}}{{}}\pdfbookmark[1]{{{tex(title)}}}{{g{i}}}")
+        pages.append(r"{\normalsize\bfseries " + tex(title) + r"\par}")
+        if i <= 3:
+            pages.append(r"\fontsize{10.2pt}{12.3pt}\selectfont\setlength\parskip{3.0pt}")
+        elif i <= 6:
+            pages.append(r"\fontsize{9.8pt}{11.7pt}\selectfont\setlength\parskip{2.0pt}")
+        else:
+            pages.append(r"\fontsize{9.2pt}{10.8pt}\selectfont\setlength\parskip{0.4pt}")
+'''
+    rebuild += old[content_start:content_end]
+    rebuild += r'''        if i in (3, 6, 8, 9):
+            if i != 9:
+                pages.append(r"\end{multicols}")
+            pages.append(r"\endgroup\bottomline")
+        else:
+            pages.append(r"\medskip")
+'''
+    source = source[:start] + rebuild + source[end:]
+    source = replace_once(source, "guide_start + len(study_guide())", "guide_start + max(GUIDE_OFFSETS) + 1")
+    source = replace_once(source, "guide_start+i-1", "guide_start+GUIDE_OFFSETS[i-1]")
     generator.write_text(source, encoding="utf-8")
     print(f"Proposed {expected} recovered pages at a measured peak of {score}pt; "
           f"pairs={pairs}; facing spreads={spreads}", flush=True)
@@ -264,6 +303,9 @@ def main():
             anchor = anchors.get("sec" + number)
             if anchor is None or pdf.get_destination_page_number(anchor) + 1 != page:
                 raise ValueError(f"Check print anchor {number} on page {page}")
+        for i, offset in enumerate(book["GUIDE_OFFSETS"], 1):
+            if pdf.get_destination_page_number(anchors["guide" + str(i)]) + 1 != book["guide_start"] + offset:
+                raise ValueError(f"Check print guide target {i}")
         exercises = [item["number"] for item in lessons if item["title"].startswith("Exercise.")]
         indexed = [para.split()[1] for _, paras in book["study_guide"]()
                    for para in paras if para.startswith("Solution ")]

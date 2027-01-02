@@ -152,6 +152,10 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
     source = replace_once(source, old_breaks, "    breaks = {" + ", ".join(repr(x) for x in breaks) + "}")
     source = replace_once(source, "    current = 14\n", "    current = 10\n")
     source = replace_once(source, "or first != 14:", "or first != 10:")
+    toc_type = r"\fontsize{9.0pt}{10.0pt}"
+    if source.count(toc_type) != 2:
+        raise ValueError("Check both contents font declarations")
+    source = source.replace(toc_type, r"\fontsize{9.0pt}{9.6pt}")
     generator.write_text(source, encoding="utf-8")
     print(f"Proposed {expected} recovered pages at a measured peak of {score}pt; "
           f"pairs={pairs}; facing spreads={spreads}", flush=True)

@@ -2,7 +2,7 @@
 
 Sections 16.120–16.127 compare two countable transitive domains containing the same inductive collector. The domain stopped at the collector fails Power. The domain closed under finite ordinal successors satisfies both Power and Infinity, but fails Pairing. The final section returns to the combined forcing roster and shows why the latter construction's witness does not work there.
 
-The [Lean draft](OrdinalPower.lean) contains 19 declarations. The [ledger](ordinal-power.tsv) inventories 39 mathematical obligations. These counts describe the source. Lean replay and axiom checks passed. Semantic review and edition parity for this block remain pending.
+The [Lean draft](../../../../../../MathBooks/Forcing.lean) contains 19 declarations. The [ledger](../obligations.tsv) inventories 39 mathematical obligations. These counts describe the source. Lean replay and axiom checks passed. The integrated edition passed the listing comparison. Independent review remains pending.
 
 | Sections | Learning goal | Earlier results |
 | --- | --- | --- |
@@ -29,11 +29,9 @@ The source uses the existing canonical Forcing module through Section 16.110, wi
 ```sh
 lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic Mathlib.Data.Set.Countable
 lake build MathBooks.Forcing
-lake env lean library/05-graduate/foundations/F9/draft/chapters/OrdinalPower.lean
+lake env lean library/05-graduate/foundations/F9/draft/proofs/Audit.lean
 ```
 
 Append one fully qualified Lean axiom query per ledger declaration when replaying the check. The current review run covers Sections 16.104–16.119. Check that run before starting a separate replay for Sections 16.120–16.127. The general outstanding obligation is admission of the relative powerset at the indexed inductive value in the combined roster, or a proof that such admission fails under verified hypotheses.
 
-The [pinned combined proof replay](https://github.com/AItoBit/math-books/actions/runs/53261717440) compiled all 19 declarations for 39 inventoried obligations in this block against the reviewed manuscript through Section 16.110. Its [workflow at the audited revision](https://github.com/AItoBit/math-books/blob/30ae271fe3fba2350db595407403a24720c42ece/.github/workflows/f9-followup-check.yml) records the source digest and axiom allowlist. Typesetting and rendered listing parity for this block remain pending.
-
-The [pinned proof replay](https://github.com/AItoBit/math-books/actions/runs/53268167350) compiled all 19 declarations for 39 inventoried obligations in this block against the reviewed manuscript through Section 16.110 and the staged prerequisite blocks. The [audited revision](https://github.com/AItoBit/math-books/commit/9fff3b6a74b8de37f3acea1e06289d6776e0e43f) records the exact source and ledger hashes. The axiom allowlist remained unchanged.
+The [pinned combined proof replay](https://github.com/AItoBit/math-books/actions/runs/53261717440) compiled all 19 declarations for 39 inventoried obligations in this block against the reviewed manuscript through Section 16.110. Its [workflow at the audited revision](https://github.com/AItoBit/math-books/blob/30ae271fe3fba2350db595407403a24720c42ece/.github/workflows/f9-followup-check.yml) records the source digest and axiom allowlist. The [format preview](https://github.com/AItoBit/math-books/actions/runs/53268211941) passed typesetting and rendered listing parity for this block.

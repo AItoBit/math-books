@@ -1,6 +1,6 @@
 # F9 · Relative subsets at an inductive input
 
-This continuation contains Sections 16.111–16.119, including two graded exercises with two hints apiece and worked solutions. The [Lean source](InfiniteRelativePower.lean) lists 21 declarations. The [ledger](infinite-relative-power.tsv) records 37 mathematical obligations. These counts describe the draft. The pinned compile and axiom replay passed. Edition checks are pending.
+This continuation contains Sections 16.111–16.119, including two graded exercises with two hints apiece and worked solutions. The [Lean source](../../../../../../MathBooks/Forcing.lean) lists 21 declarations. The [ledger](../obligations.tsv) records 37 mathematical obligations. These counts describe the draft. The pinned compile and axiom replay passed. Edition checks passed for the integrated block.
 
 | Sections | Learning goal | Prerequisites |
 | --- | --- | --- |
@@ -27,9 +27,9 @@ Run in a clean checkout with the repository toolchain and pinned Mathlib. The bl
 ```sh
 lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic Mathlib.Data.Set.Countable
 lake build MathBooks.Forcing
-lake env lean library/05-graduate/foundations/F9/draft/chapters/InfiniteRelativePower.lean
+lake env lean library/05-graduate/foundations/F9/draft/proofs/Audit.lean
 ```
 
 The next obligation is to compile the entire block and replay the axiom query for each ledger declaration. Integration will then require the rendered parity checks, semantic review, and a measured print layout.
 
-The [pinned combined proof replay](https://github.com/AItoBit/math-books/actions/runs/53261717440) compiled all 21 declarations for 37 inventoried obligations in this block against the reviewed manuscript through Section 16.110. Its [workflow at the audited revision](https://github.com/AItoBit/math-books/blob/30ae271fe3fba2350db595407403a24720c42ece/.github/workflows/f9-followup-check.yml) records the source digest and axiom allowlist. Typesetting and rendered listing parity for this block remain pending.
+The [pinned combined proof replay](https://github.com/AItoBit/math-books/actions/runs/53261717440) compiled all 21 declarations for 37 inventoried obligations in this block against the reviewed manuscript through Section 16.110. Its [workflow at the audited revision](https://github.com/AItoBit/math-books/blob/30ae271fe3fba2350db595407403a24720c42ece/.github/workflows/f9-followup-check.yml) records the source digest and axiom allowlist. The [format preview](https://github.com/AItoBit/math-books/actions/runs/53268211941) passed typesetting and rendered listing parity for this block.

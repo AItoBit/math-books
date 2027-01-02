@@ -3,6 +3,7 @@ import Mathlib.Basic.Countable.Basic
 import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Data.Set.Finite.Basic
 import Mathlib.Data.Set.Finite.Lemmas
+import Mathlib.Data.Set.Countable
 import Mathlib.Order.Ideal
 import Mathlib.Data.W.Basic
 import Mathlib.SetTheory.ZFC.PSet
@@ -25439,6 +25440,1347 @@ theorem output_reflected_finite_power [Encodable P] (p : P)
   · intro z hz
     exact ZFSet.mem_powerset.trans (contained_iff tr hz).symm
 
+/-!
+### 16.111  Form the relative powerset outside the domain
+
+A transitive value domain can see only some subsets of an
+object. The ambient powerset does exist in the surrounding
+set theory. Separate from it each subset that belongs to
+the domain. Call the resulting set the relative powerset
+of the input over the domain.
+
+**Definition.** The relative powerset of x over M is the
+set of objects that both belong to M and are subsets of x.
+
+**Proof of the membership rule.** Separation imposes two
+tests. The first is membership in the ambient powerset,
+which says exactly that the object is a subset of x. The
+second is membership in M. Reorder these tests. No
+transitivity or closure is needed to form this ambient
+set or to prove its membership rule.
+-/
+
+def relativePower (M : Domain) (x : ZFSet.{0}) : ZFSet.{0} :=
+  ZFSet.sep (fun z => z ∈ M) x.powerset
+
+theorem mem_relative_power {M : Domain} {x z : ZFSet.{0}} :
+    z ∈ relativePower M x ↔ z ∈ M ∧ z ⊆ x := by
+  rw [relativePower, ZFSet.mem_sep, ZFSet.mem_powerset, and_comm]
+
+/-!
+### 16.112  Exact condition for an internal power witness
+
+**Theorem.** Let M be transitive and let u belong to M.
+Then u passes the internal power test at x if and only
+if u is the relative powerset of x over M.
+
+**Proof.** Each element of u belongs to M by transitivity.
+The same is true of each element of the relative
+powerset by its membership rule. On these admitted
+objects internal containment is ordinary inclusion.
+The internal test and the membership rule therefore
+give the same answer for each object.
+
+**Corollary.** For a transitive domain, the power property
+holds precisely when the relative powerset of each
+admitted input is itself admitted. An internal witness
+must be the relative powerset. If that set belongs to
+the domain, the preceding equivalence makes it a
+witness.
+-/
+
+theorem power_witness_eq_relative {M : Domain} (tr : TransitiveDomain M)
+    {x u : ZFSet.{0}} (hu : u ∈ M) :
+    (∀ z ∈ M, z ∈ u ↔ containedIn M z x) ↔ u = relativePower M x := by
+  constructor
+  · intro test
+    apply ZFSet.ext
+    intro z
+    constructor
+    · intro hz
+      have inside := tr u hu z hz
+      exact mem_relative_power.mpr ⟨inside, (contained_iff tr inside).mp ((test z inside).mp hz)⟩
+    · intro hz
+      obtain ⟨inside, sub⟩ := mem_relative_power.mp hz
+      exact (test z inside).mpr ((contained_iff tr inside).mpr sub)
+  · rintro rfl z hz
+    constructor
+    · intro hit
+      exact (contained_iff tr hz).mpr (mem_relative_power.mp hit).2
+    · intro sub
+      exact mem_relative_power.mpr ⟨hz, (contained_iff tr hz).mp sub⟩
+
+theorem powers_inside_iff_relative_admitted {M : Domain} (tr : TransitiveDomain M) :
+    PowersInside M ↔ ∀ x ∈ M, relativePower M x ∈ M := by
+  constructor
+  · intro powers x hx
+    obtain ⟨u, hu, read⟩ := powers x hx
+    exact (power_witness_eq_relative tr hu).mp read ▸ hu
+  · intro closed x hx
+    have hu := closed x hx
+    exact ⟨_, hu, (power_witness_eq_relative tr hu).mpr rfl⟩
+
+/-!
+### 16.113  When a larger domain preserves the same answer
+
+**Theorem.** If M is included in N, the relative powerset
+over M is included in the one over N. The two sets are
+equal exactly when every subset of x admitted by N
+already belongs to M.
+
+**Proof.** Membership in the smaller relative powerset
+gives membership in M and inclusion in x. Keep the
+inclusion and transfer domain membership to N. Equality
+forces the reverse test on every new candidate. Conversely,
+if all the larger domain's subsets were present in M,
+transfer back each member of the larger relative set.
+Extensionality then gives equality.
+
+A fixed input does not imply a fixed answer. One new subset
+of that input is enough to change it, even if the earlier
+domain already contained every element of the input.
+-/
+
+theorem relative_power_mono {M N : Domain} (inc : M ⊆ N) (x : ZFSet.{0}) :
+    relativePower M x ⊆ relativePower N x := by
+  apply ZFSet.subset_def.mpr
+  intro z hz
+  obtain ⟨adm, sub⟩ := mem_relative_power.mp hz
+  exact mem_relative_power.mpr ⟨inc adm, sub⟩
+
+theorem relative_power_eq_iff {M N : Domain} (inc : M ⊆ N) (x : ZFSet.{0}) :
+    relativePower M x = relativePower N x ↔ ∀ z ∈ N, z ⊆ x → z ∈ M := by
+  constructor
+  · intro e z hz sub
+    have hit : z ∈ relativePower N x := mem_relative_power.mpr ⟨hz, sub⟩
+    rw [← e] at hit
+    exact (mem_relative_power.mp hit).1
+  · intro visible
+    apply ZFSet.ext
+    intro z
+    refine ⟨fun hz => ZFSet.subset_def.mp (relative_power_mono inc x) hz, ?_⟩
+    intro hz
+    obtain ⟨adm, sub⟩ := mem_relative_power.mp hz
+    exact mem_relative_power.mpr ⟨visible z adm sub, sub⟩
+
+/-!
+### 16.114  Exercise. Every subset is present, yet the witness is missing
+
+**Problem.** Suppose r is transitive as a set, in the
+sense that each element of r is a subset of r. Consider
+the domain consisting of all subsets of r. Prove that
+this domain is transitive, contains r, and fails the
+power property at r. Give the empty set as a boundary
+example.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** Distinguish belonging to the domain
+from belonging to its proposed power witness.
+
+**Strategy.** The relative powerset at r is the ambient
+powerset. Test whether that ambient set is a subset of r
+at the element r itself.
+
+**Solution.** If x is a subset of r, any element y of x
+belongs to r. By transitivity of r, y is a subset of r
+and so belongs to the domain. The object r is admitted
+by reflexivity of inclusion. All its subsets are
+admitted, so its relative and ambient powersets coincide.
+Every internal witness must equal this set by Section
+16.112. But the ambient powerset contains r, whereas
+r does not belong to itself. It is therefore not a
+subset of r and cannot be admitted. For the empty root,
+the same obstruction comes from the empty set belonging
+to its own powerset.
+-/
+
+theorem transitive_subset_domain_without_power (r : ZFSet.{0})
+    (transitive : ∀ y ∈ r, y ⊆ r) :
+    let M : Domain := {y | y ⊆ r}
+    TransitiveDomain M ∧ r ∈ M ∧ ¬ PowersInside M := by
+  let M : Domain := {y | y ⊆ r}
+  have tr : TransitiveDomain M := by
+    intro x hx y hy
+    exact transitive y (ZFSet.subset_def.mp hx hy)
+  have root : r ∈ M := by
+    change r ⊆ r
+    exact ZFSet.subset_def.mpr fun _ hy => hy
+  refine ⟨tr, root, ?_⟩
+  intro power
+  have inside := (powers_inside_iff_relative_admitted tr).mp power r root
+  have hit : r ∈ relativePower M r := mem_relative_power.mpr ⟨root, root⟩
+  exact ZFSet.mem_irrefl r (ZFSet.subset_def.mp inside hit)
+
+theorem empty_subset_domain_without_power :
+    ¬ PowersInside ({y | y ⊆ (∅ : ZFSet.{0})} : Domain) :=
+  (transitive_subset_domain_without_power ∅ fun y hy => (ZFSet.notMem_empty y hy).elim).2.2
+
+/-!
+### 16.115  Encode a branch as a subset of an inductive input
+
+An inductive set x contains every finite ordinal by
+Section 10.48. It can contain other objects as well.
+To encode a branch a, select from x only the finite
+ordinals whose indices carry the value true.
+
+**Lemma.** The selected object is a subset of x, and
+its membership test at the finite ordinal n returns
+exactly bit n of the branch. Separation retains only
+elements of x. Injectivity of the finite ordinals
+identifies the indices of equal ordinal values. In
+the reverse direction the ordinal at n is available
+by inductivity of x.
+
+**Corollary.** The encoding is injective. For equal
+encoded objects, the two membership tests agree at
+each n, so the two Boolean values agree there.
+-/
+
+def branchSubset (x : ZFSet.{0}) (a : Branch) : ZFSet.{0} :=
+  ZFSet.sep (fun y => ∃ n, finiteOrd n = y ∧ a n = true) x
+
+theorem branch_subset_of (x : ZFSet.{0}) (a : Branch) : branchSubset x a ⊆ x :=
+  ZFSet.sep_subset
+
+theorem branch_subset_bit {x : ZFSet.{0}} (ind : InductiveObject x) (a : Branch) (n : Nat) :
+    finiteOrd n ∈ branchSubset x a ↔ a n = true := by
+  rw [branchSubset, ZFSet.mem_sep]
+  constructor
+  · rintro ⟨_, k, e, bit⟩
+    exact finiteOrd_injective e ▸ bit
+  · intro bit
+    exact ⟨contains_ordinals ind n, n, rfl, bit⟩
+
+theorem branch_subset_injective {x : ZFSet.{0}} (ind : InductiveObject x) :
+    Function.Injective (branchSubset x) := by
+  intro a b e
+  funext n
+  have test : a n = true ↔ b n = true := by
+    rw [← branch_subset_bit ind a n, ← branch_subset_bit ind b n, e]
+  cases ha : a n <;> cases hb : b n <;> simp [ha, hb] at test ⊢
+
+/-!
+### 16.116  A countable roster cannot contain the ambient powerset here
+
+**Theorem.** If M is countable and transitive and x is
+inductive, its ambient powerset cannot belong to M.
+
+**Proof.** If the powerset were admitted, all its elements
+would be admitted by transitivity. Map each branch to the
+admitted object given by Section 16.115. Equality of the
+images implies equality of the underlying objects and
+hence equality of branches. A countable domain would
+then make the branches countable, contradicting the
+diagonal argument from Chapter 12.
+
+**Corollary.** The value domain of any natural-number
+roster is countable. It is the range of the function
+that reads each indexed name. In the combined roster,
+take an accepted label and evaluate its indexed
+collector. This value is an admitted inductive set
+whose ambient powerset is outside the domain.
+
+An internal power witness, if present, must consequently
+account for a proper subcollection of the ambient
+subsets. It can be countable externally.
+-/
+
+theorem ambient_power_outside_countable_domain {M : Domain} (small : Countable M)
+    (tr : TransitiveDomain M) {x : ZFSet.{0}} (ind : InductiveObject x) :
+    x.powerset ∉ M := by
+  intro hx
+  let send : Branch → M := fun a =>
+    ⟨branchSubset x a, tr _ hx _ (ZFSet.mem_powerset.mpr (branch_subset_of x a))⟩
+  have injective : Function.Injective send := by
+    intro a b e
+    exact branch_subset_injective ind (congrArg Subtype.val e)
+  exact branches_not_countable injective.countable
+
+variable {P : Type}
+
+theorem value_domain_countable_range (J : Nat → NameTree P) (A : P → Prop) :
+    Countable (valueDomain A (Set.range J)) := by
+  have eq : valueDomain A (Set.range J) = Set.range (fun n => value A (J n)) := by
+    ext z
+    constructor
+    · rintro ⟨t, ⟨n, rfl⟩, e⟩
+      exact ⟨n, e⟩
+    · rintro ⟨n, e⟩
+      exact ⟨J n, ⟨n, rfl⟩, e⟩
+  rw [eq]
+  exact Set.countable_range _
+
+variable [Preorder P]
+
+theorem roster_inductive_without_ambient_power [Encodable P] (p : P)
+    (L : Nat → PresentedName P) {A : P → Prop} (ha : ForcingFilter A) :
+    let M := valueDomain A (Set.range (outputReflectedRoster L))
+    ∃ x ∈ M, InductiveObject x ∧ x.powerset ∉ M := by
+  let M := valueDomain A (Set.range (outputReflectedRoster L))
+  have tr : TransitiveDomain M := domain_transitive (output_reflected_children p L) A
+  obtain ⟨b, hb⟩ := ha.1
+  obtain ⟨_, _, collectors⟩ := output_reflected_local_names p L
+  let x := value A (indexedCollector b)
+  have ind : InductiveObject x := by
+    change InductiveObject (value A (indexedCollector b))
+    rw [indexedCollector_value hb]
+    exact collectOrd_inductive hb
+  exact ⟨x, ⟨indexedCollector b, collectors b, rfl⟩, ind,
+    ambient_power_outside_countable_domain (value_domain_countable_range _ A) tr ind⟩
+
+/-!
+### 16.117  A power witness bounds the stages of all its subsets
+
+**Theorem.** Fix the acceptance predicate and an input x. If x has an internal power witness, there
+is a single successor round in which every admitted
+subset of x already has a name.
+
+**Proof.** Take a name for the witness. It occurs in some
+round k and is retained in round k plus one. That
+successor range is closed under children. If z is an
+admitted subset of x, internal containment holds by
+transitivity, and z belongs to the witness by its
+defining test. Reading this membership produces an
+accepted child of the chosen name with value z. That
+child lies in the same successor range for every z.
+
+This argument bounds the round independently of the
+particular subset. Merely having a round for each
+subset does not provide such a uniform bound.
+-/
+
+theorem roster_power_witness_bounds_subsets [Encodable P] (p : P)
+    (L : Nat → PresentedName P) (A : P → Prop) (x : ZFSet.{0}) :
+    let M := valueDomain A (Set.range (outputReflectedRoster L))
+    (∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z x) →
+    ∃ k, ∀ z ∈ M, z ⊆ x → z ∈ valueDomain A (outputRoundRange L (k + 1)) := by
+  let M := valueDomain A (Set.range (outputReflectedRoster L))
+  have tr : TransitiveDomain M := domain_transitive (output_reflected_children p L) A
+  change (∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z x) → _
+  rintro ⟨u, ⟨t, ht, same⟩, reading⟩
+  obtain ⟨k, hk⟩ := (mem_output_reflected_roster L).mp ht
+  have closed : ClosedNames (outputRoundRange L (k + 1)) :=
+    (reflected_roster_locally_closed p (outputRosterSeeds (outputReflectedRound L k))).1
+  have later := output_round_mono L (Nat.le_succ k) hk
+  refine ⟨k, ?_⟩
+  intro z hz sub
+  have hit : z ∈ u := (reading z hz).mpr ((contained_iff tr hz).mpr sub)
+  rw [← same] at hit
+  obtain ⟨j, _, eq⟩ := (value_mem A t z).mp hit
+  exact ⟨childAt t j, closed t later j, eq⟩
+
+/-!
+### 16.118  A separate diagonal subset for each round
+
+For an inductive x and a sequence of values s, select
+the finite ordinal at n when it is absent from s at n.
+This produces a subset of x in the ambient set theory.
+
+**Lemma.** At the finite ordinal n, membership in this
+diagonal set is the negation of the corresponding test
+for s at n. The ordinal belongs to x by inductivity.
+If separation uses an index k with the same ordinal,
+injectivity makes k equal to n. Conversely the index n
+supplies a separation witness whenever its test fails.
+
+**Corollary.** The diagonal set differs from every value
+in the sequence. Equal sets would make the membership
+test at that index equivalent to its own negation.
+-/
+
+def diagonalSubset (x : ZFSet.{0}) (s : Nat → ZFSet.{0}) : ZFSet.{0} :=
+  ZFSet.sep (fun y => ∃ n, finiteOrd n = y ∧ y ∉ s n) x
+
+theorem diagonal_subset_of (x : ZFSet.{0}) (s : Nat → ZFSet.{0}) :
+    diagonalSubset x s ⊆ x :=
+  ZFSet.sep_subset
+
+theorem diagonal_subset_test {x : ZFSet.{0}} (ind : InductiveObject x)
+    (s : Nat → ZFSet.{0}) (n : Nat) :
+    finiteOrd n ∈ diagonalSubset x s ↔ finiteOrd n ∉ s n := by
+  rw [diagonalSubset, ZFSet.mem_sep]
+  constructor
+  · rintro ⟨_, k, e, missed⟩
+    exact finiteOrd_injective e ▸ missed
+  · intro missed
+    exact ⟨contains_ordinals ind n, n, rfl, missed⟩
+
+theorem diagonal_subset_fresh {x : ZFSet.{0}} (ind : InductiveObject x)
+    (s : Nat → ZFSet.{0}) (n : Nat) :
+    diagonalSubset x s ≠ s n := by
+  intro eq
+  have test := diagonal_subset_test ind s n
+  rw [eq] at test
+  have missed : finiteOrd n ∉ s n := fun h => (test.mp h) h
+  exact missed (test.mpr missed)
+
+/-!
+### 16.119  Exercise. Turn recurring new subsets into an obstruction
+
+**Problem.** Take an inductive input x. Assume that for each successor round, the diagonal
+subset formed from that round's sequence of evaluated names
+belongs to the final domain. Prove that x has no internal
+power witness.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** Use the round forced by a proposed
+witness. A diagonal at an unrelated round need not help.
+
+**Strategy.** Apply Section 16.117 to choose one round for
+every admitted subset. Use Section 16.118 at that same
+round and inspect the index assigned to its diagonal.
+
+**Solution.** If a witness existed, all admitted subsets
+of x would have names at some fixed successor round.
+Its diagonal is a subset of x and is admitted by
+hypothesis, so that round assigns it a name. The value
+of this name is one entry in the round's evaluated
+sequence. The diagonal differs from that entry at the
+finite ordinal with the same index, a contradiction.
+
+Admission of these diagonals is an extra condition.
+The preceding fragment supplies separation for internal
+parameters. A round's external enumeration need not
+be an internal parameter, so those separation results
+do not by themselves establish the condition.
+-/
+
+theorem no_roster_power_witness_of_round_diagonals [Encodable P] (p : P)
+    (L : Nat → PresentedName P) (A : P → Prop) {x : ZFSet.{0}} (ind : InductiveObject x)
+    (admission : ∀ k,
+      diagonalSubset x (fun n => value A (outputReflectedRound L (k + 1) n).val) ∈
+        valueDomain A (Set.range (outputReflectedRoster L))) :
+    let M := valueDomain A (Set.range (outputReflectedRoster L))
+    ¬ ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z x := by
+  change ¬ ∃ u ∈ valueDomain A (Set.range (outputReflectedRoster L)),
+    ∀ z ∈ valueDomain A (Set.range (outputReflectedRoster L)),
+      z ∈ u ↔ containedIn (valueDomain A (Set.range (outputReflectedRoster L))) z x
+  intro witness
+  obtain ⟨k, bound⟩ := roster_power_witness_bounds_subsets p L A x witness
+  let s : Nat → ZFSet.{0} := fun n => value A (outputReflectedRound L (k + 1) n).val
+  obtain ⟨t, ⟨j, rfl⟩, eq⟩ := bound _ (admission k) (diagonal_subset_of x s)
+  exact diagonal_subset_fresh ind s j eq.symm
+
+/-!
+### 16.120  A greatest input cannot have an internal power witness
+
+**Lemma.** Suppose x is admitted in M and every admitted
+object is a subset of x. Then x has no internal power
+witness.
+
+**Proof.** A proposed witness u is admitted, so u is a
+subset of x. The object x passes its own internal subset
+test because each of its admitted elements belongs to
+x. The witness must therefore contain x. Inclusion of
+u in x implies that x belongs to itself, a contradiction.
+
+This obstruction requires neither the transitivity of M
+nor that every ambient subset of x be admitted.
+-/
+
+theorem no_power_at_greatest_input {M : Domain} {x : ZFSet.{0}}
+    (hx : x ∈ M) (greatest : ∀ y ∈ M, y ⊆ x) :
+    ¬ ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z x := by
+  rintro ⟨u, hu, reading⟩
+  have reflexive : containedIn M x x := fun _ _ h => h
+  have hit : x ∈ u := (reading x hx).mpr reflexive
+  exact ZFSet.mem_irrefl x (ZFSet.subset_def.mp (greatest u hu) hit)
+
+/-!
+### 16.121  For comparable objects, the successor is the power witness
+
+Let x be transitive as a set, and suppose every object y
+under consideration is comparable to x by membership
+or equality. Its successor is the set formed by
+inserting x into itself. The elements of this successor
+are exactly the objects equal to x or belonging to x.
+
+**Lemma.** For such a y, membership in the successor
+is equivalent to y being a subset of x. An element
+of x is included in x by transitivity, and x is
+included in itself. Conversely, if y is included in
+x, the comparison x belonging to y would imply
+x belonging to itself. The remaining comparisons
+give membership in the successor.
+
+**Theorem.** In a transitive domain M containing x,
+assuming the comparability just described for every
+admitted y, the internal power witness at x exists
+exactly when the successor is admitted.
+
+**Proof.** For admitted objects the internal subset
+test agrees with ordinary inclusion. The lemma thus
+gives the correct test for the successor. Conversely,
+if an admitted witness u has the internal membership
+test, every member of u is admitted by transitivity.
+Every member of the successor is also admitted because
+it is x or belongs to x. Apply the tests to these
+admitted objects to obtain both inclusions and hence
+equality of u with the successor.
+-/
+
+theorem subset_iff_mem_successor_of_comparable {x y : ZFSet.{0}}
+    (transitive : ∀ z ∈ x, z ⊆ x) (comparable : y = x ∨ y ∈ x ∨ x ∈ y) :
+    y ⊆ x ↔ y ∈ insert x x := by
+  rw [ZFSet.mem_insert_iff]
+  constructor
+  · intro sub
+    rcases comparable with e | lower | upper
+    · exact Or.inl e
+    · exact Or.inr lower
+    · exact (ZFSet.mem_irrefl x (ZFSet.subset_def.mp sub upper)).elim
+  · rintro (rfl | lower)
+    · exact ZFSet.subset_def.mpr fun _ h => h
+    · exact transitive y lower
+
+theorem internal_power_iff_admitted_successor {M : Domain} (tr : TransitiveDomain M)
+    {x : ZFSet.{0}} (hx : x ∈ M) (transitive : ∀ z ∈ x, z ⊆ x)
+    (comparable : ∀ y ∈ M, y = x ∨ y ∈ x ∨ x ∈ y) :
+    (∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z x) ↔ insert x x ∈ M := by
+  have test (z : ZFSet.{0}) (hz : z ∈ M) :
+      z ∈ insert x x ↔ containedIn M z x :=
+    (subset_iff_mem_successor_of_comparable transitive (comparable z hz)).symm.trans
+      (contained_iff tr hz).symm
+  constructor
+  · rintro ⟨u, hu, reading⟩
+    have e : u = insert x x := by
+      apply ZFSet.ext
+      intro z
+      constructor
+      · intro hz
+        have inside := tr u hu z hz
+        exact (test z inside).mpr ((reading z inside).mp hz)
+      · intro hz
+        have inside : z ∈ M := by
+          rcases ZFSet.mem_insert_iff.mp hz with rfl | lower
+          · exact hx
+          · exact tr x hx z lower
+        exact (reading z inside).mpr ((test z inside).mp hz)
+    exact e ▸ hu
+  · intro h
+    exact ⟨_, h, test⟩
+
+/-!
+### 16.122  The finite successors above the first infinite ordinal
+
+Read the collector from Section 10.50 with a single
+always accepted label. Its value, written ω, contains
+exactly the finite ordinals and is inductive.
+
+Starting from an object w with these members, iterate
+the successor operation n times. A result at stage n
+contains every finite ordinal and the results at
+stages strictly below n. There are no other members.
+
+**Proof.** At stage zero the membership statement for
+w gives precisely the finite ordinals. At a successor
+stage the insertion membership rule adds just the
+previous result. The indices less than n plus one
+are the indices less than n together with n.
+-/
+
+noncomputable def collectedOmega : ZFSet.{0} :=
+  value (fun _ : Unit => True) (collectOrd ())
+
+theorem mem_collected_omega (z : ZFSet.{0}) :
+    z ∈ collectedOmega ↔ z ∈ finitePart :=
+  collectOrd_mem (B := fun _ : Unit => True) (b := ()) trivial z
+
+theorem collected_omega_inductive : InductiveObject collectedOmega :=
+  collectOrd_inductive (B := fun _ : Unit => True) (b := ()) trivial
+
+def ordinalSuccessorStage (w : ZFSet.{0}) : Nat → ZFSet.{0}
+  | 0 => w
+  | n + 1 => insert (ordinalSuccessorStage w n) (ordinalSuccessorStage w n)
+
+theorem mem_ordinal_successor_stage {w : ZFSet.{0}}
+    (read : ∀ z, z ∈ w ↔ z ∈ finitePart) (n : Nat) (z : ZFSet.{0}) :
+    z ∈ ordinalSuccessorStage w n ↔
+      z ∈ finitePart ∨ ∃ j < n, ordinalSuccessorStage w j = z := by
+  induction n with
+  | zero =>
+    rw [ordinalSuccessorStage, read]
+    exact ⟨Or.inl, fun h => h.elim id fun ⟨j, hj, _⟩ => (Nat.not_lt_zero j hj).elim⟩
+  | succ n ih =>
+    rw [ordinalSuccessorStage, ZFSet.mem_insert_iff, ih]
+    constructor
+    · rintro (rfl | h | ⟨j, hj, e⟩)
+      · exact Or.inr ⟨n, Nat.lt_succ_self n, rfl⟩
+      · exact Or.inl h
+      · exact Or.inr ⟨j, Nat.lt_succ_of_lt hj, e⟩
+    · rintro (h | ⟨j, hj, e⟩)
+      · exact Or.inr (Or.inl h)
+      · rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hj) with lt | rfl
+        · exact Or.inr (Or.inr ⟨j, lt, e⟩)
+        · exact Or.inl e.symm
+
+/-!
+### 16.123  The domain remains countable, transitive and comparable
+
+**Definition.** Form a domain from the finite ordinals
+and all finite successor stages over w. From now on assume
+the members of w are exactly the finite ordinals.
+
+**Proof of transitivity.** Members of finite ordinals are
+finite ordinals. Members of a successor stage are finite
+ordinals or earlier stages by Section 16.122. Both
+kinds belong to the domain. Moreover each object of
+the domain is itself a transitive set. For finite
+ordinals this follows by combining two strict index
+inequalities. At a successor stage, the elements of
+a finite member are finite. The elements of an earlier
+stage are finite or have still smaller stage indices.
+
+**Proof of comparability.** For two finite ordinals,
+compare their natural indices. A finite ordinal always
+belongs to any of the successor stages. For two
+successor stages compare their indices and apply the
+membership rule again.
+
+**Proof of countability.** The domain is a union of
+two ranges indexed by the natural numbers.
+-/
+
+def ordinalSuccessorDomain (w : ZFSet.{0}) : Domain :=
+  finitePart ∪ Set.range (ordinalSuccessorStage w)
+
+theorem ordinal_successor_domain_transitive {w : ZFSet.{0}}
+    (read : ∀ z, z ∈ w ↔ z ∈ finitePart) :
+    TransitiveDomain (ordinalSuccessorDomain w) := by
+  intro x hx z hz
+  rcases hx with finite | ⟨n, rfl⟩
+  · exact Or.inl (finitePart_transitive x finite z hz)
+  · rcases (mem_ordinal_successor_stage read n z).mp hz with finite | ⟨j, _, e⟩
+    · exact Or.inl finite
+    · exact Or.inr ⟨j, e⟩
+
+theorem ordinal_successor_elements_transitive {w : ZFSet.{0}}
+    (read : ∀ z, z ∈ w ↔ z ∈ finitePart) :
+    ∀ x ∈ ordinalSuccessorDomain w, ∀ y ∈ x, y ⊆ x := by
+  intro x hx y hy
+  apply ZFSet.subset_def.mpr
+  intro z hz
+  rcases hx with ⟨n, rfl⟩ | ⟨n, rfl⟩
+  · obtain ⟨j, hj, rfl⟩ := (finiteOrd_mem y n).mp hy
+    obtain ⟨k, hk, e⟩ := (finiteOrd_mem z j).mp hz
+    exact (finiteOrd_mem z n).mpr ⟨k, lt_trans hk hj, e⟩
+  · apply (mem_ordinal_successor_stage read n z).mpr
+    rcases (mem_ordinal_successor_stage read n y).mp hy with finite | ⟨j, hj, rfl⟩
+    · exact Or.inl (finitePart_transitive y finite z hz)
+    · rcases (mem_ordinal_successor_stage read j z).mp hz with finite | ⟨k, hk, e⟩
+      · exact Or.inl finite
+      · exact Or.inr ⟨k, lt_trans hk hj, e⟩
+
+theorem ordinal_successor_domain_comparable {w : ZFSet.{0}}
+    (read : ∀ z, z ∈ w ↔ z ∈ finitePart) :
+    ∀ x ∈ ordinalSuccessorDomain w, ∀ y ∈ ordinalSuccessorDomain w,
+      y = x ∨ y ∈ x ∨ x ∈ y := by
+  intro x hx y hy
+  rcases hx with ⟨m, rfl⟩ | ⟨m, rfl⟩ <;> rcases hy with ⟨n, rfl⟩ | ⟨n, rfl⟩
+  · rcases Nat.lt_trichotomy n m with low | rfl | high
+    · exact Or.inr (Or.inl ((finiteOrd_order n m).mpr low))
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inr ((finiteOrd_order m n).mpr high))
+  · exact Or.inr (Or.inr ((mem_ordinal_successor_stage read n _).mpr (Or.inl ⟨m, rfl⟩)))
+  · exact Or.inr (Or.inl ((mem_ordinal_successor_stage read m _).mpr (Or.inl ⟨n, rfl⟩)))
+  · rcases Nat.lt_trichotomy n m with low | rfl | high
+    · exact Or.inr (Or.inl ((mem_ordinal_successor_stage read m _).mpr
+        (Or.inr ⟨n, low, rfl⟩)))
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inr ((mem_ordinal_successor_stage read n _).mpr
+        (Or.inr ⟨m, high, rfl⟩)))
+
+theorem ordinal_successor_domain_countable (w : ZFSet.{0}) :
+    Countable (ordinalSuccessorDomain w) :=
+  (Set.countable_range finiteOrd).union (Set.countable_range (ordinalSuccessorStage w))
+
+/-!
+### 16.124  Power and Infinity on one countable domain
+
+**Lemma.** Every admitted object has its successor in
+the domain of Section 16.123. If the object is finite,
+use the next finite ordinal. If it is a stage above w,
+use the next stage there.
+
+**Theorem.** With w taken to be the collector's value,
+the domain satisfies both the power sentence and
+the infinity sentence, at any assignment.
+
+**Proof.** Transitivity of each object and comparability
+let us apply Section 16.121 at each admitted x.
+Its successor supplies the witness. The domain also
+contains the inductive object w as its zero-th
+successor stage. Transitivity of the domain identifies
+the semantic infinity test with admission of such an
+object. The formula readings therefore give both
+sentences.
+-/
+
+theorem ordinal_successor_domain_closed (w : ZFSet.{0}) :
+    ∀ x ∈ ordinalSuccessorDomain w, insert x x ∈ ordinalSuccessorDomain w := by
+  intro x hx
+  rcases hx with ⟨n, rfl⟩ | ⟨n, rfl⟩
+  · exact Or.inl ⟨n + 1, rfl⟩
+  · exact Or.inr ⟨n + 1, rfl⟩
+
+theorem ordinal_successor_domain_powers {w : ZFSet.{0}}
+    (read : ∀ z, z ∈ w ↔ z ∈ finitePart) :
+    PowersInside (ordinalSuccessorDomain w) := by
+  intro x hx
+  exact (internal_power_iff_admitted_successor (ordinal_successor_domain_transitive read) hx
+    (ordinal_successor_elements_transitive read x hx)
+    (ordinal_successor_domain_comparable read x hx)).mpr (ordinal_successor_domain_closed w x hx)
+
+theorem ordinal_domain_reads_power_and_infinity (a : Nat → ZFSet.{0}) :
+    let M := ordinalSuccessorDomain collectedOmega
+    evaluateFormula M powerF a ∧ evaluateFormula M infinityF a := by
+  let M := ordinalSuccessorDomain collectedOmega
+  have tr : TransitiveDomain M := ordinal_successor_domain_transitive mem_collected_omega
+  have inside : collectedOmega ∈ M := Or.inr ⟨0, rfl⟩
+  exact ⟨(power_read M a).mpr (ordinal_successor_domain_powers mem_collected_omega),
+    (infinity_iff tr a).mpr ⟨collectedOmega, inside, collected_omega_inductive⟩⟩
+
+/-!
+### 16.125  Exercise. Stop at the same inductive input
+
+**Problem.** Keep only the finite ordinals and the
+collector value ω. Show that this countable transitive
+domain still satisfies Infinity but fails Power at ω.
+Compare its answer with the domain of Section 16.124.
+
+**Difficulty.** ★★★★
+
+**Conceptual hint.** The collector contains every finite
+ordinal, and stopping at it does not remove any of its
+elements.
+
+**Strategy.** Prove that every admitted object is a
+subset of the collector and apply Section 16.120.
+Use inclusion in the preceding domain for countability.
+
+**Solution.** The only newly admitted object over the
+finite ordinals is ω itself. Each member of a finite
+ordinal is finite, and the members of ω are exactly
+the finite ordinals. This proves transitivity. The
+stopped domain is a subdomain of the countable
+successor domain. Its inductive object ω still gives
+Infinity. If y is finite, all members of y are finite
+ordinals and hence belong to ω. For y equal to ω,
+inclusion is reflexive. There is therefore no internal
+power witness at ω. The larger domain admits the
+successor of ω, which provides the witness there.
+-/
+
+theorem stopped_ordinal_domain_reads (a : Nat → ZFSet.{0}) :
+    let M : Domain := insert collectedOmega finitePart
+    Countable M ∧ TransitiveDomain M ∧ evaluateFormula M infinityF a ∧
+      (¬ evaluateFormula M powerF a) ∧ PowersInside (ordinalSuccessorDomain collectedOmega) := by
+  let M : Domain := insert collectedOmega finitePart
+  have included : M ⊆ ordinalSuccessorDomain collectedOmega := by
+    intro x hx
+    rcases Set.mem_insert_iff.mp hx with rfl | finite
+    · exact Or.inr ⟨0, rfl⟩
+    · exact Or.inl finite
+  have small : Countable M :=
+    Set.Countable.mono included (ordinal_successor_domain_countable collectedOmega)
+  have tr : TransitiveDomain M := by
+    intro x hx z hz
+    rcases Set.mem_insert_iff.mp hx with rfl | finite
+    · exact Set.mem_insert_of_mem _ ((mem_collected_omega z).mp hz)
+    · exact Set.mem_insert_of_mem _ (finitePart_transitive x finite z hz)
+  have omega : collectedOmega ∈ M := Set.mem_insert_iff.mpr (Or.inl rfl)
+  have greatest : ∀ x ∈ M, x ⊆ collectedOmega := by
+    intro x hx
+    rcases Set.mem_insert_iff.mp hx with rfl | finite
+    · exact ZFSet.subset_def.mpr fun _ h => h
+    · exact ZFSet.subset_def.mpr fun z hz =>
+        (mem_collected_omega z).mpr (finitePart_transitive x finite z hz)
+  refine ⟨small, tr, (infinity_iff tr a).mpr ⟨collectedOmega, omega, collected_omega_inductive⟩,
+    ?_, ordinal_successor_domain_powers mem_collected_omega⟩
+  intro eval
+  exact no_power_at_greatest_input omega greatest ((power_read M a).mp eval collectedOmega omega)
+
+/-!
+### 16.126  The two sentences do not give Pairing
+
+**Proposition.** The countable successor domain fails
+the internal pairing property. Thus the positive
+example for Power and Infinity need not satisfy the
+larger fragment of Section 16.102.
+
+**Proof.** The finite ordinal 1 is admitted. Pairing
+it with itself asks for an object whose only admitted
+member is 1. Such a witness would contain 1, but every
+object of the domain is transitive as a set. It would
+therefore contain the finite ordinal 0, which belongs
+to 1. The finite ordinal 0 is also admitted and differs
+from 1. The defining pairing test disallows it.
+-/
+
+theorem ordinal_successor_domain_no_pairs {w : ZFSet.{0}}
+    (read : ∀ z, z ∈ w ↔ z ∈ finitePart) :
+    ¬ PairsInside (ordinalSuccessorDomain w) := by
+  intro pair
+  have one : finiteOrd 1 ∈ ordinalSuccessorDomain w := Or.inl ⟨1, rfl⟩
+  have zero : finiteOrd 0 ∈ ordinalSuccessorDomain w := Or.inl ⟨0, rfl⟩
+  obtain ⟨u, hu, test⟩ := pair _ one _ one
+  have hit : finiteOrd 1 ∈ u := (test _ one).mpr (Or.inl rfl)
+  have earlier : finiteOrd 0 ∈ u :=
+    ZFSet.subset_def.mp (ordinal_successor_elements_transitive read u hu _ hit)
+      ((finiteOrd_order 0 1).mpr (by decide))
+  have eq : finiteOrd 0 = finiteOrd 1 := ((test _ zero).mp earlier).elim id id
+  exact (by decide : (0 : Nat) ≠ 1) (finiteOrd_injective eq)
+
+/-!
+### 16.127  The same successor fails in the combined forcing roster
+
+The successor of ω works in the ordinal domain because
+that domain contains only comparable objects. The actual
+combined roster has more values. We now show that the
+same successor does not give the right power test there.
+
+**Theorem.** For any filter on the combined roster,
+there is an admitted inductive input x given by an
+indexed collector at an accepted label. An admitted
+subset of x is missing from its successor. In
+particular that successor fails the internal power
+test at x.
+
+**Proof.** The collector has a child for the finite
+ordinal 1. Close that child under pairing with itself
+and evaluate the resulting name at the accepted label.
+Its value is the singleton of 1. The singleton is a
+subset of x because 1 belongs to the collector.
+It cannot be a finite ordinal. A finite ordinal
+containing 1 would also contain 0, which the singleton
+does not. Nor is the singleton equal to x, since x
+contains 0. The collector contains only finite
+ordinals, so the singleton neither belongs to it nor
+equals it. Insertion therefore leaves the singleton
+outside the successor. The internal subset test
+nevertheless accepts it by transitivity.
+
+This excludes the ordinal successor as a candidate.
+A different internal power witness for the combined
+domain is still a separate question.
+-/
+
+theorem combined_roster_successor_misses_subset {P : Type} [Preorder P] [Encodable P]
+    (p : P) (L : Nat → PresentedName P) {A : P → Prop} (ha : ForcingFilter A) :
+    let M := valueDomain A (Set.range (outputReflectedRoster L))
+    ∃ x ∈ M, InductiveObject x ∧
+      (∃ z ∈ M, z ⊆ x ∧ z ∉ insert x x) ∧
+      ¬ (∀ z ∈ M, z ∈ insert x x ↔ containedIn M z x) := by
+  let T := Set.range (outputReflectedRoster L)
+  let M := valueDomain A T
+  have closed : ClosedNames T := output_reflected_children p L
+  have tr : TransitiveDomain M := domain_transitive closed A
+  obtain ⟨b, hb⟩ := ha.1
+  obtain ⟨pairs, _, collectors⟩ := output_reflected_local_names p L
+  let x := value A (indexedCollector b)
+  let s : ZFSet.{0} := {finiteOrd 1}
+  have collector : indexedCollector b ∈ T := collectors b
+  have hx : x ∈ M := ⟨indexedCollector b, collector, rfl⟩
+  have ind : InductiveObject x := by
+    change InductiveObject (value A (indexedCollector b))
+    rw [indexedCollector_value hb]
+    exact collectOrd_inductive hb
+  have read (z : ZFSet.{0}) : z ∈ x ↔ z ∈ finitePart := by
+    change z ∈ value A (indexedCollector b) ↔ z ∈ finitePart
+    rw [indexedCollector_value hb, collectOrd_mem hb]
+  let t := indexedOrdinal b 1
+  have child : t ∈ T := closed _ collector (show slots (indexedCollector b) from (1 : Nat))
+  have hs : s ∈ M := by
+    refine ⟨pairTree b t t, pairs b t child t child, ?_⟩
+    rw [pair_value hb, ZFSet.pair_eq_singleton]
+    change ({value A (indexedOrdinal b 1)} : ZFSet.{0}) = {finiteOrd 1}
+    rw [indexedOrdinal_value hb]
+  have sub : s ⊆ x := ZFSet.subset_def.mpr fun z hz => by
+    change z ∈ ({finiteOrd 1} : ZFSet.{0}) at hz
+    rw [ZFSet.mem_singleton.mp hz]
+    exact contains_ordinals ind 1
+  have zero_absent : finiteOrd 0 ∉ s := fun hit =>
+    (by decide : (0 : Nat) ≠ 1) (finiteOrd_injective (ZFSet.mem_singleton.mp hit))
+  have wrong : s ∉ insert x x := by
+    intro hit
+    rcases ZFSet.mem_insert_iff.mp hit with e | old
+    · exact zero_absent (e.symm ▸ contains_ordinals ind 0)
+    · obtain ⟨n, e⟩ := (read s).mp old
+      have one : finiteOrd 1 ∈ s := ZFSet.mem_singleton.mpr rfl
+      rw [← e] at one
+      have earlier := lt_trans (by decide : 0 < 1) ((finiteOrd_order 1 n).mp one)
+      have zero : finiteOrd 0 ∈ finiteOrd n := (finiteOrd_order 0 n).mpr earlier
+      exact zero_absent (e ▸ zero)
+  refine ⟨x, hx, ind, ⟨s, hs, sub, wrong⟩, ?_⟩
+  intro reading
+  exact wrong ((reading s hs).mpr ((contained_iff tr hs).mpr sub))
+
+variable {P : Type} [Preorder P] [Encodable P]
+
+/-!
+### 16.128  A stored power name for a selected round
+
+The combined roster includes a power name computed
+from a list surrounding any selected outer round.
+We need both the name's admission and the inclusion
+of that round in its list.
+
+**Lemma.** For each outer round r, there is a list J
+whose range contains the round and is included in
+the final roster. For every input in round r and
+every label b, the power name computed from J with
+that input and label belongs to the final roster.
+
+**Proof.** Start with the output seeds of round r,
+and then the ambient roster seeds of that list.
+For each index j of round r, the first seed
+insertion retains its entry through a left request.
+A second left request retains the same entry in J.
+In the first reflected subround over the output
+seeds, the initial roster extension retains every
+entry of J and builds the specified power name for
+each such entry. The next outer round contains
+that subround. The final roster therefore contains
+the entries and their power names.
+-/
+
+theorem output_round_admits_earlier_power (p : P)
+    (L : Nat → PresentedName P) (r : Nat) :
+    ∃ J : Nat → NameTree P,
+      outputRoundRange L r ⊆ Set.range J ∧
+      Set.range J ⊆ Set.range (outputReflectedRoster L) ∧
+      ∀ b t, t ∈ outputRoundRange L r →
+        powerTree J b t ∈ Set.range (outputReflectedRoster L) := by
+  let R := outputReflectedRound L r
+  let seed := outputRosterSeeds R
+  let requests := ambientRosterSeeds seed
+  let J := fun j => (requests j).val
+  have intoJ : outputRoundRange L r ⊆ Set.range J := by
+    rintro u ⟨j, rfl⟩
+    let a : OutputRosterRequest := .inl j
+    let b : AmbientRosterRequest P := .inl (Encodable.encode a)
+    exact ⟨Encodable.encode b, by
+      simp only [J, requests, b, ambientRosterSeeds, Encodable.encodek,
+        ambientRosterOutput, seed, a, outputRosterSeeds, outputRosterEntry, R]⟩
+  have lift : Set.range (localRoster (initialRosterSeeds requests)) ⊆
+      Set.range (outputReflectedRoster L) := by
+    intro u hu
+    have retained : u ∈ Set.range (reflectedRoster seed) :=
+      (mem_reflected_roster seed).mpr ⟨1, hu⟩
+    exact (mem_output_reflected_roster L).mpr ⟨r + 1, retained⟩
+  obtain ⟨retain, _, _, _, powers, _, _, _⟩ := initial_roster_extension p requests
+  exact ⟨J, intoJ, fun _ hu => lift (retain hu), fun b t ht => lift (powers b t (intoJ ht))⟩
+
+/-!
+### 16.129  A uniform round bound is sufficient
+
+**Theorem.** Work in a filter with uniform truth for the
+combined roster. Fix a name t from that roster. If all
+admitted subsets of its value have names in a single
+successor round, then the value of t has an internal
+power witness.
+
+**Proof.** The input name occurs in some round. Increase
+the proposed bound to a round containing both the
+input name and the earlier subset names. Use Section
+16.128 there, with an accepted label from the filter.
+Each admitted subset z has a representative in the
+chosen round and hence an entry in J. The intersection
+of its value z with the input value is z itself. The
+coverage criterion of Section 16.105 therefore gives
+exactly the internal subset test for this power name.
+The roster admits the name, so its value is an
+internal witness.
+-/
+
+theorem roster_power_witness_of_round_bound (p : P)
+    (L : Nat → PresentedName P) {A : P → Prop} (ha : ForcingFilter A)
+    (good : UniformTruth (Set.range (outputReflectedRoster L)) A)
+    {t : NameTree P} (ht : t ∈ Set.range (outputReflectedRoster L)) :
+    let M := valueDomain A (Set.range (outputReflectedRoster L))
+    (∃ k, ∀ z ∈ M, z ⊆ value A t → z ∈ valueDomain A (outputRoundRange L (k + 1))) →
+    ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z (value A t) := by
+  let M := valueDomain A (Set.range (outputReflectedRoster L))
+  change (∃ k, ∀ z ∈ M, z ⊆ value A t →
+    z ∈ valueDomain A (outputRoundRange L (k + 1))) → _
+  rintro ⟨k, coverage⟩
+  obtain ⟨j, hj⟩ := (mem_output_reflected_roster L).mp ht
+  let r := max j (k + 1)
+  have input : t ∈ outputRoundRange L r := output_round_mono L (le_max_left _ _) hj
+  obtain ⟨J, keeps, sub, stores⟩ := output_round_admits_earlier_power p L r
+  obtain ⟨b, hb⟩ := ha.1
+  have closed := output_reflected_children p L
+  refine ⟨_, ⟨powerTree J b t, stores b t input, rfl⟩, ?_⟩
+  apply (earlier_power_criterion J sub ha good closed ht hb).mpr
+  intro z hz contained
+  obtain ⟨s, hs, same⟩ := coverage z hz contained
+  obtain ⟨i, e⟩ := keeps (output_round_mono L (le_max_right _ _) hs)
+  refine ⟨i, ?_⟩
+  have entry := (congrArg (value A) e).trans same
+  rw [entry]
+  apply ZFSet.ext
+  intro y
+  rw [ZFSet.mem_inter]
+  exact ⟨And.right, fun hy => ⟨ZFSet.subset_def.mp contained hy, hy⟩⟩
+
+/-!
+### 16.130  Exercise. Read failure one round at a time
+
+**Problem.** In the setting of Section 16.129, prove
+that a power witness exists if and only if a single
+successor round covers all admitted subsets of the
+input. Express failure using a new admitted subset
+for each proposed bound.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** Use the children of a proposed
+witness to obtain a bound, rather than trying to
+enumerate all smaller subsets externally.
+
+**Strategy.** Combine Sections 16.117 and 16.129.
+Negate the bound one round at a time.
+
+**Solution.** A witness has a name in some outer
+round. Its children are retained in a suitable
+successor round, and each admitted subset is
+the value of one of those children. Conversely
+Section 16.129 turns a uniform bound into a
+witness. If a witness is absent and some round
+has no missed admitted subset, that round is a
+uniform bound, a contradiction. If every round
+misses some admitted subset, applying this to
+the bound of a proposed witness is a
+contradiction. The missed subset is allowed to
+depend on the round.
+-/
+
+theorem roster_power_at_iff_round_bound (p : P)
+    (L : Nat → PresentedName P) {A : P → Prop} (ha : ForcingFilter A)
+    (good : UniformTruth (Set.range (outputReflectedRoster L)) A)
+    {t : NameTree P} (ht : t ∈ Set.range (outputReflectedRoster L)) :
+    let M := valueDomain A (Set.range (outputReflectedRoster L))
+    (∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z (value A t)) ↔
+    ∃ k, ∀ z ∈ M, z ⊆ value A t → z ∈ valueDomain A (outputRoundRange L (k + 1)) :=
+  ⟨roster_power_witness_bounds_subsets p L A (value A t),
+    roster_power_witness_of_round_bound p L ha good ht⟩
+
+theorem roster_no_power_at_iff_round_gaps (p : P)
+    (L : Nat → PresentedName P) {A : P → Prop} (ha : ForcingFilter A)
+    (good : UniformTruth (Set.range (outputReflectedRoster L)) A)
+    {t : NameTree P} (ht : t ∈ Set.range (outputReflectedRoster L)) :
+    let M := valueDomain A (Set.range (outputReflectedRoster L))
+    (¬ ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z (value A t)) ↔
+    ∀ k, ∃ z ∈ M, z ⊆ value A t ∧ z ∉ valueDomain A (outputRoundRange L (k + 1)) := by
+  let M := valueDomain A (Set.range (outputReflectedRoster L))
+  change (¬ ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z (value A t)) ↔ _
+  have equivalent :
+      (∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z (value A t)) ↔
+      ∃ k, ∀ z ∈ M, z ⊆ value A t → z ∈ valueDomain A (outputRoundRange L (k + 1)) :=
+    roster_power_at_iff_round_bound p L ha good ht
+  rw [equivalent]
+  constructor
+  · intro noBound k
+    by_contra noGap
+    apply noBound
+    refine ⟨k, ?_⟩
+    intro z hz sub
+    by_contra missed
+    exact noGap ⟨z, hz, sub, missed⟩
+  · rintro gaps ⟨k, bound⟩
+    obtain ⟨z, hz, sub, missed⟩ := gaps k
+    exact missed (bound z hz sub)
+
+/-!
+### 16.131  A criterion for forcing the power sentence
+
+**Theorem.** A condition forces the power sentence in
+the combined roster precisely when, in every eligible
+filter that accepts the condition, each admitted input
+has a successor round covering its admitted subsets.
+The round may depend on the filter and the input.
+
+**Proof.** The uniform truth criterion translates
+forcing at the condition into truth in the indicated
+filters. The formula reading for Power says that
+each admitted input must have a witness. Present
+each input by one of its names and apply Section
+16.130 in the relevant direction. These translations
+introduce no common bound across all inputs or across
+all filters.
+
+The criterion identifies the remaining issue as a
+uniform bound for the subsets of a specified input
+inside a specified filter. Earlier rounds are already
+available, and the name construction is ready if
+such a bound can be proved.
+-/
+
+theorem forces_power_iff_roster_round_bounds (p : P)
+    (L : Nat → PresentedName P) {v : Nat → NameTree P}
+    (hv : OnDomain (Set.range (outputReflectedRoster L)) v) :
+    let T := Set.range (outputReflectedRoster L)
+    forcesFormula T powerF v p ↔
+      ∀ A, RelativeGeneric A (AtomicTests T) → UniformTruth T A → A p →
+        ∀ t ∈ T, ∃ k, ∀ z ∈ valueDomain A T, z ⊆ value A t →
+          z ∈ valueDomain A (outputRoundRange L (k + 1)) := by
+  let T := Set.range (outputReflectedRoster L)
+  have supply : UniformSupply T :=
+    uniform_supply (outputReflectedRoster L) 0 (output_reflected_children p L)
+  change forcesFormula T powerF v p ↔ _
+  rw [uniform_semantics supply hv powerF p]
+  constructor
+  · intro trueAt A gen good hp t ht
+    have powers := (power_read (valueDomain A T) (value A ∘ v)).mp (trueAt A gen good hp)
+    exact (roster_power_at_iff_round_bound p L gen.1 good ht).mp
+      (powers (value A t) ⟨t, ht, rfl⟩)
+  · intro bounds A gen good hp
+    apply (power_read (valueDomain A T) (value A ∘ v)).mpr
+    rintro _ ⟨t, ht, rfl⟩
+    exact (roster_power_at_iff_round_bound p L gen.1 good ht).mpr (bounds A gen good hp t ht)
+
+variable {P : Type} [Preorder P] [Encodable P]
+
+/-!
+### 16.132  Approximate the relative powerset by admitted values
+
+The uniform bound in Section 16.130 is a condition
+for obtaining one internal witness. Even without that
+bound we can obtain a sequence of admitted approximations.
+Each approximation contains only subsets of the input.
+Every admitted subset occurs in the approximations at
+arbitrarily large indices.
+
+**Theorem.** Fix a filter with uniform truth for the
+combined roster and an admitted name t. There is a
+sequence S of admitted values satisfying the two
+coverage properties just described for the value of t.
+
+**Proof.** At index n, take a round at least as large
+as both the input's round and the successor round of
+index n. Section 16.128 supplies an admitted power
+name using a list that retains the chosen round.
+Section 16.104 reads each member of its value as
+an intersection with the input value. Such an
+intersection is always a subset. Any subset already
+named at the successor round of index n occurs in
+this value, since intersecting that subset with the
+input leaves the subset unchanged.
+
+Choose one such admitted value at each index. Given
+an admitted subset and a lower bound N on the index,
+choose a round in which that subset has a name, and
+take n at least as large as both that round and N.
+The approximation at n then contains the subset.
+-/
+
+theorem roster_power_approximations (p : P)
+    (L : Nat → PresentedName P) {A : P → Prop} (ha : ForcingFilter A)
+    (good : UniformTruth (Set.range (outputReflectedRoster L)) A)
+    {t : NameTree P} (ht : t ∈ Set.range (outputReflectedRoster L)) :
+    let M := valueDomain A (Set.range (outputReflectedRoster L))
+    ∃ S : Nat → ZFSet.{0}, (∀ n, S n ∈ M) ∧
+      (∀ n z, z ∈ S n → z ⊆ value A t) ∧
+      ∀ z ∈ M, z ⊆ value A t → ∀ N, ∃ n ≥ N, z ∈ S n := by
+  let T := Set.range (outputReflectedRoster L)
+  let M := valueDomain A T
+  have closed : ClosedNames T := output_reflected_children p L
+  obtain ⟨j, hj⟩ := (mem_output_reflected_roster L).mp ht
+  obtain ⟨b, hb⟩ := ha.1
+  have available (n : Nat) : ∃ u ∈ M, (∀ z ∈ u, z ⊆ value A t) ∧
+      ∀ z ∈ valueDomain A (outputRoundRange L (n + 1)), z ⊆ value A t → z ∈ u := by
+    let r := max j (n + 1)
+    have input : t ∈ outputRoundRange L r := output_round_mono L (le_max_left _ _) hj
+    obtain ⟨J, keeps, sub, stores⟩ := output_round_admits_earlier_power p L r
+    refine ⟨_, ⟨powerTree J b t, stores b t input, rfl⟩, ?_, ?_⟩
+    · intro z hz
+      obtain ⟨i, e⟩ := (earlier_power_membership J sub ha good closed ht hb z).mp hz
+      rw [← e]
+      exact ZFSet.subset_def.mpr fun _ h => (ZFSet.mem_inter.mp h).1
+    · intro z hz hsub
+      obtain ⟨s, hs, reads⟩ := hz
+      obtain ⟨i, e⟩ := keeps (output_round_mono L (le_max_right _ _) hs)
+      apply (earlier_power_membership J sub ha good closed ht hb z).mpr
+      refine ⟨i, ?_⟩
+      rw [(congrArg (value A) e).trans reads]
+      apply ZFSet.ext
+      intro y
+      rw [ZFSet.mem_inter]
+      exact ⟨And.right, fun hy => ⟨ZFSet.subset_def.mp hsub hy, hy⟩⟩
+  let S : Nat → ZFSet.{0} := fun n => Classical.choose (available n)
+  have spec (n : Nat) : S n ∈ M ∧ (∀ z ∈ S n, z ⊆ value A t) ∧
+      ∀ z ∈ valueDomain A (outputRoundRange L (n + 1)), z ⊆ value A t → z ∈ S n :=
+    Classical.choose_spec (available n)
+  refine ⟨S, fun n => (spec n).1, fun n => (spec n).2.1, ?_⟩
+  rintro z ⟨s, hs, reads⟩ hsub N
+  obtain ⟨k, hk⟩ := (mem_output_reflected_roster L).mp hs
+  let n := max k N
+  have stage : s ∈ outputRoundRange L (n + 1) :=
+    output_round_mono L (le_trans (le_max_left k N) (Nat.le_succ n)) hk
+  exact ⟨n, le_max_right k N, (spec n).2.2 z ⟨s, stage, reads⟩ hsub⟩
+
+/-!
+### 16.133  Recover the exact relative powerset outside the domain
+
+**Lemma.** Let M be transitive and let S be a sequence
+of admitted objects. Assume each member of each S n
+is a subset of x, and every admitted subset of x
+belongs to some S n. The ambient union of the range
+of S is the relative powerset of x over M.
+
+**Proof.** An element of one S n belongs to M by
+transitivity and is a subset of x by hypothesis.
+Conversely an admitted subset of x belongs to an
+S n by coverage and hence belongs to the ambient
+union. The two directions are exactly the membership
+rule from Section 16.111.
+
+This identity concerns a set formed in the surrounding
+set theory. It leaves open whether the range used to
+form that union is itself admitted.
+-/
+
+theorem relative_power_eq_sUnion_of_cover {M : Domain} (tr : TransitiveDomain M)
+    (x : ZFSet.{0}) (S : Nat → ZFSet.{0}) (inside : ∀ n, S n ∈ M)
+    (sound : ∀ n z, z ∈ S n → z ⊆ x)
+    (cover : ∀ z ∈ M, z ⊆ x → ∃ n, z ∈ S n) :
+    relativePower M x = ZFSet.sUnion (ZFSet.range S) := by
+  apply ZFSet.ext
+  intro z
+  rw [mem_relative_power, ZFSet.mem_sUnion]
+  constructor
+  · rintro ⟨hz, sub⟩
+    obtain ⟨n, hit⟩ := cover z hz sub
+    exact ⟨S n, ZFSet.mem_range.mpr ⟨n, rfl⟩, hit⟩
+  · rintro ⟨y, hy, hz⟩
+    obtain ⟨n, rfl⟩ := ZFSet.mem_range.mp hy
+    exact ⟨tr (S n) (inside n) z hz, sound n z hz⟩
+
+/-!
+### 16.134  An admitted collection is sufficient
+
+**Lemma.** In a transitive domain, an admitted internal
+union witness for an admitted family agrees with the
+ambient union.
+
+**Proof.** Every member of the internal witness is
+admitted, so its test gives an admitted family member
+and ordinary union membership. Conversely, if z is
+in the ambient union, the corresponding family member
+is admitted by transitivity, and its member z is
+admitted as well. The internal test now puts z in
+the witness. Extensionality gives equality.
+
+**Theorem.** In a transitive domain with internal
+unions, an admitted collection of approximations as
+in Section 16.133 suffices for an internal power
+witness at x.
+
+**Proof.** Apply internal unions to the range of S.
+The preceding lemma identifies the resulting admitted
+object with the ambient union of that range. The
+approximation identity then identifies it with the
+relative powerset. Section 16.112 supplies the exact
+internal subset test.
+-/
+
+theorem internal_union_eq_sUnion {M : Domain} (tr : TransitiveDomain M)
+    {f u : ZFSet.{0}} (hf : f ∈ M) (hu : u ∈ M)
+    (read : ∀ z ∈ M, z ∈ u ↔ ∃ y ∈ M, y ∈ f ∧ z ∈ y) :
+    u = ZFSet.sUnion f := by
+  apply ZFSet.ext
+  intro z
+  rw [ZFSet.mem_sUnion]
+  constructor
+  · intro hz
+    obtain ⟨y, _, hy, hit⟩ := (read z (tr u hu z hz)).mp hz
+    exact ⟨y, hy, hit⟩
+  · rintro ⟨y, hy, hit⟩
+    have admitted := tr f hf y hy
+    exact (read z (tr y admitted z hit)).mpr ⟨y, admitted, hy, hit⟩
+
+theorem power_witness_of_approximation_collection {M : Domain}
+    (tr : TransitiveDomain M) (unions : UnionsInside M) (x : ZFSet.{0})
+    (S : Nat → ZFSet.{0}) (family : ZFSet.range S ∈ M)
+    (sound : ∀ n z, z ∈ S n → z ⊆ x)
+    (cover : ∀ z ∈ M, z ⊆ x → ∃ n, z ∈ S n) :
+    ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z x := by
+  have inside (n : Nat) : S n ∈ M :=
+    tr _ family _ (ZFSet.mem_range.mpr ⟨n, rfl⟩)
+  obtain ⟨u, hu, reading⟩ := unions (ZFSet.range S) family
+  have e := (internal_union_eq_sUnion tr family hu reading).trans
+    (relative_power_eq_sUnion_of_cover tr x S inside sound cover).symm
+  exact ⟨u, hu, (power_witness_eq_relative tr hu).mpr e⟩
+
+/-!
+### 16.135  Exercise. Missing a subset and missing a collection
+
+**Problem.** Suppose a transitive domain with internal
+unions admits an approximation sequence member by
+member. Assume the coverage of Section 16.132 at a
+fixed input x, but assume x has no internal power
+witness. Show that the range of the sequence is
+absent from the domain. Show also that for any
+admitted approximation u all of whose elements are
+subsets of x, arbitrarily late members of the
+sequence contain a subset missed by u.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** Distinguish the admission of each
+member of a proposed family from admission of the
+family as one object.
+
+**Strategy.** Apply Section 16.134 to a hypothetical
+admitted range. For the second part, test u as a
+power witness, then apply coverage to a missed subset.
+
+**Solution.** Admission of the range would permit an
+internal union, and Section 16.134 would then provide
+a witness, contrary to the hypothesis. For the
+second assertion, if u contained every admitted
+subset of x, its membership test would be the
+internal subset test. Indeed, each member is a
+subset, and containment is ordinary inclusion for
+admitted candidates. There is consequently an
+admitted subset absent from u. The coverage
+assumption puts that same subset in some sequence
+member beyond any selected index.
+-/
+
+theorem no_admitted_range_of_approximations_without_power {M : Domain}
+    (tr : TransitiveDomain M) (unions : UnionsInside M) (x : ZFSet.{0})
+    (S : Nat → ZFSet.{0})
+    (sound : ∀ n z, z ∈ S n → z ⊆ x)
+    (cover : ∀ z ∈ M, z ⊆ x → ∃ n, z ∈ S n)
+    (noPower : ¬ ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z x) :
+    ZFSet.range S ∉ M :=
+  fun range_admitted => noPower
+    (power_witness_of_approximation_collection tr unions x S range_admitted sound cover)
+
+theorem arbitrarily_late_approximation_escapes {M : Domain} (tr : TransitiveDomain M)
+    {x u : ZFSet.{0}} (hu : u ∈ M) (sound : ∀ z ∈ u, z ⊆ x)
+    (S : Nat → ZFSet.{0})
+    (cover : ∀ z ∈ M, z ⊆ x → ∀ N, ∃ n ≥ N, z ∈ S n)
+    (noPower : ¬ ∃ w ∈ M, ∀ z ∈ M, z ∈ w ↔ containedIn M z x) :
+    ∀ N, ∃ n ≥ N, ∃ z ∈ S n, z ∉ u := by
+  have missed : ∃ z ∈ M, z ⊆ x ∧ z ∉ u := by
+    by_contra noGap
+    apply noPower
+    refine ⟨u, hu, ?_⟩
+    intro z hz
+    rw [contained_iff tr hz]
+    refine ⟨sound z, ?_⟩
+    intro subset
+    by_contra absent
+    exact noGap ⟨z, hz, subset, absent⟩
+  obtain ⟨z, hz, subset, absent⟩ := missed
+  intro N
+  obtain ⟨n, later, hit⟩ := cover z hz subset N
+  exact ⟨n, later, z, hit, absent⟩
+
 end MathBooks.Forcing
 
 /-!
@@ -25692,7 +27034,7 @@ end MathBooks.Forcing
 
 **Zorn’s lemma.** Section 12.8, Section 12.9.
 
-### G. Worked solutions, 1.8 to 10.23
+### G. Worked solutions, 1.8 to 10.23a
 
 Solution 1.8 · ★★★ · When do cylinders intersect?
 
@@ -25810,9 +27152,9 @@ Solution 10.21 · ★★★★ · Keep the two witnesses separate
 
 Solution 10.23 · ★★ · When the inner gate closes
 
-### H. Worked solutions, 10.23a to 13.18
-
 Solution 10.23a · ★★ · Is upward closure enough?
+
+### H. Worked solutions, 10.23d to 13.22
 
 Solution 10.23d · ★★ · A failed union equation
 
@@ -25928,11 +27270,11 @@ Solution 13.14 · ★★★ · The filter has already been chosen
 
 Solution 13.18 · ★★ · Recover one bit
 
-### I. Worked solutions, 13.20 to 16.106
-
 Solution 13.20 · ★★★★ · Counting distinct bounds
 
 Solution 13.22 · ★★★★ · Finding enough atoms
+
+### I. Worked solutions, 13.23 to 16.135
 
 Solution 13.23 · ★★★★ · A filter meeting every dense set
 
@@ -26045,4 +27387,14 @@ Solution 16.96 · ★★★★★ · Read the search over an earlier list
 Solution 16.103 · ★★★★ · Read the fragment in one domain
 
 Solution 16.106 · ★★★★ · Naming the elements can miss a subset
+
+Solution 16.114 · ★★★★ · Every subset is present, yet the witness is missing
+
+Solution 16.119 · ★★★★★ · Turn recurring new subsets into an obstruction
+
+Solution 16.125 · ★★★★ · Stop at the same inductive input
+
+Solution 16.130 · ★★★★★ · Read failure one round at a time
+
+Solution 16.135 · ★★★★★ · Missing a subset and missing a collection
 -/

@@ -1,6 +1,6 @@
 # F9 · The uniform round bound for Power
 
-Sections 16.128–16.131 give a necessary and sufficient condition for the internal power witness at a fixed admitted input. They then transfer it to forcing of the power sentence. The [Lean draft](BoundedRelativePower.lean) contains five declarations, including the two parts of a five-star exercise with separate hints and a worked solution. The [inventory](bounded-relative-power.tsv) records 13 obligations. The pinned standalone compilation and axiom replay passed.
+Sections 16.128–16.131 give a necessary and sufficient condition for the internal power witness at a fixed admitted input. They then transfer it to forcing of the power sentence. The [Lean draft](../../../../../../MathBooks/Forcing.lean) contains five declarations, including the two parts of a five-star exercise with separate hints and a worked solution. The [inventory](../obligations.tsv) records 13 obligations. The pinned standalone compilation and axiom replay passed.
 
 | Sections | Learning goal | Earlier results |
 | --- | --- | --- |
@@ -25,10 +25,10 @@ The first two declarations reuse the exact reviewed membership criterion from Se
 ```sh
 lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic Mathlib.Data.Set.Finite.Lemmas Mathlib.Data.Set.Countable
 lake build MathBooks.Forcing
-lake env lean library/05-graduate/foundations/F9/draft/chapters/BoundedRelativePower.lean
+lake env lean library/05-graduate/foundations/F9/draft/proofs/Audit.lean
 ```
 
-Replay one fully qualified Lean axiom query per declaration. Before starting that check, collect the existing format review and inductive-audit results. Independent review, print pages for this draft block, and parity of its listings remain pending.
+Replay one fully qualified Lean axiom query per declaration. Before starting that check, collect the existing format review and inductive-audit results. The [format preview](https://github.com/AItoBit/math-books/actions/runs/53268211941) verified print pages and listing parity. Independent review remains pending.
 
 ## Author review of Sections 16.120–16.131
 
@@ -42,11 +42,11 @@ These are author checks on the manuscript source. The validation run and indepen
 | Proof quality | Both directions of the stage criterion are explicit. The forward proof follows children of the witness. The reverse proof identifies each named subset as an intersection. |
 | Exercises | Sections 16.125 and 16.130 ask the reader to vary the domain or proposed round. Each supplies a conceptual hint and a separate strategy. |
 | Solutions | Rechecked the obstruction by testing the input at its own witness. Rechecked the negative stage criterion by taking the proposed bound itself as the index of the missing subset. |
-| Lean 4 | Source and ledger names were compared mechanically. Pinned elaboration and the dependency audit for these new sections are pending. |
+| Lean 4 | Source and ledger names were compared mechanically. Pinned elaboration and the dependency audit passed in the replay linked below. |
 | Counterexamples and boundary cases | The stopped domain retains Infinity. The successor domain fails Pairing. The singleton of the ordinal 1 supplies an admitted subset outside the ordinal successor in the actual combined roster. |
 | Editorial quality | The text distinguishes an ambient powerset, a relative witness, and the ordinal successor, and states separately which object each example excludes. |
-| Visual quality | Source diagrams show the two domains and the directions of the round criterion. Review of the rendered code, diagrams, tables, links, and print pages is pending. |
+| Visual quality | Source diagrams show the two domains and the directions of the round criterion. The author reviewed the rendered print pages and the edition check compared their listings. Independent visual review remains open. |
 | Bibliography | The arguments use the book's previously established set and roster results. The cross-references were checked against the source section numbers. The final bibliography audit remains pending. |
 | Final publication audit | The draft is still missing verification and layout for these sections. The exact unresolved mathematical obligation is the existence or failure of the uniform round bound at the inductive collector. No release score has been assigned to the unfinished blocks. |
 
-The [pinned combined proof replay](https://github.com/AItoBit/math-books/actions/runs/53261717440) compiled all 5 declarations for 13 inventoried obligations in this block against the reviewed manuscript through Section 16.110. Its [workflow at the audited revision](https://github.com/AItoBit/math-books/blob/30ae271fe3fba2350db595407403a24720c42ece/.github/workflows/f9-followup-check.yml) records the source digest and axiom allowlist. Typesetting and rendered listing parity for this block remain pending.
+The [pinned combined proof replay](https://github.com/AItoBit/math-books/actions/runs/53261717440) compiled all 5 declarations for 13 inventoried obligations in this block against the reviewed manuscript through Section 16.110. Its [workflow at the audited revision](https://github.com/AItoBit/math-books/blob/30ae271fe3fba2350db595407403a24720c42ece/.github/workflows/f9-followup-check.yml) records the source digest and axiom allowlist. The [format preview](https://github.com/AItoBit/math-books/actions/runs/53268211941) passed typesetting and rendered listing parity for this block.

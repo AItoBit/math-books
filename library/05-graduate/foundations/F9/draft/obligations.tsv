@@ -1395,3 +1395,106 @@ section	kind	statement	declarations
 16.110	theorem	The actual ambient power set of a finite admitted value is admitted in the combined roster.	output_reflected_finite_power
 16.110	proof	Admit every subset individually, then admit the finite collection of those subsets.	output_reflected_finite_power
 16.110	corollary	The resulting witness has the exact internal power test for that finite input.	output_reflected_finite_power
+16.111	definition	Separate admitted subsets from the ambient powerset.	relativePower
+16.111	lemma	Membership is admission and ordinary inclusion.	mem_relative_power
+16.111	proof	Apply the membership laws for separation and powerset, then reorder the tests.	mem_relative_power
+16.112	theorem	An admitted witness satisfies the internal power test if and only if it is the relative powerset.	power_witness_eq_relative
+16.112	proof	Move each member into the domain and compare the internal and ambient subset tests by transitivity.	power_witness_eq_relative
+16.112	corollary	The power property is closure under the relative powerset.	powers_inside_iff_relative_admitted
+16.112	proof	Replace a witness by the relative powerset, or use the admitted relative powerset as a witness.	powers_inside_iff_relative_admitted
+16.113	theorem	An inclusion of domains induces an inclusion of relative powersets.	relative_power_mono
+16.113	proof	Transfer domain admission while retaining inclusion in the input.	relative_power_mono
+16.113	theorem	Equality holds exactly when every larger-domain subset of the input is admitted by the smaller domain.	relative_power_eq_iff
+16.113	proof	Read equality at a larger-domain subset, and conversely use membership equivalence and extensionality.	relative_power_eq_iff
+16.114	exercise	Use the subsets of a transitive set as a transitive domain failing the power property.	transitive_subset_domain_without_power
+16.114	solution	The transitivity of the root admits every member of every admitted subset.	transitive_subset_domain_without_power
+16.114	solution	The root belongs to its relative powerset and cannot belong to itself, so this powerset is outside the domain.	transitive_subset_domain_without_power
+16.114	example	Even the empty root gives a domain failing the power property.	empty_subset_domain_without_power
+16.115	definition	Select the finite ordinals whose indices carry the true bit.	branchSubset
+16.115	lemma	Every encoded branch is a subset of the input.	branch_subset_of
+16.115	lemma	Membership of a finite ordinal recovers its bit for an inductive input.	branch_subset_bit
+16.115	proof	Use the inductive input and the injectivity of the finite ordinals for the two directions.	branch_subset_bit
+16.115	corollary	The branch encoding is injective.	branch_subset_injective
+16.115	proof	Membership tests at each finite ordinal determine equality of the Boolean sequences.	branch_subset_injective
+16.116	theorem	The ambient powerset of an inductive object is absent from a countable transitive domain.	ambient_power_outside_countable_domain
+16.116	proof	Admission would yield an injection of branches into the countable domain through the members of the powerset.	ambient_power_outside_countable_domain
+16.116	lemma	The values read from a natural-number roster form a countable domain.	value_domain_countable_range
+16.116	proof	Identify the value domain with the range of its evaluation sequence.	value_domain_countable_range
+16.116	corollary	An accepted indexed collector gives an admitted inductive object with no admitted ambient powerset.	roster_inductive_without_ambient_power
+16.116	proof	Use the local collector closure and transfer its computed inductive value.	roster_inductive_without_ambient_power
+16.117	theorem	A power witness implies a single successor round covering all admitted subsets of the input.	roster_power_witness_bounds_subsets
+16.117	proof	Put a witness name into a child-closed successor round, then read each subset at one of its children.	roster_power_witness_bounds_subsets
+16.118	definition	Select each finite ordinal absent from the corresponding enumerated value.	diagonalSubset
+16.118	lemma	The diagonal set is a subset of the selected input.	diagonal_subset_of
+16.118	lemma	Membership at a finite ordinal negates membership at the corresponding index.	diagonal_subset_test
+16.118	proof	Identify the ordinal index in one direction and give the matching index in the other.	diagonal_subset_test
+16.118	corollary	The diagonal set differs from every value of the sequence.	diagonal_subset_fresh
+16.118	proof	Equality makes membership at an index equivalent to its own negation.	diagonal_subset_fresh
+16.119	exercise	Derive an obstruction from admission of a diagonal subset for each successor round.	no_roster_power_witness_of_round_diagonals
+16.119	solution	Take the uniform successor bound from a proposed witness and refute coverage of the diagonal at its assigned index.	no_roster_power_witness_of_round_diagonals
+16.120	lemma	An admitted greatest object under inclusion has no internal power witness.	no_power_at_greatest_input
+16.120	proof	The greatest object passes its own internal subset test, so any witness would put it in itself.	no_power_at_greatest_input
+16.121	lemma	For a transitive input and a comparable object, containment is membership in the successor.	subset_iff_mem_successor_of_comparable
+16.121	proof	Exclude reverse membership by irreflexivity, and use transitivity for the forward member case.	subset_iff_mem_successor_of_comparable
+16.121	theorem	At a comparable transitive input, an internal power witness exists exactly when the successor is admitted.	internal_power_iff_admitted_successor
+16.121	proof	The successor has the right membership test on admitted objects.	internal_power_iff_admitted_successor
+16.121	proof	Transitivity admits each member of either candidate, so the two tests give equality.	internal_power_iff_admitted_successor
+16.122	definition	Read the ordinal collector at the always accepted unit label.	collectedOmega
+16.122	calculation	The collector contains exactly the finite ordinals.	mem_collected_omega
+16.122	lemma	The collector value is inductive.	collected_omega_inductive
+16.122	definition	Iterate set successor starting at the first infinite ordinal.	ordinalSuccessorStage
+16.122	lemma	Stage n contains the finite ordinals and the results of stages below n.	mem_ordinal_successor_stage
+16.122	proof	At a successor step insert the current stage and split the strict index bound.	mem_ordinal_successor_stage
+16.123	definition	Form the domain of finite ordinals and all finite successor stages over the collector.	ordinalSuccessorDomain
+16.123	lemma	The domain is transitive.	ordinal_successor_domain_transitive
+16.123	proof	Members are finite ordinals or earlier stages, and both are admitted.	ordinal_successor_domain_transitive
+16.123	lemma	Each admitted object is transitive as a set.	ordinal_successor_elements_transitive
+16.123	proof	Combine the two strict index comparisons, separating finite members from members in the tail.	ordinal_successor_elements_transitive
+16.123	lemma	Every pair of admitted objects is comparable by membership or equality.	ordinal_successor_domain_comparable
+16.123	proof	Compare finite indices and stage indices, and use that every finite ordinal belongs to each tail stage.	ordinal_successor_domain_comparable
+16.123	lemma	The domain is countable.	ordinal_successor_domain_countable
+16.123	proof	Take a union of two natural-number ranges.	ordinal_successor_domain_countable
+16.124	lemma	The domain is closed under ordinal successor.	ordinal_successor_domain_closed
+16.124	proof	Advance the index of the finite ordinal or of the tail stage.	ordinal_successor_domain_closed
+16.124	theorem	The ordinal successor domain has an internal power witness at every admitted input.	ordinal_successor_domain_powers
+16.124	proof	Apply the characterization of the successor using transitivity, comparability and closure.	ordinal_successor_domain_powers
+16.124	corollary	With the collector as starting object, the domain satisfies both Power and Infinity at every assignment.	ordinal_domain_reads_power_and_infinity
+16.124	proof	Read the two sentences using power closure and the admitted inductive starting object.	ordinal_domain_reads_power_and_infinity
+16.125	exercise	Compare the domain stopped at the collector with the unbounded successor domain at the same inductive input.	stopped_ordinal_domain_reads
+16.125	solution	The stopped domain is transitive and countable and contains the inductive collector.	stopped_ordinal_domain_reads
+16.125	solution	Every admitted object is a subset of the collector, so the stopped domain has no power witness there.	stopped_ordinal_domain_reads
+16.125	solution	The unbounded domain admits the successor of the collector and satisfies the power sentence.	stopped_ordinal_domain_reads
+16.126	proposition	The ordinal successor domain fails Pairing.	ordinal_successor_domain_no_pairs
+16.126	proof	A pair of 1 with itself would contain 1 and, by object transitivity, 0, contradicting its internal membership test.	ordinal_successor_domain_no_pairs
+16.127	theorem	In every filter the combined roster admits an inductive collector input and an admitted subset missed by its successor.	combined_roster_successor_misses_subset
+16.127	proof	Use the collector child representing 1 and the guarded pair name evaluating to its singleton.	combined_roster_successor_misses_subset
+16.127	proof	The singleton of 1 is a subset of the collector but fails both equality with the collector and membership in it.	combined_roster_successor_misses_subset
+16.127	corollary	The successor of the collector fails the internal power test in the combined roster.	combined_roster_successor_misses_subset
+16.127	proof	Apply the internal subset characterization to the admitted singleton and use its absence from the successor.	combined_roster_successor_misses_subset
+16.128	lemma	Every outer round is retained in an earlier list with admitted power names for each of its inputs.	output_round_admits_earlier_power
+16.128	proof	Retain the round through the two left requests that form the intermediate list.	output_round_admits_earlier_power
+16.128	proof	Use the initial roster extension and embed its first reflected subround into the following outer round.	output_round_admits_earlier_power
+16.129	theorem	Uniform coverage of the admitted subsets in one successor round yields an internal power witness.	roster_power_witness_of_round_bound
+16.129	proof	Increase the round to contain the input and the given covering round, then choose an accepted label.	roster_power_witness_of_round_bound
+16.129	proof	Intersections with the named subsets reproduce those subsets, so the exact earlier-power criterion gives the witness.	roster_power_witness_of_round_bound
+16.130	exercise	Prove the equivalence between a power witness and a uniform successor round bound.	roster_power_at_iff_round_bound
+16.130	solution	Use the child-reading bound from a witness and the stored power name in the reverse direction.	roster_power_at_iff_round_bound
+16.130	exercise	Express failure of the power test using a missing admitted subset for each successor round.	roster_no_power_at_iff_round_gaps
+16.130	solution	If a round has no missing subset it is a bound, and if all rounds miss a subset there can be no bound.	roster_no_power_at_iff_round_gaps
+16.131	theorem	Forcing Power is equivalent to the local round-bound criterion in every eligible accepting filter.	forces_power_iff_roster_round_bounds
+16.131	proof	Apply the uniform semantics and the formula reading in both directions, presenting each input by its admitted name.	forces_power_iff_roster_round_bounds
+16.131	quantifiers	The round varies with the input and filter because its existence is inside both universal quantifiers.	forces_power_iff_roster_round_bounds
+16.132	theorem	There is a sequence of admitted approximations containing only subsets of the input and covering each admitted subset arbitrarily late.	roster_power_approximations
+16.132	proof	At index n retain the input and the successor round, then read the admitted earlier power name as the collection of intersections.	roster_power_approximations
+16.132	proof	A named subset is unchanged by intersection with the input, so it belongs to the approximation for the selected round.	roster_power_approximations
+16.132	proof	For an arbitrary lower index, advance beyond both it and the round of the subset's name.	roster_power_approximations
+16.133	lemma	The ambient union of the approximation range equals the relative powerset.	relative_power_eq_sUnion_of_cover
+16.133	proof	Transitivity and soundness turn union membership into relative membership, and coverage gives the reverse direction.	relative_power_eq_sUnion_of_cover
+16.134	lemma	For an admitted family, an admitted internal union witness agrees with the ambient union.	internal_union_eq_sUnion
+16.134	proof	Transitivity admits the relevant family member and its member, allowing both directions of the union test.	internal_union_eq_sUnion
+16.134	theorem	Admission of the approximation collection suffices for internal Power under internal Union.	power_witness_of_approximation_collection
+16.134	proof	Identify the admitted internal union with the ambient union and then with the relative powerset.	power_witness_of_approximation_collection
+16.135	exercise	Show that the collection is absent if a witness is absent, even when each approximating value is admitted.	no_admitted_range_of_approximations_without_power
+16.135	solution	Apply the union construction to hypothetical admission of the approximation range.	no_admitted_range_of_approximations_without_power
+16.135	exercise	Find a subset missed by any proposed approximation in arbitrarily late members of the sequence.	arbitrarily_late_approximation_escapes
+16.135	solution	An admitted object lacking no subset would be a witness; apply arbitrarily late coverage to a missed subset.	arbitrarily_late_approximation_escapes

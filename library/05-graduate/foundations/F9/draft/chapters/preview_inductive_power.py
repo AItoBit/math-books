@@ -19,7 +19,7 @@ class PageBudgetError(ValueError):
     """The measured page budget cannot fit the requested sections."""
 
 
-def fit_print_budget(manuscript_text, dedicated_listings):
+def fit_print_budget(manuscript_text, dedicated_listings, legal_paper):
     """Choose additional spreads from measured whitespace in the current PDF."""
     from collections import Counter
     import json
@@ -45,7 +45,8 @@ def fit_print_budget(manuscript_text, dedicated_listings):
     uses = Counter(row["page"] for row in rows)
     geometry = {}
     with pymupdf.open(edition / "Forcing.pdf") as pdf:
-        text_height = pdf[0].rect.height - 65 - 54
+        # Keep the measured A4 section heights as a conservative estimate on wider paper.
+        text_height = (14 * 72 if legal_paper else pdf[0].rect.height) - 65 - 54
         for i, row in enumerate(rows):
             page = row["page"]
             if row["number"] in occupied:
@@ -126,6 +127,9 @@ def fit_print_budget(manuscript_text, dedicated_listings):
     sizes = ([52] if len(ordered) > 600 else [51]) * 11
     breaks = [ordered[sum(sizes[:i])] for i in range(1, len(sizes) + 1)]
     source = replace_once(source, old_breaks, "    breaks = {" + ", ".join(repr(x) for x in breaks) + "}")
+    if legal_paper:
+        source = replace_once(source, "paperwidth=210mm,paperheight=297mm",
+                              "paperwidth=8.5in,paperheight=14in")
     generator.write_text(source, encoding="utf-8")
     print(f"Recovered {len(picks)} pages at a measured peak of {score}pt; "
           f"pairs={pairs}; facing spreads={spreads}", flush=True)
@@ -203,16 +207,18 @@ def main():
     ledger = DRAFT / "obligations.tsv"
     source = manuscript.read_text(encoding="utf-8")
     current = ledger.read_text(encoding="utf-8")
+    full_listings = ("16.116", "16.121", "16.123", "16.127", "16.130", "16.132", "16.134")
     plans = (
-        (BLOCKS, ("16.116", "16.121", "16.123", "16.127", "16.130", "16.132", "16.134")),
-        (BLOCKS[:3], ("16.116", "16.121", "16.123", "16.127", "16.130")),
-        (BLOCKS[:1], ("16.116",)),
+        (BLOCKS, full_listings, False),
+        (BLOCKS, full_listings, True),
+        (BLOCKS[:3], ("16.116", "16.121", "16.123", "16.127", "16.130"), True),
+        (BLOCKS[:1], ("16.116",), True),
     )
-    for blocks, listings in plans:
+    for blocks, listings, legal_paper in plans:
         final_section = f"16.{blocks[-1][-1]}"
         proposed, proposed_ledger = assemble(source, current, blocks)
         try:
-            fit_print_budget(proposed, listings)
+            fit_print_budget(proposed, listings, legal_paper)
         except PageBudgetError as issue:
             print(f"Continuation through {final_section} did not fit the measured print budget: {issue}", flush=True)
             if len(blocks) == 1:
@@ -221,7 +227,8 @@ def main():
             break
     manuscript.write_text(proposed, encoding="utf-8")
     ledger.write_text(proposed_ledger, encoding="utf-8")
-    print(f"Prepared the power continuation through Section {final_section}.", flush=True)
+    paper = "US Legal" if legal_paper else "A4"
+    print(f"Prepared the power continuation through Section {final_section} on {paper}.", flush=True)
 
 
 if __name__ == "__main__":

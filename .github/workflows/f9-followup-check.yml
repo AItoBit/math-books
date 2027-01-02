@@ -188,6 +188,10 @@ jobs:
           with pymupdf.open(book / "Forcing.pdf") as pdf:
               if len(pdf) != 510:
                   raise SystemExit("Rendered PDF has the wrong number of pages")
+              size = (pdf[0].rect.width, pdf[0].rect.height)
+              print(f"Reviewed print stock: {size[0]:.1f} by {size[1]:.1f} pt")
+              if any(abs(page.rect.width - size[0]) > 0.1 or abs(page.rect.height - size[1]) > 0.1 for page in pdf):
+                  raise SystemExit("Mixed page sizes in the Forcing print edition")
               plans = [row for row in audit["sections"] if row["number"] in starts | shared | new]
               if {row["number"] for row in plans} != starts | shared | new:
                   raise SystemExit("Incomplete layout review inventory")

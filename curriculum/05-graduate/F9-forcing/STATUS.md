@@ -2,7 +2,7 @@
 
 ## Baseline and scope
 
-The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.80. The transfer in Section 16.27 is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
+The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.93. The transfer in Section 16.27 is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
 
 ## Original allocation
 
@@ -34,7 +34,7 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 
 The contents grew by one page. Groups of short sections now share a page, with longer proofs continuing on the next page when necessary. The final chapter develops the closure tests in 24 additional sections. The section labels keep the earlier numbering intact.
 
-This draft has 510 rendered pages. Pages 1–13 give the opening guide and contents. Pages 14–500 contain the following numbered sections. The three reading guides occupy pages 501–503. The 100 subject entries occupy pages 504–506 and the 169 worked solution entries occupy pages 507–509. Page 510 gives conventions and sources.
+This draft has 510 rendered pages. Pages 1–13 give the opening guide and contents. Pages 14–500 contain the following numbered sections. The three reading guides occupy pages 501–503. The 100 subject entries occupy pages 504–506 and the 171 worked solution entries occupy pages 507–509. Page 510 gives conventions and sources.
 
 | Chapter | Printed pages | Sections | Exercises |
 | --- | ---: | ---: | ---: |
@@ -42,18 +42,18 @@ This draft has 510 rendered pages. Pages 1–13 give the opening guide and conte
 | 2 | 20–27 | 10 | 3 |
 | 3 | 28–36 | 10 | 2 |
 | 4 | 37–48 | 13 | 3 |
-| 5 | 49–71 | 29 | 6 |
-| 6 | 72–93 | 28 | 5 |
-| 7 | 94–105 | 15 | 4 |
-| 8 | 106–138 | 42 | 13 |
-| 9 | 139–178 | 46 | 14 |
-| 10 | 179–267 | 116 | 38 |
-| 11 | 268–293 | 26 | 8 |
-| 12 | 294–321 | 30 | 12 |
-| 13 | 322–340 | 24 | 9 |
-| 14 | 341–364 | 30 | 11 |
-| 15 | 365–385 | 26 | 9 |
-| 16 | 386–500 | 106 | 30 |
+| 5 | 49–69 | 29 | 6 |
+| 6 | 70–91 | 28 | 5 |
+| 7 | 92–101 | 15 | 4 |
+| 8 | 102–134 | 42 | 13 |
+| 9 | 135–174 | 46 | 14 |
+| 10 | 175–261 | 116 | 38 |
+| 11 | 262–285 | 26 | 8 |
+| 12 | 286–309 | 30 | 12 |
+| 13 | 310–328 | 24 | 9 |
+| 14 | 329–350 | 30 | 11 |
+| 15 | 351–371 | 26 | 9 |
+| 16 | 372–500 | 119 | 32 |
 
 ## Current proof map
 
@@ -172,7 +172,7 @@ This draft has 510 rendered pages. Pages 1–13 give the opening guide and conte
 | 16.31–16.32 | Force the fixed part and both schemes over all names and obtain a reading and a consistency statement in Lean | ambient_fixed, ambient_transfer, ambient_reading, reading_consistency |
 | 16.33–16.34 | Separate the forcing conclusion from having a countable dense list and prove the obstruction to any small roster | branch_atoms, unlisted_forcing, misses_value, no_small_roster |
 
-The 169 exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.23a, 10.23d, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66, 10.69, 10.72, 10.74, 10.77, 10.79, 10.84, 10.86, 10.89, 10.91, 10.93, 10.96, 10.98, 10.101, 10.103, 10.106, 10.110, 11.2, 11.5, 11.10, 11.11, 11.14, 11.19, 11.21, 11.23, 12.2, 12.5, 12.7, 12.10, 12.12, 12.16, 12.18, 12.20, 12.22, 12.24, 12.27, 12.29, 13.3, 13.8, 13.9, 13.12, 13.14, 13.18, 13.20, 13.22, 13.23, 14.3, 14.5, 14.7, 14.10, 14.14, 14.16, 14.20, 14.23, 14.25, 14.28, 14.30, 15.3, 15.6, 15.8, 15.11, 15.14, 15.16, 15.21, 15.23, 15.25, 16.3, 16.5, 16.9, 16.12, 16.15, 16.17, 16.20, 16.22, 16.25, 16.26c, 16.26e, 16.26j, 16.26l, 16.26o, 16.26s, 16.26x, 16.29, 16.33, 16.34, 16.40, 16.42, 16.46, 16.47, 16.50, 16.56, 16.61, 16.62, 16.67, 16.71 and 16.79 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 1308 tasks in the current text. The 1208 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
+The 171 exercises in Sections 1.8, 1.9, 2.2, 2.8, 2.10, 3.5, 3.7, 4.5, 4.9, 4.12, 5.5, 5.8, 5.13, 5.16, 5.23, 5.28, 6.8, 6.9, 6.13, 6.20, 6.28, 7.4, 7.8, 7.14, 7.15, 8.4, 8.8, 8.10, 8.13, 8.15, 8.17, 8.22, 8.26, 8.29, 8.34, 8.36, 8.39, 8.42, 9.3, 9.5, 9.8, 9.11, 9.17, 9.20, 9.24, 9.28, 9.31, 9.34, 9.38, 9.40, 9.44, 9.46, 10.3, 10.9, 10.12, 10.15, 10.21, 10.23, 10.23a, 10.23d, 10.28, 10.31, 10.34, 10.36, 10.38, 10.41, 10.46, 10.48, 10.51, 10.54, 10.57, 10.60, 10.64, 10.66, 10.69, 10.72, 10.74, 10.77, 10.79, 10.84, 10.86, 10.89, 10.91, 10.93, 10.96, 10.98, 10.101, 10.103, 10.106, 10.110, 11.2, 11.5, 11.10, 11.11, 11.14, 11.19, 11.21, 11.23, 12.2, 12.5, 12.7, 12.10, 12.12, 12.16, 12.18, 12.20, 12.22, 12.24, 12.27, 12.29, 13.3, 13.8, 13.9, 13.12, 13.14, 13.18, 13.20, 13.22, 13.23, 14.3, 14.5, 14.7, 14.10, 14.14, 14.16, 14.20, 14.23, 14.25, 14.28, 14.30, 15.3, 15.6, 15.8, 15.11, 15.14, 15.16, 15.21, 15.23, 15.25, 16.3, 16.5, 16.9, 16.12, 16.15, 16.17, 16.20, 16.22, 16.25, 16.26c, 16.26e, 16.26j, 16.26l, 16.26o, 16.26s, 16.26x, 16.29, 16.33, 16.34, 16.40, 16.42, 16.46, 16.47, 16.50, 16.56, 16.61, 16.62, 16.67, 16.71, 16.79, 16.83 and 16.90 have two hints, an English solution and a Lean solution. Section 4.10 finishes the proof for 4.9. The [obligation ledger](../../../library/05-graduate/foundations/F9/draft/obligations.tsv) names 1348 tasks in the current text. The 1232 declarations are a separate count. See [review notes](REVIEW.md) for limitations.
 
 Chapter 5 uses explicit order arguments. Sections 5.1–5.8 only require a preorder. The counterexamples use the natural numbers with both order conventions. The existence result in 5.18 assumes an encoding for target conditions. It gives no enumeration of the power set of the preorder.
 
@@ -273,6 +273,9 @@ The initial roster is held fixed when computing each request. The conclusion pla
 | 16.72–16.74 | Characterize all-formula forcing agreement by dense witness reflection, compare exact cut tables, and test the hypothesis on the gated-domain example | DirectWitnessReflection, DenseWitnessReflection, dense_reflection_iff_forcing_agrees, cut_eq_of_dense_reflection, reflection_fails_for_gated_domain |
 | 16.75–16.77 | Enumerate ambient witnesses and cuts at each round, retain earlier names, and place finitely many relevant parameters in one round | ambientRosterOutput, ambient_request_mem, reflected_round_mono, mem_reflected_roster, reflected_assignment_at |
 | 16.78–16.80 | Derive reflection at the same condition, local closure, and closure under exact quantified cuts on the final range | reflected_roster_direct, reflected_roster_locally_closed, reflected_roster_cut_closed |
+| 16.81–16.85 | Move output positions to the ambient domain and recover the exact value-domain image, deriving Replacement when ambient outputs are admitted | outputPositionInAmbient, selected_ambient_output, ambient_output_image, replacement_of_ambient_outputs |
+| 16.86–16.90 | Add ambient output requests in outer rounds, reflect witnesses at a successor and prove closure under the resulting names and children | outputReflectedRound, output_assignment_at, output_reflected_direct, output_reflected_outputs, output_reflected_children |
+| 16.91–16.93 | Keep exact quantified cuts and force Separation and Replacement on the same roster | output_reflected_replacement, output_reflected_cuts, output_reflected_forces_schemes |
 
 The dependence of an output on the witness domain is distinct from the forcing test for a fixed choice of name. The limit proof uses free-register agreement to change the assignment and quantifier-free invariance to change the domain. Both equalities are needed to identify the exact requested cut.
 

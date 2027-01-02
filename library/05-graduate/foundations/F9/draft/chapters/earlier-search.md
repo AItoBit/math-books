@@ -24,4 +24,13 @@ flowchart LR
 
 ## Checkpoint
 
-The [Lean draft](EarlierSearch.lean) and [obligation ledger](earlier-search.tsv) depend on the manuscript through Section 16.93. Compile against that exact source and replay the per-declaration audit before listing this block as verified. The layout, full repository check, and independent review remain pending. A separate construction is still needed for the relative power set.
+The [Lean draft](EarlierSearch.lean) and [obligation ledger](earlier-search.tsv) depend on the manuscript through Section 16.93. The standalone replay uses the repository toolchain and the following commands. The validation workflow also audits each declaration against the ledger.
+
+```sh
+lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic
+lake build MathBooks.Forcing
+lake env lean library/05-graduate/foundations/F9/draft/chapters/EarlierSearch.lean
+``` The layout, full repository check, and independent review remain pending. A separate construction is still needed for the relative power set.
+
+
+The [pinned per-declaration audit](https://github.com/AItoBit/math-books/actions/runs/53244085076) compiled all 14 declarations against 28 inventoried obligations at 4c51969d5fd1a1cc63631b50f0028bde21763490. The SHA-256 check tied the audit to the reviewed edition through Section 16.93. Only the permitted standard axioms were reported. The cast in the block-coverage proof was made explicit after the first Lean attempt, without changing its statement. Sections 16.94–16.103 await layout and review in all four formats.

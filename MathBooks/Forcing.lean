@@ -24146,6 +24146,572 @@ theorem reflected_roster_cut_closed [Encodable P] (p : P)
   rw [eq]
   exact (mem_reflected_roster L).mpr ⟨n + 1, mem⟩
 
+/-!
+### 16.81  Carry an output position into the ambient domain
+
+A position in Section 10.62 consists of an input slot and a
+condition below its label, together with evidence that the
+relation has a forced output there. Fix nested name domains
+T and U, with T closed under children, and assume that T
+densely reflects witnesses from U. To move a T-position into
+U, keep the input slot and condition. Lift its witness by
+inclusion. Applying Section 16.73 to the assignment with
+both registers overwritten transfers the formula test. The
+ambient construction can now choose its own name at this
+position, even though we used a T-name to prove eligibility.
+
+**Lemma.** For an admitted input and assignment this
+operation preserves the input slot and condition. There is
+no claim about the child chosen by the ambient construction.
+-/
+
+variable {U : Set (NameTree P)}
+
+def outputPositionInAmbient (sub : T ⊆ U)
+    (reflection : DenseWitnessReflection T U) (closed : ClosedNames T)
+    (ht : t ∈ T) (hv : OnDomain T v) (d : OutputSlot T t f v) :
+    OutputSlot U t f v := by
+  have witness : ∃ s ∈ U, forcesFormula U f
+      (assign (assign v 0 (childAt t d.1)) 1 s) d.2.val := by
+    obtain ⟨s, hs, test⟩ := d.2.property.2
+    have on := assign_domain (assign_domain hv 0 (closed t ht d.1)) 1 hs
+    have lifted :=
+      ((dense_reflection_iff_forcing_agrees sub).mp reflection f _ on d.2.val).mp test
+    exact ⟨s, sub hs, lifted⟩
+  exact ⟨d.1, d.2.val, d.2.property.1, witness⟩
+
+theorem output_position_in_ambient_keeps_indices (sub : T ⊆ U)
+    (reflection : DenseWitnessReflection T U) (closed : ClosedNames T)
+    (ht : t ∈ T) (hv : OnDomain T v) (d : OutputSlot T t f v) :
+    (outputPositionInAmbient sub reflection closed ht hv d).1 = d.1 ∧
+      (outputPositionInAmbient sub reflection closed ht hv d).2.val = d.2.val :=
+  ⟨rfl, rfl⟩
+
+/-!
+### 16.82  Recover the chosen ambient name through child closure
+
+Suppose the whole ambient output tree belongs to T. Every
+child of this tree belongs to T by closure under children.
+At any eligible ambient position, the child is exactly the
+ambient choice. Thus the source child and the chosen output
+are both admitted, and the two overwrites of the assignment
+stay inside T.
+
+**Lemma.** When the condition at the position is accepted by
+a filter with uniform truth for T, the chosen ambient child
+represents an object in the value domain of T and the
+relation holds there. Use Section 16.73 to transfer the
+ambient forcing test back to T. Uniform truth converts that
+test at the accepted condition to the interpreted relation.
+-/
+
+theorem selected_ambient_output (sub : T ⊆ U)
+    (reflection : DenseWitnessReflection T U) (good : UniformTruth T A)
+    (closed : ClosedNames T) (ht : t ∈ T) (hv : OnDomain T v)
+    (built : outputTree U t f v ∈ T) (d : OutputSlot U t f v) (hd : A d.2.val) :
+    value A (pickOutput d) ∈ valueDomain A T ∧
+      Relates (valueDomain A T) f (value A ∘ v)
+        (value A (childAt t d.1)) (value A (pickOutput d)) := by
+  have child : pickOutput d ∈ T := closed (outputTree U t f v) built d
+  have on := assign_domain (assign_domain hv 0 (closed t ht d.1)) 1 child
+  have localTest := ((dense_reflection_iff_forcing_agrees sub).mp
+    reflection f _ on d.2.val).mpr (picked d).2
+  have reading := (good f _ on).mp ⟨d.2.val, hd, localTest⟩
+  unfold TrueAt at reading
+  rw [value_assign, value_assign] at reading
+  exact ⟨⟨pickOutput d, child, rfl⟩, reading⟩
+
+/-!
+### 16.83  Exercise. Read both directions of the ambient image
+
+**Problem.** Suppose the ambient output tree and its input
+belong to T. Use the hypotheses of Section 16.82 and the
+filter laws. Show that its value is the exact image when the
+relation is single valued on the source value.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** Use a selected ambient edge in the
+forward direction. In the reverse direction, first find a
+position using only the smaller domain.
+
+**Strategy.** Move that position into U without changing its
+condition. Apply single-valuedness inside T to the ambient
+choice and the desired output.
+
+**Solution.** Membership in the ambient output value gives a
+selected position. Upward closure of the filter accepts the
+weaker source label, so the input child gives a source
+member. Section 16.82 places the chosen output in the value
+domain and verifies the relation. Conversely, for a related
+input and output, Section 10.65 supplies a T-position with
+an accepted condition. Section 16.81 keeps the same
+condition and input child in U. The chosen ambient output
+represents a T-object related to the same input by Section
+16.82. Single-valuedness identifies that value with the
+desired output. This selected position witnesses membership.
+-/
+
+theorem ambient_output_image (sub : T ⊆ U)
+    (reflection : DenseWitnessReflection T U) (ha : ForcingFilter A)
+    (good : UniformTruth T A) (closed : ClosedNames T)
+    (ht : t ∈ T) (hv : OnDomain T v) (built : outputTree U t f v ∈ T)
+    (uniq : SingleOn (valueDomain A T) f (value A ∘ v) (value A t)) :
+    IsImage (valueDomain A T) f (value A ∘ v) (value A t)
+      (value A (outputTree U t f v)) := by
+  intro y
+  constructor
+  · intro hy
+    obtain ⟨d, active, same⟩ := (value_mem A _ _).mp hy
+    change OutputSlot U t f v at d
+    change A d.2.val at active
+    change value A (pickOutput d) = y at same
+    have read := selected_ambient_output sub reflection good closed ht hv built d active
+    have input := ha.2.1 _ _ active d.2.property.1
+    rw [← same]
+    exact ⟨read.1, _, (value_mem A t _).mpr ⟨d.1, input, rfl⟩, read.2⟩
+  · rintro ⟨hy, x, hx, rel⟩
+    obtain ⟨d, active, source⟩ := output_slot ha good closed ht hv hy hx rel
+    let a := outputPositionInAmbient sub reflection closed ht hv d
+    obtain ⟨slot, condition⟩ :=
+      output_position_in_ambient_keeps_indices sub reflection closed ht hv d
+    have a_active : A a.2.val := by
+      change A (outputPositionInAmbient sub reflection closed ht hv d).2.val
+      rw [condition]
+      exact active
+    obtain ⟨member, read⟩ :=
+      selected_ambient_output sub reflection good closed ht hv built a a_active
+    have a_source : value A (childAt t a.1) = x := by
+      change value A (childAt t (outputPositionInAmbient sub reflection closed ht hv d).1) = x
+      rw [slot]
+      exact source
+    rw [a_source] at read
+    exact (value_mem A _ _).mpr ⟨a, a_active, uniq x hx _ member y hy read rel⟩
+
+/-!
+### 16.84  Two constructions can give one image
+
+**Corollary.** Under the hypotheses of Section 16.83,
+evaluating the ambient output tree and evaluating the
+output tree computed over T give the same set. Both values
+are exact images for the relation interpreted in T.
+Section 10.60 identifies any two sets with that membership
+test. This compares values and leaves open equality of the
+presentations and membership of the T-output tree in T.
+-/
+
+theorem ambient_output_value_agrees (sub : T ⊆ U)
+    (reflection : DenseWitnessReflection T U) (ha : ForcingFilter A)
+    (good : UniformTruth T A) (closed : ClosedNames T)
+    (ht : t ∈ T) (hv : OnDomain T v) (built : outputTree U t f v ∈ T)
+    (uniq : SingleOn (valueDomain A T) f (value A ∘ v) (value A t)) :
+    value A (outputTree U t f v) = value A (outputTree T t f v) :=
+  image_unique
+    (ambient_output_image sub reflection ha good closed ht hv built uniq)
+    (output_image ha good closed ht hv uniq)
+
+/-!
+### 16.85  Replacement from precomputed ambient outputs
+
+**Definition.** Say that T contains the ambient outputs
+from U when every input tree and assignment from T has its
+U-output tree in T. The relation formula is arbitrary.
+
+**Theorem.** Under inclusion, dense reflection, child
+closure, and uniform truth for a filter, containing the
+ambient outputs suffices for the Replacement scheme in the
+value domain of T. Given parameters in that domain, lift
+them to an assignment of names using Section 10.29. Lift the
+input set to one admitted name. Its ambient output tree
+belongs to T by hypothesis and represents an object in
+the value domain. Section 16.83 verifies that this object
+is the exact image of the input under the given relation.
+
+To use the theorem with the roster of Section 16.76 we still
+have to extend the list of requests to keep these ambient
+outputs. The theorem supplies a semantic route without
+requiring closure under the output tree computed using the
+final roster itself.
+-/
+
+def ContainsAmbientOutputs (T U : Set (NameTree P)) : Prop :=
+  ∀ t ∈ T, ∀ (f : Formula) (v : Nat → NameTree P),
+    OnDomain T v → outputTree U t f v ∈ T
+
+theorem replacement_of_ambient_outputs (sub : T ⊆ U)
+    (reflection : DenseWitnessReflection T U) (ha : ForcingFilter A)
+    (good : UniformTruth T A) (closed : ClosedNames T)
+    (build : ContainsAmbientOutputs T U) : ReplacementScheme (valueDomain A T) := by
+  intro f a adm
+  obtain ⟨v, hv, rfl⟩ := lift_parameters adm
+  rintro _ ⟨t, ht, rfl⟩ uniq
+  have ready := build t ht f v hv
+  exact ⟨_, ⟨_, ready, rfl⟩,
+    ambient_output_image sub reflection ha good closed ht hv ready uniq⟩
+
+/-!
+### 16.86  Schedule output requests before reflecting
+
+Retain every old entry. Add a request consisting of an input
+index, the script of a formula, and a finite list of parameter
+indices. Decode the list with default index zero, as in
+Section 9.31. Interpret the output construction in the fixed
+ambient domain of countably branching trees.
+
+**Lemma.** Each new request produces a presented name. The
+input name is already countably branching. Section 16.58
+counts the possible pairs of an input slot and a condition,
+and every child chosen in the ambient domain is countably
+branching by definition. Thus the whole output tree carries
+the requisite proof.
+-/
+
+abbrev OutputRosterRequest := Nat ⊕ (Nat × List Token × List Nat)
+
+noncomputable def outputRosterEntry [Countable P] (L : Nat → PresentedName P) :
+    OutputRosterRequest → PresentedName P
+  | .inl j => L j
+  | .inr (j, code, xs) =>
+    let w := (fun k => (L k).val) ∘ pad 0 xs
+    ⟨outputTree (branchingAmbient P) (L j).val (parseScript code) w,
+      output_countably_branching (L j).property (branchingAmbient P)
+        (fun _ hs => hs) (parseScript code) w⟩
+
+noncomputable def outputRosterSeeds [Countable P] (L : Nat → PresentedName P)
+    (j : Nat) : PresentedName P :=
+  match Encodable.decode j with
+  | none => L 0
+  | some r => outputRosterEntry L r
+
+/-!
+### 16.87  Alternate the two enlargements
+
+Begin with the given list. At a successor, complete the list
+of output requests and take the reflected roster of those
+seeds. The resulting list has its own countable presentations,
+so repeat the procedure. Enumerate the outer rounds by pairs
+of natural numbers. A code which decodes to no pair returns
+the first seed.
+
+**Lemma.** Every requested tree enters the immediately
+following round. Its request code puts it among the seeds of
+that round, and the inner reflection retains each seed in its
+zero round. Old entries are requests of the first kind. Hence
+the round ranges increase, and membership in the final range
+means membership in at least one round.
+-/
+
+noncomputable def outputReflectedRound [Encodable P] (L : Nat → PresentedName P) :
+    Nat → Nat → PresentedName P
+  | 0 => L
+  | k + 1 => fun j =>
+    ⟨reflectedRoster (outputRosterSeeds (outputReflectedRound L k)) j,
+      reflected_subset_ambient _ ⟨j, rfl⟩⟩
+
+noncomputable def outputRoundRange [Encodable P] (L : Nat → PresentedName P)
+    (k : Nat) : Set (NameTree P) :=
+  Set.range fun j => (outputReflectedRound L k j).val
+
+theorem output_request_next [Encodable P] (L : Nat → PresentedName P)
+    (k : Nat) (r : OutputRosterRequest) :
+    (outputRosterEntry (outputReflectedRound L k) r).val ∈ outputRoundRange L (k + 1) := by
+  change _ ∈ Set.range (reflectedRoster (outputRosterSeeds (outputReflectedRound L k)))
+  apply (mem_reflected_roster _).mpr
+  exact ⟨0, Encodable.encode r,
+    by simp only [reflectedRounds, outputRosterSeeds, Encodable.encodek]⟩
+
+theorem output_round_mono [Encodable P] (L : Nat → PresentedName P) :
+    Monotone (outputRoundRange L) :=
+  monotone_nat_of_le_succ fun k => by
+    rintro _ ⟨j, rfl⟩
+    exact output_request_next L k (.inl j)
+
+noncomputable def outputReflectedRoster [Encodable P] (L : Nat → PresentedName P)
+    (n : Nat) : NameTree P :=
+  match (Encodable.decode n : Option (Nat × Nat)) with
+  | none => (L 0).val
+  | some (k, j) => (outputReflectedRound L k j).val
+
+theorem mem_output_reflected_roster [Encodable P] (L : Nat → PresentedName P)
+    {t : NameTree P} :
+    t ∈ Set.range (outputReflectedRoster L) ↔ ∃ k, t ∈ outputRoundRange L k := by
+  constructor
+  · rintro ⟨n, rfl⟩
+    cases e : (Encodable.decode n : Option (Nat × Nat)) with
+    | none => exact ⟨0, 0, by simp only [outputReflectedRoster, e, outputReflectedRound]⟩
+    | some ij =>
+      rcases ij with ⟨i, j⟩
+      exact ⟨i, j, by simp only [outputReflectedRoster, e]⟩
+  · rintro ⟨k, j, e⟩
+    exact ⟨Encodable.encode (k, j),
+      by simpa only [outputReflectedRoster, Encodable.encodek] using e⟩
+
+/-!
+### 16.88  Find a common round for the free registers
+
+**Lemma.** Suppose a formula is evaluated with an assignment
+into the final range. Starting from any given round, some
+later round supplies a finite code agreeing with the assignment
+on the free registers. The code need only describe a single
+round, although the original assignment can use infinitely
+many rounds.
+
+**Proof.** Induct on the length of the initial segment of the
+assignment. When a new entry is needed, choose a round
+containing it and take the maximum with the earlier bound.
+At the width of the formula, pad outside the segment with the
+first entry in that round. Section 9.31 represents the padded
+assignment by a finite list of indices, and every free
+register lies below the recorded width.
+-/
+
+theorem output_assignment_at [Encodable P] (L : Nat → PresentedName P)
+    (k : Nat) (f : Formula) (v : Nat → NameTree P)
+    (hv : OnDomain (Set.range (outputReflectedRoster L)) v) :
+    ∃ n, k ≤ n ∧ ∃ xs : List Nat,
+      Agrees f v ((fun j => (outputReflectedRound L n j).val) ∘ pad 0 xs) := by
+  have bound (m : Nat) : ∃ n, k ≤ n ∧ ∀ j < m, v j ∈ outputRoundRange L n := by
+    induction m with
+    | zero => exact ⟨k, le_rfl, fun j hj => False.elim (Nat.not_lt_zero j hj)⟩
+    | succ m ih =>
+      obtain ⟨n, kn, early⟩ := ih
+      obtain ⟨l, last⟩ := (mem_output_reflected_roster L).mp (hv m)
+      refine ⟨max n l, le_trans kn (le_max_left n l), fun j hj => ?_⟩
+      rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ hj) with smaller | same
+      · exact output_round_mono L (le_max_left n l) (early j smaller)
+      · subst j
+        exact output_round_mono L (le_max_right n l) last
+  obtain ⟨n, kn, params⟩ := bound (width f)
+  let V := fun j => (outputReflectedRound L n j).val
+  let w : Nat → NameTree P := fun j => if j < width f then v j else V 0
+  have hw : OnDomain (Set.range V) w := by
+    intro j
+    by_cases h : j < width f
+    · simpa only [w, ite_eq_left h, V, outputRoundRange] using params j h
+    · exact ⟨0, by simp only [w, ite_eq_right h]⟩
+  obtain ⟨xs, same⟩ := represent_assignment V 0 f hw
+  refine ⟨n, kn, xs, fun j free => ?_⟩
+  have eq : v j = w j := by simp only [w, ite_eq_left (free_lt free)]
+  exact eq.trans (same j free)
+
+/-!
+### 16.89  Reflect at a successor and retain the witness
+
+**Theorem.** The final range lies in the ambient domain and
+has direct witness reflection there.
+
+**Proof.** Every entry carries a branching certificate.
+For reflection, replace the free parameters by the code from
+Section 16.88. All names in that coded assignment belong to
+the selected round, hence to its successor. The successor
+itself is a reflected roster inside the same ambient domain.
+Put the original ambient witness into the designated register
+of the coded assignment. Agreement on the free registers
+preserves the forcing test. Direct reflection in the successor
+provides a witness at the same condition. This name is in the
+final range, and updating the original assignment with it
+preserves the test in the other direction.
+-/
+
+theorem output_reflected_subset [Encodable P] (L : Nat → PresentedName P) :
+    Set.range (outputReflectedRoster L) ⊆ branchingAmbient P := by
+  intro t ht
+  obtain ⟨k, j, rfl⟩ := (mem_output_reflected_roster L).mp ht
+  exact (outputReflectedRound L k j).property
+
+theorem output_reflected_direct [Encodable P] (p : P) (L : Nat → PresentedName P) :
+    DirectWitnessReflection (Set.range (outputReflectedRoster L)) (branchingAmbient P) := by
+  intro i f v hv q h
+  obtain ⟨t, ht, witness⟩ := h
+  obtain ⟨n, _, xs, same⟩ := output_assignment_at L 0 f v hv
+  let w := (fun j => (outputReflectedRound L n j).val) ∘ pad 0 xs
+  have on : OnDomain (outputRoundRange L (n + 1)) w :=
+    fun j => output_round_mono L (Nat.le_succ n) ⟨pad 0 xs j, rfl⟩
+  have test := (forcing_agrees (branchingAmbient P) (agrees_write same i t) q).mp witness
+  have direct : DirectWitnessReflection (outputRoundRange L (n + 1)) (branchingAmbient P) :=
+    reflected_roster_direct p (outputRosterSeeds (outputReflectedRound L n))
+  obtain ⟨y, hy, force⟩ := direct i f w on q ⟨t, ht, test⟩
+  exact ⟨y, (mem_output_reflected_roster L).mpr ⟨n + 1, hy⟩,
+    (forcing_agrees (branchingAmbient P) (agrees_write same i y) q).mpr force⟩
+
+/-!
+### 16.90  Exercise. Take the exact output from the common round
+
+**Problem.** Prove that the final roster contains its
+ambient outputs, for arbitrary formulas and all admitted
+assignments. Also show that adding these requests has not
+destroyed closure under children.
+
+**Difficulty.** ★★★★★
+
+**Conceptual hint.** The input and the free parameters may
+first occur in different rounds. The final roster is not
+itself the list used to evaluate a request.
+
+**Strategy.** Use the input's occurrence as the lower bound
+in Section 16.88. Compare the output tables in the same
+ambient domain. For a child, go to the successor of a round
+containing its parent.
+
+**Solution.** The common round contains the input and supplies
+a finite code for the parameters. Request an output at the
+input's index in that round with the script of the given
+formula and the finite parameter code. It enters the successor
+by Section 16.87. Section 16.26c identifies output trees
+computed in a fixed domain on assignments agreeing at the
+free registers. It identifies exactly the requested tree,
+so that tree belongs to the final roster. A parent's entry
+persists to the successor. This successor is an inner
+reflected roster and contains every child of the parent by
+Section 16.79. Each child therefore belongs to the final
+roster as well.
+-/
+
+theorem output_reflected_outputs [Encodable P] (L : Nat → PresentedName P) :
+    ContainsAmbientOutputs (Set.range (outputReflectedRoster L)) (branchingAmbient P) := by
+  intro t ht f v hv
+  obtain ⟨k, hk⟩ := (mem_output_reflected_roster L).mp ht
+  obtain ⟨n, kn, xs, same⟩ := output_assignment_at L k f v hv
+  obtain ⟨j, rfl⟩ := output_round_mono L kn hk
+  let r : OutputRosterRequest := .inr (j, script f, xs)
+  have built := output_request_next L n r
+  change outputTree (branchingAmbient P) (outputReflectedRound L n j).val
+    (parseScript (script f)) ((fun i => (outputReflectedRound L n i).val) ∘ pad 0 xs) ∈
+      outputRoundRange L (n + 1) at built
+  rw [parse_script, ← output_tree_local (branchingAmbient P) _ same] at built
+  exact (mem_output_reflected_roster L).mpr ⟨n + 1, built⟩
+
+theorem output_reflected_children [Encodable P] (p : P) (L : Nat → PresentedName P) :
+    ClosedNames (Set.range (outputReflectedRoster L)) := by
+  intro t ht i
+  obtain ⟨k, hk⟩ := (mem_output_reflected_roster L).mp ht
+  have closed : ClosedNames (outputRoundRange L (k + 1)) :=
+    (reflected_roster_locally_closed p (outputRosterSeeds (outputReflectedRound L k))).1
+  exact (mem_output_reflected_roster L).mpr
+    ⟨k + 1, closed t (output_round_mono L (Nat.le_succ k) hk) i⟩
+
+/-!
+### 16.91  Replacement on the constructed value domain
+
+**Theorem.** For any seed list and initial condition in an
+encodable preorder there is a prepared filter containing
+that condition such that the value domain of the roster
+satisfies the Replacement scheme.
+
+**Proof.** Apply the uniform supply theorem of Section 9.37
+to the final list with default index zero. Child closure
+was proved in Section 16.90. The supplied filter has uniform
+truth for the list. Direct reflection gives dense reflection
+by Section 16.72. Now Section 16.85 applies using inclusion
+in the fixed ambient domain and the ambient output property.
+This conclusion concerns the scheme on the value domain.
+Membership of the output tree computed with the final
+roster itself is a separate closure question.
+-/
+
+theorem output_reflected_replacement [Encodable P] (p : P)
+    (L : Nat → PresentedName P) :
+    ∃ A : P → Prop,
+      RelativeGeneric A (AtomicTests (Set.range (outputReflectedRoster L))) ∧
+      UniformTruth (Set.range (outputReflectedRoster L)) A ∧ A p ∧
+      ReplacementScheme (valueDomain A (Set.range (outputReflectedRoster L))) := by
+  have closed := output_reflected_children p L
+  obtain ⟨A, generic, truth, hp⟩ := uniform_supply (outputReflectedRoster L) 0 closed p
+  refine ⟨A, generic, truth, hp, ?_⟩
+  exact replacement_of_ambient_outputs (output_reflected_subset L)
+    (dense_reflection_of_direct (output_reflected_direct p L)) generic.1 truth
+    closed (output_reflected_outputs L)
+
+/-!
+### 16.92  Keep quantified cuts while adding the output requests
+
+**Theorem.** The same final roster is closed under its
+quantified cuts. Its cut algorithm uses the final roster
+as the test domain.
+
+**Proof.** Choose the common round for the input and the free
+registers. Its successor is an inner reflected roster, is
+closed under children, and contains its own cut of the input
+at the coded assignment. Both the successor and the final
+range reflect witnesses from the fixed ambient domain.
+Section 16.74 identifies each of their cuts with a cut over
+that ambient domain. Section 16.26b compares those two
+ambient cuts, since the assignments agree on the free
+registers. Thus the successor contains exactly the required
+final cut.
+-/
+
+theorem output_reflected_cuts [Encodable P] (p : P) (L : Nat → PresentedName P) :
+    CutClosed (Set.range (outputReflectedRoster L)) := by
+  intro f i v hv t ht
+  let T := Set.range (outputReflectedRoster L)
+  let U := branchingAmbient P
+  obtain ⟨k, hk⟩ := (mem_output_reflected_roster L).mp ht
+  obtain ⟨n, kn, xs, same⟩ := output_assignment_at L k f v hv
+  let S := outputRoundRange L (n + 1)
+  let seeds := outputRosterSeeds (outputReflectedRound L n)
+  let w := (fun j => (outputReflectedRound L n j).val) ∘ pad 0 xs
+  have on : OnDomain S w :=
+    fun j => output_round_mono L (Nat.le_succ n) ⟨pad 0 xs j, rfl⟩
+  have input : t ∈ S := output_round_mono L (le_trans kn (Nat.le_succ n)) hk
+  have cuts : CutClosed S := reflected_roster_cut_closed p seeds
+  have built := cuts f i w on t input
+  have intoAmbient : S ⊆ U := reflected_subset_ambient seeds
+  have reflects : DenseWitnessReflection S U :=
+    dense_reflection_of_direct (reflected_roster_direct p seeds)
+  have children : ClosedNames S := (reflected_roster_locally_closed p seeds).1
+  have late : cutTree S t i f w = cutTree U t i f w :=
+    cut_eq_of_dense_reflection intoAmbient reflects children input i f on
+  have finalEq : cutTree T t i f v = cutTree U t i f v :=
+    cut_eq_of_dense_reflection (output_reflected_subset L)
+      (dense_reflection_of_direct (output_reflected_direct p L))
+      (output_reflected_children p L) ht i f hv
+  change cutTree T t i f v ∈ T
+  rw [finalEq, cut_tree_local U t i same, ← late]
+  exact (mem_output_reflected_roster L).mpr ⟨n + 1, built⟩
+
+/-!
+### 16.93  Force both schemes on the same roster
+
+**Corollary.** For every admitted assignment and every
+condition, the roster forces the displayed Separation and
+Replacement instances for arbitrary formulas. The finite
+registers introduced by each sentence are fresh.
+
+**Proof.** For Separation, apply Section 10.35 to the exact
+cut closure and uniform supply of the final roster. For
+Replacement, fix any prepared filter containing the
+condition. Its value domain satisfies the semantic scheme
+by Section 16.85, since the roster contains the ambient
+outputs. It is also transitive by child closure. Section
+10.87 reads the Replacement sentence in this value domain.
+Apply the reading to the values of the admitted assignment
+and use the uniform truth criterion of Section 9.38. The
+filter was arbitrary among those in that criterion, which
+is why the conclusion is a forcing statement.
+-/
+
+theorem output_reflected_forces_schemes [Encodable P] (p : P)
+    (L : Nat → PresentedName P) (v : Nat → NameTree P)
+    (hv : OnDomain (Set.range (outputReflectedRoster L)) v)
+    (i : Nat) (f g : Formula) :
+    forcesFormula (Set.range (outputReflectedRoster L))
+        (separationF i (firstFresh f i) (firstFresh f i + 1) f) v p ∧
+      forcesFormula (Set.range (outputReflectedRoster L))
+        (replaceF (firstFresh g 1) (firstFresh g 1 + 1) g) v p := by
+  let T := Set.range (outputReflectedRoster L)
+  have closed : ClosedNames T := output_reflected_children p L
+  have supply : UniformSupply T := uniform_supply (outputReflectedRoster L) 0 closed
+  refine ⟨forced_separation closed (output_reflected_cuts p L) supply hv p i f, ?_⟩
+  apply (uniform_semantics supply hv _ p).mpr
+  intro B gen good _
+  apply (replace_read (spare_indices g) (domain_transitive closed B) _).mpr
+  have adm : ParametersIn (valueDomain B T) (value B ∘ v) :=
+    fun k => ⟨v k, hv k, rfl⟩
+  exact replacement_of_ambient_outputs (output_reflected_subset L)
+    (dense_reflection_of_direct (output_reflected_direct p L)) gen.1 good
+    closed (output_reflected_outputs L) g _ adm
+
 end MathBooks.Forcing
 
 /-!
@@ -24399,7 +24965,7 @@ end MathBooks.Forcing
 
 **Zorn’s lemma.** Section 12.8, Section 12.9.
 
-### G. Worked solutions, 1.8 to 10.15
+### G. Worked solutions, 1.8 to 10.21
 
 Solution 1.8 · ★★★ · When do cylinders intersect?
 
@@ -24513,9 +25079,9 @@ Solution 10.12 · ★★★★ · Force the foundation sentence
 
 Solution 10.15 · ★★★ · How much selection is needed?
 
-### H. Worked solutions, 10.21 to 13.8
-
 Solution 10.21 · ★★★★ · Keep the two witnesses separate
+
+### H. Worked solutions, 10.23 to 13.12
 
 Solution 10.23 · ★★ · When the inner gate closes
 
@@ -24627,11 +25193,11 @@ Solution 13.3 · ★★ · A sequence of shrinking tails
 
 Solution 13.8 · ★★★ · Where the chain condition falls short
 
-### I. Worked solutions, 13.9 to 16.79
-
 Solution 13.9 · ★★★ · A whole sequence of yes or no answers
 
 Solution 13.12 · ★★★★ · Reading an entire sequence
+
+### I. Worked solutions, 13.14 to 16.90
 
 Solution 13.14 · ★★★ · The filter has already been chosen
 
@@ -24742,4 +25308,8 @@ Solution 16.67 · ★★★★★ · An atomic output test still needs a witness
 Solution 16.71 · ★★★★ · Local closure at the same limit
 
 Solution 16.79 · ★★★★ · Local closure of the reflected roster
+
+Solution 16.83 · ★★★★★ · Read both directions of the ambient image
+
+Solution 16.90 · ★★★★★ · Take the exact output from the common round
 -/

@@ -371,11 +371,33 @@ SPREADS = [
     ('14.24', '14.25', '14.26'),
     ('15.17', '15.18', '15.19'),
     ('15.20', '15.21', '15.22'),
+    ('5.11', '5.12', '5.13'),
+    ('5.14', '5.15', '5.16'),
+    ('7.10', '7.11', '7.12'),
+    ('7.13', '7.14', '7.15'),
+    ('10.94', '10.95', '10.96'),
+    ('10.99', '10.100', '10.101'),
+    ('11.17', '11.18', '11.19'),
+    ('11.20', '11.21', '11.22'),
+    ('12.3', '12.4', '12.5'),
+    ('12.8', '12.9', '12.10'),
+    ('12.23', '12.24', '12.25'),
+    ('12.26', '12.27', '12.28'),
+    ('14.10', '14.11', '14.12'),
+    ('14.13', '14.14', '14.15'),
+    ('16.26k', '16.26l', '16.26m'),
 ]
-extra = set(['16.26j', '16.26o', '16.26q', '16.26r', '16.26u', '16.26v', '16.44', '16.50', '16.54', '16.56', '16.60', '16.62', '16.67', '16.73', '16.75', '16.76'])
+extra = set(['16.26j', '16.26o', '16.26q', '16.26r', '16.26u', '16.26v', '16.44', '16.50', '16.54', '16.56', '16.60', '16.62', '16.67', '16.73', '16.75', '16.76', '16.83', '16.87'])
 lead, middle, last = map(set, zip(*SPREADS))
+PAIRS = []
+pair_lead = {a for a, _ in PAIRS}
+pair_last = {b for _, b in PAIRS}
 TIGHT_START = {'1.7', '10.102', '10.37', '10.40', '10.91', '14.21', '14.24', '15.17', '15.20', '2.1', '9.31', '9.34'}
 TIGHT_END = {'1.9', '10.104', '10.39', '10.42', '10.93', '14.23', '14.26', '15.19', '15.22', '2.3', '9.33', '9.36'}
+
+
+PACKED_START = ['10.94', '10.99', '11.17', '11.20', '12.23', '12.26', '12.3', '12.8', '14.10', '14.13', '16.26k', '5.11', '5.14', '7.10', '7.13']
+PACKED_END = ['10.101', '10.96', '11.19', '11.22', '12.10', '12.25', '12.28', '12.5', '14.12', '14.15', '16.26m', '5.13', '5.16', '7.12', '7.15']
 
 
 def pagination():
@@ -383,6 +405,9 @@ def pagination():
     for a, b, c in SPREADS:
         if order[order.index(a):order.index(a) + 3] != [a, b, c]:
             raise ValueError(f"Stale spread at section {a}")
+    for a, b in PAIRS:
+        if order[order.index(a):order.index(a) + 2] != [a, b]:
+            raise ValueError(f"Stale shared page at section {a}")
     starts, listings = {}, {}
     current = 14
     for number in order:
@@ -392,7 +417,7 @@ def pagination():
         if number in middle or number in extra:
             current += 1
         listings[number] = current
-        if number not in lead | middle:
+        if number not in lead | middle | pair_lead:
             current += 1
     return starts, listings, current
 
@@ -457,7 +482,7 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Copy the imports at the to
 """
     index, pages = [], []
     prev = ""
-    breaks = {'5.6', '6.24', '8.28', '9.33', '10.28', '10.75', '11.13', '13.5', '14.29', '16.21', '16.45'}
+    breaks = {'5.8', '6.28', '8.34', '9.41', '10.38', '10.87', '11.26', '13.19', '15.14', '16.26k', '16.60'}
     first = 3 + sum(d["number"] in breaks for d in items)
     for d in items:
         n = starts[d["number"]]
@@ -469,9 +494,11 @@ Use Lean 4.36.0 with the repository's pinned Mathlib. Copy the imports at the to
             prev = chapter
         index.append(rf"\hyperlink{{sec{num}}}{{\makebox[37pt][l]{{{num}}}{title}\hfill {n}}}\par")
         pages.append(rf"\hypertarget{{sec{num}}}{{}}\pdfbookmark[1]{{{num} {title}}}{{s{num}}}")
+        if num in PACKED_START:
+            pages.append(r"\begingroup\linespread{0.92}\selectfont\setlength\parskip{3pt}")
         if num in TIGHT_START:
             pages.append(r"\begingroup\linespread{0.96}\selectfont\setlength\parskip{4pt}")
-        if num not in middle and num not in last:
+        if num not in middle | last | pair_last:
             pages.append(rf"\topline{{{chapter}}}")
         else:
             pages.append(r"\par\smallskip{\color{edge}\hrule}\smallskip")
@@ -522,7 +549,7 @@ Figure 2. Both paths give the same set z.
             )
             if len(code.splitlines()) != len(d["code"].splitlines()) + 2:
                 raise ValueError("Check both print line breaks in Section 16.44")
-        if num in {"16.48", "16.49", "16.50", "16.51", "16.52", "16.53", "16.53a", "16.54", "16.55", "16.55a", "16.56", "16.57", "16.58", "16.59", "16.60", "16.61", "16.62", "16.63", "16.64", "16.65", "16.66", "16.67", "16.68", "16.69", "16.70", "16.71", "16.72", "16.73", "16.74", "16.75", "16.76", "16.77", "16.78", "16.79", "16.80"}:
+        if num in {"16.48", "16.49", "16.50", "16.51", "16.52", "16.53", "16.53a", "16.54", "16.55", "16.55a", "16.56", "16.57", "16.58", "16.59", "16.60", "16.61", "16.62", "16.63", "16.64", "16.65", "16.66", "16.67", "16.68", "16.69", "16.70", "16.71", "16.72", "16.73", "16.74", "16.75", "16.76", "16.77", "16.78", "16.79", "16.80", "16.81", "16.82", "16.83", "16.84", "16.85", "16.86", "16.87", "16.88", "16.89", "16.90", "16.91", "16.92", "16.93"}:
             from textwrap import wrap
 
             limit = 82 if len(d["code"].splitlines()) > 21 else 76
@@ -543,9 +570,9 @@ Figure 2. Both paths give the same set z.
         pages += [r"\begin{Verbatim}[fontsize=" + size + r",frame=leftline,framesep=7pt,"
                   r"rulecolor=\color{sea},framerule=1pt,xleftmargin=9pt]",
                   code, r"\end{Verbatim}"]
-        if num not in lead and num not in middle:
+        if num not in lead | middle | pair_lead:
             pages.append(r"\bottomline")
-        if num in TIGHT_END:
+        if num in TIGHT_END or num in PACKED_END:
             pages.append(r"\endgroup")
     index.append(r"\vspace{5pt}{\sffamily\bfseries\color{sea}Study guide and indexes}\par\vspace{3pt}")
     for i, (title, entries) in enumerate(study_guide(), 1):

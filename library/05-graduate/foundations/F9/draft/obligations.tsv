@@ -1307,3 +1307,43 @@ section	kind	statement	declarations
 16.79	solution	Retain inputs at a common successor and use its local properties to place each requested tree in the final range.	reflected_roster_locally_closed
 16.80	theorem	The reflected roster is closed under its own exact cuts for all formulas and admitted assignments.	reflected_roster_cut_closed
 16.80	proof	Place the ambient cut in a successor and use free-register agreement, child closure and dense reflection to identify it with the requested cut.	reflected_roster_cut_closed
+16.81	definition	Map a smaller-domain eligible position into the ambient domain.	outputPositionInAmbient
+16.81	proof	Transfer membership of a local witness by inclusion and its forcing test by agreement after the two register updates.	outputPositionInAmbient
+16.81	lemma	The operation preserves the slot index and refinement condition.	output_position_in_ambient_keeps_indices
+16.81	proof	Unpack the position and compare the preserved projections.	output_position_in_ambient_keeps_indices
+16.82	lemma	An accepted ambient position has an admitted chosen value which satisfies the relation over the smaller domain.	selected_ambient_output
+16.82	proof	Use child closure of the admitted ambient output tree to admit the chosen output name.	selected_ambient_output
+16.82	proof	Transfer the ambient formula test back and apply smaller-domain uniform truth.	selected_ambient_output
+16.83	exercise	Show exactness of the ambient output value for a single-valued relation.	ambient_output_image
+16.83	solution	Recover input membership by upward closure and read the selected ambient output.	ambient_output_image
+16.83	solution	Lift a local position while retaining its condition and use local uniqueness to obtain the desired output.	ambient_output_image
+16.84	corollary	The ambient and local output trees have equal values under the exercise hypotheses.	ambient_output_value_agrees
+16.84	proof	Use uniqueness of a set satisfying the same image specification.	ambient_output_value_agrees
+16.85	definition	Closure under the ambient output construction on locally admitted inputs and parameters.	ContainsAmbientOutputs
+16.85	theorem	Containing the ambient outputs yields the Replacement scheme under the stated truth and reflection assumptions.	replacement_of_ambient_outputs
+16.85	proof	Lift the parameters and input, obtain the admitted ambient tree and read its value as the exact image.	replacement_of_ambient_outputs
+16.86	definition	Each output request either retains an old input or names an ambient output using coded parameters.	OutputRosterRequest outputRosterEntry
+16.86	lemma	The resulting ambient output has hereditary countability and a presentation.	outputRosterEntry
+16.86	proof	Count the output slots and use the branching certificate of each chosen ambient child.	outputRosterEntry
+16.86	definition	Decode request addresses and return the first seed at a failed decoding.	outputRosterSeeds
+16.87	definition	Alternate the ambient output requests with application of the reflected roster construction.	outputReflectedRound
+16.87	definition	Take the range of a round and enumerate the union using pairs of indices.	outputRoundRange outputReflectedRoster
+16.87	lemma	Each encoded request is retained in the next round.	output_request_next
+16.87	proof	The request belongs to the intermediate seed list and occurs in round zero of the inner reflected roster.	output_request_next
+16.87	corollary	All old entries persist and the round ranges increase.	output_round_mono
+16.87	lemma	Membership in the final range is equivalent to membership in some round.	mem_output_reflected_roster
+16.87	proof	Decode each valid pair, use round zero at a failed decoding, and encode each given round and position for the converse.	mem_output_reflected_roster
+16.88	lemma	Any admitted assignment has a finite representative in one round at or after the given lower bound.	output_assignment_at
+16.88	proof	Induct on initial segment length, take the maximum bound, pad the remaining entries and use finite assignment representation.	output_assignment_at
+16.89	theorem	The final roster is included in the branching ambient domain and directly reflects witnesses from it.	output_reflected_subset output_reflected_direct
+16.89	proof	Each entry supplies its branching certificate.	output_reflected_subset
+16.89	proof	Choose a common round, reflect the ambient witness using its successor, and transport the forcing test back along free-register agreement.	output_reflected_direct
+16.90	exercise	Show that the final roster contains its ambient outputs and the children of all its names.	output_reflected_outputs output_reflected_children
+16.90	solution	Code the input and parameters in a common round, and identify the requested output by exact ambient output locality.	output_reflected_outputs
+16.90	solution	Pass the parent to a successor and apply the inner reflected roster child closure.	output_reflected_children
+16.91	theorem	There is a prepared filter through the given condition whose value domain satisfies the Replacement scheme.	output_reflected_replacement
+16.91	proof	Obtain uniform truth from the encoded supply and apply the ambient output criterion to the reflected roster.	output_reflected_replacement
+16.92	theorem	The same final roster is closed under exact quantified cuts computed with its own test domain.	output_reflected_cuts
+16.92	proof	Construct the cut in a successor and identify both cuts in the common ambient domain at agreeing assignments.	output_reflected_cuts
+16.93	corollary	For all admitted assignments and conditions the constructed roster forces the displayed Separation and Replacement instances.	output_reflected_forces_schemes
+16.93	proof	Obtain both sentences via uniform supply, using exact cuts for Separation and the semantic ambient output criterion with the Replacement reading.	output_reflected_forces_schemes

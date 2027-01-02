@@ -136,6 +136,12 @@ def fit_print_budget(manuscript_text, dedicated_listings, source):
         old = next(line for line in source.splitlines() if line.startswith(label + " = "))
         previous = ast.literal_eval(old.split(" = ", 1)[1])
         source = replace_once(source, old, label + " = " + repr(previous + fresh))
+    packed_sections = [group[0] for group in pairs + spreads]
+    packed = '        if num in PACKED_START:\n'
+    replacement = ('        if num in ' + repr(packed_sections) + ':\n'
+                   '            pages.append(r"\\begingroup\\linespread{0.89}\\selectfont\\setlength\\parskip{2.5pt}")\n'
+                   '        elif num in PACKED_START:\n')
+    source = replace_once(source, packed, replacement)
     old_breaks = next(line for line in source.splitlines() if line.startswith("    breaks = {"))
     sizes = [52] * 11
     breaks = [ordered[sum(sizes[:i])] for i in range(1, len(sizes) + 1)]

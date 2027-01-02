@@ -1337,46 +1337,23 @@ The first eight lessons and the Newton and quadrature chapters link registered a
 
 ## sine_derivative
 
-~~~lean
-theorem sine_derivative (x : ℝ) : HasDerivAt (fun t : ℝ => Real.sin t ^ 2)
-    (2 * Real.sin x * Real.cos x) x := by
-  convert (Real.hasDerivAt_sin x).pow 2 using 1
-  norm_num
-~~~
+[Read the complete proof in its lesson](#squared-oscillations).
 
 ## exponential_derivative
 
-~~~lean
-theorem exponential_derivative (x : ℝ) :
-    HasDerivAt (fun t : ℝ => Real.exp t + t) (Real.exp x + 1) x :=
-  (Real.hasDerivAt_exp x).add (hasDerivAt_id x)
-~~~
+[Read the complete proof in its lesson](#exponential-and-linear-growth).
 
 ## quadratic_remainder
 
-~~~lean
-theorem quadratic_remainder (x h : ℝ) :
-    (x+h)^2-x^2-2*x*h = h^2 := by ring
-~~~
+[Read the complete proof in its lesson](#exact-remainder).
 
 ## secant_quadratic
 
-~~~lean
-theorem secant_quadratic (x y : ℝ) :
-    y^2-x^2 = (y-x)*(y+x) := by ring
-~~~
+[Read the complete proof in its lesson](#secants-and-local-bounds).
 
 ## slope_bound
 
-~~~lean
-theorem slope_bound (x y M : ℝ) (hx : |x| ≤ M) (hy : |y| ≤ M) :
-    |y^2-x^2| ≤ 2*M*|y-x| := by
-  rw [secant_quadratic, abs_mul]
-  have h : |y+x| ≤ 2*M := (abs_add_le y x).trans (by linarith)
-  calc
-    |y-x| * |y+x| ≤ |y-x| * (2*M) := mul_le_mul_of_nonneg_left h (abs_nonneg _)
-    _ = _ := by ring
-~~~
+[Read the complete proof in its lesson](#controlling-a-change).
 
 ## interval_integral_sum
 

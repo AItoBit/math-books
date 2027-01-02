@@ -2334,28 +2334,20 @@ lesson</a>.</p>
 <p><a href="#a-changing-population">Read the complete proof in its
 lesson</a>.</p>
 <h2 id="sine_derivative">sine_derivative</h2>
-<pre class="lean"><code>theorem sine_derivative (x : ℝ) : HasDerivAt (fun t : ℝ =&gt; Real.sin t ^ 2)
-    (2 * Real.sin x * Real.cos x) x := by
-  convert (Real.hasDerivAt_sin x).pow 2 using 1
-  norm_num</code></pre>
+<p><a href="#squared-oscillations">Read the complete proof in its
+lesson</a>.</p>
 <h2 id="exponential_derivative">exponential_derivative</h2>
-<pre class="lean"><code>theorem exponential_derivative (x : ℝ) :
-    HasDerivAt (fun t : ℝ =&gt; Real.exp t + t) (Real.exp x + 1) x :=
-  (Real.hasDerivAt_exp x).add (hasDerivAt_id x)</code></pre>
+<p><a href="#exponential-and-linear-growth">Read the complete proof in
+its lesson</a>.</p>
 <h2 id="quadratic_remainder">quadratic_remainder</h2>
-<pre class="lean"><code>theorem quadratic_remainder (x h : ℝ) :
-    (x+h)^2-x^2-2*x*h = h^2 := by ring</code></pre>
+<p><a href="#exact-remainder">Read the complete proof in its
+lesson</a>.</p>
 <h2 id="secant_quadratic">secant_quadratic</h2>
-<pre class="lean"><code>theorem secant_quadratic (x y : ℝ) :
-    y^2-x^2 = (y-x)*(y+x) := by ring</code></pre>
+<p><a href="#secants-and-local-bounds">Read the complete proof in its
+lesson</a>.</p>
 <h2 id="slope_bound">slope_bound</h2>
-<pre class="lean"><code>theorem slope_bound (x y M : ℝ) (hx : |x| ≤ M) (hy : |y| ≤ M) :
-    |y^2-x^2| ≤ 2*M*|y-x| := by
-  rw [secant_quadratic, abs_mul]
-  have h : |y+x| ≤ 2*M := (abs_add_le y x).trans (by linarith)
-  calc
-    |y-x| * |y+x| ≤ |y-x| * (2*M) := mul_le_mul_of_nonneg_left h (abs_nonneg _)
-    _ = _ := by ring</code></pre>
+<p><a href="#controlling-a-change">Read the complete proof in its
+lesson</a>.</p>
 <h2 id="interval_integral_sum">interval_integral_sum</h2>
 <pre class="lean"><code>theorem interval_integral_sum {a b : ℝ} {f g : ℝ → ℝ}
     (hf : IntervalIntegrable f MeasureTheory.volume a b)

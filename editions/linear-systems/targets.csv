@@ -63,11 +63,11 @@ pdf,kind,number,status,declarations
 41,Exercise,1.6,solution,count_directions
 41,Exercise,1.7,solution,coordinates_roundtrip polynomial_value polynomial_example
 41,Exercise,1.8,solution,column_entry basis_coordinates diagonal_coordinates diagonal_example
-41,Exercise,1.9,pending,
+41,Exercise,1.9,solution,peak_energy energy_total total_peak energy_peak total_energy spike_cost constant_cost
 41,Exercise,1.10,solution,triangle_from_inner parallelogram maximum_plane
-41,Exercise,1.11,pending,
-41,Exercise,1.12,pending,
-42,Exercise,1.13,pending,
+41,Exercise,1.11,solution,signalDot_sum signalCoefficients signalSteps signalPositive signalOrthonormal
+41,Exercise,1.12,solution,signalMoments signalPair_value signalPoly_steps signalPoly_gram signalPoly_expand signalPoly_independent signalPoly_coordinates
+42,Exercise,1.13,solution,signalContinuous signalPeak_one signalEnergy signalL2_value signalDecay signalNoUniformBound
 42,Exercise,1.14,pending,
 42,Exercise,1.15,solution,frob_cross frob_split response_pair response_average response_iff response_injective
 43,Definition,2.1,pending,
@@ -108,17 +108,17 @@ pdf,kind,number,status,declarations
 61,Example,2.15,pending,
 63,Exercise,2.1,solution,shifted_scalar bias_test sample_linear square_fails transpose_linear trace_linear norm_is_not_linear quadratic_fails
 63,Exercise,2.2,solution,null_independent plane_independent all_hidden_directions all_outputs report_dimensions consistency inconsistent_triple
-63,Exercise,2.3,pending,
-63,Exercise,2.4,pending,
+63,Exercise,2.3,solution,poly_diff_bound poly_diff_entry poly_diff_cubic poly_iterate poly_nilpotent poly_last_survives poly_weight_unit poly_divided_value poly_divided_first poly_divided_shift poly_divided_matrix
+63,Exercise,2.4,solution,poly_primitive_zero poly_primitive_succ poly_integral_zero poly_integral_succ poly_diff_integral poly_integral_diff poly_integral_eval poly_integral_bound poly_integral_entry poly_bounded_identity poly_bounded_injective poly_bounded_range poly_bounded_not_onto poly_reverse_not_id poly_matrix_J2 poly_matrix_D3 poly_matrix_identity poly_matrix_projection
 63,Exercise,2.5,solution,input_inverse output_inverse new_rows columns_separately
 63,Exercise,2.6,solution,cycle_trace similarity conjugate_example matching_data distinct_orbits
 63,Exercise,2.7,solution,axis_invariant axis_one_step axis_reachable turn_one turn_two at_rest_without_input turn_can_stop turn_simulation
 64,Exercise,2.8,solution,no_observations velocity_constant hidden_axis two_positions reconstruct_cart turn_observable
-64,Exercise,2.9,pending,
-64,Exercise,2.10,pending,
+64,Exercise,2.9,solution,total_gain maximal_column two_channel mixer_energy mixer_total mixer_peak
+64,Exercise,2.10,solution,row_energy frob_bound triangular_gain triangular_strict
 64,Exercise,2.11,solution,inverse_linear maps_form_space operations_pointwise map_dimension
 64,Exercise,2.12,solution,cascade_subspaces cascade_rank strict_drop
-64,Exercise,2.13,partial,full_dimension equal_dimensions
+64,Exercise,2.13,solution,full_dimension equal_dimensions poly_derivative_onto poly_derivative_not_injective poly_integral_injective poly_integral_not_onto poly_infinite_dimension
 64,Exercise,2.14,solution,reverse_product_inverse sum_equals_product no_identity_commutator
 64,Exercise,2.15,pending,
 66,Example,3.1,pending,

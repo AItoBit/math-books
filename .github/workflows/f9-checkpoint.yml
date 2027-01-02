@@ -1,0 +1,62 @@
+name: Check the integrated Forcing draft
+
+on:
+  push:
+    branches: [books/f9-forcing]
+    paths:
+      - '.github/workflows/f9-checkpoint.yml'
+      - 'curriculum/**/README.md'
+      - 'library/**/README.md'
+      - 'MathBooks/Forcing.lean'
+      - 'curriculum/05-graduate/F9-forcing/**'
+      - 'library/05-graduate/foundations/F9/draft/obligations.tsv'
+      - 'library/05-graduate/foundations/F9/draft/proofs/**'
+      - 'library/05-graduate/foundations/F9/draft/print/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forcing-draft-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+      - name: Run the repository's full proof and site build
+        run: python3 tools/build.py
+      - name: Store the Forcing reader and native Verso output
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-forcing-site
+          path: |
+            .lake/build/literate-html/books/Forcing/
+            .lake/build/literate-html/MathBooks/Forcing/
+            .lake/build/literate-html/read/index.html
+          if-no-files-found: error
+
+  edition:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Check committed PDF, EPUB, HTML, and mathematical inventory
+        run: |
+          python3 -m venv "$RUNNER_TEMP/forcing-edition"
+          "$RUNNER_TEMP/forcing-edition/bin/pip" install 'pypdf==6.5.0'
+          "$RUNNER_TEMP/forcing-edition/bin/python" library/05-graduate/foundations/F9/draft/print/build.py --check
+      - name: Check the curriculum index files
+        if: always()
+        run: python3 tools/book_folders.py --check
+      - name: Test the curriculum
+        if: always()
+        run: python3 tools/test_curriculum.py

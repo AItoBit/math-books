@@ -88,7 +88,8 @@ def verify_audit(root, entry, module, audit, manuscript):
         raise ValueError(f"Outdated Lean audit driver for {code}")
     lines = subprocess.check_output(["lake", "env", "lean", str(checks)], cwd=root, text=True)
     observed = {}
-    for line in lines.splitlines():
+    reports = re.sub(r"\[[^\[\]]*\]", lambda match: " ".join(match[0].split()), lines)
+    for line in reports.splitlines():
         match = re.fullmatch(rf"'{re.escape(prefix)}\.(\w+)' (?:does not depend on any axioms|"
                              r"depends on axioms: \[(.*?)\])", line)
         if not match:
@@ -123,7 +124,7 @@ def stage(root: Path, out: Path):
                 or audit["target"] != int(entry["pages"])):
             raise ValueError(f"Graduate catalogue mismatch for {module}")
         manuscript = source.read_text(encoding="utf-8")
-        names = re.findall(r"^(?:noncomputable )?(?:theorem|abbrev|def) (\w+)", manuscript, re.M)
+        names = re.findall(r"^(?:noncomputable )?(?:theorem|abbrev|def|inductive) (\w+)", manuscript, re.M)
         recorded = [n for s in audit["sections"] for n in s["declarations"]]
         if not names or names != recorded:
             raise ValueError(f"Stale declaration map for {module}")

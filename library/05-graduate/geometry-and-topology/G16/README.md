@@ -11,6 +11,6 @@
 - [G5 · Algebraic Topology](../../../04-undergraduate/geometry-and-topology/G5/)
 - [C8 · Classical Mechanics](../../../04-undergraduate/computation-and-applications/C8/)
 
-An introductory study pilot is available in [chapters](draft/chapters/01.md), [PDF](draft/print/G16.pdf) and [EPUB](draft/G16.epub). Full formalization remains in progress.
+This is a planned topic. No published book is linked yet.
 
 Start a draft from the repository root with `python library/start.py G16`.

@@ -1,0 +1,7 @@
+# F9 · Integration record for Sections 16.48–16.50
+
+The [canonical Lean manuscript](../../../../../../MathBooks/Forcing.lean), [edition audit](../../../../../../curriculum/05-graduate/F9-forcing/audit.json), and [obligation ledger](../obligations.tsv) describe the same 510-page draft. This increment adds ten obligations, five declarations and one worked exercise. It proves preservation of unavoidable occurrence along inclusion of families and computes the exact first-hit range on all distinct pairs. The exercise combines that calculation with a failure of separation.
+
+The [standalone proof check](https://github.com/AItoBit/math-books/actions/runs/53198595540) passed. The [edition review](https://github.com/AItoBit/math-books/actions/runs/53203453031) generated the PDF, EPUB, HTML, and native Verso versions from `fa2651e`. The output ledger records 1,208 obligations and the type and axiom checks cover the 1,128 declarations recorded in the edition. Inspected the 15 selected pages, including all three new arguments, four reflowed spreads, the contents and the solution index. The selected code listings lie within the checked print margin.
+
+The next authoring checkpoint concerns a concrete local roster and the related infinity sentence. The whole-book semantic and external reviews, the simultaneous closure question in Section 16.27 and the catalogue gates remain open. Reproduce the checks using the [authoring record](../README.md).

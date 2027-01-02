@@ -1,0 +1,7 @@
+# F9 · Integration record for Sections 16.63–16.71
+
+The [canonical Lean manuscript](../../../../../../MathBooks/Forcing.lean), [edition audit](../../../../../../curriculum/05-graduate/F9-forcing/audit.json), and [obligation ledger](../obligations.tsv) describe the same 510-page draft. This increment adds 25 inventoried obligations, 19 declarations and two worked exercises. It gives exact closure under quantifier-free cuts at one final roster and distinguishes this from the atomic output test.
+
+The [standalone proof check](https://github.com/AItoBit/math-books/actions/runs/53218219338) passed. The [edition review](https://github.com/AItoBit/math-books/actions/runs/53224562631) verified the compiled PDF, EPUB, HTML and native Verso versions from `55524ec`. The author inspected 33 rendered pages, covering the contents and solution index, all ten new content pages (491–500), and all ten earlier two-page spreads whose parity changed. The reviewed sample retained the listings, running heads and footers within the page. Automated page-count and text-placement checks covered the entire PDF.
+
+Reproduce the checks using the [authoring record](../README.md). The [reflected cuts continuation](reflected-cuts.md) addresses exact closure under arbitrary quantified cuts by building a roster which reflects witnesses from a fixed ambient domain. The simultaneous closure premise still has further clauses.

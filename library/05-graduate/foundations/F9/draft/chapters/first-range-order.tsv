@@ -1,0 +1,34 @@
+section	kind	statement	declarations
+16.265	definition	The block at a natural number has the two entries with the corresponding Boolean indices.	binarySearchBlock
+16.265	definition	The family of blocks is the set-valued range of the block function.	binarySearchFamily
+16.265	lemma	A member of a block is the table entry at some Boolean slot of that block.	mem_binary_search_block
+16.265	proof	Test the two Boolean cases with the insertion and singleton membership rules.	mem_binary_search_block
+16.265	proposition	An injective table has separate blocks and distinct entries at each block.	binary_search_blocks_separate
+16.266	definition	Interleave two prescribed positions for each block and use a filtered original sequence in the third positions.	branchOrderedReading
+16.266	calculation	The position three times the block index gives its preferred entry.	branch_ordered_preferred
+16.266	calculation	The following position gives the other entry of that same block.	branch_ordered_other
+16.266	theorem	The reordering enumerates exactly the original range if it contains all table entries.	branch_ordered_range
+16.266	proof	Every inserted entry stays in the source, including the fallback at block zero.	branch_ordered_range
+16.266	proof	Every original value occurs in a prescribed pair position or in its third position outside the table.	branch_ordered_range
+16.267	proposition	For an injective table the preferred position is the first hit for its block.	branch_ordered_first
+16.267	proof	An earlier prescribed hit would have the same block index by injectivity, contrary to its smaller position.	branch_ordered_first
+16.267	boundary	A fallback can only hit block zero, whose preferred position is already zero.	branch_ordered_first
+16.268	definition	The selected range collects exactly the preferred table entries.	branchSelectedRange
+16.268	proposition	The selected range is the first range for the family in the new sequence.	branch_selected_first_range
+16.268	proof	Use the known first hit for the forward membership witness and uniqueness of the first index for the converse.	branch_selected_first_range
+16.268	proposition	The selected range determines the binary branch when the table is injective.	branch_selected_range_injective
+16.268	proof	An entry of one selection appearing in the other selection forces both its index and its bit to match.	branch_selected_range_injective
+16.269	theorem	Some reordering of the given countable domain fails first-range admission both directly and at its reserved sequence.	some_reordering_fails_first_range_admission
+16.269	proof	Admission of every selected range would inject the uncountable branch type into the countable original range.	some_reordering_fails_first_range_admission
+16.269	proof	Failure for the missing first range passes to the reserved sequence by invariance of first-hit values.	some_reordering_fails_first_range_admission
+16.270	definition	Form the adjacent ordinal table using twice the natural index plus the Boolean bit.	adjacentOrdinalEntry
+16.270	lemma	The adjacent ordinal table is injective.	adjacent_ordinal_entry_injective
+16.270	proof	Equality of the finite ordinals gives equality of indices, which determines the quotient and the remainder modulo two.	adjacent_ordinal_entry_injective
+16.270	definition	Extend the ordinal reading seed by the adjacent pairs and the set of all those pairs.	ordinalPairSeed
+16.270	proposition	The enlarged seed is countable, nonempty and transitive.	ordinal_pair_seed_data
+16.270	proof	Members of the added family are adjacent pairs and members of any adjacent pair are finite ordinals in the original seed.	ordinal_pair_seed_data
+16.271	exercise	Find a countable transitive reading of the displayed theory and an enumeration whose reserved sequence fails admission, preserving the finite-ordinal collector.	displayed_theory_bad_reserved_reading
+16.271	solution	Preserve the enlarged seed in a countable reading and reorder its enumeration using the adjacent pairs as the table.	displayed_theory_bad_reserved_reading
+16.271	proof	The equality of ranges preserves the reading, transitivity and admission of the collector after reordering.	displayed_theory_bad_reserved_reading
+16.272	corollary	For the resulting reserved sequence there is no roster with that evaluation profile satisfying the fixed closure clauses.	displayed_theory_profile_obstruction
+16.272	proof	Literal search closure on a child-closed roster would imply the prohibited admission property for precisely its evaluation sequence.	displayed_theory_profile_obstruction

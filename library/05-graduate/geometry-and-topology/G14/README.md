@@ -11,6 +11,6 @@
 - [G13 · Schemes](../G13/)
 - [A10 · Homological Algebra](../../algebra/A10/)
 
-An introductory study pilot is available in [chapters](draft/chapters/01.md), [PDF](draft/print/G14.pdf) and [EPUB](draft/G14.epub). Full formalization remains in progress.
+This is a planned topic. No published book is linked yet.
 
 Start a draft from the repository root with `python library/start.py G14`.

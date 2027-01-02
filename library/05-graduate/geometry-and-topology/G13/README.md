@@ -11,6 +11,6 @@
 - [G7 · Algebraic Varieties](../../../04-undergraduate/geometry-and-topology/G7/)
 - [F6 · Category Theory](../../../04-undergraduate/foundations/F6/)
 
-An introductory study pilot is available in [chapters](draft/chapters/01.md), [PDF](draft/print/G13.pdf) and [EPUB](draft/G13.epub). Full formalization remains in progress.
+This is a planned topic. No published book is linked yet.
 
 Start a draft from the repository root with `python library/start.py G13`.

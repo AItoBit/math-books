@@ -1,0 +1,31 @@
+name: Check Linear Systems companion
+on:
+  pull_request:
+    paths:
+      - 'MathBooks/LinearSystems.lean'
+      - 'tools/linear_systems.py'
+      - 'editions/linear-systems/**'
+      - '.github/workflows/linear-systems.yml'
+permissions:
+  contents: read
+concurrency:
+  group: linear-systems-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false
+          test: false
+          use-mathlib-cache: false
+      - name: Fetch the pinned dependencies and check the book
+        run: |
+          lake env lean --version
+          lake exe cache get $(awk '/^import Mathlib\./ {print $2}' MathBooks/LinearSystems.lean)
+          lake build MathBooks.LinearSystems
+          python3 editions/linear-systems/check.py

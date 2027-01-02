@@ -9,12 +9,12 @@ from pathlib import Path
 import re
 import shutil
 from urllib.parse import urlsplit, unquote
+from xml.etree import ElementTree
 from zipfile import ZipFile
 
-from reader_art import cover
+from reader_art import cover, curriculum_cover
 import curriculum
 import research_reader
-from csv import DictReader
 from reader_catalog import PREVIEW_MODULES, catalogue, slug
 from reader_epub import write_epub
 from reader_text import sections
@@ -94,60 +94,88 @@ def jacket(b, prefix=""):
 
 
 def undergraduate_previews():
-    """Link the drafts whose files are staged by the site build."""
-    with (ROOT / "curriculum/04-undergraduate/volumes.csv").open(encoding="utf-8", newline="") as source:
-        titles = {row["code"]: row["title"] for row in DictReader(source)}
-    rows = []
-    for module, edition in PREVIEW_MODULES.items():
-        code = edition.split("/", 1)[0]
-        label = escape(f"{code} · {titles[code]}")
-        prefix = f"../previews/{edition}"
-        rows.append(
-            f'<li><strong>{label}</strong> · '
-            f'<a href="../MathBooks/{module}/">Verso</a> · '
-            f'<a href="{prefix}.pdf">PDF</a> · '
-            f'<a href="{prefix}.epub" download>EPUB</a> · '
-            f'<a href="{SRC}{module}.lean">Lean source</a></li>'
-        )
-    return (
-        '<section aria-labelledby="undergraduate-previews">'
-        '<h2 id="undergraduate-previews">Undergraduate drafts</h2>'
-        f'<ul>{"".join(rows)}</ul>'
-        f'<p><a href="{REPO}/tree/main/curriculum/04-undergraduate">'
-        'Undergraduate catalogue and edition status</a></p></section>'
-    )
+    """Only registered previews, in the order of the semester plan."""
+    folder = ROOT / "curriculum/04-undergraduate"
+    titles = {v["code"]: v["title"] for v in
+              curriculum.rows(folder / "volumes.csv", "code title year pages prerequisites")}
+    links = {path.split("/")[0]: curriculum.preview_links(module, path, "../")
+             for module, path in PREVIEW_MODULES.items()}
+    for term in curriculum.rows(folder / "semesters.csv", "year semester sequence"):
+        for code in term["sequence"].split():
+            if code in links:
+                yield dict(code=code, title=titles[code], links=links[code],
+                           year=term["year"], semester=term["semester"])
+
+
+def graduate_volumes(editions):
+    """Keep the original F8 manuscript distinct from the longer study edition."""
+    for edition in editions:
+        yield edition
+        if edition["code"] == "F8":
+            yield dict(code="F8", title=edition["title"], opening=True,
+                       status="Opening manuscript (draft)", links=curriculum.model_theory_draft_links("../"))
+
+
+def cover_key(edition):
+    return edition["code"] + ("-opening" if edition.get("opening") else "")
+
+
+def stage_curriculum_covers(directory, previews, graduate):
+    for edition in [*previews, *graduate_volumes(graduate)]:
+        key = cover_key(edition)
+        if edition.get("opening"):
+            caption = "GRADUATE   /   OPENING DRAFT"
+        elif edition.get("year"):
+            caption = "UNDERGRADUATE   /   DRAFT"
+        else:
+            caption = "GRADUATE"
+        image = curriculum_cover(key, edition["title"], caption)
+        ElementTree.fromstring(image)
+        write(directory / f"{key}.svg", image)
+
+
+def edition_card(edition):
+    links = edition["links"]
+    code = edition["code"]
+    title = escape(edition["title"])
+    key = cover_key(edition)
+    target = escape(links.get("Read", links["Verso"]))
+    year = edition.get("year") or "graduate"
+    if year == "graduate":
+        heading = "h3"
+        byline = f"Graduate · {code}"
+        status = escape(edition["status"])
+        if "pages" in edition:
+            status += f' · {edition["pages"]} target pages'
+    else:
+        heading = "h4"
+        byline = f"{metadata(edition)} · {code}"
+        status = "Chapter draft"
+    label = f"{title} · {status}"
+    actions = []
+    for name in ("Read", "PDF", "EPUB", "Verso", "Lean"):
+        if name in links:
+            attr = ' class="read"' if name == "Read" else " download" if name == "EPUB" else ""
+            actions.append(f'<a href="{escape(links[name])}"{attr} aria-label="{name} · {label}">{name}</a>')
+    return f'''<li class="volume" data-year="{year}" data-book="{key}" data-code="{code}" data-aliases="{status}">
+<a class="front" href="{target}" aria-hidden="true" tabindex="-1">
+<span class="jacket"><img src="assets/covers/{key}.svg" width="480" height="672" loading="lazy"
+ alt="{title} cover"></span></a>
+<div class="byline">{byline}</div>
+<{heading}><a href="{target}">{title}</a></{heading}>
+<p class="count">{status}</p>
+<div class="links">{"".join(actions)}</div>
+</li>'''
 
 
 def graduate_shelf(editions):
-    articles = []
-    for edition in editions:
-        title = escape(edition["title"])
-        links = edition["links"]
-        downloads = "".join(
-            f'<a href="{escape(href, quote=True)}">{label}</a>'
-            for label, href in links.items()
-        )
-        draft = ""
-        if edition["code"] == "F8":
-            draft_links = curriculum.model_theory_draft_links("../")
-            draft_downloads = "".join(
-                f'<a href="{escape(href, quote=True)}" aria-label="Opening manuscript · {label}">{label}</a>'
-                for label, href in draft_links.items()
-            )
-            draft = ('<h4>Opening manuscript (draft)</h4>'
-                     f'<div class="links">{draft_downloads}</div>')
-        articles.append(
-            f'<article><h3><a href="{escape(links["Read"], quote=True)}">'
-            f'{edition["code"]} · {title}</a></h3>'
-            f'<p class="count">{escape(edition["status"])} · {edition["pages"]} target pages</p>'
-            f'<div class="links">{downloads}</div>{draft}</article>'
-        )
-    if not articles:
+    cards = "".join(edition_card(v) for v in graduate_volumes(editions))
+    if not cards:
         return ""
-    return ('<section id="graduate" aria-labelledby="graduate-heading">'
-            '<h2 id="graduate-heading">Graduate books</h2>'
-            '<p><a href="curriculum/?level=graduate">Browse the graduate curriculum</a></p>'
-            + "".join(articles) + '</section>')
+    return f'''<section class="collection" id="graduate" aria-labelledby="graduate-heading">
+<div class="collection-heading"><h2 id="graduate-heading">Graduate</h2>
+<a href="curriculum/?level=graduate">Graduate by specialty{ARROW}</a></div>
+<ul class="shelf">{cards}</ul></section>'''
 
 
 def staged_graduate_editions(out):
@@ -160,6 +188,7 @@ def staged_graduate_editions(out):
 
 
 def research_cards(research, base=""):
+    heading = "h2" if base else "h3"
     cards = []
     for book in research:
         code = book["code"]
@@ -174,7 +203,7 @@ def research_cards(research, base=""):
         cards.append(f'''<li class="volume" data-year="research" data-book="{book['module']}" data-code="{code}" data-aliases="{aliases}">
 <a class="front" href="{to}" aria-hidden="true" tabindex="-1">{jacket(book, to)}</a>
 <div class="byline">Research <span>·</span> {code} <span>·</span> {kind}</div>
-<h2><a href="{to}">{title}</a></h2>
+<{heading}><a href="{to}">{title}</a></{heading}>
 <p class="count">{pages} pages · {book['proofs']} checks</p>
 <div class="links"><a class="read" href="{to}">Read{ARROW}</a>
 <a href="{urls['PDF']}">PDF</a><a href="{urls['EPUB']}" download>EPUB</a>
@@ -259,7 +288,7 @@ def study_card(title, reader, pdf, epub, verso, source):
             f'<a href="{source}">Lean source</a></div></article>')
 
 
-def shelf(books, graduate, research=(), elementary=""):
+def shelf(books, graduate, previews, research=(), elementary=""):
     cards = []
     total = sum(len(b["chapters"]) for b in books)
     years = sorted({b['year'] for b in books})
@@ -275,17 +304,25 @@ def shelf(books, graduate, research=(), elementary=""):
         cards.append(f'''<li class="volume" data-year="{book['year']}" data-book="{m}">
 <a class="front" href="{to}" aria-hidden="true" tabindex="-1">{jacket(book, to)}</a>
 <div class="byline">{metadata(book)}</div>
-<h2><a href="{to}">{title}</a></h2>
+<h3><a href="{to}">{title}</a></h3>
 <p class="count">{n} chapters · {book['length']} pages</p>
 <div class="links"><a class="read" href="{to}1/">Read{ARROW}</a>
 <a href="../books/{m}.pdf">PDF</a><a href="{to}{m}.epub" download>EPUB</a>
 <a href="../MathBooks/{m}/">Verso</a></div>
 <details class="matches" hidden><summary></summary><ul>{results}</ul></details>
 </li>''')
+    research_section = ""
     if research:
         filters += '<button type="button" data-year="research" aria-pressed="false">Research</button>'
-        cards.extend(research_cards(research))
+        research_section = f'''<section class="collection" id="research" aria-labelledby="research-heading">
+<div class="collection-heading"><h2 id="research-heading">Research drafts</h2>
+<a href="research/">All research drafts{ARROW}</a></div>
+<ul class="shelf">{"".join(research_cards(research))}</ul></section>'''
     stats = f"{len(books)} degree books · {total} chapters · {len(years)} years"
+    if previews:
+        stats += f" · {len(previews)} undergraduate drafts"
+    if graduate:
+        stats += f" · {len(graduate)} graduate titles"
     if research:
         stats += f" · {len(research)} research drafts"
     return page("Mathematics library", "Read mathematics books and research drafts in English with Lean 4 proofs.",
@@ -293,13 +330,12 @@ def shelf(books, graduate, research=(), elementary=""):
 <div><h1>Mathematics library</h1>
 <p id="stats" role="status">{stats}</p>
 <nav class="catalogue-links" aria-label="Browse the collection">
-<a href="curriculum/?level=undergraduate">Undergraduate by semester</a>
-<a href="curriculum/?level=graduate">Graduate by specialty</a>
+<a class="section-link" href="#undergraduate">Undergraduate</a>
+{'<a class="section-link" href="#graduate">Graduate</a>' if graduate else ''}
+<a href="#undergraduate-previews">Undergraduate drafts</a>
 <a href="curriculum/?view=books">All editions</a>
 <a href="#study-companions">Study editions and proof companions</a>
 <a href="editions/">Historical works and study editions</a>
-<a href="#undergraduate-previews">Undergraduate drafts</a>
-{'<a href="#graduate">Graduate books</a>' if graduate else ''}
 <a href="curriculum/">Subjects and reading paths</a>
 <a href="research/">Research drafts</a>
 {'<a href="?level=research&amp;q=companion">Research companions</a>' if any(b.get("companion") for b in research) else ''}
@@ -313,11 +349,18 @@ def shelf(books, graduate, research=(), elementary=""):
 <input type="search" aria-label="Search books or chapters" placeholder="Search books or chapters" autocomplete="off"></label>
 </div>
 <p class="empty" hidden>No matches in this selection. <button type="button">Show all books</button></p>
+<section class="collection" id="undergraduate" aria-labelledby="undergraduate-heading">
+<div class="collection-heading"><h2 id="undergraduate-heading">Undergraduate</h2>
+<a href="curriculum/?level=undergraduate">Undergraduate by semester{ARROW}</a></div>
 <ul class="shelf">{"".join(cards)}</ul>
-{elementary}
+<div id="undergraduate-previews">
+<div class="collection-heading"><h3>Undergraduate drafts</h3>
+<a href="{REPO}/tree/main/curriculum/04-undergraduate">Catalogue and edition status ↗</a></div>
+<ul class="shelf">{"".join(edition_card(v) for v in previews)}</ul></div></section>
 {graduate_shelf(graduate)}
-{study_companions()}
-{undergraduate_previews()}''', "library")
+{research_section}
+{elementary}
+{study_companions()}''', "library")
 
 
 def contents(b, current=0):
@@ -585,9 +628,12 @@ def stage_shelf(out, volumes):
     write(plan, curriculum.render(ROOT, volumes, slug))
     research = research_reader.catalogue(ROOT)
     graduate = list(staged_graduate_editions(out))
-    write(shelf_dir / "index.html", shelf(volumes, graduate, research, elementary_drafts(out)))
+    previews = list(undergraduate_previews())
+    stage_curriculum_covers(shelf_dir / "assets/covers", previews, graduate)
+    write(shelf_dir / "index.html", shelf(volumes, graduate, previews, research, elementary_drafts(out)))
     research_reader.stage(ROOT, out, research)
     LinkCheck(plan)
+    print(f"Illustrated {len(previews)} undergraduate drafts and {len(list(graduate_volumes(graduate)))} graduate editions.")
 
 
 def build(out: Path, books: dict):

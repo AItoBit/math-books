@@ -154,6 +154,40 @@ class CurriculumTests(unittest.TestCase):
             self.assertTrue(record["href"].startswith("../"))
             self.assertIn("/read/" + record["href"][3:] + ")", readme)
 
+    def test_illustrated_degree_sections(self):
+        from tempfile import TemporaryDirectory
+        from xml.etree import ElementTree
+        from library import shelf, stage_curriculum_covers, undergraduate_previews
+
+        previews = list(undergraduate_previews())
+        graduate = graduate_editions(ROOT)
+        books = [dict(book, length=book["pages"][-1]) for book in self.books]
+        home = shelf(books, graduate, previews)
+        for anchor in ("undergraduate", "undergraduate-previews", "graduate"):
+            self.assertEqual(home.count(f'id="{anchor}"'), 1)
+            self.assertIn(f'href="#{anchor}"', home)
+        self.assertCountEqual([v["code"] for v in previews],
+                              [path.split("/")[0] for path in PREVIEW_MODULES.values()])
+        self.assertEqual([v["year"] for v in previews], sorted(v["year"] for v in previews))
+
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            stage_curriculum_covers(root / "assets/covers", previews, graduate)
+            for level, count in (("undergraduate", len(books) + len(previews)),
+                                 ("graduate", len(graduate) + 1)):
+                section = home.split(f'id="{level}"', 1)[1].split("</section>", 1)[0]
+                cards = section.split('<li class="volume"')[1:]
+                self.assertEqual(len(cards), count)
+                for card in cards:
+                    src = re.search(r'<img src="([^"]+)"', card)[1]
+                    if src.startswith("assets/covers/"):
+                        svg = ElementTree.parse(root / src)
+                        self.assertTrue(svg.findtext("{http://www.w3.org/2000/svg}title"))
+                    for label, pattern in (("PDF", r'[^"]+\.pdf'), ("EPUB", r'[^"]+\.epub'),
+                                           ("Verso", r'\.\./MathBooks/[^"]+/')):
+                        self.assertRegex(card, f'<a href="{pattern}"[^>]*>{label}</a>')
+        self.assertNotIn('id="graduate"', shelf(books, [], previews))
+
     def test_model_theory_editions_on_both_shelves(self):
         from urllib.parse import urljoin
         from library import graduate_shelf

@@ -84,6 +84,8 @@
   const input = filters.querySelector("input[type=search]");
   const tabs = Array.from(document.querySelectorAll(".tabs button"));
   const cards = Array.from(document.querySelectorAll(".volume"));
+  const groups = document.querySelectorAll(".collection, #undergraduate-previews");
+  const titleOf = card => card.querySelector("h2, h3, h4").textContent;
   const summary = one("#stats").textContent;
   const url = new URL(location.href);
   let year = url.searchParams.get("level") === "research" ? "research" : url.searchParams.get("year");
@@ -99,10 +101,17 @@
     for (const card of cards) {
       card.hidden = !!year && card.dataset.year !== year;
       if (card.hidden) continue;
-      const title = normal(card.querySelector("h2").textContent + " " + (card.dataset.aliases || ""));
+      const title = normal(titleOf(card) + " " + (card.dataset.aliases || ""));
       const code = normal(card.dataset.code || card.dataset.book);
-      const terms = words.filter(word => word !== code && !title.includes(word));
+      const level = card.closest(".collection")?.id;
+      const terms = words.filter(word => word !== code && word !== level && !title.includes(word));
       const matches = card.querySelector(".matches");
+      // Curriculum editions link directly to their files, without a chapter index.
+      if (!matches) {
+        card.hidden = terms.length > 0;
+        if (!card.hidden) books++;
+        continue;
+      }
       let hits = 0;
       for (const row of matches.querySelectorAll("li")) {
         const name = normal(row.textContent);
@@ -115,11 +124,13 @@
       matches.querySelector("summary").textContent = amount(hits, "matching chapter");
       if (hits) { books++; chapters += hits; }
     }
+    for (const group of groups) group.hidden = !group.querySelector(".volume:not([hidden])");
     one(".empty").hidden = !!books;
     one("#stats").textContent = year || query ?
       amount(books, year === "research" ? "research draft" : "book") +
-      " · " + amount(chapters, "chapter") : summary;
+      (chapters ? " · " + amount(chapters, "chapter") : "") : summary;
     if (update) {
+      url.hash = "";
       const research = year === "research";
       for (const [key, val] of [["year", research ? "" : year], ["level", research ? "research" : ""], ["q", query]]) {
         if (val) url.searchParams.set(key, val);
@@ -135,18 +146,23 @@
     const link = card.querySelectorAll(".matches a")[number - 1];
     if (!link) return;
     const resume = one("#resume");
-    resume.textContent = "Continue " + card.querySelector("h2").textContent + " · Ch. " + number + " →";
+    resume.textContent = "Continue " + titleOf(card) + " · Ch. " + number + " →";
     resume.href = link.href;
     resume.hidden = false;
   }
   for (const tab of tabs) tab.onclick = () => { year = tab.dataset.year; filter(); };
   input.oninput = () => filter();
-  one(".empty button").onclick = () => {
+  function reset() {
     input.value = "";
     year = "";
     filter();
-    input.focus();
-  };
+  }
+  one(".empty button").onclick = () => { reset(); input.focus(); };
+  // Reveal the whole destination before native fragment navigation, even after a search.
+  for (const link of document.querySelectorAll('.catalogue-links a[href^="#"]')) {
+    if (!one(link.hash)?.closest(".collection")) continue;
+    link.addEventListener("click", () => { if (year || input.value) reset(); });
+  }
   filters.hidden = false;
   filter(false);
   resume();

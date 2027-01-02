@@ -1,0 +1,16 @@
+section	kind	statement	declarations
+16.81	definition	Map a smaller-domain eligible position into the ambient domain.	outputPositionInAmbient
+16.81	proof	Transfer membership of a local witness by inclusion and its forcing test by agreement after the two register updates.	outputPositionInAmbient
+16.81	lemma	The operation preserves the slot index and refinement condition.	output_position_in_ambient_keeps_indices
+16.81	proof	Unpack the position and compare the preserved projections.	output_position_in_ambient_keeps_indices
+16.82	lemma	An accepted ambient position has an admitted chosen value which satisfies the relation over the smaller domain.	selected_ambient_output
+16.82	proof	Use child closure of the admitted ambient output tree to admit the chosen output name.	selected_ambient_output
+16.82	proof	Transfer the ambient formula test back and apply smaller-domain uniform truth.	selected_ambient_output
+16.83	exercise	Show exactness of the ambient output value for a single-valued relation.	ambient_output_image
+16.83	solution	Recover input membership by upward closure and read the selected ambient output.	ambient_output_image
+16.83	solution	Lift a local position while retaining its condition and use local uniqueness to obtain the desired output.	ambient_output_image
+16.84	corollary	The ambient and local output trees have equal values under the exercise hypotheses.	ambient_output_value_agrees
+16.84	proof	Use uniqueness of a set satisfying the same image specification.	ambient_output_value_agrees
+16.85	definition	Closure under the ambient output construction on locally admitted inputs and parameters.	ContainsAmbientOutputs
+16.85	theorem	Containing the ambient outputs yields the Replacement scheme under the stated truth and reflection assumptions.	replacement_of_ambient_outputs
+16.85	proof	Lift the parameters and input, obtain the admitted ambient tree and read its value as the exact image.	replacement_of_ambient_outputs

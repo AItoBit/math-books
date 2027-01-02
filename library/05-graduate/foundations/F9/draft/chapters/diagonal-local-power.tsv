@@ -1,0 +1,23 @@
+section	kind	statement	declarations
+16.140	definition	Use countably many slots selected by the diagonal exclusion test to name an object.	diagonalPresented
+16.140	lemma	The value of an accepted diagonal name is exactly the diagonal subset of the collector.	diagonal_presented_value
+16.140	proof	Read each accepted child as a finite ordinal, and use the witnessing ordinal index in the reverse direction.	diagonal_presented_value
+16.141	definition	Prepend the named diagonal and copy the old sequence into the remaining seeds.	diagonalExtensionSeeds
+16.141	definition	Iterate the local closure after adjoining a diagonal.	diagonalExtensionRound
+16.141	definition	Regard each round as the range of its natural-number list.	diagonalRoundNames
+16.141	lemma	The successor round retains the predecessor, contains its diagonal, and has the local closures.	diagonal_extension_step
+16.141	proof	Use the old index plus one, the new seed at zero, and the existing local roster extension.	diagonal_extension_step
+16.141	corollary	Every round is retained in any later round.	diagonal_round_mono
+16.142	definition	Index the entire extension by pairs consisting of a round and a position.	diagonalExtensionNames
+16.142	lemma	Membership in the extension is equivalent to membership in a round.	mem_diagonal_extension_names
+16.142	lemma	The extension has child, pair, union and indexed collector names.	diagonal_extension_local_closure
+16.142	proof	For pairs, retain both names at the larger round and then use the next round's pair closure.	diagonal_extension_local_closure
+16.142	proof	Use one successor round for children or unions and the first successor for collectors.	diagonal_extension_local_closure
+16.142	lemma	The extension's value domain is countable.	diagonal_extension_countable_values
+16.142	proof	Identify the value domain with the range of evaluation on pairs of indices.	diagonal_extension_countable_values
+16.143	theorem	At an accepted label, the diagonal extension has no internal power witness for the collector.	diagonal_extension_no_collector_power
+16.143	proof	Move a proposed witness to a child-closed round, then use the diagonal of that round as a missing subset.	diagonal_extension_no_collector_power
+16.143	proof	The diagonal is admitted through the next round, but a membership child would put it back in the round that misses it.	diagonal_extension_no_collector_power
+16.144	exercise	Exhibit a countable transitive domain with local Pairing, Union, and an inductive object but failing internal Power.	diagonal_extension_local_model countable_transitive_local_model_without_power
+16.144	solution	Use the always-accepting filter on the natural numbers and the constant leaf list.	countable_transitive_local_model_without_power
+16.144	solution	Use the name closures for the two operations and the collector, then apply the diagonal obstruction.	diagonal_extension_local_model

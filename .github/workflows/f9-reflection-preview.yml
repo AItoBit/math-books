@@ -1,0 +1,59 @@
+name: Measure the Forcing reflection argument in print
+
+on:
+  push:
+    branches: [books/f9-forcing]
+    paths:
+      - '.github/workflows/f9-reflection-preview.yml'
+      - 'library/05-graduate/foundations/F9/draft/chapters/preview_reflection_power.py'
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: forcing-reflection-print-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Confirm the 510-page prerequisite edition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/164979279683" --jq '.steps[] | select(.name == "Compile the integrated source and check its PDF, HTML and EPUB") | .conclusion')
+          test "$conclusion" = success
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 53273450236
+          name: forcing-review-editions
+          path: .f9-checked-edition
+      - name: Install the pinned typesetter
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --retry 2 -fLSs 'https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz' -o tectonic.tar.gz
+          echo '8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7  tectonic.tar.gz' | sha256sum --check
+          mkdir -p f9-tools
+          tar -xzf tectonic.tar.gz -C f9-tools
+          echo "$RUNNER_TEMP/f9-tools" >> "$GITHUB_PATH"
+      - name: Check the assembled print layout
+        run: |
+          python3 -m venv "$RUNNER_TEMP/f9-python"
+          "$RUNNER_TEMP/f9-python/bin/pip" install 'pypdf==6.5.0' 'PyMuPDF==1.26.7'
+          "$RUNNER_TEMP/f9-python/bin/python" library/05-graduate/foundations/F9/draft/chapters/preview_reflection_power.py .f9-checked-edition
+      - uses: actions/upload-artifact@v4
+        with:
+          name: forcing-reflection-print-layout
+          path: |
+            MathBooks/Forcing.lean
+            library/05-graduate/foundations/F9/draft/obligations.tsv
+            library/05-graduate/foundations/F9/draft/print/build.py
+            curriculum/05-graduate/F9-forcing/Forcing.pdf
+            curriculum/05-graduate/F9-forcing/Forcing.tex
+          if-no-files-found: error

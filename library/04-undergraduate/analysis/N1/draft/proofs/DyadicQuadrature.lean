@@ -586,4 +586,173 @@ theorem cubic_refinement_radii :
 #print axioms cubic_coarse_budget
 #print axioms cubic_refinement_radii
 
+/-- Half the signed-error width contributed by one block. -/
+noncomputable def blockRadius (n : ℕ) (a b lower upper : ℝ) : ℝ :=
+  (upper - lower) * curvatureScale n a b / 2
+
+/-- An ordered block and an ordered curvature range give a nonnegative radius. -/
+theorem blockRadius_nonneg (n : ℕ) {a b lower upper : ℝ}
+    (hab : a ≤ b) (hcurv : lower ≤ upper) :
+    0 ≤ blockRadius n a b lower upper := by
+  have hwidth : 0 ≤ b - a := sub_nonneg.mpr hab
+  have hspread : 0 ≤ upper - lower := sub_nonneg.mpr hcurv
+  unfold blockRadius curvatureScale
+  positivity
+
+/-- Collapsed intervals and exact curvature ranges contribute zero radius. -/
+theorem blockRadius_vanishes (n : ℕ) (a b lower upper : ℝ) :
+    blockRadius n a a lower upper = 0 ∧ blockRadius n a b lower lower = 0 := by
+  simp [blockRadius, curvatureScale]
+
+/-- At fixed endpoints the curvature factor is quartered by an extra level. -/
+theorem curvatureScale_succ (n : ℕ) (a b : ℝ) :
+    curvatureScale (n + 1) a b = curvatureScale n a b / 4 := by
+  simp only [curvatureScale, pow_succ]
+  ring
+
+/-- One step buys three quarters of the old radius when the bounds stay fixed. -/
+theorem blockRadius_refine (n : ℕ) (a b lower upper : ℝ) :
+    blockRadius (n + 1) a b lower upper = blockRadius n a b lower upper / 4 ∧
+      blockRadius n a b lower upper - blockRadius (n + 1) a b lower upper =
+        3 * blockRadius n a b lower upper / 4 := by
+  have h : blockRadius (n + 1) a b lower upper = blockRadius n a b lower upper / 4 := by
+    unfold blockRadius
+    rw [curvatureScale_succ]
+    ring
+  exact ⟨h, by rw [h]; ring⟩
+
+/-- Two local curvature certificates yield a corrected estimate with additive radius. -/
+theorem dyadic_split_centered {f : ℝ → ℝ} {a b c s t lo₁ hi₁ lo₂ hi₂ : ℝ}
+    {n k : ℕ}
+    (left : SignedCertificate f a b s
+      (lo₁ * curvatureScale n a b) (hi₁ * curvatureScale n a b))
+    (right : SignedCertificate f b c t
+      (lo₂ * curvatureScale k b c) (hi₂ * curvatureScale k b c)) :
+    |(s + t -
+        ((lo₁ * curvatureScale n a b + lo₂ * curvatureScale k b c) +
+          (hi₁ * curvatureScale n a b + hi₂ * curvatureScale k b c)) / 2) -
+      (∫ x in a..c, f x)| ≤ blockRadius n a b lo₁ hi₁ + blockRadius k b c lo₂ hi₂ := by
+  have composed := (left.append right).centered
+  have regroup :
+      (hi₁ * curvatureScale n a b + hi₂ * curvatureScale k b c -
+        (lo₁ * curvatureScale n a b + lo₂ * curvatureScale k b c)) / 2 =
+        blockRadius n a b lo₁ hi₁ + blockRadius k b c lo₂ hi₂ := by
+    unfold blockRadius
+    ring
+  rw [regroup] at composed
+  exact composed
+
+/-- A one-block refinement passes exactly when the gain covers the shortfall. -/
+theorem refinement_tolerance (left right tolerance : ℝ) :
+    (left / 4 + right ≤ tolerance ↔ left + right - tolerance ≤ 3 * left / 4) ∧
+    (left + right / 4 ≤ tolerance ↔ left + right - tolerance ≤ 3 * right / 4) := by
+  constructor <;> constructor <;> intro h <;> linarith only [h]
+
+/-- On a dyadic mesh, every panel becomes two panels at the next level. -/
+def dyadicPanelCount : ℕ → ℕ
+  | 0 => 1
+  | n + 1 => dyadicPanelCount n + dyadicPanelCount n
+
+theorem dyadicPanelCount_eq_pow (n : ℕ) : dyadicPanelCount n = 2 ^ n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+      change dyadicPanelCount n + dyadicPanelCount n = 2 ^ (n + 1)
+      rw [ih, pow_succ, mul_two]
+
+theorem dyadicPanelCount_added (n : ℕ) :
+    dyadicPanelCount (n + 1) - dyadicPanelCount n = 2 ^ n := by
+  have h : dyadicPanelCount (n + 1) = dyadicPanelCount n + 2 ^ n := by
+    change dyadicPanelCount n + dyadicPanelCount n = dyadicPanelCount n + 2 ^ n
+    exact congrArg (dyadicPanelCount n + ·) (dyadicPanelCount_eq_pow n)
+  rw [h]
+  omega
+
+/-- Positive panel costs allow comparison of gains without division. -/
+theorem gain_rate_iff (left right leftCost rightCost : ℝ)
+    (hleft : 0 < leftCost) (hright : 0 < rightCost) :
+    (3 * left / 4) / leftCost ≤ (3 * right / 4) / rightCost ↔
+      left * rightCost ≤ right * leftCost := by
+  rw [div_le_div_iff₀ hleft hright]
+  constructor <;> intro h <;> nlinarith only [h]
+
+/-- With equal costs the gain-rate ordering is the radius ordering. -/
+theorem gain_rate_equal_cost (left right cost : ℝ) (hcost : 0 < cost) :
+    (3 * left / 4) / cost ≤ (3 * right / 4) / cost ↔ left ≤ right := by
+  rw [gain_rate_iff left right cost cost hcost hcost]
+  constructor
+  · intro h
+    by_contra hn
+    exact (not_lt_of_ge h) (mul_lt_mul_of_pos_right (lt_of_not_ge hn) hcost)
+  · intro h
+    exact mul_le_mul_of_nonneg_right h hcost.le
+
+/-- The left refinement works at tolerance three quarters on the split cubic. -/
+theorem cubic_refinement_tolerance :
+    blockRadius 1 (-2) 0 (-12) 0 = 1 ∧ blockRadius 0 0 1 0 6 = 1 / 4 ∧
+      dyadicPanelCount 1 = 2 ∧ dyadicPanelCount 0 = 1 ∧
+      (3 * blockRadius 1 (-2) 0 (-12) 0 / 4) / 2 = 3 / 8 ∧
+      (3 * blockRadius 0 0 1 0 6 / 4) / 1 = 3 / 16 ∧
+      blockRadius 2 (-2) 0 (-12) 0 + blockRadius 0 0 1 0 6 ≤ 3 / 4 ∧
+      3 / 4 < blockRadius 1 (-2) 0 (-12) 0 + blockRadius 1 0 1 0 6 := by
+  norm_num [blockRadius, curvatureScale, dyadicPanelCount]
+
+/-- Unit blocks with valid loose curvature ranges realize the two initial radii. -/
+theorem greedy_example_radii :
+    (∀ x ∈ Icc (0 : ℝ) 1, (0 : ℝ) ≤ (fun _ : ℝ => 0) x ∧
+      (fun _ : ℝ => 0) x ≤ 96) ∧
+    (∀ x ∈ Icc (1 : ℝ) 2, (0 : ℝ) ≤ (fun _ : ℝ => 0) x ∧
+      (fun _ : ℝ => 0) x ≤ 72 / 5) ∧
+    blockRadius 1 0 1 0 96 = 1 ∧ blockRadius 0 1 2 0 (72 / 5) = 3 / 5 := by
+  refine ⟨fun _ _ => ⟨le_rfl, by norm_num⟩, fun _ _ => ⟨le_rfl, by norm_num⟩, ?_, ?_⟩
+  all_goals norm_num [blockRadius, curvatureScale]
+
+/-- With two panels available, the higher gain rate can miss a feasible tolerance. -/
+theorem greedy_rate_counterexample :
+    (3 * (1 : ℝ) / 4) / 2 = 3 / 8 ∧
+    (3 * (3 / 5 : ℝ) / 4) / 1 = 9 / 20 ∧ (3 / 8 : ℝ) < 9 / 20 ∧
+    dyadicPanelCount 1 ≤ 2 ∧ 1 < dyadicPanelCount 1 ∧
+    (1 : ℝ) + (3 / 5) / 4 = 23 / 20 ∧ (1 : ℝ) < 23 / 20 ∧
+    (1 : ℝ) / 4 + 3 / 5 = 17 / 20 ∧ (17 / 20 : ℝ) ≤ 1 := by
+  norm_num [dyadicPanelCount]
+
+/-- Refining a block with an exact curvature range leaves the total radius fixed. -/
+theorem refine_exact_left (n : ℕ) (a b lower right : ℝ) :
+    blockRadius n a b lower lower + right = right ∧
+      blockRadius (n + 1) a b lower lower + right = right := by
+  simp [blockRadius, curvatureScale]
+
+/-- For these radii the tolerance requires at least one refinement on both sides. -/
+theorem two_refinements_required :
+    (1 / 2 : ℝ) < (3 / 5) / 4 + 2 / 5 ∧
+    (1 / 2 : ℝ) < 3 / 5 + (2 / 5) / 4 ∧
+    (3 / 5 : ℝ) / 4 + (2 / 5) / 4 ≤ 1 / 2 := by
+  norm_num
+
+/-- A fixed right-hand radius above tolerance cannot be offset on the left. -/
+theorem fixed_right_obstructs {a b lower upper right tolerance : ℝ}
+    (hab : a ≤ b) (hcurv : lower ≤ upper) (h : tolerance < right) (n : ℕ) :
+    tolerance < blockRadius n a b lower upper + right := by
+  have nonneg := blockRadius_nonneg n hab hcurv
+  linarith only [h, nonneg]
+
+#print axioms blockRadius
+#print axioms blockRadius_nonneg
+#print axioms blockRadius_vanishes
+#print axioms curvatureScale_succ
+#print axioms blockRadius_refine
+#print axioms dyadic_split_centered
+#print axioms refinement_tolerance
+#print axioms dyadicPanelCount
+#print axioms dyadicPanelCount_eq_pow
+#print axioms dyadicPanelCount_added
+#print axioms gain_rate_iff
+#print axioms gain_rate_equal_cost
+#print axioms cubic_refinement_tolerance
+#print axioms greedy_example_radii
+#print axioms greedy_rate_counterexample
+#print axioms refine_exact_left
+#print axioms two_refinements_required
+#print axioms fixed_right_obstructs
+
 end MathBooks.N1.Quadrature

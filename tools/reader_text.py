@@ -86,7 +86,7 @@ def _paragraphs(body: str):
             yield role, f'<p class="{role}"><strong>{name}{suffix}</strong> {rest}</p>'
 
 
-def _documentation(markup: str):
+def _documentation(markup: str, numbered: bool):
     """Emit (starts_new_chapter, html) pairs, closing practice at semantic boundaries."""
     folding = False
     pos = 0
@@ -95,7 +95,7 @@ def _documentation(markup: str):
             raise ValueError(f"Unrecognized Verso block: {markup[pos:block.start()+20][:100]}")
         pos = block.end()
         tag, body = block.groups()
-        if (not tag or tag == "h1" or (tag == "nav" and 'class="study-nav"' in block[0])
+        if (not tag or (tag == "h1" and numbered) or (tag == "nav" and 'class="study-nav"' in block[0])
                 or (tag == "p" and 'class="library-link"' in block[0])):
             continue
         if tag == "p":
@@ -110,8 +110,10 @@ def _documentation(markup: str):
         if folding and tag not in {"ul", "ol"}:
             yield False, "</details>"
             folding = False
-        if tag == "h2":
-            if re.match(r"\d+\.\s", body):
+        if tag == "h1":
+            yield False, block[0].replace("<h1", "<h2", 1).replace("</h1>", "</h2>")
+        elif tag == "h2":
+            if numbered and re.match(r"\d+\.\s", body):
                 yield True, ""
             else:
                 # The first-year reference appendix belongs to the final chapter.
@@ -127,9 +129,10 @@ def _documentation(markup: str):
         yield False, "</details>"
 
 
-def sections(path: Path) -> list[str]:
+def sections(path: Path, *, numbered: bool = True) -> list[str]:
     """Return the introduction followed by one fragment per numbered chapter.
 
+    With numbered=False, retain unnumbered headings in one reading fragment.
     Links and images remain relative to the root of the Verso site.
     """
     article = _ARTICLE.search(path.read_text(encoding="utf-8"))
@@ -150,11 +153,11 @@ def sections(path: Path) -> list[str]:
             for command in chunks[1:]:
                 result[-1].append(_listing(_source(command)))
         else:
-            for new_chapter, fragment in _documentation(body):
+            for new_chapter, fragment in _documentation(body, numbered):
                 if new_chapter:
                     result.append([])
                 else:
                     result[-1].append(fragment)
-    if markup[pos:].strip() or len(result) == 1:
+    if markup[pos:].strip() or (len(result) == 1 and (numbered or not result[0])):
         raise ValueError(f"Incomplete Verso article in {path}")
     return ["\n".join(parts) for parts in result]

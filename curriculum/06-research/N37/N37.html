@@ -103,6 +103,16 @@ window</a></li>
 questions</a></li>
 <li><a href="#a-uniform-finite-cycle-bound" id="toc-a-uniform-finite-cycle-bound">31. A uniform finite-cycle
 bound</a></li>
+<li><a href="#the-zero-signal" id="toc-the-zero-signal">32. The zero
+signal</a></li>
+<li><a href="#the-norm-of-the-zero-signal" id="toc-the-norm-of-the-zero-signal">33. The norm of the zero
+signal</a></li>
+<li><a href="#the-norm-of-the-zero-window" id="toc-the-norm-of-the-zero-window">34. The norm of the zero
+window</a></li>
+<li><a href="#a-bound-for-superposed-signals" id="toc-a-bound-for-superposed-signals">35. A bound for superposed
+signals</a></li>
+<li><a href="#a-bound-for-superposed-windows" id="toc-a-bound-for-superposed-windows">36. A bound for superposed
+windows</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Fourier.FourierTransform
@@ -757,7 +767,84 @@ Summing these identities gives the estimate.</p>
     _ = ∑ x, ‖f x‖ * ‖g (x-a)‖ := by
       apply Finset.sum_congr rfl
       intro x hx
-      simp [norm_mul, norm_star]
+      simp [norm_mul, norm_star]</code></pre>
+<h1 id="the-zero-signal">32. The zero signal</h1>
+<p>The short-time Fourier transform is linear in its signal argument. As
+a boundary case, the zero signal has no time-frequency content: every
+coefficient is zero, independently of the window, time, and
+frequency.</p>
+<p>Exercise 32. Prove the zero-signal identity directly from the finite
+sum defining the STFT.</p>
+<p>Solution. Each summand contains the zero sample of the signal, so the
+product is zero. The finite sum of zero terms is zero.</p>
+<pre class="lean"><code>theorem stft_zero_signal {N : ℕ} [NeZero N] (g : Signal N) (a k : ZMod N) :
+    stft 0 g a k = 0 := by
+  simp [stft]</code></pre>
+<h1 id="the-norm-of-the-zero-signal">33. The norm of the zero
+signal</h1>
+<p>The zero-signal identity also gives an exact norm computation. This
+small consequence is useful when checking boundary cases of estimates:
+there is no residual time-frequency mass to bound.</p>
+<p>Exercise 33. Deduce the norm identity for the STFT of the zero signal
+from Chapter 32.</p>
+<p>Solution. Rewrite the transform by <code>stft_zero_signal</code>; the
+norm of zero is zero.</p>
+<pre class="lean"><code>theorem stft_zero_signal_norm {N : ℕ} [NeZero N] (g : Signal N) (a k : ZMod N) :
+    ‖stft 0 g a k‖ = 0 := by
+  rw [stft_zero_signal]
+  simp</code></pre>
+<h1 id="the-norm-of-the-zero-window">34. The norm of the zero
+window</h1>
+<p>The zero-window identity has the dual boundary interpretation:
+regardless of the signal, a zero analysis window produces no
+time-frequency coefficient. Taking norms makes the vanishing
+quantitative and provides a useful endpoint for window estimates.</p>
+<p>Exercise 34. Deduce the norm identity from the zero-window
+theorem.</p>
+<p>Solution. Rewrite the coefficient with stft_zero_window. The
+remaining expression is the norm of zero, which simplifies to zero.</p>
+<pre class="lean"><code>theorem stft_zero_window_norm {N : ℕ} [NeZero N] (f : Signal N) (a k : ZMod N) :
+    ‖stft f 0 a k‖ = 0 := by
+  rw [stft_zero_window]
+  simp</code></pre>
+<h1 id="a-bound-for-superposed-signals">35. A bound for superposed
+signals</h1>
+<p>The finite-cycle estimate is stable under adding two signals.
+Applying the triangle inequality to the additive STFT law gives a bound
+by the sum of the two individual amplitude estimates.</p>
+<p>Exercise 35. Bound the coefficient of a sum of signals by the sum of
+their pointwise windowed amplitude bounds.</p>
+<p>Solution. First use additivity of the STFT, then the norm triangle
+inequality. Apply the uniform finite-cycle bound from Chapter 31 to each
+summand and add the two inequalities.</p>
+<pre class="lean"><code>theorem stft_norm_add_bound {N : ℕ} [NeZero N] (f h g : Signal N) (a k : ZMod N) :
+    ‖stft (f+h) g a k‖ ≤
+      (∑ x, ‖f x‖ * ‖g (x-a)‖) + (∑ x, ‖h x‖ * ‖g (x-a)‖) := by
+  calc
+    ‖stft (f+h) g a k‖ =
+        ‖stft f g a k + stft h g a k‖ := by rw [stft_add]
+    _ ≤ ‖stft f g a k‖ + ‖stft h g a k‖ := norm_add_le _ _
+    _ ≤ (∑ x, ‖f x‖ * ‖g (x-a)‖) + (∑ x, ‖h x‖ * ‖g (x-a)‖) :=
+      add_le_add (stft_norm_bound f g a k) (stft_norm_bound h g a k)</code></pre>
+<h1 id="a-bound-for-superposed-windows">36. A bound for superposed
+windows</h1>
+<p>The finite-cycle estimate is also stable when the analysis window is
+written as a sum. Applying window additivity and the triangle inequality
+gives a bound by the two individual windowed amplitude estimates.</p>
+<p>Exercise 36. Bound the coefficient of a signal against a sum of two
+windows by the sum of the corresponding pointwise amplitude bounds.</p>
+<p>Solution. Rewrite the coefficient using window additivity, apply the
+norm triangle inequality, and then use the finite-cycle estimate for
+each window.</p>
+<pre class="lean"><code>theorem stft_norm_window_add_bound {N : ℕ} [NeZero N] (f g h : Signal N) (a k : ZMod N) :
+    ‖stft f (g+h) a k‖ ≤
+      (∑ x, ‖f x‖ * ‖g (x-a)‖) + (∑ x, ‖f x‖ * ‖h (x-a)‖) := by
+  calc
+    ‖stft f (g+h) a k‖ =
+        ‖stft f g a k + stft f h a k‖ := by rw [stft_window_add]
+    _ ≤ ‖stft f g a k‖ + ‖stft f h a k‖ := norm_add_le _ _
+    _ ≤ (∑ x, ‖f x‖ * ‖g (x-a)‖) + (∑ x, ‖f x‖ * ‖h (x-a)‖) :=
+      add_le_add (stft_norm_bound f g a k) (stft_norm_bound f h a k)
 
 end N37</code></pre>
 </body>

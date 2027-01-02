@@ -30,7 +30,8 @@ theorem shifted_square_derivative (a x : ℝ) :
 theorem tangent_zero (a x : ℝ) (hx : x ≠ 0) :
     x ^ 2 - a + 2 * x * (step a x - x) = 0 := by
   unfold step
-  field_simp [hx] <;> ring
+  field_simp [hx]
+  ring
 
 theorem tangent_zero_iff (a x t : ℝ) (hx : x ≠ 0) :
     quadTangent a x t = 0 ↔ t = step a x := by
@@ -60,7 +61,8 @@ theorem two_steps_first : step 2 (3 / 2) = 17 / 12 := by
 theorem error_identity (r x : ℝ) (hx : x ≠ 0) :
     step (r ^ 2) x - r = (x - r) ^ 2 / (2 * x) := by
   unfold step
-  field_simp [hx] <;> ring
+  field_simp [hx]
+  ring
 
 theorem step_above_root (r x : ℝ) (hx : 0 < x) :
     r ≤ step (r ^ 2) x := by
@@ -131,7 +133,7 @@ theorem lower_mono_as_upper_decreases (a v u : ℝ) (ha : 0 ≤ a)
     lower a u ≤ lower a v := by
   have hu := lt_of_lt_of_le hv hvu
   unfold lower
-  apply (div_le_iff₀ hv).2
+  apply (le_div_iff₀ hv).2
   calc
     a / u * v ≤ a / u * u :=
       mul_le_mul_of_nonneg_left hvu (div_nonneg ha hu.le)
@@ -241,7 +243,7 @@ theorem bracket_at_root (r : ℝ) (hr : 0 < r) :
     lower (r ^ 2) r = r ∧ step (r ^ 2) r = r := by
   refine ⟨?_, positive_fixed_point r hr⟩
   unfold lower
-  field_simp [ne_of_gt hr] <;> ring
+  field_simp [ne_of_gt hr]
 
 /-- The next width is the square of the old width divided by four times
     the newly computed upper endpoint. -/
@@ -252,7 +254,7 @@ theorem enclosure_width_exact (a u : ℝ) (ha : 0 ≤ a) (hu : 0 < u) :
     exact div_pos (add_pos_of_pos_of_nonneg hu (div_nonneg ha hu.le)) (by norm_num)
   have hul : u * lower a u = a := by
     unfold lower
-    field_simp [ne_of_gt hu] <;> ring
+    field_simp [ne_of_gt hu]
   have hvform : v = (u + lower a u) / 2 := rfl
   have hsquare : v ^ 2 - a = (u - lower a u) ^ 2 / 4 := by
     calc
@@ -260,8 +262,8 @@ theorem enclosure_width_exact (a u : ℝ) (ha : 0 ≤ a) (hu : 0 < u) :
       _ = _ := by ring
   change v - a / v = (u - lower a u) ^ 2 / (4 * v)
   calc
-    _ = (v ^ 2 - a) / v := by field_simp [ne_of_gt hv] <;> ring
-    _ = _ := by rw [hsquare]; field_simp [ne_of_gt hv] <;> ring
+    _ = (v ^ 2 - a) / v := by field_simp [ne_of_gt hv]
+    _ = _ := by rw [hsquare]; field_simp [ne_of_gt hv]
 
 /-- This bound uses only the old endpoints, before taking the next step. -/
 theorem enclosure_width_budget (r u : ℝ) (hr : 0 < r) (hru : r ≤ u) :
@@ -289,7 +291,7 @@ theorem midpoint_relative_error (l r u : ℝ) (hl : 0 < l) (hlr : l ≤ r) (hru 
     _ ≤ ((u - l) / 2) / l := by
       apply (div_le_div_iff₀ hr hl).2
       exact mul_le_mul_of_nonneg_left hlr hw
-    _ = _ := by field_simp [ne_of_gt hl] <;> ring
+    _ = _ := by field_simp [ne_of_gt hl]
 
 theorem stop_with_relative_midpoint (l r u tolerance : ℝ) (hl : 0 < l)
     (hlr : l ≤ r) (hru : r ≤ u) (hwidth : u - l ≤ 2 * l * tolerance) :
@@ -318,7 +320,7 @@ theorem zero_width_relative_error (r : ℝ) (_hr : 0 < r) :
 
 theorem relative_budget_scale (c l u : ℝ) (hc : 0 < c) (hl : 0 < l) :
     (c * u - c * l) / (2 * (c * l)) = (u - l) / (2 * l) := by
-  field_simp [ne_of_gt hc, ne_of_gt hl] <;> ring
+  field_simp [ne_of_gt hc, ne_of_gt hl]
 
 theorem absolute_width_relative_counterexample :
     (0 : ℝ) < 1 / 10 ∧ (1 / 10 : ℝ) ≤ 1 / 5 ∧ (1 / 5 : ℝ) ≤ 3 / 5 ∧

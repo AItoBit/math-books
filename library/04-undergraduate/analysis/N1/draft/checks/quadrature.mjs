@@ -218,3 +218,44 @@ const refineRight = checkSplit(splitCubic, q(-2n), q(0n), q(1n), 1, 1);
 check(eq(refineLeft.radius, q(1n, 2n)) && eq(refineRight.radius, q(17n, 16n)),
 "refinement comparison");
 console.log("Passed " + splitCases + " composite certificates and three worked comparisons.");
+
+// Compare a local quartering step and its panel cost against the combined certificate.
+let refinementCases = 0;
+for (let l = 0n; l <= 8n; l++) {
+  for (let r = 0n; r <= 8n; r++) {
+    for (let leftDepth = 0n; leftDepth <= 3n; leftDepth++) {
+      for (let rightDepth = 0n; rightDepth <= 3n; rightDepth++) {
+        const left = q(l, 4n ** leftDepth);
+        const right = q(r, 4n ** rightDepth);
+        const leftCost = q(2n ** leftDepth);
+        const rightCost = q(2n ** rightDepth);
+        const leftAfter = mul(q(1n, 4n), left);
+        const rightAfter = mul(q(1n, 4n), right);
+        const current = add(left, right);
+        const leftOnly = add(leftAfter, right);
+        const rightOnly = add(left, rightAfter);
+        const leftGain = sub(current, leftOnly);
+        const rightGain = sub(current, rightOnly);
+        const leftRate = mul(leftGain, q(1n, 2n ** leftDepth));
+        const rightRate = mul(rightGain, q(1n, 2n ** rightDepth));
+        check(eq(leftGain, mul(q(3n, 4n), left)), "refinement gain on the left");
+        check(eq(rightGain, mul(q(3n, 4n), right)), "refinement gain on the right");
+        check(le(leftRate, rightRate) === le(mul(left, rightCost), mul(right, leftCost)),
+          "ordering the gains per new panel");
+        for (const tolerance of [q(0n), q(1n, 2n), q(1n), leftOnly, rightOnly]) {
+          const shortfall = sub(current, tolerance);
+          check(le(leftOnly, tolerance) === le(shortfall, leftGain), "left tolerance test");
+          check(le(rightOnly, tolerance) === le(shortfall, rightGain), "right tolerance test");
+        }
+        refinementCases++;
+      }
+    }
+  }
+}
+
+const greedyFirst = add(q(1n), q(3n, 20n));
+const alternativeFirst = add(q(1n, 4n), q(3n, 5n));
+check(le(q(3n, 8n), q(9n, 20n)) && !eq(q(3n, 8n), q(9n, 20n)), "strict rate comparison");
+check(eq(greedyFirst, q(23n, 20n)) && !le(greedyFirst, q(1n)) &&
+  eq(alternativeFirst, q(17n, 20n)) && le(alternativeFirst, q(1n)), "budget counterexample");
+console.log("Passed " + refinementCases + " exact refinement comparisons and the budget counterexample.");

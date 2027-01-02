@@ -844,4 +844,53 @@ theorem stft_zero_window_norm {N : ℕ} [NeZero N] (f : Signal N) (a k : ZMod N)
   rw [stft_zero_window]
   simp
 
+/-!
+# 35. A bound for superposed signals
+
+The finite-cycle estimate is stable under adding two signals.
+Applying the triangle inequality to the additive STFT law gives a
+bound by the sum of the two individual amplitude estimates.
+
+Exercise 35. Bound the coefficient of a sum of signals by the sum of
+their pointwise windowed amplitude bounds.
+
+Solution. First use additivity of the STFT, then the norm triangle
+inequality. Apply the uniform finite-cycle bound from Chapter 31 to
+each summand and add the two inequalities.
+-/
+theorem stft_norm_add_bound {N : ℕ} [NeZero N] (f h g : Signal N) (a k : ZMod N) :
+    ‖stft (f+h) g a k‖ ≤
+      (∑ x, ‖f x‖ * ‖g (x-a)‖) + (∑ x, ‖h x‖ * ‖g (x-a)‖) := by
+  calc
+    ‖stft (f+h) g a k‖ =
+        ‖stft f g a k + stft h g a k‖ := by rw [stft_add]
+    _ ≤ ‖stft f g a k‖ + ‖stft h g a k‖ := norm_add_le _ _
+    _ ≤ (∑ x, ‖f x‖ * ‖g (x-a)‖) + (∑ x, ‖h x‖ * ‖g (x-a)‖) :=
+      add_le_add (stft_norm_bound f g a k) (stft_norm_bound h g a k)
+
+/-!
+# 36. A bound for superposed windows
+
+The finite-cycle estimate is also stable when the analysis window is
+written as a sum. Applying window additivity and the triangle
+inequality gives a bound by the two individual windowed amplitude
+estimates.
+
+Exercise 36. Bound the coefficient of a signal against a sum of two
+windows by the sum of the corresponding pointwise amplitude bounds.
+
+Solution. Rewrite the coefficient using window additivity, apply the
+norm triangle inequality, and then use the finite-cycle estimate for
+each window.
+-/
+theorem stft_norm_window_add_bound {N : ℕ} [NeZero N] (f g h : Signal N) (a k : ZMod N) :
+    ‖stft f (g+h) a k‖ ≤
+      (∑ x, ‖f x‖ * ‖g (x-a)‖) + (∑ x, ‖f x‖ * ‖h (x-a)‖) := by
+  calc
+    ‖stft f (g+h) a k‖ =
+        ‖stft f g a k + stft f h a k‖ := by rw [stft_window_add]
+    _ ≤ ‖stft f g a k‖ + ‖stft f h a k‖ := norm_add_le _ _
+    _ ≤ (∑ x, ‖f x‖ * ‖g (x-a)‖) + (∑ x, ‖f x‖ * ‖h (x-a)‖) :=
+      add_le_add (stft_norm_bound f g a k) (stft_norm_bound f h a k)
+
 end N37

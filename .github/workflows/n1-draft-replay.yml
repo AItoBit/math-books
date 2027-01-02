@@ -26,6 +26,7 @@ jobs:
           build: false
           test: false
       - name: Record versions and fetch the pinned imports
+        id: dependencies
         run: |
           lake env lean --version
           python3 -c 'import json; print(next(p["rev"] for p in json.load(open("lake-manifest.json"))["packages"] if p["name"] == "mathlib"))'
@@ -36,10 +37,15 @@ jobs:
           sha256sum library/04-undergraduate/analysis/N1/draft/proofs/NewtonSquareRoot.lean
           lake env lean library/04-undergraduate/analysis/N1/draft/proofs/NewtonSquareRoot.lean
       - name: Replay quadrature and record axiom dependencies
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         run: |
           sha256sum library/04-undergraduate/analysis/N1/draft/proofs/DyadicQuadrature.lean
           lake env lean library/04-undergraduate/analysis/N1/draft/proofs/DyadicQuadrature.lean
+      - name: Compare exact rational calculations
+        if: ${{ !cancelled() }}
+        run: node library/04-undergraduate/analysis/N1/draft/checks/quadrature.mjs
       - name: Check curriculum folders and indices
+        if: ${{ !cancelled() }}
         run: |
           python3 tools/book_folders.py --check
           python3 tools/test_curriculum.py

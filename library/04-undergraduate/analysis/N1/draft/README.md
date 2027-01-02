@@ -2,7 +2,7 @@
 
 **Status.** Draft on [PR #315](https://github.com/AItoBit/math-books/pull/315), branch `books/n1-calculus`. Year 1, Semester 1. The undergraduate catalogue assigns 550 pages. The supplied reading contains 607 PDF pages; the existing companion PDF contains 17 pages by its page tree. This draft increment has no rendered page count.
 
-**Latest block.** Read [Integrating across a change of curvature](chapters/quadrature-composite.md) after the signed curvature lesson. The [local curvature checkpoint](#local-curvature-checkpoint) records the source, evidence and resume point.
+**Latest block.** Read [Spending panels to meet an error tolerance](chapters/quadrature-refinement.md) after the composite curvature lesson. The [refinement checkpoint](#refinement-and-tolerance-checkpoint) records the source, evidence and resume point.
 
 ## Source and edition audit
 
@@ -378,3 +378,44 @@ The executor failed before a shell was available. The branch's draft workflow [s
 These are author self-reviews. External review and final editorial scoring are open.
 
 **Resume.** Begin with the pending pinned Lean replay of NewtonSquareRoot, then replay DyadicQuadrature with the local curvature results. Fix elaboration issues and save the actual axiom logs. Next integrate the eight lessons and complete extracted listings into the existing companion and run the project and format checks. The next unwritten numerical-methods section is a tolerance-based refinement rule that compares the reduction in certified radius against the number of new panels.
+
+
+## Refinement and tolerance checkpoint
+
+The ninth draft lesson, [Spending panels to meet an error tolerance](chapters/quadrature-refinement.md), follows the composite signed certificate. It develops additive radii, the exact quartering law with fixed curvature bounds, and a one-level tolerance test. It compares certified gain per new panel, works the cubic at tolerance (3/4), and gives a fixed-budget counterexample to choosing by rate. There is a figure and there are three graded exercises with two hints and a full solution each. The new dependency path is signed certificate → summed radius → quartering and panel count → tolerance and rate tests → worked example and budget counterexample. No new public edition was generated. The currently published companion has 17 rendered pages against the 550-page volume target.
+
+The [new registry](quadrature-refinement.tsv) records 20 mathematical obligations linked to 18 declarations and axiom queries. The combined draft contains 112 inventoried obligations and 109 distinct declarations. Source checks matched identifiers, links and axiom queries. The independent exact-rational script reported 1,296 new refinement comparisons and the budget counterexample in addition to the earlier tests.
+
+The [first pinned replay](https://github.com/AItoBit/math-books/actions/runs/53295004790) fetched the pinned imports and found errors in the Newton module. This checkpoint corrects the direction of the positive-denominator equivalence for the reciprocal bracket bound and removes the reported redundant tactics. The job had skipped quadrature after Newton failed. The revised branch-only workflow records separate results for both modules. This checkpoint makes no successful kernel claim for the changed sources. The workflow does not replace the integral project build or edition checks.
+
+The planning PDF's page 9 links N1 to Real Analysis, and the semester index matches it. The undergraduate CSV fixes the 550-page target. The published companion's PDF, source and catalogue entry stay in their existing paths. Current main `f65c1695c9d7` was incorporated without overlapping edits outside this draft and its branch workflow. Its [Books and Pages run](https://github.com/AItoBit/math-books/actions/runs/53280789921) succeeded.
+
+Reproduce the subject checks in a clean checkout after caching the Mathlib imports listed at the top of the modules.
+
+~~~sh
+git rev-parse HEAD
+sha256sum library/04-undergraduate/analysis/N1/draft/proofs/*.lean
+lake env lean --version
+lake env lean library/04-undergraduate/analysis/N1/draft/proofs/NewtonSquareRoot.lean
+lake env lean library/04-undergraduate/analysis/N1/draft/proofs/DyadicQuadrature.lean
+node library/04-undergraduate/analysis/N1/draft/checks/quadrature.mjs
+python tools/book_folders.py --check
+python tools/test_curriculum.py
+~~~
+
+| Review | Author's evidence for this increment |
+| --- | --- |
+| 1. Mathematics | Recalculated the signed-width decomposition, quartering law, and new sample budgets |
+| 2. Logical architecture | Checked the five dependencies in the lesson order above |
+| 3. Pedagogy | Used the same cubic to separate accuracy, panel costs, and the requested tolerance |
+| 4. Proof quality | Made explicit the positive cost needed for the gain-rate equivalence |
+| 5. Exercises | Checked prerequisite availability, difficulty progression, and hint and solution links |
+| 6. Solutions | Independently checked the numerical comparisons at exact rationals |
+| 7. Lean | Checked the registry and axiom query mapping. Compilation and semantic review of this source remain pending |
+| 8. Boundary cases | Checked zero curvature spread, zero-width radius and equality at the tolerance |
+| 9. Editorial quality | Reviewed the source in reading order and kept the notation from the signed certificate |
+| 10. Visual quality | Reviewed the diagram source and alternative text. Rendered inspection remains pending |
+| 11. Bibliography | Checked the pinned ordered-field equivalence and its two positivity hypotheses |
+| 12. Publication | Awaiting full project build, code extraction, cross-format validation and public links |
+
+The review is by the author. Full scoring awaits measured editions and pinned Lean evidence. External review is pending. Reconcile the first replay of the current SHA, including the axiom output, before extracting listings. The next writing obligation is a finite collection of blocks with integer costs and an exact allocation of a prescribed panel budget.

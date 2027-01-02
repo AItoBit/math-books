@@ -494,3 +494,52 @@ This table records author self-review. Final scoring and independent external re
 ### Catalogue link check
 
 The live N1 companion reader, PDF, EPUB, Lean download and Verso all returned HTTP 200. The remote PDF, EPUB and Lean download matched the checked-in files byte for byte. EPUBCheck 5.3.0 found zero errors or warnings in the existing companion EPUB. The separate Lean source link on N1's catalogue card returned HTTP 404. The card now points to the existing Studies module in the draft branch. A direct rendering check compared every study card before and after the edit and found precisely the intended N1 source URL change. The correction will reach Pages when the complete N1 edition is merged.
+
+## Newton companion integration checkpoint
+
+The four Newton lessons now assemble into the existing Calculus companion in both the
+reader's Markdown and the project's Verso module. They derive the tangent update,
+construct a nested interval without knowing the root, compare absolute and relative
+accuracy, and prove a finite stopping guarantee. Eleven graded exercises include two
+hints and full solutions. The generator inserts the complete checked declarations
+beside their arguments and solution sections. The Newton Lean file moved byte for
+byte to [the Studies module](../../../../../MathBooks/Studies/CalculusNewton.lean),
+which the existing companion imports.
+
+The four lessons map 47 mathematical obligations to 51 Newton declarations. The
+existing focused replay is still applicable to the unchanged proof contents.
+The Mathlib pin is `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` and the Lean version is
+4.36.0. The Newton source SHA-256 is
+`4bf449299c3ba2957bdfa59e41b52f3d6615fe780e4e6ccffe8b69630d6f7cf3`.
+The previous focused replay records axioms from the approved foundations. Neither
+this inventory nor that replay establishes whole-volume coverage.
+
+The base is main `673ef476171b5c0d5617d2a4b2c409c049e25aff`. The two catalogue errors,
+including the ten stale folder indexes and five stale placement indexes, were
+reproduced on a clean checkout of that base. The public PDF matched the baseline
+and has 17 pages against the target of 550. The print and reader outputs generated
+for this assembly require their final validation before replacing the branch's
+edition assets. See the project and output checks below.
+
+```sh
+draft=library/04-undergraduate/analysis/N1/draft
+python3 "$draft/checks/newton_editions.py" --check
+lake env lean MathBooks/Studies/CalculusNewton.lean
+lake build MathBooks.Studies.CalculusProofCompanion
+bash "$draft/print/calculus-companion.sh" /tmp/n1-companion
+python3 tools/book_folders.py --check
+python3 tools/test_curriculum.py
+python3 tools/build.py
+```
+
+Author checks covered the Newton proof order, the exact-root and zero-width cases,
+the positive denominator in both stopping rules, the eleven exercise/solution
+pairs, and the registry-to-source correspondence. The plate shows the relative
+order of the endpoints, with coincidence allowed. Full rendered inspection,
+publication and independent external review are separate open checks.
+
+**Resume.** Collect the PDF, EPUB and project-generated Verso results and compare
+their complete listings with the canonical file. Incorporate the six checked
+quadrature lessons through the same edition after resolving format and link issues.
+The next writing obligation is the remaining-budget recurrence for allocating
+refinement among several blocks, with an attained optimum and boundary cases.

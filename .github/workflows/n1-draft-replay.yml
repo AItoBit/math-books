@@ -5,7 +5,8 @@ on:
     branches: [books/n1-calculus]
     paths:
       - '.github/workflows/n1-draft-replay.yml'
-      - 'library/04-undergraduate/analysis/N1/draft/proofs/**'
+      - 'library/04-undergraduate/analysis/N1/draft/**'
+      - 'MathBooks/Studies/Calculus*.lean'
 
 permissions:
   contents: read
@@ -30,13 +31,18 @@ jobs:
         run: |
           lake env lean --version
           python3 -c 'import json; print(next(p["rev"] for p in json.load(open("lake-manifest.json"))["packages"] if p["name"] == "mathlib"))'
-          mapfile -t imports < <(awk '/^import / {print $2}' library/04-undergraduate/analysis/N1/draft/proofs/*.lean | sort -u)
+          mapfile -t imports < <(awk '/^import / {print $2}' MathBooks/Studies/CalculusNewton.lean library/04-undergraduate/analysis/N1/draft/proofs/*.lean | sort -u)
           lake exe cache get "${imports[@]}"
       - name: Replay Newton and record axiom dependencies
         id: newton
         run: |
-          sha256sum library/04-undergraduate/analysis/N1/draft/proofs/NewtonSquareRoot.lean
-          lake env lean library/04-undergraduate/analysis/N1/draft/proofs/NewtonSquareRoot.lean
+          sha256sum MathBooks/Studies/CalculusNewton.lean
+          lake env lean MathBooks/Studies/CalculusNewton.lean
+      - name: Check the assembled Newton lessons and their Verso module
+        if: ${{ !cancelled() && steps.newton.outcome == 'success' }}
+        run: |
+          python3 library/04-undergraduate/analysis/N1/draft/checks/newton_editions.py --check
+          lake build MathBooks.Studies.CalculusProofCompanion
       - name: Replay quadrature and record axiom dependencies
         id: quadrature
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}

@@ -79,4 +79,4 @@ For [N1-NC-E3](#problems), start with N1-NE-12 and apply the nesting theorem onc
 \]
 The cancellation uses \(6096=48\cdot127\), and the last comparison reverses the positive denominators. The bound also explains why the earlier absolute stopping test and the new relative test have different conclusions for the same rational midpoint.
 
-The [obligation registry](../newton-certificates.tsv) points from the proofs, calculations, counterexample and exercises to the [canonical Lean source](../proofs/NewtonSquareRoot.lean). For the next section, compare how long a halving budget and a quadratic budget take to guarantee the same tolerance.
+The [obligation registry](../newton-certificates.tsv) points from the proofs, calculations, counterexample and exercises to the [canonical Lean source](https://github.com/AItoBit/math-books/blob/main/MathBooks/Studies/CalculusNewton.lean). For the next section, compare how long a halving budget and a quadratic budget take to guarantee the same tolerance.

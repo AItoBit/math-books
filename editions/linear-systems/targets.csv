@@ -35,7 +35,7 @@ pdf,kind,number,status,declarations
 28,Corollary,1.1,linked,finite_from_generators independent_size_iff_span
 29,Example,1.17,pending,
 29,Theorem,1.2,linked,dimension_cardinal dimension_bound
-29,Problem,1.3,pending,
+29,Problem,1.3,linked,plane_example count_directions
 30,Definition,1.7,pending,
 30,Proposition,1.4,linked,unique_coordinates
 30,Example,1.18,linked,polynomial_value polynomial_example
@@ -63,13 +63,13 @@ pdf,kind,number,status,declarations
 41,Exercise,1.6,solution,count_directions
 41,Exercise,1.7,solution,coordinates_roundtrip polynomial_value polynomial_example
 41,Exercise,1.8,solution,column_entry basis_coordinates diagonal_coordinates diagonal_example
-41,Exercise,1.9,pending,
+41,Exercise,1.9,solution,peak_energy energy_total total_peak energy_peak total_energy spike_cost constant_cost
 41,Exercise,1.10,solution,triangle_from_inner parallelogram maximum_plane
-41,Exercise,1.11,pending,
-41,Exercise,1.12,pending,
-42,Exercise,1.13,pending,
-42,Exercise,1.14,pending,
-42,Exercise,1.15,pending,
+41,Exercise,1.11,solution,signalDot_sum signalCoefficients signalSteps signalPositive signalOrthonormal
+41,Exercise,1.12,solution,signalMoments signalPair_value signalPoly_steps signalPoly_gram signalPoly_expand signalPoly_independent signalPoly_coordinates
+42,Exercise,1.13,solution,signalContinuous signalPeak_one signalEnergy signalL2_value signalDecay signalNoUniformBound
+42,Exercise,1.14,solution,signal_angle cost_nonnegative sample_continuous cost_definite cost_scale cost_triangle restriction_injective signal_independent infinitely_many_directions
+42,Exercise,1.15,solution,frob_cross frob_split response_pair response_average response_iff response_injective
 43,Definition,2.1,pending,
 44,Proposition,2.1,linked,mixture_test finite_mixture
 44,Example,2.1,pending,
@@ -87,7 +87,7 @@ pdf,kind,number,status,declarations
 48,Definition,2.5,pending,
 48,Theorem,2.1,linked,injectivity
 48,Example,2.8,pending,
-49,Lemma,2.1,partial,extend_independent_set
+49,Lemma,2.1,linked,extend_independent_set counted_extension
 49,Theorem,2.2,linked,rank_nullity
 50,Corollary,2.1,linked,size_bound too_many_inputs too_many_outputs
 51,Theorem,2.3,linked,matrix_entry matrix_action
@@ -95,7 +95,7 @@ pdf,kind,number,status,declarations
 52,Example,2.10,pending,
 53,Proposition,2.4,linked,matrix_cascade
 53,Theorem,2.4,linked,coordinate_change conversion_inverse
-54,Proposition,2.5,partial,rank_in_coordinates
+54,Proposition,2.5,linked,rank_in_coordinates kernel_image range_image coordinate_images nullity_in_coordinates matrix_change_images matrix_change_dimensions
 55,Example,2.11,pending,
 55,Theorem,2.5,linked,solvable fibre one_solution infinitely_many
 56,Example,2.12,pending,
@@ -104,23 +104,23 @@ pdf,kind,number,status,declarations
 59,Definition,2.6,pending,
 60,Proposition,2.6,linked,gain sum_gain scale_gain cascade_gain zero_gain
 61,Remark,2.1,pending,
-61,Proposition,2.7,pending,
+61,Proposition,2.7,linked,signs_cost highest_output peak_sphere
 61,Example,2.15,pending,
 63,Exercise,2.1,solution,shifted_scalar bias_test sample_linear square_fails transpose_linear trace_linear norm_is_not_linear quadratic_fails
 63,Exercise,2.2,solution,null_independent plane_independent all_hidden_directions all_outputs report_dimensions consistency inconsistent_triple
-63,Exercise,2.3,pending,
-63,Exercise,2.4,pending,
+63,Exercise,2.3,solution,poly_diff_bound poly_diff_entry poly_diff_cubic poly_iterate poly_nilpotent poly_last_survives poly_weight_unit poly_divided_value poly_divided_first poly_divided_shift poly_divided_matrix
+63,Exercise,2.4,solution,poly_primitive_zero poly_primitive_succ poly_integral_zero poly_integral_succ poly_diff_integral poly_integral_diff poly_integral_eval poly_integral_bound poly_integral_entry poly_bounded_identity poly_bounded_injective poly_bounded_range poly_bounded_not_onto poly_reverse_not_id poly_matrix_J2 poly_matrix_D3 poly_matrix_identity poly_matrix_projection
 63,Exercise,2.5,solution,input_inverse output_inverse new_rows columns_separately
 63,Exercise,2.6,solution,cycle_trace similarity conjugate_example matching_data distinct_orbits
 63,Exercise,2.7,solution,axis_invariant axis_one_step axis_reachable turn_one turn_two at_rest_without_input turn_can_stop turn_simulation
 64,Exercise,2.8,solution,no_observations velocity_constant hidden_axis two_positions reconstruct_cart turn_observable
-64,Exercise,2.9,pending,
-64,Exercise,2.10,pending,
+64,Exercise,2.9,solution,total_gain maximal_column two_channel mixer_energy mixer_total mixer_peak
+64,Exercise,2.10,solution,row_energy frob_bound operator_sup triangular_gain triangular_strict
 64,Exercise,2.11,solution,inverse_linear maps_form_space operations_pointwise map_dimension
 64,Exercise,2.12,solution,cascade_subspaces cascade_rank strict_drop
-64,Exercise,2.13,partial,full_dimension equal_dimensions
+64,Exercise,2.13,solution,full_dimension equal_dimensions poly_derivative_onto poly_derivative_not_injective poly_integral_injective poly_integral_not_onto poly_infinite_dimension
 64,Exercise,2.14,solution,reverse_product_inverse sum_equals_product no_identity_commutator
-64,Exercise,2.15,pending,
+64,Exercise,2.15,solution,rank_coordinates unit_coordinates same_rank_iff cut_pad normal_entry normal_rank reduce_rectangular separate_blocks block_rank
 66,Example,3.1,pending,
 66,Definition,3.1,pending,
 66,Proposition,3.1,linked,one_adjoint
@@ -129,44 +129,44 @@ pdf,kind,number,status,declarations
 69,Example,3.4,pending,
 69,Proposition,3.2,linked,adjoint_laws
 70,Definition,3.2,pending,
-70,Problem,3.1,pending,
+70,Problem,3.1,linked,ch37_sum ch37_scale ch37_product ch37_twice ch37_identity ch37_inverse
 70,Definition,3.3,pending,
 71,Proposition,3.3,linked,perpendicular_split
 71,Theorem,3.1,linked,gram_symmetric fundamental_pairs gram_spaces
 72,Example,3.5,pending,
 73,Corollary,3.1,linked,rank_chain left_gram right_gram
-74,Problem,3.2,pending,
+74,Problem,3.2,linked,ch38_energy ch38_positive ch38_kernel ch38_columns
 74,Theorem,3.2,linked,recovery_exact recovery_strict
 75,Remark,3.1,pending,
-75,Corollary,3.2,pending,
+75,Corollary,3.2,linked,row_unit right_recovery reaches_target command_gap least_command
 75,Example,3.6,pending,
 76,Example,3.7,pending,
-77,Problem,3.3,pending,
+77,Problem,3.3,linked,control_sum unfold_controls row_unit reaches_target command_gap least_command
 77,Theorem,3.3,linked,projection_test projection_gap projection_strict unique_projection basis_projection
 78,Theorem,3.4,linked,fit_normal fit_residual fit_projection fit_strict
-78,Corollary,3.3,pending,
+78,Corollary,3.3,linked,weighted_unit left_recovery proj_spaces residual_projection proj_energy
 79,Example,3.8,pending,
 80,Remark,3.2,pending,
 80,Example,3.9,pending,
 81,Remark,3.3,pending,
-81,Problem,3.4,pending,
+81,Problem,3.4,linked,weighted_unit weighted_normal weighted_gap weighted_strict
 83,Example,3.10,pending,
-83,Problem,3.5,pending,
-85,Exercise,3.1,pending,
-85,Exercise,3.2,pending,
-85,Exercise,3.3,pending,
-85,Exercise,3.4,pending,
+83,Problem,3.5,linked,delayed_inputs tap_injection noiseless_fit tap_residual tap_gap
+85,Exercise,3.1,solution,ch3_symm ch3_linear ch3_pos ch3_adjoint_identity ch3_probe ch3_transpose_test
+85,Exercise,3.2,solution,frob_expansion frob_linear frob_symmetric frob_squares frob_nonnegative frob_definite frob_left frob_right frob_example
+85,Exercise,3.3,solution,ch3_small_gram ch3_large_gram ch3_rank ch3_gram_ranks ch3_dimensions ch3_kernel ch3_rows ch3_columns ch3_left_kernel ch3_basis_coordinates ch3_kernel_perp ch3_range_perp
+85,Exercise,3.4,solution,ch3_plane ch3_unit_solution ch3_plane_gap ch3_plane_minimum ch3_feasible ch3_normal ch3_gap ch3_unique_minimum
 85,Exercise,3.5,solution,ex35_gap ex35_optimum ex35_residual
-85,Exercise,3.6,pending,
-85,Exercise,3.7,pending,
-85,Exercise,3.8,partial,gram_energy gram_zero gram_spaces rank_chain
+85,Exercise,3.6,solution,ch36_moments ch36_test ch36_normal ch36_pair ch36_center ch36_orthogonal ch36_cubic ch36_coordinates ch36_agreement ch36_decomposition ch36_distance ch36_unique
+85,Exercise,3.7,solution,ch37_sum ch37_scale ch37_product ch37_twice ch37_identity ch37_inverse
+85,Exercise,3.8,solution,ch38_energy ch38_positive ch38_kernel ch38_rank ch38_columns gram_energy gram_zero gram_spaces rank_chain
 85,Exercise,3.9,solution,ex39_fibre ex39_projection ex39_only
-85,Exercise,3.10,pending,
-85,Exercise,3.11,partial,ex311_weighted ex311_optimum
-86,Exercise,3.12,partial,ex312_energy ex312_target ex312_unique
-86,Exercise,3.13,pending,
-86,Exercise,3.14,pending,
-86,Exercise,3.15,pending,
+85,Exercise,3.10,solution,eye_positive proj_symmetric proj_left proj_right proj_idempotent proj_spaces residual_projection orthogonal_test proj_energy four_point_fit
+85,Exercise,3.11,solution,weighted_unit weighted_normal weighted_gap weighted_strict ex311_weighted ex311_optimum
+86,Exercise,3.12,solution,control_sum unfold_controls row_unit reaches_target command_gap least_command ex312_energy ex312_target ex312_unique
+86,Exercise,3.13,solution,delayed_inputs tap_injection noiseless_fit tap_residual tap_gap
+86,Exercise,3.14,solution,euclidean_fit single_fit sample_cost distinct_times too_few_times sample_residual sample_gap
+86,Exercise,3.15,solution,gram_sum predict identify ambiguous single_channel feedback_rank feedback_gap feedback_optima closed_family no_excitation exact_closed_law probe_recovers probe_rank
 87,Definition,4.1,pending,
 88,Example,4.1,pending,
 88,Example,4.2,pending,

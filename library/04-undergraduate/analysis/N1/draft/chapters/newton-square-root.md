@@ -54,4 +54,4 @@ For [N1-NT-E2](#problems), the first step is the average of \(3/2\) and \(4/3\),
 
 For \(r>0\) with \(r^2=2\), we have \(y^2-r^2=(577^2-2\cdot408^2)/408^2=1/166464>0\). Write the left side as \((y-r)(y+r)\). Because \(y>1\) and \(r>0\), the sum \(y+r\) is greater than one. Dividing by it gives \(0<y-r<1/166464<1/1000\), as required.
 
-The [obligation registry](../newton-certificates.tsv) links these results and solutions to their full proofs in the [canonical source](../proofs/NewtonSquareRoot.lean).
+The [obligation registry](../newton-certificates.tsv) links these results and solutions to their full proofs in the [canonical source](https://github.com/AItoBit/math-books/blob/main/MathBooks/Studies/CalculusNewton.lean).

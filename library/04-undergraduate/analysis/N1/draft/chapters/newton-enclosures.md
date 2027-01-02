@@ -91,4 +91,4 @@ For [N1-NE-E3](#problems), the next upper endpoint is \((8/3+21/8)/2=127/48\), a
 \]
 Return \(m=(336/127+127/48)/2\). Its error is at most \(1/12192<1/10000\) by the midpoint certificate. The strict comparison follows by cross-multiplying the positive denominators. A comparison of consecutive upper iterates alone would omit the step that turns the numbers into a bound on the unknown root.
 
-The [obligation registry](../newton-enclosures.tsv) resolves every identifier in this chapter to the [canonical Lean source](../proofs/NewtonSquareRoot.lean). It is also the extraction map for the inline listings when the companion is assembled.
+The [obligation registry](../newton-enclosures.tsv) resolves every identifier in this chapter to the [canonical Lean source](https://github.com/AItoBit/math-books/blob/main/MathBooks/Studies/CalculusNewton.lean). It is also the extraction map for the inline listings when the companion is assembled.

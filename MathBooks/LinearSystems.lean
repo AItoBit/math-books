@@ -11,6 +11,11 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.FunProp
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Matrix.ToLin
@@ -18,17 +23,31 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Algebra.Module.Prod
 import Mathlib.Tactic.Abel
+import Mathlib.Data.Fintype.EquivFin
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.Algebra.Polynomial.Derivative
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import Mathlib.LinearAlgebra.Basis.SMul
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import Mathlib.RingTheory.Polynomial.DegreeLT
+import Mathlib.Algebra.Polynomial.Basis
+import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Topology.Algebra.Polynomial
+import Mathlib.Topology.Order.ProjIcc
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.LinearAlgebra.Matrix.Symmetric
+import Mathlib.LinearAlgebra.Projection
+import Mathlib.LinearAlgebra.Isomorphisms
+import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Vandermonde
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.Convert
 import Mathlib.LinearAlgebra.Prod
 import Mathlib.Algebra.Module.LinearMap.End
@@ -731,6 +750,607 @@ end Geometry
 end AItoBit.Systems.Spaces
 
 /-!
+## Three ways to price a vector
+
+Exercise 1.9 on page 25. For the peak use Lean's norm on a finite product.
+The other two costs are an absolute sum and a root of a sum of squares.
+A single coordinate spends all the energy of a spike. For the reverse
+direction, imagine all coordinates at their maximum simultaneously.
+To compare the total with the energy more sharply, pair the absolute
+values against a vector of ones in the Cauchy inequality.
+
+In dimension zero all three numbers are zero. In positive dimension the
+unit spike and the constant vector below give equality in every bound
+in which they appear. These examples prevent any improvement of the
+constants valid for all vectors of the same dimension.
+-/
+
+namespace AItoBit.Systems.Cost
+open Matrix
+noncomputable section
+
+variable {n m : ℕ}
+
+def total (x : Fin n → ℝ) : ℝ := ∑ i, |x i|
+def energy (x : Fin n → ℝ) : ℝ := ∑ i, x i ^ 2
+def length2 (x : Fin n → ℝ) : ℝ := Real.sqrt (energy x)
+
+theorem peak_energy (x : Fin n → ℝ) : ‖x‖ ≤ length2 x := by
+  refine (pi_norm_le_iff_of_nonneg (Real.sqrt_nonneg _)).mpr ?_
+  intro i
+  rw [Real.norm_eq_abs]
+  apply Real.le_sqrt_of_sq_le
+  rw [sq_abs]
+  exact Finset.single_le_sum (f := fun j => x j ^ 2)
+    (fun j _ => sq_nonneg _) (Finset.mem_univ i)
+
+theorem energy_total (x : Fin n → ℝ) : length2 x ≤ total x := by
+  refine Real.sqrt_le_iff.mpr ⟨Finset.sum_nonneg fun _ _ => abs_nonneg _, ?_⟩
+  simpa [energy, total] using Finset.sum_sq_le_sq_sum_of_nonneg
+    (s := Finset.univ) (f := fun i => |x i|) (fun i _ => abs_nonneg _)
+
+theorem total_peak (x : Fin n → ℝ) : total x ≤ (n : ℝ) * ‖x‖ := by
+  calc
+    total x ≤ ∑ _ : Fin n, ‖x‖ := by
+      apply Finset.sum_le_sum
+      intro i _
+      simpa using norm_le_pi_norm x i
+    _ = _ := by simp
+
+theorem energy_peak (x : Fin n → ℝ) : length2 x ≤ Real.sqrt n * ‖x‖ := by
+  refine Real.sqrt_le_iff.mpr ⟨by positivity, ?_⟩
+  rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)]
+  calc
+    energy x ≤ ∑ _ : Fin n, ‖x‖ ^ 2 := by
+      apply Finset.sum_le_sum
+      intro i _
+      have h := norm_le_pi_norm x i
+      rw [Real.norm_eq_abs] at h
+      simpa using pow_le_pow_left₀ (abs_nonneg _) h 2
+    _ = _ := by simp
+
+theorem total_energy (x : Fin n → ℝ) : total x ≤ Real.sqrt n * length2 x := by
+  simpa [length2, energy, total] using
+    Real.sum_mul_le_sqrt_mul_sqrt Finset.univ (fun _ : Fin n => 1) (fun i => |x i|)
+
+theorem spike_cost (j : Fin n) :
+    let x : Fin n → ℝ := Pi.single j 1
+    ‖x‖ = 1 ∧ length2 x = 1 ∧ total x = 1 := by
+  intro x
+  have ht : total x = 1 := by
+    unfold total
+    rw [Finset.sum_eq_single j]
+    · simp [x]
+    · intro i _ hi
+      simp [x, Pi.single_apply, hi]
+    · simp
+  have hp : ‖x‖ = 1 := by simp [x, Pi.norm_single]
+  exact ⟨hp, le_antisymm ((energy_total x).trans ht.le)
+    (hp.ge.trans (peak_energy x)), ht⟩
+
+theorem constant_cost (n : ℕ) [NeZero n] :
+    let x := fun _ : Fin n => (1 : ℝ)
+    ‖x‖ = 1 ∧ length2 x = Real.sqrt n ∧ total x = n ∧
+      total x = Real.sqrt n * length2 x := by
+  simp [length2, total, energy, Real.mul_self_sqrt]
+
+/-!
+## A certificate for the exact column cost
+
+Exercise 2.9a, page 48. A bound on every column is sufficient because
+each input coefficient scales just one column. It is necessary because a
+unit spike isolates any prescribed column. Thus the admissible constants
+are exactly the upper bounds of the column costs. A largest column exists
+when there is an input. The corresponding spike attains the bound.
+-/
+
+def columnCost (A : Matrix (Fin m) (Fin n) ℝ) (j : Fin n) :=
+  ∑ i, |A i j|
+
+theorem total_gain (A : Matrix (Fin m) (Fin n) ℝ) (K : ℝ) :
+    (∀ x, total (A.mulVec x) ≤ K * total x) ↔ ∀ j, columnCost A j ≤ K := by
+  constructor
+  · intro h j
+    have hc := h (Pi.single j 1)
+    rw [Matrix.mulVec_single_one, (spike_cost j).2.2, mul_one] at hc
+    exact hc
+  · intro h x
+    calc
+      total (A.mulVec x) ≤ ∑ i, ∑ j, |A i j * x j| :=
+        Finset.sum_le_sum fun i _ =>
+          Finset.abs_sum_le_sum_abs (fun j => A i j * x j) Finset.univ
+      _ = ∑ j, columnCost A j * |x j| := by
+        rw [Finset.sum_comm]
+        simp only [columnCost, Finset.sum_mul, abs_mul]
+      _ ≤ ∑ j, K * |x j| := Finset.sum_le_sum fun j _ =>
+        mul_le_mul_of_nonneg_right (h j) (abs_nonneg _)
+      _ = _ := by rw [total, Finset.mul_sum]
+
+theorem maximal_column (A : Matrix (Fin m) (Fin n) ℝ) [NeZero n] :
+    ∃ j, (∀ x, total (A.mulVec x) ≤ columnCost A j * total x) ∧
+      total (A.mulVec (Pi.single j 1)) = columnCost A j := by
+  obtain ⟨j, _, hj⟩ := Finset.exists_max_image Finset.univ (columnCost A) Finset.univ_nonempty
+  refine ⟨j, (total_gain _ _).mpr (fun i => hj i (Finset.mem_univ _)), ?_⟩
+  rw [Matrix.mulVec_single_one]
+  rfl
+
+/-!
+## A bound obtained one row at a time
+
+Exercise 2.10a. The square of one output is bounded by the energy of
+its row times the energy of the input. Summing factors out the input
+energy and leaves precisely the sum of all squared entries. The result
+bounds every unit input and hence the induced Euclidean norm.
+-/
+
+def mass (A : Matrix (Fin m) (Fin n) ℝ) := ∑ i, ∑ j, A i j ^ 2
+
+theorem row_energy (A : Matrix (Fin m) (Fin n) ℝ) (x : Fin n → ℝ) :
+    energy (A.mulVec x) ≤ mass A * energy x := by
+  unfold mass
+  rw [Finset.sum_mul]
+  exact Finset.sum_le_sum fun i _ => Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (A i) x
+
+theorem frob_bound (A : Matrix (Fin m) (Fin n) ℝ) (x : Fin n → ℝ) :
+    length2 (A.mulVec x) ≤ Real.sqrt (mass A) * length2 x := by
+  rw [length2, length2, ← Real.sqrt_mul (show 0 ≤ mass A by unfold mass; positivity)]
+  exact Real.sqrt_le_sqrt (row_energy _ _)
+
+theorem operator_sup (A : Matrix (Fin m) (Fin n) ℝ) :
+    sSup {y : ℝ | ∃ x, length2 x ≤ 1 ∧ y = length2 (A.mulVec x)} ≤
+      Real.sqrt (mass A) := by
+  apply csSup_le
+  · exact ⟨_, 0, by simp [length2, energy], rfl⟩
+  · rintro y ⟨x, hx, rfl⟩
+    exact (frob_bound A x).trans
+      (mul_le_of_le_one_right (Real.sqrt_nonneg _) hx)
+
+end
+end AItoBit.Systems.Cost
+
+/-!
+## Three nested records
+
+Exercise 1.11 on printed page 25. Store each vector as a record of four
+real samples. The pairing uses the Euclidean inner product. The first
+direction is constant. Removing its component from the second record gives
+a vector proportional to the row with entries minus three, one, one, one.
+The third record loses both previous directions. Its residual has entries
+zero, minus two thirds, one third and one third.
+
+The next checks record the three projection coefficients, the positive
+normalization factors, and all six entries on or above the diagonal of
+the Gram matrix. Symmetry supplies the remaining three entries.
+-/
+
+namespace AItoBit.Systems.Signals
+
+open scoped InnerProductSpace Topology
+open Filter
+
+noncomputable section
+
+def signalDot (u v : Fin 4 → ℝ) : ℝ :=
+  ⟪WithLp.toLp 2 u, WithLp.toLp 2 v⟫_ℝ
+
+theorem signalDot_sum (u v : Fin 4 → ℝ) :
+    signalDot u v = v 0*u 0 + v 1*u 1 + v 2*u 2 + v 3*u 3 := by
+  simp [signalDot, EuclideanSpace.inner_toLp_toLp, dotProduct, Fin.sum_univ_succ]
+  <;> ring
+
+def signalV1 : Fin 4 → ℝ := ![1, 1, 1, 1]
+def signalV2 : Fin 4 → ℝ := ![0, 1, 1, 1]
+def signalV3 : Fin 4 → ℝ := ![0, 0, 1, 1]
+def signalQ1 : Fin 4 → ℝ := ![1/2, 1/2, 1/2, 1/2]
+def signalQ2 : Fin 4 → ℝ := ![-√3/2, √3/6, √3/6, √3/6]
+def signalQ3 : Fin 4 → ℝ := ![0, -√6/3, √6/6, √6/6]
+
+theorem signalCoefficients :
+    signalDot signalV2 signalQ1 = 3/2 ∧ signalDot signalV3 signalQ1 = 1 ∧
+    signalDot signalV3 signalQ2 = √3/3 := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    norm_num [signalDot_sum, signalV2, signalV3, signalQ1, signalQ2] <;> ring
+
+theorem signalSteps :
+    signalQ1 = (1/2 : ℝ) • signalV1 ∧
+    signalQ2 = (2*√3/3) • (signalV2 - signalDot signalV2 signalQ1 • signalQ1) ∧
+    signalQ3 = (√6/2) • (signalV3 - signalDot signalV3 signalQ1 • signalQ1 -
+      signalDot signalV3 signalQ2 • signalQ2) := by
+  rw [signalCoefficients.1, signalCoefficients.2.1, signalCoefficients.2.2]
+  refine ⟨?_, ?_, ?_⟩ <;> funext i <;> fin_cases i <;>
+    norm_num [signalV1, signalV2, signalV3, signalQ1, signalQ2, signalQ3] <;>
+    ring_nf <;> norm_num [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)] <;> ring
+
+theorem signalPositive :
+    (0 : ℝ) < 1/2 ∧ (0 : ℝ) < 2*√3/3 ∧ (0 : ℝ) < √6/2 := by
+  refine ⟨?_, ?_, ?_⟩ <;> positivity
+
+theorem signalOrthonormal :
+    signalDot signalQ1 signalQ1 = 1 ∧ signalDot signalQ2 signalQ2 = 1 ∧
+    signalDot signalQ3 signalQ3 = 1 ∧ signalDot signalQ1 signalQ2 = 0 ∧
+    signalDot signalQ1 signalQ3 = 0 ∧ signalDot signalQ2 signalQ3 = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    norm_num [signalDot_sum, signalQ1, signalQ2, signalQ3] <;> ring_nf <;>
+    norm_num [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3),
+      Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6)] <;> ring
+
+/-!
+## A Gram matrix built from integrals
+
+For Exercise 1.12 on printed page 25, use the three coefficients of a
+quadratic in ascending order. Integrating a product requires moments up
+through degree four. We first prove the integration rule with arbitrary
+endpoints, since the next exercise needs a moving endpoint.
+-/
+
+theorem signalMoments (l h a b c d e : ℝ) :
+    (∫ t in l..h, a + b*t + c*t^2 + d*t^3 + e*t^4) =
+      a*(h-l) + b*(h^2-l^2)/2 + c*(h^3-l^3)/3 +
+      d*(h^4-l^4)/4 + e*(h^5-l^5)/5 := by
+  rw [intervalIntegral.integral_add, intervalIntegral.integral_add,
+      intervalIntegral.integral_add, intervalIntegral.integral_add]
+  · rw [intervalIntegral.integral_const_mul b (fun t : ℝ => t), integral_id]
+    simp only [intervalIntegral.integral_const_mul, intervalIntegral.integral_const,
+      smul_eq_mul, integral_pow]
+    norm_num
+    <;> ring
+  all_goals apply Continuous.intervalIntegrable <;> fun_prop
+
+def signalPoly (p : ℝ × ℝ × ℝ) (t : ℝ) : ℝ := p.1 + p.2.1*t + p.2.2*t^2
+
+def signalPair (p q : ℝ × ℝ × ℝ) : ℝ :=
+  ∫ t in (-1 : ℝ)..1, signalPoly p t * signalPoly q t
+
+theorem signalPair_value (a b c d e f : ℝ) :
+    signalPair (a,b,c) (d,e,f) =
+      2*a*d + 2*(a*f + b*e + c*d)/3 + 2*c*f/5 := by
+  have E : (fun t => signalPoly (a,b,c) t * signalPoly (d,e,f) t) =
+      (fun t => a*d + (a*e+b*d)*t + (a*f+b*e+c*d)*t^2 +
+        (b*f+c*e)*t^3 + c*f*t^4) := by
+    funext t
+    dsimp [signalPoly]
+    ring
+  unfold signalPair
+  rw [E, signalMoments]
+  ring
+
+/-!
+Symmetry makes the linear monomial perpendicular to both even monomials.
+The mean of the square on this interval is one third. Subtract this mean
+before normalizing the last polynomial. The resulting even polynomial is
+a positive multiple of three times the square minus one.
+-/
+
+def signalP0 : ℝ × ℝ × ℝ := (√2/2, 0, 0)
+def signalP1 : ℝ × ℝ × ℝ := (0, √6/2, 0)
+def signalP2 : ℝ × ℝ × ℝ := (-√10/4, 0, 3*√10/4)
+
+theorem signalPoly_steps (t : ℝ) :
+    signalPoly signalP0 t = √2/2 ∧
+    signalPoly signalP1 t = (√6/2)*(t -
+      signalPair (0,1,0) signalP0 * signalPoly signalP0 t) ∧
+    signalPoly signalP2 t = (3*√10/4)*(t^2 -
+      signalPair (0,0,1) signalP0 * signalPoly signalP0 t -
+      signalPair (0,0,1) signalP1 * signalPoly signalP1 t) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp only [signalP0, signalP1, signalP2, signalPair_value, signalPoly] <;>
+    ring_nf <;> norm_num [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2)] <;> ring
+
+theorem signalPoly_gram :
+    signalPair signalP0 signalP0 = 1 ∧ signalPair signalP1 signalP1 = 1 ∧
+    signalPair signalP2 signalP2 = 1 ∧ signalPair signalP0 signalP1 = 0 ∧
+    signalPair signalP0 signalP2 = 0 ∧ signalPair signalP1 signalP2 = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp only [signalP0, signalP1, signalP2, signalPair_value] <;> ring_nf <;>
+    norm_num [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2),
+      Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6),
+      Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 10)] <;> ring
+
+/-!
+Take the three inner products to get the expansion coefficients. Rebuilding
+an arbitrary quadratic proves spanning. Orthonormality gives independence,
+since pairing a vanishing combination with any basis element extracts the
+corresponding coefficient. The final calculation uses the requested linear
+and quadratic terms with zero constant term.
+-/
+
+theorem signalPoly_expand (a b c t : ℝ) :
+    signalPair (a,b,c) signalP0 * signalPoly signalP0 t +
+    signalPair (a,b,c) signalP1 * signalPoly signalP1 t +
+    signalPair (a,b,c) signalP2 * signalPoly signalP2 t =
+    a + b*t + c*t^2 := by
+  simp only [signalP0, signalP1, signalP2, signalPair_value, signalPoly]
+  ring_nf
+  norm_num [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2),
+    Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 6),
+    Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 10)] <;> ring
+
+theorem signalPoly_independent (a b c : ℝ)
+    (h : ∀ t ∈ Set.Icc (-1 : ℝ) 1,
+      a*signalPoly signalP0 t + b*signalPoly signalP1 t + c*signalPoly signalP2 t = 0) :
+    a = 0 ∧ b = 0 ∧ c = 0 := by
+  have hm := h (-1) (by norm_num [Set.mem_Icc])
+  have hz := h 0 (by norm_num [Set.mem_Icc])
+  have hp := h 1 (by norm_num [Set.mem_Icc])
+  norm_num [signalPoly, signalP0, signalP1, signalP2] at hm hz hp
+  have ha : a*√2 = 0 := by nlinarith only [hm, hz, hp]
+  have hb : b*√6 = 0 := by nlinarith only [hm, hz, hp]
+  have hc : c*√10 = 0 := by nlinarith only [hm, hz, hp]
+  exact ⟨(mul_eq_zero.mp ha).resolve_right (by positivity),
+    (mul_eq_zero.mp hb).resolve_right (by positivity),
+    (mul_eq_zero.mp hc).resolve_right (by positivity)⟩
+
+theorem signalPoly_coordinates :
+    (signalPair (0,1,1) signalP0, signalPair (0,1,1) signalP1,
+     signalPair (0,1,1) signalP2) = (√2/3, √6/3, 2*√10/15) := by
+  apply Prod.ext
+  · simp only [signalP0, signalPair_value] <;> ring
+  · apply Prod.ext <;> simp only [signalP1, signalP2, signalPair_value] <;> ring
+
+/-!
+## A peak with shrinking energy
+
+Exercise 1.13 on printed page 26 uses positive integer indices. Extend each
+triangle to the whole real line by taking the larger of zero and its sloping
+edge. Only values on the unit interval enter either norm. This extension also
+defines the harmless index zero, which plays no role in the limit.
+
+At the left endpoint every triangle has height one. No value on the interval
+exceeds it. In contrast the integral of the square measures both height and
+width. Cutting the integral at the reciprocal of the index isolates a
+quadratic part and a zero part.
+-/
+
+def signalSpike (k : ℕ) (t : ℝ) := max (1 - (k : ℝ)*t) 0
+
+def signalPeak (f : ℝ → ℝ) : ℝ :=
+  sSup ((fun t => |f t|) '' Set.Icc (0 : ℝ) 1)
+
+def signalL2 (f : ℝ → ℝ) : ℝ := Real.sqrt (∫ t in (0 : ℝ)..1, (f t)^2)
+
+theorem signalContinuous (k : ℕ) : Continuous (signalSpike k) := by
+  unfold signalSpike
+  fun_prop
+
+theorem signalPeak_one (k : ℕ) : signalPeak (signalSpike k) = 1 := by
+  let S := (fun t => |signalSpike k t|) '' Set.Icc (0 : ℝ) 1
+  have hit : (1 : ℝ) ∈ S := by
+    refine ⟨0, ⟨le_rfl, zero_le_one⟩, ?_⟩
+    norm_num [signalSpike]
+  have bound : ∀ x ∈ S, x ≤ 1 := by
+    rintro x ⟨t, ht, rfl⟩
+    change |max (1 - (k : ℝ)*t) 0| ≤ 1
+    rw [abs_of_nonneg (le_max_right _ _)]
+    exact max_le (sub_le_self _ (mul_nonneg (Nat.cast_nonneg k) ht.1)) zero_le_one
+  exact le_antisymm (csSup_le ⟨1, hit⟩ bound) (le_csSup ⟨1, bound⟩ hit)
+
+theorem signalEnergy (k : ℕ) (hk : 1 ≤ k) :
+    (∫ t in (0 : ℝ)..1, signalSpike k t ^ 2) = (1/(k : ℝ))/3 := by
+  have h1 : (1 : ℝ) ≤ k := by exact_mod_cast hk
+  have hp : (0 : ℝ) < k := lt_of_lt_of_le zero_lt_one h1
+  have hl : (0 : ℝ) ≤ 1/(k : ℝ) := by positivity
+  have hr : 1/(k : ℝ) ≤ 1 := (div_le_iff₀ hp).mpr (by simpa using h1)
+  have hc : Continuous (fun t => signalSpike k t ^ 2) := (signalContinuous k).pow 2
+  have left : (∫ t in (0 : ℝ)..(1/(k : ℝ)), signalSpike k t ^ 2) =
+      ∫ t in (0 : ℝ)..(1/(k : ℝ)),
+        1 + (-2*(k : ℝ))*t + (k : ℝ)^2*t^2 + 0*t^3 + 0*t^4 := by
+    apply intervalIntegral.integral_congr
+    intro t ht
+    rw [Set.uIcc_of_le hl] at ht
+    have le : t*(k : ℝ) ≤ 1 := (le_div_iff₀ hp).mp ht.2
+    have h : 0 ≤ 1-(k : ℝ)*t := sub_nonneg.mpr (by rwa [mul_comm])
+    simp only [signalSpike, max_eq_left h]
+    ring
+  have right : (∫ t in (1/(k : ℝ))..1, signalSpike k t ^ 2) =
+      ∫ _ in (1/(k : ℝ))..1, (0 : ℝ) := by
+    apply intervalIntegral.integral_congr
+    intro t ht
+    rw [Set.uIcc_of_le hr] at ht
+    have le : 1 ≤ t*(k : ℝ) := (div_le_iff₀ hp).mp ht.1
+    have h : 1-(k : ℝ)*t ≤ 0 := sub_nonpos.mpr (by rwa [mul_comm])
+    simp [signalSpike, max_eq_right h]
+  rw [← intervalIntegral.integral_add_adjacent_intervals
+    (μ := MeasureTheory.volume) (hc.intervalIntegrable 0 (1/(k : ℝ)))
+    (hc.intervalIntegrable (1/(k : ℝ)) 1), left, right, signalMoments,
+    intervalIntegral.integral_const, smul_zero, add_zero]
+  field_simp [hp.ne']
+  <;> ring
+
+theorem signalL2_value (k : ℕ) (hk : 1 ≤ k) :
+    signalL2 (signalSpike k) = Real.sqrt ((1/(k : ℝ))/3) := by
+  unfold signalL2
+  rw [signalEnergy k hk]
+
+/-!
+Continuity of the square root now gives convergence in the integral norm.
+If a single constant bounded the peak by a multiple of that norm on all
+continuous records, the same comparison would hold along the triangular
+sequence. Passing to the limit would put one below zero. This disproves
+one of the two bounds required for equivalence of norms.
+-/
+
+theorem signalDecay :
+    Tendsto (fun k : ℕ => signalL2 (signalSpike k)) atTop (nhds 0) := by
+  have h : Tendsto (fun k : ℕ => Real.sqrt ((1/(k : ℝ))/3)) atTop (nhds 0) := by
+    have q : Tendsto (fun k : ℕ => 1 / (k : ℝ)) atTop (nhds 0) :=
+      tendsto_one_div_atTop_nhds_zero_nat
+    simpa using (q.div_const (3 : ℝ)).sqrt
+  apply h.congr'
+  exact (eventually_ge_atTop (1 : ℕ)).mono fun k hk => (signalL2_value k hk).symm
+
+theorem signalNoUniformBound :
+    ¬ ∃ c : ℝ, ∀ f : ℝ → ℝ, ContinuousOn f (Set.Icc (0 : ℝ) 1) →
+      signalPeak f ≤ c * signalL2 f := by
+  rintro ⟨c, hc⟩
+  have step : ∀ k : ℕ, 1 ≤ c * signalL2 (signalSpike k) := by
+    intro k
+    simpa only [signalPeak_one] using hc (signalSpike k) (signalContinuous k).continuousOn
+  have bad : (1 : ℝ) ≤ c*0 := ge_of_tendsto' (signalDecay.const_mul c) step
+  norm_num at bad
+
+end
+end AItoBit.Systems.Signals
+
+/-!
+## When a quadratic observation loses information
+
+Exercises 1.15 and 3.2, pages 26 and 69. A quadratic observation uses the
+same vector as input and test. Subtract the observations on two single
+coordinate vectors from the observation on their sum. The two off-diagonal
+entries survive as a pair, so this procedure recovers their average. The
+diagonal entries were already available from the single tests.
+
+For the energy calculation, flatten a matrix into a list of columns. Its
+squared length is a sum of squares. A single nonzero entry contributes a
+strictly positive term. This argument also handles the empty matrix.
+-/
+
+namespace AItoBit.Systems.Frobenius
+open Matrix AItoBit.Systems.Spaces
+open scoped Matrix
+noncomputable section
+
+variable {n : ℕ}
+
+def pairing (X Y : Square n) : ℝ := (Xᵀ * Y).trace
+
+theorem frob_expansion (X Y : Square n) :
+    pairing X Y = ∑ j, ∑ i, X i j * Y i j := by
+  simp [pairing, Matrix.trace, Matrix.mul_apply]
+
+theorem frob_linear (X Y Z : Square n) (a : ℝ) :
+    pairing (a • X + Y) Z = a * pairing X Z + pairing Y Z := by
+  simp only [frob_expansion, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul,
+    add_mul, mul_assoc, Finset.sum_add_distrib, Finset.mul_sum]
+
+theorem frob_symmetric (X Y : Square n) : pairing X Y = pairing Y X := by
+  simp only [frob_expansion, mul_comm]
+
+theorem frob_squares (X : Square n) :
+    pairing X X = ∑ j, ∑ i, X i j ^ 2 := by simp [frob_expansion, pow_two]
+
+theorem frob_nonnegative (X : Square n) : 0 ≤ pairing X X := by
+  rw [frob_squares]
+  positivity
+
+theorem frob_definite (X : Square n) : pairing X X = 0 ↔ X = 0 := by
+  constructor
+  · intro h
+    rw [frob_squares] at h
+    ext i j
+    have hc := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun j _ => Finset.sum_nonneg fun i _ => sq_nonneg (X i j))).mp h j (Finset.mem_univ _)
+    have he := (Finset.sum_eq_zero_iff_of_nonneg
+      (fun i _ => sq_nonneg (X i j))).mp hc i (Finset.mem_univ _)
+    simpa using he
+  · rintro rfl
+    simp [pairing]
+
+theorem frob_cross (S A : Square n) (hs : Sᵀ = S) (ha : Aᵀ = -A) :
+    pairing S A = 0 := by
+  have h := frob_symmetric S A
+  unfold pairing at *
+  rw [hs, ha, neg_mul, trace_neg, trace_mul_comm A S] at h
+  rw [hs]
+  linarith
+
+theorem frob_split (M : Square n) :
+    pairing (average M) (contrast M) = 0 ∧
+    Real.sqrt (pairing M M) ^ 2 =
+      Real.sqrt (pairing (average M) (average M)) ^ 2 +
+      Real.sqrt (pairing (contrast M) (contrast M)) ^ 2 := by
+  obtain ⟨hs, ha, hc⟩ := Spaces.split M
+  have hz := frob_cross _ _ ((symmetric_test _).mp hs) ((skew_test _).mp ha)
+  have plus (X Y Z : Square n) : pairing (X + Y) Z = pairing X Z + pairing Y Z := by
+    simpa using frob_linear X Y Z 1
+  refine ⟨hz, ?_⟩
+  rw [Real.sq_sqrt (frob_nonnegative _), Real.sq_sqrt (frob_nonnegative _),
+    Real.sq_sqrt (frob_nonnegative _)]
+  calc
+    pairing M M = pairing (average M + contrast M) (average M + contrast M) := by rw [hc]
+    _ = _ := by
+      rw [plus, frob_symmetric (average M) (_ + _), plus,
+        frob_symmetric (contrast M) (_ + _), plus,
+        frob_symmetric (contrast M) (average M), hz, zero_add, add_zero]
+
+def response (M : Square n) (x : Fin n → ℝ) := dotProduct x (M.mulVec x)
+
+theorem response_pair (M : Square n) (i j : Fin n) :
+    let e : Fin n → Fin n → ℝ := fun k => Pi.single k 1
+    response M (e i + e j) - response M (e i) - response M (e j) =
+      2 * average M i j := by
+  intro e
+  have cross (k l : Fin n) : dotProduct (e k) (M.mulVec (e l)) = M k l := by
+    unfold e
+    rw [Matrix.mulVec_single_one, single_dotProduct, one_mul] <;> rfl
+  simp only [response, Matrix.mulVec_add, add_dotProduct, dotProduct_add, cross,
+    average, Matrix.of_apply]
+  ring
+
+theorem response_average (M : Square n) : response M = response (average M) := by
+  funext x
+  have h : (∑ i, ∑ j, x i * (M j i * x j)) = ∑ i, ∑ j, x i * (M i j * x j) := by
+    rw [Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro i _
+    apply Finset.sum_congr rfl
+    intro j _
+    ring
+  simp only [response, dotProduct, Matrix.mulVec, average, Matrix.of_apply, Finset.mul_sum]
+  have term (i j : Fin n) : x i * ((M i j + M j i) / 2 * x j) =
+      (x i * (M i j * x j) + x i * (M j i * x j)) / 2 := by ring
+  simp only [term, ← Finset.sum_div, Finset.sum_add_distrib]
+  linarith
+
+theorem response_iff (M N : Square n) :
+    response M = response N ↔ average M = average N := by
+  constructor
+  · intro h
+    ext i j
+    have he := response_pair M i j
+    rw [h] at he
+    linarith [response_pair N i j]
+  · intro h
+    rw [response_average M, response_average N, h]
+
+theorem response_injective (S T : Square n) (hs : Sᵀ = S) (ht : Tᵀ = T)
+    (h : ∀ x, response S x = response T x) : S = T := by
+  have he := (response_iff S T).mp (funext h)
+  ext i j
+  have hij := congrArg (fun M : Square n => M i j) he
+  simp only [average, Matrix.of_apply] at hij
+  have hS : S j i = S i j := congrArg (fun M : Square n => M i j) hs
+  have hT : T j i = T i j := congrArg (fun M : Square n => M i j) ht
+  linarith
+
+/-!
+## The side of the adjoint matters
+
+Exercise 3.2 continued. Left multiplication acts separately on the columns.
+For a right multiplier, cyclic invariance of the trace moves its transpose
+to the opposite end of the product. In the numerical check only two entries
+of the product are sampled. Their contributions are two and fourteen.
+-/
+
+theorem frob_left (M X Y : Square n) : pairing (M * X) Y = pairing X (Mᵀ * Y) := by
+  rw [pairing, pairing, transpose_mul, mul_assoc]
+
+theorem frob_right (M X Y : Square n) : pairing (X * M) Y = pairing X (Y * Mᵀ) := by
+  rw [pairing, pairing, transpose_mul, mul_assoc, trace_mul_comm, mul_assoc]
+
+theorem frob_example :
+    let M : Square 2 := !![1, 2; 3, 4]
+    let X : Square 2 := !![1, 0; 1, 1]
+    let Y : Square 2 := !![0, 1; 2, 0]
+    pairing (M * X) Y = 16 ∧ pairing X (Mᵀ * Y) = 16 := by
+  intro M X Y
+  rw [← frob_left]
+  norm_num [frob_expansion, Fin.sum_univ_two, M, X, Y, Matrix.mul_fin_two]
+
+end
+end AItoBit.Systems.Frobenius
+
+/-!
 ## Linear maps and the information in a measurement
 
 A sensor can lose information even when it reports the correct reading every time.
@@ -1305,6 +1925,141 @@ end Matrices
 
 end AItoBit.Systems.Maps
 
+namespace AItoBit.Systems.CoordinateExtras
+
+open Module
+
+variable {X Y U V : Type*}
+variable [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
+variable [AddCommGroup U] [Module ℝ U] [AddCommGroup V] [Module ℝ V]
+
+/-!
+## Count the vectors added to a basis
+
+Lemma 2.1 on page 33. Keep the original indices on the left of a disjoint sum.
+The indices on the right name the new vectors. Counting the whole basis determines
+how many indices belong on the right. Reindexing only that part leaves every
+given vector in place, even when the new family is empty.
+-/
+
+theorem counted_extension [FiniteDimensional ℝ X] {k : ℕ} (u : Fin k → X)
+    (hu : LinearIndependent ℝ u) :
+    ∃ b : Basis (Fin k ⊕ Fin (finrank ℝ X - k)) ℝ X, ∀ i, b (Sum.inl i) = u i := by
+  classical
+  let b := Basis.sumExtend hu
+  let J := ↥(Basis.sumExtendIndex hu)
+  haveI : Finite (Fin k ⊕ J) := Module.Finite.finite_basis b
+  haveI : Finite J :=
+    Finite.of_injective (Sum.inr : J → Fin k ⊕ J) (fun _ _ h => Sum.inr.inj h)
+  letI := Fintype.ofFinite J
+  have hd : finrank ℝ X = Fintype.card (Fin k ⊕ J) := finrank_eq_card_basis b
+  rw [Fintype.card_sum, Fintype.card_fin] at hd
+  have hc : Fintype.card J = finrank ℝ X - k := by omega
+  let e : J ≃ Fin (finrank ℝ X - k) := Fintype.equivFinOfCardEq hc
+  refine ⟨b.reindex (Equiv.sumCongr (Equiv.refl _) e), ?_⟩
+  intro i
+  rw [Basis.reindex_apply]
+  change Basis.sumExtend hu (Sum.inl i) = u i
+  simp only [Basis.sumExtend, Basis.coe_reindex, Function.comp_apply, Basis.coe_extend] <;> rfl
+
+/-!
+## Transport of the two subspaces
+
+Proposition 2.5 on page 38. Compare two maps connected by a change of input and
+output coordinates. To test a kernel vector, write it in the old coordinates and
+use injectivity of the output change. To lift a range vector, use surjectivity of
+the input change to recover a preimage. This argument also applies when the two
+coordinate changes are unrelated.
+-/
+
+theorem kernel_image (A : X →ₗ[ℝ] Y) (B : U →ₗ[ℝ] V)
+    (e : X ≃ₗ[ℝ] U) (d : Y ≃ₗ[ℝ] V) (h : ∀ x, B (e x) = d (A x)) :
+    (LinearMap.ker A).map e.toLinearMap = LinearMap.ker B := by
+  apply Submodule.ext
+  intro z
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    change B (e x) = 0
+    rw [h, LinearMap.mem_ker.mp hx, map_zero]
+  · intro hz
+    obtain ⟨x, rfl⟩ := e.surjective z
+    refine ⟨x, LinearMap.mem_ker.mpr ?_, rfl⟩
+    apply d.injective
+    rw [← h, map_zero]
+    exact LinearMap.mem_ker.mp hz
+
+theorem range_image (A : X →ₗ[ℝ] Y) (B : U →ₗ[ℝ] V)
+    (e : X ≃ₗ[ℝ] U) (d : Y ≃ₗ[ℝ] V) (h : ∀ x, B (e x) = d (A x)) :
+    (LinearMap.range A).map d.toLinearMap = LinearMap.range B := by
+  apply Submodule.ext
+  intro z
+  constructor
+  · rintro ⟨y, ⟨x, rfl⟩, rfl⟩
+    exact ⟨e x, h x⟩
+  · rintro ⟨w, rfl⟩
+    obtain ⟨x, rfl⟩ := e.surjective w
+    exact ⟨A x, ⟨x, rfl⟩, (h x).symm⟩
+
+variable {I J : Type*} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
+
+theorem coordinate_images (u : Basis I ℝ X) (v : Basis J ℝ Y) (A : X →ₗ[ℝ] Y) :
+    (LinearMap.ker A).map u.equivFun.toLinearMap =
+      LinearMap.ker (LinearMap.toMatrix u v A).mulVecLin ∧
+    (LinearMap.range A).map v.equivFun.toLinearMap =
+      LinearMap.range (LinearMap.toMatrix u v A).mulVecLin := by
+  have h : ∀ x, (LinearMap.toMatrix u v A).mulVecLin (u.equivFun x) = v.equivFun (A x) := by
+    intro x
+    rw [Matrix.mulVecLin_apply, Basis.equivFun_apply, Basis.equivFun_apply]
+    exact LinearMap.toMatrix_mulVec_repr u v A x
+  exact ⟨kernel_image A _ u.equivFun v.equivFun h, range_image A _ u.equivFun v.equivFun h⟩
+
+theorem nullity_in_coordinates (u : Basis I ℝ X) (v : Basis J ℝ Y) (A : X →ₗ[ℝ] Y) :
+    finrank ℝ (LinearMap.ker (LinearMap.toMatrix u v A).mulVecLin) =
+      finrank ℝ (LinearMap.ker A) := by
+  rw [← (coordinate_images u v A).1]
+  exact u.equivFun.finrank_map_eq _
+
+/-!
+## Independent changes on the left and right
+
+For the final assertion of Proposition 2.5, changing inputs first and then applying
+the transformed matrix cancels the inverse on the right. The original matrix followed
+by the output change gives the same answer. The two image formulas now give both
+dimension equalities without choosing new bases for the subspaces.
+-/
+
+noncomputable def coordinateIso (T : Matrix I I ℝ) (hT : IsUnit T) :
+    (I → ℝ) ≃ₗ[ℝ] (I → ℝ) :=
+  LinearEquiv.ofBijective T.mulVecLin
+    ⟨Matrix.mulVec_injective_iff_isUnit.mpr hT, Matrix.mulVec_surjective_iff_isUnit.mpr hT⟩
+
+theorem matrix_change_images (A : Matrix J I ℝ) (S : Matrix J J ℝ) (T : Matrix I I ℝ)
+    (hS : IsUnit S) (hT : IsUnit T) :
+    (LinearMap.ker A.mulVecLin).map T.mulVecLin = LinearMap.ker (S * A * T⁻¹).mulVecLin ∧
+    (LinearMap.range A.mulVecLin).map S.mulVecLin = LinearMap.range (S * A * T⁻¹).mulVecLin := by
+  have h : ∀ x, (S * A * T⁻¹).mulVecLin (coordinateIso T hT x) =
+      coordinateIso S hS (A.mulVecLin x) := by
+    intro x
+    change (S * A * T⁻¹).mulVec (T.mulVec x) = S.mulVec (A.mulVec x)
+    rw [Matrix.mulVec_mulVec, Matrix.mul_assoc (S * A),
+      T.nonsing_inv_mul (T.isUnit_iff_isUnit_det.mp hT), Matrix.mul_one, Matrix.mulVec_mulVec]
+  exact ⟨kernel_image A.mulVecLin (S * A * T⁻¹).mulVecLin
+      (coordinateIso T hT) (coordinateIso S hS) h,
+    range_image A.mulVecLin (S * A * T⁻¹).mulVecLin
+      (coordinateIso T hT) (coordinateIso S hS) h⟩
+
+theorem matrix_change_dimensions (A : Matrix J I ℝ) (S : Matrix J J ℝ) (T : Matrix I I ℝ)
+    (hS : IsUnit S) (hT : IsUnit T) :
+    (S * A * T⁻¹).rank = A.rank ∧
+    finrank ℝ (LinearMap.ker (S * A * T⁻¹).mulVecLin) =
+      finrank ℝ (LinearMap.ker A.mulVecLin) := by
+  obtain ⟨hk, hr⟩ := matrix_change_images A S T hS hT
+  unfold Matrix.rank
+  rw [← hr, ← hk]
+  exact ⟨(coordinateIso S hS).finrank_map_eq _, (coordinateIso T hT).finrank_map_eq _⟩
+
+end AItoBit.Systems.CoordinateExtras
+
 /-!
 ## Four unknowns and three reports
 
@@ -1466,6 +2221,624 @@ theorem columns_separately :
 end AItoBit.Systems.Maps.Worked
 
 /-!
+## 2. A shift that remembers the degree
+
+Exercise 2.3 on page 47. Use zero-based indices for coefficients. The
+subspace of polynomials of degree at most n is the subspace of degree
+strictly below n plus one. We allow two different degree bounds so that
+the same construction also gives the rectangular map in Exercise 2.4.
+
+In the differentiation matrix, the input column indexed by j contributes
+only to the row just above it. The weight there is j. The constant
+column vanishes. The formula below reads the entries directly from the
+linear map in the monomial bases.
+-/
+
+namespace AItoBit.Systems.PolynomialMaps
+
+open Polynomial
+
+abbrev PolySpace (n : ℕ) := ↥(degreeLT ℝ (n + 1))
+
+theorem poly_diff_bound (m n : ℕ) (h : m ≤ n + 1) (p : PolySpace m) :
+    derivative (p : ℝ[X]) ∈ degreeLT ℝ (n + 1) := by
+  apply mem_degreeLT.mpr
+  rw [degree_lt_iff_coeff_zero]
+  intro i hi
+  have hp := (degree_lt_iff_coeff_zero _ _).mp (mem_degreeLT.mp p.property)
+  rw [coeff_derivative, hp (i+1) (Nat.succ_le_succ (h.trans hi)), zero_mul]
+
+noncomputable def polyDiff (m n : ℕ) (h : m ≤ n + 1) :
+    PolySpace m →ₗ[ℝ] PolySpace n :=
+  LinearMap.codRestrict _ (derivative.comp (degreeLT ℝ (m + 1)).subtype)
+    (poly_diff_bound m n h)
+
+theorem poly_diff_entry (m n : ℕ) (h : m ≤ n + 1) (i : Fin (n+1)) (j : Fin (m+1)) :
+    LinearMap.toMatrix (degreeLT.basis ℝ (m+1)) (degreeLT.basis ℝ (n+1))
+      (polyDiff m n h) i j = if i.val + 1 = j.val then (i.val : ℝ) + 1 else 0 := by
+  rw [LinearMap.toMatrix_apply, degreeLT.basis_repr]
+  change (derivative (degreeLT.basis ℝ (m+1) j : ℝ[X])).coeff i.val = _
+  rw [degreeLT.basis_val, coeff_derivative, coeff_X_pow]
+  split <;> simp
+
+noncomputable def polyEnd (n : ℕ) : Module.End ℝ (PolySpace n) :=
+  polyDiff n n (Nat.le_succ n)
+
+theorem poly_diff_cubic :
+    LinearMap.toMatrix (degreeLT.basis ℝ 4) (degreeLT.basis ℝ 4) (polyEnd 3) =
+      !![0, 1, 0, 0; 0, 0, 2, 0; 0, 0, 0, 3; 0, 0, 0, 0] := by
+  ext i j
+  rw [polyEnd, poly_diff_entry 3 3 (Nat.le_succ 3) i j]
+  fin_cases i <;> fin_cases j <;> norm_num
+
+/-!
+## 2. The exact nilpotence index
+
+Every application removes a degree until the polynomial vanishes.
+To show that the bound cannot be reduced, apply the preceding power
+to the final basis vector. Its value is the constant factorial of n,
+which is nonzero over the reals. At degree zero this argument reads
+the zeroth power as the identity.
+-/
+
+theorem poly_iterate (n k : ℕ) (p : PolySpace n) :
+    ((polyEnd n)^[k] p : ℝ[X]) = derivative^[k] (p : ℝ[X]) := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [Function.iterate_succ_apply', Function.iterate_succ_apply' derivative]
+    exact congrArg derivative ih
+
+theorem poly_nilpotent (n : ℕ) : (polyEnd n)^(n+1) = 0 := by
+  apply LinearMap.ext
+  intro p
+  apply Subtype.ext
+  rw [pow_apply_eq_iterate, poly_iterate]
+  exact iterate_derivative_eq_zero_of_degree_lt (mem_degreeLT.mp p.property)
+
+theorem poly_last_survives (n : ℕ) : (polyEnd n)^n ≠ 0 := by
+  intro h
+  let v := degreeLT.basis ℝ (n+1) (Fin.last n)
+  have he : (((polyEnd n)^n) v : ℝ[X]) = 0 := by rw [h] <;> rfl
+  rw [pow_apply_eq_iterate, poly_iterate] at he
+  have hv : (v : ℝ[X]) = X ^ n := degreeLT.basis_val (Fin.last n)
+  rw [hv, iterate_derivative_X_pow_eq_C_mul, Nat.descFactorial_self,
+    Nat.sub_self, pow_zero, mul_one] at he
+  have hc := congrArg (fun q : ℝ[X] => q.coeff 0) he
+  have hn : (n.factorial : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero n)
+  exact hn (by simpa using hc)
+
+/-!
+## 2. Put all the weights into the basis
+
+Rescale the monomial of degree j by the reciprocal of its factorial.
+Every scale is a unit, so these vectors are still a basis. For a
+positive degree the factor introduced by differentiation cancels
+the last factor of the factorial. The matrix now has ones on its
+first superdiagonal and zero everywhere else.
+-/
+
+theorem poly_weight_unit (n : ℕ) (i : Fin (n+1)) :
+    IsUnit ((i.val.factorial : ℝ)⁻¹) :=
+  isUnit_iff_ne_zero.mpr (inv_ne_zero (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero i.val)))
+
+noncomputable def polyDivided (n : ℕ) : Module.Basis (Fin (n+1)) ℝ (PolySpace n) :=
+  (degreeLT.basis ℝ (n+1)).isUnitSMul
+    (w := fun i => (i.val.factorial : ℝ)⁻¹) (poly_weight_unit n)
+
+theorem poly_divided_value (n : ℕ) (i : Fin (n+1)) :
+    (polyDivided n i : ℝ[X]) = C ((i.val.factorial : ℝ)⁻¹) * X^i.val := by
+  rw [polyDivided, Module.Basis.isUnitSMul_apply]
+  change (i.val.factorial : ℝ)⁻¹ • (degreeLT.basis ℝ (n+1) i : ℝ[X]) = _
+  rw [degreeLT.basis_val, smul_eq_C_mul]
+
+theorem poly_divided_first (n : ℕ) : polyEnd n (polyDivided n 0) = 0 := by
+  apply Subtype.ext
+  change derivative (polyDivided n 0 : ℝ[X]) = 0
+  rw [poly_divided_value]
+  simp
+
+theorem poly_divided_shift (n : ℕ) (j : Fin n) :
+    polyEnd n (polyDivided n j.succ) = polyDivided n j.castSucc := by
+  apply Subtype.ext
+  change derivative (polyDivided n j.succ : ℝ[X]) = (polyDivided n j.castSucc : ℝ[X])
+  rw [poly_divided_value, poly_divided_value, derivative_C_mul_X_pow]
+  have hw : ((j.val + 1 : ℕ) : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.succ_ne_zero _)
+  change C (((j.val+1).factorial : ℝ)⁻¹ * ((j.val+1 : ℕ) : ℝ)) * X^j.val =
+    C ((j.val.factorial : ℝ)⁻¹) * X^j.val
+  rw [Nat.factorial_succ, Nat.cast_mul, mul_inv_rev, mul_assoc, inv_mul_cancel₀ hw, mul_one]
+
+theorem poly_divided_matrix (n : ℕ) (i j : Fin (n+1)) :
+    LinearMap.toMatrix (polyDivided n) (polyDivided n) (polyEnd n) i j =
+      if i.val + 1 = j.val then 1 else 0 := by
+  rw [LinearMap.toMatrix_apply]
+  induction j using Fin.cases with
+  | zero => simp [poly_divided_first]
+  | succ j =>
+    rw [poly_divided_shift, Module.Basis.repr_self, Finsupp.single_apply]
+    simp [Fin.ext_iff, eq_comm]
+
+/-!
+## 2. Fix the constant of integration
+
+Exercise 2.4 on page 47. Construct a primitive term by term, with zero
+constant coefficient. Rather than assume that this realizes the integral,
+we differentiate the result and apply the fundamental theorem of calculus.
+This also covers a negative upper endpoint.
+-/
+
+noncomputable def polyPrimitive (p : ℝ[X]) : ℝ[X] :=
+  p.sum fun j a => C (a / ((j : ℝ)+1)) * X^(j+1)
+
+theorem poly_primitive_zero (p : ℝ[X]) : (polyPrimitive p).coeff 0 = 0 := by
+  rw [polyPrimitive, coeff_sum, sum_def]
+  apply Finset.sum_eq_zero
+  intro i _
+  rw [coeff_C_mul_X_pow, if_neg (by omega)]
+
+theorem poly_primitive_succ (p : ℝ[X]) (n : ℕ) :
+    (polyPrimitive p).coeff (n+1) = p.coeff n / ((n : ℝ)+1) := by
+  rw [polyPrimitive, coeff_sum, sum_def, Finset.sum_eq_single n]
+  · rw [coeff_C_mul_X_pow, if_pos rfl]
+  · intro j _ hj
+    rw [coeff_C_mul_X_pow, if_neg (by omega)]
+  · intro hn
+    have hz : p.coeff n = 0 := by
+      by_contra hc
+      exact hn (mem_support_iff.mpr hc)
+    simp [hz]
+
+noncomputable def polyIntegral : ℝ[X] →ₗ[ℝ] ℝ[X] where
+  toFun := polyPrimitive
+  map_add' := by
+    intro p q
+    apply Polynomial.ext
+    intro i
+    cases i <;> simp [poly_primitive_zero, poly_primitive_succ, add_div]
+  map_smul' := by
+    intro a p
+    apply Polynomial.ext
+    intro i
+    cases i <;> simp [poly_primitive_zero, poly_primitive_succ, smul_eq_C_mul,
+      coeff_C_mul, mul_div_assoc]
+
+theorem poly_integral_zero (p : ℝ[X]) : (polyIntegral p).coeff 0 = 0 :=
+  poly_primitive_zero p
+
+theorem poly_integral_succ (p : ℝ[X]) (i : ℕ) :
+    (polyIntegral p).coeff (i+1) = p.coeff i / ((i : ℝ)+1) :=
+  poly_primitive_succ p i
+
+theorem poly_diff_integral (p : ℝ[X]) : derivative (polyIntegral p) = p := by
+  apply Polynomial.ext
+  intro i
+  have hi : (i : ℝ) + 1 ≠ 0 := by positivity
+  rw [coeff_derivative, poly_integral_succ, div_mul_cancel₀ _ hi]
+
+theorem poly_integral_diff (p : ℝ[X]) :
+    polyIntegral (derivative p) = p - C (p.coeff 0) := by
+  apply Polynomial.ext
+  intro i
+  cases i with
+  | zero => simp [poly_integral_zero]
+  | succ i =>
+    have hi : (i : ℝ) + 1 ≠ 0 := by positivity
+    rw [poly_integral_succ, coeff_derivative, mul_div_cancel_right₀ _ hi]
+    simp
+
+theorem poly_integral_eval (p : ℝ[X]) (x : ℝ) :
+    (∫ t in (0 : ℝ)..x, p.eval t) = (polyIntegral p).eval x := by
+  have hc : Continuous (fun t : ℝ => p.eval t) :=
+    continuous_iff_continuousAt.mpr fun t => (p.hasDerivAt t).continuousAt
+  have hd (t : ℝ) : HasDerivAt (fun s => (polyIntegral p).eval s) (p.eval t) t := by
+    simpa only [poly_diff_integral] using (polyIntegral p).hasDerivAt t
+  have he := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f := fun s => (polyIntegral p).eval s) (f' := fun t => p.eval t)
+    (fun t _ => hd t) (hc.intervalIntegrable (0 : ℝ) x)
+  simpa only [← coeff_zero_eq_eval_zero, poly_integral_zero, sub_zero] using he
+
+/-!
+## 2. Integration shifts in the opposite direction
+
+The first row of the integral matrix is zero. Column j contributes
+only in row j plus one and has the reciprocal weight there. The bound
+on the degree of the input guarantees that the extra row suffices.
+-/
+
+theorem poly_integral_bound (n : ℕ) (p : PolySpace n) :
+    polyIntegral (p : ℝ[X]) ∈ degreeLT ℝ (n + 2) := by
+  apply mem_degreeLT.mpr
+  rw [degree_lt_iff_coeff_zero]
+  intro i hi
+  have hp := (degree_lt_iff_coeff_zero _ _).mp (mem_degreeLT.mp p.property)
+  cases i with
+  | zero => exact poly_integral_zero _
+  | succ i => rw [poly_integral_succ, hp i (Nat.le_of_succ_le_succ hi), zero_div]
+
+noncomputable def polyJ (n : ℕ) : PolySpace n →ₗ[ℝ] PolySpace (n+1) :=
+  LinearMap.codRestrict _ (polyIntegral.comp (degreeLT ℝ (n+1)).subtype)
+    (poly_integral_bound n)
+
+theorem poly_integral_entry (n : ℕ) (i : Fin (n+2)) (j : Fin (n+1)) :
+    LinearMap.toMatrix (degreeLT.basis ℝ (n+1)) (degreeLT.basis ℝ (n+2))
+      (polyJ n) i j = if i.val = j.val + 1 then 1 / ((j.val : ℝ)+1) else 0 := by
+  rw [LinearMap.toMatrix_apply, degreeLT.basis_repr]
+  change (polyIntegral (degreeLT.basis ℝ (n+1) j : ℝ[X])).coeff i.val = _
+  rw [degreeLT.basis_val]
+  cases i.val with
+  | zero => simp [poly_integral_zero]
+  | succ k =>
+    rw [poly_integral_succ, coeff_X_pow]
+    by_cases h : k = j.val <;> simp [h]
+
+theorem poly_bounded_identity (n : ℕ) (p : PolySpace n) :
+    polyDiff (n+1) n le_rfl (polyJ n p) = p :=
+  Subtype.ext (poly_diff_integral (p : ℝ[X]))
+
+theorem poly_bounded_injective (n : ℕ) : Function.Injective (polyJ n) :=
+  (show Function.LeftInverse (polyDiff (n+1) n le_rfl) (polyJ n) from
+    poly_bounded_identity n).injective
+
+theorem poly_bounded_range (n : ℕ) (q : PolySpace (n+1)) :
+    q ∈ LinearMap.range (polyJ n) ↔ (q : ℝ[X]).coeff 0 = 0 := by
+  rw [LinearMap.mem_range]
+  constructor
+  · rintro ⟨p, rfl⟩
+    exact poly_integral_zero (p : ℝ[X])
+  · intro h
+    refine ⟨polyDiff (n+1) n le_rfl q, Subtype.ext ?_⟩
+    change polyIntegral (derivative (q : ℝ[X])) = (q : ℝ[X])
+    rw [poly_integral_diff, h, map_zero, sub_zero]
+
+theorem poly_bounded_not_onto (n : ℕ) : ¬ Function.Surjective (polyJ n) := by
+  intro h
+  let v : PolySpace (n+1) := degreeLT.basis ℝ (n+2) 0
+  have hv := (poly_bounded_range n v).mp (LinearMap.mem_range.mpr (h v))
+  simpa [v, degreeLT.basis_val] using hv
+
+theorem poly_reverse_not_id (n : ℕ) :
+    ¬ ∀ q : PolySpace (n+1), polyJ n (polyDiff (n+1) n le_rfl q) = q := by
+  intro h
+  exact poly_bounded_not_onto n (fun q => ⟨_, h q⟩)
+
+/-!
+## 2. Test the two rectangular products
+
+For quadratics the forward integral matrix has four rows and three
+columns. The reverse derivative matrix has three rows and four columns.
+Differentiating a primitive returns every coefficient, but integrating a
+derivative erases the original constant. This gives a projection in one
+order and the identity in the other.
+-/
+
+noncomputable def polyJ2 : Matrix (Fin 4) (Fin 3) ℝ :=
+  !![0,0,0; 1,0,0; 0,1/2,0; 0,0,1/3]
+
+noncomputable def polyD3 : Matrix (Fin 3) (Fin 4) ℝ :=
+  !![0,1,0,0; 0,0,2,0; 0,0,0,3]
+
+theorem poly_matrix_J2 :
+    LinearMap.toMatrix (degreeLT.basis ℝ 3) (degreeLT.basis ℝ 4) (polyJ 2) = polyJ2 := by
+  ext i j
+  rw [poly_integral_entry 2 i j]
+  fin_cases i <;> fin_cases j <;> norm_num [polyJ2]
+
+theorem poly_matrix_D3 :
+    LinearMap.toMatrix (degreeLT.basis ℝ 4) (degreeLT.basis ℝ 3)
+      (polyDiff 3 2 le_rfl) = polyD3 := by
+  ext i j
+  rw [poly_diff_entry 3 2 le_rfl i j]
+  fin_cases i <;> fin_cases j <;> norm_num [polyD3]
+
+theorem poly_matrix_identity : polyD3 * polyJ2 = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [polyD3, polyJ2, Matrix.mul_apply, Fin.sum_univ_succ, Matrix.one_apply]
+
+theorem poly_matrix_projection :
+    polyJ2 * polyD3 = !![0,0,0,0; 0,1,0,0; 0,0,1,0; 0,0,0,1] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    norm_num [polyD3, polyJ2, Matrix.mul_apply, Fin.sum_univ_succ]
+
+/-!
+## 2. Remove the degree ceiling
+
+Exercise 2.13c on page 48. On the full polynomial space the primitive
+is a right inverse of differentiation. Consequently differentiation
+reaches every polynomial, even though constants disappear. Integration
+distinguishes every pair of inputs, yet it misses the constant one.
+If the space were finite dimensional, the equivalence between injectivity
+and surjectivity for endomorphisms would contradict these facts.
+-/
+
+theorem poly_derivative_onto :
+    Function.Surjective (derivative : ℝ[X] →ₗ[ℝ] ℝ[X]) :=
+  fun p => ⟨polyIntegral p, poly_diff_integral p⟩
+
+theorem poly_derivative_not_injective :
+    ¬ Function.Injective (derivative : ℝ[X] →ₗ[ℝ] ℝ[X]) := by
+  intro h
+  have he : derivative (1 : ℝ[X]) = derivative (0 : ℝ[X]) := by simp
+  exact one_ne_zero (h he)
+
+theorem poly_integral_injective : Function.Injective polyIntegral :=
+  (show Function.LeftInverse derivative polyIntegral from poly_diff_integral).injective
+
+theorem poly_integral_not_onto : ¬ Function.Surjective polyIntegral := by
+  intro h
+  obtain ⟨p, hp⟩ := h 1
+  have hc := poly_integral_zero p
+  rw [hp] at hc
+  simp at hc
+
+theorem poly_infinite_dimension : ¬ FiniteDimensional ℝ ℝ[X] := by
+  intro h
+  letI : FiniteDimensional ℝ ℝ[X] := h
+  exact poly_integral_not_onto
+    (LinearMap.injective_iff_surjective.mp poly_integral_injective)
+
+end AItoBit.Systems.PolynomialMaps
+
+/-!
+## An angle and a second measure of size
+
+Exercise 1.14, page 26. The mixed moment of the two signals is one sixth.
+The individual energies are one third and one ninth. The cosine is
+therefore the square root of three divided by two. Taking the principal
+inverse cosine gives an angle of thirty degrees.
+
+For the absolute integral, continuity enters twice. It makes the integrals
+finite on the closed interval. More importantly, it makes a nonzero
+reading persist on a set of positive length, even at an endpoint.
+A signal supported at a single point would break this implication.
+-/
+
+namespace AItoBit.Systems.Interval
+open Polynomial
+open scoped Real
+noncomputable section
+
+theorem signal_angle :
+    Real.arccos ((∫ t in (0 : ℝ)..1, t * t ^ 4) /
+      (Real.sqrt (∫ t in (0 : ℝ)..1, t ^ 2) *
+       Real.sqrt (∫ t in (0 : ℝ)..1, (t ^ 4) ^ 2))) = Real.pi / 6 := by
+  have h : (∫ t in (0 : ℝ)..1, t * t ^ 4) = 1 / 6 := by
+    simp_rw [← pow_succ']
+    norm_num
+  have e : (∫ t in (0 : ℝ)..1, (t ^ 4) ^ 2) = 1 / 9 := by
+    simp_rw [← pow_mul]
+    norm_num
+  have f : (∫ t in (0 : ℝ)..1, t ^ 2) = 1 / 3 := by norm_num
+  have r : Real.sqrt (1 / 9) = 1 / 3 := by
+    rw [Real.sqrt_eq_iff_eq_sq] <;> norm_num
+  rw [h, e, f, r, Real.sqrt_div (by norm_num : (0 : ℝ) ≤ 1), Real.sqrt_one]
+  have hs : Real.sqrt 3 ≠ 0 := by positivity
+  have hc : (1 / 6) / (1 / Real.sqrt 3 * (1 / 3)) = Real.sqrt 3 / 2 := by
+    field_simp
+    <;> ring
+  rw [hc, ← Real.cos_pi_div_six]
+  exact Real.arccos_cos (by positivity) (by linarith [Real.pi_pos])
+
+abbrev UnitTime := Set.Icc (0 : ℝ) 1
+abbrev Record := C(UnitTime, ℝ)
+def sample (t : ℝ) : UnitTime := Set.projIcc 0 1 zero_le_one t
+def cost (f : Record) := ∫ t in (0 : ℝ)..1, |f (sample t)|
+
+theorem cost_nonnegative (f : Record) : 0 ≤ cost f :=
+  intervalIntegral.integral_nonneg zero_le_one (fun _ _ => abs_nonneg _)
+
+theorem sample_continuous (f : Record) :
+    Continuous (fun t => |f (sample t)|) :=
+  (f.continuous.comp continuous_projIcc).abs
+
+theorem cost_definite (f : Record) : cost f = 0 ↔ f = 0 := by
+  constructor
+  · intro h
+    ext x
+    change f x = 0
+    by_contra hx
+    have hs : sample x.val = x := by simp [sample]
+    have hp : 0 < cost f := intervalIntegral.integral_pos zero_lt_one
+      (sample_continuous f).continuousOn (fun _ _ => abs_nonneg _)
+      ⟨x.val, x.property, by rw [hs]; exact abs_pos.mpr hx⟩
+    exact hp.ne' h
+  · rintro rfl
+    simp [cost]
+
+theorem cost_scale (a : ℝ) (f : Record) : cost (a • f) = |a| * cost f := by
+  simp [cost, abs_mul, intervalIntegral.integral_const_mul]
+
+theorem cost_triangle (f g : Record) : cost (f + g) ≤ cost f + cost g := by
+  have hf := (sample_continuous f).intervalIntegrable 0 1 (μ := MeasureTheory.volume)
+  have hg := (sample_continuous g).intervalIntegrable 0 1 (μ := MeasureTheory.volume)
+  unfold cost
+  rw [← intervalIntegral.integral_add hf hg]
+  exact intervalIntegral.integral_mono_on zero_le_one
+    ((sample_continuous (f + g)).intervalIntegrable 0 1) (hf.add hg)
+    (fun t _ => abs_add_le (f (sample t)) (g (sample t)))
+
+/-!
+## A restriction that forgets no polynomial
+
+A continuous signal on a compact interval need not be a polynomial.
+Nevertheless restriction embeds the entire polynomial space. Two
+polynomials which agree there agree at infinitely many real numbers,
+so their difference vanishes identically. Transport the monomial basis
+along this injection. Every finite linear relation between the resulting
+signals is trivial. The injection would also make the polynomial space
+finite dimensional if the whole space of continuous signals were finite
+dimensional, contradicting the differentiation example in Exercise 2.13.
+-/
+
+def restrictPoly : ℝ[X] →ₗ[ℝ] Record where
+  toFun p := ⟨fun x => p.eval x.val, p.continuous.comp continuous_subtype_val⟩
+  map_add' p q := by
+    ext x
+    change (p + q).eval x.val = p.eval x.val + q.eval x.val
+    simp
+  map_smul' a p := by
+    ext x
+    change (a • p).eval x.val = a * p.eval x.val
+    simp
+
+theorem restriction_injective : Function.Injective restrictPoly := by
+  intro p q h
+  apply Polynomial.eq_of_infinite_eval_eq
+  apply (Set.Icc_infinite (show (0 : ℝ) < 1 by norm_num)).mono
+  intro x hx
+  exact congrArg (fun f : Record => f ⟨x, hx⟩) h
+
+def monomialSignal (n : ℕ) : Record := ⟨fun t => t.val ^ n, continuous_subtype_val.pow n⟩
+
+theorem signal_independent : LinearIndependent ℝ monomialSignal := by
+  have h : monomialSignal = restrictPoly ∘ (Polynomial.basisMonomials ℝ) := by
+    funext n
+    ext t
+    change t.val ^ n = ((Polynomial.basisMonomials ℝ) n).eval t.val
+    simp [Polynomial.coe_basisMonomials, Polynomial.eval_monomial]
+  rw [h]
+  exact (Polynomial.basisMonomials ℝ).linearIndependent.map'
+    restrictPoly (LinearMap.ker_eq_bot.mpr restriction_injective)
+
+theorem infinitely_many_directions : ¬ FiniteDimensional ℝ Record := by
+  intro h
+  letI : FiniteDimensional ℝ Record := h
+  exact PolynomialMaps.poly_infinite_dimension
+    (FiniteDimensional.of_injective restrictPoly restriction_injective)
+
+end
+end AItoBit.Systems.Interval
+
+/-!
+## How many independent directions survive?
+
+Problem 1.3 on page 13. In three dimensions let one plane discard
+the first coordinate and another discard the last. Each plane is the
+kernel of an onto scalar measurement and so has dimension two. Every
+triple splits into a vector on the first plane and one on the second.
+The sum fills space. The dimension identity therefore gives a line of
+overlap. Concretely, the free coordinate on that line is the middle one.
+-/
+
+namespace AItoBit.Systems.Planes
+open Module
+
+abbrev Triple := Fin 3 → ℝ
+
+theorem plane_example :
+    let a : Triple →ₗ[ℝ] ℝ := LinearMap.proj 0
+    let b : Triple →ₗ[ℝ] ℝ := LinearMap.proj 2
+    let U := LinearMap.ker a
+    let V := LinearMap.ker b
+    finrank ℝ U = 2 ∧ finrank ℝ V = 2 ∧ U ⊔ V = ⊤ ∧ finrank ℝ ↥(U ⊓ V) = 1 := by
+  intro a b U V
+  have dim (F : Triple →ₗ[ℝ] ℝ) (hf : Function.Surjective F) :
+      finrank ℝ (LinearMap.ker F) = 2 := by
+    have e := F.finrank_range_add_finrank_ker
+    rw [LinearMap.range_eq_top.mpr hf] at e
+    rw [finrank_top, Module.finrank_self, show finrank ℝ Triple = 3 by simp [Triple]] at e
+    exact Nat.add_left_cancel (show 1 + finrank ℝ (LinearMap.ker F) = 1 + 2 from e)
+  have ha : finrank ℝ U = 2 := dim a (fun x => ⟨fun _ => x, rfl⟩)
+  have hb : finrank ℝ V = 2 := dim b (fun x => ⟨fun _ => x, rfl⟩)
+  have hs : U ⊔ V = ⊤ := by
+    apply top_unique
+    intro x _
+    apply Submodule.mem_sup.mpr
+    refine ⟨![0, x 1, x 2], ?_, ![x 0, 0, 0], ?_, ?_⟩
+    · exact LinearMap.mem_ker.mpr rfl
+    · exact LinearMap.mem_ker.mpr rfl
+    · funext i
+      fin_cases i <;> simp
+  refine ⟨ha, hb, hs, ?_⟩
+  have e := Submodule.finrank_sup_add_finrank_inf_eq U V
+  rw [ha, hb, hs] at e
+  rw [finrank_top, show finrank ℝ Triple = 3 by simp [Triple]] at e
+  exact Nat.add_left_cancel (show 3 + finrank ℝ ↥(U ⊓ V) = 3 + 1 from e)
+
+end AItoBit.Systems.Planes
+
+/-!
+## Selecting a worst input for a peak measurement
+
+Proposition 2.7 on page 45. Pick a row with largest absolute sum.
+For each column send one unit with the sign of the selected entry.
+At a zero entry either choice costs the same. Every signal with peak
+at most one has output bounded by that row sum, while this signal
+reaches the bound. Thus the supremum is attained. If the input space
+has zero coordinates the only input is zero and the same bound holds.
+-/
+
+namespace AItoBit.Systems.Peak
+open Matrix
+noncomputable section
+
+variable {m n : ℕ}
+
+def rowCost (A : Matrix (Fin m) (Fin n) ℝ) (i : Fin m) := ∑ j, |A i j|
+
+def signs (A : Matrix (Fin m) (Fin n) ℝ) (i : Fin m) : Fin n → ℝ :=
+  fun j => if A i j < 0 then -1 else 1
+
+theorem signs_cost (A : Matrix (Fin m) (Fin n) ℝ) (i : Fin m) :
+    ‖signs A i‖ ≤ 1 ∧ A.mulVec (signs A i) i = rowCost A i := by
+  constructor
+  · apply (pi_norm_le_iff_of_nonneg zero_le_one).mpr
+    intro j
+    unfold signs
+    split <;> simp
+  · change (∑ j, A i j * signs A i j) = ∑ j, |A i j|
+    apply Finset.sum_congr rfl
+    intro j _
+    change A i j * (if A i j < 0 then -1 else 1) = |A i j|
+    split
+    · next h => simp [abs_of_neg h]
+    · next h => simp [abs_of_nonneg (le_of_not_gt h)]
+
+theorem highest_output (A : Matrix (Fin m) (Fin n) ℝ) [NeZero m] :
+    ∃ i, (∀ k, rowCost A k ≤ rowCost A i) ∧
+      IsGreatest {r : ℝ | ∃ x, ‖x‖ ≤ 1 ∧ r = ‖A.mulVec x‖} (rowCost A i) := by
+  obtain ⟨i, _, hi⟩ := Finset.exists_max_image Finset.univ (rowCost A) Finset.univ_nonempty
+  have hn : 0 ≤ rowCost A i := Finset.sum_nonneg fun _ _ => abs_nonneg _
+  have bound (x : Fin n → ℝ) (hx : ‖x‖ ≤ 1) : ‖A.mulVec x‖ ≤ rowCost A i := by
+    apply (pi_norm_le_iff_of_nonneg hn).mpr
+    intro k
+    rw [Real.norm_eq_abs]
+    refine le_trans ?_ (hi k (Finset.mem_univ _))
+    apply le_trans (Finset.abs_sum_le_sum_abs (fun j => A k j * x j) Finset.univ)
+    apply Finset.sum_le_sum
+    intro j _
+    rw [abs_mul]
+    exact mul_le_of_le_one_right (abs_nonneg _) (by
+      simpa only [Real.norm_eq_abs] using (norm_le_pi_norm x j).trans hx)
+  obtain ⟨hc, he⟩ := signs_cost A i
+  have lb := norm_le_pi_norm (A.mulVec (signs A i)) i
+  rw [he, Real.norm_eq_abs, abs_of_nonneg hn] at lb
+  refine ⟨i, fun k => hi k (Finset.mem_univ _),
+    ⟨signs A i, hc, le_antisymm lb (bound _ hc)⟩, ?_⟩
+  rintro r ⟨x, hx, rfl⟩
+  exact bound _ hx
+
+theorem peak_sphere (A : Matrix (Fin m) (Fin n) ℝ) [NeZero m] [NeZero n] :
+    ∃ i, (∀ k, rowCost A k ≤ rowCost A i) ∧
+      IsGreatest {r : ℝ | ∃ x, ‖x‖ = 1 ∧ r = ‖A.mulVec x‖} (rowCost A i) := by
+  obtain ⟨i, hi, _, bound⟩ := highest_output A
+  obtain ⟨hc, he⟩ := signs_cost A i
+  have hn : ‖signs A i‖ = 1 := by
+    refine le_antisymm hc ?_
+    have e : ‖signs A i 0‖ = 1 := by unfold signs; split <;> simp
+    exact e.ge.trans (norm_le_pi_norm _ 0)
+  have hlo := norm_le_pi_norm (A.mulVec (signs A i)) i
+  have hpos : 0 ≤ rowCost A i := Finset.sum_nonneg fun _ _ => abs_nonneg _
+  rw [he, Real.norm_eq_abs, abs_of_nonneg hpos] at hlo
+  refine ⟨i, hi, ⟨signs A i, hn, le_antisymm hlo (bound ⟨_, hc, rfl⟩)⟩, ?_⟩
+  rintro r ⟨x, hx, rfl⟩
+  exact bound ⟨x, hx.le, rfl⟩
+
+end
+end AItoBit.Systems.Peak
+
+/-!
 ## Measuring functions and quadratic responses
 
 Exercises 2.1c through 2.1f and 2.1h on page 47. For the function examples
@@ -1578,6 +2951,351 @@ theorem distinct_orbits :
   norm_num [shear, Matrix.one_apply] at hc
 
 end AItoBit.Systems.Maps.Tests
+
+/-!
+## Exact gains from a square remainder
+
+Exercises 2.9b to 2.9c and 2.10b on page 48. A two-column matrix gives
+three coefficients in its output energy. Call them a, b and d, using
+twice b as the mixed coefficient. For a candidate squared gain L greater
+than a, the eigenvalue equation is (L-a)(L-d) = b squared. Multiply the
+gap between the proposed bound and the actual energy by L-a. It becomes
+a single square. The vector with entries b and L-a makes the gap vanish.
+This proves maximality and constructs a maximizing direction in one step.
+-/
+
+namespace AItoBit.Systems.Cost
+open Matrix
+open scoped Matrix
+noncomputable section
+
+abbrev PairMap := Matrix (Fin 2) (Fin 2) ℝ
+
+def exactGain (A : PairMap) (r : ℝ) : Prop :=
+  (∀ x, length2 (A.mulVec x) ≤ r * length2 x) ∧
+  ∃ x, x ≠ 0 ∧ length2 (A.mulVec x) = r * length2 x
+
+theorem two_channel (A : PairMap) (a b d L : ℝ) (hp : a < L) (hl : 0 ≤ L)
+    (root : (L - a) * (L - d) = b ^ 2)
+    (expand : ∀ x, energy (A.mulVec x) =
+      a * x 0 ^ 2 + 2 * b * x 0 * x 1 + d * x 1 ^ 2) :
+    exactGain A (Real.sqrt L) := by
+  have gap (x : Fin 2 → ℝ) :
+      (L - a) * (L * energy x - energy (A.mulVec x)) =
+        ((L - a) * x 0 - b * x 1) ^ 2 := by
+    rw [expand, energy, Fin.sum_univ_two]
+    have h := congrArg (fun t : ℝ => t * x 1 ^ 2) root
+    linarith only [h]
+  constructor
+  · intro x
+    have h : 0 ≤ L * energy x - energy (A.mulVec x) := by
+      apply (mul_nonneg_iff_of_pos_left (sub_pos.mpr hp)).mp
+      rw [gap]
+      exact sq_nonneg _
+    rw [length2, length2, ← Real.sqrt_mul hl]
+    exact Real.sqrt_le_sqrt (sub_nonneg.mp h)
+  · let x : Fin 2 → ℝ := ![b, L - a]
+    refine ⟨x, ?_, ?_⟩
+    · intro he
+      have hh : L - a = 0 := congrFun he 1
+      linarith
+    have g := gap x
+    have z : (L - a) * x 0 - b * x 1 = 0 := by
+      change (L - a) * b - b * (L - a) = 0
+      ring
+    rw [z, zero_pow (by decide : 2 ≠ 0)] at g
+    have h := sub_eq_zero.mp ((mul_eq_zero.mp g).resolve_left (sub_pos.mpr hp).ne')
+    rw [length2, length2, ← Real.sqrt_mul hl, h]
+
+def mixer : PairMap := !![1, -2; 3, 4]
+
+theorem mixer_energy : exactGain mixer (Real.sqrt (15 + 5 * Real.sqrt 5)) := by
+  apply two_channel mixer 10 10 20 _ (by have := Real.sqrt_nonneg 5; linarith)
+    (by positivity)
+  · nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
+  · intro x
+    norm_num [mixer, energy, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    <;> ring
+
+/-!
+For the same mixer, the column totals are four and six. The second
+coordinate vector isolates the expensive column. The row totals are
+three and seven. Both coefficients in the larger row are positive,
+so two equal inputs attain seven in the peak norm.
+-/
+
+theorem mixer_total :
+    (∀ x, total (mixer.mulVec x) ≤ 6 * total x) ∧
+    total (![0, 1] : Fin 2 → ℝ) = 1 ∧ total (mixer.mulVec ![0, 1]) = 6 := by
+  refine ⟨(total_gain _ _).mpr ?_, ?_, ?_⟩
+  · intro j
+    fin_cases j <;> norm_num [columnCost, mixer, Fin.sum_univ_two]
+  · norm_num [total, Fin.sum_univ_two]
+  · norm_num [total, mixer, Fin.sum_univ_two, Matrix.mulVec, dotProduct]
+
+theorem mixer_peak :
+    (∀ x, ‖mixer.mulVec x‖ ≤ 7 * ‖x‖) ∧
+    ‖fun _ : Fin 2 => (1 : ℝ)‖ = 1 ∧ ‖mixer.mulVec (fun _ => 1)‖ = 7 := by
+  have upper (x : Fin 2 → ℝ) : ‖mixer.mulVec x‖ ≤ 7 * ‖x‖ := by
+    refine (pi_norm_le_iff_of_nonneg (by positivity)).mpr ?_
+    intro i
+    have h (j : Fin 2) : |x j| ≤ ‖x‖ := by simpa using norm_le_pi_norm x j
+    obtain ⟨hl, hu⟩ := abs_le.mp (h 0)
+    obtain ⟨kl, ku⟩ := abs_le.mp (h 1)
+    rw [Real.norm_eq_abs]
+    apply abs_le.mpr
+    fin_cases i <;> norm_num [mixer, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;>
+      constructor <;> linarith
+  refine ⟨upper, by simp, le_antisymm ?_ ?_⟩
+  · simpa using upper (fun _ => 1)
+  · have h := norm_le_pi_norm (mixer.mulVec (fun _ => 1)) 1
+    rw [Real.norm_eq_abs] at h
+    convert h using 1
+    norm_num [mixer, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+/-!
+Example 2.15 uses a triangular map. Its column energies are one and
+thirteen and the cross term comes from an overlap of two. The larger
+root is seven plus twice the square root of ten. Both columns together
+have energy fourteen. The smaller root is positive, which explains the
+strict gap in the Frobenius estimate.
+-/
+
+def triangularMap : PairMap := !![1, 2; 0, 3]
+
+theorem triangular_gain :
+    exactGain triangularMap (Real.sqrt (7 + 2 * Real.sqrt 10)) := by
+  apply two_channel triangularMap 1 2 13 _ (by have := Real.sqrt_nonneg 10; linarith)
+    (by positivity)
+  · nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 10)]
+  · intro x
+    norm_num [triangularMap, energy, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+    <;> ring
+
+theorem triangular_strict : mass triangularMap = 14 ∧
+    Real.sqrt (7 + 2 * Real.sqrt 10) < Real.sqrt (mass triangularMap) := by
+  have h : mass triangularMap = 14 := by
+    norm_num [mass, triangularMap, Fin.sum_univ_two]
+  refine ⟨h, ?_⟩
+  rw [h]
+  apply Real.sqrt_lt_sqrt (by positivity)
+  nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 10)]
+
+end
+end AItoBit.Systems.Cost
+
+/-!
+## A rectangular array in its own coordinates
+
+Exercise 2.15, page 48. A sensor has r independent outputs. Split its
+input space into a complement of the kernel followed by the kernel,
+and split the output space into the image followed by a complement.
+The first isomorphism theorem identifies the first input block with
+the first output block. Choose the same coordinates on both copies of
+the image. In these coordinates the map keeps the first r entries and
+writes zero in all other output slots.
+
+Writing the two blocks as a product makes the sizes explicit even when
+one block is empty. The change of coordinates on the input side decodes
+coordinates. The change on the output side encodes measurements. Reversing
+either convention would put the wrong inverse in the matrix formula.
+-/
+
+namespace AItoBit.Systems.NormalForm
+open Matrix Module
+noncomputable section
+
+abbrev Vec (n : ℕ) := Fin n → ℝ
+abbrev Rect (m n : ℕ) := Matrix (Fin m) (Fin n) ℝ
+
+variable {m n r : ℕ}
+
+theorem rank_coordinates (A : Rect m n) (hr : A.rank = r) :
+    ∃ (U : (Vec r × Vec (n-r)) ≃ₗ[ℝ] Vec n)
+      (V : Vec m ≃ₗ[ℝ] (Vec r × Vec (m-r))),
+      ∀ x, V (A.mulVecLin (U x)) = (x.1, 0) := by
+  let f := A.mulVecLin
+  have hr' : finrank ℝ (LinearMap.range f) = r := hr
+  obtain ⟨C, hC⟩ := Submodule.exists_isCompl (LinearMap.ker f)
+  obtain ⟨D, hD⟩ := Submodule.exists_isCompl (LinearMap.range f)
+  let c : C ≃ₗ[ℝ] LinearMap.range f :=
+    ((LinearMap.ker f).quotientEquivOfIsCompl C hC).symm.trans f.quotKerEquivRange
+  have hc (z : C) : (c z : Vec m) = f z := by
+    exact f.quotKerEquivRange_apply_mk z
+  let a := C.prodEquivOfIsCompl (LinearMap.ker f) hC.symm
+  let b := (LinearMap.range f).prodEquivOfIsCompl D hD
+  have hd : finrank ℝ D = m - r := by
+    have e := b.finrank_eq
+    rw [Module.finrank_prod, hr'] at e
+    simp [Vec] at e
+    omega
+  have hk : finrank ℝ (LinearMap.ker f) = n - r := by
+    have e := f.finrank_range_add_finrank_ker
+    rw [hr'] at e
+    simp [Vec] at e
+    omega
+  let v : LinearMap.range f ≃ₗ[ℝ] Vec r :=
+    LinearEquiv.ofFinrankEq _ _ (by simp [Vec, hr'])
+  let w : LinearMap.ker f ≃ₗ[ℝ] Vec (n-r) :=
+    LinearEquiv.ofFinrankEq _ _ (by simp [Vec, hk])
+  let t : D ≃ₗ[ℝ] Vec (m-r) :=
+    LinearEquiv.ofFinrankEq _ _ (by simp [Vec, hd])
+  refine ⟨(((v.symm.trans c.symm).prodCongr w.symm).trans a),
+    b.symm.trans (v.prodCongr t), ?_⟩
+  rintro ⟨y, z⟩
+  have hf : f (a (c.symm (v.symm y), w.symm z)) = (v.symm y : Vec m) := by
+    change f ((c.symm (v.symm y) : Vec n) + (w.symm z : Vec n)) = _
+    rw [map_add, LinearMap.mem_ker.mp (w.symm z).property, add_zero, ← hc,
+      c.apply_symm_apply]
+  change (v.prodCongr t) (b.symm (f (a (c.symm (v.symm y), w.symm z)))) = (y, 0)
+  rw [hf]
+  have hb : b.symm (v.symm y : Vec m) = (v.symm y, 0) :=
+    Submodule.prodEquivOfIsCompl_symm_apply_left _ _ hD _
+  rw [hb, LinearEquiv.prodCongr_apply, v.apply_symm_apply, map_zero]
+
+theorem unit_coordinates (e : Vec n ≃ₗ[ℝ] Vec n) :
+    IsUnit (LinearMap.toMatrix' e.toLinearMap) := by
+  have h : LinearMap.toMatrix' e.toLinearMap * LinearMap.toMatrix' e.symm.toLinearMap =
+      (1 : Rect n n) := by
+    apply Matrix.toLin'.injective
+    rw [Matrix.toLin'_mul, Matrix.toLin'_toMatrix', Matrix.toLin'_toMatrix',
+      Matrix.toLin'_one]
+    exact LinearMap.ext e.apply_symm_apply
+  exact (Matrix.isUnit_iff_isUnit_det _).mpr (Matrix.isUnit_det_of_right_inverse h)
+
+/-!
+## Comparing two sets of sensors
+
+Once both arrays have the same normal form, use the decoder of the first
+after the inverse decoder of the second. Feed its result through the first
+array. Encode that output and undo the second output convention. This is
+the second array on every vector. Conversely an invertible multiplier
+on either side preserves the rank, so unequal ranks are conclusive.
+-/
+
+def equivalent (A B : Rect m n) : Prop :=
+  ∃ (P : Rect m m) (Q : Rect n n), IsUnit P ∧ IsUnit Q ∧ P * A * Q = B
+
+theorem same_rank_iff (A B : Rect m n) : equivalent A B ↔ A.rank = B.rank := by
+  constructor
+  · rintro ⟨P, Q, hp, hq, rfl⟩
+    rw [Matrix.rank_mul_eq_left_of_isUnit_det Q _ (Q.isUnit_iff_isUnit_det.mp hq),
+      Matrix.rank_mul_eq_right_of_isUnit_det P _ (P.isUnit_iff_isUnit_det.mp hp)]
+  · intro h
+    obtain ⟨ua, va, ha⟩ := rank_coordinates A h
+    obtain ⟨ub, vb, hb⟩ := rank_coordinates B rfl
+    let p := va.trans vb.symm
+    let q := ub.symm.trans ua
+    refine ⟨_, _, unit_coordinates p, unit_coordinates q, ?_⟩
+    apply Matrix.toLin'.injective
+    apply LinearMap.ext
+    intro x
+    rw [Matrix.toLin'_mul_apply, Matrix.toLin'_mul_apply, Matrix.toLin'_toMatrix',
+      Matrix.toLin'_toMatrix']
+    change vb.symm (va (A.mulVecLin (ua (ub.symm x)))) = B.mulVecLin x
+    apply vb.injective
+    rw [vb.apply_symm_apply, ha, ← hb (ub.symm x), ub.apply_symm_apply]
+
+/-!
+## A leading identity block, including rank zero
+
+Truncate the input to r slots, then append zeros to get the output size.
+The truncation has a right inverse and the padding has a left inverse.
+The range is exactly the padded space. This supplies a fixed rectangular
+representative of each class defined by the preceding calculation.
+-/
+
+def cut (h : r ≤ n) : Vec n →ₗ[ℝ] Vec r where
+  toFun x i := x (Fin.castLE h i)
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+def pad (r m : ℕ) : Vec r →ₗ[ℝ] Vec m where
+  toFun x i := if hi : i.val < r then x ⟨i.val, hi⟩ else 0
+  map_add' x y := by
+    funext i
+    by_cases h : i.val < r <;> simp [h]
+  map_smul' a x := by
+    funext i
+    by_cases h : i.val < r <;> simp [h]
+
+theorem cut_pad (h : r ≤ n) (x : Vec r) : cut h (pad r n x) = x := by
+  funext i
+  simp [cut, pad, i.isLt]
+
+def normal (m : ℕ) (h : r ≤ n) : Rect m n :=
+  LinearMap.toMatrix' ((pad r m).comp (cut h))
+
+theorem normal_entry (h : r ≤ n) (i : Fin m) (j : Fin n) :
+    normal m h i j = if i.val < r ∧ i.val = j.val then 1 else 0 := by
+  rw [normal, LinearMap.toMatrix'_apply, LinearMap.comp_apply]
+  by_cases hi : i.val < r
+  · simp [pad, cut, hi, Pi.single_apply, Fin.ext_iff]
+  · simp [pad, hi]
+
+theorem normal_rank (h : r ≤ n) (k : r ≤ m) : (normal m h).rank = r := by
+  have inj : Function.Injective (pad r m) :=
+    (show Function.LeftInverse (cut k) (pad r m) from cut_pad k).injective
+  have sur : Function.Surjective (cut h) := fun x => ⟨pad r n x, cut_pad h x⟩
+  have he : (normal m h).mulVecLin = (pad r m).comp (cut h) :=
+    Matrix.toLin'_toMatrix' _
+  rw [Matrix.rank, he, LinearMap.range_comp_of_range_eq_top _
+    (LinearMap.range_eq_top.mpr sur), LinearMap.finrank_range_of_inj inj]
+  simp [Vec]
+
+theorem reduce_rectangular (A : Rect m n) : equivalent A (normal m A.rank_le_width) :=
+  (same_rank_iff _ _).mpr (normal_rank _ A.rank_le_height).symm
+
+/-!
+## Independent instruments have additive ranks
+
+The stacked output of two independent experiments splits into its upper
+and lower parts. On the reachable outputs this split is injective, since
+it reads every coordinate. It is surjective because two separate inputs
+can be joined without changing either measurement. Taking dimensions of
+this explicit isomorphism proves the rank formula.
+-/
+
+variable {p q : ℕ}
+
+theorem separate_blocks (A : Rect m n) (B : Rect p q)
+    (x : (Fin n ⊕ Fin q) → ℝ) :
+    (Matrix.fromBlocks A 0 0 B).mulVecLin x =
+      Sum.elim (A.mulVecLin (x ∘ Sum.inl)) (B.mulVecLin (x ∘ Sum.inr)) := by
+  funext i
+  cases i <;> simp [Matrix.mulVecLin_apply, Matrix.mulVec, dotProduct, Fintype.sum_sum_type]
+
+theorem block_rank (A : Rect m n) (B : Rect p q) :
+    (Matrix.fromBlocks A 0 0 B).rank = A.rank + B.rank := by
+  let F := (Matrix.fromBlocks A 0 0 B).mulVecLin
+  let splitOutput : LinearMap.range F →ₗ[ℝ]
+      LinearMap.range A.mulVecLin × LinearMap.range B.mulVecLin :=
+    { toFun := fun y =>
+        (⟨y.val ∘ Sum.inl, by
+          obtain ⟨x, hx⟩ := y.property
+          exact ⟨x ∘ Sum.inl, by rw [← hx]; unfold F; rw [separate_blocks]; rfl⟩⟩,
+         ⟨y.val ∘ Sum.inr, by
+          obtain ⟨x, hx⟩ := y.property
+          exact ⟨x ∘ Sum.inr, by rw [← hx]; unfold F; rw [separate_blocks]; rfl⟩⟩)
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+  have bij : Function.Bijective splitOutput := by
+    constructor
+    · intro y z h
+      apply Subtype.ext
+      funext i
+      cases i with
+      | inl j => exact congrArg (fun t => t.1.val j) h
+      | inr j => exact congrArg (fun t => t.2.val j) h
+    · rintro ⟨⟨y, x, rfl⟩, ⟨z, w, rfl⟩⟩
+      refine ⟨⟨Sum.elim (A.mulVecLin x) (B.mulVecLin w), ?_⟩, rfl⟩
+      exact ⟨Sum.elim x w, by unfold F; rw [separate_blocks]; rfl⟩
+  have dim := (LinearEquiv.ofBijective splitOutput bij).finrank_eq
+  rw [Module.finrank_prod] at dim
+  exact dim
+
+end
+end AItoBit.Systems.NormalForm
 
 /-!
 ## Moving an operator across a pairing
@@ -1945,6 +3663,1244 @@ theorem ex312_unique (a b c : ℝ) (hp : 2*a+b = 1) (hv : a+b+c = 0)
   constructor <;> linarith
 
 end AItoBit.Systems.LeastSquares
+
+namespace AItoBit.Systems.AdjointExamples
+
+/-!
+## 3.1 A change of metric
+
+Exercise 3.1 on page 69. The weighted square length is the sum of the squares of the
+two coordinates and their sum. This proves positivity and explains why the weight
+cannot be dropped when computing the adjoint.
+
+The coefficients of the input coordinates on the two sides of the adjoint identity
+must agree. Solving those two equations gives the fractions below. Both pairings vanish
+at the prescribed test vectors. The general identity checks every other pair as well.
+-/
+
+noncomputable def ch3_weight (x y : ℝ × ℝ) : ℝ :=
+  x.1 * (2 * y.1 + y.2) + x.2 * (y.1 + 2 * y.2)
+
+noncomputable def ch3_dot (x y : ℝ × ℝ) : ℝ :=
+  x.1 * y.1 + x.2 * y.2
+
+noncomputable def ch3_map (a b c d : ℝ) (x : ℝ × ℝ) : ℝ × ℝ :=
+  (a * x.1 + b * x.2, c * x.1 + d * x.2)
+
+theorem ch3_symm (x y : ℝ × ℝ) : ch3_weight x y = ch3_weight y x := by
+  unfold ch3_weight
+  ring
+
+theorem ch3_linear (a b : ℝ) (x y z : ℝ × ℝ) :
+    ch3_weight (a • x + b • y) z = a * ch3_weight x z + b * ch3_weight y z := by
+  simp [ch3_weight] <;> ring
+
+theorem ch3_pos (x : ℝ × ℝ) : 0 ≤ ch3_weight x x ∧ (ch3_weight x x = 0 ↔ x = 0) := by
+  have e : ch3_weight x x = x.1 ^ 2 + x.2 ^ 2 + (x.1 + x.2) ^ 2 := by
+    unfold ch3_weight
+    ring
+  rw [e]
+  have h := sq_nonneg (x.1 + x.2)
+  have h₁ := sq_nonneg x.1
+  have h₂ := sq_nonneg x.2
+  refine ⟨by linarith, ?_, ?_⟩
+  · intro hz
+    apply Prod.ext
+    · exact sq_eq_zero_iff.mp (by linarith : x.1 ^ 2 = 0)
+    · exact sq_eq_zero_iff.mp (by linarith : x.2 ^ 2 = 0)
+  · rintro rfl
+    simp
+
+noncomputable def ch3_adjoint (y : ℝ × ℝ) : ℝ × ℝ :=
+  ((y.1 - 2 * y.2) / 3, (y.1 + 4 * y.2) / 3)
+
+theorem ch3_adjoint_identity (x y : ℝ × ℝ) :
+    ch3_dot (ch3_map 1 1 0 2 x) y = ch3_weight x (ch3_adjoint y) := by
+  simp [ch3_dot, ch3_map, ch3_weight, ch3_adjoint] <;> ring
+
+theorem ch3_probe :
+    ch3_dot (ch3_map 1 1 0 2 (1, 0)) (0, 1) = 0 ∧
+    ch3_weight (1, 0) (ch3_adjoint (0, 1)) = 0 := by
+  norm_num [ch3_dot, ch3_map, ch3_weight, ch3_adjoint]
+
+/-!
+## When does the transpose work
+
+For the last part of Exercise 3.1, the transpose would have to take values fixed by
+the weight. Every fixed vector lies on the line where its coordinates sum to zero.
+Thus the two entries of each row of the original matrix must sum to zero.
+-/
+
+theorem ch3_transpose_test (a b c d : ℝ) :
+    (∀ x y, ch3_dot (ch3_map a b c d x) y = ch3_weight x (ch3_map a c b d y)) ↔
+      a + b = 0 ∧ c + d = 0 := by
+  constructor
+  · intro h
+    have h₁ := h (1, 0) (1, 0)
+    have h₂ := h (1, 0) (0, 1)
+    simp [ch3_dot, ch3_map, ch3_weight] at h₁ h₂
+    exact ⟨by linarith, by linarith⟩
+  · rintro ⟨ha, hc⟩ x y
+    rw [show b = -a by linarith, show d = -c by linarith]
+    simp [ch3_dot, ch3_map, ch3_weight] <;> ring
+
+/-!
+## 3.3 The four subspaces
+
+Exercise 3.3 on page 69. The smaller Gram matrix has determinant five. Therefore
+both Gram matrices and the original matrix have rank two. Rank and nullity then
+give the dimension sums of two plus zero and two plus one.
+-/
+
+open Matrix
+
+noncomputable def ch3_A : Matrix (Fin 3) (Fin 2) ℝ := !![1, 2; 2, 4; 0, 1]
+
+theorem ch3_small_gram : ch3_Aᵀ * ch3_A = !![5, 10; 10, 21] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [ch3_A, Matrix.mul_apply, Fin.sum_univ_succ]
+
+theorem ch3_large_gram : ch3_A * ch3_Aᵀ = !![5, 10, 2; 10, 20, 4; 2, 4, 1] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> norm_num [ch3_A, Matrix.mul_apply, Fin.sum_univ_succ]
+
+theorem ch3_rank : ch3_A.rank = 2 := by
+  have hd : (ch3_Aᵀ * ch3_A).det ≠ 0 := by
+    rw [ch3_small_gram, Matrix.det_fin_two_of]
+    norm_num
+  rw [← Matrix.rank_transpose_mul_self ch3_A, Matrix.rank_of_det_ne_zero hd,
+    Fintype.card_fin]
+
+theorem ch3_gram_ranks :
+    (ch3_Aᵀ * ch3_A).rank = 2 ∧ (ch3_A * ch3_Aᵀ).rank = 2 := by
+  rw [Matrix.rank_transpose_mul_self, Matrix.rank_self_mul_transpose, ch3_rank]
+  exact ⟨rfl, rfl⟩
+
+theorem ch3_dimensions :
+    ch3_Aᵀ.rank = 2 ∧ Module.finrank ℝ (LinearMap.ker ch3_A.mulVecLin) = 0 ∧
+    Module.finrank ℝ (LinearMap.ker ch3_Aᵀ.mulVecLin) = 1 := by
+  have h := ch3_A.mulVecLin.finrank_range_add_finrank_ker
+  have k := ch3_Aᵀ.mulVecLin.finrank_range_add_finrank_ker
+  change ch3_A.rank + _ = _ at h
+  change ch3_Aᵀ.rank + _ = _ at k
+  rw [ch3_rank, Module.finrank_pi, Fintype.card_fin] at h
+  rw [Matrix.rank_transpose, ch3_rank, Module.finrank_pi, Fintype.card_fin] at k
+  rw [Matrix.rank_transpose, ch3_rank]
+  omega
+
+/-!
+## Reading off bases
+
+The kernel has the empty basis. The row space is the full plane with the two
+standard coordinate vectors as basis. For the column space, use the vectors
+with coordinates one, two, zero and zero, zero, one. The first and third entries
+recover their coefficients. For the left kernel a single vector with coordinates
+negative two, one, zero suffices. Its coefficient is the second entry.
+-/
+
+theorem ch3_kernel (v : Fin 2 → ℝ) : ch3_A.mulVec v = 0 ↔ v = 0 := by
+  constructor
+  · intro h
+    have h₀ := congrFun h 0
+    have h₂ := congrFun h 2
+    simp [ch3_A, Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h₀ h₂
+    funext i
+    fin_cases i <;> simp <;> linarith
+  · rintro rfl
+    simp
+
+theorem ch3_rows : Function.Surjective ch3_Aᵀ.mulVec := by
+  apply Matrix.mulVec_surjective_iff_rank_eq_card.mpr
+  rw [Matrix.rank_transpose, ch3_rank, Fintype.card_fin]
+
+theorem ch3_columns (v : Fin 3 → ℝ) :
+    (∃ u, ch3_A.mulVec u = v) ↔
+      v = v 0 • ![(1 : ℝ), 2, 0] + v 2 • ![(0 : ℝ), 0, 1] := by
+  constructor
+  · rintro ⟨u, rfl⟩
+    funext i
+    fin_cases i <;> simp [ch3_A, Matrix.mulVec, Matrix.vec2_dotProduct] <;> ring
+  · intro h
+    refine ⟨![v 0 - 2 * v 2, v 2], ?_⟩
+    have h₁ := congrFun h 1
+    simp at h₁
+    funext i
+    fin_cases i <;> simp [ch3_A, Matrix.mulVec, Matrix.vec2_dotProduct] <;> linarith
+
+theorem ch3_left_kernel (v : Fin 3 → ℝ) :
+    ch3_Aᵀ.mulVec v = 0 ↔ v = v 1 • ![(-2 : ℝ), 1, 0] := by
+  constructor
+  · intro h
+    have h₀ := congrFun h 0
+    have h₁ := congrFun h 1
+    simp [ch3_A, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] at h₀ h₁
+    funext i
+    fin_cases i <;> simp <;> linarith
+  · intro h
+    have h₀ := congrFun h 0
+    have h₂ := congrFun h 2
+    simp at h₀ h₂
+    funext i
+    fin_cases i <;> simp [ch3_A, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] <;> linarith
+
+theorem ch3_basis_coordinates (a b c : ℝ) :
+    let v : Fin 3 → ℝ := a • ![(1 : ℝ), 2, 0] + b • ![(0 : ℝ), 0, 1]
+    let w : Fin 3 → ℝ := c • ![(-2 : ℝ), 1, 0]
+    v 0 = a ∧ v 2 = b ∧ w 1 = c := by
+  simp
+
+theorem ch3_kernel_perp (v : Fin 2 → ℝ) :
+    (∀ u, ch3_A.mulVec u = 0 → dotProduct u v = 0) ↔ ∃ z, ch3_Aᵀ.mulVec z = v := by
+  constructor
+  · intro _
+    exact ch3_rows v
+  · intro _ u hu
+    rw [(ch3_kernel u).mp hu]
+    simp
+
+theorem ch3_range_perp (v : Fin 3 → ℝ) :
+    (∀ u, dotProduct v (ch3_A.mulVec u) = 0) ↔ ch3_Aᵀ.mulVec v = 0 := by
+  constructor
+  · intro h
+    have h₀ := h ![1, 0]
+    have h₁ := h ![0, 1]
+    simp [Matrix.vec3_dotProduct, ch3_A, Matrix.mulVec, Matrix.vec2_dotProduct] at h₀ h₁
+    funext i
+    fin_cases i <;> simp [ch3_A, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] <;> linarith
+  · intro h u
+    rw [← Matrix.dotProduct_transpose_mulVec, h]
+    simp
+
+/-!
+## 3.4 A nearest point on a plane
+
+Exercise 3.4 on page 69. Choose the last two coordinates freely and recover the
+first from the constraint. The point one third, two thirds, two thirds has length
+one. The difference in squared lengths equals the squared distance to this point.
+Consequently any change in either free coordinate increases the length.
+-/
+
+theorem ch3_plane (x y z : ℝ) :
+    x + 2 * y + 2 * z = 3 ↔ x = 3 - 2 * y - 2 * z := by
+  constructor <;> intro h <;> linarith
+
+theorem ch3_unit_solution :
+    (1 / 3 : ℝ) + 2 * (2 / 3) + 2 * (2 / 3) = 3 ∧
+    Real.sqrt ((1 / 3) ^ 2 + (2 / 3) ^ 2 + (2 / 3) ^ 2) = 1 := by
+  norm_num [Real.sqrt_one]
+
+theorem ch3_plane_gap (x y z : ℝ) (h : x + 2 * y + 2 * z = 3) :
+    x ^ 2 + y ^ 2 + z ^ 2 = 1 + (x - 1 / 3) ^ 2 + (y - 2 / 3) ^ 2 + (z - 2 / 3) ^ 2 := by
+  rw [(ch3_plane x y z).mp h]
+  ring
+
+theorem ch3_plane_minimum (x y z : ℝ) (h : x + 2 * y + 2 * z = 3) :
+    1 ≤ x ^ 2 + y ^ 2 + z ^ 2 ∧
+      (x ^ 2 + y ^ 2 + z ^ 2 = 1 ↔ x = 1 / 3 ∧ y = 2 / 3 ∧ z = 2 / 3) := by
+  have he := ch3_plane_gap x y z h
+  have hx := sq_nonneg (x - 1 / 3)
+  have hy := sq_nonneg (y - 2 / 3)
+  have hz := sq_nonneg (z - 2 / 3)
+  refine ⟨by linarith, ?_, ?_⟩
+  · intro hm
+    exact ⟨sub_eq_zero.mp (sq_eq_zero_iff.mp (by linarith : (x - 1 / 3) ^ 2 = 0)),
+      sub_eq_zero.mp (sq_eq_zero_iff.mp (by linarith : (y - 2 / 3) ^ 2 = 0)),
+      sub_eq_zero.mp (sq_eq_zero_iff.mp (by linarith : (z - 2 / 3) ^ 2 = 0))⟩
+  · rintro ⟨rfl, rfl, rfl⟩
+    norm_num
+
+/-!
+## Projection along the normal
+
+Part c of Exercise 3.4 holds in every real inner product space, including Euclidean
+space in any finite dimension. Move from the origin along the normal until reaching
+the required level. Every feasible displacement from this point is orthogonal to
+the normal. The Pythagorean identity therefore proves minimality and uniqueness.
+-/
+
+open scoped InnerProductSpace
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+noncomputable def ch3_nearest (a : E) (y : ℝ) : E :=
+  (y / ‖a‖ ^ 2) • a
+
+theorem ch3_feasible {a : E} (ha : a ≠ 0) (y : ℝ) :
+    ⟪a, ch3_nearest a y⟫_ℝ = y := by
+  unfold ch3_nearest
+  rw [real_inner_smul_right, real_inner_self_eq_norm_sq,
+    div_mul_cancel₀ _ (pow_ne_zero _ (norm_ne_zero_iff.mpr ha))]
+
+theorem ch3_normal {a x : E} {y : ℝ} (ha : a ≠ 0) (hx : ⟪a, x⟫_ℝ = y) :
+    ⟪ch3_nearest a y, x - ch3_nearest a y⟫_ℝ = 0 := by
+  have h : ⟪a, x - ch3_nearest a y⟫_ℝ = 0 := by
+    rw [inner_sub_right, hx, ch3_feasible ha y, sub_self]
+  unfold ch3_nearest at h ⊢
+  rw [real_inner_smul_left, h, mul_zero]
+
+theorem ch3_gap {a x : E} {y : ℝ} (ha : a ≠ 0) (hx : ⟪a, x⟫_ℝ = y) :
+    ‖x‖ ^ 2 = ‖ch3_nearest a y‖ ^ 2 + ‖x - ch3_nearest a y‖ ^ 2 := by
+  have h := norm_add_sq_real (ch3_nearest a y) (x - ch3_nearest a y)
+  rw [show ch3_nearest a y + (x - ch3_nearest a y) = x by rw [add_comm, sub_add_cancel],
+    ch3_normal ha hx, mul_zero, add_zero] at h
+  exact h
+
+theorem ch3_unique_minimum {a x : E} {y : ℝ} (ha : a ≠ 0) (hx : ⟪a, x⟫_ℝ = y) :
+    ‖ch3_nearest a y‖ ≤ ‖x‖ ∧ (‖x‖ = ‖ch3_nearest a y‖ ↔ x = ch3_nearest a y) := by
+  have he := ch3_gap ha hx
+  refine ⟨?_, ?_, ?_⟩
+  · nlinarith [norm_nonneg x, norm_nonneg (ch3_nearest a y), sq_nonneg ‖x - ch3_nearest a y‖]
+  · intro h
+    rw [h] at he
+    have hz : ‖x - ch3_nearest a y‖ ^ 2 = 0 := by linarith
+    exact sub_eq_zero.mp (norm_eq_zero.mp (sq_eq_zero_iff.mp hz))
+  · intro h
+    rw [h]
+
+end AItoBit.Systems.AdjointExamples
+
+/-!
+## A cubic observed through two coordinates
+
+Exercise 3.6 on printed page 69. The residual after subtracting a line
+should be invisible to the two tests given by a constant and by time.
+Integrating the residual against an arbitrary line performs both tests
+in a single calculation. We will also use this integration rule to
+measure the cost of a candidate and compare it to every competing line.
+
+The square of a cubic with no quadratic term needs the sixth moment but
+never the fifth. We integrate exactly the six monomials that occur.
+-/
+
+namespace AItoBit.Systems.Approximation
+
+theorem ch36_moments (a b c d e g : ℝ) :
+    (∫ t in (0 : ℝ)..1, a + b*t + c*t^2 + d*t^3 + e*t^4 + g*t^6) =
+    a + b/2 + c/3 + d/4 + e/5 + g/7 := by
+  rw [intervalIntegral.integral_add, intervalIntegral.integral_add,
+      intervalIntegral.integral_add, intervalIntegral.integral_add,
+      intervalIntegral.integral_add]
+  · rw [intervalIntegral.integral_const_mul b (fun t : ℝ => t), integral_id]
+    simp only [intervalIntegral.integral_const_mul, intervalIntegral.integral_const,
+      smul_eq_mul, integral_pow]
+    norm_num <;> ring
+  all_goals apply Continuous.intervalIntegrable <;> fun_prop
+
+theorem ch36_test (a b u v : ℝ) :
+    (∫ t in (0 : ℝ)..1, (t^3 - (a+b*t))*(u+v*t)) =
+      u*(1/4 - a - b/2) + v*(1/5 - a/2 - b/3) := by
+  have E : (fun t : ℝ => (t^3 - (a+b*t))*(u+v*t)) =
+      (fun t => -a*u + (-(a*v+b*u))*t + (-b*v)*t^2 + u*t^3 + v*t^4 + 0*t^6) := by
+    funext t
+    ring
+  rw [E, ch36_moments]
+  ring
+
+theorem ch36_normal (a b : ℝ) :
+    (∀ u v : ℝ, (∫ t in (0 : ℝ)..1, (t^3 - (a+b*t))*(u+v*t)) = 0) ↔
+    a = -1/5 ∧ b = 9/10 := by
+  constructor
+  · intro h
+    have e0 := h 1 0
+    have e1 := h 0 1
+    rw [ch36_test] at e0 e1
+    constructor <;> linarith
+  · rintro ⟨rfl, rfl⟩ u v
+    rw [ch36_test]
+    ring
+
+/-!
+## Centering the clock
+
+The constant already has unit norm. Time has mean one half, so subtract
+one half and multiply the result by twice the square root of three.
+The orthonormal directions now have coefficient pairs consisting of one
+and zero, and of minus the square root of three and twice its opposite.
+The cubic has coordinates one quarter and three twentieths times the
+square root of three. Recombining them reproduces the normal equation fit.
+-/
+
+theorem ch36_pair (a b u v : ℝ) :
+    (∫ t in (0 : ℝ)..1, (a+b*t)*(u+v*t)) = a*u + (a*v+b*u)/2 + b*v/3 := by
+  have E : (fun t : ℝ => (a+b*t)*(u+v*t)) =
+      (fun t => a*u + (a*v+b*u)*t + (b*v)*t^2 + 0*t^3 + 0*t^4 + 0*t^6) := by
+    funext t
+    ring
+  rw [E, ch36_moments]
+  ring
+
+theorem ch36_center (t : ℝ) : -√3 + 2*√3*t = 2*√3*(t-1/2) := by
+  ring
+
+theorem ch36_orthogonal :
+    (∫ t in (0 : ℝ)..1, (1+0*t)*(1+0*t)) = 1 ∧
+    (∫ t in (0 : ℝ)..1, (1+0*t)*(0+1*t)) = 1/2 ∧
+    (∫ t in (0 : ℝ)..1, (1+0*t)*(-√3+2*√3*t)) = 0 ∧
+    (∫ t in (0 : ℝ)..1, (-√3+2*√3*t)*(-√3+2*√3*t)) = 1 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> rw [ch36_pair] <;> ring_nf <;>
+    norm_num [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
+
+theorem ch36_cubic (u v : ℝ) :
+    (∫ t in (0 : ℝ)..1, t^3*(u+v*t)) = u/4 + v/5 := by
+  have h := ch36_test 0 0 u v
+  simp only [zero_mul, add_zero, sub_zero, zero_div] at h
+  rw [h]
+  ring
+
+theorem ch36_coordinates :
+    (∫ t in (0 : ℝ)..1, t^3*(1+0*t)) = 1/4 ∧
+    (∫ t in (0 : ℝ)..1, t^3*(-√3+2*√3*t)) = 3*√3/20 := by
+  constructor <;> rw [ch36_cubic] <;> ring
+
+theorem ch36_agreement (t : ℝ) :
+    1/4 + (3*√3/20)*(-√3+2*√3*t) = -1/5 + 9/10*t := by
+  ring_nf
+  norm_num [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)] <;> ring
+
+/-!
+## The error paid for moving away from the best line
+
+The two nonnegative penalties measure a change in mean and a change in
+slope. They vanish together only at the best fit. The remaining constant,
+nine divided by seven hundred, is the squared distance.
+-/
+
+noncomputable def ch36_loss (a b : ℝ) :=
+  ∫ t in (0 : ℝ)..1, (t^3 - (a+b*t))^2
+
+theorem ch36_decomposition (a b : ℝ) :
+    ch36_loss a b = 9/700 + (a+1/5+(b-9/10)/2)^2 + (b-9/10)^2/12 := by
+  have E : (fun t : ℝ => (t^3 - (a+b*t))^2) =
+      (fun t => a^2 + (2*a*b)*t + b^2*t^2 + (-2*a)*t^3 + (-2*b)*t^4 + 1*t^6) := by
+    funext t
+    ring
+  unfold ch36_loss
+  rw [E, ch36_moments]
+  ring
+
+theorem ch36_distance : ch36_loss (-1/5) (9/10) = 9/700 := by
+  rw [ch36_decomposition]
+  norm_num
+
+theorem ch36_unique (a b : ℝ) :
+    ch36_loss a b ≤ 9/700 ↔ a = -1/5 ∧ b = 9/10 := by
+  constructor
+  · intro h
+    rw [ch36_decomposition] at h
+    have h1 := sq_nonneg (a+1/5+(b-9/10)/2)
+    have h2 := sq_nonneg (b-9/10)
+    have e1 : (a+1/5+(b-9/10)/2)^2 = 0 := by linarith
+    have e2 : (b-9/10)^2 = 0 := by linarith
+    have e := sq_eq_zero_iff.mp e1
+    have f := sq_eq_zero_iff.mp e2
+    constructor <;> linarith
+  · rintro ⟨rfl, rfl⟩
+    exact ch36_distance.le
+
+/-!
+## Reverse the order of the operations
+
+Exercise 3.7 on printed page 69. In real Euclidean coordinates the adjoint
+is transpose. For the composition test take the second matrix after the
+first, then run the test in the opposite order as well. This distinction
+matters because the two products are different. Each equality below also
+gives the numerical matrix, so a wrong order can be detected entry by entry.
+-/
+
+open Matrix
+
+noncomputable def ch37_A : Matrix (Fin 2) (Fin 2) ℝ := !![1, 2; 0, 1]
+noncomputable def ch37_B : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; 1, 1]
+
+theorem ch37_sum :
+    (ch37_A + ch37_B)ᵀ = ch37_Aᵀ + ch37_Bᵀ ∧
+    (ch37_A + ch37_B)ᵀ = !![1, 1; 3, 2] := by
+  constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;> norm_num [ch37_A, ch37_B]
+
+theorem ch37_scale :
+    ((3 : ℝ) • ch37_A)ᵀ = (3 : ℝ) • ch37_Aᵀ ∧
+    ((3 : ℝ) • ch37_A)ᵀ = !![3, 0; 6, 3] := by
+  constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;> norm_num [ch37_A]
+
+theorem ch37_product :
+    (ch37_B * ch37_A)ᵀ = ch37_Aᵀ * ch37_Bᵀ ∧
+    (ch37_B * ch37_A)ᵀ = !![0, 1; 1, 3] ∧
+    (ch37_A * ch37_B)ᵀ = ch37_Bᵀ * ch37_Aᵀ ∧
+    (ch37_A * ch37_B)ᵀ = !![2, 1; 3, 1] := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;>
+    norm_num [ch37_A, ch37_B, Matrix.mul_apply, Fin.sum_univ_succ]
+
+theorem ch37_twice :
+    (ch37_Aᵀ)ᵀ = ch37_A ∧ (ch37_Bᵀ)ᵀ = ch37_B :=
+  ⟨Matrix.transpose_transpose _, Matrix.transpose_transpose _⟩
+
+/-!
+For the identity operator the defining inner product equation is reflexive.
+For an invertible operator, call the inverse B. Take adjoints of the two
+inverse equations. Since the adjoint reverses composition, the left inverse
+equation becomes the right one and conversely. This gives both invertibility
+and the inverse formula, without choosing coordinates.
+-/
+
+section Inverse
+
+variable {X Y : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X]
+variable [NormedAddCommGroup Y] [InnerProductSpace ℝ Y]
+variable [FiniteDimensional ℝ X] [FiniteDimensional ℝ Y]
+
+theorem ch37_identity : (LinearMap.id : X →ₗ[ℝ] X).adjoint = LinearMap.id := by
+  symm
+  apply (LinearMap.eq_adjoint_iff _ _).mpr
+  intro x y
+  rfl
+
+theorem ch37_inverse (A : X →ₗ[ℝ] Y) (B : Y →ₗ[ℝ] X)
+    (hX : B.comp A = LinearMap.id) (hY : A.comp B = LinearMap.id) :
+    B.adjoint.comp A.adjoint = LinearMap.id ∧
+    A.adjoint.comp B.adjoint = LinearMap.id := by
+  constructor
+  · rw [← LinearMap.adjoint_comp, hY, ch37_identity]
+  · rw [← LinearMap.adjoint_comp, hX, ch37_identity]
+
+end Inverse
+
+/-!
+## A Gram matrix preserves exactly the independent directions
+
+Exercise 3.8 on printed page 69. Multiply out the quadratic form once.
+It becomes the Euclidean squared length of the image. A sum of real
+squares is nonnegative, and if it vanishes every component vanishes.
+The two null spaces agree because a vector killed by the Gram matrix
+makes the quadratic form zero. The opposite inclusion follows by applying
+the transpose to zero.
+
+Rank follows by subtracting the common nullity from the dimension of
+the domain. To finish, a square matrix is a unit exactly when its action
+on column vectors is injective. For the original rectangular matrix,
+injectivity expresses independence of its columns.
+-/
+
+section Gram
+
+variable {m n : Type*} [Fintype m] [Fintype n] (A : Matrix m n ℝ)
+
+theorem ch38_energy (x : n → ℝ) :
+    dotProduct x ((Aᵀ * A) *ᵥ x) = dotProduct (A *ᵥ x) (A *ᵥ x) := by
+  rw [← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, Matrix.vecMul_transpose]
+
+theorem ch38_positive (x : n → ℝ) :
+    0 ≤ dotProduct x ((Aᵀ * A) *ᵥ x) ∧ (dotProduct x ((Aᵀ * A) *ᵥ x) = 0 ↔ A *ᵥ x = 0) := by
+  rw [ch38_energy]
+  constructor
+  · unfold dotProduct
+    exact Finset.sum_nonneg fun i _ => mul_self_nonneg ((A *ᵥ x) i)
+  · exact dotProduct_self_eq_zero
+
+theorem ch38_kernel :
+    LinearMap.ker (Aᵀ * A).mulVecLin = LinearMap.ker A.mulVecLin := by
+  ext x
+  rw [LinearMap.mem_ker, LinearMap.mem_ker, Matrix.mulVecLin_apply, Matrix.mulVecLin_apply]
+  constructor
+  · intro hx
+    apply (ch38_positive A x).2.mp
+    rw [hx, dotProduct_zero]
+  · intro hx
+    rw [← Matrix.mulVec_mulVec, hx, Matrix.mulVec_zero]
+
+theorem ch38_rank : (Aᵀ * A).rank = A.rank := by
+  have h := (Aᵀ * A).mulVecLin.finrank_range_add_finrank_ker
+  rw [ch38_kernel A] at h
+  exact Nat.add_right_cancel (h.trans A.mulVecLin.finrank_range_add_finrank_ker.symm)
+
+theorem ch38_columns [DecidableEq n] : IsUnit (Aᵀ * A) ↔ LinearIndependent ℝ A.col := by
+  rw [← Matrix.mulVec_injective_iff_isUnit, ← Matrix.mulVec_injective_iff]
+  change Function.Injective (Aᵀ * A).mulVecLin ↔ Function.Injective A.mulVecLin
+  rw [← LinearMap.ker_eq_bot, ← LinearMap.ker_eq_bot, ch38_kernel]
+
+end Gram
+
+end AItoBit.Systems.Approximation
+
+/-!
+## A metric changes which residual is invisible
+
+Exercise 3.11 on page 69. A symmetric positive definite weight changes
+the normal equation. A residual is now acceptable precisely when its
+weighted version is invisible to every column of the design. To prove
+that the solution is unique, compare the cost at a candidate with the
+cost at a competitor. The linear term vanishes by that equation. What
+remains is the positive cost of the change in predicted output.
+
+We first record that a positive quadratic form has a trivial nullspace.
+This lets the calculation use the genuine inverse even in a library
+where inversion is a total function.
+-/
+
+namespace AItoBit.Systems.Weighted
+open Matrix
+open scoped Matrix
+noncomputable section
+
+abbrev V (n : ℕ) := Fin n → ℝ
+abbrev Arr (m n : ℕ) := Matrix (Fin m) (Fin n) ℝ
+variable {m n : ℕ}
+
+def positive (W : Arr m m) := ∀ z : V m, z ≠ 0 → 0 < dotProduct z (W.mulVec z)
+def objective (A : Arr m n) (W : Arr m m) (y : V m) (x : V n) :=
+  dotProduct (y - A.mulVec x) (W.mulVec (y - A.mulVec x))
+def answer (A : Arr m n) (W : Arr m m) (y : V m) :=
+  ((Aᵀ * W * A)⁻¹).mulVec (Aᵀ.mulVec (W.mulVec y))
+
+theorem weighted_unit (A : Arr m n) (W : Arr m m)
+    (ha : Function.Injective A.mulVec) (hw : positive W) :
+    IsUnit (Aᵀ * W * A) := by
+  apply Matrix.mulVec_injective_iff_isUnit.mp
+  intro x y he
+  by_contra hn
+  have hnz : A.mulVec (x-y) ≠ 0 := by
+    intro hz
+    exact hn (sub_eq_zero.mp (ha (hz.trans (Matrix.mulVec_zero A).symm)))
+  have hz : (Aᵀ * W * A).mulVec (x-y) = 0 := by rw [Matrix.mulVec_sub, he, sub_self]
+  have h := congrArg (dotProduct (x-y)) hz
+  rw [← Matrix.mulVec_mulVec, ← Matrix.mulVec_mulVec, Matrix.dotProduct_transpose_mulVec,
+    dotProduct_zero, dotProduct_comm] at h
+  exact (hw _ hnz).ne' h
+
+theorem weighted_normal (A : Arr m n) (W : Arr m m) (y : V m)
+    (ha : Function.Injective A.mulVec) (hw : positive W) :
+    Aᵀ.mulVec (W.mulVec (y - A.mulVec (answer A W y))) = 0 := by
+  have h := (Matrix.isUnit_iff_isUnit_det _).mp (weighted_unit A W ha hw)
+  rw [Matrix.mulVec_sub, Matrix.mulVec_sub, Matrix.mulVec_mulVec,
+    Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, answer, Matrix.mulVec_mulVec,
+    Matrix.mul_nonsing_inv _ h, Matrix.one_mulVec, Matrix.mulVec_mulVec, sub_self]
+
+theorem weighted_gap (A : Arr m n) (W : Arr m m) (y : V m) (u x : V n)
+    (hs : Wᵀ = W) (hu : Aᵀ.mulVec (W.mulVec (y - A.mulVec u)) = 0) :
+    objective A W y x = objective A W y u +
+      dotProduct (A.mulVec (u-x)) (W.mulVec (A.mulVec (u-x))) := by
+  let r := y - A.mulVec u
+  let d := A.mulVec (u-x)
+  have he : y - A.mulVec x = r + d := by
+    unfold r d
+    rw [Matrix.mulVec_sub]
+    abel
+  have h1 : dotProduct (W.mulVec r) d = 0 := by
+    unfold d
+    rw [← Matrix.dotProduct_transpose_mulVec]
+    change dotProduct (u-x) (Aᵀ.mulVec (W.mulVec (y - A.mulVec u))) = 0
+    rw [hu, dotProduct_zero]
+  have h2 : dotProduct r (W.mulVec d) = 0 := by
+    have e := Matrix.dotProduct_transpose_mulVec W r d
+    rw [hs, dotProduct_comm d, h1] at e
+    exact e
+  unfold objective
+  rw [he, Matrix.mulVec_add, add_dotProduct, dotProduct_add, dotProduct_add,
+    h2, dotProduct_comm d (W.mulVec r), h1, add_zero, zero_add]
+
+theorem weighted_strict (A : Arr m n) (W : Arr m m) (y : V m)
+    (ha : Function.Injective A.mulVec) (hs : Wᵀ = W) (hw : positive W)
+    (x : V n) (hx : x ≠ answer A W y) :
+    objective A W y (answer A W y) < objective A W y x := by
+  rw [weighted_gap A W y _ x hs (weighted_normal A W y ha hw)]
+  apply lt_add_of_pos_right
+  apply hw
+  intro hz
+  exact hx (sub_eq_zero.mp (ha (hz.trans (Matrix.mulVec_zero A).symm))).symm
+
+end
+end AItoBit.Systems.Weighted
+
+/-!
+## Recovering three taps from five readings
+
+Exercise 3.13, page 70. Zero input before the first sample makes the
+design matrix lower triangular in its first three rows. Its columns
+are the original input, a delay by one, and a delay by two. The first
+two observations reveal two coefficients. Subtract the first reading
+from the third to recover the last coefficient in the noise-free case.
+
+With noise, all five rows matter. The normal matrix has diagonal
+entries three, three and two. Every off-diagonal entry is one.
+Multiplying the changes in the three coefficients by 120 gives
+13, minus 5 and minus 10, respectively. The estimate
+below is certified by an exact expression for its excess cost at
+every competing triple.
+-/
+
+namespace AItoBit.Systems.Sampling
+open Matrix
+open scoped Matrix
+noncomputable section
+
+abbrev V (n : ℕ) := Fin n → ℝ
+abbrev ArrayMap (m n : ℕ) := Matrix (Fin m) (Fin n) ℝ
+
+def taps : ArrayMap 5 3 := !![1,0,0; 0,1,0; 1,0,1; 1,1,0; 0,1,1]
+def trial : V 5 := ![1,0,1,1,0]
+def truth : V 3 := ![1,2,-1]
+def measured : V 5 := ![11/10,19/10,0,31/10,9/10]
+def estimate : V 3 := ![133/120,235/120,-130/120]
+def leftover : V 5 := ![-1/120,-7/120,-3/120,4/120,3/120]
+
+theorem delayed_inputs (i : Fin 5) (j : Fin 3) :
+    taps i j = if h : j.val ≤ i.val then trial ⟨i.val-j.val, by omega⟩ else 0 := by
+  fin_cases i <;> fin_cases j <;> norm_num [taps, trial]
+
+theorem tap_injection : Function.Injective taps.mulVec := by
+  intro x y he
+  have h (i : Fin 5) := congrFun he i
+  have a := h 0
+  have b := h 1
+  have c := h 2
+  norm_num [taps, Matrix.mulVec, dotProduct, Fin.sum_univ_succ] at a b c
+  funext i
+  fin_cases i <;> norm_num <;> linarith
+
+theorem noiseless_fit :
+    taps.mulVec truth = ![1,2,0,3,1] ∧
+    ∀ x, taps.mulVec x = ![1,2,0,3,1] → x = truth := by
+  have h : taps.mulVec truth = ![1,2,0,3,1] := by
+    funext i
+    fin_cases i <;> norm_num [truth, taps, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+  exact ⟨h, fun _ e => tap_injection (e.trans h.symm)⟩
+
+theorem tap_residual :
+    measured - taps.mulVec estimate = leftover ∧ tapsᵀ.mulVec leftover = 0 ∧
+    estimate - truth = ![13/120,-5/120,-10/120] := by
+  refine ⟨?_, ?_, ?_⟩ <;> funext i <;> fin_cases i <;>
+    norm_num [taps, measured, truth, estimate, leftover, Matrix.mulVec,
+      dotProduct, Fin.sum_univ_succ]
+
+theorem tap_gap (x : V 3) :
+    Cost.energy (measured - taps.mulVec x) =
+      7 / 1200 + Cost.energy (taps.mulVec (x - estimate)) := by
+  norm_num [Cost.energy, measured, taps, estimate, Matrix.mulVec, dotProduct,
+    Fin.sum_univ_succ]
+  <;> ring
+
+/-!
+## Distinguishing polynomials from samples
+
+Exercise 3.14 on page 70. Column j records the jth power of the
+observation time. Multiplying the design by the coefficient vector
+evaluates a polynomial at every time. The objective is the sum of
+squared differences between those evaluations and the readings.
+
+Select the first p plus one samples. Distinct times make this square
+Vandermonde matrix invertible. Additional samples preserve injectivity.
+With at most p samples the kernel contains a nonzero vector, so adding
+that vector leaves every prediction unchanged.
+
+The five-point example has normal matrix with rows (5,0,10), (0,10,0)
+and (10,0,34). The right side is (16,2,48). The odd term is immediately
+one fifth. Solving the remaining two equations gives the constant and
+quadratic terms. The residual is orthogonal to every sampled monomial.
+-/
+
+variable {m p : ℕ}
+
+def design (p : ℕ) (t : V m) : ArrayMap m (p+1) :=
+  Matrix.of fun i j => t i ^ j.val
+
+theorem sample_cost (t y : V m) (x : V (p+1)) :
+    Cost.energy (y - (design p t).mulVec x) =
+      ∑ i, (y i - ∑ j, t i ^ j.val * x j) ^ 2 := by
+  rfl
+
+theorem distinct_times (t : V m) (ht : Function.Injective t) (h : p+1 ≤ m) :
+    Function.Injective (design p t).mulVec := by
+  let u := fun j : Fin (p+1) => t (Fin.castLE h j)
+  have hu : Function.Injective u := by
+    intro i j e
+    exact Fin.ext (congrArg (fun k : Fin m => k.val) (ht e))
+  have hd := Matrix.det_vandermonde_ne_zero_iff.mpr hu
+  have hi := Matrix.mulVec_injective_iff_isUnit.mpr
+    ((Matrix.vandermonde u).isUnit_iff_isUnit_det.mpr (isUnit_iff_ne_zero.mpr hd))
+  intro x y e
+  apply hi
+  funext i
+  exact congrFun e (Fin.castLE h i)
+
+theorem too_few_times (t : V m) (h : m ≤ p) :
+    ∃ z : V (p+1), z ≠ 0 ∧ ∀ x : V (p+1), (design p t).mulVec (x + z) =
+      (design p t).mulVec x := by
+  obtain ⟨z, hz, hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot
+    (Maps.too_many_inputs (design p t).mulVecLin (by simp [V]; omega)).1
+  refine ⟨z, hn, fun x => ?_⟩
+  have he : (design p t).mulVec z = 0 := LinearMap.mem_ker.mp hz
+  rw [Matrix.mulVec_add, he, add_zero]
+
+def times : V 5 := ![-2,-1,0,1,2]
+def values : V 5 := ![5,2,1,2,6]
+def fitted : V 3 := ![32/35,1/5,8/7]
+def errors : V 5 := ![-3/35,5/35,3/35,-9/35,4/35]
+
+theorem sample_residual :
+    values - (design 2 times).mulVec fitted = errors ∧
+    (design 2 times)ᵀ.mulVec errors = 0 ∧ Cost.energy errors = 4/35 := by
+  refine ⟨?_, ?_, ?_⟩
+  · funext i
+    fin_cases i <;> norm_num [design, times, values, fitted, errors,
+      Matrix.vecHead, Matrix.vecTail, Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
+  · funext i
+    fin_cases i <;> norm_num [design, times, errors, Matrix.mulVec,
+      dotProduct, Fin.sum_univ_succ]
+  · norm_num [Cost.energy, errors, Fin.sum_univ_succ]
+
+theorem sample_gap (x : V 3) :
+    Cost.energy (values - (design 2 times).mulVec x) =
+      4/35 + Cost.energy ((design 2 times).mulVec (x - fitted)) := by
+  norm_num [Cost.energy, values, times, design, fitted, Matrix.mulVec, dotProduct,
+    Fin.sum_univ_succ]
+  <;> ring
+
+end
+end AItoBit.Systems.Sampling
+
+/-!
+## Fitting and discarding a component
+
+Exercise 3.10, page 69. The fitted vector is unchanged by a second
+fit. The discarded part is invisible to every column, since applying
+the transposed design to either the data or their fit gives the same
+answer. These two identities establish the two range descriptions and
+give an energy audit on every input.
+
+The algebra below uses the ordinary dot product. The function called
+energy is the square of the Euclidean length. Vectors are stored as
+functions on finite sets to allow literal matrix multiplication.
+-/
+
+namespace AItoBit.Systems.Fit
+open Matrix
+open scoped Matrix
+open Weighted
+noncomputable section
+
+variable {m n : ℕ}
+
+theorem eye_positive (n : ℕ) : positive (1 : Arr n n) := by
+  intro z hz
+  rw [Matrix.one_mulVec]
+  exact lt_of_le_of_ne (Finset.sum_nonneg fun i _ => mul_self_nonneg (z i))
+    (Ne.symm (mt dotProduct_self_eq_zero.mp hz))
+
+theorem euclidean_fit (A : Arr m n) (ha : Function.Injective A.mulVec) (y : V m) :
+    ∃ u, ∀ x, x ≠ u → Cost.energy (y - A.mulVec u) < Cost.energy (y - A.mulVec x) := by
+  refine ⟨Weighted.answer A 1 y, ?_⟩
+  intro x hx
+  have h := weighted_strict A 1 y ha (by simp) (eye_positive _) x hx
+  simpa only [objective, Matrix.one_mulVec, Cost.energy, pow_two, dotProduct] using h
+
+theorem single_fit {p : ℕ} (t y : V m) (ht : Function.Injective t) (h : p+1 ≤ m) :
+    ∃ u, ∀ x, x ≠ u → Cost.energy (y - (Sampling.design p t).mulVec u) <
+      Cost.energy (y - (Sampling.design p t).mulVec x) :=
+  euclidean_fit _ (Sampling.distinct_times t ht h) y
+
+def proj (A : Arr m n) := A * (Aᵀ * A)⁻¹ * Aᵀ
+
+theorem proj_symmetric (A : Arr m n) : (proj A)ᵀ = proj A := by
+  simp only [proj, Matrix.transpose_mul, Matrix.transpose_transpose,
+    Matrix.transpose_nonsing_inv, Matrix.mul_assoc]
+
+theorem proj_left (A : Arr m n) (h : Function.Injective A.mulVec) :
+    proj A * A = A := by
+  have hu : IsUnit (Aᵀ * A) := by simpa using weighted_unit A 1 h (eye_positive _)
+  rw [proj, Matrix.mul_assoc, Matrix.mul_assoc, Matrix.nonsing_inv_mul _
+    ((Aᵀ * A).isUnit_iff_isUnit_det.mp hu), Matrix.mul_one]
+
+theorem proj_right (A : Arr m n) (h : Function.Injective A.mulVec) :
+    Aᵀ * proj A = Aᵀ := by
+  have e := congrArg Matrix.transpose (proj_left A h)
+  rwa [Matrix.transpose_mul, proj_symmetric] at e
+
+theorem proj_idempotent (A : Arr m n) (h : Function.Injective A.mulVec) :
+    proj A * proj A = proj A := by
+  change proj A * (A * (Aᵀ * A)⁻¹ * Aᵀ) = _
+  rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, proj_left A h]
+  rfl
+
+theorem proj_spaces (A : Arr m n) (h : Function.Injective A.mulVec) :
+    LinearMap.range (proj A).mulVecLin = LinearMap.range A.mulVecLin ∧
+    LinearMap.ker (proj A).mulVecLin = LinearMap.ker Aᵀ.mulVecLin := by
+  constructor
+  · apply le_antisymm
+    · rintro _ ⟨y, rfl⟩
+      refine ⟨((Aᵀ * A)⁻¹).mulVec (Aᵀ.mulVec y), ?_⟩
+      rw [Matrix.mulVecLin_apply, Matrix.mulVecLin_apply, Matrix.mulVec_mulVec,
+        Matrix.mulVec_mulVec]
+      rfl
+    · rintro _ ⟨x, rfl⟩
+      exact ⟨A.mulVec x, by
+        rw [Matrix.mulVecLin_apply, Matrix.mulVec_mulVec, proj_left A h]; rfl⟩
+  · ext y
+    simp only [LinearMap.mem_ker, Matrix.mulVecLin_apply]
+    constructor
+    · intro he
+      rw [← proj_right A h, ← Matrix.mulVec_mulVec, he, Matrix.mulVec_zero]
+    · intro he
+      rw [proj, ← Matrix.mulVec_mulVec, he, Matrix.mulVec_zero]
+
+theorem residual_projection (A : Arr m n) (h : Function.Injective A.mulVec) :
+    (1 - proj A) * (1 - proj A) = 1 - proj A ∧
+    (1 - proj A)ᵀ = 1 - proj A ∧
+    LinearMap.range (1 - proj A).mulVecLin = LinearMap.ker Aᵀ.mulVecLin := by
+  refine ⟨?_, by rw [Matrix.transpose_sub, Matrix.transpose_one, proj_symmetric], ?_⟩
+  · rw [mul_sub, mul_one, sub_mul, one_mul, proj_idempotent A h, sub_self, sub_zero]
+  · apply le_antisymm
+    · rintro _ ⟨y, rfl⟩
+      rw [LinearMap.mem_ker, Matrix.mulVecLin_apply, Matrix.mulVecLin_apply,
+        Matrix.mulVec_mulVec, Matrix.mul_sub, Matrix.mul_one, proj_right A h,
+        sub_self, Matrix.zero_mulVec]
+    · intro y hy
+      rw [← (proj_spaces A h).2, LinearMap.mem_ker, Matrix.mulVecLin_apply] at hy
+      exact ⟨y, by rw [Matrix.mulVecLin_apply, Matrix.sub_mulVec, Matrix.one_mulVec,
+        hy, sub_zero]⟩
+
+theorem orthogonal_test (A : Arr m n) (y : V m) :
+    Aᵀ.mulVec y = 0 ↔ ∀ x, dotProduct y (A.mulVec x) = 0 := by
+  constructor
+  · intro h x
+    rw [← Matrix.dotProduct_transpose_mulVec, h, dotProduct_zero]
+  · intro h
+    apply dotProduct_self_eq_zero.mp
+    rw [Matrix.dotProduct_transpose_mulVec, h]
+
+theorem proj_energy (A : Arr m n) (h : Function.Injective A.mulVec) (y : V m) :
+    let a := (proj A).mulVec y
+    let b := (1 - proj A).mulVec y
+    y = a + b ∧ dotProduct b a = 0 ∧
+      Cost.energy y = Cost.energy a + Cost.energy b := by
+  intro a b
+  have e : y = a + b := by
+    unfold a b
+    rw [Matrix.sub_mulVec, Matrix.one_mulVec]
+    abel
+  have hz : dotProduct b a = 0 := by
+    have hb : b ∈ LinearMap.ker Aᵀ.mulVecLin := by
+      rw [← (residual_projection A h).2.2]
+      exact ⟨y, rfl⟩
+    have ha : a ∈ LinearMap.range A.mulVecLin := by
+      rw [← (proj_spaces A h).1]
+      exact ⟨y, rfl⟩
+    obtain ⟨x, hx⟩ := ha
+    rw [← hx]
+    exact (orthogonal_test A b).mp (LinearMap.mem_ker.mp hb) x
+  refine ⟨e, hz, ?_⟩
+  have cost (x : V m) : Cost.energy x = dotProduct x x := by simp [Cost.energy, dotProduct, sq]
+  rw [cost, cost, cost, e, add_dotProduct, dotProduct_add, dotProduct_add, hz,
+    dotProduct_comm a b, hz, zero_add, add_zero]
+
+/-!
+## The four-point line projector
+
+For Example 3.8 the determinant of the two by two normal matrix is
+twenty. Its inverse has diagonal entries fourteen and four divided
+by twenty, and both off-diagonal entries are minus six divided by
+twenty. Check the inverse by multiplication before forming the four
+by four array. Its first row, for example, gives the intercept as a
+linear combination of all four readings.
+-/
+
+def columns : Arr 4 2 := !![1,0; 1,1; 1,2; 1,3]
+def hat : Arr 4 4 :=
+  !![7/10,4/10,1/10,-2/10; 4/10,3/10,2/10,1/10;
+     1/10,2/10,3/10,4/10; -2/10,1/10,4/10,7/10]
+
+theorem four_point_fit : proj columns = hat ∧ hat * hat = hat ∧ hatᵀ = hat := by
+  have hinv : (columnsᵀ * columns)⁻¹ = !![7/10,-3/10; -3/10,1/5] := by
+    apply Matrix.inv_eq_right_inv
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [columns, Matrix.mul_apply,
+      Matrix.one_apply, Fin.sum_univ_succ]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [proj, hinv]
+    ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [columns, hat, Matrix.mul_apply, Fin.sum_univ_succ]
+  · ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [hat, Matrix.mul_apply, Fin.sum_univ_succ]
+  · ext i j
+    fin_cases i <;> fin_cases j <;> norm_num [hat]
+
+end
+end AItoBit.Systems.Fit
+
+/-!
+## Why the newest input comes first
+
+Exercise 3.12, page 70. One more step multiplies every previous response
+by the state matrix and adds one fresh input. The first column thus
+belongs to the most recent control. The calculation uses a vector whose
+zeroth entry is the newest input, so taking the tail removes that step.
+This convention includes the empty horizon.
+
+For the minimum energy argument, transpose the reachability matrix.
+Full row rank makes its transpose injective. The input constructed
+from the inverse row Gram matrix reaches the target. Every competing
+input differs from it by a vector annihilated by that same reachability
+matrix. Orthogonality then measures the precise energy penalty.
+-/
+
+namespace AItoBit.Systems.Drive
+open Matrix Weighted
+open scoped Matrix
+noncomputable section
+
+variable {m n : ℕ}
+
+def control (A : Arr m m) (b : V m) (N : ℕ) : Arr m N :=
+  Matrix.of fun i j => ((A ^ j.val).mulVec b) i
+
+def afterStep (A : Arr m m) (b : V m) : (N : ℕ) → V N → V m
+  | 0, _ => 0
+  | N+1, u => A.mulVec (afterStep A b N (fun i => u i.succ)) + u 0 • b
+
+theorem control_sum (A : Arr m m) (b : V m) (N : ℕ) (u : V N) :
+    (control A b N).mulVec u = ∑ j : Fin N, u j • (A ^ j.val).mulVec b := by
+  funext i
+  simp [control, Matrix.mulVec, dotProduct, Finset.sum_apply, mul_comm]
+
+theorem unfold_controls (A : Arr m m) (b : V m) (N : ℕ) (u : V N) :
+    afterStep A b N u = (control A b N).mulVec u := by
+  induction N with
+  | zero =>
+    rw [control_sum]
+    simp [afterStep]
+  | succ N ih =>
+    rw [afterStep, ih, control_sum, control_sum, Fin.sum_univ_succ, add_comm]
+    simp only [Fin.val_zero, pow_zero, Matrix.one_mulVec, Fin.val_succ, pow_succ']
+    congr 1
+    rw [← Matrix.mulVecLin_apply, map_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [map_smul, Matrix.mulVecLin_apply, Matrix.mulVec_mulVec]
+
+def command (C : Arr m n) (y : V m) := Cᵀ.mulVec (((C * Cᵀ)⁻¹).mulVec y)
+
+theorem row_unit (C : Arr m n) (h : C.rank = m) : IsUnit (C * Cᵀ) := by
+  apply Matrix.mulVec_surjective_iff_isUnit.mp
+  apply Matrix.mulVec_surjective_iff_rank_eq_card.mpr
+  rw [Matrix.rank_self_mul_transpose, h, Fintype.card_fin]
+
+theorem reaches_target (C : Arr m n) (h : C.rank = m) (y : V m) :
+    C.mulVec (command C y) = y := by
+  have hd := (C * Cᵀ).isUnit_iff_isUnit_det.mp (row_unit C h)
+  rw [command, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, Matrix.mul_nonsing_inv _ hd,
+    Matrix.one_mulVec]
+
+theorem command_gap (C : Arr m n) (h : C.rank = m) (y : V m) (u : V n)
+    (hu : C.mulVec u = y) :
+    Cost.energy u = Cost.energy (command C y) + Cost.energy (u - command C y) := by
+  let d := u - command C y
+  have hd : C.mulVec d = 0 := by
+    rw [show d = u - command C y from rfl, Matrix.mulVec_sub, hu, reaches_target C h, sub_self]
+  have hz : dotProduct d (command C y) = 0 := by
+    rw [command, Matrix.dotProduct_transpose_mulVec, hd, dotProduct_zero]
+  have he : u = command C y + d := by unfold d; abel
+  have cost (x : V n) : Cost.energy x = dotProduct x x := by simp [Cost.energy, dotProduct, sq]
+  change Cost.energy u = Cost.energy (command C y) + Cost.energy d
+  rw [cost, cost, cost, he, add_dotProduct, dotProduct_add, dotProduct_add, hz,
+    dotProduct_comm (command C y) d, hz, zero_add, add_zero]
+
+theorem least_command (C : Arr m n) (h : C.rank = m) (y : V m) (u : V n)
+    (hu : C.mulVec u = y) (hne : u ≠ command C y) :
+    Cost.energy (command C y) < Cost.energy u := by
+  rw [command_gap C h y u hu]
+  apply lt_add_of_pos_right
+  have he := Fit.eye_positive n (u - command C y) (sub_ne_zero.mpr hne)
+  simpa only [Matrix.one_mulVec, Cost.energy, pow_two, dotProduct] using he
+
+end
+end AItoBit.Systems.Drive
+
+/-!
+## Learning a law from a closed loop
+
+Exercise 3.15, page 70. Stack the current outputs and inputs in two
+columns. Here y records current outputs and u records the inputs.
+The response z records the next outputs. The Gram
+matrix sums a two by two outer product from every observation. Full
+column rank gives a unique estimate. If the columns are dependent,
+a nonzero null vector can be added to any minimizer.
+
+Under fixed feedback only one combination of the two gains survives.
+When y is nonzero its estimate is the correlation with the next
+output divided by the energy of the present output. All points on
+the resulting affine line are optimal. If every current sample is
+zero then every parameter pair is optimal. A probe restores the
+two gains when its samples and the current output are independent.
+-/
+
+namespace AItoBit.Systems.Feedback
+open Matrix Weighted
+open scoped Matrix
+noncomputable section
+
+variable {m : ℕ}
+
+def stack (y u : V m) : Arr m 2 := Matrix.of fun i => ![y i, u i]
+
+theorem gram_sum (y u : V m) (i j : Fin 2) :
+    ((stack y u)ᵀ * stack y u) i j =
+      ∑ k, (![y k, u k] : V 2) i * (![y k, u k] : V 2) j := by
+  rfl
+
+theorem predict (y u : V m) (x : V 2) (i : Fin m) :
+    (stack y u).mulVec x i = y i * x 0 + u i * x 1 := by
+  simp [stack, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+theorem identify (y u z : V m) (h : Function.Injective (stack y u).mulVec) :
+    let A := stack y u
+    let x := ((Aᵀ * A)⁻¹).mulVec (Aᵀ.mulVec z)
+    ∀ w, w ≠ x → Cost.energy (z - A.mulVec x) < Cost.energy (z - A.mulVec w) := by
+  intro A x w hw
+  have he : answer A 1 z = x := by simp [answer, x]
+  have e := weighted_strict A 1 z h (by simp) (Fit.eye_positive _) w (by rwa [he])
+  rw [he] at e
+  simpa only [objective, Matrix.one_mulVec, Cost.energy, pow_two, dotProduct] using e
+
+theorem ambiguous (A : Arr m 2) (h : ¬ Function.Injective A.mulVec) (x : V 2) :
+    ∃ w, w ≠ x ∧ A.mulVec w = A.mulVec x := by
+  have hk : LinearMap.ker A.mulVecLin ≠ ⊥ := fun e => h (LinearMap.ker_eq_bot.mp e)
+  obtain ⟨v, hv, hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hk
+  have hz : A.mulVec v = 0 := LinearMap.mem_ker.mp hv
+  exact ⟨x + v, by simpa using hn, by rw [Matrix.mulVec_add, hz, add_zero]⟩
+
+def closed (K : ℝ) (x : V 2) : ℝ := x 0 + K * x 1
+
+theorem single_channel (y : V m) (K : ℝ) (x : V 2) :
+    (stack y (K • y)).mulVec x = closed K x • y := by
+  funext i
+  rw [predict]
+  simp [closed]
+  <;> ring
+
+theorem feedback_rank (y : V m) (K : ℝ) : (stack y (K • y)).rank ≤ 1 := by
+  let L : Arr m 1 := Matrix.of fun i _ => y i
+  let R : Arr 1 2 := !![1,K]
+  have e : stack y (K • y) = L * R := by
+    ext i j
+    fin_cases j <;> simp [stack, L, R, Matrix.mul_apply, mul_comm]
+  rw [e]
+  exact (Matrix.rank_mul_le_left L R).trans L.rank_le_width
+
+def factor (y z : V m) : ℝ := dotProduct y z / dotProduct y y
+
+theorem feedback_gap (y z : V m) (K : ℝ) (x : V 2) (hy : y ≠ 0) :
+    Cost.energy (z - (stack y (K • y)).mulVec x) =
+      Cost.energy (z - factor y z • y) +
+      (closed K x - factor y z) ^ 2 * dotProduct y y := by
+  have hn : dotProduct y y ≠ 0 := mt dotProduct_self_eq_zero.mp hy
+  have eq (w : V m) : Cost.energy w = dotProduct w w := by simp [Cost.energy, sq, dotProduct]
+  rw [single_channel, eq, eq]
+  simp only [sub_dotProduct, dotProduct_sub, smul_dotProduct, dotProduct_smul,
+    smul_eq_mul, dotProduct_comm z y, factor]
+  field_simp
+  <;> ring
+
+theorem feedback_optima (y z : V m) (K : ℝ) (x : V 2) (hy : y ≠ 0) :
+    (∀ w : V 2, Cost.energy (z - (stack y (K • y)).mulVec x) ≤
+      Cost.energy (z - (stack y (K • y)).mulVec w)) ↔ closed K x = factor y z := by
+  have hp : 0 < dotProduct y y := by
+    simpa only [Matrix.one_mulVec] using Fit.eye_positive m y hy
+  constructor
+  · intro h
+    let w : V 2 := ![factor y z, 0]
+    have hw : closed K w = factor y z := by simp [closed, w]
+    have hh := h w
+    rw [feedback_gap y z K x hy, feedback_gap y z K w hy, hw, sub_self] at hh
+    by_contra hn
+    have pos := mul_pos (sq_pos_of_ne_zero (sub_ne_zero.mpr hn)) hp
+    linarith
+  · intro he w
+    rw [feedback_gap y z K x hy, feedback_gap y z K w hy, he, sub_self]
+    linarith [mul_nonneg (sq_nonneg (closed K w - factor y z)) hp.le]
+
+theorem closed_family (s K b : ℝ) : closed K ![s - K*b, b] = s := by
+  simp [closed]
+
+theorem no_excitation (z : V m) (K : ℝ) (x : V 2) :
+    Cost.energy (z - (stack 0 (K • (0 : V m))).mulVec x) = Cost.energy z := by
+  rw [single_channel]
+  simp
+
+theorem exact_closed_law (y : V m) (hy : y ≠ 0) (K : ℝ) (x : V 2) :
+    factor y ((stack y (K • y)).mulVec x) = closed K x := by
+  have hn : dotProduct y y ≠ 0 := mt dotProduct_self_eq_zero.mp hy
+  rw [single_channel, factor, dotProduct_smul, smul_eq_mul, mul_div_cancel_right₀ _ hn]
+
+theorem probe_recovers (y v : V m) (K : ℝ) (h : Function.Injective (stack y v).mulVec) :
+    Function.Injective (stack y (K • y + v)).mulVec := by
+  intro x w he
+  let changePair := fun a : V 2 => (![closed K a, a 1] : V 2)
+  have hc (a : V 2) : (stack y v).mulVec (changePair a) =
+      (stack y (K • y + v)).mulVec a := by
+    funext i
+    rw [predict, predict]
+    simp [changePair, closed]
+    <;> ring
+  have hpair := h ((hc x).trans (he.trans (hc w).symm))
+  have h1 : x 1 = w 1 := congrFun hpair 1
+  have h0 : closed K x = closed K w := congrFun hpair 0
+  unfold closed at h0
+  rw [h1] at h0
+  funext i
+  fin_cases i
+  · exact add_right_cancel h0
+  · exact h1
+
+theorem probe_rank (y v : V m) (K : ℝ) (h : Function.Injective (stack y v).mulVec) :
+    (stack y (K • y + v)).rank = 2 := by
+  rw [Matrix.rank, LinearMap.finrank_range_of_inj (probe_recovers y v K h)]
+  simp
+
+end
+end AItoBit.Systems.Feedback
+
+/-!
+## Two ways to undo a rectangular map
+
+Corollaries 3.2 and 3.3 on pages 59 and 62. In the first case compose
+on the right with the least-energy command and the output is recovered
+exactly. In the second case the reverse map undoes the original input.
+In the other order it returns the fitted component. The earlier energy
+identities quantify what is lost in each operation.
+-/
+
+namespace AItoBit.Systems.Inverses
+open Matrix Weighted
+open scoped Matrix
+noncomputable section
+
+variable {m n : ℕ}
+
+theorem right_recovery (A : Arr m n) (h : A.rank = m) :
+    A * (Aᵀ * (A * Aᵀ)⁻¹) = 1 ∧
+    ∀ y, (Aᵀ * (A * Aᵀ)⁻¹).mulVec y = Drive.command A y := by
+  constructor
+  · rw [← Matrix.mul_assoc,
+      Matrix.mul_nonsing_inv _ ((A * Aᵀ).isUnit_iff_isUnit_det.mp (Drive.row_unit A h))]
+  · intro y
+    rw [Drive.command, Matrix.mulVec_mulVec]
+
+theorem left_recovery (A : Arr m n) (h : Function.Injective A.mulVec) :
+    let T := (Aᵀ * A)⁻¹ * Aᵀ
+    T * A = 1 ∧ A * T = Fit.proj A ∧ ∀ y x, x ≠ T.mulVec y →
+      Cost.energy (y - A.mulVec (T.mulVec y)) < Cost.energy (y - A.mulVec x) := by
+  intro T
+  have hu : IsUnit (Aᵀ * A) := by simpa using weighted_unit A 1 h (Fit.eye_positive _)
+  refine ⟨?_, ?_, ?_⟩
+  · unfold T
+    rw [Matrix.mul_assoc,
+      Matrix.nonsing_inv_mul _ ((Aᵀ * A).isUnit_iff_isUnit_det.mp hu)]
+  · exact (Matrix.mul_assoc _ _ _).symm
+  · intro y x hx
+    have e : answer A 1 y = T.mulVec y := by simp [answer, T, Matrix.mulVec_mulVec]
+    have s := weighted_strict A 1 y h (by simp) (Fit.eye_positive _) x (by rwa [e])
+    rw [e] at s
+    simpa only [objective, Matrix.one_mulVec, Cost.energy, pow_two, dotProduct] using s
+
+end
+end AItoBit.Systems.Inverses
 
 /-!
 ## 4. Finding a chain that can actually be lifted

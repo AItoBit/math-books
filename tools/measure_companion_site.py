@@ -23,6 +23,7 @@ def stage_calculus(root: Path, out: Path) -> None:
         shutil.copyfile(folder / name, target / name)
     shutil.copyfile(root / "MathBooks/Studies/CalculusProofCompanion.lean",
                     target / "CalculusProofCompanion.lean")
+    shutil.copyfile(root / "MathBooks/Studies/CalculusNewton.lean", target / "CalculusNewton.lean")
     if (target / "Calculus.pdf").read_bytes()[:5] != b"%PDF-":
         raise ValueError("Invalid calculus companion PDF")
 

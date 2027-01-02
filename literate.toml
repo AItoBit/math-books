@@ -13,6 +13,7 @@ description = "Worked mathematics in Lean 4, with linked readings and practice p
 
 [order_children]
 "MathBooks" = [
+  "MathBooks.LinearSystems",
   "MathBooks.LinearAlgebraStudy2026",
   "MathBooks.GroupsStudy2026",
   "MathBooks.AdvancedLinearStudy2026",
@@ -447,3 +448,6 @@ title = "A10 · Worked exercises"
 
 [modules."MathBooks.FiniteGroupsBook2026"]
 title = "Finite Groups through Actions"
+
+[modules."MathBooks.LinearSystems"]
+title = "Linear Systems in Lean"

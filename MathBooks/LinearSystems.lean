@@ -23,6 +23,7 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Algebra.Module.Prod
 import Mathlib.Tactic.Abel
+import Mathlib.Data.Fintype.EquivFin
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
@@ -1924,6 +1925,141 @@ end Matrices
 
 end AItoBit.Systems.Maps
 
+namespace AItoBit.Systems.CoordinateExtras
+
+open Module
+
+variable {X Y U V : Type*}
+variable [AddCommGroup X] [Module ℝ X] [AddCommGroup Y] [Module ℝ Y]
+variable [AddCommGroup U] [Module ℝ U] [AddCommGroup V] [Module ℝ V]
+
+/-!
+## Count the vectors added to a basis
+
+Lemma 2.1 on page 33. Keep the original indices on the left of a disjoint sum.
+The indices on the right name the new vectors. Counting the whole basis determines
+how many indices belong on the right. Reindexing only that part leaves every
+given vector in place, even when the new family is empty.
+-/
+
+theorem counted_extension [FiniteDimensional ℝ X] {k : ℕ} (u : Fin k → X)
+    (hu : LinearIndependent ℝ u) :
+    ∃ b : Basis (Fin k ⊕ Fin (finrank ℝ X - k)) ℝ X, ∀ i, b (Sum.inl i) = u i := by
+  classical
+  let b := Basis.sumExtend hu
+  let J := ↥(Basis.sumExtendIndex hu)
+  haveI : Finite (Fin k ⊕ J) := Module.Finite.finite_basis b
+  haveI : Finite J :=
+    Finite.of_injective (Sum.inr : J → Fin k ⊕ J) (fun _ _ h => Sum.inr.inj h)
+  letI := Fintype.ofFinite J
+  have hd : finrank ℝ X = Fintype.card (Fin k ⊕ J) := finrank_eq_card_basis b
+  rw [Fintype.card_sum, Fintype.card_fin] at hd
+  have hc : Fintype.card J = finrank ℝ X - k := by omega
+  let e : J ≃ Fin (finrank ℝ X - k) := Fintype.equivFinOfCardEq hc
+  refine ⟨b.reindex (Equiv.sumCongr (Equiv.refl _) e), ?_⟩
+  intro i
+  rw [Basis.reindex_apply]
+  change Basis.sumExtend hu (Sum.inl i) = u i
+  simp only [Basis.sumExtend, Basis.coe_reindex, Function.comp_apply, Basis.coe_extend] <;> rfl
+
+/-!
+## Transport of the two subspaces
+
+Proposition 2.5 on page 38. Compare two maps connected by a change of input and
+output coordinates. To test a kernel vector, write it in the old coordinates and
+use injectivity of the output change. To lift a range vector, use surjectivity of
+the input change to recover a preimage. This argument also applies when the two
+coordinate changes are unrelated.
+-/
+
+theorem kernel_image (A : X →ₗ[ℝ] Y) (B : U →ₗ[ℝ] V)
+    (e : X ≃ₗ[ℝ] U) (d : Y ≃ₗ[ℝ] V) (h : ∀ x, B (e x) = d (A x)) :
+    (LinearMap.ker A).map e.toLinearMap = LinearMap.ker B := by
+  apply Submodule.ext
+  intro z
+  constructor
+  · rintro ⟨x, hx, rfl⟩
+    change B (e x) = 0
+    rw [h, LinearMap.mem_ker.mp hx, map_zero]
+  · intro hz
+    obtain ⟨x, rfl⟩ := e.surjective z
+    refine ⟨x, LinearMap.mem_ker.mpr ?_, rfl⟩
+    apply d.injective
+    rw [← h, map_zero]
+    exact LinearMap.mem_ker.mp hz
+
+theorem range_image (A : X →ₗ[ℝ] Y) (B : U →ₗ[ℝ] V)
+    (e : X ≃ₗ[ℝ] U) (d : Y ≃ₗ[ℝ] V) (h : ∀ x, B (e x) = d (A x)) :
+    (LinearMap.range A).map d.toLinearMap = LinearMap.range B := by
+  apply Submodule.ext
+  intro z
+  constructor
+  · rintro ⟨y, ⟨x, rfl⟩, rfl⟩
+    exact ⟨e x, h x⟩
+  · rintro ⟨w, rfl⟩
+    obtain ⟨x, rfl⟩ := e.surjective w
+    exact ⟨A x, ⟨x, rfl⟩, (h x).symm⟩
+
+variable {I J : Type*} [Fintype I] [Fintype J] [DecidableEq I] [DecidableEq J]
+
+theorem coordinate_images (u : Basis I ℝ X) (v : Basis J ℝ Y) (A : X →ₗ[ℝ] Y) :
+    (LinearMap.ker A).map u.equivFun.toLinearMap =
+      LinearMap.ker (LinearMap.toMatrix u v A).mulVecLin ∧
+    (LinearMap.range A).map v.equivFun.toLinearMap =
+      LinearMap.range (LinearMap.toMatrix u v A).mulVecLin := by
+  have h : ∀ x, (LinearMap.toMatrix u v A).mulVecLin (u.equivFun x) = v.equivFun (A x) := by
+    intro x
+    rw [Matrix.mulVecLin_apply, Basis.equivFun_apply, Basis.equivFun_apply]
+    exact LinearMap.toMatrix_mulVec_repr u v A x
+  exact ⟨kernel_image A _ u.equivFun v.equivFun h, range_image A _ u.equivFun v.equivFun h⟩
+
+theorem nullity_in_coordinates (u : Basis I ℝ X) (v : Basis J ℝ Y) (A : X →ₗ[ℝ] Y) :
+    finrank ℝ (LinearMap.ker (LinearMap.toMatrix u v A).mulVecLin) =
+      finrank ℝ (LinearMap.ker A) := by
+  rw [← (coordinate_images u v A).1]
+  exact u.equivFun.finrank_map_eq _
+
+/-!
+## Independent changes on the left and right
+
+For the final assertion of Proposition 2.5, changing inputs first and then applying
+the transformed matrix cancels the inverse on the right. The original matrix followed
+by the output change gives the same answer. The two image formulas now give both
+dimension equalities without choosing new bases for the subspaces.
+-/
+
+noncomputable def coordinateIso (T : Matrix I I ℝ) (hT : IsUnit T) :
+    (I → ℝ) ≃ₗ[ℝ] (I → ℝ) :=
+  LinearEquiv.ofBijective T.mulVecLin
+    ⟨Matrix.mulVec_injective_iff_isUnit.mpr hT, Matrix.mulVec_surjective_iff_isUnit.mpr hT⟩
+
+theorem matrix_change_images (A : Matrix J I ℝ) (S : Matrix J J ℝ) (T : Matrix I I ℝ)
+    (hS : IsUnit S) (hT : IsUnit T) :
+    (LinearMap.ker A.mulVecLin).map T.mulVecLin = LinearMap.ker (S * A * T⁻¹).mulVecLin ∧
+    (LinearMap.range A.mulVecLin).map S.mulVecLin = LinearMap.range (S * A * T⁻¹).mulVecLin := by
+  have h : ∀ x, (S * A * T⁻¹).mulVecLin (coordinateIso T hT x) =
+      coordinateIso S hS (A.mulVecLin x) := by
+    intro x
+    change (S * A * T⁻¹).mulVec (T.mulVec x) = S.mulVec (A.mulVec x)
+    rw [Matrix.mulVec_mulVec, Matrix.mul_assoc (S * A),
+      T.nonsing_inv_mul (T.isUnit_iff_isUnit_det.mp hT), Matrix.mul_one, Matrix.mulVec_mulVec]
+  exact ⟨kernel_image A.mulVecLin (S * A * T⁻¹).mulVecLin
+      (coordinateIso T hT) (coordinateIso S hS) h,
+    range_image A.mulVecLin (S * A * T⁻¹).mulVecLin
+      (coordinateIso T hT) (coordinateIso S hS) h⟩
+
+theorem matrix_change_dimensions (A : Matrix J I ℝ) (S : Matrix J J ℝ) (T : Matrix I I ℝ)
+    (hS : IsUnit S) (hT : IsUnit T) :
+    (S * A * T⁻¹).rank = A.rank ∧
+    finrank ℝ (LinearMap.ker (S * A * T⁻¹).mulVecLin) =
+      finrank ℝ (LinearMap.ker A.mulVecLin) := by
+  obtain ⟨hk, hr⟩ := matrix_change_images A S T hS hT
+  unfold Matrix.rank
+  rw [← hr, ← hk]
+  exact ⟨(coordinateIso S hS).finrank_map_eq _, (coordinateIso T hT).finrank_map_eq _⟩
+
+end AItoBit.Systems.CoordinateExtras
+
 /-!
 ## Four unknowns and three reports
 
@@ -2601,8 +2737,8 @@ theorem plane_example :
       finrank ℝ (LinearMap.ker F) = 2 := by
     have e := F.finrank_range_add_finrank_ker
     rw [LinearMap.range_eq_top.mpr hf] at e
-    simp [Triple] at e
-    omega
+    rw [finrank_top, Module.finrank_self, show finrank ℝ Triple = 3 by simp [Triple]] at e
+    exact Nat.add_left_cancel (show 1 + finrank ℝ (LinearMap.ker F) = 1 + 2 from e)
   have ha : finrank ℝ U = 2 := dim a (fun x => ⟨fun _ => x, rfl⟩)
   have hb : finrank ℝ V = 2 := dim b (fun x => ⟨fun _ => x, rfl⟩)
   have hs : U ⊔ V = ⊤ := by
@@ -2617,8 +2753,8 @@ theorem plane_example :
   refine ⟨ha, hb, hs, ?_⟩
   have e := Submodule.finrank_sup_add_finrank_inf_eq U V
   rw [ha, hb, hs] at e
-  simp [Triple] at e
-  omega
+  rw [finrank_top, show finrank ℝ Triple = 3 by simp [Triple]] at e
+  exact Nat.add_left_cancel (show 3 + finrank ℝ ↥(U ⊓ V) = 3 + 1 from e)
 
 end AItoBit.Systems.Planes
 
@@ -2651,7 +2787,8 @@ theorem signs_cost (A : Matrix (Fin m) (Fin n) ℝ) (i : Fin m) :
     intro j
     unfold signs
     split <;> simp
-  · apply Finset.sum_congr rfl
+  · change (∑ j, A i j * signs A i j) = ∑ j, |A i j|
+    apply Finset.sum_congr rfl
     intro j _
     change A i j * (if A i j < 0 then -1 else 1) = |A i j|
     split
@@ -2681,6 +2818,22 @@ theorem highest_output (A : Matrix (Fin m) (Fin n) ℝ) [NeZero m] :
     ⟨signs A i, hc, le_antisymm lb (bound _ hc)⟩, ?_⟩
   rintro r ⟨x, hx, rfl⟩
   exact bound _ hx
+
+theorem peak_sphere (A : Matrix (Fin m) (Fin n) ℝ) [NeZero m] [NeZero n] :
+    ∃ i, (∀ k, rowCost A k ≤ rowCost A i) ∧
+      IsGreatest {r : ℝ | ∃ x, ‖x‖ = 1 ∧ r = ‖A.mulVec x‖} (rowCost A i) := by
+  obtain ⟨i, hi, _, bound⟩ := highest_output A
+  obtain ⟨hc, he⟩ := signs_cost A i
+  have hn : ‖signs A i‖ = 1 := by
+    refine le_antisymm hc ?_
+    have e : ‖signs A i 0‖ = 1 := by unfold signs; split <;> simp
+    exact e.ge.trans (norm_le_pi_norm _ 0)
+  have hlo := norm_le_pi_norm (A.mulVec (signs A i)) i
+  have hpos : 0 ≤ rowCost A i := Finset.sum_nonneg fun _ _ => abs_nonneg _
+  rw [he, Real.norm_eq_abs, abs_of_nonneg hpos] at hlo
+  refine ⟨i, hi, ⟨signs A i, hn, le_antisymm hlo (bound ⟨_, hc, rfl⟩)⟩, ?_⟩
+  rintro r ⟨x, hx, rfl⟩
+  exact bound ⟨x, hx.le, rfl⟩
 
 end
 end AItoBit.Systems.Peak

@@ -87,7 +87,7 @@ pdf,kind,number,status,declarations
 48,Definition,2.5,pending,
 48,Theorem,2.1,linked,injectivity
 48,Example,2.8,pending,
-49,Lemma,2.1,partial,extend_independent_set
+49,Lemma,2.1,linked,extend_independent_set counted_extension
 49,Theorem,2.2,linked,rank_nullity
 50,Corollary,2.1,linked,size_bound too_many_inputs too_many_outputs
 51,Theorem,2.3,linked,matrix_entry matrix_action
@@ -95,7 +95,7 @@ pdf,kind,number,status,declarations
 52,Example,2.10,pending,
 53,Proposition,2.4,linked,matrix_cascade
 53,Theorem,2.4,linked,coordinate_change conversion_inverse
-54,Proposition,2.5,partial,rank_in_coordinates
+54,Proposition,2.5,linked,rank_in_coordinates kernel_image range_image coordinate_images nullity_in_coordinates matrix_change_images matrix_change_dimensions
 55,Example,2.11,pending,
 55,Theorem,2.5,linked,solvable fibre one_solution infinitely_many
 56,Example,2.12,pending,
@@ -104,7 +104,7 @@ pdf,kind,number,status,declarations
 59,Definition,2.6,pending,
 60,Proposition,2.6,linked,gain sum_gain scale_gain cascade_gain zero_gain
 61,Remark,2.1,pending,
-61,Proposition,2.7,linked,signs_cost highest_output
+61,Proposition,2.7,linked,signs_cost highest_output peak_sphere
 61,Example,2.15,pending,
 63,Exercise,2.1,solution,shifted_scalar bias_test sample_linear square_fails transpose_linear trace_linear norm_is_not_linear quadratic_fails
 63,Exercise,2.2,solution,null_independent plane_independent all_hidden_directions all_outputs report_dimensions consistency inconsistent_triple

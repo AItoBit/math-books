@@ -393,7 +393,7 @@ uniform truth makes it a reading of the fragment.
 By Section 16.3 there is no derivation of the contradiction
 from a theory with such a reading in a sound calculus.
 This application realizes the stated fragment and
-does not supply a power set axiom.
+leaves the power set sentence outside the fragment.
 -/
 
 theorem output_reflected_reading [Encodable P] (p : P) (L : Nat → PresentedName P) :

@@ -190,12 +190,12 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
 ''' + source[proof_end:])
 
     source = replace_once(source, r"\newcommand{\bottomline}",
-                          r"\newcommand{\f9compact}{\fontsize{8.8pt}{10.0pt}\selectfont}"
+                          r"\newcommand{\ForcingCompactListing}{\fontsize{8.8pt}{10.0pt}\selectfont}"
                           + "\n" + r"\newcommand{\bottomline}")
     old_size = r'''        size = r"\footnotesize" if len(d["code"].splitlines()) > 21 else r"\small"'''
     source = replace_once(source, old_size, old_size
                           + '\n        if num in {"16.164", "16.165"}:\n'
-                          + r'''            size = r"\f9compact"''')
+                          + r'''            size = r"\ForcingCompactListing"''')
     source = replace_once(source, "            for i, leaf in enumerate(reader.pages[:15], 1):",
                           '''            for label, page in (*starts.items(), *((f"guide{i}", guide_start+GUIDE_OFFSETS[i-1])
                                                         for i, _ in enumerate(study_guide(), 1))):

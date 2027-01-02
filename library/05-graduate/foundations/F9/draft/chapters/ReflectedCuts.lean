@@ -154,6 +154,7 @@ theorem reflection_fails_for_gated_domain (p : P) :
     let T : Set (NameTree P) := {leaf P, t}
     let U : Set (NameTree P) := insert y T
     ¬ DenseWitnessReflection T U := by
+  dsimp only
   intro reflects
   obtain ⟨sub, closed, _, hv, absent, present⟩ :=
     cut_changes_on_domain_extension (A := fun _ : P => True) p trivial
@@ -344,7 +345,7 @@ theorem reflected_assignment_at [Encodable P] (p : P) (L : Nat → PresentedName
   have hw : OnDomain (Set.range V) w := by
     intro j
     by_cases h : j < width f
-    · simpa only [w, ite_eq_left h] using params j h
+    · simpa only [w, ite_eq_left h, V, reflectedRoundRange] using params j h
     · exact ⟨0, by simp only [w, ite_eq_right h]⟩
   obtain ⟨xs, same⟩ := represent_assignment V 0 f hw
   refine ⟨n, kn, xs, fun j free => ?_⟩

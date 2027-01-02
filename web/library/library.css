@@ -127,7 +127,7 @@ footer a:last-child { margin-left: auto }
 }
 .byline { color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .095em; font-size: .72rem }
 .byline span { margin: 0 .2em }
-.volume h2 { font-size: clamp(1.22rem,1.67vw,1.5rem); margin-block: .42rem .5rem; line-height: 1.16; overflow-wrap: anywhere }
+.volume :is(h2, h3, h4) { font-size: clamp(1.22rem,1.67vw,1.5rem); margin-block: .42rem .5rem; line-height: 1.16; overflow-wrap: anywhere }
 .count { font-size: .875rem; color: var(--muted); margin: 0 0 .5rem }
 .volume .count { margin-top: auto }
 .links { gap: .45rem 1.2rem; flex-wrap: wrap; font: 550 .93rem/1.5 var(--ui) }
@@ -261,7 +261,7 @@ summary::marker { font-size: .85em }
   .shelf { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem 5.2vw }
   .front { margin-bottom: .85rem }
   .byline { font-size: .65rem; letter-spacing: .04em }
-  .volume h2 { margin-block: .33rem .45rem; font-size: clamp(1.05rem,4.8vw,1.3rem) }
+  .volume :is(h2, h3, h4) { margin-block: .33rem .45rem; font-size: clamp(1.05rem,4.8vw,1.3rem) }
   .count { font-size: .78rem; margin-bottom: .2rem }
   .volume .links { font-size: .78rem; gap: .12rem .75rem }
   .volume .links a { padding-block: .22rem }
@@ -323,8 +323,32 @@ summary::marker { font-size: .85em }
 @media (max-width: 357px) {
   .library .tabs { display: grid; grid-template-columns: repeat(3, 1fr) }
 }
-.library .shelf + section, .library section + section {
+.catalogue-links .section-link { font-weight: 700; text-decoration-color: currentColor }
+.library main > section + section, #undergraduate-previews {
   margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule)
 }
-.library section a, .book-main .blurb a { color: var(--teal); text-decoration: underline }
-.library section li { margin: .65rem 0 }
+.library section:not(.collection) a, .book-main .blurb a { color: var(--teal); text-decoration: underline }
+.library section:not(.collection) li { margin: .65rem 0 }
+.collection, #undergraduate-previews { scroll-margin-block-start: 1rem }
+.collection-heading {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: .5rem 1rem; margin-bottom: 1.6rem
+}
+.collection-heading :is(h2, h3) { font-size: clamp(1.6rem, 3vw, 2.15rem) }
+.collection-heading a { font-size: .94rem; font-weight: 550; color: var(--teal) }
+.collection:target > .collection-heading h2, #undergraduate-previews:target h3 { color: var(--accent) }
+#graduate .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+@media (min-width: 1100px), (max-width: 690px) {
+  #graduate .volume {
+    display: grid; grid-template-columns: 41% minmax(0, 1fr); column-gap: 1.15rem;
+    grid-template-rows: auto auto auto 1fr; align-items: start
+  }
+  #graduate .front { grid-row: 1 / 5; margin: 0 }
+  #graduate .count { margin: 0 0 .65rem }
+  #graduate .links { align-self: end; gap: .35rem .85rem }
+}
+@media (max-width: 690px) {
+  #graduate .shelf { grid-template-columns: 1fr }
+  #graduate .volume { grid-template-columns: min(38%, 10rem) minmax(0, 1fr) }
+  #graduate .volume .links { font-size: .9rem }
+}

@@ -103,17 +103,22 @@ def fit_print_budget():
         f'"16.{i}"' for i in range(72, 81)
     ) + "}:"
     source = replace_once(source, old_wrap, new_wrap)
-    source = replace_once(source, '"15.23", "16.28"}', '"16.1", "16.32"}')
-    old_break = r'\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}'
-    line = next(x for x in source.splitlines() if r'index.append(r"\endgroup\bottomline' in x)
-    split = line.index(old_break)
-    new_line = (
-        line[:split] + '"' + "\n"
-        r'                         + (r"\begingroup\fontsize{9.0pt}{10.0pt}"' + "\n"
-        r'                            if num in {"16.1", "16.32"} else r"\begingroup\fontsize{9.5pt}{11.6pt}")' + "\n"
-        r'                         + r"\selectfont\setlength\parskip{0pt}")'
+    manuscript = ROOT / "MathBooks" / "Forcing.lean"
+    ordered = re.findall(r"^### (\d+\.\d+[a-z]?)  ",
+                         manuscript.read_text(encoding="utf-8"), re.M)
+    columns = [47] * 6 + [48] * 5
+    contents_breaks = [ordered[sum(columns[:i])] for i in range(1, len(columns) + 1)]
+    old_breaks = next(line for line in source.splitlines() if line.startswith("    breaks = {"))
+    new_breaks = "    breaks = {" + ", ".join(repr(x) for x in contents_breaks) + "}"
+    source = replace_once(source, old_breaks, new_breaks)
+    source = source.replace(r"\fontsize{9.5pt}{11.6pt}", r"\fontsize{9.0pt}{10.0pt}")
+    failure = '            raise ValueError(f"Unexpected print pagination: {len(reader.pages)}")'
+    trace = (
+        '            for i, leaf in enumerate(reader.pages[:15], 1):\n'
+        '                words = leaf.extract_text().splitlines()\n'
+        '                print(f"Print page {i}: {len(words)} lines, {words[:4]}")\n'
     )
-    source = replace_once(source, line, new_line)
+    source = replace_once(source, failure, trace + failure)
     layout_line = "lead, middle, last = map(set, zip(*SPREADS))"
     source = replace_once(
         source, layout_line, layout_line

@@ -177,6 +177,14 @@ def editions(module, slug, base="https://aitobit.github.io/math-books/read/"):
             "EPUB": reader + module + ".epub", "Verso": root + f"MathBooks/{module}/"}
 
 
+def preview_links(module, path, site_root):
+    """The reading plan and the illustrated shelf share the same staged files."""
+    return {"PDF": f"{site_root}previews/{path}.pdf",
+            "EPUB": f"{site_root}previews/{path}.epub",
+            "Verso": f"{site_root}MathBooks/{module}/",
+            "Lean": f"https://github.com/AItoBit/math-books/blob/main/MathBooks/{module}.lean"}
+
+
 def graduate_editions(root, base="../"):
     """Return graduate editions in curriculum order with their deployed links."""
     folder = root / "curriculum" / "05-graduate"
@@ -233,10 +241,7 @@ def render(root, books, slug, base="../"):
         code = path.split("/")[0]
         volume = data["volumes"][code]
         key = f"preview-{code}"
-        links = {"Verso": f"{site_root}MathBooks/{module}/",
-                 "PDF": f"{site_root}previews/{path}.pdf",
-                 "EPUB": f"{site_root}previews/{path}.epub",
-                 "Lean": f"https://github.com/AItoBit/math-books/blob/main/MathBooks/{module}.lean"}
+        links = preview_links(module, path, site_root)
         data["books"][key] = dict(title=volume["title"] + " · Chapter draft",
                                   href=links["Verso"], editions=links)
         volume["books"].append(key)

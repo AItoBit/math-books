@@ -90,6 +90,9 @@ theorem roster_power_witness_of_round_bound (p : P)
     let M := valueDomain A (Set.range (outputReflectedRoster L))
     (∃ k, ∀ z ∈ M, z ⊆ value A t → z ∈ valueDomain A (outputRoundRange L (k + 1))) →
     ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z (value A t) := by
+  let M := valueDomain A (Set.range (outputReflectedRoster L))
+  change (∃ k, ∀ z ∈ M, z ⊆ value A t →
+    z ∈ valueDomain A (outputRoundRange L (k + 1))) → _
   rintro ⟨k, coverage⟩
   obtain ⟨j, hj⟩ := (mem_output_reflected_roster L).mp ht
   let r := max j (k + 1)
@@ -108,7 +111,7 @@ theorem roster_power_witness_of_round_bound (p : P)
   apply ZFSet.ext
   intro y
   rw [ZFSet.mem_inter]
-  exact ⟨And.right, fun hy => ⟨ZFSet.subset_def.mp contained y hy, hy⟩⟩
+  exact ⟨And.right, fun hy => ⟨ZFSet.subset_def.mp contained hy, hy⟩⟩
 
 /-!
 ### 16.130  Exercise. Read failure one round at a time
@@ -159,6 +162,8 @@ theorem roster_no_power_at_iff_round_gaps (p : P)
     let M := valueDomain A (Set.range (outputReflectedRoster L))
     (¬ ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z (value A t)) ↔
     ∀ k, ∃ z ∈ M, z ⊆ value A t ∧ z ∉ valueDomain A (outputRoundRange L (k + 1)) := by
+  let M := valueDomain A (Set.range (outputReflectedRoster L))
+  change (¬ ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z (value A t)) ↔ _
   rw [roster_power_at_iff_round_bound p L ha good ht]
   constructor
   · intro noBound k
@@ -208,6 +213,7 @@ theorem forces_power_iff_roster_round_bounds (p : P)
   let T := Set.range (outputReflectedRoster L)
   have supply : UniformSupply T :=
     uniform_supply (outputReflectedRoster L) 0 (output_reflected_children p L)
+  change forcesFormula T powerF v p ↔ _
   rw [uniform_semantics supply hv powerF p]
   constructor
   · intro trueAt A gen good hp t ht

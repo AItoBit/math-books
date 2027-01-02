@@ -29,7 +29,7 @@ theorem no_power_at_greatest_input {M : Domain} {x : ZFSet.{0}}
   rintro ⟨u, hu, reading⟩
   have reflexive : containedIn M x x := fun _ _ h => h
   have hit : x ∈ u := (reading x hx).mpr reflexive
-  exact ZFSet.mem_irrefl x (ZFSet.subset_def.mp (greatest u hu) x hit)
+  exact ZFSet.mem_irrefl x (ZFSet.subset_def.mp (greatest u hu) hit)
 
 /-!
 ### 16.121  For comparable objects, the successor is the power witness
@@ -73,7 +73,7 @@ theorem subset_iff_mem_successor_of_comparable {x y : ZFSet.{0}}
     rcases comparable with e | lower | upper
     · exact Or.inl e
     · exact Or.inr lower
-    · exact (ZFSet.mem_irrefl x (ZFSet.subset_def.mp sub x upper)).elim
+    · exact (ZFSet.mem_irrefl x (ZFSet.subset_def.mp sub upper)).elim
   · rintro (rfl | lower)
     · exact ZFSet.subset_def.mpr fun _ h => h
     · exact transitive y lower
@@ -370,7 +370,7 @@ theorem ordinal_successor_domain_no_pairs {w : ZFSet.{0}}
   obtain ⟨u, hu, test⟩ := pair _ one _ one
   have hit : finiteOrd 1 ∈ u := (test _ one).mpr (Or.inl rfl)
   have earlier : finiteOrd 0 ∈ u :=
-    ZFSet.subset_def.mp (ordinal_successor_elements_transitive read u hu _ hit) _
+    ZFSet.subset_def.mp (ordinal_successor_elements_transitive read u hu _ hit)
       ((finiteOrd_order 0 1).mpr (by decide))
   have eq : finiteOrd 0 = finiteOrd 1 := ((test _ zero).mp earlier).elim id id
   exact (by decide : (0 : Nat) ≠ 1) (finiteOrd_injective eq)

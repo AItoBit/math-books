@@ -124,7 +124,7 @@ theorem relative_power_eq_iff {M N : Domain} (inc : M ⊆ N) (x : ZFSet.{0}) :
   · intro visible
     apply ZFSet.ext
     intro z
-    refine ⟨ZFSet.subset_def.mp (relative_power_mono inc x) z, ?_⟩
+    refine ⟨ZFSet.subset_def.mp (relative_power_mono inc x), ?_⟩
     intro hz
     obtain ⟨adm, sub⟩ := mem_relative_power.mp hz
     exact mem_relative_power.mpr ⟨visible z adm sub, sub⟩
@@ -168,7 +168,7 @@ theorem transitive_subset_domain_without_power (r : ZFSet.{0})
   let M : Domain := {y | y ⊆ r}
   have tr : TransitiveDomain M := by
     intro x hx y hy
-    exact transitive y (ZFSet.subset_def.mp hx y hy)
+    exact transitive y (ZFSet.subset_def.mp hx hy)
   have root : r ∈ M := by
     change r ⊆ r
     exact ZFSet.subset_def.mpr fun _ hy => hy
@@ -176,7 +176,7 @@ theorem transitive_subset_domain_without_power (r : ZFSet.{0})
   intro power
   have inside := (powers_inside_iff_relative_admitted tr).mp power r root
   have hit : r ∈ relativePower M r := mem_relative_power.mpr ⟨root, root⟩
-  exact ZFSet.mem_irrefl r (ZFSet.subset_def.mp inside r hit)
+  exact ZFSet.mem_irrefl r (ZFSet.subset_def.mp inside hit)
 
 theorem empty_subset_domain_without_power :
     ¬ PowersInside ({y | y ⊆ (∅ : ZFSet.{0})} : Domain) :=
@@ -263,7 +263,7 @@ theorem ambient_power_outside_countable_domain {M : Domain} (small : Countable M
     exact branch_subset_injective ind (congrArg Subtype.val e)
   exact branches_not_countable injective.countable
 
-variable {P : Type} [Preorder P]
+variable {P : Type}
 
 theorem value_domain_countable_range (J : Nat → NameTree P) (A : P → Prop) :
     Countable (valueDomain A (Set.range J)) := by
@@ -276,6 +276,8 @@ theorem value_domain_countable_range (J : Nat → NameTree P) (A : P → Prop) :
       exact ⟨J n, ⟨n, rfl⟩, e⟩
   rw [eq]
   exact Set.countable_range _
+
+variable [Preorder P]
 
 theorem roster_inductive_without_ambient_power [Encodable P] (p : P)
     (L : Nat → PresentedName P) {A : P → Prop} (ha : ForcingFilter A) :
@@ -321,6 +323,7 @@ theorem roster_power_witness_bounds_subsets [Encodable P] (p : P)
     ∃ k, ∀ z ∈ M, z ⊆ x → z ∈ valueDomain A (outputRoundRange L (k + 1)) := by
   let M := valueDomain A (Set.range (outputReflectedRoster L))
   have tr : TransitiveDomain M := domain_transitive (output_reflected_children p L) A
+  change (∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z x) → _
   rintro ⟨u, ⟨t, ht, same⟩, reading⟩
   obtain ⟨k, hk⟩ := (mem_output_reflected_roster L).mp ht
   have closed : ClosedNames (outputRoundRange L (k + 1)) :=
@@ -417,6 +420,9 @@ theorem no_roster_power_witness_of_round_diagonals [Encodable P] (p : P)
         valueDomain A (Set.range (outputReflectedRoster L))) :
     let M := valueDomain A (Set.range (outputReflectedRoster L))
     ¬ ∃ u ∈ M, ∀ z ∈ M, z ∈ u ↔ containedIn M z x := by
+  change ¬ ∃ u ∈ valueDomain A (Set.range (outputReflectedRoster L)),
+    ∀ z ∈ valueDomain A (Set.range (outputReflectedRoster L)),
+      z ∈ u ↔ containedIn (valueDomain A (Set.range (outputReflectedRoster L))) z x
   intro witness
   obtain ⟨k, bound⟩ := roster_power_witness_bounds_subsets p L A x witness
   let s : Nat → ZFSet.{0} := fun n => value A (outputReflectedRound L (k + 1) n).val

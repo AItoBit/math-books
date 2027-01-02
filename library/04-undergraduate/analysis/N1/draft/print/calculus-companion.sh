@@ -22,8 +22,14 @@ for figure in "$draft"/figures/*.svg; do
 done
 cat > lean-typography.tex <<'TEX'
 \usepackage{fvextra}
+\usepackage{needspace}
+\makeatletter
+\renewcommand*{\@pnumwidth}{2.2em}
+\renewcommand*{\@tocrmarg}{3.1em}
+\makeatother
 \AtBeginDocument{\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,fontsize=\small}}
 TEX
 pandoc "${args[@]}" -V geometry:margin=26mm -V mainfont='DejaVu Sans' -V monofont='DejaVu Sans Mono' \
   -H lean-typography.tex Calculus-print.md -o Calculus.tex
+sed -i '/^\\textbf{Lean 4 · N1-/i\\\Needspace{8\\baselineskip}' Calculus.tex
 tectonic Calculus.tex --keep-logs

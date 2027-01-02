@@ -42,6 +42,7 @@ jobs:
         if: ${{ !cancelled() && steps.newton.outcome == 'success' }}
         run: |
           python3 library/04-undergraduate/analysis/N1/draft/checks/newton_editions.py --check
+          sha256sum MathBooks/Studies/CalculusProofCompanion.lean
           lake build MathBooks.Studies.CalculusProofCompanion
       - name: Replay quadrature and record axiom dependencies
         id: quadrature
@@ -68,5 +69,16 @@ jobs:
           git rev-parse HEAD
           python3 tools/book_folders.py --check
       - name: Run the repository's full proof and reading-site build
+        id: integrated
         if: ${{ !cancelled() && steps.newton.outcome == 'success' && steps.quadrature.outcome == 'success' }}
         run: python3 tools/build.py
+      - name: Compare the Calculus proof listings across formats
+        if: ${{ !cancelled() && steps.integrated.outcome == 'success' }}
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+          python3 library/04-undergraduate/analysis/N1/draft/checks/companion_parity.py \
+            curriculum/04-undergraduate/N1-calculus-companion \
+            --verso .lake/build/literate-html/MathBooks/Studies/CalculusProofCompanion/index.html

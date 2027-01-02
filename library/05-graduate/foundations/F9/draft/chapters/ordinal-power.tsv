@@ -1,0 +1,40 @@
+section	kind	statement	declarations
+16.120	lemma	An admitted greatest object under inclusion has no internal power witness.	no_power_at_greatest_input
+16.120	proof	The greatest object passes its own internal subset test, so any witness would put it in itself.	no_power_at_greatest_input
+16.121	lemma	For a transitive input and a comparable object, containment is membership in the successor.	subset_iff_mem_successor_of_comparable
+16.121	proof	Exclude reverse membership by irreflexivity, and use transitivity for the forward member case.	subset_iff_mem_successor_of_comparable
+16.121	theorem	At a comparable transitive input, an internal power witness exists exactly when the successor is admitted.	internal_power_iff_admitted_successor
+16.121	proof	The successor has the right membership test on admitted objects.	internal_power_iff_admitted_successor
+16.121	proof	Transitivity admits each member of either candidate, so the two tests give equality.	internal_power_iff_admitted_successor
+16.122	definition	Read the ordinal collector at the always accepted unit label.	collectedOmega
+16.122	calculation	The collector contains exactly the finite ordinals.	mem_collected_omega
+16.122	lemma	The collector value is inductive.	collected_omega_inductive
+16.122	definition	Iterate set successor starting at the first infinite ordinal.	ordinalSuccessorStage
+16.122	lemma	Stage n contains the finite ordinals and the results of stages below n.	mem_ordinal_successor_stage
+16.122	proof	At a successor step insert the current stage and split the strict index bound.	mem_ordinal_successor_stage
+16.123	definition	Form the domain of finite ordinals and all finite successor stages over the collector.	ordinalSuccessorDomain
+16.123	lemma	The domain is transitive.	ordinal_successor_domain_transitive
+16.123	proof	Members are finite ordinals or earlier stages, and both are admitted.	ordinal_successor_domain_transitive
+16.123	lemma	Each admitted object is transitive as a set.	ordinal_successor_elements_transitive
+16.123	proof	Combine the two strict index comparisons, separating finite members from members in the tail.	ordinal_successor_elements_transitive
+16.123	lemma	Every pair of admitted objects is comparable by membership or equality.	ordinal_successor_domain_comparable
+16.123	proof	Compare finite indices and stage indices, and use that every finite ordinal belongs to each tail stage.	ordinal_successor_domain_comparable
+16.123	lemma	The domain is countable.	ordinal_successor_domain_countable
+16.123	proof	Take a union of two natural-number ranges.	ordinal_successor_domain_countable
+16.124	lemma	The domain is closed under ordinal successor.	ordinal_successor_domain_closed
+16.124	proof	Advance the index of the finite ordinal or of the tail stage.	ordinal_successor_domain_closed
+16.124	theorem	The ordinal successor domain has an internal power witness at every admitted input.	ordinal_successor_domain_powers
+16.124	proof	Apply the characterization of the successor using transitivity, comparability and closure.	ordinal_successor_domain_powers
+16.124	corollary	With the collector as starting object, the domain satisfies both Power and Infinity at every assignment.	ordinal_domain_reads_power_and_infinity
+16.124	proof	Read the two sentences using power closure and the admitted inductive starting object.	ordinal_domain_reads_power_and_infinity
+16.125	exercise	Compare the domain stopped at the collector with the unbounded successor domain at the same inductive input.	stopped_ordinal_domain_reads ordinal_domain_reads_power_and_infinity
+16.125	solution	The stopped domain is transitive and countable and contains the inductive collector.	stopped_ordinal_domain_reads
+16.125	solution	Every admitted object is a subset of the collector, so the stopped domain has no power witness there.	stopped_ordinal_domain_reads
+16.125	solution	The unbounded domain admits the successor of the collector and satisfies the power sentence.	ordinal_successor_domain_powers ordinal_domain_reads_power_and_infinity
+16.126	proposition	The ordinal successor domain fails Pairing.	ordinal_successor_domain_no_pairs
+16.126	proof	A pair of 1 with itself would contain 1 and, by object transitivity, 0, contradicting its internal membership test.	ordinal_successor_domain_no_pairs
+16.127	theorem	In every filter the combined roster admits an inductive collector input and an admitted subset missed by its successor.	combined_roster_successor_misses_subset
+16.127	proof	Use the collector child representing 1 and the guarded pair name evaluating to its singleton.	combined_roster_successor_misses_subset
+16.127	proof	The singleton of 1 is a subset of the collector but fails both equality with the collector and membership in it.	combined_roster_successor_misses_subset
+16.127	corollary	The successor of the collector fails the internal power test in the combined roster.	combined_roster_successor_misses_subset
+16.127	proof	Apply the internal subset characterization to the admitted singleton and use its absence from the successor.	combined_roster_successor_misses_subset

@@ -111,6 +111,8 @@ signal</a></li>
 window</a></li>
 <li><a href="#a-bound-for-superposed-signals" id="toc-a-bound-for-superposed-signals">35. A bound for superposed
 signals</a></li>
+<li><a href="#a-bound-for-superposed-windows" id="toc-a-bound-for-superposed-windows">36. A bound for superposed
+windows</a></li>
 </ul>
 </nav>
 <pre class="lean"><code>import Mathlib.Analysis.Fourier.FourierTransform
@@ -823,7 +825,26 @@ summand and add the two inequalities.</p>
         ‖stft f g a k + stft h g a k‖ := by rw [stft_add]
     _ ≤ ‖stft f g a k‖ + ‖stft h g a k‖ := norm_add_le _ _
     _ ≤ (∑ x, ‖f x‖ * ‖g (x-a)‖) + (∑ x, ‖h x‖ * ‖g (x-a)‖) :=
-      add_le_add (stft_norm_bound f g a k) (stft_norm_bound h g a k)
+      add_le_add (stft_norm_bound f g a k) (stft_norm_bound h g a k)</code></pre>
+<h1 id="a-bound-for-superposed-windows">36. A bound for superposed
+windows</h1>
+<p>The finite-cycle estimate is also stable when the analysis window is
+written as a sum. Applying window additivity and the triangle inequality
+gives a bound by the two individual windowed amplitude estimates.</p>
+<p>Exercise 36. Bound the coefficient of a signal against a sum of two
+windows by the sum of the corresponding pointwise amplitude bounds.</p>
+<p>Solution. Rewrite the coefficient using window additivity, apply the
+norm triangle inequality, and then use the finite-cycle estimate for
+each window.</p>
+<pre class="lean"><code>theorem stft_norm_window_add_bound {N : ℕ} [NeZero N] (f g h : Signal N) (a k : ZMod N) :
+    ‖stft f (g+h) a k‖ ≤
+      (∑ x, ‖f x‖ * ‖g (x-a)‖) + (∑ x, ‖f x‖ * ‖h (x-a)‖) := by
+  calc
+    ‖stft f (g+h) a k‖ =
+        ‖stft f g a k + stft f h a k‖ := by rw [stft_window_add]
+    _ ≤ ‖stft f g a k‖ + ‖stft f h a k‖ := norm_add_le _ _
+    _ ≤ (∑ x, ‖f x‖ * ‖g (x-a)‖) + (∑ x, ‖f x‖ * ‖h (x-a)‖) :=
+      add_le_add (stft_norm_bound f g a k) (stft_norm_bound f h a k)
 
 end N37</code></pre>
 </body>

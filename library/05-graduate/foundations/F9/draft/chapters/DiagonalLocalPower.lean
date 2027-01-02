@@ -89,7 +89,7 @@ noncomputable def diagonalExtensionRound {P : Type} [Preorder P] [Encodable P]
   | 0 => L
   | k + 1 => enlargePresentedRoster (diagonalExtensionSeeds A b (diagonalExtensionRound A b L k))
 
-def diagonalRoundNames {P : Type} [Preorder P] [Encodable P]
+noncomputable def diagonalRoundNames {P : Type} [Preorder P] [Encodable P]
     (A : P → Prop) (b : P) (L : Nat → PresentedName P) (k : Nat) :
     Set (NameTree P) :=
   Set.range fun n => (diagonalExtensionRound A b L k n).val
@@ -137,7 +137,7 @@ two natural numbers, by evaluating the name
 at each index.
 -/
 
-def diagonalExtensionNames {P : Type} [Preorder P] [Encodable P]
+noncomputable def diagonalExtensionNames {P : Type} [Preorder P] [Encodable P]
     (A : P → Prop) (b : P) (L : Nat → PresentedName P) :
     Set (NameTree P) :=
   Set.range fun i : Nat × Nat => (diagonalExtensionRound A b L i.1 i.2).val

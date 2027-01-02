@@ -24,21 +24,21 @@ import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
-import Mathlib.LinearAlgebra.Prod
-import Mathlib.Algebra.Module.LinearMap.End
-import Mathlib.Algebra.Module.Pi
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.Convert
-import Mathlib.Logic.Function.Iterate
-import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.LinearAlgebra.Prod
+import Mathlib.Algebra.Module.LinearMap.End
+import Mathlib.Algebra.Module.Pi
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Tactic.Push
+import Mathlib.Logic.Function.Iterate
+import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-!
 # Linear Systems in Lean
@@ -521,7 +521,7 @@ theorem fold_bijective (n : ℕ) : Function.Bijective (foldUpper n) := by
         max_eq_right h.le] using same i j
     apply Prod.ext
     · funext i
-      simpa only [fold_entries, ite_eq_left rfl] using same i i
+      simpa [fold_entries] using same i i
     · apply Subtype.ext
       ext i j
       have hp : p.2.val i j = -1 * p.2.val j i := p.2.property j i
@@ -1947,6 +1947,132 @@ theorem ex312_unique (a b c : ℝ) (hp : 2*a+b = 1) (hv : a+b+c = 0)
 end AItoBit.Systems.LeastSquares
 
 /-!
+## 4. Finding a chain that can actually be lifted
+
+Exercise 4.6 on page 100. Subtract the eigenvalue minus one from the
+diagonal. The three rows of the resulting operator coincide. Its image
+is the line through (1, 1, 1), and it kills every vector on that line.
+The vector (1, 1, 0) belongs to its kernel but has no predecessor.
+Starting with (0, 1, 0) instead gives the correct chain endpoint.
+Complete the basis with (0, 0, 1).
+
+The determinant calculation gives a triple root. The coordinate map and
+its inverse below certify a basis. Conjugation gives one block of size
+two and one block of size one. This also shows that the geometric
+multiplicity is two.
+-/
+
+namespace AItoBit.Systems.Analysis
+
+abbrev Coord3 := ℝ × ℝ × ℝ
+abbrev Coord2 := ℝ × ℝ
+
+noncomputable def ch4_motion (p : Coord3) : Coord3 :=
+  (-2*p.1 + p.2.1, -p.1, -p.1 + p.2.1 - p.2.2)
+
+noncomputable def ch4_basis (p : Coord3) : Coord3 :=
+  (p.1, p.1 + p.2.1, p.1 + p.2.2)
+
+noncomputable def ch4_coords (p : Coord3) : Coord3 :=
+  (p.1, p.2.1 - p.1, p.2.2 - p.1)
+
+theorem ch4_characteristic (s : ℝ) :
+    Matrix.det !![s+2, -1, 0; 1, s, 0; 1, -1, s+1] = (s+1)^3 := by
+  rw [Matrix.det_fin_three]
+  change (s+2)*s*(s+1) - (s+2)*0*(-1) - (-1)*1*(s+1) +
+    (-1)*0*1 + 0*1*(-1) - 0*s*1 = (s+1)^3
+  ring
+
+theorem ch4_only_root (s : ℝ) : (s+1)^3 = 0 ↔ s = -1 := by
+  constructor
+  · intro h
+    have hz : s + 1 = 0 := by
+      by_contra hn
+      exact pow_ne_zero 3 hn h
+    linarith
+  · rintro rfl
+    norm_num
+
+theorem ch4_basis_inverse (p : Coord3) :
+    ch4_coords (ch4_basis p) = p ∧ ch4_basis (ch4_coords p) = p := by
+  constructor <;> ext <;> simp [ch4_coords, ch4_basis] <;> ring
+
+theorem ch4_jordan (a b c : ℝ) :
+    ch4_coords (ch4_motion (ch4_basis (a,b,c))) = (-a+b, -b, -c) := by
+  ext <;> simp [ch4_coords, ch4_basis, ch4_motion] <;> ring
+
+theorem ch4_chain_obstruction :
+    ch4_motion (1,1,0) = (-1,-1,0) ∧
+    ¬ ∃ p : Coord3, ch4_motion p + p = (1,1,0) := by
+  constructor
+  · norm_num [ch4_motion]
+  · rintro ⟨⟨x,y,z⟩, h⟩
+    change (-2*x+y+x, -x+y, -x+y-z+z) = ((1 : ℝ), (1 : ℝ), (0 : ℝ)) at h
+    simp only [Prod.mk.injEq] at h
+    obtain ⟨_,h₂,h₃⟩ := h
+    linarith
+
+/-!
+## 5. Encode a recurrence and check the fitted system
+
+Exercise 5.1 on page 126. Use the output and successive derivatives
+as state coordinates for the third order equation. The first two rows
+shift the coordinates. The final row solves for the highest derivative.
+
+In discrete time, store two consecutive observations. The first output
+coordinate is read directly, with no instantaneous input term. The next
+coordinate pair matches the shifted observations exactly when the
+scalar recurrence holds. The fitted coefficients of Example 5.16 give
+a second row with two halves and input coefficient one.
+-/
+
+theorem ch5_third_order (y dy ddy dddy u : ℝ) :
+    dddy + 6*ddy + 11*dy + 6*y = 2*u ↔
+      (dy, ddy, dddy) = (dy, ddy, -6*y - 11*dy - 6*ddy + 2*u) := by
+  simp
+  constructor <;> intro h <;> linarith
+
+noncomputable def ch5_step (a b c : ℝ) (p : Coord2) (u : ℝ) : Coord2 :=
+  (p.2, -a*p.1 - b*p.2 + c*u)
+
+theorem ch5_recurrence (a b c : ℝ) (y u : ℕ → ℝ) :
+    (∀ n, y (n+2) + b*y (n+1) + a*y n = c*u n) ↔
+    (∀ n, (y (n+1), y (n+2)) = ch5_step a b c (y n, y (n+1)) (u n)) := by
+  apply forall_congr'
+  intro n
+  simp [ch5_step]
+  constructor <;> intro h <;> linarith
+
+theorem ch5_fitted (x y u : ℝ) :
+    ch5_step (-1/2) (-1/2) 1 (x,y) u = (y, x/2 + y/2 + u) := by
+  simp [ch5_step] <;> ring
+
+/-!
+## 5. Why the cruise controller leaves an offset
+
+Exercise 5.2 on page 126. In the closed loop the gap derivative fixes
+the follower speed at the lead speed. The speed error then contributes
+nothing to the engine command. A positive gap error must supply the
+force balancing drag at a positive cruising speed. Our model uses the
+gap and speed as the two states, with lead speed and desired gap as
+independent external inputs. We read both states directly, so the output
+matrix is the identity and the direct feedthrough vanishes.
+-/
+
+theorem ch5_closed_loop (d v lead goal : ℝ) :
+    (lead-v, -v/10 + ((d-goal)/2 + (lead-v))) =
+      (-v + lead, d/2 - 11*v/10 + lead - goal/2) := by
+  simp only [Prod.mk.injEq]
+  constructor <;> ring
+
+theorem ch5_equilibrium (d v lead goal : ℝ) :
+    (-v + lead = 0 ∧ d/2 - 11*v/10 + lead - goal/2 = 0) ↔
+      d = goal + lead/5 ∧ v = lead := by
+  constructor <;> rintro ⟨h,k⟩ <;> constructor <;> linarith
+
+end AItoBit.Systems.Analysis
+
+/-!
 ## Two independent causes of an output
 
 Compare Definition 6.2, Proposition 6.2 and Theorem 6.1 on printed pages 133 and 134.
@@ -2302,128 +2428,7 @@ end
 
 end AItoBit.Systems.Dynamics
 
-/-!
-## 4. Finding a chain that can actually be lifted
-
-Exercise 4.6 on page 100. Subtract the eigenvalue minus one from the
-diagonal. The three rows of the resulting operator coincide. Its image
-is the line through (1, 1, 1), and it kills every vector on that line.
-The vector (1, 1, 0) belongs to its kernel but has no predecessor.
-Starting with (0, 1, 0) instead gives the correct chain endpoint.
-Complete the basis with (0, 0, 1).
-
-The determinant calculation gives a triple root. The coordinate map and
-its inverse below certify a basis. Conjugation gives one block of size
-two and one block of size one. This also shows that the geometric
-multiplicity is two.
--/
-
 namespace AItoBit.Systems.Analysis
-
-abbrev Coord3 := ℝ × ℝ × ℝ
-abbrev Coord2 := ℝ × ℝ
-
-noncomputable def ch4_motion (p : Coord3) : Coord3 :=
-  (-2*p.1 + p.2.1, -p.1, -p.1 + p.2.1 - p.2.2)
-
-noncomputable def ch4_basis (p : Coord3) : Coord3 :=
-  (p.1, p.1 + p.2.1, p.1 + p.2.2)
-
-noncomputable def ch4_coords (p : Coord3) : Coord3 :=
-  (p.1, p.2.1 - p.1, p.2.2 - p.1)
-
-theorem ch4_characteristic (s : ℝ) :
-    Matrix.det !![s+2, -1, 0; 1, s, 0; 1, -1, s+1] = (s+1)^3 := by
-  rw [Matrix.det_fin_three]
-  change (s+2)*s*(s+1) - (s+2)*0*(-1) - (-1)*1*(s+1) +
-    (-1)*0*1 + 0*1*(-1) - 0*s*1 = (s+1)^3
-  ring
-
-theorem ch4_only_root (s : ℝ) : (s+1)^3 = 0 ↔ s = -1 := by
-  constructor
-  · intro h
-    have hz : s + 1 = 0 := by
-      by_contra hn
-      exact pow_ne_zero 3 hn h
-    linarith
-  · rintro rfl
-    norm_num
-
-theorem ch4_basis_inverse (p : Coord3) :
-    ch4_coords (ch4_basis p) = p ∧ ch4_basis (ch4_coords p) = p := by
-  constructor <;> ext <;> simp [ch4_coords, ch4_basis] <;> ring
-
-theorem ch4_jordan (a b c : ℝ) :
-    ch4_coords (ch4_motion (ch4_basis (a,b,c))) = (-a+b, -b, -c) := by
-  ext <;> simp [ch4_coords, ch4_basis, ch4_motion] <;> ring
-
-theorem ch4_chain_obstruction :
-    ch4_motion (1,1,0) = (-1,-1,0) ∧
-    ¬ ∃ p : Coord3, ch4_motion p + p = (1,1,0) := by
-  constructor
-  · norm_num [ch4_motion]
-  · rintro ⟨⟨x,y,z⟩, h⟩
-    change (-2*x+y+x, -x+y, -x+y-z+z) = ((1 : ℝ), (1 : ℝ), (0 : ℝ)) at h
-    simp only [Prod.mk.injEq] at h
-    obtain ⟨_,h₂,h₃⟩ := h
-    linarith
-
-/-!
-## 5. Encode a recurrence and check the fitted system
-
-Exercise 5.1 on page 126. Use the output and successive derivatives
-as state coordinates for the third order equation. The first two rows
-shift the coordinates. The final row solves for the highest derivative.
-
-In discrete time, store two consecutive observations. The first output
-coordinate is read directly, with no instantaneous input term. The next
-coordinate pair matches the shifted observations exactly when the
-scalar recurrence holds. The fitted coefficients of Example 5.16 give
-a second row with two halves and input coefficient one.
--/
-
-theorem ch5_third_order (y dy ddy dddy u : ℝ) :
-    dddy + 6*ddy + 11*dy + 6*y = 2*u ↔
-      (dy, ddy, dddy) = (dy, ddy, -6*y - 11*dy - 6*ddy + 2*u) := by
-  simp
-  constructor <;> intro h <;> linarith
-
-noncomputable def ch5_step (a b c : ℝ) (p : Coord2) (u : ℝ) : Coord2 :=
-  (p.2, -a*p.1 - b*p.2 + c*u)
-
-theorem ch5_recurrence (a b c : ℝ) (y u : ℕ → ℝ) :
-    (∀ n, y (n+2) + b*y (n+1) + a*y n = c*u n) ↔
-    (∀ n, (y (n+1), y (n+2)) = ch5_step a b c (y n, y (n+1)) (u n)) := by
-  apply forall_congr'
-  intro n
-  simp [ch5_step]
-  constructor <;> intro h <;> linarith
-
-theorem ch5_fitted (x y u : ℝ) :
-    ch5_step (-1/2) (-1/2) 1 (x,y) u = (y, x/2 + y/2 + u) := by
-  simp [ch5_step] <;> ring
-
-/-!
-## 5. Why the cruise controller leaves an offset
-
-Exercise 5.2 on page 126. In the closed loop the gap derivative fixes
-the follower speed at the lead speed. The speed error then contributes
-nothing to the engine command. A positive gap error must supply the
-force balancing drag at a positive cruising speed. Our model uses the
-gap and speed as the two states, with lead speed and desired gap as
-independent external inputs.
--/
-
-theorem ch5_closed_loop (d v lead goal : ℝ) :
-    (lead-v, -v/10 + ((d-goal)/2 + (lead-v))) =
-      (-v + lead, d/2 - 11*v/10 + lead - goal/2) := by
-  simp only [Prod.mk.injEq]
-  constructor <;> ring
-
-theorem ch5_equilibrium (d v lead goal : ℝ) :
-    (-v + lead = 0 ∧ d/2 - 11*v/10 + lead - goal/2 = 0) ↔
-      d = goal + lead/5 ∧ v = lead := by
-  constructor <;> rintro ⟨h,k⟩ <;> constructor <;> linarith
 
 /-!
 ## 7. A step response without overshoot
@@ -2437,6 +2442,15 @@ two differential equations and initial data for each response.
 
 The squared factor increases from zero to one. The final value equals
 the static displacement obtained by setting both derivatives to zero.
+
+Here is the calculation using the exponential from Exercise 6.15. Put e
+equal to the exponential of negative time. The line interpolating the
+exponential at the two eigenvalues has intercept twice e less its square
+and slope e less its square. Evaluate that line at the state matrix to
+obtain the action below. Subtract the static equilibrium, propagate the
+difference, then add the equilibrium back. We check the resulting formulas
+independently by differentiation. The static check also evaluates the
+negative inverse applied to the input vector.
 -/
 
 open Filter
@@ -2447,6 +2461,31 @@ noncomputable def ch7_pos (t : ℝ) : ℝ :=
 
 noncomputable def ch7_vel (t : ℝ) : ℝ :=
   (1 - Real.exp (-t)) * Real.exp (-t)
+
+noncomputable def ch7_flow (t : ℝ) (x v : ℝ) : ℝ × ℝ :=
+  let e := Real.exp (-t)
+  ((2*e-e^2)*x + (e-e^2)*v, (-2*e+2*e^2)*x + (-e+2*e^2)*v)
+
+theorem ch7_interpolation (t x v : ℝ) :
+    let e := Real.exp (-t)
+    (2*e-e^2) + (e-e^2)*(-1) = e ∧
+    (2*e-e^2) + (e-e^2)*(-2) = Real.exp (-2*t) ∧
+    ch7_flow t x v = (2*e-e^2) • (x,v) + (e-e^2) • (v,-2*x-3*v) := by
+  dsimp only
+  refine ⟨by ring, ?_, ?_⟩
+  · rw [show -2*t = -t + -t by ring, Real.exp_add]
+    ring
+  · apply Prod.ext <;> simp [ch7_flow] <;> ring
+
+theorem ch7_step_formula (t : ℝ) :
+    ((1/2,0) : ℝ × ℝ) + ch7_flow t (-1/2) 0 = (ch7_pos t, ch7_vel t) ∧
+    ((1/2,0) : ℝ × ℝ) + ch7_flow t (1/2) 0 = (1-ch7_pos t, -ch7_vel t) := by
+  constructor <;> apply Prod.ext <;> simp [ch7_flow, ch7_pos, ch7_vel] <;> ring
+
+theorem ch7_inverse (q v : ℝ) :
+    let inv := fun x y : ℝ => (-(3*x+y)/2,x)
+    inv v (-2*q-3*v) = (q,v) ∧ -inv 0 1 = ((1/2,0) : ℝ × ℝ) := by
+  norm_num [Prod.mk.injEq] <;> ring
 
 theorem ch7_decay (t : ℝ) :
     HasDerivAt (fun s : ℝ => Real.exp (-s)) (-Real.exp (-t)) t := by
@@ -2475,10 +2514,12 @@ theorem ch7_no_overshoot : MonotoneOn ch7_pos (Set.Ici 0) := by
   unfold ch7_pos
   exact mul_le_mul_of_nonneg_left (mul_le_mul h₁ h₁ h₀ (h₀.trans h₁)) (by norm_num)
 
-theorem ch7_limit : Tendsto ch7_pos atTop (𝓝 (1/2)) := by
+theorem ch7_limit : Tendsto ch7_pos atTop (nhds (1/2)) := by
   have h := (tendsto_const_nhds (x := (1 : ℝ))).sub Real.tendsto_exp_neg_atTop_nhds_zero
   have hh := (tendsto_const_nhds (x := (1 : ℝ)/2)).mul (h.mul h)
-  simpa [ch7_pos] using hh
+  change Tendsto (fun t : ℝ => (1/2) * ((1-Real.exp (-t)) * (1-Real.exp (-t))))
+    atTop (nhds (1/2))
+  simpa using hh
 
 theorem ch7_static (q v : ℝ) :
     (v = 0 ∧ -2*q - 3*v + 1 = 0) ↔ q = 1/2 ∧ v = 0 := by
@@ -2493,6 +2534,104 @@ theorem ch7_unit_start (t : ℝ) :
   rw [show -2*(1 - ch7_pos t) - 3*(-ch7_vel t) + 1 =
     -(-2*ch7_pos t - 3*ch7_vel t + 1) by ring]
   exact (ch7_velocity_derivative t).neg
+
+end AItoBit.Systems.Analysis
+
+/-!
+## A mean with one prior observation
+
+Exercise 8.2, page 215. It is easier to evolve the total than the mean.
+The mean after t arrivals has weight t plus one because we counted the prior
+once. The next arrival adds one unit of weight. With the new datum set to
+zero, every transition is a ratio of successive weights. Across a whole
+interval the intermediate weights cancel.
+
+The innovation form uses the difference between the new datum and the old
+estimate. The gain sequence is a tail of the harmonic sequence. Its partial
+sums grow without bound, whereas its squares have a finite sum. We prove
+the two assertions separately.
+-/
+
+namespace AItoBit.Systems.Estimation
+open Filter Finset
+noncomputable section
+
+def stepSize (t : ℕ) : ℝ := 1 / ((t : ℝ) + 2)
+
+def updateMean (t : ℕ) (x u : ℝ) : ℝ := (((t : ℝ) + 1) * x + u) / (t + 2)
+
+def running (prior : ℝ) (u : ℕ → ℝ) : ℕ → ℝ
+  | 0 => prior
+  | t + 1 => updateMean t (running prior u t) (u t)
+
+theorem mean_coefficients (t : ℕ) (x u : ℝ) :
+    updateMean t x u = ((t : ℝ) + 1) / (t + 2) * x + stepSize t * u ∧
+    updateMean t x u = x + stepSize t * (u - x) := by
+  unfold updateMean stepSize
+  constructor <;> field_simp <;> ring
+
+def transition (s : ℕ) : ℕ → ℝ
+  | 0 => 1
+  | t + 1 => if s ≤ t then updateMean t (transition s t) 0 else 1
+
+theorem mean_transition (s t : ℕ) (h : s ≤ t) :
+    transition s t = ((s : ℝ) + 1) / (t + 1) := by
+  induction t, h using Nat.le_induction with
+  | base =>
+    have e : transition s s = 1 := by
+      cases s with
+      | zero => rfl
+      | succ k => simp [transition]
+    rw [e, div_self (by positivity)]
+  | succ t ht ih =>
+    rw [transition, ite_eq_left ht, ih]
+    unfold updateMean
+    push_cast
+    field_simp
+    <;> ring
+
+theorem running_total (prior : ℝ) (u : ℕ → ℝ) (t : ℕ) :
+    running prior u t = (prior + ∑ k ∈ range t, u k) / ((t : ℝ) + 1) := by
+  induction t with
+  | zero => simp [running]
+  | succ t ih =>
+    rw [running, ih, sum_range_succ]
+    unfold updateMean
+    push_cast
+    field_simp
+    <;> ring
+
+theorem infinite_travel :
+    Filter.Tendsto (fun n => ∑ i ∈ range n, stepSize i) Filter.atTop Filter.atTop := by
+  rw [← not_summable_iff_tendsto_nat_atTop_of_nonneg
+    (show ∀ i, 0 ≤ stepSize i from fun i => by unfold stepSize; positivity)]
+  have h := mt (summable_nat_add_iff (f := fun i : ℕ => 1 / (i : ℝ)) 2).mp
+    Real.not_summable_one_div_natCast
+  change ¬ Summable (fun n : ℕ => 1 / ((n : ℝ) + 2))
+  simpa only [Nat.cast_add, Nat.cast_ofNat] using h
+
+theorem finite_square_cost : Summable (fun i => (stepSize i)^2) := by
+  have h := (summable_nat_add_iff (f := fun i : ℕ => 1 / (i : ℝ)^2) 2).mpr
+    (Real.summable_one_div_nat_pow.mpr (by decide : 1 < (2 : ℕ)))
+  simpa only [stepSize, Nat.cast_add, Nat.cast_ofNat, div_pow, one_pow] using h
+
+/-!
+Three readings of one pull a prior of three down to one and a half. In the
+continuous model of Example 8.10 a constant unit signal has accumulated
+area three at the same time. The numerator and the total weight agree.
+-/
+
+theorem prior_example : running 3 (fun _ => 1) 3 = 3/2 ∧
+    running 3 (fun _ => 1) 3 = (3+3)/(1+3) := by
+  norm_num [running, updateMean]
+
+end
+end AItoBit.Systems.Estimation
+
+namespace AItoBit.Systems.Analysis
+
+open Filter
+open scoped Topology
 
 /-!
 ## 9. Find the equilibria before choosing an energy
@@ -2591,7 +2730,7 @@ mixed equation fixes p. Substitution checks all three equations
 without approximating either gain.
 
 For gains two and three this is precisely the strict certificate in the
-previous section. The speed profile two plus cosine stays above one,
+previous section. The speed profile two plus cosine is at least one,
 so the energy derivative is bounded above by minus the squared norm.
 Using the eigenvalue bounds from Example 11.5 in Theorem 11.5 gives
 overshoot factor (3 + sqrt(5)) / 2 and rate 2 / (3 + sqrt(5)). The distance
@@ -2604,7 +2743,7 @@ theorem ch11_robot (k d : ℝ) (hk : 0 < k) (hd : 0 < d) :
     let q := 1/(2*k)
     let r := (1+k)/(2*k*d)
     let p := d*q + k*r
-    -2*k*q = -1 ∧ p - d*q - k*r = 0 ∧ 2*q - 2*d*r = -1 := by
+    (-2*k*q = -1 ∧ p - d*q - k*r = 0 ∧ 2*q - 2*d*r = -1) := by
   have hk' := ne_of_gt hk
   have hd' := ne_of_gt hd
   dsimp
@@ -3251,7 +3390,8 @@ theorem ch17_counterexample (s : ℝ) :
 Exercise 18.7 on printed page 481 uses the sampled cart of Example 18.7
 on page 479. The error is the estimate minus the state. If the new
 measurement is already available, first predict and then subtract the
-predicted position error from both components. The remaining velocity
+predicted position error from both components. The current observer gain
+therefore has both entries equal to one. The remaining velocity
 error is the negative of the previous position error. One more update
 removes it.
 
@@ -3590,11 +3730,11 @@ theorem unit_interval (x₀ : ℝ) :
 open Filter Topology
 
 theorem long_horizon :
-    Tendsto (fun T => horizonValue T 0) atTop (𝓝 3) := by
-  have h : Tendsto (fun T : ℝ => Real.exp (-(4*T))) atTop (𝓝 0) :=
+    Tendsto (fun T => horizonValue T 0) atTop (nhds 3) := by
+  have h : Tendsto (fun T : ℝ => Real.exp (-(4*T))) atTop (nhds 0) :=
     Real.tendsto_exp_neg_atTop_nhds_zero.comp
       (tendsto_id.const_mul_atTop (by norm_num : (0 : ℝ) < 4))
-  have g : Tendsto (fun z : ℝ => 3*(1-z)/(1+3*z)) (𝓝 0) (𝓝 3) := by
+  have g : Tendsto (fun z : ℝ => 3*(1-z)/(1+3*z)) (nhds 0) (nhds 3) := by
     have hc : ContinuousAt (fun z : ℝ => 3*(1-z)/(1+3*z)) 0 := by
       fun_prop (disch := norm_num)
     simpa using hc.tendsto
@@ -3650,93 +3790,8 @@ theorem difference_variance :
 end
 end AItoBit.Systems.Moments
 
-/-!
-## A mean with one prior observation
-
-Exercise 8.2, page 215. It is easier to evolve the total than the mean.
-The mean after t arrivals has weight t plus one because we counted the prior
-once. The next arrival adds one unit of weight. With the new datum set to
-zero, every transition is a ratio of successive weights. Across a whole
-interval the intermediate weights cancel.
-
-The innovation form uses the difference between the new datum and the old
-estimate. The gain sequence is a tail of the harmonic sequence. Its partial
-sums grow without bound, whereas its squares have a finite sum. We prove
-the two assertions separately.
--/
-
 namespace AItoBit.Systems.Estimation
-open Filter Finset
 noncomputable section
-
-def stepSize (t : ℕ) : ℝ := 1 / ((t : ℝ) + 2)
-
-def updateMean (t : ℕ) (x u : ℝ) : ℝ := (((t : ℝ) + 1) * x + u) / (t + 2)
-
-def running (prior : ℝ) (u : ℕ → ℝ) : ℕ → ℝ
-  | 0 => prior
-  | t + 1 => updateMean t (running prior u t) (u t)
-
-theorem mean_coefficients (t : ℕ) (x u : ℝ) :
-    updateMean t x u = ((t : ℝ) + 1) / (t + 2) * x + stepSize t * u ∧
-    updateMean t x u = x + stepSize t * (u - x) := by
-  unfold updateMean stepSize
-  constructor <;> field_simp <;> ring
-
-def transition (s : ℕ) : ℕ → ℝ
-  | 0 => 1
-  | t + 1 => if s ≤ t then updateMean t (transition s t) 0 else 1
-
-theorem mean_transition (s t : ℕ) (h : s ≤ t) :
-    transition s t = ((s : ℝ) + 1) / (t + 1) := by
-  induction t, h using Nat.le_induction with
-  | base =>
-    have e : transition s s = 1 := by
-      cases s with
-      | zero => rfl
-      | succ k => simp [transition]
-    rw [e, div_self (by positivity)]
-  | succ t ht ih =>
-    rw [transition, ite_eq_left ht, ih]
-    unfold updateMean
-    push_cast
-    field_simp
-    <;> ring
-
-theorem running_total (prior : ℝ) (u : ℕ → ℝ) (t : ℕ) :
-    running prior u t = (prior + ∑ k ∈ range t, u k) / ((t : ℝ) + 1) := by
-  induction t with
-  | zero => simp [running]
-  | succ t ih =>
-    rw [running, ih, sum_range_succ]
-    unfold updateMean
-    push_cast
-    field_simp
-    <;> ring
-
-theorem infinite_travel :
-    Filter.Tendsto (fun n => ∑ i ∈ range n, stepSize i) Filter.atTop Filter.atTop := by
-  rw [← not_summable_iff_tendsto_nat_atTop_of_nonneg
-    (show ∀ i, 0 ≤ stepSize i from fun i => by unfold stepSize; positivity)]
-  have h := mt (summable_nat_add_iff (f := fun i : ℕ => 1 / (i : ℝ)) 2).mp
-    Real.not_summable_one_div_natCast
-  change ¬ Summable (fun n : ℕ => 1 / ((n : ℝ) + 2))
-  simpa only [Nat.cast_add, Nat.cast_ofNat] using h
-
-theorem finite_square_cost : Summable (fun i => (stepSize i)^2) := by
-  have h := (summable_nat_add_iff (f := fun i : ℕ => 1 / (i : ℝ)^2) 2).mpr
-    (Real.summable_one_div_nat_pow.mpr (by decide : 1 < (2 : ℕ)))
-  simpa only [stepSize, Nat.cast_add, Nat.cast_ofNat, div_pow, one_pow] using h
-
-/-!
-Three readings of one pull a prior of three down to one and a half. In the
-continuous model of Example 8.10 a constant unit signal has accumulated
-area three at the same time. The numerator and the total weight agree.
--/
-
-theorem prior_example : running 3 (fun _ => 1) 3 = 3/2 ∧
-    running 3 (fun _ => 1) 3 = (3+3)/(1+3) := by
-  norm_num [running, updateMean]
 
 /-!
 ## A scalar sensor and the cost of a wrong gain

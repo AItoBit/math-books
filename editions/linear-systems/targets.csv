@@ -365,7 +365,7 @@ pdf,kind,number,status,declarations
 175,Exercise,6.12,pending,
 175,Exercise,6.13,pending,
 175,Exercise,6.14,pending,
-175,Exercise,6.15,pending,
+175,Exercise,6.15,partial,ch7_interpolation
 175,Exercise,6.16,pending,
 175,Exercise,6.17,pending,
 178,Theorem,7.1,pending,
@@ -417,7 +417,7 @@ pdf,kind,number,status,declarations
 202,Exercise,7.4,pending,
 202,Exercise,7.5,pending,
 202,Exercise,7.6,pending,
-202,Exercise,7.7,solution,ch7_decay ch7_position_derivative ch7_velocity_derivative ch7_initial ch7_no_overshoot ch7_limit ch7_static ch7_unit_start
+202,Exercise,7.7,solution,ch7_interpolation ch7_step_formula ch7_inverse ch7_decay ch7_position_derivative ch7_velocity_derivative ch7_initial ch7_no_overshoot ch7_limit ch7_static ch7_unit_start
 202,Exercise,7.8,pending,
 202,Exercise,7.9,pending,
 203,Exercise,7.10,pending,

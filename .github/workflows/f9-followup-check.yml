@@ -1,14 +1,11 @@
-name: Audit the Forcing definability and diagonal blocks
+name: Review the Forcing inductive power editions
 
 on:
   push:
     branches: [books/f9-forcing]
     paths:
       - '.github/workflows/f9-followup-check.yml'
-      - 'library/05-graduate/foundations/F9/draft/chapters/InfiniteRelativePower.lean'
-      - 'library/05-graduate/foundations/F9/draft/chapters/OrdinalPower.lean'
-      - 'library/05-graduate/foundations/F9/draft/chapters/DefinableRelativePower.lean'
-      - 'library/05-graduate/foundations/F9/draft/chapters/DiagonalLocalPower.lean'
+      - 'library/05-graduate/foundations/F9/draft/chapters/preview_inductive_power.py'
 
 permissions:
   actions: read
@@ -19,103 +16,236 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  inductive-audit:
+  checkpoint:
     runs-on: ubuntu-latest
     steps:
-      - name: Confirm the preceding Forcing edition review
+      - name: Confirm the preceding integrated site verification
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/164930894841" --jq .conclusion)
-          test "$conclusion" = success
+          for run in 53261992063 53268167350; do
+            conclusion=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)
+            echo "Preceding run $run: $conclusion"
+            test "$conclusion" = success
+          done
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Confirm the exact previously audited manuscript and proof sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo '3dc782600602af8d906881ce0c0d6326057bf8c8b2358d37d71f66bf7b802ab0  MathBooks/Forcing.lean' | sha256sum --check
+          manifest="$RUNNER_TEMP/forcing-audit-tree.json"
+          gh api "repos/$GITHUB_REPOSITORY/git/trees/dbe5788d018c6eef9de377d0d5b6ed8dea6da711?recursive=1" > "$manifest"
+          base=library/05-graduate/foundations/F9/draft/chapters
+          for name in InfiniteRelativePower.lean OrdinalPower.lean BoundedRelativePower.lean ApproximatingRelativePower.lean infinite-relative-power.tsv ordinal-power.tsv bounded-relative-power.tsv approximating-relative-power.tsv; do
+            path="$base/$name"
+            expected=$(jq -er --arg path "$path" '.tree[] | select(.path == $path) | .sha' "$manifest")
+            test "$(git hash-object "$path")" = "$expected"
+          done
       - uses: leanprover/lean-action@v1
         with:
           build: false
           test: false
-      - name: Download the validated finite-input edition
+      - name: Build Forcing with the repository toolchain
+        run: |
+          lean --version
+          lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic Mathlib.Data.Set.Finite.Lemmas Mathlib.Data.Set.Countable
+          lake build MathBooks.Forcing
+      - name: Install pinned tools for the review editions
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --retry 2 -fLSs 'https://github.com/jgm/pandoc/releases/download/3.8.3/pandoc-3.8.3-linux-amd64.tar.gz' -o pandoc.tar.gz
+          echo 'c224fab89f827d3623380ecb7c1078c163c769c849a14ac27e8d3bfbb914c9b4  pandoc.tar.gz' | sha256sum --check
+          tar -xzf pandoc.tar.gz
+          echo "$RUNNER_TEMP/pandoc-3.8.3/bin" >> "$GITHUB_PATH"
+          curl --retry 2 -fLSs 'https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz' -o tectonic.tar.gz
+          echo '8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7  tectonic.tar.gz' | sha256sum --check
+          mkdir -p f9-tools
+          tar -xzf tectonic.tar.gz -C f9-tools
+          echo "$RUNNER_TEMP/f9-tools" >> "$GITHUB_PATH"
+          curl --retry 2 -fLSs 'https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip' -o epubcheck.zip
+          echo '33350c61038e71dfb3d45a76aed04bf5481e6d5500cb780f6e98db8bbd15a28c  epubcheck.zip' | sha256sum --check
+          unzip -q epubcheck.zip
+          python3 -m venv "$RUNNER_TEMP/f9-python"
+          "$RUNNER_TEMP/f9-python/bin/pip" install 'pypdf==6.5.0' 'PyMuPDF==1.26.7'
+      - name: Compile the combined module and render the review editions
+        run: |
+          D=library/05-graduate/foundations/F9/draft
+          PYTHON="$RUNNER_TEMP/f9-python/bin/python"
+          "$PYTHON" "$D/chapters/preview_inductive_power.py"
+          "$PYTHON" "$D/print/build.py"
+          "$PYTHON" "$D/print/build.py" --check
+          "$PYTHON" -c 'import json; a = json.load(open("curriculum/05-graduate/F9-forcing/audit.json")); assert a["pages"] == a["target"], (a["pages"], a["target"])'
+          java -jar "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" --failonwarnings curriculum/05-graduate/F9-forcing/Forcing.epub
+      - name: Store the review editions
+        uses: actions/upload-artifact@v4
+        with:
+          name: forcing-review-editions
+          path: |
+            MathBooks/Forcing.lean
+            curriculum/05-graduate/F9-forcing/Forcing.pdf
+            curriculum/05-graduate/F9-forcing/Forcing.tex
+            curriculum/05-graduate/F9-forcing/Forcing.epub
+            curriculum/05-graduate/F9-forcing/index.html
+            curriculum/05-graduate/F9-forcing/audit.json
+            library/05-graduate/foundations/F9/draft/obligations.tsv
+            library/05-graduate/foundations/F9/draft/proofs/Audit.lean
+            library/05-graduate/foundations/F9/draft/print/build.py
+          if-no-files-found: error
+      - name: Generate the native Verso review site
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          config = Path("literate.toml")
+          original = config.read_text(encoding="utf-8")
+          start = original.split("[order_children]", 1)[0].rstrip()
+          config.write_text(
+              start + '\n\n[order_children]\n"MathBooks" = ["MathBooks.Forcing"]\n'
+              + '\n[modules."MathBooks.Forcing"]\ntitle = "Forcing"\n',
+              encoding="utf-8",
+          )
+          Path("MathBooks.lean").write_text(
+              "import MathBooks.Forcing\n\n/-!\n# Forcing review edition\n-/\n",
+              encoding="utf-8",
+          )
+          PY
+          lake build :literateHtml
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "tools")
+          from graduate import verify_listings
+          edition = Path("curriculum/05-graduate/F9-forcing")
+          html = Path(".lake/build/literate-html/MathBooks/Forcing/index.html")
+          source = Path("MathBooks/Forcing.lean")
+          verify_listings(source.read_text(encoding="utf-8"),
+                          html.read_text(encoding="utf-8"), edition, "Forcing")
+          print("The native Verso listings match the compiled source, reader and EPUB.")
+          PY
+      - name: Store the native Verso review site
+        uses: actions/upload-artifact@v4
+        with:
+          name: forcing-verso-review
+          path: .lake/build/literate-html/
+          if-no-files-found: error
+  review-files:
+    needs: checkpoint
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Download the immutable review artifact
         uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}
-          run-id: 53254702671
+          run-id: ${{ github.run_id }}
           name: forcing-review-editions
-          path: .f9-checked-edition
-      - name: Verify the reviewed source
+          path: review
+      - name: Verify the artifact and render changed pages
         run: |
-          echo '3dc782600602af8d906881ce0c0d6326057bf8c8b2358d37d71f66bf7b802ab0  .f9-checked-edition/MathBooks/Forcing.lean' | sha256sum --check
-          cp .f9-checked-edition/MathBooks/Forcing.lean MathBooks/Forcing.lean
-      - name: Load the pinned imports and build the canonical module
-        run: |
-          lean --version
-          lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic Mathlib.Data.Set.Countable Mathlib.Data.Set.Finite.Lemmas
-          lake build MathBooks.Forcing
-      - name: Compile the continuation and audit each declaration
+          python3 -m venv "$RUNNER_TEMP/forcing-visual"
+          "$RUNNER_TEMP/forcing-visual/bin/pip" install 'PyMuPDF==1.26.7' 'Pillow==11.3.0'
+          "$RUNNER_TEMP/forcing-visual/bin/python" - <<'PY'
+          import ast
+          import hashlib
+          import json
+          from pathlib import Path
+          import pymupdf
+          from PIL import Image, ImageDraw
+
+          root = Path("review")
+          paths = ["MathBooks/Forcing.lean","curriculum/05-graduate/F9-forcing/Forcing.pdf","curriculum/05-graduate/F9-forcing/Forcing.tex","curriculum/05-graduate/F9-forcing/Forcing.epub","curriculum/05-graduate/F9-forcing/index.html","curriculum/05-graduate/F9-forcing/audit.json","library/05-graduate/foundations/F9/draft/obligations.tsv","library/05-graduate/foundations/F9/draft/proofs/Audit.lean","library/05-graduate/foundations/F9/draft/print/build.py"]
+          actual = {f.relative_to(root).as_posix() for f in root.rglob("*") if f.is_file()}
+          if actual != set(paths):
+              raise SystemExit(f"Unexpected archive inventory: {actual ^ set(paths)}")
+
+          book = root / "curriculum/05-graduate/F9-forcing"
+          audit = json.loads((book / "audit.json").read_text())
+          if (audit["code"], audit["pages"], audit["target"]) != ("F9", 510, 510):
+              raise SystemExit("Unexpected book or page count")
+          totals = {599: (10, 1433, "16.119"), 611: (26, 1485, "16.131"), 615: (32, 1499, "16.135")}
+          recovered, obligations, final = totals[len(audit["sections"])]
+          if len(audit["obligations"]) != obligations or audit["sections"][-1]["number"] != final:
+              raise SystemExit("Unexpected coverage for the prepared continuation")
+          for name, digest in audit["sha256"].items():
+              f = root / "MathBooks" / name if name == "Forcing.lean" else book / name
+              if hashlib.sha256(f.read_bytes()).hexdigest() != digest:
+                  raise SystemExit(f"Audit digest mismatch: {name}")
+
+          generator = root / "library/05-graduate/foundations/F9/draft/print/build.py"
+          print_source = generator.read_text()
+          spreads = ast.literal_eval(print_source.split("SPREADS = ", 1)[1].split("\nextra = ", 1)[0].strip())
+          starts = {a for a, _, _ in spreads[121:]}
+          pairs = ast.literal_eval(next(l.split(" = ", 1)[1] for l in print_source.splitlines()
+                                        if l.startswith("PAIRS = ")))
+          shared = {a for a, _ in pairs[1:]}
+          if len(starts) + len(shared) != recovered:
+              raise SystemExit("Incorrect layout change count")
+          new = {f"16.{i}" for i in range(111, int(final.split(".")[1]) + 1)}
+          with pymupdf.open(book / "Forcing.pdf") as pdf:
+              if len(pdf) != 510:
+                  raise SystemExit("Rendered PDF has the wrong number of pages")
+              size = (pdf[0].rect.width, pdf[0].rect.height)
+              print(f"Reviewed print stock: {size[0]:.1f} by {size[1]:.1f} pt")
+              if any(abs(page.rect.width - size[0]) > 0.1 or abs(page.rect.height - size[1]) > 0.1 for page in pdf):
+                  raise SystemExit("Mixed page sizes in the Forcing print edition")
+              plans = [row for row in audit["sections"] if row["number"] in starts | shared | new]
+              if {row["number"] for row in plans} != starts | shared | new:
+                  raise SystemExit("Incomplete layout review inventory")
+              pages = sorted({12, 13, 507, 508, 509} | {n for row in plans for n in
+                              ([row["page"], row["page"] + 1] if row["number"] in starts
+                               else [row["page"], row["listing_page"]])})
+              for row in plans:
+                  if row["number"] in new:
+                      listing = pdf[row["listing_page"]-1]
+                      words = listing.get_text("words", clip=pymupdf.INFINITE_RECT())
+                      if not words or max(word[2] for word in words) > listing.rect.width - 39:
+                          raise SystemExit(f"Text exceeds the print margin for Section {row['number']}")
+              for i in range(0, len(pages), 4):
+                  gallery = Image.new("RGB", (1100, 1570), "#edf0f3")
+                  captions = ImageDraw.Draw(gallery)
+                  for j, page in enumerate(pages[i:i+4]):
+                      px = pdf[page-1].get_pixmap(matrix=pymupdf.Matrix(0.9, 0.9), alpha=False)
+                      img = Image.frombytes("RGB", (px.width, px.height), px.samples)
+                      img.thumbnail((528, 742))
+                      x, y = 12 + j % 2 * 550, 12 + j // 2 * 785
+                      captions.text((x, y), f"Forcing / Page {page}", fill="#122636")
+                      gallery.paste(img, (x, y + 20))
+                  out = Path(f"forcing-review-{i//4+1}.png")
+                  gallery.save(out, optimize=True)
+                  print(f"{out.name}: {pages[i:i+4]}")
+          PY
+      - name: Stage allowlisted review files as Git objects
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import csv
-          import re
-          import subprocess
-          import tempfile
+          import base64
+          import hashlib
+          import json
+          import os
           from pathlib import Path
+          from urllib.request import Request, urlopen
 
-          directory = Path("library/05-graduate/foundations/F9/draft/chapters")
-          blocks = [
-              ("InfiniteRelativePower", "infinite-relative-power", 21, 37),
-              ("OrdinalPower", "ordinal-power", 19, 39),
-              ("BoundedRelativePower", "bounded-relative-power", 5, 13),
-              ("ApproximatingRelativePower", "approximating-relative-power", 6, 14),
-              ("DefinableRelativePower", "definable-relative-power", 5, 11),
-              ("DiagonalLocalPower", "diagonal-local-power", 14, 22),
-          ]
-          sources, names, imports, ledgers = [], [], [], []
-          for module, ledger, declarations, obligations in blocks:
-              path = directory / (module + ".lean")
-              source = path.read_text(encoding="utf-8")
-              found = re.findall(r"^(?:noncomputable )?(?:abbrev|def|inductive|theorem) (\w+)", source, re.M)
-              if re.search(r"\b(sorry|sorryAx|admit|axiom|native_decide)\b", source):
-                  raise SystemExit(f"Unfinished or unauthorized proof in {path}")
-              with (directory / (ledger + ".tsv")).open(encoding="utf-8") as file:
-                  rows = list(csv.DictReader(file, delimiter="\t"))
-              recorded = {name for row in rows for name in row["declarations"].split()}
-              if len(rows) != obligations or len(found) != declarations or set(found) != recorded:
-                  raise SystemExit(f"The declarations differ from the ledger for {path}")
-              names.extend(found)
-              imports.extend(re.findall(r"^import \S+$", source, re.M))
-              sources.append(re.sub(r"^import \S+\n", "", source, flags=re.M))
-              ledgers.extend(rows)
-              print(f"{module}: {declarations} source declarations for {obligations} obligations.")
-          if len(set(names)) != len(names):
-              raise SystemExit("Duplicate declaration names across continuations")
-          source = "\n".join(dict.fromkeys(imports)) + "\n" + "\n".join(sources)
-          recorded = set(names)
-          rows = ledgers
-
-          prefix = "MathBooks.Forcing."
-          queries = "".join(f"#print axioms {prefix}{name}\n" for name in names)
-          with tempfile.TemporaryDirectory() as work:
-              driver = Path(work) / "ForcingPowerContinuation.lean"
-              driver.write_text(source + "\n" + queries, encoding="utf-8")
-              run = subprocess.run(["lake", "env", "lean", str(driver)],
-                                   text=True, stdout=subprocess.PIPE)
-              print(run.stdout, end="", flush=True)
-              run.check_returncode()
-
-          audited = set()
-          reports = re.sub(r"\[[^\[\]]*\]", lambda m: " ".join(m[0].split()), run.stdout)
-          for line in reports.splitlines():
-              match = re.fullmatch(
-                  rf"'{re.escape(prefix)}(\w+)' (?:does not depend on any axioms|"
-                  r"depends on axioms: \[(.*?)\])", line
-              )
-              if not match:
-                  raise SystemExit(f"Unexpected Lean output: {line}")
-              used = (match[2] or "").split(", ") if match[2] else []
-              if set(used) - {"propext", "Classical.choice", "Quot.sound"}:
-                  raise SystemExit(f"Unexpected dependencies: {line}")
-              audited.add(match[1])
-          if audited != recorded:
-              raise SystemExit("The axiom audit is incomplete")
-          print(f"Compiled and audited {len(audited)} declarations for {len(rows)} obligations.")
+          expected = ["MathBooks/Forcing.lean","curriculum/05-graduate/F9-forcing/Forcing.pdf","curriculum/05-graduate/F9-forcing/Forcing.tex","curriculum/05-graduate/F9-forcing/Forcing.epub","curriculum/05-graduate/F9-forcing/index.html","curriculum/05-graduate/F9-forcing/audit.json","library/05-graduate/foundations/F9/draft/obligations.tsv","library/05-graduate/foundations/F9/draft/proofs/Audit.lean","library/05-graduate/foundations/F9/draft/print/build.py"]
+          expected += [f.name for f in sorted(Path(".").glob("forcing-review-*.png"))]
+          endpoint = os.environ["GITHUB_API_URL"] + "/repos/AItoBit/math-books/git/blobs"
+          for name in expected:
+              path = Path(name) if name.startswith("forcing-review-") else Path("review") / name
+              data = path.read_bytes()
+              git_object = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+              body = json.dumps({"encoding": "base64", "content": base64.b64encode(data).decode()})
+              headers = {"Accept": "application/vnd.github+json",
+                         "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                         "Content-Type": "application/json",
+                         "X-GitHub-Api-Version": "2022-11-28"}
+              with urlopen(Request(endpoint, body.encode(), headers, method="POST"), timeout=30) as response:
+                  blob = json.load(response)["sha"]
+              if blob != git_object:
+                  raise SystemExit(f"Git object differs: {name}")
+              print("F9_BLOB " + json.dumps({"path": name, "blob": blob, "sha256": hashlib.sha256(data).hexdigest(),
+                                            "bytes": len(data)}), flush=True)
           PY

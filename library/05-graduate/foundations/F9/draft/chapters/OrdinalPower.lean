@@ -319,7 +319,7 @@ successor of ω, which provides the witness there.
 theorem stopped_ordinal_domain_reads (a : Nat → ZFSet.{0}) :
     let M : Domain := insert collectedOmega finitePart
     Countable M ∧ TransitiveDomain M ∧ evaluateFormula M infinityF a ∧
-      ¬ evaluateFormula M powerF a := by
+      (¬ evaluateFormula M powerF a) ∧ PowersInside (ordinalSuccessorDomain collectedOmega) := by
   let M : Domain := insert collectedOmega finitePart
   have included : M ⊆ ordinalSuccessorDomain collectedOmega := by
     intro x hx
@@ -340,7 +340,8 @@ theorem stopped_ordinal_domain_reads (a : Nat → ZFSet.{0}) :
     · exact ZFSet.subset_def.mpr fun _ h => h
     · exact ZFSet.subset_def.mpr fun z hz =>
         (mem_collected_omega z).mpr (finitePart_transitive x finite z hz)
-  refine ⟨small, tr, (infinity_iff tr a).mpr ⟨collectedOmega, omega, collected_omega_inductive⟩, ?_⟩
+  refine ⟨small, tr, (infinity_iff tr a).mpr ⟨collectedOmega, omega, collected_omega_inductive⟩,
+    ?_, ordinal_successor_domain_powers mem_collected_omega⟩
   intro eval
   exact no_power_at_greatest_input omega greatest ((power_read M a).mp eval collectedOmega omega)
 

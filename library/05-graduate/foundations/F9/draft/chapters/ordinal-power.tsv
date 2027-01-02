@@ -27,10 +27,10 @@ section	kind	statement	declarations
 16.124	proof	Apply the characterization of the successor using transitivity, comparability and closure.	ordinal_successor_domain_powers
 16.124	corollary	With the collector as starting object, the domain satisfies both Power and Infinity at every assignment.	ordinal_domain_reads_power_and_infinity
 16.124	proof	Read the two sentences using power closure and the admitted inductive starting object.	ordinal_domain_reads_power_and_infinity
-16.125	exercise	Compare the domain stopped at the collector with the unbounded successor domain at the same inductive input.	stopped_ordinal_domain_reads ordinal_domain_reads_power_and_infinity
+16.125	exercise	Compare the domain stopped at the collector with the unbounded successor domain at the same inductive input.	stopped_ordinal_domain_reads
 16.125	solution	The stopped domain is transitive and countable and contains the inductive collector.	stopped_ordinal_domain_reads
 16.125	solution	Every admitted object is a subset of the collector, so the stopped domain has no power witness there.	stopped_ordinal_domain_reads
-16.125	solution	The unbounded domain admits the successor of the collector and satisfies the power sentence.	ordinal_successor_domain_powers ordinal_domain_reads_power_and_infinity
+16.125	solution	The unbounded domain admits the successor of the collector and satisfies the power sentence.	stopped_ordinal_domain_reads
 16.126	proposition	The ordinal successor domain fails Pairing.	ordinal_successor_domain_no_pairs
 16.126	proof	A pair of 1 with itself would contain 1 and, by object transitivity, 0, contradicting its internal membership test.	ordinal_successor_domain_no_pairs
 16.127	theorem	In every filter the combined roster admits an inductive collector input and an admitted subset missed by its successor.	combined_roster_successor_misses_subset

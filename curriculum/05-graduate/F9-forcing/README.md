@@ -27,9 +27,11 @@ Sections 16.167–16.175 build a witness hull, recover a countable transitive re
 
 Sections 16.184–16.187 exhibit a roster that forces the displayed theory but fails literal pair and power closure, and give a sound assumption calculus in which a consistent theory has no ambient reading. The examples specify exactly which reverse implications are unavailable.
 
+Sections 16.188–16.201 construct one roster with literal Power and Cut closure. Each entry has a prescribed value, and a request is placed at an index reserved for that value. The resulting exact value domain supplies a Separation witness. Comparing its membership test with forcing at every natural-number condition turns every requested cut into a literal trim.
+
 The [searchable mathematical index](index.html#results) connects each inventoried claim to its argument, declaration names and axiom dependencies. Choose Exercise to find complete worked problems.
 
-Pages 506–509 give the reading guides, subject index and directory of all 192 worked solutions. Page 510 collects notation and sources.
+Pages 506–509 give the reading guides, subject index and directory of all 195 worked solutions. Page 510 collects notation and sources.
 
 The [authoring directory](../../../library/05-graduate/foundations/F9/draft/) gives build instructions. The bounded interpretation in Chapter 5 and the calculations in Chapters 6–10 take place in the external universe. The fixed-condition criteria require a closed collection of names with enough generic filters. Section 9.14 uses formula-specific preparation. The simultaneous construction in Section 9.37 assumes an externally indexed closed family with a default index and encodings of both index and condition types. Section 16.27 leaves the construction of a family satisfying all the closure conditions open. No unrestricted preservation or consistency theorem for ZFC is claimed. Deployment follows integration into the main branch.
 

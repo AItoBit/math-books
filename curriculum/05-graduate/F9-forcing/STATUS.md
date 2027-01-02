@@ -2,7 +2,7 @@
 
 ## Baseline and scope
 
-The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.187. The transfer in Section 16.27 is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
+The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.201. The transfer in Section 16.27 is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
 
 ## Original allocation
 
@@ -32,7 +32,7 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 
 ## Actual print allocation
 
-The first seven pages hold the guide and contents. The compact layout preserves the chapter order and places Sections 16.184–16.187 on pages 503–505. Sections 16.183–16.184 and 16.186–16.187 place both discussions and listings on a common page. The guides and indexes occupy pages 506–509 and notation and references are on page 510.
+The first seven pages hold the guide and contents. Sections 16.188–16.201 occupy pages 490–505. The guides and indexes occupy pages 506–509 and notation and references are on page 510.
 
 | Chapter | Printed pages | Sections | Exercises |
 | --- | ---: | ---: | ---: |
@@ -46,12 +46,12 @@ The first seven pages hold the guide and contents. The compact layout preserves 
 | 8 | 86–114 | 42 | 13 |
 | 9 | 115–145 | 46 | 14 |
 | 10 | 146–227 | 116 | 38 |
-| 11 | 228–246 | 26 | 8 |
-| 12 | 247–266 | 30 | 12 |
-| 13 | 267–284 | 24 | 9 |
-| 14 | 285–306 | 30 | 11 |
-| 15 | 307–323 | 26 | 9 |
-| 16 | 324–505 | 213 | 53 |
+| 11 | 228–244 | 26 | 8 |
+| 12 | 245–264 | 30 | 12 |
+| 13 | 265–282 | 24 | 9 |
+| 14 | 283–304 | 30 | 11 |
+| 15 | 305–321 | 26 | 9 |
+| 16 | 322–505 | 228 | 56 |
 
 ## Current proof map
 
@@ -293,6 +293,9 @@ The initial roster is held fixed when computing each request. The conclusion pla
 | 16.167–16.175 | Reflect witnesses into a hull, take the first-position membership relation and collapse it | source_hull_reflects, source_hull_countable_transitive_reading, countable_transitive_fixed_theory_reading |
 | 16.176–16.183 | Construct the coded roster, compute its value domain and distinguish semantic theory forcing from literal closure | coded_membership_value, coded_nat_forces_iff, exists_coded_nat_forces_theory, coded_nat_fixed_theory_without_fixed_closure |
 | 16.184–16.187 | Test literal pair closure and the source-from-consistency premise | coded_nat_roster_not_pair_closed, fixed_theory_forced_without_pair_or_power_closure, assumption_rules_sound, assumption_consistent_without_reading |
+| 16.188–16.193 | Identify literal trim and power templates and evaluate them over the source range | nat_trim_presentation, nat_power_presentation, nat_semantic_trim_value, nat_semantic_power_inside |
+| 16.194–16.198 | Reserve indices, prove exact values and close the roster under children, trims and Power | power_template_roster_exact, power_template_roster_children, power_template_roster_trim, book_theory_has_power_closed_roster |
+| 16.199–16.201 | Transfer the Separation test to every literal cut on the same roster | nat_roster_forcing_read, nat_cut_closed_of_trim_and_separation, book_theory_has_power_and_cut_closed_roster |
 
 The dependence of an output on the witness domain is distinct from the forcing test for a fixed choice of name. The limit proof uses free-register agreement to change the assignment and quantifier-free invariance to change the domain. Both equalities are needed to identify the exact requested cut.
 

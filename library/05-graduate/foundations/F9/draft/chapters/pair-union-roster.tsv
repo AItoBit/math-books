@@ -1,0 +1,55 @@
+section	kind	statement	declarations
+16.202	lemma	Internal Pairing gives the ambient pair in a transitive domain.	ambient_pair_admitted
+16.202	proof	Apply the pair test to every member of either set after showing that the member is admitted.	ambient_pair_admitted
+16.202	boundary	Diagonal pairing gives the ambient singleton of every admitted set.	ambient_singleton_admitted
+16.203	lemma	Internal Union gives the ambient union in a transitive domain.	ambient_union_admitted
+16.203	proof	Transfer a witness from the ambient union by applying transitivity first to the intermediate set and then to its member.	ambient_union_admitted
+16.203	boundary	At the empty input there is no intermediate set, and the ambient union is empty.	ambient_union_of_empty
+16.204	lemma	Every coded seed is a countably branching presentation.	coded_membership_countably_branching
+16.204	proof	Use membership well-foundedness on seed indices and countability of their membership subtypes.	coded_membership_countably_branching
+16.204	lemma	The semantic trim preserves countably branching presentations.	semantic_trim_countably_branching
+16.204	proof	Count the old slots with the natural-number guards and retain the original child evidence.	semantic_trim_countably_branching
+16.204	lemma	The semantic Power template preserves countably branching presentations.	semantic_power_countably_branching
+16.204	proof	Count its natural-number slots and use the trim result at every slot.	semantic_power_countably_branching
+16.205	definition	The request tags choose retention, child, union, pair, trim, or Power.	saturatingRequest
+16.205	construction	The stages start from coded seeds and apply the decoded request, with a fallback at decoding failure.	saturatedStage
+16.205	lemma	A request is recovered exactly at its encoding.	saturated_stage_request
+16.205	proof	Retention realizes every earlier entry at every later stage.	saturated_stage_retained
+16.206	lemma	An optional child request preserves admitted values in a transitive domain.	listed_child_value_admitted
+16.206	proof	A selected child contributes its value to the parent under the all-accepting selector.	listed_child_value_admitted
+16.206	theorem	All stage values are in the source range under the stated closure assumptions.	saturated_stage_admitted
+16.206	proof	The base uses coded evaluation and a failed request uses the induction hypothesis.	saturated_stage_admitted
+16.206	proof	Children, pairs and unions use the proved membership or ambient closure laws.	saturated_stage_admitted
+16.206	proof	Trims use intersections and Power uses the invariant sequence and internal power witnesses.	saturated_stage_admitted
+16.207	definition	The roster admits a proposed entry only at an index matching its value.	saturatedRoster
+16.207	lemma	Every roster position reads its prescribed value.	saturated_roster_value
+16.207	proof	The two fallbacks are coded names and an admitted proposal has passed the equality test.	saturated_roster_value
+16.207	lemma	Each roster entry comes from a stage.	saturated_roster_has_stage
+16.207	lemma	Every stage entry with admitted value is present literally at a suitable code.	saturated_stage_listed
+16.207	proof	Choose an original position reading the stage value and use that position in the triple.	saturated_stage_listed
+16.208	theorem	The roster has exactly the source value domain.	saturated_roster_value_domain
+16.208	proof	Translate membership in both directions using the fixed repeated value sequence.	saturated_roster_value_domain
+16.208	lemma	Every well-formed successor request contributes its literal output.	saturated_request_listed
+16.208	theorem	The same roster has literal child, pair and union closure.	saturated_roster_local_closures
+16.208	proof	For a child choose a code in the optional slot enumeration.	saturated_roster_local_closures
+16.208	proof	For a pair move both inputs to the maximum of their two stages.	saturated_roster_local_closures
+16.208	proof	For a union issue a request at the stage of its single input.	saturated_roster_local_closures
+16.209	theorem	The enlarged roster has literal trim and Power closure.	saturated_roster_trim_and_power
+16.209	proof	A source index reading the second input value supplies a trim request.	saturated_roster_trim_and_power
+16.209	proof	The fixed sequence identifies the produced power template with the final roster's literal Power name.	saturated_roster_trim_and_power
+16.210	exercise	Find a countable reading and one roster closed under literal children, pairs, unions, Power and cuts.	book_theory_has_local_saturated_roster
+16.210	solution	Read Pairing, Union, Power and Separation in a countable transitive realization, then combine the roster theorems.	book_theory_has_local_saturated_roster
+16.210	proof	After proving exact value-domain equality, apply the separation-to-cut argument on the very same roster.	book_theory_has_local_saturated_roster
+16.211	definition	A first occurrence of a value has no equal earlier entry.	FirstOccurrence
+16.211	lemma	A first hit is a first occurrence of its value.	first_in_is_first_occurrence
+16.211	proof	An earlier equal value would also belong to the same block.	first_in_is_first_occurrence
+16.211	boundary	A singleton block tests first occurrence exactly.	singleton_first_iff_first_occurrence
+16.211	proof	The singleton membership law reduces every earlier hit to equality of values.	singleton_first_iff_first_occurrence
+16.212	lemma	At any prescribed natural-number condition a search slot is eligible exactly when the block and first-hit value tests hold.	nat_search_test_read
+16.212	proof	Use the admitted search assignment and read the syntactic test in the all-accepting interpretation.	nat_search_test_read
+16.212	definition	A semantic search tree uses the value tests for its slots and a supplied presentation at each second index.	semanticSearchNat
+16.212	theorem	The literal search tree equals the semantic search tree with the roster presentations.	nat_search_presentation
+16.212	proof	Use propositional extensionality at each pair of indices and each guard.	nat_search_presentation
+16.213	exercise	Prove that fixing first occurrences suffices to preserve literal search across rosters with the same value sequence.	literal_search_first_occurrence_congr
+16.213	lemma	Each eligible slot uses a child at a first occurrence, so equality at those indices identifies its child.	semantic_search_first_occurrence_congr
+16.213	solution	The two semantic presentations have the same slots and labels, and first-occurrence equality identifies the child functions.	literal_search_first_occurrence_congr

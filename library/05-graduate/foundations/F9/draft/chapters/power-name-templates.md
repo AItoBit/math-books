@@ -14,14 +14,7 @@ flowchart TD
 
 Sections 16.199–16.201 use Separation to obtain every literal cut on the same roster. A separation witness has exactly the desired membership test on each of the input's children. The natural-number forcing theorem identifies that truth test with the forced test at each guard. Consequently the requested cut is literally a trim at a name for the witness.
 
-The [literate draft](PowerNameTemplates.lean) contains 28 declarations for [52 mathematical obligations](power-name-templates.tsv). The three exercises have two hints and a worked solution. The draft compiled against the integrated Forcing source through Section 16.187 with Lean 4.36.0 and the pinned Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. Its complete axiom report uses only `propext`, `Quot.sound` and `Classical.choice`. The fourteen new sections have yet to be paginated.
-
-```sh
-lake build MathBooks.Forcing
-lake env lean library/05-graduate/foundations/F9/draft/chapters/PowerNameTemplates.lean
-```
-
-For the dependency check, append one `#print axioms MathBooks.Forcing.<name>` per unique declaration in the inventory to a temporary copy and run Lean on that copy. For integration, append the numbered sections and inventory once, preserving the existing solution links, then rebuild the four formats.
+The [canonical literate module](../../../../../../MathBooks/Forcing.lean) contains these arguments. The [master ledger](../obligations.tsv) maps 52 obligations to 28 declarations. The three exercises have two hints and a worked solution. Section 16.197a isolates the trim theorem. Refer to the [authoring record](../README.md) for proof replay and the [edition review](../../../../../../curriculum/05-graduate/F9-forcing/REVIEW.md) for the pagination and format checks.
 
 | Author review | Evidence or open check |
 | --- | --- |
@@ -34,8 +27,8 @@ For the dependency check, append one `#print axioms MathBooks.Forcing.<name>` pe
 | Lean | The pinned replay and dependency audit cover every declaration named in the inventory. |
 | Counterexamples | The guard comparison shows that pointwise equality of values is compatible with distinct literal names. |
 | Editorial | The proof distinguishes the final roster from the sequence that drives each stage's power calculations. |
-| Visual | The diagram gives the order of the construction. Page, listing and format comparisons for this block are pending. |
+| Visual | The diagram gives the order of the construction. The split at Section 16.197a gives the two closure arguments separate headings and complete listings. |
 | Bibliography | The argument uses the book's atomic truth, Separation and internal power calculations, and Mathlib's pinned well-founded membership and set-intersection lemmas. |
-| Publication | This is an author checkpoint. Independent review, pagination, format parity and integrated CI remain open. |
+| Publication | This is an author checkpoint. Independent review and integrated CI remain open. |
 
-The next obligation is to keep the value sequence fixed while adding the other literal constructors. In particular, search requests inspect the position of a first representative and output requests use a witness chosen from the final range. The construction above supplies literal child, trim, Power and cut closure on the same roster. The full source and closure premises of Section 16.27 still require separate arguments.
+The [following block](pair-union-roster.md) admits literal pairs and unions without losing child, Power or cut closure. The literal collecting, search and output constructions and the source premise of Section 16.27 still require separate arguments.

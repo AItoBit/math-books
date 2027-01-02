@@ -49,3 +49,4 @@
 | N37.stft_norm_bound | [L777](N37.lean#L777) |
 | N37.stft_zero_signal | [L806](N37.lean#L806) |
 | N37.stft_zero_signal_norm | [L824](N37.lean#L824) |
+| N37.stft_zero_window_norm | [L842](N37.lean#L842) |

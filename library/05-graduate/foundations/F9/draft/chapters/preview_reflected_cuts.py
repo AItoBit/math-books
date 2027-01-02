@@ -103,22 +103,22 @@ def fit_print_budget():
         f'"16.{i}"' for i in range(72, 81)
     ) + "}:"
     source = replace_once(source, old_wrap, new_wrap)
-    source = replace_once(source, '"15.23", "16.28"}', '"15.23", "16.32"}')
+    source = replace_once(source, '"15.23", "16.28"}', '"16.1", "16.32"}')
     old_break = r'\begingroup\fontsize{9.5pt}{11.6pt}\selectfont\setlength\parskip{0pt}'
     line = next(x for x in source.splitlines() if r'index.append(r"\endgroup\bottomline' in x)
     split = line.index(old_break)
     new_line = (
         line[:split] + '"' + "\n"
-        r'                         + (r"\begingroup\fontsize{9.2pt}{10.6pt}"' + "\n"
-        r'                            if num in {"15.23", "16.32"} else r"\begingroup\fontsize{9.5pt}{11.6pt}")' + "\n"
+        r'                         + (r"\begingroup\fontsize{9.0pt}{10.0pt}"' + "\n"
+        r'                            if num in {"16.1", "16.32"} else r"\begingroup\fontsize{9.5pt}{11.6pt}")' + "\n"
         r'                         + r"\selectfont\setlength\parskip{0pt}")'
     )
     source = replace_once(source, line, new_line)
     layout_line = "lead, middle, last = map(set, zip(*SPREADS))"
     source = replace_once(
         source, layout_line, layout_line
-        + "\nTIGHT_START = " + repr({a for a, _, _ in spreads})
-        + "\nTIGHT_END = " + repr({c for _, _, c in spreads}),
+        + "\nTIGHT_START = " + "{" + ", ".join(repr(p) for p in sorted({a for a, _, _ in spreads})) + "}"
+        + "\nTIGHT_END = " + "{" + ", ".join(repr(p) for p in sorted({c for _, _, c in spreads})) + "}",
     )
     list_start = '        if num not in middle and num not in last:'
     start_spacing = (

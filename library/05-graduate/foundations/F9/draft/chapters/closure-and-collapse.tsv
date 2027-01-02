@@ -1,5 +1,4 @@
 section	kind	statement	declarations
-16.160	question	Reindexing the same range cannot add the missing literal power tree at accepted labels.	reindexed_collector_power_tree_missing
 16.160	theorem	With both labels accepted the power tree at the indexed collector is outside any enumeration of the reflected range.	reindexed_collector_power_tree_missing
 16.160	proof	Transfer child closure along range equality and use the accepted filter for uniform truth.	reindexed_collector_power_tree_missing
 16.160	proof	If the tree were admitted its evaluated value would give internal subset membership in both directions.	reindexed_collector_power_tree_missing

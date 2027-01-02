@@ -49,7 +49,7 @@ jobs:
               sections[n] = set(re.findall(r"^(?:noncomputable )?(?:def|theorem) (\w+)", body, re.M))
           actual = {name for names in sections.values() for name in names}
           mapped = {name for o in obligations for name in o["declarations"].split()}
-          assert len(sections) == 7 and len(actual) == 16 and len(obligations) == 36
+          assert len(sections) == 7 and len(actual) == 16 and len(obligations) == 35
           assert actual == mapped
           assert all(o["declarations"] and set(o["declarations"].split()) <= sections[o["section"]]
                      for o in obligations)

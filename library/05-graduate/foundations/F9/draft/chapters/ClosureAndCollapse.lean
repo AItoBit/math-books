@@ -221,14 +221,16 @@ theorem membership_collapse_injective {α : Type} {r : α → α → Prop}
       have imageMem := (membership_collapse_mem wf a _).mpr ⟨z, hz, rfl⟩
       rw [equal] at imageMem
       obtain ⟨w, hw, eq⟩ := (membership_collapse_mem wf b _).mp imageMem
-      have same := ih z hz w eq.symm
-      simpa only [same] using hw
+      have same := ih z hz eq.symm
+      rw [← same] at hw
+      exact hw
     · intro hz
       have imageMem := (membership_collapse_mem wf b _).mpr ⟨z, hz, rfl⟩
       rw [← equal] at imageMem
       obtain ⟨w, hw, eq⟩ := (membership_collapse_mem wf a _).mp imageMem
-      have same := ih w hw z eq
-      simpa only [same] using hw
+      have same := ih w hw eq
+      rw [same] at hw
+      exact hw
 
 theorem membership_collapse_reflects {α : Type} {r : α → α → Prop}
     (wf : WellFounded r)
@@ -403,7 +405,8 @@ theorem membership_collapse_reads {α : Type} {r : α → α → Prop}
   | member i j =>
     exact (membership_collapse_reflects wf extensional (v i) (v j)).symm
   | equal i j =>
-    exact ⟨congrArg (membershipCollapse wf), membership_collapse_injective wf extensional⟩
+    exact ⟨fun equal => congrArg (membershipCollapse wf) equal,
+      fun equal => membership_collapse_injective wf extensional equal⟩
   | both f g ihf ihg =>
     exact and_congr (ihf v) (ihg v)
   | neg f ih =>

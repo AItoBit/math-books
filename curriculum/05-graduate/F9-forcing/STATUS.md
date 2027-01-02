@@ -2,7 +2,7 @@
 
 ## Baseline and scope
 
-The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.256. The transfer in Section 16.27 is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
+The initial catalogue at 58438f53 listed F9 under Graduate, Foundations, Step 1. Its prerequisites are F2 (Logic) and G1 (Topology). Only the topic card existed. The target is 510 print pages. This draft reaches Section 16.264. The transfer in Section 16.27 is conditional on both a source realization principle and a construction of names. Independent mathematical and editorial review is outstanding. The separate F8 study edition is unchanged.
 
 ## Original allocation
 
@@ -32,26 +32,26 @@ The following is a planning budget. It includes proofs, Lean listings, exercises
 
 ## Actual print allocation
 
-The first seven pages hold the guide and contents. Sections 16.243–16.256 occupy pages 496–505. The guides and indexes occupy pages 506–509 and notation and references are on page 510.
+The first seven pages hold the guide and contents. Sections 16.257–16.264 occupy pages 500–505. The guides and indexes occupy pages 506–509 and notation and references are on page 510.
 
 | Chapter | Printed pages | Sections | Exercises |
 | --- | ---: | ---: | ---: |
 | 1 | 8–13 | 9 | 2 |
 | 2 | 14–19 | 10 | 3 |
-| 3 | 20–26 | 10 | 2 |
-| 4 | 27–36 | 13 | 3 |
-| 5 | 37–55 | 29 | 6 |
-| 6 | 56–73 | 28 | 5 |
-| 7 | 74–83 | 15 | 4 |
-| 8 | 84–110 | 42 | 13 |
-| 9 | 111–139 | 46 | 14 |
-| 10 | 140–217 | 116 | 38 |
-| 11 | 218–234 | 26 | 8 |
-| 12 | 235–254 | 30 | 12 |
-| 13 | 255–270 | 24 | 9 |
-| 14 | 271–290 | 30 | 11 |
-| 15 | 291–307 | 26 | 9 |
-| 16 | 308–505 | 283 | 65 |
+| 3 | 20–25 | 10 | 2 |
+| 4 | 26–35 | 13 | 3 |
+| 5 | 36–54 | 29 | 6 |
+| 6 | 55–71 | 28 | 5 |
+| 7 | 72–81 | 15 | 4 |
+| 8 | 82–107 | 42 | 13 |
+| 9 | 108–136 | 46 | 14 |
+| 10 | 137–212 | 116 | 38 |
+| 11 | 213–229 | 26 | 8 |
+| 12 | 230–249 | 30 | 12 |
+| 13 | 250–265 | 24 | 9 |
+| 14 | 266–285 | 30 | 11 |
+| 15 | 286–302 | 26 | 9 |
+| 16 | 303–505 | 291 | 66 |
 
 ## Current proof map
 
@@ -308,6 +308,9 @@ The initial roster is held fixed when computing each request. The conclusion pla
 | 16.243–16.248 | Restrict support to admitted values, close supported constructors and assemble a common collector support | name_support_restrict_to_domain, semantic_power_has_name_support, literal_collectors_common_admitted_support |
 | 16.249–16.253 | Enumerate literal child requests by support and preserve the source at every stage | supported_child_sequence_spec, support_request_value_inside, support_stage_admitted |
 | 16.254–16.256 | Retain exact seeds and derive fixed and cut closure on a single reserved sequence | support_roster_domain_and_children, support_roster_templates, literal_collectors_supported_fixed_closure |
+| 16.257–16.258 | Transport countable support by relabelling and reduce the exact collector condition to one guard | relabel_has_name_support, literal_collector_support_at_zero_iff |
+| 16.259–16.263 | Compare representations of the same finite ordinal and isolate the zero-ordinal boundary case | support_test_two_injective, finite_ordinal_same_value_different_support, check_zero_has_name_support |
+| 16.264 | Give the exact fixed and cut closure criterion for the prescribed reserved sequence | fixed_closure_reserved_profile_iff |
 
 The dependence of an output on the witness domain is distinct from the forcing test for a fixed choice of name. The limit proof uses free-register agreement to change the assignment and quantifier-free invariance to change the domain. Both equalities are needed to identify the exact requested cut.
 

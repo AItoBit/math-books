@@ -14,16 +14,7 @@ flowchart TD
   E["Finite indexed ordinal"] --> F["Countable support at the same value"]
 ```
 
-The [literate draft](RepresentativeSupport.lean) contains 18 declarations for 34 [inventoried obligations](representative-support.tsv). The exercise in Section 16.262 has a conceptual hint, a strategy and a complete solution with a kernel-checked proof. The sequence criterion in Section 16.264 is a fixed-closure result. The original output clause of Section 16.27 is still open.
-
-Run the checkpoint using the pins in the [authoring record](../README.md).
-
-```sh
-lake build MathBooks.Forcing
-lake env lean library/05-graduate/foundations/F9/draft/chapters/RepresentativeSupport.lean
-```
-
-For the dependency audit, append one `#print axioms MathBooks.Forcing.<name>` per distinct ledger declaration to a temporary copy. Check every report. The allowlist is `propext`, `Quot.sound` and `Classical.choice`.
+The [canonical literate module](../../../../../../MathBooks/Forcing.lean) contains these arguments. The [master ledger](../obligations.tsv) maps 34 obligations to 18 declarations. Section 16.262 gives a starred exercise, two hints and a worked solution. See the [authoring record](../README.md) for reproduction commands.
 
 | Author review | Evidence or open check |
 | --- | --- |
@@ -36,8 +27,8 @@ For the dependency audit, append one `#print axioms MathBooks.Forcing.<name>` pe
 | Lean | The statements distinguish check names, the selected pre-set representatives and the finite indexed alternatives. The ledger maps each argument to replayed declarations. |
 | Boundary cases | The empty ordinal gives a singleton closed support. The first-range criterion uses the exact reserved sequence and retains all source closure assumptions. |
 | Editorial | The counterexample concerns arbitrary representatives of a class. A claim about the specific representative chosen by the quotient would require a separate argument. |
-| Visual | The diagram distinguishes the branch-indexed construction from the finite indexed ordinal. Check typeset proofs once this block is incorporated. |
+| Visual | The diagram distinguishes the branch-indexed construction from the finite indexed ordinal. The author inspected the typeset proofs and the worked exercise. |
 | Bibliography | Sections 7.2–7.3, 10.45, 12.19, 16.53–16.53a and 16.240 supply the preceding arguments. The proof uses the pinned Mathlib countability theorem for injections. |
-| Publication | The separate draft, ledger and audit are ready for manuscript integration. Pagination, format parity, exact-head CI and independent review remain open for this block. |
+| Publication | The manuscript integrates this block. The independent review and full-site CI remain open. |
 
-Next, incorporate Sections 16.257–16.264 and regenerate the four formats. For the source arguments, prove first-range admission for a specified enumeration or present an obstruction with its precise hypotheses. For literal output closure, control the chosen witnesses under enlargement of the roster. Keep the source-calculus premise in Section 16.27 explicit until it is proved for the intended application.
+The [following block](first-range-order.md) studies failure of first-range admission for a prescribed enumeration within a transitive reading of the displayed theory. The literal output closure and source-reading premise of Section 16.27 remain open.

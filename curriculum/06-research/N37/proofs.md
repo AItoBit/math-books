@@ -52,3 +52,4 @@
 | N37.stft_zero_window_norm | [L842](N37.lean#L842) |
 | N37.stft_norm_add_bound | [L861](N37.lean#L861) |
 | N37.stft_norm_window_add_bound | [L886](N37.lean#L886) |
+| N37.stft_norm_smul_bound | [L909](N37.lean#L909) |

@@ -1,0 +1,38 @@
+name: Verify the currently published Forcing links
+
+on:
+  push:
+    branches: [books/f9-forcing]
+    paths:
+      - '.github/workflows/f9-live-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  public:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch and verify the current public graduate edition
+        run: |
+          python3 - <<'PY'
+          from hashlib import sha256
+          import json
+          from urllib.request import Request, urlopen
+
+          base = "https://aitobit.github.io/math-books/"
+          folder = base + "books/Forcing/"
+          def fetch(url):
+              with urlopen(Request(url, headers={"User-Agent": "AItoBit-Forcing-edition-check"}), timeout=30) as reply:
+                  assert reply.status == 200
+                  return reply.read()
+          audit = json.loads(fetch(folder + "audit.json"))
+          assert audit["code"] == "F9"
+          for name, digest in audit["sha256"].items():
+              assert sha256(fetch(folder + name)).hexdigest() == digest, name
+              print(f"Verified published {name}")
+          verso = fetch(base + "MathBooks/Forcing/").decode()
+          catalogue = fetch(base + "read/").decode()
+          assert "Forcing" in verso and "Forcing" in catalogue
+          print(f"Public Pages edition: {audit['pages']} PDF pages. Matched assets, Verso and catalogue.")
+          PY

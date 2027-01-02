@@ -1,5 +1,5 @@
-Checked declarations: 52
-Source SHA256: cbe6fac3d860301d53a3fffeba8d1ea8c0539d5bf06306caecb151c86f1328ed
+Checked declarations: 54
+Source SHA256: dabcf85a91c221fb5290a10ad9df7beb95cb8e012c59aa7607c813a1135c0ce4
 'N37.shift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.shift_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.modulate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -52,3 +52,5 @@ Source SHA256: cbe6fac3d860301d53a3fffeba8d1ea8c0539d5bf06306caecb151c86f1328ed
 'N37.stft_norm_window_add_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.stft_norm_smul_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N37.stft_norm_smul_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.stft_norm_smul_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N37.stft_norm_window_smul_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

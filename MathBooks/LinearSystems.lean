@@ -19,10 +19,15 @@ import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Algebra.Module.Prod
 import Mathlib.Tactic.Abel
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.Topology.ContinuousMap.Algebra
+import Mathlib.LinearAlgebra.Matrix.Symmetric
 import Mathlib.LinearAlgebra.Prod
 import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Algebra.Module.Pi
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Tactic.Push
 
 /-!
 # Linear Systems in Lean
@@ -398,11 +403,21 @@ variable {n : ℕ}
 
 theorem symmetric_test (M : Square n) : M ∈ mirror n 1 ↔ Mᵀ = M := by
   change (∀ i j, M j i = 1 * M i j) ↔ _
-  simp only [one_mul, Matrix.ext_iff, transpose_apply]
+  simp only [one_mul]
+  constructor
+  · intro h
+    exact Matrix.ext h
+  · intro h i j
+    exact congrArg (fun N : Square n => N i j) h
 
 theorem skew_test (M : Square n) : M ∈ mirror n (-1) ↔ Mᵀ = -M := by
   change (∀ i j, M j i = -1 * M i j) ↔ _
-  simp only [neg_one_mul, Matrix.ext_iff, transpose_apply, neg_apply]
+  simp only [neg_one_mul]
+  constructor
+  · intro h
+    exact Matrix.ext h
+  · intro h i j
+    exact congrArg (fun N : Square n => N i j) h
 
 noncomputable def average (M : Square n) : Square n :=
   Matrix.of fun i j => (M i j + M j i) / 2
@@ -534,7 +549,7 @@ theorem basis_coordinates {n : ℕ} (b : Basis (Fin n) ℝ (Fin n → ℝ))
     ((Pi.basisFun ℝ (Fin n)).toMatrix b)⁻¹ *ᵥ x = (b.repr x : Fin n → ℝ) := by
   let e := Pi.basisFun ℝ (Fin n)
   rw [Matrix.inv_eq_left_inv (b.toMatrix_mul_toMatrix_flip e)]
-  simpa [e] using (Basis.toMatrix_mulVec_repr (b := e) (b' := b) x)
+  exact Basis.toMatrix_mulVec_repr (b := e) (b' := b) x
 
 theorem diagonal_coordinates (u v a b : ℝ) :
     (a + b = u ∧ a - b = v) ↔ (a = (u+v)/2 ∧ b = (u-v)/2) := by
@@ -1190,7 +1205,7 @@ end Matrices
 end AItoBit.Systems.Maps
 
 /-!
-## 2. Four unknowns and three reports
+## Four unknowns and three reports
 
 Exercise 2.2 on page 47. We write each matrix as its row action on a tuple.
 The last report is the sum of the first two. Every pair of initial readings
@@ -1250,8 +1265,7 @@ theorem all_hidden_directions :
     obtain ⟨h₁, h₂, _⟩ := h
     refine ⟨(c, d), ?_⟩
     change (2*c + d, -c - d, c, d) = (a, b, c, d)
-    simp only [Prod.mk.injEq]
-    exact ⟨by linarith, by linarith, rfl, rfl⟩
+    exact Prod.ext (by dsimp; linarith) (Prod.ext (by dsimp; linarith) rfl)
   · rintro ⟨⟨s, t⟩, h⟩
     rw [← h]
     change (2*s + t + 2*(-s - t) + t, -s - t + s + t,
@@ -1303,7 +1317,7 @@ theorem inconsistent_triple : ¬ ∃ x, reports x = (1, 1, 1) := by
   norm_num at he
 
 /-!
-## 2. Reconstruct the matrix from its columns
+## Reconstruct the matrix from its columns
 
 Exercise 2.5 on page 47. The columns in the domain form cumulative sums
 of coordinate vectors, so recover coefficients by successive differences.
@@ -1349,6 +1363,119 @@ theorem columns_separately :
   norm_num [toOutput, device]
 
 end AItoBit.Systems.Maps.Worked
+
+/-!
+## Measuring functions and quadratic responses
+
+Exercises 2.1c through 2.1f and 2.1h on page 47. For the function examples
+take the closed unit interval as the domain and its left endpoint as the
+sample point. The proof works with any topological domain equipped with a point.
+Reading the value at that point respects linear combinations. Squaring a
+signal fails even on the two constant signals of opposite unit amplitude.
+Transposition permutes the entries linearly, and a diagonal sum is a
+linear functional.
+
+A quadratic response retains its value when the input changes sign.
+Linearity would force every response to vanish. To recover an entry of the
+symmetric matrix, probe the sum of two coordinate vectors and subtract the
+individual responses. The difference equals twice the entry. This argument
+also works when the two indices coincide.
+-/
+
+namespace AItoBit.Systems.Maps.Tests
+
+section Signals
+variable {D : Type*} [TopologicalSpace D]
+
+theorem sample_linear (t : D) :
+    ∃ E : C(D, ℝ) →ₗ[ℝ] ℝ, ∀ f, E f = f t :=
+  ⟨(ContinuousMap.evalCLM ℝ (M := ℝ) t).toLinearMap, fun _ => rfl⟩
+
+theorem square_fails (t : D) :
+    ¬ ∃ S : C(D, ℝ) →ₗ[ℝ] C(D, ℝ), ∀ f, S f = f ^ 2 := by
+  rintro ⟨S, h⟩
+  have he := h (-1)
+  rw [map_neg, h] at he
+  have hz := congrArg (fun f : C(D, ℝ) => f t) he
+  norm_num at hz
+
+end Signals
+
+section Arrays
+variable (n : ℕ)
+
+theorem transpose_linear :
+    ∃ T : Matrix (Fin n) (Fin n) ℝ →ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ,
+      ∀ X, T X = X.transpose :=
+  ⟨(Matrix.transposeLinearEquiv (Fin n) (Fin n) ℝ ℝ).toLinearMap, fun _ => rfl⟩
+
+theorem trace_linear :
+    ∃ L : Matrix (Fin n) (Fin n) ℝ →ₗ[ℝ] ℝ, ∀ X, L X = X.trace :=
+  ⟨Matrix.traceLinearMap (Fin n) ℝ ℝ, fun _ => rfl⟩
+
+theorem quadratic_fails (P : Matrix (Fin n) (Fin n) ℝ) (hs : P.IsSymm)
+    (hp : P ≠ 0) :
+    ¬ ∃ L : (Fin n → ℝ) →ₗ[ℝ] ℝ, ∀ x, L x = dotProduct x (P.mulVec x) := by
+  rintro ⟨L, h⟩
+  have hz (x : Fin n → ℝ) : dotProduct x (P.mulVec x) = 0 := by
+    have he := h (-x)
+    rw [map_neg, h, Matrix.mulVec_neg, neg_dotProduct_neg] at he
+    linarith
+  let e (i : Fin n) : Fin n → ℝ := Pi.single i 1
+  have cross (i j : Fin n) : dotProduct (e i) (P.mulVec (e j)) = P i j := by
+    unfold e
+    rw [Matrix.mulVec_single_one, single_dotProduct, one_mul] <;> rfl
+  apply hp
+  ext i j
+  have hsum := hz (e i + e j)
+  rw [Matrix.mulVec_add, add_dotProduct, dotProduct_add, dotProduct_add,
+    hz (e i), hz (e j), cross i j, cross j i, hs.apply i j] at hsum
+  change P i j = 0
+  linarith
+
+end Arrays
+
+/-!
+## Matching invariants can miss a shear
+
+Exercises 2.6c and 2.6d on page 47. A unit shear conjugates the first
+example to an upper triangular matrix whose off-diagonal entry is two.
+The same shear, considered as a transformation itself, shares three
+numerical invariants with the identity. But every conjugate of the
+identity fixes every vector, whereas the shear moves the second
+coordinate vector.
+-/
+
+abbrev Square := Matrix (Fin 2) (Fin 2) ℝ
+
+noncomputable def shear : Square := !![1, 1; 0, 1]
+
+theorem conjugate_example :
+    shear * (!![2, 1; 0, 3] : Square) * shear⁻¹ = !![2, 2; 0, 3] := by
+  have hi : shear⁻¹ = !![1, -1; 0, 1] := by
+    apply Matrix.inv_eq_right_inv
+    norm_num [shear, Matrix.mul_fin_two, Matrix.one_fin_two]
+  rw [hi]
+  norm_num [shear, Matrix.mul_fin_two]
+
+theorem matching_data :
+    shear.rank = (1 : Square).rank ∧ shear.trace = (1 : Square).trace ∧
+    shear.det = (1 : Square).det := by
+  have hd : shear.det = 1 := by norm_num [shear, Matrix.det_fin_two_of]
+  have hn : shear.det ≠ 0 := by rw [hd]; exact one_ne_zero
+  refine ⟨?_, ?_, ?_⟩
+  · rw [Matrix.rank_of_det_ne_zero hn, Matrix.rank_one]
+  · norm_num [shear, Matrix.trace_fin_two_of, Matrix.trace_one]
+  · rw [hd, Matrix.det_one]
+
+theorem distinct_orbits :
+    ¬ ∃ T : Square, IsUnit T ∧ T * 1 * T⁻¹ = shear := by
+  rintro ⟨T, ht, he⟩
+  rw [mul_one, T.mul_nonsing_inv (T.isUnit_iff_isUnit_det.mp ht)] at he
+  have hc := congrArg (fun M : Square => M 0 1) he
+  norm_num [shear, Matrix.one_apply] at hc
+
+end AItoBit.Systems.Maps.Tests
 
 /-!
 ## Two independent causes of an output
@@ -1706,4 +1833,231 @@ end
 
 end AItoBit.Systems.Dynamics
 
+/-!
+## A mean with one prior observation
 
+Exercise 8.2, page 215. It is easier to evolve the total than the mean.
+The mean after t arrivals has weight t plus one because we counted the prior
+once. The next arrival adds one unit of weight. With the new datum set to
+zero, every transition is a ratio of successive weights. Across a whole
+interval the intermediate weights cancel.
+
+The innovation form uses the difference between the new datum and the old
+estimate. The gain sequence is a tail of the harmonic sequence. Its partial
+sums grow without bound, whereas its squares have a finite sum. We prove
+the two assertions separately.
+-/
+
+namespace AItoBit.Systems.Filter
+open Filter Finset
+noncomputable section
+
+def stepSize (t : ℕ) : ℝ := 1 / ((t : ℝ) + 2)
+
+def updateMean (t : ℕ) (x u : ℝ) : ℝ := (((t : ℝ) + 1) * x + u) / (t + 2)
+
+def running (prior : ℝ) (u : ℕ → ℝ) : ℕ → ℝ
+  | 0 => prior
+  | t + 1 => updateMean t (running prior u t) (u t)
+
+theorem mean_coefficients (t : ℕ) (x u : ℝ) :
+    updateMean t x u = ((t : ℝ) + 1) / (t + 2) * x + stepSize t * u ∧
+    updateMean t x u = x + stepSize t * (u - x) := by
+  unfold updateMean stepSize
+  constructor <;> field_simp <;> ring
+
+def transition (s : ℕ) : ℕ → ℝ
+  | 0 => 1
+  | t + 1 => if s ≤ t then updateMean t (transition s t) 0 else 1
+
+theorem mean_transition (s t : ℕ) (h : s ≤ t) :
+    transition s t = ((s : ℝ) + 1) / (t + 1) := by
+  induction t, h using Nat.le_induction with
+  | base =>
+    have e : transition s s = 1 := by
+      cases s with
+      | zero => rfl
+      | succ k => simp [transition]
+    rw [e, div_self (by positivity)]
+  | succ t ht ih =>
+    rw [transition, if_pos ht, ih]
+    unfold updateMean
+    push_cast
+    field_simp
+    <;> ring
+
+theorem running_total (prior : ℝ) (u : ℕ → ℝ) (t : ℕ) :
+    running prior u t = (prior + ∑ k ∈ range t, u k) / ((t : ℝ) + 1) := by
+  induction t with
+  | zero => simp [running]
+  | succ t ih =>
+    rw [running, ih, sum_range_succ]
+    unfold updateMean
+    push_cast
+    field_simp
+    <;> ring
+
+theorem infinite_travel :
+    Tendsto (fun n => ∑ i ∈ range n, stepSize i) atTop atTop := by
+  rw [← not_summable_iff_tendsto_nat_atTop_of_nonneg
+    (show ∀ i, 0 ≤ stepSize i from fun i => by unfold stepSize; positivity)]
+  have h := mt (summable_nat_add_iff (f := fun i : ℕ => 1 / (i : ℝ)) 2).mp
+    Real.not_summable_one_div_natCast
+  simpa only [stepSize, Nat.cast_add, Nat.cast_ofNat] using h
+
+theorem finite_square_cost : Summable (fun i => (stepSize i)^2) := by
+  have h := (summable_nat_add_iff (f := fun i : ℕ => 1 / (i : ℝ)^2) 2).mpr
+    (Real.summable_one_div_nat_pow.mpr (by decide : 1 < (2 : ℕ)))
+  simpa only [stepSize, Nat.cast_add, Nat.cast_ofNat, div_pow, one_pow] using h
+
+/-!
+Three readings of one pull a prior of three down to one and a half. In the
+continuous model of Example 8.10 a constant unit signal has accumulated
+area three at the same time. The numerator and the total weight agree.
+-/
+
+theorem prior_example : running 3 (fun _ => 1) 3 = 3/2 ∧
+    running 3 (fun _ => 1) 3 = (3+3)/(1+3) := by
+  norm_num [running, updateMean]
+
+/-!
+## A scalar sensor and the cost of a wrong gain
+
+Exercises 24.1 and 24.2, page 619. Work directly with second moments.
+Let p and r be the two variances, c their covariance, and k the gain
+applied to the centered observation. The mean is put back after scaling.
+Expanding the square of the centered estimation error gives the quadratic
+below. When the measured variance is positive, the excess over the optimum
+is that variance times the square of the gain error. This gives a global
+minimum with an equality test. No distributional model is required for
+the algebra. The reduction from random variables to moments is explained
+here and is outside the formal calculation.
+-/
+
+def loss (p r c k : ℝ) : ℝ := p - 2*k*c + k^2*r
+
+def estimate (mx my k y : ℝ) : ℝ := mx + k*(y-my)
+
+theorem complete_square (p r c k : ℝ) (hr : 0 < r) :
+    loss p r c k = p - c^2/r + r*(k-c/r)^2 := by
+  unfold loss
+  field_simp
+  <;> ring
+
+theorem best_gain (p r c k : ℝ) (hr : 0 < r) :
+    loss p r c (c/r) ≤ loss p r c k ∧
+    (loss p r c (c/r) = loss p r c k ↔ k = c/r) := by
+  rw [complete_square _ _ _ _ hr, complete_square _ _ _ _ hr, sub_self]
+  rw [zero_pow (by decide : (2 : ℕ) ≠ 0), mul_zero, add_zero]
+  constructor
+  · exact le_add_of_nonneg_right (by positivity)
+  · constructor
+    · intro he
+      by_contra hn
+      have hp : 0 < r * (k - c/r)^2 :=
+        mul_pos hr (sq_pos_of_ne_zero (sub_ne_zero.mpr hn))
+      linarith
+    · rintro rfl
+      ring
+
+/-!
+With independent or merely uncorrelated additive noise of variance v,
+the observed variance is p plus v and the cross covariance is p. For
+the two noise levels the gains are four fifths and one half. The corresponding
+error variances are four fifths and two. The strict comparison uses positive
+variances. It would be false with a noiseless sensor.
+-/
+
+theorem additive_noise (p v : ℝ) (hp : 0 < p) (hv : 0 < v) :
+    loss p (p+v) p (p/(p+v)) = p*v/(p+v) ∧
+    p*v/(p+v) < p ∧ p*v/(p+v) < v := by
+  have h := add_pos hp hv
+  refine ⟨?_, (div_lt_iff₀ h).mpr ?_, (div_lt_iff₀ h).mpr ?_⟩
+  · unfold loss
+    field_simp
+    <;> ring
+  · nlinarith [sq_pos_of_pos hp]
+  · nlinarith [sq_pos_of_pos hv]
+
+theorem two_noise_levels (y : ℝ) :
+    estimate 2 3 (4/(4+1)) y = 2 + 4/5*(y-3) ∧ loss 4 5 4 (4/5) = 4/5 ∧
+    estimate 2 3 (4/(4+4)) y = 2 + 1/2*(y-3) ∧ loss 4 8 4 (1/2) = 2 := by
+  norm_num [estimate, loss] <;> ring
+
+/-!
+For the sum sensor, the cross covariance is three and the observation
+variance is five. The best gain makes the error uncorrelated with the
+measurement. The resulting error variance is one fifth. The sum retains
+direct information about the first component which would be lost if we
+kept just the second.
+-/
+
+theorem sum_sensor (y : ℝ) :
+    estimate 2 (2+1) ((2+1)/(2+2*1+1)) y = 2 + 3/5*(y-3) ∧
+    (3 : ℝ) - 3/5*5 = 0 ∧ loss 2 5 3 (3/5) = 1/5 ∧
+    loss 2 5 3 (3/5) < loss 2 1 1 1 := by
+  norm_num [estimate, loss] <;> ring
+
+/-!
+## Three corrections of a random walk
+
+Exercise 25.3, page 644. A pair stores a predicted mean followed by its
+variance. Each row returns the gain, corrected mean, corrected variance,
+next mean and next variance. The update discounts the innovation according
+to the uncertainty in the prior. One unit of fresh process noise is then
+added to the variance. In particular, the second measurement pulls the
+mean down by three tenths. The gain of three fifths is above one half
+because the prior variance exceeds the measurement variance. A noisy
+measurement still receives less than full weight.
+-/
+
+def filterRow (m p y : ℝ) : ℝ × ℝ × ℝ × ℝ × ℝ :=
+  let k := p / (p+1)
+  let z := m + k*(y-m)
+  let v := (1-k)*p
+  (k,z,v,z,v+1)
+
+theorem walk_table :
+    filterRow 0 1 1 = (1/2,1/2,1/2,1/2,3/2) ∧
+    filterRow (1/2) (3/2) 0 = (3/5,1/5,3/5,1/5,8/5) ∧
+    filterRow (1/5) (8/5) 2 = (8/13,17/13,8/13,17/13,21/13) := by
+  norm_num [filterRow]
+
+theorem correction_size :
+    (1/5 : ℝ) - 1/2 = -3/10 ∧ (1/2 : ℝ) < 3/5 ∧ (3/5 : ℝ) < 1 := by
+  norm_num
+
+theorem below_equilibrium : (21/13 : ℝ) < (1 + Real.sqrt 5)/2 := by
+  have hp := Real.sqrt_nonneg 5
+  have hs := Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)
+  have h : (29/13 : ℝ) < Real.sqrt 5 := by
+    by_contra! contra
+    nlinarith [mul_nonneg (sub_nonneg.mpr contra) (show 0 ≤ 29/13 + Real.sqrt 5 by positivity)]
+  linarith
+
+/-!
+## Moving the update across the prediction
+
+Exercise 26.3, page 668. The two products can have different kernels.
+Trying to conjugate by a factor would therefore require an unjustified
+inverse. The polynomial identity for swapped products works for singular
+factors too. It records multiplicities, including the multiplicity at zero.
+Substituting the correction and prediction matrices then identifies both
+error spectra. The sensor is allowed to be rectangular.
+-/
+
+open Matrix
+
+theorem swap_characteristic {n : ℕ} (E H : Matrix (Fin n) (Fin n) ℝ) (t : ℝ) :
+    (Matrix.scalar (Fin n) t - E*H).det = (Matrix.scalar (Fin n) t - H*E).det ∧
+    (E*H).charpoly = (H*E).charpoly := by
+  refine ⟨?_, Matrix.charpoly_mul_comm E H⟩
+  rw [← Matrix.eval_charpoly, ← Matrix.eval_charpoly, Matrix.charpoly_mul_comm E H]
+
+theorem error_spectra {n p : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)
+    (M : Matrix (Fin n) (Fin p) ℝ) (C : Matrix (Fin p) (Fin n) ℝ) :
+    ((1 - M*C)*A).charpoly = (A - (A*M)*C).charpoly := by
+  rw [Matrix.charpoly_mul_comm, mul_sub, mul_one, Matrix.mul_assoc]
+
+end
+end AItoBit.Systems.Filter

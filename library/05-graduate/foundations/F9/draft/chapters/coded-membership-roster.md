@@ -21,6 +21,16 @@ flowchart TD
   R --> G["Obstruction to literal power closure"]
 ```
 
+The comparison used in Section 16.181 can be drawn as
+follows. An equality between the two roots identifies the
+first slot and hence its two guards.
+
+```mermaid
+flowchart TD
+  P["Power root at p"] -->|Slot zero, guard p| W["Trimmed candidate"]
+  B["Admitted root"] -->|The same slot, guard b| C["Coded child"]
+```
+
 The [Lean manuscript](CodedMembershipRoster.lean)
 contains 13 declarations mapped to
 [36 mathematical obligations](coded-membership-roster.tsv).
@@ -42,6 +52,23 @@ but this module does not import it. Its
 is already queued behind the
 [full site build](https://github.com/AItoBit/math-books/actions/runs/53296504137).
 Keep both results before scheduling another compilation.
+
+## Author review
+
+| Pass | Evidence or open check |
+| --- | --- |
+| Mathematical correctness | Checked the two inclusions in the value computation. Transitivity supplies the index in the reverse inclusion. |
+| Logical architecture | All Lean dependencies precede Section 16.167. Section 16.175 supplies a countable source to which Section 16.180 applies. |
+| Pedagogy | The constant-singleton example isolates the effect of an omitted member before the forcing application. |
+| Proof quality | Section 16.179 first obtains a forcing witness, moves to zero by persistence, and only then uses density closure at the prescribed condition. |
+| Exercises | Section 16.178 tests a missing hypothesis. Section 16.182 combines two sections and requires an infinite example. Both have two hints. |
+| Solutions | The prose solves both exercises including their edge conditions. A separate solve-through and comparison with elaborated statements remain open. |
+| Lean | Checked the signatures of the imported enumeration and set-membership lemmas against the pinned Mathlib source. An elaboration run and axiom report remain open. |
+| Counterexamples | Section 16.178 quantifies over selectors. Section 16.181 uses a specific root slot, and Section 16.182 requires Power at all conditions and assignments. |
+| Editorial | Checked the section targets and the placement of the four future solution-index entries in a temporary composition with the hull. |
+| Visual | The guard comparison above has a text equivalent in the proof. Artwork, placement and visual inspection in the editions remain open. |
+| Bibliography | The proofs use the book's earlier results and pinned Mathlib's `Data.Set.Countable` and `SetTheory.ZFC.Basic`. The latter supplies the ambient well-foundedness and extensionality, while the former gives the enumeration of a nonempty countable set. |
+| Publication | The temporary composition has 662 sections, 190 exercise destinations and 1,708 inventory entries linked to 1,408 declaration names. It is a static check of structure. No updated edition was rendered or deployed. |
 
 ## Reproduce the next checks
 

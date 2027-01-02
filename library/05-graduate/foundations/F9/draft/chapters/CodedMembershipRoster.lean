@@ -139,7 +139,7 @@ is not itself the singleton. Thus transitivity would
 require a value that the list omits. A slot of any coded
 name would require the listed singleton to belong to
 itself, because every position gives that same value.
-Ambient membership is asymmetric, so no slot exists.
+Ambient membership is irreflexive, so no slot exists.
 The evaluation therefore has no members. The selector
 interacts only with slots that are present.
 -/
@@ -150,7 +150,8 @@ theorem coded_membership_singleton_seed {Q : Type}
     ¬ TransitiveDomain (Set.range E) ∧
       value A (codedMembershipName E b i) = ∅ := by
   let E := fun _ : Nat => ({∅} : ZFSet.{0})
-  change ¬ TransitiveDomain (Set.range E) ∧ value A (codedMembershipName E b i) = ∅
+  change ¬ TransitiveDomain (Set.range E) ∧
+    value A (codedMembershipName E b i) = ∅
   constructor
   · intro transitive
     have mem : (∅ : ZFSet.{0}) ∈ E 0 := ZFSet.mem_singleton.mpr rfl
@@ -167,7 +168,7 @@ theorem coded_membership_singleton_seed {Q : Type}
       obtain ⟨k, _, _⟩ := mem
       change {j : Nat // E j ∈ E i} at k
       have loop : ({∅} : ZFSet.{0}) ∈ ({∅} : ZFSet.{0}) := k.property
-      exact (ZFSet.mem_asymm loop loop).elim
+      exact (ZFSet.mem_irrefl _ loop).elim
     · intro hz
       exact (ZFSet.notMem_empty _ hz).elim
 
@@ -205,7 +206,8 @@ theorem coded_nat_forces_iff (E : Nat → ZFSet.{0})
   let T := Set.range (codedMembershipName E b)
   let A : Nat → Prop := fun _ => True
   have closed : ClosedNames T := coded_membership_children E b
-  have truth : UniformTruth T A := full_generic_uniform_truth nat_all_conditions_generic closed
+  have truth : UniformTruth T A :=
+    full_generic_uniform_truth nat_all_conditions_generic closed
   have read := truth f v hv
   change (∃ q : Nat, True ∧ forcesFormula T f v q) ↔
     evaluateFormula (valueDomain A T) f (value A ∘ v) at read
@@ -257,7 +259,8 @@ theorem coded_nat_forces_theory (E : Nat → ZFSet.{0})
     intro j
     obtain ⟨k, eq⟩ := hv j
     change value (fun _ : Nat => True) (v j) ∈ Set.range E
-    rw [← eq, coded_membership_value E tr (b := b) trivial]
+    rw [← eq, coded_membership_value E tr
+      (A := fun _ : Nat => True) (b := b) trivial]
     exact ⟨k, rfl⟩
   exact (coded_nat_forces_iff E tr b p f v hv).mpr (model.2 _ adm f hf)
 
@@ -282,18 +285,11 @@ theorem exists_coded_nat_forces_theory (M : Domain) {Γ : Set Formula}
 /-!
 ### 16.181  A guard that the roster cannot have
 
-Figure 16.181 compares the first child on a constructor
-tree with a slot in an admitted root. Equality of roots
-would have to preserve the value of the guard at that
-slot.
-
-```text
-powerTree L p t  -- its slot 0 -->  trimmed candidate
-      guard at 0 = p
-
-admitted root    -- the same slot -->  coded child
-      guard at 0 = b
-```
+The power constructor has a root slot for every roster
+position. Its guard at position zero is p. An admitted
+root, at any slot it has, carries the guard b fixed for
+the whole roster. This comparison will distinguish two
+root presentations even when their evaluated sets agree.
 
 **Lemma.** Every root slot of every admitted coded name
 has guard b. If p differs from b, the constructed power
@@ -323,7 +319,8 @@ theorem coded_membership_root_guard {Q : Type}
 
 theorem coded_membership_missing_power_guard {Q : Type} [Preorder Q]
     (E : Nat → ZFSet.{0}) {b p : Q} (different : p ≠ b) (t : NameTree Q) :
-    powerTree (codedMembershipName E b) p t ∉ Set.range (codedMembershipName E b) := by
+    powerTree (codedMembershipName E b) p t ∉
+      Set.range (codedMembershipName E b) := by
   intro present
   let root : slots (powerTree (codedMembershipName E b) p t) := (0 : Nat)
   have guard : labelAt (powerTree (codedMembershipName E b) p t) root = b :=
@@ -359,8 +356,7 @@ literal constructor at one.
 **Solution.** The domain of Section 16.123 contains the
 finite ordinals. Position zero gives nonemptiness, and
 the injectivity of the finite-ordinal map gives infinity.
-It is
-countable by the two indexed families that define it
+The domain is countable by the two indexed families that define it
 and transitive by Section 16.123. Its internal powers
 exist by Section 16.124. Choose an enumeration and
 use zero as the coded guard. The range equality makes

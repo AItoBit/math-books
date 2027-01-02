@@ -1,4 +1,4 @@
-name: Replay Forcing closure and collapse proofs
+name: Check the Forcing closure and collapse proofing copy in all formats
 
 on:
   push:
@@ -9,6 +9,7 @@ on:
       - 'library/05-graduate/foundations/F9/draft/chapters/closure-and-collapse.tsv'
 
 permissions:
+  actions: read
   contents: read
 
 concurrency:
@@ -16,60 +17,110 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  replay:
+  checkpoint:
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
     steps:
+      - name: Confirm the prior integrated checks and Lean replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for run in 53287365020 53292013104; do
+            test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .conclusion)" = success
+          done
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Assemble the proofing copy in the disposable checkout
+        run: |
+          echo 'ab8ad1fde8050acbf1c8c38986ae4a5b88a883456ab8b13bb9e0ce5a71b80d89  MathBooks/Forcing.lean' | sha256sum --check
+          python3 library/05-graduate/foundations/F9/draft/chapters/preview_closure_collapse.py
       - uses: leanprover/lean-action@v1
         with:
           build: false
           test: false
-      - name: Fetch the pinned dependencies
+      - name: Fetch the pinned Lean dependencies
         run: |
           lean --version
           lake exe cache get Mathlib.Basic.Countable.Basic Mathlib.Order.Ideal Mathlib.Data.W.Basic Mathlib.SetTheory.ZFC.Basic Mathlib.Data.Set.Finite.Lemmas Mathlib.Data.Set.Countable
-      - name: Build the integrated module
-        run: lake build MathBooks.Forcing
-      - name: Replay the new proofs and audit every mapped declaration
+      - name: Install pinned tools for the review editions
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --retry 2 -fLSs 'https://github.com/jgm/pandoc/releases/download/3.8.3/pandoc-3.8.3-linux-amd64.tar.gz' -o pandoc.tar.gz
+          echo 'c224fab89f827d3623380ecb7c1078c163c769c849a14ac27e8d3bfbb914c9b4  pandoc.tar.gz' | sha256sum --check
+          tar -xzf pandoc.tar.gz
+          echo "$RUNNER_TEMP/pandoc-3.8.3/bin" >> "$GITHUB_PATH"
+          curl --retry 2 -fLSs 'https://github.com/tectonic-typesetting/tectonic/releases/download/tectonic%400.17.0/tectonic-0.17.0-x86_64-unknown-linux-musl.tar.gz' -o tectonic.tar.gz
+          echo '8533d07f9ccbd7a65824b9e0459041bca34af1eb33daba48f59215593753a3b7  tectonic.tar.gz' | sha256sum --check
+          mkdir -p f9-tools
+          tar -xzf tectonic.tar.gz -C f9-tools
+          echo "$RUNNER_TEMP/f9-tools" >> "$GITHUB_PATH"
+          curl --retry 2 -fLSs 'https://github.com/w3c/epubcheck/releases/download/v5.4.0/epubcheck-5.4.0.zip' -o epubcheck.zip
+          echo '33350c61038e71dfb3d45a76aed04bf5481e6d5500cb780f6e98db8bbd15a28c  epubcheck.zip' | sha256sum --check
+          unzip -q epubcheck.zip
+          python3 -m venv "$RUNNER_TEMP/f9-python"
+          "$RUNNER_TEMP/f9-python/bin/pip" install 'pypdf==6.5.0' 'PyMuPDF==1.26.7'
+      - name: Compile the integrated source and check its PDF, HTML and EPUB
+        id: formats
+        run: |
+          D=library/05-graduate/foundations/F9/draft
+          PYTHON="$RUNNER_TEMP/f9-python/bin/python"
+          "$PYTHON" "$D/print/build.py"
+          "$PYTHON" "$D/print/build.py" --check
+          "$PYTHON" -c 'import json; a = json.load(open("curriculum/05-graduate/F9-forcing/audit.json")); assert (a["pages"], a["target"], len(a["sections"]), len(a["obligations"])) == (519, 510, 646, 1625)'
+          java -jar "$RUNNER_TEMP/epubcheck-5.4.0/epubcheck.jar" --failonwarnings curriculum/05-graduate/F9-forcing/Forcing.epub
+      - name: Store the working proofing copies
+        uses: actions/upload-artifact@v4
+        with:
+          name: forcing-collapse-proofing-editions
+          path: |
+            MathBooks/Forcing.lean
+            curriculum/05-graduate/F9-forcing/Forcing.pdf
+            curriculum/05-graduate/F9-forcing/Forcing.tex
+            curriculum/05-graduate/F9-forcing/Forcing.epub
+            curriculum/05-graduate/F9-forcing/index.html
+            curriculum/05-graduate/F9-forcing/audit.json
+            library/05-graduate/foundations/F9/draft/obligations.tsv
+            library/05-graduate/foundations/F9/draft/proofs/Audit.lean
+            library/05-graduate/foundations/F9/draft/print/build.py
+          if-no-files-found: error
+      - name: Generate the native Verso review site
+        id: verso
         run: |
           python3 - <<'PY'
-          import csv
-          import re
-          import subprocess
           from pathlib import Path
-          chapter = Path("library/05-graduate/foundations/F9/draft/chapters")
-          source = chapter / "ClosureAndCollapse.lean"
-          manuscript = source.read_text(encoding="utf-8")
-          with (chapter / "closure-and-collapse.tsv").open(encoding="utf-8") as file:
-              obligations = list(csv.DictReader(file, delimiter="\t"))
-          sections = {}
-          for n, body in re.findall(r"^### (16\.\d+)  [^\n]*\n(.*?)(?=^### |\Z)", manuscript, re.M | re.S):
-              sections[n] = set(re.findall(r"^(?:noncomputable )?(?:def|theorem) (\w+)", body, re.M))
-          actual = {name for names in sections.values() for name in names}
-          mapped = {name for o in obligations for name in o["declarations"].split()}
-          assert len(sections) == 7 and len(actual) == 16 and len(obligations) == 35
-          assert actual == mapped
-          assert all(o["declarations"] and set(o["declarations"].split()) <= sections[o["section"]]
-                     for o in obligations)
-          banned = re.compile(r"\b(?:sorry|admit|sorryAx|native_decide|axiom)\b")
-          code = re.sub(r"/-.*?-/", "", manuscript, flags=re.S)
-          assert not banned.search(code)
-          audit = Path("_f9_closure_audit.lean")
-          audit.write_text(manuscript + "\n".join(f"#print axioms MathBooks.Forcing.{n}" for n in sorted(actual))
-                           + "\n", encoding="utf-8")
-          result = subprocess.run(["lake", "env", "lean", str(audit)], text=True,
-                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-          print(result.stdout, end="")
-          result.check_returncode()
-          reports = re.sub(r"\[[^\[\]]*\]", lambda m: " ".join(m[0].split()), result.stdout)
-          matches = re.findall(r"'MathBooks\.Forcing\.(\w+)' (?:does not depend on any axioms|depends on axioms: \[(.*?)\])",
-                               reports)
-          assert {name for name, _ in matches} == actual
-          allowed = {"propext", "Classical.choice", "Quot.sound"}
-          for name, deps in matches:
-              unexpected = {a.strip() for a in deps.split(",") if a.strip()} - allowed
-              assert not unexpected, (name, unexpected)
-          print(f"Compiled and audited {len(actual)} declarations for {len(obligations)} obligations.")
+          config = Path("literate.toml")
+          original = config.read_text(encoding="utf-8")
+          start = original.split("[order_children]", 1)[0].rstrip()
+          config.write_text(
+              start + '\n\n[order_children]\n"MathBooks" = ["MathBooks.Forcing"]\n'
+              + '\n[modules."MathBooks.Forcing"]\ntitle = "Forcing"\n',
+              encoding="utf-8",
+          )
+          Path("MathBooks.lean").write_text(
+              "import MathBooks.Forcing\n\n/-!\n# Forcing review edition\n-/\n",
+              encoding="utf-8",
+          )
           PY
+          lake build :literateHtml
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+          sys.path.insert(0, "tools")
+          from graduate import verify_listings
+          edition = Path("curriculum/05-graduate/F9-forcing")
+          html = Path(".lake/build/literate-html/MathBooks/Forcing/index.html")
+          source = Path("MathBooks/Forcing.lean")
+          verify_listings(source.read_text(encoding="utf-8"),
+                          html.read_text(encoding="utf-8"), edition, "Forcing")
+          print("The native Verso listings match the compiled source, reader and EPUB.")
+          PY
+      - name: Store the native Verso review site
+        if: steps.verso.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with:
+          name: forcing-collapse-proofing-verso
+          path: .lake/build/literate-html/
+          if-no-files-found: error

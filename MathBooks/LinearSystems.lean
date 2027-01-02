@@ -28,8 +28,13 @@ import Mathlib.LinearAlgebra.Prod
 import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Algebra.Module.Pi
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Logic.Function.Iterate
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+import Mathlib.Analysis.Calculus.Deriv.Mul
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Tactic.Convert
+import Mathlib.Logic.Function.Iterate
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.Analysis.Real.Sqrt
@@ -388,8 +393,8 @@ The dimensions can also be counted on paper. There are n diagonal slots
 and one free slot for every unordered pair of distinct indices in the
 symmetric part. Skew symmetry forces a zero diagonal and leaves just those
 pairs. The respective dimensions are n times its successor over two and n
-times its predecessor over two. The formal argument below covers the split
-and uniqueness. The dimension count remains to be formalized.
+times its predecessor over two. We will certify both counts after
+proving uniqueness of the decomposition.
 -/
 
 noncomputable def mirror (n : ℕ) (s : ℝ) : Submodule ℝ (Square n) where
@@ -470,6 +475,96 @@ theorem direct_split (n : ℕ) :
     have b : M j i = -1 * M i j := ha i j
     change M i j = 0
     linarith
+/-!
+## Counting the free entries without enumerating pairs
+
+To finish Exercise 1.3, encode a symmetric matrix by its diagonal and a
+skew matrix. Copy its strict upper triangle into the skew matrix, put zero
+on the diagonal, and fill the lower triangle by negating the transpose.
+In the reverse direction keep the same upper triangle but reflect it
+without a sign change. These linear coordinates show that the two dimensions
+differ by n. The direct sum already proved shows that they add up to the
+square of n. Solving these two equations also works for the empty matrix.
+-/
+
+noncomputable def foldUpper (n : ℕ) :
+    ((Fin n → ℝ) × mirror n (-1)) →ₗ[ℝ] mirror n 1 where
+  toFun p := ⟨Matrix.of fun i j =>
+    if i = j then p.1 i else p.2.val (min i j) (max i j), by
+      intro i j
+      simp only [Matrix.of_apply, one_mul]
+      by_cases e : i = j
+      · subst j
+        rfl
+      · simp [e, Ne.symm e, min_comm j i, max_comm j i]⟩
+  map_add' := by
+    intro x y
+    apply Subtype.ext
+    ext i j
+    by_cases h : i = j <;> simp [h]
+  map_smul' := by
+    intro a x
+    apply Subtype.ext
+    ext i j
+    by_cases h : i = j <;> simp [h]
+
+theorem fold_entries (p : (Fin n → ℝ) × mirror n (-1)) (i j : Fin n) :
+    (foldUpper n p).val i j =
+      if i = j then p.1 i else p.2.val (min i j) (max i j) := rfl
+
+theorem fold_bijective (n : ℕ) : Function.Bijective (foldUpper n) := by
+  constructor
+  · intro p q eq
+    have same (i j : Fin n) := congrArg (fun M : mirror n 1 => M.val i j) eq
+    have upper (i j : Fin n) (h : i < j) : p.2.val i j = q.2.val i j := by
+      simpa only [fold_entries, ite_eq_right h.ne, min_eq_left h.le,
+        max_eq_right h.le] using same i j
+    apply Prod.ext
+    · funext i
+      simpa only [fold_entries, ite_eq_left rfl] using same i i
+    · apply Subtype.ext
+      ext i j
+      have hp : p.2.val i j = -1 * p.2.val j i := p.2.property j i
+      have hq : q.2.val i j = -1 * q.2.val j i := q.2.property j i
+      rcases lt_trichotomy i j with h | h | h
+      · exact upper i j h
+      · subst j
+        linarith
+      · rw [hp, hq, upper j i h]
+  · intro S
+    let A : Square n := Matrix.of fun i j =>
+      if i < j then S.val i j else if j < i then -S.val j i else 0
+    have ha : A ∈ mirror n (-1) := by
+      intro i j
+      change A j i = -1 * A i j
+      rcases lt_trichotomy i j with h | h | h
+      · simp [A, h, h.not_gt]
+      · subst j
+        simp [A]
+      · simp [A, h, h.not_gt]
+    refine ⟨(fun i => S.val i i, ⟨A, ha⟩), ?_⟩
+    apply Subtype.ext
+    ext i j
+    rw [fold_entries]
+    rcases lt_trichotomy i j with h | h | h
+    · simp [A, h, h.ne, min_eq_left h.le, max_eq_right h.le]
+    · subst j
+      simp
+    · have hs : S.val i j = 1 * S.val j i := S.property j i
+      simp [A, h, h.ne', min_eq_right h.le, max_eq_left h.le, hs]
+
+theorem mirror_dimensions (n : ℕ) :
+    finrank ℝ (mirror n 1) = n * (n + 1) / 2 ∧
+    finrank ℝ (mirror n (-1)) = n * (n - 1) / 2 := by
+  have diff := (LinearEquiv.ofBijective (foldUpper n) (fold_bijective n)).finrank_eq
+  rw [Module.finrank_prod, Module.finrank_pi, Fintype.card_fin] at diff
+  have total := Submodule.finrank_sup_add_finrank_inf_eq (mirror n 1) (mirror n (-1))
+  rw [(direct_split n).1, (direct_split n).2, finrank_top, finrank_bot, add_zero] at total
+  have dim : finrank ℝ (Square n) = n*n := by simp [Square, Module.finrank_matrix]
+  rw [dim] at total
+  rw [Nat.mul_add, Nat.mul_sub, Nat.mul_one]
+  omega
+
 end Matrices
 
 /-!
@@ -2208,6 +2303,404 @@ end
 end AItoBit.Systems.Dynamics
 
 /-!
+## 4. Finding a chain that can actually be lifted
+
+Exercise 4.6 on page 100. Subtract the eigenvalue minus one from the
+diagonal. The three rows of the resulting operator coincide. Its image
+is the line through (1, 1, 1), and it kills every vector on that line.
+The vector (1, 1, 0) belongs to its kernel but has no predecessor.
+Starting with (0, 1, 0) instead gives the correct chain endpoint.
+Complete the basis with (0, 0, 1).
+
+The determinant calculation gives a triple root. The coordinate map and
+its inverse below certify a basis. Conjugation gives one block of size
+two and one block of size one. This also shows that the geometric
+multiplicity is two.
+-/
+
+namespace AItoBit.Systems.Analysis
+
+abbrev Coord3 := ℝ × ℝ × ℝ
+abbrev Coord2 := ℝ × ℝ
+
+noncomputable def ch4_motion (p : Coord3) : Coord3 :=
+  (-2*p.1 + p.2.1, -p.1, -p.1 + p.2.1 - p.2.2)
+
+noncomputable def ch4_basis (p : Coord3) : Coord3 :=
+  (p.1, p.1 + p.2.1, p.1 + p.2.2)
+
+noncomputable def ch4_coords (p : Coord3) : Coord3 :=
+  (p.1, p.2.1 - p.1, p.2.2 - p.1)
+
+theorem ch4_characteristic (s : ℝ) :
+    Matrix.det !![s+2, -1, 0; 1, s, 0; 1, -1, s+1] = (s+1)^3 := by
+  rw [Matrix.det_fin_three]
+  change (s+2)*s*(s+1) - (s+2)*0*(-1) - (-1)*1*(s+1) +
+    (-1)*0*1 + 0*1*(-1) - 0*s*1 = (s+1)^3
+  ring
+
+theorem ch4_only_root (s : ℝ) : (s+1)^3 = 0 ↔ s = -1 := by
+  constructor
+  · intro h
+    have hz : s + 1 = 0 := by
+      by_contra hn
+      exact pow_ne_zero 3 hn h
+    linarith
+  · rintro rfl
+    norm_num
+
+theorem ch4_basis_inverse (p : Coord3) :
+    ch4_coords (ch4_basis p) = p ∧ ch4_basis (ch4_coords p) = p := by
+  constructor <;> ext <;> simp [ch4_coords, ch4_basis] <;> ring
+
+theorem ch4_jordan (a b c : ℝ) :
+    ch4_coords (ch4_motion (ch4_basis (a,b,c))) = (-a+b, -b, -c) := by
+  ext <;> simp [ch4_coords, ch4_basis, ch4_motion] <;> ring
+
+theorem ch4_chain_obstruction :
+    ch4_motion (1,1,0) = (-1,-1,0) ∧
+    ¬ ∃ p : Coord3, ch4_motion p + p = (1,1,0) := by
+  constructor
+  · norm_num [ch4_motion]
+  · rintro ⟨⟨x,y,z⟩, h⟩
+    change (-2*x+y+x, -x+y, -x+y-z+z) = ((1 : ℝ), (1 : ℝ), (0 : ℝ)) at h
+    simp only [Prod.mk.injEq] at h
+    obtain ⟨_,h₂,h₃⟩ := h
+    linarith
+
+/-!
+## 5. Encode a recurrence and check the fitted system
+
+Exercise 5.1 on page 126. Use the output and successive derivatives
+as state coordinates for the third order equation. The first two rows
+shift the coordinates. The final row solves for the highest derivative.
+
+In discrete time, store two consecutive observations. The first output
+coordinate is read directly, with no instantaneous input term. The next
+coordinate pair matches the shifted observations exactly when the
+scalar recurrence holds. The fitted coefficients of Example 5.16 give
+a second row with two halves and input coefficient one.
+-/
+
+theorem ch5_third_order (y dy ddy dddy u : ℝ) :
+    dddy + 6*ddy + 11*dy + 6*y = 2*u ↔
+      (dy, ddy, dddy) = (dy, ddy, -6*y - 11*dy - 6*ddy + 2*u) := by
+  simp
+  constructor <;> intro h <;> linarith
+
+noncomputable def ch5_step (a b c : ℝ) (p : Coord2) (u : ℝ) : Coord2 :=
+  (p.2, -a*p.1 - b*p.2 + c*u)
+
+theorem ch5_recurrence (a b c : ℝ) (y u : ℕ → ℝ) :
+    (∀ n, y (n+2) + b*y (n+1) + a*y n = c*u n) ↔
+    (∀ n, (y (n+1), y (n+2)) = ch5_step a b c (y n, y (n+1)) (u n)) := by
+  apply forall_congr'
+  intro n
+  simp [ch5_step]
+  constructor <;> intro h <;> linarith
+
+theorem ch5_fitted (x y u : ℝ) :
+    ch5_step (-1/2) (-1/2) 1 (x,y) u = (y, x/2 + y/2 + u) := by
+  simp [ch5_step] <;> ring
+
+/-!
+## 5. Why the cruise controller leaves an offset
+
+Exercise 5.2 on page 126. In the closed loop the gap derivative fixes
+the follower speed at the lead speed. The speed error then contributes
+nothing to the engine command. A positive gap error must supply the
+force balancing drag at a positive cruising speed. Our model uses the
+gap and speed as the two states, with lead speed and desired gap as
+independent external inputs.
+-/
+
+theorem ch5_closed_loop (d v lead goal : ℝ) :
+    (lead-v, -v/10 + ((d-goal)/2 + (lead-v))) =
+      (-v + lead, d/2 - 11*v/10 + lead - goal/2) := by
+  simp only [Prod.mk.injEq]
+  constructor <;> ring
+
+theorem ch5_equilibrium (d v lead goal : ℝ) :
+    (-v + lead = 0 ∧ d/2 - 11*v/10 + lead - goal/2 = 0) ↔
+      d = goal + lead/5 ∧ v = lead := by
+  constructor <;> rintro ⟨h,k⟩ <;> constructor <;> linarith
+
+/-!
+## 7. A step response without overshoot
+
+Exercise 7.7 on page 186. The constant particular solution is one half
+with zero velocity. The two decaying modes have rates one and two.
+Combining them to start at rest gives half the square of one minus
+the slower exponential. Starting at unit displacement instead reflects
+the position about one half and reverses the velocity. We check the
+two differential equations and initial data for each response.
+
+The squared factor increases from zero to one. The final value equals
+the static displacement obtained by setting both derivatives to zero.
+-/
+
+open Filter
+open scoped Topology
+
+noncomputable def ch7_pos (t : ℝ) : ℝ :=
+  (1/2) * ((1 - Real.exp (-t)) * (1 - Real.exp (-t)))
+
+noncomputable def ch7_vel (t : ℝ) : ℝ :=
+  (1 - Real.exp (-t)) * Real.exp (-t)
+
+theorem ch7_decay (t : ℝ) :
+    HasDerivAt (fun s : ℝ => Real.exp (-s)) (-Real.exp (-t)) t := by
+  convert! (hasDerivAt_id t).neg.exp using 1 <;> simp
+
+theorem ch7_position_derivative (t : ℝ) :
+    HasDerivAt ch7_pos (ch7_vel t) t := by
+  have h := (ch7_decay t).const_sub (1 : ℝ)
+  convert! (h.mul h).const_mul ((1 : ℝ)/2) using 1 <;> simp [ch7_vel, ch7_pos] <;> ring
+
+theorem ch7_velocity_derivative (t : ℝ) :
+    HasDerivAt ch7_vel (-2*ch7_pos t - 3*ch7_vel t + 1) t := by
+  have h := ch7_decay t
+  convert! (h.const_sub 1).mul h using 1 <;> simp [ch7_vel, ch7_pos] <;> ring
+
+theorem ch7_initial : ch7_pos 0 = 0 ∧ ch7_vel 0 = 0 := by
+  simp [ch7_pos, ch7_vel]
+
+theorem ch7_no_overshoot : MonotoneOn ch7_pos (Set.Ici 0) := by
+  intro s hs t _ hst
+  have hs' : 0 ≤ s := hs
+  have h₀ : 0 ≤ 1 - Real.exp (-s) :=
+    sub_nonneg.mpr (by simpa using Real.exp_le_exp.mpr (neg_nonpos.mpr hs'))
+  have h₁ : 1 - Real.exp (-s) ≤ 1 - Real.exp (-t) :=
+    sub_le_sub_left (Real.exp_le_exp.mpr (neg_le_neg hst)) 1
+  unfold ch7_pos
+  exact mul_le_mul_of_nonneg_left (mul_le_mul h₁ h₁ h₀ (h₀.trans h₁)) (by norm_num)
+
+theorem ch7_limit : Tendsto ch7_pos atTop (𝓝 (1/2)) := by
+  have h := (tendsto_const_nhds (x := (1 : ℝ))).sub Real.tendsto_exp_neg_atTop_nhds_zero
+  have hh := (tendsto_const_nhds (x := (1 : ℝ)/2)).mul (h.mul h)
+  simpa [ch7_pos] using hh
+
+theorem ch7_static (q v : ℝ) :
+    (v = 0 ∧ -2*q - 3*v + 1 = 0) ↔ q = 1/2 ∧ v = 0 := by
+  constructor <;> rintro ⟨h,k⟩ <;> constructor <;> linarith
+
+theorem ch7_unit_start (t : ℝ) :
+    (1 - ch7_pos 0 = 1 ∧ -ch7_vel 0 = 0) ∧
+    HasDerivAt (fun s => 1 - ch7_pos s) (-ch7_vel t) t ∧
+    HasDerivAt (fun s => -ch7_vel s) (-2*(1 - ch7_pos t) - 3*(-ch7_vel t) + 1) t := by
+  refine ⟨by simp [ch7_initial.1, ch7_initial.2],
+    (ch7_position_derivative t).const_sub 1, ?_⟩
+  rw [show -2*(1 - ch7_pos t) - 3*(-ch7_vel t) + 1 =
+    -(-2*ch7_pos t - 3*ch7_vel t + 1) by ring]
+  exact (ch7_velocity_derivative t).neg
+
+/-!
+## 9. Find the equilibria before choosing an energy
+
+Exercise 9.1 on page 242. Linear dependence gives a line of equilibria
+in the first model. A factored cubic gives three isolated states in the
+second. In discrete time we solve a fixed point equation. For a varying
+matrix a constant state must work at every time, so testing time zero
+already forces both coordinates to vanish. Finally translate the
+positive equilibrium of the cubic system by writing the position as
+one plus a new displacement.
+-/
+
+theorem ch9_line (x y : ℝ) :
+    (x + 2*y = 0 ∧ 2*x + 4*y = 0) ↔ x = -2*y := by
+  constructor
+  · rintro ⟨h,_⟩
+    linarith
+  · intro h
+    constructor <;> linarith
+
+theorem ch9_cubic (x y : ℝ) :
+    (y = 0 ∧ -x + x^3 = 0) ↔ y = 0 ∧ (x = 0 ∨ x = 1 ∨ x = -1) := by
+  rw [show -x + x^3 = x * ((x-1)*(x+1)) by ring, mul_eq_zero, mul_eq_zero,
+    sub_eq_zero, show (x+1 = 0) ↔ x = -1 by constructor <;> intro h <;> linarith]
+
+theorem ch9_fixed (x : ℝ) : x^2 = x ↔ x = 0 ∨ x = 1 := by
+  rw [← sub_eq_zero, show x^2-x = x*(x-1) by ring, mul_eq_zero, sub_eq_zero]
+
+theorem ch9_all_times (x y : ℝ) :
+    (∀ t : ℝ, 0 ≤ t → Real.cos t*x = 0 ∧ y = 0) ↔ x = 0 ∧ y = 0 := by
+  constructor
+  · intro h
+    simpa using h 0 le_rfl
+  · rintro ⟨rfl,rfl⟩ t _
+    simp
+
+theorem ch9_translate (z v : ℝ) :
+    (v, -(1+z) + (1+z)^3) = (v, 2*z + 3*z^2 + z^3) := by
+  simp <;> ring
+
+/-!
+## 10. A diagonal energy misses a direction
+
+Exercise 10.2 on page 267. With diagonal weights p and r the symmetric
+Lyapunov matrix has zero upper left entry, off-diagonal entries p minus
+twice r, and lower right entry minus six times r. The first coordinate
+axis rules out strict decrease. Choosing weights two and one kills the
+mixed term. This is a stability certificate by Theorem 10.1.
+
+The non-diagonal choice from Example 10.4 adds a mixed term. Completing
+the square proves positivity, and now the energy decreases strictly at
+each nonzero state. The same theorem gives exponential stability.
+-/
+
+noncomputable def ch10_rate (p q r x y : ℝ) : ℝ :=
+  2*(p*x + q*y)*y + 2*(q*x + r*y)*(-2*x - 3*y)
+
+theorem ch10_diagonal (p r x y : ℝ) :
+    ch10_rate p 0 r x y = 2*(p - 2*r)*x*y - 6*r*y^2 := by
+  unfold ch10_rate
+  ring
+
+theorem ch10_obstruction (p r : ℝ) :
+    ¬ ∀ x y, (x ≠ 0 ∨ y ≠ 0) → ch10_rate p 0 r x y < 0 := by
+  intro h
+  have he := h 1 0 (Or.inl one_ne_zero)
+  norm_num [ch10_rate] at he
+
+theorem ch10_weak (x y : ℝ) (h : x ≠ 0 ∨ y ≠ 0) :
+    0 < 2*x^2 + y^2 ∧ ch10_rate 2 0 1 x y ≤ 0 := by
+  rw [ch10_diagonal]
+  constructor
+  · rcases h with hx | hy
+    · nlinarith [sq_pos_of_ne_zero hx, sq_nonneg y]
+    · nlinarith [sq_pos_of_ne_zero hy, sq_nonneg x]
+  · nlinarith [sq_nonneg y]
+
+theorem ch10_strict (x y : ℝ) (h : x ≠ 0 ∨ y ≠ 0) :
+    0 < 5/4*x^2 + 1/2*x*y + 1/4*y^2 ∧
+      ch10_rate (5/4) (1/4) (1/4) x y = -(x^2 + y^2) ∧ -(x^2 + y^2) < 0 := by
+  have hp : 0 < x^2 + y^2 := by
+    rcases h with hx | hy
+    · nlinarith [sq_pos_of_ne_zero hx, sq_nonneg y]
+    · nlinarith [sq_pos_of_ne_zero hy, sq_nonneg x]
+  refine ⟨?_, by unfold ch10_rate; ring, by linarith⟩
+  nlinarith [sq_nonneg (2*x + y), sq_nonneg x]
+
+/-!
+## 11. One certificate for every positive speed
+
+Exercise 11.6 on page 294. Call the two controller gains k and d. Write
+the symmetric energy matrix as three entries p, q, r in row order.
+The first diagonal equation fixes q, the second fixes r, and the
+mixed equation fixes p. Substitution checks all three equations
+without approximating either gain.
+
+For gains two and three this is precisely the strict certificate in the
+previous section. The speed profile two plus cosine stays above one,
+so the energy derivative is bounded above by minus the squared norm.
+Using the eigenvalue bounds from Example 11.5 in Theorem 11.5 gives
+overshoot factor (3 + sqrt(5)) / 2 and rate 2 / (3 + sqrt(5)). The distance
+estimate in Example 11.4 gives rate one and factor 2 sqrt(10). The common
+energy bound controls every direction at once and sacrifices decay
+rate in return for a smaller prefactor.
+-/
+
+theorem ch11_robot (k d : ℝ) (hk : 0 < k) (hd : 0 < d) :
+    let q := 1/(2*k)
+    let r := (1+k)/(2*k*d)
+    let p := d*q + k*r
+    -2*k*q = -1 ∧ p - d*q - k*r = 0 ∧ 2*q - 2*d*r = -1 := by
+  have hk' := ne_of_gt hk
+  have hd' := ne_of_gt hd
+  dsimp
+  constructor
+  · field_simp <;> ring
+  · constructor
+    · ring
+    · field_simp <;> ring
+
+theorem ch11_specialization :
+    let q : ℝ := 1/(2*2)
+    let r : ℝ := (1+2)/(2*2*3)
+    let p := 3*q + 2*r
+    (p,q,r) = ((5/4 : ℝ), (1/4 : ℝ), (1/4 : ℝ)) := by
+  norm_num
+
+theorem ch11_speed_bound (t x y : ℝ) :
+    (2 + Real.cos t) * ch10_rate (5/4) (1/4) (1/4) x y ≤ -(x^2 + y^2) := by
+  have he : ch10_rate (5/4) (1/4) (1/4) x y = -(x^2 + y^2) := by
+    unfold ch10_rate
+    ring
+  rw [he]
+  have hv : 0 ≤ 1 + Real.cos t := by linarith [Real.neg_one_le_cos t]
+  have hs : 0 ≤ x^2 + y^2 := add_nonneg (sq_nonneg x) (sq_nonneg y)
+  linarith [mul_nonneg hv hs]
+
+/-!
+## 12. Energy gain and the feedback denominator
+
+Exercise 12.12 on page 320. Work with norms of signals on a finite
+interval. The first two proofs use only norm inequalities, so they also
+apply to square-integrable signals on each observation interval. A series
+connection multiplies the bounds. A parallel connection uses the
+triangle inequality before adding them.
+
+For a stable scalar pole with decay rate a, the sharp candidate is
+one over a. Completing the square in the storage coefficient p shows
+that every smaller positive gain leaves a strictly positive residual.
+No choice of storage coefficient can repair that failure.
+
+Finally substitute the two error estimates into one another. The product
+of the gains must be strictly below one so that division preserves the
+inequality. Applying the estimates on every finite interval gives a
+uniform bound there. The passage to an infinite interval uses monotone
+convergence of the squared norms.
+-/
+
+section Gains
+variable {E F G : Type*}
+variable [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G]
+
+theorem ch12_series (f : E → F) (g : F → G) (a b : ℝ) (hb : 0 ≤ b)
+    (hf : ∀ x, ‖f x‖ ≤ a * ‖x‖) (hg : ∀ y, ‖g y‖ ≤ b * ‖y‖) (x : E) :
+    ‖g (f x)‖ ≤ (a*b) * ‖x‖ := by
+  calc
+    ‖g (f x)‖ ≤ b * ‖f x‖ := hg _
+    _ ≤ b * (a * ‖x‖) := mul_le_mul_of_nonneg_left (hf x) hb
+    _ = (a*b) * ‖x‖ := by ring
+
+theorem ch12_parallel (f g : E → F) (a b : ℝ)
+    (hf : ∀ x, ‖f x‖ ≤ a * ‖x‖) (hg : ∀ x, ‖g x‖ ≤ b * ‖x‖) (x : E) :
+    ‖f x + g x‖ ≤ (a+b)*‖x‖ := by
+  rw [add_mul]
+  exact (norm_add_le _ _).trans (add_le_add (hf x) (hg x))
+
+end Gains
+
+theorem ch12_sharp (a : ℝ) (ha : 0 < a) :
+    -2*a*(1/a) + 1 + (1/a)^2/(1/a)^2 = 0 := by
+  have ha' := ne_of_gt ha
+  field_simp <;> ring
+
+theorem ch12_impossible (a g p : ℝ) (ha : 0 < a) (hg : 0 < g) (ht : g < 1/a) :
+    0 < -2*a*p + 1 + p^2/g^2 := by
+  have hl : 0 < 1 - a*g := by linarith [(lt_div_iff₀ ha).mp ht]
+  have he : -2*a*p + 1 + p^2/g^2 =
+      (p - a*g^2)^2/g^2 + (1 - a*g)*(1 + a*g) := by
+    have hg' := ne_of_gt hg
+    field_simp <;> ring
+  rw [he]
+  exact add_pos_of_nonneg_of_pos (div_nonneg (sq_nonneg _) (sq_nonneg _))
+    (mul_pos hl (by positivity))
+
+theorem ch12_feedback (a b e f r s : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
+    (hprod : a*b < 1) (he : e ≤ r + b*f) (hf : f ≤ s + a*e) :
+    e ≤ (r + b*s)/(1 - a*b) ∧ f ≤ (s + a*r)/(1 - a*b) := by
+  have hp := sub_pos.mpr hprod
+  constructor
+  · apply (le_div_iff₀ hp).mpr
+    linarith [mul_le_mul_of_nonneg_left hf hb]
+  · apply (le_div_iff₀ hp).mpr
+    linarith [mul_le_mul_of_nonneg_left he ha]
+
+end AItoBit.Systems.Analysis
+
+/-!
 ## Build the reachability columns before testing them
 
 A control designer asks whether independent input amplitudes can generate
@@ -2505,6 +2998,397 @@ theorem reset_hidden (N : ℕ) : ¬ Function.Injective (record reset Prod.fst N)
 end AItoBit.Systems.Kalman
 
 /-!
+## A sensor that misses one decaying mode
+
+Exercise 15.6 on printed page 402. Use coordinates in the order of the
+two visible directions followed by the hidden one. The first two columns
+are the first and third standard vectors. The last column is the vector
+with entries one, minus one and minus one. The inverse coordinate map
+below recovers the three coefficients from a physical state.
+
+In these coordinates the dynamics are diagonal. The sensor adds the first
+two coordinates. A zero reading together with a zero first derivative
+already forces both visible coordinates to vanish. The second derivative
+adds no constraint. The remaining eigenvalue is minus two, so the pair
+is detectable even though the last coordinate cannot be recovered.
+-/
+
+namespace AItoBit.Systems.Feedback
+
+noncomputable section
+
+def ch15_plant (x : ℝ × ℝ × ℝ) :=
+  (-x.1 + x.2.1, -2*x.2.1, x.2.1 - 3*x.2.2)
+
+def ch15_read (x : ℝ × ℝ × ℝ) := x.1 + x.2.2
+
+def ch15_basis (z : ℝ × ℝ × ℝ) := (z.1 + z.2.2, -z.2.2, z.2.1 - z.2.2)
+
+def ch15_coords (x : ℝ × ℝ × ℝ) := (x.1 + x.2.1, x.2.2 - x.2.1, -x.2.1)
+
+theorem ch15_inverse (x : ℝ × ℝ × ℝ) :
+    ch15_basis (ch15_coords x) = x ∧ ch15_coords (ch15_basis x) = x := by
+  constructor
+  · apply Prod.ext
+    · dsimp [ch15_basis, ch15_coords] <;> ring
+    · apply Prod.ext <;> dsimp [ch15_basis, ch15_coords] <;> ring
+  · apply Prod.ext
+    · dsimp [ch15_basis, ch15_coords] <;> ring
+    · apply Prod.ext <;> dsimp [ch15_basis, ch15_coords] <;> ring
+
+theorem ch15_blocks (a b c : ℝ) :
+    ch15_coords (ch15_plant (ch15_basis (a,b,c))) = (-a,-3*b,-2*c) ∧
+    ch15_read (ch15_basis (a,b,c)) = a+b := by
+  constructor
+  · apply Prod.ext
+    · dsimp [ch15_coords, ch15_plant, ch15_basis]
+      ring
+    · apply Prod.ext <;> dsimp [ch15_coords, ch15_plant, ch15_basis] <;> ring
+  · dsimp [ch15_read, ch15_basis]
+    ring
+
+theorem ch15_unseen (a b c : ℝ) :
+    let x := ch15_basis (a,b,c)
+    (ch15_read x = 0 ∧ ch15_read (ch15_plant x) = 0 ∧
+      ch15_read (ch15_plant (ch15_plant x)) = 0) ↔ a = 0 ∧ b = 0 := by
+  dsimp [ch15_read, ch15_plant, ch15_basis]
+  constructor
+  · rintro ⟨h, j, _⟩
+    constructor <;> linarith
+  · rintro ⟨rfl, rfl⟩
+    refine ⟨?_, ?_, ?_⟩ <;> ring
+
+theorem ch15_hidden_mode (c : ℝ) :
+    ch15_plant (ch15_basis (0,0,c)) = ch15_basis (0,0,-2*c) ∧ (-2 : ℝ) < 0 := by
+  constructor
+  · apply Prod.ext
+    · dsimp [ch15_plant, ch15_basis]
+      ring
+    · apply Prod.ext <;> dsimp [ch15_plant, ch15_basis] <;> ring
+  · norm_num
+
+/-!
+## Two states recovered from six measurements
+
+Exercise 16.5 on printed page 428 uses the data of Example 16.2 on page
+411. In each Hankel array, the last row is minus twice the first row minus
+three times the second row. The leading minor of the unshifted array is
+minus four. That gives two independent rows and a recipe for a full rank
+factorization.
+
+Use the first two rows for the reachability factor. The observation
+factor appends the dependent third row. Its left inverse drops the third
+coordinate. For a right inverse of the reachability factor, solve the
+leading two equations with the last input fixed to zero. Checking the
+maps on arbitrary vectors verifies the complete matrix identities.
+-/
+
+def ch16_reach (z : ℝ × ℝ × ℝ) :=
+  (2*z.2.1 - 6*z.2.2, 2*z.1 - 6*z.2.1 + 14*z.2.2)
+
+def ch16_observe (x : ℝ × ℝ) := (x.1, x.2, -2*x.1 - 3*x.2)
+
+def ch16_left (z : ℝ × ℝ × ℝ) := (z.1, z.2.1)
+
+def ch16_right (x : ℝ × ℝ) := ((3*x.1 + x.2)/2, x.1/2, (0 : ℝ))
+
+def ch16_shift (z : ℝ × ℝ × ℝ) :=
+  (2*z.1 - 6*z.2.1 + 14*z.2.2, -6*z.1 + 14*z.2.1 - 30*z.2.2,
+    14*z.1 - 30*z.2.1 + 62*z.2.2)
+
+def ch16_update (x : ℝ × ℝ) := (x.2, -2*x.1 - 3*x.2)
+
+theorem ch16_hankel (a b c : ℝ) :
+    ch16_observe (ch16_reach (a,b,c)) =
+      (2*b-6*c, 2*a-6*b+14*c, -6*a+14*b-30*c) := by
+  apply Prod.ext
+  · rfl
+  · apply Prod.ext
+    · rfl
+    · dsimp [ch16_observe, ch16_reach]
+      ring
+
+theorem ch16_inverses (x : ℝ × ℝ) :
+    ch16_left (ch16_observe x) = x ∧ ch16_reach (ch16_right x) = x := by
+  refine ⟨rfl, ?_⟩
+  apply Prod.ext <;> dsimp [ch16_reach, ch16_right] <;> ring
+
+theorem ch16_compress (x : ℝ × ℝ) :
+    ch16_left (ch16_shift (ch16_right x)) = ch16_update x := by
+  apply Prod.ext <;> dsimp [ch16_left, ch16_shift, ch16_right, ch16_update] <;> ring
+
+theorem ch16_shifted (z : ℝ × ℝ × ℝ) :
+    ch16_observe (ch16_update (ch16_reach z)) = ch16_shift z := by
+  apply Prod.ext
+  · rfl
+  · apply Prod.ext <;>
+      dsimp [ch16_observe, ch16_update, ch16_reach, ch16_shift] <;> ring
+
+/-!
+Read the input column from the reachability factor and the output row
+from the observation factor. To compare with the tank model, reconstruct
+the average tank level by adding half the second coordinate to the first.
+The first coordinate alone gives the sump level. The intertwining identity
+checks the dynamics, and the final two tests check the input and readout.
+-/
+
+def ch16_tanks (x : ℝ × ℝ) := (-x.1, 2*x.1 - 2*x.2)
+def ch16_toTanks (x : ℝ × ℝ) := (x.1 + x.2/2, x.1)
+def ch16_fromTanks (x : ℝ × ℝ) := (x.2, 2*x.1 - 2*x.2)
+
+theorem ch16_change (x : ℝ × ℝ) :
+    ch16_toTanks (ch16_fromTanks x) = x ∧ ch16_fromTanks (ch16_toTanks x) = x := by
+  constructor <;> apply Prod.ext <;> dsimp [ch16_toTanks, ch16_fromTanks] <;> ring
+
+theorem ch16_similarity (x : ℝ × ℝ) :
+    ch16_tanks (ch16_toTanks x) = ch16_toTanks (ch16_update x) := by
+  apply Prod.ext <;> dsimp [ch16_tanks, ch16_toTanks, ch16_update] <;> ring
+
+theorem ch16_io (x : ℝ × ℝ) :
+    ch16_reach (1,0,0) = (0,2) ∧ ch16_toTanks (0,2) = (1,0) ∧
+    (ch16_observe x).1 = (ch16_toTanks x).2 := by
+  norm_num [ch16_reach, ch16_observe, ch16_toTanks]
+
+/-!
+## Keeping one pole fixed
+
+Exercise 17.1 on printed page 456. Expand the determinant after adding
+the same feedback row to both rows of the diagonal plant. Testing at
+minus two kills every term except the one in the first gain. The second
+test at zero fixes the other gain. Substitution then checks the polynomial
+at every argument.
+
+For the independent calculation by Ackermann's formula, the last row of
+the inverse reachability matrix must send the input to zero and its first
+image to one. The desired polynomial on the original diagonal plant has
+diagonal entries zero and the square of nineteen tenths. Negating
+the row product recovers the same gain.
+-/
+
+def ch17_poly (p q s : ℝ) :=
+  (s+2-p)*(s+1/10-q) - p*q
+
+theorem ch17_at_pole (p q : ℝ) : ch17_poly p q (-2) = 19*p/10 := by
+  unfold ch17_poly
+  ring
+
+theorem ch17_repeated (p q : ℝ) :
+    (∀ s : ℝ, ch17_poly p q s = (s+2)^2) ↔ p = 0 ∧ q = -19/10 := by
+  constructor
+  · intro h
+    have e := h (-2)
+    rw [ch17_at_pole] at e
+    have hp : p = 0 := by linarith
+    have f := h 0
+    rw [hp] at f
+    unfold ch17_poly at f
+    exact ⟨hp, by linarith⟩
+  · rintro ⟨rfl, rfl⟩ s
+    unfold ch17_poly
+    ring
+
+theorem ch17_ackermann :
+    let a : ℝ := -10/19
+    let b : ℝ := 10/19
+    a+b = 0 ∧ -2*a-b/10 = 1 ∧
+      (-(a*(-2+2)^2), -(b*(-1/10+2)^2)) = (0, -19/10) := by
+  norm_num
+
+/-!
+## A sign condition on proportional feedback
+
+Exercise 17.2 on printed page 456 uses position and velocity in that
+order. Their derivatives are velocity and the applied force minus position
+minus one fifth of velocity. This is the companion form with the input
+in the last coordinate. The two feedback gains change the constant and
+linear coefficients independently.
+
+Part d needs a qualification. With a nonnegative proportional gain, the
+natural frequency cannot decrease and the damping ratio cannot increase
+when the derivative gain is zero. Allowing a negative proportional gain
+changes the answer. Taking minus three quarters leaves positive stiffness
+and doubles the damping ratio. The last check records that counterexample.
+-/
+
+def ch17_oscillator (p d s : ℝ) := s*(s+1/5+d) + (1+p)
+
+theorem ch17_state (x v p d : ℝ) :
+    (v, -x-v/5 + (-p*x-d*v)) = (v, -(1+p)*x - (1/5+d)*v) := by
+  apply Prod.ext
+  · rfl
+  · dsimp
+    ring
+
+theorem ch17_design (w z s : ℝ) :
+    ch17_oscillator (w^2-1) (2*z*w-1/5) s = s^2+2*z*w*s+w^2 := by
+  unfold ch17_oscillator
+  ring
+
+theorem ch17_specification (s : ℝ) :
+    ch17_oscillator 3 (9/5) s = s^2 + 2*(1/2)*2*s + 2^2 := by
+  unfold ch17_oscillator
+  ring
+
+theorem ch17_ratio (p w z : ℝ) (hp : 0 ≤ p) (hw : 0 < w)
+    (hf : w^2 = 1+p) (hz : 2*z*w = 1/5) : z ≤ 1/10 := by
+  have hw1 : 1 ≤ w := by
+    by_contra h
+    nlinarith [mul_pos (sub_pos.mpr (lt_of_not_ge h)) (show 0 < 1+w by linarith)]
+  by_contra h
+  nlinarith [mul_pos (sub_pos.mpr (lt_of_not_ge h)) hw]
+
+theorem ch17_counterexample (s : ℝ) :
+    ch17_oscillator (-3/4) 0 s = s^2 + 2*(1/5)*(1/2)*s + (1/2)^2 ∧
+    (0 : ℝ) < 1/2 ∧ (1/10 : ℝ) < 1/5 := by
+  constructor
+  · unfold ch17_oscillator
+    ring
+  · norm_num
+
+/-!
+## What does one extra measurement buy?
+
+Exercise 18.7 on printed page 481 uses the sampled cart of Example 18.7
+on page 479. The error is the estimate minus the state. If the new
+measurement is already available, first predict and then subtract the
+predicted position error from both components. The remaining velocity
+error is the negative of the previous position error. One more update
+removes it.
+
+For the prediction observer, subtract the correction before moving to the
+next measurement. The determinant test at zero and one fixes the two
+gains for a repeated pole at one half.
+-/
+
+def ch18_current (e : ℝ × ℝ) :=
+  let r := e.1 + e.2
+  (r-r, e.2-r)
+
+theorem ch18_current_error (q v : ℝ) :
+    ch18_current (q,v) = (0,-q) ∧ ch18_current (ch18_current (q,v)) = (0,0) := by
+  constructor <;> apply Prod.ext <;> dsimp [ch18_current] <;> ring
+
+def ch18_predictionPoly (a b s : ℝ) := (s-1+a)*(s-1)+b
+
+theorem ch18_prediction_gain (a b : ℝ) :
+    (∀ s : ℝ, ch18_predictionPoly a b s = (s-1/2)^2) ↔ a = 1 ∧ b = 1/4 := by
+  constructor
+  · intro h
+    have h0 := h 0
+    have h1 := h 1
+    unfold ch18_predictionPoly at h0 h1
+    constructor <;> linarith
+  · rintro ⟨rfl, rfl⟩ s
+    unfold ch18_predictionPoly
+    ring
+
+/-!
+The four entries of a record are position, velocity and the two error
+components. The feedback uses the estimated state. A zero estimate delays
+the first move by one tick. At the second tick the estimate is exact but
+the state still needs two moves. With the true state available from the
+beginning the same regulator needs only two moves in total.
+-/
+
+def ch18_control (z : ℝ × ℝ × ℝ × ℝ) :=
+  -(z.1 + z.2.2.1) - 3/2*(z.2.1 + z.2.2.2)
+
+def ch18_step (z : ℝ × ℝ × ℝ × ℝ) :=
+  let u := ch18_control z
+  let e := z.2.2.2 - z.2.2.1
+  (z.1 + z.2.1 + u/2, z.2.1 + u, e, e)
+
+theorem ch18_estimated :
+    let z := ((1 : ℝ), (0 : ℝ), (-1 : ℝ), (0 : ℝ))
+    ch18_control z = 0 ∧ ch18_step z = (1,0,1,1) ∧
+    ch18_control (1,0,1,1) = -7/2 ∧ ch18_step (1,0,1,1) = (-3/4,-7/2,0,0) ∧
+    ch18_control (-3/4,-7/2,0,0) = 6 ∧ ch18_step (-3/4,-7/2,0,0) = (-5/4,5/2,0,0) ∧
+    ch18_control (-5/4,5/2,0,0) = -5/2 ∧ ch18_step (-5/4,5/2,0,0) = (0,0,0,0) := by
+  norm_num [ch18_step, ch18_control]
+
+theorem ch18_full_state :
+    ch18_control (1,0,0,0) = -1 ∧ ch18_step (1,0,0,0) = (1/2,-1,0,0) ∧
+    ch18_control (1/2,-1,0,0) = 1 ∧ ch18_step (1/2,-1,0,0) = (0,0,0,0) := by
+  norm_num [ch18_step, ch18_control]
+
+/-!
+## A controller that remembers an offset
+
+Exercise 19.2 on printed page 509. With no disturbance, holding the cart
+at the reference requires zero velocity and zero input. Position feedback
+of minus one therefore requires a feedforward gain of one. A constant
+force shifts the resulting equilibrium by exactly that force. In particular,
+the reference minus the observed position equals the negative of the force.
+
+Use the integral of position minus reference as the third state, following
+Definition 19.3 on page 492. Before feedback the drift takes position,
+velocity and integral to velocity, zero and position. Its successive images
+of the input column permute the coordinate basis. The reachability map
+is therefore its own inverse.
+-/
+
+theorem ch19_regulator (q v u r : ℝ) :
+    ((v, u, q) = (0, 0, r)) ↔ q = r ∧ v = 0 ∧ u = 0 := by
+  constructor
+  · intro e
+    exact ⟨congrArg (fun z : ℝ × ℝ × ℝ => z.2.2) e,
+           congrArg Prod.fst e, congrArg (fun z : ℝ × ℝ × ℝ => z.2.1) e⟩
+  · rintro ⟨rfl, rfl, rfl⟩
+    rfl
+
+theorem ch19_feedforward (n : ℝ) :
+    (∀ r : ℝ, -r - 2*0 + n*r = 0) ↔ n = 1 := by
+  constructor
+  · intro h
+    linarith [h 1]
+  · rintro rfl r
+    ring
+
+theorem ch19_offset (q v r d : ℝ) :
+    (v = 0 ∧ -q-2*v+r+d = 0) ↔ v = 0 ∧ r-q = -d := by
+  constructor <;> rintro ⟨hv, h⟩ <;> exact ⟨hv, by linarith⟩
+
+def ch19_drift (x : ℝ × ℝ × ℝ) := (x.2.1, (0 : ℝ), x.1)
+
+theorem ch19_columns :
+    let b := ((0 : ℝ), (1 : ℝ), (0 : ℝ))
+    ch19_drift b = (1,0,0) ∧ ch19_drift (ch19_drift b) = (0,0,1) :=
+  ⟨rfl, rfl⟩
+
+theorem ch19_reachable (q v s : ℝ) :
+    ∃ a b c : ℝ, a • ((0 : ℝ), (1 : ℝ), (0 : ℝ)) +
+      b • ((1 : ℝ), (0 : ℝ), (0 : ℝ)) +
+      c • ((0 : ℝ), (0 : ℝ), (1 : ℝ)) = (q,v,s) := by
+  refine ⟨v,q,s,?_⟩
+  simp [Prod.smul_mk, Prod.mk_add_mk]
+
+/-!
+Expand the characteristic determinant along its first row. Matching the
+cube with root minus one gives gains minus three on position and velocity
+and minus one on the integral. The integrator stops changing only at
+the reference. Its equilibrium stores the correction that balances both
+the unknown force and the position term of the feedback.
+-/
+
+def ch19_det (p v i s : ℝ) := s*((s-v)*s) + ((-p)*s - (-i)*(-1))
+
+theorem ch19_placement (s : ℝ) : ch19_det (-3) (-3) (-1) s = (s+1)^3 := by
+  unfold ch19_det
+  ring
+
+theorem ch19_equilibrium (q v z r d : ℝ) :
+    (v = 0 ∧ -3*q-3*v-z+d = 0 ∧ q-r = 0) ↔
+      q = r ∧ v = 0 ∧ z = d-3*r := by
+  constructor
+  · rintro ⟨hv, hu, hi⟩
+    exact ⟨by linarith, hv, by linarith⟩
+  · rintro ⟨hq, hv, hz⟩
+    exact ⟨hv, by linarith, by linarith⟩
+
+end
+end AItoBit.Systems.Feedback
+
+/-!
 ## A finite regulator with an independent cost check
 
 Exercise 20.3, page 526. Let p denote the value coefficient at the next
@@ -2617,7 +3501,9 @@ def fixedPoint (a b q r p : ℝ) : Prop :=
 theorem scalar_dare (a b q r p : ℝ) (h : r+b^2*p ≠ 0) :
     fixedPoint a b q r p ↔ b^2*p^2 + (r-q*b^2-a^2*r)*p - q*r = 0 := by
   unfold fixedPoint
-  rw [eq_sub_comm, eq_div_iff h]
+  have rearrange (x y z : ℝ) : x = y - z ↔ z = y - x := by
+    constructor <;> intro he <;> linarith
+  rw [rearrange, div_eq_iff h]
   constructor <;> intro he <;> linarith
 
 theorem positive_value (a b q r : ℝ) (hb : b ≠ 0) (hq : 0 < q) (hr : 0 < r) :

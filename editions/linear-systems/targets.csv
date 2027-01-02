@@ -57,7 +57,7 @@ pdf,kind,number,status,declarations
 39,Remark,1.6,pending,
 41,Exercise,1.1,solution,scale_origin zero_product
 41,Exercise,1.2,solution,units_exclude_origin empty_size singular_one singular_addition_fails triangular traceless
-41,Exercise,1.3,partial,symmetric_test skew_test split split_unique direct_split
+41,Exercise,1.3,solution,symmetric_test skew_test split split_unique direct_split fold_entries fold_bijective mirror_dimensions
 41,Exercise,1.4,solution,union_test
 41,Exercise,1.5,solution,signal_independence
 41,Exercise,1.6,solution,count_directions
@@ -227,7 +227,7 @@ pdf,kind,number,status,declarations
 116,Exercise,4.3,pending,
 116,Exercise,4.4,pending,
 116,Exercise,4.5,pending,
-116,Exercise,4.6,pending,
+116,Exercise,4.6,solution,ch4_characteristic ch4_only_root ch4_basis_inverse ch4_jordan ch4_chain_obstruction
 116,Exercise,4.7,pending,
 116,Exercise,4.8,pending,
 117,Exercise,4.9,pending,
@@ -269,8 +269,8 @@ pdf,kind,number,status,declarations
 136,Example,5.15,pending,
 138,Example,5.16,pending,
 138,Remark,5.2,pending,
-142,Exercise,5.1,pending,
-142,Exercise,5.2,pending,
+142,Exercise,5.1,solution,ch5_third_order ch5_recurrence ch5_fitted
+142,Exercise,5.2,solution,ch5_closed_loop ch5_equilibrium
 142,Exercise,5.3,pending,
 142,Exercise,5.4,pending,
 142,Exercise,5.5,pending,
@@ -417,7 +417,7 @@ pdf,kind,number,status,declarations
 202,Exercise,7.4,pending,
 202,Exercise,7.5,pending,
 202,Exercise,7.6,pending,
-202,Exercise,7.7,pending,
+202,Exercise,7.7,solution,ch7_decay ch7_position_derivative ch7_velocity_derivative ch7_initial ch7_no_overshoot ch7_limit ch7_static ch7_unit_start
 202,Exercise,7.8,pending,
 202,Exercise,7.9,pending,
 203,Exercise,7.10,pending,
@@ -528,7 +528,7 @@ pdf,kind,number,status,declarations
 254,Problem,9.1,pending,
 255,Theorem,9.5,pending,
 256,Example,9.15,pending,
-258,Exercise,9.1,pending,
+258,Exercise,9.1,solution,ch9_line ch9_cubic ch9_fixed ch9_all_times ch9_translate
 258,Exercise,9.2,pending,
 258,Exercise,9.3,pending,
 258,Exercise,9.4,pending,
@@ -583,7 +583,7 @@ pdf,kind,number,status,declarations
 281,Example,10.15,pending,
 281,Problem,10.2,pending,
 283,Exercise,10.1,pending,
-283,Exercise,10.2,pending,
+283,Exercise,10.2,partial,ch10_diagonal ch10_obstruction ch10_weak ch10_strict
 283,Exercise,10.3,pending,
 283,Exercise,10.4,pending,
 283,Exercise,10.5,pending,
@@ -639,7 +639,7 @@ pdf,kind,number,status,declarations
 310,Exercise,11.3,pending,
 310,Exercise,11.4,pending,
 310,Exercise,11.5,pending,
-310,Exercise,11.6,pending,
+310,Exercise,11.6,partial,ch11_robot ch11_specialization ch11_speed_bound
 310,Exercise,11.7,pending,
 310,Exercise,11.8,pending,
 310,Exercise,11.9,pending,
@@ -696,7 +696,7 @@ pdf,kind,number,status,declarations
 335,Exercise,12.9,pending,
 336,Exercise,12.10,pending,
 336,Exercise,12.11,pending,
-336,Exercise,12.12,pending,
+336,Exercise,12.12,partial,ch12_series ch12_parallel ch12_sharp ch12_impossible ch12_feedback
 336,Exercise,12.13,pending,
 336,Exercise,12.14,pending,
 336,Exercise,12.15,pending,
@@ -845,7 +845,7 @@ pdf,kind,number,status,declarations
 418,Exercise,15.3,pending,
 418,Exercise,15.4,pending,
 418,Exercise,15.5,pending,
-418,Exercise,15.6,pending,
+418,Exercise,15.6,solution,ch15_inverse ch15_blocks ch15_unseen ch15_hidden_mode
 418,Exercise,15.7,pending,
 418,Exercise,15.8,pending,
 418,Exercise,15.9,pending,
@@ -893,7 +893,7 @@ pdf,kind,number,status,declarations
 444,Exercise,16.2,pending,
 444,Exercise,16.3,pending,
 444,Exercise,16.4,pending,
-444,Exercise,16.5,pending,
+444,Exercise,16.5,solution,ch16_hankel ch16_inverses ch16_compress ch16_shifted ch16_change ch16_similarity ch16_io
 444,Exercise,16.6,pending,
 445,Exercise,16.7,pending,
 445,Exercise,16.8,pending,
@@ -940,8 +940,8 @@ pdf,kind,number,status,declarations
 470,Proposition,17.3,pending,
 470,Example,17.9,pending,
 471,Remark,17.9,pending,
-472,Exercise,17.1,pending,
-472,Exercise,17.2,pending,
+472,Exercise,17.1,solution,ch17_at_pole ch17_repeated ch17_ackermann
+472,Exercise,17.2,solution,ch17_state ch17_design ch17_specification ch17_ratio ch17_counterexample
 472,Exercise,17.3,pending,
 472,Exercise,17.4,pending,
 472,Exercise,17.5,pending,
@@ -991,7 +991,7 @@ pdf,kind,number,status,declarations
 497,Exercise,18.4,pending,
 497,Exercise,18.5,pending,
 497,Exercise,18.6,pending,
-497,Exercise,18.7,pending,
+497,Exercise,18.7,solution,ch18_current_error ch18_prediction_gain ch18_estimated ch18_full_state
 497,Exercise,18.8,pending,
 498,Exercise,18.9,pending,
 498,Exercise,18.10,pending,
@@ -1031,7 +1031,7 @@ pdf,kind,number,status,declarations
 520,Theorem,19.7,pending,
 522,Remark,19.4,pending,
 525,Exercise,19.1,pending,
-525,Exercise,19.2,pending,
+525,Exercise,19.2,solution,ch19_regulator ch19_feedforward ch19_offset ch19_columns ch19_reachable ch19_placement ch19_equilibrium
 525,Exercise,19.3,pending,
 525,Exercise,19.4,pending,
 525,Exercise,19.5,pending,

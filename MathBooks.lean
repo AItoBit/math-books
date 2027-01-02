@@ -256,6 +256,8 @@ a declaration index. The scope notes give the hypotheses and limits of each form
 
 ## Proof companions
 
+ * [Linear Systems in Lean](MathBooks/LinearSystems/) — selected proofs and solutions with a [numbered index](https://aitobit.github.io/math-books/read/linear-systems/#index)
+
  * [Calculus](MathBooks/Studies/CalculusProofCompanion/) — derivative rules and interval integrals
  * [Multivariable Calculus](MathBooks/Studies/MultivariableCalculusCompanion/) — planar paths and derivatives
  * [Measure and Integration](MathBooks/Studies/MeasureIntegrationCompanion/) — measure and integral estimates

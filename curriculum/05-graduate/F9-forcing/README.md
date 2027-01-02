@@ -35,9 +35,11 @@ Sections 16.214–16.229 reserve the first occurrence of each value, integrate l
 
 Sections 16.230–16.242 preserve a transitive ordinal seed through the collapse, apply the reserved roster to literal collector names under the stated presentation and first-range hypotheses, and distinguish countable support from countably many slots. The repeated-leaf exercise compares the exact subtree family and the evaluated set.
 
+Sections 16.243–16.256 construct a single reserved roster from countably supported seed names. The roster keeps the exact collector trees and supports all fixed templates and literal cuts under the stated source hypotheses.
+
 The [searchable mathematical index](index.html#results) connects each inventoried claim to its argument, declaration names and axiom dependencies. Choose Exercise to find complete worked problems.
 
-Pages 506–509 give the reading guides, subject index and directory of all 201 worked solutions. Page 510 collects notation and sources.
+Pages 506–509 give the reading guides, subject index and directory of all 204 worked solutions. Page 510 collects notation and sources.
 
 The [authoring directory](../../../library/05-graduate/foundations/F9/draft/) gives build instructions. The bounded interpretation in Chapter 5 and the calculations in Chapters 6–10 take place in the external universe. The fixed-condition criteria require a closed collection of names with enough generic filters. Section 9.14 uses formula-specific preparation. The simultaneous construction in Section 9.37 assumes an externally indexed closed family with a default index and encodings of both index and condition types. Section 16.27 leaves the construction of a family satisfying all the closure conditions open. No unrestricted preservation or consistency theorem for ZFC is claimed. Deployment follows integration into the main branch.
 

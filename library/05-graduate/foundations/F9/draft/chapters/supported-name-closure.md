@@ -15,14 +15,7 @@ flowchart TD
   G --> H[Fixed roster and literal cuts]
 ```
 
-The [literate draft](SupportedNameClosure.lean) contains 31 compiled declarations for all 63 [inventoried obligations](supported-name-closure.tsv). Sections 16.248, 16.254 and 16.256 each have a starred exercise, two hints and a worked solution. Compile against the current canonical F9 module with the versions in [the authoring record](../README.md).
-
-```sh
-lake build MathBooks.Forcing
-lake env lean library/05-graduate/foundations/F9/draft/chapters/SupportedNameClosure.lean
-```
-
-For the dependency check, append one `#print axioms MathBooks.Forcing.<name>` per distinct ledger declaration to a temporary copy and replay it. The recorded reports use only `propext`, `Quot.sound` and `Classical.choice`.
+The [canonical literate module](../../../../../../MathBooks/Forcing.lean) contains these arguments. The [master ledger](../obligations.tsv) maps 63 obligations to 31 declarations. Sections 16.248, 16.254 and 16.256 each have a starred exercise, two hints and a worked solution. See the [authoring record](../README.md) for proof replay.
 
 | Author review | Evidence or open check |
 | --- | --- |
@@ -35,8 +28,8 @@ For the dependency check, append one `#print axioms MathBooks.Forcing.<name>` pe
 | Lean | The principal theorem uses the same family for admission and literal closure. The ledger replay audits all 31 declarations. |
 | Boundary cases | Empty slot types satisfy the covering hypothesis vacuously. Repeated children can use a single list entry. Failed request decodings retain an earlier entry. A binary operation retains its two inputs to the maximum stage. |
 | Editorial | The argument distinguishes the fixed witness family from a larger roster and the literal collector from a representative with equal value. |
-| Visual | The construction diagram shows where transitivity enters. Test the final layout after the block is incorporated. |
+| Visual | The construction diagram shows where transitivity enters. The author inspected the rendered statements, code blocks and worked solutions in the print edition. |
 | Bibliography | Sections 10.49, 10.62, 16.195–16.200, 16.215–16.221, 16.233 and 16.240–16.242 supply the definitions and earlier arguments. The indexed-union step uses the pinned Mathlib `Set.countable_iUnion`. |
-| Publication | Formal replay and the author checks are complete for this separate block. Its print allocation, four-format parity, integrated CI and independent review are open. |
+| Publication | The author checked the integrated PDF, EPUB, web and native Verso. Exact-head full CI and independent review remain open. |
 
-Next, incorporate Sections 16.243–16.256 into the canonical manuscript and regenerate its four formats. Determine whether the exact finite-ordinal check-name representatives meet the support condition. The remaining closure arguments require first-range admission for the specified source and control of the literal output witnesses as the family of available names changes. The relative-consistency transfer still needs the premise connecting the source calculus with a suitable reading.
+The [following block](representative-support.md) reduces the guard condition to zero, gives two trees for three with different support properties and identifies the exact support and first-range requirements for the reserved sequence. Literal output closure and the source-calculus premise in Section 16.27 remain open.

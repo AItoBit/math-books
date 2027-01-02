@@ -1970,3 +1970,66 @@ section	kind	statement	declarations
 16.242	solution	The repeated-leaf tree and the leaf form a child-closed support.	repeated_leaf_has_name_support
 16.242	proof	Uncountability of binary branches rules out countable branching at the repeated-leaf root.	repeated_leaf_has_name_support
 16.242	proof	The value agrees with the one-slot gate because repetition gives the same evaluated membership test.	repeated_leaf_has_name_support
+16.243	theorem	A supported name with admitted value has a countable support consisting entirely of names with admitted values.	name_support_restrict_to_domain
+16.243	proof	The subset of already admitted names is countable and contains the distinguished root.	name_support_restrict_to_domain
+16.243	proof	Because the labels of children are accepted, their values belong to the parent value and hence to the transitive domain.	name_support_restrict_to_domain
+16.244	lemma	A parent has countable support when a sequence covers its children and each element of the sequence has countable support.	name_support_from_child_list
+16.244	proof	The countable union of the selected supports contains each child and remains closed because each member lies in a selected support.	name_support_from_child_list
+16.244	boundary	The child list can cover the parent even when uncountably many slots repeat a single child.	name_support_from_child_list
+16.245	proposition	A literal pair of supported inputs is itself supported.	pair_tree_has_name_support
+16.245	proof	The Boolean slots choose members of the union of the input supports, to which the new root is added.	pair_tree_has_name_support
+16.245	proposition	The literal union of a supported input is supported.	union_tree_has_name_support
+16.245	proof	A child of the union is a grandchild of the original tree and enters its support by applying closure twice.	union_tree_has_name_support
+16.245	proposition	A semantic trim of a supported name is supported for every trimming value.	semantic_trim_has_name_support
+16.245	proof	A surviving trim slot uses an original child, so adjoining the trim root preserves closure.	semantic_trim_has_name_support
+16.246	proposition	Semantic Power preserves countable support for every sequence of trimming values and every root label.	semantic_power_has_name_support
+16.246	proof	The children at the natural-number slots of Power are the supported trims from the previous section.	semantic_power_has_name_support
+16.246	proposition	Semantic search has countable support when every supplied name does.	semantic_search_has_name_support
+16.246	proof	The second index of an eligible search slot chooses a member of the supplied list.	semantic_search_has_name_support
+16.246	proposition	An original output tree has countable support if its witness family is countable and child-closed.	output_tree_has_name_support
+16.246	proof	The specified witness at each eligible slot belongs to that very family, so adjoining the original output root suffices.	output_tree_has_name_support
+16.247	theorem	The exact collector at a guard has countable support precisely when each of its actual check-name children does.	literal_collector_support_iff
+16.247	proof	Moving the distinguished member to a child uses closure and reuses the same support.	literal_collector_support_iff
+16.247	proof	The actual children are a sequence indexed by the slots themselves and satisfy the covering hypothesis.	literal_collector_support_iff
+16.248	exercise	Find one admitted support containing the literal collector at every guard under the stated ordinal-value and child-support hypotheses.	literal_collectors_common_admitted_support
+16.248	solution	Restrict the support of each collector to admitted values and take their countable union.	literal_collectors_common_admitted_support
+16.248	proof	The constituent containing an arbitrary member supplies both value admission and the inclusion of that member's children.	literal_collectors_common_admitted_support
+16.249	definition	A supported name is a tree equipped with countable support.	SupportedName
+16.249	definition	Use the sequence of distinct child requests chosen from the countable support of a fixed name.	supportedChildSequence
+16.249	lemma	The chosen sequence retains the parent or returns an actual child, and it hits every literal child.	supported_child_sequence_spec
+16.249	construction	Package each requested tree with its own countable support certificate.	supportedChild
+16.249	proof	The retention case reuses the parent support and the child case uses the same family with the new distinguished member.	supportedChild
+16.250	lemma	A supported child request preserves value admission under the all-accepting predicate.	supported_child_value_admitted
+16.250	proof	Reuse the admission fact for retention, and infer it for a child from membership of its value and transitivity.	supported_child_value_admitted
+16.251	definition	The request tags choose supported retention, child, union, pair, trim, Power or search outputs.	supportRequest
+16.251	proof	The constructor support lemmas certify pair, union, trim, Power, and search, and the coded basis is supported because it is countably branching.	supportRequest
+16.251	theorem	All defined local requests send admitted inputs to an admitted output under the stated local and first-range hypotheses.	support_request_value_inside
+16.251	proof	The retention and child cases use the previous entry and the admitted-child lemma.	support_request_value_inside
+16.251	proof	Union and pair give their ambient operations and trim gives intersection with a source entry.	support_request_value_inside
+16.251	proof	Power uses the same ranges and search uses first-range admission for the fixed reserved sequence.	support_request_value_inside
+16.252	definition	The initial supported sequence interleaves coded membership names with the additional seeds.	supportSeed
+16.252	calculation	Even stage-zero positions recover the coded membership names at their original indices.	support_seed_even
+16.252	calculation	Odd stage-zero positions recover the supplied supported names at their original indices.	support_seed_odd
+16.252	definition	A successor stage decodes requests and retains entry zero when decoding fails.	supportStage
+16.252	lemma	At the index of an encoded request the successor stage contains the stipulated output.	support_stage_request
+16.252	lemma	An earlier supported name can be retained at any later stage.	support_stage_keeps
+16.252	proof	Induct on the stage inequality and encode the retention request for a recovered index at the previous stage.	support_stage_keeps
+16.253	theorem	All supported stage values lie in the same source under the given closure and extra-seed hypotheses.	support_stage_admitted
+16.253	proof	The initial even case reads a coded membership name and the odd case uses admission of the supplied seed.	support_stage_admitted
+16.253	proof	At a successor use entry zero for failed decoding or apply the request theorem to the uniformly admitted previous stage.	support_stage_admitted
+16.254	exercise	Construct one roster retaining the supported extra seeds with exact source domain and literal child closure.	supportRoster support_roster_domain_and_children
+16.254	definition	Apply the fixed reservation to the value-admitted stages, reading their underlying literal names.	supportRoster
+16.254	lemma	Every name in the roster occurs at some stage of the supported construction.	support_roster_has_stage
+16.254	proof	Accepted proposals occur at their specified stages and fallback coded names appear at even seed positions.	support_roster_has_stage
+16.254	lemma	The additional names are retained literally from odd stage-zero positions if their values are admitted.	support_roster_contains_extra
+16.254	lemma	Every supported request occurs literally in the roster because its encoded successor entry is admitted.	support_roster_request_present
+16.254	solution	The reservation fixes the value domain and retains the seeds, and the supported child sequence supplies a request for each direct child.	support_roster_domain_and_children
+16.254	proof	Every actual slot of a stage occurrence has a literal hit in the child sequence and its encoded request is retained.	support_roster_domain_and_children
+16.255	theorem	The supported roster is closed under the literal pair, union, Power, search and trim templates.	support_roster_templates
+16.255	proof	For pair retain both inputs to the maximum stage and request the pair there, while union uses the stage of its single input.	support_roster_templates
+16.255	proof	Power uses the actual roster value sequence and the first occurrences give the exact literal search by the fixed basis law.	support_roster_templates
+16.255	proof	The value domain identifies a source index for the trim value, which is the payload of the trim request.	support_roster_templates
+16.256	exercise	Obtain FixedClosure and literal cut closure for a single roster with the exact source domain under the specified check-child support hypotheses.	literal_collectors_supported_fixed_closure
+16.256	solution	Use the literal collectors as supported seeds, establish every fixed clause, and transport Separation to the evaluated domain.	literal_collectors_supported_fixed_closure
+16.256	proof	The collector support equivalence and ordinal value lemma provide respectively the support and admission of each extra root.	literal_collectors_supported_fixed_closure
+16.256	proof	After establishing child closure, source Separation gives literal cuts through the supported roster's exact trim closure.	literal_collectors_supported_fixed_closure

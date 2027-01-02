@@ -3,8 +3,8 @@
   "status": "draft",
   "target_pdf_pages": 400,
   "pdf_pages": 19,
-  "chapters": 36,
-  "checked_declarations": 50,
+  "chapters": 37,
+  "checked_declarations": 51,
   "sha256": {
     "N37.lean": "1f20bb8f1304747aea675e0b6a4041863f1e5f7130e99b9502e12d18633bcf74",
     "N37.pdf": "91648bff291cc149be20c767653f10ee739675c184c189fe96b94d56606cea4e",

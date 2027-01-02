@@ -147,7 +147,7 @@ def fit_print_budget(manuscript_text, dedicated_listings, source, rejected):
                    '        elif num in PACKED_START:\n')
     source = replace_once(source, packed, replacement)
     old_breaks = next(line for line in source.splitlines() if line.startswith("    breaks = {"))
-    sizes = [80] * 7
+    sizes = [75, 81, 81, 81, 81, 81, 80]
     breaks = [ordered[sum(sizes[:i])] for i in range(1, len(sizes) + 1)]
     source = replace_once(source, old_breaks, "    breaks = {" + ", ".join(repr(x) for x in breaks) + "}")
     source = replace_once(source, "    current = 14\n", "    current = 10\n")
